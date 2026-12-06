@@ -25,10 +25,10 @@ Jinyuan Jia, Yupei Liu, Xiaoyu Cao, and Neil Zhenqiang Gong,
 
 - Neighborhood stability under multiset data poisoning for both rNN (`rnnNeighbors_sub_card_le`)
   and kNN with deterministic collision-free tie-breaking (`knnNeighbors_sub_card_le`).
-- **Theorem 1** (`\label{nn_certified_theorem}`, Appendix A): certified invariance of the
+- **Theorem 1** (Section 3.1, Eq. (2), Appendix A): certified invariance of the
   predicted label for kNN (`knn_certified_prediction`) and rNN (`rnn_certified_prediction`),
   together with tightness of the certified radius for rNN (`rnn_certifiedRadius_sharp`).
-- **Theorem 2** (`\label{theorem_of_ic_aggregate}`, Appendix B): individual certification lower
+- **Theorem 2** (Section 3.1, Eq. (3), Appendix B): individual certification lower
   bound on `CA(e)` for kNN (`knn_individual_certification`) and rNN
   (`rnn_individual_certification`).
 
@@ -207,7 +207,7 @@ theorem majorityVote_eq_of_sub_card_le {X L : Type*} [Fintype L] [LinearOrder L]
   · simp only [hla, ↓reduceIte] at hcomp
     exact Or.inl (by omega)
 
-/-- **Theorem 1 (kNN case)** (`\label{nn_certified_theorem}`, Appendix A of `arXiv:2012.03765`):
+/-- **Theorem 1 (kNN case)** (Section 3.1, Eq. (2), Appendix A of `arXiv:2012.03765`):
 for any poisoned training dataset `D_tr'` with `poisoningSize D_tr D_tr' ≤ certifiedRadius`,
 kNN with deterministic tie-breaking `rank` predicts the same label `a` for `x`. -/
 theorem knn_certified_prediction {X L R : Type*} [PseudoMetricSpace X] [LinearOrder R]
@@ -222,7 +222,7 @@ theorem knn_certified_prediction {X L R : Type*} [PseudoMetricSpace X] [LinearOr
     (knnNeighbors_sub_right_card_le rank k D_tr D_tr' x)
     hS
 
-/-- **Theorem 1 (rNN case)** (`\label{nn_certified_theorem}`, Appendix A of `arXiv:2012.03765`):
+/-- **Theorem 1 (rNN case)** (Section 3.1, Eq. (2), Appendix A of `arXiv:2012.03765`):
 for any poisoned training dataset `D_tr'` with `poisoningSize D_tr D_tr' ≤ certifiedRadius`,
 rNN with radius `r` predicts the same label `a` for `x`. -/
 theorem rnn_certified_prediction {X L : Type*} [PseudoMetricSpace X]
@@ -456,7 +456,7 @@ theorem individual_certification_of_invariance {X L : Type*}
       le_trans (Int.ofNat_le.mpr hS) hrad
     rw [hcert D_tr D_tr' p.1 hS', hpred])
 
-/-- **Theorem 2 (Individual Certification — kNN)** (`\label{theorem_of_ic_aggregate}`, Appendix B
+/-- **Theorem 2 (Individual Certification — kNN)** (Section 3.1, Eq. (3), Appendix B
 of `arXiv:2012.03765`): lower bound on `CA(e)` for `k`-nearest neighbors with deterministic
 tie-breaking ranking `rank`. -/
 theorem knn_individual_certification {X L R : Type*} [PseudoMetricSpace X] [LinearOrder R]
@@ -470,7 +470,7 @@ theorem knn_individual_certification {X L R : Type*} [PseudoMetricSpace X] [Line
       exact knn_certified_prediction rank k D_tr D_tr' x hS)
     D_tr D_te e
 
-/-- **Theorem 2 (Individual Certification — rNN)** (`\label{theorem_of_ic_aggregate}`, Appendix B
+/-- **Theorem 2 (Individual Certification — rNN)** (Section 3.1, Eq. (3), Appendix B
 of `arXiv:2012.03765`): lower bound on `CA(e)` for radius nearest neighbors with radius `r`. -/
 theorem rnn_individual_certification {X L : Type*} [PseudoMetricSpace X]
     [Fintype L] [LinearOrder L] [Nontrivial L]

@@ -40,7 +40,7 @@ and evaluating `(-1)^(m * n) * det(dualCauchyStarMatrix x y)`.
   and lines 290–296 omit the sign factor `(-1)^{m n}` on `\det(*)`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2003_09215
 
@@ -51,7 +51,7 @@ section DualCauchyMatrix
 /-- The `(n + m) × (n + m)` matrix `(*)` on lines 290–294 of `arXiv:2003.09215v1`, whose first
 `n` columns are `(x_j^{m + n - 1 - i})_{0 ≤ i < n + m}` and whose last `m` columns are
 `((-y_j)^i)_{0 ≤ i < n + m}`. -/
-def dualCauchyStarMatrix {R : Type*} [Ring R] {n m : ℕ} (x : Fin n → R) (y : Fin m → R) :
+@[expose] def dualCauchyStarMatrix {R : Type*} [Ring R] {n m : ℕ} (x : Fin n → R) (y : Fin m → R) :
     Matrix (Fin n ⊕ Fin m) (Fin n ⊕ Fin m) R :=
   Matrix.of fun r c ↦
     let idx : ℕ := (finSumFinEquiv r : ℕ)

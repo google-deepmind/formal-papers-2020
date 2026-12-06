@@ -1,0 +1,9 @@
+Build completed successfully (8454 jobs).
+duplicate-declarations: checked 5 local modules and 6637 dependency modules; no duplicate declarations.
+axioms: audited 255 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 1 valid PaperLib megatheorem(s).
+axioms-used: ["propext","Classical.choice","Quot.sound","ValueDistribution.yamanoi_higher_deriv_zeros"]
+[«arxiv-2003-08846»/Papers_arxiv_2003_08846:default] Axiom audit: 1307 declarations checked; axioms used: [Quot.sound, Classical.choice, propext, _private.PaperLib.Analysis.Nevanlinna.Yamanoi.0.ValueDistribution.yamanoi_higher_deriv_zeros.megatheoremAx]
+-- Linting passed for «arxiv-2003-08846»/Papers_arxiv_2003_08846:default.
+OK   /work/paper/formalization.yaml
+eligible for public
+{"paper_id": "formal-papers-2020/arxiv/2003.08846", "status": "fixed_ready", "resolved_issues": ["v3-ready-now", "polish-only"], "summary": "Updated 7 call sites in Papers/arxiv_2003_08846/Theorem2.lean for the PaperLib.ValueDistribution namespace move in PaperLib@9207e598ef4a, added a canonical ## Axioms disclosure section to README.md, verified clean lake build, runLinter, and lake exe axioms --root Papers, stamped status.axioms in formalization.yaml, and recorded the pass audit making the paper eligible for public release."}

@@ -475,7 +475,8 @@ theorem isClassicalBVP_iff_green_integral {a b A B : ℝ} {y u : ℝ → ℝ}
 
 /-- Kelley--Peterson unique solvability for the classical two-point BVP
 $u''(x) = \mathcal{F}(x, u(x))$ on $(a, b)$, $u(a) = A$, $u(b) = B$, under Lipschitz assumption
-$(H_1)$ and the sharp interval-length condition $b - a < 2\sqrt{2 / K}$. -/
+$(H_1)$ and the sharp interval-length condition $b - a < 2\sqrt{2 / K}$
+(Theorem 1, Eq. (1), `main.tex:107-118`). -/
 theorem theorem_1_kelley_peterson {a b A B K : ℝ} {F : ℝ → ℝ → ℝ}
     (hab : a < b) (hF : ContinuousOn (Function.uncurry F) (Icc a b ×ˢ univ))
     (hH1 : SatisfiesH1 a b K F) (hbound : b - a < 2 * Real.sqrt (2 / K)) :
@@ -726,7 +727,8 @@ theorem isRLBVP_iff_green_integral {σ a b B : ℝ} {y u : ℝ → ℝ}
 
 /-- Ferreira's unique solvability theorem for the Riemann--Liouville fractional two-point BVP
 ${}^{\mathcal{R}}\mathfrak{D}_{a^+}^\sigma u(x) = -\mathcal{F}(x, u(x))$ ($1 < \sigma \le 2$),
-$u(a) = 0$, $u(b) = B$, under $(H_1)$ and the sharp interval-length bound. -/
+$u(a) = 0$, $u(b) = B$, under $(H_1)$ and the sharp interval-length bound
+(Theorem 2, Eq. (2), `main.tex:134-139`). -/
 theorem theorem_2_ferreira_rl {σ a b B K : ℝ} {F : ℝ → ℝ → ℝ}
     (hσ1 : 1 < σ) (hσ2 : σ ≤ 2) (hab : a < b)
     (hF : ContinuousOn (Function.uncurry F) (Icc a b ×ˢ univ))
@@ -1143,7 +1145,8 @@ theorem isCaputoBVP_iff_green_integral {σ a b A B : ℝ} {y u : ℝ → ℝ}
 /-- Repaired Ferreira unique solvability theorem for the Caputo fractional two-point BVP
 ${}^{\mathcal{C}}\mathfrak{D}_{a^+}^\sigma u(x) = -\mathcal{F}(x, u(x))$ ($1 < \sigma \le 2$),
 $u(a) = A$, $u(b) = B$, under $(H_1)$ and the repaired bound $M(\sigma, a, b) < 1 / K$ defined via
-`caputoZeroPoint` and `ferreiraCaputoBound`. -/
+`caputoZeroPoint` and `ferreiraCaputoBound`
+(Theorem 3, Eq. (3), `main.tex:155-166`). -/
 theorem theorem_3_ferreira_caputo {σ a b A B K : ℝ} {F : ℝ → ℝ → ℝ}
     (hσ1 : 1 < σ) (hσ2 : σ ≤ 2) (hab : a < b)
     (hF : ContinuousOn (Function.uncurry F) (Icc a b ×ˢ univ))

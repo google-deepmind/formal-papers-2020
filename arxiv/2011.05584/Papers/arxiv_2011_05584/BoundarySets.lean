@@ -100,7 +100,7 @@ section BoundarySetBasic
 variable {X Y ι : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 /-- A subset `A` of a topological space `X` is a boundary set if `A` is closed and has empty
-interior. -/
+interior (Section 1 Definition, `main.tex:135`). -/
 def IsBoundarySet (A : Set X) : Prop :=
   IsClosed A ∧ interior A = ∅
 
@@ -201,8 +201,9 @@ end Frontier
 
 section ContinuousImage
 
-/-- If `f : X → Y` is continuous, `A ⊆ X` is a boundary set saturated with respect to `f`
-(`f ⁻¹' (f '' A) ⊆ A`), and `f '' A` is closed in `Y`, then `f '' A` is a boundary set in `Y`. -/
+/-- Amended Lemma 1.3 (`main.tex:137-141`): if `f : X → Y` is continuous, `A ⊆ X` is a boundary set
+saturated with respect to `f` (`f ⁻¹' (f '' A) ⊆ A`), and `f '' A` is closed in `Y`, then `f '' A`
+is a boundary set in `Y`. -/
 theorem IsBoundarySet.image_of_preimage_image_subset {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] {f : X → Y} {A : Set X} (hf : Continuous f) (hA : IsBoundarySet A)
     (hfA : IsClosed (f '' A)) (hsat : f ⁻¹' (f '' A) ⊆ A) : IsBoundarySet (f '' A) := by
@@ -215,8 +216,9 @@ theorem IsBoundarySet.image_of_preimage_image_subset {X Y : Type*} [TopologicalS
   rw [hA.interior_eq_empty] at hx_int
   exact hx_int
 
-/-- If `f : X → Y` is a continuous injection, `A ⊆ X` is a boundary set, and `f '' A` is closed in
-`Y`, then `f '' A` is a boundary set in `Y`. -/
+/-- Injective specialization of Lemma 1.3 (`main.tex:137-141`): if `f : X → Y` is a continuous
+injection, `A ⊆ X` is a boundary set, and `f '' A` is closed in `Y`, then `f '' A` is a boundary
+set in `Y`. -/
 theorem IsBoundarySet.image_of_injective {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {f : X → Y} {A : Set X} (hf : Continuous f) (hinj : Function.Injective f)
     (hA : IsBoundarySet A) (hfA : IsClosed (f '' A)) : IsBoundarySet (f '' A) :=
@@ -258,7 +260,7 @@ theorem isClosed_fst_image_lemma13CounterexampleSet :
   exact isClosed_Icc
 
 /-- The image of `lemma13CounterexampleSet` under `Prod.fst` has nonempty interior and is therefore
-not a boundary set in `ℝ`. -/
+not a boundary set in `ℝ` (counterexample to unguarded Lemma 1.3, `main.tex:137-141`). -/
 theorem not_isBoundarySet_fst_image_lemma13CounterexampleSet :
     ¬ IsBoundarySet (Prod.fst '' lemma13CounterexampleSet) := by
   rw [fst_image_lemma13CounterexampleSet, isBoundarySet_iff, interior_Icc]
@@ -267,8 +269,9 @@ theorem not_isBoundarySet_fst_image_lemma13CounterexampleSet :
   rw [h_empty] at hmem
   exact hmem
 
-/-- There exists a compact boundary set `A ⊆ ℝ × ℝ` whose image under the continuous map
-`Prod.fst : ℝ × ℝ → ℝ` is closed in `ℝ` yet is not a boundary set in `ℝ`. -/
+/-- Counterexample to unguarded Lemma 1.3 (`main.tex:137-141`): there exists a compact boundary set
+`A ⊆ ℝ × ℝ` whose image under the continuous map `Prod.fst : ℝ × ℝ → ℝ` is closed in `ℝ` yet is not
+a boundary set in `ℝ`. -/
 theorem exists_continuous_isBoundarySet_isClosed_image_not_isBoundarySet :
     ∃ A : Set (ℝ × ℝ), IsCompact A ∧ IsBoundarySet A ∧ Continuous (Prod.fst : ℝ × ℝ → ℝ) ∧
       IsClosed (Prod.fst '' A) ∧ ¬ IsBoundarySet (Prod.fst '' A) :=

@@ -45,7 +45,7 @@ compiled source `SchurPolynomialsThroughLGVLemma.tex`
    (c) line 326 divided-difference domain failures at `i = 0` and `i + j \ge n + 3`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2003_09215
 
@@ -53,10 +53,10 @@ open Finset
 
 section SourceErrataCounterexamples
 
-/-- **Erratum 1 (lines 41, 80, and 101, )**: for `n = 2`, partition
-`\lambda = (1, 0)`, and `x = (1, 1)` over `ℤ`, evaluating `TauCeti.hsymmInt` gives
-`\det(h_{\lambda_i + i - j}) = 0`, whereas `\det(h_{\lambda_i - i + j}) = 2 = S_\lambda(1, 1)` via
-`TauCeti.diagramSchurPoly`. -/
+/-- **Erratum 1 (`SchurPolynomialsThroughLGVLemma.tex:41,80,101`, Theorem 2,
+`JacobiTrudyidentity`)**: for `n = 2`, partition `\lambda = (1, 0)`, and `x = (1, 1)` over `ℤ`,
+evaluating `TauCeti.hsymmInt` gives `\det(h_{\lambda_i + i - j}) = 0`, whereas
+`\det(h_{\lambda_i - i + j}) = 2 = S_\lambda(1, 1)` via `TauCeti.diagramSchurPoly`. -/
 theorem erratum_jacobiTrudi_index_counterexample :
     let μ : YoungDiagram := YoungDiagram.ofRowLens [1] (by decide)
     let x : Fin 2 → ℤ := ![1, 1]

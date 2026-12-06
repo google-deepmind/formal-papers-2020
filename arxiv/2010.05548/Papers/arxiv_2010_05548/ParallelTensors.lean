@@ -20,6 +20,7 @@ import TauCeti.Geometry.Manifold.Riemannian.Gradient.NormedSpace
 import TauCeti.Geometry.Manifold.Riemannian.Sphere.Curvature
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.BilinearTensor
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Prod
+import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Ricci
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.VectorSpace
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Prod
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.VectorSpace
@@ -33,7 +34,7 @@ import TauCeti.Geometry.Sphere.Connected
 # Second-Order Parallel Tensors on Generalized `f.pk`-Space Forms (`arXiv:2010.05548v1`)
 
 Formalizes Section 3 (`Theorem 3.4`, `Remarks 3.5-3.7`, `Corollary 3.11`, repaired
-`Corollary 3.12`, and `Theorem 3.13` — rank-`1` vanishing and Case-2 disproof on `S³ × ℝ²`)
+`Corollary 3.12`, and `Theorem 3.13` — rank-`1` vanishing and disproof on `S³ × ℝ²`)
 of Gupta & Singh (`arXiv:2010.05548v1`, `main.tex:221-344`) under standard Lean axioms.
 See `README.md#formalization-notes` for source discrepancies.
 -/
@@ -84,6 +85,34 @@ private theorem inner_horiz_part {S : MetricFPKStructure I M s} (x : M) (u v : T
     real_inner_smul_right, S.inner_ξ_left, S.inner_ξ_right, map_smul, smul_eq_mul, S.η_ξ, mul_ite,
     mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte, sub_self,
     Finset.sum_const_zero, sub_zero]
+
+/-- On any metric `f.pk`-manifold, `S.φ x = 0` iff `dim M = s` (`n = 0`). -/
+theorem φ_eq_zero_iff_finrank_eq [FiniteDimensional ℝ E]
+    (S : MetricFPKStructure I M s) (x : M) :
+    S.φ x = 0 ↔ Module.finrank ℝ E = s := by
+  have hli := (S.toPointwise x).linearIndependent_ξ
+  have hdim : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E := rfl
+  constructor
+  · intro hφ
+    have hφ' : (S.toPointwise x).φ = 0 := by simpa [MetricFPKStructure.φ_def] using hφ
+    have hspan : Submodule.span ℝ (Set.range (S.toPointwise x).ξ) = ⊤ := by
+      rw [← (S.toPointwise x).ker_φ_eq_span_ξ, hφ']; exact LinearMap.ker_zero
+    have hb := Basis.mk hli (le_of_eq hspan.symm)
+    rw [← hdim, Module.finrank_eq_card_basis hb, Fintype.card_fin]
+  · intro heq
+    by_cases hs : s = 0
+    · subst hs
+      have h0 : Module.finrank ℝ (TangentSpace I x) = 0 := hdim.trans heq
+      have : Subsingleton (TangentSpace I x) := Module.finrank_zero_iff.mp h0
+      ext v; simp [Subsingleton.elim v 0]
+    · have : Nonempty (Fin s) := ⟨⟨0, Nat.pos_of_ne_zero hs⟩⟩
+      have hspan : Submodule.span ℝ (Set.range (S.toPointwise x).ξ) = ⊤ := by
+        refine hli.span_eq_top_of_card_eq_finrank ?_
+        rw [Fintype.card_fin, hdim, heq]
+      ext v
+      have hv : v ∈ Submodule.span ℝ (Set.range (S.toPointwise x).ξ) := by rw [hspan]; trivial
+      rw [← (S.toPointwise x).ker_φ_eq_span_ξ, LinearMap.mem_ker] at hv
+      simpa [MetricFPKStructure.φ_def] using hv
 
 end LinearCombDef
 
@@ -152,7 +181,7 @@ theorem IsParallelBilinear.apply_horizontal_eq_mul_inner {S : MetricFPKStructure
     exact Finset.sum_congr rfl fun j _ ↦ by ring
   rw [← one_mul (H x u v), ← inv_mul_cancel₀ hF, mul_assoc, hmul]; ring
 
-/-- **Theorem 3.4 (pointwise)** (`\label{th-sec}`, `main.tex:221-227`). -/
+/-- **Theorem 3.4 (pointwise)** (`main.tex:221-227`). -/
 theorem thm_3_4_pointwise_of_ne_zero {S : MetricFPKStructure I M s} {F₁ F₂ : M → ℝ}
     {F : Fin s → Fin s → M → ℝ} (hfpk : IsGeneralizedFPKSpaceForm S F₁ F₂ F)
     {H : (x : M) → TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ}
@@ -213,7 +242,7 @@ theorem thm_3_4_pointwise_proj_of_ne_zero {S : MetricFPKStructure I M s} {F₁ F
   rw [hs1, hs2, thm_3_4_pointwise_of_ne_zero hfpk hH hsym hF u v,
     sum_sub_diag_mul (fun a b ↦ H x (S.ξ a x) (S.ξ b x)) lam]; ring
 
-/-- **Theorem 3.4 (global)** (`\label{th-sec}`, `main.tex:221-227`). -/
+/-- **Theorem 3.4 (global)** (`main.tex:221-227`). -/
 theorem thm_3_4 {S : MetricFPKStructure I M s} {F₁ F₂ : M → ℝ} {F : Fin s → Fin s → M → ℝ}
     (hfpk : IsGeneralizedFPKSpaceForm S F₁ F₂ F)
     {H : (x : M) → TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ}
@@ -488,7 +517,7 @@ section Corollary3_12
 
 variable {s : ℕ}
 
-/-- **Corollary 3.12 (Case 1 repaired, pointwise)** (`main.tex:305-315`). -/
+/-- **Corollary 3.12 (repaired, pointwise)** (`main.tex:305-315`). -/
 theorem cor_3_12_pointwise (S : MetricFPKStructure I M s) (F : Fin s → Fin s → M → ℝ)
     {α : Π x : M, TangentSpace I x →L[ℝ] ℝ}
     (hprs : SatisfiesPseudoRicciSymmEq I M α) (hharm : TauCeti.Manifold.HasHarmonicCurvature I M)
@@ -507,7 +536,7 @@ theorem cor_3_12_pointwise (S : MetricFPKStructure I M s) (F : Fin s → Fin s �
   have hlam : lam = 0 := by simp [lam, hbil0]
   exact ⟨hric0, hlam, fun a b ↦ by simp [hbil0, hlam], fun u v ↦ by simp [hlam, hbil0]⟩
 
-/-- **Corollary 3.12 (Case 1 repaired, global)** (`main.tex:305-315`). -/
+/-- **Corollary 3.12 (repaired, global)** (`main.tex:305-315`). -/
 theorem cor_3_12_repaired {α : Π x : M, TangentSpace I x →L[ℝ] ℝ}
     (hprs : SatisfiesPseudoRicciSymmEq I M α) (hharm : TauCeti.Manifold.HasHarmonicCurvature I M)
     (hα : ∀ x : M, α x ≠ 0) :
@@ -516,7 +545,13 @@ theorem cor_3_12_repaired {α : Π x : M, TangentSpace I x →L[ℝ] ℝ}
   refine ⟨hflat, hflat.isRicciSymmetric, fun x ↦ ?_⟩
   ext u v; rw [ricciBilin_apply, (isRicciFlat_def I M).mp hflat x]; rfl
 
-/-- **Corollary 3.12 (Case 1 repaired on generalized `f.pk`-space forms)**. -/
+/-- **Corollary 3.12 (repaired on generalized `f.pk`-space forms)**.
+
+Note: by `ricciTensor_ξ_ξ_of_isGeneralizedFPKSpaceForm`, tracing Eq. `(3.1)` gives
+`Ric_x(ξₖ, ξᵣ) = (dim M - s) · F_{kr}(x) = 2n · F_{kr}(x)`. Thus assuming `F_{kr}(x) ≠ 0`
+alongside `Ric = 0` forces `n = 0` (`dim M = s`, `φ = 0` identically; see
+`cor_3_12_repaired_fpk_forces_rank_zero`), so these hypotheses are jointly inconsistent for all
+non-degenerate `f.pk`-manifolds (`n ≥ 1`; see `cor_3_12_nondegenerate_impossible`). -/
 theorem cor_3_12_repaired_fpk {S : MetricFPKStructure I M s} {F₁ F₂ : M → ℝ}
     {F : Fin s → Fin s → M → ℝ} (hfpk : IsGeneralizedFPKSpaceForm S F₁ F₂ F)
     (hF : ∀ x : M, ∃ k r : Fin s, F k r x ≠ 0) {α : Π x : M, TangentSpace I x →L[ℝ] ℝ}
@@ -525,6 +560,86 @@ theorem cor_3_12_repaired_fpk {S : MetricFPKStructure I M s} {F₁ F₂ : M → 
     IsLinearCombMetricAndEtas S (ricciBilin I M) ∧ ∀ x : M, ricciBilin I M x = 0 := by
   obtain ⟨_, hsym, hzero⟩ := cor_3_12_repaired hprs hharm hα
   exact ⟨cor_3_11 hfpk hsym hF, hzero⟩
+
+/-- Tracing Eq. `(3.1)` along `w ↦ R(w, ξₖ) ξᵣ` on a generalized `f.pk`-space form of dimension
+`2n + s` yields `Ric_x(ξₖ, ξᵣ) = (dim M - s) · F_{kr}(x) = 2n · F_{kr}(x)`. -/
+theorem ricciTensor_ξ_ξ_of_isGeneralizedFPKSpaceForm {S : MetricFPKStructure I M s}
+    {F₁ F₂ : M → ℝ} {F : Fin s → Fin s → M → ℝ} (hfpk : IsGeneralizedFPKSpaceForm S F₁ F₂ F)
+    (x : M) (k r : Fin s) :
+    (leviCivitaConnection I M).ricciTensor x (S.ξ k x) (S.ξ r x) =
+      ((Module.finrank ℝ E : ℝ) - (s : ℝ)) * F k r x := by
+  let b := stdOrthonormalBasis ℝ (TangentSpace I x)
+  rw [CovariantDerivative.ricciTensor_eq_sum_inner (leviCivitaConnection I M) x b]
+  have hterm (a : Fin (Module.finrank ℝ (TangentSpace I x))) :
+      inner ℝ (b a) ((leviCivitaConnection I M).curvatureTensor x (b a) (S.ξ k x) (S.ξ r x)) =
+        F k r x * (1 - ∑ i : Fin s, S.η i x (b a) * inner ℝ (S.ξ i x) (b a)) := by
+    rw [hfpk.curvatureTensor_ξ_ξ, S.φ_apply_φ, inner_smul_right, inner_add_right,
+      inner_neg_right, inner_sum, real_inner_self_eq_norm_sq, b.orthonormal.1 a, one_pow]
+    have hsum : (∑ i : Fin s, inner ℝ (b a) (S.η i x (b a) • S.ξ i x)) =
+        ∑ i : Fin s, S.η i x (b a) * inner ℝ (S.ξ i x) (b a) := by
+      refine Finset.sum_congr rfl fun i _ ↦ ?_
+      rw [inner_smul_right, real_inner_comm]
+    rw [hsum]; ring
+  simp_rw [hterm, ← Finset.mul_sum, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ,
+    nsmul_eq_mul, mul_one]
+  rw [Finset.sum_comm]
+  have hparseval (i : Fin s) :
+      (∑ a : Fin (Module.finrank ℝ (TangentSpace I x)),
+        S.η i x (b a) * inner ℝ (S.ξ i x) (b a)) = 1 := by
+    have heq : (∑ a : Fin (Module.finrank ℝ (TangentSpace I x)),
+        S.η i x (b a) * inner ℝ (S.ξ i x) (b a)) =
+        ∑ a, inner ℝ (S.ξ i x) (b a) * inner ℝ (b a) (S.ξ i x) := by
+      refine Finset.sum_congr rfl fun a _ ↦ ?_
+      rw [← S.inner_ξ_left, real_inner_comm (b a)]
+    rw [heq, b.sum_inner_mul_inner, S.inner_ξ_ξ, ite_eq_left_iff.mpr (fun h ↦ (h rfl).elim)]
+  simp_rw [hparseval, Finset.sum_const, Finset.card_fin, nsmul_eq_mul, mul_one]
+  have hfin : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E := rfl
+  rw [Fintype.card_fin, hfin, mul_comm]
+
+/-- On any non-degenerate generalized `f.pk`-space form (`S.φ x ≠ 0`, equivalently
+`s < Module.finrank ℝ E`) with `F k r x ≠ 0`, the Ricci tensor is nonzero at `x`. -/
+theorem ricciTensor_ne_zero_of_φ_ne_zero {S : MetricFPKStructure I M s}
+    {F₁ F₂ : M → ℝ} {F : Fin s → Fin s → M → ℝ} (hfpk : IsGeneralizedFPKSpaceForm S F₁ F₂ F)
+    {x : M} {k r : Fin s} (hF : F k r x ≠ 0) (hφ : S.φ x ≠ 0) :
+    (leviCivitaConnection I M).ricciTensor x ≠ 0 := by
+  have hle : s ≤ Module.finrank ℝ E := by
+    change s ≤ Module.finrank ℝ (TangentSpace I x)
+    simpa [Fintype.card_fin] using (S.toPointwise x).linearIndependent_ξ.fintype_card_le_finrank
+  have hne : Module.finrank ℝ E ≠ s := (φ_eq_zero_iff_finrank_eq S x).not.mp hφ
+  have hlt : (s : ℝ) < (Module.finrank ℝ E : ℝ) := by exact_mod_cast lt_of_le_of_ne hle hne.symm
+  intro hric0
+  have hev := ricciTensor_ξ_ξ_of_isGeneralizedFPKSpaceForm hfpk x k r
+  rw [hric0, LinearMap.zero_apply, LinearMap.zero_apply, eq_comm, mul_eq_zero] at hev
+  rcases hev with hsub | hF0
+  · linarith
+  · exact hF hF0
+
+/-- The repaired generalized `f.pk`-space form Corollary 3.12 (`cor_3_12_repaired_fpk`) forces
+`n = 0` (`dim M = s` and `φ = 0` at `x`). -/
+theorem cor_3_12_repaired_fpk_forces_rank_zero {S : MetricFPKStructure I M s} {F₁ F₂ : M → ℝ}
+    {F : Fin s → Fin s → M → ℝ} (hfpk : IsGeneralizedFPKSpaceForm S F₁ F₂ F)
+    {α : Π x : M, TangentSpace I x →L[ℝ] ℝ} (hprs : SatisfiesPseudoRicciSymmEq I M α)
+    (hharm : TauCeti.Manifold.HasHarmonicCurvature I M) {x : M} {k r : Fin s}
+    (hF : F k r x ≠ 0) (hα : α x ≠ 0) :
+    Module.finrank ℝ E = s ∧ S.φ x = 0 := by
+  have hric0 := ricciTensor_eq_zero_of_satisfiesPseudoRicciSymmEq_of_hasHarmonicCurvature
+    hprs hharm hα
+  have hφ : S.φ x = 0 := by
+    by_contra hne
+    exact ricciTensor_ne_zero_of_φ_ne_zero hfpk hF hne hric0
+  exact ⟨(φ_eq_zero_iff_finrank_eq S x).mp hφ, hφ⟩
+
+/-- On any non-degenerate generalized `f.pk`-space form (`s < dim M`, equivalently `S.φ x ≠ 0`)
+with `F k r x ≠ 0`, `SatisfiesPseudoRicciSymmEq I M α`, `HasHarmonicCurvature I M`, and `α x ≠ 0`
+cannot hold simultaneously (even without Chaki's `Ric ≠ 0` requirement). -/
+theorem cor_3_12_nondegenerate_impossible {S : MetricFPKStructure I M s} {F₁ F₂ : M → ℝ}
+    {F : Fin s → Fin s → M → ℝ} (hfpk : IsGeneralizedFPKSpaceForm S F₁ F₂ F)
+    {x : M} {k r : Fin s} (hF : F k r x ≠ 0) (hs : s < Module.finrank ℝ E)
+    {α : Π y : M, TangentSpace I y →L[ℝ] ℝ} (hprs : SatisfiesPseudoRicciSymmEq I M α)
+    (hharm : TauCeti.Manifold.HasHarmonicCurvature I M) : α x = 0 := by
+  by_contra hα
+  have hdim := (cor_3_12_repaired_fpk_forces_rank_zero hfpk hprs hharm hF hα).1
+  omega
 
 /-- **Corollary 3.12 (nonexistence of genuine pseudo-Ricci-symmetric harmonic manifolds)**. -/
 theorem cor_3_12_not_isPseudoRicciSymmetric {α : Π x : M, TangentSpace I x →L[ℝ] ℝ}
@@ -1117,6 +1232,8 @@ theorem witness_thm_3_4_cor_3_11_stdSphere3ProdR2 :
     isRicciSymmetric_stdSphere3ProdR2, not_isRicciFlat_stdSphere3ProdR2,
     cor_3_11 stdSphere3ProdR2_isGeneralizedFPKSpaceForm isRicciSymmetric_stdSphere3ProdR2 hF⟩
 
+/-- Degenerate `n = 0, s = 2` (`φ = 0` identically) metric `f.pk`-structure on `ℝ²` used to
+witness joint satisfiability of `cor_3_12_repaired_fpk`. -/
 private def euclidR2FPK : MetricFPKStructure (𝓡 2) (EuclideanSpace ℝ (Fin 2)) 2 where
   toPointwise y :=
     { φ := 0, ξ i := (tangentSpaceCastModel (𝓡 2) y).symm (EuclideanSpace.single i (1 : ℝ))
@@ -1141,7 +1258,9 @@ private def euclidR2FPK : MetricFPKStructure (𝓡 2) (EuclideanSpace ℝ (Fin 2
   contMDiff_ξ _ := (contMDiff_vectorSpace_iff_contDiff (n := ∞)).2 contDiff_const
   contMDiff_φ_apply _ _ := contMDiff_zeroSection ℝ _
 
-/-- Joint non-vacuity witness for repaired Corollary 3.12 on `ℝ²`. -/
+/-- Joint non-vacuity witness for `cor_3_12_repaired_fpk` on `ℝ²` (`s = 2`, `n = 0`, `φ = 0`
+identically via `euclidR2FPK`). As proved in `cor_3_12_repaired_fpk_forces_rank_zero`, no
+non-degenerate (`n ≥ 1`, `φ ≠ 0`) witness exists. -/
 theorem witness_cor_3_12_repaired_r2 :
     ∃ (S : MetricFPKStructure (𝓡 2) (EuclideanSpace ℝ (Fin 2)) 2)
       (α : Π x : EuclideanSpace ℝ (Fin 2), TangentSpace (𝓡 2) x →L[ℝ] ℝ),
@@ -1168,6 +1287,21 @@ theorem witness_cor_3_12_repaired_r2 :
         change (EuclideanSpace.single (0 : Fin 2) (1 : ℝ)) 0 = 1
         simp
       rw [h1] at hev; simp at hev⟩
+
+/-- Every witness to `cor_3_12_repaired_fpk` on `ℝ²` (`s = 2`) has `φ = 0` identically (`n = 0`).
+-/
+theorem witness_cor_3_12_repaired_r2_degenerate :
+    ∀ (S : MetricFPKStructure (𝓡 2) (EuclideanSpace ℝ (Fin 2)) 2)
+      (α : Π x : EuclideanSpace ℝ (Fin 2), TangentSpace (𝓡 2) x →L[ℝ] ℝ)
+      {F₁ F₂ : EuclideanSpace ℝ (Fin 2) → ℝ} {F : Fin 2 → Fin 2 → EuclideanSpace ℝ (Fin 2) → ℝ},
+      IsGeneralizedFPKSpaceForm S F₁ F₂ F →
+      (∀ x : EuclideanSpace ℝ (Fin 2), ∃ k r : Fin 2, F k r x ≠ 0) →
+      TauCeti.Manifold.HasHarmonicCurvature (𝓡 2) (EuclideanSpace ℝ (Fin 2)) →
+      SatisfiesPseudoRicciSymmEq (𝓡 2) (EuclideanSpace ℝ (Fin 2)) α →
+      (∀ x, α x ≠ 0) → ∀ x, S.φ x = 0 := by
+  intro S α F₁ F₂ F hfpk hF hharm hprs hα x
+  obtain ⟨k, r, hFkr⟩ := hF x
+  exact (cor_3_12_repaired_fpk_forces_rank_zero hfpk hprs hharm hFkr (hα x)).2
 
 /-- Joint non-vacuity witness for `thm_3_13_rank_one_true` on `S⁵`. -/
 theorem witness_thm_3_13_rank_one_stdSphere5 :
@@ -1299,7 +1433,7 @@ theorem isParallelBilinear_skewWitnessH :
   simp only [add_apply, smul_apply, smul_eq_mul, d0σ, d1σ, d0τ, d1τ, skewWitnessH_apply]
   ring
 
-/-- **Theorem 3.13 (Case-2 disproof on `S³ × ℝ²`)** (`main.tex:320-324`). -/
+/-- **Theorem 3.13 (disproof on `S³ × ℝ²`)** (`main.tex:320-324`). -/
 theorem thm_3_13_disproof :
     ¬ ∀ {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
         {H_sp : Type} [TopologicalSpace H_sp] {I : ModelWithCorners ℝ E H_sp}

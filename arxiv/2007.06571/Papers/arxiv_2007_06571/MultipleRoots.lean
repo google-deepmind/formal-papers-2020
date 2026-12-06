@@ -53,7 +53,8 @@ Formalization of Sections 7--8 of Robert M. Corless, *"Inverse Cubic Iteration"*
 ## Source correspondence
 
 - `InverseCubicIteration.tex`, Section 7 (Multiple roots and
-  infinite derivatives) and Section 8 (Where to, next).
+  infinite derivatives, citing Equation `(5)`) and Section 8
+  (Where to, next, addressing `y_k = y_{k-1}` in Equation `(4)`).
 
 ## Formalization Notes
 
@@ -62,7 +63,7 @@ See `README.md#formalization-notes` (Section 5) and `ErrataWitnesses.lean`
 `doubleRootTwo` from `x₀ = 0.5`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Metric Topology
 open scoped Real
@@ -73,7 +74,7 @@ namespace Papers.arxiv_2007_06571
 /-! ### 1. Double-Root Q-Linear Convergence and Residual Blowup (Section 7) -/
 
 /-- Double-root quadratic benchmark `f(x) = (x - 2) ^ 2` from Section 7. -/
-def doubleRootTwo {𝕜 : Type*} [Ring 𝕜] (x : 𝕜) : 𝕜 :=
+@[expose] def doubleRootTwo {𝕜 : Type*} [Ring 𝕜] (x : 𝕜) : 𝕜 :=
   (x - 2) ^ 2
 
 /-- Definitional unfolding of `doubleRootTwo`. -/
@@ -523,7 +524,7 @@ theorem exists_ball_guardedIciOrbit_nondegenerate {𝕜 : Type*} [RCLike 𝕜] {
 
 /-- Theoretical convergence order `(3 + √21) / 2 ≈ 3.79` for a two-step inverse quintic Hermite
 iteration using derivatives up to order `2` (positive root of `λ ^ 2 - 3 * λ - 3 = 0`). -/
-noncomputable def inverseQuinticOrder : ℝ :=
+@[expose] noncomputable def inverseQuinticOrder : ℝ :=
   (3 + √21) / 2
 
 /-- Definitional unfolding of `inverseQuinticOrder`. -/

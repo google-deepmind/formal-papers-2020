@@ -45,7 +45,7 @@ algorithm under standard Lean axioms.
 * `coopAse`, `noncoopAse`: averaged squared error performance measures.
 -/
 
-@[expose] public section
+public section
 
 open Finset Matrix
 open scoped Kronecker
@@ -55,21 +55,25 @@ namespace Papers.arxiv_2011_11927
 /-! ### Standard LMS problem -/
 
 /-- Global centralized least mean square (LMS) objective function across all agents. -/
+@[nolint defsWithUnderscore]
 noncomputable def lmsObjective {V : Type*} [Fintype V] {m N : ℕ}
     (H : V → Matrix (Fin m) (Fin N) ℝ) (y : V → Fin m → ℝ) (x : Fin N → ℝ) : ℝ :=
   (1 / 2 : ℝ) * ∑ k : V, ∑ i : Fin m, (y k i - (H k *ᵥ x) i) ^ 2
 
 /-- Predicate stating that `xStar` is a global minimizer of `lmsObjective`. -/
+@[nolint defsWithUnderscore]
 def IsLmsMinimizer {V : Type*} [Fintype V] {m N : ℕ}
     (H : V → Matrix (Fin m) (Fin N) ℝ) (y : V → Fin m → ℝ) (xStar : Fin N → ℝ) : Prop :=
   ∀ x : Fin N → ℝ, lmsObjective H y xStar ≤ lmsObjective H y x
 
 /-- Normal matrix `∑ k, H kᵀ * H k` of the centralized LMS problem. -/
+@[nolint defsWithUnderscore]
 def lmsNormalMatrix {V : Type*} [Fintype V] {m N : ℕ}
     (H : V → Matrix (Fin m) (Fin N) ℝ) : Matrix (Fin N) (Fin N) ℝ :=
   ∑ k : V, (H k)ᵀ * H k
 
 /-- Normal right-hand side vector `∑ k, H kᵀ *ᵥ y k` of the centralized LMS problem. -/
+@[nolint defsWithUnderscore]
 def lmsNormalVector {V : Type*} [Fintype V] {m N : ℕ}
     (H : V → Matrix (Fin m) (Fin N) ℝ) (y : V → Fin m → ℝ) : Fin N → ℝ :=
   ∑ k : V, (H k)ᵀ *ᵥ y k
@@ -228,6 +232,7 @@ theorem laplacian_kronecker_quadratic_eq_sum_neighbor {V : Type*} [Fintype V] [D
 /-! ### Regularized cooperative LMS objective and strict convexity -/
 
 /-- Global regularized objective function for cooperative LMS over a sensor network. -/
+@[nolint defsWithUnderscore]
 noncomputable def coopLmsObjective {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] {m N : ℕ}
     (H : V → Matrix (Fin m) (Fin N) ℝ) (y : V → Fin m → ℝ) (η : ℝ)
@@ -236,6 +241,7 @@ noncomputable def coopLmsObjective {V : Type*} [Fintype V] [DecidableEq V]
     η * (χ ⬝ᵥ (((G.lapMatrix ℝ) ⊗ₖ (1 : Matrix (Fin N) (Fin N) ℝ)) *ᵥ χ))
 
 /-- Predicate stating that `χStar` is a global minimizer of `coopLmsObjective`. -/
+@[nolint defsWithUnderscore]
 def IsCoopLmsMinimizer {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] {m N : ℕ}
     (H : V → Matrix (Fin m) (Fin N) ℝ) (y : V → Fin m → ℝ) (η : ℝ)
@@ -243,6 +249,7 @@ def IsCoopLmsMinimizer {V : Type*} [Fintype V] [DecidableEq V]
   ∀ χ : V × Fin N → ℝ, coopLmsObjective G H y η χStar ≤ coopLmsObjective G H y η χ
 
 /-- Hessian matrix of the regularized cooperative LMS objective `coopLmsObjective`. -/
+@[nolint defsWithUnderscore]
 def coopLmsHessian {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] {m N : ℕ}
     (H : V → Matrix (Fin m) (Fin N) ℝ) (η : ℝ) :
@@ -443,13 +450,14 @@ theorem existsUnique_isCoopLmsMinimizer {V : Type*} [Fintype V] [DecidableEq V]
 /-! ### Gradient descent and average consensus steps -/
 
 /-- Local gradient descent matrix `I_N - μ H_kᵀ H_k` for a single agent. -/
+@[nolint defsWithUnderscore]
 def localGradMatrix {m N : ℕ} (H : Matrix (Fin m) (Fin N) ℝ) (μ : ℝ) :
     Matrix (Fin N) (Fin N) ℝ :=
   1 - μ • (Hᵀ * H)
 
 /-- Definitional unfolding of `localGradMatrix`. -/
 lemma localGradMatrix_def {m N : ℕ} (H : Matrix (Fin m) (Fin N) ℝ) (μ : ℝ) :
-    localGradMatrix H μ = 1 - μ • (Hᵀ * H) :=
+    localGradMatrix H μ = 1 - μ • (Hᵀ * H) := by
   rfl
 
 /-- The local gradient descent matrix `localGradMatrix H μ` is Hermitian. -/
@@ -461,16 +469,18 @@ theorem isHermitian_localGradMatrix {m N : ℕ} (H : Matrix (Fin m) (Fin N) ℝ)
   exact isHermitian_one.sub (hgram.smul (IsSelfAdjoint.all μ))
 
 /-- Local gradient descent offset `μ H_kᵀ y_k` for a single agent. -/
+@[nolint defsWithUnderscore]
 def localGradOffset {m N : ℕ} (H : Matrix (Fin m) (Fin N) ℝ) (y : Fin m → ℝ) (μ : ℝ) :
     Fin N → ℝ :=
   μ • (Hᵀ *ᵥ y)
 
 /-- Definitional unfolding of `localGradOffset`. -/
 lemma localGradOffset_def {m N : ℕ} (H : Matrix (Fin m) (Fin N) ℝ) (y : Fin m → ℝ) (μ : ℝ) :
-    localGradOffset H y μ = μ • (Hᵀ *ᵥ y) :=
+    localGradOffset H y μ = μ • (Hᵀ *ᵥ y) := by
   rfl
 
 /-- Global block-diagonal matrix `D = blockDiag (I_N - μ H_kᵀ H_k)` of local gradient steps. -/
+@[nolint defsWithUnderscore]
 def coopLmsBlockDiag {V : Type*} [DecidableEq V] {m N : ℕ}
     (H : V → Matrix (Fin m) (Fin N) ℝ) (μ : ℝ) :
     Matrix (V × Fin N) (V × Fin N) ℝ :=
@@ -479,7 +489,7 @@ def coopLmsBlockDiag {V : Type*} [DecidableEq V] {m N : ℕ}
 /-- Definitional unfolding of `coopLmsBlockDiag`. -/
 lemma coopLmsBlockDiag_def {V : Type*} [DecidableEq V] {m N : ℕ}
     (H : V → Matrix (Fin m) (Fin N) ℝ) (μ : ℝ) :
-    coopLmsBlockDiag H μ = agentBlockDiag (fun k ↦ localGradMatrix (H k) μ) :=
+    coopLmsBlockDiag H μ = agentBlockDiag (fun k ↦ localGradMatrix (H k) μ) := by
   rfl
 
 /-- The block-diagonal gradient operator `coopLmsBlockDiag H μ` is Hermitian. -/
@@ -489,6 +499,7 @@ theorem isHermitian_coopLmsBlockDiag {V : Type*} [DecidableEq V] {m N : ℕ}
   isHermitian_agentBlockDiag fun k ↦ isHermitian_localGradMatrix (H k) μ
 
 /-- Global stacked offset vector `β = (μ H_kᵀ y_k)_{k ∈ V}` of local gradient steps. -/
+@[nolint defsWithUnderscore]
 def coopLmsOffset {V : Type*} {m N : ℕ}
     (H : V → Matrix (Fin m) (Fin N) ℝ) (y : V → Fin m → ℝ) (μ : ℝ) :
     V × Fin N → ℝ :=
@@ -497,7 +508,7 @@ def coopLmsOffset {V : Type*} {m N : ℕ}
 /-- Definitional unfolding of `coopLmsOffset`. -/
 lemma coopLmsOffset_def {V : Type*} {m N : ℕ}
     (H : V → Matrix (Fin m) (Fin N) ℝ) (y : V → Fin m → ℝ) (μ : ℝ) :
-    coopLmsOffset H y μ = fun p ↦ localGradOffset (H p.1) (y p.1) μ p.2 :=
+    coopLmsOffset H y μ = fun p ↦ localGradOffset (H p.1) (y p.1) μ p.2 := by
   rfl
 
 /-- Local LMS gradient step rewritten in affine matrix form `A_k x + b_k`. -/
@@ -534,6 +545,7 @@ theorem consensusStepLocal_eq_consensusMatrix {V : Type*} [Fintype V] [Decidable
 /-! ### Cooperative LMS algorithm and global error evolution -/
 
 /-- Agent-level cooperative LMS iteration starting from zero initial state. -/
+@[nolint defsWithUnderscore]
 def coopLmsIter {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
     {m N : ℕ} (H : V → Matrix (Fin m) (Fin N) ℝ) (y : V → Fin m → ℝ)
     (η μ : ℝ) : ℕ → V → Fin N → ℝ
@@ -548,10 +560,11 @@ def coopLmsIter {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
 theorem coopLmsIter_zero {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
     {m N : ℕ} (H : V → Matrix (Fin m) (Fin N) ℝ) (y : V → Fin m → ℝ)
     (η μ : ℝ) (k : V) (r : Fin N) :
-    coopLmsIter G H y η μ 0 k r = 0 :=
+    coopLmsIter G H y η μ 0 k r = 0 := by
   rfl
 
 /-- Global iteration matrix `Q = (I - η L ⊗ I_N) D` of cooperative LMS. -/
+@[nolint defsWithUnderscore]
 def coopLmsMatrix {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] {m N : ℕ}
     (H : V → Matrix (Fin m) (Fin N) ℝ) (η μ : ℝ) :
@@ -562,10 +575,11 @@ def coopLmsMatrix {V : Type*} [Fintype V] [DecidableEq V]
 lemma coopLmsMatrix_def {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] {m N : ℕ}
     (H : V → Matrix (Fin m) (Fin N) ℝ) (η μ : ℝ) :
-    coopLmsMatrix G H η μ = consensusMatrix G N η * coopLmsBlockDiag H μ :=
+    coopLmsMatrix G H η μ = consensusMatrix G N η * coopLmsBlockDiag H μ := by
   rfl
 
 /-- Global vector form of the cooperative LMS affine iteration starting from zero. -/
+@[nolint defsWithUnderscore]
 def coopLmsGlobalIter {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] {m N : ℕ}
     (H : V → Matrix (Fin m) (Fin N) ℝ) (y : V → Fin m → ℝ)
@@ -579,7 +593,7 @@ def coopLmsGlobalIter {V : Type*} [Fintype V] [DecidableEq V]
 theorem coopLmsGlobalIter_zero {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] {m N : ℕ}
     (H : V → Matrix (Fin m) (Fin N) ℝ) (y : V → Fin m → ℝ) (η μ : ℝ) :
-    coopLmsGlobalIter G H y η μ 0 = 0 :=
+    coopLmsGlobalIter G H y η μ 0 = 0 := by
   rfl
 
 /-- Single-step recurrence for `coopLmsGlobalIter`. -/
@@ -588,7 +602,7 @@ theorem coopLmsGlobalIter_succ {V : Type*} [Fintype V] [DecidableEq V]
     (H : V → Matrix (Fin m) (Fin N) ℝ) (y : V → Fin m → ℝ) (η μ : ℝ) (t : ℕ) :
     coopLmsGlobalIter G H y η μ (t + 1) =
       coopLmsMatrix G H η μ *ᵥ coopLmsGlobalIter G H y η μ t +
-        consensusMatrix G N η *ᵥ coopLmsOffset H y μ :=
+        consensusMatrix G N η *ᵥ coopLmsOffset H y μ := by
   rfl
 
 /-- Equivalence between agent-level cooperative LMS `coopLmsIter` and the global affine
@@ -623,6 +637,7 @@ theorem coopLmsIter_eq_coopLmsGlobalIter {V : Type*} [Fintype V] [DecidableEq V]
             simp only [coopLmsGlobalIter, coopLmsMatrix, mulVec_add, mulVec_mulVec, χ]
 
 /-- Fixed-point condition for the cooperative LMS affine iteration. -/
+@[nolint defsWithUnderscore]
 def IsCoopLmsFixedPoint {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] {m N : ℕ}
     (H : V → Matrix (Fin m) (Fin N) ℝ) (y : V → Fin m → ℝ)
@@ -635,8 +650,8 @@ lemma isCoopLmsFixedPoint_iff {V : Type*} [Fintype V] [DecidableEq V]
     (H : V → Matrix (Fin m) (Fin N) ℝ) (y : V → Fin m → ℝ)
     (η μ : ℝ) (χStar : V × Fin N → ℝ) :
     IsCoopLmsFixedPoint G H y η μ χStar ↔
-      χStar = coopLmsMatrix G H η μ *ᵥ χStar + consensusMatrix G N η *ᵥ coopLmsOffset H y μ :=
-  Iff.rfl
+      χStar = coopLmsMatrix G H η μ *ᵥ χStar + consensusMatrix G N η *ᵥ coopLmsOffset H y μ := by
+  exact Iff.rfl
 
 /-- Single-step error recurrence for `coopLmsGlobalIter` relative to a fixed point `χStar`. -/
 theorem coopLmsGlobalIter_sub_fixedPoint {V : Type*} [Fintype V] [DecidableEq V]
@@ -668,6 +683,7 @@ theorem coopLmsGlobalIter_sub_fixedPoint_eq_pow {V : Type*} [Fintype V] [Decidab
 
 /-- Averaged squared error (ASE) of cooperative LMS relative to the centralized LMS solution
 `xStar`. -/
+@[nolint defsWithUnderscore]
 noncomputable def coopAse {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
     {m N : ℕ} (H : V → Matrix (Fin m) (Fin N) ℝ) (y : V → Fin m → ℝ)
     (η μ : ℝ) (L : ℕ) (xStar : Fin N → ℝ) : ℝ :=
@@ -676,6 +692,7 @@ noncomputable def coopAse {V : Type*} [Fintype V] (G : SimpleGraph V) [Decidable
 
 /-- Averaged squared error (ASE) of cooperative LMS relative to per-agent noncooperative LMS
 solutions `xLocalStar`. -/
+@[nolint defsWithUnderscore]
 noncomputable def noncoopAse {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
     {m N : ℕ} (H : V → Matrix (Fin m) (Fin N) ℝ) (y : V → Fin m → ℝ)
     (η μ : ℝ) (L : ℕ) (xLocalStar : V → Fin N → ℝ) : ℝ :=

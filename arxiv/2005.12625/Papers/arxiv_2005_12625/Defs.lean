@@ -78,8 +78,9 @@ section Frechet
 variable {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 variable [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
-/-- A map `f : X → Y` between real normed spaces is Fréchet differentiable at `x : X` if there
-exists a bounded linear operator `Df : X →L[ℝ] Y` such that
+/-- **Section 2 Definition 1** (`eq:Condition_Frechet`, `MTNS2020_sub.tex:155-166`): a map
+`f : X → Y` between real normed spaces is Fréchet differentiable at `x : X` if there exists a
+bounded linear operator `Df : X →L[ℝ] Y` such that
 `‖f (x + h) - f x - Df h‖ / ‖h‖ → 0` as `h → 0` (`h ≠ 0`). -/
 @[expose] def IsFrechetDifferentiableAt (f : X → Y) (x : X) : Prop :=
   ∃ Df : X →L[ℝ] Y,
@@ -102,7 +103,8 @@ theorem isFrechetDifferentiableAt_iff_differentiableAt {f : X → Y} {x : X} :
     IsFrechetDifferentiableAt f x ↔ DifferentiableAt ℝ f x :=
   isFrechetDifferentiableAt_iff_hasFDerivAt
 
-/-- A map `f : X → Y` is Fréchet differentiable if it is Fréchet differentiable at every `x : X`. -/
+/-- **Section 2 Definition 1** (`MTNS2020_sub.tex:163-164`): a map `f : X → Y` is Fréchet
+differentiable if it is Fréchet differentiable at every `x : X`. -/
 @[expose] def IsFrechetDifferentiable (f : X → Y) : Prop :=
   ∀ x : X, IsFrechetDifferentiableAt f x
 
@@ -117,8 +119,9 @@ theorem isFrechetDifferentiable_iff_differentiable {f : X → Y} :
     IsFrechetDifferentiable f ↔ Differentiable ℝ f :=
   forall_congr' fun _ ↦ isFrechetDifferentiableAt_iff_differentiableAt
 
-/-- A map `f : X → Y` is continuously Fréchet differentiable if it is Fréchet differentiable
-everywhere and `fderiv ℝ f` is continuous. -/
+/-- **Section 2 Definition 1** (`MTNS2020_sub.tex:164-166`): a map `f : X → Y` is continuously
+Fréchet differentiable if it is Fréchet differentiable everywhere and `fderiv ℝ f` is
+continuous. -/
 @[expose] def IsContFrechetDifferentiable (f : X → Y) : Prop :=
   IsFrechetDifferentiable f ∧ Continuous (fderiv ℝ f)
 
@@ -169,9 +172,10 @@ section ControlDefs
 variable {X U : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 variable [NormedAddCommGroup U] [NormedSpace ℝ U]
 
-/-- A trajectory `x : ℝ → X` is a mild solution on `[0, τ]` of the autonomous semilinear control
-system `x'(t) = A x(t) + f(x(t)) + B u(t)` with initial state `x(0) = 0` if `x` is continuous on
-`[0, τ]` and satisfies `x(t) = ∫_0^t S(t - s)(f(x(s)) + B u(s)) ds` for all `t ∈ [0, τ]`. -/
+/-- **Section 3 Mild Solution** (`eq:controllability problem`, `MTNS2020_sub.tex:254-260`): a
+trajectory `x : ℝ → X` is a mild solution on `[0, τ]` of the autonomous semilinear control system
+`x'(t) = A x(t) + f(x(t)) + B u(t)` with initial state `x(0) = 0` if `x` is continuous on `[0, τ]`
+and satisfies `x(t) = ∫_0^t S(t - s)(f(x(s)) + B u(s)) ds` for all `t ∈ [0, τ]`. -/
 @[expose] def IsSemilinearCtrlMildSolution (S : StronglyContinuousSemigroup X) (B : U →L[ℝ] X)
     (f : X → X) (τ : ℝ) (u : ℝ → U) (x : ℝ → X) : Prop :=
   SemilinearControl.IsSemilinearMildSolution S B (fun _ y _ ↦ f y) τ 0 u x
@@ -234,9 +238,9 @@ theorem IsSemilinearCtrlMildSolution.congr_ae {S : StronglyContinuousSemigroup X
   dsimp only
   rw [hs]
 
-/-- Standing well-posedness assumption on `[0, τ]`: `U_set` is an open neighborhood of `0` in
-`L²(0, τ; U)` on which every control `u ∈ U_set` admits a unique continuous mild solution on
-`[0, τ]` starting from `0`. -/
+/-- **Section 3 Standing Well-Posedness** (`MTNS2020_sub.tex:542-549`): `U_set` is an open
+neighborhood of `0` in `L²(0, τ; U)` on which every control `u ∈ U_set` admits a unique continuous
+mild solution on `[0, τ]` starting from `0`. -/
 @[expose] def HasUniqueCtrlMildSolutionsOn (S : StronglyContinuousSemigroup X) (B : U →L[ℝ] X)
     (f : X → X) (τ : ℝ) (U_set : Set (Lp U 2 (volume.restrict (Ioc 0 τ)))) : Prop :=
   IsOpen U_set ∧ (0 : Lp U 2 (volume.restrict (Ioc 0 τ))) ∈ U_set ∧
@@ -290,8 +294,9 @@ theorem HasUniqueCtrlMildSolutionsOn.eqOn_of_isSemilinearCtrlMildSolution
   obtain ⟨_, _, huniq⟩ := hU.2.2 u hu
   exact (huniq x₁ hx₁).trans (huniq x₂ hx₂).symm
 
-/-- The solution / controllability map `S_t(u)` evaluating the canonical mild solution on `[0, τ]`
-at time `t` for control `u ∈ L²(0, τ; U)`. -/
+/-- **Section 3 Controllability Map** (`eq:S_tau`, `MTNS2020_sub.tex:554-563`): the
+solution / controllability map `S_t(u)` evaluating the canonical mild solution on `[0, τ]` at time
+`t` for control `u ∈ L²(0, τ; U)`. -/
 @[expose] def controllabilityMap (S : StronglyContinuousSemigroup X) (B : U →L[ℝ] X) (f : X → X)
     (τ t : ℝ) (u : Lp U 2 (volume.restrict (Ioc 0 τ))) : X :=
   SemilinearControl.semilinearMildSolution S B (fun _ y _ ↦ f y) τ 0 u t
@@ -388,9 +393,9 @@ theorem controllabilityMap_zero_input
     rw [hs, Pi.zero_apply, hf0, map_zero, add_zero, map_zero]
   exact controllabilityMap_eq_of_isSemilinearCtrlMildSolution hU hU.zero_mem hzero ht
 
-/-- Local exact controllability on `[0, τ]` within `U_set`: there exist open neighborhoods
-`V₁ ⊆ U_set` of `0` in `L²(0, τ; U)` and `W₁` of `0` in `X` such that
-`controllabilityMap S B f τ τ '' V₁ = W₁`. -/
+/-- **Section 3 Local Exact Controllability** (`MTNS2020_sub.tex:563-571`): local exact
+controllability on `[0, τ]` within `U_set`; there exist open neighborhoods `V₁ ⊆ U_set` of `0` in
+`L²(0, τ; U)` and `W₁` of `0` in `X` such that `controllabilityMap S B f τ τ '' V₁ = W₁`. -/
 @[expose] def IsLocallyExactlyControllableOn (S : StronglyContinuousSemigroup X) (B : U →L[ℝ] X)
     (f : X → X) (τ : ℝ) (U_set : Set (Lp U 2 (volume.restrict (Ioc 0 τ)))) : Prop :=
   ∃ V₁ W₁, IsOpen V₁ ∧ (0 : Lp U 2 (volume.restrict (Ioc 0 τ))) ∈ V₁ ∧ V₁ ⊆ U_set ∧
@@ -433,9 +438,10 @@ variable {X U : Type*}
 variable [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X]
 variable [NormedAddCommGroup U] [InnerProductSpace ℝ U]
 
-/-- Exact controllability on `[0, τ]` of the linearized system `Δx'(t) = A Δx(t) + B Δu(t)`:
-the linear reachability map `u ↦ ∫_0^τ S(τ - s) B u(s) ds` from `L²(0, τ; U)` to `X` is
-surjective. -/
+/-- **Section 3 Linearized Exact Controllability** (`eq:Linearized_system`,
+`MTNS2020_sub.tex:238-241, 600-609`): exact controllability on `[0, τ]` of the linearized system
+`Δx'(t) = A Δx(t) + B Δu(t)`, i.e., surjectivity of the linear reachability map
+`u ↦ ∫_0^τ S(τ - s) B u(s) ds` from `L²(0, τ; U)` to `X`. -/
 @[expose] def IsLinearlyExactlyControllableOn (S : StronglyContinuousSemigroup X) (B : U →L[ℝ] X)
     (τ : ℝ) : Prop :=
   Function.Surjective (SemilinearControl.linearReachMap S B (ContinuousLinearMap.id ℝ X) τ)
@@ -479,9 +485,10 @@ section NonlinearityConditions
 variable {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 variable [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
-/-- Condition `(B1)`: on every bounded subset `B_set ⊆ X`, the first-order Fréchet remainder of
-`f` satisfies a superlinear power bound
-`‖f x₁ - f x₂ - fderiv ℝ f x₂ (x₁ - x₂)‖ ≤ α * ‖x₁ - x₂‖ ^ (1 + γ)` with `α, γ > 0`. -/
+/-- **Section 4 Condition `(B1)`** (`enu:assumption_square`, `MTNS2020_sub.tex:634-640`): on every
+bounded subset `B_set ⊆ X`, the first-order Fréchet remainder of `f` satisfies a superlinear
+power bound `‖f x₁ - f x₂ - fderiv ℝ f x₂ (x₁ - x₂)‖ ≤ α * ‖x₁ - x₂‖ ^ (1 + γ)` with
+`α, γ > 0`. -/
 @[expose] def HasPowerRemainderBound (f : X → Y) : Prop :=
   ∀ B_set : Set X, Bornology.IsBounded B_set →
     ∃ α γ : ℝ, 0 < α ∧ 0 < γ ∧ ∀ x₁ ∈ B_set, ∀ x₂ ∈ B_set,
@@ -506,7 +513,8 @@ theorem HasPowerRemainderBound.exists_bound_on_closedBall {f : X → Y}
         ‖f x₁ - f x₂ - fderiv ℝ f x₂ (x₁ - x₂)‖ ≤ α * ‖x₁ - x₂‖ ^ (1 + γ) :=
   hf (Metric.closedBall x₀ R) Metric.isBounded_closedBall
 
-/-- Condition `(B2)`: the Fréchet derivative `fderiv ℝ f` is locally Lipschitz continuous. -/
+/-- **Section 4 Condition `(B2)`** (`enu:assumption_Frechet`, `MTNS2020_sub.tex:641-642`): the
+Fréchet derivative `fderiv ℝ f` is locally Lipschitz continuous. -/
 @[expose] def HasLocallyLipschitzFDeriv (f : X → Y) : Prop :=
   LocallyLipschitz (fderiv ℝ f)
 

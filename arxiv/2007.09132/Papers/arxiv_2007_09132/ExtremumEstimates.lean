@@ -102,7 +102,7 @@ Derivative*, `arXiv:2007.09132v1` (`main.tex`).
    maximizers.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2007_09132
 
@@ -117,7 +117,7 @@ section PollardKernelAndIBP
 $K_\alpha(r) = \frac{1}{\pi} \frac{r^{\alpha - 1} \sin(\alpha \pi)}{r^{2\alpha} +
 2 r^\alpha \cos(\alpha \pi) + 1}$ appearing in the Laplace-mixture representation of
 $E_\alpha(-\tau^\alpha)$ for $0 < \alpha < 1$ and $r > 0$. -/
-noncomputable def pollardSpectralKernel (α r : ℝ) : ℝ :=
+@[expose] noncomputable def pollardSpectralKernel (α r : ℝ) : ℝ :=
   (1 / π) * (r ^ (α - 1) * Real.sin (α * π) /
     (r ^ (2 * α) + 2 * r ^ α * Real.cos (α * π) + 1))
 

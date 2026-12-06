@@ -40,10 +40,15 @@ systems.
   for `X = U = lp (fun _ : ℕ ↦ ℝ) 2`, `τ = 1`, `S = StronglyContinuousSemigroup.id X`,
   `B = ContinuousLinearMap.id ℝ X`, and
   `f x = Real.sin (⟪x, e₀⟫_ℝ) • e₀ - ⟪x, e₀⟫_ℝ • e₀`.
+* `Papers.arxiv_2005_12625.exists_not_global_lipschitz_controllabilityMap`: formal
+  counterexample to the literal global Lipschitz inequality of Lemma 7 on an arbitrary open
+  neighborhood `U_set` (with `X = U = ℝ`, `τ = 1`, `S = id`, `B = id`, `f x = x ^ 2`).
 
 ## Source correspondence
 
 * `MTNS2020_sub.tex` (`arXiv:2005.12625v1`; compiled under `ifacconf.cls` shared `thm` counter):
+  - Section 4 Lemma 7 (`lem:SolutionMapContinuous`, `MTNS2020_sub.tex:668-760`) —
+    `exists_not_global_lipschitz_controllabilityMap`.
   - Section 4 Theorem 10 (`MTNS2020_sub.tex:1149-1160`) — joint hypothesis realization on
     finite- and infinite-dimensional Hilbert state spaces.
 -/
@@ -343,15 +348,15 @@ private lemma rankOne_sinSub_hypotheses {X : Type*} [NormedAddCommGroup X] [Norm
 `f x = Real.sin x - x`, all hypotheses of Theorem 10 hold jointly and yield local exact
 controllability on `[0, 1]`. -/
 theorem exists_locallyExactlyControllableOn_semilinear_real :
-    let f : ℝ → ℝ := fun x ↦ Real.sin x - x
-    IsContFrechetDifferentiable f ∧ f 0 = 0 ∧ fderiv ℝ f 0 = 0 ∧
-      HasPowerRemainderBound f ∧ HasLocallyLipschitzFDeriv f ∧
-      HasUniqueCtrlMildSolutionsOn
-        (StronglyContinuousSemigroup.id ℝ) (ContinuousLinearMap.id ℝ ℝ) f 1 univ ∧
-      IsLinearlyExactlyControllableOn
-        (StronglyContinuousSemigroup.id ℝ) (ContinuousLinearMap.id ℝ ℝ) 1 ∧
-      IsLocallyExactlyControllableOn
-        (StronglyContinuousSemigroup.id ℝ) (ContinuousLinearMap.id ℝ ℝ) f 1 univ := by
+    (let f : ℝ → ℝ := fun x ↦ Real.sin x - x
+     IsContFrechetDifferentiable f ∧ f 0 = 0 ∧ fderiv ℝ f 0 = 0 ∧
+       HasPowerRemainderBound f ∧ HasLocallyLipschitzFDeriv f ∧
+       HasUniqueCtrlMildSolutionsOn
+         (StronglyContinuousSemigroup.id ℝ) (ContinuousLinearMap.id ℝ ℝ) f 1 univ ∧
+       IsLinearlyExactlyControllableOn
+         (StronglyContinuousSemigroup.id ℝ) (ContinuousLinearMap.id ℝ ℝ) 1 ∧
+       IsLocallyExactlyControllableOn
+         (StronglyContinuousSemigroup.id ℝ) (ContinuousLinearMap.id ℝ ℝ) f 1 univ) := by
   rw [show (fun x : ℝ ↦ Real.sin x - x) = (fun x : ℝ ↦ scalarSinSub x • (1 : ℝ)) by
     ext x; simp [scalarSinSub]]
   obtain ⟨hf_diff, hf0, hdf0, hB1, hB2, hf_lip⟩ := rankOne_sinSub_hypotheses
@@ -368,20 +373,20 @@ theorem exists_locallyExactlyControllableOn_semilinear_real :
 `e₀ = lp.single 2 0 (1 : ℝ)`, all hypotheses of Theorem 10 hold jointly on a genuine
 infinite-dimensional Hilbert space and yield local exact controllability on `[0, 1]`. -/
 theorem exists_locallyExactlyControllableOn_semilinear_lp :
-    let e₀ : lp (fun _ : ℕ ↦ ℝ) 2 := lp.single 2 0 (1 : ℝ)
-    let f : lp (fun _ : ℕ ↦ ℝ) 2 → lp (fun _ : ℕ ↦ ℝ) 2 :=
-      fun x ↦ Real.sin (⟪x, e₀⟫_ℝ) • e₀ - ⟪x, e₀⟫_ℝ • e₀
-    IsContFrechetDifferentiable f ∧ f 0 = 0 ∧ fderiv ℝ f 0 = 0 ∧
-      HasPowerRemainderBound f ∧ HasLocallyLipschitzFDeriv f ∧
-      HasUniqueCtrlMildSolutionsOn
-        (StronglyContinuousSemigroup.id (lp (fun _ : ℕ ↦ ℝ) 2))
-        (ContinuousLinearMap.id ℝ (lp (fun _ : ℕ ↦ ℝ) 2)) f 1 univ ∧
-      IsLinearlyExactlyControllableOn
-        (StronglyContinuousSemigroup.id (lp (fun _ : ℕ ↦ ℝ) 2))
-        (ContinuousLinearMap.id ℝ (lp (fun _ : ℕ ↦ ℝ) 2)) 1 ∧
-      IsLocallyExactlyControllableOn
-        (StronglyContinuousSemigroup.id (lp (fun _ : ℕ ↦ ℝ) 2))
-        (ContinuousLinearMap.id ℝ (lp (fun _ : ℕ ↦ ℝ) 2)) f 1 univ := by
+    (let e₀ : lp (fun _ : ℕ ↦ ℝ) 2 := lp.single 2 0 (1 : ℝ)
+     let f : lp (fun _ : ℕ ↦ ℝ) 2 → lp (fun _ : ℕ ↦ ℝ) 2 :=
+       fun x ↦ Real.sin (⟪x, e₀⟫_ℝ) • e₀ - ⟪x, e₀⟫_ℝ • e₀
+     IsContFrechetDifferentiable f ∧ f 0 = 0 ∧ fderiv ℝ f 0 = 0 ∧
+       HasPowerRemainderBound f ∧ HasLocallyLipschitzFDeriv f ∧
+       HasUniqueCtrlMildSolutionsOn
+         (StronglyContinuousSemigroup.id (lp (fun _ : ℕ ↦ ℝ) 2))
+         (ContinuousLinearMap.id ℝ (lp (fun _ : ℕ ↦ ℝ) 2)) f 1 univ ∧
+       IsLinearlyExactlyControllableOn
+         (StronglyContinuousSemigroup.id (lp (fun _ : ℕ ↦ ℝ) 2))
+         (ContinuousLinearMap.id ℝ (lp (fun _ : ℕ ↦ ℝ) 2)) 1 ∧
+       IsLocallyExactlyControllableOn
+         (StronglyContinuousSemigroup.id (lp (fun _ : ℕ ↦ ℝ) 2))
+         (ContinuousLinearMap.id ℝ (lp (fun _ : ℕ ↦ ℝ) 2)) f 1 univ) := by
   intro e₀ f
   have he₀ : ‖e₀‖ ≤ 1 := by dsimp [e₀]; rw [lp.norm_single (by norm_num)]; simp
   have hℓ : ‖(innerSL ℝ e₀ : lp (fun _ : ℕ ↦ ℝ) 2 →L[ℝ] ℝ)‖ ≤ 1 :=
@@ -398,6 +403,473 @@ theorem exists_locallyExactlyControllableOn_semilinear_lp :
   exact ⟨hf_diff, hf0, hdf0, hB1, hB2, hU, hlin,
     locallyExactlyControllableOn_of_linearlyExactlyControllableOn
       zero_le_one hU hf_diff hf0 hdf0 hB1 hB2 hlin⟩
+
+private lemma setIntegral_norm_le_lp_unit (u : Lp ℝ 2 (volume.restrict (Ioc (0 : ℝ) 1)))
+    {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) : ∫ s in Ioc 0 t, ‖u s‖ ≤ ‖u‖ := by
+  have : IsFiniteMeasure (volume.restrict (Ioc (0 : ℝ) 1)) := ⟨by simp⟩
+  have hu1 : Integrable (u : ℝ → ℝ) (volume.restrict (Ioc (0 : ℝ) 1)) :=
+    (Lp.memLp u).integrable one_le_two
+  have h1 : ENNReal.ofReal (∫ s in Ioc (0 : ℝ) 1, ‖u s‖) ≤ ENNReal.ofReal ‖u‖ := by
+    rw [ofReal_integral_norm_eq_lintegral_eNorm hu1,
+      ← eLpNorm_one_eq_lintegral_eNorm hu1.aestronglyMeasurable]
+    refine (eLpNorm_le_eLpNorm_mul_rpow_measure_univ_of_pos one_le_two zero_lt_one).trans ?_
+    rw [Lp.norm_def, ENNReal.ofReal_toReal (Lp.eLpNorm_ne_top u), Measure.restrict_apply_univ,
+      Real.volume_Ioc, sub_zero, ENNReal.ofReal_one, ENNReal.one_rpow, mul_one]
+  exact (setIntegral_mono_set hu1.norm (ae_of_all _ fun _ ↦ norm_nonneg _)
+    (Ioc_subset_Ioc_right ht.2).eventuallySubset).trans
+    ((ENNReal.ofReal_le_ofReal_iff (norm_nonneg u)).mp h1)
+
+private noncomputable def bieleckiSqOp (u : Lp ℝ 2 (volume.restrict (Ioc (0 : ℝ) 1))) (β : ℝ)
+    (y : C(Icc (0 : ℝ) 1, ℝ)) : C(Icc (0 : ℝ) 1, ℝ) :=
+  ⟨fun t ↦ Real.exp (-β * t.1) * ∫ s in (0 : ℝ)..t.1,
+      ((Real.exp (β * s) * y (clampUnit s)) ^ 2 + u s),
+    by
+      have : IsFiniteMeasure (volume.restrict (Ioc (0 : ℝ) 1)) := ⟨by simp⟩
+      have hforcing : IntegrableOn
+          (fun s ↦ (Real.exp (β * s) * y (clampUnit s)) ^ 2 + u s) (Ioc (0 : ℝ) 1) volume :=
+        (integrableOn_Ioc_of_cont (((Real.continuous_exp.comp
+          (continuous_const.mul continuous_id)).mul
+          (y.continuous.comp continuous_clampUnit)).pow 2).continuousOn).add
+          ((Lp.memLp u).integrable one_le_two)
+      have hduhamel : ContinuousOn
+          (fun t ↦ ∫ s in (0 : ℝ)..t, ((Real.exp (β * s) * y (clampUnit s)) ^ 2 + u s))
+          (Icc (0 : ℝ) 1) :=
+        (SemilinearControl.continuousOn_duhamelIntegral
+          (StronglyContinuousSemigroup.id ℝ) hforcing).congr fun t _ ↦ by
+          simp [idSemigroup_realOperator_apply]
+      exact ((Real.continuous_exp.comp (continuous_const.mul continuous_id)).continuousOn.mul
+        hduhamel).comp_continuous continuous_subtype_val fun t ↦ t.2⟩
+
+private lemma bieleckiSqOp_sub_le {β : ℝ} (hβ : 0 ≤ β)
+    (u : Lp ℝ 2 (volume.restrict (Ioc (0 : ℝ) 1))) (y₀ : C(Icc (0 : ℝ) 1, ℝ)) {R₀ : ℝ}
+    (hR₀_nn : 0 ≤ R₀) (hR₀ : ∀ t : Icc (0 : ℝ) 1, |Real.exp (β * t.1) * y₀ t| ≤ R₀)
+    {y₁ y₂ : C(Icc (0 : ℝ) 1, ℝ)} (hy₁ : y₁ ∈ Metric.closedBall y₀ (Real.exp (-β)))
+    (hy₂ : y₂ ∈ Metric.closedBall y₀ (Real.exp (-β))) (hβL : 2 * (2 * (R₀ + 1)) + 1 ≤ β) :
+    dist (bieleckiSqOp u β y₁) (bieleckiSqOp u β y₂) ≤ (1 / 2 : ℝ) * dist y₁ y₂ := by
+  have : IsFiniteMeasure (volume.restrict (Ioc (0 : ℝ) 1)) := ⟨by simp⟩
+  rw [dist_eq_norm, dist_eq_norm]
+  refine (ContinuousMap.norm_le _ (by positivity)).mpr fun ⟨t, ht⟩ ↦ ?_
+  have hf_int : ∀ y : C(Icc (0 : ℝ) 1, ℝ), IntegrableOn
+      (fun s ↦ (Real.exp (β * s) * y (clampUnit s)) ^ 2 + u s) (Ioc (0 : ℝ) t) volume :=
+    fun y ↦ ((integrableOn_Ioc_of_cont (((Real.continuous_exp.comp
+      (continuous_const.mul continuous_id)).mul
+      (y.continuous.comp continuous_clampUnit)).pow 2).continuousOn).add
+      ((Lp.memLp u).integrable one_le_two)).mono_set (Ioc_subset_Ioc_right ht.2)
+  have hsub : bieleckiSqOp u β y₁ ⟨t, ht⟩ - bieleckiSqOp u β y₂ ⟨t, ht⟩ =
+      Real.exp (-β * t) * ∫ s in Ioc (0 : ℝ) t,
+        ((Real.exp (β * s) * y₁ (clampUnit s)) ^ 2 -
+          (Real.exp (β * s) * y₂ (clampUnit s)) ^ 2) := by
+    dsimp only [bieleckiSqOp, ContinuousMap.coe_mk]
+    rw [← mul_sub, intervalIntegral.integral_of_le ht.1, intervalIntegral.integral_of_le ht.1,
+      ← integral_sub (hf_int y₁) (hf_int y₂)]
+    congr 1; exact setIntegral_congr_fun measurableSet_Ioc fun s _ ↦ by ring
+  rw [ContinuousMap.sub_apply, hsub, Real.norm_eq_abs, abs_mul,
+    abs_of_pos (Real.exp_pos _)]
+  have hy_bound : ∀ {y : C(Icc (0 : ℝ) 1, ℝ)}, y ∈ Metric.closedBall y₀ (Real.exp (-β)) →
+      ∀ s : Icc (0 : ℝ) 1, |Real.exp (β * s.1) * y s| ≤ R₀ + 1 := by
+    intro y hy s
+    have hdiff_y : |y s - y₀ s| ≤ Real.exp (-β) :=
+      (ContinuousMap.norm_coe_le_norm (y - y₀) s).trans (by simpa [dist_eq_norm] using hy)
+    have h1 : |Real.exp (β * s.1) * y s - Real.exp (β * s.1) * y₀ s| ≤ 1 := by
+      rw [← mul_sub, abs_mul, abs_of_pos (Real.exp_pos _)]
+      have hexp_le : Real.exp (β * s.1) ≤ Real.exp β :=
+        Real.exp_le_exp.mpr (by nlinarith [s.2.2])
+      calc Real.exp (β * s.1) * |y s - y₀ s|
+          ≤ Real.exp β * Real.exp (-β) :=
+            mul_le_mul hexp_le hdiff_y (abs_nonneg _) (Real.exp_pos _).le
+        _ = 1 := by rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
+    have htri : |Real.exp (β * s.1) * y s| ≤
+        |Real.exp (β * s.1) * y s - Real.exp (β * s.1) * y₀ s| +
+          |Real.exp (β * s.1) * y₀ s| := by
+      simpa only [sub_add_cancel] using abs_add_le
+        (Real.exp (β * s.1) * y s - Real.exp (β * s.1) * y₀ s) (Real.exp (β * s.1) * y₀ s)
+    linarith [hR₀ s]
+  let L : ℝ := 2 * (R₀ + 1)
+  have hL0 : 0 ≤ L := by positivity
+  have hexp_int : IntegrableOn (fun s ↦ Real.exp (β * s)) (Ioc (0 : ℝ) t) volume :=
+    (integrableOn_Ioc_of_cont
+      (Real.continuous_exp.comp (continuous_const.mul continuous_id)).continuousOn).mono_set
+      (Ioc_subset_Ioc_right ht.2)
+  have hnorm_int : |∫ s in Ioc (0 : ℝ) t, ((Real.exp (β * s) * y₁ (clampUnit s)) ^ 2 -
+      (Real.exp (β * s) * y₂ (clampUnit s)) ^ 2)| ≤
+      L * ‖y₁ - y₂‖ * ∫ s in Ioc (0 : ℝ) t, Real.exp (β * s) := by
+    refine (abs_integral_le_integral_abs).trans ((setIntegral_mono_on
+      (((hf_int y₁).sub (hf_int y₂) |>.congr_fun
+        (fun s _ ↦ add_sub_add_right_eq_sub _ _ _) measurableSet_Ioc).norm)
+      (hexp_int.const_mul (L * ‖y₁ - y₂‖)) measurableSet_Ioc fun s hs ↦ ?_).trans_eq
+      (integral_const_mul _ _))
+    have hs_icc : s ∈ Icc (0 : ℝ) 1 := ⟨hs.1.le, hs.2.trans ht.2⟩
+    have hs_eq : (clampUnit s).1 = s := congrArg Subtype.val (clampUnit_of_mem hs_icc)
+    have hsq : (Real.exp (β * s) * y₁ (clampUnit s)) ^ 2 -
+        (Real.exp (β * s) * y₂ (clampUnit s)) ^ 2 =
+        (Real.exp (β * s) * y₁ (clampUnit s) + Real.exp (β * s) * y₂ (clampUnit s)) *
+          (Real.exp (β * s) * (y₁ (clampUnit s) - y₂ (clampUnit s))) := by ring
+    rw [Real.norm_eq_abs, hsq, abs_mul, abs_mul, abs_of_pos (Real.exp_pos _)]
+    have hsum : |Real.exp (β * s) * y₁ (clampUnit s) + Real.exp (β * s) * y₂ (clampUnit s)| ≤
+        L := by
+      refine (abs_add_le _ _).trans ?_
+      have h1 := hy_bound hy₁ (clampUnit s)
+      have h2 := hy_bound hy₂ (clampUnit s)
+      rw [hs_eq] at h1 h2
+      change |Real.exp (β * s) * y₁ (clampUnit s)| + |Real.exp (β * s) * y₂ (clampUnit s)| ≤
+        2 * (R₀ + 1)
+      linarith
+    have hy_le : |y₁ (clampUnit s) - y₂ (clampUnit s)| ≤ ‖y₁ - y₂‖ :=
+      ContinuousMap.norm_coe_le_norm (y₁ - y₂) (clampUnit s)
+    calc |Real.exp (β * s) * y₁ (clampUnit s) + Real.exp (β * s) * y₂ (clampUnit s)| *
+          (Real.exp (β * s) * |y₁ (clampUnit s) - y₂ (clampUnit s)|)
+        ≤ L * (Real.exp (β * s) * ‖y₁ - y₂‖) := by gcongr
+      _ = L * ‖y₁ - y₂‖ * Real.exp (β * s) := by ring
+  have hβ_pos : 0 < β := by linarith
+  have hint_exp : ∫ s in Ioc (0 : ℝ) t, Real.exp (β * s) ≤ Real.exp (β * t) / β := by
+    rw [← intervalIntegral.integral_of_le ht.1, intervalIntegral.integral_eq_sub_of_hasDerivAt
+      (fun s _ ↦ by
+        convert ((hasDerivAt_id s).const_mul β).exp.div_const β using 1
+        dsimp only [id_eq]; field_simp)
+      ((by fun_prop : Continuous fun s : ℝ ↦ Real.exp (β * s)).intervalIntegrable 0 t)]
+    dsimp only [id_eq]
+    have h0 : 0 ≤ Real.exp (β * 0) / β := by positivity
+    linarith
+  have hL_div : L / β ≤ 1 / 2 := by
+    rw [div_le_div_iff₀ hβ_pos (by norm_num)]; linarith
+  have hexp1 : Real.exp (-(β * t)) * Real.exp (β * t) = 1 := by
+    rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
+  calc Real.exp (-β * t) * |∫ s in Ioc (0 : ℝ) t, _|
+      ≤ Real.exp (-β * t) * (L * ‖y₁ - y₂‖ * (Real.exp (β * t) / β)) :=
+        mul_le_mul_of_nonneg_left
+          (hnorm_int.trans (mul_le_mul_of_nonneg_left hint_exp (by positivity)))
+          (Real.exp_nonneg _)
+    _ = (L / β) * ‖y₁ - y₂‖ := by
+        rw [show -β * t = -(β * t) by ring,
+          show Real.exp (-(β * t)) * (L * ‖y₁ - y₂‖ * (Real.exp (β * t) / β)) =
+            (L / β) * ‖y₁ - y₂‖ * (Real.exp (-(β * t)) * Real.exp (β * t)) by ring, hexp1,
+          mul_one]
+    _ ≤ (1 / 2 : ℝ) * ‖y₁ - y₂‖ := mul_le_mul_of_nonneg_right hL_div (norm_nonneg _)
+
+private lemma exists_unique_ctrl_sq_open :
+    let S := StronglyContinuousSemigroup.id ℝ
+    let B := ContinuousLinearMap.id ℝ ℝ
+    let f : ℝ → ℝ := fun x ↦ x ^ 2
+    IsOpen { u : Lp ℝ 2 (volume.restrict (Ioc (0 : ℝ) 1)) |
+      ∃ x, IsSemilinearCtrlMildSolution S B f 1 u x } := by
+  intro S B f
+  rw [Metric.isOpen_iff]
+  rintro u₀ ⟨x₀, hx₀⟩
+  obtain ⟨R₀, hR₀_raw⟩ := isCompact_Icc.exists_bound_of_continuousOn hx₀.continuousOn.norm
+  have hR₀ : ∀ s ∈ Icc (0 : ℝ) 1, |x₀ s| ≤ R₀ := fun s hs ↦ by
+    simpa [Real.norm_eq_abs] using hR₀_raw s hs
+  have hR₀_nonneg : 0 ≤ R₀ := (abs_nonneg _).trans (hR₀ 0 (left_mem_Icc.mpr zero_le_one))
+  let β : ℝ := 2 * (2 * (R₀ + 1)) + 1
+  have hβ_pos : 0 < β := by positivity
+  let ε : ℝ := Real.exp (-β)
+  have hε_pos : 0 < ε := Real.exp_pos _
+  refine ⟨ε / 2, by positivity, fun u hu ↦ ?_⟩
+  have hu_dist : ‖u - u₀‖ < ε / 2 := by simpa [Metric.mem_ball, dist_eq_norm] using hu
+  let y₀ : C(Icc (0 : ℝ) 1, ℝ) :=
+    ⟨fun t ↦ Real.exp (-β * t.1) * x₀ t.1,
+      ((Real.continuous_exp.comp (continuous_const.mul continuous_id)).continuousOn.mul
+        hx₀.continuousOn).comp_continuous continuous_subtype_val fun t ↦ t.2⟩
+  have hy₀_bound : ∀ t : Icc (0 : ℝ) 1, |Real.exp (β * t.1) * y₀ t| ≤ R₀ := fun ⟨t, ht⟩ ↦ by
+    dsimp only [y₀, ContinuousMap.coe_mk]
+    rw [← mul_assoc, ← Real.exp_add, show β * t + -β * t = 0 by ring, Real.exp_zero, one_mul]
+    exact hR₀ t ht
+  have hy₀_fp : bieleckiSqOp u₀ β y₀ = y₀ := by
+    ext ⟨t, ht⟩
+    dsimp only [bieleckiSqOp, y₀, ContinuousMap.coe_mk]
+    congr 1
+    rw [hx₀.eq_integral ht]
+    refine intervalIntegral.integral_congr fun s hs ↦ ?_
+    have hs_icc : s ∈ Icc (0 : ℝ) 1 := by
+      rw [uIcc_of_le ht.1] at hs; exact ⟨hs.1, hs.2.trans ht.2⟩
+    rw [clampUnit_of_mem hs_icc]
+    dsimp only
+    rw [idSemigroup_realOperator_apply, ← mul_assoc, ← Real.exp_add,
+      show β * s + -β * s = 0 by ring, Real.exp_zero, one_mul]
+    simp [f, B]
+  have hball_diff : dist (bieleckiSqOp u β y₀) y₀ ≤ ε / 2 := by
+    have : IsFiniteMeasure (volume.restrict (Ioc (0 : ℝ) 1)) := ⟨by simp⟩
+    nth_rw 2 [← hy₀_fp]
+    rw [dist_eq_norm]
+    refine (ContinuousMap.norm_le _ (by positivity)).mpr fun ⟨t, ht⟩ ↦ ?_
+    have hu_int : IntegrableOn (fun s ↦ u s) (Ioc (0 : ℝ) t) volume :=
+      ((Lp.memLp u).integrable one_le_two).mono_measure
+        (Measure.restrict_mono (Ioc_subset_Ioc_right ht.2) le_rfl)
+    have hu₀_int : IntegrableOn (fun s ↦ u₀ s) (Ioc (0 : ℝ) t) volume :=
+      ((Lp.memLp u₀).integrable one_le_two).mono_measure
+        (Measure.restrict_mono (Ioc_subset_Ioc_right ht.2) le_rfl)
+    have hfx_int : IntegrableOn (fun s ↦ (Real.exp (β * s) * y₀ (clampUnit s)) ^ 2)
+        (Ioc (0 : ℝ) t) volume :=
+      (integrableOn_Ioc_of_cont (((Real.continuous_exp.comp
+        (continuous_const.mul continuous_id)).mul
+        (y₀.continuous.comp continuous_clampUnit)).pow 2).continuousOn).mono_set
+        (Ioc_subset_Ioc_right ht.2)
+    have h1_int : IntegrableOn (fun s ↦ (Real.exp (β * s) * y₀ (clampUnit s)) ^ 2 + u s)
+        (Ioc (0 : ℝ) t) volume := hfx_int.add hu_int
+    have h2_int : IntegrableOn (fun s ↦ (Real.exp (β * s) * y₀ (clampUnit s)) ^ 2 + u₀ s)
+        (Ioc (0 : ℝ) t) volume := hfx_int.add hu₀_int
+    have hsub : bieleckiSqOp u β y₀ ⟨t, ht⟩ - bieleckiSqOp u₀ β y₀ ⟨t, ht⟩ =
+        Real.exp (-β * t) * ∫ s in Ioc (0 : ℝ) t, (u s - u₀ s) := by
+      dsimp only [bieleckiSqOp, ContinuousMap.coe_mk]
+      rw [← mul_sub, intervalIntegral.integral_of_le ht.1, intervalIntegral.integral_of_le ht.1]
+      congr 1
+      rw [← integral_sub h1_int h2_int]
+      exact setIntegral_congr_fun measurableSet_Ioc fun s _ ↦ by ring
+    rw [ContinuousMap.sub_apply, hsub, Real.norm_eq_abs, abs_mul, abs_of_pos (Real.exp_pos _)]
+    have hexp_le : Real.exp (-β * t) ≤ 1 := Real.exp_le_one_iff.mpr (by nlinarith [ht.1])
+    have hint_le : |∫ s in Ioc (0 : ℝ) t, (u s - u₀ s)| ≤ ‖u - u₀‖ := by
+      refine (abs_integral_le_integral_abs).trans ?_
+      have hcongr : ∫ s in Ioc (0 : ℝ) t, |u s - u₀ s| =
+          ∫ s in Ioc (0 : ℝ) t, ‖(u - u₀ : Lp ℝ 2 (volume.restrict (Ioc (0 : ℝ) 1))) s‖ :=
+        integral_congr_ae ((ae_restrict_of_ae_restrict_of_subset (Ioc_subset_Ioc_right ht.2)
+          (Lp.coeFn_sub u u₀)).mono fun s hs ↦ by
+          dsimp only; rw [hs, Pi.sub_apply, Real.norm_eq_abs])
+      rw [hcongr]
+      exact setIntegral_norm_le_lp_unit (u - u₀) ht
+    calc Real.exp (-β * t) * |∫ s in Ioc (0 : ℝ) t, (u s - u₀ s)|
+        ≤ 1 * ‖u - u₀‖ := mul_le_mul hexp_le hint_le (abs_nonneg _) zero_le_one
+      _ ≤ ε / 2 := by linarith
+  let Ball := Metric.closedBall y₀ ε
+  have hmaps : ∀ y : Ball, bieleckiSqOp u β y.1 ∈ Ball := fun ⟨y, hy⟩ ↦ by
+    have h1 := bieleckiSqOp_sub_le hβ_pos.le u y₀ hR₀_nonneg hy₀_bound hy
+      (Metric.mem_closedBall_self hε_pos.le) le_rfl
+    have h2 : dist (bieleckiSqOp u β y) y₀ ≤
+        dist (bieleckiSqOp u β y) (bieleckiSqOp u β y₀) + dist (bieleckiSqOp u β y₀) y₀ :=
+      dist_triangle _ _ _
+    have hy_le : dist y y₀ ≤ ε := hy
+    change dist (bieleckiSqOp u β y) y₀ ≤ ε
+    linarith
+  let T : Ball → Ball := fun y ↦ ⟨bieleckiSqOp u β y.1, hmaps y⟩
+  have hcontr : ContractingWith (1 / 2 : ℝ≥0) T :=
+    ⟨by norm_num, LipschitzWith.of_dist_le_mul fun y₁ y₂ ↦
+      bieleckiSqOp_sub_le hβ_pos.le u y₀ hR₀_nonneg hy₀_bound y₁.2 y₂.2 le_rfl⟩
+  have : CompleteSpace Ball := Metric.isClosed_closedBall.completeSpace_coe
+  obtain ⟨yStar, hyStar_fp, _, _⟩ :=
+    hcontr.exists_fixedPoint ⟨y₀, Metric.mem_closedBall_self hε_pos.le⟩ (edist_ne_top _ _)
+  let xStar : ℝ → ℝ := fun s ↦ Real.exp (β * s) * yStar.1 (clampUnit s)
+  refine ⟨xStar, isSemilinearCtrlMildSolution_iff.mpr
+    ⟨((Real.continuous_exp.comp (continuous_const.mul continuous_id)).mul
+      (yStar.1.continuous.comp continuous_clampUnit)).continuousOn, fun t ht ↦ ?_⟩⟩
+  have hfp_t := congrArg (fun z : Ball ↦ z.1 ⟨t, ht⟩) hyStar_fp.symm
+  dsimp only [xStar]; rw [clampUnit_of_mem ht, hfp_t]
+  dsimp only [T, bieleckiSqOp, ContinuousMap.coe_mk]
+  rw [← mul_assoc, ← Real.exp_add, show β * t + -β * t = 0 by ring, Real.exp_zero, one_mul]
+  exact intervalIntegral.integral_congr fun s _ ↦ by
+    simp [S, B, f, idSemigroup_realOperator_apply]
+
+/-- **Counterexample to the literal global Lipschitz display of Lemma 7**
+(`lem:SolutionMapContinuous`, `MTNS2020_sub.tex:668-675`): on `X = U = ℝ`, `τ = 1`,
+`S = StronglyContinuousSemigroup.id ℝ`, `B = ContinuousLinearMap.id ℝ ℝ`, and `f x = x ^ 2`,
+there exists a bounded open neighborhood `U_set` of `0` in `L²(0, 1; ℝ)` satisfying all standing
+and Section 4 hypotheses (`HasUniqueCtrlMildSolutionsOn`, `IsContFrechetDifferentiable f`,
+`f 0 = 0`, `fderiv ℝ f 0 = 0`, `(B1)`, `(B2)`, and `IsLinearlyExactlyControllableOn`), yet no
+single Lipschitz constant `c` satisfies `‖S_t(u₁) - S_t(u₂)‖ ≤ c * ‖u₁ - u₂‖` for all
+`t ∈ [0, 1]` and all `u₁, u₂ ∈ U_set`. -/
+theorem exists_not_global_lipschitz_controllabilityMap :
+    (let S := StronglyContinuousSemigroup.id ℝ
+     let B := ContinuousLinearMap.id ℝ ℝ
+     let f : ℝ → ℝ := fun x ↦ x ^ 2
+     ∃ U_set : Set (Lp ℝ 2 (volume.restrict (Ioc (0 : ℝ) 1))),
+       Bornology.IsBounded U_set ∧
+       IsContFrechetDifferentiable f ∧ f 0 = 0 ∧ fderiv ℝ f 0 = 0 ∧
+       HasPowerRemainderBound f ∧ HasLocallyLipschitzFDeriv f ∧
+       HasUniqueCtrlMildSolutionsOn S B f 1 U_set ∧
+       IsLinearlyExactlyControllableOn S B 1 ∧
+       ¬ ∃ c : ℝ, ∀ t ∈ Icc (0 : ℝ) 1, ∀ u₁ ∈ U_set, ∀ u₂ ∈ U_set,
+         ‖controllabilityMap S B f 1 t u₁ - controllabilityMap S B f 1 t u₂‖ ≤
+           c * ‖u₁ - u₂‖) := by
+  intro S B f
+  let U_set : Set (Lp ℝ 2 (volume.restrict (Ioc (0 : ℝ) 1))) :=
+    { u | ∃ x, IsSemilinearCtrlMildSolution S B f 1 u x } ∩ Metric.ball 0 5
+  have hf_diff : IsContFrechetDifferentiable f :=
+    isContFrechetDifferentiable_iff_contDiff.mpr ((contDiff_id.pow 2).of_le le_top)
+  have hfderiv : ∀ x : ℝ, HasFDerivAt f ((2 * x) • ContinuousLinearMap.id ℝ ℝ) x := fun x ↦ by
+    convert (hasDerivAt_pow 2 x).hasFDerivAt using 1
+    exact ContinuousLinearMap.ext fun y ↦ by simp [mul_comm]
+  have hf0 : f 0 = 0 := by norm_num [f]
+  have hdf0 : fderiv ℝ f 0 = 0 := by rw [(hfderiv 0).fderiv]; simp
+  have hB1 : HasPowerRemainderBound f := fun _ _ ↦ ⟨1, 1, zero_lt_one, zero_lt_one,
+    fun x₁ _ x₂ _ ↦ by
+      rw [(hfderiv x₂).fderiv]
+      have hrem : f x₁ - f x₂ - ((2 * x₂) • ContinuousLinearMap.id ℝ ℝ) (x₁ - x₂) =
+          (x₁ - x₂) ^ 2 := by
+        simp only [f, smul_apply, ContinuousLinearMap.id_apply, smul_eq_mul]; ring
+      rw [hrem, Real.norm_eq_abs, abs_sq, Real.norm_eq_abs, one_mul]
+      norm_num⟩
+  have hB2 : HasLocallyLipschitzFDeriv f :=
+    LipschitzWith.locallyLipschitz (K := 2) (LipschitzWith.of_dist_le_mul fun x₁ x₂ ↦ by
+      rw [dist_eq_norm, dist_eq_norm, (hfderiv x₁).fderiv, (hfderiv x₂).fderiv, ← sub_smul]
+      calc ‖(2 * x₁ - 2 * x₂) • ContinuousLinearMap.id ℝ ℝ‖
+          ≤ ‖2 * x₁ - 2 * x₂‖ * ‖ContinuousLinearMap.id ℝ ℝ‖ := norm_smul_le _ _
+        _ ≤ (2 * ‖x₁ - x₂‖) * 1 := by
+            gcongr
+            · rw [show 2 * x₁ - 2 * x₂ = 2 * (x₁ - x₂) by ring, norm_mul,
+                Real.norm_of_nonneg zero_le_two]
+            · exact ContinuousLinearMap.norm_id_le
+        _ = ((2 : ℝ≥0) : ℝ) * ‖x₁ - x₂‖ := by norm_num)
+  have hU_open : IsOpen U_set := exists_unique_ctrl_sq_open.inter Metric.isOpen_ball
+  have hU_zero : (0 : Lp ℝ 2 (volume.restrict (Ioc (0 : ℝ) 1))) ∈ U_set :=
+    ⟨⟨0, isSemilinearCtrlMildSolution_iff.mpr ⟨continuousOn_const, fun t ht ↦ by
+      have h0 : ∫ s in (0 : ℝ)..t, S.realOperator (t - s)
+          (f 0 + B ((0 : Lp ℝ 2 (volume.restrict (Ioc (0 : ℝ) 1))) s)) = 0 := by
+        rw [intervalIntegral.integral_of_le ht.1]
+        have h_ae : (fun s ↦ S.realOperator (t - s) (f 0 +
+            B ((0 : Lp ℝ 2 (volume.restrict (Ioc (0 : ℝ) 1))) s))) =ᵐ[volume.restrict (Ioc 0 t)]
+            (0 : ℝ → ℝ) :=
+          (ae_restrict_of_ae_restrict_of_subset (Ioc_subset_Ioc_right ht.2)
+            (Lp.coeFn_zero ℝ 2 (volume.restrict (Ioc (0 : ℝ) 1)))).mono fun s hs ↦ by
+            change S.realOperator (t - s) (f 0 +
+              B (((0 : Lp ℝ 2 (volume.restrict (Ioc (0 : ℝ) 1))) : ℝ → ℝ) s)) = 0
+            rw [hs, Pi.zero_apply]
+            simp [S, B, f, idSemigroup_realOperator_apply]
+        rw [integral_congr_ae h_ae]
+        exact integral_zero _ _
+      simpa using h0.symm⟩⟩, Metric.mem_ball_self (by norm_num)⟩
+  have hU : HasUniqueCtrlMildSolutionsOn S B f 1 U_set := by
+    refine ⟨hU_open, hU_zero, fun u hu ↦ ?_⟩
+    obtain ⟨x, hx⟩ := hu.1
+    refine ⟨x, hx, fun y hy t ht ↦ ?_⟩
+    obtain ⟨Mx, hMx⟩ := isCompact_Icc.exists_bound_of_continuousOn hx.continuousOn.norm
+    obtain ⟨My, hMy⟩ := isCompact_Icc.exists_bound_of_continuousOn hy.continuousOn.norm
+    let K : ℝ := max (2 * (Mx + My)) 1
+    have hK_pos : 0 < K := by positivity
+    have hdiff : ∀ q ∈ Icc (0 : ℝ) 1, ‖y q - x q‖ ≤ 0 + K * ∫ s in (0 : ℝ)..q, ‖y s - x s‖ := by
+      intro q hq
+      have : IsFiniteMeasure (volume.restrict (Ioc (0 : ℝ) 1)) := ⟨by simp⟩
+      have hy_int : IntegrableOn (fun s ↦ S.realOperator (q - s) (f (y s) + B (u s)))
+          (Ioc (0 : ℝ) q) volume :=
+        SemilinearControl.integrableOn_semigroup_apply S ((integrableOn_Ioc_of_cont
+          (hy.continuousOn.pow 2)).add ((Lp.memLp u).integrable one_le_two)) hq
+      have hx_int : IntegrableOn (fun s ↦ S.realOperator (q - s) (f (x s) + B (u s)))
+          (Ioc (0 : ℝ) q) volume :=
+        SemilinearControl.integrableOn_semigroup_apply S ((integrableOn_Ioc_of_cont
+          (hx.continuousOn.pow 2)).add ((Lp.memLp u).integrable one_le_two)) hq
+      rw [zero_add, hy.eq_integral hq, hx.eq_integral hq, intervalIntegral.integral_of_le hq.1,
+        intervalIntegral.integral_of_le hq.1, intervalIntegral.integral_of_le hq.1,
+        ← integral_sub hy_int hx_int]
+      refine ((norm_integral_le_integral_norm _).trans ((setIntegral_mono_on
+        (hy_int.sub hx_int).norm
+        (((integrableOn_Ioc_of_cont (hy.continuousOn.sub hx.continuousOn).norm).mono_set
+          (Ioc_subset_Ioc_right hq.2)).const_mul K) measurableSet_Ioc fun s hs ↦ ?_).trans_eq
+        (integral_const_mul _ _))).trans_eq (by simp only [Pi.sub_apply])
+      have hs_icc : s ∈ Icc (0 : ℝ) 1 := ⟨hs.1.le, hs.2.trans hq.2⟩
+      simp only [S, B, f, idSemigroup_realOperator_apply, ContinuousLinearMap.id_apply,
+        add_sub_add_right_eq_sub, Pi.sub_apply, Real.norm_eq_abs]
+      rw [show y s ^ 2 - x s ^ 2 = (y s + x s) * (y s - x s) by ring, abs_mul]
+      have hxy : |y s + x s| ≤ K := by
+        have h1 : |y s| ≤ My := by simpa [Real.norm_eq_abs] using hMy s hs_icc
+        have h2 : |x s| ≤ Mx := by simpa [Real.norm_eq_abs] using hMx s hs_icc
+        calc |y s + x s| ≤ |y s| + |x s| := abs_add_le _ _
+          _ ≤ My + Mx := add_le_add h1 h2
+          _ ≤ 2 * (Mx + My) := by
+              have : 0 ≤ Mx + My := add_nonneg ((abs_nonneg _).trans h2) ((abs_nonneg _).trans h1)
+              linarith
+          _ ≤ K := le_max_left _ _
+      exact mul_le_mul_of_nonneg_right hxy (abs_nonneg _)
+    have h0 := gronwall_bound_at_tau (hy.continuousOn.sub hx.continuousOn).norm
+      le_rfl hK_pos.le hdiff ht
+    rw [zero_mul] at h0
+    exact sub_eq_zero.mp (norm_le_zero_iff.mp h0)
+  have hU_bdd : Bornology.IsBounded U_set := Metric.isBounded_ball.subset inter_subset_right
+  have hlin : IsLinearlyExactlyControllableOn S B 1 := isLinearlyExactlyControllableOn_id_unit
+  refine ⟨U_set, hU_bdd, hf_diff, hf0, hdf0, hB1, hB2, hU, hlin, ?_⟩
+  rintro ⟨c, hc⟩
+  let M : ℝ := max c 1 * (Real.pi / 2) + 1
+  have hM_gt : 1 < M := by
+    have hpi : 1 ≤ Real.pi / 2 := Real.one_le_pi_div_two
+    have h1 : 1 ≤ max c 1 := le_max_right c 1
+    dsimp only [M]; nlinarith
+  let δ : ℝ := 1 / (4 * M)
+  have hδ_pos : 0 < δ := by positivity
+  have hδ_lt : δ < 1 / 4 := by
+    dsimp only [δ]; rw [div_lt_div_iff₀ (by positivity) (by norm_num)]; linarith
+  let a : ℝ := Real.pi / 2 - δ
+  have ha_pos : 0 < a := by dsimp only [a]; linarith [Real.one_le_pi_div_two]
+  have ha_lt : a < Real.pi / 2 := by dsimp only [a]; linarith
+  have : IsFiniteMeasure (volume.restrict (Ioc (0 : ℝ) 1)) := ⟨by simp⟩
+  have hua_mem : MemLp (fun _ : ℝ ↦ a ^ 2) 2 (volume.restrict (Ioc (0 : ℝ) 1)) :=
+    memLp_const (a ^ 2)
+  let ua : Lp ℝ 2 (volume.restrict (Ioc (0 : ℝ) 1)) := hua_mem.toLp (fun _ ↦ a ^ 2)
+  have hua_norm : ‖ua‖ = a ^ 2 := by
+    rw [Lp.norm_def, eLpNorm_congr_ae hua_mem.coeFn_toLp,
+      eLpNorm_const (c := a ^ 2) (by norm_num) (by norm_num), Measure.restrict_apply_univ,
+      Real.volume_Ioc, sub_zero, ENNReal.ofReal_one, ENNReal.one_rpow, mul_one,
+      Real.eNorm_eq_ofReal_abs, abs_sq, ENNReal.toReal_ofReal (sq_nonneg a)]
+  have hua_ball : ua ∈ Metric.ball (0 : Lp ℝ 2 (volume.restrict (Ioc (0 : ℝ) 1))) 5 := by
+    rw [Metric.mem_ball, dist_zero_right, hua_norm]
+    have hpi : Real.pi / 2 ≤ 2 := Real.pi_div_two_le_two
+    nlinarith
+  let xa : ℝ → ℝ := fun t ↦ a * Real.tan (a * t)
+  have hcos_pos : ∀ s ∈ Icc (0 : ℝ) 1, 0 < Real.cos (a * s) := fun s hs ↦ by
+    have hs_pos : a * s ∈ Ioo (-(Real.pi / 2)) (Real.pi / 2) :=
+      ⟨by nlinarith [hs.1, Real.pi_pos], by nlinarith [hs.2]⟩
+    exact Real.cos_pos_of_mem_Ioo hs_pos
+  have hxa_cont : ContinuousOn xa (Icc (0 : ℝ) 1) :=
+    continuousOn_const.mul (Real.continuousOn_tan.comp (continuousOn_const.mul continuousOn_id)
+      fun s hs hcos0 ↦ (hcos_pos s hs).ne' hcos0)
+  have hxa_deriv : ∀ s ∈ Icc (0 : ℝ) 1, HasDerivAt xa (xa s ^ 2 + a ^ 2) s := fun s hs ↦ by
+    have h1 : HasDerivAt (fun t ↦ a * t) a s := by simpa using (hasDerivAt_id s).const_mul a
+    have htan : HasDerivAt (fun t ↦ Real.tan (a * t)) (1 / Real.cos (a * s) ^ 2 * a) s :=
+      (Real.hasDerivAt_tan (hcos_pos s hs).ne').comp s h1
+    have hid : a * (1 / Real.cos (a * s) ^ 2 * a) = xa s ^ 2 + a ^ 2 := by
+      have hsc := Real.sin_sq_add_cos_sq (a * s)
+      have hcos_ne : Real.cos (a * s) ≠ 0 := (hcos_pos s hs).ne'
+      dsimp only [xa]; rw [Real.tan_eq_sin_div_cos]
+      field_simp; linarith [hsc]
+    exact (htan.const_mul a).congr_deriv hid
+  have hxa_sol : IsSemilinearCtrlMildSolution S B f 1 ua xa := by
+    refine isSemilinearCtrlMildSolution_iff.mpr ⟨hxa_cont, fun t ht ↦ ?_⟩
+    have hint_eq : ∫ s in (0 : ℝ)..t, S.realOperator (t - s) (f (xa s) + B (ua s)) =
+        ∫ s in (0 : ℝ)..t, (xa s ^ 2 + a ^ 2) := by
+      rw [intervalIntegral.integral_of_le ht.1, intervalIntegral.integral_of_le ht.1]
+      refine integral_congr_ae ((ae_restrict_of_ae_restrict_of_subset (Ioc_subset_Ioc_right ht.2)
+        hua_mem.coeFn_toLp).mono fun s hs ↦ ?_)
+      change S.realOperator (t - s) (f (xa s) + B ((ua : ℝ → ℝ) s)) = xa s ^ 2 + a ^ 2
+      rw [hs]; simp [S, B, f, idSemigroup_realOperator_apply]
+    rw [hint_eq, intervalIntegral.integral_eq_sub_of_hasDerivAt
+      (fun s hs ↦ hxa_deriv s (by
+        rw [uIcc_of_le ht.1] at hs; exact ⟨hs.1, hs.2.trans ht.2⟩))
+      ((hxa_cont.pow 2 |>.add continuousOn_const).mono
+        (uIcc_subset_Icc (left_mem_Icc.mpr zero_le_one) ht)).intervalIntegrable]
+    simp [xa]
+  have hua_mem_U : ua ∈ U_set := ⟨⟨xa, hxa_sol⟩, hua_ball⟩
+  have hctrl_ua : controllabilityMap S B f 1 1 ua = a * Real.tan a := by
+    have heq := controllabilityMap_eq_of_isSemilinearCtrlMildSolution hU hua_mem_U hxa_sol
+      (right_mem_Icc.mpr zero_le_one)
+    simpa [xa, mul_one] using heq
+  have hctrl_0 : controllabilityMap S B f 1 1 0 = 0 :=
+    controllabilityMap_zero_input hU hf0 (right_mem_Icc.mpr zero_le_one)
+  have hbound := hc 1 (right_mem_Icc.mpr zero_le_one) ua hua_mem_U 0 hU_zero
+  rw [hctrl_ua, hctrl_0, sub_zero, sub_zero, Real.norm_eq_abs, hua_norm] at hbound
+  have hcos_a_pos : 0 < Real.cos a := by simpa using hcos_pos 1 (right_mem_Icc.mpr zero_le_one)
+  have hcos_a_le : Real.cos a ≤ δ := by
+    rw [show a = Real.pi / 2 - δ from rfl, Real.cos_pi_div_two_sub]
+    exact Real.sin_le hδ_pos.le
+  have hsin_a_pos : 0 ≤ Real.sin a :=
+    Real.sin_nonneg_of_mem_Icc ⟨ha_pos.le, ha_lt.le.trans (by linarith [Real.pi_pos])⟩
+  have hsin_a_gt : 1 / 2 < Real.sin a := by
+    have hcos_sq : Real.cos a ^ 2 < 1 / 16 := by nlinarith
+    have hsin_sq : 1 / 4 < Real.sin a ^ 2 := by linarith [Real.sin_sq_add_cos_sq a]
+    nlinarith
+  have htan_gt : 2 * M < Real.tan a := by
+    rw [Real.tan_eq_sin_div_cos, lt_div_iff₀ hcos_a_pos]
+    have h2Mδ : 2 * M * δ = 1 / 2 := by dsimp [δ]; field_simp; norm_num
+    calc 2 * M * Real.cos a ≤ 2 * M * δ := mul_le_mul_of_nonneg_left hcos_a_le (by positivity)
+      _ = 1 / 2 := h2Mδ
+      _ < Real.sin a := hsin_a_gt
+  have htan_le : Real.tan a ≤ c * a := by
+    have h1 : a * Real.tan a ≤ c * (a * a) := by
+      have hnonneg : 0 ≤ a * Real.tan a :=
+        mul_nonneg ha_pos.le (Real.tan_nonneg_of_nonneg_of_le_pi_div_two ha_pos.le ha_lt.le)
+      have habs : |a * Real.tan a| = a * Real.tan a := abs_of_nonneg hnonneg
+      nlinarith [hbound, habs]
+    have h2 : a * Real.tan a ≤ a * (c * a) := by linarith
+    exact le_of_mul_le_mul_left h2 ha_pos
+  have hca_lt : c * a < 2 * M := by
+    have hca : c * a ≤ max c 1 * (Real.pi / 2) :=
+      mul_le_mul (le_max_left c 1) ha_lt.le ha_pos.le (by positivity)
+    have hM_def : M = max c 1 * (Real.pi / 2) + 1 := rfl
+    linarith
+  linarith
 
 end Instantiations
 

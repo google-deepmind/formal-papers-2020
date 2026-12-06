@@ -597,11 +597,17 @@ theorem propImpInterval_contains_at {theta : ℝ} (htheta : theta ∈ Set.Icc 0 
   exact Set.Icc_subset_Icc
     (csInf_le hbddL ⟨theta, htheta, rfl⟩) (le_csSup hbddU ⟨theta, htheta, rfl⟩)
 
-/-- Ordering of PropImp endpoints: `propImpLower ≤ propImpUpper`. -/
+/-- Ordering of PropImp endpoints on domains `S × T`: `propImpLower ≤ propImpUpper`. -/
 theorem propImpLower_le_propImpUpper
-    (hf₁ : ∀ a₁ a₂ b, a₁ ≤ a₂ → f a₁ b ≤ f a₂ b)
-    (hf₂ : ∀ a b₁ b₂, b₁ ≤ b₂ → f a b₂ ≤ f a b₁)
-    (hx : ∀ c, xL c ≤ xU c) (hy : ∀ c, yL c ≤ yU c)
+    {S T : Set ℝ}
+    (hf₁ : ∀ b ∈ T, MonotoneOn (fun a ↦ f a b) S)
+    (hf₂ : ∀ a ∈ S, AntitoneOn (f a) T)
+    (hx : ∀ t ∈ Set.Icc 0 (Real.pi / 2),
+      xL (z * Real.sin t) ∈ S ∧ xU (z * Real.sin t) ∈ S ∧
+        xL (z * Real.sin t) ≤ xU (z * Real.sin t))
+    (hy : ∀ t ∈ Set.Icc 0 (Real.pi / 2),
+      yL (z * Real.cos t) ∈ T ∧ yU (z * Real.cos t) ∈ T ∧
+        yL (z * Real.cos t) ≤ yU (z * Real.cos t))
     (hbddL : BddBelow ((fun t ↦ f (xL (z * Real.sin t)) (yU (z * Real.cos t))) ''
       Set.Icc 0 (Real.pi / 2)))
     (hbddU : BddAbove ((fun t ↦ f (xU (z * Real.sin t)) (yL (z * Real.cos t))) ''
@@ -609,12 +615,79 @@ theorem propImpLower_le_propImpUpper
     propImpLower f xL yU z ≤ propImpUpper f xU yL z := by
   have h0 : (0 : ℝ) ∈ Set.Icc 0 (Real.pi / 2) := ⟨le_rfl, by positivity⟩
   have hsub := propImpInterval_contains_at h0 hbddL hbddU
+  obtain ⟨hxL0, hxU0, hx0⟩ := hx 0 h0
+  obtain ⟨hyLz, hyUz, hyz⟩ := hy 0 h0
   have hmid : f (xL (z * Real.sin 0)) (yU (z * Real.cos 0)) ≤
       f (xU (z * Real.sin 0)) (yL (z * Real.cos 0)) :=
-    le_trans (hf₁ _ _ _ (hx _)) (hf₂ _ _ _ (hy _))
+    le_trans (hf₁ _ hyUz hxL0 hxU0 hx0) (hf₂ _ hxU0 hyLz hyUz hyz)
   have hmem := hsub (Set.left_mem_Icc.mpr hmid)
   rw [propImpInterval_def, Set.mem_Icc] at hmem
   exact le_trans hmem.1 hmem.2
+
+/-- Direct PropImp endpoint ordering for $M_1$ with nonnegative interval bounds. -/
+theorem propImpLower_le_propImpUpper_measureM1
+    (hx : ∀ t ∈ Set.Icc 0 (Real.pi / 2),
+      0 ≤ xL (z * Real.sin t) ∧ xL (z * Real.sin t) ≤ xU (z * Real.sin t))
+    (hy : ∀ t ∈ Set.Icc 0 (Real.pi / 2),
+      0 ≤ yL (z * Real.cos t) ∧ yL (z * Real.cos t) ≤ yU (z * Real.cos t)) :
+    propImpLower measureM1 xL yU z ≤ propImpUpper measureM1 xU yL z := by
+  have hbddL : BddBelow ((fun t ↦ measureM1 (xL (z * Real.sin t)) (yU (z * Real.cos t))) ''
+      Set.Icc 0 (Real.pi / 2)) :=
+    ⟨0, by rintro _ ⟨t, ht, rfl⟩; exact (measureM1_mem_Icc (hx t ht).1 _).1⟩
+  have hbddU : BddAbove ((fun t ↦ measureM1 (xU (z * Real.sin t)) (yL (z * Real.cos t))) ''
+      Set.Icc 0 (Real.pi / 2)) :=
+    ⟨1, by
+      rintro _ ⟨t, ht, rfl⟩
+      exact (measureM1_mem_Icc (le_trans (hx t ht).1 (hx t ht).2) _).2⟩
+  exact propImpLower_le_propImpUpper (S := Set.Ici 0) (T := Set.Ici 0)
+    (fun _ _ _ ha₁ _ _ ha ↦ measureM1_mono_left ha₁ ha)
+    (fun _ ha _ hb₁ _ _ hb ↦ measureM1_anti_right ha hb₁ hb)
+    (fun t ht ↦ ⟨(hx t ht).1, le_trans (hx t ht).1 (hx t ht).2, (hx t ht).2⟩)
+    (fun t ht ↦ ⟨(hy t ht).1, le_trans (hy t ht).1 (hy t ht).2, (hy t ht).2⟩)
+    hbddL hbddU
+
+/-- Direct PropImp endpoint ordering for $M_2$ with nonnegative interval bounds. -/
+theorem propImpLower_le_propImpUpper_measureM2
+    (hx : ∀ t ∈ Set.Icc 0 (Real.pi / 2),
+      0 ≤ xL (z * Real.sin t) ∧ xL (z * Real.sin t) ≤ xU (z * Real.sin t))
+    (hy : ∀ t ∈ Set.Icc 0 (Real.pi / 2),
+      0 ≤ yL (z * Real.cos t) ∧ yL (z * Real.cos t) ≤ yU (z * Real.cos t)) :
+    propImpLower measureM2 xL yU z ≤ propImpUpper measureM2 xU yL z := by
+  have hbddL : BddBelow ((fun t ↦ measureM2 (xL (z * Real.sin t)) (yU (z * Real.cos t))) ''
+      Set.Icc 0 (Real.pi / 2)) :=
+    ⟨0, by rintro _ ⟨_, _, rfl⟩; exact (measureM2_mem_Icc _ _).1⟩
+  have hbddU : BddAbove ((fun t ↦ measureM2 (xU (z * Real.sin t)) (yL (z * Real.cos t))) ''
+      Set.Icc 0 (Real.pi / 2)) :=
+    ⟨1, by rintro _ ⟨_, _, rfl⟩; exact (measureM2_mem_Icc _ _).2⟩
+  exact propImpLower_le_propImpUpper (S := Set.Ici 0) (T := Set.Ici 0)
+    (fun _ _ _ ha₁ _ _ ha ↦ measureM2_mono_left ha₁ ha)
+    (fun _ _ _ hb₁ _ _ hb ↦ measureM2_anti_right hb₁ hb)
+    (fun t ht ↦ ⟨(hx t ht).1, le_trans (hx t ht).1 (hx t ht).2, (hx t ht).2⟩)
+    (fun t ht ↦ ⟨(hy t ht).1, le_trans (hy t ht).1 (hy t ht).2, (hy t ht).2⟩)
+    hbddL hbddU
+
+/-- Direct PropImp endpoint ordering for $\mathrm{CV}_B$ with nonnegative $\tau$ bounds and
+strictly positive $|\beta|$ bounds. -/
+theorem propImpLower_le_propImpUpper_cvB
+    (hx : ∀ t ∈ Set.Icc 0 (Real.pi / 2),
+      0 ≤ xL (z * Real.sin t) ∧ xL (z * Real.sin t) ≤ xU (z * Real.sin t))
+    (hy : ∀ t ∈ Set.Icc 0 (Real.pi / 2),
+      0 < yL (z * Real.cos t) ∧ yL (z * Real.cos t) ≤ yU (z * Real.cos t))
+    (hbddU : BddAbove ((fun t ↦ cvB (xU (z * Real.sin t)) (yL (z * Real.cos t))) ''
+      Set.Icc 0 (Real.pi / 2))) :
+    propImpLower cvB xL yU z ≤ propImpUpper cvB xU yL z := by
+  have hbddL : BddBelow ((fun t ↦ cvB (xL (z * Real.sin t)) (yU (z * Real.cos t))) ''
+      Set.Icc 0 (Real.pi / 2)) :=
+    ⟨0, by
+      rintro _ ⟨t, ht, rfl⟩
+      simp only [cvB_def]
+      exact div_nonneg (hx t ht).1 (abs_nonneg _)⟩
+  exact propImpLower_le_propImpUpper (S := Set.Ici 0) (T := Set.Ioi 0)
+    (fun _ _ _ _ _ _ ha ↦ cvB_mono_left ha)
+    (fun _ ha _ hb₁ _ _ hb ↦ cvB_anti_right ha hb₁ hb)
+    (fun t ht ↦ ⟨(hx t ht).1, le_trans (hx t ht).1 (hx t ht).2, (hx t ht).2⟩)
+    (fun t ht ↦ ⟨(hy t ht).1, lt_of_lt_of_le (hy t ht).1 (hy t ht).2, (hy t ht).2⟩)
+    hbddL hbddU
 
 /-- At $\theta = \pi / 4$, PropImp contains the $\alpha$-adjusted interval evaluated at critical
 value $z / \sqrt{2}$. -/

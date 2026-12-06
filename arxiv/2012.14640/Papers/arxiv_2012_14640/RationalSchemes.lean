@@ -122,7 +122,7 @@ be invertible (e.g., $B = I$ and $q(X) = X - 1$). The theorems here assume
 `IsUnit (Polynomial.aeval B q)` directly and deduce `q.eval lam ≠ 0`.
 -/
 
-@[expose] public section
+public section
 
 open scoped Matrix
 
@@ -134,7 +134,7 @@ section RationalEigenpairs
 
 /-- The rational matrix function `p(B) * q(B)⁻¹` associated with polynomials `p, q : Polynomial K`
 and a square matrix `B : Matrix n n K`. -/
-noncomputable def rationalStepMatrix {n K : Type*} [Fintype n] [DecidableEq n] [Field K]
+@[expose] noncomputable def rationalStepMatrix {n K : Type*} [Fintype n] [DecidableEq n] [Field K]
     (p q : Polynomial K) (B : Matrix n n K) : Matrix n n K :=
   Polynomial.aeval B p * (Polynomial.aeval B q)⁻¹
 
@@ -323,7 +323,7 @@ section AffineStepping
 
 /-- The affine two-level time-stepping sequence defined by `u₀` at step `0` and
 `u_{n+1} = M *ᵥ u_n + B`. -/
-def affineStepSeq {k : ℕ} (M : Matrix (Fin k) (Fin k) ℝ) (B u₀ : Fin k → ℝ) :
+@[expose] def affineStepSeq {k : ℕ} (M : Matrix (Fin k) (Fin k) ℝ) (B u₀ : Fin k → ℝ) :
     ℕ → Fin k → ℝ
   | 0 => u₀
   | n + 1 => M *ᵥ affineStepSeq M B u₀ n + B
@@ -485,7 +485,7 @@ section TaylorAndRationalSchemes
 
 /-- Truncated Taylor polynomial `T_d(X) = ∑_{m=0}^d (m!)⁻¹ X^m` representing the `d`-stage
 explicit Taylor / Runge–Kutta amplification symbol. -/
-noncomputable def taylorPoly (d : ℕ) : Polynomial ℝ :=
+@[expose] noncomputable def taylorPoly (d : ℕ) : Polynomial ℝ :=
   ∑ m ∈ Finset.range (d + 1), Polynomial.C ((m.factorial : ℝ)⁻¹) * Polynomial.X ^ m
 
 /-- Definitional unfolding of `Papers.arxiv_2012_14640.taylorPoly`. -/
@@ -693,7 +693,7 @@ theorem taylorPoly_odd_strictMono (m : ℕ) :
   (taylorPoly_even_pos_and_odd_strictMono m).2
 
 /-- Denominator polynomial `1 - X` of the implicit Backward Euler scheme. -/
-noncomputable def backwardEulerDenom : Polynomial ℝ :=
+@[expose] noncomputable def backwardEulerDenom : Polynomial ℝ :=
   1 - Polynomial.X
 
 /-- Definitional unfolding of `Papers.arxiv_2012_14640.backwardEulerDenom`. -/
@@ -706,7 +706,7 @@ theorem backwardEulerDenom_eval (x : ℝ) : backwardEulerDenom.eval x = 1 - x :=
   simp [backwardEulerDenom_def]
 
 /-- Scalar amplification factor `(1 - x)⁻¹` of the Backward Euler scheme. -/
-noncomputable def backwardEulerEval (x : ℝ) : ℝ :=
+@[expose] noncomputable def backwardEulerEval (x : ℝ) : ℝ :=
   (1 - x)⁻¹
 
 /-- Definitional unfolding of `Papers.arxiv_2012_14640.backwardEulerEval`. -/
@@ -719,7 +719,7 @@ theorem backwardEulerEval_pos {x : ℝ} (hx : x ≤ 0) : 0 < backwardEulerEval x
   linarith
 
 /-- Numerator polynomial `1 + (1 / 2) * X` of the Crank–Nicolson scheme. -/
-noncomputable def crankNicolsonNum : Polynomial ℝ :=
+@[expose] noncomputable def crankNicolsonNum : Polynomial ℝ :=
   1 + Polynomial.C (1 / 2) * Polynomial.X
 
 /-- Definitional unfolding of `Papers.arxiv_2012_14640.crankNicolsonNum`. -/
@@ -735,7 +735,7 @@ theorem crankNicolsonNum_eval (x : ℝ) : crankNicolsonNum.eval x = 1 + x / 2 :=
   ring
 
 /-- Denominator polynomial `1 - (1 / 2) * X` of the Crank–Nicolson scheme. -/
-noncomputable def crankNicolsonDenom : Polynomial ℝ :=
+@[expose] noncomputable def crankNicolsonDenom : Polynomial ℝ :=
   1 - Polynomial.C (1 / 2) * Polynomial.X
 
 /-- Definitional unfolding of `Papers.arxiv_2012_14640.crankNicolsonDenom`. -/
@@ -751,7 +751,7 @@ theorem crankNicolsonDenom_eval (x : ℝ) : crankNicolsonDenom.eval x = 1 - x / 
   ring
 
 /-- Scalar amplification factor `(1 + x / 2) / (1 - x / 2)` of the Crank–Nicolson scheme. -/
-noncomputable def crankNicolsonEval (x : ℝ) : ℝ :=
+@[expose] noncomputable def crankNicolsonEval (x : ℝ) : ℝ :=
   (1 + x / 2) / (1 - x / 2)
 
 /-- Definitional unfolding of `Papers.arxiv_2012_14640.crankNicolsonEval`. -/

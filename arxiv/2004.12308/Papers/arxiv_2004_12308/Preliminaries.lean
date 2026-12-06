@@ -12,12 +12,15 @@ module
 -/
 
 public import PaperLib.Analysis.SpecialFunctions.RiemannLiouville
+public import PaperLib.Analysis.FractionalCalculus.CaputoVolterra
 public import PaperLib.Analysis.FractionalCalculus.MatignonStability
 public import PaperLib.Analysis.SpecialFunctions.CaputoLimit
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Papers.arxiv_2004_12308.Model
 
+import PaperLib.Analysis.FractionalCalculus.CaputoODE
 import PaperLib.Analysis.IntegralEquation.Volterra.FractionalGronwall
+import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Gamma.Deriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
@@ -52,12 +55,17 @@ Section 2.1 of Lu et al. (`arXiv:2004.12308v1`).
   `Papers.arxiv_2004_12308.isEquilibriumPoint_diseaseFreeEquilibrium`: equilibrium point predicate
   and verification for the disease-free manifold.
 - `Papers.arxiv_2004_12308.IsNonautonomousVolterraSolOn`,
+  `Papers.arxiv_2004_12308.IsNonautonomousCaputoSolOn`,
+  `Papers.arxiv_2004_12308.isNonautonomousCaputoSolOn_Icc_iff_isNonautonomousVolterraSolOn`,
+  `Papers.arxiv_2004_12308.isNonautonomousCaputoSolOn_Ici_iff_isNonautonomousVolterraSolOn`,
   `Papers.arxiv_2004_12308.existsUnique_globalNonautonomousVolterra_Icc`,
+  `Papers.arxiv_2004_12308.existsUnique_globalNonautonomousCaputo_Icc`,
   `Papers.arxiv_2004_12308.existsUnique_localNonautonomousVolterra_Icc`,
+  `Papers.arxiv_2004_12308.existsUnique_localNonautonomousCaputo_Icc`,
   `Papers.arxiv_2004_12308.not_exists_global_of_local_lipschitz_blowup`: nonautonomous
-  Volterra–Caputo existence and uniqueness under global and local Lipschitz assumptions, together
-  with a finite-time blowup counterexample showing local Lipschitz continuity alone does not yield
-  global existence.
+  Volterra and pointwise Caputo existence and uniqueness under global and local Lipschitz
+  assumptions, their exact equivalence for $0 < \alpha < 1$, and a finite-time blowup
+  counterexample showing local Lipschitz continuity alone does not yield global existence.
 - `Papers.arxiv_2004_12308.linear_caputo_asymptotic_stability`,
   `Papers.arxiv_2004_12308.linear_ode_asymptotic_stability`,
   `Papers.arxiv_2004_12308.exists_nondecaying_sol_of_nonneg_eigenvector`,
@@ -76,8 +84,9 @@ Section 2.1 of Lu et al. (`arXiv:2004.12308v1`).
   - Section 2.1, Definition 2.3 (lines 159–161): `IsEquilibriumPoint`,
     `caputoDeriv_const_eq_zero_of_isEquilibriumPoint`, `isEquilibriumPoint_diseaseFreeEquilibrium`.
   - Section 2.1, Lemma 2.1 (lines 163–165): `IsNonautonomousVolterraSolOn`,
-    `existsUnique_globalNonautonomousVolterra_Icc`, `existsUnique_localNonautonomousVolterra_Icc`,
-    `not_exists_global_of_local_lipschitz_blowup`.
+    `IsNonautonomousCaputoSolOn`, `existsUnique_globalNonautonomousVolterra_Icc`,
+    `existsUnique_globalNonautonomousCaputo_Icc`, `existsUnique_localNonautonomousVolterra_Icc`,
+    `existsUnique_localNonautonomousCaputo_Icc`, `not_exists_global_of_local_lipschitz_blowup`.
   - Section 2.1, Lemma 2.2 (lines 167–172): `linear_caputo_asymptotic_stability`,
     `linear_ode_asymptotic_stability`, `exists_nondecaying_sol_of_nonneg_eigenvector`,
     `not_lemma_2_2_nonlinear_iff_at_zero_eigenvalue`.
@@ -899,6 +908,362 @@ theorem not_exists_global_of_local_lipschitz_blowup :
   rintro ⟨x, hx⟩
   exact hIcc ⟨x, hx.mono Icc_subset_Ici_self⟩
 
+/-- A curve `x : ℝ → E` is a pointwise **Caputo solution** of the nonautonomous fractional
+differential equation $({}^C D_{a^+}^\alpha x)(t) = f(t, x(t))$, $x(a) = x_0$, on $I \subseteq
+\mathbb{R}$ inside $\Omega \subseteq E$ ($0 < \alpha < 1$) if $x(a) = x_0$, $x$ maps $I$ into
+$\Omega$, $x$ is absolutely continuous on $[a, T]$ for every $T \in I$ with $a \le T$, and for
+every $t \in I$ with $a < t$, $\mathrm{deriv}\,x$ is Riemann–Liouville integrable of order
+$1 - \alpha$ at $t$ and $({}^C D_{a^+}^\alpha x)(t) = f(t, x(t))$. -/
+structure IsNonautonomousCaputoSolOn (α a : ℝ) (I : Set ℝ) (Ω : Set E) (f : ℝ → E → E)
+    (x₀ : E) (x : ℝ → E) : Prop where
+  /-- Initial value at the basepoint `a`. -/
+  init : x a = x₀
+  /-- State-domain invariance on `I`. -/
+  mapsTo : MapsTo x I Ω
+  /-- Absolute continuity on every compact subinterval `[a, T]` with `T ∈ I` and `a ≤ T`. -/
+  ac_on : ∀ T ∈ I, a ≤ T → AbsolutelyContinuousOnInterval x a T
+  /-- Pointwise Riemann–Liouville integrability of `deriv x` at order `1 - α` for `t ∈ I`,
+  `a < t`. -/
+  rlIntegrable_deriv : ∀ t ∈ I, a < t → RiemannLiouvilleIntegrable (1 - α) a (deriv x) t
+  /-- Pointwise Caputo fractional differential equation on `I ∩ (a, ∞)`. -/
+  caputoDeriv_eq : ∀ t ∈ I, a < t → caputoDeriv α a x t = f t (x t)
+
+/-- Definitional unfolding of `IsNonautonomousCaputoSolOn`. -/
+theorem isNonautonomousCaputoSolOn_def (α a : ℝ) (I : Set ℝ) (Ω : Set E) (f : ℝ → E → E)
+    (x₀ : E) (x : ℝ → E) :
+    IsNonautonomousCaputoSolOn α a I Ω f x₀ x ↔
+      x a = x₀ ∧ MapsTo x I Ω ∧ (∀ T ∈ I, a ≤ T → AbsolutelyContinuousOnInterval x a T) ∧
+        (∀ t ∈ I, a < t → RiemannLiouvilleIntegrable (1 - α) a (deriv x) t) ∧
+        (∀ t ∈ I, a < t → caputoDeriv α a x t = f t (x t)) :=
+  ⟨fun h ↦ ⟨h.1, h.2, h.3, h.4, h.5⟩, fun h ↦ ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩⟩
+
+/-- Unfolding characterization of `IsNonautonomousCaputoSolOn`. -/
+@[simp, grind =]
+theorem isNonautonomousCaputoSolOn_iff {α a : ℝ} {I : Set ℝ} {Ω : Set E} {f : ℝ → E → E}
+    {x₀ : E} {x : ℝ → E} :
+    IsNonautonomousCaputoSolOn α a I Ω f x₀ x ↔
+      x a = x₀ ∧ MapsTo x I Ω ∧ (∀ T ∈ I, a ≤ T → AbsolutelyContinuousOnInterval x a T) ∧
+        (∀ t ∈ I, a < t → RiemannLiouvilleIntegrable (1 - α) a (deriv x) t) ∧
+        (∀ t ∈ I, a < t → caputoDeriv α a x t = f t (x t)) :=
+  isNonautonomousCaputoSolOn_def α a I Ω f x₀ x
+
+/-- Every nonautonomous Caputo solution on $I \subseteq [a, \infty)$ is continuous on $I$. -/
+theorem IsNonautonomousCaputoSolOn.continuousOn {α a : ℝ} {I : Set ℝ} {Ω : Set E}
+    {f : ℝ → E → E} {x₀ : E} {x : ℝ → E} (hx : IsNonautonomousCaputoSolOn α a I Ω f x₀ x)
+    (hI : I ⊆ Ici a) : ContinuousOn x I := by
+  intro t ht
+  by_cases hmax : ∀ s ∈ I, s ≤ t
+  · have hsub : I ⊆ Icc a t := fun s hs ↦ ⟨hI hs, hmax s hs⟩
+    have hac : ContinuousOn x (Icc a t) := by
+      simpa only [uIcc_of_le (hI ht)] using (hx.ac_on t ht (hI ht)).continuousOn
+    exact (hac t ⟨hI ht, le_rfl⟩).mono hsub
+  · push Not at hmax
+    obtain ⟨T, hTI, htT⟩ := hmax
+    have hac : ContinuousOn x (Icc a T) := by
+      simpa only [uIcc_of_le (hI hTI)] using (hx.ac_on T hTI (hI hTI)).continuousOn
+    have hnhds : Icc a T ∈ 𝓝[I] t :=
+      mem_of_superset (inter_mem_nhdsWithin I (Iio_mem_nhds htT)) fun s hs ↦ ⟨hI hs.1, hs.2.le⟩
+    exact (hac t ⟨hI ht, htT.le⟩).mono_of_mem_nhdsWithin hnhds
+
+/-- Restriction of `IsNonautonomousCaputoSolOn` to a subset $J \subseteq I$. -/
+theorem IsNonautonomousCaputoSolOn.mono {α a : ℝ} {I J : Set ℝ} {Ω : Set E} {f : ℝ → E → E}
+    {x₀ : E} {x : ℝ → E} (hx : IsNonautonomousCaputoSolOn α a I Ω f x₀ x) (hJI : J ⊆ I) :
+    IsNonautonomousCaputoSolOn α a J Ω f x₀ x where
+  init := hx.init
+  mapsTo := hx.mapsTo.mono_left hJI
+  ac_on T hTJ haT := hx.ac_on T (hJI hTJ) haT
+  rlIntegrable_deriv t htJ hat := hx.rlIntegrable_deriv t (hJI htJ) hat
+  caputoDeriv_eq t htJ hat := hx.caputoDeriv_eq t (hJI htJ) hat
+
+/-- Enlarging the state domain $\Omega \subseteq \Omega'$ of `IsNonautonomousCaputoSolOn`. -/
+theorem IsNonautonomousCaputoSolOn.mono_domain {α a : ℝ} {I : Set ℝ} {Ω Ω' : Set E}
+    {f : ℝ → E → E} {x₀ : E} {x : ℝ → E} (hx : IsNonautonomousCaputoSolOn α a I Ω f x₀ x)
+    (hΩ : Ω ⊆ Ω') : IsNonautonomousCaputoSolOn α a I Ω' f x₀ x :=
+  { hx with mapsTo := hx.mapsTo.mono_right hΩ }
+
+/-- Pointwise congruence of `IsNonautonomousCaputoSolOn` on an order-connected interval $I$
+containing $a$. -/
+theorem IsNonautonomousCaputoSolOn.congr {α a : ℝ} {I : Set ℝ} {Ω : Set E} {f : ℝ → E → E}
+    {x₀ : E} {x y : ℝ → E} (hx : IsNonautonomousCaputoSolOn α a I Ω f x₀ x) (haI : a ∈ I)
+    [hord : OrdConnected I] (hxy : EqOn x y I) :
+    IsNonautonomousCaputoSolOn α a I Ω f x₀ y where
+  init := (hxy haI).symm.trans hx.init
+  mapsTo := hx.mapsTo.congr hxy
+  ac_on T hTI haT := (hx.ac_on T hTI haT).congr
+    (by rw [uIcc_of_le haT]; exact hxy.mono (hord.out haI hTI))
+  rlIntegrable_deriv t htI hat := by
+    have hderiv : EqOn (deriv x) (deriv y) (Ioo a t) :=
+      (hxy.mono (Ioo_subset_Icc_self.trans (hord.out haI htI))).deriv isOpen_Ioo
+    rw [riemannLiouvilleIntegrable_iff]
+    exact (hx.rlIntegrable_deriv t htI hat).congr_fun
+      (fun s hs ↦ by dsimp only; rw [hderiv hs]) measurableSet_Ioo
+  caputoDeriv_eq t htI hat := by
+    have hderiv : EqOn (deriv y) (deriv x) (Ioo a t) :=
+      (hxy.symm.mono (Ioo_subset_Icc_self.trans (hord.out haI htI))).deriv isOpen_Ioo
+    rw [caputoDeriv_def, riemannLiouvilleIntegral_congr hderiv, ← caputoDeriv_def,
+      hx.caputoDeriv_eq t htI hat, hxy htI]
+
+/-- Every nonautonomous Caputo solution on $I$ ($a \in I \subseteq [a, \infty)$) in finite
+dimension is a nonautonomous Volterra integral solution on $I$ (requiring zero regularity on $f$
+beyond the Caputo solution predicate itself). -/
+theorem IsNonautonomousCaputoSolOn.isNonautonomousVolterraSolOn [FiniteDimensional ℝ E]
+    {α a : ℝ} {I : Set ℝ} {Ω : Set E} {f : ℝ → E → E} {x₀ : E} {x : ℝ → E}
+    (hα0 : 0 < α) (hα1 : α < 1) (hx : IsNonautonomousCaputoSolOn α a I Ω f x₀ x)
+    (haI : a ∈ I) [hord : OrdConnected I] (hI : I ⊆ Ici a) :
+    IsNonautonomousVolterraSolOn α a I Ω f x₀ x where
+  continuousOn := hx.continuousOn hI
+  init := hx.init
+  mapsTo := hx.mapsTo
+  volterra_eq t htI hat := by
+    have hinv := ODE.riemannLiouvilleIntegral_caputoDeriv_of_ac hα0 hα1 (hx.ac_on t htI hat)
+      ⟨hat, le_rfl⟩
+    have hcongr : riemannLiouvilleIntegral α a (caputoDeriv α a x) t =
+        riemannLiouvilleIntegral α a (fun s ↦ f s (x s)) t :=
+      riemannLiouvilleIntegral_congr fun s hs ↦
+        hx.caputoDeriv_eq s (hord.out haI htI (Ioo_subset_Icc_self hs)) hs.1
+    rw [hcongr, hx.init] at hinv
+    exact eq_add_of_sub_eq' hinv.symm
+
+private def timeLiftMap (α a T w : ℝ) : ℝ :=
+  min T (a + (Real.Gamma (α + 1) * max w 0) ^ (1 / α))
+
+private lemma timeLiftMap_mem_Icc {α a T : ℝ} (hα : 0 < α) (haT : a ≤ T) (w : ℝ) :
+    timeLiftMap α a T w ∈ Icc a T :=
+  have hG : 0 ≤ Real.Gamma (α + 1) := (Real.Gamma_pos_of_pos (by linarith)).le
+  ⟨le_min haT (le_add_of_nonneg_right (Real.rpow_nonneg (mul_nonneg hG (le_max_right w 0)) _)),
+    min_le_left _ _⟩
+
+private lemma timeLiftMap_rpow_eq {α a T t : ℝ} (hα0 : 0 < α) (ht : t ∈ Icc a T) :
+    timeLiftMap α a T ((t - a) ^ α / Real.Gamma (α + 1)) = t := by
+  have hG : 0 < Real.Gamma (α + 1) := Real.Gamma_pos_of_pos (by positivity)
+  dsimp only [timeLiftMap]
+  rw [max_eq_left (div_nonneg (Real.rpow_nonneg (sub_nonneg.mpr ht.1) _) hG.le),
+    mul_div_cancel₀ _ hG.ne', ← Real.rpow_mul (sub_nonneg.mpr ht.1),
+    mul_one_div_cancel hα0.ne', Real.rpow_one, add_sub_cancel, min_eq_right ht.2]
+
+private lemma locallyLipschitz_timeLiftMap {α a T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) :
+    LocallyLipschitz (timeLiftMap α a T) := by
+  have hG : 0 < Real.Gamma (α + 1) := Real.Gamma_pos_of_pos (by positivity)
+  have hp : 1 < 1 / α := one_lt_one_div hα0 hα1
+  intro w₀
+  let M : ℝ := |w₀| + 1
+  let K : ℝ := Real.Gamma (α + 1) * (1 / α) * (Real.Gamma (α + 1) * M) ^ (1 / α - 1)
+  have hK_nn : 0 ≤ K := by positivity
+  let Knn : ℝ≥0 := ⟨K, hK_nn⟩
+  refine ⟨Knn, Metric.closedBall w₀ 1, Metric.closedBall_mem_nhds w₀ zero_lt_one, ?_⟩
+  have hbd : ∀ {u}, u ∈ Metric.closedBall w₀ 1 → max u 0 ≤ M := fun {u} hu ↦
+    max_le (by linarith [le_abs_self w₀, (abs_sub_le_iff.mp (mem_closedBall_iff_norm.mp hu)).1])
+      (by positivity)
+  have hpow : ∀ {s₁ s₂ : ℝ}, 0 ≤ s₁ → s₁ ≤ s₂ → s₂ ≤ M →
+      (Real.Gamma (α + 1) * s₂) ^ (1 / α) - (Real.Gamma (α + 1) * s₁) ^ (1 / α) ≤
+        K * (s₂ - s₁) := fun {s₁ s₂} hs₁ hs12 hs₂ ↦ by
+    rcases eq_or_lt_of_le hs12 with rfl | hlt
+    · simp
+    · let h : ℝ → ℝ := fun s ↦ (Real.Gamma (α + 1) * s) ^ (1 / α)
+      let h' : ℝ → ℝ := fun s ↦
+        (1 / α) * (Real.Gamma (α + 1) * s) ^ (1 / α - 1) * Real.Gamma (α + 1)
+      obtain ⟨ξ, hξ, hslope⟩ := exists_hasDerivAt_eq_slope h h' hlt
+        ((continuous_const.mul continuous_id).rpow_const
+          fun _ ↦ Or.inr (by positivity)).continuousOn
+        (fun s hs ↦ (((hasDerivAt_id' s).const_mul (Real.Gamma (α + 1))).rpow_const
+          (Or.inl (mul_pos hG (hs₁.trans_lt hs.1)).ne')).congr_deriv (by dsimp [h']; ring))
+      have hξ_le : (Real.Gamma (α + 1) * ξ) ^ (1 / α - 1) ≤
+          (Real.Gamma (α + 1) * M) ^ (1 / α - 1) :=
+        Real.rpow_le_rpow (mul_nonneg hG.le (hs₁.trans hξ.1.le))
+          (mul_le_mul_of_nonneg_left (hξ.2.le.trans hs₂) hG.le) (by linarith)
+      rw [eq_div_iff (sub_pos.mpr hlt).ne'] at hslope
+      calc h s₂ - h s₁ = h' ξ * (s₂ - s₁) := hslope.symm
+        _ ≤ K * (s₂ - s₁) := mul_le_mul_of_nonneg_right (by
+            dsimp only [h', K]
+            exact (mul_le_mul_of_nonneg_right
+              (mul_le_mul_of_nonneg_left hξ_le (by positivity)) hG.le).trans_eq (by ring))
+            (sub_nonneg.mpr hlt.le)
+  intro u hu v hv
+  have hmax : |max u 0 - max v 0| ≤ |u - v| := by
+    simp only [max_def]; split_ifs <;> rw [abs_le] <;> constructor <;>
+      linarith [le_abs_self (u - v), neg_le_abs (u - v)]
+  have hg : |(Real.Gamma (α + 1) * max u 0) ^ (1 / α) -
+      (Real.Gamma (α + 1) * max v 0) ^ (1 / α)| ≤ K * |u - v| := by
+    rcases le_total (max u 0) (max v 0) with h | h
+    · rw [abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr (Real.rpow_le_rpow
+        (mul_nonneg hG.le (le_max_right u 0)) (mul_le_mul_of_nonneg_left h hG.le) (by positivity)))]
+      exact (hpow (le_max_right u 0) h (hbd hv)).trans (by
+        rw [← abs_of_nonneg (sub_nonneg.mpr h), abs_sub_comm]
+        exact mul_le_mul_of_nonneg_left hmax hK_nn)
+    · rw [abs_of_nonneg (sub_nonneg.mpr (Real.rpow_le_rpow
+        (mul_nonneg hG.le (le_max_right v 0)) (mul_le_mul_of_nonneg_left h hG.le) (by positivity)))]
+      exact (hpow (le_max_right v 0) h (hbd hu)).trans (by
+        rw [← abs_of_nonneg (sub_nonneg.mpr h)]
+        exact mul_le_mul_of_nonneg_left hmax hK_nn)
+  rw [edist_dist, edist_dist, Real.dist_eq, Real.dist_eq,
+    ← ENNReal.ofReal_coe_nnreal (p := Knn),
+    show (Knn : ℝ) = K from rfl, ← ENNReal.ofReal_mul hK_nn]
+  refine ENNReal.ofReal_le_ofReal (le_trans ?_ hg)
+  dsimp only [timeLiftMap]; simp only [min_def]; split_ifs <;> rw [abs_le] <;> constructor <;>
+    linarith [le_abs_self ((Real.Gamma (α + 1) * max u 0) ^ (1 / α) -
+      (Real.Gamma (α + 1) * max v 0) ^ (1 / α)), neg_le_abs
+      ((Real.Gamma (α + 1) * max u 0) ^ (1 / α) - (Real.Gamma (α + 1) * max v 0) ^ (1 / α))]
+
+/-- **Volterra-to-Caputo regularity and equivalence on $[a, T]$**: for $0 < \alpha < 1$,
+$a \le T$, and locally Lipschitz $f$ on $[a, T] \times \Omega$ in finite dimension, every Volterra
+solution on $[a, T]$ is a pointwise Caputo solution on $[a, T]$ and $C^1$ on $(a, T]$ if $a < T$.
+-/
+theorem IsNonautonomousVolterraSolOn.exists_contDiffOn_and_isNonautonomousCaputoSolOn_Icc
+    [FiniteDimensional ℝ E] {α a T : ℝ} {Ω : Set E} {f : ℝ → E → E} {x₀ : E} {x : ℝ → E}
+    (hα0 : 0 < α) (hα1 : α < 1) (haT : a ≤ T)
+    (hf : LocallyLipschitzOn (Icc a T ×ˢ Ω) (Function.uncurry f))
+    (hx : IsNonautonomousVolterraSolOn α a (Icc a T) Ω f x₀ x) :
+    IsNonautonomousCaputoSolOn α a (Icc a T) Ω f x₀ x ∧ (a < T → ContDiffOn ℝ 1 x (Ioc a T)) := by
+  let F : ℝ × E → ℝ × E := fun z ↦ (1, f (timeLiftMap α a T z.1) z.2)
+  have hF_lip : LocallyLipschitzOn (Set.univ ×ˢ Ω) F := by
+    let ψ : ℝ × E → ℝ × E := fun z ↦ (timeLiftMap α a T z.1, z.2)
+    have hψ : LocallyLipschitz ψ :=
+      ((locallyLipschitz_timeLiftMap hα0 hα1).comp
+        (ContinuousLinearMap.fst ℝ ℝ E).lipschitzWith.locallyLipschitz).prodMk
+        (ContinuousLinearMap.snd ℝ ℝ E).lipschitzWith.locallyLipschitz
+    intro z₀ hz₀
+    obtain ⟨K₁, t₁, ht₁, hK₁⟩ := @hf (ψ z₀) ⟨timeLiftMap_mem_Icc hα0 haT z₀.1, hz₀.2⟩
+    obtain ⟨K₂, t₂, ht₂, hK₂⟩ := hψ z₀
+    obtain ⟨u, hu_open, hzu, hu_sub⟩ := mem_nhdsWithin.mp ht₁
+    refine ⟨K₁ * K₂, (t₂ ∩ ψ ⁻¹' u) ∩ (Set.univ ×ˢ Ω), inter_mem (inter_mem
+      (mem_nhdsWithin_of_mem_nhds ht₂) (mem_nhdsWithin_of_mem_nhds
+        ((hu_open.preimage hψ.continuous).mem_nhds hzu))) self_mem_nhdsWithin,
+      fun u' hu' v' hv' ↦ ?_⟩
+    have hmem : ∀ {w}, w ∈ (t₂ ∩ ψ ⁻¹' u) ∩ (Set.univ ×ˢ Ω) → ψ w ∈ t₁ := fun {w} hw ↦
+      hu_sub ⟨hw.1.2, timeLiftMap_mem_Icc hα0 haT w.1, hw.2.2⟩
+    have hstep : edist (f (timeLiftMap α a T u'.1) u'.2) (f (timeLiftMap α a T v'.1) v'.2) ≤
+        ↑(K₁ * K₂) * edist u' v' := by
+      rw [ENNReal.coe_mul, mul_assoc]
+      exact (hK₁ (hmem hu') (hmem hv')).trans
+        (mul_le_mul_of_nonneg_left (hK₂ hu'.1.1 hv'.1.1) zero_le)
+    simpa only [F, Prod.edist_eq, edist_self, max_eq_right zero_le] using hstep
+  let z : ℝ → ℝ := fun t ↦ (t - a) ^ α / Real.Gamma (α + 1)
+  let Y : ℝ → ℝ × E := fun t ↦ (z t, x t)
+  have hz_cont : ContinuousOn z (Icc a T) :=
+    ((continuousOn_id.sub continuousOn_const).rpow_const fun _ _ ↦ Or.inr hα0.le).div_const _
+  have hY_vol : ODE.IsVolterraCaputoSolutionOn α a (Icc a T) (Set.univ ×ˢ Ω) F (0, x₀) Y := by
+    refine ⟨hz_cont.prodMk hx.continuousOn, ?_,
+      fun t ht ↦ ⟨trivial, hx.mapsTo ht⟩, fun t ht hat ↦ ?_⟩
+    · simp [Y, z, hx.init, Real.zero_rpow hα0.ne']
+    · have hFY_int : RiemannLiouvilleIntegrable α a (F ∘ Y) t :=
+        ((hF_lip.continuousOn.comp (hz_cont.prodMk hx.continuousOn) fun s hs ↦
+          ⟨trivial, hx.mapsTo hs⟩).mono (Icc_subset_Icc_right ht.2)).riemannLiouvilleIntegrable hα0
+      have h1 : (riemannLiouvilleIntegral α a (F ∘ Y) t).1 = z t := by
+        change ContinuousLinearMap.fst ℝ ℝ E (riemannLiouvilleIntegral α a (F ∘ Y) t) = z t
+        rw [← ODE.riemannLiouvilleIntegral_comp_continuousLinearMap _ hFY_int]
+        change riemannLiouvilleIntegral α a (fun _ ↦ (1 : ℝ)) t = z t
+        rw [riemannLiouvilleIntegral_const hα0 hat (1 : ℝ), smul_eq_mul, mul_one]
+      have h2 : (riemannLiouvilleIntegral α a (F ∘ Y) t).2 =
+          riemannLiouvilleIntegral α a (fun s ↦ f s (x s)) t := by
+        change ContinuousLinearMap.snd ℝ ℝ E (riemannLiouvilleIntegral α a (F ∘ Y) t) = _
+        rw [← ODE.riemannLiouvilleIntegral_comp_continuousLinearMap _ hFY_int]
+        exact riemannLiouvilleIntegral_congr fun s hs ↦ by
+          dsimp [Function.comp_apply, F, Y, z]
+          rw [timeLiftMap_rpow_eq hα0 ⟨hs.1.le, hs.2.le.trans ht.2⟩]
+      ext <;> simp [Y, h1, h2, hx.volterra_eq t ht hat]
+  have hY_cap := hY_vol.isCaputoSolutionOn_Icc hα0 hα1 haT hF_lip
+  let sndL := ContinuousLinearMap.snd ℝ ℝ E
+  refine ⟨⟨hx.init, hx.mapsTo, fun T' hT' haT' ↦
+      sndL.lipschitzWith.comp_absolutelyContinuousOnInterval (hY_cap.ac_on T' hT' haT'),
+    fun t ht hat ↦ (ODE.caputoDeriv_comp_continuousLinearMap sndL (hY_cap.ac_on t ht hat.le)
+      ⟨hat, le_rfl⟩ (hY_cap.rlIntegrable_deriv t ht hat)).1, fun t ht hat ↦ ?_⟩,
+    fun hlt ↦ sndL.contDiff.comp_contDiffOn
+      (hY_vol.contDiffOn_Ioc_and_norm_deriv_le hα0 hα1 hlt hF_lip).1⟩
+  have hcomp := (ODE.caputoDeriv_comp_continuousLinearMap sndL (hY_cap.ac_on t ht hat.le)
+    ⟨hat, le_rfl⟩ (hY_cap.rlIntegrable_deriv t ht hat)).2
+  change caputoDeriv α a x t = f t (x t)
+  rw [show x = sndL ∘ Y from rfl, hcomp, hY_cap.caputoDeriv_eq t ht hat]
+  exact congrArg (fun s ↦ f s (x t)) (timeLiftMap_rpow_eq hα0 ht)
+
+/-- Volterra-to-Caputo implication on $[a, T]$ for $0 < \alpha < 1$. -/
+theorem IsNonautonomousVolterraSolOn.isNonautonomousCaputoSolOn_Icc [FiniteDimensional ℝ E]
+    {α a T : ℝ} {Ω : Set E} {f : ℝ → E → E} {x₀ : E} {x : ℝ → E}
+    (hα0 : 0 < α) (hα1 : α < 1) (haT : a ≤ T)
+    (hf : LocallyLipschitzOn (Icc a T ×ˢ Ω) (Function.uncurry f))
+    (hx : IsNonautonomousVolterraSolOn α a (Icc a T) Ω f x₀ x) :
+    IsNonautonomousCaputoSolOn α a (Icc a T) Ω f x₀ x :=
+  (hx.exists_contDiffOn_and_isNonautonomousCaputoSolOn_Icc hα0 hα1 haT hf).1
+
+/-- Volterra-to-Caputo implication on $[a, \infty)$ for $0 < \alpha < 1$. -/
+theorem IsNonautonomousVolterraSolOn.isNonautonomousCaputoSolOn_Ici [FiniteDimensional ℝ E]
+    {α a : ℝ} {Ω : Set E} {f : ℝ → E → E} {x₀ : E} {x : ℝ → E}
+    (hα0 : 0 < α) (hα1 : α < 1)
+    (hf : LocallyLipschitzOn (Ici a ×ˢ Ω) (Function.uncurry f))
+    (hx : IsNonautonomousVolterraSolOn α a (Ici a) Ω f x₀ x) :
+    IsNonautonomousCaputoSolOn α a (Ici a) Ω f x₀ x where
+  init := hx.init
+  mapsTo := hx.mapsTo
+  ac_on _ _hT haT := ((hx.mono Icc_subset_Ici_self).isNonautonomousCaputoSolOn_Icc hα0 hα1 haT
+    (hf.mono (prod_mono Icc_subset_Ici_self Subset.rfl))).ac_on _ ⟨haT, le_rfl⟩ haT
+  rlIntegrable_deriv _ _ht hat := ((hx.mono Icc_subset_Ici_self).isNonautonomousCaputoSolOn_Icc
+    hα0 hα1 hat.le (hf.mono (prod_mono Icc_subset_Ici_self Subset.rfl))).rlIntegrable_deriv
+    _ ⟨hat.le, le_rfl⟩ hat
+  caputoDeriv_eq _ _ht hat := ((hx.mono Icc_subset_Ici_self).isNonautonomousCaputoSolOn_Icc
+    hα0 hα1 hat.le (hf.mono (prod_mono Icc_subset_Ici_self Subset.rfl))).caputoDeriv_eq
+    _ ⟨hat.le, le_rfl⟩ hat
+
+/-- **Exact equivalence between pointwise Caputo and mild Volterra solutions on $[a, T]$**
+($a \le T$, $0 < \alpha < 1$, locally Lipschitz $f$ on $[a, T] \times \Omega$). -/
+theorem isNonautonomousCaputoSolOn_Icc_iff_isNonautonomousVolterraSolOn [FiniteDimensional ℝ E]
+    {α a T : ℝ} {Ω : Set E} {f : ℝ → E → E} {x₀ : E} {x : ℝ → E}
+    (hα0 : 0 < α) (hα1 : α < 1) (haT : a ≤ T)
+    (hf : LocallyLipschitzOn (Icc a T ×ˢ Ω) (Function.uncurry f)) :
+    IsNonautonomousCaputoSolOn α a (Icc a T) Ω f x₀ x ↔
+      IsNonautonomousVolterraSolOn α a (Icc a T) Ω f x₀ x :=
+  ⟨fun hx ↦ hx.isNonautonomousVolterraSolOn hα0 hα1 ⟨le_rfl, haT⟩ Icc_subset_Ici_self,
+   fun hx ↦ hx.isNonautonomousCaputoSolOn_Icc hα0 hα1 haT hf⟩
+
+/-- **Exact equivalence between pointwise Caputo and mild Volterra solutions on $[a, \infty)$**
+($0 < \alpha < 1$, locally Lipschitz $f$ on $[a, \infty) \times \Omega$). -/
+theorem isNonautonomousCaputoSolOn_Ici_iff_isNonautonomousVolterraSolOn [FiniteDimensional ℝ E]
+    {α a : ℝ} {Ω : Set E} {f : ℝ → E → E} {x₀ : E} {x : ℝ → E}
+    (hα0 : 0 < α) (hα1 : α < 1)
+    (hf : LocallyLipschitzOn (Ici a ×ˢ Ω) (Function.uncurry f)) :
+    IsNonautonomousCaputoSolOn α a (Ici a) Ω f x₀ x ↔
+      IsNonautonomousVolterraSolOn α a (Ici a) Ω f x₀ x :=
+  ⟨fun hx ↦ hx.isNonautonomousVolterraSolOn hα0 hα1 self_mem_Ici Subset.rfl,
+   fun hx ↦ hx.isNonautonomousCaputoSolOn_Ici hα0 hα1 hf⟩
+
+/-- **Lemma 2.1 (Global Caputo existence and uniqueness on `[a, T]` for `0 < α < 1`)**. -/
+theorem existsUnique_globalNonautonomousCaputo_Icc [FiniteDimensional ℝ E] {α a T : ℝ} {L : ℝ≥0}
+    {f : ℝ → E → E} {x₀ : E} (hα0 : 0 < α) (hα1 : α < 1) (haT : a ≤ T)
+    (hf_loc : LocallyLipschitzOn (Icc a T ×ˢ Set.univ) (Function.uncurry f))
+    (hf_lip : ∀ t ∈ Icc a T, LipschitzWith L (f t)) :
+    ∃ x : ℝ → E, IsNonautonomousCaputoSolOn α a (Icc a T) Set.univ f x₀ x ∧
+      ∀ y : ℝ → E, IsNonautonomousCaputoSolOn α a (Icc a T) Set.univ f x₀ y →
+        EqOn y x (Icc a T) := by
+  have hf_cont : ∀ y : E, ContinuousOn (fun t ↦ f t y) (Icc a T) := fun y ↦
+    hf_loc.continuousOn.comp (continuousOn_id.prodMk continuousOn_const) fun t ht ↦ ⟨ht, trivial⟩
+  obtain ⟨x, hx_vol, hx_uniq⟩ :=
+    existsUnique_globalNonautonomousVolterra_Icc hα0 haT hf_cont hf_lip
+  exact ⟨x, hx_vol.isNonautonomousCaputoSolOn_Icc hα0 hα1 haT hf_loc, fun y hy ↦
+    hx_uniq y (hy.isNonautonomousVolterraSolOn hα0 hα1 ⟨le_rfl, haT⟩ Icc_subset_Ici_self)⟩
+
+/-- **Lemma 2.1 (Local Caputo existence and uniqueness on `[t₀, T₁]` for `0 < α < 1`)**. -/
+theorem existsUnique_localNonautonomousCaputo_Icc [FiniteDimensional ℝ E] {α t₀ T T₁ r M : ℝ}
+    {L : ℝ≥0} {Ω : Set E} {f : ℝ → E → E} {x₀ : E} (hα0 : 0 < α) (hα1 : α < 1)
+    (ht₀T₁ : t₀ < T₁) (hT₁T : T₁ ≤ T) (hr : 0 ≤ r) (hM : 0 ≤ M)
+    (hball : Metric.closedBall x₀ r ⊆ Ω)
+    (hf_loc : LocallyLipschitzOn (Icc t₀ T ×ˢ Metric.closedBall x₀ r) (Function.uncurry f))
+    (hf_lip : ∀ t ∈ Icc t₀ T, LipschitzOnWith L (f t) (Metric.closedBall x₀ r))
+    (hf_bound : ∀ t ∈ Icc t₀ T, ∀ y ∈ Metric.closedBall x₀ r, ‖f t y‖ ≤ M)
+    (h_rad : M * (T₁ - t₀) ^ α / Real.Gamma (α + 1) ≤ r) :
+    ∃ x : ℝ → E,
+      IsNonautonomousCaputoSolOn α t₀ (Icc t₀ T₁) (Metric.closedBall x₀ r) f x₀ x ∧
+      IsNonautonomousCaputoSolOn α t₀ (Icc t₀ T₁) Ω f x₀ x ∧
+      (∀ y : ℝ → E,
+        IsNonautonomousCaputoSolOn α t₀ (Icc t₀ T₁) (Metric.closedBall x₀ r) f x₀ y →
+        EqOn y x (Icc t₀ T₁)) := by
+  have hf_cont : ∀ y ∈ Metric.closedBall x₀ r, ContinuousOn (fun t ↦ f t y) (Icc t₀ T) :=
+    fun y hy ↦ hf_loc.continuousOn.comp (continuousOn_id.prodMk continuousOn_const)
+      fun t ht ↦ ⟨ht, hy⟩
+  obtain ⟨x, hx_ball, _, hx_uniq, _⟩ := existsUnique_localNonautonomousVolterra_Icc hα0 ht₀T₁ hT₁T
+    hr hM hball hf_cont hf_lip hf_bound h_rad
+  have hx_cap := hx_ball.isNonautonomousCaputoSolOn_Icc hα0 hα1 ht₀T₁.le
+    (hf_loc.mono (prod_mono (Icc_subset_Icc_right hT₁T) Subset.rfl))
+  exact ⟨x, hx_cap, hx_cap.mono_domain hball, fun y hy ↦
+    hx_uniq y (hy.isNonautonomousVolterraSolOn hα0 hα1 ⟨le_rfl, ht₀T₁.le⟩ Icc_subset_Ici_self)⟩
+
 end VolterraSolutions
 
 /-! ### Linear Caputo–Matignon Stability and Nonlinear Non-Hyperbolic Counterexample -/
@@ -1102,34 +1467,25 @@ theorem not_lemma_2_2_nonlinear_iff_at_zero_eigenvalue :
       have hg_nonpos : ∀ s ∈ interior (Icc 0 T), 2 * x s * f (x s) ≤ 0 := fun s _ ↦ by
         have hfac : 2 * x s * f (x s) = -2 * ((x s) ^ 2) ^ 2 := by dsimp [f]; ring
         rw [hfac]; nlinarith [sq_nonneg ((x s) ^ 2)]
-      have hanti := antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc 0 T) hg_cont hg_deriv
-        hg_nonpos
-      have hgle : g t ≤ g 0 := hanti ⟨le_rfl, ht_pos.le⟩ ⟨ht_pos.le, le_rfl⟩ ht_pos.le
-      dsimp only [g] at hgle
-      rw [hx.init] at hgle
-      exact sq_le_sq.mp hgle
+      have hgle := antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc 0 T) hg_cont hg_deriv
+        hg_nonpos ⟨le_rfl, ht_pos.le⟩ ⟨ht_pos.le, le_rfl⟩ ht_pos.le
+      dsimp only [g] at hgle; rw [hx.init] at hgle; exact sq_le_sq.mp hgle
   have h1 : let x1 : ℝ → ℝ := fun t ↦ (1 + 2 * t) ^ (-(1 / 2 : ℝ))
       x1 0 = 1 ∧ (∀ t ≥ 0, HasDerivAt x1 (f (x1 t)) t) ∧ Tendsto x1 atTop (𝓝 0) := by
     obtain ⟨_, hxd, _, htend⟩ := hcurve_pos 1 zero_lt_one
     have heq : (fun s : ℝ ↦ ((1 : ℝ)⁻¹ ^ 2 + 2 * s) ^ (-(1 / 2 : ℝ))) =
-        fun s ↦ (1 + 2 * s) ^ (-(1 / 2 : ℝ)) := by
-      ext s; norm_num
-    refine ⟨by norm_num, fun t ht ↦ ?_, ?_⟩
-    · simpa [heq] using (hxd t ht).2
-    · simpa [heq] using htend
+        fun s ↦ (1 + 2 * s) ^ (-(1 / 2 : ℝ)) := by ext s; norm_num
+    exact ⟨by norm_num, fun t ht ↦ by simpa [heq] using (hxd t ht).2, by simpa [heq] using htend⟩
   have hall_tend : ∀ {x₀ : ℝ} {x : ℝ → ℝ},
       IsNonautonomousVolterraSolOn 1 0 (Ici 0) Set.univ (fun _ y ↦ f y) x₀ x →
       Tendsto x atTop (𝓝 0) := fun {x₀ x} hx ↦ by
     obtain ⟨x_ex, hx_ex, htend_ex⟩ := hcurve_all x₀
     exact htend_ex.congr' (by
-      filter_upwards [eventually_ge_atTop (0 : ℝ)] with t ht
-      exact (huniq hx_ex hx ht).symm)
-  refine ⟨fun _ _ ↦ by dsimp only [f]; norm_num, hderiv0, hJ_not, hJ_not_hurwitz, h1, ?_,
+      filter_upwards [eventually_ge_atTop (0 : ℝ)] with t ht; exact (huniq hx_ex hx ht).symm)
+  refine ⟨fun _ _ ↦ by dsimp only [f]; norm_num, hderiv0, hJ_not, hJ_not_hurwitz, h1, fun x₀ ↦ by
+      obtain ⟨x_ex, hx_ex, _⟩ := hcurve_all x₀; exact ⟨x_ex, hx_ex, fun y hy ↦ huniq hx_ex hy⟩,
     fun x₀ x hx ↦ ⟨hlyap hx, hall_tend hx⟩,
     fun ε hε ↦ ⟨ε, hε, fun x₀ x hx₀ hx ↦ ⟨fun t ht ↦ (hlyap hx t ht).trans_lt hx₀, hall_tend hx⟩⟩⟩
-  intro x₀
-  obtain ⟨x_ex, hx_ex, _⟩ := hcurve_all x₀
-  exact ⟨x_ex, hx_ex, fun y hy ↦ huniq hx_ex hy⟩
 
 end
 

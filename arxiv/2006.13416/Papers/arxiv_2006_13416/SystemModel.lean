@@ -515,8 +515,7 @@ theorem sharedOutputAt_eq_state {n p m : Type*} [Fintype n] [Fintype p] [Fintype
     (mech : PrivacyMechanism p m) (C : Matrix p n ℝ) (x : n → ℝ) (v : p → ℝ) (rTil : m → ℝ) :
     sharedOutputAt mech (C *ᵥ x + v) rTil =
       (mech.S * C) *ᵥ x + (mech.S *ᵥ v + rTil) := by
-  simp only [sharedOutputAt_def, mulVec_add, mulVec_mulVec]
-  abel
+  rw [sharedOutputAt_def mech (C *ᵥ x + v) rTil, mulVec_add, mulVec_mulVec, add_assoc]
 
 private theorem posSemidef_one_kronecker {ι κ : Type*} [Finite ι] [Finite κ] [DecidableEq ι]
     {M : Matrix κ κ ℝ} (hM : M.PosSemidef) :

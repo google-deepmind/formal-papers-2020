@@ -79,7 +79,7 @@ See `README.md` (`## Formalization Notes`) for the Section IV.A undiscounted con
 the nilpotent guard `ρ(K) = 0`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Topology
 open scoped Matrix NNReal ENNReal
@@ -92,7 +92,7 @@ open scoped Matrix.Norms.Frobenius
 
 /-- The spectral radius of a `d × d` real matrix `K`, defined as the real value of the complex
 spectral radius of its complexification `K.map (algebraMap ℝ ℂ)`. -/
-noncomputable def matrixSpectralRadius {d : ℕ} (K : Matrix (Fin d) (Fin d) ℝ) : ℝ :=
+@[expose] noncomputable def matrixSpectralRadius {d : ℕ} (K : Matrix (Fin d) (Fin d) ℝ) : ℝ :=
   (spectralRadius ℂ (K.map (algebraMap ℝ ℂ))).toReal
 
 /-- Definitional equation for `matrixSpectralRadius`. -/
@@ -337,7 +337,7 @@ theorem tendsto_discounted_pow_zero {d : ℕ} {lambda : ℝ}
 /-- The infinite-horizon discounted Koopman Gram matrix of two `d × d` real Koopman operator
 approximations `K₁` and `K₂` with discount rate `lambda`:
 `∑' t : ℕ, Real.exp (-lambda * t) • ((K₁ ^ t)ᵀ * (K₂ ^ t))`. -/
-noncomputable def infKoopmanGram {d : ℕ} (lambda : ℝ)
+@[expose] noncomputable def infKoopmanGram {d : ℕ} (lambda : ℝ)
     (K₁ K₂ : Matrix (Fin d) (Fin d) ℝ) : Matrix (Fin d) (Fin d) ℝ :=
   ∑' t : ℕ, Real.exp (-lambda * (t : ℝ)) • ((K₁ ^ t)ᵀ * (K₂ ^ t))
 
@@ -351,7 +351,7 @@ theorem infKoopmanGram_def {d : ℕ} (lambda : ℝ)
 /-- The order-`m` infinite-horizon discounted Koopman kernel of `K₁` and `K₂` with discount rate
 `lambda`, defined as the trace of the order-`m` compound matrix of `infKoopmanGram lambda K₁ K₂`.
 -/
-noncomputable def infKoopmanKernel (m : ℕ) {d : ℕ} (lambda : ℝ)
+@[expose] noncomputable def infKoopmanKernel (m : ℕ) {d : ℕ} (lambda : ℝ)
     (K₁ K₂ : Matrix (Fin d) (Fin d) ℝ) : ℝ :=
   (Matrix.compound m (infKoopmanGram lambda K₁ K₂)).trace
 

@@ -22,12 +22,12 @@ import TauCeti.Topology.Algebra.Module.WeakSpace
 /-!
 # Existence and Uniqueness for Fractional Impulsive Differential Hemivariational Inequalities
 
-This module formalizes Section 3 (`\label{sec.3}`, lines 364–520 of `main.tex`) of
+This module formalizes Section 3 (lines 364–520 of `main.tex`) of
 Weng–Chen–Huang–O'Regan (`arXiv:2011.07789v1`), establishing unique solvability, Lipschitz
 dependence, and joint `(t, g)` continuity for the parametric hemivariational inclusion
-(`\label{l3.3rf,e1.sd2}`) under `(HA)`, `(HN)`, `(HJ)`, `(Hg)`, `(HO)` alone, and proving
+(Lemma 3.1, Eq. (1)) under `(HA)`, `(HN)`, `(HJ)`, `(Hg)`, `(HO)` alone, and proving
 existence and uniqueness of mild and regularized Caputo differential solutions to Problem 2.1
-(`\label{hv+zxdl}`).
+(Theorem 3.1).
 
 ## Main declarations
 
@@ -37,23 +37,23 @@ existence and uniqueness of mild and regularized Caputo differential solutions t
 * `Papers.«arxiv-2011.07789».existsUnique_hemivariational_inclusion_pointwise`: unique pointwise
   solvability of `A(t, y_t) + N^* ∂_C J(t, N y_t) ∋ g(t, z_t)` for fixed `(t, z_t) ∈ [0, T] × Z₁`.
 * `Papers.«arxiv-2011.07789».hemivariational_inclusion_lipschitz_pointwise`: Lipschitz estimate
-  `‖y₁ - y₂‖ ≤ (m_g / (m_A - c_J ‖N‖²)) ‖z₁ - z₂‖` (`\label{e3.04a}`).
+  `‖y₁ - y₂‖ ≤ (m_g / (m_A - c_J ‖N‖²)) ‖z₁ - z₂‖` (Eq. (4) of Section 3).
 * `Papers.«arxiv-2011.07789».pointwiseInclusionSol`,
   `Papers.«arxiv-2011.07789».continuousOn_pointwiseInclusionSol_of_continuousOn`,
   `Papers.«arxiv-2011.07789».inclusionSolOp`,
-  `Papers.«arxiv-2011.07789».existsUnique_hemivariational_inclusion`: Lemma 3.1
-  (`\label{l3.3rf,e1.sd2}`) in `ImpulsiveCont`.
+  `Papers.«arxiv-2011.07789».existsUnique_hemivariational_inclusion`: Lemma 3.1 (Eq. (1))
+  in `ImpulsiveCont`.
 * `Papers.«arxiv-2011.07789».existsUnique_fidhvi`,
   `Papers.«arxiv-2011.07789».existsUnique_fidhvi_diff`,
-  `Papers.«arxiv-2011.07789».existsUnique_fidhvi_of_strong`: Theorem 3.1 (`\label{hv+zxdl}`).
+  `Papers.«arxiv-2011.07789».existsUnique_fidhvi_of_strong`: Theorem 3.1.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2011.07789v1`, Section 3 `\label{sec.3}`):
-  - Lemma 3.1 (`\label{l3.3rf}`, `\label{e1.sd2}`, `\label{e3.04a}`):
+* `main.tex` (`arXiv:2011.07789v1`, Section 3):
+  - Lemma 3.1 (Eqs. (1) and (4) of Section 3):
     `existsUnique_hemivariational_inclusion_pointwise`,
     `hemivariational_inclusion_lipschitz_pointwise`, `existsUnique_hemivariational_inclusion`.
-  - Theorem 3.1 (`\label{hv+zxdl}`): `existsUnique_fidhvi`, `existsUnique_fidhvi_diff`,
+  - Theorem 3.1: `existsUnique_fidhvi`, `existsUnique_fidhvi_diff`,
     `existsUnique_fidhvi_of_strong`.
 -/
 
@@ -807,7 +807,7 @@ theorem continuousOn_loadInclusionSol {m : ℕ} {g : ImpulseGrid m}
 
 end Helpers
 
-/-! ### 2. Lemma 3.1: Parametric Hemivariational Inclusion (`\label{l3.3rf,e1.sd2}`) -/
+/-! ### 2. Lemma 3.1: Parametric Hemivariational Inclusion (Eq. (1) of Section 3) -/
 
 section Lemma31
 
@@ -817,7 +817,7 @@ variable [NormedAddCommGroup Z₁]
 variable [NormedAddCommGroup Z₂] [NormedSpace ℝ Z₂]
 variable [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
-/-- **Lipschitz dependence for the pointwise hemivariational inclusion (`\label{e3.04a}`)**:
+/-- **Lipschitz dependence for the pointwise hemivariational inclusion (Eq. (4) of Section 3)**:
 if `y₁, y₂ ∈ Z₂` solve `A(t, yᵢ) + N^* ∂_C J(t, N yᵢ) ∋ g(t, zᵢ)` for `i = 1, 2` at `t ∈ [0, T]`,
 then `‖y₁ - y₂‖ ≤ (m_g / (m_A - c_J ‖N‖²)) ‖z₁ - z₂‖`. -/
 theorem hemivariational_inclusion_lipschitz_pointwise
@@ -1014,7 +1014,7 @@ theorem inclusionSolOp_spec
   rw [inclusionSolOp_apply hrefl₂ hreflY hA hN hJ hg hsmall z ht]
   exact pointwiseInclusionSol_spec hrefl₂ hreflY hA hN hJ hg hsmall ht (z t)
 
-/-- **Lemma 3.1 (`\label{l3.3rf,e1.sd2}`)**: for any `z : ImpulsiveCont g Z₁`, there exists a
+/-- **Lemma 3.1 (Eq. (1) of Section 3)**: for any `z : ImpulsiveCont g Z₁`, there exists a
 unique `y : ImpulsiveCont g Z₂` solving `A(t, y(t)) + N^* ∂_C J(t, N y(t)) ∋ g(t, z(t))` for all
 `t ∈ [0, T]`, and solutions `y₁, y₂` corresponding to `z₁, z₂` satisfy
 `‖y₁(t) - y₂(t)‖ ≤ (m_g / (m_A - c_J ‖N‖²)) ‖z₁(t) - z₂(t)‖` for all `t ∈ [0, T]`. -/
@@ -1049,7 +1049,7 @@ theorem existsUnique_hemivariational_inclusion
 
 end Lemma31
 
-/-! ### 3. Theorem 3.1: Existence and Uniqueness for FIDHVI (`\label{hv+zxdl}`) -/
+/-! ### 3. Theorem 3.1: Existence and Uniqueness for FIDHVI -/
 
 section Theorem31
 
@@ -1059,7 +1059,7 @@ variable [NormedAddCommGroup Z₁] [NormedSpace ℝ Z₁] [CompleteSpace Z₁]
 variable [NormedAddCommGroup Z₂] [NormedSpace ℝ Z₂] [TopologicalSpace.SeparableSpace Z₂]
 variable [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
-/-- **Theorem 3.1 (`\label{hv+zxdl}`, mild integral-inclusion formulation)**: under hypotheses
+/-- **Theorem 3.1 (mild integral-inclusion formulation)**: under hypotheses
 `(HA)`, `(Hf)`, `(HN)`, `(HJ)`, `(Hg)`, `(HO)`, for any initial state `z₀ : Z₁` and impulse maps
 `Θ : Fin m → Z₁ → Z₁`, Problem 2.1 admits a unique mild solution
 `(z, y) : ImpulsiveCont g Z₁ × ImpulsiveCont g Z₂`. -/
@@ -1164,7 +1164,7 @@ theorem existsUnique_fidhvi
       rw [hy'_eq t ht, hz'_eq, inclusionSolOp_apply hrefl₂ hreflY hA hN hJ hg hsmall z_sol ht]
     exact Prod.ext hz'_eq hy'_imp
 
-/-- **Theorem 3.1 (`\label{hv+zxdl}`) under literal printed `(HN)` (`HypNStrong`)**:
+/-- **Theorem 3.1 under literal printed `(HN)` (`HypNStrong`)**:
 immediate specialization of `existsUnique_fidhvi` when `N` is both compact and surjective. -/
 theorem existsUnique_fidhvi_of_strong
     (hrefl₂ : Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ Z₂))
@@ -1179,8 +1179,8 @@ theorem existsUnique_fidhvi_of_strong
       IsFIDHVIMildSolution κ z₀ Θ f A N J gOp sol.1 sol.2 :=
   existsUnique_fidhvi hrefl₂ hreflY hA hf (hypN_iff.mpr (hypNStrong_iff.mp hN).1) hJ hg hO Θ z₀
 
-/-- **Theorem 3.1 (`\label{hv+zxdl}`) in regularized Caputo differential form
-(`IsFIDHVIDiffSolution`)**: under `(HA)`, `(Hf)`, `(HN)`, `(HJ)`, `(Hg)`, `(HO)` alone, for any
+/-- **Theorem 3.1 in regularized Caputo differential form (`IsFIDHVIDiffSolution`)**:
+under `(HA)`, `(Hf)`, `(HN)`, `(HJ)`, `(Hg)`, `(HO)` alone, for any
 initial state `z₀ : Z₁` and impulse maps `Θ : Fin m → Z₁ → Z₁`, Problem 2.1 admits a unique
 regularized Caputo differential solution `(z, y) : ImpulsiveCont g Z₁ × ImpulsiveCont g Z₂`. -/
 theorem existsUnique_fidhvi_diff

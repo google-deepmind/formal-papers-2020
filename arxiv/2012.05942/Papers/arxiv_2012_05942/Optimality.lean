@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Chin-Wei Huang, Ricky T. Q. Chen, Christos
    Tsirigotis, Aaron Courville, "Convex Potential Flows: Universal Probability Distributions
-   with Optimal Transport and Convex Optimization", arXiv:2012.05942 (v1),
+   with Optimal Transport and Convex Optimization", arXiv:2012.05942 (v2),
    https://arxiv.org/abs/2012.05942. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -29,12 +29,12 @@ import TauCeti.MeasureTheory.OptimalTransport.Brenier
 import TauCeti.Probability.Distributions.Gaussian.Density
 
 /-!
-# Optimality of Convex Potential Flows (`arXiv:2012.05942v1`)
+# Optimality of Convex Potential Flows (`arXiv:2012.05942v2`)
 
-Complete formalization of Theorem 3 (`thm:optimal`) and Appendix C (`app:optim`) of
-`arXiv:2012.05942v1` under standard Lean axioms, establishing that distributional matching by
-convergent sequences of differentiable convex potentials uniquely recovers the quadratic optimal
-transport map almost surely.
+Complete formalization of Section 4, Theorem 4 (`main.tex:508-512`) and Appendix D
+(`appendix/optimality_proof.tex:1-39`) of `arXiv:2012.05942v2` under standard Lean axioms,
+establishing that distributional matching by convergent sequences of differentiable convex
+potentials uniquely recovers the quadratic optimal transport map almost surely.
 
 ## Main declarations
 
@@ -60,8 +60,8 @@ transport map almost surely.
     `Papers.arxiv_2012_05942.hasLaw_limit_of_ae_tendsto_and_tendstoInDistribution`:
     Lévy–Prokhorov triangle inequality and identification `levyProkhorovDist (P.map W_inf) ν = 0`
     and `HasLaw W_inf ν P` from almost-sure and distributional convergence.
-- **Theorem 3 — Optimality of CP-Flows and Non-Convex Counterexample**:
-  - `Papers.arxiv_2012_05942.thm_optimal_ereal`, `Papers.arxiv_2012_05942.thm_optimal`:
+- **Section 4, Theorem 4 — Optimality of CP-Flows and Non-Convex Counterexample**:
+  - `Papers.arxiv_2012_05942.thm_optimal`, `Papers.arxiv_2012_05942.thm_optimal_ereal`:
     Monge–Kantorovich optimality of `∇ F_inf` and both `μ`-almost-everywhere and `P`-almost-sure
     gradient convergence `∇ F_n → ∇ G`.
   - `Papers.arxiv_2012_05942.exists_not_ae_eq_without_convex`: sharpness counterexample on
@@ -74,20 +74,20 @@ transport map almost surely.
 
 ## Source correspondence
 
-- `appendix/optimality_proof.tex` lines 5–17: `integral_norm_sub_sq_eq_moments_sub_two_inner`,
-  `fenchelYoung_eq_of_convexOn_differentiableAt`, `integral_inner_le_via_fenchelConjugate`,
-  `integral_inner_le_of_convex_gradient_hasLaw`, `ruschendorf_rachev_ae_eq_ereal`,
-  `ruschendorf_rachev_ae_eq`.
-- `appendix/optimality_proof.tex` lines 18–34: `convexOn_univ_of_tendsto`,
+- Appendix D (`appendix/optimality_proof.tex:5-19`):
+  `integral_norm_sub_sq_eq_moments_sub_two_inner`, `fenchelYoung_eq_of_convexOn_differentiableAt`,
+  `integral_inner_le_via_fenchelConjugate`, `integral_inner_le_of_convex_gradient_hasLaw`,
+  `ruschendorf_rachev_ae_eq_ereal`, `ruschendorf_rachev_ae_eq`.
+- Appendix D (`appendix/optimality_proof.tex:20-36`): `convexOn_univ_of_tendsto`,
   `levyProkhorovDist_map_le_add`, `hasLaw_limit_of_ae_tendsto_and_tendstoInDistribution`.
-- `main.tex` lines 503–524 (`thm:optimal`) & `appendix/optimality_proof.tex` lines 3–37:
-  `thm_optimal_ereal`, `thm_optimal`, `exists_not_ae_eq_without_convex`,
+- Section 4, Theorem 4 & Appendix D (`main.tex:508-512`, `appendix/optimality_proof.tex:3-39`):
+  `thm_optimal`, `thm_optimal_ereal`, `exists_not_ae_eq_without_convex`,
   `exists_d2_cpflow_joint_witness`.
 
 ## Formalization Notes
 
 None in this file (finite second moments `MemLp id 2 μ`, `MemLp id 2 ν` and `μ ≪ volume` are the
-standing Brenier assumptions from `main.tex` §2, lines 200–205).
+standing Brenier assumptions from Section 2, `main.tex:200-205`).
 -/
 
 public section
@@ -427,9 +427,10 @@ theorem hasLaw_limit_of_ae_tendsto_and_tendstoInDistribution {d : ℕ}
     congrArg LevyProkhorov.toMeasure (dist_eq_zero.mp (hdist_eq.trans hzero))
   exact ⟨hzero, ⟨hW_inf_meas, (congrArg Subtype.val hQ_eq).trans hY.map_eq⟩⟩
 
-/-! ### 3. Theorem 3 — Optimality of Convex Potential Flows & Non-Convex Sharpness -/
+/-! ### 3. Section 4, Theorem 4 — Optimality of Convex Potential Flows & Non-Convex Sharpness -/
 
-/-- **Optimality of CP-Flows (Extended-Real Brenier Potential)**:
+/-- **Section 4, Theorem 4 (Optimality, extended-real Brenier potential)**
+(`main.tex:508-512`, `appendix/optimality_proof.tex:3-39`):
 let `G : EuclideanSpace ℝ (Fin d) → EReal` be a Brenier potential for `X ~ μ` and `Y ~ ν`
 (`μ ≪ volume`, finite second moments), and let `F_n` be differentiable convex potentials on `ℝ^d`
 converging pointwise everywhere to `F_inf` such that `∇ F_n ∘ X → Y` in distribution. Then:
@@ -478,7 +479,8 @@ theorem thm_optimal_ereal {d : ℕ}
     filter_upwards [h_ae_μ, hae_eq] with x hlim heq using heq ▸ hlim
   exact ⟨hK, hM, h_tendsto_μ, ae_comp_of_hasLaw hX h_tendsto_μ⟩
 
-/-- **Optimality of CP-Flows (Real-Valued Brenier Potential)**:
+/-- **Section 4, Theorem 4 (Optimality)** (`main.tex:508-512`,
+`appendix/optimality_proof.tex:3-39`):
 let `G : EuclideanSpace ℝ (Fin d) → ℝ` be a convex Brenier potential for `X ~ μ` and `Y ~ ν`
 (`μ ≪ volume`, finite second moments, `HasLaw (gradient G) ν μ`), and let `F_n` be differentiable
 convex potentials on `ℝ^d` converging pointwise everywhere to `F_inf` such that `∇ F_n ∘ X → Y` in

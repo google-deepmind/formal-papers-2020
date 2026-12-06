@@ -21,7 +21,7 @@ This module provides the deterministic uniform-grid upper bounds on $[0, 1]^2$, 
 continuity and Borel measurability of `facilityLocationCostIn` / `facilityLocationCost` and
 `pointRadius` in arbitrary Euclidean dimension `EuclideanSpace ℝ (Fin d)`, and the uniform
 probability measures on $[0, 1]^2$ and $([0, 1]^2)^n$ needed for Section 2
-(`\label{thm:expectation}`) and Section 3 (`\label{thm:weak}`, `\label{thm:strong}`) of Sandeep
+(Theorem 2.5, `main.tex:249–262`) and Section 3 (Theorems 3.2–3.3, `main.tex:290–370`) of Sandeep
 Silwal, *A Concentration Inequality for the Facility Location Problem* (`arXiv:2012.04488v2`):
 
 1. **Deterministic Uniform-Grid Bounds (Section 2 & Theorem 3.2)**:
@@ -44,29 +44,29 @@ Silwal, *A Concentration Inequality for the Facility Location Problem* (`arXiv:2
 
 ## Main declarations
 
-* `Papers.«arxiv-2012.04488».gridCenter`, `Papers.«arxiv-2012.04488».gridFacilitySet`
-* `Papers.«arxiv-2012.04488».facilityLocationCost_le_grid_bound`
-* `Papers.«arxiv-2012.04488».facilityLocationCost_le_five_mul_rpow_two_thirds`
-* `Papers.«arxiv-2012.04488».sum_pointRadius_le_fifteen_mul_rpow_two_thirds`
-* `Papers.«arxiv-2012.04488».abs_facilityLocationCostIn_sub_le_sum_norm`,
-  `Papers.«arxiv-2012.04488».lipschitzWith_facilityLocationCostIn`,
-  `Papers.«arxiv-2012.04488».continuous_facilityLocationCostIn`,
-  `Papers.«arxiv-2012.04488».measurable_facilityLocationCostIn`
-* `Papers.«arxiv-2012.04488».abs_facilityLocationCost_sub_le_sum_norm`,
-  `Papers.«arxiv-2012.04488».lipschitzWith_facilityLocationCost`,
-  `Papers.«arxiv-2012.04488».continuous_facilityLocationCost`,
-  `Papers.«arxiv-2012.04488».measurable_facilityLocationCost`
-* `Papers.«arxiv-2012.04488».measurable_pointRadius_eval`,
-  `Papers.«arxiv-2012.04488».measurable_pointRadius_cons`
-* `Papers.«arxiv-2012.04488».uniformSquareMeasure`,
-  `Papers.«arxiv-2012.04488».uniformSampleMeasure`
-* `Papers.«arxiv-2012.04488».uniformSquareMeasure_closedBall_le`,
-  `Papers.«arxiv-2012.04488».le_uniformSquareMeasure_closedBall`
+* `Papers.arxiv_2012_04488.gridCenter`, `Papers.arxiv_2012_04488.gridFacilitySet`
+* `Papers.arxiv_2012_04488.facilityLocationCost_le_grid_bound`
+* `Papers.arxiv_2012_04488.facilityLocationCost_le_five_mul_rpow_two_thirds`
+* `Papers.arxiv_2012_04488.sum_pointRadius_le_fifteen_mul_rpow_two_thirds`
+* `Papers.arxiv_2012_04488.abs_facilityLocationCostIn_sub_le_sum_norm`,
+  `Papers.arxiv_2012_04488.lipschitzWith_facilityLocationCostIn`,
+  `Papers.arxiv_2012_04488.continuous_facilityLocationCostIn`,
+  `Papers.arxiv_2012_04488.measurable_facilityLocationCostIn`
+* `Papers.arxiv_2012_04488.abs_facilityLocationCost_sub_le_sum_norm`,
+  `Papers.arxiv_2012_04488.lipschitzWith_facilityLocationCost`,
+  `Papers.arxiv_2012_04488.continuous_facilityLocationCost`,
+  `Papers.arxiv_2012_04488.measurable_facilityLocationCost`
+* `Papers.arxiv_2012_04488.measurable_pointRadius_eval`,
+  `Papers.arxiv_2012_04488.measurable_pointRadius_cons`
+* `Papers.arxiv_2012_04488.uniformSquareMeasure`,
+  `Papers.arxiv_2012_04488.uniformSampleMeasure`
+* `Papers.arxiv_2012_04488.uniformSquareMeasure_closedBall_le`,
+  `Papers.arxiv_2012_04488.le_uniformSquareMeasure_closedBall`
 
 ## Source correspondence
 
 * `main.tex` (`arXiv:2012.04488v2`):
-  - Section 2 (`\label{thm:expectation}`, lines 253–262) & Theorem 3.2 proof (line 322):
+  - Section 2 (Theorem 2.5, `main.tex:253–262`) & Theorem 3.2 proof (`main.tex:322`):
     `gridCenter`, `gridFacilitySet`, `facilityLocationCost_le_grid_bound`,
     `facilityLocationCost_le_five_mul_rpow_two_thirds`,
     `sum_pointRadius_le_fifteen_mul_rpow_two_thirds`, `uniformSquareMeasure`,

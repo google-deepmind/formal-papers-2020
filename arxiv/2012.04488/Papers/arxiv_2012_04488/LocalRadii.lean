@@ -9,19 +9,18 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2012_04488.Objective
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 import Mathlib.Topology.Order.IntermediateValue
 
 /-!
-# Local Radii $r_p$ and Ball-Intersection Bound (`\label{eq:rdef}`, `\label{lem:intersection}`)
+# Local Radii $r_p$ and Ball-Intersection Bound (Eq. (2), Lemma 2.1)
 
-This module defines the local radii $r_p > 0$ from Section 2 (`\label{sec:prelim}`,
-`\label{eq:rdef}`, `\label{fig:circle_radii}`) of Sandeep Silwal, *A Concentration Inequality for
-the Facility Location Problem* (`arXiv:2012.04488v2`) in arbitrary Euclidean dimension
-`EuclideanSpace ℝ (Fin d)`, proves their existence, uniqueness, monotonicity, and basic bounds,
-and formalizes Lemma 2.1 (`\label{lem:intersection}`) in both closed-ball and open-ball
-formulations:
+This module defines the local radii $r_p > 0$ from Section 2 (Eq. (2), Figure 1, `main.tex:175–209`)
+of Sandeep Silwal, *A Concentration Inequality for the Facility Location Problem*
+(`arXiv:2012.04488v2`) in arbitrary Euclidean dimension `EuclideanSpace ℝ (Fin d)`, proves their
+existence, uniqueness, monotonicity, and basic bounds, and formalizes Lemma 2.1 (`main.tex:213–215`)
+in both closed-ball and open-ball formulations:
 
 1. **Closed and open balls $B(p, r) \cap X$**:
    - `indexedBall`, `openIndexedBall`, `ballInSet`, `openBallInSet`, `ballIndices`,
@@ -30,7 +29,7 @@ formulations:
    - `indexedRadiusSum`, `setRadiusSum`, `tupleRadiusSum`, together with `indexedPointRadius`,
      `setPointRadius`, `pointRadius` and existence/uniqueness, positivity, $r_p \le 1$, and
      antitonicity under adding points.
-3. **Lemma 2.1 (`\label{lem:intersection}`)**:
+3. **Lemma 2.1 (`main.tex:213–215`)**:
    - Closed-ball bounds `inv_card_indexedBall_le_indexedPointRadius`,
      `inv_card_ballInSet_le_setPointRadius`, `inv_card_ballIndices_le_pointRadius`.
    - Open-ball bounds `inv_card_openIndexedBall_le_indexedPointRadius`,
@@ -38,29 +37,29 @@ formulations:
 
 ## Main declarations
 
-* `Papers.«arxiv-2012.04488».indexedBall`, `Papers.«arxiv-2012.04488».openIndexedBall`
-* `Papers.«arxiv-2012.04488».indexedRadiusSum`, `Papers.«arxiv-2012.04488».indexedPointRadius`
-* `Papers.«arxiv-2012.04488».existsUnique_indexedPointRadius`
-* `Papers.«arxiv-2012.04488».inv_card_indexedBall_le_indexedPointRadius`,
-  `Papers.«arxiv-2012.04488».inv_card_openIndexedBall_le_indexedPointRadius`
-* `Papers.«arxiv-2012.04488».ballInSet`, `Papers.«arxiv-2012.04488».openBallInSet`,
-  `Papers.«arxiv-2012.04488».setRadiusSum`, `Papers.«arxiv-2012.04488».setPointRadius`
-* `Papers.«arxiv-2012.04488».inv_card_ballInSet_le_setPointRadius`,
-  `Papers.«arxiv-2012.04488».inv_card_openBallInSet_le_setPointRadius`
-* `Papers.«arxiv-2012.04488».ballIndices`, `Papers.«arxiv-2012.04488».openBallIndices`,
-  `Papers.«arxiv-2012.04488».tupleRadiusSum`, `Papers.«arxiv-2012.04488».pointRadius`
-* `Papers.«arxiv-2012.04488».inv_card_ballIndices_le_pointRadius`,
-  `Papers.«arxiv-2012.04488».inv_card_openBallIndices_le_pointRadius`
+* `Papers.arxiv_2012_04488.indexedBall`, `Papers.arxiv_2012_04488.openIndexedBall`
+* `Papers.arxiv_2012_04488.indexedRadiusSum`, `Papers.arxiv_2012_04488.indexedPointRadius`
+* `Papers.arxiv_2012_04488.existsUnique_indexedPointRadius`
+* `Papers.arxiv_2012_04488.inv_card_indexedBall_le_indexedPointRadius`,
+  `Papers.arxiv_2012_04488.inv_card_openIndexedBall_le_indexedPointRadius`
+* `Papers.arxiv_2012_04488.ballInSet`, `Papers.arxiv_2012_04488.openBallInSet`,
+  `Papers.arxiv_2012_04488.setRadiusSum`, `Papers.arxiv_2012_04488.setPointRadius`
+* `Papers.arxiv_2012_04488.inv_card_ballInSet_le_setPointRadius`,
+  `Papers.arxiv_2012_04488.inv_card_openBallInSet_le_setPointRadius`
+* `Papers.arxiv_2012_04488.ballIndices`, `Papers.arxiv_2012_04488.openBallIndices`,
+  `Papers.arxiv_2012_04488.tupleRadiusSum`, `Papers.arxiv_2012_04488.pointRadius`
+* `Papers.arxiv_2012_04488.inv_card_ballIndices_le_pointRadius`,
+  `Papers.arxiv_2012_04488.inv_card_openBallIndices_le_pointRadius`
 
 ## Source correspondence
 
 * `main.tex` (`arXiv:2012.04488v2`, lines 175–215):
-  - `\label{sec:prelim}`, `\label{eq:rdef}` & `\label{fig:circle_radii}` (lines 175–209):
+  - Section 2, Eq. (2), & Figure 1 (`main.tex:175–209`):
     `indexedBall`, `openIndexedBall`, `indexedRadiusSum`, `indexedPointRadius`,
     `existsUnique_indexedPointRadius`, `ballInSet`, `setRadiusSum`, `setPointRadius`,
     `existsUnique_setPointRadius`, `ballIndices`, `tupleRadiusSum`, `pointRadius`,
     `existsUnique_pointRadius`.
-  - `\label{lem:intersection}` (Lemma 2.1, lines 213–215):
+  - Lemma 2.1 (`main.tex:213–215`):
     `inv_card_indexedBall_le_indexedPointRadius`,
     `inv_card_openIndexedBall_le_indexedPointRadius`, `inv_card_ballInSet_le_setPointRadius`,
     `inv_card_openBallInSet_le_setPointRadius`, `inv_card_ballIndices_le_pointRadius`,
@@ -171,8 +170,8 @@ theorem openIndexedBall_mono_set {I J : Finset ι} (hIJ : I ⊆ J)
     openIndexedBall I X p r ⊆ openIndexedBall J X p r :=
   Finset.filter_subset_filter _ hIJ
 
-/-- The radius sum $\sum_{q \in B(p, r) \cap X} (r - \|p - q\|)$ from Equation (2)
-(`\label{eq:rdef}`). -/
+/-- The radius sum $\sum_{q \in B(p, r) \cap X} (r - \|p - q\|)$ from Eq. (2)
+(`main.tex:181–183`). -/
 noncomputable def indexedRadiusSum (I : Finset ι) (X : ι → EuclideanSpace ℝ (Fin d))
     (p : EuclideanSpace ℝ (Fin d)) (r : ℝ) : ℝ :=
   ∑ j ∈ indexedBall I X p r, (r - ‖p - X j‖)
@@ -261,7 +260,7 @@ theorem continuous_indexedRadiusSum (I : Finset ι) (X : ι → EuclideanSpace �
   rw [hEq]
   fun_prop
 
-/-- Existence and uniqueness of the radius $r_p > 0$ satisfying Equation (2) (`\label{eq:rdef}`)
+/-- Existence and uniqueness of the radius $r_p > 0$ satisfying Equation (2)
 for `p = X i` with `i ∈ I`. -/
 theorem existsUnique_indexedPointRadius {I : Finset ι} (X : ι → EuclideanSpace ℝ (Fin d)) {i : ι}
     (hi : i ∈ I) :
@@ -281,7 +280,7 @@ theorem existsUnique_indexedPointRadius {I : Finset ι} (X : ι → EuclideanSpa
   refine ⟨r, ⟨hr_pos, hr_eq⟩, fun r' ⟨hr'_pos, hr'_eq⟩ ↦ ?_⟩
   exact (indexedRadiusSum_strictMonoOn X hi).injOn hr'_pos.le hr_pos.le (hr'_eq.trans hr_eq.symm)
 
-/-- The radius $r_p > 0$ defined by Equation (2) (`\label{eq:rdef}`): the infimum of
+/-- The radius $r_p > 0$ defined by Equation (2): the infimum of
 `{r : ℝ | 0 < r ∧ indexedRadiusSum I X p r = 1}`. -/
 noncomputable def indexedPointRadius (I : Finset ι) (X : ι → EuclideanSpace ℝ (Fin d))
     (p : EuclideanSpace ℝ (Fin d)) : ℝ :=
@@ -316,7 +315,7 @@ theorem indexedPointRadius_nonneg (I : Finset ι) (X : ι → EuclideanSpace ℝ
     0 ≤ indexedPointRadius I X p :=
   Real.sInf_nonneg fun _ hr ↦ hr.1.le
 
-/-- Equation (2) (`\label{eq:rdef}`) for `indexedPointRadius`: for `i ∈ I`,
+/-- Equation (2) for `indexedPointRadius`: for `i ∈ I`,
 $\sum_{j \in B(X_i, r_{X_i}) \cap X} (r_{X_i} - \|X_i - X_j\|) = 1$. -/
 theorem indexedRadiusSum_indexedPointRadius {I : Finset ι} (X : ι → EuclideanSpace ℝ (Fin d))
     {i : ι} (hi : i ∈ I) :
@@ -361,7 +360,7 @@ theorem indexedPointRadius_le_one {I : Finset ι} (X : ι → EuclideanSpace ℝ
   simp
 
 /-- Antitonicity of `indexedPointRadius` in the index set `I`: adding points to the set can only
-decrease the radius defined in Equation (2) (`\label{eq:rdef}`). -/
+decrease the radius defined in Equation (2). -/
 theorem indexedPointRadius_anti_set {I J : Finset ι} (hIJ : I ⊆ J)
     (X : ι → EuclideanSpace ℝ (Fin d)) {i : ι} (hi : i ∈ I) :
     indexedPointRadius J X (X i) ≤ indexedPointRadius I X (X i) := by
@@ -396,9 +395,9 @@ theorem indexedPointRadius_le_add_inv_card_indexedBall {I : Finset ι}
         Finset.sum_le_sum_of_subset_of_nonneg hsub fun j hj _ ↦
           sub_nonneg.mpr (mem_indexedBall_iff.mp hj).2
 
-/-! ### 2. Lemma 2.1 (`\label{lem:intersection}`): Closed- and Open-Ball Lower Bounds -/
+/-! ### 2. Lemma 2.1 (`main.tex:213–215`): Closed- and Open-Ball Lower Bounds -/
 
-/-- **Lemma 2.1 (`\label{lem:intersection}`, closed-ball indexed form)**: every `i ∈ I` satisfies
+/-- **Lemma 2.1 (closed-ball indexed form)**: every `i ∈ I` satisfies
 `1 / |B(X_i, r_{X_i}) ∩ X| ≤ r_{X_i}`. -/
 theorem inv_card_indexedBall_le_indexedPointRadius {I : Finset ι}
     (X : ι → EuclideanSpace ℝ (Fin d)) {i : ι} (hi : i ∈ I) :
@@ -414,7 +413,7 @@ theorem inv_card_indexedBall_le_indexedPointRadius {I : Finset ι}
     _ ≤ ∑ _j ∈ B, r := Finset.sum_le_sum fun j _ ↦ sub_le_self r (norm_nonneg _)
     _ = (B.card : ℝ) * r := by rw [Finset.sum_const, nsmul_eq_mul]
 
-/-- **Lemma 2.1 (`\label{lem:intersection}`, open-ball indexed form)**: every `i ∈ I` satisfies
+/-- **Lemma 2.1 (open-ball indexed form)**: every `i ∈ I` satisfies
 `1 / |B^{\circ}(X_i, r_{X_i}) ∩ X| ≤ r_{X_i}`. -/
 theorem inv_card_openIndexedBall_le_indexedPointRadius {I : Finset ι}
     (X : ι → EuclideanSpace ℝ (Fin d)) {i : ι} (hi : i ∈ I) :
@@ -535,14 +534,14 @@ theorem setRadiusSum_def (X : Finset (EuclideanSpace ℝ (Fin d)))
     setRadiusSum X p r = ∑ q ∈ ballInSet X p r, (r - ‖p - q‖) := by
   rfl
 
-/-- Existence and uniqueness of the radius $r_p > 0$ satisfying Equation (2) (`\label{eq:rdef}`)
+/-- Existence and uniqueness of the radius $r_p > 0$ satisfying Equation (2)
 for `p ∈ X`. -/
 theorem existsUnique_setPointRadius {X : Finset (EuclideanSpace ℝ (Fin d))}
     {p : EuclideanSpace ℝ (Fin d)} (hp : p ∈ X) :
     ∃! r : ℝ, 0 < r ∧ setRadiusSum X p r = 1 :=
   existsUnique_indexedPointRadius id hp
 
-/-- The local radius $r_p$ defined by Equation (2) (`\label{eq:rdef}`) for a finite point set
+/-- The local radius $r_p$ defined by Equation (2) for a finite point set
 `X`. -/
 noncomputable def setPointRadius (X : Finset (EuclideanSpace ℝ (Fin d)))
     (p : EuclideanSpace ℝ (Fin d)) : ℝ :=
@@ -572,7 +571,7 @@ theorem setPointRadius_nonneg (X : Finset (EuclideanSpace ℝ (Fin d)))
     0 ≤ setPointRadius X p :=
   indexedPointRadius_nonneg X id p
 
-/-- Equation (2) (`\label{eq:rdef}`) for `setPointRadius`: for `p ∈ X`,
+/-- Equation (2) for `setPointRadius`: for `p ∈ X`,
 $\sum_{q \in B(p, r_p) \cap X} (r_p - \|p - q\|) = 1$. -/
 theorem setRadiusSum_setPointRadius {X : Finset (EuclideanSpace ℝ (Fin d))}
     {p : EuclideanSpace ℝ (Fin d)} (hp : p ∈ X) :
@@ -592,14 +591,14 @@ theorem setPointRadius_anti {X Y : Finset (EuclideanSpace ℝ (Fin d))} (hXY : X
     setPointRadius Y p ≤ setPointRadius X p :=
   indexedPointRadius_anti_set hXY id hp
 
-/-- **Lemma 2.1 (`\label{lem:intersection}`, finite point-set closed-ball form)**: every point
+/-- **Lemma 2.1 (finite point-set closed-ball form)**: every point
 `p ∈ X` satisfies `1 / |B(p, r_p) ∩ X| ≤ r_p`. -/
 theorem inv_card_ballInSet_le_setPointRadius {X : Finset (EuclideanSpace ℝ (Fin d))}
     {p : EuclideanSpace ℝ (Fin d)} (hp : p ∈ X) :
     1 / ((ballInSet X p (setPointRadius X p)).card : ℝ) ≤ setPointRadius X p :=
   inv_card_indexedBall_le_indexedPointRadius id hp
 
-/-- **Lemma 2.1 (`\label{lem:intersection}`, finite point-set open-ball form)**: every point
+/-- **Lemma 2.1 (finite point-set open-ball form)**: every point
 `p ∈ X` satisfies `1 / |B^{\circ}(p, r_p) ∩ X| ≤ r_p`. -/
 theorem inv_card_openBallInSet_le_setPointRadius {X : Finset (EuclideanSpace ℝ (Fin d))}
     {p : EuclideanSpace ℝ (Fin d)} (hp : p ∈ X) :
@@ -667,13 +666,13 @@ theorem tupleRadiusSum_eq_indexedRadiusSum {n : ℕ} (X : Fin n → EuclideanSpa
     tupleRadiusSum X p r = indexedRadiusSum Finset.univ X p r := by
   rfl
 
-/-- Existence and uniqueness of the radius $r_{X_i} > 0$ satisfying Equation (2) (`\label{eq:rdef}`)
+/-- Existence and uniqueness of the radius $r_{X_i} > 0$ satisfying Equation (2)
 for an $n$-tuple `X` and `i : Fin n`. -/
 theorem existsUnique_pointRadius {n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (i : Fin n) :
     ∃! r : ℝ, 0 < r ∧ tupleRadiusSum X (X i) r = 1 :=
   existsUnique_indexedPointRadius X (Finset.mem_univ i)
 
-/-- The local radius $r_p$ defined by Equation (2) (`\label{eq:rdef}`) for an $n$-tuple
+/-- The local radius $r_p$ defined by Equation (2) for an $n$-tuple
 `X : Fin n → EuclideanSpace ℝ (Fin d)`. -/
 noncomputable def pointRadius {n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d))
     (p : EuclideanSpace ℝ (Fin d)) : ℝ :=
@@ -702,7 +701,7 @@ theorem pointRadius_nonneg {n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d))
     0 ≤ pointRadius X p :=
   indexedPointRadius_nonneg Finset.univ X p
 
-/-- Equation (2) (`\label{eq:rdef}`) for `pointRadius`: for `i : Fin n`,
+/-- Equation (2) for `pointRadius`: for `i : Fin n`,
 $\sum_{j \in B(X_i, r_{X_i}) \cap X} (r_{X_i} - \|X_i - X_j\|) = 1$. -/
 theorem tupleRadiusSum_pointRadius {n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (i : Fin n) :
     tupleRadiusSum X (X i) (pointRadius X (X i)) = 1 :=
@@ -729,14 +728,14 @@ theorem pointRadius_eq_setPointRadius_image {n : ℕ} {X : Fin n → EuclideanSp
     rfl
   simp [hsum]
 
-/-- **Lemma 2.1 (`\label{lem:intersection}`, tuple closed-ball form)**: every point `X i`
+/-- **Lemma 2.1 (tuple closed-ball form)**: every point `X i`
 (`i : Fin n`) satisfies `1 / |B(X_i, r_{X_i}) ∩ X| ≤ r_{X_i}`. -/
 theorem inv_card_ballIndices_le_pointRadius {n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d))
     (i : Fin n) :
     1 / ((ballIndices X (X i) (pointRadius X (X i))).card : ℝ) ≤ pointRadius X (X i) :=
   inv_card_indexedBall_le_indexedPointRadius X (Finset.mem_univ i)
 
-/-- **Lemma 2.1 (`\label{lem:intersection}`, tuple open-ball form)**: every point `X i`
+/-- **Lemma 2.1 (tuple open-ball form)**: every point `X i`
 (`i : Fin n`) satisfies `1 / |B^{\circ}(X_i, r_{X_i}) ∩ X| ≤ r_{X_i}`. -/
 theorem inv_card_openBallIndices_le_pointRadius {n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d))
     (i : Fin n) :

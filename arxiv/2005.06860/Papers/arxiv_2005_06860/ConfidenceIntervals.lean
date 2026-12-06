@@ -62,19 +62,22 @@ Type-II and Progressive Type-II Censoring and Lognormally Distributed Lifetimes*
 ## Source correspondence
 
 Compiled source `StepStressCalvino.tex` (`arXiv:2005.06860v1`):
-- Section IV-A (Section 4.1; Eqs. (24)–(25), lines 301–318): `stdNormUpperQuantile`,
-  `approxAsympCov`, `approxAsympCov_diag_pos`, `approxPivot`, `approxConfidenceInterval`,
-  `mem_approxConfidenceInterval_iff_abs_pivot_le`, `gaussian_approxPivot_coverage`,
-  `slutsky_approxPivot_tendstoInDistribution`.
-- Section IV-B (Section 4.2; Steps 1–7 and Percentile Bootstrap CI, lines 319–353):
+- Section IV-A (Section 4.1, label `s4` @ `StepStressCalvino.tex:297`; Eq. (24), label `e3a` @
+  `StepStressCalvino.tex:307`; Eq. (25) @ `StepStressCalvino.tex:314-316`):
+  `stdNormUpperQuantile`, `approxAsympCov`, `approxAsympCov_diag_pos`, `approxPivot`,
+  `approxConfidenceInterval`, `mem_approxConfidenceInterval_iff_abs_pivot_le`,
+  `gaussian_approxPivot_coverage`, `slutsky_approxPivot_tendstoInDistribution`.
+- Section IV-B (Section 4.2; Steps 1–7 and Percentile Bootstrap CI,
+  `StepStressCalvino.tex:319-353`):
   `balakrishnanSandhuBeta`, `balakrishnanSandhuOrderStat`,
   `strictMono_balakrishnanSandhuOrderStat`, `stepInverseCdf`, `cumExposureCdf_stepInverseCdf_eq`,
-  `percentileBootstrapCI`, `percentileBootstrapCI_le`.
-- Section V (Section 5, Illustrative example; lines 379–380):
-  `approxLowerBound_pos_iff_quantile_lt_pivot`.
-- Section VI (Section 6, Simulation study; lines 423–425): `integral_id_logNormalStepMeasure`,
-  `variance_id_logNormalStepMeasure`, `integral_id_logNormalMeasure_calib`,
-  `variance_id_logNormalMeasure_calib`, `cumExposureCdf_two_step_calibration`.
+  `bootstrapOrderIndex`, `percentileBootstrapCI`, `percentileBootstrapCI_le`.
+- Section V (Section 5, label `s6` @ `StepStressCalvino.tex:354`, `StepStressCalvino.tex:379-380`):
+  `stdNormOneSidedQuantile`, `approxLowerBound`, `approxLowerBound_pos_iff_quantile_lt_pivot`.
+- Section VI (Section 6, label `s5` @ `StepStressCalvino.tex:418`, `StepStressCalvino.tex:423-425`):
+  `integral_id_logNormalStepMeasure`, `variance_id_logNormalStepMeasure`, `calibSigma`, `calibMu`,
+  `integral_id_logNormalMeasure_calib`, `variance_id_logNormalMeasure_calib`,
+  `cumExposureCdf_two_step_calibration`.
 
 ## Formalization notes
 
@@ -90,6 +93,10 @@ Compiled source `StepStressCalvino.tex` (`arXiv:2005.06860v1`):
   (b) for $(\gamma_0, \gamma_1, \sigma) = (0, -1, 1)$, the verbatim Step 4 threshold at $\tau_2$
   drops strictly below the Step 3 threshold $G(\tau_1) < G(\tau_2)$
   (`step4Bootstrap_counterexample`).
+- **Note 4 (Section IV-B, Percentile Bootstrap CI, `StepStressCalvino.tex:352`)**: The source writes
+  $1$-indexed $(\hat\theta_k^{*[B \alpha/2]}, \hat\theta_k^{*[B (1-\alpha/2)]})$ without specifying
+  discrete rounding for non-integer $B p$; `bootstrapOrderIndex` maps the $1$-based rank
+  $\lfloor B p \rfloor$ to $0$-based `min (Nat.floor (B * p) - 1) (B - 1)` on `Fin B`.
 -/
 
 public section
@@ -178,7 +185,7 @@ theorem stdNorm_central_coverage {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1) :
   ring
 
 /-- Approximate asymptotic variance-covariance matrix $V = \mathcal{I}_{\mathrm{obs}}^{-1}$ of
-$(\hat\gamma_0, \hat\gamma_1, \hat\sigma)$ (Eq. (24)). -/
+$(\hat\gamma_0, \hat\gamma_1, \hat\sigma)$ (Eq. (24), label `e3a`). -/
 def approxAsympCov (Iobs : Matrix (Fin 3) (Fin 3) ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
   Iobs⁻¹
 
@@ -665,10 +672,11 @@ theorem step4Bootstrap_counterexample :
   rw [hG2, hB2]
   exact strictMono_stdNormCdf (by linarith)
 
-/-- Clamped index in `Fin B` for the `p`-quantile order statistic of `B ≥ 1` sorted bootstrap
-replicates (`⌊B * p⌋` clamped to `[0, B - 1]`). -/
+/-- Clamped `0`-based index in `Fin B` for the `p`-quantile order statistic of `B ≥ 1` sorted
+bootstrap replicates: maps the `1`-based rank `⌊B * p⌋` (Section IV-B, `StepStressCalvino.tex:352`)
+to `0`-based `⌊B * p⌋ - 1` clamped to `[0, B - 1]`. -/
 def bootstrapOrderIndex (B : ℕ) (hB : 1 ≤ B) (p : ℝ) : Fin B :=
-  ⟨min (Nat.floor ((B : ℝ) * p)) (B - 1),
+  ⟨min (Nat.floor ((B : ℝ) * p) - 1) (B - 1),
     Nat.lt_of_le_of_lt (Nat.min_le_right _ _) (Nat.sub_lt hB zero_lt_one)⟩
 
 /-- Two-sided $100(1 - \alpha)\%$ percentile bootstrap confidence interval
@@ -686,7 +694,8 @@ theorem percentileBootstrapCI_le {B : ℕ} {θstar : Fin B → ℝ} (hθ : Monot
   rw [Fin.le_def]
   dsimp [bootstrapOrderIndex]
   exact min_le_min_right (B - 1)
-    (Nat.floor_mono (mul_le_mul_of_nonneg_left (by linarith) (Nat.cast_nonneg B)))
+    (Nat.sub_le_sub_right
+      (Nat.floor_mono (mul_le_mul_of_nonneg_left (by linarith) (Nat.cast_nonneg B))) 1)
 
 end Bootstrap
 

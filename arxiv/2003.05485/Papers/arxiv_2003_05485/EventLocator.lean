@@ -61,7 +61,7 @@ convention in the prose event-locator abscissa (`eventLiteralSubPoint_counterexa
 
 * `FazioNTMFree2019.tex`, Section 2 (lines 140–168) and
   `TAB1.tex`–`TAB3.tex`:
-  * `\label{eq:evloc1}`, `\label{eq:evloc2}`, `\label{eq:evloc3}`, `\label{eq:evloc4}`:
+  * Equations `(2.10)`–`(2.13)` (lines 142–161):
     `eventStepFraction`, `eventLastStep`, `eventStepFraction_mem_Ioo_of_lt_lt`,
     `eventStepFraction_mem_Ioo_of_gt_gt`, `abs_eventLastStep_lt_abs`,
     `eventLastStep_mem_Ioo_of_neg`.
@@ -70,7 +70,7 @@ convention in the prose event-locator abscissa (`eventLiteralSubPoint_counterexa
     `abs_eventLocatedPoint_sub_root_le`, `contDiffOn_two_secant_eventLocator_error`.
 -/
 
-@[expose] public section
+public section
 
 open Function Set
 open scoped ContDiff
@@ -82,7 +82,7 @@ namespace Papers.arxiv_2003_05485
 /-- Secant interpolation fraction $\theta = \frac{A_3 - e_{\mathrm{prev}}}{e_{\mathrm{curr}} -
 e_{\mathrm{prev}}}$ determining the relative position of $A_3$ between $e_{\mathrm{prev}}$ and
 $e_{\mathrm{curr}}$. -/
-noncomputable def eventStepFraction (A₃ ePrev eCurr : ℝ) : ℝ :=
+@[expose] noncomputable def eventStepFraction (A₃ ePrev eCurr : ℝ) : ℝ :=
   (A₃ - ePrev) / (eCurr - ePrev)
 
 /-- Defining equation for `eventStepFraction`. -/
@@ -111,7 +111,7 @@ theorem eventStepFraction_neg (A₃ ePrev eCurr : ℝ) :
 
 /-- Reduced final step size $\Delta x_0^* = \Delta x^* \cdot \theta$ obtained by scaling the nominal
 step $\Delta x^*$ by `eventStepFraction`. -/
-noncomputable def eventLastStep (dxStar A₃ ePrev eCurr : ℝ) : ℝ :=
+@[expose] noncomputable def eventLastStep (dxStar A₃ ePrev eCurr : ℝ) : ℝ :=
   dxStar * eventStepFraction A₃ ePrev eCurr
 
 /-- Defining equation for `eventLastStep`. -/
@@ -225,7 +225,7 @@ theorem eventLastStep_mem_Icc_of_nonpos {dxStar A₃ ePrev eCurr : ℝ}
   exact ⟨by nlinarith, mul_nonpos_of_nonpos_of_nonneg hdx h0⟩
 
 /-- Uniform backward mesh point $x_k^* = s^* + k \Delta x^*$ at step index $k \in \mathbb{N}$. -/
-def eventMeshPoint (sStar dxStar : ℝ) (k : ℕ) : ℝ :=
+@[expose] def eventMeshPoint (sStar dxStar : ℝ) (k : ℕ) : ℝ :=
   sStar + (k : ℝ) * dxStar
 
 /-- Defining equation for `eventMeshPoint`. -/
@@ -247,7 +247,7 @@ theorem eventMeshPoint_succ (sStar dxStar : ℝ) (k : ℕ) :
 
 /-- Linear-interpolation event abscissa $x_{\mathrm{prev}} + \Delta x_0^*$ obtained by advancing
 from $x_{\mathrm{prev}} = x_{k-1}^*$ by `eventLastStep dxStar A₃ ePrev eCurr`. -/
-noncomputable def eventLocatedPoint (xPrev dxStar A₃ ePrev eCurr : ℝ) : ℝ :=
+@[expose] noncomputable def eventLocatedPoint (xPrev dxStar A₃ ePrev eCurr : ℝ) : ℝ :=
   xPrev + eventLastStep dxStar A₃ ePrev eCurr
 
 /-- Defining equation for `eventLocatedPoint`. -/
@@ -268,7 +268,7 @@ theorem eventLocatedPoint_neg (xPrev dxStar A₃ ePrev eCurr : ℝ) :
 
 /-- Literal difference expression $x_{\mathrm{curr}} - \Delta x_0^*$ subtracting `eventLastStep`
 from the post-crossing mesh point $x_{\mathrm{curr}} = x_k^*$. -/
-noncomputable def eventLiteralSubPoint (xCurr dxStar A₃ ePrev eCurr : ℝ) : ℝ :=
+@[expose] noncomputable def eventLiteralSubPoint (xCurr dxStar A₃ ePrev eCurr : ℝ) : ℝ :=
   xCurr - eventLastStep dxStar A₃ ePrev eCurr
 
 /-- Defining equation for `eventLiteralSubPoint`. -/
@@ -283,7 +283,7 @@ lemma eventLiteralSubPoint_apply (xCurr dxStar A₃ ePrev eCurr : ℝ) :
 
 /-- Unique affine secant interpolant passing through $(x_{\mathrm{prev}}, e_{\mathrm{prev}})$ and
 $(x_{\mathrm{prev}} + \Delta x^*, e_{\mathrm{curr}})$ when $\Delta x^* \ne 0$. -/
-noncomputable def secantInterpolant (xPrev dxStar ePrev eCurr x : ℝ) : ℝ :=
+@[expose] noncomputable def secantInterpolant (xPrev dxStar ePrev eCurr x : ℝ) : ℝ :=
   ePrev + ((x - xPrev) / dxStar) * (eCurr - ePrev)
 
 /-- Defining equation for `secantInterpolant`. -/

@@ -260,7 +260,8 @@ end BenchmarkSetup
 
 section NonVacuityWitnesses
 
-/-- **Non-Vacuity Witness (Section III Theorem 1 & Section IV Benchmark, $M = N = 49$, $K = 4$)**:
+/-- **Non-Vacuity Witness (Section III Theorem 1, `IRS_direct_links_final.tex:166-196` &
+Section IV Benchmark, `IRS_direct_links_final.tex:298`, $M = N = 49$, $K = 4$)**:
 Exhibits concrete non-degenerate Section IV benchmark parameters ($M = N = 49$, $K = 4$,
 $p_k = 1\text{ W}$, $\sigma^2 = 10^{-13.4}\text{ W}$, $\theta = 0$) where Theorem 1 evaluates
 the closed-form ergodic rate and an optimal phase configuration exists. -/
@@ -297,7 +298,8 @@ theorem witness_theorem1_uspa :
     (by positivity) (fun _ ↦ zero_le_one) 1 2 0 0
     (fun j ↦ Real.pi / 5 * ((j.val : ℝ) + 1)) (fun _ ↦ Real.pi / 4)
 
-/-- **Non-Vacuity Witness (Section III Corollary 3, Eq. (13))**:
+/-- **Non-Vacuity Witness (Section III Corollary 3, Eq. (13),
+`IRS_direct_links_final.tex:235-240`)**:
 Exhibits concrete strictly positive two-user rich-scattering parameters ($M = 4, N = 16, c = 1,
 \gamma = 1, p = 1, \sigma^2 = 10$) satisfying all hypotheses of Corollary 3 and yielding strict
 superiority $R_0^{(\mathrm{w})} < R_0^{(\mathrm{NL})}$. -/
@@ -308,7 +310,8 @@ theorem witness_corollary3_pureNlos_beats_withoutRis :
     zero_lt_one zero_lt_one zero_lt_one (by norm_num)]
   norm_num
 
-/-- **Non-Vacuity Witness (Section III Corollary 4, USPA Spatial Decorrelation)**:
+/-- **Non-Vacuity Witness (Section III Corollary 4, Eq. (14),
+`IRS_direct_links_final.tex:249-256`, USPA Spatial Decorrelation)**:
 Exhibits concrete distinct two-user USPA elevation angles ($\varphi_{0r}^e = 0$,
 $\varphi_{1r}^e = \pi / 2$, $d / \lambda = 1 / 2$, $M = 4$, $\delta = 1$) where the spatial
 decorrelation hypothesis of `tendsto_avgRandomPhaseRate_uspa_atTop` holds jointly with all
@@ -351,7 +354,8 @@ theorem witness_corollary4_uspa_decorrelation :
       rw [hexp]
       norm_num
 
-/-- **Non-Vacuity Witness (Section III Corollary 5, Eq. (15))**:
+/-- **Non-Vacuity Witness (Section III Corollary 5, Eq. (15),
+`IRS_direct_links_final.tex:258-263`)**:
 Exhibits concrete strictly positive two-user parameters ($M = 4, \alpha = 1, \gamma = 1, p = 1,
 \sigma^2 = 10, \delta = 1$) satisfying all hypotheses of Corollary 5 and yielding strict
 superiority $R_0^{(\mathrm{w})} < R_0^{(\mathrm{rm})}$. -/

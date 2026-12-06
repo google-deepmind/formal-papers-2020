@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Gidon Ernst, "A Complete Approach to Loop
-   Verification with Invariants and Summaries", arXiv:2010.05812,
+   Verification with Invariants and Summaries", arXiv:2010.05812v1,
    https://arxiv.org/abs/2010.05812. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Logic.Function.Basic
 # Syntax and Semantics of Assertion Formulas, Specification Statements, and Commands
 
 This module formalizes Section 5.1 (`main.tex:1110-1168`) of Gidon Ernst, "A Complete Approach to
-Loop Verification with Invariants and Summaries" (`arXiv:2010.05812`): syntactic state and
+Loop Verification with Invariants and Summaries" (`arXiv:2010.05812v1`): syntactic state and
 relational formulas with `old` references, vector renaming and substitution, specification
 statements `xs:[P, Q]` (Definition `def:spec`, `main.tex:1152-1161`), derived `assert`/`assume`/
 `havoc` commands (`main.tex:1140-1149`), and frame/independence properties of commands.

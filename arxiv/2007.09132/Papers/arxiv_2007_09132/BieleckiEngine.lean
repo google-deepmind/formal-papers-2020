@@ -11,7 +11,7 @@ module
    original authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2007_09132.Preliminaries
+public import PaperLib.Analysis.FractionalCalculus.AtanganaBaleanu
 
 import PaperLib.Analysis.SpecialFunctions.UpperIncompleteGamma
 

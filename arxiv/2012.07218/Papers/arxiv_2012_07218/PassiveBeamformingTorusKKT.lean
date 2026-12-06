@@ -26,7 +26,7 @@ import Mathlib.Topology.Sequences
 # Compact-Torus Subsequential Convergence and Cluster-Point KKT Theorem
 
 Formalizes the compact-torus subsequential convergence and cluster-point KKT stationarity analysis
-of Algorithm 1 (`\label{tab:table1}`, Section IV-B `manuscript.tex:641`) of Cai, Zhao, Xu, and
+of Algorithm 1 (Section IV-B) of Cai, Zhao, Xu, and
 Zhang (`arXiv:2012.07218v1`) under standard Lean axioms:
 
 1. **Compactness of the unit-modulus IRS torus**: `unitModulusTorus_isCompact` proves compactness of
@@ -52,8 +52,8 @@ Zhang (`arXiv:2012.07218v1`) under standard Lean axioms:
 ## Source correspondence
 
 Anchored to `manuscript.tex` (`arXiv:2012.07218v1`):
-- Section IV-B (`manuscript.tex:641`),
-  `\label{problemtheta1}`: subsequential torus convergence and KKT stationarity of Algorithm 1.
+- Section IV-B (Algorithm 1, Eqs. (26)–(28)): subsequential torus convergence and KKT
+  stationarity of Algorithm 1.
 
 ## Formalization Notes
 

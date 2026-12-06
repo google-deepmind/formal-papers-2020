@@ -469,7 +469,9 @@ theorem pos_and_lt_of_rOddCardPoly_ne_zero {j h : ℕ} (hr : rOddCardPoly j h �
   have hb := support_bounds hk
   exact ⟨hb.2.2.1, hb.2.2.2.1⟩
 
-/-- Every nonempty nonzero-coefficient sequence of $r_h(x)$ is unimodal. -/
+/-- Section 5.1, Lemma 1.1
+(`Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:499-502`):
+every nonempty nonzero-coefficient sequence of $r_h(x)$ is unimodal. -/
 theorem isUnimodalFin_nonzeroOddCardSeq {j h : ℕ} (hr : rOddCardPoly j h ≠ 0) :
     IsUnimodalFin (nonzeroOddCardSeq j h) := by
   let S := rOddCardSupport j h
@@ -671,7 +673,9 @@ theorem oddFracPartitionsCard_two_mul_sub {j h k : ℕ} (hk : k ≤ 2 * h) :
       exact ⟨B.image (fun n ↦ j + 1 - n), reflect_mem_oddFracCardSet hj₀ hk hB,
         reflect_image_involutive (mem_oddFracCardSet.mp hB).2.1⟩
 
-/-- Coefficient symmetry of $r_h(x)$ about $k = h$ for $0 < h < j$. -/
+/-- Section 5.1, Lemma 1.2
+(`Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:582-585`):
+coefficient symmetry of $r_h(x)$ about $k = h$ for $0 < h < j$. -/
 theorem coeff_rOddCardPoly_two_mul_sub {j h k : ℕ} (hh₀ : 0 < h) (hhj : h < j) (hk : k ≤ 2 * h) :
     (rOddCardPoly j h).coeff (2 * h - k) = (rOddCardPoly j h).coeff k := by
   rw [coeff_rOddCardPoly_eq_oddFracPartitionsCard hh₀ hhj,
@@ -791,7 +795,9 @@ private lemma sum_Icc_shifted_two_mul_sub_one (a h : ℕ) :
     rw [hlast]
     ring
 
-/-- Whenever $j > 0$, $h \le j$, and $j - h$ is even, the $h$ centered fractions indexed by
+/-- Section 5.1, Lemma 1.3
+(`Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:611-614`):
+whenever $j > 0$, $h \le j$, and $j - h$ is even, the $h$ centered fractions indexed by
 `centeredOddIndices j h` sum to $h$ in $\mathbb{Q}$. -/
 theorem sum_centeredOddIndices_odd_div {j h : ℕ} (hj : 0 < j) (hhj : h ≤ j)
     (hpar : Even (j - h)) :
@@ -821,7 +827,9 @@ theorem centeredOddIndices_mem_oddFracCardSet {j h : ℕ} (hj : 0 < j) (hhj : h 
     omega
   exact mem_oddFracCardSet.mpr ⟨hj.ne', hsub, hcard, sum_centeredOddIndices_odd_div hj hhj ⟨a, ha⟩⟩
 
-/-- Whenever $j > 0$, $h \le j$, and $h$ is even, the $h$ split-end fractions indexed by
+/-- Section 5.1, Lemma 1.3 (split-end half,
+`Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:611-614`):
+whenever $j > 0$, $h \le j$, and $h$ is even, the $h$ split-end fractions indexed by
 `splitEndOddIndices j h` sum to $h$ in $\mathbb{Q}$. -/
 theorem sum_splitEndOddIndices_odd_div {j h : ℕ} (hj : 0 < j) (hhj : h ≤ j) (hpar : Even h) :
     ∑ n ∈ splitEndOddIndices j h, ((2 * (n : ℚ) - 1) / (j : ℚ)) = (h : ℚ) := by
@@ -1046,7 +1054,9 @@ theorem isModeOfFin_nonzeroOddCardSeq_mid {j h : ℕ} (hr : rOddCardPoly j h ≠
       (le_trans hmid.ge ((S.orderEmbOfFin rfl).monotone hmidi))
       ((S.orderEmbOfFin rfl).monotone hij)
 
-/-- Complete unimodality, reflection symmetry, and centered-mode theorem for $r_h(x)$
+/-- Theorem 0.2
+(`Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:289-292`):
+complete unimodality, reflection symmetry, and centered-mode theorem for $r_h(x)$
 when $0 < h < j$. -/
 theorem rOddCardPoly_unimodal_symm_max {j h : ℕ} (hh₀ : 0 < h) (hhj : h < j) :
     (∀ k ≤ 2 * h, (rOddCardPoly j h).coeff (2 * h - k) = (rOddCardPoly j h).coeff k) ∧
@@ -1079,7 +1089,9 @@ private lemma sdiff_mem_oddFracSet {j k : ℕ} (hj₀ : 0 < j) (hk : k ≤ j)
   have hsubq : ((j - k : ℕ) : ℚ) = (j : ℚ) - (k : ℚ) := Nat.cast_sub hk
   linarith
 
-/-- Complement symmetry of $f_{O_j}(k)$: for all $j, k_1 \in \mathbb{N}$ with $k_1 \le j$,
+/-- Proposition 0.3
+(`Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:294-297`):
+complement symmetry of $f_{O_j}(k)$; for all $j, k_1 \in \mathbb{N}$ with $k_1 \le j$,
 $f_{O_j}(j - k_1) = f_{O_j}(k_1)$. -/
 theorem oddFracPartitions_sub {j k₁ : ℕ} (hk₁ : k₁ ≤ j) :
     oddFracPartitions j (j - k₁) = oddFracPartitions j k₁ := by

@@ -19,53 +19,57 @@ public import Papers.arxiv_2012_11071.Additive
 This module continues the formalization of Section 4 of E. Braverman,
 J. Diblík, A. Rodkina, and Z. Šmarda, *Stabilization of cycles for difference equations with a
 noisy PF control* (`arXiv:2012.11071v1`), building on `Papers.arxiv_2012_11071.Additive` to
-establish small-noise skeleton stabilization (`\label{prop:l0add}`, `[DCDSB2017, Theorem 4.6]`)
-and the general-period blurred-cycle stabilization theorems (`\label{th:additive}`(i)–(iii)).
+establish small-noise skeleton stabilization (Lemma 4.2, `[DCDSB2017, Theorem 4.6]`)
+and the general-period blurred-cycle stabilization theorems (Theorem 4.3(i)–(iii)).
 
 ## Main declarations
 
-- `exists_isAddNoiseBound_prob_ge_addPFSkeleton_mem_Ioo`: small-noise skeleton stabilization
-  (`\label{prop:l0add}`, `[DCDSB2017, Theorem 4.6]`), together with `IsPFUpperChargedNoise` and
+- `exists_isAddNoiseBound_prob_ge_addPFSkeleton_mem_Ioo` and
+  `exists_isAddNoiseBound_prob_ge_addPFSkeleton_mem_Ioo_of_pos`: small-noise skeleton stabilization
+  (Lemma 4.2, `[DCDSB2017, Theorem 4.6]`), together with `IsPFUpperChargedNoise` and
   `IsPFDensityNoise` specializations.
 - `IsAddNoisePropagation`, `isAddNoisePropagation_one`, `exists_isAddNoisePropagation`:
   $k$-step additive impulse propagation compatibility.
 - `ae_exists_addPFOrbit_blurred_cycle`, `exists_prob_gt_addPFOrbit_blurred_cycle`,
   `ae_liminf_limsup_addPFOrbit_blurred_cycle`: repaired blurred-cycle stabilization for arbitrary
-  period $1 \le k$ and phase $1 \le j \le k$ (`\label{th:additive}`(i)–(iii)).
+  period $1 \le k$ and phase $1 \le j \le k$ (Theorem 4.3(i)–(iii)).
 
 ## Source correspondence
 
 Corresponds to `PF_impulse_cycle_AUT_for_arxiv.tex`
 (`arXiv:2012.11071v1`, lines 925–1026):
 
-- Lemma `\label{prop:l0add}` (`[DCDSB2017, Theorem 4.6]`):
-  `exists_isAddNoiseBound_prob_ge_addPFSkeleton_mem_Ioo` and its `IsPFUpperChargedNoise` /
-  `IsPFDensityNoise` specializations.
-- Theorem `\label{th:additive}` (repaired bounds for arbitrary period $1 \le k$ and phase
+- Lemma 4.2 (`[DCDSB2017, Theorem 4.6]`):
+  `exists_isAddNoiseBound_prob_ge_addPFSkeleton_mem_Ioo`,
+  `exists_isAddNoiseBound_prob_ge_addPFSkeleton_mem_Ioo_of_pos`, and their
+  `IsPFUpperChargedNoise` / `IsPFDensityNoise` specializations.
+- Theorem 4.3 (repaired bounds for arbitrary period $1 \le k$ and phase
   $1 \le j \le k$): `IsAddNoisePropagation`, `isAddNoisePropagation_one`,
   `exists_isAddNoisePropagation`, `ae_exists_addPFOrbit_blurred_cycle`,
   `exists_prob_gt_addPFOrbit_blurred_cycle`, `ae_liminf_limsup_addPFOrbit_blurred_cycle`.
 
 ## Formalization Notes
 
-- **Impulse-shifted lower and upper phase bounds in `\label{add_2star}` and `\label{th:additive}`**:
-  In `\label{4}` (line 221), the additive perturbation $\ell \chi_{m k + 1}$ is applied at step
+- **Impulse-shifted lower and upper phase bounds in Eq. (34) and Theorem 4.3**:
+  In Eq. (4) (line 221), the additive perturbation $\ell \chi_{m k + 1}$ is applied at step
   $m k + 1$, giving $x_{m k + j} = f^{j-1}(\max\{f(\nu x_{m k}) + \ell \chi_{m k + 1}, 0\})$ for
-  $1 \le j \le k$. Equation `\label{add_2star}` (line 1008) omits the additive perturbation and
+  $1 \le j \le k$. Eq. (34) (line 1008) omits the additive perturbation and
   writes $x_{m k + j} = f^j(\nu z_m)$, which only equals $x_{m k}$ when $k = 1$, and leads
-  Theorem `\label{th:additive}` (lines 960, 975, 986) to state the unshifted lower bound
+  Theorem 4.3 (lines 960, 975, 986) to state the unshifted lower bound
   $f^j(\hat{x}_1) \le x_{k m + j}$. Replacing $f^j(\hat{x}_1)$ by
   $f^{j-1}(\max\{f(\hat{x}_1) - \ell, 0\})$ and $f^j(\hat{x}_2) + \varepsilon$ by
   $f^{j-1}(f(\hat{x}_2) + \ell) + \varepsilon$ (together with `IsAddNoisePropagation`, which holds
   automatically for all $0 \le \ell \le \delta_0$ when $k = 1$ via `isAddNoisePropagation_one` and
   for all sufficiently small $\ell > 0$ for every $k \ge 1$ via `exists_isAddNoisePropagation`)
-  yields the sharp repaired Theorem `\label{th:additive}`.
-- **Positivity on $(0, \infty)$ and nonnegative noise amplitude $\ell$**: Global absorption from
-  arbitrary $x_0 > 0$ in `\label{prop:l0add}` requires $\forall x > 0,\; 0 < f(x)$, and the
-  small-noise bound holds for $0 \le \ell \le \delta_0$.
+  yields the sharp repaired Theorem 4.3.
+- **Positivity on $(0, \infty)$ at the zero-noise boundary $\ell = 0$**: When
+  $0 < \ell \le \delta_0$, Lemma 4.2 holds under `IsPFSlopeMap f b` alone via
+  `exists_isAddNoiseBound_prob_ge_addPFSkeleton_mem_Ioo_of_pos`. Extending the bound to include the
+  deterministic zero-noise boundary $\ell = 0$ ($0 \le \ell \le \delta_0$) for arbitrary $z_0 > 0$
+  requires $\forall x > 0,\; 0 < f(x)$.
 -/
 
-@[expose] public section
+public section
 
 open Set Filter Function MeasureTheory ProbabilityTheory
 open scoped Topology
@@ -279,9 +283,79 @@ theorem IsPFDensityNoise.exists_isAddNoiseBound_prob_ge_addPFSkeleton_mem_Ioo {�
   hχ.isPFUpperChargedNoise.exists_isAddNoiseBound_prob_ge_addPFSkeleton_mem_Ioo hf hf_pos hk
     hxStar hz₀ hε hγ
 
+/-- Small-noise skeleton stabilization near $x^*$ without strict positivity on $(0, \infty)$ when
+additive noise is strictly positive ($0 < \ell \le \delta_0$). -/
+theorem exists_isAddNoiseBound_prob_ge_addPFSkeleton_mem_Ioo_of_pos {Ω : Type*} [MeasurableSpace Ω]
+    {P : Measure Ω} [IsProbabilityMeasure P] (hf : IsPFSlopeMap f b)
+    (hk : 1 ≤ k) {xStar z₀ ε γ : ℝ}
+    (hxStar : xStar ∈ Set.Ioo 0 (f b)) (hz₀ : 0 < z₀) (hε : 0 < ε) (hγ : γ < 1)
+    {χ : ℕ → Ω → ℝ} (h_indep : iIndepFun χ P) (h_meas : ∀ m, Measurable (χ m))
+    (h_id : ∀ m n, IdentDistrib (χ m) (χ n) P P)
+    (h_bdd : ∀ᵐ ω ∂P, ∀ n, χ n ω ∈ Set.Icc (-1 : ℝ) 1)
+    (h_tail : 0 < P {ω | χ 0 ω ∈ Set.Icc (1 / 2 : ℝ) 1}) :
+    ∃ δ₀ > 0, IsAddNoiseBound f b k xStar δ₀ ∧
+      ∀ ℓ : ℝ, 0 < ℓ → ℓ ≤ δ₀ → ∃ M : ℕ,
+        ENNReal.ofReal γ ≤ P {ω | ∀ m ≥ M,
+          addPFSkeleton f k (pfControlParam f b k xStar) ℓ (fun m ↦ χ (m + 1) ω) z₀ m ∈
+            Set.Ioo (xStar - ε) (xStar + ε)} := by
+  obtain ⟨δMax, hδMax_pos, hδMax⟩ :=
+    exists_isAddNoiseBound_addSkeleton_mem_Ioo hf hk hxStar (half_pos hε)
+  let Mbound := min (pfThreshold f b k / pfControlParam f b k xStar - (f^[k]) (pfThreshold f b k))
+    (addMaxExcess f k (pfControlParam f b k xStar) xStar)
+  have hMbound_pos : 0 < Mbound :=
+    lt_min (pfThreshold_div_controlParam_sub_pos hf hk hxStar) (addMaxExcess_pos hf hk hxStar)
+  let δ₀ := min (δMax / 2) (Mbound / 2)
+  have hδ₀_pos : 0 < δ₀ := lt_min (half_pos hδMax_pos) (half_pos hMbound_pos)
+  have hδ₀_bound : IsAddNoiseBound f b k xStar δ₀ :=
+    ⟨hδ₀_pos, (min_le_right _ _).trans_lt (half_lt_self hMbound_pos)⟩
+  obtain ⟨hy₁_mem, hy₂_mem⟩ :=
+    hδMax δ₀ hδ₀_pos ((min_le_left _ _).trans_lt (half_lt_self hδMax_pos)) hδ₀_bound
+  let ε₁ := min (ε / 4) (pfThreshold f b k / pfControlParam f b k xStar -
+    addUpperSkeleton f b k xStar δ₀)
+  have hε₁_pos : 0 < ε₁ :=
+    lt_min (by positivity) (sub_pos.mpr (addUpperSkeleton_lt_div hf hk hxStar hδ₀_bound))
+  refine ⟨δ₀, hδ₀_pos, hδ₀_bound, fun ℓ hℓ_pos hℓ_le ↦ ?_⟩
+  obtain ⟨M, hM⟩ := exists_prob_gt_addPFSkeleton_mem_Icc hf hk hxStar hδ₀_bound hℓ_pos hℓ_le
+    hz₀ hε₁_pos hγ h_indep h_meas h_id h_bdd h_tail
+  refine ⟨M, hM.le.trans (measure_mono fun ω hω m hm ↦ ?_)⟩
+  have hm_mem := hω m hm
+  have hε₁_le' : ε₁ ≤ ε / 4 := min_le_left _ _
+  exact ⟨by linarith [hy₁_mem.1, hm_mem.1], by linarith [hy₂_mem.2, hm_mem.2]⟩
+
+/-- Small-noise skeleton stabilization near $x^*$ under `IsPFUpperChargedNoise` without strict
+positivity on $(0, \infty)$ when $0 < \ell \le \delta_0$. -/
+theorem IsPFUpperChargedNoise.exists_isAddNoiseBound_prob_ge_addPFSkeleton_mem_Ioo_of_pos
+    {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {χ : ℕ → Ω → ℝ}
+    (hχ : IsPFUpperChargedNoise P χ) (hf : IsPFSlopeMap f b)
+    (hk : 1 ≤ k) {xStar z₀ ε γ : ℝ} (hxStar : xStar ∈ Set.Ioo 0 (f b))
+    (hz₀ : 0 < z₀) (hε : 0 < ε) (hγ : γ < 1) :
+    ∃ δ₀ > 0, IsAddNoiseBound f b k xStar δ₀ ∧
+      ∀ ℓ : ℝ, 0 < ℓ → ℓ ≤ δ₀ → ∃ M : ℕ,
+        ENNReal.ofReal γ ≤ P {ω | ∀ m ≥ M,
+          addPFSkeleton f k (pfControlParam f b k xStar) ℓ (fun m ↦ χ (m + 1) ω) z₀ m ∈
+            Set.Ioo (xStar - ε) (xStar + ε)} :=
+  Papers.arxiv_2012_11071.exists_isAddNoiseBound_prob_ge_addPFSkeleton_mem_Ioo_of_pos hf hk
+    hxStar hz₀ hε hγ hχ.iIndepFun hχ.measurable hχ.identDistrib hχ.ae_forall_mem_Icc
+    (by convert hχ.measure_Icc_one_sub_zero_pos (by norm_num : (0 : ℝ) < 1 / 2) using 2; norm_num)
+
+/-- Small-noise skeleton stabilization near $x^*$ under `IsPFDensityNoise` without strict
+positivity on $(0, \infty)$ when $0 < \ell \le \delta_0$. -/
+theorem IsPFDensityNoise.exists_isAddNoiseBound_prob_ge_addPFSkeleton_mem_Ioo_of_pos
+    {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {χ : ℕ → Ω → ℝ}
+    {ϕ : ℝ → ℝ} (hχ : IsPFDensityNoise P χ ϕ) (hf : IsPFSlopeMap f b)
+    (hk : 1 ≤ k) {xStar z₀ ε γ : ℝ} (hxStar : xStar ∈ Set.Ioo 0 (f b))
+    (hz₀ : 0 < z₀) (hε : 0 < ε) (hγ : γ < 1) :
+    ∃ δ₀ > 0, IsAddNoiseBound f b k xStar δ₀ ∧
+      ∀ ℓ : ℝ, 0 < ℓ → ℓ ≤ δ₀ → ∃ M : ℕ,
+        ENNReal.ofReal γ ≤ P {ω | ∀ m ≥ M,
+          addPFSkeleton f k (pfControlParam f b k xStar) ℓ (fun m ↦ χ (m + 1) ω) z₀ m ∈
+            Set.Ioo (xStar - ε) (xStar + ε)} :=
+  hχ.isPFUpperChargedNoise.exists_isAddNoiseBound_prob_ge_addPFSkeleton_mem_Ioo_of_pos hf hk
+    hxStar hz₀ hε hγ
+
 end SmallNoiseSkeleton
 
-/-! ### Cycle Stabilization Theorems (`\label{th:additive}` and `\label{theorem:l0add}`) -/
+/-! ### Cycle Stabilization Theorems (Theorem 4.3 and Theorem 4.4) -/
 
 section OrbitStabilization
 
@@ -293,6 +367,7 @@ $\ell c$ through $f^{k-1}$ stays within $\pm \delta_0$ of $f^k(\nu(x^*) z)$, and
 the upper impulse $f(\hat{x}_2) + \ell$ stays strictly below $b_{k-1}$. Holds automatically
 for all $0 \le \ell \le \delta_0$ when $k = 1$ (`isAddNoisePropagation_one`), and for all
 sufficiently small $\ell > 0$ for every $k \ge 1$ (`exists_isAddNoisePropagation`). -/
+@[expose, nolint defsWithUnderscore]
 def IsAddNoisePropagation (f : ℝ → ℝ) (b : ℝ) (k : ℕ) (xStar δ₀ x₀ ℓ : ℝ) : Prop :=
   (∀ z ∈ Set.Icc 0 (max x₀ (pfThreshold f b k / pfControlParam f b k xStar)),
     ∀ c ∈ Set.Icc (-1 : ℝ) 1,
@@ -313,7 +388,7 @@ theorem isAddNoisePropagation_def (f : ℝ → ℝ) (b : ℝ) (k : ℕ) (xStar �
             (f^[k]) (pfControlParam f b k xStar * z) + δ₀) ∧
       (2 ≤ k → f (addUpperBound f b k xStar δ₀) + ℓ < pfThreshold f b (k - 1))) := rfl
 
-@[simp, grind =]
+@[grind =]
 theorem isAddNoisePropagation_iff {f : ℝ → ℝ} {b : ℝ} {k : ℕ} {xStar δ₀ x₀ ℓ : ℝ} :
     IsAddNoisePropagation f b k xStar δ₀ x₀ ℓ ↔
       (∀ z ∈ Set.Icc 0 (max x₀ (pfThreshold f b k / pfControlParam f b k xStar)),
@@ -1026,7 +1101,7 @@ private lemma orbit_phase_mem_Ico_of_mul_mem_Icc (hf : IsPFSlopeMap f b) (hk : 1
 
 /-- Almost-sure eventual entry of `addPFOrbit` into the impulse-shifted cycle envelope
 $[f^{j-1}(\max(f(\hat{x}_1) - \ell, 0)),\; f^{j-1}(f(\hat{x}_2) + \ell) + \varepsilon)$
-for arbitrary period $1 \le k$ and phase $1 \le j \le k$ (`\label{th:additive}`(i), repaired). -/
+for arbitrary period $1 \le k$ and phase $1 \le j \le k$ (Theorem 4.3(i), repaired). -/
 theorem ae_exists_addPFOrbit_blurred_cycle {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P] (hf : IsPFSlopeMap f b) (hk : 1 ≤ k)
     {xStar δ₀ ℓ x₀ ε : ℝ} (hxStar : xStar ∈ Set.Ioo 0 (f b))
@@ -1067,7 +1142,7 @@ theorem ae_exists_addPFOrbit_blurred_cycle {Ω : Type*} [MeasurableSpace Ω]
   exact hphase (hstay d) (hω _) j hj₁ hj₂
 
 /-- High-probability nonrandom finite-time entry of `addPFOrbit` into the impulse-shifted cycle
-envelope for arbitrary period $1 \le k$ and phase $1 \le j \le k$ (`\label{th:additive}`(ii),
+envelope for arbitrary period $1 \le k$ and phase $1 \le j \le k$ (Theorem 4.3(ii),
 repaired). -/
 theorem exists_prob_gt_addPFOrbit_blurred_cycle {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P] (hf : IsPFSlopeMap f b) (hk : 1 ≤ k)
@@ -1116,7 +1191,7 @@ theorem exists_prob_gt_addPFOrbit_blurred_cycle {Ω : Type*} [MeasurableSpace Ω
 
 /-- Almost-sure eventual boundedness and `liminf`/`limsup` bounds along cycle phases for
 `addPFOrbit` for arbitrary period $1 \le k$ and phase $1 \le j \le k$
-(`\label{th:additive}`(iii), repaired). -/
+(Theorem 4.3(iii), repaired). -/
 theorem ae_liminf_limsup_addPFOrbit_blurred_cycle {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P] (hf : IsPFSlopeMap f b) (hk : 1 ≤ k)
     {xStar δ₀ ℓ x₀ : ℝ} (hxStar : xStar ∈ Set.Ioo 0 (f b))

@@ -42,7 +42,7 @@ axioms.
   `chebCoopLms_euclidean_error_le`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2011_11927
 
@@ -55,6 +55,7 @@ section GeneralPSOR
 
 /-- Linear successive over-relaxation (SOR) iteration
 $x^{(k+1)} = x^{(k)} + \omega_k (A x^{(k)} - x^{(k)})$ starting from $x^{(0)} = x_0$. -/
+@[nolint defsWithUnderscore]
 def sorIter {n : Type*} [Fintype n] (A : Matrix n n ℝ) (ω : ℕ → ℝ) (x₀ : n → ℝ) :
     ℕ → n → ℝ
   | 0 => x₀
@@ -63,14 +64,14 @@ def sorIter {n : Type*} [Fintype n] (A : Matrix n n ℝ) (ω : ℕ → ℝ) (x�
 /-- Definitional evaluation of `sorIter` at step `0`. -/
 @[simp, grind =]
 theorem sorIter_zero {n : Type*} [Fintype n] (A : Matrix n n ℝ) (ω : ℕ → ℝ) (x₀ : n → ℝ) :
-    sorIter A ω x₀ 0 = x₀ := rfl
+    sorIter A ω x₀ 0 = x₀ := by rfl
 
 /-- Definitional evaluation of `sorIter` at step `k + 1`. -/
 @[simp, grind =]
 theorem sorIter_succ {n : Type*} [Fintype n] (A : Matrix n n ℝ) (ω : ℕ → ℝ) (x₀ : n → ℝ)
     (k : ℕ) :
     sorIter A ω x₀ (k + 1) =
-      sorIter A ω x₀ k + ω k • (A *ᵥ sorIter A ω x₀ k - sorIter A ω x₀ k) := rfl
+      sorIter A ω x₀ k + ω k • (A *ᵥ sorIter A ω x₀ k - sorIter A ω x₀ k) := by rfl
 
 /-- Linear update form $x^{(k+1)} = (I - \omega_k (I - A)) x^{(k)}$ of `sorIter`. -/
 theorem sorIter_eq_one_sub_mulVec {n : Type*} [Fintype n] [DecidableEq n]
@@ -93,6 +94,7 @@ theorem commute_one_sub_smul {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- Period matrix $U(\{\omega_k\}_{k=0}^{T-1}) = \prod_{k=0}^{T-1} (I - \omega_k B)$ of one PSOR
 cycle of length `T`. -/
+@[nolint defsWithUnderscore]
 def psorPeriodMatrix {n : Type*} [Fintype n] [DecidableEq n]
     (B : Matrix n n ℝ) (ω : ℕ → ℝ) (T : ℕ) : Matrix n n ℝ :=
   (Finset.range T).noncommProd (fun k ↦ 1 - ω k • B)
@@ -100,6 +102,7 @@ def psorPeriodMatrix {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- Characteristic polynomial $\beta(\lambda; \{\omega_k\}_{k=0}^{T-1}) =
 \prod_{k=0}^{T-1} (1 - \omega_k \lambda)$ associated with one PSOR cycle of length `T`. -/
+@[nolint defsWithUnderscore]
 noncomputable def psorBetaPoly (ω : ℕ → ℝ) (T : ℕ) : Polynomial ℝ :=
   ∏ k ∈ Finset.range T, (1 - Polynomial.C (ω k) * Polynomial.X)
 
@@ -211,6 +214,7 @@ section ChebyshevFactors
 `T`:
 $\omega_k^{\mathrm{ch}} = \left[\frac{b + a}{2} + \frac{b - a}{2}
 \cos\left(\frac{2k + 1}{2T}\pi\right)\right]^{-1}$. -/
+@[nolint defsWithUnderscore]
 noncomputable def chebyshevPsorFactor (T : ℕ) (a b : ℝ) (k : ℕ) : ℝ :=
   ((b + a) / 2 + ((b - a) / 2) * Real.cos ((2 * (k : ℝ) + 1) / (2 * (T : ℝ)) * Real.pi))⁻¹
 
@@ -218,7 +222,7 @@ noncomputable def chebyshevPsorFactor (T : ℕ) (a b : ℝ) (k : ℕ) : ℝ :=
 theorem chebyshevPsorFactor_def (T : ℕ) (a b : ℝ) (k : ℕ) :
     chebyshevPsorFactor T a b k =
       ((b + a) / 2 +
-        ((b - a) / 2) * Real.cos ((2 * (k : ℝ) + 1) / (2 * (T : ℝ)) * Real.pi))⁻¹ := rfl
+        ((b - a) / 2) * Real.cos ((2 * (k : ℝ) + 1) / (2 * (T : ℝ)) * Real.pi))⁻¹ := by rfl
 
 /-- Identification of `chebyshevPsorFactor T a b k` ($k < T$) with the reversed shifted Chebyshev
 weight `Polynomial.chebyshevWeight T a b (T - 1 - k)`. -/
@@ -289,6 +293,7 @@ end ChebyshevFactors
 section ChebyshevCoopLMS
 
 /-- Agent-level Chebyshev cooperative LMS iteration starting from zero initial state. -/
+@[nolint defsWithUnderscore]
 noncomputable def chebCoopLmsIter {V : Type*} [Fintype V] (G : SimpleGraph V)
     [DecidableRel G.Adj] {m N : ℕ} (H : V → Matrix (Fin m) (Fin N) ℝ)
     (y : V → Fin m → ℝ) (η μ : ℝ) (T : ℕ) (a b : ℝ) : ℕ → V → Fin N → ℝ
@@ -306,9 +311,10 @@ noncomputable def chebCoopLmsIter {V : Type*} [Fintype V] (G : SimpleGraph V)
 theorem chebCoopLmsIter_zero {V : Type*} [Fintype V] (G : SimpleGraph V)
     [DecidableRel G.Adj] {m N : ℕ} (H : V → Matrix (Fin m) (Fin N) ℝ)
     (y : V → Fin m → ℝ) (η μ : ℝ) (T : ℕ) (a b : ℝ) (k : V) (r : Fin N) :
-    chebCoopLmsIter G H y η μ T a b 0 k r = 0 := rfl
+    chebCoopLmsIter G H y η μ T a b 0 k r = 0 := by rfl
 
 /-- Global error matrix $B = I - Q$ for cooperative LMS. -/
+@[nolint defsWithUnderscore]
 def coopLmsErrorMatrix {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] {m N : ℕ}
     (H : V → Matrix (Fin m) (Fin N) ℝ) (η μ : ℝ) :
@@ -319,7 +325,7 @@ def coopLmsErrorMatrix {V : Type*} [Fintype V] [DecidableEq V]
 lemma coopLmsErrorMatrix_def {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] {m N : ℕ}
     (H : V → Matrix (Fin m) (Fin N) ℝ) (η μ : ℝ) :
-    coopLmsErrorMatrix G H η μ = 1 - coopLmsMatrix G H η μ :=
+    coopLmsErrorMatrix G H η μ = 1 - coopLmsMatrix G H η μ := by
   rfl
 
 private lemma chebCoopLmsIter_global_succ {V : Type*} [Fintype V] [DecidableEq V]
@@ -367,7 +373,7 @@ theorem chebCoopLmsIter_sub_fixedPoint {V : Type*} [Fintype V] [DecidableEq V]
     coopLmsMatrix G H η μ *ᵥ χ + consensusMatrix G N η *ᵥ coopLmsOffset H y μ
   have hv_sub : v - χStar = coopLmsMatrix G H η μ *ᵥ e := by
     dsimp only [v, e]
-    conv_lhs => rhs; rw [hStar]
+    conv_lhs => rhs; rw [(isCoopLmsFixedPoint_iff G H y η μ χStar).mp hStar]
     rw [add_sub_add_right_eq_sub, ← mulVec_sub]
     rfl
   have hnext := chebCoopLmsIter_global_succ G H y η μ T a b t
@@ -444,6 +450,7 @@ theorem chebCoopLms_period_error {V : Type*} [Fintype V] [DecidableEq V]
 
 /-- Symmetrized cooperative LMS error matrix
 $M^{-1/2} B M^{1/2} = I - M^{1/2} D M^{1/2}$. -/
+@[nolint defsWithUnderscore]
 noncomputable def symmErrorMatrix {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] {m N : ℕ}
     (H : V → Matrix (Fin m) (Fin N) ℝ) {η : ℝ} (μ : ℝ)

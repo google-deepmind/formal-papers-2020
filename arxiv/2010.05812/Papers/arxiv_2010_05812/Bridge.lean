@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Gidon Ernst, "A Complete Approach to Loop
-   Verification with Invariants and Summaries", arXiv:2010.05812,
+   Verification with Invariants and Summaries", arXiv:2010.05812v1,
    https://arxiv.org/abs/2010.05812. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,7 +16,7 @@ public import Papers.arxiv_2010_05812.InvariantsAndSummaries
 # Bridging Between Loop Invariants and Loop Summaries
 
 This module formalizes Section 4 (`sec:bridge`, `main.tex:900-1080`) of Gidon Ernst,
-"A Complete Approach to Loop Verification with Invariants and Summaries" (`arXiv:2010.05812`),
+"A Complete Approach to Loop Verification with Invariants and Summaries" (`arXiv:2010.05812v1`),
 including semantic/syntactic equivalence corollaries, constructive lifting and lowering
 translations, and the combined approach (together with compiling counterexamples to two
 statement discrepancies in `main.tex:1062` and `main.tex:1070-1074`, plus the sharp repair).

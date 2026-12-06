@@ -12,6 +12,7 @@ module
 -/
 
 public import Papers.arxiv_2007_09132.BieleckiEngine
+public import Papers.arxiv_2007_09132.Preliminaries
 
 import Mathlib.Topology.MetricSpace.Contracting
 

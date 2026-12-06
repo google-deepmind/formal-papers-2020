@@ -16,7 +16,7 @@ public import Papers.arxiv_2012_11071.AdditiveStabilization
 /-!
 # Proportional Feedback Impulse Cycle Stabilization: Additive Small-Noise Convergence
 
-This module establishes the period-$1$ corollaries of Theorem `\label{th:additive}` and the
+This module establishes the period-$1$ corollaries of Theorem 4.3 and the
 small-noise additive cycle convergence theorem, together with their
 `IsPFUpperChargedNoise` and `IsPFDensityNoise` specializations for E. Braverman, J. Diblík,
 A. Rodkina, and Z. Šmarda, *Stabilization of cycles for difference equations with a noisy PF
@@ -25,30 +25,34 @@ control* (`arXiv:2012.11071v1`, Section 4, lines 990–1053).
 ## Main declarations
 
 - `ae_exists_addPFOrbit_blurred_cycle_one`, `exists_prob_gt_addPFOrbit_blurred_cycle_one`,
-  `ae_liminf_limsup_addPFOrbit_blurred_cycle_one`: period-$1$ specializations of Theorem
-  `\label{th:additive}` without needing `IsAddNoisePropagation`.
-- `exists_isAddNoiseBound_prob_ge_addPFOrbit_near_cycle`: small-noise cycle convergence theorem,
-  plus `IsPFUpperChargedNoise` and `IsPFDensityNoise` specializations.
+  `ae_liminf_limsup_addPFOrbit_blurred_cycle_one`: period-$1$ specializations of Theorem 4.3
+  without needing `IsAddNoisePropagation`.
+- `exists_isAddNoiseBound_prob_ge_addPFOrbit_near_cycle` and
+  `exists_isAddNoiseBound_prob_ge_addPFOrbit_near_cycle_of_pos`: small-noise cycle convergence
+  theorems, plus `IsPFUpperChargedNoise` and `IsPFDensityNoise` specializations.
 
 ## Source correspondence
 
 Corresponds to `PF_impulse_cycle_AUT_for_arxiv.tex`
 (`arXiv:2012.11071v1`, lines 990–1053):
 
-- Theorem `\label{th:additive}` ($k = 1$ specializations): `ae_exists_addPFOrbit_blurred_cycle_one`,
+- Theorem 4.3 ($k = 1$ specializations): `ae_exists_addPFOrbit_blurred_cycle_one`,
   `exists_prob_gt_addPFOrbit_blurred_cycle_one`, `ae_liminf_limsup_addPFOrbit_blurred_cycle_one`.
-- Theorem `\label{theorem:l0add}`: `exists_isAddNoiseBound_prob_ge_addPFOrbit_near_cycle`,
-  `IsPFUpperChargedNoise.exists_isAddNoiseBound_prob_ge_addPFOrbit_near_cycle`,
-  `IsPFDensityNoise.exists_isAddNoiseBound_prob_ge_addPFOrbit_near_cycle`.
+- Theorem 4.4: `exists_isAddNoiseBound_prob_ge_addPFOrbit_near_cycle`,
+  `exists_isAddNoiseBound_prob_ge_addPFOrbit_near_cycle_of_pos`, and their
+  `IsPFUpperChargedNoise` / `IsPFDensityNoise` specializations.
 
 ## Formalization Notes
 
-- **Positivity on $(0, \infty)$ and nonnegative noise amplitude $\ell$**: Global absorption from
-  arbitrary $x_0 > 0$ in Theorem `\label{theorem:l0add}` requires $\forall x > 0,\; 0 < f(x)$, and
-  the small-noise bound holds for $0 \le \ell \le \delta_0$.
+- **Positivity on $(0, \infty)$ at the zero-noise boundary $\ell = 0$**: When
+  $0 < \ell \le \delta_0$, Theorem 4.4 holds under `IsPFSlopeMap f b` and the
+  noise assumptions alone via `exists_isAddNoiseBound_prob_ge_addPFOrbit_near_cycle_of_pos` (and
+  its `IsPFUpperChargedNoise` / `IsPFDensityNoise` specializations). Extending the bound to include
+  the deterministic zero-noise boundary $\ell = 0$ ($0 \le \ell \le \delta_0$) for arbitrary
+  $x_0 > 0$ requires $\forall x > 0,\; 0 < f(x)$.
 -/
 
-@[expose] public section
+public section
 
 open Set Filter Function MeasureTheory ProbabilityTheory
 open scoped Topology
@@ -551,6 +555,154 @@ theorem IsPFDensityNoise.exists_isAddNoiseBound_prob_ge_addPFOrbit_near_cycle {�
             Set.Ioo ((f^[j]) (pfControlParam f b k xStar * xStar) - ε)
               ((f^[j]) (pfControlParam f b k xStar * xStar) + ε)} :=
   hχ.isPFUpperChargedNoise.exists_isAddNoiseBound_prob_ge_addPFOrbit_near_cycle hf hf_pos hk
+    hxStar hx₀ hε hγ
+
+/-- Small-noise cycle stabilization for `addPFOrbit` without strict positivity on $(0, \infty)$
+when additive noise is strictly positive ($0 < \ell \le \delta_0$). -/
+theorem exists_isAddNoiseBound_prob_ge_addPFOrbit_near_cycle_of_pos {Ω : Type*} [MeasurableSpace Ω]
+    {P : Measure Ω} [IsProbabilityMeasure P] (hf : IsPFSlopeMap f b)
+    (hk : 1 ≤ k) {xStar x₀ ε γ : ℝ}
+    (hxStar : xStar ∈ Set.Ioo 0 (f b)) (hx₀ : 0 < x₀) (hε : 0 < ε) (hγ : γ < 1)
+    {χ : ℕ → Ω → ℝ} (h_indep : iIndepFun χ P) (h_meas : ∀ m, Measurable (χ m))
+    (h_id : ∀ m n, IdentDistrib (χ m) (χ n) P P)
+    (h_bdd : ∀ᵐ ω ∂P, ∀ n, χ n ω ∈ Set.Icc (-1 : ℝ) 1)
+    (h_tail : 0 < P {ω | χ 0 ω ∈ Set.Icc (1 / 2 : ℝ) 1}) :
+    ∃ δ₀ > 0, IsAddNoiseBound f b k xStar δ₀ ∧
+      ∀ ℓ : ℝ, 0 < ℓ → ℓ ≤ δ₀ → ∃ M : ℕ,
+        ENNReal.ofReal γ ≤ P {ω | ∀ m ≥ M, ∀ j : ℕ, 1 ≤ j → j ≤ k →
+          addPFOrbit f k (pfControlParam f b k xStar) ℓ χ x₀ ω (m * k + j) ∈
+            Set.Ioo ((f^[j]) (pfControlParam f b k xStar * xStar) - ε)
+              ((f^[j]) (pfControlParam f b k xStar * xStar) + ε)} := by
+  set ν := pfControlParam f b k xStar
+  set B := pfThreshold f b k
+  have hν_pos : 0 < ν := pfControlParam_pos_of_mem_Ioo hf hk hxStar
+  let phaseMap : ℕ → ℝ → ℝ → ℝ := fun j u s ↦ (f^[j - 1]) (max (f (ν * u) + s) 0)
+  have hphase_cont : ∀ j : ℕ, ContinuousOn (fun p : ℝ × ℝ ↦ phaseMap j p.1 p.2)
+      (Set.Ici 0 ×ˢ Set.univ) := fun j ↦ by
+    have h1 : ContinuousOn (fun p : ℝ × ℝ ↦ f (ν * p.1) + p.2) (Set.Ici 0 ×ˢ Set.univ) :=
+      ContinuousOn.add
+        (hf.continuousOn_nonneg.comp (continuous_const.mul continuous_fst).continuousOn
+          fun _ hp ↦ mul_nonneg hν_pos.le hp.1)
+        continuous_snd.continuousOn
+    exact (continuousOn_iterate_nonneg_add hf (j - 1)).comp
+      (ContinuousOn.sup h1 continuousOn_const)
+      fun _ _ ↦ le_max_right _ _
+  have hphase_at : ∀ j : ℕ, 1 ≤ j →
+      ∃ ηj > 0, ∀ {u s : ℝ}, |u - xStar| < ηj → |s| < ηj →
+        |phaseMap j u s - (f^[j]) (ν * xStar)| < ε / 2 := by
+    intro j hj₁
+    have hca : ContinuousAt (fun p : ℝ × ℝ ↦ phaseMap j p.1 p.2) (xStar, 0) :=
+      (hphase_cont j).continuousAt
+        (mem_nhds_prod_iff.mpr ⟨Set.Ici 0, Ici_mem_nhds hxStar.1, Set.univ, univ_mem,
+          Set.Subset.rfl⟩)
+    have hval : phaseMap j xStar 0 = (f^[j]) (ν * xStar) := by
+      dsimp only [phaseMap]
+      rw [add_zero, max_eq_left (hf.nonneg (mul_nonneg hν_pos.le hxStar.1.le)),
+        ← Function.iterate_succ_apply f (j - 1), Nat.succ_eq_add_one, Nat.sub_add_cancel hj₁]
+    obtain ⟨δj, hδj_pos, hδj⟩ := Metric.continuousAt_iff.mp hca (ε / 2) (half_pos hε)
+    refine ⟨δj, hδj_pos, fun {u s} hu hs ↦ ?_⟩
+    have hdist : dist (phaseMap j u s) (phaseMap j xStar 0) < ε / 2 := by
+      refine @hδj (u, s) ?_
+      rw [Prod.dist_eq]
+      dsimp only
+      rw [Real.dist_eq, Real.dist_eq, sub_zero]
+      exact max_lt hu hs
+    rw [← hval, ← Real.dist_eq]
+    exact hdist
+  have hphase_at' : ∀ j : ℕ, ∃ ηj > 0, 1 ≤ j → ∀ {u s : ℝ}, |u - xStar| < ηj → |s| < ηj →
+      |phaseMap j u s - (f^[j]) (ν * xStar)| < ε / 2 := fun j ↦
+    if hj : 1 ≤ j then
+      let ⟨ηj, hηj_pos, hηj⟩ := hphase_at j hj
+      ⟨ηj, hηj_pos, fun _ ↦ hηj⟩
+    else ⟨1, zero_lt_one, fun h1 ↦ absurd h1 hj⟩
+  choose ηfn hηfn_pos hηfn using hphase_at'
+  have hIcc_ne : (Finset.Icc 1 k).Nonempty := Finset.nonempty_Icc.mpr hk
+  let η_ph : ℝ := (Finset.Icc 1 k).inf' hIcc_ne ηfn
+  have hη_ph_pos : 0 < η_ph := (Finset.lt_inf'_iff hIcc_ne).mpr fun j _ ↦ hηfn_pos j
+  obtain ⟨δMax, hδMax_pos, hδMax⟩ :=
+    exists_isAddNoiseBound_addSkeleton_mem_Ioo hf hk hxStar (half_pos hη_ph_pos)
+  let Mbound := min (B / ν - (f^[k]) B) (addMaxExcess f k ν xStar)
+  have hMbound_pos : 0 < Mbound :=
+    lt_min (pfThreshold_div_controlParam_sub_pos hf hk hxStar) (addMaxExcess_pos hf hk hxStar)
+  let δ₁ := min (δMax / 2) (Mbound / 2)
+  have hδ₁_pos : 0 < δ₁ := lt_min (half_pos hδMax_pos) (half_pos hMbound_pos)
+  have hδ₁ : IsAddNoiseBound f b k xStar δ₁ :=
+    ⟨hδ₁_pos, (min_le_right _ _).trans_lt (half_lt_self hMbound_pos)⟩
+  obtain ⟨hy₁_mem, hy₂_mem⟩ :=
+    hδMax δ₁ hδ₁_pos ((min_le_left _ _).trans_lt (half_lt_self hδMax_pos)) hδ₁
+  obtain ⟨ℓMax, hℓMax_pos, hℓMax⟩ := exists_isAddNoisePropagation hf hk hxStar hδ₁ hx₀
+  let δ₀ := min δ₁ (min (η_ph / 2) ℓMax)
+  have hδ₀_pos : 0 < δ₀ := lt_min hδ₁_pos (lt_min (half_pos hη_ph_pos) hℓMax_pos)
+  have hδ₀_bound : IsAddNoiseBound f b k xStar δ₀ :=
+    ⟨hδ₀_pos, (min_le_left _ _).trans_lt hδ₁.2⟩
+  refine ⟨δ₀, hδ₀_pos, hδ₀_bound, fun ℓ hℓ_pos hℓ_le ↦ ?_⟩
+  have hprop : IsAddNoisePropagation f b k xStar δ₁ x₀ ℓ :=
+    hℓMax ℓ hℓ_pos.le (hℓ_le.trans ((min_le_right _ _).trans (min_le_right _ _)))
+  obtain ⟨M, hM⟩ := exists_prob_gt_addPFOrbit_blurred_cycle hf hk hxStar hδ₁ hℓ_pos hx₀ hprop
+    (half_pos hε) hγ h_indep h_meas h_id h_bdd h_tail
+  refine ⟨M, hM.le.trans (measure_mono fun ω hω m hm j hj₁ hj₂ ↦ ?_)⟩
+  have hηj_ge : η_ph ≤ ηfn j := Finset.inf'_le ηfn (Finset.mem_Icc.mpr ⟨hj₁, hj₂⟩)
+  have hy₁_close : |addLowerSkeleton f b k xStar δ₁ - xStar| < ηfn j := by
+    rw [abs_lt]
+    exact ⟨by linarith [hy₁_mem.1], by linarith [hy₁_mem.2]⟩
+  have hy₂_close : |addUpperSkeleton f b k xStar δ₁ - xStar| < ηfn j := by
+    rw [abs_lt]
+    exact ⟨by linarith [hy₂_mem.1], by linarith [hy₂_mem.2]⟩
+  have hℓ_eta : ℓ ≤ η_ph / 2 := hℓ_le.trans ((min_le_right _ _).trans (min_le_left _ _))
+  have hs_lo : |-ℓ| < ηfn j := by
+    rw [abs_neg, abs_of_pos hℓ_pos]; linarith
+  have hs_hi : |ℓ| < ηfn j := by
+    rw [abs_of_pos hℓ_pos]; linarith
+  have hph_lo := abs_lt.mp (hηfn j hj₁ hy₁_close hs_lo)
+  have hph_hi := abs_lt.mp (hηfn j hj₁ hy₂_close hs_hi)
+  have hx₂_nn : 0 ≤ f (addUpperBound f b k xStar δ₁) + ℓ := by
+    have hx₂_pos : 0 < addUpperBound f b k xStar δ₁ :=
+      (addLowerBound_pos hf hk hxStar hδ₁).trans
+        ((addLowerBound_lt_controlParam_mul hf hk hxStar hδ₁).trans
+          (controlParam_mul_lt_addUpperBound hf hk hxStar hδ₁))
+    exact add_nonneg (hf.nonneg hx₂_pos.le) hℓ_pos.le
+  have hph_lo_eq : phaseMap j (addLowerSkeleton f b k xStar δ₁) (-ℓ) =
+      (f^[j - 1]) (max (f (addLowerBound f b k xStar δ₁) - ℓ) 0) := by
+    simp only [phaseMap, ν, addLowerBound_def, sub_eq_add_neg]
+  have hph_hi_eq : phaseMap j (addUpperSkeleton f b k xStar δ₁) ℓ =
+      (f^[j - 1]) (f (addUpperBound f b k xStar δ₁) + ℓ) := by
+    simp only [phaseMap, ν, ← addUpperBound_def, max_eq_left hx₂_nn]
+  have hm_mem := hω m hm j hj₁ hj₂
+  rw [← hph_lo_eq] at hm_mem
+  rw [← hph_hi_eq] at hm_mem
+  exact ⟨by linarith [hm_mem.1, hph_lo.1], by linarith [hm_mem.2, hph_hi.2]⟩
+
+/-- Small-noise cycle stabilization for `addPFOrbit` under `IsPFUpperChargedNoise` without
+strict positivity on $(0, \infty)$ when $0 < \ell \le \delta_0$. -/
+theorem IsPFUpperChargedNoise.exists_isAddNoiseBound_prob_ge_addPFOrbit_near_cycle_of_pos
+    {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {χ : ℕ → Ω → ℝ}
+    (hχ : IsPFUpperChargedNoise P χ) (hf : IsPFSlopeMap f b)
+    (hk : 1 ≤ k) {xStar x₀ ε γ : ℝ} (hxStar : xStar ∈ Set.Ioo 0 (f b))
+    (hx₀ : 0 < x₀) (hε : 0 < ε) (hγ : γ < 1) :
+    ∃ δ₀ > 0, IsAddNoiseBound f b k xStar δ₀ ∧
+      ∀ ℓ : ℝ, 0 < ℓ → ℓ ≤ δ₀ → ∃ M : ℕ,
+        ENNReal.ofReal γ ≤ P {ω | ∀ m ≥ M, ∀ j : ℕ, 1 ≤ j → j ≤ k →
+          addPFOrbit f k (pfControlParam f b k xStar) ℓ χ x₀ ω (m * k + j) ∈
+            Set.Ioo ((f^[j]) (pfControlParam f b k xStar * xStar) - ε)
+              ((f^[j]) (pfControlParam f b k xStar * xStar) + ε)} :=
+  Papers.arxiv_2012_11071.exists_isAddNoiseBound_prob_ge_addPFOrbit_near_cycle_of_pos hf hk
+    hxStar hx₀ hε hγ hχ.iIndepFun hχ.measurable hχ.identDistrib hχ.ae_forall_mem_Icc
+    (by convert hχ.measure_Icc_one_sub_zero_pos (by norm_num : (0 : ℝ) < 1 / 2) using 2; norm_num)
+
+/-- Small-noise cycle stabilization for `addPFOrbit` under `IsPFDensityNoise` without strict
+positivity on $(0, \infty)$ when $0 < \ell \le \delta_0$. -/
+theorem IsPFDensityNoise.exists_isAddNoiseBound_prob_ge_addPFOrbit_near_cycle_of_pos {Ω : Type*}
+    [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {χ : ℕ → Ω → ℝ} {ϕ : ℝ → ℝ}
+    (hχ : IsPFDensityNoise P χ ϕ) (hf : IsPFSlopeMap f b)
+    (hk : 1 ≤ k) {xStar x₀ ε γ : ℝ} (hxStar : xStar ∈ Set.Ioo 0 (f b))
+    (hx₀ : 0 < x₀) (hε : 0 < ε) (hγ : γ < 1) :
+    ∃ δ₀ > 0, IsAddNoiseBound f b k xStar δ₀ ∧
+      ∀ ℓ : ℝ, 0 < ℓ → ℓ ≤ δ₀ → ∃ M : ℕ,
+        ENNReal.ofReal γ ≤ P {ω | ∀ m ≥ M, ∀ j : ℕ, 1 ≤ j → j ≤ k →
+          addPFOrbit f k (pfControlParam f b k xStar) ℓ χ x₀ ω (m * k + j) ∈
+            Set.Ioo ((f^[j]) (pfControlParam f b k xStar * xStar) - ε)
+              ((f^[j]) (pfControlParam f b k xStar * xStar) + ε)} :=
+  hχ.isPFUpperChargedNoise.exists_isAddNoiseBound_prob_ge_addPFOrbit_near_cycle_of_pos hf hk
     hxStar hx₀ hε hγ
 
 end AdditiveSmallNoise

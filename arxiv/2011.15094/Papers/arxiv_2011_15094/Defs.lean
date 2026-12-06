@@ -264,7 +264,7 @@ def nextSlice {L : ℕ} (i : Fin L) : Fin L :=
 theorem nextSlice_val {L : ℕ} (i : Fin L) : (nextSlice i).val = (i.val + 1) % L := by
   rfl
 
-/-- Coupling factor `δ_{a, b} + (1 - δ_{a, b}) tanh(ω)` between adjacent time slices
+/-- Worldline spin-flip factor `δ_{a, b} + (1 - δ_{a, b}) tanh(ω)` between adjacent time slices
 (`main.tex:214,218`). -/
 noncomputable def worldlineFactor (ω : ℝ) (a b : Bool) : ℝ :=
   if a = b then 1 else Real.tanh ω
@@ -288,7 +288,7 @@ theorem worldlineFactor_pos {ω : ℝ} (hω : 0 < ω) (a b : Bool) :
       linarith
     exact div_pos hsinh (Real.cosh_pos ω)
 
-/-- Product of worldline coupling factors over all `L` time slices and `n` spins
+/-- Product of worldline spin-flip factors over all `L` time slices and `n` spins
 (`main.tex:214,218`). -/
 noncomputable def worldlineWeight {n L : ℕ} (ω : ℝ) (x : Fin L → Fin n → Bool) : ℝ :=
   ∏ i : Fin L, ∏ j : Fin n, worldlineFactor ω (x i j) (x (nextSlice i) j)

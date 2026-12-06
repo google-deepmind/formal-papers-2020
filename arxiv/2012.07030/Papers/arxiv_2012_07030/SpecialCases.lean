@@ -215,7 +215,8 @@ def withoutRisRate (M : ℕ) (σSq : ℝ) (γ p : Fin K → ℝ) (k : Fin K) : �
 theorem withoutRisRate_def (M : ℕ) (σSq : ℝ) (γ p : Fin K → ℝ) (k : Fin K) :
     withoutRisRate M σSq γ p k = Real.logb 2 (1 + withoutRisSinr M σSq γ p k) := by rfl
 
-/-- **Section III, Corollary 1 (SINR Without RIS, $c_k = 0, \forall k$)**:
+/-- **Section III, Corollary 1 (`IRS_direct_links_final.tex:213-218`, SINR Without RIS,
+$c_k = 0, \forall k$)**:
 Setting $c_k = 0$ for all $k$ in Theorem 1 reduces `approxSinr` to `withoutRisSinr`
 ($\mathrm{SINR}_k^{(\mathrm{w})}$). -/
 theorem approxSinr_withoutRis {M N : ℕ} (hM : 0 < M) (δ σSq : ℝ) (ε γ p : Fin K → ℝ)
@@ -243,7 +244,8 @@ theorem approxSinr_withoutRis {M N : ℕ} (hM : 0 < M) (δ σSq : ℝ) (ε γ p 
       ((M : ℝ) * γ k) * ((∑ x ∈ Finset.univ.erase k, p x * γ x) + σSq) := by ring
   rw [hnum, hden, mul_div_mul_left _ _ hfactor]
 
-/-- **Section III, Corollary 1 (Ergodic Rate Without RIS, $c_k = 0, \forall k$)**:
+/-- **Section III, Corollary 1 (`IRS_direct_links_final.tex:213-218`, Ergodic Rate Without RIS,
+$c_k = 0, \forall k$)**:
 Setting $c_k = 0$ for all $k$ in Theorem 1 reduces `approxErgodicRate` to `withoutRisRate`
 ($R_k^{(\mathrm{w})}$). -/
 theorem approxErgodicRate_withoutRis {M N : ℕ} (hM : 0 < M) (δ σSq : ℝ) (ε γ p : Fin K → ℝ)
@@ -458,8 +460,8 @@ def pureNlosRate (M N : ℕ) (c : Fin K → ℝ) (σSq : ℝ) (γ p : Fin K → 
 theorem pureNlosRate_def (M N : ℕ) (c : Fin K → ℝ) (σSq : ℝ) (γ p : Fin K → ℝ) (k : Fin K) :
     pureNlosRate M N c σSq γ p k = Real.logb 2 (1 + pureNlosSinr M N c σSq γ p k) := by rfl
 
-/-- **Section III, Corollary 2, Eq. (12) (Pure NLoS Cascaded Channels,
-$\delta = 0, \varepsilon_k = 0, \forall k$)**:
+/-- **Section III, Corollary 2, Eq. (12) (`IRS_direct_links_final.tex:222-232`, Pure NLoS Cascaded
+Channels, $\delta = 0, \varepsilon_k = 0, \forall k$)**:
 When the cascaded channels are pure NLoS ($\delta = 0$ and $\varepsilon = 0$), `approxSinr`
 is independent of the RIS reflection matrix $\mathbf{\Phi}$ and simplifies to `pureNlosSinr`
 ($\mathrm{SINR}_k^{(\mathrm{NL})}$). -/
@@ -500,7 +502,8 @@ theorem approxSinr_pureNlos {M N : ℕ} (hM : 0 < M) (c : Fin K → ℝ) (σSq :
         σSq * (c k * (N : ℝ) + γ k)) := by ring
   rw [hnum, hden, mul_div_mul_left _ _ hMne]
 
-/-- **Section III, Corollary 2 (Pure NLoS Ergodic Data Rate)**:
+/-- **Section III, Corollary 2 (`IRS_direct_links_final.tex:222-232`, Eq. (12), Pure NLoS Ergodic
+Data Rate)**:
 When $\delta = 0$ and $\varepsilon = 0$, `approxErgodicRate` simplifies to `pureNlosRate`
 ($R_k^{(\mathrm{NL})}$). -/
 theorem approxErgodicRate_pureNlos {M N : ℕ} (hM : 0 < M) (c : Fin K → ℝ) (σSq : ℝ)
@@ -673,7 +676,8 @@ private lemma sum_erase_fin_two {α : Type*} [AddCommMonoid α] (k : Fin 2) (v :
   rw [Finset.sum_const, Finset.card_erase_of_mem (Finset.mem_univ k),
     Finset.card_univ, Fintype.card_fin, one_nsmul]
 
-/-- **Section III, Corollary 3, Eq. (13) (First Inequality: SNR Threshold)**:
+/-- **Section III, Corollary 3, Eq. (13) (`IRS_direct_links_final.tex:235-240`, First Inequality:
+SNR Threshold)**:
 In the two-user symmetric rich-scattering regime ($K = 2$, $c_1 = c_2 = c > 0$,
 $\gamma_1 = \gamma_2 = \gamma > 0$, $p_1 = p_2 = p > 0$, $\sigma^2 > 0$, $M > 1$, $N > 0$),
 $\mathrm{SINR}_k^{(\mathrm{NL})} > \mathrm{SINR}_k^{(\mathrm{w})}$ holds if and only if
@@ -708,8 +712,8 @@ theorem pureNlosSinr_gt_withoutRisSinr_iff_snr_lt {M N : ℕ} (hM : 1 < M) (hN :
   rw [hrhs, div_lt_div_iff₀ hσ hdenR]
   exact ⟨fun h ↦ by linarith, fun h ↦ by linarith⟩
 
-/-- **Section III, Corollary 3, Eq. (13) (Second Inequality: RIS Size
-Threshold)**:
+/-- **Section III, Corollary 3, Eq. (13) (`IRS_direct_links_final.tex:235-240`, Second Inequality:
+RIS Size Threshold)**:
 Equivalently, $\mathrm{SINR}_k^{(\mathrm{NL})} > \mathrm{SINR}_k^{(\mathrm{w})}$ holds if and only
 if
 $$N > \gamma\left(\frac{p}{\sigma^2}(M - 1) - \frac{1}{c}\right) - 1.$$ -/
@@ -744,7 +748,8 @@ theorem pureNlosSinr_gt_withoutRisSinr_iff_risElements_gt {M N : ℕ} (hM : 1 < 
     rw [h2] at h1
     exact lt_of_mul_lt_mul_right h1 hγM.le
 
-/-- **Section III, Corollary 3 (Ergodic Data Rate SNR Threshold)**:
+/-- **Section III, Corollary 3, Eq. (13) (`IRS_direct_links_final.tex:235-240`, Ergodic Data Rate
+SNR Threshold)**:
 Under the hypotheses of Corollary 3, the ergodic data rate of the RIS-aided massive MIMO system
 exceeds that of the traditional non-RIS system ($R_k^{(\mathrm{NL})} > R_k^{(\mathrm{w})}$) if
 and only if the SNR threshold of Eq. (13) holds. -/
@@ -763,7 +768,8 @@ theorem pureNlosRate_gt_withoutRisRate_iff_snr_lt {M N : ℕ} (hM : 1 < M) (hN :
   rw [Real.logb_lt_logb_iff (by norm_num) hWpos hNLpos, add_lt_add_iff_left,
     pureNlosSinr_gt_withoutRisSinr_iff_snr_lt hM hN hc hγ hp hσ k]
 
-/-- **Section III, Corollary 3 (Ergodic Data Rate RIS-Size Threshold)**:
+/-- **Section III, Corollary 3, Eq. (13) (`IRS_direct_links_final.tex:235-240`, Ergodic Data Rate
+RIS-Size Threshold)**:
 Under the hypotheses of Corollary 3, $R_k^{(\mathrm{NL})} > R_k^{(\mathrm{w})}$ holds if and only
 if the RIS element-count threshold $N > \gamma((p / \sigma^2)(M - 1) - 1 / c) - 1$ of Eq. (13)
 holds. -/
@@ -781,6 +787,29 @@ theorem pureNlosRate_gt_withoutRisRate_iff_risElements_gt {M N : ℕ} (hM : 1 < 
     rw [pureNlosSinr, sum_erase_fin_two]; positivity
   rw [Real.logb_lt_logb_iff (by norm_num) hWpos hNLpos, add_lt_add_iff_left,
     pureNlosSinr_gt_withoutRisSinr_iff_risElements_gt hM hN hc hγ hp hσ k]
+
+/-- **Sharpness at $M = 1$ for Corollary 3, Eq. (13) (`IRS_direct_links_final.tex:235-240`)**:
+When $M = 1$ (single-antenna BS), the denominator $M - 1$ in Eq. (13) vanishes, yet
+$\mathrm{SINR}_k^{(\mathrm{w})} < \mathrm{SINR}_k^{(\mathrm{NL})}$ holds unconditionally for all
+$N > 0, c > 0, \gamma > 0, p > 0, \sigma^2 > 0$. -/
+theorem withoutRisSinr_lt_pureNlosSinr_at_one {N : ℕ} (hN : 0 < N)
+    {c γ p σSq : ℝ} (hc : 0 < c) (hγ : 0 < γ) (hp : 0 < p) (hσ : 0 < σSq) (k : Fin 2) :
+    withoutRisSinr 1 σSq (fun _ : Fin 2 ↦ γ) (fun _ : Fin 2 ↦ p) k <
+      pureNlosSinr 1 N (fun _ : Fin 2 ↦ c) σSq (fun _ : Fin 2 ↦ γ) (fun _ : Fin 2 ↦ p) k := by
+  have hNp : (0 : ℝ) < (N : ℝ) := Nat.cast_pos.mpr hN
+  rw [withoutRisSinr, pureNlosSinr, sum_erase_fin_two, sum_erase_fin_two]
+  have hdenW : 0 < p * γ + σSq := by positivity
+  have hdenNL : 0 < p * (c * c * ((N : ℝ) ^ 2 + (1 : ℕ) * (N : ℝ)) +
+      c * γ * (N : ℝ) + c * γ * (N : ℝ) + γ * γ) + σSq * (c * (N : ℝ) + γ) := by positivity
+  rw [div_lt_div_iff₀ hdenW hdenNL, ← sub_pos]
+  have hkey : p * (c ^ 2 * (((1 : ℕ) : ℝ) * (N : ℝ) ^ 2 + (N : ℝ) ^ 2 +
+        ((1 : ℕ) : ℝ) * (N : ℝ) + (N : ℝ)) +
+        2 * c * γ * (N : ℝ) * (((1 : ℕ) : ℝ) + 1) + γ ^ 2 * (((1 : ℕ) : ℝ) + 1)) * (p * γ + σSq) -
+      p * (((1 : ℕ) : ℝ) + 1) * γ * (p * (c * c * ((N : ℝ) ^ 2 + ((1 : ℕ) : ℝ) * (N : ℝ)) +
+        c * γ * (N : ℝ) + c * γ * (N : ℝ) + γ * γ) + σSq * (c * (N : ℝ) + γ)) =
+      2 * p * c * (N : ℝ) * σSq * (c * ((N : ℝ) + 1) + γ) := by norm_num; ring
+  rw [hkey]
+  positivity
 
 end Corollary3
 

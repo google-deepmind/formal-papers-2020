@@ -13,13 +13,12 @@ public import PaperLib.Probability.Concentration.TalagrandTwoLevel
 public import Papers.arxiv_2012_04488.GridAndRegularity
 
 /-!
-# Weak Concentration via Talagrand's Inequality (`\label{thm:weak}`)
+# Weak Concentration via Talagrand's Inequality (Theorem 3.2)
 
-This module formalizes Theorem 3.1 (`\label{thm:talagrand}`) and Theorem 3.2 (`\label{thm:weak}`)
-from Section 3 (`\label{sec:concentration}`) of Sandeep Silwal, *A Concentration Inequality for
-the Facility Location Problem* (`arXiv:2012.04488v2`, lines 279–323), in arbitrary Euclidean
-dimension `EuclideanSpace ℝ (Fin d)` and arbitrary domain $D \subseteq \mathbb{R}^d$, together
-with specializations to $[0, 1]^2$:
+This module formalizes Theorem 3.1 (`main.tex:279–286`) and Theorem 3.2 (`main.tex:290–323`)
+from Section 3 of Sandeep Silwal, *A Concentration Inequality for the Facility Location Problem*
+(`arXiv:2012.04488v2`), in arbitrary Euclidean dimension `EuclideanSpace ℝ (Fin d)` and arbitrary
+domain $D \subseteq \mathbb{R}^d$, together with specializations to $[0, 1]^2$:
 
 1. **Local Minimal-Radius Descent and Greedy Ball Cover**:
    - `IsLocallyMinimalRadius`: balls $B(X_w, r_{X_w})$ where every $u \in B(X_w, r_{X_w}) \cap X$
@@ -42,26 +41,26 @@ with specializations to $[0, 1]^2$:
 
 ## Main declarations
 
-* `Papers.«arxiv-2012.04488».IsLocallyMinimalRadius`,
-  `Papers.«arxiv-2012.04488».exists_locallyMinimalRadius_near`
-* `Papers.«arxiv-2012.04488».facilityLocationCostIn_le_add_nineteen_mul_sum_ne`,
-  `Papers.«arxiv-2012.04488».facilityLocationCost_le_add_nineteen_mul_sum_ne`
-* `Papers.«arxiv-2012.04488».sum_pointRadius_sq_le_fifteen_mul_rpow_two_thirds`
-* `Papers.«arxiv-2012.04488».weak_concentration_general_domain`,
-  `Papers.«arxiv-2012.04488».weak_concentration_general_domain_large_dev`
-* `Papers.«arxiv-2012.04488».weak_concentration_general_product`,
-  `Papers.«arxiv-2012.04488».weak_concentration_general_product_large_dev`
-* `Papers.«arxiv-2012.04488».weak_concentration_facilityLocationCost`,
-  `Papers.«arxiv-2012.04488».weak_concentration_facilityLocationCost_large_dev`,
-  `Papers.«arxiv-2012.04488».exists_const_weak_concentration_facilityLocationCost`,
-  `Papers.«arxiv-2012.04488».exists_const_weak_concentration_facilityLocationCost_large_dev`
+* `Papers.arxiv_2012_04488.IsLocallyMinimalRadius`,
+  `Papers.arxiv_2012_04488.exists_locallyMinimalRadius_near`
+* `Papers.arxiv_2012_04488.facilityLocationCostIn_le_add_nineteen_mul_sum_ne`,
+  `Papers.arxiv_2012_04488.facilityLocationCost_le_add_nineteen_mul_sum_ne`
+* `Papers.arxiv_2012_04488.sum_pointRadius_sq_le_fifteen_mul_rpow_two_thirds`
+* `Papers.arxiv_2012_04488.weak_concentration_general_domain`,
+  `Papers.arxiv_2012_04488.weak_concentration_general_domain_large_dev`
+* `Papers.arxiv_2012_04488.weak_concentration_general_product`,
+  `Papers.arxiv_2012_04488.weak_concentration_general_product_large_dev`
+* `Papers.arxiv_2012_04488.weak_concentration_facilityLocationCost`,
+  `Papers.arxiv_2012_04488.weak_concentration_facilityLocationCost_large_dev`,
+  `Papers.arxiv_2012_04488.exists_const_weak_concentration_facilityLocationCost`,
+  `Papers.arxiv_2012_04488.exists_const_weak_concentration_facilityLocationCost_large_dev`
 
 ## Source correspondence
 
 * `main.tex` (`arXiv:2012.04488v2`):
-  - `\label{thm:talagrand}` (Theorem 3.1, lines 279–286): instantiated via
+  - Theorem 3.1 (`main.tex:279–286`): instantiated via
     `ProbabilityTheory.talagrand_nonuniform_product_concentration_on` (`PaperLib`).
-  - `\label{thm:weak}` (Theorem 3.2, lines 290–323):
+  - Theorem 3.2 (`main.tex:290–323`):
     `IsLocallyMinimalRadius`, `exists_locallyMinimalRadius_near`,
     `facilityLocationCostIn_le_add_nineteen_mul_sum_ne`,
     `weak_concentration_general_domain`, `weak_concentration_general_domain_large_dev`,
@@ -70,7 +69,7 @@ with specializations to $[0, 1]^2$:
 
 ## Formalization Notes
 
-See `Papers/arxiv-2012.04488/README.md` and `Papers/arxiv-2012.04488/PrefactorCounterexamples.lean`
+See `Papers/arxiv_2012_04488/README.md` and `Papers/arxiv_2012_04488/PrefactorCounterexamples.lean`
 (Theorem 3.2 omits the front factor `2` in `exp(-t^2 / s)` for small `t > 0`; it holds with
 prefactor `2` for all `t ≥ 0` and with prefactor `1` in the large-deviation regime).
 -/
@@ -544,7 +543,7 @@ private lemma two_mul_exp_le_exp_of_threshold {N C t : ℝ} (hN : 0 < N) (hC : 0
   rw [hsplit]
   nlinarith [Real.exp_pos (-(t ^ 2) / (2 * C * N))]
 
-/-- **Theorem 3.2 (`\label{thm:weak}`, general domain `(d, D, s)`, sharp factor `2`)**: for any
+/-- **Theorem 3.2 (`main.tex:290–293`, general domain `(d, D, s)`, sharp factor `2`)**: for any
 domain `D ⊆ EuclideanSpace ℝ (Fin d)`, any independent probability measures `μ` a.e. supported on
 `D`, any upper bound `s` on $\sum_{i=1}^n r_i(X)^2$ over `D^n`, any median `M` of
 `facilityLocationCostIn D`, and any $t \ge 0$ (`n ≥ 1`),
@@ -672,7 +671,7 @@ theorem weak_concentration_general_product_large_dev {n : ℕ} (hn : 0 < n)
   refine hbound.trans_eq ?_
   congr 2; ring
 
-/-- **Theorem 3.2 (`\label{thm:weak}`, sharp constant `2`)**: weak concentration of the facility
+/-- **Theorem 3.2 (`main.tex:294–297`, sharp constant `2`)**: weak concentration of the facility
 location cost around its median for `n ≥ 1` i.i.d. uniform points in $[0, 1]^2$: for any median `M`
 of `facilityLocationCost` and any $t \ge 0$,
 $\Pr(|C_n - M| \ge t) \le 2 \exp(-t^2 / (21660 n^{2/3}))$. -/
@@ -685,7 +684,7 @@ theorem weak_concentration_facilityLocationCost {n : ℕ} (hn : 0 < n)
   exact weak_concentration_general_product hn (fun _ ↦ uniformSquareMeasure)
     (fun _ ↦ ae_mem_unitSquare_uniformSquareMeasure) hM ht
 
-/-- Large-deviation prefactor-1 form of Theorem 3.2 (`\label{thm:weak}`): when
+/-- Large-deviation prefactor-1 form of Theorem 3.2 (`main.tex:294–297`): when
 $\sqrt{43320 \log 2}\, n^{1/3} \le t$,
 $\Pr(|C_n - M| \ge t) \le \exp(-t^2 / (43320 n^{2/3}))$. -/
 theorem weak_concentration_facilityLocationCost_large_dev {n : ℕ} (hn : 0 < n)
@@ -697,7 +696,7 @@ theorem weak_concentration_facilityLocationCost_large_dev {n : ℕ} (hn : 0 < n)
   exact weak_concentration_general_product_large_dev hn (fun _ ↦ uniformSquareMeasure)
     (fun _ ↦ ae_mem_unitSquare_uniformSquareMeasure) hM ht
 
-/-- Existential universal-constant form of Theorem 3.2 (`\label{thm:weak}`): there exists $C > 0$
+/-- Existential universal-constant form of Theorem 3.2 (`main.tex:294–297`): there exists $C > 0$
 such that for all `n ≥ 1`, any median `M` under `uniformSampleMeasure n`, and any $t \ge 0$,
 $\Pr(|C_n - M| \ge t) \le 2 \exp(-t^2 / (C n^{2/3}))$. -/
 theorem exists_const_weak_concentration_facilityLocationCost :

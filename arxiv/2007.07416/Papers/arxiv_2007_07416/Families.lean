@@ -44,8 +44,14 @@ subsets of `ℕ+` and its shifted image `shiftedFamilyS ξ : Set (Finset ℕ)` u
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2007.07416v4`), Section 3.1 (`280–311`) and Section 3.2 (`540–541`).
-- Remark 3.2: `Papers.arxiv_2007_07416.remarkadd_infinite`,
+- `main.tex` (`arXiv:2007.07416v4`), Section 2 (`138–215`), Section 3.1 (`280–311`), and Section 3.2
+  (`540–541`).
+- Definition 2.2 (`166–179`): `Papers.arxiv_2007_07416.borstOrd`.
+- Lemmas 2.1–2.4 & Corollary 2.1 (`185–215`): `Papers.arxiv_2007_07416.borst_ord_le_nat_iff`,
+  `Papers.arxiv_2007_07416.borst_ord_mono`, `Papers.arxiv_2007_07416.borst_ord_union_le`,
+  `Papers.arxiv_2007_07416.borst_ord_le_of_map`, `Papers.arxiv_2007_07416.borst_ord_subseq`.
+- Definition 3.1 (`296–302`): `Papers.arxiv_2007_07416.familyS`.
+- Remark 3.2 (`305–310`): `Papers.arxiv_2007_07416.remarkadd_infinite`,
   `Papers.arxiv_2007_07416.remarkadd_finite`, `Papers.arxiv_2007_07416.remarkadd_cons`,
   `Papers.arxiv_2007_07416.not_mem_familyS_one_one_two`.
 
@@ -56,11 +62,49 @@ subsets of `ℕ+` and its shifted image `shiftedFamilyS ξ : Set (Finset ℕ)` u
   `S_n = {σ ∈ Fin ℕ+ | |σ| ≤ n}` (witnessed by `not_mem_familyS_one_one_two`).
 -/
 
-@[expose] public section
+public section
 
 open Ordinal Cardinal Order Set
 
 namespace Papers.arxiv_2007_07416
+
+/-! ### 0. Section 2 Preliminaries (Borst Ordinal Rank) -/
+
+/-- **Definition 2.2** (`main.tex:166-179`): Borst's ordinal rank `Ord M` of `M : Set (Finset L)`.
+-/
+noncomputable abbrev borstOrd {L : Type*} (M : Set (Finset L)) : WithTop Ordinal :=
+  Borst.ord M
+
+/-- **Lemma 2.1** (`main.tex:185-189`): for `M ⊆ Fin L` and `n : ℕ`, `Borst.ord M ≤ n` iff
+`σ.card ≤ n` for every nonempty `σ ∈ M`. -/
+theorem borst_ord_le_nat_iff {L : Type*} {M : Set (Finset L)} {n : ℕ} :
+    Borst.ord M ≤ (n : WithTop Ordinal) ↔ ∀ σ ∈ M, σ.Nonempty → σ.card ≤ n :=
+  Borst.ord_le_nat_iff
+
+/-- **Lemma 2.2** (`main.tex:190-193`): if `M ⊆ N`, then `Borst.ord M ≤ Borst.ord N`. -/
+theorem borst_ord_mono {L : Type*} {M N : Set (Finset L)} (h : M ⊆ N) :
+    Borst.ord M ≤ Borst.ord N :=
+  Borst.ord_mono h
+
+/-- **Lemma 2.3** (`main.tex:194-197`):
+`Borst.ord (M ∪ N) ≤ max (Borst.ord M) (Borst.ord N)`. -/
+theorem borst_ord_union_le {L : Type*} (M N : Set (Finset L)) :
+    Borst.ord (M ∪ N) ≤ max (Borst.ord M) (Borst.ord N) :=
+  Borst.ord_union_le M N
+
+/-- **Lemma 2.4** (`main.tex:200-206`): if `φ : L → L'` maps nonempty members of `M` into `M'`
+while preserving cardinality, then `Borst.ord M ≤ Borst.ord M'`. -/
+theorem borst_ord_le_of_map {L L' : Type} [DecidableEq L'] {M : Set (Finset L)}
+    {M' : Set (Finset L')} (φ : L → L')
+    (hφ : ∀ σ ∈ M, σ.Nonempty → σ.image φ ∈ M' ∧ (σ.image φ).card = σ.card) :
+    Borst.ord M ≤ Borst.ord M' :=
+  Borst.ord_le_of_map φ hφ
+
+/-- **Corollary 2.1** (`main.tex:212-215`): for any `M ⊆ Fin ℕ` and infinite subset `K ⊆ ℕ`,
+`Borst.ord (Borst.subseq M K) = Borst.ord M`. -/
+theorem borst_ord_subseq (M : Set (Finset ℕ)) {K : Set ℕ} (hK : K.Infinite) :
+    Borst.ord (Borst.subseq M K) = Borst.ord M :=
+  Borst.ord_subseq M hK
 
 /-! ### 1. Countable Ordinal Arithmetic & Fundamental Sequences -/
 
@@ -136,7 +180,6 @@ private lemma cofSeq_lt {α : Ordinal.{0}} (hlim : IsSuccLimit α) (hα : α < �
 returns `β` when `α = β + ω` with `IsSuccPrelimit β`, and returns `ω * q_i` with `q_i` strictly
 increasing and cofinal in `α / ω` when `IsSuccLimit (α / ω)`. Defaults to `0` off countable
 limit ordinals. -/
-@[no_expose]
 noncomputable def fundamentalSeq (α : Ordinal.{0}) (i : ℕ+) : Ordinal.{0} :=
   @dite _ (IsSuccLimit α ∧ α < ω₁) (Classical.propDecidable _)
     (fun h ↦
@@ -294,7 +337,8 @@ theorem nthOrMax_def {α : Type*} [LinearOrder α] [OrderBot α] (τ : Finset α
         τ.orderEmbOfFin rfl ⟨min n (τ.card - 1),
           Nat.lt_of_le_of_lt (min_le_right _ _) (Nat.sub_lt h.card_pos Nat.one_pos)⟩
       else
-        ⊥ := rfl
+        ⊥ := by
+  unfold nthOrMax; rfl
 
 /-- The tail finset `K(τ, n) = {k_{n+1}, ..., k_s}` obtained by dropping the smallest `n + 1`
 elements of `τ` (empty when `τ.card ≤ n + 1`). -/
@@ -314,7 +358,8 @@ theorem tailDrop_def {α : Type*} [LinearOrder α] (τ : Finset α) (n : ℕ) :
           Nat.lt_of_le_of_lt (min_le_right _ _) (Nat.sub_lt h.card_pos Nat.one_pos)⟩
         τ.filter (i0 < ·)
       else
-        ∅ := rfl
+        ∅ := by
+  unfold tailDrop; rfl
 
 @[simp]
 theorem nthOrMax_empty {α : Type*} [LinearOrder α] [OrderBot α] (n : ℕ) :
@@ -632,6 +677,7 @@ theorem tailDrop_erase_subset (σ : Finset ℕ+) (a : ℕ+) (n : ℕ) :
     tailDrop σ n ⊆ tailDrop (insert a σ) n := tailDrop_mono_subset (Finset.subset_insert a σ) n
 
 /-- Pointwise order `σ ≤ τ` (`|σ| = |τ|` and `k_i ≤ p_i` for all `i`) on `Finset α`. -/
+@[expose]
 def FinsetPointwiseLE {α : Type*} [LinearOrder α] (σ τ : Finset α) : Prop :=
   ∃ h : σ.card = τ.card, ∀ i : Fin σ.card, σ.orderEmbOfFin rfl i ≤ τ.orderEmbOfFin h.symm i
 
@@ -782,12 +828,11 @@ private noncomputable def familySStep (ξ : Ordinal.{0})
                 rec (fundamentalSeq (Ordinal.limitPart ξ) l + (l : Ordinal.{0})) hlt)})
       (fun _ ↦ ∅))
 
-/-- The countable-rank Borst family `S_ξ ⊆ Fin ℕ+` of Wu--Zhu--Radul (`arXiv:2007.07416v4`,
-§3.1). For finite `ξ = n`, `S_n = {σ ∈ Fin ℕ+ | |σ| ≤ n}` (`Borst.cardLeFamily ℕ+ n`); for
-infinite countable `ξ = γ + n < ω₁`, `σ ∈ S_ξ` iff `σ` is nonempty and `tailDrop σ n` is either
-empty or belongs to `S_{ζ_l(γ) + l}` for some `1 ≤ l ≤ nthOrMax σ n`. Defaults to `∅` for
-`ω₁ ≤ ξ`. -/
-@[no_expose]
+/-- **Definition 3.1** (`main.tex:296-302`): the countable-rank Borst family `S_ξ ⊆ Fin ℕ+` of
+Wu--Zhu--Radul (`arXiv:2007.07416v4`, §3.1). For finite `ξ = n`, `S_n = {σ ∈ Fin ℕ+ | |σ| ≤ n}`
+(`Borst.cardLeFamily ℕ+ n`); for infinite countable `ξ = γ + n < ω₁`, `σ ∈ S_ξ` iff `σ` is
+nonempty and `tailDrop σ n` is either empty or belongs to `S_{ζ_l(γ) + l}` for some
+`1 ≤ l ≤ nthOrMax σ n`. Defaults to `∅` for `ω₁ ≤ ξ`. -/
 noncomputable def familyS (ξ : Ordinal.{0}) : Set (Finset ℕ+) :=
   WellFoundedLT.fix familySStep ξ
 
@@ -853,16 +898,19 @@ theorem familyS_eq_empty_of_omega_one_le {ξ : Ordinal.{0}} (hξ : ω₁ ≤ ξ)
 
 /-- The shifted family `S_ξ[L] ⊆ Fin ℕ` (`L = {n + 2 | n ∈ ℕ+}`) of `arXiv:2007.07416v4`, §3.2.
 -/
+@[expose]
 noncomputable def shiftedFamilyS (ξ : Ordinal.{0}) : Set (Finset ℕ) :=
   Finset.image (fun n : ℕ+ ↦ (n : ℕ) + 2) '' familyS ξ
 
 /-- Definitional unfolding of `shiftedFamilyS`. -/
 theorem shiftedFamilyS_def (ξ : Ordinal.{0}) :
-    shiftedFamilyS ξ = Finset.image (fun n : ℕ+ ↦ (n : ℕ) + 2) '' familyS ξ := rfl
+    shiftedFamilyS ξ = Finset.image (fun n : ℕ+ ↦ (n : ℕ) + 2) '' familyS ξ := by
+  unfold shiftedFamilyS; rfl
 
 /-- Membership characterization of `shiftedFamilyS`. -/
 theorem mem_shiftedFamilyS_iff (ξ : Ordinal.{0}) (τ : Finset ℕ) :
-    τ ∈ shiftedFamilyS ξ ↔ ∃ σ ∈ familyS ξ, σ.image (fun n : ℕ+ ↦ (n : ℕ) + 2) = τ := Iff.rfl
+    τ ∈ shiftedFamilyS ξ ↔ ∃ σ ∈ familyS ξ, σ.image (fun n : ℕ+ ↦ (n : ℕ) + 2) = τ := by
+  unfold shiftedFamilyS; rfl
 
 /-- Every member of `shiftedFamilyS ξ` is nonempty. -/
 theorem shiftedFamilyS_nonempty {ξ : Ordinal.{0}} {τ : Finset ℕ} (hτ : τ ∈ shiftedFamilyS ξ) :
@@ -871,21 +919,22 @@ theorem shiftedFamilyS_nonempty {ξ : Ordinal.{0}} {τ : Finset ℕ} (hτ : τ �
 
 /-! ### 4. Basic Cardinality and Prepending Lemmas (Remark 3.2) -/
 
-/-- Remark 3.2 (finite case): `σ ∈ familyS n` iff `σ` is nonempty and `σ.card ≤ n`. -/
+/-- **Remark 3.2** (`main.tex:305-310`, finite case): `σ ∈ familyS n` iff `σ` is nonempty and
+`σ.card ≤ n`. -/
 theorem remarkadd_finite {n : ℕ} {σ : Finset ℕ+} (hσ : σ.Nonempty) (hle : σ.card ≤ n) :
     σ ∈ familyS (n : Ordinal.{0}) :=
   (mem_familyS_natCast_iff n σ).2 ⟨hσ, hle⟩
 
-/-- Remark 3.2 (infinite case): if `IsSuccLimit γ`, `γ + n < ω₁`, `σ.Nonempty`, and
-`σ.card ≤ n + 1`, then `σ ∈ familyS (γ + n)`. -/
+/-- **Remark 3.2** (`main.tex:305-310`, infinite case): if `IsSuccLimit γ`, `γ + n < ω₁`,
+`σ.Nonempty`, and `σ.card ≤ n + 1`, then `σ ∈ familyS (γ + n)`. -/
 theorem remarkadd_infinite {γ : Ordinal.{0}} (hγ : IsSuccLimit γ) {n : ℕ} (hξ : γ + n < ω₁)
     {σ : Finset ℕ+} (hσ : σ.Nonempty) (hle : σ.card ≤ n + 1) :
     σ ∈ familyS (γ + n) := by
   rw [mem_familyS_of_omega0_le_iff hγ hξ]
   exact ⟨hσ, Or.inl ((tailDrop_eq_empty_iff σ n).2 hle)⟩
 
-/-- Uniform prelimit bound: if `α < ω₁` is `0` or a limit ordinal and `σ.card ≤ m` with
-`σ.Nonempty`, then `σ ∈ familyS (α + m)`. -/
+/-- **Remark 3.2** (`main.tex:305-310`, uniform prelimit bound): if `α < ω₁` is `0` or a limit
+ordinal and `σ.card ≤ m` with `σ.Nonempty`, then `σ ∈ familyS (α + m)`. -/
 theorem remarkadd_prelimit {α : Ordinal.{0}} (hα_pre : IsSuccPrelimit α) (hα : α < ω₁)
     {m : ℕ} {σ : Finset ℕ+} (hσ : σ.Nonempty) (hle : σ.card ≤ m) :
     σ ∈ familyS (α + (m : Ordinal.{0})) := by
@@ -894,8 +943,8 @@ theorem remarkadd_prelimit {α : Ordinal.{0}} (hα_pre : IsSuccPrelimit α) (hα
   · have hlim : IsSuccLimit α := isSuccLimit_iff_of_orderBot.2 ⟨hne, hα_pre⟩
     exact remarkadd_infinite hlim (add_natCast_lt_omega_one hα m) hσ (hle.trans (Nat.le_succ m))
 
-/-- Boundary witness showing that Remark 3.2 (`|σ| ≤ n + 1 → σ ∈ S_{γ+n}`) does not hold at
-the finite ordinal `ξ = 1 = 0 + 1`: `{1, 2}` has cardinality `2 = n(1) + 1`, yet
+/-- Boundary witness showing that Remark 3.2 (`main.tex:305-310`, `|σ| ≤ n + 1 → σ ∈ S_{γ+n}`)
+does not hold at the finite ordinal `ξ = 1 = 0 + 1`: `{1, 2}` has cardinality `2 = n(1) + 1`, yet
 `{1, 2} ∉ familyS 1`. -/
 theorem not_mem_familyS_one_one_two : ({1, 2} : Finset ℕ+) ∉ familyS (1 : Ordinal.{0}) := by
   have h1 : (1 : Ordinal.{0}) = ((1 : ℕ) : Ordinal.{0}) := by simp
@@ -903,8 +952,8 @@ theorem not_mem_familyS_one_one_two : ({1, 2} : Finset ℕ+) ∉ familyS (1 : Or
   have hcard : ({1, 2} : Finset ℕ+).card = 2 := by decide
   omega
 
-/-- Remark 3.2 (prepending closure): if `σ ∈ familyS ξ`, `ξ < ω₁`, and `l < σ.min'`, then
-`insert l σ ∈ familyS (ξ + 1)`. -/
+/-- **Remark 3.2** (`main.tex:305-310`, prepending closure): if `σ ∈ familyS ξ`, `ξ < ω₁`,
+and `l < σ.min'`, then `insert l σ ∈ familyS (ξ + 1)`. -/
 theorem remarkadd_cons {ξ : Ordinal.{0}} (hξ : ξ < ω₁) {σ : Finset ℕ+} (hσ : σ ∈ familyS ξ)
     {l : ℕ+} (hl : l < σ.min' (familyS_nonempty hσ)) :
     insert l σ ∈ familyS (ξ + 1) := by

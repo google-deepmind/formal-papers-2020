@@ -59,7 +59,7 @@ Wu--Zhu--Radul (`arXiv:2007.07416v4`, §3.1--3.2).
   countable ordinals `α < ω₁`.
 -/
 
-@[expose] public section
+public section
 
 open Ordinal Cardinal Order Set
 
@@ -140,9 +140,9 @@ private lemma mem_familyS_insert_tailDrop_of_mem {α : Ordinal.{0}} (hα : α < 
       rw [heq_set] at hcons; simpa [add_assoc, Nat.cast_add_one] using hcons
   simpa [hsuf_zero] using hwalk (n + 1) le_rfl
 
-/-- **Lemma 3.1**: if `γ` is a countable limit ordinal (`IsSuccPrelimit γ`, `0 < γ`, `γ + n < ω₁`)
-and `τ ∈ familyS (γ + n)`, then `τ ∈ familyS (fundamentalSeq γ l + l + n + 1)` for some
-`1 ≤ l ≤ nthOrMax τ n`. -/
+/-- **Lemma 3.1** (`main.tex:312-316`): if `γ` is a countable limit ordinal
+(`IsSuccPrelimit γ`, `0 < γ`, `γ + n < ω₁`) and `τ ∈ familyS (γ + n)`, then
+`τ ∈ familyS (fundamentalSeq γ l + l + n + 1)` for some `1 ≤ l ≤ nthOrMax τ n`. -/
 theorem mem_familyS_fundamentalSeq_of_mem {γ : Ordinal.{0}} (hγ_pre : IsSuccPrelimit γ)
     (hγ_pos : 0 < γ) {n : ℕ} (hξ : γ + n < ω₁) {τ : Finset ℕ+} (hτ : τ ∈ familyS (γ + n)) :
     ∃ l : ℕ+, l ≤ nthOrMax τ n ∧
@@ -169,9 +169,10 @@ theorem mem_familyS_fundamentalSeq_of_mem {γ : Ordinal.{0}} (hγ_pre : IsSuccPr
       rw [Nat.cast_add_one, ← add_assoc]
     rwa [← hord]
 
-/-- **Lemma 3.1** for `shiftedFamilyS`: if `τ ∈ shiftedFamilyS (γ + n)` (`IsSuccPrelimit γ`,
-`0 < γ`, `γ + n < ω₁`), then `τ ∈ shiftedFamilyS (fundamentalSeq γ l + l + n + 1)` for some
-`l : ℕ+` with `(l : ℕ) + 2 ≤ nthOrMax τ n`. -/
+/-- **Lemma 3.1** (`main.tex:312-316`) for `shiftedFamilyS`: if
+`τ ∈ shiftedFamilyS (γ + n)` (`IsSuccPrelimit γ`, `0 < γ`, `γ + n < ω₁`), then
+`τ ∈ shiftedFamilyS (fundamentalSeq γ l + l + n + 1)` for some `l : ℕ+` with
+`(l : ℕ) + 2 ≤ nthOrMax τ n`. -/
 theorem mem_shiftedFamilyS_fundamentalSeq_of_mem {γ : Ordinal.{0}} (hγ_pre : IsSuccPrelimit γ)
     (hγ_pos : 0 < γ) {n : ℕ} (hξ : γ + n < ω₁) {τ : Finset ℕ}
     (hτ : τ ∈ shiftedFamilyS (γ + n)) :
@@ -185,7 +186,8 @@ theorem mem_shiftedFamilyS_fundamentalSeq_of_mem {γ : Ordinal.{0}} (hγ_pre : I
   rw [nthOrMax_image_pnat_nat hmono (familyS_nonempty hσ) n]
   exact Nat.add_le_add_right ((PNat.coe_le_coe l (nthOrMax σ n)).2 hl) 2
 
-/-- **Lemma 3.2**: for every ordinal `ξ`, `familyS ξ` is inclusive. -/
+/-- **Lemma 3.2** (`main.tex:327-330`): for every ordinal `ξ`,
+`familyS ξ` is inclusive. -/
 theorem isInclusive_familyS (ξ : Ordinal.{0}) : Borst.IsInclusive (familyS ξ) := by
   induction ξ using WellFoundedLT.induction with
   | ind ξ ih =>
@@ -225,12 +227,13 @@ theorem isInclusive_familyS (ξ : Ordinal.{0}) : Borst.IsInclusive (familyS ξ) 
         simpa [hdecomp] using hgoal
       · rw [familyS_eq_empty_of_omega_one_le hbig]; exact Borst.isInclusive_empty
 
-/-- `shiftedFamilyS ξ` is inclusive for every ordinal `ξ`. -/
+/-- **Lemma 3.2** (`main.tex:327-330`) for `shiftedFamilyS`:
+`shiftedFamilyS ξ` is inclusive for every ordinal `ξ`. -/
 theorem isInclusive_shiftedFamilyS (ξ : Ordinal.{0}) :
     Borst.IsInclusive (shiftedFamilyS ξ) := (isInclusive_familyS ξ).image _
 
-/-- **Lemma 3.3**: for a countable limit ordinal `γ` and `n ≤ m`,
-`familyS (γ + n) ⊆ familyS (γ + m)`. -/
+/-- **Lemma 3.3** (`main.tex:349-352`): for a countable limit ordinal `γ`
+and `n ≤ m`, `familyS (γ + n) ⊆ familyS (γ + m)`. -/
 theorem familyS_add_mono_nat {γ : Ordinal.{0}} (hγ : IsSuccLimit γ) (hγlt : γ < ω₁)
     {n m : ℕ} (hnm : n ≤ m) : familyS (γ + n) ⊆ familyS (γ + m) := by
   have hξn : γ + n < ω₁ := add_natCast_lt_omega_one hγlt n
@@ -312,8 +315,8 @@ private lemma borst_ord_biUnion_Iic_le {a : ℕ+} {f : ℕ+ → Set (Finset ℕ+
   obtain ⟨⟨k, hk⟩, _, rfl⟩ := Finset.mem_image.1 hl
   exact h _ (Finset.mem_Icc.1 hk).2
 
-/-- **Lemma 3.4** (`arXiv:2007.07416v4`, §3.1): for every countable ordinal `ξ < ω₁`,
-`Borst.ord (familyS ξ) ≤ ξ`. -/
+/-- **Lemma 3.4** (`main.tex:372-375`, `arXiv:2007.07416v4`, §3.1):
+for every countable ordinal `ξ < ω₁`, `Borst.ord (familyS ξ) ≤ ξ`. -/
 theorem ord_familyS_le {ξ : Ordinal.{0}} (hξ : ξ < ω₁) :
     Borst.ord (familyS ξ) ≤ (ξ : WithTop Ordinal.{0}) := by
   induction ξ using WellFoundedLT.induction with
@@ -427,8 +430,8 @@ theorem ord_familyS_le {ξ : Ordinal.{0}} (hξ : ξ < ω₁) :
           exact max_le hleft_le hright_le
         exact hbound.trans_lt (WithTop.coe_lt_coe.2 hξm)
 
-/-- **Lemma 3.5** (`arXiv:2007.07416v4`, §3.1): `familyS ξ` is closed upward under the pointwise
-finset order `FinsetPointwiseLE`. -/
+/-- **Lemma 3.5** (`main.tex:419-432`, `arXiv:2007.07416v4`, §3.1):
+`familyS ξ` is closed upward under the pointwise finset order `FinsetPointwiseLE`. -/
 theorem mem_familyS_of_pointwiseLE {ξ : Ordinal.{0}} (hξ : ξ < ω₁) {σ τ : Finset ℕ+}
     (hle : FinsetPointwiseLE σ τ) (hσ : σ ∈ familyS ξ) : τ ∈ familyS ξ := by
   induction ξ using WellFoundedLT.induction generalizing σ τ with
@@ -464,8 +467,8 @@ theorem mem_familyS_of_pointwiseLE {ξ : Ordinal.{0}} (hξ : ξ < ω₁) {σ τ 
             exact ih _ hlt_sub (hlt_sub.trans hξ) (tailDrop_pointwiseLE hle _) htd
       simpa [hdecomp] using hgoal
 
-/-- **Proposition 3.1** (`arXiv:2007.07416v4`, §3.1): for every countable ordinal `ξ < ω₁`,
-`Borst.ord (familyS ξ) = ξ`. -/
+/-- **Proposition 3.1** (`main.tex:444-447`, `arXiv:2007.07416v4`, §3.1):
+for every countable ordinal `ξ < ω₁`, `Borst.ord (familyS ξ) = ξ`. -/
 @[simp]
 theorem ord_familyS {ξ : Ordinal.{0}} (hξ : ξ < ω₁) :
     Borst.ord (familyS ξ) = (ξ : WithTop Ordinal.{0}) := by
@@ -560,8 +563,9 @@ theorem ord_familyS {ξ : Ordinal.{0}} (hξ : ξ < ω₁) :
           rw [← WithTop.coe_one, ← WithTop.coe_add, ← hξ_eq, hn, Nat.cast_add_one, ← add_assoc]
         rwa [← hcoe]
 
-/-- **Corollary 2.1** applied to `shiftedFamilyS` (`arXiv:2007.07416v4`, §2, §3.2): for every
-countable ordinal `ξ < ω₁`, `Borst.ord (shiftedFamilyS ξ) = ξ`. -/
+/-- **Corollary 2.1** (`main.tex:212-215`, `main.tex:540-541`) applied to
+`shiftedFamilyS` (`arXiv:2007.07416v4`, §2, §3.2): for every countable ordinal `ξ < ω₁`,
+`Borst.ord (shiftedFamilyS ξ) = ξ`. -/
 @[simp]
 theorem ord_shiftedFamilyS {ξ : Ordinal.{0}} (hξ : ξ < ω₁) :
     Borst.ord (shiftedFamilyS ξ) = (ξ : WithTop Ordinal.{0}) := by

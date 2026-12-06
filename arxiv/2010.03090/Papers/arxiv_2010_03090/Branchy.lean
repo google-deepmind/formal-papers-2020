@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: John Keiser, Daniel Lemire, "Validating
-   UTF-8 In Less Than One Instruction Per Byte", arXiv:2010.03090,
+   UTF-8 In Less Than One Instruction Per Byte", arXiv:2010.03090v1,
    https://arxiv.org/abs/2010.03090, DOI: https://doi.org/10.1002/spe.2920. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -18,13 +18,14 @@ public import Papers.arxiv_2010_03090.UTF8Spec
 
 Formalizes Section 4 (*Branchy Range Validator*, Algorithm 1 `algo:branchvalidation`,
 `main.tex:339–391`) of John Keiser and Daniel Lemire,
-*"Validating UTF-8 In Less Than One Instruction Per Byte"* (`arXiv:2010.03090`).
+*"Validating UTF-8 In Less Than One Instruction Per Byte"* (`arXiv:2010.03090v1`).
 
 ## Main definitions
 
-- `branchyValidatePrinted`: literal transcription of printed Algorithm 1 (`main.tex:348–385`),
-  retaining the printed `0x80..0x9F` rejection range on `0xF0` (`main.tex:369`) and
-  `0xA0..0xBF` rejection range on `0xF4` (`main.tex:376`).
+- `branchyValidatePrinted`: literal transcription of printed Algorithm 1
+  (`arXiv:2010.03090v1`, `main.tex:348–385`), retaining the printed `0x80..0x9F` rejection
+  range (`\utfzerobrange{10}{000000}{011111}`) on `0xF0` (`main.tex:369`) and `0xA0..0xBF`
+  rejection range (`\utfzerobrange{10}{100000}{111111}`) on `0xF4` (`main.tex:376`).
 - `branchyStep`, `branchyValidate`: the repaired Branchy Range Validator using the RFC 3629 /
   Table 1 / Table 5 4-byte continuation ranges (`0x80..0x8F` rejected on `0xF0`;
   `0x90..0xBF` rejected on `0xF4`).
@@ -50,9 +51,10 @@ namespace Papers.arxiv_2010_03090
 
 /-! ### Literal Printed Algorithm 1 (`algo:branchvalidation`, `main.tex:348–385`) -/
 
-/-- Literal formalization of Algorithm 1 (`algo:branchvalidation`, `main.tex:348–385`),
-preserving the printed 4-byte `c₁` bounds at `main.tex:369` (`0x80..0x9F` rejected for `0xF0`)
-and `main.tex:376` (`0xA0..0xBF` rejected for `0xF4`). -/
+/-- Literal formalization of Algorithm 1 (`algo:branchvalidation`, `arXiv:2010.03090v1`,
+`main.tex:348–385`), preserving the printed 4-byte `c₁` bounds at `main.tex:369`
+(`\utfzerobrange{10}{000000}{011111}`, i.e. `0x80..0x9F` rejected for `0xF0`) and
+`main.tex:376` (`\utfzerobrange{10}{100000}{111111}`, i.e. `0xA0..0xBF` rejected for `0xF4`). -/
 def branchyValidatePrinted : List UInt8 → Bool
   | [] => true
   | b :: rest =>

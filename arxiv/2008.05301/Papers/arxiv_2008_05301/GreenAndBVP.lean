@@ -11,20 +11,19 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2008_05301.Defs
+
+public import Papers.arxiv_2008_05301.HadamardKernel
 
 import PaperLib.Analysis.SpecialFunctions.FractionalDerivative
 import Mathlib.Analysis.MeanInequalities
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-!
-# Hadamard Kernel Characterization, Green's Function Equivalence, and Maximum Integral
+# Hadamard Green's Function Equivalence and Maximum Integral (Lemmas 7 and 8)
 
-Formalizes the foundational Hadamard fractional calculus and Green's function results from
-Laadjal and Adjeroud (`arXiv:2008.05301v1`), using standard Lean axioms:
+Formalizes the Hadamard Green's function equivalence and sharp maximum integral results from
+Laadjal and Adjeroud (`arXiv:2008.05301v1`), using standard Lean axioms (and re-exporting
+`Papers.arxiv_2008_05301.HadamardKernel`):
 
-- **Kernel and left-inversion** (Lemma 6, Eqs. (8)--(9)): annihilation of logarithmic-power sums by
-  the Hadamard fractional derivative, general kernel representation, and left-inversion formula.
 - **Green's function and linear BVP equivalence** (Lemma 7, Eqs. (10)--(11)): nonnegativity of
   `hadamardGreen`, integral decomposition into Hadamard fractional integrals, continuity of the
   Green integral operator, and two-way equivalence between `IsLinearHadamardBVP` and the Fredholm
@@ -35,9 +34,6 @@ Laadjal and Adjeroud (`arXiv:2008.05301v1`), using standard Lean axioms:
 
 ## Main declarations
 
-- `Papers.arxiv_2008_05301.lemma_l1_kernel_forward`,
-  `Papers.arxiv_2008_05301.lemma_l1_kernel`,
-  `Papers.arxiv_2008_05301.lemma_l1_inversion`
 - `Papers.arxiv_2008_05301.hadamardGreen_nonneg`,
   `Papers.arxiv_2008_05301.integral_hadamardGreen_mul_eq_sub`,
   `Papers.arxiv_2008_05301.continuousOn_green_integral`,
@@ -56,182 +52,10 @@ open scoped ContDiff Real Topology
 
 namespace Papers.arxiv_2008_05301
 
-/-! ### Kernel Characterization and Left-Inversion -/
-
-/-- Any real linear combination of the logarithmic-power basis functions
-$s \mapsto (\log(s / a))^{\sigma - i}$ ($1 \le i \le \lceil \sigma \rceil_+$) is annihilated by
-the Hadamard fractional derivative of order $\sigma > 0$ at every $x > a$. -/
-theorem lemma_l1_kernel_forward {σ a x : ℝ} (hσ : 0 < σ) (ha : 0 < a) (hax : a < x)
-    (c : Fin (Nat.ceil σ) → ℝ) :
-    hadamardDeriv σ a
-      (fun s ↦ ∑ i : Fin (Nat.ceil σ), c i * (Real.log (s / a)) ^ (σ - ((i : ℕ) + 1 : ℝ))) x =
-      0 := by
-  let n : ℕ := Nat.ceil σ
-  have hceil_pos : 0 < n := Nat.ceil_pos.mpr hσ
-  have hlo : (n : ℝ) - 1 < σ := by
-    have h := ((Nat.ceil_eq_iff hceil_pos.ne').mp rfl).1
-    rw [Nat.cast_sub hceil_pos, Nat.cast_one] at h
-    exact h
-  have hle : σ ≤ (n : ℝ) := Nat.le_ceil σ
-  have hx : 0 < x := ha.trans hax
-  have hlog : Real.log a < Real.log x := Real.log_lt_log ha hax
-  rcases hle.eq_or_lt with hEq | hlt
-  · have hnat := hadamardDeriv_natCast n a
-      (fun s ↦ ∑ i : Fin n, c i * (Real.log (s / a)) ^ (σ - ((i : ℕ) + 1 : ℝ))) x
-    rw [← hEq] at hnat
-    rw [hnat, iteratedDeltaDeriv_eq_iteratedDeriv_comp_exp n _ hx]
-    have hcomp :
-        ((fun s ↦ ∑ i : Fin n, c i * (Real.log (s / a)) ^ (σ - ((i : ℕ) + 1 : ℝ))) ∘
-          Real.exp) =
-        fun u ↦ ∑ i : Fin n, c i * (u - Real.log a) ^ (n - (i.1 + 1)) := by
-      ext u
-      simp only [Function.comp_apply]
-      refine Finset.sum_congr rfl fun i _ ↦ ?_
-      rw [Real.log_div (Real.exp_pos u).ne' ha.ne', Real.log_exp]
-      have hsub : σ - ((i : ℕ) + 1 : ℝ) = ((n - (i.1 + 1) : ℕ) : ℝ) := by
-        rw [hEq, Nat.cast_sub (Nat.succ_le_of_lt i.2)]
-        push_cast
-        ring
-      rw [hsub, Real.rpow_natCast]
-    rw [hcomp, iteratedDeriv_fun_sum (fun i _ ↦
-      (contDiff_const.mul ((contDiff_id.sub contDiff_const).pow _)).contDiffAt)]
-    refine Finset.sum_eq_zero fun i _ ↦ ?_
-    have hterm :
-        iteratedDeriv n (fun u ↦ c i * (u - Real.log a) ^ (n - (i.1 + 1))) (Real.log x) =
-          c i * hadamardDeriv (n : ℝ) a
-            (fun s ↦ (Real.log (s / a)) ^ ((n : ℝ) - ((i.1 + 1 : ℕ) : ℝ))) x := by
-      rw [hadamardDeriv_natCast, iteratedDeltaDeriv_eq_iteratedDeriv_comp_exp n _ hx,
-        ← iteratedDeriv_const_mul_field]
-      congr 1
-      ext u
-      simp only [Function.comp_apply, Real.log_div (Real.exp_pos u).ne' ha.ne', Real.log_exp]
-      have hsub : (n : ℝ) - ((i.1 + 1 : ℕ) : ℝ) = ((n - (i.1 + 1) : ℕ) : ℝ) := by
-        rw [Nat.cast_sub (Nat.succ_le_of_lt i.2)]
-      rw [hsub, Real.rpow_natCast]
-    rw [hterm, ← hEq,
-      hadamardDeriv_log_div_rpow_eq_zero hσ (Nat.succ_le_succ (Nat.zero_le _))
-        (Nat.succ_le_of_lt i.2) ha hax,
-      mul_zero]
-  · rw [hadamardDeriv_eq_riemannLiouvilleDerivOrder hσ hlt ha hax]
-    have hcomp :
-        ((fun s ↦ ∑ i : Fin n, c i * (Real.log (s / a)) ^ (σ - ((i : ℕ) + 1 : ℝ))) ∘
-          Real.exp) =
-        fun u ↦ ∑ i : Fin n, c i * (u - Real.log a) ^ (σ - ((i : ℕ) + 1 : ℝ)) := by
-      ext u
-      simp only [Function.comp_apply]
-      refine Finset.sum_congr rfl fun i _ ↦ ?_
-      rw [Real.log_div (Real.exp_pos u).ne' ha.ne', Real.log_exp]
-    change riemannLiouvilleDerivOrder n σ (Real.log a) _ (Real.log x) = 0
-    rw [hcomp]
-    have hβ0 : 0 < (n : ℝ) - σ := sub_pos.mpr hlt
-    have hint : ∀ i ∈ (Finset.univ : Finset (Fin n)),
-        ∀ᶠ y in 𝓝 (Real.log x),
-          RiemannLiouvilleIntegrable ((n : ℝ) - σ) (Real.log a)
-            (fun u ↦ c i * (u - Real.log a) ^ (σ - ((i : ℕ) + 1 : ℝ))) y := by
-      intro i _
-      refine Filter.Eventually.of_forall fun y ↦ ?_
-      have hexp : -1 < σ - ((i : ℕ) + 1 : ℝ) := by
-        have hi : ((i : ℕ) + 1 : ℝ) ≤ (n : ℝ) := by
-          exact_mod_cast Nat.succ_le_of_lt i.2
-        linarith
-      simpa [smul_eq_mul] using
-        (riemannLiouvilleIntegrable_sub_rpow hβ0 hexp (Real.log a) y).smul (c i)
-    have hcd : ∀ i ∈ (Finset.univ : Finset (Fin n)),
-        ContDiffAt ℝ n
-          (riemannLiouvilleIntegral ((n : ℝ) - σ) (Real.log a)
-            (fun u ↦ c i * (u - Real.log a) ^ (σ - ((i : ℕ) + 1 : ℝ))))
-          (Real.log x) := by
-      intro i _
-      have hexp : -1 < σ - ((i : ℕ) + 1 : ℝ) := by
-        have hi : ((i : ℕ) + 1 : ℝ) ≤ (n : ℝ) := by
-          exact_mod_cast Nat.succ_le_of_lt i.2
-        linarith
-      let K : ℝ := c i * (Real.Gamma (σ - ((i : ℕ) + 1 : ℝ) + 1) /
-        Real.Gamma ((n : ℝ) - σ + (σ - ((i : ℕ) + 1 : ℝ)) + 1))
-      have hpoly : ContDiffAt ℝ n
-          (fun y ↦ K * (y - Real.log a) ^ (n - (i.1 + 1))) (Real.log x) :=
-        (contDiff_const.mul ((contDiff_id.sub contDiff_const).pow _)).contDiffAt
-      refine hpoly.congr_of_eventuallyEq ?_
-      filter_upwards [Ioi_mem_nhds hlog] with y hy
-      have hsmul : riemannLiouvilleIntegral ((n : ℝ) - σ) (Real.log a)
-          (fun u ↦ c i * (u - Real.log a) ^ (σ - ((i : ℕ) + 1 : ℝ))) y =
-          c i * riemannLiouvilleIntegral ((n : ℝ) - σ) (Real.log a)
-            (fun u ↦ (u - Real.log a) ^ (σ - ((i : ℕ) + 1 : ℝ))) y :=
-        riemannLiouvilleIntegral_const_smul ((n : ℝ) - σ) (Real.log a) (c i)
-          (fun u ↦ (u - Real.log a) ^ (σ - ((i : ℕ) + 1 : ℝ))) y
-      rw [hsmul, riemannLiouvilleIntegral_sub_rpow hβ0 hexp hy]
-      have hsub : (n : ℝ) - σ + (σ - ((i : ℕ) + 1 : ℝ)) = ((n - (i.1 + 1) : ℕ) : ℝ) := by
-        rw [Nat.cast_sub (Nat.succ_le_of_lt i.2)]
-        push_cast
-        ring
-      dsimp only [K]
-      rw [hsub, Real.rpow_natCast]
-      ring
-    rw [riemannLiouvilleDerivOrder_sum Finset.univ hint hcd]
-    refine Finset.sum_eq_zero fun i _ ↦ ?_
-    have hsmul :
-        riemannLiouvilleDerivOrder n σ (Real.log a)
-          (fun u ↦ c i * (u - Real.log a) ^ (σ - ((i : ℕ) + 1 : ℝ))) (Real.log x) =
-        c i * riemannLiouvilleDerivOrder n σ (Real.log a)
-          (fun u ↦ (u - Real.log a) ^ (σ - ((i : ℕ) + 1 : ℝ))) (Real.log x) :=
-      riemannLiouvilleDerivOrder_smul n σ (Real.log a) (c i)
-        (fun u ↦ (u - Real.log a) ^ (σ - ((i : ℕ) + 1 : ℝ))) (Real.log x)
-    rw [hsmul]
-    have hterm :
-        riemannLiouvilleDerivOrder n σ (Real.log a)
-          (fun u ↦ (u - Real.log a) ^ (σ - ((i : ℕ) + 1 : ℝ))) (Real.log x) =
-        hadamardDeriv σ a
-          (fun s ↦ (Real.log (s / a)) ^ (σ - ((i.1 + 1 : ℕ) : ℝ))) x := by
-      rw [hadamardDeriv_eq_riemannLiouvilleDerivOrder hσ hlt ha hax]
-      refine riemannLiouvilleDerivOrder_congr (a := Real.log a) (b := Real.log x + 1)
-        ⟨hlog, by linarith⟩ fun u _ ↦ ?_
-      simp only [Function.comp_apply, Real.log_div (Real.exp_pos u).ne' ha.ne', Real.log_exp,
-        Nat.cast_add, Nat.cast_one]
-    rw [hterm,
-      hadamardDeriv_log_div_rpow_eq_zero hσ (Nat.succ_le_succ (Nat.zero_le _))
-        (Nat.succ_le_of_lt i.2) ha hax,
-      mul_zero]
-
-/-- General kernel representation for the Hadamard fractional derivative of order $\sigma > 0$:
-a continuous function $u$ on $[a, b]$ with $J_{a^+}^{\lceil \sigma \rceil - \sigma} u \in
-C^{\lceil \sigma \rceil}([a, b])$ and ${}^{\mathcal{H}}\mathfrak{D}_{a^+}^\sigma u = 0$ on $(a, b)$
-is a real linear combination of $(\log(x / a))^{\sigma - i}$ on $(a, b]$. -/
-theorem lemma_l1_kernel {σ a b : ℝ} {u : ℝ → ℝ}
-    (hσ : 0 < σ) (ha : 0 < a) (hab : a < b) (hu : ContinuousOn u (Icc a b))
-    (hg : ContDiffOn ℝ (Nat.ceil σ)
-      (hadamardIntegralUnital ((Nat.ceil σ : ℝ) - σ) a u) (Icc a b))
-    (hzero : ∀ x ∈ Ioo a b, hadamardDeriv σ a u x = 0) :
-    ∃ c : Fin (Nat.ceil σ) → ℝ, ∀ x ∈ Ioc a b,
-      u x = ∑ i : Fin (Nat.ceil σ), c i * (Real.log (x / a)) ^ (σ - ((i : ℕ) + 1 : ℝ)) := by
-  obtain ⟨c, hc⟩ := hadamardDeriv_eq_zero_iff_sum hσ ha hab hu hg hzero
-  refine ⟨c, fun x hx ↦ ?_⟩
-  rw [hc x hx]
-  refine Finset.sum_congr rfl fun i _ ↦ ?_
-  rw [smul_eq_mul, mul_comm]
-
-/-- Left-inversion formula for the Hadamard fractional derivative of order $\sigma > 0$: for
-$u \in C([a, b])$ with $J_{a^+}^{\lceil \sigma \rceil - \sigma} u \in
-C^{\lceil \sigma \rceil}([a, b])$, there exist constants $c_1, \dots, c_{\lceil \sigma \rceil}$
-such that $(J_{a^+}^\sigma {}^{\mathcal{H}}\mathfrak{D}_{a^+}^\sigma u)(x) =
-u(x) + \sum_i c_i (\log(x / a))^{\sigma - i}$ on $(a, b]$. -/
-theorem lemma_l1_inversion {σ a b : ℝ} {u : ℝ → ℝ}
-    (hσ : 0 < σ) (ha : 0 < a) (hab : a < b) (hu : ContinuousOn u (Icc a b))
-    (hg : ContDiffOn ℝ (Nat.ceil σ)
-      (hadamardIntegralUnital ((Nat.ceil σ : ℝ) - σ) a u) (Icc a b)) :
-    ∃ c : Fin (Nat.ceil σ) → ℝ, ∀ x ∈ Ioc a b,
-      hadamardIntegral σ a (hadamardDeriv σ a u) x =
-        u x + ∑ i : Fin (Nat.ceil σ), c i * (Real.log (x / a)) ^ (σ - ((i : ℕ) + 1 : ℝ)) := by
-  obtain ⟨c, hc⟩ := hadamardIntegral_hadamardDeriv_eq_add_sum hσ ha hab hu hg
-  refine ⟨c, fun x hx ↦ ?_⟩
-  rw [hc x hx]
-  congr 1
-  refine Finset.sum_congr rfl fun i _ ↦ ?_
-  rw [smul_eq_mul, mul_comm]
-
 /-! ### Green's Function Properties and Linear BVP Equivalence -/
 
 /-- Nonnegativity of the Hadamard Green's function on $[a, b] \times [a, b]$ for $\sigma > 1$ and
-$0 < a < b$. -/
+$0 < a < b$ (Lemma 7, Eq. (11), `main.tex:262-292`). -/
 theorem hadamardGreen_nonneg {σ a b x τ : ℝ}
     (hσ : 1 < σ) (ha : 0 < a) (hab : a < b) (hx : x ∈ Icc a b) (hτ : τ ∈ Icc a b) :
     0 ≤ hadamardGreen σ a b x τ := by
@@ -433,7 +257,8 @@ private lemma hadamardIntegralUnital_green_formula {σ a b C : ℝ} {y u : ℝ �
     rw [h1, h2]
 
 /-- Two-way equivalence between the linear Hadamard two-point boundary value problem and its
-Green's function integral equation for $1 < \sigma \le 2$, $0 < a < b$, and $y \in C([a, b])$. -/
+Green's function integral equation for $1 < \sigma \le 2$, $0 < a < b$, and $y \in C([a, b])$
+(Lemma 7, Eqs. (10)--(11), `main.tex:262-325`). -/
 theorem isLinearHadamardBVP_iff_green_integral {σ a b B : ℝ} {y u : ℝ → ℝ}
     (hσ1 : 1 < σ) (hσ2 : σ ≤ 2) (ha : 0 < a) (hab : a < b)
     (hy : ContinuousOn y (Icc a b)) :
@@ -549,7 +374,8 @@ theorem isLinearHadamardBVP_iff_green_integral {σ a b B : ℝ} {y u : ℝ → �
 
 /-! ### Sharp Maximum Integral of the Green's Function -/
 
-/-- Closed-form evaluation of $\int_a^b |G(x, \tau)|\,\mathrm{d}\tau$ for $x \in [a, b]$. -/
+/-- Closed-form evaluation of $\int_a^b |G(x, \tau)|\,\mathrm{d}\tau$ for $x \in [a, b]$
+(Lemma 8, Eq. (14), `main.tex:333-401`). -/
 theorem integral_abs_hadamardGreen_eq {σ a b x : ℝ}
     (hσ : 1 < σ) (ha : 0 < a) (hab : a < b) (hx : x ∈ Icc a b) :
     (∫ τ in a..b, |hadamardGreen σ a b x τ|) =
@@ -624,7 +450,8 @@ private lemma rpow_sub_one_mul_one_sub_le {σ t : ℝ} (hσ : 1 < σ) (ht0 : 0 �
   rw [hσ_pow]
   linarith
 
-/-- Sharp upper bound on $\int_a^b |G(x, \tau)|\,\mathrm{d}\tau$ for all $x \in [a, b]$. -/
+/-- Sharp upper bound on $\int_a^b |G(x, \tau)|\,\mathrm{d}\tau$ for all $x \in [a, b]$
+(Lemma 8, Eq. (16), `main.tex:333-401`). -/
 theorem integral_abs_hadamardGreen_le {σ a b x : ℝ}
     (hσ : 1 < σ) (ha : 0 < a) (hab : a < b) (hx : x ∈ Icc a b) :
     (∫ τ in a..b, |hadamardGreen σ a b x τ|) ≤ greenMaxIntegral σ a b := by
@@ -716,7 +543,8 @@ theorem integral_abs_hadamardGreen_at_maximizer {σ a b : ℝ}
   ring
 
 /-- The quantity `greenMaxIntegral σ a b` is the greatest value of
-$x \mapsto \int_a^b |G(x, \tau)|\,\mathrm{d}\tau$ on $[a, b]$. -/
+$x \mapsto \int_a^b |G(x, \tau)|\,\mathrm{d}\tau$ on $[a, b]$
+(Lemma 8, Eq. (13), `main.tex:333-401`). -/
 theorem isGreatest_integral_abs_hadamardGreen {σ a b : ℝ}
     (hσ : 1 < σ) (ha : 0 < a) (hab : a < b) :
     IsGreatest ((fun x ↦ ∫ τ in a..b, |hadamardGreen σ a b x τ|) '' Icc a b)
@@ -727,7 +555,8 @@ theorem isGreatest_integral_abs_hadamardGreen {σ a b : ℝ}
   exact integral_abs_hadamardGreen_le hσ ha hab hx
 
 /-- The supremum of $\int_a^b |G(x, \tau)|\,\mathrm{d}\tau$ over $x \in [a, b]$ equals
-`greenMaxIntegral σ a b`. -/
+`greenMaxIntegral σ a b`
+(Lemma 8, Eq. (13), `main.tex:333-401`). -/
 theorem sSup_integral_abs_hadamardGreen {σ a b : ℝ}
     (hσ : 1 < σ) (ha : 0 < a) (hab : a < b) :
     sSup ((fun x ↦ ∫ τ in a..b, |hadamardGreen σ a b x τ|) '' Icc a b) =

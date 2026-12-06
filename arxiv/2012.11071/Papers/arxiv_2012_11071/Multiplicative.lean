@@ -80,49 +80,48 @@ non-vacuity witness.
 Corresponds to `PF_impulse_cycle_AUT_for_arxiv.tex`
 (`arXiv:2012.11071v1`, lines 208–216 and 544–818):
 
-- Equation `\label{3}`: `multPFOrbit`, `multPFOrbit_eq_varPFOrbit`,
+- Eq. (3): `multPFOrbit`, `multPFOrbit_eq_varPFOrbit`,
   `multPFOrbit_mul_add`, `multPFOrbit_mul_eq_varPFSkeleton`.
-- Equations `\label{y_bounds}` and `\label{def:alphal}`: `multLowerBound`,
+- Eqs. (20) and (21): `multLowerBound`,
   `multUpperBound`, `multLowerBound_pos`,
   `multLowerBound_lt_multUpperBound`, `multUpperBound_lt_pfThreshold`,
   `multNoiseBound_pos`, `iterate_pfIterInv_mem_Ioo_multBounds`.
-- Lemma `\label{lem:multi}`: `exists_varPFSkeleton_mem_Ioo`,
+- Lemma 3.1: `exists_varPFSkeleton_mem_Ioo`,
   `IsPFSlopeMap.exists_varPFSkeleton_mem_Ioo`.
 - Remark 3 (lines 602–610): `varPFSkeleton_mem_Ioo_of_mem_Ioo`,
   `varPFOrbit_mem_Ioo_of_mem_Ioo`, `ae_multPFOrbit_mem_Ioo_of_mem_Ioo`,
   `IsPFDensityNoise.ae_multPFOrbit_mem_Ioo_of_mem_Ioo`,
   `IsPFUpperChargedNoise.ae_multPFOrbit_mem_Ioo_of_mem_Ioo`.
-- Lemma `\label{lem:multi_cycle}`: `exists_varPFOrbit_mem_Ioo`,
+- Lemma 3.2: `exists_varPFOrbit_mem_Ioo`,
   `varPFOrbit_liminf_limsup_mem_Icc`.
-- Lemma `\label{lem:multistoch}` and Theorem `\label{thm:mainmult}`(i):
+- Lemma 3.3 and Theorem 3.4(i):
   `exists_ae_multPFOrbit_mem_Ioo`,
   `IsPFDensityNoise.exists_ae_multPFOrbit_blurred_cycle`,
   `IsPFUpperChargedNoise.exists_ae_multPFOrbit_blurred_cycle`.
-- Theorem `\label{thm:mainmult}`(ii): `ae_liminf_limsup_multPFOrbit_mem_Icc`,
+- Theorem 3.4(ii): `ae_liminf_limsup_multPFOrbit_mem_Icc`,
   `IsPFDensityNoise.ae_liminf_limsup_multPFOrbit_blurred_cycle`,
   `IsPFUpperChargedNoise.ae_liminf_limsup_multPFOrbit_blurred_cycle`.
-- Theorem `\label{prop:liml0}`: `exists_noise_bound_ae_multPFOrbit_near_cycle`,
+- Theorem 3.5: `exists_noise_bound_ae_multPFOrbit_near_cycle`,
   `IsPFDensityNoise.exists_noise_bound_ae_multPFOrbit_near_cycle`,
   `IsPFUpperChargedNoise.exists_noise_bound_ae_multPFOrbit_near_cycle`.
 
 ## Formalization Notes
 
 - **Positivity requirement on $(0, \infty)$ for global absorption from arbitrary $x_0 > 0$**:
-  Assumption `\label{as:slope}` (`IsPFSlopeMap`) constrains $f$ to be strictly positive on
+  Assumption 1 (`IsPFSlopeMap`) constrains $f$ to be strictly positive on
   $(0, b]$, while allowing $f(x) = 0$ for large $x > b$ (as in the paper's truncated logistic
   example $f_2(x) = \max(r x (1 - x), 0)$ on line 289). When $\nu_0 x_0$ falls in the zero set of
   $f$, the trajectory hits the fixed point $0$ in one step and remains at $0$ permanently
   (`refute_multPFOrbit_without_positivity`). Global absorption results starting from
-  arbitrary $x_0 > 0$ (`\label{lem:multi}`, and `\label{prop:liml0}`) therefore include the
-  positivity hypothesis
-  $\forall x > 0,\; 0 < f(x)$ (or $\forall x > 0,\; 0 < f^k(x)$ in `\label{lem:multi}`), matching
+  arbitrary $x_0 > 0$ (Lemma 3.1 through Theorem 3.5) therefore include the positivity hypothesis
+  $\forall x > 0,\; 0 < f(x)$ (or $\forall x > 0,\; 0 < f^k(x)$ in Lemma 3.1), matching
   the positivity assumption in `[DCDSB2017, Lemma 3.1]`. Forward-invariance results of Remark 3
   (`varPFSkeleton_mem_Ioo_of_mem_Ioo`, `varPFOrbit_mem_Ioo_of_mem_Ioo`,
   `ae_multPFOrbit_mem_Ioo_of_mem_Ioo`) operate inside $(0, b_k)$ and hold under
   `IsPFSlopeMap` alone.
-- **Nonnegative noise amplitude in `\label{prop:liml0}`**: Theorem `\label{prop:liml0}` writes
+- **Nonnegative noise amplitude in Theorem 3.5**: Theorem 3.5 writes
   $\ell < \ell(\varepsilon)$ without an explicit lower bound on $\ell$; following the physical
-  noise-amplitude convention $\ell \ge 0$ (`\label{3}` and `\label{def:alphal}`), we formalize this
+  noise-amplitude convention $\ell \ge 0$ (Eq. (3) and Eq. (20)), we formalize this
   for all $0 \le \ell < \ell_{\max}$.
 -/
 
@@ -139,6 +138,7 @@ namespace Papers.arxiv_2012_11071
 perturbations applied at every step $n$ divisible by $k$:
 $x_0$ at $n = 0$, $x_{n+1} = f((\nu + \ell \chi_{n+1}(\omega)) x_n)$ when $k \mid n$, and
 $x_{n+1} = f(x_n)$ otherwise. -/
+@[nolint defsWithUnderscore]
 noncomputable def multPFOrbit {Ω : Type*} (f : ℝ → ℝ) (k : ℕ) (ν ℓ : ℝ) (χ : ℕ → Ω → ℝ)
     (x₀ : ℝ) (ω : Ω) : ℕ → ℝ
   | 0 => x₀
@@ -207,6 +207,7 @@ theorem multPFOrbit_mul_eq_varPFSkeleton {Ω : Type*} {f : ℝ → ℝ} {k : ℕ
 
 /-- Lower preimage bound $\underline{y} = \Psi_k^{-1}(\nu - \ell)$ for a blurred $k$-cycle under
 multiplicative noise of amplitude $\ell$. -/
+@[nolint defsWithUnderscore]
 noncomputable def multLowerBound (f : ℝ → ℝ) (b : ℝ) (k : ℕ) (ν ℓ : ℝ) : ℝ :=
   pfPsiInv f b k (ν - ℓ)
 
@@ -216,6 +217,7 @@ theorem multLowerBound_def (f : ℝ → ℝ) (b : ℝ) (k : ℕ) (ν ℓ : ℝ) 
 
 /-- Upper preimage bound $\overline{y} = \Psi_k^{-1}(\nu + \ell)$ for a blurred $k$-cycle under
 multiplicative noise of amplitude $\ell$. -/
+@[nolint defsWithUnderscore]
 noncomputable def multUpperBound (f : ℝ → ℝ) (b : ℝ) (k : ℕ) (ν ℓ : ℝ) : ℝ :=
   pfPsiInv f b k (ν + ℓ)
 
@@ -1101,6 +1103,7 @@ end NoiseModelSpecializations
 /-- Truncated logistic map $f(x) = \max(3 x (1 - x), 0)$ on $[0, \infty)$ (extended by $0$ on
 $(-\infty, 0)$), which satisfies `IsPFSlopeMap` at $b = 1 / 2$ while vanishing on
 $[1, \infty)$. -/
+@[nolint defsWithUnderscore]
 noncomputable def multCounterexampleMap (x : ℝ) : ℝ :=
   if 0 ≤ x then max (3 * x * (1 - x)) 0 else 0
 
@@ -1289,6 +1292,7 @@ theorem refute_multPFOrbit_without_positivity :
 
 /-- Beverton–Holt map $f(x) = 5 x / (1 + x)$ on $[0, \infty)$ (extended by $0$ on $(-\infty, 0)$),
 satisfying both `IsPFSlopeMap` at $b = 1$ and strict positivity on $(0, \infty)$. -/
+@[nolint defsWithUnderscore]
 noncomputable def multPositiveExampleMap (x : ℝ) : ℝ :=
   if 0 ≤ x then 5 * x / (1 + x) else 0
 

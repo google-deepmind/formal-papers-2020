@@ -64,12 +64,12 @@ discrepancies documented in `README.md#formalization-notes` for `arXiv:2012.0721
 ## Source correspondence
 
 Anchored to `manuscript.tex` (`arXiv:2012.07218v1`):
-- `\label{condition22}`, `\label{proof_of_The1}`: Eq. (13) and Appendix A Eqs. (43)–(45).
-- `\label{condition2}`: Eq. (22).
-- `\label{trans_prob}`, `\label{appendixCCCCC1}`: Theorem 4 and Appendix D Eq. (57).
-- `\label{phi1_subproblem_trans}`, `\label{phi2_subproblem}`: display after Eq. (31), and Eq. (33).
-- `\label{eq:suboptimal1111}`, `\label{eq:suboptima2222}`: Eqs. (11), (20) and `manuscript.tex:823`.
-- Section IV-B (`manuscript.tex:641`): BCD subproblem uniqueness claim.
+- Theorem 1, Eq. (13) and Appendix A, Eqs. (43)–(45).
+- Theorem 2, Eq. (22).
+- Theorem 4, Eq. (28) and Appendix D, Eq. (57).
+- Section IV-A, display after Eq. (31), and Eq. (33).
+- Section III-A, Eqs. (11), (20) and Appendix A.
+- Section IV-B: BCD subproblem uniqueness claim.
 -/
 
 public section

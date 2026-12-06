@@ -12,17 +12,17 @@ public import Papers.arxiv_2003_09215.DualCauchyGraph
 public import Papers.arxiv_2003_09215.DualCauchyMatrix
 public import Papers.arxiv_2003_09215.CauchyIdentityLGV
 public import TauCeti.Combinatorics.Enumerative.Partition.Conjugate
+public import TauCeti.Combinatorics.Young.BetaNumbers
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Basic
 
 import PaperLib.Combinatorics.SymmetricFunction.PartialSchur
 import PaperLib.Combinatorics.Young.BetaSet
 import Mathlib.Algebra.MvPolynomial.CommRing
+import Papers.arxiv_2003_09215.BialternantLGV
 import Papers.arxiv_2003_09215.Vandermonde
-import TauCeti.Combinatorics.Young.BetaNumbers
 import TauCeti.Combinatorics.Young.Partitions
 import TauCeti.GroupTheory.Perm.Inversion
 import TauCeti.RingTheory.MvPolynomial.Homogeneous
-import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Bialternant
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Symmetric
 
 /-!
@@ -859,23 +859,23 @@ private lemma det_pow_betaNumber_dual {R : Type*} [CommRing R] {r : ℕ} (u : Fi
     (Matrix.of fun i j : Fin r ↦ u i ^ μ.betaNumber r j).det =
       (∏ i : Fin r, ∏ j ∈ Finset.Ioi i, (u i - u j)) *
         MvPolynomial.aeval u (TauCeti.diagramSchurPoly r R μ) := by
-  have hbi := congrArg (MvPolynomial.aeval u)
-    (TauCeti.diagramSchurPoly_mul_alternant (R := R) r μ hμ)
-  rw [map_mul, show MvPolynomial.aeval u (TauCeti.alternant (Fin r) R fun j ↦ μ.betaNumber r j) =
-      (Matrix.of fun i j : Fin r ↦ u i ^ μ.betaNumber r j).det by
-    rw [TauCeti.alternant_def, AlgHom.map_det]; congr 1; ext i j; simp,
-    show MvPolynomial.aeval u (TauCeti.alternant (Fin r) R fun j ↦ r - 1 - (j : ℕ)) =
-      ∏ i : Fin r, ∏ j ∈ Finset.Ioi i, (u i - u j) by
-      rw [show (fun j : Fin r ↦ r - 1 - (j : ℕ)) = (fun j : Fin r ↦ (j : ℕ)) ∘ Fin.revPerm from
-          funext fun j ↦ by simp only [Function.comp_apply, Fin.revPerm_apply, Fin.val_rev]; omega,
-        TauCeti.alternant_comp_perm, TauCeti.alternant_fin_val_eq_vandermonde,
-        Fin.sign_revPerm, Units.smul_def, zsmul_eq_mul, map_mul, map_intCast, map_prod]
-      simp only [map_prod, map_sub, MvPolynomial.aeval_X]
-      rw [prod_Ioi_neg_swap_dual u, Units.val_pow_eq_pow_val, Units.val_neg, Units.val_one,
-        Int.cast_pow, Int.cast_neg, Int.cast_one, ← mul_assoc, ← pow_add, ← two_mul, pow_mul,
-        neg_one_sq, one_pow, one_mul],
-    mul_comm] at hbi
-  exact hbi.symm
+  let x : ℤ → R := fun k ↦ if h : 1 ≤ k ∧ k ≤ (r : ℤ) then u ⟨(k - 1).toNat, by omega⟩ else 0
+  have hx : ∀ k : ℤ, (r : ℤ) + 1 ≤ k → x k = 0 := fun k hk ↦ by
+    dsimp [x]; simp [show ¬(1 ≤ k ∧ k ≤ (r : ℤ)) by omega]
+  have hxu : ∀ i : Fin r, x ((i : ℤ) + 1) = u i := fun i ↦ by
+    have hi := i.isLt
+    dsimp [x]
+    rw [dite_eq_left (⟨by omega, by omega⟩ : 1 ≤ (i : ℤ) + 1 ∧ (i : ℤ) + 1 ≤ (r : ℤ))]
+    exact congrArg u (Fin.ext (by dsimp; omega))
+  have hlgv : MvPolynomial.aeval u (TauCeti.diagramSchurPoly r R μ) *
+        (Matrix.of fun i j : Fin r ↦ u i ^ (r - 1 - (j : ℕ))).det =
+      (Matrix.of fun i j : Fin r ↦ u i ^ (μ.rowLen j + (r - 1 - (j : ℕ)))).det := by
+    simpa [hxu] using diagramSchurPoly_mul_vandermonde_eq_det x r μ hμ hx
+  rw [det_vandermonde_lgv u, mul_comm] at hlgv
+  have hmat : (Matrix.of fun i j : Fin r ↦ u i ^ μ.betaNumber r j) =
+      Matrix.of fun i j : Fin r ↦ u i ^ (μ.rowLen j + (r - 1 - (j : ℕ))) := by
+    ext i j; simp only [Matrix.of_apply, YoungDiagram.betaNumber_def]
+  rw [hmat, ← hlgv]
 
 /-- **Dual Cauchy LGV theorem**: combining LGV on `dualCauchyCutoffDigraph n m` with the
 non-intersecting path-tuple classification gives

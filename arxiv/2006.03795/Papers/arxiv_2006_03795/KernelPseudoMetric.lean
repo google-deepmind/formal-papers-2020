@@ -78,7 +78,7 @@ This module formalizes Section IV.B of Srinivasan and Takeishi (`arXiv:2006.0379
     `Papers.arxiv_2006_03795.rejectionAcceptedLaw_kernelLikelihood_eq_rejectionTargetMeasure`.
 -/
 
-@[expose] public section
+public section
 
 open MeasureTheory Set
 open scoped BigOperators ENNReal ProbabilityTheory
@@ -90,7 +90,7 @@ section KernelPseudoMetric
 /-- Cosine-similarity kernel pseudo-metric
 $d_k(x, y) = \sqrt{1 - \frac{k(x, y)^2}{k(x, x)\,k(y, y)}}$ induced by a real-valued kernel
 $k : \alpha \to \alpha \to \mathbb{R}$. -/
-noncomputable def kernelPseudoMetric {α : Type*} (k : α → α → ℝ) (x y : α) : ℝ :=
+@[expose] noncomputable def kernelPseudoMetric {α : Type*} (k : α → α → ℝ) (x y : α) : ℝ :=
   Real.sqrt (1 - (k x y) ^ 2 / (k x x * k y y))
 
 /-- Definitional unfolding of `Papers.arxiv_2006_03795.kernelPseudoMetric`. -/
@@ -99,7 +99,7 @@ theorem kernelPseudoMetric_def {α : Type*} (k : α → α → ℝ) (x y : α) :
 
 /-- Finite-dimensional feature-map kernel $k_\Phi(x, y) = \sum_{i \in \iota} \Phi(x)_i \Phi(y)_i$
 induced by a feature map $\Phi : \alpha \to \iota \to \mathbb{R}$. -/
-def featureKernel {α ι : Type*} [Fintype ι] (Φ : α → ι → ℝ) (x y : α) : ℝ :=
+@[expose] def featureKernel {α ι : Type*} [Fintype ι] (Φ : α → ι → ℝ) (x y : α) : ℝ :=
   ∑ i : ι, Φ x i * Φ y i
 
 /-- Definitional evaluation of `Papers.arxiv_2006_03795.featureKernel`. -/
@@ -299,7 +299,7 @@ theorem exists_ne_kernelPseudoMetric_eq_zero :
 
 /-- Entries $(P_u)_{i,j} = \frac{u_i u_j}{\sum_{l \in \iota} u_l^2}$ of the orthogonal rank-$1$
 projector onto $\mathrm{span}\{u\}$ for $u : \iota \to \mathbb{R}$. -/
-noncomputable def unitRankOneProj {ι : Type*} [Fintype ι] (u : ι → ℝ) (i j : ι) : ℝ :=
+@[expose] noncomputable def unitRankOneProj {ι : Type*} [Fintype ι] (u : ι → ℝ) (i j : ι) : ℝ :=
   (u i * u j) / (∑ l : ι, u l ^ 2)
 
 /-- Definitional evaluation of `Papers.arxiv_2006_03795.unitRankOneProj`. -/
@@ -409,7 +409,7 @@ section UncertaintySets
 
 /-- Kernel-metric uncertainty set $\Delta = \{K \mid d_k(K, K_0) \le r\}$ of radius $r$ centered
 at a nominal operator $K_0$. -/
-def uncertaintySet {α : Type*} (k : α → α → ℝ) (K₀ : α) (r : ℝ) : Set α :=
+@[expose] def uncertaintySet {α : Type*} (k : α → α → ℝ) (K₀ : α) (r : ℝ) : Set α :=
   {K | kernelPseudoMetric k K K₀ ≤ r}
 
 /-- Membership characterization for `Papers.arxiv_2006_03795.uncertaintySet`. -/
@@ -467,6 +467,7 @@ section LikelihoodAndDensities
 
 /-- Kernel-metric likelihood $\mathcal{L}(K \mid K_0) = p_D(d_k(K, K_0))$ induced by a distance
 density $p_D : \mathbb{R} \to \mathbb{R}$ and kernel pseudo-metric $d_k$. -/
+@[expose]
 noncomputable def kernelLikelihood {α : Type*} (p_D : ℝ → ℝ) (k : α → α → ℝ) (K₀ K : α) : ℝ :=
   p_D (kernelPseudoMetric k K K₀)
 
@@ -504,7 +505,7 @@ theorem measurable_kernelLikelihood {α : Type*} [MeasurableSpace α] {p_D : ℝ
 /-- Beta distance density
 $p_D(d) = \frac{1}{\mathrm{B}(\alpha, \beta)} d^{\alpha - 1}(1 - d)^{\beta - 1}
 \mathbf{1}_{[0, 1]}(d)$ supported on $[0, 1]$. -/
-noncomputable def betaDistanceDensity (α β d : ℝ) : ℝ :=
+@[expose] noncomputable def betaDistanceDensity (α β d : ℝ) : ℝ :=
   if d ∈ Icc (0 : ℝ) 1 then
     (1 / ProbabilityTheory.beta α β) * d ^ (α - 1) * (1 - d) ^ (β - 1)
   else
@@ -628,7 +629,7 @@ theorem isRejectionEnvelope_betaDistanceDensity_one {β : ℝ} (hβ : 1 ≤ β) 
 
 /-- Truncated exponential distance density on $[0, 1]$ with rate $r > 0$, vanishing outside
 $[0, 1]$: $p_D(d) = \frac{r}{1 - e^{-r}} e^{-r d} \mathbf{1}_{[0, 1]}(d)$. -/
-noncomputable def truncExpDistanceDensity (r d : ℝ) : ℝ :=
+@[expose] noncomputable def truncExpDistanceDensity (r d : ℝ) : ℝ :=
   if d ∈ Icc (0 : ℝ) 1 then
     (r / (1 - Real.exp (-r))) * Real.exp (-r * d)
   else

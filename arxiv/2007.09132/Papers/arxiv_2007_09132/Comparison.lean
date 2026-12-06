@@ -117,7 +117,7 @@ Involving Atangana--Baleanu--Caputo Derivative*, `arXiv:2007.09132v1`
    requiring boundary inequalities (`abCaputo_strictAnti_comparison`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2007_09132
 

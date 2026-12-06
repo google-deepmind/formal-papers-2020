@@ -97,24 +97,28 @@ def set {α : Type u} (al : ArrayList α) (i : ℕ) (e : α) (hi : i < al.size) 
 /-- Postcondition 1 (`main.tex:142`): `set` returns the previous value stored at index `i`. -/
 theorem set_result_eq_old {α : Type u} (al : ArrayList α) (i : ℕ) (e : α) (hi : i < al.size) :
     (al.set i e hi).1 = al.arr[i]'(al.index_lt_arr_size hi) := by
+  rcases al with ⟨arr, size, hinv⟩
   simp [set]
 
 /-- Postcondition 3 (`main.tex:149`): `set` preserves the logical `size` field. -/
 @[simp]
 theorem set_size_eq {α : Type u} (al : ArrayList α) (i : ℕ) (e : α) (hi : i < al.size) :
     (al.set i e hi).2.size = al.size := by
+  rcases al with ⟨arr, size, hinv⟩
   simp [set]
 
 /-- Auxiliary size preservation for the backing array under `set`. -/
 @[simp]
 theorem set_arr_size_eq {α : Type u} (al : ArrayList α) (i : ℕ) (e : α) (hi : i < al.size) :
     (al.set i e hi).2.arr.size = al.arr.size := by
+  rcases al with ⟨arr, size, hinv⟩
   simp [set]
 
 /-- Postcondition 2 (`main.tex:143`): after `set`, index `i` holds the new element `e`. -/
 theorem set_arr_self {α : Type u} (al : ArrayList α) (i : ℕ) (e : α) (hi : i < al.size) :
     (al.set i e hi).2.arr[i]'(by
       simpa using al.index_lt_arr_size hi) = e := by
+  rcases al with ⟨arr, size, hinv⟩
   simp [set]
 
 /-- Postcondition 4 (`main.tex:150-151`): every active index `j ≠ i` retains its previous value. -/

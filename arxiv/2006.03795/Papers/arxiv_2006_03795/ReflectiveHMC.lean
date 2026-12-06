@@ -97,7 +97,7 @@ See `README.md` (`## Formalization Notes`) for the Algorithm 1 (`BoundedLeapfrog
 preservation and per-step half-momentum kick clarifications (`root.tex` lines 321–343).
 -/
 
-@[expose] public section
+public section
 
 open Filter Set Topology
 open scoped BigOperators Matrix Matrix.Norms.Frobenius RealInnerProductSpace
@@ -108,7 +108,7 @@ section FrobeniusReflection
 
 /-- Frobenius matrix inner product $\langle A, B \rangle_F = \mathrm{Tr}(A^{\mathsf{T}} B)$ on
 `m × n` real matrices. -/
-def frobInner {m n : Type*} [Fintype m] [Fintype n] (A B : Matrix m n ℝ) : ℝ :=
+@[expose] def frobInner {m n : Type*} [Fintype m] [Fintype n] (A B : Matrix m n ℝ) : ℝ :=
   (Aᵀ * B).trace
 
 /-- Definitional unfolding of `Papers.arxiv_2006_03795.frobInner`. -/
@@ -199,7 +199,7 @@ theorem frobInner_eq_inner_matEuclideanEquiv (d : ℕ) (A B : Matrix (Fin d) (Fi
 
 /-- Orthogonal projection $R_\perp = \frac{\langle R, N \rangle}{\langle N, N \rangle} N$ of a
 momentum matrix `R` onto the normal direction `N` (line 335 of Algorithm 1). -/
-noncomputable def normalProj {m n : Type*} [Fintype m] [Fintype n]
+@[expose] noncomputable def normalProj {m n : Type*} [Fintype m] [Fintype n]
     (N R : Matrix m n ℝ) : Matrix m n ℝ :=
   (frobInner R N / frobInner N N) • N
 
@@ -253,7 +253,7 @@ theorem normalProj_normalProj {m n : Type*} [Fintype m] [Fintype n] (N R : Matri
 
 /-- Specular momentum reflection $R' = R - 2 R_\perp$ across the hyperplane orthogonal to `N`
 (line 336 of Algorithm 1). -/
-noncomputable def reflectMomentum {m n : Type*} [Fintype m] [Fintype n]
+@[expose] noncomputable def reflectMomentum {m n : Type*} [Fintype m] [Fintype n]
     (N R : Matrix m n ℝ) : Matrix m n ℝ :=
   R - (2 : ℝ) • normalProj N R
 
@@ -390,7 +390,7 @@ constraint function `f`, normal field `gradF`, bounds `a ≤ b`, and boundary hi
 - if `f (K + ε • R) > b` or `f (K + ε • R) < a`, advances to `K' = K + τ • R`, reflects the
   momentum across `gradF K'`, and returns remaining step `ε - τ`;
 - otherwise (`a ≤ f (K + ε • R) ≤ b`), takes the full step `(K + ε • R, R, 0)`. -/
-noncomputable def reflectiveStep {d : ℕ}
+@[expose] noncomputable def reflectiveStep {d : ℕ}
     (f : Matrix (Fin d) (Fin d) ℝ → ℝ)
     (gradF : Matrix (Fin d) (Fin d) ℝ → Matrix (Fin d) (Fin d) ℝ)
     (a b τ : ℝ)
@@ -547,7 +547,7 @@ theorem reflectiveStep_boundary_involutive {d : ℕ}
 /-- Iterative position-reflection drift advancing `(K, R)` over time step `ε` with up to
 `maxBounces` boundary reflections via `reflectiveStep` (the inner `while` loop of Algorithm 1,
 lines 324–327). -/
-noncomputable def reflectiveDrift {d : ℕ}
+@[expose] noncomputable def reflectiveDrift {d : ℕ}
     (f : Matrix (Fin d) (Fin d) ℝ → ℝ)
     (gradF : Matrix (Fin d) (Fin d) ℝ → Matrix (Fin d) (Fin d) ℝ)
     (hitTime : Matrix (Fin d) (Fin d) ℝ → Matrix (Fin d) (Fin d) ℝ → ℝ → ℝ)
@@ -576,7 +576,7 @@ theorem reflectiveDrift_of_mem_Icc {d : ℕ}
 /-- Single bounded leapfrog step (half-momentum kick, reflective position drift, half-momentum
 kick) with step size `ε`, potential gradient `gradU`, constraint `f` on `[a, b]`, normal field
 `gradF`, hit-time rule `hitTime`, and bounce budget `maxBounces`. -/
-noncomputable def boundedLeapfrogStep {d : ℕ}
+@[expose] noncomputable def boundedLeapfrogStep {d : ℕ}
     (gradU : Matrix (Fin d) (Fin d) ℝ → Matrix (Fin d) (Fin d) ℝ)
     (f : Matrix (Fin d) (Fin d) ℝ → ℝ)
     (gradF : Matrix (Fin d) (Fin d) ℝ → Matrix (Fin d) (Fin d) ℝ)
@@ -591,7 +591,7 @@ noncomputable def boundedLeapfrogStep {d : ℕ}
 /-- $L$-iteration bounded leapfrog integrator `BoundedLeapfrog` from Algorithm 1 (lines 321–331),
 iterating `boundedLeapfrogStep` `L` times with half-momentum kicks `R ↦ R - (1 / 2 * ε) • gradU K`
 before and after each position-reflection step. -/
-noncomputable def boundedLeapfrog {d : ℕ}
+@[expose] noncomputable def boundedLeapfrog {d : ℕ}
     (gradU : Matrix (Fin d) (Fin d) ℝ → Matrix (Fin d) (Fin d) ℝ)
     (f : Matrix (Fin d) (Fin d) ℝ → ℝ)
     (gradF : Matrix (Fin d) (Fin d) ℝ → Matrix (Fin d) (Fin d) ℝ)
@@ -666,7 +666,7 @@ section SpectralConstraint
 $\{K \in \mathbb{R}^{d \times d} \mid \rho(K_0) - \delta \le \rho(K) \le \rho(K_0) + \delta\}$
 encoding structural stability perturbations around a nominal Koopman operator `K₀`
 (Section IV.E, lines 313 and 315). -/
-noncomputable def spectralConstraintSet {d : ℕ} (K₀ : Matrix (Fin d) (Fin d) ℝ) (δ : ℝ) :
+@[expose] noncomputable def spectralConstraintSet {d : ℕ} (K₀ : Matrix (Fin d) (Fin d) ℝ) (δ : ℝ) :
     Set (Matrix (Fin d) (Fin d) ℝ) :=
   {K | matrixSpectralRadius K₀ - δ ≤ matrixSpectralRadius K ∧
        matrixSpectralRadius K ≤ matrixSpectralRadius K₀ + δ}

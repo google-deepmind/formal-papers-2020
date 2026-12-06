@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-2009.08819"
+  description: "Lean 4 formalization of \"Real-Time Optimization Meets Bayesian Optimization and Derivative-Free Optimization: A Tale of Modifier Adaptation\" (arXiv:2009.08819)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Real-Time Optimization Meets Bayesian Optimization and Derivative-Free Optimization: A Tale of Modifier Adaptation"
+    authors:
+      - "Ehecatl Antonio del Rio-Chanona"
+      - "Panagiotis Petsagkourakis"
+      - "Eric Bradford"
+      - "Jose Eduardo Alves Graciano"
+      - "Benoit Chachuat"
+    id: "https://arxiv.org/abs/2009.08819"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "not-contacted"
+    year: 2020
+    url: "https://arxiv.org/abs/2009.08819"
+    source_category: "arxiv"
+    arxiv: "2009.08819"
+    arxiv_version: "v2"
+    submitted_date: "2020-09-18"
+    updated_date: "2021-02-01"
+    note: "source_tarball_sha256=7d33315d88ea49f7a5bbdd2f5e9f0a35146bcb5e732e5ab48cebba831d3e08c8"
+
+classification:
+  arxiv:
+    - "math.OC"
+    - "cs.LG"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md (Formalization Notes) for three minor statement discrepancies repaired with compiling counterexamples: zeroth-order filter index (Sec. 2.1, Eq. (13)), prior-mean centering in the GP posterior mean (Sec. 2.2), and criticality loop / expansion cap in Algorithm 1 (Sec. 3.1, Appendix A)."
+
+review:
+  status: "agent-reviewed"

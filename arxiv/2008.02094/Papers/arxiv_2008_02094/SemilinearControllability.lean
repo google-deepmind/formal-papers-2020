@@ -62,11 +62,13 @@ standard Lean axioms.
 
 From `Semilinear_heat_equation_with_NII.tex` (`arXiv:2008.02094v3`):
 
-- Section 3, Lemma 3.2: `heatLinear_approxControllableOn`, `heatSteeringControl`,
-  `heatSteeringControlExt`, `tendsto_heatLinear_steering`, `tendsto_heatLinear_steeringExt`.
-- Section 4, Theorem 4.1 (`\label{4.2}` on `(4.1)`) and Remark 4.1 (`obs`):
-  `heatImpulsive_approxControllable`, `heatImpulsive_approxControllable_of_pow_add_const`,
-  `heatPDE_approxControllable`.
+- Section 3, Lemma 3.2 (Eq. `(3.2)`, label `3.2`, `Semilinear_heat_equation_with_NII.tex:528-546`):
+  `heatLinear_approxControllableOn`, `heatSteeringControl`, `heatSteeringControlExt`,
+  `tendsto_heatLinear_steering`, `tendsto_heatLinear_steeringExt`.
+- Section 4, Theorem 4.1 (Eq. `(4.1)`, label `4.2`,
+  `Semilinear_heat_equation_with_NII.tex:591-598`) and Remark 4.1
+  (`Semilinear_heat_equation_with_NII.tex:673-675`): `heatImpulsive_approxControllable`,
+  `heatImpulsive_approxControllable_of_pow_add_const`, `heatPDE_approxControllable`.
 - Section 2 (`(1.1)`–`(2.1)`) Nemytskii operators: `nemytskiiG`, `nemytskiiF`,
   `nemytskiiImpulse`, `continuous_nemytskiiG`, `continuousOn_nemytskiiF`.
 - Concrete Lemma 3.2 instantiation witnesses on `(π/4, π)` (pre-`v3` numerical example removed in
@@ -96,8 +98,9 @@ namespace Papers.arxiv_2008_02094
 
 section LinearHeat
 
-/-- Approximate controllability of the unperturbed 1D Dirichlet linear heat equation on
-`[T - l, T]` for any interior control region `θ ⊆ [0, π]` and `0 < l ≤ T`. -/
+/-- **Lemma 3.2** (Eq. `(3.2)`, label: `3.2`, `Semilinear_heat_equation_with_NII.tex:528-546`):
+approximate controllability of the unperturbed 1D Dirichlet linear heat equation on `[T - l, T]`
+for any interior control region `θ ⊆ [0, π]` and `0 < l ≤ T`. -/
 theorem heatLinear_approxControllableOn
     {θ : Set ℝ} (hθ : IsControlRegion θ) {l T : ℝ} (hl : 0 < l) (hlT : l ≤ T) :
     IsApproxControllableLinearOn heatSemigroup.toStronglyContinuousSemigroup
@@ -160,7 +163,8 @@ theorem heatLinear_approxControllableOn
   rw [sineBasis.repr_apply_apply, hinner, map_zero]
   rfl
 
-/-- Explicit Tikhonov steering control on `(T - l, T]` for the linear heat equation. -/
+/-- **Lemma 3.2** (Eq. `(3.2)`, label: `3.2`, `Semilinear_heat_equation_with_NII.tex:528-546`):
+explicit Tikhonov steering control on `(T - l, T]` for the linear heat equation. -/
 @[expose] def heatSteeringControl (θ : Set ℝ) (hθ : IsControlRegion θ) (l T : ℝ) {α : ℝ}
     (hα : 0 < α) (y₀ ω₁ : HeatState) : ControlL2 HeatState (T - l) T :=
   linearSteeringControl heatSemigroup.toStronglyContinuousSemigroup
@@ -173,7 +177,8 @@ theorem heatSteeringControl_def (θ : Set ℝ) (hθ : IsControlRegion θ) (l T :
       linearSteeringControl heatSemigroup.toStronglyContinuousSemigroup
         (controlOp θ hθ.measurableSet) (T - l) T hα y₀ ω₁ := rfl
 
-/-- Zero-extended Tikhonov steering control on `(0, T]` for the linear heat equation. -/
+/-- Zero-extended Tikhonov steering control on `(0, T]` for the linear heat equation
+(Lemma 3.2, Eq. `(3.2)`, label: `3.2`, `Semilinear_heat_equation_with_NII.tex:528-546`). -/
 @[expose] def heatSteeringControlExt (θ : Set ℝ) (hθ : IsControlRegion θ) {l T : ℝ}
     (hlT : l ≤ T) {α : ℝ} (hα : 0 < α) (y₀ ω₁ : HeatState) : ControlL2 HeatState 0 T :=
   linearSteeringControlExt heatSemigroup.toStronglyContinuousSemigroup
@@ -186,7 +191,8 @@ theorem heatSteeringControlExt_def (θ : Set ℝ) (hθ : IsControlRegion θ) {l 
       linearSteeringControlExt heatSemigroup.toStronglyContinuousSemigroup
         (controlOp θ hθ.measurableSet) (sub_nonneg.mpr hlT) T hα y₀ ω₁ := rfl
 
-/-- Exact terminal state identity for `heatSteeringControl` on `[T - l, T]`. -/
+/-- Exact terminal state identity for `heatSteeringControl` on `[T - l, T]`
+(Lemma 3.2, Eq. `(3.2)`, label: `3.2`, `Semilinear_heat_equation_with_NII.tex:528-546`). -/
 theorem heatLinear_steering_eq (θ : Set ℝ) (hθ : IsControlRegion θ) (l T : ℝ) {α : ℝ}
     (hα : 0 < α) (y₀ ω₁ : HeatState) :
     linearMildSolution heatSemigroup.toStronglyContinuousSemigroup
@@ -197,7 +203,8 @@ theorem heatLinear_steering_eq (θ : Set ℝ) (hθ : IsControlRegion θ) (l T : 
         hα (ω₁ - heatSemigroup.toStronglyContinuousSemigroup.realOperator l y₀) := by
   rw [heatSteeringControl_def, linearMildSolution_linearSteeringControl, sub_sub_cancel]
 
-/-- Convergence of the Tikhonov-steered linear heat trajectory `y_α^l(T)` to `ω₁` as `α → 0⁺`. -/
+/-- **Lemma 3.2** (Eq. `(3.2)`, label: `3.2`, `Semilinear_heat_equation_with_NII.tex:528-546`):
+convergence of the Tikhonov-steered linear heat trajectory `y_α^l(T)` to `ω₁` as `α → 0⁺`. -/
 theorem tendsto_heatLinear_steering {θ : Set ℝ} (hθ : IsControlRegion θ) {l T : ℝ} (hl : 0 < l)
     (hlT : l ≤ T) (y₀ ω₁ : HeatState) :
     Tendsto
@@ -215,7 +222,8 @@ theorem tendsto_heatLinear_steering {θ : Set ℝ} (hθ : IsControlRegion θ) {l
   · rw [dite_eq_right hα, dite_eq_right hα]
 
 /-- Convergence of the zero-extended Tikhonov-steered linear heat trajectory at `T` to `ω₁` as
-`α → 0⁺`. -/
+`α → 0⁺` (Lemma 3.2, Eq. `(3.2)`, label: `3.2`,
+`Semilinear_heat_equation_with_NII.tex:528-546`). -/
 theorem tendsto_heatLinear_steeringExt {θ : Set ℝ} (hθ : IsControlRegion θ) {l T : ℝ} (hl : 0 < l)
     (hlT : l ≤ T) (y₀ ω₁ : HeatState) :
     Tendsto
@@ -281,8 +289,10 @@ end LinearHeat
 
 section AbstractHeatImpulsive
 
-/-- Approximate controllability of the non-instantaneous impulsive semilinear heat equation on
-`HeatState` with memory and finite point delay `r > 0`. -/
+/-- **Theorem 4.1** (`HeatState` Hilbert-space form, Eq. `(4.1)`, label: `4.2`,
+`Semilinear_heat_equation_with_NII.tex:591-598`): approximate controllability of the
+non-instantaneous impulsive semilinear heat equation on `HeatState` with memory and finite point
+delay `r > 0`. -/
 theorem heatImpulsive_approxControllable
     {θ : Set ℝ} (hθ : IsControlRegion θ)
     {N : ℕ} {T : ℝ} (p : ImpulsivePartition N T) {r : ℝ} (hr : 0 < r)
@@ -310,8 +320,10 @@ theorem heatImpulsive_approxControllable
       heatLinear_approxControllableOn hθ hl
         ((le_of_lt (lt_of_lt_of_le hl_lt (min_le_left _ _))).trans (sub_le_self T p.sLast_nonneg))
 
-/-- Specialization of impulsive semilinear heat approximate controllability to a power-plus-constant
-growth bound `‖f₁ t z v‖ ≤ e * ‖z‖ ^ β + η` with `0 ≤ e`, `0 ≤ η`, and `1 ≤ β`. -/
+/-- **Theorem 4.1** and **Remark 4.1** (Eq. `(4.1)`, label: `4.2`,
+`Semilinear_heat_equation_with_NII.tex:591-598,673-675`): specialization of impulsive semilinear
+heat approximate controllability to a power-plus-constant growth bound
+`‖f₁ t z v‖ ≤ e * ‖z‖ ^ β + η` with `0 ≤ e`, `0 ≤ η`, and `1 ≤ β`. -/
 theorem heatImpulsive_approxControllable_of_pow_add_const
     {θ : Set ℝ} (hθ : IsControlRegion θ)
     {N : ℕ} {T : ℝ} (p : ImpulsivePartition N T) {r : ℝ} (hr : 0 < r)
@@ -737,9 +749,11 @@ theorem aestronglyMeasurable_nemytskiiF_comp {N : ℕ} {T : ℝ} (p : ImpulsiveP
     (hω.isPiecewiseContinuousOn hr) hu).mono_measure
     (Measure.restrict_mono (Set.Ioc_subset_Ioc_left p.sLast_nonneg) le_rfl)
 
-/-- **Main PDE theorem**: approximate controllability of the non-instantaneous impulsive semilinear
-1D Dirichlet heat equation with memory and finite point delay `r > 0` under scalar Carathéodory
-and linear-growth hypotheses lifted to `HeatState = L²(0, π)`. -/
+/-- **Theorem 4.1** (Main PDE theorem, Eq. `(4.1)`, label: `4.2`,
+`Semilinear_heat_equation_with_NII.tex:591-598`): approximate controllability of the
+non-instantaneous impulsive semilinear 1D Dirichlet heat equation `(1.1)` with memory and finite
+point delay `r > 0` under scalar Carathéodory and linear-growth hypotheses lifted to
+`HeatState = L²(0, π)`. -/
 theorem heatPDE_approxControllable
     {θ : Set ℝ} (hθ : IsControlRegion θ)
     {N : ℕ} {T : ℝ} (p : ImpulsivePartition N T) {r : ℝ} (hr : 0 < r)

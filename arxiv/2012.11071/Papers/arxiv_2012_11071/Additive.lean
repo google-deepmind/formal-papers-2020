@@ -18,8 +18,8 @@ public import Papers.arxiv_2012_11071.Noise
 # Proportional Feedback Impulse Cycle Stabilization: Additive Skeleton & Bounds
 
 This module formalizes the dynamical setup, admissible noise bounds, and skeleton stabilization
-lemma (`\label{lemma:additive}`, `[DCDSB2017, Theorem 4.5]`) of Section 4 and
-Equation `\label{4}` of E. Braverman, J. Diblík, A. Rodkina, and Z. Šmarda, *Stabilization of
+lemma (Lemma 4.1, `[DCDSB2017, Theorem 4.5]`) of Section 4 and
+Eq. (4) of E. Braverman, J. Diblík, A. Rodkina, and Z. Šmarda, *Stabilization of
 cycles for difference equations with a noisy PF control* (`arXiv:2012.11071v1`), analyzing
 proportional feedback control applied at every $k$-th step in the presence of bounded additive
 stochastic perturbations:
@@ -32,7 +32,7 @@ $$
 $$
 
 Small-noise skeleton stabilization, full-cycle stabilization theorems
-(`\label{th:additive}` and `\label{theorem:l0add}`), the counterexample to the unshifted lower
+(Theorem 4.3 and Theorem 4.4), the counterexample to the unshifted lower
 phase bound, and the joint non-vacuity witness are formalized in
 `Papers.arxiv_2012_11071.AdditiveStabilization`.
 
@@ -41,12 +41,12 @@ phase bound, and the joint non-vacuity witness are formalized in
 Corresponds to `PF_impulse_cycle_AUT_for_arxiv.tex`
 (`arXiv:2012.11071v1`, lines 220–225 and 821–945):
 
-- Equation `\label{4}` and `\label{4modified_1}`: `addPFOrbit`, `addPFSkeleton`,
+- Eqs. (4) and (25): `addPFOrbit`, `addPFSkeleton`,
   `addPFOrbit_mul_add`, `addPFOrbit_mul_succ`, `addPFOrbit_mul_eq_addPFSkeleton`.
-- Equations `\label{add1}`, `\label{add4}`: `addMaxExcess`, `IsAddNoiseBound`,
+- Eqs. (26), (28): `addMaxExcess`, `IsAddNoiseBound`,
   `addLowerSkeleton`, `addUpperSkeleton`, `addLowerBound`, `addUpperBound`,
   `addEscapeThreshold`.
-- Lemma `\label{lemma:additive}` (`[DCDSB2017, Theorem 4.5]`):
+- Lemma 4.1 (`[DCDSB2017, Theorem 4.5]`):
   `ae_exists_addPFSkeleton_mem_Icc`, `exists_prob_gt_addPFSkeleton_mem_Icc`,
   `ae_liminf_limsup_addPFSkeleton_mem_Icc`, and their `IsPFDensityNoise` / `IsPFUpperChargedNoise`
   specializations.
@@ -56,7 +56,7 @@ Corresponds to `PF_impulse_cycle_AUT_for_arxiv.tex`
 None.
 -/
 
-@[expose] public section
+public section
 
 open Set Filter Function MeasureTheory ProbabilityTheory
 open scoped Topology
@@ -71,6 +71,7 @@ variable {f : ℝ → ℝ} {b : ℝ} {k : ℕ}
 perturbations applied at every step $n$ divisible by $k$:
 $x_0$ at $n = 0$, $x_{n+1} = \max(f(\nu x_n) + \ell \chi_{n+1}(\omega), 0)$ when $k \mid n$, and
 $x_{n+1} = f(x_n)$ otherwise. -/
+@[nolint defsWithUnderscore]
 noncomputable def addPFOrbit {Ω : Type*} (f : ℝ → ℝ) (k : ℕ) (ν ℓ : ℝ) (χ : ℕ → Ω → ℝ)
     (x₀ : ℝ) (ω : Ω) : ℕ → ℝ
   | 0 => x₀
@@ -81,14 +82,14 @@ noncomputable def addPFOrbit {Ω : Type*} (f : ℝ → ℝ) (k : ℕ) (ν ℓ : 
 @[simp, grind =]
 theorem addPFOrbit_zero {Ω : Type*} (f : ℝ → ℝ) (k : ℕ) (ν ℓ : ℝ) (χ : ℕ → Ω → ℝ)
     (x₀ : ℝ) (ω : Ω) :
-    addPFOrbit f k ν ℓ χ x₀ ω 0 = x₀ := rfl
+    addPFOrbit f k ν ℓ χ x₀ ω 0 = x₀ := by rfl
 
 /-- One-step unfolding of `addPFOrbit`. -/
 theorem addPFOrbit_succ {Ω : Type*} (f : ℝ → ℝ) (k : ℕ) (ν ℓ : ℝ) (χ : ℕ → Ω → ℝ)
     (x₀ : ℝ) (ω : Ω) (n : ℕ) :
     addPFOrbit f k ν ℓ χ x₀ ω (n + 1) =
       if k ∣ n then max (f (ν * addPFOrbit f k ν ℓ χ x₀ ω n) + ℓ * χ (n + 1) ω) 0
-      else f (addPFOrbit f k ν ℓ χ x₀ ω n) := rfl
+      else f (addPFOrbit f k ν ℓ χ x₀ ω n) := by rfl
 
 @[simp]
 theorem addPFOrbit_succ_of_dvd {Ω : Type*} (f : ℝ → ℝ) {k : ℕ} (ν ℓ : ℝ) (χ : ℕ → Ω → ℝ)
@@ -134,18 +135,19 @@ theorem addPFOrbit_eq_detPFOrbit_of_zero {Ω : Type*} {f : ℝ → ℝ} {b : ℝ
 
 /-- $k$-step additive skeleton trajectory $z_0$ at $m = 0$ and
 $z_{m+1} = \max(f^k(\nu z_m) + \ell \chi_m, 0)$. -/
+@[expose, nolint defsWithUnderscore]
 noncomputable def addPFSkeleton (f : ℝ → ℝ) (k : ℕ) (ν ℓ : ℝ) (χSeq : ℕ → ℝ) (z₀ : ℝ) : ℕ → ℝ
   | 0 => z₀
   | m + 1 => max ((f^[k]) (ν * addPFSkeleton f k ν ℓ χSeq z₀ m) + ℓ * χSeq m) 0
 
 @[simp, grind =]
 theorem addPFSkeleton_zero (f : ℝ → ℝ) (k : ℕ) (ν ℓ : ℝ) (χSeq : ℕ → ℝ) (z₀ : ℝ) :
-    addPFSkeleton f k ν ℓ χSeq z₀ 0 = z₀ := rfl
+    addPFSkeleton f k ν ℓ χSeq z₀ 0 = z₀ := by rfl
 
 @[simp, grind =]
 theorem addPFSkeleton_succ (f : ℝ → ℝ) (k : ℕ) (ν ℓ : ℝ) (χSeq : ℕ → ℝ) (z₀ : ℝ) (m : ℕ) :
     addPFSkeleton f k ν ℓ χSeq z₀ (m + 1) =
-      max ((f^[k]) (ν * addPFSkeleton f k ν ℓ χSeq z₀ m) + ℓ * χSeq m) 0 := rfl
+      max ((f^[k]) (ν * addPFSkeleton f k ν ℓ χSeq z₀ m) + ℓ * χSeq m) 0 := by rfl
 
 /-- Nonnegativity preservation along `addPFSkeleton` for $0 \le z_0$. -/
 theorem addPFSkeleton_nonneg (f : ℝ → ℝ) (k : ℕ) (ν ℓ : ℝ) (χSeq : ℕ → ℝ)
@@ -279,12 +281,14 @@ theorem pfThreshold_div_controlParam_sub_pos (hf : IsPFSlopeMap f b) (hk : 1 ≤
   exact sub_pos.mpr ((lt_div_comm₀ hν_pos (hfk.pos_of_mem_Ioc ⟨hB_pos, le_rfl⟩)).mp hanti)
 
 /-- Maximum excess $\max_{x \in [0, x^*]} (f^k(\nu x) - x)$ on $[0, x^*]$. -/
+@[nolint defsWithUnderscore]
 noncomputable def addMaxExcess (f : ℝ → ℝ) (k : ℕ) (ν xStar : ℝ) : ℝ :=
   sSup ((fun x ↦ (f^[k]) (ν * x) - x) '' Set.Icc 0 xStar)
 
 /-- Definitional unfolding of `addMaxExcess`. -/
 theorem addMaxExcess_def (f : ℝ → ℝ) (k : ℕ) (ν xStar : ℝ) :
-    addMaxExcess f k ν xStar = sSup ((fun x ↦ (f^[k]) (ν * x) - x) '' Set.Icc 0 xStar) := rfl
+    addMaxExcess f k ν xStar =
+      sSup ((fun x ↦ (f^[k]) (ν * x) - x) '' Set.Icc 0 xStar) := by rfl
 
 private lemma continuousOn_g_sub_id (hf : IsPFSlopeMap f b) {ν : ℝ} (hν : 0 ≤ ν) (k : ℕ) :
     ContinuousOn (fun x ↦ (f^[k]) (ν * x) - x) (Set.Ici 0) := by
@@ -325,6 +329,7 @@ theorem addMaxExcess_pos (hf : IsPFSlopeMap f b) (hk : 1 ≤ k) {xStar : ℝ}
 
 /-- Admissible additive noise bound $0 < \delta_0 < \min(b_k / \nu - g(b_k / \nu),
 \max_{x \in [0, x^*]} (g(x) - x))$. -/
+@[expose, nolint defsWithUnderscore]
 def IsAddNoiseBound (f : ℝ → ℝ) (b : ℝ) (k : ℕ) (xStar δ₀ : ℝ) : Prop :=
   0 < δ₀ ∧
   δ₀ < min (pfThreshold f b k / pfControlParam f b k xStar - (f^[k]) (pfThreshold f b k))
@@ -335,14 +340,14 @@ theorem isAddNoiseBound_def (f : ℝ → ℝ) (b : ℝ) (k : ℕ) (xStar δ₀ :
     IsAddNoiseBound f b k xStar δ₀ =
       (0 < δ₀ ∧
         δ₀ < min (pfThreshold f b k / pfControlParam f b k xStar - (f^[k]) (pfThreshold f b k))
-          (addMaxExcess f k (pfControlParam f b k xStar) xStar)) := rfl
+          (addMaxExcess f k (pfControlParam f b k xStar) xStar)) := by rfl
 
 @[simp, grind =]
 theorem isAddNoiseBound_iff {f : ℝ → ℝ} {b : ℝ} {k : ℕ} {xStar δ₀ : ℝ} :
     IsAddNoiseBound f b k xStar δ₀ ↔
       0 < δ₀ ∧
       δ₀ < min (pfThreshold f b k / pfControlParam f b k xStar - (f^[k]) (pfThreshold f b k))
-        (addMaxExcess f k (pfControlParam f b k xStar) xStar) := Iff.rfl
+        (addMaxExcess f k (pfControlParam f b k xStar) xStar) := by exact Iff.rfl
 
 /-- Strict positivity $0 < \delta_0$ from `IsAddNoiseBound`. -/
 theorem IsAddNoiseBound.pos {f : ℝ → ℝ} {b : ℝ} {k : ℕ} {xStar δ₀ : ℝ}
@@ -372,16 +377,18 @@ theorem exists_isAddNoiseBound (hf : IsPFSlopeMap f b) (hk : 1 ≤ k) {xStar : �
   exact ⟨M / 2, half_pos hM, half_lt_self hM⟩
 
 /-- Lower skeleton boundary $y_1 = \sup \{ x \in [0, x^*] \mid f^k(\nu x) - x \ge \delta_0 \}$. -/
+@[nolint defsWithUnderscore]
 noncomputable def addLowerSkeleton (f : ℝ → ℝ) (b : ℝ) (k : ℕ) (xStar δ₀ : ℝ) : ℝ :=
   sSup {x ∈ Set.Icc 0 xStar | δ₀ ≤ (f^[k]) (pfControlParam f b k xStar * x) - x}
 
 /-- Definitional unfolding of `addLowerSkeleton`. -/
 theorem addLowerSkeleton_def (f : ℝ → ℝ) (b : ℝ) (k : ℕ) (xStar δ₀ : ℝ) :
     addLowerSkeleton f b k xStar δ₀ =
-      sSup {x ∈ Set.Icc 0 xStar | δ₀ ≤ (f^[k]) (pfControlParam f b k xStar * x) - x} := rfl
+      sSup {x ∈ Set.Icc 0 xStar | δ₀ ≤ (f^[k]) (pfControlParam f b k xStar * x) - x} := by rfl
 
 /-- Upper skeleton boundary
 $y_2 = \inf \{ x \in [x^*, b_k / \nu] \mid f^k(\nu x) - x \le -\delta_0 \}$. -/
+@[nolint defsWithUnderscore]
 noncomputable def addUpperSkeleton (f : ℝ → ℝ) (b : ℝ) (k : ℕ) (xStar δ₀ : ℝ) : ℝ :=
   sInf {x ∈ Set.Icc xStar (pfThreshold f b k / pfControlParam f b k xStar) |
     (f^[k]) (pfControlParam f b k xStar * x) - x ≤ -δ₀}
@@ -390,28 +397,31 @@ noncomputable def addUpperSkeleton (f : ℝ → ℝ) (b : ℝ) (k : ℕ) (xStar 
 theorem addUpperSkeleton_def (f : ℝ → ℝ) (b : ℝ) (k : ℕ) (xStar δ₀ : ℝ) :
     addUpperSkeleton f b k xStar δ₀ =
       sInf {x ∈ Set.Icc xStar (pfThreshold f b k / pfControlParam f b k xStar) |
-        (f^[k]) (pfControlParam f b k xStar * x) - x ≤ -δ₀} := rfl
+        (f^[k]) (pfControlParam f b k xStar * x) - x ≤ -δ₀} := by rfl
 
 /-- Lower cycle preimage $\hat{x}_1 = \nu(x^*) y_1$. -/
+@[expose, nolint defsWithUnderscore]
 noncomputable def addLowerBound (f : ℝ → ℝ) (b : ℝ) (k : ℕ) (xStar δ₀ : ℝ) : ℝ :=
   pfControlParam f b k xStar * addLowerSkeleton f b k xStar δ₀
 
 /-- Definitional unfolding of `addLowerBound`. -/
 theorem addLowerBound_def (f : ℝ → ℝ) (b : ℝ) (k : ℕ) (xStar δ₀ : ℝ) :
     addLowerBound f b k xStar δ₀ =
-      pfControlParam f b k xStar * addLowerSkeleton f b k xStar δ₀ := rfl
+      pfControlParam f b k xStar * addLowerSkeleton f b k xStar δ₀ := by rfl
 
 /-- Upper cycle preimage $\hat{x}_2 = \nu(x^*) y_2$. -/
+@[expose, nolint defsWithUnderscore]
 noncomputable def addUpperBound (f : ℝ → ℝ) (b : ℝ) (k : ℕ) (xStar δ₀ : ℝ) : ℝ :=
   pfControlParam f b k xStar * addUpperSkeleton f b k xStar δ₀
 
 /-- Definitional unfolding of `addUpperBound`. -/
 theorem addUpperBound_def (f : ℝ → ℝ) (b : ℝ) (k : ℕ) (xStar δ₀ : ℝ) :
     addUpperBound f b k xStar δ₀ =
-      pfControlParam f b k xStar * addUpperSkeleton f b k xStar δ₀ := rfl
+      pfControlParam f b k xStar * addUpperSkeleton f b k xStar δ₀ := by rfl
 
 /-- Escape threshold $y_3 = \inf \{ x \in [x^*, \infty) \mid f^k(\nu x) - \delta_0 \le y_1 \}$
 in `WithTop ℝ` (taking the value `⊤` when the set is empty). -/
+@[nolint defsWithUnderscore]
 noncomputable def addEscapeThreshold (f : ℝ → ℝ) (b : ℝ) (k : ℕ) (xStar δ₀ : ℝ) : WithTop ℝ :=
   sInf (WithTop.some '' {x ∈ Set.Ici xStar |
     (f^[k]) (pfControlParam f b k xStar * x) - δ₀ ≤ addLowerSkeleton f b k xStar δ₀})
@@ -420,7 +430,8 @@ noncomputable def addEscapeThreshold (f : ℝ → ℝ) (b : ℝ) (k : ℕ) (xSta
 theorem addEscapeThreshold_def (f : ℝ → ℝ) (b : ℝ) (k : ℕ) (xStar δ₀ : ℝ) :
     addEscapeThreshold f b k xStar δ₀ =
       sInf (WithTop.some '' {x ∈ Set.Ici xStar |
-        (f^[k]) (pfControlParam f b k xStar * x) - δ₀ ≤ addLowerSkeleton f b k xStar δ₀}) := rfl
+        (f^[k]) (pfControlParam f b k xStar * x) - δ₀ ≤ addLowerSkeleton f b k xStar δ₀}) := by
+  rfl
 
 private lemma addLowerSkeleton_mem_and_eq (hf : IsPFSlopeMap f b) (hk : 1 ≤ k) {xStar δ₀ : ℝ}
     (hxStar : xStar ∈ Set.Ioo 0 (f b)) (hδ₀ : IsAddNoiseBound f b k xStar δ₀) :
@@ -1162,7 +1173,7 @@ private lemma pathwise_entry_addPFSkeleton (hf : IsPFSlopeMap f b) (hk : 1 ≤ k
   exact ⟨hstay.1, hstay.2.trans (add_le_add_right (min_le_left _ _) y₂)⟩
 
 /-- High-probability nonrandom finite-time entry into $[y_1, y_2 + \varepsilon_1]$ for
-`addPFSkeleton` driven by $m \mapsto \chi_{m + 1}(\omega)$ (`\label{lemma:additive}`(ii)). -/
+`addPFSkeleton` driven by $m \mapsto \chi_{m + 1}(\omega)$ (Lemma 4.1(ii)). -/
 theorem exists_prob_gt_addPFSkeleton_mem_Icc {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P] (hf : IsPFSlopeMap f b) (hk : 1 ≤ k)
     {xStar δ₀ ℓ z₀ ε₁ γ : ℝ} (hxStar : xStar ∈ Set.Ioo 0 (f b))
@@ -1191,7 +1202,7 @@ theorem exists_prob_gt_addPFSkeleton_mem_Icc {Ω : Type*} [MeasurableSpace Ω]
   exact hpath (fun n ↦ hω (n + 1)) (fun i ↦ by simpa [Nat.add_assoc] using hblock i) m hle_m
 
 /-- Almost-sure existence of a random horizon $\mathcal{M}(\omega)$ after which `addPFSkeleton`
-remains in $[y_1, y_2 + \varepsilon_1]$ (`\label{lemma:additive}`(i)). -/
+remains in $[y_1, y_2 + \varepsilon_1]$ (Lemma 4.1(i)). -/
 theorem ae_exists_addPFSkeleton_mem_Icc {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P] (hf : IsPFSlopeMap f b) (hk : 1 ≤ k)
     {xStar δ₀ ℓ z₀ ε₁ : ℝ} (hxStar : xStar ∈ Set.Ioo 0 (f b))
@@ -1215,7 +1226,7 @@ theorem ae_exists_addPFSkeleton_mem_Icc {Ω : Type*} [MeasurableSpace Ω]
 
 /-- Almost-sure eventual boundedness and `liminf`/`limsup` bounds
 $y_1 \le \liminf_{m \to \infty} z_m$ and $\limsup_{m \to \infty} z_m \le y_2$ for `addPFSkeleton`
-(`\label{lemma:additive}`(iii)). -/
+(Lemma 4.1(iii)). -/
 theorem ae_liminf_limsup_addPFSkeleton_mem_Icc {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P] (hf : IsPFSlopeMap f b) (hk : 1 ≤ k)
     {xStar δ₀ ℓ z₀ : ℝ} (hxStar : xStar ∈ Set.Ioo 0 (f b))

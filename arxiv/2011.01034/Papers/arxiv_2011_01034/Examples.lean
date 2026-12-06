@@ -76,7 +76,7 @@ All declarations live in `Papers.arxiv_2011_01034`:
 * Section 6 (Theorems 6.1–6.2): `exPoly*`, `witness_wf_pnp`, `witness_wf_npn`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory ODE Set Topology
 open scoped ContDiff
@@ -224,20 +224,20 @@ end Helpers
 section ExampleAlphaInfinity
 
 /-- Sign-changing diffusivity for the infinite-slope example, vanishing quadratically at `1 / 2`. -/
-def exAlphaInfD (ρ : ℝ) : ℝ :=
+@[expose] def exAlphaInfD (ρ : ℝ) : ℝ :=
   if ρ ≤ 1 / 2 then ρ * (ρ - 1 / 2) ^ 2 else -(1 - ρ) * (1 / 2 - ρ) ^ 2
 
 theorem exAlphaInfD_def (ρ : ℝ) : exAlphaInfD ρ =
     if ρ ≤ 1 / 2 then ρ * (ρ - 1 / 2) ^ 2 else -(1 - ρ) * (1 / 2 - ρ) ^ 2 := rfl
 
 /-- Symmetric triangular monostable reaction on `[0, 1]`. -/
-def exAlphaInfG (ρ : ℝ) : ℝ :=
+@[expose] def exAlphaInfG (ρ : ℝ) : ℝ :=
   if ρ ≤ 1 / 2 then ρ else 1 - ρ
 
 theorem exAlphaInfG_def (ρ : ℝ) : exAlphaInfG ρ = if ρ ≤ 1 / 2 then ρ else 1 - ρ := rfl
 
 /-- Piecewise cubic convection flux for the infinite-slope example. -/
-def exAlphaInfF (ρ : ℝ) : ℝ :=
+@[expose] def exAlphaInfF (ρ : ℝ) : ℝ :=
   if ρ ≤ 1 / 2 then ρ ^ 3 / 3 + 3 / 4 * ρ ^ 2 - 1 / 2 * ρ
   else ρ ^ 3 / 3 - 7 / 4 * ρ ^ 2 + 2 * ρ - 5 / 8
 
@@ -246,20 +246,20 @@ theorem exAlphaInfF_def (ρ : ℝ) : exAlphaInfF ρ =
     else ρ ^ 3 / 3 - 7 / 4 * ρ ^ 2 + 2 * ρ - 5 / 8 := rfl
 
 /-- Derivative `h = f'` of `exAlphaInfF`. -/
-def exAlphaInfH (ρ : ℝ) : ℝ :=
+@[expose] def exAlphaInfH (ρ : ℝ) : ℝ :=
   if ρ ≤ 1 / 2 then ρ ^ 2 + 3 / 2 * ρ - 1 / 2 else ρ ^ 2 - 7 / 2 * ρ + 2
 
 theorem exAlphaInfH_def (ρ : ℝ) : exAlphaInfH ρ =
     if ρ ≤ 1 / 2 then ρ ^ 2 + 3 / 2 * ρ - 1 / 2 else ρ ^ 2 - 7 / 2 * ρ + 2 := rfl
 
 /-- Explicit negative first-order flux solution `z(ρ) = ρ (ρ - 1 / 2)` on `[0, 1 / 2]`. -/
-def exAlphaInfZ (ρ : ℝ) : ℝ :=
+@[expose] def exAlphaInfZ (ρ : ℝ) : ℝ :=
   ρ * (ρ - 1 / 2)
 
 theorem exAlphaInfZ_def (ρ : ℝ) : exAlphaInfZ ρ = ρ * (ρ - 1 / 2) := rfl
 
 /-- Explicit compactly-varying sharp wavefront profile with vertical slope at `ξ = -1 / 32`. -/
-def exAlphaInfPhi (ξ : ℝ) : ℝ :=
+@[expose] def exAlphaInfPhi (ξ : ℝ) : ℝ :=
   if ξ ≤ -5 / 32 then 1
   else if ξ < -1 / 32 then 1 / 2 + Real.sqrt (-1 / 16 - 2 * ξ)
   else if ξ < 3 / 32 then 1 / 2 - Real.sqrt (1 / 16 + 2 * ξ)
@@ -678,7 +678,8 @@ private lemma isSharpAt_exAlphaInfPhi_one :
       hf.continuousOn_deriv hD.continuousOn hg.continuousOn).mono
       (Ioo_subset_Ioo le_rfl (by norm_num))⟩
 
-/-- Explicit positive-to-negative wavefront at critical speed `c*_{pn} = 0` with `D'(1 / 2) = 0`,
+/-- **Example 5.1** (label: `ex:alpha infinity slope`, `BCM2_DCDS_A_rev15.tex:1270-1311`):
+explicit positive-to-negative wavefront at critical speed `c*_{pn} = 0` with `D'(1 / 2) = 0`,
 vertical two-sided slope `φ'((-1 / 32)±) = -∞`, and sharp transitions at both `0` and `1`. -/
 theorem example_alpha_infinity_slope :
     IsWavefront exAlphaInfF exAlphaInfD exAlphaInfG 0 exAlphaInfPhi ∧
@@ -726,6 +727,16 @@ theorem example_alpha_infinity_slope :
   exact ⟨hwf, hval, hslopeL, hslopeR, isSharpAt_exAlphaInfPhi_zero, isSharpAt_exAlphaInfPhi_one,
     le_antisymm hle hge⟩
 
+/-- `exAlphaInfPhi` fails global punctured `ODE.IsSharpAtLiteral` at `0` and `1`
+(`BCM2_DCDS_A_rev15.tex:328,1300-1310`), motivating local `ODE.IsSharpAt`. -/
+theorem example_alpha_infinity_not_isSharpAtLiteral :
+    ¬ IsSharpAtLiteral 0 1 exAlphaInfH exAlphaInfD exAlphaInfG 0 univ exAlphaInfPhi 0 ∧
+      ¬ IsSharpAtLiteral 0 1 exAlphaInfH exAlphaInfD exAlphaInfG 0 univ exAlphaInfPhi 1 :=
+  ⟨fun ⟨ξ, _, h0, _, hcl⟩ ↦ not_differentiableAt_exAlphaInfPhi_left <| hcl.2.1 (-5 / 32)
+    ⟨mem_univ _, fun h ↦ by rw [← h] at h0; norm_num [exAlphaInfPhi] at h0⟩,
+   fun ⟨ξ, _, h1, _, hcl⟩ ↦ not_differentiableAt_exAlphaInfPhi_right <| hcl.2.1 (3 / 32)
+    ⟨mem_univ _, fun h ↦ by rw [← h] at h1; norm_num [exAlphaInfPhi] at h1⟩⟩
+
 end ExampleAlphaInfinity
 
 /-! ### 3. Example: Essential Difference Between Opposite Diffusivities `D` and `-D` -/
@@ -733,47 +744,47 @@ end ExampleAlphaInfinity
 section ExampleEssentiallyDifferent
 
 /-- Symmetric quadratic monostable reaction on `[0, 1]`. -/
-def exEssDiffG (ρ : ℝ) : ℝ :=
+@[expose] def exEssDiffG (ρ : ℝ) : ℝ :=
   if ρ ≤ 1 / 2 then ρ ^ 2 else (1 - ρ) ^ 2
 
 theorem exEssDiffG_def (ρ : ℝ) :
     exEssDiffG ρ = if ρ ≤ 1 / 2 then ρ ^ 2 else (1 - ρ) ^ 2 := rfl
 
 /-- Symmetric piecewise cubic convection flux for the opposite-diffusivity example. -/
-def exEssDiffF (ρ : ℝ) : ℝ :=
+@[expose] def exEssDiffF (ρ : ℝ) : ℝ :=
   if ρ ≤ 1 / 2 then ρ ^ 2 * (ρ - 1) else ρ * (1 - ρ) ^ 2 - 1 / 4
 
 theorem exEssDiffF_def (ρ : ℝ) : exEssDiffF ρ =
     if ρ ≤ 1 / 2 then ρ ^ 2 * (ρ - 1) else ρ * (1 - ρ) ^ 2 - 1 / 4 := rfl
 
 /-- Derivative `h = f'` of `exEssDiffF`. -/
-def exEssDiffH (ρ : ℝ) : ℝ :=
+@[expose] def exEssDiffH (ρ : ℝ) : ℝ :=
   if ρ ≤ 1 / 2 then 3 * ρ ^ 2 - 2 * ρ else 3 * ρ ^ 2 - 4 * ρ + 1
 
 theorem exEssDiffH_def (ρ : ℝ) : exEssDiffH ρ =
     if ρ ≤ 1 / 2 then 3 * ρ ^ 2 - 2 * ρ else 3 * ρ ^ 2 - 4 * ρ + 1 := rfl
 
 /-- Positive-to-negative diffusivity `D₁` with sign change at `1 / 2`. -/
-def exEssDiffD1 (ρ : ℝ) : ℝ :=
+@[expose] def exEssDiffD1 (ρ : ℝ) : ℝ :=
   if ρ ≤ 1 / 2 then ρ * (1 / 2 - ρ) else -(1 - ρ) * (ρ - 1 / 2)
 
 theorem exEssDiffD1_def (ρ : ℝ) : exEssDiffD1 ρ =
     if ρ ≤ 1 / 2 then ρ * (1 / 2 - ρ) else -(1 - ρ) * (ρ - 1 / 2) := rfl
 
 /-- Opposite negative-to-positive diffusivity `D₂ = -D₁`. -/
-def exEssDiffD2 (ρ : ℝ) : ℝ :=
+@[expose] def exEssDiffD2 (ρ : ℝ) : ℝ :=
   -exEssDiffD1 ρ
 
 theorem exEssDiffD2_def (ρ : ℝ) : exEssDiffD2 ρ = -exEssDiffD1 ρ := rfl
 
 /-- Explicit negative first-order flux solution `z(ρ) = ρ² (ρ - 1 / 2)` on `[0, 1 / 2]`. -/
-def exEssDiffZ (ρ : ℝ) : ℝ :=
+@[expose] def exEssDiffZ (ρ : ℝ) : ℝ :=
   ρ ^ 2 * (ρ - 1 / 2)
 
 theorem exEssDiffZ_def (ρ : ℝ) : exEssDiffZ ρ = ρ ^ 2 * (ρ - 1 / 2) := rfl
 
 /-- Explicit exponential wavefront profile for `exEssDiffD1` at speed `c = 0`. -/
-def exEssDiffPhi (ξ : ℝ) : ℝ :=
+@[expose] def exEssDiffPhi (ξ : ℝ) : ℝ :=
   if Real.log (1 / 2) < ξ then (1 / 4) * Real.exp (-ξ) else 1 - Real.exp ξ
 
 theorem exEssDiffPhi_def (ξ : ℝ) : exEssDiffPhi ξ =
@@ -1008,7 +1019,8 @@ private lemma isWavefront_exEssDiffPhi :
       dsimp [exEssDiffPhi]; rw [ite_eq_left hξ])
   exact isWavefront_of_tendsto hK hanti hbot htop
 
-/-- Opposite diffusivities `D₁` and `D₂ = -D₁` can produce strictly different global wavefront
+/-- **Example 5.2** (label: `ex:essentially different`, `BCM2_DCDS_A_rev15.tex:1314-1374`):
+opposite diffusivities `D₁` and `D₂ = -D₁` can produce strictly different global wavefront
 thresholds: here `c*_{p,r} = c*_{n,l} = c*_{pn} = 0` with an explicit exponential wavefront, while
 `0 < c*_{p,l} ≤ c*_{np}` for `D₂ = -D₁`. -/
 theorem example_essentially_different :
@@ -1143,8 +1155,9 @@ private lemma thresholdPL_eq_of_concaveOn {D g : ℝ → ℝ} {β : ℝ}
     exact h2.trans (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hsup_le) (by norm_num))
   exact le_antisymm hhi hlo
 
-/-- When `f = 0`, `D` satisfies `(D_np)` at `β`, and `D g` is convex on `[0, β]` and concave on
-`[β, 1]`, all three negative-to-positive thresholds collapse to `2 √(D'(β) g(β))`. -/
+/-- **Example 5.3** (Part 1, label: `ex:n-p gap`, `BCM2_DCDS_A_rev15.tex:1376-1409`): when
+`f = 0`, `D` satisfies `(D_np)` at `β`, and `D g` is convex on `[0, β]` and concave on `[β, 1]`,
+all three negative-to-positive thresholds collapse to `2 √(D'(β) g(β))`. -/
 theorem example_np_equal_of_convex_concave {D g : ℝ → ℝ} {β : ℝ}
     (hg : IsMonostableReaction g) (hD : IsDiffusivityNP D β)
     (hconv : ConvexOn ℝ (Icc 0 β) (fun ρ ↦ D ρ * g ρ))
@@ -1174,19 +1187,20 @@ theorem example_np_equal_of_convex_concave {D g : ℝ → ℝ} {β : ℝ}
   exact ⟨hnr, hpl, by rw [thresholdNP_def, hnr, hpl, max_self]⟩
 
 /-- Linear negative-to-positive diffusivity `D(ρ) = ρ - 1 / 2`. -/
-def exGapEqD (ρ : ℝ) : ℝ :=
+@[expose] def exGapEqD (ρ : ℝ) : ℝ :=
   ρ - 1 / 2
 
 theorem exGapEqD_def (ρ : ℝ) : exGapEqD ρ = ρ - 1 / 2 := rfl
 
 /-- Fisher–KPP quadratic monostable reaction `g(ρ) = ρ (1 - ρ)`. -/
-def exGapEqG (ρ : ℝ) : ℝ :=
+@[expose] def exGapEqG (ρ : ℝ) : ℝ :=
   ρ * (1 - ρ)
 
 theorem exGapEqG_def (ρ : ℝ) : exGapEqG ρ = ρ * (1 - ρ) := rfl
 
-/-- Explicit equal-threshold instance `D(ρ) = ρ - 1 / 2`, `g(ρ) = ρ (1 - ρ)`, `f = 0`, where
-`c*_{n,r} = c*_{p,l} = c*_{np} = 1`. -/
+/-- **Example 5.3** (Part 1 explicit instance, label: `ex:n-p gap`,
+`BCM2_DCDS_A_rev15.tex:1376-1409`): explicit equal-threshold instance `D(ρ) = ρ - 1 / 2`,
+`g(ρ) = ρ (1 - ρ)`, `f = 0`, where `c*_{n,r} = c*_{p,l} = c*_{np} = 1`. -/
 theorem example_np_equal_explicit :
     thresholdNR (fun _ ↦ 0) exGapEqD exGapEqG (1 / 2) = 1 ∧
       thresholdPL (fun _ ↦ 0) exGapEqD exGapEqG (1 / 2) = 1 ∧
@@ -1224,33 +1238,33 @@ theorem example_np_equal_explicit :
   rwa [hval] at heq
 
 /-- Cubic negative-to-positive diffusivity `D(ρ) = (ρ - 1 / 2)³`. -/
-def exGapDiffD (ρ : ℝ) : ℝ :=
+@[expose] def exGapDiffD (ρ : ℝ) : ℝ :=
   (ρ - 1 / 2) ^ 3
 
 theorem exGapDiffD_def (ρ : ℝ) : exGapDiffD ρ = (ρ - 1 / 2) ^ 3 := rfl
 
 /-- Symmetric triangular monostable reaction for the strict-gap example. -/
-def exGapDiffG (ρ : ℝ) : ℝ :=
+@[expose] def exGapDiffG (ρ : ℝ) : ℝ :=
   if ρ ≤ 1 / 2 then ρ else 1 - ρ
 
 theorem exGapDiffG_def (ρ : ℝ) : exGapDiffG ρ = if ρ ≤ 1 / 2 then ρ else 1 - ρ := rfl
 
 /-- Piecewise cubic convection flux vanishing identically on `[0, 1 / 2]`. -/
-def exGapDiffF (ρ : ℝ) : ℝ :=
+@[expose] def exGapDiffF (ρ : ℝ) : ℝ :=
   if ρ ≤ 1 / 2 then 0 else (ρ - 1 / 2) ^ 2 * (ρ - 3 / 2)
 
 theorem exGapDiffF_def (ρ : ℝ) : exGapDiffF ρ =
     if ρ ≤ 1 / 2 then 0 else (ρ - 1 / 2) ^ 2 * (ρ - 3 / 2) := rfl
 
 /-- Derivative `h = f'` of `exGapDiffF`. -/
-def exGapDiffH (ρ : ℝ) : ℝ :=
+@[expose] def exGapDiffH (ρ : ℝ) : ℝ :=
   if ρ ≤ 1 / 2 then 0 else (ρ - 1 / 2) * (3 * ρ - 7 / 2)
 
 theorem exGapDiffH_def (ρ : ℝ) : exGapDiffH ρ =
     if ρ ≤ 1 / 2 then 0 else (ρ - 1 / 2) * (3 * ρ - 7 / 2) := rfl
 
 /-- Explicit negative first-order flux solution `z(ρ) = (ρ - 1 / 2)² (ρ - 1)` on `[1 / 2, 1]`. -/
-def exGapDiffZ (ρ : ℝ) : ℝ :=
+@[expose] def exGapDiffZ (ρ : ℝ) : ℝ :=
   (ρ - 1 / 2) ^ 2 * (ρ - 1)
 
 theorem exGapDiffZ_def (ρ : ℝ) : exGapDiffZ ρ = (ρ - 1 / 2) ^ 2 * (ρ - 1) := rfl
@@ -1272,7 +1286,8 @@ theorem isDiffusivityNP_exGapDiffD : IsDiffusivityNP exGapDiffD (1 / 2) := by
   rw [show (ρ - 1 / 2) ^ 3 = (ρ - 1 / 2) ^ 2 * (ρ - 1 / 2) by ring]
   exact mul_neg_of_pos_of_neg (sq_pos_of_neg hlt) hlt
 
-/-- Strict threshold gap under `(D_np)`: `c*_{p,l} = 0 < c*_{n,r} = c*_{np}`. -/
+/-- **Example 5.3** (Part 2, label: `ex:n-p gap`, `BCM2_DCDS_A_rev15.tex:1376-1409`): strict
+threshold gap under `(D_np)`, `c*_{p,l} = 0 < c*_{n,r} = c*_{np}`. -/
 theorem example_np_gap :
     thresholdPL exGapDiffH exGapDiffD exGapDiffG (1 / 2) = 0 ∧
       0 < thresholdNR exGapDiffH exGapDiffD exGapDiffG (1 / 2) ∧
@@ -1312,8 +1327,9 @@ theorem example_np_gap :
       thresholdNR exGapDiffH exGapDiffD exGapDiffG (1 / 2) := hpl.symm ▸ hnr_pos
   exact ⟨hpl, hnr_pos, by rw [thresholdNP_def, max_eq_left hlt.le], hlt⟩
 
-/-- Reversed strict threshold gap under `(D_np)` obtained by reflection duality:
-`c*_{n,r} < c*_{p,l} = c*_{np}`. -/
+/-- **Example 5.3** (symmetric counterpart, label: `ex:n-p gap`,
+`BCM2_DCDS_A_rev15.tex:1376-1409`): reversed strict threshold gap under `(D_np)` obtained by
+reflection duality, `c*_{n,r} < c*_{p,l} = c*_{np}`. -/
 theorem example_np_gap_reversed :
     ∃ f h D g : ℝ → ℝ,
       IsConvectionFlux f h ∧ IsMonostableReaction g ∧ IsDiffusivityNP D (1 / 2) ∧
@@ -1350,31 +1366,31 @@ end ExampleNPGap
 section TwoSignWitnesses
 
 /-- Quadratic monostable reaction `g(ρ) = ρ (1 - ρ)` for the two-sign-change witnesses. -/
-def exPolyG (ρ : ℝ) : ℝ :=
+@[expose] def exPolyG (ρ : ℝ) : ℝ :=
   ρ * (1 - ρ)
 
 theorem exPolyG_def (ρ : ℝ) : exPolyG ρ = ρ * (1 - ρ) := rfl
 
 /-- Polynomial `(D_pnp)` diffusivity `(ρ - 1 / 3) (ρ - 2 / 3)` on `[0, 1]`. -/
-def exPolyDPNP (ρ : ℝ) : ℝ :=
+@[expose] def exPolyDPNP (ρ : ℝ) : ℝ :=
   (ρ - 1 / 3) * (ρ - 2 / 3)
 
 theorem exPolyDPNP_def (ρ : ℝ) : exPolyDPNP ρ = (ρ - 1 / 3) * (ρ - 2 / 3) := rfl
 
 /-- Polynomial `(D_npn)` diffusivity `-((ρ - 1 / 3) (ρ - 2 / 3))`. -/
-def exPolyDNPN (ρ : ℝ) : ℝ :=
+@[expose] def exPolyDNPN (ρ : ℝ) : ℝ :=
   -exPolyDPNP ρ
 
 theorem exPolyDNPN_def (ρ : ℝ) : exPolyDNPN ρ = -exPolyDPNP ρ := rfl
 
 /-- Cubic convection flux `ρ³ / 3 - 3 ρ² / 2 + ρ` for the two-sign-change witnesses. -/
-def exPolyFPNP (ρ : ℝ) : ℝ :=
+@[expose] def exPolyFPNP (ρ : ℝ) : ℝ :=
   ρ ^ 3 / 3 - 3 * ρ ^ 2 / 2 + ρ
 
 theorem exPolyFPNP_def (ρ : ℝ) : exPolyFPNP ρ = ρ ^ 3 / 3 - 3 * ρ ^ 2 / 2 + ρ := rfl
 
 /-- Derivative `h(ρ) = ρ² - 3 ρ + 1` of `exPolyFPNP`. -/
-def exPolyHPNP (ρ : ℝ) : ℝ :=
+@[expose] def exPolyHPNP (ρ : ℝ) : ℝ :=
   ρ ^ 2 - 3 * ρ + 1
 
 theorem exPolyHPNP_def (ρ : ℝ) : exPolyHPNP ρ = ρ ^ 2 - 3 * ρ + 1 := rfl

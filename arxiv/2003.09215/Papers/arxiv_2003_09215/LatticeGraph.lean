@@ -13,9 +13,9 @@ public import PaperLib.Combinatorics.Network.GesselViennot
 /-!
 # Planar Lattice Graph, LGV Bridge, and Main Weighted Path Lemma (`arXiv:2003.09215`)
 
-Formalization of Section 1 ( and lattice graph setup) and Section 2 (Main Lemma
-and ) of Rui Xiong, *Schur Polynomials through Lindström Gessel Viennot
-Lemma* (`arXiv:2003.09215v1`, `SchurPolynomialsThroughLGVLemma.tex`).
+Formalization of Section 1 (Lemma 1 `LGVLemma` and lattice graph setup) and Section 2 (Lemma 3
+and Corollary 4 `Corollaryoflemma`) of Rui Xiong, *Schur Polynomials through Lindström Gessel
+Viennot Lemma* (`arXiv:2003.09215v1`, `SchurPolynomialsThroughLGVLemma.tex`).
 
 ## Main declarations
 
@@ -40,15 +40,15 @@ Lemma* (`arXiv:2003.09215v1`, `SchurPolynomialsThroughLGVLemma.tex`).
 
 ## Source correspondence
 
-* Section 1 (, lines 44–61):
+* Section 1 (Lemma 1 `LGVLemma`, `SchurPolynomialsThroughLGVLemma.tex:44–61`):
   `det_totalPathWeight_eq_sum_nonIntersecting_of_digraph`,
   `det_totalPathWeight_eq_sum_nonIntersecting_of_digraph_id`, `arrowWalkEquivInduce`,
   `det_totalPathWeight_induce_eq_sum_nonIntersecting`.
 * Section 1 (lattice graph setup, lines 94–95): `latticeDigraph`, `isAcyclic_latticeDigraph`,
   `latticeBox`, `latticeBoxDigraph`, `latticeWalkEquivBox`, `latticePathWeightSum`.
-* Section 2 (Main Lemma, lines 107–134): `mainWeight`,
+* Section 2 (Lemma 3, Main Lemma, `SchurPolynomialsThroughLGVLemma.tex:107–134`): `mainWeight`,
   `latticePathWeightSum_mainWeight_one_one`.
-* Section 2 (Corollary , lines 145–150):
+* Section 2 (Corollary 4 `Corollaryoflemma`, `SchurPolynomialsThroughLGVLemma.tex:145–150`):
   `latticePathWeightSum_mainWeight_one_t`, `latticePathWeightSum_mainWeight_one_zero`,
   `latticePathWeightSum_mainWeight_one_t_eq_pow`.
 
@@ -60,7 +60,7 @@ Lemma* (`arXiv:2003.09215v1`, `SchurPolynomialsThroughLGVLemma.tex`).
   inductive calculation on line 129 give `x_n - x_{m+n-1}`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2003_09215
 
@@ -70,7 +70,7 @@ open Finset
 
 section LGVBridge
 
-/-- **Lindström–Gessel–Viennot Lemma** on a finite acyclic digraph `D : Digraph V`. -/
+/-- **Lemma 1 (`LGVLemma`, Lindström–Gessel–Viennot Lemma)** on a finite acyclic digraph `D`. -/
 theorem det_totalPathWeight_eq_sum_nonIntersecting_of_digraph {V : Type*} [Finite V]
     {D : Digraph V} (hD : D.IsAcyclic) {R : Type*} [CommRing R]
     (w : ∀ x y, D.AdjHom x y → R) {r : ℕ} (A B : Fin r → V) :
@@ -99,12 +99,12 @@ theorem det_totalPathWeight_eq_sum_nonIntersecting_of_digraph_id {V : Type*} [Fi
   Digraph.IsAcyclic.det_totalPathWeight_eq_sum_nonIntersecting_id hD w A B hord
 
 /-- Canonical digraph homomorphism embedding `D.induce S` into `D`. -/
-def induceHom {V : Type*} (D : Digraph V) (S : Set V) : (D.induce S).Hom D where
+@[expose] def induceHom {V : Type*} (D : Digraph V) (S : Set V) : (D.induce S).Hom D where
   toFun := Subtype.val
   map_rel' h := Digraph.induce_adj.mp h
 
 /-- Forward map lifting a walk in `D` whose vertices all lie in `S` to a walk in `D.induce S`. -/
-def arrowWalkToInduce {V : Type*} {D : Digraph V} {S : Set V} {a : V} :
+@[expose] def arrowWalkToInduce {V : Type*} {D : Digraph V} {S : Set V} {a : V} :
     ∀ {b : V} (p : TauCeti.ArrowWalk D.AdjHom a b),
       (∀ x ∈ p.vertices, x ∈ S) → (ha : a ∈ S) → (hb : b ∈ S) →
       TauCeti.ArrowWalk (D.induce S).AdjHom ⟨a, ha⟩ ⟨b, hb⟩
@@ -135,7 +135,7 @@ private lemma vertices_arrowWalkToInduce {V : Type*} {D : Digraph V} {S : Set V}
 /-- Equivalence between directed walks from `u` to `v` in `D` and directed walks from `⟨u, hu⟩`
 to `⟨v, hv⟩` in `D.induce S`, provided every vertex visited by any walk from `u` to `v` lies in
 `S`. -/
-def arrowWalkEquivInduce {V : Type*} (D : Digraph V) (S : Set V)
+@[expose] def arrowWalkEquivInduce {V : Type*} (D : Digraph V) (S : Set V)
     {u v : V} (hu : u ∈ S) (hv : v ∈ S)
     (hS : ∀ p : TauCeti.ArrowWalk D.AdjHom u v, ∀ x ∈ p.vertices, x ∈ S) :
     TauCeti.ArrowWalk D.AdjHom u v ≃
@@ -360,7 +360,7 @@ section LatticeDigraph
 
 /-- The planar integer lattice digraph on `ℤ × ℤ`, with directed east arcs `(i, j) → (i + 1, j)`
 and north arcs `(i, j) → (i, j + 1)`. -/
-def latticeDigraph : Digraph (ℤ × ℤ) where
+@[expose] def latticeDigraph : Digraph (ℤ × ℤ) where
   Adj u v := (v.1 = u.1 + 1 ∧ v.2 = u.2) ∨ (v.1 = u.1 ∧ v.2 = u.2 + 1)
 
 theorem latticeDigraph_def :
@@ -410,7 +410,7 @@ theorem snd_le_of_mem_vertices_latticeWalk {u v x : ℤ × ℤ}
   exact ⟨(fst_le_and_snd_le_of_latticeWalk p₁).2, (fst_le_and_snd_le_of_latticeWalk p₂).2⟩
 
 /-- Rectangular integer grid box `[a.1, b.1] × [a.2, b.2]` in `ℤ × ℤ`. -/
-def latticeBox (a b : ℤ × ℤ) : Finset (ℤ × ℤ) :=
+@[expose] def latticeBox (a b : ℤ × ℤ) : Finset (ℤ × ℤ) :=
   Finset.Icc a.1 b.1 ×ˢ Finset.Icc a.2 b.2
 
 theorem latticeBox_def (a b : ℤ × ℤ) :
@@ -433,7 +433,7 @@ theorem mem_box_of_mem_vertices_latticeWalk {a b u v x : ℤ × ℤ}
   omega
 
 /-- Induced finite digraph of `latticeDigraph` on `latticeBox a b`. -/
-def latticeBoxDigraph (a b : ℤ × ℤ) : Digraph ↥(latticeBox a b : Set (ℤ × ℤ)) :=
+@[expose] def latticeBoxDigraph (a b : ℤ × ℤ) : Digraph ↥(latticeBox a b : Set (ℤ × ℤ)) :=
   latticeDigraph.induce (latticeBox a b : Set (ℤ × ℤ))
 
 theorem latticeBoxDigraph_def (a b : ℤ × ℤ) :
@@ -450,7 +450,7 @@ theorem isAcyclic_latticeBoxDigraph (a b : ℤ × ℤ) : (latticeBoxDigraph a b)
 
 /-- Equivalence between lattice walks from `u` to `v` in `latticeDigraph` and walks in any
 enclosing box `latticeBoxDigraph a b`. -/
-def latticeWalkEquivBox (a b : ℤ × ℤ) {u v : ℤ × ℤ}
+@[expose] def latticeWalkEquivBox (a b : ℤ × ℤ) {u v : ℤ × ℤ}
     (hu : u ∈ latticeBox a b) (hv : v ∈ latticeBox a b) :
     TauCeti.ArrowWalk latticeDigraph.AdjHom u v ≃
       TauCeti.ArrowWalk (latticeBoxDigraph a b).AdjHom ⟨u, hu⟩ ⟨v, hv⟩ :=
@@ -513,7 +513,7 @@ section LatticePathWeight
 
 /-- Multiplicative weight of a lattice walk `p` for an edge-weight function `w : ℤ × ℤ → ℤ × ℤ → R`.
 -/
-def latticeWalkWeight {R : Type*} [Monoid R] (w : ℤ × ℤ → ℤ × ℤ → R) {u v : ℤ × ℤ}
+@[expose] def latticeWalkWeight {R : Type*} [Monoid R] (w : ℤ × ℤ → ℤ × ℤ → R) {u v : ℤ × ℤ}
     (p : TauCeti.ArrowWalk latticeDigraph.AdjHom u v) : R :=
   TauCeti.pathWeight (fun x y _ ↦ w x y) p
 
@@ -550,8 +550,8 @@ theorem latticeWalkWeight_castTarget {R : Type*} [Monoid R] (w : ℤ × ℤ → 
 /-- Total weight of all directed lattice walks from `u` to `v` for edge weights `w`, computed via
 `TauCeti.totalPathWeight` in the minimal enclosing box `latticeBoxDigraph u v` when
 `u.1 ≤ v.1 ∧ u.2 ≤ v.2`, and `0` otherwise. -/
-noncomputable def latticePathWeightSum {R : Type*} [CommSemiring R] (w : ℤ × ℤ → ℤ × ℤ → R)
-    (u v : ℤ × ℤ) : R := by
+@[expose] noncomputable def latticePathWeightSum {R : Type*} [CommSemiring R]
+    (w : ℤ × ℤ → ℤ × ℤ → R) (u v : ℤ × ℤ) : R := by
   classical
   exact if h : u.1 ≤ v.1 ∧ u.2 ≤ v.2 then
     TauCeti.totalPathWeight
@@ -1242,7 +1242,7 @@ section MainLemma
 
 /-- Section 2 lattice edge weight `mainWeight x`: assigns `x j - x (i + j)` to horizontal arcs
 `(i, j) → (i + 1, j)` and `1` to vertical arcs `(i, j) → (i, j + 1)`. -/
-def mainWeight {R : Type*} [Ring R] (x : ℤ → R) (u v : ℤ × ℤ) : R :=
+@[expose] def mainWeight {R : Type*} [Ring R] (x : ℤ → R) (u v : ℤ × ℤ) : R :=
   if v.1 = u.1 + 1 then x u.2 - x (u.1 + u.2) else 1
 
 theorem mainWeight_def {R : Type*} [Ring R] (x : ℤ → R) (u v : ℤ × ℤ) :
@@ -1330,8 +1330,8 @@ private lemma latticePathWeightSum_mainWeight_one_one_nat {R : Type*} [CommRing 
       rw [hadd1, hadd2]
       ring
 
-/-- **Main Lemma (Section 2)**: for all integers `m, n ≥ 1`, the total weight of lattice paths
-from `(1, 1)` to `(m, n)` under `mainWeight x` equals
+/-- **Lemma 3 (Section 2 Main Lemma)**: for all integers `m, n ≥ 1`, the total weight of lattice
+paths from `(1, 1)` to `(m, n)` under `mainWeight x` equals
 `∏ k ∈ Finset.Icc (n + 1) (m + n - 1), (x 1 - x k)`. -/
 theorem latticePathWeightSum_mainWeight_one_one {R : Type*} [CommRing R] (x : ℤ → R)
     {m n : ℤ} (hm : 1 ≤ m) (hn : 1 ≤ n) :
@@ -1351,8 +1351,8 @@ theorem latticePathWeightSum_mainWeight_one_one {R : Type*} [CommRing R] (x : �
   simp only [Finset.mem_Icc]
   omega
 
-/-- **Corollary of Main Lemma**: for all integers `m ≥ 1` and
-`t ≤ n`, `latticePathWeightSum (mainWeight x) (1, t) (m, n)` equals
+/-- **Corollary 4 (`Corollaryoflemma`)**: for all integers `m ≥ 1` and `t ≤ n`,
+`latticePathWeightSum (mainWeight x) (1, t) (m, n)` equals
 `∏ k ∈ Finset.Icc (n + 1) (m + n - 1), (x t - x k)`. -/
 theorem latticePathWeightSum_mainWeight_one_t {R : Type*} [CommRing R] (x : ℤ → R)
     {m t n : ℤ} (hm : 1 ≤ m) (htn : t ≤ n) :
@@ -1383,14 +1383,15 @@ theorem latticePathWeightSum_mainWeight_one_t {R : Type*} [CommRing R] (x : ℤ 
   · intro k _
     simp [x', s]
 
-/-- Shifted base-row specialization (`t = 0`) of the Corollary for `m ≥ 1` and `0 ≤ n`. -/
+/-- Shifted base-row specialization (`t = 0`) of Corollary 4 (`Corollaryoflemma`) for `m ≥ 1` and
+`0 ≤ n`. -/
 theorem latticePathWeightSum_mainWeight_one_zero {R : Type*} [CommRing R] (x : ℤ → R)
     {m n : ℤ} (hm : 1 ≤ m) (hn : 0 ≤ n) :
     latticePathWeightSum (mainWeight x) (1, 0) (m, n) =
       ∏ k ∈ Finset.Icc (n + 1) (m + n - 1), (x 0 - x k) :=
   latticePathWeightSum_mainWeight_one_t x hm hn
 
-/-- Power specialization of  when `x k = 0` for all `k ≥ n + 1`. -/
+/-- Power specialization of Corollary 4 (`Corollaryoflemma`) when `x k = 0` for `k ≥ n + 1`. -/
 theorem latticePathWeightSum_mainWeight_one_t_eq_pow {R : Type*} [CommRing R] (x : ℤ → R)
     {m t n : ℤ} (hm : 1 ≤ m) (htn : t ≤ n) (hx : ∀ k : ℤ, n + 1 ≤ k → x k = 0) :
     latticePathWeightSum (mainWeight x) (1, t) (m, n) = x t ^ (m - 1).toNat := by
@@ -1402,7 +1403,7 @@ theorem latticePathWeightSum_mainWeight_one_t_eq_pow {R : Type*} [CommRing R] (x
   congr 1
   omega
 
-/-- Natural-number offset specialization of  when `x k = 0` for
+/-- Natural-number offset specialization of Corollary 4 (`Corollaryoflemma`) when `x k = 0` for
 `k ≥ n + 1`. -/
 theorem latticePathWeightSum_mainWeight_one_t_nat_eq_pow {R : Type*} [CommRing R] (x : ℤ → R)
     (m : ℕ) {t n : ℤ} (htn : t ≤ n) (hx : ∀ k : ℤ, n + 1 ≤ k → x k = 0) :

@@ -86,16 +86,16 @@ with an explicit non-autonomous counterexample.
 
 * `FazioNTMFree2019.tex`, Section 5 (lines 251–298), `TAB3.tex`,
   and `TAB4.tex`:
-  * `\label{eq:free:tubular}`: `tubularReactorOmega`, `tubularDanckwertsFlux`,
+  * Equation `(5.1)` (lines 268–272): `tubularReactorOmega`, `tubularDanckwertsFlux`,
     `IsTubularReactorSol`, `IsTubularReactorSol.mass_balance_integral`,
     `IsTubularReactorSol.strictAntiOn_and_bounds`, `IsTubularReactorSol.length_bounds`,
     `existsUnique_isTubularReactorSol`, `exists_isTubularReactorSol_iff_mem_Ioo`.
   * Benchmark parameters $N_{\mathrm{Pe}} = 6$, $R = 2$, $n = 2$, $\tau = 0.1$ (line 277,
-    `\label{Fazio:Iacono:tb1}`, `\label{Fazio:Iacono:tb2}`, `\label{fig:tubular}`):
+    Table 3, Table 4, Figure 4):
     `tubularReactor_ntmReconstruct`, `tubularReactor_benchmark_spec`.
 * `FazioNTMFree2019.tex`, Section 1 (line 60) and Section 6
   (lines 299–329):
-  * `\label{psystem}`: `IsFirstOrderSystemFreeBVPSol`, `IsSystemAuxBackwardIVPSol`,
+  * Equation `(6.1)` (lines 302–308): `IsFirstOrderSystemFreeBVPSol`, `IsSystemAuxBackwardIVPSol`,
     `isFirstOrderSystemFreeBVPSol_ntmReconstruct`,
     `exists_isFirstOrderSystemFreeBVPSol_iff_exists_systemAuxBackwardIVPSol`,
     `systemNtmReconstruct_independent_of_sStar`,
@@ -105,7 +105,7 @@ with an explicit non-autonomous counterexample.
     `not_isTranslationInvariantSecondOrderODE_coord`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Function intervalIntegral MeasureTheory Metric Set
 open scoped ContDiff NNReal Pointwise Topology
@@ -147,7 +147,7 @@ private lemma strictMonoOn_Icc_of_deriv_pos {f f' : ℝ → ℝ} {a b : ℝ}
 /-- Right-hand side $\Omega(u, v) = N_{\mathrm{Pe}}(v + R u^n)$ governing the axial-dispersion
 tubular flow reactor ODE $u'' = N_{\mathrm{Pe}}(u' + R u^n)$ for an $n$-th order chemical reaction.
 -/
-def tubularReactorOmega (NPe R : ℝ) (n : ℕ) (u v : ℝ) : ℝ := NPe * (v + R * u ^ n)
+@[expose] def tubularReactorOmega (NPe R : ℝ) (n : ℕ) (u v : ℝ) : ℝ := NPe * (v + R * u ^ n)
 
 /-- Defining equation for `tubularReactorOmega`. -/
 theorem tubularReactorOmega_def (NPe R : ℝ) (n : ℕ) (u v : ℝ) :
@@ -205,7 +205,7 @@ theorem locallyLipschitz_tubularReactorOmega (NPe R : ℝ) (n : ℕ) :
 
 /-- Dimensionless convective-diffusive Danckwerts molar flux functional
 $(u, v) \mapsto u - N_{\mathrm{Pe}}^{-1} v$ evaluating the reactor inlet boundary condition. -/
-noncomputable def tubularDanckwertsFlux (NPe u v : ℝ) : ℝ :=
+@[expose] noncomputable def tubularDanckwertsFlux (NPe u v : ℝ) : ℝ :=
   leftBoundaryEval 1 (-NPe⁻¹) u v
 
 /-- Defining equation for `tubularDanckwertsFlux`. -/
@@ -220,7 +220,7 @@ lemma tubularDanckwertsFlux_apply (NPe u v : ℝ) :
 /-- Solution predicate for the tubular flow reactor free boundary value problem with Peclet group
 $N_{\mathrm{Pe}}$, reaction rate group $R$, reaction order $n$, exit residual fraction $\tau$,
 reactor length $s > 0$, and concentration profile $u : \mathbb{R} \to \mathbb{R}$. -/
-def IsTubularReactorSol (NPe R : ℝ) (n : ℕ) (τ s : ℝ) (u : ℝ → ℝ) : Prop :=
+@[expose] def IsTubularReactorSol (NPe R : ℝ) (n : ℕ) (τ s : ℝ) (u : ℝ → ℝ) : Prop :=
   IsSecondOrderFreeBVPSol (tubularReactorOmega NPe R n) 1 (-NPe⁻¹) 1 τ 0 s u
 
 /-- Defining equation for `IsTubularReactorSol`. -/
@@ -814,7 +814,7 @@ theorem tubularReactor_benchmark_spec :
 
 /-- Spatial translation pushforward $\mathbf{u}^*(x^*) = \mathbf{u}(x^* - \mu)$ of a $d$-component
 vector profile $\mathbf{u} : \mathbb{R} \to (\mathrm{Fin}\; d \to \mathbb{R})$. -/
-def translateVecProfile {d : ℕ} (μ : ℝ) (u : ℝ → (Fin d → ℝ)) (xStar : ℝ) : Fin d → ℝ :=
+@[expose] def translateVecProfile {d : ℕ} (μ : ℝ) (u : ℝ → (Fin d → ℝ)) (xStar : ℝ) : Fin d → ℝ :=
   u (xStar - μ)
 
 /-- Defining equation for `translateVecProfile`. -/
@@ -843,6 +843,7 @@ theorem translateVecProfile_cancel_neg {d : ℕ} (μ : ℝ) (u : ℝ → (Fin d 
   rw [← translateVecProfile_add, add_neg_cancel, translateVecProfile_zero]
 
 /-- Vector profile translation bundled as an additive equivalence. -/
+@[expose]
 def translateVecProfileEquiv (d : ℕ) (μ : ℝ) : (ℝ → (Fin d → ℝ)) ≃+ (ℝ → (Fin d → ℝ)) where
   toFun := translateVecProfile μ
   invFun := translateVecProfile (-μ)
@@ -864,7 +865,7 @@ lemma translateVecProfileEquiv_symm_apply {d : ℕ} (μ : ℝ) (u : ℝ → (Fin
     (translateVecProfileEquiv d μ).symm u = translateVecProfile (-μ) u := rfl
 
 /-- Non-iterative TM reconstructed vector profile $\mathbf{u}(x) = \mathbf{u}^*(x + x_0^*)$. -/
-def ntmReconstructVecProfile {d : ℕ} (x0Star : ℝ)
+@[expose] def ntmReconstructVecProfile {d : ℕ} (x0Star : ℝ)
     (uStar : ℝ → (Fin d → ℝ)) : ℝ → (Fin d → ℝ) :=
   translateVecProfile (-x0Star) uStar
 
@@ -899,7 +900,7 @@ theorem isIntegralCurveOn_translateVecProfile_iff
 /-- Solution predicate for the $d$-component first-order autonomous free boundary value problem:
 $s > 0$, $\frac{\mathrm{d}\mathbf{u}}{\mathrm{d}x} = \mathbf{q}(\mathbf{u})$ on $[0, s]$,
 $u_j(0) = u_{j0}$, and $\mathbf{u}(s) = \mathbf{u}_s$. -/
-def IsFirstOrderSystemFreeBVPSol {d : ℕ} (q : (Fin d → ℝ) → (Fin d → ℝ))
+@[expose] def IsFirstOrderSystemFreeBVPSol {d : ℕ} (q : (Fin d → ℝ) → (Fin d → ℝ))
     (j : Fin d) (uj0 : ℝ) (us : Fin d → ℝ) (s : ℝ) (u : ℝ → (Fin d → ℝ)) : Prop :=
   0 < s ∧ IsIntegralCurveOn u (fun _ ↦ q) (Icc 0 s) ∧ u 0 j = uj0 ∧ u s = us
 
@@ -918,7 +919,7 @@ theorem isFirstOrderSystemFreeBVPSol_iff {d : ℕ} {q : (Fin d → ℝ) → (Fin
 /-- Solution predicate for the auxiliary backward initial value problem for a $d$-component
 autonomous system integrated from $s^*$ down to $x_0^* < s^*$ with $\mathbf{u}^*(s^*) =
 \mathbf{u}_s$. -/
-def IsSystemAuxBackwardIVPSol {d : ℕ} (q : (Fin d → ℝ) → (Fin d → ℝ))
+@[expose] def IsSystemAuxBackwardIVPSol {d : ℕ} (q : (Fin d → ℝ) → (Fin d → ℝ))
     (us : Fin d → ℝ) (sStar x0Star : ℝ) (uStar : ℝ → (Fin d → ℝ)) : Prop :=
   x0Star < sStar ∧ IsIntegralCurveOn uStar (fun _ ↦ q) (Icc x0Star sStar) ∧ uStar sStar = us
 
@@ -1091,7 +1092,7 @@ theorem systemNtmReconstruct_independent_of_sStar
 
 /-- Linear phase-space encoding $(u, v) \mapsto (A_1 u + A_2 v,\; -A_2 u + A_1 v)$ placing the
 general Robin boundary functional $A_1 u + A_2 v$ in coordinate $0$. -/
-def robinPhaseEncode (A₁ A₂ u v : ℝ) : Fin 2 → ℝ :=
+@[expose] def robinPhaseEncode (A₁ A₂ u v : ℝ) : Fin 2 → ℝ :=
   fun i ↦ if i = 0 then leftBoundaryEval A₁ A₂ u v else -A₂ * u + A₁ * v
 
 /-- Defining equation for `robinPhaseEncode`. -/
@@ -1108,7 +1109,7 @@ lemma robinPhaseEncode_one (A₁ A₂ u v : ℝ) :
     robinPhaseEncode A₁ A₂ u v 1 = -A₂ * u + A₁ * v := rfl
 
 /-- Inverse linear phase-space decoding recovering $(u, v)$ whenever $(A_1, A_2) \ne (0, 0)$. -/
-noncomputable def robinPhaseDecode (A₁ A₂ : ℝ) (z : Fin 2 → ℝ) : ℝ × ℝ :=
+@[expose] noncomputable def robinPhaseDecode (A₁ A₂ : ℝ) (z : Fin 2 → ℝ) : ℝ × ℝ :=
   ((A₁ * z 0 - A₂ * z 1) / (A₁ ^ 2 + A₂ ^ 2), (A₂ * z 0 + A₁ * z 1) / (A₁ ^ 2 + A₂ ^ 2))
 
 /-- Defining equation for `robinPhaseDecode`. -/
@@ -1151,6 +1152,7 @@ theorem robinPhaseEncode_decode {A₁ A₂ : ℝ} (hA : A₁ ≠ 0 ∨ A₂ ≠ 
 
 /-- Autonomous $d = 2$ vector field induced by $u'' = \Omega(u, u')$ in rotated Robin coordinates.
 -/
+@[expose]
 noncomputable def robinSystemField (Ω : ℝ → ℝ → ℝ) (A₁ A₂ : ℝ) (z : Fin 2 → ℝ) : Fin 2 → ℝ :=
   let p := robinPhaseDecode A₁ A₂ z
   robinPhaseEncode A₁ A₂ p.2 (Ω p.1 p.2)
@@ -1274,7 +1276,7 @@ theorem isTubularReactorSol_iff_firstOrderSystem (NPe R : ℝ) (n : ℕ) (τ s :
 
 /-- Invariance of $u''(x) = F(x, u(x), u'(x))$ under the spatial translation group
 $(x, u) \mapsto (x + \mu, u)$ across all non-degenerate closed intervals $[a, b]$. -/
-def IsTranslationInvariantSecondOrderODE (F : ℝ → ℝ → ℝ → ℝ) : Prop :=
+@[expose] def IsTranslationInvariantSecondOrderODE (F : ℝ → ℝ → ℝ → ℝ) : Prop :=
   ∀ (μ a b : ℝ) (u : ℝ → ℝ), a < b → DifferentiableOn ℝ u (Icc a b) →
     ((∀ x ∈ Ioo a b, HasDerivAt (deriv u) (F x (u x) (deriv u x)) x) ↔
       (∀ xStar ∈ Ioo (a + μ) (b + μ),
@@ -1407,7 +1409,7 @@ theorem isTranslationInvariantSecondOrderODE_iff_autonomous {F : ℝ → ℝ →
     isTranslationInvariantSecondOrderODE_of_autonomous⟩
 
 /-- Explicit non-autonomous second-order right-hand side $F(x, u, v) = x$. -/
-def nonAutonomousCoordODE (x _ _ : ℝ) : ℝ := x
+@[expose] def nonAutonomousCoordODE (x _ _ : ℝ) : ℝ := x
 
 /-- Defining equation for `nonAutonomousCoordODE`. -/
 theorem nonAutonomousCoordODE_def (x u v : ℝ) : nonAutonomousCoordODE x u v = x := rfl

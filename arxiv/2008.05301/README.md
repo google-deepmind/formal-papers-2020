@@ -20,8 +20,9 @@ Three printed formula discrepancies in `arXiv:2008.05301v1` (in Theorem 3, Eq. (
 
 | Module | Contents |
 | --- | --- |
-| `Papers/arxiv_2008_05301/Defs.lean` | Assumption $(H_1)$ (`SatisfiesH1`), introductory BVPs Eqs. (1)–(3), Hadamard BVPs Eqs. (4) and (10), eigenvalue problem Eq. (5), Green's function $G(x,\tau)$ in Eq. (11) (`hadamardGreen`), sharp/printed exponential bounds (Eq. (17)), eigenvalue lower bound (Eq. (18)), and Ferreira Caputo quantities |
-| `Papers/arxiv_2008_05301/GreenAndBVP.lean` | Hadamard fractional kernel and left-inversion (Lemma 6, Eqs. (8)–(9)), Green's function nonnegativity and linear BVP equivalence (Lemma 7, Eqs. (10)–(11)), and sharp maximum integral formula (Lemma 8, Eq. (13)) |
+| `Papers/arxiv_2008_05301/Defs.lean` | Assumption $(H_1)$ (`SatisfiesH1`), `IsACDeltaN` ($AC_\delta^n[a, b]$), introductory BVPs Eqs. (1)–(3), Hadamard BVPs Eqs. (4) and (10), eigenvalue problem Eq. (5), Green's function $G(x,\tau)$ in Eq. (11) (`hadamardGreen`), sharp/printed exponential bounds (Eq. (17)), eigenvalue lower bound (Eq. (18)), and Ferreira Caputo quantities |
+| `Papers/arxiv_2008_05301/HadamardKernel.lean` | Hadamard fractional kernel and left-inversion (Lemma 6, Eqs. (8)–(9)), $L^1 / AC_\delta^n$ formulations, pointwise $(a, b]$ corollaries, and singular basis witness |
+| `Papers/arxiv_2008_05301/GreenAndBVP.lean` | Green's function nonnegativity and linear BVP equivalence (Lemma 7, Eqs. (10)–(11)), and sharp maximum integral formula (Lemma 8, Eq. (13)) |
 | `Papers/arxiv_2008_05301/MainResults.lean` | Contraction equivalence, repaired sharp existence and uniqueness theorem (Theorem 9, Eq. (17)), eigenvalue lower bound (Theorem 10, Eq. (18)), nonexistence of nontrivial eigenfunctions (Corollary 11, Eq. (19)), Examples 12 & 13 (Eqs. (20)–(22)), and eigenvalue non-vacuity witness |
 | `Papers/arxiv_2008_05301/IntroBackground.lean` | Introductory results: Theorem 1 (Kelley–Peterson Theorem 7.7, Eq. (1)), Theorem 2 (Ferreira 2016 Riemann–Liouville BVP, Eq. (2)), and repaired Theorem 3 (Ferreira 2019 Caputo BVP, Eq. (3)) |
 | `Papers/arxiv_2008_05301/Counterexamples.lean` | Formal disproofs under standard Lean axioms of printed Theorem 9 Eq. (17), the printed Example 12 display identity, and printed Theorem 3 $\varphi(x)$ |
@@ -34,8 +35,8 @@ Three printed formula discrepancies in `arXiv:2008.05301v1` (in Theorem 3, Eq. (
 | Theorem 2 (Ferreira 2016, `main.tex:134-139`) | `theorem_2_ferreira_rl` | Riemann–Liouville BVP Eq. (2) |
 | Theorem 3 (Ferreira 2019, `main.tex:155-166`) | `theorem_3_ferreira_caputo`, `disproof_printed_theorem_3` | Repaired $\varphi(x)$ with $-x$ (and $\varphi(b)=b$) for Caputo BVP Eq. (3); printed $-1$ refuted; see `## Formalization Notes` |
 | Definition 4 (`main.tex:218-227`) | `definition_4_hadamardIntegralUnital`, `MeasureTheory.hadamardIntegralUnital` | Eq. (6); reuses `PaperLib` `MeasureTheory.hadamardIntegral` |
-| Definition 5 (`main.tex:229-243`) | `definition_5_hadamardDeriv`, `MeasureTheory.hadamardDeriv` | Eq. (7); higher-order Hadamard derivative via `iteratedDeltaDeriv` |
-| Lemma 6 (`main.tex:245-260`) | `lemma_l1_kernel_forward`, `lemma_l1_kernel`, `lemma_l1_inversion` | Eqs. (8)–(9); kernel basis and left-inversion |
+| Definition 5 (`main.tex:229-243`) | `definition_5_hadamardDeriv`, `MeasureTheory.hadamardDeriv`, `IsACDeltaN`, `iteratedDeltaDerivWithin` | Eq. (7); higher-order Hadamard derivative via `iteratedDeltaDeriv` and $AC_\delta^n[a, b]$ |
+| Lemma 6 (`main.tex:245-260`) | `lemma_l1_kernel_forward`, `lemma_l1_kernel`, `lemma_l1_kernel_of_continuousOn_Ioc`, `lemma_l1_inversion`, `lemma_l1_inversion_of_continuousOn_Ioc`, `lemma_l1_singular_basis_witness` | Eqs. (8)–(9); $L^1 / AC_\delta^n$ kernel basis and left-inversion plus $(a, b]$ pointwise corollaries; see `## Formalization Notes` |
 | Lemma 7 (`main.tex:262-325`) | `hadamardGreen`, `hadamardGreen_nonneg`, `isLinearHadamardBVP_iff_green_integral` | Eqs. (10)–(11); two-way linear BVP / Green integral equivalence |
 | Lemma 8 (`main.tex:333-401`) | `integral_abs_hadamardGreen_eq`, `integral_abs_hadamardGreen_le`, `integral_abs_hadamardGreen_at_maximizer`, `isGreatest_integral_abs_hadamardGreen`, `sSup_integral_abs_hadamardGreen` | Eq. (13); exact maximum integral `greenMaxIntegral` attained at $x^* = a(b/a)^{(\sigma-1)/\sigma}$ |
 | Theorem 9 (`main.tex:403-443`) | `theorem_9_unique_solution`, `mul_greenMaxIntegral_lt_one_iff`, `disproof_printed_theorem_9` | Repaired denominator exponent $(\sigma-1)/\sigma$ for BVP Eq. (4); printed Eq. (17) refuted; see `## Formalization Notes` |
@@ -46,7 +47,7 @@ Three printed formula discrepancies in `arXiv:2008.05301v1` (in Theorem 3, Eq. (
 
 ## Formalization Notes
 
-This section records compiled mathematical discrepancies identified during the formalization of Zaid Laadjal and Nacer Adjeroud, *Sharp estimates for the unique solution of the Hadamard-type two-point fractional boundary value problems* (`arXiv:2008.05301v1`), together with machine-checked disproofs under standard Lean axioms and repaired theorems.
+This section records compiled mathematical discrepancies and formalization conventions identified during the formalization of Zaid Laadjal and Nacer Adjeroud, *Sharp estimates for the unique solution of the Hadamard-type two-point fractional boundary value problems* (`arXiv:2008.05301v1`), together with machine-checked disproofs under standard Lean axioms and repaired theorems.
 
 ### 1. Theorem 9 (Eq. (17), `main.tex:403-411`)
 
@@ -74,3 +75,13 @@ This section records compiled mathematical discrepancies identified during the f
 - **Discrepancy**: The constant `- 1` in the numerator is a transcription typo for `- x` (the formula in Ferreira 2019 has $\bigl(\frac{x-a}{b-a}\bigr)^{1/(\sigma - 1)} b - x$, extended continuously to $\varphi(b) = b$). With the printed `- 1`, the profile in $M(\sigma, a, b)$ can be strictly negative (hence $< 1/K$ for every $K > 0$) even when uniqueness fails.
 - **Formal disproof (standard Lean axioms)**: `Papers.arxiv_2008_05301.disproof_printed_theorem_3` (`Papers/arxiv_2008_05301/Counterexamples.lean`) exhibits $\sigma = 2$, $[a, b] = [2, 3]$, $A = B = 0$, $K = \pi^2$, $\mathcal{F}(x, v) = \pi^2 v$: the printed profile evaluated with `caputoZeroPointPrinted` is $\le -1 < 1/\pi^2$ for all $x \in [2, 3)$, yet both $u_1 \equiv 0$ and $u_2(x) = \sin(\pi(x - 2))$ solve the Caputo BVP on $[2, 3]$.
 - **Repair**: Using `caputoZeroPoint` (replacing `- 1` by `- x`, with continuous extension $\varphi(b) = b$) yields the exact $L^1$ norm of the Caputo Green's kernel (`integral_abs_caputoGreen_eq`) and the repaired existence and uniqueness theorem `Papers.arxiv_2008_05301.theorem_3_ferreira_caputo` (`Papers/arxiv_2008_05301/IntroBackground.lean`).
+
+### 4. Regularity and Left-Endpoint Conventions for Lemma 6 (`main.tex:245-260`)
+
+- **Exact $L^1$ / $AC_\delta^n$ hypotheses (`IsACDeltaN`)**: Definition 5 (`main.tex:231-233`) defines $AC_\delta^n[a, b]$ as functions whose $(n-1)$-st $\delta$-derivative is absolutely continuous on $[a, b]$ (`IsACDeltaN` in `Defs.lean`). In `HadamardKernel.lean`, `lemma_l1_inversion` and `lemma_l1_kernel` assume only $u \in L^1((a, b))$ and agreement on $(a, b]$ of $J_{a^+}^{\lceil \sigma \rceil - \sigma} u$ with some $g \in AC_\delta^{\lceil \sigma \rceil}[a, b]$, concluding almost-everywhere equality on $(a, b)$.
+- **Left-endpoint removable discontinuity**: In `PaperLib`, `hadamardIntegral ν a u a = 0` by totalization (`hadamardIntegral_of_le`), whereas a singular kernel basis element such as $u(x) = (\ln(x/a))^{\sigma - n}$ ($n - 1 < \sigma < n$) has $J_{a^+}^{n-\sigma} u(x) = \Gamma(\sigma - n + 1) \ne 0$ for every $x \in (a, b]$, creating a removable discontinuity at $x = a$. Requiring agreement with $g \in AC_\delta^n[a, b]$ on $(a, b]$ (`EqOn ... (Ioc a b)`) includes these singular basis elements faithfully; `lemma_l1_kernel_of_continuousOn_Ioc`, `lemma_l1_inversion_of_continuousOn_Ioc` ($\sigma \ge 1$), and `lemma_l1_singular_basis_witness` (for $(\ln x)^{-1/2}$ on $[1, e]$) provide pointwise $(a, b]$ versions and an explicit singular witness.
+
+### 5. Regularized Caputo Derivative for Introductory Theorem 3 (`main.tex:144-166`)
+
+- For introductory Eq. (3) ($1 < \sigma \le 2$), `caputoDerivReg` / `IsCaputoBVP` (`Defs.lean`) uses the standard Caputo–Djrbashian regularized derivative $D_{a^+}^{2,\sigma}(u(t) - u(a) - u'_{[a,b]}(a)(t - a))$ (and $u''$ at $\sigma = 2$), which coincides with $I_{a^+}^{2-\sigma} u''$ on $C^2([a, b])$ while allowing an exact two-way equivalence with the Fredholm Green's integral equation (`isCaputoBVP_iff_green_integral`) for arbitrary continuous nonlinearities $\mathcal{F}$.
+

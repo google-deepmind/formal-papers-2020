@@ -26,7 +26,7 @@ metric) and `L = Fin 3` (`c = 3` classes with ranking `0 < 1 < 2`) for:
 
 - **Counterexample to the literal ordering condition of Theorem 3**
   (`theorem_3_literal_ordering_counterexample`): demonstrates that Equation (4)
-  (`\label{lossless_condition}` at `main.tex:268`), which sorts by
+  (Section 3.2, `main.tex:268`), which sorts by
   `(s_{a_i} - s_{b_i}) · I(a_i = y_i)` without the tie-breaking indicator `+ I(a_i > b_i)`,
   is insufficient for Theorem 3 even on a duplicate-free training set with strict clean margins,
   `e = 1`, `m = 3`, and `w = 3 ≤ m`.
@@ -96,7 +96,7 @@ def realFin3Rank : ℝ × Fin 3 ↪ ℝ ×ₗ Fin 3 :=
 /-! ### Counterexample to Literal Equation (4) in Theorem 3 -/
 
 /-- Concrete counterexample showing that the literal ordering hypothesis Equation (4)
-(`\label{lossless_condition}`, `main.tex:268`) of Theorem 3 — sorting by
+(Section 3.2, `main.tex:268`) of Theorem 3 — sorting by
 `(s_{a_i} - s_{b_i}) · I(a_i = y_i)` without the tie-breaking indicator `+ I(a_i > b_i)` —
 does NOT guarantee `jointGroupLowerBound ≤ CA(e)`, even when `D_tr` has no duplicate points,
 every test point has a strict clean margin (`s_a > s_b`, zero clean ties), `e = 1`, `m = 3`,
@@ -375,14 +375,27 @@ theorem theorem_3_literal_ordering_counterexample :
 
 /-- Concrete counterexample illustrating the remark in Section 3.2 (`main.tex:256, 281`) that
 Theorem 3's joint certification bound does not hold for `k`-nearest neighbors: on `k = 6`, `e = 1`,
-`U = [(-1, 0), (1, 1)]` with distinct predicted labels (`0 ≠ 1`), adding a single point `(0, 2)`
-simultaneously evicts a neighbor from both `6`-NN neighborhoods and drives accuracy to `0 < 1/2`. -/
+`U = [(-1, 0), (1, 1)]` with distinct predicted labels (`0 ≠ 1`) matching the true labels and
+clean vote margins `s_a = 4, s_b = 2` on both examples, the kNN analogue of Theorem 3 yields
+`w = 2` and predicts lower bound `1 / 2 > 0`, whereas adding the single point `(0, 2)`
+simultaneously evicts a neighbor from both `6`-NN neighborhoods and drives `CA(1) = 0 < 1 / 2`. -/
 theorem knn_joint_certification_counterexample :
     ∃ (D_tr : Multiset (ℝ × Fin 3)) (U : List (ℝ × Fin 3)),
       U.length = 2 ∧
       Function.Injective (fun i : Fin U.length ↦ knnPredict realFin3Rank 6 D_tr U[i].1) ∧
       (∀ i : Fin U.length, knnPredict realFin3Rank 6 D_tr U[i].1 = U[i].2) ∧
-      certifiedAccuracy (knnPredict realFin3Rank 6) D_tr (U : Multiset (ℝ × Fin 3)) 1 = 0 := by
+      (∀ i : Fin U.length,
+        voteCount (knnNeighbors realFin3Rank 6 D_tr U[i].1)
+          (majorityVote (knnNeighbors realFin3Rank 6 D_tr U[i].1)) = 4 ∧
+        voteCount (knnNeighbors realFin3Rank 6 D_tr U[i].1)
+          (runnerUpLabel (knnNeighbors realFin3Rank 6 D_tr U[i].1)) = 2) ∧
+      Antitone (fun i : Fin U.length ↦
+        tieAdjustedCorrectMarginOf (knnNeighbors realFin3Rank 6) D_tr U[i]) ∧
+      jointOptIndexOf (knnNeighbors realFin3Rank 6) D_tr U 1 = 2 ∧
+      jointGroupLowerBoundOf (knnNeighbors realFin3Rank 6) D_tr U 1 = 1 / 2 ∧
+      certifiedAccuracy (knnPredict realFin3Rank 6) D_tr (U : Multiset (ℝ × Fin 3)) 1 = 0 ∧
+      certifiedAccuracy (knnPredict realFin3Rank 6) D_tr (U : Multiset (ℝ × Fin 3)) 1 <
+        jointGroupLowerBoundOf (knnNeighbors realFin3Rank 6) D_tr U 1 := by
   set M_L : Multiset (ℝ × Fin 3) :=
     Multiset.replicate 4 ((-3 : ℝ), (0 : Fin 3)) +
     Multiset.replicate 2 ((-5 / 2 : ℝ), (2 : Fin 3))
@@ -436,6 +449,75 @@ theorem knn_joint_certification_counterexample :
     · exact Or.inl (by decide)
     · exact absurd rfl hl
     · exact Or.inl (by decide)
+  have ha_neg1 : majorityVote (knnNeighbors realFin3Rank 6 D_tr (-1)) = 0 :=
+    knnPredict_eq_majorityVote realFin3Rank 6 D_tr (-1) ▸ hp_neg1
+  have ha_pos1 : majorityVote (knnNeighbors realFin3Rank 6 D_tr 1) = 1 :=
+    knnPredict_eq_majorityVote realFin3Rank 6 D_tr 1 ▸ hp_pos1
+  have hb_neg1 : runnerUpLabel (knnNeighbors realFin3Rank 6 D_tr (-1)) = 2 := by
+    rw [hK_neg1]
+    refine runnerUpLabel_of_counts_fin3 (hK_neg1 ▸ ha_neg1) (by decide) fun l hl ↦ ?_
+    simp only [M_L, voteCount_add, voteCount_replicate]
+    fin_cases l <;> dsimp only at hl ⊢
+    · exact absurd rfl hl
+    · exact Or.inl (by decide)
+    · exact Or.inr ⟨by decide, by decide⟩
+  have hb_pos1 : runnerUpLabel (knnNeighbors realFin3Rank 6 D_tr 1) = 2 := by
+    rw [hK_pos1]
+    refine runnerUpLabel_of_counts_fin3 (hK_pos1 ▸ ha_pos1) (by decide) fun l hl ↦ ?_
+    simp only [M_R, voteCount_add, voteCount_replicate]
+    fin_cases l <;> dsimp only at hl ⊢
+    · exact Or.inl (by decide)
+    · exact absurd rfl hl
+    · exact Or.inr ⟨by decide, by decide⟩
+  have hv_neg1 : voteCount M_L 0 = 4 ∧ voteCount M_L 2 = 2 := by
+    simp only [M_L, voteCount_add, voteCount_replicate]
+    decide
+  have hv_pos1 : voteCount M_R 1 = 4 ∧ voteCount M_R 2 = 2 := by
+    simp only [M_R, voteCount_add, voteCount_replicate]
+    decide
+  have htm_neg1 :
+      tieAdjustedCorrectMarginOf (knnNeighbors realFin3Rank 6) D_tr (-1, 0) = 2 := by
+    rw [tieAdjustedCorrectMarginOf_eq, ha_neg1, hb_neg1, hK_neg1, hv_neg1.1, hv_neg1.2]
+    decide
+  have htm_pos1 :
+      tieAdjustedCorrectMarginOf (knnNeighbors realFin3Rank 6) D_tr (1, 1) = 2 := by
+    rw [tieAdjustedCorrectMarginOf_eq, ha_pos1, hb_pos1, hK_pos1, hv_pos1.1, hv_pos1.2]
+    decide
+  have hcost_neg1 :
+      jointMisclassCostOf (knnNeighbors realFin3Rank 6) D_tr 1 (-1, 0) = 1 := by
+    rw [jointMisclassCostOf_eq_max_sub, htm_neg1]
+    norm_num
+  have hcost_pos1 :
+      jointMisclassCostOf (knnNeighbors realFin3Rank 6) D_tr 1 (1, 1) = 1 := by
+    rw [jointMisclassCostOf_eq_max_sub, htm_pos1]
+    norm_num
+  have hw : jointOptIndexOf (knnNeighbors realFin3Rank 6) D_tr U 1 = 2 := by
+    refine jointOptIndexOf_eq_of_bounds (knnNeighbors realFin3Rank 6) D_tr U 1 (by omega) ?_ ?_
+    · have hfilt :
+          (Finset.univ.filter fun i : Fin U.length ↦ 2 ≤ i.val + 1) = {⟨1, by decide⟩} := by
+        ext i
+        fin_cases i <;> simp [U]
+      rw [hfilt, Finset.sum_singleton]
+      change jointMisclassCostOf (knnNeighbors realFin3Rank 6) D_tr 1 (1, 1) ≤ 1
+      omega
+    · intro w' hw1 hwlt
+      have hw'eq : w' = 1 := by omega
+      subst hw'eq
+      have hfilt : (Finset.univ.filter fun i : Fin U.length ↦ 1 ≤ i.val + 1) = Finset.univ := by
+        ext i
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, iff_true]
+        omega
+      rw [hfilt]
+      change (1 : ℤ) < ∑ i : Fin 2,
+        jointMisclassCostOf (knnNeighbors realFin3Rank 6) D_tr 1 U[i]
+      rw [Fin.sum_univ_two]
+      change (1 : ℤ) < jointMisclassCostOf (knnNeighbors realFin3Rank 6) D_tr 1 (-1, 0) +
+        jointMisclassCostOf (knnNeighbors realFin3Rank 6) D_tr 1 (1, 1)
+      omega
+  have hjb : jointGroupLowerBoundOf (knnNeighbors realFin3Rank 6) D_tr U 1 = 1 / 2 := by
+    rw [jointGroupLowerBoundOf_eq_div, hw]
+    simp only [U, List.length_cons, List.length_nil]
+    norm_num
   -- Poisoned dataset `D_tr'` adds one point `(0, 2)` at distance `1` from both `-1` and `1`.
   set D_tr' : Multiset (ℝ × Fin 3) := ((0 : ℝ), (2 : Fin 3)) ::ₘ D_tr
   have hS : poisoningSize D_tr D_tr' ≤ 1 :=
@@ -546,7 +628,15 @@ theorem knn_joint_certification_counterexample :
     rw [hcnt, Nat.cast_zero] at hmul
     have hne : ((U : Multiset (ℝ × Fin 3)).card : ℝ) ≠ 0 := by simp [U]
     exact (mul_eq_zero.mp hmul).resolve_right hne
-  refine ⟨D_tr, U, rfl, ?_, ?_, ?_⟩
+  have hCA0 :
+      certifiedAccuracy (knnPredict realFin3Rank 6) D_tr (U : Multiset (ℝ × Fin 3)) 1 = 0 := by
+    apply le_antisymm
+    · exact (certifiedAccuracy_le_accuracy (knnPredict realFin3Rank 6) D_tr
+        (U : Multiset (ℝ × Fin 3)) hS).trans (le_of_eq hacc0)
+    · rw [le_certifiedAccuracy_iff]
+      intro D'' _
+      exact accuracy_nonneg _ _ _
+  refine ⟨D_tr, U, rfl, ?_, ?_, ?_, ?_, hw, hjb, hCA0, ?_⟩
   · intro i j heq
     by_contra hne
     dsimp only at heq
@@ -563,12 +653,24 @@ theorem knn_joint_certification_counterexample :
     fin_cases i <;> dsimp only
     · simpa only [U, Fin.getElem_fin, List.getElem_cons_zero] using hp_neg1
     · simpa only [U, Fin.getElem_fin, List.getElem_cons_succ, List.getElem_cons_zero] using hp_pos1
-  · apply le_antisymm
-    · exact (certifiedAccuracy_le_accuracy (knnPredict realFin3Rank 6) D_tr
-        (U : Multiset (ℝ × Fin 3)) hS).trans (le_of_eq hacc0)
-    · rw [le_certifiedAccuracy_iff]
-      intro D'' _
-      exact accuracy_nonneg _ _ _
+  · intro i
+    fin_cases i <;> dsimp only
+    · simp only [U, Fin.getElem_fin, List.getElem_cons_zero]
+      rw [ha_neg1, hb_neg1, hK_neg1]
+      exact hv_neg1
+    · simp only [U, Fin.getElem_fin, List.getElem_cons_succ, List.getElem_cons_zero]
+      rw [ha_pos1, hb_pos1, hK_pos1]
+      exact hv_pos1
+  · intro i j hij
+    fin_cases i <;> fin_cases j <;> dsimp only at hij ⊢
+    · exact le_rfl
+    · change tieAdjustedCorrectMarginOf (knnNeighbors realFin3Rank 6) D_tr (1, 1) ≤
+        tieAdjustedCorrectMarginOf (knnNeighbors realFin3Rank 6) D_tr (-1, 0)
+      omega
+    · exact absurd hij (by decide)
+    · exact le_rfl
+  · rw [hCA0, hjb]
+    norm_num
 
 /-! ### Figure 1 Witness: Joint Certification Strictly Beats Individual Certification -/
 

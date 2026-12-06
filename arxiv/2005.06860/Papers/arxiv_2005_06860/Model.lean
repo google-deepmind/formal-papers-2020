@@ -54,13 +54,20 @@ Model With Type-II and Progressive Type-II Censoring and Lognormally Distributed
 ## Source correspondence
 
 Compiled source `StepStressCalvino.tex` (`arXiv:2005.06860v1`):
-- Section I (Section 1; Eq. (3) and Arrhenius / inverse-power equations): `linearLink`,
-  `arrheniusStress`, `inversePowerStress`, `exp_linearLink_inversePower`,
-  `exp_linearLink_arrhenius`.
-- Section II (Section 2; Eqs. (1)–(5), Fig. 1): `logNormalStepCdf`, `logNormalStepPdf`,
-  `equivStartTime`, `equivStartTime_succ`, `logNormalStepCdf_equivStartTime_eq`,
-  `equivStartTime_unique_of_eq`, `cumExposureCdf`, `cumExposurePdf`, `continuous_cumExposureCdf`,
-  `hasDerivAt_cumExposureCdf`, `strictMonoOn_cumExposureCdf`, `cdf_cumExposureMeasure_eq`.
+- Section I (Section 1; `StepStressCalvino.tex:60-87`; inverse-power & Arrhenius transformations
+  and linear link Eq. (3), label `e2a`): `linearLink`, `arrheniusStress`, `inversePowerStress`,
+  `exp_linearLink_inversePower`, `exp_linearLink_arrhenius`.
+- Section II (Section 2, label `s2` @ `StepStressCalvino.tex:89`):
+  - Eq. (1) (`e2` @ `StepStressCalvino.tex:94`): `logNormalStepCdf`,
+    `logNormalStepCdf_eq_stdNormCdf`.
+  - Eq. (2) (`e3` @ `StepStressCalvino.tex:98`): `logNormalStepPdf`,
+    `logNormalStepPdf_eq_stdNormPdf`.
+  - Eq. (3) (`e2a` @ `StepStressCalvino.tex:104`): `linearLink`.
+  - Eq. (4) (`e2d2` @ `StepStressCalvino.tex:113`): `equivStartTime`, `equivStartTime_succ`,
+    `logNormalStepCdf_equivStartTime_eq`, `equivStartTime_unique_of_eq`.
+  - Fig. 1 (`fig1` @ `StepStressCalvino.tex:123-128`) and Eq. (5) (`e2b` @
+    `StepStressCalvino.tex:132`): `cumExposureCdf`, `cumExposurePdf`, `continuous_cumExposureCdf`,
+    `hasDerivAt_cumExposureCdf`, `strictMonoOn_cumExposureCdf`, `cdf_cumExposureMeasure_eq`.
 
 ## Formalization notes
 
@@ -108,7 +115,7 @@ theorem scaleSq_ne_zero {σ : ℝ} (hσ : 0 < σ) : scaleSq σ ≠ 0 := by
   have : σ ^ 2 = 0 := congrArg NNReal.toReal h
   linarith [sq_pos_of_pos hσ]
 
-/-- Linear link function $\mu(x) = \gamma_0 + \gamma_1 x$ (Eq. (3)). -/
+/-- Linear link function $\mu(x) = \gamma_0 + \gamma_1 x$ (Eq. (3), label `e2a`). -/
 def linearLink (γ₀ γ₁ x : ℝ) : ℝ :=
   γ₀ + γ₁ * x
 
@@ -127,12 +134,12 @@ theorem logNormalStepMeasure_def (γ₀ γ₁ σ x : ℝ) :
   unfold logNormalStepMeasure; rfl
 
 /-- Cumulative distribution function $F_i(t; \mu_i, \sigma)$ of a lognormal lifetime at stress level
-$x$ (Eq. (1)). -/
+$x$ (Eq. (1), label `e2`). -/
 def logNormalStepCdf (γ₀ γ₁ σ x t : ℝ) : ℝ :=
   cdf (logNormalStepMeasure γ₀ γ₁ σ x) t
 
 /-- Probability density function $f_i(t; \mu_i, \sigma)$ of a lognormal lifetime at stress level
-$x$ (Eq. (2)). -/
+$x$ (Eq. (2), label `e3`). -/
 def logNormalStepPdf (γ₀ γ₁ σ x t : ℝ) : ℝ :=
   TauCeti.Probability.logNormalPDFReal (linearLink γ₀ γ₁ x) (scaleSq σ) t
 
@@ -307,7 +314,7 @@ theorem changeTime_pos {i : Fin m} (hi : 0 < i.val) : 0 < d.changeTime i := by
 
 /-- Equivalent prior exposure time $s_{i-1}$ at the start of step `i` (`0`-indexed), given by the
 closed-form sum $\sum_{h=1}^{i} (\tau_h - \tau_{h-1}) \exp(\gamma_1 (x_i - x_{h-1}))$
-(Section II, Eq. (5) discussion). -/
+(Section II, Eq. (4), label `e2d2`, and Eq. (5) discussion). -/
 def equivStartTime (γ₁ : ℝ) (i : Fin m) : ℝ :=
   ∑ h ∈ (Finset.Iio i).attach,
     (d.changeTime ⟨h.1.val + 1,
@@ -551,8 +558,8 @@ theorem shiftedTime_pos (γ₁ : ℝ) {i : Fin m} {t : ℝ} (ht : d.changeTime i
   linarith [d.equivStartTime_nonneg γ₁ i]
 
 /-- Global cumulative exposure CDF $G(t)$ of a test unit under the multiple step-stress model
-(Eq. (5)), equal to `0` for `t ≤ 0` and $F_i(t + s_{i-1} - \tau_{i-1}; \mu_i, \sigma)$
-on step `i`. -/
+(Eq. (5), label `e2b`), equal to `0` for `t ≤ 0` and
+$F_i(t + s_{i-1} - \tau_{i-1}; \mu_i, \sigma)$ on step `i`. -/
 def cumExposureCdf (γ₀ γ₁ σ t : ℝ) : ℝ :=
   if 0 < t then
     let i := d.activeStep t

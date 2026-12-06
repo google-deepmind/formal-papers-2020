@@ -86,7 +86,7 @@ closed-interval equivalence (`linearSystem_approxControllable_tfae`), while form
 (`linearSystem_approxControllable_tfae_of_le`).
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -109,12 +109,12 @@ def gramian (G : W →L[ℝ] X) : X →L[ℝ] X :=
 
 /-- Definitional equation for `gramian`. -/
 theorem gramian_def (G : W →L[ℝ] X) :
-    gramian G = G.comp G.adjoint := rfl
+    gramian G = G.comp G.adjoint := by rfl
 
 /-- Pointwise evaluation of `gramian`. -/
 @[simp, grind =]
 theorem gramian_apply (G : W →L[ℝ] X) (x : X) :
-    gramian G x = G (G.adjoint x) := rfl
+    gramian G x = G (G.adjoint x) := by rfl
 
 /-- The Gramian `G ∘ G^*` is self-adjoint. -/
 theorem gramian_isSelfAdjoint (G : W →L[ℝ] X) :
@@ -146,57 +146,61 @@ theorem adjoint_tikhonovNormalOp_eq_gramian_add (G : W →L[ℝ] X) (α : ℝ) :
   rw [ContinuousLinearMap.tikhonovNormalOp_def, ContinuousLinearMap.adjoint_adjoint,
     gramian_def, RCLike.ofReal_real_eq_id, id_eq]
 
-/-- The Tikhonov control operator `G^* (α I + G G^*)⁻¹ : X →L[ℝ] W` for `0 < α`. -/
+/-- **Remark 3.1** (`Semilinear_heat_equation_with_NII.tex:508-527`): the Tikhonov control
+operator `G^* (α I + G G^*)⁻¹ : X →L[ℝ] W` for `0 < α`. -/
 def tikhonovControlOp (G : W →L[ℝ] X) {α : ℝ} (hα : 0 < α) : X →L[ℝ] W :=
   G.adjoint.comp (G.adjoint.tikhonovNormalEquiv hα).symm.toContinuousLinearMap
 
 /-- Definitional equation for `tikhonovControlOp`. -/
 theorem tikhonovControlOp_def (G : W →L[ℝ] X) {α : ℝ} (hα : 0 < α) :
     tikhonovControlOp G hα =
-      G.adjoint.comp (G.adjoint.tikhonovNormalEquiv hα).symm.toContinuousLinearMap := rfl
+      G.adjoint.comp (G.adjoint.tikhonovNormalEquiv hα).symm.toContinuousLinearMap := by rfl
 
 /-- Pointwise evaluation of `tikhonovControlOp`. -/
 @[simp, grind =]
 theorem tikhonovControlOp_apply (G : W →L[ℝ] X) {α : ℝ} (hα : 0 < α) (x : X) :
-    tikhonovControlOp G hα x = G.adjoint ((G.adjoint.tikhonovNormalEquiv hα).symm x) := rfl
+    tikhonovControlOp G hα x = G.adjoint ((G.adjoint.tikhonovNormalEquiv hα).symm x) := by rfl
 
-/-- The Tikhonov regularized control vector `G^* (α I + G G^*)⁻¹ x : W` for `0 < α`. -/
+/-- The Tikhonov regularized control vector `G^* (α I + G G^*)⁻¹ x : W` for `0 < α`
+(Remark 3.1, `Semilinear_heat_equation_with_NII.tex:508-527`). -/
 def controlApprox (G : W →L[ℝ] X) {α : ℝ} (hα : 0 < α) (x : X) : W :=
   G.adjoint ((G.adjoint.tikhonovNormalEquiv hα).symm x)
 
 /-- Definitional equation for `controlApprox`. -/
 theorem controlApprox_def (G : W →L[ℝ] X) {α : ℝ} (hα : 0 < α) (x : X) :
-    controlApprox G hα x = G.adjoint ((G.adjoint.tikhonovNormalEquiv hα).symm x) := rfl
+    controlApprox G hα x = G.adjoint ((G.adjoint.tikhonovNormalEquiv hα).symm x) := by rfl
 
 /-- Identification of `controlApprox G hα x` with `tikhonovControlOp G hα x`. -/
 theorem controlApprox_eq_tikhonovControlOp (G : W →L[ℝ] X) {α : ℝ} (hα : 0 < α) (x : X) :
-    controlApprox G hα x = tikhonovControlOp G hα x := rfl
+    controlApprox G hα x = tikhonovControlOp G hα x := by rfl
 
-/-- The Tikhonov approximation error operator `α (α I + G G^*)⁻¹ : X →L[ℝ] X` for `0 < α`. -/
+/-- The Tikhonov approximation error operator `α (α I + G G^*)⁻¹ : X →L[ℝ] X` for `0 < α`
+(Remark 3.1, `Semilinear_heat_equation_with_NII.tex:508-527`). -/
 def tikhonovErrorOp (G : W →L[ℝ] X) {α : ℝ} (hα : 0 < α) : X →L[ℝ] X :=
   α • (G.adjoint.tikhonovNormalEquiv hα).symm.toContinuousLinearMap
 
 /-- Definitional equation for `tikhonovErrorOp`. -/
 theorem tikhonovErrorOp_def (G : W →L[ℝ] X) {α : ℝ} (hα : 0 < α) :
     tikhonovErrorOp G hα =
-      α • (G.adjoint.tikhonovNormalEquiv hα).symm.toContinuousLinearMap := rfl
+      α • (G.adjoint.tikhonovNormalEquiv hα).symm.toContinuousLinearMap := by rfl
 
 /-- Pointwise evaluation of `tikhonovErrorOp`. -/
 @[simp, grind =]
 theorem tikhonovErrorOp_apply (G : W →L[ℝ] X) {α : ℝ} (hα : 0 < α) (x : X) :
-    tikhonovErrorOp G hα x = α • (G.adjoint.tikhonovNormalEquiv hα).symm x := rfl
+    tikhonovErrorOp G hα x = α • (G.adjoint.tikhonovNormalEquiv hα).symm x := by rfl
 
-/-- The Tikhonov approximation error vector `α (α I + G G^*)⁻¹ x : X` for `0 < α`. -/
+/-- **Remark 3.1** (`Semilinear_heat_equation_with_NII.tex:508-527`): the Tikhonov approximation
+error vector `α (α I + G G^*)⁻¹ x : X` for `0 < α`. -/
 def errorApprox (G : W →L[ℝ] X) {α : ℝ} (hα : 0 < α) (x : X) : X :=
   α • (G.adjoint.tikhonovNormalEquiv hα).symm x
 
 /-- Definitional equation for `errorApprox`. -/
 theorem errorApprox_def (G : W →L[ℝ] X) {α : ℝ} (hα : 0 < α) (x : X) :
-    errorApprox G hα x = α • (G.adjoint.tikhonovNormalEquiv hα).symm x := rfl
+    errorApprox G hα x = α • (G.adjoint.tikhonovNormalEquiv hα).symm x := by rfl
 
 /-- Identification of `errorApprox G hα x` with `tikhonovErrorOp G hα x`. -/
 theorem errorApprox_eq_tikhonovErrorOp (G : W →L[ℝ] X) {α : ℝ} (hα : 0 < α) (x : X) :
-    errorApprox G hα x = tikhonovErrorOp G hα x := rfl
+    errorApprox G hα x = tikhonovErrorOp G hα x := by rfl
 
 /-- Exact error identity `G (tikhonovControlOp G hα x) = x - errorApprox G hα x`. -/
 theorem apply_tikhonovControlOp (G : W →L[ℝ] X) {α : ℝ} (hα : 0 < α) (x : X) :
@@ -289,8 +293,9 @@ theorem ker_adjoint_eq_bot_iff_tendsto_errorApprox (G : W →L[ℝ] X) :
       rw [dite_eq_left hpos, hconst α hpos]
     exact tendsto_nhds_unique htend_x (hlim x)
 
-/-- Abstract characterization of dense range for any bounded linear operator `G : W →L[ℝ] X`
-between real Hilbert spaces. -/
+/-- **Lemma 3.1** (operator form, `Semilinear_heat_equation_with_NII.tex:500-507`): abstract
+characterization of dense range for any bounded linear operator `G : W →L[ℝ] X` between real
+Hilbert spaces. -/
 theorem gramian_tfae (G : W →L[ℝ] X) :
     List.TFAE
       [ (LinearMap.range (G : W →ₗ[ℝ] X)).topologicalClosure = ⊤,
@@ -649,7 +654,8 @@ theorem norm_integral_realOperator_comp_le_exists
         exact integral_norm_le_sqrt_volume_mul_norm v
     _ = (C * ‖B‖ * Real.sqrt (volume.real (Set.Ioc t₀ T))) * ‖v‖ := by ring
 
-/-- The bounded linear controllability map `G_{t₀, T} : L²((t₀, T]; U) →L[ℝ] X` sending `v` to
+/-- **Definition 3.1** (`Semilinear_heat_equation_with_NII.tex:479-498`): the bounded linear
+controllability map `G_{t₀, T} : L²((t₀, T]; U) →L[ℝ] X` sending `v` to
 `∫ s in (t₀, T], S(T - s) B (v s)`. -/
 def abstractControlMap (S : TauCeti.Semigroups.StronglyContinuousSemigroup X) (B : U →L[ℝ] X)
     (t₀ T : ℝ) : ControlL2 U t₀ T →L[ℝ] X :=
@@ -680,14 +686,14 @@ def abstractControlMap (S : TauCeti.Semigroups.StronglyContinuousSemigroup X) (B
 theorem abstractControlMap_def (S : TauCeti.Semigroups.StronglyContinuousSemigroup X)
     (B : U →L[ℝ] X) (t₀ T : ℝ) :
     (abstractControlMap S B t₀ T : ControlL2 U t₀ T → X) =
-      fun v ↦ ∫ s in Set.Ioc t₀ T, S.realOperator (T - s) (B (v s)) := rfl
+      fun v ↦ ∫ s in Set.Ioc t₀ T, S.realOperator (T - s) (B (v s)) := by rfl
 
 /-- Pointwise evaluation of `abstractControlMap`. -/
 @[simp, grind =]
 theorem abstractControlMap_apply (S : TauCeti.Semigroups.StronglyContinuousSemigroup X)
     (B : U →L[ℝ] X) (t₀ T : ℝ) (v : ControlL2 U t₀ T) :
     abstractControlMap S B t₀ T v =
-      ∫ s in Set.Ioc t₀ T, S.realOperator (T - s) (B (v s)) := rfl
+      ∫ s in Set.Ioc t₀ T, S.realOperator (T - s) (B (v s)) := by rfl
 
 /-- Evaluating the integral on `(t₀, T]` at `extendControlL2 ht₀ v` agrees with
 `abstractControlMap S B t₀ T v`. -/
@@ -745,7 +751,8 @@ theorem memLp_adjoint_realOperator_adjoint
     exact hC s (Set.Ioc_subset_Icc_self hs)
   exact (memLp_top_of_bound hg_cont.aestronglyMeasurable C hbound).mono_exponent le_top
 
-/-- Exact `Lp` identification of `(abstractControlMap S B t₀ T).adjoint x`. -/
+/-- **Definition 3.1** (`Semilinear_heat_equation_with_NII.tex:479-498`): exact `Lp`
+identification of the adjoint controllability map `(abstractControlMap S B t₀ T).adjoint x`. -/
 theorem abstractControlMap_adjoint_eq_toLp
     (S : TauCeti.Semigroups.StronglyContinuousSemigroup X) (B : U →L[ℝ] X)
     (t₀ T : ℝ) (x : X) :
@@ -844,8 +851,8 @@ theorem abstractControlMap_adjoint_eq_zero_iff_forall_Ioc
       exact hs
     exact (isClosed_singleton.preimage hg_cont).closure_subset_iff.mpr h hmem_cl
 
-/-- The controllability Gramian `Q_{t₀, T} = G_{t₀, T} ∘ G_{t₀, T}^* : X →L[ℝ] X` of the linear
-system on `(t₀, T]`. -/
+/-- **Definition 3.1** (`Semilinear_heat_equation_with_NII.tex:479-498`): the controllability
+Gramian `Q_{t₀, T} = G_{t₀, T} ∘ G_{t₀, T}^* : X →L[ℝ] X` of the linear system on `(t₀, T]`. -/
 def abstractGramian (S : TauCeti.Semigroups.StronglyContinuousSemigroup X) (B : U →L[ℝ] X)
     (t₀ T : ℝ) : X →L[ℝ] X :=
   gramian (abstractControlMap S B t₀ T)
@@ -853,7 +860,7 @@ def abstractGramian (S : TauCeti.Semigroups.StronglyContinuousSemigroup X) (B : 
 /-- Definitional equation for `abstractGramian`. -/
 theorem abstractGramian_def (S : TauCeti.Semigroups.StronglyContinuousSemigroup X) (B : U →L[ℝ] X)
     (t₀ T : ℝ) :
-    abstractGramian S B t₀ T = gramian (abstractControlMap S B t₀ T) := rfl
+    abstractGramian S B t₀ T = gramian (abstractControlMap S B t₀ T) := by rfl
 
 /-- Self-adjointness of `abstractGramian`. -/
 theorem abstractGramian_isSelfAdjoint
@@ -930,7 +937,7 @@ theorem linearMildSolution_def (S : TauCeti.Semigroups.StronglyContinuousSemigro
     (B : U →L[ℝ] X) (t₀ : ℝ) (ω₀ : X) (u : ℝ → U) :
     linearMildSolution S B t₀ ω₀ u =
       fun t ↦ S.realOperator (t - t₀) ω₀ +
-        ∫ s in Set.Ioc t₀ t, S.realOperator (t - s) (B (u s)) := rfl
+        ∫ s in Set.Ioc t₀ t, S.realOperator (t - s) (B (u s)) := by rfl
 
 /-- Pointwise evaluation of `linearMildSolution`. -/
 @[simp, grind =]
@@ -938,7 +945,7 @@ theorem linearMildSolution_apply (S : TauCeti.Semigroups.StronglyContinuousSemig
     (B : U →L[ℝ] X) (t₀ : ℝ) (ω₀ : X) (u : ℝ → U) (t : ℝ) :
     linearMildSolution S B t₀ ω₀ u t =
       S.realOperator (t - t₀) ω₀ +
-        ∫ s in Set.Ioc t₀ t, S.realOperator (t - s) (B (u s)) := rfl
+        ∫ s in Set.Ioc t₀ t, S.realOperator (t - s) (B (u s)) := by rfl
 
 /-- Approximate controllability of the linear system `ω' = A ω + B u` on `[t₀, T]`: every pair of
 initial and target states `ω₀, ω₁ : X` can be steered within any `ε > 0` at time `T` by a control
@@ -953,7 +960,7 @@ theorem isApproxControllableLinearOn_def
     (S : TauCeti.Semigroups.StronglyContinuousSemigroup X) (B : U →L[ℝ] X) (t₀ T : ℝ) :
     IsApproxControllableLinearOn S B t₀ T =
       (∀ ω₀ ω₁ : X, ∀ ε : ℝ, 0 < ε →
-        ∃ u : ControlL2 U 0 T, ‖linearMildSolution S B t₀ ω₀ u T - ω₁‖ < ε) := rfl
+        ∃ u : ControlL2 U 0 T, ‖linearMildSolution S B t₀ ω₀ u T - ω₁‖ < ε) := by rfl
 
 /-- Logical unfolding of `IsApproxControllableLinearOn`. -/
 @[simp, grind =]
@@ -961,7 +968,7 @@ theorem isApproxControllableLinearOn_iff
     (S : TauCeti.Semigroups.StronglyContinuousSemigroup X) (B : U →L[ℝ] X) (t₀ T : ℝ) :
     IsApproxControllableLinearOn S B t₀ T ↔
       ∀ ω₀ ω₁ : X, ∀ ε : ℝ, 0 < ε →
-        ∃ u : ControlL2 U 0 T, ‖linearMildSolution S B t₀ ω₀ u T - ω₁‖ < ε := Iff.rfl
+        ∃ u : ControlL2 U 0 T, ‖linearMildSolution S B t₀ ω₀ u T - ω₁‖ < ε := by rfl
 
 end LinearMildDefs
 
@@ -1004,9 +1011,10 @@ theorem isApproxControllableLinearOn_iff_denseRange
     rw [heq]
     exact hv
 
-/-- Characterization of approximate controllability of the linear system on `[t₀, T]` for
-`0 ≤ t₀ < T`: equivalence with dense range of `abstractControlMap`, closed-interval adjoint
-observability, strict positivity of the Gramian, and convergence of the Tikhonov bias error. -/
+/-- **Lemma 3.1** (`Semilinear_heat_equation_with_NII.tex:500-507`): characterization of
+approximate controllability of the linear system `(3.1)` on `[t₀, T]` for `0 ≤ t₀ < T`:
+equivalence with dense range of `abstractControlMap`, closed-interval adjoint observability,
+strict positivity of the Gramian, and convergence of the Tikhonov bias error. -/
 theorem linearSystem_approxControllable_tfae
     (S : TauCeti.Semigroups.StronglyContinuousSemigroup X) (B : U →L[ℝ] X)
     {t₀ T : ℝ} (ht₀ : 0 ≤ t₀) (ht : t₀ < T) :
@@ -1036,7 +1044,8 @@ theorem linearSystem_approxControllable_tfae
     exact hG_tfae.out 1 4
   tfae_finish
 
-/-- Characterization of approximate controllability of the linear system on `[t₀, T]` for all
+/-- **Lemma 3.1** (sharp half-open extension, `Semilinear_heat_equation_with_NII.tex:500-507`):
+characterization of approximate controllability of the linear system on `[t₀, T]` for all
 `0 ≤ t₀ ≤ T` (including the degenerate endpoint `t₀ = T`), using half-open `(t₀, T]` in the
 adjoint observability condition. -/
 theorem linearSystem_approxControllable_tfae_of_le
@@ -1078,7 +1087,7 @@ def linearSteeringControl (S : TauCeti.Semigroups.StronglyContinuousSemigroup X)
 theorem linearSteeringControl_def (S : TauCeti.Semigroups.StronglyContinuousSemigroup X)
     (B : U →L[ℝ] X) (t₀ T : ℝ) {α : ℝ} (hα : 0 < α) (y₀ ω₁ : X) :
     linearSteeringControl S B t₀ T hα y₀ ω₁ =
-      tikhonovControlOp (abstractControlMap S B t₀ T) hα (ω₁ - S.realOperator (T - t₀) y₀) := rfl
+      tikhonovControlOp (abstractControlMap S B t₀ T) hα (ω₁ - S.realOperator (T - t₀) y₀) := by rfl
 
 /-- Almost-everywhere evaluation of `linearSteeringControl` on `(t₀, T]`:
 `u_α(s) = B^* S(T - s)^* (α I + Q_{t₀, T})⁻¹ (ω₁ - S(T - t₀) y₀)`. -/

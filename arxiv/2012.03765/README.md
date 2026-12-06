@@ -18,7 +18,7 @@ Specifically, the formalization covers:
 - **Problem setup (Section 2)**: multiset datasets allowing duplicate training examples, the poisoning size $S(D_{tr}, D_{tr}^*) = \max\{|D_{tr}^*|, |D_{tr}|\} - |D_{tr}^* \cap D_{tr}|$, its metric properties and exact equivalence with minimum single-example edit distance (add/remove/modify), deterministic majority-vote prediction for kNN (with collision-free deterministic tie-breaking ranking) and rNN on arbitrary pseudometric spaces, and certified accuracy $CA(e)$ (Equation (1)) together with exact attainment of the minimum.
 - **Individual certification (Section 3.1, Appendices A–B)**: multiset neighborhood stability under data poisoning for both rNN and kNN, **Theorem 1** (Equation (2)) for both kNN and rNN plus tightness of the certified radius for rNN, and **Theorem 2** (Equation (3)) for both kNN and rNN.
 - **Joint certification & ISLAND grouping (Section 3.2, Appendix C)**: **Theorem 3** (Equations (4)–(5)) for rNN (with a counterexample to the literal tie-unadjusted ordering of Equation (4) and sharp repaired versions; see Formalization Notes below), **Theorem 4** (Equation (6)), and a complete formalization of the **ISLAND** grouping strategy proving partition validity, certification soundness, and dominance over Theorem 2 individual certification.
-- **Concrete witnesses and counterexamples**: a concrete counterexample to literal Equation (4) in Theorem 3, a concrete counterexample illustrating Section 3.2's remark that kNN does not support joint certification, a Figure 1 instance (`e = 3`, two test examples) where joint certification yields `1 / 2` while individual certification yields `0`, and unconditional non-degenerate joint-hypothesis non-vacuity witnesses for Theorems 1–4.
+- **Concrete witnesses and counterexamples**: a concrete counterexample to literal Equation (4) in Theorem 3, a concrete `6`-NN counterexample (`e = 1`, `s_a = 4`, `s_b = 2`) where the kNN analogue of Theorem 3 predicts `1 / 2 > 0` while actual `CA(1) = 0` (illustrating Section 3.2's remark that kNN does not support joint certification), a Figure 1 instance (`e = 3`, two test examples) where joint certification yields `1 / 2` while individual certification yields `0`, and unconditional non-degenerate joint-hypothesis non-vacuity witnesses for Theorems 1–4.
 
 Section 4 of `arXiv:2012.03765v2` presents empirical evaluations on MNIST and CIFAR10 (HOG and CLIP feature extractors and plots) rather than mathematical claims and is outside the mathematical theorem scope.
 
@@ -36,7 +36,7 @@ All declarations reside in `namespace Papers.arxiv_2012_03765`.
 | Theorem 3, Eqs. (4)–(5) (`main.tex:261-277`) | `rnn_joint_group_certification`, `rnn_joint_group_certification_of_antitone_cost`, `rnn_joint_group_certification_sorted`, `theorem_3_literal_ordering_counterexample` | Joint certification lower bound for a group $\mathcal{U}$ in rNN under repaired tie-adjusted ordering (and counterexample to literal Eq. (4)) |
 | Theorem 4, Eq. (6) (`main.tex:290-298`, App. C) | `joint_certification_aggregate`, `rnn_joint_certification`, `rnn_joint_certification_ordered` | Weighted-average aggregation of group certified accuracy bounds over disjoint partitions |
 | Section 3.2 ISLAND (`main.tex:308-314`) | `islandGroups`, `islandGroups_valid`, `islandCertBound`, `island_certification_sound`, `individual_le_island_bound` | ISLAND grouping algorithm, validity, soundness, and dominance over individual certification |
-| Section 1 Fig. 1 & Section 3.2 remark (`main.tex:142-149, 256, 281`) | `joint_strictly_beats_individual_witness`, `knn_joint_certification_counterexample` | Strict improvement of joint over individual certification, and failure of joint certification for kNN |
+| Section 1 Fig. 1 & Section 3.2 remark (`main.tex:142-149, 256, 281`) | `joint_strictly_beats_individual_witness`, `knn_joint_certification_counterexample` | Strict improvement of joint over individual certification, and failure of Theorem 3's joint certification bound (`1 / 2 > 0 = CA(1)`) for kNN |
 
 ## Formalization Notes
 
@@ -53,7 +53,6 @@ All declarations reside in `namespace Papers.arxiv_2012_03765`.
 
 ## Module Layout
 
-- `Papers/arxiv_2012_03765.lean`: top-level module importing all four submodules.
 - `Papers/arxiv_2012_03765/Defs.lean`: core definitions and API for poisoning size, edit distance, majority voting, rNN/kNN, certified radius, and certified accuracy.
 - `Papers/arxiv_2012_03765/IndividualCertification.lean`: neighborhood stability and Theorems 1–2 (plus rNN radius sharpness).
 - `Papers/arxiv_2012_03765/JointCertification.lean`: Theorems 3–4 and the ISLAND grouping strategy.

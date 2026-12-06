@@ -10,7 +10,7 @@ All line references below refer to the compiled source file
 Concrete machine-checked counterexamples on genuine carriers for each item are formalized in
 `Papers/arxiv_2003_09215/Errata.lean`.
 
-1. **Jacobi–Trudi determinant index (`lines 41, 80, and 101`, )**:
+1. **Jacobi–Trudi determinant index (Theorem 2, `JacobiTrudyidentity`, `SchurPolynomialsThroughLGVLemma.tex:41,80,101`)**:
    The text writes $S_\lambda = \det(h_{\lambda_i + i - j})$ rather than
    $S_\lambda = \det(h_{\lambda_i - i + j})$. For $n = 2$, $\lambda = (1, 0)$, and $x = (1, 1)$,
    evaluating `TauCeti.hsymmInt` gives
@@ -86,7 +86,7 @@ Concrete machine-checked counterexamples on genuine carriers for each item are f
 
 ## Source & Attribution
 
-- **Title**: *Schur Polynomials through Lindstr\"om Gessel Viennot Lemma*
+- **Title**: *Schur Polynomials through Lindström Gessel Viennot Lemma*
 - **Author(s)**: Rui Xiong
 - **Copyright**: Copyright © 2020 Rui Xiong (retained under CC BY 4.0).
 - **Source**: https://arxiv.org/abs/2003.09215 (`arXiv:2003.09215v1`, `SchurPolynomialsThroughLGVLemma.tex`); arXiv math.CO (2020)
@@ -98,19 +98,34 @@ Concrete machine-checked counterexamples on genuine carriers for each item are f
 
 - **Formalized version**: `arXiv:2003.09215v1` (`SchurPolynomialsThroughLGVLemma.tex`, lines 1–344).
 - **Namespace & Carriers**: Every declaration sits inside `namespace Papers.arxiv_2003_09215`, stated directly on shared `Mathlib`, `TauCeti`, and `PaperLib` carriers (`Digraph`, `TauCeti.ArrowWalk`, `TauCeti.PathTuple`, `YoungDiagram`, `TauCeti.BoundedSSYT`, `TauCeti.diagramSchurPoly`, `TauCeti.schurPoly`, `TauCeti.hsymmInt`, `TauCeti.alternant`, `Matrix.vandermonde`, `Matrix.cauchySubMatrix`, `Finset.completeHomog`, `Finset.dividedDiffEval`, `PowerSeries`).
-- **Newton divided-difference scope (`line 326`)**: The lattice-path sum `e((i, j), (n + 1, n))` is identified via `Finset.completeHomog` for all `1 ≤ i ≤ n + 1`, `0 ≤ j ≤ n` (`latticePathWeightSum_mainWeight_eq_completeHomog`) and via `Finset.dividedDiffEval` throughout the non-confluent distinct-node range `i + j ≤ n + 1` (`1 ≤ i ≤ n + 1`, `0 ≤ j ≤ n`), while column `i = 0` vanishes identically (`latticePathWeightSum_mainWeight_zero_fst`) and `i + j ≥ n + 3` enters the tail `x_{n+1} = x_{n+2} = ⋯ = 0`.
+- **Newton divided-difference scope (`SchurPolynomialsThroughLGVLemma.tex:326`)**: The lattice-path sum `e((i, j), (n + 1, n))` is identified via `Finset.completeHomog` for all `1 ≤ i ≤ n + 1`, `0 ≤ j ≤ n` (`latticePathWeightSum_mainWeight_eq_completeHomog`) and via `Finset.dividedDiffEval` throughout the non-confluent distinct-node range `i + j ≤ n + 1` (`1 ≤ i ≤ n + 1`, `0 ≤ j ≤ n`), while column `i = 0` vanishes identically (`latticePathWeightSum_mainWeight_zero_fst`) and `i + j ≥ n + 3` enters the tail `x_{n+1} = x_{n+2} = ⋯ = 0`.
+
+## Core Results Map
+
+| Compiled TeX item | TeX label & span (`SchurPolynomialsThroughLGVLemma.tex`) | Lean declaration(s) |
+|:--- |:--- |:--- |
+| Lemma 1 (Lindström–Gessel–Viennot Lemma) | `LGVLemma`, `SchurPolynomialsThroughLGVLemma.tex:53-61` | `det_totalPathWeight_eq_sum_nonIntersecting_of_digraph`, `det_latticePathWeightSum_eq_sum_nonIntersecting` |
+| Theorem 2 (Jacobi–Trudi identity) | `JacobiTrudyidentity`, `SchurPolynomialsThroughLGVLemma.tex:79-82` | `aeval_diagramSchurPoly_eq_det_hsymmInt` |
+| Lemma 3 (Main Lemma) | unlabeled, `SchurPolynomialsThroughLGVLemma.tex:118-121` | `latticePathWeightSum_mainWeight_one_one` |
+| Corollary 4 (Shifted Main Lemma & power specialization) | `Corollaryoflemma`, `SchurPolynomialsThroughLGVLemma.tex:145-149` | `latticePathWeightSum_mainWeight_one_t`, `latticePathWeightSum_mainWeight_one_t_eq_pow` |
+| Theorem 5 (Vandermonde determinant) | `Vandermondedet`, `SchurPolynomialsThroughLGVLemma.tex:155-156` | `det_vandermonde_lgv_of_vanish`, `det_vandermonde_lgv` |
+| Theorem 6 (Jacobi bialternant formula) | unlabeled, `SchurPolynomialsThroughLGVLemma.tex:175-177` | `diagramSchurPoly_mul_vandermonde_eq_det`, `diagramSchurPoly_eq_det_div_vandermonde` |
+| Theorem 7 (Cauchy identity & Cauchy determinant) | `CauchyID`, `SchurPolynomialsThroughLGVLemma.tex:225-228,257` | `cauchyIdentity_powerSeries`, `cauchyIdentity_degree`, `cauchyIdentity_cutoff_tendsto`, `det_cauchyRecipMatrix_div_vandermonde` |
+| Section 5 (Factorial Schur polynomials) | prose remark, `SchurPolynomialsThroughLGVLemma.tex:262-268` | `factorialSchurPoly`, `factorialSchurPoly_mul_vandermonde_eq_det`, `factorialSchurPoly_eq_det_div_vandermonde` |
+| Section 5 (Dual Cauchy identity) | prose remark, `SchurPolynomialsThroughLGVLemma.tex:272-303` | `det_dualCauchyStarMatrix`, `det_dualCauchyStarMatrix_eq_vandermonde_mul_sum_schur`, `dualCauchy_prod_one_add_eq_sum_youngDiagram`, `dualCauchy_prod_one_add_eq_sum_schur` |
+| Section 5 (Newton interpolation formula) | prose remark, `SchurPolynomialsThroughLGVLemma.tex:306-335` | `latticePathWeightSum_newton_cut`, `latticePathWeightSum_mainWeight_eq_completeHomog`, `newton_dividedDiff_expansion` |
 
 ## Section-to-Module Map
 
 | Source section | Mathematical content | Lean module |
 |:--- |:--- |:--- |
-| Section 1 (, lines 44–61) & Section 2 (Main Lemma, , lines 107–150) | `Digraph` / box LGV bridges, planar lattice digraph, antidiagonal & row cuts, `mainWeight` path sum `(x_t - x_{n+1})⋯(x_t - x_{m+n-1})` and specialization `x_t^{m-1}` | [`LatticeGraph.lean`](Papers/arxiv_2003_09215/LatticeGraph.lean) |
-| Section 2 (, lines 155–171) & Section 3 Step 2 (`eq. (3)`, lines 193–200) | Planar antidiagonal crossing lemmas, Vandermonde determinant via LGV, Step 2 transition matrix determinant | [`Vandermonde.lean`](Papers/arxiv_2003_09215/Vandermonde.lean) |
-| Section 1 (, lines 71–105) & Section 3 Step 1 (`eq. (1)`, lines 179–192) | Jacobi–Trudi identity `S_λ = det(h_{\lambda_i - i + j})` via LGV and `BoundedSSYT` bijection, Step 1 vertical-prefix shift reduction | [`JacobiTrudiLGV.lean`](Papers/arxiv_2003_09215/JacobiTrudiLGV.lean) |
-| Section 3 Main Theorem (`eqs. (2), (4)`, lines 173–219) | Step 2 matrix factorization, Step 3 path evaluation, Jacobi bialternant formula (division-free & field quotient) and `TauCeti` equivalence | [`BialternantLGV.lean`](Papers/arxiv_2003_09215/BialternantLGV.lean) |
-| Section 4 (, lines 229–239) | Double-strip Cauchy digraph `cauchyDigraph`, edge weights `cauchyWeight`, upper-strip reflection, and cut decomposition along `y = n + 1/2` | [`CauchyGraph.lean`](Papers/arxiv_2003_09215/CauchyGraph.lean) |
-| Section 4 (, lines 221–259) | LGV order-preservation & Young-diagram cut factorization on `cauchyCutoffDigraph`, Cauchy identity (`PowerSeries`, degree `d`, normed-field cutoff limit), and Cauchy determinant | [`CauchyIdentityLGV.lean`](Papers/arxiv_2003_09215/CauchyIdentityLGV.lean) |
-| Section 5 (*Factorial Schur polynomials*, lines 262–268) | Shifted falling factorials, diagonal-shift factorial Schur polynomials `S_λ(x \| a)`, bialternant quotient formula via LGV | [`FactorialSchur.lean`](Papers/arxiv_2003_09215/FactorialSchur.lean) |
-| Section 5 (*Dual Cauchy identity*, lines 272–303) | Repaired `(n + m + 1)`-row dual Cauchy digraph, walk decompositions, `(n + m) × (n + m)` matrix `(*)` determinant, and LGV proof of `∏(1 + x_i y_j) = ∑ S_λ(x) S_{λ'}(y)` | [`DualCauchyGraph.lean`](Papers/arxiv_2003_09215/DualCauchyGraph.lean), [`DualCauchyMatrix.lean`](Papers/arxiv_2003_09215/DualCauchyMatrix.lean), [`DualCauchyLGV.lean`](Papers/arxiv_2003_09215/DualCauchyLGV.lean) |
-| Section 5 (*Newton interpolation formula*, lines 306–335) | Row `y = 0 → 1` cut, `i = 0` vanishing, complete homogeneous / Lagrange divided-difference identification (`j = 0` and `j ≥ 1`), Newton divided-difference expansion for `x_0^n` | [`NewtonInterpolation.lean`](Papers/arxiv_2003_09215/NewtonInterpolation.lean) |
+| Section 1 (Lemma 1 `LGVLemma`, `SchurPolynomialsThroughLGVLemma.tex:44-61`) & Section 2 (Lemma 3 & Corollary 4 `Corollaryoflemma`, `SchurPolynomialsThroughLGVLemma.tex:107-150`) | `Digraph` / box LGV bridges, planar lattice digraph, antidiagonal & row cuts, `mainWeight` path sum `(x_t - x_{n+1})⋯(x_t - x_{m+n-1})` and specialization `x_t^{m-1}` | [`LatticeGraph.lean`](Papers/arxiv_2003_09215/LatticeGraph.lean) |
+| Section 2 (Theorem 5 `Vandermondedet`, `SchurPolynomialsThroughLGVLemma.tex:155-171`) & Section 3 Step 2 (`eq. (3)`, `SchurPolynomialsThroughLGVLemma.tex:193-200`) | Planar antidiagonal crossing lemmas, Vandermonde determinant via LGV, Step 2 transition matrix determinant | [`Vandermonde.lean`](Papers/arxiv_2003_09215/Vandermonde.lean) |
+| Section 1 (Theorem 2 `JacobiTrudyidentity`, `SchurPolynomialsThroughLGVLemma.tex:71-105`) & Section 3 Step 1 (`eq. (1)`, `SchurPolynomialsThroughLGVLemma.tex:179-192`) | Jacobi–Trudi identity `S_λ = det(h_{\lambda_i - i + j})` via LGV and `BoundedSSYT` bijection, Step 1 vertical-prefix shift reduction | [`JacobiTrudiLGV.lean`](Papers/arxiv_2003_09215/JacobiTrudiLGV.lean) |
+| Section 3 Theorem 6 (`eqs. (2), (4)`, `SchurPolynomialsThroughLGVLemma.tex:173-219`) | Step 2 matrix factorization, Step 3 path evaluation, Jacobi bialternant formula (division-free & field quotient) and `TauCeti` equivalence | [`BialternantLGV.lean`](Papers/arxiv_2003_09215/BialternantLGV.lean) |
+| Section 4 (Theorem 7 `CauchyID`, `SchurPolynomialsThroughLGVLemma.tex:229-239`) | Double-strip Cauchy digraph `cauchyDigraph`, edge weights `cauchyWeight`, upper-strip reflection, and cut decomposition along `y = n + 1/2` | [`CauchyGraph.lean`](Papers/arxiv_2003_09215/CauchyGraph.lean) |
+| Section 4 (Theorem 7 `CauchyID`, `SchurPolynomialsThroughLGVLemma.tex:221-259`) | LGV order-preservation & Young-diagram cut factorization on `cauchyCutoffDigraph`, Cauchy identity (`PowerSeries`, degree `d`, unconditional normed-field cutoff limit for `‖u_i v_j‖ < 1`), and Cauchy determinant | [`CauchyCutoffHelpers.lean`](Papers/arxiv_2003_09215/CauchyCutoffHelpers.lean), [`CauchyIdentityLGV.lean`](Papers/arxiv_2003_09215/CauchyIdentityLGV.lean) |
+| Section 5 (*Factorial Schur polynomials*, `SchurPolynomialsThroughLGVLemma.tex:262-268`) | Shifted falling factorials, diagonal-shift factorial Schur polynomials `S_λ(x \| a)`, bialternant quotient formula via LGV | [`FactorialSchur.lean`](Papers/arxiv_2003_09215/FactorialSchur.lean) |
+| Section 5 (*Dual Cauchy identity*, `SchurPolynomialsThroughLGVLemma.tex:272-303`) | Repaired `(n + m + 1)`-row dual Cauchy digraph, walk decompositions, `(n + m) × (n + m)` matrix `(*)` determinant, and LGV proof of `∏(1 + x_i y_j) = ∑ S_λ(x) S_{λ'}(y)` | [`DualCauchyGraph.lean`](Papers/arxiv_2003_09215/DualCauchyGraph.lean), [`DualCauchyMatrix.lean`](Papers/arxiv_2003_09215/DualCauchyMatrix.lean), [`DualCauchyLGV.lean`](Papers/arxiv_2003_09215/DualCauchyLGV.lean) |
+| Section 5 (*Newton interpolation formula*, `SchurPolynomialsThroughLGVLemma.tex:306-335`) | Row `y = 0 → 1` cut, `i = 0` vanishing, complete homogeneous / Lagrange divided-difference identification (`j = 0` and `j ≥ 1`), Newton divided-difference expansion for `x_0^n` | [`NewtonInterpolation.lean`](Papers/arxiv_2003_09215/NewtonInterpolation.lean) |
 | Formalization notes witnesses | Machine-checked counterexamples on genuine carriers for the seven source discrepancies in `arXiv:2003.09215v1` | [`Errata.lean`](Papers/arxiv_2003_09215/Errata.lean) & `## Formalization Notes` |

@@ -44,8 +44,6 @@ All cryptographic and complexity-theoretic carriers directly reuse canonical ups
 
 ## Module Structure
 
-- `Papers/arxiv_2011_00985.lean` — Top-level umbrella re-exporting all modules in
-  `namespace Papers.arxiv_2011_00985`.
 - `Papers/arxiv_2011_00985/RSACryptosystem.lean` — Jevons' 1874 semiprime factorization
   (`8,616,460,799 = 89,681 × 96,079`), RSA encryption/decryption correctness on `Fin n` and
   `ZMod n`, concrete non-degenerate intended-domain witness `jevonsRSADesc` (`e = 65,537`),
@@ -64,8 +62,10 @@ All cryptographic and complexity-theoretic carriers directly reuse canonical ups
   (`exists_bitLength_combinedFactorTime_ge`), cubic bit-length growth sufficiency under GNFS
   (`tendsto_combinedFactorTime_cubic_bitLength`), and exponential bit-length lower bounds under
   polynomial-time factoring breakthroughs (`polyTime_breakthrough_forces_exponential_bitLength`).
-- `Papers/arxiv_2011_00985/NumericalTables.lean` — Verified numerical bounds for Tables 3, 4, 5,
-  6, and 8 strictly under standard Lean axioms, together with compiling disproofs and sharp
+- `Papers/arxiv_2011_00985/NumericalTables.lean` — Verified numerical bounds for Tables 2–8 under
+  both exact `c = (64/9)^(1/3)` and rounded `c = 1.923` (at `2^b` and uniformly over `b`-bit
+  intervals `[2^(b - 1), 2^b]`, plus sharp RSA-1024 threshold analysis and Table 5/6/8 rounded
+  calibration), strictly under standard Lean axioms, together with compiling disproofs and sharp
   repairs for three arithmetic discrepancies in the source preprint.
 
 ## Source Correspondence
@@ -76,12 +76,12 @@ All cryptographic and complexity-theoretic carriers directly reuse canonical ups
 | Section 2, Eq. (1) and unnumbered decryption equation (RSA cryptosystem) | `RSAPublicKey`, `RSADesc`, `rsaEncrypt`, `rsaDecrypt`, `rsa_totient_eq`, `rsa_decryption_coprime`, `rsa_decrypt_encrypt`, `rsa_encrypt_decrypt`, `rsa_encrypt_bijective`, `rsa_zmod_decrypt_encrypt`, `rsa_zmod_encrypt_decrypt`, `jevonsRSADesc` |
 | Section 3 (Security level `2^b` steps) | `securityLevelSteps`, `securityLevelSteps_succ`, `securityLevelSteps_strictMono` |
 | Section 3.2, Eq. (3) (Factoring attack) | `recoverPrivateExponent`, `factoring_attack_recovers_private_key`, `factoring_attack_decrypts`, `factoring_attack_decrypts_zmod`, `rsa_factoring_reduction_prob`, `rsa_oneWay_implies_factoringHard`, `rsa_totientHard_iff_factoringHard` |
-| Section 3.2, Eq. (4) (GNFS `L`-notation) | `lNotation`, `gnfsConstant`, `gnfsConstant_bounds`, `gnfsEffort`, `lNotation_zero`, `lNotation_one`, `lNotation_strictMono_n`, `isLittleO_rpow_lNotationBitLength`, `isLittleO_lNotationBitLength_two_rpow`, `not_polynomiallyBounded_gnfsEffortNat`, `subexponentiallyBounded_gnfsEffortNat`, `gnfs_isLittleO_mpqs` |
+| Section 3.2, Eq. (4) (GNFS `L`-notation) | `lNotation`, `gnfsConstant`, `gnfsConstant_bounds`, `gnfsEffort`, `gnfsEffortApprox`, `lNotation_zero`, `lNotation_one`, `lNotation_strictMono_n`, `isLittleO_rpow_lNotationBitLength`, `isLittleO_lNotationBitLength_two_rpow`, `not_polynomiallyBounded_gnfsEffortNat`, `subexponentiallyBounded_gnfsEffortNat`, `gnfs_isLittleO_mpqs` |
 | Section 4.1 & Table 3 | `table3_rsa512_speedup`, `table3_rsa768_bitlength_ratio`, `table3_rsa768_time_ratio` |
 | Section 4.2 & Table 4 (Moore's law) | `mooreTime`, `impliedDoublingPeriod`, `mooreTime_eq_iff_period_eq`, `table4_projected_hours_18m`, `table4_implied_doubling_period` |
-| Sections 4.3, 5, 6 & Tables 5, 6, 8 | `effortRatio`, `estimatedFactorTime`, `combinedFactorTime`, `combinedFactorTime_ge_iff`, `exists_time_combinedFactorTime_lt`, `exists_bitLength_combinedFactorTime_ge`, `tendsto_combinedFactorTime_cubic_bitLength`, `polyTime_breakthrough_forces_exponential_bitLength`, `table5_effortRatios_two_pow`, `table6_estimatedTimes_4h`, `table8_oneMinute_rsa1024_gt_14_years`, `table8_oneMinute_rsa2048_gt_16_billion_years` |
+| Sections 4.3, 5, 6 & Tables 5, 6, 8 | `effortRatio`, `effortRatioApprox`, `estimatedFactorTime`, `estimatedFactorTimeApprox`, `combinedFactorTime`, `combinedFactorTime_ge_iff`, `exists_time_combinedFactorTime_lt`, `exists_bitLength_combinedFactorTime_ge`, `tendsto_combinedFactorTime_cubic_bitLength`, `polyTime_breakthrough_forces_exponential_bitLength`, `gnfsEffort_bitLength_512_bounds`..`gnfsEffort_bitLength_2048_bounds`, `gnfsEffortApprox_bitLength_512_bounds`..`gnfsEffortApprox_bitLength_2048_bounds`, `table5_effortRatios_two_pow`, `table5_effortRatios_bitLength`, `table5_effortRatios_approx_bitLength`, `table6_estimatedTimes_4h`, `table6_estimatedTimes_4h_bitLength`, `table6_estimatedTimes_4h_approx_bitLength`, `table8_oneMinute_rsa768_bounds`, `table8_oneMinute_rsa1024_gt_14_years`, `table8_oneMinute_rsa1024_bitLength_bounds`, `table8_oneMinute_rsa1024_worstCase_lt_14_years`, `table8_oneMinute_rsa1024_gt_14_years_of_sq_le`, `table8_oneMinute_rsa2048_gt_16_billion_years`, `table8_oneMinute_rsa2048_approx_gt_16_billion_years`, `table5_table6_table8_rounded_calibration` |
 | Table 7 & Section 5 (see Formalization Notes) | `table7_row1_2015`..`table7_row3_2018`, `table7_row4_2021_disproof`..`table7_row8_2111_disproof`, `table7_corrected_halving_schedule`, `table7_one_minute_threshold`, `table7_inverse_linear_artifact` |
-| Table 2 & Section 3.2 (see Formalization Notes) | `table2_rsa155_extrapolation_disproof` |
+| Table 2 & Section 3.2 (see Formalization Notes) | `table2_mpqs_to_nfs_factor`, `table2_rsa155_extrapolation_disproof` |
 | Section 5 (see Formalization Notes) | `section5_year_diff_2039_2018` |
 
 ## Formalization Notes
@@ -117,10 +117,22 @@ repairs under standard Lean axioms:
    The prose states "by the year 2039, just 22 years away (from 2018)", whereas
    `2039 - 2018 = 21 ≠ 22` (`section5_year_diff_2039_2018`).
 
-4. **Table 5, 6, and 8 benchmark calibration note:**
-   In Table 5, the preprint evaluates Equation (4) on the specific RSA
-   Factoring Challenge moduli (which are slightly below `2^b`) using the rounded constant
-   `c = 1.923`. In `NumericalTables.lean`, we prove interval bounds using the exact GNFS constant
-   `c = (64 / 9)^(1 / 3)` both at the canonical powers `2^b` and uniformly over every `b`-bit
-   modulus `n ∈ [2^(b - 1), 2^b]`, confirming the paper's key thresholds (`> 14` years for
-   RSA-1024 and `> 16` billion years for every 2048-bit modulus when RSA-512 takes 1 minute).
+4. **Tables 5, 6, and 8 benchmark calibration note:**
+   In Table 5, the preprint evaluates Equation (4) using the rounded constant `c = 1.923`
+   (`gnfsEffortApprox`, `effortRatioApprox`, `estimatedFactorTimeApprox`) on the specific RSA
+   Factoring Challenge moduli (`RSA-512`, `RSA-768`, `RSA-1024`, `RSA-2048`), whose exact decimal
+   digits are not listed in the preprint and lie strictly inside the bit-length intervals
+   `[2^(b - 1), 2^b]`. In `NumericalTables.lean`, we verify both exact `c = (64 / 9)^(1 / 3)` and
+   rounded `c = 1.923` bounds uniformly over every `b`-bit modulus `n ∈ [2^(b - 1), 2^b]`
+   (`table5_effortRatios_bitLength`, `table6_estimatedTimes_4h_bitLength`,
+   `table8_oneMinute_rsa768_bounds`, `table8_oneMinute_rsa1024_bitLength_bounds`,
+   `table8_oneMinute_rsa2048_gt_16_billion_years`, and their `*_approx*` counterparts), showing
+   that every displayed entry in Tables 5, 6, and 8 lies inside these uniform `b`-bit enclosures
+   and that matching Table 5's four rounded `L` values reproduces all Table 5/6/8 ratios and times
+   (`table5_table6_table8_rounded_calibration`). For the RSA-1024 `> 14`-year threshold in Table 8,
+   evaluating at the worst-case box corner `(n₅₁₂, n₁₀₂₄) = (2^512, 2^1023)` yields strictly less
+   than `14` years (`table8_oneMinute_rsa1024_worstCase_lt_14_years`, `≈ 13.89` yr), whereas under
+   the comparable bit-scaling condition `n₅₁₂ ^ 2 ≤ n₁₀₂₄` (satisfied by `(2^512, 2^1024)`,
+   `(2^511, 2^1023)`, and Challenge moduli), 1-minute RSA-512 implies `> 14` years uniformly
+   (`table8_oneMinute_rsa1024_gt_14_years_of_sq_le`).
+

@@ -23,7 +23,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Leaky Markov Chains (Section 3, Theorem 3.2)
 
-This module formalizes Theorem 3.2 (`\label{coupling}`, `main.tex:256-260`, attributed to
+This module formalizes Theorem 3.2 (`main.tex:256-260`, attributed to
 Crosson–Harrow 2016) of Thiago Bergamaschi, *Simulated Quantum Annealing is Efficient on the Spike
 Hamiltonian* (`arXiv:2011.15094`):
 

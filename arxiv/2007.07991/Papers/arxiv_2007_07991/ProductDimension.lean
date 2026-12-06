@@ -62,7 +62,7 @@ namespace Papers.arxiv_2007_07991
 
 /-! ### Theorem 2.7(i)–(iv) and (vi): Core Hausdorff Dimension Properties -/
 
-/-- Theorem 2.7(i) (`main.tex:169`): for any $C \subseteq \mathbb{R}^n$,
+/-- Theorem 2.7(i) (label: `Theorem2.7`, `main.tex:169`): for any $C \subseteq \mathbb{R}^n$,
 $0 \le \dim_H(C) \le n$. -/
 theorem dimH_mem_Icc_euclidean (n : ℕ) (C : Set (EuclideanSpace ℝ (Fin n))) :
     (0 : ℝ≥0∞) ≤ dimH C ∧ dimH C ≤ (n : ℝ≥0∞) := by
@@ -72,13 +72,14 @@ theorem dimH_mem_Icc_euclidean (n : ℕ) (C : Set (EuclideanSpace ℝ (Fin n))) 
       Real.dimH_univ_eq_finrank (EuclideanSpace ℝ (Fin n))
     _ = (n : ℝ≥0∞) := by simp
 
-/-- Theorem 2.7(ii) (`main.tex:170`): monotonicity of Hausdorff dimension under inclusion. -/
+/-- Theorem 2.7(ii) (label: `Theorem2.7`, `main.tex:170`): monotonicity of Hausdorff dimension
+under inclusion. -/
 theorem dimH_mono_subset {X : Type*} [EMetricSpace X] {C₁ C₂ : Set X} (hsub : C₁ ⊆ C₂) :
     dimH C₁ ≤ dimH C₂ :=
   dimH_mono hsub
 
-/-- Theorem 2.7(iii) (`main.tex:171`, $\mathbb{R}$): affine invariance of Hausdorff dimension under
-$x \mapsto c x + d$ for $c \ne 0$. -/
+/-- Theorem 2.7(iii) (label: `Theorem2.7`, `main.tex:171`, $\mathbb{R}$): affine invariance of
+Hausdorff dimension under $x \mapsto c x + d$ for $c \ne 0$. -/
 theorem dimH_affine_image_real {c : ℝ} (hc : c ≠ 0) (d : ℝ) (C : Set ℝ) :
     dimH ((fun x : ℝ ↦ c * x + d) '' C) = dimH C := by
   let f : ℝ → ℝ := fun x ↦ c * x + d
@@ -112,8 +113,8 @@ theorem dimH_affine_image_real {c : ℝ} (hc : c ≠ 0) (d : ℝ) (C : Set ℝ) 
   calc dimH C = dimH (g '' (f '' C)) := by rw [hinv]
     _ ≤ dimH (f '' C) := hg.dimH_image_le _
 
-/-- Theorem 2.7(iii) (`main.tex:171`, $\mathbb{R}^n$): affine invariance of Hausdorff dimension
-under $x \mapsto c \cdot x + d$ for $c \ne 0$. -/
+/-- Theorem 2.7(iii) (label: `Theorem2.7`, `main.tex:171`, $\mathbb{R}^n$): affine invariance of
+Hausdorff dimension under $x \mapsto c \cdot x + d$ for $c \ne 0$. -/
 theorem dimH_affine_image_euclidean {n : ℕ} {c : ℝ} (hc : c ≠ 0)
     (d : EuclideanSpace ℝ (Fin n)) (C : Set (EuclideanSpace ℝ (Fin n))) :
     dimH ((fun x ↦ c • x + d) '' C) = dimH C := by
@@ -219,14 +220,15 @@ theorem dimH_diag_affine_image_euclidean {n : ℕ} (c : Fin n → ℝ) (hc : ∀
   calc dimH C = dimH (g '' (f '' C)) := by rw [hinv]
     _ ≤ dimH (f '' C) := hg.dimH_image_le _
 
-/-- Theorem 2.7(iv) (`main.tex:172`): countable stability of Hausdorff dimension. -/
+/-- Theorem 2.7(iv) (label: `Theorem2.7`, `main.tex:172`): countable stability of Hausdorff
+dimension. -/
 theorem dimH_iUnion_countable {X : Type*} [EMetricSpace X] {ι : Type*} [Countable ι]
     (C : ι → Set X) :
     dimH (⋃ i, C i) = ⨆ i, dimH (C i) :=
   dimH_iUnion C
 
-/-- Theorem 2.7(vi) (`main.tex:174`): any subset $C \subseteq \mathbb{R}^n$ with positive
-$n$-dimensional Lebesgue measure $\lambda_n(C) > 0$ has $\dim_H(C) = n$. -/
+/-- Theorem 2.7(vi) (label: `Theorem2.7`, `main.tex:174`): any subset $C \subseteq \mathbb{R}^n$
+with positive $n$-dimensional Lebesgue measure $\lambda_n(C) > 0$ has $\dim_H(C) = n$. -/
 theorem dimH_eq_finrank_of_volume_pos {n : ℕ} {C : Set (EuclideanSpace ℝ (Fin n))}
     (hvol : 0 < volume C) :
     dimH C = (n : ℝ≥0∞) := by
@@ -399,8 +401,8 @@ private lemma exists_frostman_measure_geometricCantor {s : ℕ} (hs : 1 ≤ s) {
                 ENNReal.ofReal_toReal hne_top]
               ring
 
-/-- Lower bound in Theorem 2.7(v): for a finite product of geometric Uniform Cantor sets
-$C_j = C_{\{\beta_n(s_j,\beta_j,l_j)\}}(s_j, l_j)$ in $\mathbb{R}^n$,
+/-- Lower bound in Theorem 2.7(v) (label: `Theorem2.7`, `main.tex:173`): for a finite product of
+geometric Uniform Cantor sets $C_j = C_{\{\beta_n(s_j,\beta_j,l_j)\}}(s_j, l_j)$ in $\mathbb{R}^n$,
 $\sum_{j=1}^n \dim_H(C_j) \le \dim_H(\prod_{j=1}^n C_j)$. -/
 theorem sum_le_dimH_euclideanBox_geometricCantor {n : ℕ} (s : Fin n → ℕ) (hs : ∀ j, 1 ≤ s j)
     (β l : Fin n → ℝ) (hβ0 : ∀ j, 0 < β j) (hβ1 : ∀ j, β j < 1 / (s j + 1 : ℝ))
@@ -693,8 +695,8 @@ private lemma exists_dyadic_cover_geometricCantor {s : ℕ} (hs : 1 ≤ s) {β l
           rw [hcast]
           exact hx01.2
 
-/-- Upper bound in Theorem 2.7(v): for a finite product of geometric Uniform Cantor sets
-$C_j = C_{\{\beta_n(s_j,\beta_j,l_j)\}}(s_j, l_j)$ in $\mathbb{R}^n$,
+/-- Upper bound in Theorem 2.7(v) (label: `Theorem2.7`, `main.tex:173`): for a finite product of
+geometric Uniform Cantor sets $C_j = C_{\{\beta_n(s_j,\beta_j,l_j)\}}(s_j, l_j)$ in $\mathbb{R}^n$,
 $\dim_H(\prod_{j=1}^n C_j) \le \sum_{j=1}^n \dim_H(C_j)$. -/
 theorem dimH_euclideanBox_geometricCantor_le {n : ℕ} (s : Fin n → ℕ) (hs : ∀ j, 1 ≤ s j)
     (β l : Fin n → ℝ) (hβ0 : ∀ j, 0 < β j) (hβ1 : ∀ j, β j < 1 / (s j + 1 : ℝ))
@@ -829,9 +831,10 @@ theorem dimH_euclideanBox_geometricCantor_le {n : ℕ} (s : Fin n → ℕ) (hs :
                     norm_num
                   rw [hcancel, mul_one])
 
-/-- Theorem 2.7(v) (`main.tex:173`, geometric Uniform Cantor factors): Hausdorff dimension of a
-finite product of geometric Uniform Cantor sets in $\mathbb{R}^n$ equals the sum of the
-coordinate Hausdorff dimensions: $\dim_H(\prod_{j=1}^n C_j) = \sum_{j=1}^n \dim_H(C_j)$. -/
+/-- Theorem 2.7(v) (label: `Theorem2.7`, `main.tex:173`, geometric Uniform Cantor factors):
+Hausdorff dimension of a finite product of geometric Uniform Cantor sets in $\mathbb{R}^n$ equals
+the sum of the coordinate Hausdorff dimensions:
+$\dim_H(\prod_{j=1}^n C_j) = \sum_{j=1}^n \dim_H(C_j)$. -/
 theorem dimH_euclideanBox_geometricCantor {n : ℕ} (s : Fin n → ℕ) (hs : ∀ j, 1 ≤ s j)
     (β l : Fin n → ℝ) (hβ0 : ∀ j, 0 < β j) (hβ1 : ∀ j, β j < 1 / (s j + 1 : ℝ))
     (hl0 : ∀ j, 0 ≤ l j) (hl1 : ∀ j, l j < 1) :
@@ -842,10 +845,10 @@ theorem dimH_euclideanBox_geometricCantor {n : ℕ} (s : Fin n → ℕ) (hs : �
     (dimH_euclideanBox_geometricCantor_le s hs β l hβ0 hβ1 hl0 hl1)
     (sum_le_dimH_euclideanBox_geometricCantor s hs β l hβ0 hβ1 hl0 hl1)
 
-/-- Counterexample showing why literal Theorem 2.7(v) (`main.tex:173`) fails without extra
-hypotheses: choosing $C_0$ to be the middle-third Uniform Cantor set ($s = 1$, $\beta = 1/3$,
-$l = 0$) and $C_1 = \emptyset$ gives $\dim_H(C_0 \times C_1) = 0 \ne \frac{\log 2}{\log 3} =
-\dim_H(C_0) + \dim_H(C_1)$. -/
+/-- Counterexample showing why literal Theorem 2.7(v) (label: `Theorem2.7`, `main.tex:173`) fails
+without extra hypotheses: choosing $C_0$ to be the middle-third Uniform Cantor set ($s = 1$,
+$\beta = 1/3$, $l = 0$) and $C_1 = \emptyset$ gives $\dim_H(C_0 \times C_1) = 0 \ne
+\frac{\log 2}{\log 3} = \dim_H(C_0) + \dim_H(C_1)$. -/
 theorem not_theorem_2_7_v_unrestricted :
     ∃ C : Fin 2 → Set ℝ,
       IsRemovingSeq (geometricRemovingSeq 1 (1 / 3 : ℝ) 0) 0 ∧

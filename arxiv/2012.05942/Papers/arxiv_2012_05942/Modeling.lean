@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Chin-Wei Huang, Ricky T. Q. Chen, Christos
    Tsirigotis, Aaron Courville, "Convex Potential Flows: Universal Probability Distributions
-   with Optimal Transport and Convex Optimization", arXiv:2012.05942 (v1),
+   with Optimal Transport and Convex Optimization", arXiv:2012.05942 (v2),
    https://arxiv.org/abs/2012.05942. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -40,15 +40,17 @@ import TauCeti.Analysis.Convex.Subdifferential
 import TauCeti.Analysis.InnerProductSpace.Spectrum
 
 /-!
-# Modeling, Inversion, Change of Variables, and Gradient Estimators (`arXiv:2012.05942v1`)
+# Modeling, Inversion, Change of Variables, and Gradient Estimators (`arXiv:2012.05942v2`)
 
-Formalization of Sections 2 (`eq:cov`) and 3 (`sec:cpflow`: §3.1 `sec:modeling`, §3.2
-`sec:grad_estimator`, and §3.3 `sec:connection`) of `arXiv:2012.05942v1` under standard Lean
-axioms.
+Formalization of Section 2 (Equation (1), `main.tex:146-151`), Section 3 (`main.tex:210-454`:
+§3.1 Modeling, §3.2 Log-Determinant Gradient Estimator, and §3.3 Connections to Other Normalizing
+Flows), and Appendix A (`appendix/invertibility.tex:1-27`) of `arXiv:2012.05942v2` under standard
+Lean axioms.
 
 ## Main declarations
 
-- **§3.1 Invertibility, Convex Conjugate Minimization, and Inversion (`alg:invert`)**:
+- **§3.1 & Appendix A Invertibility, Convex Conjugate Minimization, and Inversion
+  (Algorithm 1, `main.tex:274-308`; `appendix/invertibility.tex:1-27`)**:
   - `Papers.arxiv_2012_05942.inner_cpFlow_sub_ge`,
     `Papers.arxiv_2012_05942.mul_norm_sub_le_norm_cpFlow_sub`,
     `Papers.arxiv_2012_05942.injective_cpFlow`: strong monotonicity, inverse-Lipschitz bound,
@@ -62,18 +64,25 @@ axioms.
     `Papers.arxiv_2012_05942.cpFlowInv_eq_gradient_fenchelConjugate`: inverse map `f_α⁻¹` and
     its identification with the gradient of the Fenchel conjugate `F_α^*` (Footnote 1).
   - `Papers.arxiv_2012_05942.isMinOn_sum_cpConjugateLoss_iff`: batch-summed inversion
-    optimality equivalence (`alg:invert`).
+    optimality equivalence (Algorithm 1, `main.tex:306`).
   - `Papers.arxiv_2012_05942.isSymmetric_fderiv_cpFlow`,
     `Papers.arxiv_2012_05942.inner_fderiv_cpFlow_ge`,
     `Papers.arxiv_2012_05942.fderiv_cpFlow_loewner_ge`,
     `Papers.arxiv_2012_05942.det_fderiv_cpFlow_pos`: Hessian symmetry, Loewner lower bound
     `H_{F_α}(x) ≥ α I`, and positive Jacobian determinant.
-- **§2 Change-of-Variables Density Formula (`eq:cov`)**:
+  - `Papers.arxiv_2012_05942.injective_gradient_of_strictConvexOn`,
+    `Papers.arxiv_2012_05942.not_posDef_hessian_quartic_zero`,
+    `Papers.arxiv_2012_05942.bijective_gradient_of_strongConvexOn`,
+    `Papers.arxiv_2012_05942.gradient_fenchelConjugate_gradient_of_strongConvexOn`: general
+    strict-convexity injectivity, quartic counterexample to Appendix A line 7's Hessian
+    positive-definiteness claim, and general strong-convexity bijectivity and Fenchel-conjugate
+    inversion.
+- **§2 Change-of-Variables Density Formula (Equation (1), `main.tex:146-151`)**:
   - `Papers.arxiv_2012_05942.cpFlowDensity`,
     `Papers.arxiv_2012_05942.map_cpFlow_withDensity_eq`,
     `Papers.arxiv_2012_05942.cpFlowDensity_apply_cpFlow`,
     `Papers.arxiv_2012_05942.cpFlowDensity_eq_det_fderiv_inv`: Lebesgue pushforward density of
-    `cpFlow α F` in both inverse-Jacobian and forward-Jacobian forms of `eq:cov`.
+    `cpFlow α F` in both inverse-Jacobian and forward-Jacobian forms of Equation (1).
 - **§3.2 Unbiased `∇_θ log det H(θ)` Estimator, Quadratic Optimization, and CG Surrogate**:
   - `Papers.arxiv_2012_05942.hasDerivAt_log_det`,
     `Papers.arxiv_2012_05942.deriv_log_det_eq_inv_det_mul_deriv_det`,
@@ -81,50 +90,61 @@ axioms.
     `Papers.arxiv_2012_05942.adjugate_trace_eq_inv_trace`,
     `Papers.arxiv_2012_05942.trace_inv_mul_eq_integral_hutchinsonEst_rademacher`,
     `Papers.arxiv_2012_05942.deriv_log_det_eq_integral_rademacher`: full four-step chain of
-    `eq:ldj_grad_estimator`.
+    Equation (3) (`main.tex:346-355`).
   - `Papers.arxiv_2012_05942.cgQuadObj`,
     `Papers.arxiv_2012_05942.isMinOn_cgQuadObj_iff`,
     `Papers.arxiv_2012_05942.existsUnique_isMinOn_cgQuadObj`: quadratic optimization identity
-    `arg min_z {1/2 zᵀ H z - vᵀ z} = H⁻¹ v` (`eq:quad_opt`).
+    `arg min_z {1/2 zᵀ H z - vᵀ z} = H⁻¹ v` (Equation (4), `main.tex:364-366`).
   - `Papers.arxiv_2012_05942.cgIterate_eq_inv_mulVec`,
     `Papers.arxiv_2012_05942.energyNorm_cgIterate_rate`,
     `Papers.arxiv_2012_05942.hasDerivAt_cgSurrogateObj`,
     `Papers.arxiv_2012_05942.integral_deriv_cgSurrogateObj_eq_deriv_log_det`: finite-step CG
     exactness, exponential `H`-norm rate, stop-gradient surrogate derivative, and unbiasedness
-    (`alg:logdet_grad`).
-- **§3.3 Connections to Sylvester Flow and 1D Sigmoidal Flow**:
+    (Algorithm 2, `main.tex:374-404`).
+- **§3.3 Connections to Sylvester Flow and 1D Sigmoidal Flow (Equations (5)–(6))**:
   - `Papers.arxiv_2012_05942.cpFlow_one_ficnnPotential_sylvester`: Sylvester-flow coordinate
-    representation `x + W₁ᵀ diag(w₂⁺) s'(W₁ x + b₁)`.
+    representation `x + W₁ᵀ diag(w₂⁺) s'(W₁ x + b₁)` (Equation (5), `main.tex:419-421`).
   - `Papers.arxiv_2012_05942.softplusPotential1D`,
     `Papers.arxiv_2012_05942.deriv_softplusPotential1D`,
     `Papers.arxiv_2012_05942.deriv_softplusPotential1D_eq_abs_sign`,
     `Papers.arxiv_2012_05942.monotone_deriv_softplusPotential1D`: 1D sigmoidal flow derivative
-    and absolute-value/sign reparameterization with exact shift constant.
+    and absolute-value/sign reparameterization with exact shift constant (Equation (6),
+    `main.tex:431-434`).
 
 ## Source correspondence
 
-- `main.tex` §2 (`eq:cov`, lines 146–151): `cpFlowDensity`, `map_cpFlow_withDensity_eq`,
+- Section 2, Equation (1) (`main.tex:146-151`): `cpFlowDensity`, `map_cpFlow_withDensity_eq`,
   `cpFlowDensity_apply_cpFlow`, `cpFlowDensity_eq_det_fderiv_inv`.
-- `main.tex` §3.1 (`sec:modeling`, `alg:invert`, Footnote 1, lines 293–308):
-  `inner_cpFlow_sub_ge`, `mul_norm_sub_le_norm_cpFlow_sub`, `injective_cpFlow`,
-  `isMinOn_cpConjugateLoss_iff`, `existsUnique_isMinOn_cpConjugateLoss`, `surjective_cpFlow`,
-  `bijective_cpFlow`, `cpFlowInv`, `cpFlowEquiv`, `cpFlowInv_eq_gradient_fenchelConjugate`,
-  `isMinOn_sum_cpConjugateLoss_iff`, `isSymmetric_fderiv_cpFlow`, `inner_fderiv_cpFlow_ge`,
-  `fderiv_cpFlow_loewner_ge`, `det_fderiv_cpFlow_pos`.
-- `main.tex` §3.2 (`sec:grad_estimator`, `eq:ldj_grad_estimator`, `eq:quad_opt`,
-  `alg:logdet_grad`, lines 344–404): `hasDerivAt_log_det`,
+- Section 3.1, Algorithm 1 & Footnote 1 (`main.tex:292-308`): `inner_cpFlow_sub_ge`,
+  `mul_norm_sub_le_norm_cpFlow_sub`, `injective_cpFlow`, `isMinOn_cpConjugateLoss_iff`,
+  `existsUnique_isMinOn_cpConjugateLoss`, `surjective_cpFlow`, `bijective_cpFlow`, `cpFlowInv`,
+  `cpFlowEquiv`, `cpFlowInv_eq_gradient_fenchelConjugate`, `isMinOn_sum_cpConjugateLoss_iff`,
+  `isSymmetric_fderiv_cpFlow`, `inner_fderiv_cpFlow_ge`, `fderiv_cpFlow_loewner_ge`,
+  `det_fderiv_cpFlow_pos`.
+- Appendix A (`appendix/invertibility.tex:5-27`): `injective_gradient_of_strictConvexOn`,
+  `not_posDef_hessian_quartic_zero`, `surjective_gradient_of_strongConvexOn`,
+  `bijective_gradient_of_strongConvexOn`, `hasGradientAt_fenchelConjugate_of_strongConvexOn`,
+  `gradient_fenchelConjugate_gradient_of_strongConvexOn`.
+- Section 3.2, Equations (3)–(4) & Algorithm 2 (`main.tex:344-404`): `hasDerivAt_log_det`,
   `deriv_log_det_eq_inv_det_mul_deriv_det`, `inv_det_mul_deriv_det_eq_adjugate_trace`,
   `adjugate_trace_eq_inv_trace`, `trace_inv_mul_eq_integral_hutchinsonEst_rademacher`,
   `deriv_log_det_eq_integral_rademacher`, `cgQuadObj`, `isMinOn_cgQuadObj_iff`,
   `existsUnique_isMinOn_cgQuadObj`, `cgIterate_eq_inv_mulVec`, `energyNorm_cgIterate_rate`,
   `hasDerivAt_cgSurrogateObj`, `integral_deriv_cgSurrogateObj_eq_deriv_log_det`.
-- `main.tex` §3.3 (`sec:connection`, lines 412–440): `cpFlow_one_ficnnPotential_sylvester`,
+- Section 3.3, Equations (5)–(6) (`main.tex:412-440`): `cpFlow_one_ficnnPotential_sylvester`,
   `softplusPotential1D`, `deriv_softplusPotential1D`, `deriv_softplusPotential1D_eq_abs_sign`,
   `monotone_deriv_softplusPotential1D`.
 
 ## Formalization Notes
 
-None in this file.
+In Appendix A (`appendix/invertibility.tex:7`), the proof that strict convexity implies injectivity
+of `∇ F` asserts that a `C^2` strictly convex function has a symmetric positive-definite Hessian
+everywhere (`zᵀ H z > 0`). For `F(x) = x₀⁴ + x₁⁴` on `ℝ²` (`not_posDef_hessian_quartic_zero`),
+`F` is `C^2` and strictly convex, yet its Hessian at `0` vanishes identically. Nevertheless,
+strict convexity and differentiability directly imply strict monotonicity and injectivity of `∇ F`
+(`injective_gradient_of_strictConvexOn`), and strong convexity implies global bijectivity and
+`∇ F* = (∇ F)⁻¹` (`bijective_gradient_of_strongConvexOn`,
+`gradient_fenchelConjugate_gradient_of_strongConvexOn`). See `README.md` (`## Formalization Notes`).
 -/
 
 public section
@@ -570,7 +590,257 @@ private lemma fderivCpFlowEquiv_coe [FiniteDimensional ℝ E] {α : ℝ} (hα : 
 
 end ModelingInversion
 
-/-! ### 3. Change-of-Variables Density Formula (§2, `eq:cov`) -/
+/-! ### 2b. General Strict and Strong Convexity Invertibility (Appendix A) -/
+
+section AppendixAInvertibility
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- **Appendix A** (`appendix/invertibility.tex:6-12`): for any differentiable strictly convex
+potential `F : E → ℝ`, the gradient map `gradient F` is strictly monotone on `E`:
+`0 < ⟪gradient F x₁ - gradient F x₂, x₁ - x₂⟫_ℝ` whenever `x₁ ≠ x₂`. -/
+theorem inner_gradient_sub_pos_of_strictConvexOn [CompleteSpace E] {F : E → ℝ}
+    (hF_conv : StrictConvexOn ℝ Set.univ F) (hF_diff : Differentiable ℝ F)
+    {x₁ x₂ : E} (hne : x₁ ≠ x₂) :
+    0 < ⟪gradient F x₁ - gradient F x₂, x₁ - x₂⟫_ℝ := by
+  have hiff :=
+    (PaperLib.Optimization.FirstOrder.strictConvexOn_iff_inner_sub_pos_of_hasGradientAt
+      (s := Set.univ) convex_univ (fun x _ ↦ (hF_diff x).hasGradientAt)).mp hF_conv
+  exact hiff x₂ (mem_univ x₂) x₁ (mem_univ x₁) hne.symm
+
+/-- **Appendix A** (`appendix/invertibility.tex:6`): any differentiable strictly convex
+potential `F : E → ℝ` has a globally injective gradient map `gradient F` (holding without
+requiring positive definiteness of the Hessian everywhere). -/
+theorem injective_gradient_of_strictConvexOn [CompleteSpace E] {F : E → ℝ}
+    (hF_conv : StrictConvexOn ℝ Set.univ F) (hF_diff : Differentiable ℝ F) :
+    Function.Injective (gradient F) := by
+  intro x₁ x₂ heq
+  by_contra hne
+  have hpos := inner_gradient_sub_pos_of_strictConvexOn hF_conv hF_diff hne
+  rw [heq, sub_self, inner_zero_left] at hpos
+  exact lt_irrefl 0 hpos
+
+private noncomputable def coordProj2 (i : Fin 2) : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ :=
+  (ContinuousLinearMap.proj i).comp (EuclideanSpace.equiv (Fin 2) ℝ).toContinuousLinearMap
+
+private lemma hasDerivAt_pow_four (t : ℝ) :
+    HasDerivAt (fun s : ℝ ↦ s ^ 4) (4 * t ^ 3) t := by
+  simpa using hasDerivAt_pow 4 t
+
+private lemma strictConvexOn_pow_four :
+    StrictConvexOn ℝ Set.univ (fun t : ℝ ↦ t ^ 4) := by
+  rw [PaperLib.Optimization.FirstOrder.strictConvexOn_iff_strictMono_deriv hasDerivAt_pow_four]
+  intro a b hab
+  have hodd : Odd 3 := by decide
+  exact mul_lt_mul_of_pos_left (hodd.strictMono_pow hab) (by norm_num)
+
+private lemma hasGradientAt_quartic2 (x : EuclideanSpace ℝ (Fin 2)) :
+    HasGradientAt (fun z : EuclideanSpace ℝ (Fin 2) ↦ z 0 ^ 4 + z 1 ^ 4)
+      (!₂[4 * x 0 ^ 3, 4 * x 1 ^ 3] : EuclideanSpace ℝ (Fin 2)) x := by
+  rw [hasGradientAt_iff_hasFDerivAt]
+  have h01 :=
+    (((coordProj2 0).hasFDerivAt (x := x)).pow 4).add
+      (((coordProj2 1).hasFDerivAt (x := x)).pow 4)
+  refine h01.congr_fderiv ?_
+  ext v
+  simp [coordProj2, PiLp.inner_apply, Fin.sum_univ_two]
+  ring
+
+/-- **Appendix A Hessian counterexample** (`appendix/invertibility.tex:7`): on
+`EuclideanSpace ℝ (Fin 2)`, the smooth quartic potential `F(x) = x₀⁴ + x₁⁴` is `C^2` and
+strictly convex (and hence `gradient F` is injective), yet its Hessian vanishes identically at `0`,
+refuting the claim that every `C^2` strictly convex function has a positive-definite Hessian. -/
+theorem not_posDef_hessian_quartic_zero :
+    let F : EuclideanSpace ℝ (Fin 2) → ℝ := fun x ↦ x 0 ^ 4 + x 1 ^ 4
+    ContDiff ℝ 2 F ∧ StrictConvexOn ℝ Set.univ F ∧ Function.Injective (gradient F) ∧
+      fderiv ℝ (gradient F) 0 = 0 ∧
+        ∀ v : EuclideanSpace ℝ (Fin 2), ¬ 0 < ⟪v, fderiv ℝ (gradient F) 0 v⟫_ℝ := by
+  intro F
+  have hcont : ContDiff ℝ 2 F :=
+    ((coordProj2 0).contDiff.pow 4).add ((coordProj2 1).contDiff.pow 4)
+  have hsc : StrictConvexOn ℝ Set.univ F := by
+    refine ⟨convex_univ, fun x _ y _ hxy a b ha hb hab ↦ ?_⟩
+    have hcoord : x 0 ≠ y 0 ∨ x 1 ≠ y 1 := by
+      by_contra h
+      push Not at h
+      refine hxy (PiLp.ext fun i ↦ ?_)
+      fin_cases i
+      · exact h.1
+      · exact h.2
+    have hconv4 := strictConvexOn_pow_four.convexOn
+    rcases hcoord with h0 | h1
+    · have hs0 := strictConvexOn_pow_four.2 (mem_univ (x 0)) (mem_univ (y 0)) h0 ha hb hab
+      have hc1 := hconv4.2 (mem_univ (x 1)) (mem_univ (y 1)) ha.le hb.le hab
+      simp only [smul_eq_mul] at hs0 hc1
+      simp only [F, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
+      linarith
+    · have hc0 := hconv4.2 (mem_univ (x 0)) (mem_univ (y 0)) ha.le hb.le hab
+      have hs1 := strictConvexOn_pow_four.2 (mem_univ (x 1)) (mem_univ (y 1)) h1 ha hb hab
+      simp only [smul_eq_mul] at hc0 hs1
+      simp only [F, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
+      linarith
+  have hdiff : Differentiable ℝ F := fun x ↦ (hasGradientAt_quartic2 x).differentiableAt
+  have hinj : Function.Injective (gradient F) := injective_gradient_of_strictConvexOn hsc hdiff
+  have hgrad_eq : gradient F = fun x : EuclideanSpace ℝ (Fin 2) ↦
+      (!₂[4 * x 0 ^ 3, 4 * x 1 ^ 3] : EuclideanSpace ℝ (Fin 2)) :=
+    funext fun x ↦ (hasGradientAt_quartic2 x).gradient
+  have hfderiv0 : fderiv ℝ (gradient F) 0 = 0 := by
+    rw [hgrad_eq]
+    have h0 : HasFDerivAt (𝕜 := ℝ) (fun x : EuclideanSpace ℝ (Fin 2) ↦ x 0 ^ 3) 0 0 := by
+      refine (((coordProj2 0).hasFDerivAt
+        (x := (0 : EuclideanSpace ℝ (Fin 2)))).pow 3).congr_fderiv ?_
+      simp [coordProj2]
+    have h1 : HasFDerivAt (𝕜 := ℝ) (fun x : EuclideanSpace ℝ (Fin 2) ↦ x 1 ^ 3) 0 0 := by
+      refine (((coordProj2 1).hasFDerivAt
+        (x := (0 : EuclideanSpace ℝ (Fin 2)))).pow 3).congr_fderiv ?_
+      simp [coordProj2]
+    have hvec : HasFDerivAt (𝕜 := ℝ) (fun x : EuclideanSpace ℝ (Fin 2) ↦
+        (!₂[4 * x 0 ^ 3, 4 * x 1 ^ 3] : EuclideanSpace ℝ (Fin 2))) 0 0 := by
+      let e0 : EuclideanSpace ℝ (Fin 2) := !₂[(1 : ℝ), 0]
+      let e1 : EuclideanSpace ℝ (Fin 2) := !₂[0, (1 : ℝ)]
+      have hc0 := (h0.const_mul 4).smul_const e0
+      have hc1 := (h1.const_mul 4).smul_const e1
+      convert hc0.add hc1 using 1
+      · ext x i
+        fin_cases i <;> simp [e0, e1]
+      · simp
+    exact hvec.fderiv
+  refine ⟨hcont, hsc, hinj, hfderiv0, fun v ↦ ?_⟩
+  rw [hfderiv0, zero_apply, inner_zero_right]
+  exact lt_irrefl 0
+
+private lemma strongConvexOn_sub_inner {α : ℝ} {F : E → ℝ}
+    (hF_sc : StrongConvexOn Set.univ α F) (y : E) :
+    StrongConvexOn Set.univ α (fun x ↦ F x - ⟪y, x⟫_ℝ) := by
+  rw [strongConvexOn_iff_convex] at hF_sc ⊢
+  refine (hF_sc.add (convexOn_neg_inner_left y)).congr fun x _ ↦ ?_
+  simp only [Pi.add_apply]
+  ring
+
+/-- First-order optimality condition for strongly convex Fenchel inversion: `x` globally minimizes
+`z ↦ F z - ⟪y, z⟫_ℝ` if and only if `gradient F x = y`. -/
+theorem isMinOn_sub_inner_iff_gradient_eq [CompleteSpace E] {α : ℝ} (hα : 0 ≤ α) {F : E → ℝ}
+    (hF_sc : StrongConvexOn Set.univ α F) (hF_diff : Differentiable ℝ F) (y x : E) :
+    IsMinOn (fun z ↦ F z - ⟪y, z⟫_ℝ) Set.univ x ↔ gradient F x = y := by
+  have hconv : ConvexOn ℝ Set.univ (fun z ↦ F z - ⟪y, z⟫_ℝ) :=
+    (strongConvexOn_sub_inner hF_sc y).convexOn fun r ↦
+      mul_nonneg (div_nonneg hα zero_le_two) (sq_nonneg r)
+  have hgrad : ∀ z : E, HasGradientAt (fun w ↦ F w - ⟪y, w⟫_ℝ) (gradient F z - y) z := by
+    intro z
+    rw [hasGradientAt_iff_hasFDerivAt]
+    have h1 := hasGradientAt_iff_hasFDerivAt.mp (hF_diff z).hasGradientAt
+    have h2 : HasFDerivAt (fun w : E ↦ ⟪y, w⟫_ℝ) (InnerProductSpace.toDual ℝ E y) z := by
+      rw [toDual_eq_innerSL_real y]
+      exact (innerSL ℝ y).hasFDerivAt (x := z)
+    have hsub := h1.sub h2
+    rw [← map_sub] at hsub
+    exact hsub.congr_of_eventuallyEq (Filter.Eventually.of_forall fun _ ↦ rfl)
+  rw [PaperLib.Optimization.FirstOrder.isMinOn_iff_gradient_eq_zero_of_convexOn hconv hgrad,
+    sub_eq_zero]
+
+/-- **Appendix A** (`appendix/invertibility.tex:14-20`): for any `α > 0`, a differentiable
+`α`-strongly convex potential `F : E → ℝ` on a finite-dimensional real inner product space has a
+surjective gradient map `gradient F`. -/
+theorem surjective_gradient_of_strongConvexOn [FiniteDimensional ℝ E] {α : ℝ} (hα : 0 < α)
+    {F : E → ℝ} (hF_sc : StrongConvexOn Set.univ α F) (hF_diff : Differentiable ℝ F) :
+    Function.Surjective (gradient F) := fun y ↦ by
+  obtain ⟨xStar, hxStar, _⟩ :=
+    PaperLib.Optimization.FirstOrder.existsUnique_isMinOn_of_strongConvexOn hα
+      (strongConvexOn_sub_inner hF_sc y)
+  exact ⟨xStar, (isMinOn_sub_inner_iff_gradient_eq hα.le hF_sc hF_diff y xStar).mp hxStar⟩
+
+/-- **Appendix A** (`appendix/invertibility.tex:14-20`): for any `α > 0`, a differentiable
+`α`-strongly convex potential `F : E → ℝ` on a finite-dimensional real inner product space has a
+globally bijective gradient map `gradient F`. -/
+theorem bijective_gradient_of_strongConvexOn [FiniteDimensional ℝ E] {α : ℝ} (hα : 0 < α)
+    {F : E → ℝ} (hF_sc : StrongConvexOn Set.univ α F) (hF_diff : Differentiable ℝ F) :
+    Function.Bijective (gradient F) := by
+  refine ⟨fun x₁ x₂ heq ↦ ?_, surjective_gradient_of_strongConvexOn hα hF_sc hF_diff⟩
+  have hiff :=
+    (PaperLib.Optimization.FirstOrder.strongConvexOn_iff_inner_sub_le_of_hasGradientAt
+      (s := Set.univ) convex_univ (fun x _ ↦ (hF_diff x).hasGradientAt)).mp hF_sc
+  have hle := hiff x₂ (mem_univ x₂) x₁ (mem_univ x₁)
+  rw [heq, sub_self, inner_zero_left] at hle
+  have hnorm0 : ‖x₁ - x₂‖ ^ 2 ≤ 0 := nonpos_of_mul_nonpos_right hle hα
+  have hsq0 : ‖x₁ - x₂‖ ^ 2 = 0 := le_antisymm hnorm0 (sq_nonneg _)
+  exact sub_eq_zero.mp (norm_eq_zero.mp (sq_eq_zero_iff.mp hsq0))
+
+/-- **Appendix A** (`appendix/invertibility.tex:22-26`): for any `α > 0` and differentiable
+`α`-strongly convex potential `F : E → ℝ`, the Fenchel conjugate `F*` has gradient `x*` at `y`,
+where `x*` is the unique point with `gradient F x* = y`. -/
+theorem hasGradientAt_fenchelConjugate_of_strongConvexOn [FiniteDimensional ℝ E] {α : ℝ}
+    (hα : 0 < α) {F : E → ℝ} (hF_sc : StrongConvexOn Set.univ α F)
+    (hF_diff : Differentiable ℝ F) (y : E) :
+    ∃ xStar : E, gradient F xStar = y ∧
+      HasGradientAt
+        (fun z ↦ (TauCeti.fenchelConjugate (innerₗ E) (fun x ↦ (F x : EReal)) z).toReal)
+        xStar y := by
+  have hmono : ∀ u v : E, α * ‖u - v‖ ≤ ‖gradient F u - gradient F v‖ := fun u v ↦ by
+    by_cases h0 : u = v
+    · subst h0; simp
+    · have hpos : 0 < ‖u - v‖ := norm_pos_iff.mpr (sub_ne_zero.mpr h0)
+      have hiff :=
+        (PaperLib.Optimization.FirstOrder.strongConvexOn_iff_inner_sub_le_of_hasGradientAt
+          (s := Set.univ) convex_univ (fun x _ ↦ (hF_diff x).hasGradientAt)).mp hF_sc
+      have hle := hiff v (mem_univ v) u (mem_univ u)
+      have hcs := real_inner_le_norm (gradient F u - gradient F v) (u - v)
+      have hmul : (α * ‖u - v‖) * ‖u - v‖ ≤ ‖gradient F u - gradient F v‖ * ‖u - v‖ := by
+        nlinarith
+      exact le_of_mul_le_mul_right hmul hpos
+  let invF : E → E := fun z ↦
+    (PaperLib.Optimization.FirstOrder.existsUnique_isMinOn_of_strongConvexOn hα
+      (strongConvexOn_sub_inner hF_sc z)).choose
+  have hgrad_inv : ∀ z : E, gradient F (invF z) = z := fun z ↦
+    (isMinOn_sub_inner_iff_gradient_eq hα.le hF_sc hF_diff z (invF z)).mp
+      (PaperLib.Optimization.FirstOrder.existsUnique_isMinOn_of_strongConvexOn hα
+        (strongConvexOn_sub_inner hF_sc z)).choose_spec.1
+  have hcont_inv : Continuous invF := by
+    refine LipschitzWith.continuous (K := Real.toNNReal α⁻¹) fun z₁ z₂ ↦ ?_
+    have h := hmono (invF z₁) (invF z₂)
+    rw [hgrad_inv z₁, hgrad_inv z₂] at h
+    rw [edist_dist, edist_dist, dist_eq_norm, dist_eq_norm, ← ENNReal.ofReal_coe_nnreal,
+      Real.coe_toNNReal _ (by positivity), ← ENNReal.ofReal_mul (by positivity)]
+    exact ENNReal.ofReal_le_ofReal ((le_inv_mul_iff₀ hα).mpr h)
+  let fE : E → EReal := fun x ↦ (F x : EReal)
+  have hmem : ∀ z : E, invF z ∈
+      TauCeti.subdifferential (innerₗ E) (TauCeti.fenchelConjugate (innerₗ E) fE) z := fun z ↦ by
+    have hmin := (PaperLib.Optimization.FirstOrder.existsUnique_isMinOn_of_strongConvexOn hα
+      (strongConvexOn_sub_inner hF_sc z)).choose_spec.1
+    have hmin' : IsMinOn (fun x ↦ F x - innerₗ E x z) Set.univ (invF z) := fun x hx ↦ by
+      simpa [innerₗ_apply_apply, real_inner_comm] using hmin hx
+    have hsub : z ∈ TauCeti.subdifferential (innerₗ E) fE (invF z) :=
+      (TauCeti.mem_subdifferential_coe_iff_isMinOn_sub (innerₗ E) F).mpr hmin'
+    have hflip := TauCeti.mem_subdifferential_fenchelConjugate_of_mem_subdifferential
+      (innerₗ E) hsub
+    have hflip_eq : (innerₗ E).flip = innerₗ E := by
+      ext u v; simp only [LinearMap.flip_apply, innerₗ_apply_apply, real_inner_comm]
+    rwa [hflip_eq] at hflip
+  exact ⟨invF y, hgrad_inv y,
+    TauCeti.hasGradientAt_toReal_of_continuousAt_subgradient hcont_inv.continuousAt
+      (Filter.Eventually.of_forall hmem)⟩
+
+/-- **Appendix A** (`appendix/invertibility.tex:26`): for any `α > 0` and differentiable
+`α`-strongly convex `F : E → ℝ`, `∇ F^* (∇ F x) = x` and `∇ F (∇ F^* y) = y`. -/
+theorem gradient_fenchelConjugate_gradient_of_strongConvexOn [FiniteDimensional ℝ E] {α : ℝ}
+    (hα : 0 < α) {F : E → ℝ} (hF_sc : StrongConvexOn Set.univ α F)
+    (hF_diff : Differentiable ℝ F) :
+    let Fstar : E → ℝ := fun z ↦
+      (TauCeti.fenchelConjugate (innerₗ E) (fun x ↦ (F x : EReal)) z).toReal
+    (∀ x : E, gradient Fstar (gradient F x) = x) ∧
+      ∀ y : E, gradient F (gradient Fstar y) = y := by
+  intro Fstar
+  have hbij := bijective_gradient_of_strongConvexOn hα hF_sc hF_diff
+  have hright : ∀ y : E, gradient F (gradient Fstar y) = y := fun y ↦ by
+    obtain ⟨xStar, hx_eq, hgrad_star⟩ :=
+      hasGradientAt_fenchelConjugate_of_strongConvexOn hα hF_sc hF_diff y
+    rw [hgrad_star.gradient]
+    exact hx_eq
+  refine ⟨fun x ↦ hbij.1 ?_, hright⟩
+  exact hright (gradient F x)
+
+end AppendixAInvertibility
+
+/-! ### 3. Change-of-Variables Density Formula (Section 2, Equation (1)) -/
 
 section ChangeOfVariables
 
@@ -790,7 +1060,7 @@ theorem deriv_log_det_eq_integral_rademacher {d : ℕ} {H : ℝ → Matrix (Fin 
     rw [Matrix.transpose_nonsing_inv, hsymm_H]
   rw [Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose, hsymm_inv]
 
-/-! ### 5. Quadratic Optimization (`eq:quad_opt`) and Conjugate Gradient Surrogate (§3.2) -/
+/-! ### 5. Quadratic Optimization (Equation (4)) and Conjugate Gradient Surrogate (§3.2) -/
 
 /-- Unconstrained quadratic objective `z ↦ (1 / 2) * ⟪z, A z⟫_ℝ - ⟪v, z⟫_ℝ` for solving
 `A z = v`. -/
@@ -1091,5 +1361,8 @@ theorem monotone_deriv_softplusPotential1D {m : ℕ} (w₁ w₂ b₁ : Fin m →
   exact add_le_add_left (mul_le_mul_of_nonneg_left hxy (abs_nonneg _)) _
 
 end FlowConnections
+
+attribute [nolint defsWithUnderscore] cpFlowInv cpFlowEquiv fderivCpFlowEquiv cpFlowDensity
+  cgQuadObj cgSurrogateObj softplusPotential1D
 
 end Papers.arxiv_2012_05942

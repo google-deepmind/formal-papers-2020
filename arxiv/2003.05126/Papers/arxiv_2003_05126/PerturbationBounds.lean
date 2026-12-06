@@ -11,6 +11,9 @@ module
 
 public import Papers.arxiv_2003_05126.Defs
 
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.NormNum
 import TauCeti.Analysis.InnerProductSpace.SingularValues
 
 /-!
@@ -27,10 +30,13 @@ and $\mathrm{RVE}$ (`arXiv:2003.05126v1`, Section 3):
    \cdot \|b' - \hat{b}\|_2 / \|\hat{b}\|_2$.
 4. Uniform right-hand side expansion and contraction laws for the recognizing functional
    $\mathrm{Tol}$, its maximizer $\hat{x}$, membership in the contracted tolerable solution set,
-   and emptiness of the interior at the zero maximum level.
+   and emptiness of the interior at the zero maximum level (with explicit counterexample when a row
+   of $A$ vanishes identically).
 5. Equivalence between the Chebyshev ($\ell_\infty$) and Euclidean ($\ell_2$) norms, the
-   point-matrix $\mathrm{IVE}$ enclosure bound under uniform right-hand side radius, and
-   sign/vanishing properties of $\mathrm{IVE}$, $\mathrm{RVE}$, `iveExt`, and `rveExt`.
+   point-matrix $\mathrm{IVE}$ enclosure bound under uniform right-hand side radius (with explicit
+   tall-system counterexample to the unadjusted $\sqrt{n}$ factor), positive non-collapse witness
+   for `ive`/`rve`, and sign/vanishing properties of $\mathrm{IVE}$, $\mathrm{RVE}$, `iveExt`, and
+   `rveExt`.
 
 ## Main declarations
 
@@ -48,12 +54,15 @@ and $\mathrm{RVE}$ (`arXiv:2003.05126v1`, Section 3):
   `Papers.arxiv_2003_05126.contractRhs_snd_eq`,
   `Papers.arxiv_2003_05126.maxTol_contractRhs_eq_zero`,
   `Papers.arxiv_2003_05126.mem_tolerableSolutionSet_contractRhs`,
-  `Papers.arxiv_2003_05126.interior_tolerableSolutionSet_contractRhs_eq_empty`.
+  `Papers.arxiv_2003_05126.interior_tolerableSolutionSet_contractRhs_eq_empty`,
+  `Papers.arxiv_2003_05126.interior_contractRhs_zero_row_counterexample`.
 - `Papers.arxiv_2003_05126.norm_inf_le_euclideanNorm`,
   `Papers.arxiv_2003_05126.euclideanNorm_le_sqrt_mul_norm_inf`,
   `Papers.arxiv_2003_05126.minSpectralCond2_singletonMatrix`,
   `Papers.arxiv_2003_05126.point_matrix_rect_enclosure_bound_of_eq_rad`,
   `Papers.arxiv_2003_05126.point_matrix_ive_bound_of_eq_rad`,
+  `Papers.arxiv_2003_05126.point_matrix_sqrt_n_bound_counterexample`,
+  `Papers.arxiv_2003_05126.ive_rve_pos_witness`,
   `Papers.arxiv_2003_05126.ive_eq_zero_of_tol_eq_zero`,
   `Papers.arxiv_2003_05126.ive_nonneg_of_tol_nonneg`,
   `Papers.arxiv_2003_05126.ive_neg_of_tol_neg`,
@@ -70,16 +79,22 @@ and $\mathrm{RVE}$ (`arXiv:2003.05126v1`, Section 3):
 ## Source correspondence
 
 From `SShary-VariabilityMeasure.tex` (`arXiv:2003.05126v1`):
-- Section 3.1 (Eq. (9)): `sigmaMin_mul_norm_le_norm_mulVec`, `norm_mulVec_le_sigmaMax_mul_norm`,
+- Section 3.1, Eq. (9) (`CondIneq`, `SShary-VariabilityMeasure.tex:517-559`):
+  `sigmaMin_mul_norm_le_norm_mulVec`, `norm_mulVec_le_sigmaMax_mul_norm`,
   `exists_unit_norm_apply_eq_sigmaMax`, `exists_unit_norm_apply_eq_sigmaMin`,
   `rect_perturbation_rel_bound`, `rect_perturbation_rel_bound_sharp`.
-- Section 3.2 (Eqs. (11), (14)–(18)): `point_matrix_intermediate_bound`, `expandRhs`,
-  `tol_expandRhs`, `isMaxTolPoint_expandRhs_iff`, `maxTol_expandRhs`, `tol_le_rad_rhs`,
-  `contractRhs`, `contractRhs_fst_eq`, `contractRhs_snd_eq`, `maxTol_contractRhs_eq_zero`,
-  `mem_tolerableSolutionSet_contractRhs`, `interior_tolerableSolutionSet_contractRhs_eq_empty`,
+- Section 3.2, Eqs. (10)–(18) (`PointILAS`, `IntermEst`, `IntermEst2`, `AuxILAS`, `ContractRHS`,
+  `TolEvol`, `MaxTolEvol`, `EquivIneqs`, `PointEstim`, `SShary-VariabilityMeasure.tex:568-739`):
+  `point_matrix_intermediate_bound`, `expandRhs`, `tol_expandRhs`, `isMaxTolPoint_expandRhs_iff`,
+  `maxTol_expandRhs`, `tol_le_rad_rhs`, `contractRhs`, `contractRhs_fst_eq`,
+  `contractRhs_snd_eq`, `maxTol_contractRhs_eq_zero`, `mem_tolerableSolutionSet_contractRhs`,
+  `interior_tolerableSolutionSet_contractRhs_eq_empty`,
+  `interior_contractRhs_zero_row_counterexample`,
   `norm_inf_le_euclideanNorm`, `euclideanNorm_le_sqrt_mul_norm_inf`,
-  `point_matrix_rect_enclosure_bound_of_eq_rad`, `point_matrix_ive_bound_of_eq_rad`.
-- Section 3.3: `minSpectralCond2_singletonMatrix`, `ive_eq_zero_of_tol_eq_zero`,
+  `point_matrix_rect_enclosure_bound_of_eq_rad`, `point_matrix_ive_bound_of_eq_rad`,
+  `point_matrix_sqrt_n_bound_counterexample`.
+- Section 3.3 (`SShary-VariabilityMeasure.tex:752-831`):
+  `minSpectralCond2_singletonMatrix`, `ive_rve_pos_witness`, `ive_eq_zero_of_tol_eq_zero`,
   `ive_nonneg_of_tol_nonneg`, `ive_neg_of_tol_neg`, `rve_eq_zero_of_tol_eq_zero`,
   `rve_nonneg_of_tol_nonneg`, `rve_neg_of_tol_neg`, and their `iveExt` / `rveExt` counterparts.
 -/
@@ -279,7 +294,8 @@ private lemma finite_ciInf_add {m : Type*} [Finite m] [Nonempty m] (f : m → �
     linarith [ciInf_le (Set.finite_range f).bddBelow i]
 
 /-- Uniform expansion of the right-hand side shifts $\mathrm{Tol}$ by `C` (Section 3.2,
-Eq. (14)): $\mathrm{Tol}(x, \mathbf{A}, \mathbf{b} + C\mathbf{e}) =
+Eq. (15), `TolEvol`, `SShary-VariabilityMeasure.tex:674-677`):
+$\mathrm{Tol}(x, \mathbf{A}, \mathbf{b} + C\mathbf{e}) =
 \mathrm{Tol}(x, \mathbf{A}, \mathbf{b}) + C$. -/
 theorem tol_expandRhs {m n : Type*} [Finite m] [Nonempty m] [Fintype n]
     (A_I : Matrix m n (NonemptyInterval ℝ)) (b_I : m → NonemptyInterval ℝ) (C : ℝ)
@@ -314,7 +330,8 @@ theorem tol_le_rad_rhs {m n : Type*} [Finite m] [Fintype n]
   linarith
 
 /-- Uniform expansion of the right-hand side shifts $\max_{x \in \mathbb{R}^n}
-\mathrm{Tol}$ by `C` (Section 3.2, Eq. (15)). -/
+\mathrm{Tol}$ by `C` (Section 3.2, Eq. (16), `MaxTolEvol`,
+`SShary-VariabilityMeasure.tex:679-683`). -/
 theorem maxTol_expandRhs {m n : Type*} [Finite m] [Nonempty m] [Fintype n]
     (A_I : Matrix m n (NonemptyInterval ℝ)) (b_I : m → NonemptyInterval ℝ) (C : ℝ)
     (hC : ∀ i, 0 ≤ intervalRad (b_I i) + C) :
@@ -529,6 +546,72 @@ theorem interior_tolerableSolutionSet_contractRhs_eq_empty {m n : Type*}
   have hsq2 : (c + d) ^ 2 ≤ c ^ 2 := sq_le_sq.mpr h2
   have hd_zero : d = 0 := by nlinarith
   exact hj ((mul_eq_zero.mp hd_zero).resolve_left hδ_pos.ne')
+
+/-- Counterexample showing the necessity of `hrow` in
+`interior_tolerableSolutionSet_contractRhs_eq_empty` (Section 3.2,
+`SShary-VariabilityMeasure.tex:689-691`): for the full-column-rank $2 \times 1$ matrix
+$A = (1, 0)^\top$ and $\mathbf{b} = ([-1, 1], [0, 0])^\top$, $\max_x \mathrm{Tol}(x, A, \mathbf{b})
+= 0$ yet $\varXi_{\mathrm{tol}}(A, \tilde{\mathbf{b}}) = [-1, 1]$ has nonempty interior. -/
+theorem interior_contractRhs_zero_row_counterexample :
+    let A : Matrix (Fin 2) (Fin 1) ℝ := Matrix.of ![![1], ![0]]
+    let b_I : Fin 2 → NonemptyInterval ℝ := ![⟨(-1, 1), by norm_num⟩, NonemptyInterval.pure 0]
+    let hM : ∀ i, (0 : ℝ) ≤ intervalRad (b_I i) := fun i ↦ intervalRad_nonneg (b_I i)
+    0 < sigmaMin A ∧
+      Fintype.card (Fin 1) ≤ Fintype.card (Fin 2) ∧
+      tol (singletonMatrix A) b_I 0 = 0 ∧
+      IsMaxTolPoint (singletonMatrix A) b_I 0 ∧
+      (interior (tolerableSolutionSet (singletonMatrix A) (contractRhs b_I 0 hM))).Nonempty := by
+  intro A b_I hM
+  have hsigma : 0 < sigmaMin A := by
+    have hinj : Function.Injective (Matrix.toEuclideanLin A) := by
+      rw [injective_iff_map_eq_zero]
+      intro v hv
+      have hr0 := congrArg (fun w : EuclideanSpace ℝ (Fin 2) ↦ WithLp.ofLp w 0) hv
+      rw [Matrix.toLpLin_apply] at hr0
+      simp only [A, Matrix.mulVec, dotProduct, Fin.sum_univ_one, Matrix.of_apply,
+        Matrix.cons_val_zero, one_mul, WithLp.ofLp_zero, Pi.zero_apply] at hr0
+      ext i
+      fin_cases i
+      exact hr0
+    rw [sigmaMin_def]
+    have hlt : 0 < min (Fintype.card (Fin 2)) (Fintype.card (Fin 1)) := by simp
+    rw [ite_eq_left_iff.mpr fun h ↦ absurd hlt h]
+    rw [LinearMap.injective_iff_forall_lt_finrank_singularValues_pos] at hinj
+    exact hinj _ (by simp [finrank_euclideanSpace])
+  have htol0 : tol (singletonMatrix A) b_I 0 = 0 := by
+    rw [tol_apply_eq]
+    refine le_antisymm ?_ (le_ciInf fun i ↦ ?_)
+    · refine le_trans (ciInf_le (Finite.bddBelow_range _) 1) ?_
+      simp [A, b_I, intervalRad_def, intervalMid_def]
+    · fin_cases i
+      · simp [A, b_I, intervalMid_def, intervalRad_def]
+      · simp [A, b_I, intervalRad_def, intervalMid_def]
+  have hmax : IsMaxTolPoint (singletonMatrix A) b_I 0 := by
+    intro x
+    rw [htol0]
+    have hle := tol_le_rad_rhs (singletonMatrix A) b_I x 1
+    simp only [b_I, intervalRad_def] at hle
+    norm_num at hle
+    exact hle
+  have hint : (0 : Fin 1 → ℝ) ∈
+      interior (tolerableSolutionSet (singletonMatrix A) (contractRhs b_I 0 hM)) := by
+    refine mem_interior.mpr ⟨Metric.ball (0 : Fin 1 → ℝ) 1, fun x hx ↦ ?_,
+      Metric.isOpen_ball, Metric.mem_ball_self zero_lt_one⟩
+    rw [Metric.mem_ball, dist_zero_right] at hx
+    have hx0 : |x 0| ≤ 1 := by
+      have h1 : ‖x 0‖ ≤ ‖x‖ := norm_le_pi_norm x 0
+      rw [Real.norm_eq_abs] at h1
+      exact h1.trans hx.le
+    rw [mem_tolerableSolutionSet_iff_nonneg_tol, contractRhs, tol_expandRhs, neg_zero, add_zero,
+      tol_apply_eq]
+    refine le_ciInf fun i ↦ ?_
+    fin_cases i
+    · simp only [A, b_I, Fin.sum_univ_one, Matrix.of_apply, singletonMatrix_apply,
+        intervalMid_def, intervalRad_def]
+      norm_num
+      linarith
+    · simp [A, b_I, intervalRad_def, intervalMid_def]
+  exact ⟨hsigma, by decide, htol0, hmax, ⟨0, hint⟩⟩
 
 end RhsEvolution
 
@@ -846,6 +929,169 @@ theorem rveExt_neg_of_tol_neg {m n : Type*}
     rveExt A_I b_I x_hat < (0 : ℝ) := by
   rw [rveExt_eq_coe _ _ hfr]
   exact WithTop.coe_lt_coe.mpr (rve_neg_of_tol_neg hn hfr htol hb)
+
+/-- Counterexample showing that the factor $\sqrt{n}$ in Section 3.2 Eq. (18) (`PointEstim`,
+`SShary-VariabilityMeasure.tex:734-739`) cannot replace $\sqrt{m}$ in
+`point_matrix_rect_enclosure_bound_of_eq_rad` when $m > n$: for the $4 \times 1$ system
+$A = (1, 1, 1, 1)^\top$ and $\mathbf{b}_i = [9, 11]$, $\hat{x} = (10)$ satisfies all exactness
+hypotheses with $\mathrm{Tol}(\hat{x}) = 1$, $\mathrm{cond}_2(A) = 1$, and
+$\mathrm{IVE}(A, \mathbf{b}) = 1/2$, while $x' = (11) \in \varXi_{\mathrm{tol}}(A, \mathbf{b})$
+has $\|x' - \hat{x}\|_2 = 1 > 1/2$ (matching the sharp $\sqrt{m} = 2$ bound). -/
+theorem point_matrix_sqrt_n_bound_counterexample :
+    let A : Matrix (Fin 4) (Fin 1) ℝ := Matrix.of fun _ _ ↦ 1
+    let b_I : Fin 4 → NonemptyInterval ℝ := fun _ ↦ ⟨(9, 11), by norm_num⟩
+    let x_hat : Fin 1 → ℝ := fun _ ↦ 10
+    let x' : Fin 1 → ℝ := fun _ ↦ 11
+    0 < sigmaMin A ∧
+      spectralCond2 A = 1 ∧
+      IsMaxTolPoint (singletonMatrix A) b_I x_hat ∧
+      x' ∈ tolerableSolutionSet (singletonMatrix A) b_I ∧
+      ive (singletonMatrix A) b_I x_hat = 1 / 2 ∧
+      euclideanNorm (x' - x_hat) = 1 ∧
+      ive (singletonMatrix A) b_I x_hat < euclideanNorm (x' - x_hat) := by
+  intro A b_I x_hat x'
+  have hlin_norm : ∀ v : EuclideanSpace ℝ (Fin 1),
+      ‖Matrix.toEuclideanLin A v‖ = 2 * ‖v‖ := by
+    intro v
+    have hsq : ‖Matrix.toEuclideanLin A v‖ ^ 2 = (2 * ‖v‖) ^ 2 := by
+      rw [EuclideanSpace.norm_sq_eq, mul_pow, EuclideanSpace.norm_sq_eq]
+      simp only [Matrix.toLpLin_apply, A, Matrix.mulVec, dotProduct, Fin.sum_univ_one,
+        Matrix.of_apply, one_mul, Real.norm_eq_abs, sq_abs, Finset.sum_const, Finset.card_fin,
+        nsmul_eq_mul]
+      norm_num
+    nlinarith [norm_nonneg (Matrix.toEuclideanLin A v), norm_nonneg v]
+  obtain ⟨u_max, hu_max_norm, hu_max_eq⟩ :=
+    exists_unit_norm_apply_eq_sigmaMax A (by decide)
+  obtain ⟨u_min, hu_min_norm, hu_min_eq⟩ :=
+    exists_unit_norm_apply_eq_sigmaMin A (by decide) (by decide)
+  have hmax_eq : sigmaMax A = 2 := by
+    rw [← hu_max_eq, hlin_norm, hu_max_norm, mul_one]
+  have hmin_eq : sigmaMin A = 2 := by
+    rw [← hu_min_eq, hlin_norm, hu_min_norm, mul_one]
+  have hcond_eq : spectralCond2 A = 1 := by
+    rw [spectralCond2_def, hmax_eq, hmin_eq]
+    norm_num
+  have hmin_pos : 0 < sigmaMin A := by rw [hmin_eq]; norm_num
+  have hmin_cond : minSpectralCond2 (singletonMatrix A) = 1 := by
+    rw [minSpectralCond2_singletonMatrix hmin_pos, hcond_eq]
+  have htol_hat : tol (singletonMatrix A) b_I x_hat = 1 := by
+    rw [tol_apply_eq]
+    refine le_antisymm ?_ (le_ciInf fun i ↦ ?_)
+    · refine le_trans (ciInf_le (Finite.bddBelow_range _) 0) ?_
+      simp [A, b_I, x_hat, intervalMid_def, intervalRad_def]; norm_num
+    · simp [A, b_I, x_hat, intervalMid_def, intervalRad_def]; norm_num
+  have hmax_tol : IsMaxTolPoint (singletonMatrix A) b_I x_hat := by
+    intro y
+    rw [htol_hat]
+    have hle := tol_le_rad_rhs (singletonMatrix A) b_I y 0
+    simp only [b_I, intervalRad_def] at hle
+    linarith
+  have hx'_mem : x' ∈ tolerableSolutionSet (singletonMatrix A) b_I := by
+    rw [mem_tolerableSolutionSet_iff]
+    intro B hB i
+    rw [matrixMem_singletonMatrix] at hB
+    subst hB
+    simp [A, b_I, x', Matrix.mulVec, dotProduct, NonemptyInterval.mem_def]
+    norm_num
+  have hx_hat_norm : euclideanNorm x_hat = 10 := by
+    have hsq : euclideanNorm x_hat ^ 2 = 10 ^ 2 := by
+      rw [euclideanNorm_sq, Fin.sum_univ_one]
+    nlinarith [euclideanNorm_nonneg x_hat]
+  have hrep_norm : euclideanNorm (representativeRhs b_I) = 20 := by
+    have hsq : euclideanNorm (representativeRhs b_I) ^ 2 = 20 ^ 2 := by
+      rw [euclideanNorm_sq]
+      simp only [representativeRhs_eq_half_abs_snd_add_abs_fst, b_I, Finset.sum_const,
+        Finset.card_fin, nsmul_eq_mul]
+      norm_num
+    nlinarith [euclideanNorm_nonneg (representativeRhs b_I)]
+  have hive_eq : ive (singletonMatrix A) b_I x_hat = 1 / 2 := by
+    rw [ive_def, htol_hat, hmin_cond, hx_hat_norm, hrep_norm]
+    simp only [Fintype.card_fin, Nat.cast_one, Real.sqrt_one]
+    norm_num
+  have hdiff_norm : euclideanNorm (x' - x_hat) = 1 := by
+    have hsq : euclideanNorm (x' - x_hat) ^ 2 = 1 ^ 2 := by
+      rw [euclideanNorm_sq, Fin.sum_univ_one]
+      simp [x', x_hat]
+      norm_num
+    nlinarith [euclideanNorm_nonneg (x' - x_hat)]
+  refine ⟨hmin_pos, hcond_eq, hmax_tol, hx'_mem, hive_eq, hdiff_norm, ?_⟩
+  linarith
+
+/-- Non-collapse positivity witness for `ive`, `rve`, `iveExt`, and `rveExt` (Section 2.2,
+Eqs. (6) and (8), `SShary-VariabilityMeasure.tex:367-439`): for $A = I_2$,
+$\mathbf{b} = ([1, 3], [1, 3])^\top$, and $\hat{x} = (2, 2)^\top$, $\mathrm{IVE} = \sqrt{2} > 0$
+and $\mathrm{RVE} = 2 / \|\hat{\mathbf{b}}\|_2 > 0$. -/
+theorem ive_rve_pos_witness :
+    let A : Matrix (Fin 2) (Fin 2) ℝ := 1
+    let b_I : Fin 2 → NonemptyInterval ℝ := fun _ ↦ ⟨(1, 3), by norm_num⟩
+    let x_hat : Fin 2 → ℝ := fun _ ↦ 2
+    HasFullRankMember (singletonMatrix A) ∧
+      IsMaxTolPoint (singletonMatrix A) b_I x_hat ∧
+      0 < ive (singletonMatrix A) b_I x_hat ∧
+      0 < rve (singletonMatrix A) b_I x_hat ∧
+      iveExt (singletonMatrix A) b_I x_hat = (Real.sqrt 2 : WithTop ℝ) := by
+  intro A b_I x_hat
+  have hlin_norm : ∀ v : EuclideanSpace ℝ (Fin 2),
+      ‖Matrix.toEuclideanLin A v‖ = ‖v‖ := by
+    intro v
+    have hsq : ‖Matrix.toEuclideanLin A v‖ ^ 2 = ‖v‖ ^ 2 := by
+      rw [EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq]
+      refine Finset.sum_congr rfl fun i _ ↦ ?_
+      simp [A]
+    nlinarith [norm_nonneg (Matrix.toEuclideanLin A v), norm_nonneg v]
+  obtain ⟨u_max, hu_max_norm, hu_max_eq⟩ :=
+    exists_unit_norm_apply_eq_sigmaMax A (by decide)
+  obtain ⟨u_min, hu_min_norm, hu_min_eq⟩ :=
+    exists_unit_norm_apply_eq_sigmaMin A (by decide) (by decide)
+  have hmax_eq : sigmaMax A = 1 := by rw [← hu_max_eq, hlin_norm, hu_max_norm]
+  have hmin_eq : sigmaMin A = 1 := by rw [← hu_min_eq, hlin_norm, hu_min_norm]
+  have hmin_pos : 0 < sigmaMin A := by rw [hmin_eq]; norm_num
+  have hfr : HasFullRankMember (singletonMatrix A) :=
+    ⟨A, (matrixMem_singletonMatrix A A).mpr rfl, hmin_pos⟩
+  have hmin_cond : minSpectralCond2 (singletonMatrix A) = 1 := by
+    rw [minSpectralCond2_singletonMatrix hmin_pos, spectralCond2_def, hmax_eq, hmin_eq, div_one]
+  have htol_eq : tol (singletonMatrix A) b_I x_hat = 1 := by
+    rw [tol_apply_eq]
+    refine le_antisymm ?_ (le_ciInf fun i ↦ ?_)
+    · refine le_trans (ciInf_le (Finite.bddBelow_range _) 0) ?_
+      simp [A, b_I, x_hat, intervalMid_def, intervalRad_def]; norm_num
+    · fin_cases i <;>
+        (simp [A, b_I, x_hat, Fin.sum_univ_two, intervalMid_def, intervalRad_def]; norm_num)
+  have hmax_tol : IsMaxTolPoint (singletonMatrix A) b_I x_hat := by
+    intro y
+    rw [htol_eq]
+    have hle := tol_le_rad_rhs (singletonMatrix A) b_I y 0
+    simp only [b_I, intervalRad_def] at hle
+    linarith
+  have hnorm_eq : euclideanNorm x_hat = euclideanNorm (representativeRhs b_I) := by
+    have hsq : euclideanNorm x_hat ^ 2 = euclideanNorm (representativeRhs b_I) ^ 2 := by
+      rw [euclideanNorm_sq, euclideanNorm_sq]
+      refine Finset.sum_congr rfl fun i _ ↦ ?_
+      simp [x_hat, b_I, representativeRhs_eq_half_abs_snd_add_abs_fst]
+      norm_num
+    nlinarith [euclideanNorm_nonneg x_hat, euclideanNorm_nonneg (representativeRhs b_I)]
+  have hrep_pos : 0 < euclideanNorm (representativeRhs b_I) := by
+    have hsq : euclideanNorm (representativeRhs b_I) ^ 2 = 8 := by
+      rw [euclideanNorm_sq]
+      simp [b_I, representativeRhs_eq_half_abs_snd_add_abs_fst]
+      norm_num
+    by_contra hle
+    have hz : euclideanNorm (representativeRhs b_I) = 0 :=
+      le_antisymm (not_lt.mp hle) (euclideanNorm_nonneg _)
+    rw [hz] at hsq
+    norm_num at hsq
+  have hive_eq : ive (singletonMatrix A) b_I x_hat = Real.sqrt 2 := by
+    rw [ive_def, htol_eq, hmin_cond, hnorm_eq, div_self hrep_pos.ne']
+    simp
+  have hrve_pos : 0 < rve (singletonMatrix A) b_I x_hat := by
+    rw [rve_def, htol_eq, hmin_cond]
+    positivity
+  have hive_pos : 0 < ive (singletonMatrix A) b_I x_hat := by
+    rw [hive_eq]
+    exact Real.sqrt_pos.mpr (by norm_num)
+  have hiveExt_eq : iveExt (singletonMatrix A) b_I x_hat = (Real.sqrt 2 : WithTop ℝ) := by
+    rw [iveExt_eq_coe _ _ hfr, hive_eq]
+  exact ⟨hfr, hmax_tol, hive_pos, hrve_pos, hiveExt_eq⟩
 
 end NormEquivAndVariability
 

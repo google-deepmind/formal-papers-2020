@@ -62,7 +62,7 @@ All declarations live in `Papers.arxiv_2011_01034`:
 * Theorem 2.1 (Eq. (2.9)): `thm_wf_dpn`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory ODE Set Topology
 open scoped ContDiff
@@ -387,7 +387,7 @@ section Thresholds
 
 /-- Minimal speed threshold $c^*_{p,r}$ for semi-wavefronts to $0$ on $[0, \alpha]$, defined as
 the infimum of speeds $c$ for which the maximal negative singular flux solution vanishes at $0$. -/
-def thresholdPR (h D g : ℝ → ℝ) (α : ℝ) : ℝ :=
+@[expose] def thresholdPR (h D g : ℝ → ℝ) (α : ℝ) : ℝ :=
   sInf {c : ℝ | singularFlux 0 α h D g c 0 0 = 0}
 
 /-- Definitional expansion of `thresholdPR`. -/
@@ -396,7 +396,7 @@ theorem thresholdPR_def (h D g : ℝ → ℝ) (α : ℝ) :
 
 /-- Minimal speed threshold $c^*_{n,l}$ for semi-wavefronts from $1$ on $[\alpha, 1]$, defined via
 reflection duality from `thresholdPR`. -/
-def thresholdNL (h D g : ℝ → ℝ) (α : ℝ) : ℝ :=
+@[expose] def thresholdNL (h D g : ℝ → ℝ) (α : ℝ) : ℝ :=
   thresholdPR (fun ρ ↦ h (1 - ρ)) (reflectDiffusivity 1 D) (reflectReaction 1 g) (1 - α)
 
 /-- Definitional expansion of `thresholdNL`. -/
@@ -406,7 +406,7 @@ theorem thresholdNL_def (h D g : ℝ → ℝ) (α : ℝ) :
 
 /-- Critical global wavefront speed threshold $c^*_{pn} = \max(c^*_{p,r}, c^*_{n,l})$ under
 positive-to-negative diffusivity. -/
-def thresholdPN (h D g : ℝ → ℝ) (α : ℝ) : ℝ :=
+@[expose] def thresholdPN (h D g : ℝ → ℝ) (α : ℝ) : ℝ :=
   max (thresholdPR h D g α) (thresholdNL h D g α)
 
 /-- Definitional expansion of `thresholdPN`. -/
@@ -524,9 +524,10 @@ end Thresholds
 
 section SemiWavefronts
 
-/-- Existence, speed threshold bounds, strict monotonicity, supercritical flux parameterization,
-shift uniqueness, and left-endpoint slope asymptotics for semi-wavefronts connecting $\alpha$ to
-$0$ under positive-to-negative diffusivity. -/
+/-- **Proposition 3.1** (label: `p:swf to zero`, Eqs. (3.1)–(3.3),
+`BCM2_DCDS_A_rev15.tex:770-793`): existence, speed threshold bounds, strict monotonicity,
+supercritical flux parameterization, shift uniqueness, and left-endpoint slope asymptotics for
+semi-wavefronts connecting $\alpha$ to $0$ under positive-to-negative diffusivity. -/
 theorem prop_swf_to_zero {f h D g : ℝ → ℝ} {α : ℝ}
     (hf : IsConvectionFlux f h) (hg : IsMonostableReaction g)
     (hD : IsDiffusivityPN D α) (hDg : HasBoundaryProdGrowthLeft D g) :
@@ -596,8 +597,9 @@ theorem prop_swf_to_zero {f h D g : ℝ → ℝ} {α : ℝ}
       hD.map_alpha hg_pos ((isSemiWavefrontTo_iff_isPos hD.alpha_pos).mp hφ) hflux
     rwa [derivWithin_Icc_alpha_eq hD] at hslope
 
-/-- Vanishing diffusive flux at the right support boundary $\xi_0 = \sup\{\xi > \xi_\alpha :
-\phi(\xi) > 0\} \in (\xi_\alpha, +\infty]$ of a semi-wavefront to $0$. -/
+/-- **Remark 3.1** (label: `rem:xi0`, `BCM2_DCDS_A_rev15.tex:835-842`): vanishing diffusive flux
+at the right support boundary $\xi_0 = \sup\{\xi > \xi_\alpha : \phi(\xi) > 0\} \in
+(\xi_\alpha, +\infty]$ of a semi-wavefront to $0$. -/
 theorem remark_xi0 {f h D g : ℝ → ℝ} {α c ξ_α : ℝ} {φ : ℝ → ℝ}
     (hf : IsConvectionFlux f h) (hg : IsMonostableReaction g) (hD : IsDiffusivityPN D α)
     (hφ : IsSemiWavefrontTo 0 α hD.alpha_pos.le f D g c ξ_α φ) :
@@ -624,9 +626,11 @@ theorem remark_xi0 {f h D g : ℝ → ℝ} {α c ξ_α : ℝ} {φ : ℝ → ℝ}
     rw [hsup]
     exact ⟨hξp, hoo, htail, hfl⟩
 
-/-- Existence, speed threshold bounds, strict monotonicity, supercritical flux parameterization,
-shift uniqueness, and right-endpoint slope asymptotics for semi-wavefronts connecting $1$ to
-$\alpha$ under positive-to-negative diffusivity, deduced via reflection duality. -/
+/-- **Proposition 3.2** (label: `prop:swf from one`, Eqs. (3.4)–(3.6),
+`BCM2_DCDS_A_rev15.tex:844-867`): existence, speed threshold bounds, strictly decreasing profiles
+on `α < φ < 1`, supercritical flux parameterization, shift uniqueness, and right-endpoint slope
+asymptotics for semi-wavefronts connecting $1$ to $\alpha$ under positive-to-negative diffusivity,
+deduced via reflection duality. -/
 theorem prop_swf_from_one {f h D g : ℝ → ℝ} {α : ℝ}
     (hf : IsConvectionFlux f h) (hg : IsMonostableReaction g)
     (hD : IsDiffusivityPN D α) (hDg : HasBoundaryProdGrowthRight D g) :
@@ -716,8 +720,9 @@ theorem prop_swf_from_one {f h D g : ℝ → ℝ} {α : ℝ}
       tendsto_deriv_reflectProfile_nhdsGT_iff] at hsl
     exact hsl
 
-/-- Vanishing diffusive flux at the left support boundary $\xi_1 = \inf\{\xi < \xi_\alpha :
-\phi(\xi) < 1\} \in [-\infty, \xi_\alpha)$ of a semi-wavefront from $1$. -/
+/-- **Remark 3.2** (label: `rem:xi1`, `BCM2_DCDS_A_rev15.tex:901-907`): vanishing diffusive
+flux at the left support boundary $\xi_1 = \inf\{\xi < \xi_\alpha : \phi(\xi) < 1\} \in [-\infty,
+\xi_\alpha)$ of a semi-wavefront from $1$. -/
 theorem remark_xi1 {f h D g : ℝ → ℝ} {α c ξ_α : ℝ} {φ : ℝ → ℝ}
     (hf : IsConvectionFlux f h) (hg : IsMonostableReaction g) (hD : IsDiffusivityPN D α)
     (hφ : IsSemiWavefrontFrom α 1 hD.alpha_lt_one.le f D g c ξ_α φ) :
@@ -757,7 +762,8 @@ theorem remark_xi1 {f h D g : ℝ → ℝ} {α c ξ_α : ℝ} {φ : ℝ → ℝ}
     refine ⟨hξ₁_lt, hlt_oo, heq_ic, tendsto_flux_reflectProfile_nhdsLT_iff.mp ?_⟩
     simpa only [neg_neg, neg_zero] using hfl
 
-/-- Combined lower and upper bounds for the critical wavefront threshold $c^*_{pn}$. -/
+/-- **Remark 3.3** (label: `rem:c*pn`, `BCM2_DCDS_A_rev15.tex:1016-1028`): combined lower and
+upper bounds for the critical wavefront threshold $c^*_{pn}$. -/
 theorem remark_c_star_pn_bounds {f h D g : ℝ → ℝ} {α : ℝ}
     (hf : IsConvectionFlux f h) (hg : IsMonostableReaction g)
     (hD : IsDiffusivityPN D α) (hDg : HasBoundaryProdGrowth D g) :
@@ -780,10 +786,11 @@ theorem remark_c_star_pn_bounds {f h D g : ℝ → ℝ} {α : ℝ}
       ((le_max_right _ _).trans (hloR.trans hleR))),
     max_le_max hupL hupR⟩
 
-/-- Exact distributional jump formula when pasting a semi-wavefront $\psi_s$ from $1$ on
-$(-\infty, \xi_\alpha)$ with limiting flux $s$ and a semi-wavefront $\phi_\ell$ to $0$ on
-$(\xi_\alpha, +\infty)$ with limiting flux $\ell$: the distributional residual is
-$(s - \ell) \zeta(\xi_\alpha)$, so the pasted profile is a global wavefront if and only if
+/-- **Remark 3.4** (label: `rem:swf choice`, Eqs. (3.19)–(3.21),
+`BCM2_DCDS_A_rev15.tex:1030-1061`): exact distributional jump formula when pasting a semi-wavefront
+$\psi_s$ from $1$ on $(-\infty, \xi_\alpha)$ with limiting flux $s$ and a semi-wavefront
+$\phi_\ell$ to $0$ on $(\xi_\alpha, +\infty)$ with limiting flux $\ell$: the distributional residual
+is $(s - \ell) \zeta(\xi_\alpha)$, so the pasted profile is a global wavefront if and only if
 $s = 0$ and $\ell = 0$. -/
 theorem remark_swf_choice_jump {f h D g : ℝ → ℝ} {α c ξ_α s ℓ : ℝ} {ψ_s φ_ℓ : ℝ → ℝ}
     (hf : IsConvectionFlux f h) (hg : IsMonostableReaction g) (hD : IsDiffusivityPN D α)
@@ -883,9 +890,10 @@ end SemiWavefronts
 
 section MainTheorem
 
-/-- **Main wavefront theorem under `(D_pn)`**: existence if and only if $c \ge c^*_{pn}$, uniqueness
-up to horizontal shift, strict monotonicity off $\{0, \alpha, 1\}$, unique crossing $\xi_\alpha$
-with exact two-sided slope $\phi'(\xi_\alpha^\pm)$, and full classicality, strict monotonicity,
+/-- **Theorem 2.1** (label: `thm:wf`, Eq. (2.9), `BCM2_DCDS_A_rev15.tex:433-475`): main
+wavefront theorem under `(D_pn)` — existence if and only if $c \ge c^*_{pn}$, uniqueness up to
+horizontal shift, strictly decreasing profiles off $\{0, \alpha, 1\}$, unique crossing $\xi_\alpha$
+with exact two-sided slope $\phi'(\xi_\alpha^\pm)$, and full classicality, strict anti-monotonicity,
 and sharpness classification at $0$ and $1$. -/
 theorem thm_wf_dpn {f h D g : ℝ → ℝ} {α : ℝ}
     (hf : IsConvectionFlux f h) (hg : IsMonostableReaction g)

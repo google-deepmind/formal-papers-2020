@@ -93,6 +93,9 @@ of Mohsen Soltanifar, *A Generalization of the Hausdorff Dimension Theorem for F
   `smallInductiveDimension_iUnion_le_zero_of_isClosed` and
   `smallInductiveDimension_iUnion_le_zero_of_countable_isClosed`) formalize the sharp repair for
   all $k \in \mathbb{N}_0$.
+- `Definition 2.8` (`main.tex:178-185`): `IsFractal` includes `C.Nonempty` to exclude the empty
+  set $\emptyset$ (which satisfies $\dim_{\mathrm{ind}}(\emptyset) = -1 < 0 = \dim_H(\emptyset)$
+  while Section 1 requires fractals to have Hausdorff dimension in $(0, +\infty)$).
 -/
 
 public section
@@ -115,10 +118,10 @@ private theorem zeroDimensionalSpace_of_isInducing {X Y : Type*} [TopologicalSpa
   exact ⟨f ⁻¹' W, ⟨hWc.isClosed.preimage hf.continuous, hWc.isOpen.preimage hf.continuous⟩,
     hfxW, preimage_mono hWV⟩
 
-/-- Definition 2.2 (`main.tex:89-92`): a subset $C \subseteq \mathbb{R}^n$ satisfies the clopen
-partition refinement property when every finite open cover $\{U_i\}_{i \in I}$ of $C$ admits a
-pairwise-disjoint clopen partition $\{V_j\}_{j \in J}$ of $C$ with $|J| \le |I|$ refining
-$\{U_i\}_{i \in I}$. -/
+/-- Definition 2.2 (label: `Definition2.2`, `main.tex:89-92`): a subset $C \subseteq \mathbb{R}^n$
+satisfies the clopen partition refinement property when every finite open cover
+$\{U_i\}_{i \in I}$ of $C$ admits a pairwise-disjoint clopen partition $\{V_j\}_{j \in J}$ of $C$
+with $|J| \le |I|$ refining $\{U_i\}_{i \in I}$. -/
 def HasZeroInductiveDim {n : ℕ} (C : Set (EuclideanSpace ℝ (Fin n))) : Prop :=
   ∀ {ι : Type} [Fintype ι] (U : ι → Set (EuclideanSpace ℝ (Fin n))),
     (∀ i, IsOpen (U i)) → C ⊆ ⋃ i, U i →
@@ -242,14 +245,14 @@ theorem zeroDimensionalSpace_of_hasZeroInductiveDim {n : ℕ}
       rw [← hU₀eq]
       exact hb ⟨y, hyj, rfl⟩
 
-/-- Equivalence between Definition 2.2 (`HasZeroInductiveDim`) and `ZeroDimensionalSpace` on
-compact subsets of $\mathbb{R}^n$. -/
+/-- Equivalence between Definition 2.2 (label: `Definition2.2`, `HasZeroInductiveDim`) and
+`ZeroDimensionalSpace` on compact subsets of $\mathbb{R}^n$. -/
 theorem hasZeroInductiveDim_iff_zeroDimensionalSpace {n : ℕ}
     {C : Set (EuclideanSpace ℝ (Fin n))} (hC : IsCompact C) :
     HasZeroInductiveDim C ↔ ZeroDimensionalSpace C :=
   ⟨zeroDimensionalSpace_of_hasZeroInductiveDim, hasZeroInductiveDim_of_isCompact hC⟩
 
-/-- Theorem 2.3(i) (`main.tex:99`): for any $C \subseteq \mathbb{R}^n$,
+/-- Theorem 2.3(i) (label: `Theorem2.3`, `main.tex:99`): for any $C \subseteq \mathbb{R}^n$,
 $-1 \le \dim_{\mathrm{ind}}(C) \le n$ in `WithBot ℕ∞`. -/
 theorem smallInductiveDimension_mem_Icc_euclidean (n : ℕ) (C : Set (EuclideanSpace ℝ (Fin n))) :
     (⊥ : WithBot ℕ∞) ≤ smallInductiveDimension C ∧
@@ -260,7 +263,8 @@ theorem smallInductiveDimension_mem_Icc_euclidean (n : ℕ) (C : Set (EuclideanS
         (Topology.IsInducing.subtypeVal).smallInductiveDimension_le
     _ = (n : WithBot ℕ∞) := smallInductiveDimension_euclideanSpace n
 
-/-- Theorem 2.3(ii) (`main.tex:100`): monotonicity of small inductive dimension under inclusion. -/
+/-- Theorem 2.3(ii) (label: `Theorem2.3`, `main.tex:100`): monotonicity of small inductive
+dimension under inclusion. -/
 theorem smallInductiveDimension_mono_subset {X : Type*} [TopologicalSpace X] {C₁ C₂ : Set X}
     (hsub : C₁ ⊆ C₂) : smallInductiveDimension C₁ ≤ smallInductiveDimension C₂ := by
   let f : C₁ → C₂ := fun x ↦ ⟨x.1, hsub x.2⟩
@@ -272,8 +276,8 @@ theorem smallInductiveDimension_mono_subset {X : Type*} [TopologicalSpace X] {C�
         rfl }
   exact hf.smallInductiveDimension_le
 
-/-- Theorem 2.3(iii) (`main.tex:101`, $\mathbb{R}$): affine invariance of small inductive dimension
-under $x \mapsto c x + d$ for $c \ne 0$. -/
+/-- Theorem 2.3(iii) (label: `Theorem2.3`, `main.tex:101`, $\mathbb{R}$): affine invariance of
+small inductive dimension under $x \mapsto c x + d$ for $c \ne 0$. -/
 theorem smallInductiveDimension_affine_image_real {c : ℝ} (hc : c ≠ 0) (d : ℝ) (C : Set ℝ) :
     smallInductiveDimension ((fun x ↦ c * x + d) '' C) = smallInductiveDimension C := by
   let e : ℝ ≃ₜ ℝ := (Homeomorph.mulLeft₀ c hc).trans (Homeomorph.addRight d)
@@ -281,8 +285,8 @@ theorem smallInductiveDimension_affine_image_real {c : ℝ} (hc : c ≠ 0) (d : 
   rw [himg]
   exact ((e.image C).smallInductiveDimension_congr).symm
 
-/-- Theorem 2.3(iii) (`main.tex:101`, $\mathbb{R}^n$): affine invariance of small inductive
-dimension under $x \mapsto c \cdot x + d$ for $c \ne 0$. -/
+/-- Theorem 2.3(iii) (label: `Theorem2.3`, `main.tex:101`, $\mathbb{R}^n$): affine invariance of
+small inductive dimension under $x \mapsto c \cdot x + d$ for $c \ne 0$. -/
 theorem smallInductiveDimension_affine_image_euclidean {n : ℕ} {c : ℝ} (hc : c ≠ 0)
     (d : EuclideanSpace ℝ (Fin n)) (C : Set (EuclideanSpace ℝ (Fin n))) :
     smallInductiveDimension ((fun x ↦ c • x + d) '' C) = smallInductiveDimension C := by
@@ -292,9 +296,9 @@ theorem smallInductiveDimension_affine_image_euclidean {n : ℕ} {c : ℝ} (hc :
   rw [himg]
   exact ((e.image C).smallInductiveDimension_congr).symm
 
-/-- Repaired Theorem 2.3(iv) (`main.tex:102`, closed countable union, $k = 0$): a countable union
-of closed $0$-dimensional subsets of a second-countable regular $T_1$ space has
-$\dim_{\mathrm{ind}} \le 0$. -/
+/-- Repaired Theorem 2.3(iv) (label: `Theorem2.3`, `main.tex:102`, closed countable union,
+$k = 0$): a countable union of closed $0$-dimensional subsets of a second-countable regular $T_1$
+space has $\dim_{\mathrm{ind}} \le 0$. -/
 theorem smallInductiveDimension_iUnion_le_zero_of_isClosed {X : Type*} [TopologicalSpace X]
     [SecondCountableTopology X] [RegularSpace X] [T1Space X] {ι : Type*} [Countable ι]
     {C : ι → Set X} (hclosed : ∀ i, IsClosed (C i))
@@ -321,9 +325,9 @@ theorem smallInductiveDimension_iUnion_le_zero_of_isClosed {X : Type*} [Topologi
     exact zeroDimensionalSpace_of_isInducing hf
   exact zeroDimensionalSpace_of_countable_isClosed_cover hsub_closed hsub_cov hsub_zdim
 
-/-- Repaired Theorem 2.3(iv) for $F_\sigma$ families ($k = 0$): if each $C_i$ is a countable
-union of closed subsets of small inductive dimension $\le 0$, then
-$\dim_{\mathrm{ind}}(\bigcup_i C_i) \le 0$. -/
+/-- Repaired Theorem 2.3(iv) (label: `Theorem2.3`, `main.tex:102`) for $F_\sigma$ families
+($k = 0$): if each $C_i$ is a countable union of closed subsets of small inductive dimension
+$\le 0$, then $\dim_{\mathrm{ind}}(\bigcup_i C_i) \le 0$. -/
 theorem smallInductiveDimension_iUnion_le_zero_of_countable_isClosed {X : Type*}
     [TopologicalSpace X] [SecondCountableTopology X] [RegularSpace X] [T1Space X]
     {ι : Type*} [Countable ι] {C : ι → Set X}
@@ -343,9 +347,9 @@ private lemma secondCountable_of_separable_metrizable (X : Type*) [TopologicalSp
   let _ : PseudoMetricSpace X := TopologicalSpace.pseudoMetrizableSpacePseudoMetric X
   exact UniformSpace.secondCountable_of_separable X
 
-/-- Repaired Theorem 2.3(iv) (`main.tex:102`, countable closed sum theorem): for any countable
-family $\{C_i\}_{i \in I}$ of closed subsets of a separable metrizable space $X$ (in particular
-$X = \mathbb{R}^n$), $\dim_{\mathrm{ind}}(\bigcup_{i \in I} C_i) = \sup_{i \in I}
+/-- Repaired Theorem 2.3(iv) (label: `Theorem2.3`, `main.tex:102`, countable closed sum theorem):
+for any countable family $\{C_i\}_{i \in I}$ of closed subsets of a separable metrizable space $X$
+(in particular $X = \mathbb{R}^n$), $\dim_{\mathrm{ind}}(\bigcup_{i \in I} C_i) = \sup_{i \in I}
 \dim_{\mathrm{ind}}(C_i)$. -/
 theorem smallInductiveDimension_iUnion_eq_iSup_of_isClosed {X : Type*} [TopologicalSpace X]
     [MetrizableSpace X] [SeparableSpace X] {ι : Type*} [Countable ι] {C : ι → Set X}
@@ -361,9 +365,10 @@ theorem smallInductiveDimension_iUnion_eq_iSup_of_isClosed {X : Type*} [Topologi
   refine iSup_congr fun i ↦ ?_
   exact (Set.subtypePreimageHomeomorph (subset_iUnion C i)).smallInductiveDimension_congr
 
-/-- Repaired Theorem 2.3(iv) (`main.tex:102`, closed countable union, $k \in \mathbb{N}_0$):
-a countable union of closed subsets of a separable metrizable space $X$ (such as $\mathbb{R}^n$)
-with $\dim_{\mathrm{ind}}(C_i) \le k$ satisfies $\dim_{\mathrm{ind}}(\bigcup_i C_i) \le k$. -/
+/-- Repaired Theorem 2.3(iv) (label: `Theorem2.3`, `main.tex:102`, closed countable union,
+$k \in \mathbb{N}_0$): a countable union of closed subsets of a separable metrizable space $X$ (such
+as $\mathbb{R}^n$) with $\dim_{\mathrm{ind}}(C_i) \le k$ satisfies
+$\dim_{\mathrm{ind}}(\bigcup_i C_i) \le k$. -/
 theorem smallInductiveDimension_iUnion_le_of_isClosed {X : Type*} [TopologicalSpace X]
     [MetrizableSpace X] [SeparableSpace X] {ι : Type*} [Countable ι] {C : ι → Set X} {k : ℕ}
     (hclosed : ∀ i, IsClosed (C i))
@@ -372,9 +377,10 @@ theorem smallInductiveDimension_iUnion_le_of_isClosed {X : Type*} [TopologicalSp
   rw [smallInductiveDimension_iUnion_eq_iSup_of_isClosed hclosed]
   exact iSup_le hdim
 
-/-- Repaired Theorem 2.3(iv) (`main.tex:102`, $F_\sigma$ countable union for general $k \in
-\mathbb{N}_0$): if each $C_i$ is a countable union of closed subsets of small inductive dimension
-$\le k$ in a separable metrizable space $X$, then $\dim_{\mathrm{ind}}(\bigcup_i C_i) \le k$. -/
+/-- Repaired Theorem 2.3(iv) (label: `Theorem2.3`, `main.tex:102`, $F_\sigma$ countable union for
+general $k \in \mathbb{N}_0$): if each $C_i$ is a countable union of closed subsets of small
+inductive dimension $\le k$ in a separable metrizable space $X$, then
+$\dim_{\mathrm{ind}}(\bigcup_i C_i) \le k$. -/
 theorem smallInductiveDimension_iUnion_le_of_countable_isClosed {X : Type*} [TopologicalSpace X]
     [MetrizableSpace X] [SeparableSpace X] {ι : Type*} [Countable ι] {C : ι → Set X} {k : ℕ}
     (hfsigma : ∀ i, ∃ (κ : Type) (_ : Countable κ) (F : κ → Set X),
@@ -390,10 +396,10 @@ theorem smallInductiveDimension_iUnion_le_of_countable_isClosed {X : Type*} [Top
   exact smallInductiveDimension_iUnion_le_of_isClosed
     (fun p ↦ hF_closed p.1 p.2) (fun p ↦ hF_dim p.1 p.2)
 
-/-- Counterexample showing why unrestricted Theorem 2.3(iv) (`main.tex:102`) fails: without
-assuming the sets $C_i$ are closed (or $F_\sigma$), $\mathbb{Q}$ and $\mathbb{R} \setminus
-\mathbb{Q}$ in $\mathbb{R}$ both satisfy $\dim_{\mathrm{ind}} = 0$, yet their union $\mathbb{R}$
-has $\dim_{\mathrm{ind}}(\mathbb{R}) = 1 > 0$. -/
+/-- Counterexample showing why unrestricted Theorem 2.3(iv) (label: `Theorem2.3`, `main.tex:102`)
+fails: without assuming the sets $C_i$ are closed (or $F_\sigma$), $\mathbb{Q}$ and
+$\mathbb{R} \setminus \mathbb{Q}$ in $\mathbb{R}$ both satisfy $\dim_{\mathrm{ind}} = 0$, yet
+their union $\mathbb{R}$ has $\dim_{\mathrm{ind}}(\mathbb{R}) = 1 > 0$. -/
 theorem not_theorem_2_3_iv_unrestricted :
     ∃ C : Fin 2 → Set ℝ,
       (∀ i, smallInductiveDimension (C i) = 0) ∧
@@ -491,8 +497,9 @@ theorem not_theorem_2_3_iv_unrestricted :
     rw [h1]
     exact WithBot.coe_lt_coe.mpr (by norm_num)
 
-/-- Theorem 2.3(v) (`main.tex:103`, $0$-dimensional finite products): any finite product of
-zero-dimensional subsets of $\mathbb{R}$ is zero-dimensional in $\mathbb{R}^n$. -/
+/-- Theorem 2.3(v) (label: `Theorem2.3`, `main.tex:103`, $0$-dimensional finite products): any
+finite product of zero-dimensional subsets of $\mathbb{R}$ is zero-dimensional in $\mathbb{R}^n$.
+-/
 theorem zeroDimensionalSpace_euclideanBox {n : ℕ} (C : Fin n → Set ℝ)
     (hz : ∀ j, ZeroDimensionalSpace (C j)) :
     ZeroDimensionalSpace {x : EuclideanSpace ℝ (Fin n) | ∀ j, x j ∈ C j} := by
@@ -512,8 +519,8 @@ theorem zeroDimensionalSpace_euclideanBox {n : ℕ} (C : Fin n → Set ℝ)
   have : ∀ j, ZeroDimensionalSpace (C j) := hz
   exact zeroDimensionalSpace_of_isInducing e.isInducing
 
-/-- Theorem 2.3(v) (`main.tex:103`, binary product bound): for any separable metrizable spaces
-$X$ and $Y$, $\dim_{\mathrm{ind}}(X \times Y) \le \dim_{\mathrm{ind}}(X) +
+/-- Theorem 2.3(v) (label: `Theorem2.3`, `main.tex:103`, binary product bound): for any separable
+metrizable spaces $X$ and $Y$, $\dim_{\mathrm{ind}}(X \times Y) \le \dim_{\mathrm{ind}}(X) +
 \dim_{\mathrm{ind}}(Y)$. -/
 theorem smallInductiveDimension_prod_le
     (X Y : Type*) [TopologicalSpace X] [MetrizableSpace X] [SeparableSpace X]
@@ -599,8 +606,8 @@ private theorem smallInductiveDimension_pi_fin_le :
         _ = ∑ i : Fin (k + 1), smallInductiveDimension (Z i) :=
             (Fin.sum_univ_succ (fun i ↦ smallInductiveDimension (Z i))).symm
 
-/-- Theorem 2.3(v) (`main.tex:103`, general finite product bound): for any finite family
-$\{Z_i\}_{i \in \iota}$ of separable metrizable spaces,
+/-- Theorem 2.3(v) (label: `Theorem2.3`, `main.tex:103`, general finite product bound): for any
+finite family $\{Z_i\}_{i \in \iota}$ of separable metrizable spaces,
 $\dim_{\mathrm{ind}}(\prod_{i \in \iota} Z_i) \le \sum_{i \in \iota} \dim_{\mathrm{ind}}(Z_i)$. -/
 theorem smallInductiveDimension_pi_le {ι : Type*} [Fintype ι] (Z : ι → Type*)
     [∀ i, TopologicalSpace (Z i)] [∀ i, MetrizableSpace (Z i)] [∀ i, SeparableSpace (Z i)] :
@@ -616,9 +623,10 @@ theorem smallInductiveDimension_pi_le {ι : Type*} [Fintype ι] (Z : ι → Type
     _ = ∑ i : ι, smallInductiveDimension (Z i) :=
         Fintype.sum_equiv σ _ _ fun _ ↦ rfl
 
-/-- Theorem 2.3(v) (`main.tex:103`, finite product of subsets of a separable metrizable space,
-e.g. $\mathbb{R}^n$): for any finite index type $\iota$ and subsets $C_i \subseteq X$,
-$\dim_{\mathrm{ind}}(\prod_{i \in \iota} C_i) \le \sum_{i \in \iota} \dim_{\mathrm{ind}}(C_i)$. -/
+/-- Theorem 2.3(v) (label: `Theorem2.3`, `main.tex:103`, finite product of subsets of a separable
+metrizable space, e.g. $\mathbb{R}^n$): for any finite index type $\iota$ and subsets
+$C_i \subseteq X$, $\dim_{\mathrm{ind}}(\prod_{i \in \iota} C_i) \le \sum_{i \in \iota}
+\dim_{\mathrm{ind}}(C_i)$. -/
 theorem smallInductiveDimension_pi_set_le {X : Type*} [TopologicalSpace X] [MetrizableSpace X]
     [SeparableSpace X] {ι : Type*} [Fintype ι] (C : ι → Set X) :
     smallInductiveDimension (Set.univ.pi C) ≤ ∑ i : ι, smallInductiveDimension (C i) := by
@@ -635,8 +643,8 @@ theorem smallInductiveDimension_pi_set_le {X : Type*} [TopologicalSpace X] [Metr
   rw [e.smallInductiveDimension_congr]
   exact smallInductiveDimension_pi_le fun i ↦ C i
 
-/-- Theorem 2.3(v) (`main.tex:103`, finite products in $\mathbb{R}^n$): for any family
-$C_0, \dots, C_{n-1} \subseteq \mathbb{R}$,
+/-- Theorem 2.3(v) (label: `Theorem2.3`, `main.tex:103`, finite products in $\mathbb{R}^n$): for
+any family $C_0, \dots, C_{n-1} \subseteq \mathbb{R}$,
 $\dim_{\mathrm{ind}}(\{x \in \mathbb{R}^n \mid \forall j, x_j \in C_j\}) \le
 \sum_{j=0}^{n-1} \dim_{\mathrm{ind}}(C_j)$. -/
 theorem smallInductiveDimension_euclideanBox_le {n : ℕ} (C : Fin n → Set ℝ) :
@@ -656,8 +664,8 @@ theorem smallInductiveDimension_euclideanBox_le {n : ℕ} (C : Fin n → Set ℝ
   rw [e.smallInductiveDimension_congr]
   exact smallInductiveDimension_pi_le fun j ↦ C j
 
-/-- Corollary of Theorem 2.3: every Uniform Cantor set $C_{\{\beta_n\}_n}(s, l)$ has small
-inductive dimension $0$. -/
+/-- Corollary of Theorem 2.3 (label: `Theorem2.3`): every Uniform Cantor set
+$C_{\{\beta_n\}_n}(s, l)$ has small inductive dimension $0$. -/
 theorem smallInductiveDimension_uniformCantorSet {β : ℕ → ℝ} {l : ℝ} (hβ : IsRemovingSeq β l)
     {s : ℕ} (hs : 1 ≤ s) :
     smallInductiveDimension (uniformCantorSet β s) = 0 := by
@@ -670,21 +678,21 @@ theorem smallInductiveDimension_uniformCantorSet {β : ℕ → ℝ} {l : ℝ} (h
 
 /-- Non-degeneracy gap-ratio condition
 $\inf_{n \ge 1} \frac{\beta_n}{1 - \sum_{k=1}^{n-1} \beta_k} > 0$
-in Theorem 2.5 (`main.tex:133`). -/
+in Theorem 2.5 (label: `Theorem2.5`, `main.tex:133`). -/
 def HasUniformCantorGapRatio (β : ℕ → ℝ) : Prop :=
   ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, c ≤ β (n + 1) / removingRem β n
 
 /-- Extended-real Hausdorff dimension formula
 $\frac{\log(s + 1)}{\log(s + 1) + \limsup_{n \to \infty} (-\frac{\log \beta_{n+1}}{n})}$
-in Theorem 2.5 (`main.tex:132`). -/
+in Theorem 2.5 (label: `Theorem2.5`, label: `six`, `main.tex:132`). -/
 noncomputable def uniformCantorExponent (β : ℕ → ℝ) (s : ℕ) : ℝ≥0∞ :=
   ENNReal.ofReal (Real.log (s + 1 : ℝ)) /
     (ENNReal.ofReal (Real.log (s + 1 : ℝ)) +
       Filter.limsup (fun n : ℕ ↦
         ENNReal.ofReal (-Real.log (β (n + 2)) / ((n + 1 : ℕ) : ℝ))) atTop)
 
-/-- Theorem 2.5 (`main.tex:125-138`, eq. `(6)`, positive measure case $0 < l < 1$):
-$\dim_H(C_{\{\beta_n\}_n}(s, l)) = 1$. -/
+/-- Theorem 2.5 (label: `Theorem2.5`, label: `six`, `main.tex:125-138`, positive measure case
+$0 < l < 1$): $\dim_H(C_{\{\beta_n\}_n}(s, l)) = 1$. -/
 theorem dimH_uniformCantorSet_of_pos {β : ℕ → ℝ} {l : ℝ} (hβ : IsRemovingSeq β l) (hl : 0 < l)
     {s : ℕ} (hs : 1 ≤ s) :
     dimH (uniformCantorSet β s) = 1 := by
@@ -692,7 +700,9 @@ theorem dimH_uniformCantorSet_of_pos {β : ℕ → ℝ} {l : ℝ} (hβ : IsRemov
   rw [volume_uniformCantorSet hβ hs]
   exact (ENNReal.ofReal_pos.mpr hl).ne'
 
-/-- Theorem 2.5 (`main.tex:125-138`, eq. `(6)`, zero measure case $l = 0$):
+/-- Theorem 2.5 (label: `Theorem2.5`, label: `six`, `main.tex:125-138`, zero measure case
+$l = 0$): using Mathlib's Hausdorff measure `MeasureTheory.μH` and dimension `dimH`
+(Definition 2.4, label: `Definition2.4`, label: `four`, label: `five`, `main.tex:110-122`),
 $\dim_H(C_{\{\beta_n\}_n}(s, 0)) =
 \frac{\log(s + 1)}{\log(s + 1) + \limsup_{n \to \infty} (-\frac{\log \beta_{n+1}}{n})}$
 whenever $\inf_{n \ge 1} \frac{\beta_n}{1 - \sum_{k=1}^{n-1} \beta_k} > 0$. -/
@@ -1128,15 +1138,16 @@ theorem dimH_uniformCantorSet_of_zero {β : ℕ → ℝ} (hβ : IsRemovingSeq β
           Filter.le_liminf_of_le hcobdd_k hev_k
         exact (hx_eq ▸ ENNReal.ofReal_le_ofReal hlim_ge).trans hlow
 
-/-- Corollary of Theorem 2.5 (`main.tex:140-152`, eq. `(7)`, positive measure case $0 < l < 1$):
-$\dim_H(C_{\{\beta_n(s,\beta,l)\}_n}(s, l)) = 1$. -/
+/-- Corollary of Theorem 2.5 (label: `Theorem2.5`, label: `seven`, `main.tex:140-152`,
+positive measure case $0 < l < 1$): $\dim_H(C_{\{\beta_n(s,\beta,l)\}_n}(s, l)) = 1$. -/
 theorem dimH_geometricUniformCantorSet_pos {s : ℕ} (hs : 1 ≤ s) {β l : ℝ} (hβ0 : 0 < β)
     (hβ1 : β < 1 / (s + 1 : ℝ)) (hl0 : 0 < l) (hl1 : l < 1) :
     dimH (uniformCantorSet (geometricRemovingSeq s β l) s) = 1 :=
   dimH_uniformCantorSet_of_pos (isRemovingSeq_geometricRemovingSeq hβ0 hβ1 (le_of_lt hl0) hl1)
     hl0 hs
 
-/-- Corollary of Theorem 2.5 (`main.tex:140-152`, eq. `(7)`, zero measure case $l = 0$):
+/-- Corollary of Theorem 2.5 (label: `Theorem2.5`, label: `seven`, `main.tex:140-152`, zero
+measure case $l = 0$):
 $\dim_H(C_{\{\beta_n(s,\beta,0)\}_n}(s, 0)) = \frac{\log(s + 1)}{-\log \beta}$. -/
 theorem dimH_geometricUniformCantorSet_zero {s : ℕ} (hs : 1 ≤ s) {β : ℝ} (hβ0 : 0 < β)
     (hβ1 : β < 1 / (s + 1 : ℝ)) :
@@ -1313,8 +1324,9 @@ theorem dimH_geometricUniformCantorSet_zero {s : ℕ} (hs : 1 ≤ s) {β : ℝ} 
 /-! ### Section 2.3–2.4: Linear Transforms (`Notation 2.6`), Fractals (`Definition 2.8`),
 and Product Unions (`Theorem 2.9`) -/
 
-/-- Notation 2.6 (`main.tex:155-162`, eq. `(8)`): the linear transform
-$F_{r, l, s} = c \cdot C_{\{\beta_n\}_n}(s, l) + d$ ($c > 0$, $d \ge 0$) of a Uniform Cantor set. -/
+/-- Notation 2.6 (label: `Notation2.6`, label: `eight`, `main.tex:155-162`): the linear
+transform $F_{r, l, s} = c \cdot C_{\{\beta_n\}_n}(s, l) + d$ ($c > 0$, $d \ge 0$) of a Uniform
+Cantor set. -/
 noncomputable def linearTransformCantorSet (β : ℕ → ℝ) (s : ℕ) (c d : ℝ) : Set ℝ :=
   (fun x : ℝ ↦ c * x + d) '' uniformCantorSet β s
 
@@ -1394,9 +1406,9 @@ theorem smallInductiveDimension_linearTransformCantorSet {β : ℕ → ℝ} {l :
   rw [linearTransformCantorSet_def, smallInductiveDimension_affine_image_real hc d]
   exact smallInductiveDimension_uniformCantorSet hβ hs
 
-/-- Definition 2.8 (`main.tex:178-185`, eq. `(9)`): a subset $C \subseteq X$ is a *fractal* in the
-sense of Mandelbrot whenever $C$ is nonempty and its Hausdorff dimension strictly exceeds its
-small inductive dimension ($\dim_H(C) > \dim_{\mathrm{ind}}(C)$). -/
+/-- Definition 2.8 (label: `Definition2.8`, label: `nine`, `main.tex:178-185`): a subset
+$C \subseteq X$ is a *fractal* in the sense of Mandelbrot whenever $C$ is nonempty and its Hausdorff
+dimension strictly exceeds its small inductive dimension ($\dim_H(C) > \dim_{\mathrm{ind}}(C)$). -/
 def IsFractal {X : Type*} [MetricSpace X] (C : Set X) : Prop :=
   C.Nonempty ∧
     ∀ k : ℕ, (k : WithBot ℕ∞) ≤ smallInductiveDimension C → (k : ℝ≥0∞) < dimH C
@@ -1417,8 +1429,8 @@ theorem isFractal_of_smallInductiveDimension_eq_zero {X : Type*} [MetricSpace X]
   subst hk0
   simpa using hdimH
 
-/-- Theorem 2.9 (`main.tex:190-198`, eq. `(10)`): general Cartesian product distribution over
-unions:
+/-- Theorem 2.9 (label: `Theorem2.9`, label: `ten`, `main.tex:190-198`): general Cartesian
+product distribution over unions:
 $\prod_{j=1}^n \left(\bigcup_{i_j \in I_j} C_{i_j}\right) =
 \bigcup_{(i_1,\dots,i_n) \in \prod_j I_j} \prod_{j=1}^n C_{i_j}$. -/
 theorem pi_iUnion_eq_iUnion_pi {n : ℕ} {ι : Fin n → Type*} (I : ∀ j : Fin n, Set (ι j))

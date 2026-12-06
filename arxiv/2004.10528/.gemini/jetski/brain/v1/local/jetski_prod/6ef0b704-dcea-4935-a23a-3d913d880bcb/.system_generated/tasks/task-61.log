@@ -1,0 +1,7 @@
+✔ [4944/5148] Built Papers.arxiv_2004_10528.Defs (3.4s)
+✔ [5805/5815] Built PaperLib.Meta.Megatheorem (2.8s)
+✔ [5807/5815] Built PaperLib.NumberTheory.ExplicitPrimeBounds.ChebyshevDiff (3.1s)
+✔ [5809/5815] Built PaperLib.NumberTheory.Prime.ShortIntervalGaps (3.0s)
+✔ [5811/5815] Built Papers.arxiv_2004_10528.MainResults (3.5s)
+✔ [5813/5815] Built Papers.arxiv_2004_10528.Cubes (3.1s)
+Build completed successfully (5815 jobs).

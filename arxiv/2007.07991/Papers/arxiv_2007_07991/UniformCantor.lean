@@ -419,9 +419,9 @@ theorem volume_uniformCantorStage {β : ℕ → ℝ} {l : ℝ} (hβ : IsRemoving
     Nat.cast_add, Nat.cast_one, cantorStepLen_def,
     mul_div_cancel₀ _ (pow_ne_zero n (by positivity))]
 
-/-- Definition 2.1 (`main.tex:65-72`, eq. `(1)`): the Uniform Cantor set
-$C_{\{\beta_n\}_n}(s, l) = \bigcap_{n=0}^\infty I_{s,n}$ of order $s$ associated with the
-removing sequence $\{\beta_n\}_n$. -/
+/-- Definition 2.1 (label: `Definition2.1`, label: `one`, `main.tex:65-72`): the Uniform
+Cantor set $C_{\{\beta_n\}_n}(s, l) = \bigcap_{n=0}^\infty I_{s,n}$ of order $s$ associated with
+the removing sequence $\{\beta_n\}_n$. -/
 noncomputable def uniformCantorSet (β : ℕ → ℝ) (s : ℕ) : Set ℝ :=
   ⋂ n : ℕ, uniformCantorStage β s n
 
@@ -458,8 +458,8 @@ theorem measurableSet_uniformCantorSet (β : ℕ → ℝ) (s : ℕ) :
     MeasurableSet (uniformCantorSet β s) :=
   (isClosed_uniformCantorSet β s).measurableSet
 
-/-- Equation (`two`): the Lebesgue measure of the Uniform Cantor set $C_{\{\beta_n\}_n}(s, l)$ is
-$\lambda_1(C_{\{\beta_n\}_n}(s, l)) = l$. -/
+/-- Equation (2) (label: `two`, `main.tex:74-78`): the Lebesgue measure of the Uniform Cantor
+set $C_{\{\beta_n\}_n}(s, l)$ is $\lambda_1(C_{\{\beta_n\}_n}(s, l)) = l$. -/
 theorem volume_uniformCantorSet {β : ℕ → ℝ} {l : ℝ} (hβ : IsRemovingSeq β l) {s : ℕ}
     (hs : 1 ≤ s) : volume (uniformCantorSet β s) = ENNReal.ofReal l := by
   have hmeas : ∀ n : ℕ, NullMeasurableSet (uniformCantorStage β s n) volume := fun n ↦
@@ -792,7 +792,7 @@ theorem exists_mem_uniformCantorSet_Ioo {β : ℕ → ℝ} {l : ℝ} (hβ : IsRe
   rcases hne with ⟨x, hx⟩
   exact ⟨x, hx.1, hsub hx⟩
 
-/-- Equation (`three`): the geometric removing sequence
+/-- Equation (3) (label: `three`, `main.tex:80-83`): the geometric removing sequence
 $\beta_n(s, \beta, l) = ((s + 1)\beta)^{n-1} (1 - (s + 1)\beta)(1 - l)$ for $n \ge 1$. -/
 noncomputable def geometricRemovingSeq (s : ℕ) (β l : ℝ) (n : ℕ) : ℝ :=
   ((s + 1 : ℝ) * β) ^ (n - 1) * (1 - (s + 1 : ℝ) * β) * (1 - l)

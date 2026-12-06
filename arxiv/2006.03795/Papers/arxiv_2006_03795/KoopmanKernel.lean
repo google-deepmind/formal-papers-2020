@@ -69,7 +69,7 @@ discounted Koopman kernel is the trace of its order-`m` compound matrix:
     `koopmanKernel_self_deg`, `koopmanKernel_horizon_one`, `koopmanKernel_one_horizon_two_zero`.
 -/
 
-@[expose] public section
+public section
 
 open scoped Matrix
 
@@ -80,7 +80,7 @@ namespace Papers.arxiv_2006_03795
 /-- The discounted finite-horizon Koopman Gram matrix of two `d × d` real Koopman operator
 approximations `K₁` and `K₂` over horizon `T` with discount rate `lambda`:
 `∑ t ∈ Finset.range T, Real.exp (-lambda * t) • ((K₁ ^ t)ᵀ * (K₂ ^ t))`. -/
-noncomputable def koopmanGram {d : ℕ} (T : ℕ) (lambda : ℝ)
+@[expose] noncomputable def koopmanGram {d : ℕ} (T : ℕ) (lambda : ℝ)
     (K₁ K₂ : Matrix (Fin d) (Fin d) ℝ) : Matrix (Fin d) (Fin d) ℝ :=
   ∑ t ∈ Finset.range T, Real.exp (-lambda * (t : ℝ)) • ((K₁ ^ t)ᵀ * (K₂ ^ t))
 
@@ -94,7 +94,7 @@ theorem koopmanGram_def {d : ℕ} (T : ℕ) (lambda : ℝ)
 /-- The order-`m` discounted finite-horizon Koopman kernel of `K₁` and `K₂` over horizon `T` with
 discount rate `lambda`, defined as the trace of the order-`m` compound matrix of
 `koopmanGram T lambda K₁ K₂`. -/
-noncomputable def koopmanKernel (m : ℕ) {d : ℕ} (T : ℕ) (lambda : ℝ)
+@[expose] noncomputable def koopmanKernel (m : ℕ) {d : ℕ} (T : ℕ) (lambda : ℝ)
     (K₁ K₂ : Matrix (Fin d) (Fin d) ℝ) : ℝ :=
   (Matrix.compound m (koopmanGram T lambda K₁ K₂)).trace
 
@@ -106,7 +106,7 @@ theorem koopmanKernel_def (m : ℕ) {d : ℕ} (T : ℕ) (lambda : ℝ)
 
 /-- The order-`m` undiscounted finite-horizon Koopman kernel (`lambda = 0`) of `K₁` and `K₂` over
 horizon `T`. -/
-noncomputable def undiscountedKoopmanKernel (m : ℕ) {d : ℕ} (T : ℕ)
+@[expose] noncomputable def undiscountedKoopmanKernel (m : ℕ) {d : ℕ} (T : ℕ)
     (K₁ K₂ : Matrix (Fin d) (Fin d) ℝ) : ℝ :=
   koopmanKernel m T 0 K₁ K₂
 
@@ -151,7 +151,7 @@ theorem undiscountedKoopmanKernel_eq_sum_principalMinor (m : ℕ) {d : ℕ} (T :
 /-- The discounted finite-horizon observability block matrix of `K : Matrix (Fin d) (Fin d) ℝ`
 over horizon `T` with discount rate `lambda`, stacking the row blocks
 `Real.exp (-lambda * t / 2) • K ^ t` for `t = 0, ..., T - 1` via `finProdFinEquiv`. -/
-noncomputable def obsBlockMatrix {d : ℕ} (T : ℕ) (lambda : ℝ)
+@[expose] noncomputable def obsBlockMatrix {d : ℕ} (T : ℕ) (lambda : ℝ)
     (K : Matrix (Fin d) (Fin d) ℝ) : Matrix (Fin (T * d)) (Fin d) ℝ :=
   Matrix.of fun r j ↦
     let p := finProdFinEquiv.symm r

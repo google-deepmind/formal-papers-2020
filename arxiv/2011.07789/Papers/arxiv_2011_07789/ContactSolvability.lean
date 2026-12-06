@@ -22,8 +22,8 @@ import Mathlib.MeasureTheory.Function.L2Space
 /-!
 # Existence, Uniqueness, and Perturbation Stability for the Frictional Contact Problem
 
-Formalization of Subsections 5.1 and 5.2 (`\label{hvinqdl}`, `\label{p5}`,
-`\label{hv+q5dl,e4v.cd070a}`, lines 710–891 of `main.tex`) of Weng–Chen–Huang–O'Regan
+Formalization of Subsections 5.1 and 5.2 (Theorem 5.1, Problem 5.4,
+Theorem 5.2 / Eq. (43), lines 710–891 of `main.tex`) of Weng–Chen–Huang–O'Regan
 (`arXiv:2011.07789v1`) under standard Lean axioms:
 
 * Standing & perturbation hypotheses (`\bm{H}(\mathbb{A})`, `\bm{H}(F)`, `\bm{H}(I)`,
@@ -51,8 +51,7 @@ Formalization of Subsections 5.1 and 5.2 (`\label{hvinqdl}`, `\label{p5}`,
   `Papers.«arxiv-2011.07789».hypJ_contactPotentialJ`,
   `Papers.«arxiv-2011.07789».hypO_of_hypContactSmallness`,
   `Papers.«arxiv-2011.07789».hypOStar_of_hypContactSmallnessStar`.
-* Theorem 5.1 (`\label{hvinqdl}`), Problem 5.4 (`\label{p5}`), and Theorem 5.2
-  (`\label{hv+q5dl,e4v.cd070a}`):
+* Theorem 5.1, Problem 5.4, and Theorem 5.2 (Eq. (43)):
   `Papers.«arxiv-2011.07789».existsUnique_contact_abstract`,
   `Papers.«arxiv-2011.07789».existsUnique_contact_variational`,
   `Papers.«arxiv-2011.07789».IsPerturbedAbstractContactSolution`,
@@ -108,16 +107,25 @@ theorem hypElasticity_iff {Ω : Opens (EuclideanSpace ℝ (Fin d))} {L_𝔸 m_�
 Lipschitz bound `M₁ > 0`, and domination by `φ ∈ L^{1/p}([0, T])` (`0 < p < κ < 1`). -/
 def HypContactF (hd : 0 < d) {Ω : Opens (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    {hconn : IsConnected (Ω : Set (EuclideanSpace ℝ (Fin d)))}
     (S₁ S₂ : Set (EuclideanSpace ℝ (Fin d)))
+    {hS₁_meas : MeasurableSet S₁} {hS₁_sub : S₁ ⊆ frontier (Ω : Set (EuclideanSpace ℝ (Fin d)))}
+    {hS₁_pos : 0 < euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))) S₁}
     (κ p M₁ : ℝ) (φ : ℝ → ℝ)
-    (F_op : ℝ → BoundaryL2Vec Ω S₂ → ContactDisplacementSpace hd hΩ S₁ → BoundaryL2Vec Ω S₂) :
+    (F_op : ℝ → BoundaryL2Vec Ω S₂ →
+      ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos → BoundaryL2Vec Ω S₂) :
     Prop :=
   Hypf g κ p M₁ φ F_op
 
 @[simp] theorem hypContactF_iff (hd : 0 < d) {Ω : Opens (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
-    {S₁ S₂ : Set (EuclideanSpace ℝ (Fin d))} {κ p M₁ : ℝ} {φ : ℝ → ℝ}
-    {F_op : ℝ → BoundaryL2Vec Ω S₂ → ContactDisplacementSpace hd hΩ S₁ → BoundaryL2Vec Ω S₂} :
+    {hconn : IsConnected (Ω : Set (EuclideanSpace ℝ (Fin d)))}
+    {S₁ S₂ : Set (EuclideanSpace ℝ (Fin d))}
+    {hS₁_meas : MeasurableSet S₁} {hS₁_sub : S₁ ⊆ frontier (Ω : Set (EuclideanSpace ℝ (Fin d)))}
+    {hS₁_pos : 0 < euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))) S₁}
+    {κ p M₁ : ℝ} {φ : ℝ → ℝ}
+    {F_op : ℝ → BoundaryL2Vec Ω S₂ →
+      ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos → BoundaryL2Vec Ω S₂} :
     HypContactF g hd hΩ S₁ S₂ κ p M₁ φ F_op ↔ Hypf g κ p M₁ φ F_op :=
   Iff.rfl
 
@@ -324,32 +332,33 @@ private lemma aestronglyMeasurable_fin_pi {α E : Type*} [MeasurableSpace α] {�
 private lemma aestronglyMeasurable_pointwiseStrain (hd : 0 < d)
     {Ω : Opens (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
-    (S₁ : Set (EuclideanSpace ℝ (Fin d)))
-    (u : ContactDisplacementSpace hd hΩ S₁) :
-    AEStronglyMeasurable (pointwiseStrain hd hΩ S₁ u)
+    {hconn : IsConnected (Ω : Set (EuclideanSpace ℝ (Fin d)))} {S₁ : Set (EuclideanSpace ℝ (Fin d))}
+    {hS₁_meas : MeasurableSet S₁} {hS₁_sub : S₁ ⊆ frontier (Ω : Set (EuclideanSpace ℝ (Fin d)))}
+    {hS₁_pos : 0 < euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))) S₁}
+    (u : ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos) :
+    AEStronglyMeasurable (pointwiseStrain hd hΩ u)
       (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))) := by
   let μ := volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))
+  let ε := contactStrainL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos u
   have hrow : ∀ i : Fin d, AEStronglyMeasurable
-      (fun x ↦ WithLp.toLp 2 (fun j : Fin d ↦
-        (contactStrainL hd hΩ S₁ u i j : EuclideanSpace ℝ (Fin d) → ℝ) x)) μ := fun i ↦
-    (PiLp.continuous_toLp (p := 2) (β := fun _ : Fin d ↦ ℝ)).comp_aestronglyMeasurable
-      (aestronglyMeasurable_fin_pi fun j ↦
-        Lp.aestronglyMeasurable (contactStrainL hd hΩ S₁ u i j))
+      (fun x ↦ WithLp.toLp 2 (fun j : Fin d ↦ (ε i j : EuclideanSpace ℝ (Fin d) → ℝ) x)) μ :=
+    fun i ↦ (PiLp.continuous_toLp (p := 2) (β := fun _ : Fin d ↦ ℝ)).comp_aestronglyMeasurable
+      (aestronglyMeasurable_fin_pi fun j ↦ Lp.aestronglyMeasurable (ε i j))
   have hamb_raw : AEStronglyMeasurable
       (fun x ↦ WithLp.toLp 2 (fun i : Fin d ↦ WithLp.toLp 2 (fun j : Fin d ↦
-        (contactStrainL hd hΩ S₁ u i j : EuclideanSpace ℝ (Fin d) → ℝ) x))) μ :=
+        (ε i j : EuclideanSpace ℝ (Fin d) → ℝ) x))) μ :=
     (PiLp.continuous_toLp (p := 2)
       (β := fun _ : Fin d ↦ PiLp 2 (fun _ : Fin d ↦ ℝ))).comp_aestronglyMeasurable
       (aestronglyMeasurable_fin_pi hrow)
-  have hae : (fun x ↦ (pointwiseStrain hd hΩ S₁ u x :
+  have hae : (fun x ↦ (pointwiseStrain hd hΩ u x :
       PiLp 2 (fun _ : Fin d ↦ PiLp 2 (fun _ : Fin d ↦ ℝ)))) =ᵐ[μ]
       fun x ↦ WithLp.toLp 2 (fun i : Fin d ↦ WithLp.toLp 2 (fun j : Fin d ↦
-        (contactStrainL hd hΩ S₁ u i j : EuclideanSpace ℝ (Fin d) → ℝ) x)) := by
-    filter_upwards [pointwiseStrain_ae_eq hd hΩ S₁ u] with x hx
+        (ε i j : EuclideanSpace ℝ (Fin d) → ℝ) x)) := by
+    filter_upwards [pointwiseStrain_ae_eq hd hΩ u] with x hx
     ext i j
     exact hx i j
   have hamb : AEStronglyMeasurable
-      (fun x ↦ (pointwiseStrain hd hΩ S₁ u x :
+      (fun x ↦ (pointwiseStrain hd hΩ u x :
         PiLp 2 (fun _ : Fin d ↦ PiLp 2 (fun _ : Fin d ↦ ℝ)))) μ :=
     hamb_raw.congr hae.symm
   have hemb : MeasurableEmbedding
@@ -401,54 +410,59 @@ private lemma integrable_finset_sum_real {α ι : Type*} [MeasurableSpace α] {�
 private lemma integrable_norm_sq_pointwiseStrain (hd : 0 < d)
     {Ω : Opens (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
-    (S₁ : Set (EuclideanSpace ℝ (Fin d)))
-    (u : ContactDisplacementSpace hd hΩ S₁) :
-    Integrable (fun x ↦ ‖pointwiseStrain hd hΩ S₁ u x‖ ^ 2)
+    {hconn : IsConnected (Ω : Set (EuclideanSpace ℝ (Fin d)))} {S₁ : Set (EuclideanSpace ℝ (Fin d))}
+    {hS₁_meas : MeasurableSet S₁} {hS₁_sub : S₁ ⊆ frontier (Ω : Set (EuclideanSpace ℝ (Fin d)))}
+    {hS₁_pos : 0 < euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))) S₁}
+    (u : ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos) :
+    Integrable (fun x ↦ ‖pointwiseStrain hd hΩ u x‖ ^ 2)
       (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))) := by
   let μ := volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))
-  have hae : (fun x ↦ ‖pointwiseStrain hd hΩ S₁ u x‖ ^ 2) =ᵐ[μ]
-      fun x ↦ ∑ i : Fin d, ∑ j : Fin d, ((contactStrainL hd hΩ S₁ u i j : _ → ℝ) x) ^ 2 := by
-    filter_upwards [pointwiseStrain_ae_eq hd hΩ S₁ u] with x hx
+  let ε := contactStrainL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos u
+  have hae : (fun x ↦ ‖pointwiseStrain hd hΩ u x‖ ^ 2) =ᵐ[μ]
+      fun x ↦ ∑ i : Fin d, ∑ j : Fin d, ((ε i j : _ → ℝ) x) ^ 2 := by
+    filter_upwards [pointwiseStrain_ae_eq hd hΩ u] with x hx
     rw [norm_symmMatrix_sq]
     exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ by rw [hx i j]
   refine (integrable_finset_sum_real Finset.univ _ fun i _ ↦
     integrable_finset_sum_real Finset.univ _ fun j _ ↦
-      (Lp.memLp (contactStrainL hd hΩ S₁ u i j)).integrable_sq).congr hae.symm
+      (Lp.memLp (ε i j)).integrable_sq).congr hae.symm
 
 private lemma integrable_norm_sq_elasticity_pointwiseStrain (hd : 0 < d)
     {Ω : Opens (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
-    (S₁ : Set (EuclideanSpace ℝ (Fin d)))
+    {hconn : IsConnected (Ω : Set (EuclideanSpace ℝ (Fin d)))} {S₁ : Set (EuclideanSpace ℝ (Fin d))}
+    {hS₁_meas : MeasurableSet S₁} {hS₁_sub : S₁ ⊆ frontier (Ω : Set (EuclideanSpace ℝ (Fin d)))}
+    {hS₁_pos : 0 < euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))) S₁}
     {L_𝔸 m_𝔸 : ℝ} {𝔸 : EuclideanSpace ℝ (Fin d) → SymmMatrix d → SymmMatrix d}
     (h𝔸 : HypElasticity Ω L_𝔸 m_𝔸 𝔸)
-    (u : ContactDisplacementSpace hd hΩ S₁) :
-    Integrable (fun x ↦ ‖𝔸 x (pointwiseStrain hd hΩ S₁ u x)‖ ^ 2)
+    (u : ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos) :
+    Integrable (fun x ↦ ‖𝔸 x (pointwiseStrain hd hΩ u x)‖ ^ 2)
       (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))) := by
   obtain ⟨_, _, h𝔸_meas, h𝔸0_int, h𝔸_lip, _⟩ := (hypElasticity_iff).mp h𝔸
   let μ := volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))
-  have hmeas : AEStronglyMeasurable (fun x ↦ 𝔸 x (pointwiseStrain hd hΩ S₁ u x)) μ :=
+  have hmeas : AEStronglyMeasurable (fun x ↦ 𝔸 x (pointwiseStrain hd hΩ u x)) μ :=
     aestronglyMeasurable_comp_elasticity h𝔸_meas (ae_continuous_of_hypElasticity h𝔸)
-      (aestronglyMeasurable_pointwiseStrain hd hΩ S₁ u)
-  have hdom : Integrable (fun x ↦ 2 * L_𝔸 ^ 2 * ‖pointwiseStrain hd hΩ S₁ u x‖ ^ 2 +
+      (aestronglyMeasurable_pointwiseStrain hd hΩ u)
+  have hdom : Integrable (fun x ↦ 2 * L_𝔸 ^ 2 * ‖pointwiseStrain hd hΩ u x‖ ^ 2 +
       2 * ‖𝔸 x 0‖ ^ 2) μ :=
-    ((integrable_norm_sq_pointwiseStrain hd hΩ S₁ u).const_mul (2 * L_𝔸 ^ 2)).add
+    ((integrable_norm_sq_pointwiseStrain hd hΩ u).const_mul (2 * L_𝔸 ^ 2)).add
       (h𝔸0_int.const_mul 2)
   refine hdom.mono' (hmeas.norm.pow 2) ?_
   filter_upwards [h𝔸_lip] with x hx
   rw [Real.norm_of_nonneg (sq_nonneg _)]
-  have htri : ‖𝔸 x (pointwiseStrain hd hΩ S₁ u x)‖ ≤
-      L_𝔸 * ‖pointwiseStrain hd hΩ S₁ u x‖ + ‖𝔸 x 0‖ := by
-    have h1 := norm_add_le (𝔸 x (pointwiseStrain hd hΩ S₁ u x) - 𝔸 x 0) (𝔸 x 0)
+  have htri : ‖𝔸 x (pointwiseStrain hd hΩ u x)‖ ≤
+      L_𝔸 * ‖pointwiseStrain hd hΩ u x‖ + ‖𝔸 x 0‖ := by
+    have h1 := norm_add_le (𝔸 x (pointwiseStrain hd hΩ u x) - 𝔸 x 0) (𝔸 x 0)
     rw [sub_add_cancel] at h1
-    have h2 : ‖𝔸 x (pointwiseStrain hd hΩ S₁ u x) - 𝔸 x 0‖ ≤
-        L_𝔸 * ‖pointwiseStrain hd hΩ S₁ u x‖ := by
-      simpa only [sub_zero] using hx (pointwiseStrain hd hΩ S₁ u x) 0
+    have h2 : ‖𝔸 x (pointwiseStrain hd hΩ u x) - 𝔸 x 0‖ ≤
+        L_𝔸 * ‖pointwiseStrain hd hΩ u x‖ := by
+      simpa only [sub_zero] using hx (pointwiseStrain hd hΩ u x) 0
     exact h1.trans (add_le_add h2 le_rfl)
-  have hsq1 : ‖𝔸 x (pointwiseStrain hd hΩ S₁ u x)‖ ^ 2 ≤
-      (L_𝔸 * ‖pointwiseStrain hd hΩ S₁ u x‖ + ‖𝔸 x 0‖) ^ 2 :=
+  have hsq1 : ‖𝔸 x (pointwiseStrain hd hΩ u x)‖ ^ 2 ≤
+      (L_𝔸 * ‖pointwiseStrain hd hΩ u x‖ + ‖𝔸 x 0‖) ^ 2 :=
     pow_le_pow_left₀ (norm_nonneg _) htri 2
-  have hsq2 : (L_𝔸 * ‖pointwiseStrain hd hΩ S₁ u x‖ + ‖𝔸 x 0‖) ^ 2 ≤
-      2 * L_𝔸 ^ 2 * ‖pointwiseStrain hd hΩ S₁ u x‖ ^ 2 + 2 * ‖𝔸 x 0‖ ^ 2 :=
+  have hsq2 : (L_𝔸 * ‖pointwiseStrain hd hΩ u x‖ + ‖𝔸 x 0‖) ^ 2 ≤
+      2 * L_𝔸 ^ 2 * ‖pointwiseStrain hd hΩ u x‖ ^ 2 + 2 * ‖𝔸 x 0‖ ^ 2 :=
     (sq_add_le_two_mul_sq _ _).trans_eq (by ring)
   exact hsq1.trans hsq2
 
@@ -493,97 +507,105 @@ private lemma abs_integral_inner_le_sqrt_mul {α : Type*} [MeasurableSpace α]
   rw [← hinner, ← hnormF, ← hnormG, mul_comm]
   exact abs_real_inner_le_norm G F
 
-/-- Nonlinear elastic strain-energy pairing `(𝔸 ε(u), ε(v))_ℋ` (`\label{ee.6.16}`). -/
+/-- Nonlinear elastic strain-energy pairing `(𝔸 ε(u), ε(v))_ℋ` (Eq. (32)). -/
 def contactElasticForm (hd : 0 < d) {Ω : Opens (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
-    (S₁ : Set (EuclideanSpace ℝ (Fin d)))
+    {hconn : IsConnected (Ω : Set (EuclideanSpace ℝ (Fin d)))} (S₁ : Set (EuclideanSpace ℝ (Fin d)))
+    {hS₁_meas : MeasurableSet S₁} {hS₁_sub : S₁ ⊆ frontier (Ω : Set (EuclideanSpace ℝ (Fin d)))}
+    {hS₁_pos : 0 < euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))) S₁}
     (𝔸 : EuclideanSpace ℝ (Fin d) → SymmMatrix d → SymmMatrix d)
-    (u v : ContactDisplacementSpace hd hΩ S₁) : ℝ :=
-  ∫ x, ⟪𝔸 x (pointwiseStrain hd hΩ S₁ u x), pointwiseStrain hd hΩ S₁ v x⟫_ℝ
-    ∂(volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    (u v : ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos) : ℝ :=
+  elasticForm hd hΩ 𝔸 u v
 
 private def contactElasticOpAux (hd : 0 < d) {Ω : Opens (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
-    (S₁ : Set (EuclideanSpace ℝ (Fin d)))
+    (hconn : IsConnected (Ω : Set (EuclideanSpace ℝ (Fin d)))) (S₁ : Set (EuclideanSpace ℝ (Fin d)))
+    (hS₁_meas : MeasurableSet S₁) (hS₁_sub : S₁ ⊆ frontier (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    (hS₁_pos : 0 < euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))) S₁)
     {L_𝔸 m_𝔸 : ℝ} {𝔸 : EuclideanSpace ℝ (Fin d) → SymmMatrix d → SymmMatrix d}
     (h𝔸 : HypElasticity Ω L_𝔸 m_𝔸 𝔸)
-    (u : ContactDisplacementSpace hd hΩ S₁) :
-    StrongDual ℝ (ContactDisplacementSpace hd hΩ S₁) :=
+    (u : ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos) :
+    StrongDual ℝ (ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos) :=
   let μ := volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))
-  have hmeas_u : AEStronglyMeasurable (fun x ↦ 𝔸 x (pointwiseStrain hd hΩ S₁ u x)) μ :=
+  have hmeas_u : AEStronglyMeasurable (fun x ↦ 𝔸 x (pointwiseStrain hd hΩ u x)) μ :=
     aestronglyMeasurable_comp_elasticity h𝔸.2.2.1 (ae_continuous_of_hypElasticity h𝔸)
-      (aestronglyMeasurable_pointwiseStrain hd hΩ S₁ u)
-  have hsq_u : Integrable (fun x ↦ ‖𝔸 x (pointwiseStrain hd hΩ S₁ u x)‖ ^ 2) μ :=
-    integrable_norm_sq_elasticity_pointwiseStrain hd hΩ S₁ h𝔸 u
+      (aestronglyMeasurable_pointwiseStrain hd hΩ u)
+  have hsq_u : Integrable (fun x ↦ ‖𝔸 x (pointwiseStrain hd hΩ u x)‖ ^ 2) μ :=
+    integrable_norm_sq_elasticity_pointwiseStrain hd hΩ h𝔸 u
   LinearMap.mkContinuous
     { toFun := fun v ↦ contactElasticForm hd hΩ S₁ 𝔸 u v
       map_add' := fun v₁ v₂ ↦ by
         have hi₁ := integrable_inner_of_norm_sq_integrable hmeas_u
-          (aestronglyMeasurable_pointwiseStrain hd hΩ S₁ v₁) hsq_u
-          (integrable_norm_sq_pointwiseStrain hd hΩ S₁ v₁)
+          (aestronglyMeasurable_pointwiseStrain hd hΩ v₁) hsq_u
+          (integrable_norm_sq_pointwiseStrain hd hΩ v₁)
         have hi₂ := integrable_inner_of_norm_sq_integrable hmeas_u
-          (aestronglyMeasurable_pointwiseStrain hd hΩ S₁ v₂) hsq_u
-          (integrable_norm_sq_pointwiseStrain hd hΩ S₁ v₂)
-        have hae : (fun x ↦ ⟪𝔸 x (pointwiseStrain hd hΩ S₁ u x),
-            pointwiseStrain hd hΩ S₁ (v₁ + v₂) x⟫_ℝ) =ᵐ[μ]
-            fun x ↦ ⟪𝔸 x (pointwiseStrain hd hΩ S₁ u x), pointwiseStrain hd hΩ S₁ v₁ x⟫_ℝ +
-              ⟪𝔸 x (pointwiseStrain hd hΩ S₁ u x), pointwiseStrain hd hΩ S₁ v₂ x⟫_ℝ := by
-          filter_upwards [pointwiseStrain_add_ae hd hΩ S₁ v₁ v₂] with x hx
+          (aestronglyMeasurable_pointwiseStrain hd hΩ v₂) hsq_u
+          (integrable_norm_sq_pointwiseStrain hd hΩ v₂)
+        have hae : (fun x ↦ ⟪𝔸 x (pointwiseStrain hd hΩ u x),
+            pointwiseStrain hd hΩ (v₁ + v₂) x⟫_ℝ) =ᵐ[μ]
+            fun x ↦ ⟪𝔸 x (pointwiseStrain hd hΩ u x), pointwiseStrain hd hΩ v₁ x⟫_ℝ +
+              ⟪𝔸 x (pointwiseStrain hd hΩ u x), pointwiseStrain hd hΩ v₂ x⟫_ℝ := by
+          filter_upwards [pointwiseStrain_add_ae hd hΩ v₁ v₂] with x hx
           rw [hx, inner_add_right]
         dsimp only [contactElasticForm]
-        rw [integral_congr_ae hae, integral_add hi₁ hi₂]
+        rw [elasticForm_def, elasticForm_def, elasticForm_def, integral_congr_ae hae,
+          integral_add hi₁ hi₂]
       map_smul' := fun c v ↦ by
-        have hae : (fun x ↦ ⟪𝔸 x (pointwiseStrain hd hΩ S₁ u x),
-            pointwiseStrain hd hΩ S₁ (c • v) x⟫_ℝ) =ᵐ[μ]
-            fun x ↦ c * ⟪𝔸 x (pointwiseStrain hd hΩ S₁ u x),
-              pointwiseStrain hd hΩ S₁ v x⟫_ℝ := by
-          filter_upwards [pointwiseStrain_smul_ae hd hΩ S₁ c v] with x hx
+        have hae : (fun x ↦ ⟪𝔸 x (pointwiseStrain hd hΩ u x),
+            pointwiseStrain hd hΩ (c • v) x⟫_ℝ) =ᵐ[μ]
+            fun x ↦ c * ⟪𝔸 x (pointwiseStrain hd hΩ u x), pointwiseStrain hd hΩ v x⟫_ℝ := by
+          filter_upwards [pointwiseStrain_smul_ae hd hΩ c v] with x hx
           rw [hx, inner_smul_right]
         dsimp only [contactElasticForm, RingHom.id_apply, smul_eq_mul]
-        rw [integral_congr_ae hae, integral_const_mul] }
-    (√(∫ x, ‖𝔸 x (pointwiseStrain hd hΩ S₁ u x)‖ ^ 2 ∂μ) * ‖contactStrainL hd hΩ S₁‖)
+        rw [elasticForm_def, elasticForm_def, integral_congr_ae hae, integral_const_mul] }
+    (√(∫ x, ‖𝔸 x (pointwiseStrain hd hΩ u x)‖ ^ 2 ∂μ))
     (fun v ↦ by
-      dsimp only [LinearMap.coe_mk, AddHom.coe_mk, contactElasticForm]
+      change ‖elasticForm hd hΩ 𝔸 u v‖ ≤ _
+      rw [elasticForm_def]
       have hcs := abs_integral_inner_le_sqrt_mul hmeas_u
-        (aestronglyMeasurable_pointwiseStrain hd hΩ S₁ v) hsq_u
-        (integrable_norm_sq_pointwiseStrain hd hΩ S₁ v)
-      have hsq_v : √(∫ x, ‖pointwiseStrain hd hΩ S₁ v x‖ ^ 2 ∂μ) =
-          ‖contactStrainL hd hΩ S₁ v‖ := by
-        rw [integral_norm_sq_pointwiseStrain, Real.sqrt_sq (norm_nonneg _)]
-      rw [hsq_v] at hcs
-      exact hcs.trans ((mul_le_mul_of_nonneg_left ((contactStrainL hd hΩ S₁).le_opNorm v)
-        (Real.sqrt_nonneg _)).trans_eq (by ring)))
+        (aestronglyMeasurable_pointwiseStrain hd hΩ v) hsq_u
+        (integrable_norm_sq_pointwiseStrain hd hΩ v)
+      have hsq_v : √(∫ x, ‖pointwiseStrain hd hΩ v x‖ ^ 2 ∂μ) = ‖v‖ := by
+        rw [integral_norm_sq_pointwiseStrain, ← norm_contactDisplacementSpace_eq_strain,
+          Real.sqrt_sq (norm_nonneg _)]
+      rwa [hsq_v] at hcs)
 
-/-- **Nonlinear elasticity operator `A : 𝒱 → 𝒱^*` (`\label{ee.6.16}`)**:
+/-- **Nonlinear elasticity operator `A : 𝒱 → 𝒱^*` (Eq. (32))**:
 `⟨A u, v⟩ = (𝔸 ε(u), ε(v))_ℋ = ∫_Ω ⟪𝔸(x, ε(u)(x)), ε(v)(x)⟫ dx`. -/
 def contactElasticOp (hd : 0 < d) {Ω : Opens (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
-    (S₁ : Set (EuclideanSpace ℝ (Fin d)))
+    (hconn : IsConnected (Ω : Set (EuclideanSpace ℝ (Fin d)))) (S₁ : Set (EuclideanSpace ℝ (Fin d)))
+    (hS₁_meas : MeasurableSet S₁) (hS₁_sub : S₁ ⊆ frontier (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    (hS₁_pos : 0 < euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))) S₁)
     (𝔸 : EuclideanSpace ℝ (Fin d) → SymmMatrix d → SymmMatrix d)
-    (u : ContactDisplacementSpace hd hΩ S₁) :
-    StrongDual ℝ (ContactDisplacementSpace hd hΩ S₁) := by
+    (u : ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos) :
+    StrongDual ℝ (ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos) := by
   classical
   exact if h : ∃ L_𝔸 m_𝔸, HypElasticity Ω L_𝔸 m_𝔸 𝔸 then
-    contactElasticOpAux hd hΩ S₁ h.choose_spec.choose_spec u
+    contactElasticOpAux hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos h.choose_spec.choose_spec u
   else 0
 
 /-- Evaluation formula for `contactElasticOp` under `HypElasticity`. -/
 theorem contactElasticOp_apply (hd : 0 < d) {Ω : Opens (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
-    (S₁ : Set (EuclideanSpace ℝ (Fin d)))
+    {hconn : IsConnected (Ω : Set (EuclideanSpace ℝ (Fin d)))} (S₁ : Set (EuclideanSpace ℝ (Fin d)))
+    {hS₁_meas : MeasurableSet S₁} {hS₁_sub : S₁ ⊆ frontier (Ω : Set (EuclideanSpace ℝ (Fin d)))}
+    {hS₁_pos : 0 < euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))) S₁}
     {L_𝔸 m_𝔸 : ℝ} {𝔸 : EuclideanSpace ℝ (Fin d) → SymmMatrix d → SymmMatrix d}
     (h𝔸 : HypElasticity Ω L_𝔸 m_𝔸 𝔸)
-    (u v : ContactDisplacementSpace hd hΩ S₁) :
-    contactElasticOp hd hΩ S₁ 𝔸 u v = contactElasticForm hd hΩ S₁ 𝔸 u v := by
+    (u v : ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos) :
+    contactElasticOp hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos 𝔸 u v =
+      contactElasticForm hd hΩ S₁ 𝔸 u v := by
   classical
   have hex : ∃ L_𝔸 m_𝔸, HypElasticity Ω L_𝔸 m_𝔸 𝔸 := ⟨L_𝔸, m_𝔸, h𝔸⟩
-  have hd_eq : contactElasticOp hd hΩ S₁ 𝔸 u =
-      contactElasticOpAux hd hΩ S₁ hex.choose_spec.choose_spec u :=
+  have hd_eq : contactElasticOp hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos 𝔸 u =
+      contactElasticOpAux hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos
+        hex.choose_spec.choose_spec u :=
     dite_eq_left hex
   rw [hd_eq]
   rfl
 
-/-- **Korn's first clamped inequality on `MixedDirichletH1Vec`** (`\label{e.6.v11}`):
+/-- **Korn's first clamped inequality on `MixedDirichletH1Vec`** (Eq. (30)):
 on a connected bounded Lipschitz domain `Ω` with `∂Ω = Σ₁ ∪ Σ₂ ∪ Σ₃` and `σ_∂(Σ₁) > 0`,
 there exists `C_korn > 0` such that `C_korn ‖u‖² ≤ ‖ε(u)‖_ℋ²` for all `u ∈ H¹_{Σ₁}(Ω; ℝ^d)`. -/
 theorem exists_korn_bound_mixedDirichletH1Vec (hd : 0 < d)
@@ -600,198 +622,167 @@ theorem exists_korn_bound_mixedDirichletH1Vec (hd : 0 < d)
     Set.subset_union_left.trans (Set.subset_union_left.trans hunion.subset)
   exact korn_first_clamped_inequality_proof hd hΩ hconn hS₁_meas hS₁_sub hS₁_pos
 
+private lemma pointwiseStrain_sub_ae (hd : 0 < d) {Ω : Opens (EuclideanSpace ℝ (Fin d))}
+    (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    {hconn : IsConnected (Ω : Set (EuclideanSpace ℝ (Fin d)))} {S₁ : Set (EuclideanSpace ℝ (Fin d))}
+    {hS₁_meas : MeasurableSet S₁} {hS₁_sub : S₁ ⊆ frontier (Ω : Set (EuclideanSpace ℝ (Fin d)))}
+    {hS₁_pos : 0 < euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))) S₁}
+    (u₁ u₂ : ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos) :
+    ∀ᵐ x ∂(volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))),
+      pointwiseStrain hd hΩ (u₁ - u₂) x =
+        pointwiseStrain hd hΩ u₁ x - pointwiseStrain hd hΩ u₂ x := by
+  have hneg := pointwiseStrain_smul_ae hd hΩ (-1 : ℝ) u₂
+  have hadd := pointwiseStrain_add_ae hd hΩ u₁ ((-1 : ℝ) • u₂)
+  filter_upwards [hneg, hadd] with x hx_neg hx_add
+  have hsub_u : u₁ - u₂ = u₁ + (-1 : ℝ) • u₂ := by rw [neg_one_smul, sub_eq_add_neg]
+  rw [hsub_u, hx_add, hx_neg, neg_one_smul, ← sub_eq_add_neg]
+
 /-- Global Lipschitz continuity of `contactElasticOp` under `HypElasticity`. -/
 theorem norm_contactElasticOp_sub_le (hd : 0 < d) {Ω : Opens (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
-    (S₁ : Set (EuclideanSpace ℝ (Fin d)))
+    {hconn : IsConnected (Ω : Set (EuclideanSpace ℝ (Fin d)))} (S₁ : Set (EuclideanSpace ℝ (Fin d)))
+    {hS₁_meas : MeasurableSet S₁} {hS₁_sub : S₁ ⊆ frontier (Ω : Set (EuclideanSpace ℝ (Fin d)))}
+    {hS₁_pos : 0 < euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))) S₁}
     {L_𝔸 m_𝔸 : ℝ} {𝔸 : EuclideanSpace ℝ (Fin d) → SymmMatrix d → SymmMatrix d}
     (h𝔸 : HypElasticity Ω L_𝔸 m_𝔸 𝔸)
-    (u₁ u₂ : ContactDisplacementSpace hd hΩ S₁) :
-    ‖contactElasticOp hd hΩ S₁ 𝔸 u₁ - contactElasticOp hd hΩ S₁ 𝔸 u₂‖ ≤
-      L_𝔸 * ‖contactStrainL hd hΩ S₁‖ ^ 2 * ‖u₁ - u₂‖ := by
+    (u₁ u₂ : ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos) :
+    ‖contactElasticOp hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos 𝔸 u₁ -
+        contactElasticOp hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos 𝔸 u₂‖ ≤
+      L_𝔸 * ‖u₁ - u₂‖ := by
   obtain ⟨hL_pos, _, h𝔸_meas, _, h𝔸_lip, _⟩ := (hypElasticity_iff).mp h𝔸
   let μ := volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))
   have hcont := ae_continuous_of_hypElasticity h𝔸
-  have hmeas₁ : AEStronglyMeasurable (fun x ↦ 𝔸 x (pointwiseStrain hd hΩ S₁ u₁ x)) μ :=
+  have hmeas₁ : AEStronglyMeasurable (fun x ↦ 𝔸 x (pointwiseStrain hd hΩ u₁ x)) μ :=
     aestronglyMeasurable_comp_elasticity h𝔸_meas hcont
-      (aestronglyMeasurable_pointwiseStrain hd hΩ S₁ u₁)
-  have hmeas₂ : AEStronglyMeasurable (fun x ↦ 𝔸 x (pointwiseStrain hd hΩ S₁ u₂ x)) μ :=
+      (aestronglyMeasurable_pointwiseStrain hd hΩ u₁)
+  have hmeas₂ : AEStronglyMeasurable (fun x ↦ 𝔸 x (pointwiseStrain hd hΩ u₂ x)) μ :=
     aestronglyMeasurable_comp_elasticity h𝔸_meas hcont
-      (aestronglyMeasurable_pointwiseStrain hd hΩ S₁ u₂)
-  have hsq₁ := integrable_norm_sq_elasticity_pointwiseStrain hd hΩ S₁ h𝔸 u₁
-  have hsq₂ := integrable_norm_sq_elasticity_pointwiseStrain hd hΩ S₁ h𝔸 u₂
+      (aestronglyMeasurable_pointwiseStrain hd hΩ u₂)
+  have hsq₁ := integrable_norm_sq_elasticity_pointwiseStrain hd hΩ h𝔸 u₁
+  have hsq₂ := integrable_norm_sq_elasticity_pointwiseStrain hd hΩ h𝔸 u₂
   have hdiff_sq : Integrable (fun x ↦
-      ‖𝔸 x (pointwiseStrain hd hΩ S₁ u₁ x) - 𝔸 x (pointwiseStrain hd hΩ S₁ u₂ x)‖ ^ 2) μ := by
+      ‖𝔸 x (pointwiseStrain hd hΩ u₁ x) - 𝔸 x (pointwiseStrain hd hΩ u₂ x)‖ ^ 2) μ := by
     refine ((hsq₁.add hsq₂).const_mul 2).mono' ((hmeas₁.sub hmeas₂).norm.pow 2)
       (Filter.Eventually.of_forall fun x ↦ ?_)
-    dsimp only [Pi.add_apply]
-    rw [Real.norm_of_nonneg (sq_nonneg _)]
-    have htri := norm_sub_le (𝔸 x (pointwiseStrain hd hΩ S₁ u₁ x))
-      (𝔸 x (pointwiseStrain hd hΩ S₁ u₂ x))
-    have hpow := pow_le_pow_left₀ (norm_nonneg _) htri 2
-    exact hpow.trans ((sq_add_le_two_mul_sq _ _).trans_eq (by ring))
-  have hstrain_sub : ∀ᵐ x ∂μ, pointwiseStrain hd hΩ S₁ (u₁ - u₂) x =
-      pointwiseStrain hd hΩ S₁ u₁ x - pointwiseStrain hd hΩ S₁ u₂ x := by
-    have hneg := pointwiseStrain_smul_ae hd hΩ S₁ (-1 : ℝ) u₂
-    have hadd := pointwiseStrain_add_ae hd hΩ S₁ u₁ ((-1 : ℝ) • u₂)
-    filter_upwards [hneg, hadd] with x hx_neg hx_add
-    have hsub_u : u₁ - u₂ = u₁ + (-1 : ℝ) • u₂ := by rw [neg_one_smul, sub_eq_add_neg]
-    rw [hsub_u, hx_add, hx_neg, neg_one_smul, ← sub_eq_add_neg]
+    dsimp only [Pi.add_apply]; rw [Real.norm_of_nonneg (sq_nonneg _)]
+    have htri := norm_sub_le (𝔸 x (pointwiseStrain hd hΩ u₁ x)) (𝔸 x (pointwiseStrain hd hΩ u₂ x))
+    exact (pow_le_pow_left₀ (norm_nonneg _) htri 2).trans
+      ((sq_add_le_two_mul_sq _ _).trans_eq (by ring))
   have hdiff_int_le : ∫ x,
-      ‖𝔸 x (pointwiseStrain hd hΩ S₁ u₁ x) - 𝔸 x (pointwiseStrain hd hΩ S₁ u₂ x)‖ ^ 2 ∂μ ≤
-      L_𝔸 ^ 2 * ‖contactStrainL hd hΩ S₁ (u₁ - u₂)‖ ^ 2 := by
-    have hpt : (fun x ↦ ‖𝔸 x (pointwiseStrain hd hΩ S₁ u₁ x) -
-        𝔸 x (pointwiseStrain hd hΩ S₁ u₂ x)‖ ^ 2) ≤ᵐ[μ]
-        fun x ↦ L_𝔸 ^ 2 * ‖pointwiseStrain hd hΩ S₁ (u₁ - u₂) x‖ ^ 2 := by
-      filter_upwards [h𝔸_lip, hstrain_sub] with x hx hsub
+      ‖𝔸 x (pointwiseStrain hd hΩ u₁ x) - 𝔸 x (pointwiseStrain hd hΩ u₂ x)‖ ^ 2 ∂μ ≤
+      L_𝔸 ^ 2 * ‖u₁ - u₂‖ ^ 2 := by
+    have hpt : (fun x ↦ ‖𝔸 x (pointwiseStrain hd hΩ u₁ x) -
+        𝔸 x (pointwiseStrain hd hΩ u₂ x)‖ ^ 2) ≤ᵐ[μ]
+        fun x ↦ L_𝔸 ^ 2 * ‖pointwiseStrain hd hΩ (u₁ - u₂) x‖ ^ 2 := by
+      filter_upwards [h𝔸_lip, pointwiseStrain_sub_ae hd hΩ u₁ u₂] with x hx hsub
       have h1 := pow_le_pow_left₀ (norm_nonneg _)
-        (hx (pointwiseStrain hd hΩ S₁ u₁ x) (pointwiseStrain hd hΩ S₁ u₂ x)) 2
-      rw [mul_pow] at h1
-      simpa only [hsub] using h1
+        (hx (pointwiseStrain hd hΩ u₁ x) (pointwiseStrain hd hΩ u₂ x)) 2
+      rw [mul_pow] at h1; simpa only [hsub] using h1
     refine (integral_mono_ae hdiff_sq
-      ((integrable_norm_sq_pointwiseStrain hd hΩ S₁ (u₁ - u₂)).const_mul _) hpt).trans_eq ?_
-    rw [integral_const_mul, integral_norm_sq_pointwiseStrain]
-  have hbound_nn : 0 ≤ L_𝔸 * ‖contactStrainL hd hΩ S₁‖ ^ 2 * ‖u₁ - u₂‖ := by positivity
-  refine ContinuousLinearMap.opNorm_le_bound _ hbound_nn fun v ↦ ?_
-  rw [sub_apply, contactElasticOp_apply hd hΩ S₁ h𝔸 u₁ v,
-    contactElasticOp_apply hd hΩ S₁ h𝔸 u₂ v]
+      ((integrable_norm_sq_pointwiseStrain hd hΩ (u₁ - u₂)).const_mul _) hpt).trans_eq ?_
+    rw [integral_const_mul, integral_norm_sq_pointwiseStrain,
+      ← norm_contactDisplacementSpace_eq_strain]
+  refine ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg hL_pos.le (norm_nonneg _)) fun v ↦ ?_
+  rw [sub_apply, contactElasticOp_apply hd hΩ S₁ h𝔸 u₁ v, contactElasticOp_apply hd hΩ S₁ h𝔸 u₂ v]
   have hi₁ := integrable_inner_of_norm_sq_integrable hmeas₁
-    (aestronglyMeasurable_pointwiseStrain hd hΩ S₁ v) hsq₁
-    (integrable_norm_sq_pointwiseStrain hd hΩ S₁ v)
+    (aestronglyMeasurable_pointwiseStrain hd hΩ v) hsq₁ (integrable_norm_sq_pointwiseStrain hd hΩ v)
   have hi₂ := integrable_inner_of_norm_sq_integrable hmeas₂
-    (aestronglyMeasurable_pointwiseStrain hd hΩ S₁ v) hsq₂
-    (integrable_norm_sq_pointwiseStrain hd hΩ S₁ v)
+    (aestronglyMeasurable_pointwiseStrain hd hΩ v) hsq₂ (integrable_norm_sq_pointwiseStrain hd hΩ v)
   have hsub_form : contactElasticForm hd hΩ S₁ 𝔸 u₁ v - contactElasticForm hd hΩ S₁ 𝔸 u₂ v =
-      ∫ x, ⟪𝔸 x (pointwiseStrain hd hΩ S₁ u₁ x) - 𝔸 x (pointwiseStrain hd hΩ S₁ u₂ x),
-        pointwiseStrain hd hΩ S₁ v x⟫_ℝ ∂μ := by
+      ∫ x, ⟪𝔸 x (pointwiseStrain hd hΩ u₁ x) - 𝔸 x (pointwiseStrain hd hΩ u₂ x),
+        pointwiseStrain hd hΩ v x⟫_ℝ ∂μ := by
     dsimp only [contactElasticForm]
-    rw [← integral_sub hi₁ hi₂]
+    rw [elasticForm_def, elasticForm_def, ← integral_sub hi₁ hi₂]
     exact integral_congr_ae (Filter.Eventually.of_forall fun x ↦ (inner_sub_left _ _ _).symm)
   rw [hsub_form]
   have hcs := abs_integral_inner_le_sqrt_mul (hmeas₁.sub hmeas₂)
-    (aestronglyMeasurable_pointwiseStrain hd hΩ S₁ v) hdiff_sq
-    (integrable_norm_sq_pointwiseStrain hd hΩ S₁ v)
-  have hsqrt_diff : √(∫ x, ‖𝔸 x (pointwiseStrain hd hΩ S₁ u₁ x) -
-      𝔸 x (pointwiseStrain hd hΩ S₁ u₂ x)‖ ^ 2 ∂μ) ≤
-      L_𝔸 * ‖contactStrainL hd hΩ S₁ (u₁ - u₂)‖ := by
-    calc √(∫ x, ‖𝔸 x (pointwiseStrain hd hΩ S₁ u₁ x) -
-            𝔸 x (pointwiseStrain hd hΩ S₁ u₂ x)‖ ^ 2 ∂μ)
-        ≤ √(L_𝔸 ^ 2 * ‖contactStrainL hd hΩ S₁ (u₁ - u₂)‖ ^ 2) :=
-          Real.sqrt_le_sqrt hdiff_int_le
-      _ = L_𝔸 * ‖contactStrainL hd hΩ S₁ (u₁ - u₂)‖ := by
-          rw [← mul_pow, Real.sqrt_sq (mul_nonneg hL_pos.le (norm_nonneg _))]
-  have hsqrt_v : √(∫ x, ‖pointwiseStrain hd hΩ S₁ v x‖ ^ 2 ∂μ) =
-      ‖contactStrainL hd hΩ S₁ v‖ := by
-    rw [integral_norm_sq_pointwiseStrain, Real.sqrt_sq (norm_nonneg _)]
+    (aestronglyMeasurable_pointwiseStrain hd hΩ v) hdiff_sq
+    (integrable_norm_sq_pointwiseStrain hd hΩ v)
+  have hsqrt_diff : √(∫ x, ‖𝔸 x (pointwiseStrain hd hΩ u₁ x) -
+      𝔸 x (pointwiseStrain hd hΩ u₂ x)‖ ^ 2 ∂μ) ≤ L_𝔸 * ‖u₁ - u₂‖ := by
+    calc √(∫ x, ‖𝔸 x (pointwiseStrain hd hΩ u₁ x) - 𝔸 x (pointwiseStrain hd hΩ u₂ x)‖ ^ 2 ∂μ)
+        ≤ √(L_𝔸 ^ 2 * ‖u₁ - u₂‖ ^ 2) := Real.sqrt_le_sqrt hdiff_int_le
+      _ = L_𝔸 * ‖u₁ - u₂‖ := by rw [← mul_pow, Real.sqrt_sq (mul_nonneg hL_pos.le (norm_nonneg _))]
+  have hsqrt_v : √(∫ x, ‖pointwiseStrain hd hΩ v x‖ ^ 2 ∂μ) = ‖v‖ := by
+    rw [integral_norm_sq_pointwiseStrain, ← norm_contactDisplacementSpace_eq_strain,
+      Real.sqrt_sq (norm_nonneg _)]
   rw [hsqrt_v] at hcs
-  have hstep1 : L_𝔸 * ‖contactStrainL hd hΩ S₁ (u₁ - u₂)‖ ≤
-      L_𝔸 * (‖contactStrainL hd hΩ S₁‖ * ‖u₁ - u₂‖) :=
-    mul_le_mul_of_nonneg_left ((contactStrainL hd hΩ S₁).le_opNorm (u₁ - u₂)) hL_pos.le
-  have hstep2 : ‖contactStrainL hd hΩ S₁ v‖ ≤ ‖contactStrainL hd hΩ S₁‖ * ‖v‖ :=
-    (contactStrainL hd hΩ S₁).le_opNorm v
-  calc |∫ x, ⟪𝔸 x (pointwiseStrain hd hΩ S₁ u₁ x) - 𝔸 x (pointwiseStrain hd hΩ S₁ u₂ x),
-          pointwiseStrain hd hΩ S₁ v x⟫_ℝ ∂μ|
-      ≤ (L_𝔸 * ‖contactStrainL hd hΩ S₁ (u₁ - u₂)‖) * ‖contactStrainL hd hΩ S₁ v‖ :=
-        hcs.trans (mul_le_mul_of_nonneg_right hsqrt_diff (norm_nonneg _))
-    _ ≤ (L_𝔸 * (‖contactStrainL hd hΩ S₁‖ * ‖u₁ - u₂‖)) *
-          (‖contactStrainL hd hΩ S₁‖ * ‖v‖) :=
-        mul_le_mul hstep1 hstep2 (norm_nonneg _) (by positivity)
-    _ = L_𝔸 * ‖contactStrainL hd hΩ S₁‖ ^ 2 * ‖u₁ - u₂‖ * ‖v‖ := by ring
+  exact hcs.trans (mul_le_mul_of_nonneg_right hsqrt_diff (norm_nonneg _))
 
 /-- **Verification of `(HA)` for `contactElasticOp` (Section 5, line 820)**:
-under `HypElasticity Ω L_𝔸 m_𝔸 𝔸` and Korn's inequality with constant `C_korn > 0`, the static
-elasticity operator `t ↦ contactElasticOp hd hΩ S₁ 𝔸` satisfies `HypA g (m_𝔸 * C_korn)`. -/
+under `HypElasticity Ω L_𝔸 m_𝔸 𝔸`, the static elasticity operator
+`t ↦ contactElasticOp hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos 𝔸` satisfies `HypA g m_𝔸`. -/
 theorem hypA_contactElasticOp {m : ℕ} (g : ImpulseGrid m) (hd : 0 < d)
     {Ω : Opens (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
-    (S₁ : Set (EuclideanSpace ℝ (Fin d)))
-    {L_𝔸 m_𝔸 C_korn : ℝ} {𝔸 : EuclideanSpace ℝ (Fin d) → SymmMatrix d → SymmMatrix d}
-    (h𝔸 : HypElasticity Ω L_𝔸 m_𝔸 𝔸)
-    (hC_korn : 0 < C_korn)
-    (hkorn : ∀ u : ContactDisplacementSpace hd hΩ S₁,
-      C_korn * ‖u‖ ^ 2 ≤ ‖contactStrainL hd hΩ S₁ u‖ ^ 2) :
-    HypA g (m_𝔸 * C_korn) (fun _ ↦ contactElasticOp hd hΩ S₁ 𝔸) := by
+    (hconn : IsConnected (Ω : Set (EuclideanSpace ℝ (Fin d)))) (S₁ : Set (EuclideanSpace ℝ (Fin d)))
+    (hS₁_meas : MeasurableSet S₁) (hS₁_sub : S₁ ⊆ frontier (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    (hS₁_pos : 0 < euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))) S₁)
+    {L_𝔸 m_𝔸 : ℝ} {𝔸 : EuclideanSpace ℝ (Fin d) → SymmMatrix d → SymmMatrix d}
+    (h𝔸 : HypElasticity Ω L_𝔸 m_𝔸 𝔸) :
+    HypA g m_𝔸 (fun _ ↦ contactElasticOp hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos 𝔸) := by
   obtain ⟨hL_pos, hm_pos, h𝔸_meas, _, _, h𝔸_mon⟩ := (hypElasticity_iff).mp h𝔸
-  let L_op : ℝ := L_𝔸 * ‖contactStrainL hd hΩ S₁‖ ^ 2
-  have hLop_nn : 0 ≤ L_op := by dsimp only [L_op]; positivity
-  have hLip : LipschitzWith ⟨L_op, hLop_nn⟩ (contactElasticOp hd hΩ S₁ 𝔸) :=
+  have hLip : LipschitzWith ⟨L_𝔸, hL_pos.le⟩
+      (contactElasticOp hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos 𝔸) :=
     LipschitzWith.of_dist_le_mul fun u₁ u₂ ↦ by
-      rw [dist_eq_norm, dist_eq_norm]
-      exact norm_contactElasticOp_sub_le hd hΩ S₁ h𝔸 u₁ u₂
-  refine (hypA_iff g).mpr
-    ⟨mul_pos hm_pos hC_korn, fun _ ↦ continuousOn_const, fun _ _ ↦ ⟨?_, ?_, ?_⟩⟩
+      rw [dist_eq_norm, dist_eq_norm]; exact norm_contactElasticOp_sub_le hd hΩ S₁ h𝔸 u₁ u₂
+  refine (hypA_iff g).mpr ⟨hm_pos, fun _ ↦ continuousOn_const, fun _ _ ↦ ⟨?_, ?_, ?_⟩⟩
   · intro s hs
     obtain ⟨R, hR⟩ := hs.subset_ball 0
-    refine isBounded_iff_forall_norm_le.mpr
-      ⟨‖contactElasticOp hd hΩ S₁ 𝔸 0‖ + L_op * max R 0, ?_⟩
+    let A0 := contactElasticOp hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos 𝔸 0
+    refine isBounded_iff_forall_norm_le.mpr ⟨‖A0‖ + L_𝔸 * max R 0, ?_⟩
     rintro _ ⟨u, hu, rfl⟩
-    have hu_norm : ‖u‖ ≤ max R 0 := by
-      have h1 : ‖u‖ < R := by simpa only [Metric.mem_ball, dist_zero_right] using hR hu
-      exact h1.le.trans (le_max_left R 0)
-    have htri : ‖contactElasticOp hd hΩ S₁ 𝔸 u‖ ≤
-        ‖contactElasticOp hd hΩ S₁ 𝔸 0‖ +
-          ‖contactElasticOp hd hΩ S₁ 𝔸 u - contactElasticOp hd hΩ S₁ 𝔸 0‖ := by
-      have h1 := norm_add_le (contactElasticOp hd hΩ S₁ 𝔸 0)
-        (contactElasticOp hd hΩ S₁ 𝔸 u - contactElasticOp hd hΩ S₁ 𝔸 0)
-      rwa [add_sub_cancel] at h1
-    have hdiff : ‖contactElasticOp hd hΩ S₁ 𝔸 u - contactElasticOp hd hΩ S₁ 𝔸 0‖ ≤
-        L_op * max R 0 := by
+    have hu_norm : ‖u‖ ≤ max R 0 :=
+      (le_of_lt (by simpa only [Metric.mem_ball, dist_zero_right] using hR hu)).trans
+        (le_max_left R 0)
+    have htri := norm_add_le A0 (contactElasticOp hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos 𝔸 u - A0)
+    rw [add_sub_cancel] at htri
+    have hdiff : ‖contactElasticOp hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos 𝔸 u - A0‖ ≤
+        L_𝔸 * max R 0 := by
       have hu0 : ‖u - 0‖ ≤ max R 0 := by rwa [sub_zero]
       exact (norm_contactElasticOp_sub_le hd hΩ S₁ h𝔸 u 0).trans
-        (mul_le_mul_of_nonneg_left hu0 hLop_nn)
+        (mul_le_mul_of_nonneg_left hu0 hL_pos.le)
     exact htri.trans (add_le_add le_rfl hdiff)
   · exact isDemicontinuous_of_continuous hLip.continuous
-  · refine ⟨mul_pos hm_pos hC_korn, fun u₁ u₂ ↦ ?_⟩
+  · refine ⟨hm_pos, fun u₁ u₂ ↦ ?_⟩
     rw [sub_apply, contactElasticOp_apply hd hΩ S₁ h𝔸 u₁ (u₁ - u₂),
       contactElasticOp_apply hd hΩ S₁ h𝔸 u₂ (u₁ - u₂)]
     let μ := volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))
     have hcont := ae_continuous_of_hypElasticity h𝔸
-    have hmeas₁ : AEStronglyMeasurable (fun x ↦ 𝔸 x (pointwiseStrain hd hΩ S₁ u₁ x)) μ :=
+    have hmeas₁ : AEStronglyMeasurable (fun x ↦ 𝔸 x (pointwiseStrain hd hΩ u₁ x)) μ :=
       aestronglyMeasurable_comp_elasticity h𝔸_meas hcont
-        (aestronglyMeasurable_pointwiseStrain hd hΩ S₁ u₁)
-    have hmeas₂ : AEStronglyMeasurable (fun x ↦ 𝔸 x (pointwiseStrain hd hΩ S₁ u₂ x)) μ :=
+        (aestronglyMeasurable_pointwiseStrain hd hΩ u₁)
+    have hmeas₂ : AEStronglyMeasurable (fun x ↦ 𝔸 x (pointwiseStrain hd hΩ u₂ x)) μ :=
       aestronglyMeasurable_comp_elasticity h𝔸_meas hcont
-        (aestronglyMeasurable_pointwiseStrain hd hΩ S₁ u₂)
+        (aestronglyMeasurable_pointwiseStrain hd hΩ u₂)
     have hi₁ := integrable_inner_of_norm_sq_integrable hmeas₁
-      (aestronglyMeasurable_pointwiseStrain hd hΩ S₁ (u₁ - u₂))
-      (integrable_norm_sq_elasticity_pointwiseStrain hd hΩ S₁ h𝔸 u₁)
-      (integrable_norm_sq_pointwiseStrain hd hΩ S₁ (u₁ - u₂))
+      (aestronglyMeasurable_pointwiseStrain hd hΩ (u₁ - u₂))
+      (integrable_norm_sq_elasticity_pointwiseStrain hd hΩ h𝔸 u₁)
+      (integrable_norm_sq_pointwiseStrain hd hΩ (u₁ - u₂))
     have hi₂ := integrable_inner_of_norm_sq_integrable hmeas₂
-      (aestronglyMeasurable_pointwiseStrain hd hΩ S₁ (u₁ - u₂))
-      (integrable_norm_sq_elasticity_pointwiseStrain hd hΩ S₁ h𝔸 u₂)
-      (integrable_norm_sq_pointwiseStrain hd hΩ S₁ (u₁ - u₂))
+      (aestronglyMeasurable_pointwiseStrain hd hΩ (u₁ - u₂))
+      (integrable_norm_sq_elasticity_pointwiseStrain hd hΩ h𝔸 u₂)
+      (integrable_norm_sq_pointwiseStrain hd hΩ (u₁ - u₂))
     have hsub_form : contactElasticForm hd hΩ S₁ 𝔸 u₁ (u₁ - u₂) -
         contactElasticForm hd hΩ S₁ 𝔸 u₂ (u₁ - u₂) =
-        ∫ x, ⟪𝔸 x (pointwiseStrain hd hΩ S₁ u₁ x) - 𝔸 x (pointwiseStrain hd hΩ S₁ u₂ x),
-          pointwiseStrain hd hΩ S₁ (u₁ - u₂) x⟫_ℝ ∂μ := by
+        ∫ x, ⟪𝔸 x (pointwiseStrain hd hΩ u₁ x) - 𝔸 x (pointwiseStrain hd hΩ u₂ x),
+          pointwiseStrain hd hΩ (u₁ - u₂) x⟫_ℝ ∂μ := by
       dsimp only [contactElasticForm]
-      rw [← integral_sub hi₁ hi₂]
+      rw [elasticForm_def, elasticForm_def, ← integral_sub hi₁ hi₂]
       exact integral_congr_ae (Filter.Eventually.of_forall fun x ↦ (inner_sub_left _ _ _).symm)
     rw [hsub_form]
-    have hstrain_sub : ∀ᵐ x ∂μ, pointwiseStrain hd hΩ S₁ (u₁ - u₂) x =
-        pointwiseStrain hd hΩ S₁ u₁ x - pointwiseStrain hd hΩ S₁ u₂ x := by
-      have hneg := pointwiseStrain_smul_ae hd hΩ S₁ (-1 : ℝ) u₂
-      have hadd := pointwiseStrain_add_ae hd hΩ S₁ u₁ ((-1 : ℝ) • u₂)
-      filter_upwards [hneg, hadd] with x hx_neg hx_add
-      have hsub_u : u₁ - u₂ = u₁ + (-1 : ℝ) • u₂ := by rw [neg_one_smul, sub_eq_add_neg]
-      rw [hsub_u, hx_add, hx_neg, neg_one_smul, ← sub_eq_add_neg]
-    have hpt : (fun x ↦ m_𝔸 * ‖pointwiseStrain hd hΩ S₁ (u₁ - u₂) x‖ ^ 2) ≤ᵐ[μ]
-        fun x ↦ ⟪𝔸 x (pointwiseStrain hd hΩ S₁ u₁ x) - 𝔸 x (pointwiseStrain hd hΩ S₁ u₂ x),
-          pointwiseStrain hd hΩ S₁ (u₁ - u₂) x⟫_ℝ := by
-      filter_upwards [h𝔸_mon, hstrain_sub] with x hx hsub
-      rw [hsub]
-      exact hx (pointwiseStrain hd hΩ S₁ u₁ x) (pointwiseStrain hd hΩ S₁ u₂ x)
+    have hpt : (fun x ↦ m_𝔸 * ‖pointwiseStrain hd hΩ (u₁ - u₂) x‖ ^ 2) ≤ᵐ[μ]
+        fun x ↦ ⟪𝔸 x (pointwiseStrain hd hΩ u₁ x) - 𝔸 x (pointwiseStrain hd hΩ u₂ x),
+          pointwiseStrain hd hΩ (u₁ - u₂) x⟫_ℝ := by
+      filter_upwards [h𝔸_mon, pointwiseStrain_sub_ae hd hΩ u₁ u₂] with x hx hsub
+      rw [hsub]; exact hx (pointwiseStrain hd hΩ u₁ x) (pointwiseStrain hd hΩ u₂ x)
     have hint_mono := integral_mono_ae
-      ((integrable_norm_sq_pointwiseStrain hd hΩ S₁ (u₁ - u₂)).const_mul m_𝔸)
+      ((integrable_norm_sq_pointwiseStrain hd hΩ (u₁ - u₂)).const_mul m_𝔸)
       ((hi₁.sub hi₂).congr (Filter.Eventually.of_forall fun x ↦ (inner_sub_left _ _ _).symm))
       hpt
-    rw [integral_const_mul, integral_norm_sq_pointwiseStrain] at hint_mono
-    calc (m_𝔸 * C_korn) * ‖u₁ - u₂‖ ^ 2
-        = m_𝔸 * (C_korn * ‖u₁ - u₂‖ ^ 2) := by ring
-      _ ≤ m_𝔸 * ‖contactStrainL hd hΩ S₁ (u₁ - u₂)‖ ^ 2 :=
-          mul_le_mul_of_nonneg_left (hkorn (u₁ - u₂)) hm_pos.le
-      _ ≤ ∫ x, ⟪𝔸 x (pointwiseStrain hd hΩ S₁ u₁ x) - 𝔸 x (pointwiseStrain hd hΩ S₁ u₂ x),
-            pointwiseStrain hd hΩ S₁ (u₁ - u₂) x⟫_ℝ ∂μ := hint_mono
+    rw [integral_const_mul, integral_norm_sq_pointwiseStrain,
+      ← norm_contactDisplacementSpace_eq_strain] at hint_mono
+    exact hint_mono
 
 end ElasticityOperator
 
@@ -805,28 +796,42 @@ variable {d m : ℕ}
 `contactTraceLpL : 𝒱 →L[ℝ] L²(Σ₃; ℝ^d)` is compact. -/
 theorem hypN_contactTraceLpL (hd : 0 < d) {Ω : Opens (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
-    (S₁ S₃ : Set (EuclideanSpace ℝ (Fin d))) :
-    HypN (contactTraceLpL hd hΩ S₁ S₃) :=
-  hypN_iff.mpr (isCompactOperator_contactTraceLpL hd hΩ S₁ S₃)
+    (hconn : IsConnected (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    (S₁ : Set (EuclideanSpace ℝ (Fin d))) (hS₁_meas : MeasurableSet S₁)
+    (hS₁_sub : S₁ ⊆ frontier (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    (hS₁_pos : 0 < euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))) S₁)
+    (S₃ : Set (EuclideanSpace ℝ (Fin d))) :
+    HypN (contactTraceLpL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₃) :=
+  hypN_iff.mpr (isCompactOperator_contactTraceLpL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₃)
 
 /-- Under `\bm{H}(\bm{f})` (`f₀ ∈ ℐ𝒞(Q; L²(Ω; ℝ^d))`), `t ↦ contactLoadOp ... t f₂` satisfies
 `IsImpulsiveCont g` for every `f₂ : BoundaryL2Vec Ω S₂`. -/
 theorem isImpulsiveCont_contactLoadOp (g : ImpulseGrid m) (hd : 0 < d)
     {Ω : Opens (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
-    (S₁ S₂ : Set (EuclideanSpace ℝ (Fin d)))
+    (hconn : IsConnected (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    (S₁ : Set (EuclideanSpace ℝ (Fin d))) (hS₁_meas : MeasurableSet S₁)
+    (hS₁_sub : S₁ ⊆ frontier (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    (hS₁_pos : 0 < euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))) S₁)
+    (S₂ : Set (EuclideanSpace ℝ (Fin d)))
     {f₀ : ℝ → VolumeL2Vec Ω} (hf₀ : HypContactBodyForce g f₀)
     (f₂ : BoundaryL2Vec Ω S₂) :
-    IsImpulsiveCont g (fun t ↦ contactLoadOp hd hΩ S₁ S₂ f₀ t f₂) := by
-  let Φ : VolumeL2Vec Ω → StrongDual ℝ (ContactDisplacementSpace hd hΩ S₁) :=
-    fun u ↦ ((innerSL ℝ u).comp (contactValueL hd hΩ S₁)) +
-      ((innerSL ℝ f₂).comp (tractionTraceL hd hΩ S₁ S₂))
+    IsImpulsiveCont g (fun t ↦
+      contactLoadOp hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₂ f₀ t f₂) := by
+  let Φ : VolumeL2Vec Ω →
+      StrongDual ℝ (ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos) :=
+    fun u ↦ ((innerSL ℝ u).comp (contactValueL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos)) +
+      ((innerSL ℝ f₂).comp (tractionTraceL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₂))
   have hΦ : Continuous Φ :=
-    (((ContinuousLinearMap.compL ℝ (ContactDisplacementSpace hd hΩ S₁)
-      (VolumeL2Vec Ω) ℝ).flip (contactValueL hd hΩ S₁)).continuous.comp
+    (((ContinuousLinearMap.compL ℝ
+      (ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos)
+      (VolumeL2Vec Ω) ℝ).flip
+        (contactValueL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos)).continuous.comp
       (innerSL ℝ).continuous).add continuous_const
-  have heq : (fun t ↦ contactLoadOp hd hΩ S₁ S₂ f₀ t f₂) = fun t ↦ Φ (f₀ t) :=
-    funext fun t ↦ ContinuousLinearMap.ext fun v ↦ contactLoadOp_apply hd hΩ S₁ S₂ f₀ t f₂ v
+  have heq : (fun t ↦ contactLoadOp hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₂ f₀ t f₂) =
+      fun t ↦ Φ (f₀ t) :=
+    funext fun t ↦ ContinuousLinearMap.ext fun v ↦
+      contactLoadOp_apply hd hΩ S₂ f₀ t f₂ v
   rw [heq, isImpulsiveCont_iff]
   obtain ⟨hf_sub, hf_lim⟩ := (isImpulsiveCont_iff).mp ((hypContactBodyForce_iff g).mp hf₀)
   exact ⟨fun j ↦ hΦ.comp_continuousOn (hf_sub j),
@@ -836,23 +841,33 @@ theorem isImpulsiveCont_contactLoadOp (g : ImpulseGrid m) (hd : 0 < d)
 theorem norm_sub_contactLoadOp_le (hd : 0 < d)
     {Ω : Opens (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
-    (S₁ S₂ : Set (EuclideanSpace ℝ (Fin d)))
+    {hconn : IsConnected (Ω : Set (EuclideanSpace ℝ (Fin d)))}
+    (S₁ : Set (EuclideanSpace ℝ (Fin d)))
+    {hS₁_meas : MeasurableSet S₁} {hS₁_sub : S₁ ⊆ frontier (Ω : Set (EuclideanSpace ℝ (Fin d)))}
+    {hS₁_pos : 0 < euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))) S₁}
+    (S₂ : Set (EuclideanSpace ℝ (Fin d)))
     (f₀ : ℝ → VolumeL2Vec Ω) (t : ℝ)
-    {m_g : ℝ} (hm_g : ‖tractionTraceL hd hΩ S₁ S₂‖ ≤ m_g)
+    {m_g : ℝ} (hm_g : ‖tractionTraceL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₂‖ ≤ m_g)
     (f₂₁ f₂₂ : BoundaryL2Vec Ω S₂) :
-    ‖contactLoadOp hd hΩ S₁ S₂ f₀ t f₂₁ - contactLoadOp hd hΩ S₁ S₂ f₀ t f₂₂‖ ≤
+    ‖contactLoadOp hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₂ f₀ t f₂₁ -
+        contactLoadOp hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₂ f₀ t f₂₂‖ ≤
       m_g * ‖f₂₁ - f₂₂‖ := by
-  have hdiff : contactLoadOp hd hΩ S₁ S₂ f₀ t f₂₁ - contactLoadOp hd hΩ S₁ S₂ f₀ t f₂₂ =
-      (innerSL ℝ (f₂₁ - f₂₂)).comp (tractionTraceL hd hΩ S₁ S₂) := by
+  have hdiff : contactLoadOp hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₂ f₀ t f₂₁ -
+        contactLoadOp hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₂ f₀ t f₂₂ =
+      (innerSL ℝ (f₂₁ - f₂₂)).comp
+        (tractionTraceL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₂) := by
     ext v
     simp only [sub_apply, contactLoadOp_apply,
       ContinuousLinearMap.comp_apply, innerSL_apply_apply, inner_sub_left]
     ring
   rw [hdiff]
-  calc ‖(innerSL ℝ (f₂₁ - f₂₂)).comp (tractionTraceL hd hΩ S₁ S₂)‖
-      ≤ ‖innerSL ℝ (f₂₁ - f₂₂)‖ * ‖tractionTraceL hd hΩ S₁ S₂‖ :=
+  calc ‖(innerSL ℝ (f₂₁ - f₂₂)).comp
+          (tractionTraceL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₂)‖
+      ≤ ‖innerSL ℝ (f₂₁ - f₂₂)‖ *
+          ‖tractionTraceL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₂‖ :=
         ContinuousLinearMap.opNorm_comp_le _ _
-    _ = ‖f₂₁ - f₂₂‖ * ‖tractionTraceL hd hΩ S₁ S₂‖ := by rw [innerSL_apply_norm]
+    _ = ‖f₂₁ - f₂₂‖ * ‖tractionTraceL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₂‖ := by
+        rw [innerSL_apply_norm]
     _ ≤ m_g * ‖f₂₁ - f₂₂‖ := by
         rw [mul_comm]; exact mul_le_mul_of_nonneg_right hm_g (norm_nonneg _)
 
@@ -860,20 +875,28 @@ theorem norm_sub_contactLoadOp_le (hd : 0 < d)
 theorem hypg_contactLoadOp (g : ImpulseGrid m) (hd : 0 < d)
     {Ω : Opens (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
-    (S₁ S₂ : Set (EuclideanSpace ℝ (Fin d)))
+    (hconn : IsConnected (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    (S₁ : Set (EuclideanSpace ℝ (Fin d))) (hS₁_meas : MeasurableSet S₁)
+    (hS₁_sub : S₁ ⊆ frontier (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    (hS₁_pos : 0 < euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))) S₁)
+    (S₂ : Set (EuclideanSpace ℝ (Fin d)))
     {f₀ : ℝ → VolumeL2Vec Ω} (hf₀ : ContinuousOn f₀ (Icc 0 g.T)) :
-    Hypg g (max ‖tractionTraceL hd hΩ S₁ S₂‖ 1) (contactLoadOp hd hΩ S₁ S₂ f₀) := by
+    Hypg g (max ‖tractionTraceL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₂‖ 1)
+      (contactLoadOp hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₂ f₀) := by
   refine (hypg_iff g).mpr ⟨lt_of_lt_of_le zero_lt_one (le_max_right _ _), fun f₂ ↦ ?_,
     fun t _ f₂₁ f₂₂ ↦ norm_sub_contactLoadOp_le hd hΩ S₁ S₂ f₀ t (le_max_left _ _) f₂₁ f₂₂⟩
-  have hload_eq : (fun t ↦ contactLoadOp hd hΩ S₁ S₂ f₀ t f₂) =
-      fun t ↦ ((innerSL ℝ (f₀ t)).comp (contactValueL hd hΩ S₁)) +
-        ((innerSL ℝ f₂).comp (tractionTraceL hd hΩ S₁ S₂)) :=
-    funext fun t ↦ ContinuousLinearMap.ext fun v ↦ contactLoadOp_apply hd hΩ S₁ S₂ f₀ t f₂ v
+  have hload_eq : (fun t ↦ contactLoadOp hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₂ f₀ t f₂) =
+      fun t ↦ ((innerSL ℝ (f₀ t)).comp (contactValueL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos)) +
+        ((innerSL ℝ f₂).comp (tractionTraceL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₂)) :=
+    funext fun t ↦ ContinuousLinearMap.ext fun v ↦
+      contactLoadOp_apply hd hΩ S₂ f₀ t f₂ v
   rw [hload_eq]
   have h1 : Continuous fun u : VolumeL2Vec Ω ↦
-      (innerSL ℝ u).comp (contactValueL hd hΩ S₁) :=
-    ((ContinuousLinearMap.compL ℝ (ContactDisplacementSpace hd hΩ S₁)
-      (VolumeL2Vec Ω) ℝ).flip (contactValueL hd hΩ S₁)).continuous.comp
+      (innerSL ℝ u).comp (contactValueL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos) :=
+    ((ContinuousLinearMap.compL ℝ
+      (ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos)
+      (VolumeL2Vec Ω) ℝ).flip
+        (contactValueL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos)).continuous.comp
       (innerSL ℝ).continuous
   exact (h1.comp_continuousOn hf₀).add continuousOn_const
 
@@ -992,26 +1015,27 @@ theorem hypJ_contactPotentialJ (g : ImpulseGrid m)
 theorem hypO_of_hypContactSmallness (g : ImpulseGrid m) (hd : 0 < d)
     {Ω : Opens (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    {hconn : IsConnected (Ω : Set (EuclideanSpace ℝ (Fin d)))}
     (S₁ S₃ : Set (EuclideanSpace ℝ (Fin d)))
+    {hS₁_meas : MeasurableSet S₁} {hS₁_sub : S₁ ⊆ frontier (Ω : Set (EuclideanSpace ℝ (Fin d)))}
+    {hS₁_pos : 0 < euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))) S₁}
     {κ M₁ m_A α_ν1 α_ν2 c₀ m_g : ℝ}
     (hκ0 : 0 < κ) (hM₁ : 0 < M₁) (hα₁ : 0 < α_ν1) (hα₂ : 0 < α_ν2) (hm_g : 0 < m_g)
-    (hc₀_trace : ‖contactTraceLpL hd hΩ S₁ S₃‖ ≤ c₀)
-    (hc₀_mg : m_g ≤ c₀)
-    (h0 : HypContactSmallness g κ M₁ m_A α_ν1 α_ν2 c₀) :
-    HypO g κ M₁ m_A (max α_ν1 α_ν2) m_g (contactTraceLpL hd hΩ S₁ S₃) := by
+    (hc₀_trace : ‖contactTraceLpL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₃‖ ≤ c₀)
+    (hc₀_mg : m_g ≤ c₀) (h0 : HypContactSmallness g κ M₁ m_A α_ν1 α_ν2 c₀) :
+    HypO g κ M₁ m_A (max α_ν1 α_ν2) m_g
+      (contactTraceLpL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₃) := by
+  let γ := contactTraceLpL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₃
   have hc₀_nn : 0 ≤ c₀ := hm_g.le.trans hc₀_mg
   have hcJ_le : max α_ν1 α_ν2 ≤ α_ν1 + α_ν2 :=
     max_le (le_add_of_nonneg_right hα₂.le) (le_add_of_nonneg_left hα₁.le)
-  have hN_sq : ‖contactTraceLpL hd hΩ S₁ S₃‖ ^ 2 ≤ c₀ ^ 2 :=
-    pow_le_pow_left₀ (norm_nonneg _) hc₀_trace 2
-  have hprod_le : max α_ν1 α_ν2 * ‖contactTraceLpL hd hΩ S₁ S₃‖ ^ 2 ≤
-      (α_ν1 + α_ν2) * c₀ ^ 2 :=
-    mul_le_mul hcJ_le hN_sq (sq_nonneg _) (by linarith)
+  have hprod_le : max α_ν1 α_ν2 * ‖γ‖ ^ 2 ≤ (α_ν1 + α_ν2) * c₀ ^ 2 :=
+    mul_le_mul hcJ_le (pow_le_pow_left₀ (norm_nonneg _) hc₀_trace 2) (sq_nonneg _) (by linarith)
   refine (hypO_iff g).mpr ⟨hprod_le.trans_lt h0.1, ?_⟩
   have hden_pos : 0 < κ * (m_A - (α_ν1 + α_ν2) * c₀ ^ 2) * Real.Gamma κ :=
     mul_pos (mul_pos hκ0 (sub_pos.mpr h0.1)) (Real.Gamma_pos_of_pos hκ0)
   have hden_le : κ * (m_A - (α_ν1 + α_ν2) * c₀ ^ 2) * Real.Gamma κ ≤
-      κ * (m_A - max α_ν1 α_ν2 * ‖contactTraceLpL hd hΩ S₁ S₃‖ ^ 2) * Real.Gamma κ :=
+      κ * (m_A - max α_ν1 α_ν2 * ‖γ‖ ^ 2) * Real.Gamma κ :=
     mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_left (sub_le_sub_left hprod_le m_A) hκ0.le)
       (Real.Gamma_pos_of_pos hκ0).le
@@ -1024,33 +1048,34 @@ theorem hypO_of_hypContactSmallness (g : ImpulseGrid m) (hd : 0 < d)
 theorem hypOStar_of_hypContactSmallnessStar (g : ImpulseGrid m) (hd : 0 < d)
     {Ω : Opens (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    {hconn : IsConnected (Ω : Set (EuclideanSpace ℝ (Fin d)))}
     (S₁ S₃ : Set (EuclideanSpace ℝ (Fin d)))
+    {hS₁_meas : MeasurableSet S₁} {hS₁_sub : S₁ ⊆ frontier (Ω : Set (EuclideanSpace ℝ (Fin d)))}
+    {hS₁_pos : 0 < euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))) S₁}
     {κ M₁ m_A c₀ m_g : ℝ} {α_ν1δ α_ν2δ : ℝ → ℝ}
     (hκ0 : 0 < κ) (hM₁ : 0 < M₁)
     (hα₁ : ∀ δ > 0, 0 < α_ν1δ δ) (hα₂ : ∀ δ > 0, 0 < α_ν2δ δ) (hm_g : 0 < m_g)
-    (hc₀_trace : ‖contactTraceLpL hd hΩ S₁ S₃‖ ≤ c₀)
-    (hc₀_mg : m_g ≤ c₀)
-    (h0Star : HypContactSmallnessStar g κ M₁ m_A α_ν1δ α_ν2δ c₀) :
+    (hc₀_trace : ‖contactTraceLpL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₃‖ ≤ c₀)
+    (hc₀_mg : m_g ≤ c₀) (h0Star : HypContactSmallnessStar g κ M₁ m_A α_ν1δ α_ν2δ c₀) :
     HypOStar g κ M₁ m_A m_g (fun δ ↦ max (α_ν1δ δ) (α_ν2δ δ))
-      (contactTraceLpL hd hΩ S₁ S₃) := by
+      (contactTraceLpL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₃) := by
   obtain ⟨m_A0, hm_A0_pos, hm_A0_lt, hδ_bound⟩ := h0Star
   refine (hypOStar_iff g).mpr ⟨m_A0, hm_A0_pos, hm_A0_lt, fun δ hδ ↦ ?_⟩
   obtain ⟨h1, h2⟩ := hδ_bound δ hδ
   have hcJ_le : max (α_ν1δ δ) (α_ν2δ δ) ≤ α_ν1δ δ + α_ν2δ δ :=
     max_le (le_add_of_nonneg_right (hα₂ δ hδ).le) (le_add_of_nonneg_left (hα₁ δ hδ).le)
-  have hN_sq : ‖contactTraceLpL hd hΩ S₁ S₃‖ ^ 2 ≤ c₀ ^ 2 :=
-    pow_le_pow_left₀ (norm_nonneg _) hc₀_trace 2
-  have hprod_le : max (α_ν1δ δ) (α_ν2δ δ) * ‖contactTraceLpL hd hΩ S₁ S₃‖ ^ 2 ≤
+  have hprod_le : max (α_ν1δ δ) (α_ν2δ δ) *
+        ‖contactTraceLpL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₃‖ ^ 2 ≤
       (α_ν1δ δ + α_ν2δ δ) * c₀ ^ 2 :=
-    mul_le_mul hcJ_le hN_sq (sq_nonneg _) (by have := hα₁ δ hδ; have := hα₂ δ hδ; linarith)
+    mul_le_mul hcJ_le (pow_le_pow_left₀ (norm_nonneg _) hc₀_trace 2) (sq_nonneg _)
+      (by have := hα₁ δ hδ; have := hα₂ δ hδ; linarith)
   exact ⟨hprod_le.trans_lt h1,
-    ((hypO_iff g).mp
-      (hypO_of_hypContactSmallness g hd hΩ S₁ S₃ hκ0 hM₁ (hα₁ δ hδ) (hα₂ δ hδ) hm_g
-        hc₀_trace hc₀_mg ⟨h1.trans hm_A0_lt, h2⟩)).2⟩
+    ((hypO_iff g).mp (hypO_of_hypContactSmallness g hd hΩ S₁ S₃ hκ0 hM₁
+      (hα₁ δ hδ) (hα₂ δ hδ) hm_g hc₀_trace hc₀_mg ⟨h1.trans hm_A0_lt, h2⟩)).2⟩
 
 end ContactHypothesisVerification
 
-/-! ### 4. Theorem 5.1 (`\label{hvinqdl}`) — Existence and Uniqueness for the Contact Problem -/
+/-! ### 4. Theorem 5.1 — Existence and Uniqueness for the Contact Problem -/
 
 section ContactTheorem51
 
@@ -1075,253 +1100,243 @@ private lemma hilbert_surjective_inclusionInDoubleDual {H : Type*}
     _ = Φ (toDual (toDual.symm φ)) := rfl
     _ = Φ φ := by rw [hφ]
 
-/-- **Theorem 5.1 (`\label{hvinqdl}`, lines 814–830, abstract formulation Problem 5.3)**:
+/-- **Theorem 5.1 (lines 814–830, abstract formulation Problem 5.3)**:
 under `\bm{H}(\mathbb{A})`, `\bm{H}(F)`, `\bm{H}(I)`, `\bm{H}(j_{\nu})`, `\bm{H}(j_{\tau})`,
-`\bm{H}(\bm{f})`, and `\bm{H}(0)`, Problem 5.3 (`\label{p4}`) admits a unique solution
+`\bm{H}(\bm{f})`, and `\bm{H}(0)`, Problem 5.3 admits a unique solution
 `(f₂, u) ∈ ℐ𝒞([0, T]; L²(Σ₂; ℝ^d)) × ℐ𝒞([0, T]; 𝒱)`. -/
 theorem existsUnique_contact_abstract (g : ImpulseGrid m) (hd : 0 < d)
     {Ω : Opens (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    {hconn : IsConnected (Ω : Set (EuclideanSpace ℝ (Fin d)))}
     {S₁ S₂ S₃ : Set (EuclideanSpace ℝ (Fin d))}
+    {hS₁_meas : MeasurableSet S₁} {hS₁_sub : S₁ ⊆ frontier (Ω : Set (EuclideanSpace ℝ (Fin d)))}
+    {hS₁_pos : 0 < euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))) S₁}
     {ν : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)}
     (hν_meas : AEStronglyMeasurable ν
       ((euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d)))).restrict S₃))
     (hν_unit : ∀ᵐ x ∂((euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d)))).restrict S₃),
       ‖ν x‖ = 1)
-    {κ p M₁ L_𝔸 m_𝔸 C_korn c_bar0 α_ν1 c_bar1 α_ν2 c₀ : ℝ}
-    {φ : ℝ → ℝ}
+    {κ p M₁ L_𝔸 m_𝔸 c_bar0 α_ν1 c_bar1 α_ν2 c₀ : ℝ} {φ : ℝ → ℝ}
     {Θ : Fin m → BoundaryL2Vec Ω S₂ → BoundaryL2Vec Ω S₂}
-    {F_op : ℝ → BoundaryL2Vec Ω S₂ → ContactDisplacementSpace hd hΩ S₁ → BoundaryL2Vec Ω S₂}
+    {F_op : ℝ → BoundaryL2Vec Ω S₂ →
+      ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos → BoundaryL2Vec Ω S₂}
     {𝔸 : EuclideanSpace ℝ (Fin d) → SymmMatrix d → SymmMatrix d}
     {j_ν : EuclideanSpace ℝ (Fin d) → ℝ → ℝ}
     {j_τ : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ}
-    {f₀ : ℝ → VolumeL2Vec Ω}
-    (h𝔸 : HypElasticity Ω L_𝔸 m_𝔸 𝔸)
-    (hC_korn : 0 < C_korn)
-    (hkorn : ∀ u : ContactDisplacementSpace hd hΩ S₁,
-      C_korn * ‖u‖ ^ 2 ≤ ‖contactStrainL hd hΩ S₁ u‖ ^ 2)
+    {f₀ : ℝ → VolumeL2Vec Ω} (h𝔸 : HypElasticity Ω L_𝔸 m_𝔸 𝔸)
     (hF : HypContactF g hd hΩ S₁ S₂ κ p M₁ φ F_op)
-    (hjν : HypContactJNu Ω S₃ c_bar0 α_ν1 j_ν)
-    (hjτ : HypContactJTau Ω S₃ c_bar1 α_ν2 j_τ)
-    (hf₀ : HypContactBodyForce g f₀)
-    (hc₀_pos : 0 < c₀)
-    (hc₀_trace : ‖contactTraceLpL hd hΩ S₁ S₃‖ ≤ c₀)
-    (hc₀_trac : ‖tractionTraceL hd hΩ S₁ S₂‖ ≤ c₀)
-    (h0 : HypContactSmallness g κ M₁ (m_𝔸 * C_korn) α_ν1 α_ν2 c₀)
-    (f₂₀ : BoundaryL2Vec Ω S₂) :
+    (hjν : HypContactJNu Ω S₃ c_bar0 α_ν1 j_ν) (hjτ : HypContactJTau Ω S₃ c_bar1 α_ν2 j_τ)
+    (hf₀ : HypContactBodyForce g f₀) (hc₀_pos : 0 < c₀)
+    (hc₀_trace : ‖contactTraceLpL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₃‖ ≤ c₀)
+    (hc₀_trac : ‖tractionTraceL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₂‖ ≤ c₀)
+    (h0 : HypContactSmallness g κ M₁ m_𝔸 α_ν1 α_ν2 c₀) (f₂₀ : BoundaryL2Vec Ω S₂) :
     ∃! sol : ImpulsiveCont g (BoundaryL2Vec Ω S₂) ×
-        ImpulsiveCont g (ContactDisplacementSpace hd hΩ S₁),
+        ImpulsiveCont g (ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos),
       IsAbstractContactSolution hd hΩ S₁ S₂ S₃ ν κ f₂₀ Θ F_op
-        (fun _ ↦ contactElasticOp hd hΩ S₁ 𝔸) (fun _ ↦ j_ν) (fun _ ↦ j_τ) f₀ sol.1 sol.2 := by
+        (fun _ ↦ contactElasticOp hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos 𝔸)
+        (fun _ ↦ j_ν) (fun _ ↦ j_τ) f₀ sol.1 sol.2 := by
   obtain ⟨hκ_pos, hκ_lt, _, hM₁_pos, _, _, _, _, _⟩ := (hypf_iff g).mp hF
   simp only [isAbstractContactSolution_iff]
   exact existsUnique_fidhvi_diff_of_impulsiveLoad hilbert_surjective_inclusionInDoubleDual
     hilbert_surjective_inclusionInDoubleDual
-    (hypA_contactElasticOp g hd hΩ S₁ h𝔸 hC_korn hkorn) hF
-    (hypN_contactTraceLpL hd hΩ S₁ S₃)
-    (hypJ_contactPotentialJ g hΩ S₃ hν_meas hν_unit hjν hjτ)
-    hc₀_pos
-    (isImpulsiveCont_contactLoadOp g hd hΩ S₁ S₂ hf₀)
+    (hypA_contactElasticOp g hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos h𝔸) hF
+    (hypN_contactTraceLpL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₃)
+    (hypJ_contactPotentialJ g hΩ S₃ hν_meas hν_unit hjν hjτ) hc₀_pos
+    (isImpulsiveCont_contactLoadOp g hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₂ hf₀)
     (fun t _ f₂₁ f₂₂ ↦ norm_sub_contactLoadOp_le hd hΩ S₁ S₂ f₀ t hc₀_trac f₂₁ f₂₂)
     (hypO_of_hypContactSmallness g hd hΩ S₁ S₃ (hκ_pos.trans hκ_lt) hM₁_pos
-      hjν.2.1 hjτ.2.1 hc₀_pos hc₀_trace le_rfl h0)
-    Θ f₂₀
+      hjν.2.1 hjτ.2.1 hc₀_pos hc₀_trace le_rfl h0) Θ f₂₀
 
-/-- **Theorem 5.1 (`\label{hvinqdl}`, variational-hemivariational formulation Problem 5.2)**:
+/-- **Theorem 5.1 (variational-hemivariational formulation Problem 5.2)**:
 under `\bm{H}(\mathbb{A})`, `\bm{H}(F)`, `\bm{H}(I)`, `\bm{H}(j_{\nu})`, `\bm{H}(j_{\tau})`,
-`\bm{H}(\bm{f})`, and `\bm{H}(0)`, Problem 5.2 (`\label{p3}`) admits a unique solution
+`\bm{H}(\bm{f})`, and `\bm{H}(0)`, Problem 5.2 admits a unique solution
 `(f₂, u) ∈ ℐ𝒞([0, T]; L²(Σ₂; ℝ^d)) × ℐ𝒞([0, T]; 𝒱)`. -/
 theorem existsUnique_contact_variational (g : ImpulseGrid m) (hd : 0 < d)
     {Ω : Opens (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    {hconn : IsConnected (Ω : Set (EuclideanSpace ℝ (Fin d)))}
     {S₁ S₂ S₃ : Set (EuclideanSpace ℝ (Fin d))}
+    {hS₁_meas : MeasurableSet S₁} {hS₁_sub : S₁ ⊆ frontier (Ω : Set (EuclideanSpace ℝ (Fin d)))}
+    {hS₁_pos : 0 < euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))) S₁}
     {ν : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)}
     (hν_meas : AEStronglyMeasurable ν
       ((euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d)))).restrict S₃))
     (hν_unit : ∀ᵐ x ∂((euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d)))).restrict S₃),
       ‖ν x‖ = 1)
-    {κ p M₁ L_𝔸 m_𝔸 C_korn c_bar0 α_ν1 c_bar1 α_ν2 c₀ : ℝ}
-    {φ : ℝ → ℝ}
+    {κ p M₁ L_𝔸 m_𝔸 c_bar0 α_ν1 c_bar1 α_ν2 c₀ : ℝ} {φ : ℝ → ℝ}
     {Θ : Fin m → BoundaryL2Vec Ω S₂ → BoundaryL2Vec Ω S₂}
-    {F_op : ℝ → BoundaryL2Vec Ω S₂ → ContactDisplacementSpace hd hΩ S₁ → BoundaryL2Vec Ω S₂}
+    {F_op : ℝ → BoundaryL2Vec Ω S₂ →
+      ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos → BoundaryL2Vec Ω S₂}
     {𝔸 : EuclideanSpace ℝ (Fin d) → SymmMatrix d → SymmMatrix d}
     {j_ν : EuclideanSpace ℝ (Fin d) → ℝ → ℝ}
     {j_τ : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ}
-    {f₀ : ℝ → VolumeL2Vec Ω}
-    (h𝔸 : HypElasticity Ω L_𝔸 m_𝔸 𝔸)
-    (hC_korn : 0 < C_korn)
-    (hkorn : ∀ u : ContactDisplacementSpace hd hΩ S₁,
-      C_korn * ‖u‖ ^ 2 ≤ ‖contactStrainL hd hΩ S₁ u‖ ^ 2)
+    {f₀ : ℝ → VolumeL2Vec Ω} (h𝔸 : HypElasticity Ω L_𝔸 m_𝔸 𝔸)
     (hF : HypContactF g hd hΩ S₁ S₂ κ p M₁ φ F_op)
-    (hjν : HypContactJNu Ω S₃ c_bar0 α_ν1 j_ν)
-    (hjτ : HypContactJTau Ω S₃ c_bar1 α_ν2 j_τ)
-    (hf₀ : HypContactBodyForce g f₀)
-    (hc₀_pos : 0 < c₀)
-    (hc₀_trace : ‖contactTraceLpL hd hΩ S₁ S₃‖ ≤ c₀)
-    (hc₀_trac : ‖tractionTraceL hd hΩ S₁ S₂‖ ≤ c₀)
-    (h0 : HypContactSmallness g κ M₁ (m_𝔸 * C_korn) α_ν1 α_ν2 c₀)
-    (f₂₀ : BoundaryL2Vec Ω S₂) :
+    (hjν : HypContactJNu Ω S₃ c_bar0 α_ν1 j_ν) (hjτ : HypContactJTau Ω S₃ c_bar1 α_ν2 j_τ)
+    (hf₀ : HypContactBodyForce g f₀) (hc₀_pos : 0 < c₀)
+    (hc₀_trace : ‖contactTraceLpL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₃‖ ≤ c₀)
+    (hc₀_trac : ‖tractionTraceL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₂‖ ≤ c₀)
+    (h0 : HypContactSmallness g κ M₁ m_𝔸 α_ν1 α_ν2 c₀) (f₂₀ : BoundaryL2Vec Ω S₂) :
     ∃! sol : ImpulsiveCont g (BoundaryL2Vec Ω S₂) ×
-        ImpulsiveCont g (ContactDisplacementSpace hd hΩ S₁),
+        ImpulsiveCont g (ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos),
       IsVariationalContactSolution hd hΩ S₁ S₂ S₃ ν κ f₂₀ Θ F_op 𝔸 f₀
         (fun _ ↦ j_ν) (fun _ ↦ j_τ) sol.1 sol.2 := by
-  have hfin : IsFiniteMeasure
-      ((euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d)))).restrict S₃) := by
-    have _ : IsFiniteMeasure (euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d)))) :=
-      isFiniteMeasure_euclideanSurfaceMeasure_of_isBoundedLipschitzDomain hΩ
-    infer_instance
+  have _ : IsFiniteMeasure (euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d)))) :=
+    isFiniteMeasure_euclideanSurfaceMeasure_of_isBoundedLipschitzDomain hΩ
   have hequiv : ∀ sol : ImpulsiveCont g (BoundaryL2Vec Ω S₂) ×
-      ImpulsiveCont g (ContactDisplacementSpace hd hΩ S₁),
+      ImpulsiveCont g (ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos),
       IsVariationalContactSolution hd hΩ S₁ S₂ S₃ ν κ f₂₀ Θ F_op 𝔸 f₀
         (fun _ ↦ j_ν) (fun _ ↦ j_τ) sol.1 sol.2 ↔
       IsAbstractContactSolution hd hΩ S₁ S₂ S₃ ν κ f₂₀ Θ F_op
-        (fun _ ↦ contactElasticOp hd hΩ S₁ 𝔸) (fun _ ↦ j_ν) (fun _ ↦ j_τ) f₀ sol.1 sol.2 :=
+        (fun _ ↦ contactElasticOp hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos 𝔸)
+        (fun _ ↦ j_ν) (fun _ ↦ j_τ) f₀ sol.1 sol.2 :=
     fun sol ↦ isVariationalContactSolution_iff_isAbstractContactSolution hd hΩ
-      (fun _ _ u v ↦ (contactElasticOp_apply hd hΩ S₁ h𝔸 u v).trans
-        (elasticForm_def hd hΩ S₁ 𝔸 u v).symm)
-      hfin hν_meas hν_unit
+      (fun _ _ u v ↦ contactElasticOp_apply hd hΩ S₁ h𝔸 u v)
+      inferInstance hν_meas hν_unit
       hjν.1 hjτ.1 (fun _ _ ↦ hjν.2.2.1) (fun _ _ ↦ hjν.2.2.2.1) (fun _ _ ↦ hjν.2.2.2.2.1)
       (fun _ _ ↦ hjν.2.2.2.2.2.1) (fun _ _ ↦ hjν.2.2.2.2.2.2)
       (fun _ _ ↦ hjτ.2.2.1) (fun _ _ ↦ hjτ.2.2.2.1) (fun _ _ ↦ hjτ.2.2.2.2.1)
       (fun _ _ ↦ hjτ.2.2.2.2.2.1) (fun _ _ ↦ hjτ.2.2.2.2.2.2) sol.1 sol.2
   obtain ⟨sol, hsol, huniq⟩ := existsUnique_contact_abstract g hd hΩ hν_meas hν_unit h𝔸
-    hC_korn hkorn hF hjν hjτ hf₀ hc₀_pos hc₀_trace hc₀_trac h0 f₂₀
+    hF hjν hjτ hf₀ hc₀_pos hc₀_trace hc₀_trac h0 f₂₀
   exact ⟨sol, (hequiv sol).mpr hsol, fun sol' hsol' ↦ huniq sol' ((hequiv sol').mp hsol')⟩
 
 end ContactTheorem51
 
-/-! ### 5. Problem 5.4 (`\label{p5}`) and Theorem 5.2 (`\label{hv+q5dl,e4v.cd070a}`) -/
+/-! ### 5. Problem 5.4 and Theorem 5.2 (Eq. (43)) -/
 
 section ContactTheorem52
 
 variable {d m : ℕ}
 
-/-- **Problem 5.4 (`\label{p5}`, lines 842–852)**: perturbed abstract operator formulation of the
+/-- **Problem 5.4 (lines 842–852)**: perturbed abstract operator formulation of the
 contact problem with perturbed contact/friction potentials `(j_{νδ}, j_{τδ})`. -/
 def IsPerturbedAbstractContactSolution (g : ImpulseGrid m) (hd : 0 < d)
     {Ω : Opens (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    {hconn : IsConnected (Ω : Set (EuclideanSpace ℝ (Fin d)))}
     (S₁ S₂ S₃ : Set (EuclideanSpace ℝ (Fin d)))
+    {hS₁_meas : MeasurableSet S₁} {hS₁_sub : S₁ ⊆ frontier (Ω : Set (EuclideanSpace ℝ (Fin d)))}
+    {hS₁_pos : 0 < euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))) S₁}
     (ν : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
-    (κ : ℝ) (f₂₀ : BoundaryL2Vec Ω S₂)
-    (Θ : Fin m → BoundaryL2Vec Ω S₂ → BoundaryL2Vec Ω S₂)
-    (F_op : ℝ → BoundaryL2Vec Ω S₂ → ContactDisplacementSpace hd hΩ S₁ → BoundaryL2Vec Ω S₂)
+    (κ : ℝ) (f₂₀ : BoundaryL2Vec Ω S₂) (Θ : Fin m → BoundaryL2Vec Ω S₂ → BoundaryL2Vec Ω S₂)
+    (F_op : ℝ → BoundaryL2Vec Ω S₂ →
+      ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos → BoundaryL2Vec Ω S₂)
     (𝔸 : EuclideanSpace ℝ (Fin d) → SymmMatrix d → SymmMatrix d)
     (j_νδ : EuclideanSpace ℝ (Fin d) → ℝ → ℝ)
     (j_τδ : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ)
-    (f₀ : ℝ → VolumeL2Vec Ω)
-    (f₂δ : ImpulsiveCont g (BoundaryL2Vec Ω S₂))
-    (uδ : ImpulsiveCont g (ContactDisplacementSpace hd hΩ S₁)) : Prop :=
+    (f₀ : ℝ → VolumeL2Vec Ω) (f₂δ : ImpulsiveCont g (BoundaryL2Vec Ω S₂))
+    (uδ : ImpulsiveCont g
+      (ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos)) : Prop :=
   IsAbstractContactSolution hd hΩ S₁ S₂ S₃ ν κ f₂₀ Θ F_op
-    (fun _ ↦ contactElasticOp hd hΩ S₁ 𝔸) (fun _ ↦ j_νδ) (fun _ ↦ j_τδ) f₀ f₂δ uδ
+    (fun _ ↦ contactElasticOp hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos 𝔸)
+    (fun _ ↦ j_νδ) (fun _ ↦ j_τδ) f₀ f₂δ uδ
 
 @[simp] theorem isPerturbedAbstractContactSolution_iff (g : ImpulseGrid m) (hd : 0 < d)
     {Ω : Opens (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    {hconn : IsConnected (Ω : Set (EuclideanSpace ℝ (Fin d)))}
     {S₁ S₂ S₃ : Set (EuclideanSpace ℝ (Fin d))}
+    {hS₁_meas : MeasurableSet S₁} {hS₁_sub : S₁ ⊆ frontier (Ω : Set (EuclideanSpace ℝ (Fin d)))}
+    {hS₁_pos : 0 < euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))) S₁}
     {ν : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)}
-    {κ : ℝ} {f₂₀ : BoundaryL2Vec Ω S₂}
-    {Θ : Fin m → BoundaryL2Vec Ω S₂ → BoundaryL2Vec Ω S₂}
-    {F_op : ℝ → BoundaryL2Vec Ω S₂ → ContactDisplacementSpace hd hΩ S₁ → BoundaryL2Vec Ω S₂}
+    {κ : ℝ} {f₂₀ : BoundaryL2Vec Ω S₂} {Θ : Fin m → BoundaryL2Vec Ω S₂ → BoundaryL2Vec Ω S₂}
+    {F_op : ℝ → BoundaryL2Vec Ω S₂ →
+      ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos → BoundaryL2Vec Ω S₂}
     {𝔸 : EuclideanSpace ℝ (Fin d) → SymmMatrix d → SymmMatrix d}
     {j_νδ : EuclideanSpace ℝ (Fin d) → ℝ → ℝ}
     {j_τδ : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ}
-    {f₀ : ℝ → VolumeL2Vec Ω}
-    {f₂δ : ImpulsiveCont g (BoundaryL2Vec Ω S₂)}
-    {uδ : ImpulsiveCont g (ContactDisplacementSpace hd hΩ S₁)} :
+    {f₀ : ℝ → VolumeL2Vec Ω} {f₂δ : ImpulsiveCont g (BoundaryL2Vec Ω S₂)}
+    {uδ : ImpulsiveCont g (ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos)} :
     IsPerturbedAbstractContactSolution g hd hΩ S₁ S₂ S₃ ν κ f₂₀ Θ F_op 𝔸 j_νδ j_τδ f₀ f₂δ uδ ↔
       IsAbstractContactSolution hd hΩ S₁ S₂ S₃ ν κ f₂₀ Θ F_op
-        (fun _ ↦ contactElasticOp hd hΩ S₁ 𝔸) (fun _ ↦ j_νδ) (fun _ ↦ j_τδ) f₀ f₂δ uδ :=
+        (fun _ ↦ contactElasticOp hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos 𝔸)
+        (fun _ ↦ j_νδ) (fun _ ↦ j_τδ) f₀ f₂δ uδ :=
   Iff.rfl
 
-/-- **Theorem 5.2(a) (`\label{hv+q5dl}`, lines 871–875)**: for each `δ > 0`, Problem 5.4
-(`\label{p5}`) admits a unique solution `(f_{2δ}, u_δ)`. -/
+/-- **Theorem 5.2(a) (lines 871–875)**: for each `δ > 0`, Problem 5.4
+admits a unique solution `(f_{2δ}, u_δ)`. -/
 theorem existsUnique_perturbed_contact_abstract (g : ImpulseGrid m) (hd : 0 < d)
     {Ω : Opens (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    {hconn : IsConnected (Ω : Set (EuclideanSpace ℝ (Fin d)))}
     {S₁ S₂ S₃ : Set (EuclideanSpace ℝ (Fin d))}
+    {hS₁_meas : MeasurableSet S₁} {hS₁_sub : S₁ ⊆ frontier (Ω : Set (EuclideanSpace ℝ (Fin d)))}
+    {hS₁_pos : 0 < euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))) S₁}
     {ν : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)}
     (hν_meas : AEStronglyMeasurable ν
       ((euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d)))).restrict S₃))
     (hν_unit : ∀ᵐ x ∂((euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d)))).restrict S₃),
       ‖ν x‖ = 1)
-    {κ p M₁ L_𝔸 m_𝔸 C_korn c₀ : ℝ}
-    {c_bar0δ α_ν1δ c_bar1δ α_ν2δ : ℝ → ℝ}
-    {φ : ℝ → ℝ}
+    {κ p M₁ L_𝔸 m_𝔸 c₀ : ℝ} {c_bar0δ α_ν1δ c_bar1δ α_ν2δ : ℝ → ℝ} {φ : ℝ → ℝ}
     {Θ : Fin m → BoundaryL2Vec Ω S₂ → BoundaryL2Vec Ω S₂}
-    {F_op : ℝ → BoundaryL2Vec Ω S₂ → ContactDisplacementSpace hd hΩ S₁ → BoundaryL2Vec Ω S₂}
+    {F_op : ℝ → BoundaryL2Vec Ω S₂ →
+      ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos → BoundaryL2Vec Ω S₂}
     {𝔸 : EuclideanSpace ℝ (Fin d) → SymmMatrix d → SymmMatrix d}
     {j_νδ : ℝ → EuclideanSpace ℝ (Fin d) → ℝ → ℝ}
     {j_τδ : ℝ → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ}
-    {f₀ : ℝ → VolumeL2Vec Ω}
-    (h𝔸 : HypElasticity Ω L_𝔸 m_𝔸 𝔸)
-    (hC_korn : 0 < C_korn)
-    (hkorn : ∀ u : ContactDisplacementSpace hd hΩ S₁,
-      C_korn * ‖u‖ ^ 2 ≤ ‖contactStrainL hd hΩ S₁ u‖ ^ 2)
+    {f₀ : ℝ → VolumeL2Vec Ω} (h𝔸 : HypElasticity Ω L_𝔸 m_𝔸 𝔸)
     (hF : HypContactF g hd hΩ S₁ S₂ κ p M₁ φ F_op)
     (hjνδ : ∀ δ > 0, HypContactJNu Ω S₃ (c_bar0δ δ) (α_ν1δ δ) (j_νδ δ))
     (hjτδ : ∀ δ > 0, HypContactJTau Ω S₃ (c_bar1δ δ) (α_ν2δ δ) (j_τδ δ))
-    (hf₀ : HypContactBodyForce g f₀)
-    (hc₀_pos : 0 < c₀)
-    (hc₀_trace : ‖contactTraceLpL hd hΩ S₁ S₃‖ ≤ c₀)
-    (hc₀_trac : ‖tractionTraceL hd hΩ S₁ S₂‖ ≤ c₀)
-    (h0Star : HypContactSmallnessStar g κ M₁ (m_𝔸 * C_korn) α_ν1δ α_ν2δ c₀)
+    (hf₀ : HypContactBodyForce g f₀) (hc₀_pos : 0 < c₀)
+    (hc₀_trace : ‖contactTraceLpL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₃‖ ≤ c₀)
+    (hc₀_trac : ‖tractionTraceL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₂‖ ≤ c₀)
+    (h0Star : HypContactSmallnessStar g κ M₁ m_𝔸 α_ν1δ α_ν2δ c₀)
     (f₂₀ : BoundaryL2Vec Ω S₂) {δ : ℝ} (hδ : 0 < δ) :
     ∃! sol : ImpulsiveCont g (BoundaryL2Vec Ω S₂) ×
-        ImpulsiveCont g (ContactDisplacementSpace hd hΩ S₁),
+        ImpulsiveCont g (ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos),
       IsPerturbedAbstractContactSolution g hd hΩ S₁ S₂ S₃ ν κ f₂₀ Θ F_op 𝔸
         (j_νδ δ) (j_τδ δ) f₀ sol.1 sol.2 := by
   obtain ⟨m_A0, _, hm_A0_lt, hδ_bound⟩ := h0Star
   obtain ⟨h1, h2⟩ := hδ_bound δ hδ
-  exact existsUnique_contact_abstract g hd hΩ hν_meas hν_unit h𝔸 hC_korn hkorn hF
+  exact existsUnique_contact_abstract g hd hΩ hν_meas hν_unit h𝔸 hF
     (hjνδ δ hδ) (hjτδ δ hδ) hf₀ hc₀_pos hc₀_trace hc₀_trac ⟨h1.trans hm_A0_lt, h2⟩ f₂₀
 
-/-- **Theorem 5.2(b) (`\label{hv+q5dl,e4v.cd070a}`, lines 875–890)**: as `δ → 0⁺`, the
-solutions `(f_{2δ}, u_δ)` of Problem 5.4 (`\label{p5}`) converge to the solution `(f₂, u)` of
-Problem 5.3 (`\label{p4}`) uniformly in `ImpulsiveCont` norm and pointwise on `[0, T]`. -/
+/-- **Theorem 5.2(b) (Eq. (43), lines 875–890)**: as `δ → 0⁺`, the
+solutions `(f_{2δ}, u_δ)` of Problem 5.4 converge to the solution `(f₂, u)` of
+Problem 5.3 uniformly in `ImpulsiveCont` norm and pointwise on `[0, T]`. -/
 theorem converges_perturbed_contact_abstract (g : ImpulseGrid m) (hd : 0 < d)
     {Ω : Opens (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    {hconn : IsConnected (Ω : Set (EuclideanSpace ℝ (Fin d)))}
     {S₁ S₂ S₃ : Set (EuclideanSpace ℝ (Fin d))}
+    {hS₁_meas : MeasurableSet S₁} {hS₁_sub : S₁ ⊆ frontier (Ω : Set (EuclideanSpace ℝ (Fin d)))}
+    {hS₁_pos : 0 < euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d))) S₁}
     {ν : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)}
     (hν_meas : AEStronglyMeasurable ν
       ((euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d)))).restrict S₃))
     (hν_unit : ∀ᵐ x ∂((euclideanSurfaceMeasure (Ω : Set (EuclideanSpace ℝ (Fin d)))).restrict S₃),
       ‖ν x‖ = 1)
-    {κ p M₁ L_𝔸 m_𝔸 C_korn c_bar0 α_ν1 c_bar1 α_ν2 c₀ : ℝ}
-    {c_bar0δ α_ν1δ c_bar1δ α_ν2δ : ℝ → ℝ}
-    {φ : ℝ → ℝ} {l : Fin m → ℝ}
+    {κ p M₁ L_𝔸 m_𝔸 c_bar0 α_ν1 c_bar1 α_ν2 c₀ : ℝ}
+    {c_bar0δ α_ν1δ c_bar1δ α_ν2δ : ℝ → ℝ} {φ : ℝ → ℝ} {l : Fin m → ℝ}
     {Θ : Fin m → BoundaryL2Vec Ω S₂ → BoundaryL2Vec Ω S₂}
-    {F_op : ℝ → BoundaryL2Vec Ω S₂ → ContactDisplacementSpace hd hΩ S₁ → BoundaryL2Vec Ω S₂}
+    {F_op : ℝ → BoundaryL2Vec Ω S₂ →
+      ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos → BoundaryL2Vec Ω S₂}
     {𝔸 : EuclideanSpace ℝ (Fin d) → SymmMatrix d → SymmMatrix d}
     {j_ν : EuclideanSpace ℝ (Fin d) → ℝ → ℝ}
     {j_τ : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ}
     {j_νδ : ℝ → EuclideanSpace ℝ (Fin d) → ℝ → ℝ}
     {j_τδ : ℝ → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ}
     {f₀ : ℝ → VolumeL2Vec Ω} {f₂₀ : BoundaryL2Vec Ω S₂}
-    (h𝔸 : HypElasticity Ω L_𝔸 m_𝔸 𝔸)
-    (hC_korn : 0 < C_korn)
-    (hkorn : ∀ u : ContactDisplacementSpace hd hΩ S₁,
-      C_korn * ‖u‖ ^ 2 ≤ ‖contactStrainL hd hΩ S₁ u‖ ^ 2)
-    (hF : HypContactF g hd hΩ S₁ S₂ κ p M₁ φ F_op)
+    (h𝔸 : HypElasticity Ω L_𝔸 m_𝔸 𝔸) (hF : HypContactF g hd hΩ S₁ S₂ κ p M₁ φ F_op)
     (hI : HypContactI Ω S₂ l Θ)
-    (hjν : HypContactJNu Ω S₃ c_bar0 α_ν1 j_ν)
-    (hjτ : HypContactJTau Ω S₃ c_bar1 α_ν2 j_τ)
+    (hjν : HypContactJNu Ω S₃ c_bar0 α_ν1 j_ν) (hjτ : HypContactJTau Ω S₃ c_bar1 α_ν2 j_τ)
     (hjνδ : ∀ δ > 0, HypContactJNu Ω S₃ (c_bar0δ δ) (α_ν1δ δ) (j_νδ δ))
     (hjτδ : ∀ δ > 0, HypContactJTau Ω S₃ (c_bar1δ δ) (α_ν2δ δ) (j_τδ δ))
-    (hf₀ : HypContactBodyForce g f₀)
-    (hc₀_pos : 0 < c₀)
-    (hc₀_trace : ‖contactTraceLpL hd hΩ S₁ S₃‖ ≤ c₀)
-    (hc₀_trac : ‖tractionTraceL hd hΩ S₁ S₂‖ ≤ c₀)
-    (h0 : HypContactSmallness g κ M₁ (m_𝔸 * C_korn) α_ν1 α_ν2 c₀)
+    (hf₀ : HypContactBodyForce g f₀) (hc₀_pos : 0 < c₀)
+    (hc₀_trace : ‖contactTraceLpL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₃‖ ≤ c₀)
+    (hc₀_trac : ‖tractionTraceL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₂‖ ≤ c₀)
+    (h0 : HypContactSmallness g κ M₁ m_𝔸 α_ν1 α_ν2 c₀)
     (hJStar : HypContactJStar Ω S₃ j_ν j_τ j_νδ j_τδ)
-    (h0Star : HypContactSmallnessStar g κ M₁ (m_𝔸 * C_korn) α_ν1δ α_ν2δ c₀)
+    (h0Star : HypContactSmallnessStar g κ M₁ m_𝔸 α_ν1δ α_ν2δ c₀)
     {f₂ : ImpulsiveCont g (BoundaryL2Vec Ω S₂)}
-    {u : ImpulsiveCont g (ContactDisplacementSpace hd hΩ S₁)}
+    {u : ImpulsiveCont g (ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos)}
     {f₂δ : ℝ → ImpulsiveCont g (BoundaryL2Vec Ω S₂)}
-    {uδ : ℝ → ImpulsiveCont g (ContactDisplacementSpace hd hΩ S₁)}
+    {uδ : ℝ → ImpulsiveCont g (ContactDisplacementSpace hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos)}
     (hsol : IsAbstractContactSolution hd hΩ S₁ S₂ S₃ ν κ f₂₀ Θ F_op
-      (fun _ ↦ contactElasticOp hd hΩ S₁ 𝔸) (fun _ ↦ j_ν) (fun _ ↦ j_τ) f₀ f₂ u)
+      (fun _ ↦ contactElasticOp hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos 𝔸)
+      (fun _ ↦ j_ν) (fun _ ↦ j_τ) f₀ f₂ u)
     (hsol_δ : ∀ δ > 0, IsPerturbedAbstractContactSolution g hd hΩ S₁ S₂ S₃ ν κ f₂₀ Θ F_op 𝔸
       (j_νδ δ) (j_τδ δ) f₀ (f₂δ δ) (uδ δ)) :
     (Tendsto (fun δ ↦ ‖f₂δ δ - f₂‖) (𝓝[>] 0) (𝓝 0) ∧
@@ -1334,13 +1349,13 @@ theorem converges_perturbed_contact_abstract (g : ImpulseGrid m) (hd : 0 < d)
     isFiniteMeasure_euclideanSurfaceMeasure_of_isBoundedLipschitzDomain hΩ
   have hF_hypf : Hypf g κ p M₁ φ F_op := (hypContactF_iff g hd hΩ).mp hF
   obtain ⟨hp_pos, hp_lt_κ, hκ_lt_one, hM₁_pos, _, _, _, _, _⟩ := (hypf_iff g).mp hF_hypf
-  let N := contactTraceLpL hd hΩ S₁ S₃
-  let A_op := fun _ : ℝ ↦ contactElasticOp hd hΩ S₁ 𝔸
-  let gOp := contactLoadOp hd hΩ S₁ S₂ f₀
+  let N := contactTraceLpL hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₃
+  let A_op := fun _ : ℝ ↦ contactElasticOp hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos 𝔸
+  let gOp := contactLoadOp hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₂ f₀
   let J := contactPotentialJ Ω S₃ ν (fun _ ↦ j_ν) (fun _ ↦ j_τ)
   let Jδ : ℝ → ℝ → Lp (EuclideanSpace ℝ (Fin d)) 2 μ₃ → ℝ :=
     fun δ ↦ contactPotentialJ Ω S₃ ν (fun _ ↦ j_νδ δ) (fun _ ↦ j_τδ δ)
-  have hA := hypA_contactElasticOp g hd hΩ S₁ h𝔸 hC_korn hkorn
+  have hA := hypA_contactElasticOp g hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos h𝔸
   have hJ := hypJ_contactPotentialJ g hΩ S₃ hν_meas hν_unit hjν hjτ
   have hO := hypO_of_hypContactSmallness g hd hΩ S₁ S₃ (hp_pos.trans hp_lt_κ) hM₁_pos
     hjν.2.1 hjτ.2.1 hc₀_pos hc₀_trace le_rfl h0
@@ -1400,8 +1415,8 @@ theorem converges_perturbed_contact_abstract (g : ImpulseGrid m) (hd : 0 < d)
       dsimp only [m_J_sup]; ring
     dsimp only at hJδ_raw
     rwa [heq_m] at hJδ_raw
-  have hOStar_trunc : HypOStar g κ M₁ (m_𝔸 * C_korn)
-      c₀ (fun δ ↦ max (α_ν1δ (δ' δ)) (α_ν2δ (δ' δ))) N := by
+  have hOStar_trunc :
+      HypOStar g κ M₁ m_𝔸 c₀ (fun δ ↦ max (α_ν1δ (δ' δ)) (α_ν2δ (δ' δ))) N := by
     obtain ⟨m_A0, hm_A0_pos, hm_A0_lt, hδ_star⟩ := (hypOStar_iff g).mp hOStar
     exact (hypOStar_iff g).mpr ⟨m_A0, hm_A0_pos, hm_A0_lt, fun δ hδ ↦ hδ_star (δ' δ) (hδ'_pos hδ)⟩
   obtain ⟨_, _, _, hJ_loc, _, _⟩ := (hypJ_iff g).mp hJ
@@ -1416,10 +1431,9 @@ theorem converges_perturbed_contact_abstract (g : ImpulseGrid m) (hd : 0 < d)
       (hF_hypf.isImpulsiveCont_comp (f₂δ (δ' δ)) (uδ (δ' δ))) hJδ_loc).mp
       ((isAbstractContactSolution_iff hd hΩ).mp
         ((isPerturbedAbstractContactSolution_iff g hd hΩ).mp (hsol_δ (δ' δ) (hδ'_pos hδ))))
-  have hV_trunc_tendsto : Tendsto (fun δ ↦ V_bar (δ' δ)) (𝓝[>] 0) (𝓝 0) := by
-    refine hV_tendsto.congr' ?_
-    filter_upwards [Ioo_mem_nhdsGT (half_pos hδ₀_pos)] with δ hδ
-    rw [hδ'_eq hδ.2]
+  have hV_trunc_tendsto : Tendsto (fun δ ↦ V_bar (δ' δ)) (𝓝[>] 0) (𝓝 0) :=
+    hV_tendsto.congr' (by filter_upwards [Ioo_mem_nhdsGT (half_pos hδ₀_pos)] with δ hδ
+                          rw [hδ'_eq hδ.2])
   have hpert_trunc : ∀ δ > 0, ∀ t ∈ Icc 0 g.T,
       ∀ θ ∈ clarkeSubdiff (J t) (N (uδ (δ' δ) t)),
       ∀ θ_δ ∈ clarkeSubdiff (Jδ (δ' δ) t) (N (uδ (δ' δ) t)),
@@ -1458,28 +1472,21 @@ theorem converges_perturbed_contact_abstract (g : ImpulseGrid m) (hd : 0 < d)
           mul_le_mul_of_nonneg_right hθ_bound (norm_nonneg _)
       _ ≤ ((√2 * V_bar (δ' δ)) * (‖N‖ * ‖uδ (δ' δ) t‖)) * ‖N‖ :=
           mul_le_mul_of_nonneg_right
-            (mul_le_mul_of_nonneg_left (N.le_opNorm (uδ (δ' δ) t)) (by positivity))
-            (norm_nonneg _)
+            (mul_le_mul_of_nonneg_left (N.le_opNorm (uδ (δ' δ) t)) (by positivity)) (norm_nonneg _)
       _ = (√2 * ‖N‖ ^ 2) * ‖uδ (δ' δ) t‖ * V_bar (δ' δ) := by ring
   obtain ⟨⟨hf₂_unif, hu_unif⟩, hpt⟩ :=
     converges_perturbed_fidhvi_of_linear_trajectory_bound_impulsive
       hA hF_hypf ((hypContactI_iff).mp hI) hJ hJδ_trunc_hyp hm_sup_nn (fun _ _ ↦ le_rfl)
-      hc₀_pos
-      (isImpulsiveCont_contactLoadOp g hd hΩ S₁ S₂ hf₀ 0)
+      hc₀_pos (isImpulsiveCont_contactLoadOp g hd hΩ hconn S₁ hS₁_meas hS₁_sub hS₁_pos S₂ hf₀ 0)
       (fun t _ f₂₁ f₂₂ ↦ norm_sub_contactLoadOp_le hd hΩ S₁ S₂ f₀ t hc₀_trac f₂₁ f₂₂)
       hO hOStar_trunc (by positivity) (fun δ hδ ↦ hV_nn (δ' δ) (hδ'_pos hδ))
       hV_trunc_tendsto hpert_trunc hmild hmild_δ
-  refine ⟨⟨hf₂_unif.congr' ?_, hu_unif.congr' ?_⟩, fun t ht ↦ ?_⟩
-  · filter_upwards [Ioo_mem_nhdsGT (half_pos hδ₀_pos)] with δ hδ
-    rw [hδ'_eq hδ.2]
-  · filter_upwards [Ioo_mem_nhdsGT (half_pos hδ₀_pos)] with δ hδ
-    rw [hδ'_eq hδ.2]
-  · obtain ⟨hf₂_t, hu_t⟩ := hpt t ht
-    refine ⟨hf₂_t.congr' ?_, hu_t.congr' ?_⟩
-    · filter_upwards [Ioo_mem_nhdsGT (half_pos hδ₀_pos)] with δ hδ
-      rw [hδ'_eq hδ.2]
-    · filter_upwards [Ioo_mem_nhdsGT (half_pos hδ₀_pos)] with δ hδ
-      rw [hδ'_eq hδ.2]
+  have hmem := Ioo_mem_nhdsGT (half_pos hδ₀_pos)
+  refine ⟨⟨hf₂_unif.congr' (by filter_upwards [hmem] with δ hδ; rw [hδ'_eq hδ.2]),
+      hu_unif.congr' (by filter_upwards [hmem] with δ hδ; rw [hδ'_eq hδ.2])⟩, fun t ht ↦ ?_⟩
+  obtain ⟨hf₂_t, hu_t⟩ := hpt t ht
+  exact ⟨hf₂_t.congr' (by filter_upwards [hmem] with δ hδ; rw [hδ'_eq hδ.2]),
+    hu_t.congr' (by filter_upwards [hmem] with δ hδ; rw [hδ'_eq hδ.2])⟩
 
 end ContactTheorem52
 

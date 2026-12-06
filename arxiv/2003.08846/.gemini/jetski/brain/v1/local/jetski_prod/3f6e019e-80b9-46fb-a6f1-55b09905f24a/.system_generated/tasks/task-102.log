@@ -1,0 +1,8 @@
+✖ [8452/8454] Building Papers.arxiv_2003_08846.Theorem2 (10s)
+trace: .> LEAN_PATH=/paperlib/.lake/packages/Cli/.lake/build/lib/lean:/paperlib/.lake/packages/batteries/.lake/build/lib/lean:/paperlib/.lake/packages/Qq/.lake/build/lib/lean:/paperlib/.lake/packages/aesop/.lake/build/lib/lean:/paperlib/.lake/packages/proofwidgets/.lake/build/lib/lean:/paperlib/.lake/packages/importGraph/.lake/build/lib/lean:/paperlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/paperlib/.lake/packages/plausible/.lake/build/lib/lean:/paperlib/.lake/packages/mathlib/.lake/build/lib/lean:/paperlib/.lake/packages/TauCeti/.lake/build/lib/lean:/paperlib/.lake/packages/cslib/.lake/build/lib/lean:/paperlib/.lake/packages/cslib-frontier/.lake/build/lib/lean:/paperlib/.lake/build/lib/lean:/work/paper/.lake/build/lib/lean /opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /work/paper/Papers/arxiv_2003_08846/Theorem2.lean -o /work/paper/.lake/build/lib/lean/Papers/arxiv_2003_08846/Theorem2.olean -i /work/paper/.lake/build/lib/lean/Papers/arxiv_2003_08846/Theorem2.ilean -c /work/paper/.lake/build/ir/Papers/arxiv_2003_08846/Theorem2.c --setup /work/paper/.lake/build/ir/Papers/arxiv_2003_08846/Theorem2.setup.json --json
+error: Papers/arxiv_2003_08846/Theorem2.lean:669:10: Unknown identifier `proximity_iteratedDeriv_div_isSmallError`
+error: Papers/arxiv_2003_08846/Theorem2.lean:1338:10: Unknown identifier `proximity_deriv_div_isSmallError`
+error: Papers/arxiv_2003_08846/Theorem2.lean:1340:9: Unknown identifier `proximity_iteratedDeriv_div_isSmallError`
+Some required targets logged failures:
+- Papers.arxiv_2003_08846.Theorem2
+error: build failed

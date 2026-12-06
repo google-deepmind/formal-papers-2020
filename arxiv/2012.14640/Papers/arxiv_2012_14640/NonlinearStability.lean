@@ -127,7 +127,7 @@ Statement and proof discrepancies in `FinalDraft.tex`
      (`erratum_case3_true_u1_lin_counterexample`).
 -/
 
-@[expose] public section
+public section
 
 open scoped Matrix
 
@@ -195,7 +195,7 @@ end ComparisonLemma
 section ReactionTerms
 
 /-- Quadratic nonlinear reaction term `-ρ * u ^ 2` (`u_t = δ u_{xx} - ρ u²`). -/
-def quadReaction (ρ u : ℝ) : ℝ :=
+@[expose] def quadReaction (ρ u : ℝ) : ℝ :=
   -ρ * u ^ 2
 
 /-- Definitional unfolding of `Papers.arxiv_2012_14640.quadReaction`. -/
@@ -226,7 +226,7 @@ theorem deriv_quadReaction_zero (ρ : ℝ) : deriv (quadReaction ρ) 0 = 0 := by
 
 /-- Negative-sign quadratic logistic reaction term `-ρ * u * (1 - u)`
 (`u_t = δ u_{xx} - ρ u(1 - u)`). -/
-def fisherNegReaction (ρ u : ℝ) : ℝ :=
+@[expose] def fisherNegReaction (ρ u : ℝ) : ℝ :=
   -ρ * u * (1 - u)
 
 /-- Definitional unfolding of `Papers.arxiv_2012_14640.fisherNegReaction`. -/
@@ -261,7 +261,7 @@ theorem deriv_fisherNegReaction_one (ρ : ℝ) : deriv (fisherNegReaction ρ) 1 
   ring
 
 /-- Standard Fisher–KPP reaction term `ρ * u * (1 - u)` (`u_t = δ u_{xx} + ρ u(1 - u)`). -/
-def fisherPosReaction (ρ u : ℝ) : ℝ :=
+@[expose] def fisherPosReaction (ρ u : ℝ) : ℝ :=
   ρ * u * (1 - u)
 
 /-- Definitional unfolding of `Papers.arxiv_2012_14640.fisherPosReaction`. -/
@@ -297,7 +297,7 @@ theorem deriv_fisherPosReaction_one (ρ : ℝ) : deriv (fisherPosReaction ρ) 1 
 
 /-- FitzHugh–Nagumo bistable reaction term `-ρ * u * (1 - u) * (a - u)`
 (`u_t = δ u_{xx} - ρ u(1 - u)(a - u)`). -/
-def fitzHughNagumoReaction (ρ a u : ℝ) : ℝ :=
+@[expose] def fitzHughNagumoReaction (ρ a u : ℝ) : ℝ :=
   -ρ * u * (1 - u) * (a - u)
 
 /-- Definitional unfolding of `Papers.arxiv_2012_14640.fitzHughNagumoReaction`. -/

@@ -124,10 +124,14 @@ are numerical illustrations of these proved theorems.
   post-processing monotonicity (Lemma 4.2).
 - [`Papers/arxiv_2006_13416/AttackDetection.lean`](Papers/arxiv_2006_13416/AttackDetection.lean) — interconnection estimation, orthonormal left
   null-space elimination matrices $M$, undetectable attack subspace condition
-  (Lemma 3.1, Eq. (17)) and 2-subsystem example (Example 1, Figure 2), GLRT statistic
+  (Lemma 3.1, Eq. (17)), and 2-subsystem example (Example 1, Figure 2).
+- [`Papers/arxiv_2006_13416/HypothesisTesting.lean`](Papers/arxiv_2006_13416/HypothesisTesting.lean) — GLRT statistic
   simplification (Lemma 3.2), central and noncentral chi-squared test laws
-  (Lemma 3.3), detection probability $P_D(q, \lambda, P_F)$ (Lemma 3.4),
-  and simple vs. composite LRT remark (Remark 3).
+  (Lemma 3.3), detection probability $P_D(q, \lambda, P_F)$ (Lemma 3.4), and
+  simple-vs-simple Gaussian Neyman–Pearson likelihood ratio test (`simpleLrtStat`,
+  `simpleLrtStat_law_H0`, `simpleLrtStat_law_H1`, `simpleLrtDetProb`,
+  `simpleLrt_falseAlarm_eq`, `simpleLrt_detProb_eq`, `simple_lrt_detProb_mono_snr`,
+  `simple_lrt_detProb_strictMono_snr`; Remark 3).
 - [`Papers/arxiv_2006_13416/SecurityPrivacyTradeoff.lean`](Papers/arxiv_2006_13416/SecurityPrivacyTradeoff.lean) — full left null-space basis
   existence, elimination matrix factorization, processed noise comparison, unconditional and
   repaired Theorem 5.1 bounds + counterexample, Theorem 5.2, and strict
@@ -140,3 +144,49 @@ are numerical illustrations of these proved theorems.
 - [`Papers/arxiv_2006_13416/TradeoffWitnesses.lean`](Papers/arxiv_2006_13416/TradeoffWitnesses.lean) — concrete system-level witnesses
   inhabiting both the trade-off regime (`thm_tradeoff_system_witness`) and strict
   counter-trade-off regime (`thm_counter_tradeoff_system_witness`) of Theorem 5.2.
+
+## Source-to-Lean Index
+
+Every numbered and unlabeled core result in `main.tex` (`arXiv:2006.13416v1`) maps 1-to-1 to its
+formalization under `Papers.arxiv_2006_13416`:
+
+- **Lemma 3.1** (`eq:undet_attack_lemma_cond`, Eq. (17), `main.tex:622-631`): `Papers.arxiv_2006_13416.undetectable_attack_of_range_le`
+  (and Example 1, `main.tex:669-680`: `Papers.arxiv_2006_13416.twoSubsys_case1_undetectable`,
+  `Papers.arxiv_2006_13416.twoSubsys_case2_detectable`).
+- **Lemma 3.2** (`lem:test_stat_simpl`, Eqs. (21)–(22), `main.tex:719-725`): `Papers.arxiv_2006_13416.test_stat_simpl_factor`,
+  `Papers.arxiv_2006_13416.test_stat_simpl_orthonormal`.
+- **Lemma 3.3** (`lem:ts_distribution`, Eqs. (23)–(24), `main.tex:748-755`): `Papers.arxiv_2006_13416.glrtStat_law_H0`,
+  `Papers.arxiv_2006_13416.glrtStat_law_H1`.
+- **Lemma 3.4** (`lem:Pd_dependence`, Eq. (26), `main.tex:820-825`): `Papers.arxiv_2006_13416.detProb_antitone_dof`,
+  `Papers.arxiv_2006_13416.detProb_strictAnti_dof`, `Papers.arxiv_2006_13416.detProb_mono_snr`.
+- **Remark 3** (`rem:comp_vs_sim_test`, `main.tex:874-882`): `Papers.arxiv_2006_13416.simple_lrt_detProb_mono_snr`,
+  `Papers.arxiv_2006_13416.simpleLrtStat`, `Papers.arxiv_2006_13416.simpleLrtStat_eq_logLikelihoodRatio`,
+  `Papers.arxiv_2006_13416.simpleLrtStat_law_H0`, `Papers.arxiv_2006_13416.simpleLrtStat_law_H1`,
+  `Papers.arxiv_2006_13416.simpleLrtDetProb`, `Papers.arxiv_2006_13416.simpleLrt_falseAlarm_eq`,
+  `Papers.arxiv_2006_13416.simpleLrt_detProb_eq`, `Papers.arxiv_2006_13416.simple_lrt_detProb_strictMono_snr`.
+- **Definition 1** (`def:priv_order`, Eq. (31), `main.tex:987-996`): `Papers.arxiv_2006_13416.MorePrivate`
+  (with 2D threshold example, `main.tex:1017-1053`:
+  `Papers.arxiv_2006_13416.privExample_morePrivate_iff`).
+- **Lemma 4.1** (`eq:suff_cond_priv_order`, Eq. (32), `main.tex:1061-1071`): `Papers.arxiv_2006_13416.morePrivate_of_factor_and_noise_le`.
+- **Lemma 4.2** (Post-processing, unlabeled, `main.tex:1099-1108`): `Papers.arxiv_2006_13416.morePrivate_postProcess`.
+- **Theorem 5.1** (`thm:limit_info`, Eq. (34), `main.tex:1150-1166`): `Papers.arxiv_2006_13416.thm_limit_info_unconditional`,
+  `Papers.arxiv_2006_13416.thm_limit_info_posDef`,
+  `Papers.arxiv_2006_13416.thm_limit_info_subspace`, and singular counterexample
+  `Papers.arxiv_2006_13416.thm_limit_info_singular_counterexample`.
+- **Theorem 5.2** (`thm:tradeoff_cond`, `main.tex:1263-1271`): `Papers.arxiv_2006_13416.thm_tradeoff_cond_iff`,
+  with concrete system-level witnesses `Papers.arxiv_2006_13416.thm_tradeoff_system_witness` and
+  `Papers.arxiv_2006_13416.thm_counter_tradeoff_system_witness`.
+- **Corollary 5.3** (`cor:limit_meas_via_add_noise`, `main.tex:1285-1297`): `Papers.arxiv_2006_13416.cor_limit_meas_same_subspace`,
+  `Papers.arxiv_2006_13416.cor_limit_meas_via_add_noise`.
+- **Lemma 5.4** (SDP trace formulas, unlabeled, `main.tex:1339-1354`): `Papers.arxiv_2006_13416.sdpTraceLemma_privacy`,
+  `Papers.arxiv_2006_13416.sdpTraceLemma_snrPinv`.
+- **Appendix Lemma A.1** (`lem:WLS`, Eqs. (45)–(46), `main.tex:1547-1560`): `Papers.arxiv_2006_13416.wls_opt_cost`,
+  `Papers.arxiv_2006_13416.wls_isMin`, `Papers.arxiv_2006_13416.wls_minimizer_iff`.
+- **Appendix Lemma A.2** (`lem:schur_comp`, `main.tex:1563-1568`): `Papers.arxiv_2006_13416.inv_fromBlocks_ge_diag_add_inv`.
+- **Appendix Lemma A.3** (`lem:sigma_ordering`, `main.tex:1585-1590`): `Papers.arxiv_2006_13416.posDef_inv_ge_of_fullColRank`.
+- **Appendix Lemma A.4** (`lem:qcqp`, `main.tex:1620-1627`): `Papers.arxiv_2006_13416.qcqp_posDef_bounds`,
+  `Papers.arxiv_2006_13416.qcqp_posDef_attainment`,
+  `Papers.arxiv_2006_13416.qcqp_posSemidef_subspace`, with singular counterexamples
+  `Papers.arxiv_2006_13416.qcqp_singular_unbounded_counterexample` and
+  `Papers.arxiv_2006_13416.qcqp_common_nullspace_counterexample`.
+- **Appendix Lemma A.5** (`lem:H_til_pinv`, `main.tex:1643-1645`): `Papers.arxiv_2006_13416.gram_inv_pinv_eq`.

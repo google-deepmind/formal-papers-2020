@@ -29,7 +29,7 @@ theorems in the compiled TeX source (`paper.tex`) hold as stated.
   `s = 1 - 1/(n + 1)` all moments of orders `1, …, n` have exponent `k(s - 1) = -k/(n + 1) > -1` and
   are finite while the `(n + 1)`th moment is infinite.
 * **Lean counterexample**: `Papers.arxiv_2012_06019.not_integrable_pow_polylogQuantileMeasure_at_threshold`
-  in `Papers/arxiv-2012.06019/Moments.lean` proves for every integer `n ≥ 1` that
+  in `Papers/arxiv_2012_06019/Moments.lean` proves for every integer `n ≥ 1` that
   `1 - 1 / (n : ℝ) ∈ Set.Ico (1 - 1 / (n : ℝ)) (1 - 1 / ((n + 1 : ℕ) : ℝ))` while
   `¬ Integrable (fun x : ℝ ↦ x ^ n) (polylogQuantileMeasure (1 - 1 / (n : ℝ)))` and
   `∫⁻ x, ENNReal.ofReal (x ^ n) ∂polylogQuantileMeasure (1 - 1 / (n : ℝ)) = ⊤`.
@@ -61,7 +61,7 @@ theorems in the compiled TeX source (`paper.tex`) hold as stated.
   if `0 < s ≤ 1`.
 * **Lean counterexamples**: `Papers.arxiv_2012_06019.boseEinstein_inv_z_prefactor_eq_iff` and
   `Papers.arxiv_2012_06019.boseEinstein_inv_z_prefactor_ne_polylog_two_half` in
-  `Papers/arxiv-2012.06019/Relationships.lean` prove that at `s = 2` (`s ≥ 2 > 0`) and
+  `Papers/arxiv_2012_06019/Relationships.lean` prove that at `s = 2` (`s ≥ 2 > 0`) and
   `z = 1 / 2 ∈ (0, 1)`,
   `Real.polylog 2 (1 / 2) ≠ (1 / (1 / 2 : ℝ)) * ∫ t in Set.Ioi 0, t ^ (2 - 1) / (Real.exp t / (1 / 2) - 1)`.
 * **Sharp amended statements**: `Real.polylog_eq_inv_Gamma_mul_setIntegral_Ioi` (in
@@ -85,7 +85,7 @@ theorems in the compiled TeX source (`paper.tex`) hold as stated.
   typographically; differentiating `Li_{-2}(z) = z (1 + z) / (1 - z)^3` via
   `Li_{-3}(z) = z Li_{-2}'(z)` yields `z (1 + 4 z + z^2) / (1 - z)^4`.
 * **Lean counterexamples**: `Papers.arxiv_2012_06019.polylog_neg_three_ne_printed_formula` and
-  `Papers.arxiv_2012_06019.polylog_neg_three_half_ne_ten` in `Papers/arxiv-2012.06019/Relationships.lean`
+  `Papers.arxiv_2012_06019.polylog_neg_three_half_ne_ten` in `Papers/arxiv_2012_06019/Relationships.lean`
   prove `Real.polylog (-3) z ≠ z * (1 + z ^ 2) / (1 - z) ^ 4` for every `z ∈ (0, 1)` (in particular,
   at `z = 1 / 2`, `Real.polylog (-3) (1 / 2) = 26 ≠ 10`).
 * **Sharp amended statements**: `Real.polylog_neg_three_eq` (in
@@ -104,12 +104,12 @@ theorems in the compiled TeX source (`paper.tex`) hold as stated.
   (submitted 2020-12-10)
 * **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) —
   https://creativecommons.org/licenses/by/4.0/ (legal code:
-  https://creativecommons.org/licenses/by/4.0/legalcode)
+  https://creativecommons.org/licenses/by/4.0/legalcode).
 * **Disclaimer of Warranties**: The original paper is licensed without warranties of any kind, as
   set forth in Section 5 (Disclaimer of Warranties and Limitation of Liability) of CC BY 4.0
   (https://creativecommons.org/licenses/by/4.0/legalcode).
-* **Modifications / Adaptation Notice**: The Lean 4 modules under `Papers/arxiv-2012.06019/` (and
-  `Papers/arxiv-2012.06019.lean`) together with `README.md` are an AI-generated
+* **Modifications / Adaptation Notice**: The Lean 4 modules under `Papers/arxiv_2012_06019/`
+  together with `README.md` are an AI-generated
   formalization adapted from `arXiv:2012.06019v1`, translating the paper's mathematical definitions,
   identities, limit statements, and proofs into machine-checked Lean 4 declarations and recording
   three minor statement discrepancies in `## Formalization Notes`. No endorsement by or affiliation with the
@@ -133,9 +133,25 @@ documented with counterexamples and sharp amended theorems in `## Formalization 
 
 | Paper Section (`arXiv:2012.06019v1`) | Mathematical Content | Lean 4 Module(s) |
 |:--- |:--- |:--- |
-| Section 1 (Equation (1)) & Section 2.2 (Equation (2)) | Real polylogarithm series `Real.polylog`, convergence on `[0, 1]`, Euler derivative and radial integrals, low-weight closed forms, midpoint values, `z → 1⁻` zeta/infinity dichotomy, Bose–Einstein integral, Karamata `z → 1⁻` and Poisson-summation `s → -∞` asymptotics | `PaperLib.Analysis.SpecialFunctions.RealPolylog`, `Papers.arxiv_2012_06019.Distribution` |
-| Section 2.1 | Symmetric Tukey-`λ` quantile `tukeyLambdaQuantile` and law `tukeyLambdaMeasure`, reflection symmetry, support transition at `λ = 0`, logistic (`λ = 0`) and uniform (`λ = 1, 2`) specializations, mean threshold `λ > -1`, shape identifiability | `PaperLib.Probability.Distributions.TukeyLambda` |
+| Section 1 (Equation (1)) & Section 2.2 (Equation (2)) | Real polylogarithm series `Real.polylog`, convergence on `[0, 1]`, Euler derivative and radial integrals, low-weight closed forms, midpoint values, `z → 1⁻` zeta/infinity dichotomy, Bose–Einstein integral, Karamata `z → 1⁻` and Poisson-summation `s → -∞` asymptotics | `PaperLib.Analysis.SpecialFunctions.RealPolylog` (`PaperLib`), `Papers.arxiv_2012_06019.Distribution` |
+| Section 2.1 (comparative background) | Symmetric Tukey-`λ` quantile `tukeyLambdaQuantile` and law `tukeyLambdaMeasure`, reflection symmetry, support transition at `λ = 0`, logistic (`λ = 0`) and uniform (`λ = 1, 2`) specializations, mean threshold `λ > -1`, shape identifiability | `PaperLib.Probability.Distributions.TukeyLambda` (`PaperLib`, comparative background) |
 | Section 3, Sections 3.1–3.3, Figure 1 | `polylogQuantileMeasure s`, almost-sure positivity, location-scale transport, inverse-transform simulation from `U(0, 1)`, support dichotomy `[0, ζ(s)]` (`s > 1`) vs `[0, ∞)` (`s ≤ 1`), continuous strictly increasing CDF and unique 1D root search, quantile-density reciprocity, Lebesgue PDF `polylogQuantilePDFReal` with `f(0) = 1` and `x → 0⁺` limit `1`, `withDensity` and `HasPDF` | `Papers.arxiv_2012_06019.Distribution` |
 | Section 3.4, Section 3.5, Figure 2 | Quantile-integral expectation identity (Lemma 3.1), expectation series `∑_{k=1}^∞ 1 / (k^s (k + 1))` for `s > 0` and `∞` for `s ≤ 0`, `p`-series comparison bounds, infinite-support/finite-mean regime `(0, 1]`, zeta shift recurrence `E[Y_s] = ζ(s + 1) - E[Y_{s+1}]`, Chebyshev tail bound, Theorem 3.1 and sharp `m`th-moment threshold `s > 1 - 1/m`, half-open moment windows `(1 - 1/n, 1 - 1/(n+1)]`, variance threshold `s > 1/2`, `s = 1` and `s → +∞` moment/variance benchmarks | `Papers.arxiv_2012_06019.Moments` |
 | Section 4 | Bose–Einstein integral representations (`1 / Γ(s)` and `z / Γ(s)` forms, `z = 1` convergence for `s > 1`), integer-weight quantiles `s ∈ {1, 0, -1, -2, -3}`, exact exponential law `expMeasure 1` at `s = 1`, exact beta-prime law `betaPrimeMeasure 1 1` at `s = 0` (CDF, PDF, mode `(α - 1)/(β + 1)`, `x⁻¹` survival tail), `s → +∞` weak and CDF convergence to `uniformMeasure 0 1`, `s → -∞` matched GEV law `polylogMatchedGEVMeasure` with infinite mean for `s ≤ 0`, medians at `s ∈ {1, 2, 0, -3}`, stochastic ordering and shape injectivity | `Papers.arxiv_2012_06019.Relationships` |
-| Umbrella | Re-exports all paper modules and the Tukey-`λ` comparison module | `Papers.arxiv_2012_06019` (`Papers/arxiv-2012.06019.lean`) |
+
+## Per-Theorem & Result Correspondence
+
+| TeX Item (`paper.tex`, `arXiv:2012.06019v1`) | Lean 4 Declaration(s) |
+|:--- |:--- |
+| Equation (1) (`paper.tex:102-105`), quantile definition `Q(p; s) = Li_s(p)` | `Papers.arxiv_2012_06019.polylogQuantileMeasure`, `Papers.arxiv_2012_06019.quantile_polylogQuantileMeasure`, `Real.polylog` |
+| Equation (2) (`paper.tex:221-229`), `z → 1⁻` limit dichotomy | `Papers.arxiv_2012_06019.tendsto_quantile_polylogQuantileMeasure_nhdsLT_one_of_one_lt`, `Papers.arxiv_2012_06019.tendsto_quantile_polylogQuantileMeasure_nhdsLT_one_of_le_one`, `Papers.arxiv_2012_06019.tendsto_ereal_quantile_polylogQuantileMeasure_nhdsLT_one` |
+| Section 3.1 (`paper.tex:248-257`), support `[0, ζ(s)]` vs `[0, ∞)` | `Papers.arxiv_2012_06019.support_polylogQuantileMeasure_of_one_lt`, `Papers.arxiv_2012_06019.support_polylogQuantileMeasure_of_le_one`, `Papers.arxiv_2012_06019.support_polylogQuantileMeasure` |
+| Section 3.2 (`paper.tex:261-292`), CDF, 1D root search, and PDF | `Papers.arxiv_2012_06019.existsUnique_polylog_eq_of_one_lt`, `Papers.arxiv_2012_06019.existsUnique_polylog_eq_of_le_one`, `Papers.arxiv_2012_06019.polylogQuantilePDFReal_polylog`, `Papers.arxiv_2012_06019.deriv_quantile_polylogQuantileMeasure_eq_inv_pdf`, `Papers.arxiv_2012_06019.polylogQuantileMeasure_eq_withDensity` |
+| Section 3.3 (`paper.tex:304-309`), uniform simulation | `Papers.arxiv_2012_06019.hasLaw_polylog_of_hasLaw_uniformMeasure`, `Papers.arxiv_2012_06019.hasLaw_polylog_of_isUniform_Ioo` |
+| **Lemma 3.1** (`paper.tex:316-321`, unlabeled in TeX), quantile expectation `E[Y] = ∫_0^1 Q(p) dp` | `Papers.arxiv_2012_06019.integral_eq_intervalIntegral_quantile`, `Papers.arxiv_2012_06019.integral_eq_setIntegral_quantile`, `Papers.arxiv_2012_06019.integrable_iff_intervalIntegrable_quantile`, `Papers.arxiv_2012_06019.integrable_iff_integrableOn_quantile` |
+| Section 3.4 (`paper.tex:331-383`), mean series, `(0, 1]` regime, and shift recurrence | `Papers.arxiv_2012_06019.integral_id_polylogQuantileMeasure`, `Papers.arxiv_2012_06019.integrable_id_polylogQuantileMeasure_iff`, `Papers.arxiv_2012_06019.unbounded_support_and_integrable_id_polylogQuantileMeasure`, `Papers.arxiv_2012_06019.integral_id_polylogQuantileMeasure_shift` |
+| **Theorem 3.1** (`paper.tex:396-400`, unlabeled in TeX), infinite `m`th moment for `s < 1 - 1/m` | `Papers.arxiv_2012_06019.not_integrable_pow_polylogQuantileMeasure_of_lt`, `Papers.arxiv_2012_06019.lintegral_ofReal_pow_polylogQuantileMeasure_eq_top_of_lt`, `Papers.arxiv_2012_06019.integrable_pow_polylogQuantileMeasure_iff`, `Papers.arxiv_2012_06019.lintegral_ofReal_pow_polylogQuantileMeasure_eq_top_iff` |
+| Section 3.5, Remark (`paper.tex:428-435`), moment-finiteness intervals | `Papers.arxiv_2012_06019.not_integrable_pow_polylogQuantileMeasure_at_threshold`, `Papers.arxiv_2012_06019.integrable_moments_up_to_iff_mem_Ioc`, `Papers.arxiv_2012_06019.memLp_two_id_polylogQuantileMeasure_iff` |
+| Section 4, Equation (3) (`paper.tex:448-454`), Bose–Einstein integral | `Papers.arxiv_2012_06019.boseEinstein_inv_z_prefactor_eq_iff`, `Papers.arxiv_2012_06019.boseEinstein_inv_z_prefactor_ne_polylog_two_half`, `Papers.arxiv_2012_06019.polylog_eq_div_Gamma_mul_setIntegral_sub`, `Papers.arxiv_2012_06019.polylog_one_eq_inv_Gamma_mul_boseEinsteinZeta` |
+| Section 4 (`paper.tex:462-489`), `Li_{-3}` and `s = 1`, `s = 0` bridges | `Papers.arxiv_2012_06019.quantile_polylogQuantileMeasure_neg_three`, `Papers.arxiv_2012_06019.polylog_neg_three_ne_printed_formula`, `Papers.arxiv_2012_06019.polylogQuantileMeasure_one_eq_expMeasure`, `Papers.arxiv_2012_06019.polylogQuantileMeasure_zero_eq_betaPrimeMeasure` |
+| Section 4 (`paper.tex:500-547`), `s → ±∞` limits, GEV bridge, and medians | `Papers.arxiv_2012_06019.tendsto_polylogProbabilityMeasure_atTop`, `Papers.arxiv_2012_06019.isEquivalent_quantile_polylogQuantileMeasure_atBot`, `Papers.arxiv_2012_06019.tendsto_cdf_polylogQuantileMeasure_rescaled_atBot`, `Papers.arxiv_2012_06019.median_polylogQuantileMeasure_one`, `Papers.arxiv_2012_06019.median_polylogQuantileMeasure_two`, `Papers.arxiv_2012_06019.median_polylogQuantileMeasure_neg_three` |

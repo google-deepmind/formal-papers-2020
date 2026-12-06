@@ -15,7 +15,7 @@ public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Topology.MetricSpace.Lipschitz
-public import TauCeti.Analysis.Calculus.Gradient
+import TauCeti.Analysis.Calculus.Gradient
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -115,7 +115,7 @@ all Section 4 convergence claims are proved under standard Lean axioms (`propext
 `Classical.choice`, `Quot.sound`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2012_02387
 
@@ -132,7 +132,7 @@ noncomputable def gdStep (J : E → ℝ) (α : ℝ) (θ : E) : E :=
   θ - α • ∇ J θ
 
 theorem gdStep_def (J : E → ℝ) (α : ℝ) (θ : E) :
-    gdStep J α θ = θ - α • ∇ J θ :=
+    gdStep J α θ = θ - α • ∇ J θ := by
   rfl
 
 @[simp, grind =]
@@ -155,12 +155,12 @@ noncomputable def gdIter (J : E → ℝ) (α : ℝ) (θ₀ : E) : ℕ → E
 
 @[simp, grind =]
 theorem gdIter_zero (J : E → ℝ) (α : ℝ) (θ₀ : E) :
-    gdIter J α θ₀ 0 = θ₀ :=
+    gdIter J α θ₀ 0 = θ₀ := by
   rfl
 
 @[simp, grind =]
 theorem gdIter_succ (J : E → ℝ) (α : ℝ) (θ₀ : E) (k : ℕ) :
-    gdIter J α θ₀ (k + 1) = gdStep J α (gdIter J α θ₀ k) :=
+    gdIter J α θ₀ (k + 1) = gdStep J α (gdIter J α θ₀ k) := by
   rfl
 
 theorem gdIter_eq_iterate (J : E → ℝ) (α : ℝ) (θ₀ : E) (k : ℕ) :
@@ -190,11 +190,11 @@ noncomputable def gradAvgPredictor (J : E → ℝ) (α : ℝ) (θ : E) : E :=
   θ - α • ∇ J θ
 
 theorem gradAvgPredictor_def (J : E → ℝ) (α : ℝ) (θ : E) :
-    gradAvgPredictor J α θ = θ - α • ∇ J θ :=
+    gradAvgPredictor J α θ = θ - α • ∇ J θ := by
   rfl
 
 theorem gradAvgPredictor_eq_gdStep (J : E → ℝ) (α : ℝ) (θ : E) :
-    gradAvgPredictor J α θ = gdStep J α θ :=
+    gradAvgPredictor J α θ = gdStep J α θ := by
   rfl
 
 @[simp, grind =]
@@ -213,7 +213,7 @@ noncomputable def gradAvgDirection (J : E → ℝ) (α : ℝ) (θ : E) : E :=
   (1 / 2 : ℝ) • (∇ J θ + ∇ J (gradAvgPredictor J α θ))
 
 theorem gradAvgDirection_def (J : E → ℝ) (α : ℝ) (θ : E) :
-    gradAvgDirection J α θ = (1 / 2 : ℝ) • (∇ J θ + ∇ J (gradAvgPredictor J α θ)) :=
+    gradAvgDirection J α θ = (1 / 2 : ℝ) • (∇ J θ + ∇ J (gradAvgPredictor J α θ)) := by
   rfl
 
 @[simp, grind =]
@@ -234,11 +234,11 @@ noncomputable def gradAvgStep (J : E → ℝ) (α : ℝ) (θ : E) : E :=
   θ - α • ((1 / 2 : ℝ) • (∇ J θ + ∇ J (gradAvgPredictor J α θ)))
 
 theorem gradAvgStep_def (J : E → ℝ) (α : ℝ) (θ : E) :
-    gradAvgStep J α θ = θ - α • ((1 / 2 : ℝ) • (∇ J θ + ∇ J (gradAvgPredictor J α θ))) :=
+    gradAvgStep J α θ = θ - α • ((1 / 2 : ℝ) • (∇ J θ + ∇ J (gradAvgPredictor J α θ))) := by
   rfl
 
 theorem gradAvgStep_eq_sub_smul_gradAvgDirection (J : E → ℝ) (α : ℝ) (θ : E) :
-    gradAvgStep J α θ = θ - α • gradAvgDirection J α θ :=
+    gradAvgStep J α θ = θ - α • gradAvgDirection J α θ := by
   rfl
 
 @[simp, grind =]
@@ -259,12 +259,12 @@ noncomputable def gradAvgIter (J : E → ℝ) (α : ℝ) (θ₀ : E) : ℕ → E
 
 @[simp, grind =]
 theorem gradAvgIter_zero (J : E → ℝ) (α : ℝ) (θ₀ : E) :
-    gradAvgIter J α θ₀ 0 = θ₀ :=
+    gradAvgIter J α θ₀ 0 = θ₀ := by
   rfl
 
 @[simp, grind =]
 theorem gradAvgIter_succ (J : E → ℝ) (α : ℝ) (θ₀ : E) (k : ℕ) :
-    gradAvgIter J α θ₀ (k + 1) = gradAvgStep J α (gradAvgIter J α θ₀ k) :=
+    gradAvgIter J α θ₀ (k + 1) = gradAvgStep J α (gradAvgIter J α θ₀ k) := by
   rfl
 
 theorem gradAvgIter_eq_iterate (J : E → ℝ) (α : ℝ) (θ₀ : E) (k : ℕ) :
@@ -376,7 +376,7 @@ noncomputable def gradAvgLine (J : E → ℝ) (α : ℝ) (θ : E) (t : ℝ) : �
 
 theorem gradAvgLine_def (J : E → ℝ) (α : ℝ) (θ : E) (t : ℝ) :
     gradAvgLine J α θ t =
-      J (θ - (α * t) • ((1 / 2 : ℝ) • (∇ J θ + ∇ J (gradAvgPredictor J α θ)))) :=
+      J (θ - (α * t) • ((1 / 2 : ℝ) • (∇ J θ + ∇ J (gradAvgPredictor J α θ)))) := by
   rfl
 
 @[simp, grind =]

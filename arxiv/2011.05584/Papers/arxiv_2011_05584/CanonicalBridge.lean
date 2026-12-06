@@ -10,7 +10,7 @@ mathematical statements and proofs translated and formalized in Lean 4; no endor
 original authors is implied. See README.md. -/
 
 public import PaperLib.Probability.FunctionalLimit.Donsker
-public import Papers.arxiv_2011_05584.Defs
+public import Papers.arxiv_2011_05584.WienerMeasure
 
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.MeasureTheory.Measure.RegularityCompacts
@@ -21,10 +21,11 @@ import Mathlib.Probability.Distributions.Gaussian.Fernique
 
 This module formalizes the inner-regular approximation properties and radial segment examples
 following Equation `(4)` in Section 2 of R. P. Pakshirajan and M. Sreehari, *An elementary
-construction of the Wiener measure* (`arXiv:2011.05584v1`), together with the canonical standard
-Wiener probability measure on `WienerPath0` induced from `ProbabilityTheory.stdWienerMeasure`, its
-finite-dimensional Gaussian coordinate laws `fddGaussian`, and its Polish inner regularity over
-compact sets. All declarations reside in `namespace Papers.arxiv_2011_05584`.
+construction of the Wiener measure* (`arXiv:2011.05584v1`), together with an optional downstream
+identification comparing the standalone elementary measure `pakshirajanWienerMeasure` (and the set
+functions `compactPhi` and `wienerOuterSetFun`) with `canonicalWienerMeasure0` induced from
+`ProbabilityTheory.stdWienerMeasure`. All declarations reside in
+`namespace Papers.arxiv_2011_05584`.
 
 Monotonicity of `wienerOuterSetFun` and `wienerSetFunReal` with respect to set inclusion is
 established in `Papers.arxiv_2011_05584.Defs` (`wienerOuterSetFun_mono`, `wienerSetFunReal_mono`).
@@ -45,11 +46,16 @@ established in `Papers.arxiv_2011_05584.Defs` (`wienerOuterSetFun_mono`, `wiener
   `compactPhi_rayUnitSet_eq_zero`, `wienerOuterSetFun_rayUnitSet_eq_zero`,
   `wienerSetFunReal_rayUnitSet_eq_zero`, `tendsto_wienerSetFunReal_rayTruncSet`,
   `iUnion_rayTruncAugSet_eq_rayUnitSet`.
-- **Canonical Wiener probability measure on `WienerPath0` and Polish inner regularity**:
+- **Canonical Wiener probability measure on `WienerPath0` and post-hoc comparison**:
   `canonicalWienerMeasure0`, `canonicalWienerMeasure0_def`, `canonicalWienerMeasure0_apply`,
   `isProbabilityMeasure_canonicalWienerMeasure0`, `map_subtype_val_canonicalWienerMeasure0`,
   `map_coordProj_canonicalWienerMeasure0`, `canonicalWienerMeasure0_preimage_coordProj`,
-  `canonicalWienerMeasure0_eq_iSup_isCompact`.
+  `canonicalWienerMeasure0_eq_iSup_isCompact`, `map_subtype_val_pakshirajanWienerMeasure`,
+  `pakshirajanWienerMeasure_eq_canonicalWienerMeasure0`,
+  `wienerOuterSetFun_eq_canonicalWienerMeasure0`,
+  `wienerSetFunReal_eq_canonicalWienerMeasure0_real`,
+  `compactPhi_eq_canonicalWienerMeasure0`, `compactPhiReal_eq_canonicalWienerMeasure0_real`,
+  `ratPakshirajanWienerMeasure_eq_canonicalWienerMeasure0`.
 
 ## Source correspondence
 
@@ -65,16 +71,19 @@ established in `Papers.arxiv_2011_05584.Defs` (`wienerOuterSetFun_mono`, `wiener
   `rayUnitSet`, `rayTruncAugSet`, `iUnion_rayTruncSet_ssubset_rayUnitSet`,
   `tendsto_wienerSetFunReal_rayTruncSet`, `iUnion_rayTruncAugSet_eq_rayUnitSet`).
 - `main.tex` (`arXiv:2011.05584v1`, Section 1 line 58 and Section 2 lines 175–179, 248–251):
-  canonical standard Wiener probability measure on $\mathbf{C}$ with
-  Gaussian coordinate projections $\pi_{u_1, \dots, u_k} \sim \nu_{u_1, \dots, u_k}$ and compact
-  inner regularity (`canonicalWienerMeasure0`, `map_coordProj_canonicalWienerMeasure0`,
-  `canonicalWienerMeasure0_preimage_coordProj`, `canonicalWienerMeasure0_eq_iSup_isCompact`).
+  post-hoc comparison of the standalone `pakshirajanWienerMeasure` with `canonicalWienerMeasure0`
+  and `ProbabilityTheory.stdWienerMeasure` (`map_subtype_val_pakshirajanWienerMeasure`,
+  `pakshirajanWienerMeasure_eq_canonicalWienerMeasure0`,
+  `wienerOuterSetFun_eq_canonicalWienerMeasure0`, `compactPhi_eq_canonicalWienerMeasure0`).
 
 ## Formalization notes
 
-`canonicalWienerMeasure0` is constructed by restricting `ProbabilityTheory.stdWienerMeasure`
-(from `PaperLib.Probability.FunctionalLimit.Donsker`, proved via Donsker's invariance principle and
-Prokhorov compactness) to `WienerPath0` rather than giving a standalone elementary construction.
+`canonicalWienerMeasure0` restricts `ProbabilityTheory.stdWienerMeasure` (from
+`PaperLib.Probability.FunctionalLimit.Donsker`) to `WienerPath0`. Neither `Tightness.lean` nor
+`WienerMeasure.lean` depends on this module; the comparison theorems below identify the standalone
+measure `pakshirajanWienerMeasure` (already proved to satisfy `IsWienerMeasure 1` in
+`WienerMeasure.lean`) with `canonicalWienerMeasure0` and `stdWienerMeasure` post hoc via
+`IsWienerMeasure.eq_of_isWienerMeasure`.
 -/
 
 public section
@@ -391,7 +400,7 @@ theorem iUnion_rayTruncAugSet_eq_rayUnitSet (v : WienerPath0) :
       refine ⟨n, mem_rayTruncAugSet_iff.mpr (Or.inl ?_)⟩
       exact mem_rayTruncSet_iff.mpr ⟨lam, ⟨hlam0, by linarith⟩, rfl⟩
 
-/-! ### 3. Canonical Wiener probability measure on `WienerPath0` and Polish inner regularity -/
+/-! ### 3. Canonical Wiener probability measure and post-hoc identification -/
 
 /-- The canonical standard Wiener probability measure on `WienerPath0`, defined as the subtype
 pullback of `ProbabilityTheory.stdWienerMeasure` along
@@ -504,5 +513,61 @@ theorem canonicalWienerMeasure0_eq_iSup_isCompact {A : Set WienerPath0}
   rw [hreg]
   exact iSup_congr fun K ↦ iSup_congr fun _ ↦
     iSup_congr_Prop (and_iff_left_of_imp IsCompact.isClosed) fun _ ↦ rfl
+
+/-- Pushing `pakshirajanWienerMeasure` forward along `Subtype.val : WienerPath0 → C([0, 1], ℝ)`
+recovers the standard Wiener measure `ProbabilityTheory.stdWienerMeasure`. -/
+theorem map_subtype_val_pakshirajanWienerMeasure {t : ℕ → unitInterval}
+    (ht_dense : Dense (Set.range t)) :
+    (pakshirajanWienerMeasure t ht_dense).map Subtype.val =
+      (ProbabilityTheory.stdWienerMeasure : Measure C(unitInterval, ℝ)) :=
+  (isWienerMeasure_map_subtype_val_pakshirajanWienerMeasure ht_dense).eq_of_isWienerMeasure
+    (ProbabilityTheory.isWienerMeasure_wienerMeasure 1)
+
+/-- `pakshirajanWienerMeasure t ht_dense` coincides as a Borel measure with
+`canonicalWienerMeasure0`. -/
+theorem pakshirajanWienerMeasure_eq_canonicalWienerMeasure0 {t : ℕ → unitInterval}
+    (ht_dense : Dense (Set.range t)) :
+    pakshirajanWienerMeasure t ht_dense = canonicalWienerMeasure0 := by
+  have heq :
+      (pakshirajanWienerMeasure t ht_dense).map Subtype.val =
+        canonicalWienerMeasure0.map Subtype.val := by
+    rw [map_subtype_val_pakshirajanWienerMeasure ht_dense, map_subtype_val_canonicalWienerMeasure0]
+  exact (MeasurableEmbedding.subtype_coe measurableSet_wienerSubmodule0).map_injective heq
+
+/-- For any sequence $t : \mathbb{N} \to [0, 1]$ with dense range and any Borel subset
+$A \subseteq \mathbf{C}$, `wienerOuterSetFun t A` agrees with `canonicalWienerMeasure0 A`. -/
+theorem wienerOuterSetFun_eq_canonicalWienerMeasure0 {t : ℕ → unitInterval}
+    (ht_dense : Dense (Set.range t)) {A : Set WienerPath0} (hA : MeasurableSet A) :
+    wienerOuterSetFun t A = canonicalWienerMeasure0 A := by
+  rw [← pakshirajanWienerMeasure_apply ht_dense hA,
+    pakshirajanWienerMeasure_eq_canonicalWienerMeasure0 ht_dense]
+
+/-- Real-valued companion to `wienerOuterSetFun_eq_canonicalWienerMeasure0`: for dense $t$ and any
+Borel subset $A \subseteq \mathbf{C}$, $\mu(A)$ equals `canonicalWienerMeasure0.real A`. -/
+theorem wienerSetFunReal_eq_canonicalWienerMeasure0_real {t : ℕ → unitInterval}
+    (ht_dense : Dense (Set.range t)) {A : Set WienerPath0} (hA : MeasurableSet A) :
+    wienerSetFunReal t A = canonicalWienerMeasure0.real A := by
+  rw [wienerSetFunReal_def, wienerOuterSetFun_eq_canonicalWienerMeasure0 ht_dense hA, Measure.real]
+
+/-- For any sequence $t : \mathbb{N} \to [0, 1]$ with dense range and any compact subset
+$K \subseteq \mathbf{C}$, `compactPhi t K` agrees with `canonicalWienerMeasure0 K`. -/
+theorem compactPhi_eq_canonicalWienerMeasure0 {t : ℕ → unitInterval}
+    (ht_dense : Dense (Set.range t)) {K : Set WienerPath0} (hK : IsCompact K) :
+    compactPhi t K = canonicalWienerMeasure0 K := by
+  rw [← wienerOuterSetFun_eq_compactPhi_of_isCompact hK,
+    wienerOuterSetFun_eq_canonicalWienerMeasure0 ht_dense hK.isClosed.measurableSet]
+
+/-- Real-valued companion to `compactPhi_eq_canonicalWienerMeasure0`: for dense $t$ and compact
+$K \subseteq \mathbf{C}$, $\varphi(K)$ equals `canonicalWienerMeasure0.real K`. -/
+theorem compactPhiReal_eq_canonicalWienerMeasure0_real {t : ℕ → unitInterval}
+    (ht_dense : Dense (Set.range t)) {K : Set WienerPath0} (hK : IsCompact K) :
+    compactPhiReal t K = canonicalWienerMeasure0.real K := by
+  rw [compactPhiReal_def, compactPhi_eq_canonicalWienerMeasure0 ht_dense hK, Measure.real]
+
+/-- `ratPakshirajanWienerMeasure` agrees with `canonicalWienerMeasure0`. -/
+theorem ratPakshirajanWienerMeasure_eq_canonicalWienerMeasure0 :
+    ratPakshirajanWienerMeasure = canonicalWienerMeasure0 := by
+  rw [ratPakshirajanWienerMeasure_def,
+    pakshirajanWienerMeasure_eq_canonicalWienerMeasure0 dense_range_ratDenseSeq]
 
 end Papers.arxiv_2011_05584

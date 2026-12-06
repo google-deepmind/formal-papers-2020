@@ -67,9 +67,11 @@ section TimeVariantLinearDefs
 variable {X U : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup U]
 variable [NormedSpace ℝ U]
 
-/-- A trajectory `z : ℝ → X` is a mild solution on `[0, τ]` with zero initial state for the
-time-variant linear control system `Δx'(t) = (A + A₁(t)) Δx(t) + B Δu(t)` if `z` is continuous
-on `[0, τ]` and satisfies `z(t) = ∫_0^t S(t - s)(A₁(s) z(s) + B Δu(s)) ds` for all `t ∈ [0, τ]`. -/
+/-- **Section 4 Time-Variant Linearized Mild Solution** (`eq:Linearized-time-variant-system`,
+`eq:IntegralEq_LinearizedSys`, `MTNS2020_sub.tex:785-788, 857-862`): a trajectory `z : ℝ → X` is
+a mild solution on `[0, τ]` with zero initial state for `Δx'(t) = (A + A₁(t)) Δx(t) + B Δu(t)`
+if `z` is continuous on `[0, τ]` and satisfies
+`z(t) = ∫_0^t S(t - s)(A₁(s) z(s) + B Δu(s)) ds` for all `t ∈ [0, τ]`. -/
 @[expose] def IsTimeVariantLinearMildSolution (S : StronglyContinuousSemigroup X) (B : U →L[ℝ] X)
     (A₁ : ℝ → (X →L[ℝ] X)) (τ : ℝ) (Δu : ℝ → U) (z : ℝ → X) : Prop :=
   ContinuousOn z (Icc 0 τ) ∧ ∀ t ∈ Icc 0 τ,
@@ -446,9 +448,11 @@ private lemma isTimeVariantLinearMildSolution_timeVariantLinearSolutionOp
   classical
   simp [timeVariantLinearSolutionOp, hτ, hA, ht]
 
-/-- The bounded linear controllability/solution operator `L_t(\bar{u}) : L²(0, τ; U) →L[ℝ] X`
-of the time-variant linearized system `Δx'(t) = (A + Df(S_t(\bar{u}))) Δx(t) + B Δu(t)`,
-`Δx(0) = 0`, along the reference trajectory `t ↦ controllabilityMap S B f τ t u_bar`. -/
+/-- **Section 4 Linearized Controllability Map** (`eq:Linearized-time-variant-system`,
+`eq:IntegralEq_LinearizedSys`, `MTNS2020_sub.tex:774-788, 857-867`): the bounded linear
+controllability/solution operator `L_t(\bar{u}) : L²(0, τ; U) →L[ℝ] X` of the time-variant
+linearized system `Δx'(t) = (A + Df(S_t(\bar{u}))) Δx(t) + B Δu(t)`, `Δx(0) = 0`, along the
+reference trajectory `t ↦ controllabilityMap S B f τ t u_bar`. -/
 def linearizedControllabilityMap (S : StronglyContinuousSemigroup X) (B : U →L[ℝ] X)
     (f : X → X) (τ : ℝ) (u_bar : Lp U 2 (volume.restrict (Ioc 0 τ))) (t : ℝ) :
     Lp U 2 (volume.restrict (Ioc 0 τ)) →L[ℝ] X :=

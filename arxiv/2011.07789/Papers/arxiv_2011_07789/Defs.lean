@@ -20,15 +20,14 @@ import Mathlib.MeasureTheory.Integral.Prod
 /-!
 # Problem Formulation, Preliminary Bridges, and Standing Hypotheses for FIDHVI
 
-This module formalizes Section 2 (`\label{p1}`, `\label{l2wj1}`, `\label{sjxr}`, `\label{l2.06}`,
-`\label{l2.07,e2.05}`, `\label{sdf123,bh2.2,bh2.3-,bh2.c4-}`, `\label{la2.77aa}`), the standing
-assumptions `(Hf)`, `(HI)`, `(HA)`, `(HN)`, `(HJ)`, `(Hg)`, `(HO)` of Section 3 (`\label{sec.3}`),
-and the perturbation hypotheses `(HJ^*)`, `(HO^*)` of Section 4 (`\label{sec.4}`) of
+This module formalizes Section 2 (Problem 2.1, Lemmas 2.1–2.5, Definition 2.6), the standing
+assumptions `(Hf)`, `(HI)`, `(HA)`, `(HN)`, `(HJ)`, `(Hg)`, `(HO)` of Section 3,
+and the perturbation hypotheses `(HJ^*)`, `(HO^*)` of Section 4 of
 Weng–Chen–Huang–O'Regan (`arXiv:2011.07789v1`).
 
 ## Main declarations
 
-* Solution predicates and equivalence (`\label{p1}`, `\label{sdf123,bh2.2,bh2.3-,bh2.c4-}`):
+* Solution predicates and equivalence (Problem 2.1, Definition 2.6, Eqs. (5)–(7)):
   `Papers.«arxiv-2011.07789».IsFIDHVIDiffSolution`,
   `Papers.«arxiv-2011.07789».IsFIDHVIClassicalSolution`,
   `Papers.«arxiv-2011.07789».IsFIDHVIMildSolution`,
@@ -49,17 +48,17 @@ Weng–Chen–Huang–O'Regan (`arXiv:2011.07789v1`).
 ## Source correspondence
 
 * `main.tex` (`arXiv:2011.07789v1`):
-  - Problem 2.1 (`\label{p1}`): `IsFIDHVIDiffSolution`, `IsFIDHVIClassicalSolution`.
-  - Lemma 2.1 (`\label{l2wj1}`): `clarkeComposition_pseudomonotone`.
-  - Lemma 2.2 (`\label{sjxr}`): `browderHess_surjective`.
-  - Lemma 2.3 (`\label{l2.06}`): `caputoCauchy_iff_integral`.
-  - Lemma 2.4 (`\label{l2.07,e2.05}`): `impulsiveCaputoCauchy_iff_integral`.
-  - Definition 2.6 (`\label{sdf123,bh2.2,bh2.3-,bh2.c4-}`): `IsFIDHVIMildSolution`,
+  - Problem 2.1: `IsFIDHVIDiffSolution`, `IsFIDHVIClassicalSolution`.
+  - Lemma 2.1: `clarkeComposition_pseudomonotone`.
+  - Lemma 2.2: `browderHess_surjective`.
+  - Lemma 2.3: `caputoCauchy_iff_integral`.
+  - Lemma 2.4 (Eq. (1)): `impulsiveCaputoCauchy_iff_integral`.
+  - Definition 2.6 (Eqs. (5)–(7)): `IsFIDHVIMildSolution`,
     `isFIDHVIDiffSolution_iff_isFIDHVIMildSolution`.
-  - Lemma 2.5 (`\label{la2.77aa}`): `impulsiveGronwall_bound`.
-  - Section 3 assumptions (`\label{sec.3}`): `Hypf`, `HypI`, `HypA`, `HypN`, `HypNStrong`,
+  - Lemma 2.5: `impulsiveGronwall_bound`.
+  - Section 3 assumptions: `Hypf`, `HypI`, `HypA`, `HypN`, `HypNStrong`,
     `HypJ`, `Hypg`, `HypO`.
-  - Section 4 assumptions (`\label{sec.4}`): `HypJStar`, `HypOStar`.
+  - Section 4 assumptions: `HypJStar`, `HypOStar`.
 -/
 
 public section
@@ -80,7 +79,7 @@ variable {Z₁ Z₂ Y : Type*} [NormedAddCommGroup Z₁] [NormedSpace ℝ Z₁]
 variable [NormedAddCommGroup Z₂] [NormedSpace ℝ Z₂]
 variable [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
-/-- **Problem 2.1 (`\label{p1}`) in regularized Caputo differential form**: a pair
+/-- **Problem 2.1 in regularized Caputo differential form**: a pair
 `(z, y) : ImpulsiveCont g Z₁ × ImpulsiveCont g Z₂` solves the fractional impulsive differential
 hemivariational inequality of order `κ` with initial state `z₀ : Z₁` and impulse maps
 `Θ : Fin m → Z₁ → Z₁` if its jump-subtracted continuous part
@@ -120,7 +119,7 @@ theorem isFIDHVIDiffSolution_iff (κ : ℝ) (z₀ : Z₁) (Θ : Fin m → Z₁ �
         gOp t (z t) x ≤ A t (y t) x + clarkeDirDeriv (J t) (N (y t)) (N x) :=
   Iff.rfl
 
-/-- **Problem 2.1 (`\label{p1}`) in classical `C¹` Caputo form** (Definition `\ref{d2.5}`):
+/-- **Problem 2.1 in classical `C¹` Caputo form** (Definition 2.2):
 the jump-subtracted continuous part `z_cont` is continuously differentiable on `[0, T]` and
 satisfies `{}^C D_{0^+}^κ z(t) = f(t, z(t), y(t))` away from the impulse nodes, together with the
 impulse conditions, initial condition, and hemivariational inequality. -/
@@ -137,7 +136,7 @@ def IsFIDHVIClassicalSolution (κ : ℝ) (z₀ : Z₁) (Θ : Fin m → Z₁ → 
   ∀ t ∈ Icc 0 g.T, ∀ x : Z₂,
     gOp t (z t) x ≤ A t (y t) x + clarkeDirDeriv (J t) (N (y t)) (N x)
 
-/-- **Definition 2.6 (`\label{sdf123,bh2.2,bh2.3-,bh2.c4-}`)**: a pair
+/-- **Definition 2.6 (Eqs. (5)–(7))**: a pair
 `(z, y) : ImpulsiveCont g Z₁ × ImpulsiveCont g Z₂` is a mild (integral-inclusion) solution of
 Problem 2.1 if for all `t ∈ [0, T]`:
 1. `z(t) = z₀ + ∑_{\tau_j < t} Θ_j(z(\tau_j)) + (I_{0^+}^κ f(·, z(·), y(·)))(t)`, and
@@ -731,11 +730,11 @@ theorem impulsiveRegCaputo_iff_integral_of_isImpulsiveCont [CompleteSpace Z₁]
     rw [← hu_eq t ⟨ht.1.le, ht.2.le⟩]
     exact (hasDerivAt_rl_comp_impulsiveCont hκ0 hκ1 u_ic ht hne).congr_of_eventuallyEq hev
 
-/-- **Equivalence between Problem 2.1 (`\label{p1}`) and Definition 2.6
-(`\label{sdf123,bh2.2,bh2.3-,bh2.c4-}`)**: when `0 < κ < 1`, `Z₁` is complete,
-`s ↦ f(s, z(s), y(s))` is piecewise continuous on `[0, T]` (`IsImpulsiveCont g`), and `J(t, ·)` is
-locally Lipschitz on `Y` for every `t ∈ [0, T]`, regularized Caputo differential-hemivariational
-solutions coincide with mild integral-inclusion solutions. -/
+/-- **Equivalence between Problem 2.1 and Definition 2.6 (Eqs. (5)–(7))**: when `0 < κ < 1`,
+`Z₁` is complete, `s ↦ f(s, z(s), y(s))` is piecewise continuous on `[0, T]`
+(`IsImpulsiveCont g`), and `J(t, ·)` is locally Lipschitz on `Y` for every `t ∈ [0, T]`,
+regularized Caputo differential-hemivariational solutions coincide with mild
+integral-inclusion solutions. -/
 theorem isFIDHVIDiffSolution_iff_isFIDHVIMildSolution [CompleteSpace Z₁]
     {κ : ℝ} {z₀ : Z₁} {Θ : Fin m → Z₁ → Z₁}
     {f : ℝ → Z₁ → Z₂ → Z₁} {A : ℝ → Z₂ → StrongDual ℝ Z₂}
@@ -761,8 +760,8 @@ theorem isFIDHVIDiffSolution_iff_isFIDHVIMildSolution [CompleteSpace Z₁]
     exact (exists_mem_precomp_clarkeSubdiff_eq_iff N (hJ_lip t ht) (y t) (A t (y t))
       (gOp t (z t))).mp (hincl t ht)
 
-/-- Classical `C¹` Caputo solutions of Problem 2.1 (`\label{p1}`) satisfy the mild
-integral-inclusion formulation of Definition 2.6 (`\label{sdf123,bh2.2,bh2.3-,bh2.c4-}`). -/
+/-- Classical `C¹` Caputo solutions of Problem 2.1 satisfy the mild
+integral-inclusion formulation of Definition 2.6 (Eqs. (5)–(7)). -/
 theorem isFIDHVIClassicalSolution_to_mild [CompleteSpace Z₁]
     {κ : ℝ} {z₀ : Z₁} {Θ : Fin m → Z₁ → Z₁}
     {f : ℝ → Z₁ → Z₂ → Z₁} {A : ℝ → Z₂ → StrongDual ℝ Z₂}
@@ -786,7 +785,7 @@ end ProblemFormulations
 
 section PreliminaryLemmas
 
-/-- **Lemma 2.1 (`\label{l2wj1}`, Han–Migórski–Sofonea Proposition 5.6)**: if `ψ : U₁ →L[ℝ] U₂` is
+/-- **Lemma 2.1 (Han–Migórski–Sofonea Proposition 5.6)**: if `ψ : U₁ →L[ℝ] U₂` is
 a compact continuous linear operator from a real normed space `U₁` into a reflexive real Banach
 space `U₂` and `φ : U₂ → ℝ` is locally Lipschitz with linear Clarke subgradient growth
 `‖ζ‖ ≤ c_φ (1 + ‖w‖)`, then `W(u) = ψ^* ∂_C φ(ψ(u))` is a set-valued pseudomonotone operator. -/
@@ -801,7 +800,7 @@ theorem clarkeComposition_pseudomonotone {U₁ U₂ : Type*}
       (fun u : U₁ ↦ (ContinuousLinearMap.precomp ℝ ψ) '' clarkeSubdiff φ (ψ u)) :=
   isSetPseudomonotoneDual_comp_clarkeSubdiff hrefl₂ hψ hφ hc_φ hgrowth
 
-/-- **Lemma 2.2 (`\label{sjxr}`, Zeng–Liu–Migórski Corollary 7)**: if `U₀` is a separable reflexive
+/-- **Lemma 2.2 (Zeng–Liu–Migórski Corollary 7)**: if `U₀` is a separable reflexive
 real Banach space, `T : U₀ → U₀^*` is pseudomonotone and strongly monotone with modulus `c_T > 0`,
 `G : U₀ → Set U₀^*` is set-valued pseudomonotone with linear growth `‖η‖ ≤ c_G ‖u‖ + c^*`, and
 `c_G < c_T`, then `T + G` is surjective onto `U₀^*`. -/
@@ -819,7 +818,7 @@ theorem browderHess_surjective {U₀ : Type*}
   exists_mem_add_of_isPseudomonotoneDual hrefl hT_pseudo hT_strong hG_pseudo hcG hcstar
     hG_growth hsmall g
 
-/-- **Lemma 2.3 (`\label{l2.06}`)**: interior-anchored Caputo Cauchy problem equivalence on `[0, T]`
+/-- **Lemma 2.3**: interior-anchored Caputo Cauchy problem equivalence on `[0, T]`
 for `0 < κ < 1`, `u ∈ C([0, T]; Z₁)`, and `z ∈ C¹([0, T]; Z₁)`. -/
 theorem caputoCauchy_iff_integral {Z₁ : Type*}
     [NormedAddCommGroup Z₁] [NormedSpace ℝ Z₁] [CompleteSpace Z₁]
@@ -831,7 +830,7 @@ theorem caputoCauchy_iff_integral {Z₁ : Type*}
         z t = z₀ - riemannLiouvilleIntegral κ 0 u a + riemannLiouvilleIntegral κ 0 u t :=
   caputoDeriv_eq_iff_integral_eq hκ0 hκ1 ha0 haT hu hz
 
-/-- **Lemma 2.4 (`\label{l2.07,e2.05}`)**: impulsive Caputo Cauchy problem equivalence on
+/-- **Lemma 2.4 (Eq. (1))**: impulsive Caputo Cauchy problem equivalence on
 `ImpulsiveCont g Z₁` for `0 < κ < 1` and `u ∈ C([0, T]; Z₁)`. -/
 theorem impulsiveCaputoCauchy_iff_integral {m : ℕ} {g : ImpulseGrid m} {Z₁ : Type*}
     [NormedAddCommGroup Z₁] [NormedSpace ℝ Z₁] [CompleteSpace Z₁]
@@ -847,7 +846,7 @@ theorem impulsiveCaputoCauchy_iff_integral {m : ℕ} {g : ImpulseGrid m} {Z₁ :
           riemannLiouvilleIntegral κ 0 u t :=
   impulsiveCaputo_iff_integral hκ0 hκ1 hu hzc1
 
-/-- **Lemma 2.5 (`\label{la2.77aa}`, Wang–Fečkan–Zhou Lemma 3.4)**: nonlinear impulsive weakly
+/-- **Lemma 2.5 (Wang–Fečkan–Zhou Lemma 3.4)**: nonlinear impulsive weakly
 singular fractional Gronwall inequality for `z ∈ ImpulsiveCont g Z₁`. -/
 theorem impulsiveGronwall_bound {m : ℕ} {g : ImpulseGrid m} {Z₁ : Type*}
     [NormedAddCommGroup Z₁]

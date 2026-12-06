@@ -10,7 +10,7 @@ module
    endorsement by the original authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2006_13416.AttackDetection
+public import Papers.arxiv_2006_13416.HypothesisTesting
 public import Papers.arxiv_2006_13416.PrivacyOrdering
 
 import PaperLib.LinearAlgebra.Matrix.KroneckerPinv
@@ -95,7 +95,7 @@ theorem isFullEliminationMatrix_def {k : Type*} [Fintype k]
             (1 - (sharedGramMatrix mech C covV T).pinv *
               sharedGramMatrix mech C covV T))ᵀ *ᵥ v = 0 →
             v ∈ LinearMap.range M.mulVecLin :=
-  Iff.rfl
+  by rfl
 
 /-- Every `IsFullEliminationMatrix` is in particular an `IsEliminationMatrix`. -/
 theorem IsFullEliminationMatrix.isEliminationMatrix {k : Type*} [Fintype k]
@@ -773,10 +773,11 @@ theorem processedNoiseCov_priv_le {k₁ k₂ : Type*} [Fintype k₁] [Fintype k�
   rw [Matrix.le_iff, hdiff_eq]
   simpa only [conjTranspose_eq_transpose_of_trivial] using hmid_psd.conjTranspose_mul_mul_same Z
 
-/-- **Theorem 5.1 (unconditional monotonicity of $(q, \Lambda, \lambda)$,
-`main.tex:1150-1234`)**: whenever $\mathcal{M}_j^{(2)} \ge \mathcal{M}_j^{(1)}$ for all
-$j \in \mathcal{S}_{-1}$, we have $q^{(2)} \le q^{(1)}$, $\Lambda^{(2)} \le \Lambda^{(1)}$, and
-$\lambda^{(2)} \le \lambda^{(1)}$ for every attack vector $a$. -/
+/-- **Theorem 5.1 (`thm:limit_info`, `eq:det_param_relation`,
+unconditional monotonicity of $(q, \Lambda, \lambda)$, `main.tex:1150-1234`)**: whenever
+$\mathcal{M}_j^{(2)} \ge \mathcal{M}_j^{(1)}$ for all $j \in \mathcal{S}_{-1}$, we have
+$q^{(2)} \le q^{(1)}$, $\Lambda^{(2)} \le \Lambda^{(1)}$, and $\lambda^{(2)} \le \lambda^{(1)}$
+for every attack vector $a$. -/
 theorem thm_limit_info_unconditional {k₁ k₂ : Type*} [Fintype k₁] [Fintype k₂]
     [DecidableEq k₁] [DecidableEq k₂]
     {sys : SubsystemDynamics n₁ ((j : I) × n j) p₁ r₁}
@@ -1383,8 +1384,9 @@ $P_D(q^{(2)}, \lambda^{(2)}, P_F) \le P_D(q^{(1)}, \lambda^{(1)}, P_F)$. -/
     detProb (detDof sys T M₁) (detSnr sys mech₁ C covV T M₁ a) pf
 
 omit [∀ j, DecidableEq (n j)] in
-/-- **Theorem 5.2 (`main.tex:1263-1271`)**: analytical characterization of the
-existence of a security–privacy trade-off at false-alarm level $P_F$ and attack $a$. -/
+/-- **Theorem 5.2 (`thm:tradeoff_cond`, `main.tex:1263-1271`)**: analytical
+characterization of the existence of a security–privacy trade-off at false-alarm level $P_F$ and
+attack $a$. -/
 theorem thm_tradeoff_cond_iff {k₁ k₂ : Type*}
     [Fintype k₁] [Fintype k₂] [DecidableEq k₁] [DecidableEq k₂]
     (sys : SubsystemDynamics n₁ ((j : I) × n j) p₁ r₁)
@@ -1397,7 +1399,7 @@ theorem thm_tradeoff_cond_iff {k₁ k₂ : Type*}
     HasSecurityPrivacyTradeoff sys mech₂ mech₁ C covV T M₁ M₂ a pf ↔
       detProb (detDof sys T M₂) (detSnr sys mech₂ C covV T M₂ a) pf ≤
         detProb (detDof sys T M₁) (detSnr sys mech₁ C covV T M₁ a) pf :=
-  Iff.rfl
+  by rfl
 
 /-- **Trade-off regime witness (`main.tex:1254-1261`, Figure 4)**: when a more
 private mechanism shares the same degrees of freedom ($q^{(1)} = q^{(2)}$) or strictly lowers
@@ -1418,7 +1420,7 @@ theorem exists_counter_tradeoff_witness {q₁ q₂ : ℕ} (hq₂ : 0 < q₂) (hq
     detProb (q₁ : ℝ) lam pf < detProb (q₂ : ℝ) lam pf := by
   exact detProb_strictAnti_dof (Nat.cast_pos.mpr hq₂) (Nat.cast_lt.mpr hq) hlam hpf0 hpf1
 
-/-- **Corollary 5.3 (same shared measurement subspace,
+/-- **Corollary 5.3 (`cor:limit_meas_via_add_noise`, same shared measurement subspace,
 `main.tex:1285-1306`)**: if $\mathcal{M}_j^{(2)} \ge \mathcal{M}_j^{(1)}$ and
 $\mathrm{Im}((S_j^{(2)})^T) = \mathrm{Im}((S_j^{(1)})^T)$ for all $j \in \mathcal{S}_{-1}$, then
 $q^{(1)} = q^{(2)}$ and $P_D(q^{(2)}, \lambda^{(2)}, P_F) \le P_D(q^{(1)}, \lambda^{(1)}, P_F)$
@@ -1458,7 +1460,7 @@ theorem cor_limit_meas_same_subspace {k₁ k₂ : Type*}
   rw [← hq_eq]
   exact detProb_mono_snr (Nat.cast_nonneg _) (hLamLe a) pf
 
-/-- **Corollary 5.3 (noise-only privacy specialization,
+/-- **Corollary 5.3 (`cor:limit_meas_via_add_noise`, noise-only privacy specialization,
 `main.tex:1279-1306`)**: when mechanisms share the same selection matrices $S_j^{(2)} = S_j^{(1)}$
 and satisfy $\Sigma_{\tilde{r}_j}^{(1)} \le \Sigma_{\tilde{r}_j}^{(2)}$ for all
 $j \in \mathcal{S}_{-1}$, both $q^{(1)} = q^{(2)}$ and

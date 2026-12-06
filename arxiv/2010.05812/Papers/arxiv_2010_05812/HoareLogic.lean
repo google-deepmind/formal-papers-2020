@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Gidon Ernst, "A Complete Approach to Loop
-   Verification with Invariants and Summaries", arXiv:2010.05812,
+   Verification with Invariants and Summaries", arXiv:2010.05812v1,
    https://arxiv.org/abs/2010.05812. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ import Mathlib.Data.Set.Basic
 # Summaries in Hoare Logic: Proof Rules `SPEC`, `SUMMARY`, and Tuerk's Rule
 
 This module formalizes Section 5.2 (`main.tex:1082-1109, 1170-1268`) of Gidon Ernst, "A Complete
-Approach to Loop Verification with Invariants and Summaries" (`arXiv:2010.05812`): Tuerk's
+Approach to Loop Verification with Invariants and Summaries" (`arXiv:2010.05812v1`): Tuerk's
 higher-order loop induction rule (`eq:tuerk`), the counterexample and repair for Rule `SPEC`
 (`main.tex:1173-1182`), soundness of Rule `SUMMARY` (`main.tex:1195-1208`) and its trailing
 command extension (Footnote 2, `main.tex:1216-1219`), and the syntactic Hoare calculus

@@ -17,11 +17,11 @@ import Mathlib.Probability.HasLaw
 import TauCeti.MeasureTheory.Integral.Pi
 
 /-!
-# Expected Facility Location Cost for Uniform Random Points (`\label{thm:expectation}`)
+# Expected Facility Location Cost for Uniform Random Points (Theorem 2.5)
 
-This module formalizes the expectation analysis of Theorem 2.5 (`\label{thm:expectation}`) from
-Section 2 (`\label{sec:prelim}`) of Sandeep Silwal, *A Concentration Inequality for the Facility
-Location Problem* (`arXiv:2012.04488v2`, lines 249–262):
+This module formalizes the expectation analysis of Theorem 2.5 (`main.tex:249–262`) from
+Section 2 of Sandeep Silwal, *A Concentration Inequality for the Facility Location Problem*
+(`arXiv:2012.04488v2`):
 
 1. **Pointwise Expected Radius Bounds**:
    - Integrability of `Y ↦ pointRadius (Fin.cons p Y) p` (`integrable_pointRadius_cons`).
@@ -29,7 +29,7 @@ Location Problem* (`arXiv:2012.04488v2`, lines 249–262):
      $\frac{1}{8} (m + 1)^{-1/3} \le \mathbb{E}[r_p(p, Y)] \le 49 (m + 1)^{-1/3}$ for every
      $p \in [0, 1]^2$ and $m$ i.i.d. uniform points $Y_1, \dots, Y_m$
      (`le_integral_pointRadius_cons`, `integral_pointRadius_cons_le`).
-2. **Theorem 2.5 (`\label{thm:expectation}`)**:
+2. **Theorem 2.5 (`main.tex:249–262`)**:
    - Integrability of `facilityLocationCost` under `uniformSampleMeasure n`
      (`integrable_facilityLocationCost`).
    - Symmetry of $\mathbb{E}[r_{X_i}]$ across coordinates (`integral_pointRadius_eval_eq_zero`,
@@ -40,19 +40,19 @@ Location Problem* (`arXiv:2012.04488v2`, lines 249–262):
 
 ## Main declarations
 
-* `Papers.«arxiv-2012.04488».integrable_pointRadius_cons`
-* `Papers.«arxiv-2012.04488».le_integral_pointRadius_cons`,
-  `Papers.«arxiv-2012.04488».integral_pointRadius_cons_le`
-* `Papers.«arxiv-2012.04488».integrable_facilityLocationCost`
-* `Papers.«arxiv-2012.04488».integral_pointRadius_eval_eq_zero`,
-  `Papers.«arxiv-2012.04488».integral_pointRadius_eval_bounds`
-* `Papers.«arxiv-2012.04488».expectation_facilityLocationCost_bounds`,
-  `Papers.«arxiv-2012.04488».exists_const_expectation_facilityLocationCost_bounds`
+* `Papers.arxiv_2012_04488.integrable_pointRadius_cons`
+* `Papers.arxiv_2012_04488.le_integral_pointRadius_cons`,
+  `Papers.arxiv_2012_04488.integral_pointRadius_cons_le`
+* `Papers.arxiv_2012_04488.integrable_facilityLocationCost`
+* `Papers.arxiv_2012_04488.integral_pointRadius_eval_eq_zero`,
+  `Papers.arxiv_2012_04488.integral_pointRadius_eval_bounds`
+* `Papers.arxiv_2012_04488.expectation_facilityLocationCost_bounds`,
+  `Papers.arxiv_2012_04488.exists_const_expectation_facilityLocationCost_bounds`
 
 ## Source correspondence
 
 * `main.tex` (`arXiv:2012.04488v2`):
-  - `\label{thm:expectation}` (Theorem 2.5, lines 249–262): `le_integral_pointRadius_cons`,
+  - Theorem 2.5 (`main.tex:249–262`): `le_integral_pointRadius_cons`,
     `integral_pointRadius_cons_le`, `integral_pointRadius_eval_bounds`,
     `expectation_facilityLocationCost_bounds`,
     `exists_const_expectation_facilityLocationCost_bounds`.
@@ -168,7 +168,7 @@ theorem integrable_pointRadius_cons (m : ℕ) (p : EuclideanSpace ℝ (Fin 2))
   exact h1
 
 /-- Pointwise expected radius lower bound from the proof of Theorem 2.5
-(`\label{thm:expectation}`, lines 259–260): for any `m : ℕ` and any point
+(`main.tex:259–260`): for any `m : ℕ` and any point
 `p : EuclideanSpace ℝ (Fin 2)`, $\frac{1}{8} (m + 1)^{-1/3} \le \mathbb{E}[r_p(p, Y)]$. -/
 theorem le_integral_pointRadius_cons (m : ℕ) (p : EuclideanSpace ℝ (Fin 2)) :
     (1 / 8 : ℝ) * ((m : ℝ) + 1) ^ (-(1 / 3 : ℝ)) ≤
@@ -277,7 +277,7 @@ private lemma one_div_one_add_le_two_div_add_sq {N K : ℝ} (hN : 0 ≤ N) (hK :
     linarith
 
 /-- Pointwise expected radius upper bound from the proof of Theorem 2.5
-(`\label{thm:expectation}`, lines 254–257) and Theorem 3.3 (`\label{thm:strong}`, line 361):
+(`main.tex:254–257`) and Theorem 3.3 (`main.tex:361`):
 for any `m : ℕ` and any point `p ∈ unitSquare`,
 $\mathbb{E}[r_p(p, Y)] \le 49 (m + 1)^{-1/3}$. -/
 theorem integral_pointRadius_cons_le (m : ℕ) {p : EuclideanSpace ℝ (Fin 2)}
@@ -451,7 +451,7 @@ theorem integral_pointRadius_cons_le (m : ℕ) {p : EuclideanSpace ℝ (Fin 2)}
       linarith
     exact hint_le.trans (h6K.trans h49)
 
-/-! ### 2. Theorem 2.5 (`\label{thm:expectation}`): $\mathbb{E}[C_n] = \Theta(n^{2/3})$ -/
+/-! ### 2. Theorem 2.5 (`main.tex:249–262`): $\mathbb{E}[C_n] = \Theta(n^{2/3})$ -/
 
 /-- Integrability of `facilityLocationCost` under `uniformSampleMeasure n`. -/
 theorem integrable_facilityLocationCost (n : ℕ) :
@@ -622,7 +622,7 @@ theorem expectation_facilityLocationCost_bounds {n : ℕ} (hn : 0 < n) :
           exact facilityLocationCost_le_five_mul_rpow_two_thirds (Nat.succ_pos m) hX
       _ = 5 * ((m + 1 : ℕ) : ℝ) ^ (2 / 3 : ℝ) := by simp
 
-/-- **Theorem 2.5 (`\label{thm:expectation}`)**: the expected value of the facility location
+/-- **Theorem 2.5 (`main.tex:249–262`)**: the expected value of the facility location
 objective for $n$ i.i.d. uniform points in $[0, 1]^2$ satisfies $\mathbb{E}[C_n] = \Theta(n^{2/3})$:
 there exist universal constants $c, C > 0$ such that for all $n \ge 1$,
 $c n^{2/3} \le \mathbb{E}[C_n] \le C n^{2/3}$. -/

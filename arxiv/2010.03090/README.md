@@ -1,4 +1,4 @@
-# Validating UTF-8 In Less Than One Instruction Per Byte (`arXiv:2010.03090`)
+# Validating UTF-8 In Less Than One Instruction Per Byte (`arXiv:2010.03090v1`)
 
 Lean 4 formalization of the UTF-8 specification, validation algorithms, automaton minimality, and
 vectorized SIMD `lookup` correctness proofs from John Keiser and Daniel Lemire,
@@ -9,10 +9,10 @@ vectorized SIMD `lookup` correctness proofs from John Keiser and Daniel Lemire,
 - **Title**: *Validating UTF-8 In Less Than One Instruction Per Byte*
 - **Author(s)**: John Keiser, Daniel Lemire
 - **Copyright**: Copyright © 2020 John Keiser, Daniel Lemire (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2010.03090 (`arXiv:2010.03090`); DOI: https://doi.org/10.1002/spe.2920
+- **Source**: https://arxiv.org/abs/2010.03090 (`arXiv:2010.03090v1`); DOI: https://doi.org/10.1002/spe.2920
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
-- **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
+- **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied. See `formalization.yaml`.
 
 ## Scope & Module Overview
 
@@ -39,19 +39,21 @@ property in Sections 2–6 is formalized unconditionally.
 
 ## Formalization Notes
 
-During formalization of `main.tex` (`arXiv:2010.03090`), we
+During formalization of `main.tex` (`arXiv:2010.03090v1`), we
 identified and resolved the following minor typographical discrepancies in the source text, each
 documented with compiling Lean witnesses:
 
-1. **Algorithm 1 (`algo:branchvalidation`) 4-byte continuation ranges (`main.tex:369, 376`):**
-   - For leading byte `0xF0`, line 369 prints `c₁ ∈ 10|000000..011111` (`0x80..0x9F`) instead of
-     `10|000000..001111` (`0x80..0x8F`), causing the literal printed pseudocode to reject all
-     valid `U+010000..U+01FFFF` characters (including `U+010000` and Table 2's smiley `U+1F600`).
+1. **Algorithm 1 (`algo:branchvalidation`) 4-byte continuation ranges (`arXiv:2010.03090v1`, `main.tex:369, 376`):**
+   - For leading byte `0xF0`, `main.tex:369` prints `\utfzerobrange{10}{000000}{011111}`
+     (`c₁ ∈ 10|000000..011111`, i.e., `0x80..0x9F`) instead of `10|000000..001111` (`0x80..0x8F`),
+     causing the literal printed pseudocode (`branchyValidatePrinted`) to reject all valid
+     `U+010000..U+01FFFF` characters (including `U+010000` and Table 2's smiley `U+1F600`).
      Witnessed by `Papers.arxiv_2010_03090.branchyValidatePrinted_rejects_valid_u10000` and
      `Papers.arxiv_2010_03090.branchyValidatePrinted_rejects_valid_smiley`.
-   - For leading byte `0xF4`, line 376 prints `c₁ ∈ 10|100000..111111` (`0xA0..0xBF`) instead of
-     `10|010000..111111` (`0x90..0xBF`), causing the literal printed pseudocode to accept invalid
-     code points `U+110000..U+11FFFF` (including Table 4's `0xF4 0x90 0x80 0x80`). Witnessed by
+   - For leading byte `0xF4`, `main.tex:376` prints `\utfzerobrange{10}{100000}{111111}`
+     (`c₁ ∈ 10|100000..111111`, i.e., `0xA0..0xBF`) instead of `10|010000..111111` (`0x90..0xBF`),
+     causing the literal printed pseudocode to accept invalid code points `U+110000..U+11FFFF`
+     (including Table 4's `0xF4 0x90 0x80 0x80`). Witnessed by
      `Papers.arxiv_2010_03090.branchyValidatePrinted_accepts_invalid_u110000`.
    - The repaired validator `Papers.arxiv_2010_03090.branchyValidate` uses the RFC 3629 /
      Table 1 / Table 5 ranges and is proved sound and complete in `branchyValidate_eq_true_iff`.

@@ -15,12 +15,12 @@ public import Papers.arxiv_2012_04488.GridAndRegularity
 import Mathlib.MeasureTheory.Integral.IntegrableOn
 
 /-!
-# $k$-Median Objective, Regularity, and Relocation Bounds (`Theorem B in \cite{median}`)
+# $k$-Median Objective, Regularity, and Relocation Bounds (Theorem 1.1)
 
 This module formalizes the $k$-median objective on $[0, 1]^2 \subseteq \mathbb{R}^2$, attainment
 of optimal $k$-median facility sets, Lipschitz/continuity/measurability/integrability regularity,
 and the deterministic pigeonhole facility-relocation and ball-density bounds underlying
-`Theorem B in \cite{median}` (`main.tex`, lines 155–161) of Sandeep
+Theorem 1.1 (Theorem B of Rhee & Talagrand 1989, `main.tex:155–161`) of Sandeep
 Silwal, *A Concentration Inequality for the Facility Location Problem* (`arXiv:2012.04488v2`).
 
 ## Main declarations
@@ -41,17 +41,17 @@ Silwal, *A Concentration Inequality for the Facility Location Problem* (`arXiv:2
 ## Source correspondence
 
 * `main.tex` (`arXiv:2012.04488v2`):
-  - Section 1 (`Theorem B in \cite{median}`, lines 155–161): $k$-median objective, attainment,
+  - Section 1 (Theorem 1.1, `main.tex:155–161`): $k$-median objective, attainment,
     regularity, and deterministic relocation / ball-density bounds used for the $k$-median
     concentration theorem.
 
 ## Formalization Notes
 
-The literal statement of `Theorem B in \cite{median}` (`main.tex`,
-lines 158–161) omits the leading factor `2` (or large-deviation threshold $t \ge K \sqrt{n / k}$);
-this module provides the deterministic $k$-median foundations (`kMedianCost`, attainment,
-regularity, and relocation estimates) used to prove both the all-$t \ge 0$ factor-`2` bound and
-the large-deviation factor-`1` bound in `Papers/arxiv-2012.04488/KMedianConcentration.lean`.
+The literal statement of Theorem 1.1 (`main.tex:158–161`) omits the leading factor `2` (or
+large-deviation threshold $t \ge K \sqrt{n / k}$); this module provides the deterministic $k$-median
+foundations (`kMedianCost`, attainment, regularity, and relocation estimates) used to prove both the
+all-$t \ge 0$ factor-`2` bound and the large-deviation factor-`1` bound in
+`Papers/arxiv_2012_04488/KMedianConcentration.lean`.
 -/
 
 public section

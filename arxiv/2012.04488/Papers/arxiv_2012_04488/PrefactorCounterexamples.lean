@@ -17,10 +17,9 @@ public import Papers.arxiv_2012_04488.GridAndRegularity
 
 This module formalizes concrete finite-support probability distributions on $[0, 1]^2$ showing
 that the literal prefactor-$1$ form of the weak concentration inequality (Theorem 3.2,
-`\label{thm:weak}`, lines 290–297) and the general-distribution Azuma–Hoeffding remark in the
-proof of Strong Concentration (Theorem 3.3, `\label{thm:strong}`, lines 330–332 and 351–359) fail
-at small deviations $t > 0$, even for i.i.d. draws of size $n = 2$ and arbitrary exponential
-constants $C > 0$:
+`main.tex:290–297`) and the general-distribution Azuma–Hoeffding remark in the proof of Strong
+Concentration (Theorem 3.3, `main.tex:330–332, 351–359`) fail at small deviations $t > 0$, even for
+i.i.d. draws of size $n = 2$ and arbitrary exponential constants $C > 0$:
 
 1. `weak_concentration_prefactor_one_counterexample`: for every $n \ge 2$ and $C > 0$, an
    independent product distribution on $[0, 1]^2$ with median $M = 5/4$ and $t = 1/4$ gives
@@ -33,29 +32,29 @@ constants $C > 0$:
    $D \subseteq \mathbb{R}^d$ and any uniform upper bound $s \ge \sum_i r_{X_i}^2$,
    refutes the literal prefactor-$1$ general-domain bound
    $\Pr(|C_n - \mathrm{Med}(C_n)| \ge t) \le \exp(-t^2 / (C s))$ for every $C > 0$ and its
-   exact $C = 1$ statement $\exp(-t^2 / s)$ of Theorem 3.2 (`\label{thm:weak}`, line 292).
+   exact $C = 1$ statement $\exp(-t^2 / s)$ of Theorem 3.2 (`main.tex:292`).
 4. `strong_concentration_prefactor_one_iid_counterexample`: for the same $n = 2$ i.i.d.
    distribution, $\mathbb{E}[C_2] = 5/4$ and at $t = 1/4$,
    $\Pr(|C_2 - \mathbb{E}[C_2]| \ge t) = 1 > \exp(-t^2 / (C \cdot 2^{1/3}))$.
 
 ## Main declarations
 
-* `Papers.«arxiv-2012.04488».weak_concentration_prefactor_one_counterexample`
-* `Papers.«arxiv-2012.04488».weak_concentration_prefactor_one_iid_counterexample`
-* `Papers.«arxiv-2012.04488».weak_concentration_general_domain_prefactor_one_counterexample`
-* `Papers.«arxiv-2012.04488».weak_concentration_general_domain_literal_counterexample`
-* `Papers.«arxiv-2012.04488».strong_concentration_prefactor_one_iid_counterexample`
+* `Papers.arxiv_2012_04488.weak_concentration_prefactor_one_counterexample`
+* `Papers.arxiv_2012_04488.weak_concentration_prefactor_one_iid_counterexample`
+* `Papers.arxiv_2012_04488.weak_concentration_general_domain_prefactor_one_counterexample`
+* `Papers.arxiv_2012_04488.weak_concentration_general_domain_literal_counterexample`
+* `Papers.arxiv_2012_04488.strong_concentration_prefactor_one_iid_counterexample`
 
 ## Source correspondence
 
 * `main.tex` (`arXiv:2012.04488v2`):
-  - Objective `\label{eq:objective}` (line 152), Theorem 3.2 (`\label{thm:weak}`, lines 290–297),
-    and Theorem 3.3 (`\label{thm:strong}`, lines 330–332) with its general-distribution proof
-    remark (lines 351–359).
+  - Section 1 concentration bound (`main.tex:152`; Eq. (1) is at `main.tex:147–149`),
+    Theorem 3.2 (`main.tex:290–297`), and Theorem 3.3 (`main.tex:330–332`) with its
+    general-distribution proof remark (`main.tex:351–359`).
 
 ## Formalization Notes
 
-See `Papers/arxiv-2012.04488/README.md` (`## Formalization Notes`).
+See `Papers/arxiv_2012_04488/README.md` (`## Formalization Notes`).
 -/
 
 public section
@@ -233,7 +232,7 @@ private lemma box_pi_measure_eq_half {n : ℕ} (hn : 0 < n)
   rw [Measure.real_def, hpi, hprod, ENNReal.toReal_div, ENNReal.toReal_one, ENNReal.toReal_ofNat]
 
 /-- Counterexample showing that for every sample size `n ≥ 2` and every exponent constant `C > 0`,
-Theorem 3.2 (`\label{thm:weak}`) fails with prefactor `1` (`exp (-t^2 / (C n^{2/3}))`) for
+Theorem 3.2 (`main.tex:290–297`) fails with prefactor `1` (`exp (-t^2 / (C n^{2/3}))`) for
 general independent distributions on $[0, 1]^2$ at small `t > 0`. -/
 theorem weak_concentration_prefactor_one_counterexample {n : ℕ} (hn : 2 ≤ n)
     {C : ℝ} (hC : 0 < C) :
@@ -490,7 +489,7 @@ theorem weak_concentration_prefactor_one_iid_counterexample {C : ℝ} (hC : 0 < 
 
 /-- Counterexample showing that for general domains $D \subseteq \mathbb{R}^d$ and any uniform
 upper bound $s \ge \sum_{i} r_{X_i}^2$, the literal prefactor-$1$ form of Theorem 3.2
-(`\label{thm:weak}`), $\Pr(|C_n - \mathrm{Med}(C_n)| \ge t) \le \exp(-t^2 / (C s))$, fails for
+(`main.tex:290–297`), $\Pr(|C_n - \mathrm{Med}(C_n)| \ge t) \le \exp(-t^2 / (C s))$, fails for
 every constant $C > 0$ at small $t > 0$ (witnessed on $D = [0, 1]^2 \subseteq \mathbb{R}^2$ with
 $n = 2$, $s = 2$, and i.i.d. draws from `{0, (1/2, 0)}`). -/
 theorem weak_concentration_general_domain_prefactor_one_counterexample {C : ℝ} (hC : 0 < C) :
@@ -530,7 +529,7 @@ theorem weak_concentration_general_domain_prefactor_one_counterexample {C : ℝ}
 /-- Literal specialization (`C = 1`) of
 `weak_concentration_general_domain_prefactor_one_counterexample`: refutes the verbatim
 prefactor-$1$ general-domain bound $\Pr(|C_n - \mathrm{Med}(C_n)| \ge t) \le e^{-t^2 / s}$
-of Theorem 3.2 (`\label{thm:weak}`). -/
+of Theorem 3.2 (`main.tex:290–297`). -/
 theorem weak_concentration_general_domain_literal_counterexample :
     ∃ (d n : ℕ) (D : Set (EuclideanSpace ℝ (Fin d))) (s : ℝ),
       0 < n ∧ 0 < s ∧
@@ -547,7 +546,7 @@ theorem weak_concentration_general_domain_literal_counterexample :
     weak_concentration_general_domain_prefactor_one_counterexample one_pos
 
 /-- Counterexample showing that for general i.i.d. distributions on $[0, 1]^2$ (proof of
-Theorem 3.3, `\label{thm:strong}`), concentration around the expectation $\mathbb{E}[C_n]$ cannot
+Theorem 3.3, `main.tex:330–332`), concentration around the expectation $\mathbb{E}[C_n]$ cannot
 hold with prefactor `1` for small $t > 0$ (even for `n = 2` and any constant $C > 0$). -/
 theorem strong_concentration_prefactor_one_iid_counterexample {C : ℝ} (hC : 0 < C) :
     ∃ (ν : Measure (EuclideanSpace ℝ (Fin 2))),

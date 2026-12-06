@@ -25,7 +25,7 @@ import TauCeti.Probability.Distributions.Uniform.Quantile
 
 This module formalizes the analytical and distributional relationships established in Sections 1,
 2.2, and 4 of `arXiv:2012.06019v1` for the polylogarithm quantile distribution
-`Papers.«arxiv-2012.06019».polylogQuantileMeasure s`:
+`Papers.arxiv_2012_06019.polylogQuantileMeasure s`:
 
 1. **Bose–Einstein integral representations and prefactor/domain analysis**: characterization of
    when the `1 / z`-prefactored Bose–Einstein integral equals `Real.polylog s z` on `(0, 1)`, the
@@ -56,21 +56,21 @@ This module formalizes the analytical and distributional relationships establish
 
 ## Main declarations
 
-* `Papers.«arxiv-2012.06019».boseEinstein_inv_z_prefactor_eq_iff`,
+* `Papers.arxiv_2012_06019.boseEinstein_inv_z_prefactor_eq_iff`,
   `boseEinstein_inv_z_prefactor_ne_polylog_two_half`,
   `polylog_eq_div_Gamma_mul_setIntegral_sub`,
   `polylog_one_eq_inv_Gamma_mul_boseEinsteinZeta`: Bose–Einstein prefactor characterization,
   standing-assumption counterexample at `(s, z) = (2, 1 / 2)`, `z / Γ(s)` integral formula, and
   unit-argument zeta integral for `1 < s`.
-* `Papers.«arxiv-2012.06019».quantile_polylogQuantileMeasure_one`,
+* `Papers.arxiv_2012_06019.quantile_polylogQuantileMeasure_one`,
   `quantile_polylogQuantileMeasure_zero`, `quantile_polylogQuantileMeasure_neg_one`,
   `quantile_polylogQuantileMeasure_neg_two`, `quantile_polylogQuantileMeasure_neg_three`,
   `polylog_neg_three_ne_printed_formula`, `polylog_neg_three_half_ne_ten`: closed-form quantiles at
   integer weights `1, 0, -1, -2, -3` and weight `-3` discrepancy checks.
-* `Papers.«arxiv-2012.06019».polylogQuantileMeasure_one_eq_expMeasure`,
+* `Papers.arxiv_2012_06019.polylogQuantileMeasure_one_eq_expMeasure`,
   `cdf_polylogQuantileMeasure_one`, `polylogQuantilePDFReal_one_of_nonneg`: exact law, CDF, and PDF
   bridge to the unit-rate exponential distribution at `s = 1`.
-* `Papers.«arxiv-2012.06019».cdf_polylogQuantileMeasure_zero_shape`,
+* `Papers.arxiv_2012_06019.cdf_polylogQuantileMeasure_zero_shape`,
   `cdf_polylogQuantileMeasure_zero_shape_of_nonneg`,
   `polylogQuantilePDFReal_zero_shape_of_nonneg`,
   `polylogQuantileMeasure_zero_eq_betaPrimeMeasure`, `quantile_betaPrimeMeasure_one_one`,
@@ -79,10 +79,10 @@ This module formalizes the analytical and distributional relationships establish
   `isMaxOn_polylogQuantilePDFReal_zero_shape`, `survival_polylogQuantileMeasure_zero_shape`,
   `isEquivalent_survival_polylogQuantileMeasure_zero_shape_atTop`: exact bridge to the inverse-beta
   (beta-prime) family at `s = 0`, mean threshold, mode, and `x⁻¹` survival tail.
-* `Papers.«arxiv-2012.06019».tendsto_quantile_polylogQuantileMeasure_atTop`,
+* `Papers.arxiv_2012_06019.tendsto_quantile_polylogQuantileMeasure_atTop`,
   `tendsto_polylogProbabilityMeasure_atTop`, `tendsto_cdf_polylogQuantileMeasure_atTop`:
   convergence to `TauCeti.Probability.uniformMeasure 0 1` as `s → +∞`.
-* `Papers.«arxiv-2012.06019».polylogMatchedGEVMeasure`, `polylogMatchedGEVMeasure_def`,
+* `Papers.arxiv_2012_06019.polylogMatchedGEVMeasure`, `polylogMatchedGEVMeasure_def`,
   `isProbabilityMeasure_polylogMatchedGEVMeasure`, `quantile_polylogMatchedGEVMeasure`,
   `cdf_polylogMatchedGEVMeasure`, `not_integrable_id_polylogMatchedGEVMeasure`,
   `tendsto_quantile_polylogQuantileMeasure_atBot`,
@@ -90,7 +90,7 @@ This module formalizes the analytical and distributional relationships establish
   `cdf_polylogMatchedGEVMeasure_rescaled`,
   `tendsto_cdf_polylogQuantileMeasure_rescaled_atBot`: parameter-matched GEV bridge and `s → -∞`
   quantile and rescaled-CDF asymptotics.
-* `Papers.«arxiv-2012.06019».median_polylogQuantileMeasure`, `cdf_polylogQuantileMeasure_median`,
+* `Papers.arxiv_2012_06019.median_polylogQuantileMeasure`, `cdf_polylogQuantileMeasure_median`,
   `median_polylogQuantileMeasure_one`, `median_polylogQuantileMeasure_two`,
   `median_polylogQuantileMeasure_zero`, `median_polylogQuantileMeasure_neg_three`,
   `strictAnti_quantile_polylogQuantileMeasure_left`, `monotone_cdf_polylogQuantileMeasure_left`,
@@ -100,59 +100,61 @@ This module formalizes the analytical and distributional relationships establish
 ## Source correspondence
 
 * `paper.tex` (`arXiv:2012.06019v1`):
-  - Section 1 (interpolation list) and Section 2.2 (`-ln(1 - z)`):
-    `polylogQuantileMeasure_one_eq_expMeasure`, `polylogQuantileMeasure_zero_eq_betaPrimeMeasure`,
-    `tendsto_polylogProbabilityMeasure_atTop`, `isEquivalent_quantile_polylogQuantileMeasure_atBot`,
+  - Section 1 (interpolation list, `paper.tex:117-127`) and Section 2.2 (`-ln(1 - z)`,
+    `paper.tex:208-213`): `polylogQuantileMeasure_one_eq_expMeasure`,
+    `polylogQuantileMeasure_zero_eq_betaPrimeMeasure`, `tendsto_polylogProbabilityMeasure_atTop`,
+    `isEquivalent_quantile_polylogQuantileMeasure_atBot`,
     `not_integrable_id_polylogMatchedGEVMeasure`.
-  - Section 4, `Li_s(1) = ζ(s)` and `\label{eq:continuation}`:
+  - Section 4, `Li_s(1) = ζ(s)` (`paper.tex:441-443`) and Equation (3) (`paper.tex:450-453`):
     `Real.polylog_one_right_eq_re_riemannZeta`, `Real.polylog_eq_inv_Gamma_mul_setIntegral_Ioi`,
     `polylog_eq_div_Gamma_mul_setIntegral_sub`, `polylog_one_eq_inv_Gamma_mul_boseEinsteinZeta`,
     `boseEinstein_inv_z_prefactor_eq_iff`, `boseEinstein_inv_z_prefactor_ne_polylog_two_half`.
-  - Section 4, `\label{eq:li_special_case1}`, `\label{eq:li_special_case0}`,
-    `\label{eq:li_special_case-1}`, `\label{eq:li_special_case-2}`, `\label{eq:li_special_case-3}`:
-    `quantile_polylogQuantileMeasure_one`, `quantile_polylogQuantileMeasure_zero`,
-    `quantile_polylogQuantileMeasure_neg_one`, `quantile_polylogQuantileMeasure_neg_two`,
-    `quantile_polylogQuantileMeasure_neg_three`, `polylog_neg_three_ne_printed_formula`,
-    `polylog_neg_three_half_ne_ten`.
-  - Section 4, exponential (`s = 1`) and inverse-beta (`s = 0`) paragraphs:
-    `cdf_polylogQuantileMeasure_one`, `polylogQuantilePDFReal_one_of_nonneg`,
-    `cdf_polylogQuantileMeasure_zero_shape`, `cdf_polylogQuantileMeasure_zero_shape_of_nonneg`,
-    `polylogQuantilePDFReal_zero_shape_of_nonneg`, `quantile_betaPrimeMeasure_one_one`,
-    `integrable_id_betaPrimeMeasure_one_iff`, `isMaxOn_betaPrimePDFReal`,
-    `polylogQuantilePDFReal_zero_shape_lt_one_of_ne_zero`,
+  - Section 4, special-weight closed forms `Li_1`, `Li_0`, `Li_{-1}`, `Li_{-2}`, `Li_{-3}`
+    (`paper.tex:462-473`): `quantile_polylogQuantileMeasure_one`,
+    `quantile_polylogQuantileMeasure_zero`, `quantile_polylogQuantileMeasure_neg_one`,
+    `quantile_polylogQuantileMeasure_neg_two`, `quantile_polylogQuantileMeasure_neg_three`,
+    `polylog_neg_three_ne_printed_formula`, `polylog_neg_three_half_ne_ten`.
+  - Section 4, exponential (`s = 1`, `paper.tex:474-475`) and inverse-beta (`s = 0`,
+    `paper.tex:475-489`) paragraphs: `cdf_polylogQuantileMeasure_one`,
+    `polylogQuantilePDFReal_one_of_nonneg`, `cdf_polylogQuantileMeasure_zero_shape`,
+    `cdf_polylogQuantileMeasure_zero_shape_of_nonneg`,
+    `polylogQuantilePDFReal_zero_shape_of_nonneg`,
+    `quantile_betaPrimeMeasure_one_one`, `integrable_id_betaPrimeMeasure_one_iff`,
+    `isMaxOn_betaPrimePDFReal`, `polylogQuantilePDFReal_zero_shape_lt_one_of_ne_zero`,
     `isMaxOn_polylogQuantilePDFReal_zero_shape`, `survival_polylogQuantileMeasure_zero_shape`,
     `isEquivalent_survival_polylogQuantileMeasure_zero_shape_atTop`.
-  - Section 4, `s → +∞` uniform limit: `tendsto_quantile_polylogQuantileMeasure_atTop`,
-    `tendsto_polylogProbabilityMeasure_atTop`, `tendsto_cdf_polylogQuantileMeasure_atTop`.
-  - Section 4, `s → -∞` limit and GEV identification: `polylogMatchedGEVMeasure`,
-    `polylogMatchedGEVMeasure_def`, `isProbabilityMeasure_polylogMatchedGEVMeasure`,
-    `quantile_polylogMatchedGEVMeasure`, `cdf_polylogMatchedGEVMeasure`,
-    `tendsto_quantile_polylogQuantileMeasure_atBot`,
+  - Section 4, `s → +∞` uniform limit (`paper.tex:500-505`):
+    `tendsto_quantile_polylogQuantileMeasure_atTop`, `tendsto_polylogProbabilityMeasure_atTop`,
+    `tendsto_cdf_polylogQuantileMeasure_atTop`.
+  - Section 4, `s → -∞` limit and GEV identification (`paper.tex:507-523`):
+    `polylogMatchedGEVMeasure`, `polylogMatchedGEVMeasure_def`,
+    `isProbabilityMeasure_polylogMatchedGEVMeasure`, `quantile_polylogMatchedGEVMeasure`,
+    `cdf_polylogMatchedGEVMeasure`, `tendsto_quantile_polylogQuantileMeasure_atBot`,
     `cdf_polylogMatchedGEVMeasure_rescaled`, `tendsto_cdf_polylogQuantileMeasure_rescaled_atBot`.
-  - Section 4, medians `Q(0.5)` and shape dependence: `median_polylogQuantileMeasure`,
-    `cdf_polylogQuantileMeasure_median`, `median_polylogQuantileMeasure_one`,
-    `median_polylogQuantileMeasure_two`, `median_polylogQuantileMeasure_zero`,
-    `median_polylogQuantileMeasure_neg_three`, `strictAnti_quantile_polylogQuantileMeasure_left`,
-    `monotone_cdf_polylogQuantileMeasure_left`, `polylogQuantileMeasure_injective`,
-    `polylogQuantileMeasure_inj`.
+  - Section 4, medians `Q(0.5)` (`paper.tex:538-547`) and shape dependence:
+    `median_polylogQuantileMeasure`, `cdf_polylogQuantileMeasure_median`,
+    `median_polylogQuantileMeasure_one`, `median_polylogQuantileMeasure_two`,
+    `median_polylogQuantileMeasure_zero`, `median_polylogQuantileMeasure_neg_three`,
+    `strictAnti_quantile_polylogQuantileMeasure_left`, `monotone_cdf_polylogQuantileMeasure_left`,
+    `polylogQuantileMeasure_injective`, `polylogQuantileMeasure_inj`.
 
 ## Formalization notes
 
-* **Section 4, `\label{eq:continuation}` (Bose–Einstein prefactor and `z = 1` convergence range)**:
-  The preprint displays `Li_s(z) = (1 / z) ∫_0^∞ t ^ (s - 1) / (e ^ t / z - 1) dt` for `Re(s) > 0`,
-  "except for a pole at `z = 1` for `Re(s) < 2`". With denominator `e ^ t / z - 1`, the normalizing
-  prefactor is `1 / Γ(s)` rather than `1 / z` (`Real.polylog_eq_inv_Gamma_mul_setIntegral_Ioi`,
-  whereas `z / Γ(s)` pairs with denominator `e ^ t - z` in
-  `polylog_eq_div_Gamma_mul_setIntegral_sub`); for `0 < s` and `z ∈ (0, 1)`, the printed `1 / z`
-  expression equals `Real.polylog s z` if and only if `Real.Gamma s = z`
+* **Section 4, Equation (3) (`paper.tex:448-454`, Bose–Einstein prefactor and `z = 1` convergence
+  range)**: The preprint displays `Li_s(z) = (1 / z) ∫_0^∞ t ^ (s - 1) / (e ^ t / z - 1) dt` for
+  `Re(s) > 0`, "except for a pole at `z = 1` for `Re(s) < 2`". With denominator `e ^ t / z - 1`,
+  the normalizing prefactor is `1 / Γ(s)` rather than `1 / z`
+  (`Real.polylog_eq_inv_Gamma_mul_setIntegral_Ioi`, whereas `z / Γ(s)` pairs with denominator
+  `e ^ t - z` in `polylog_eq_div_Gamma_mul_setIntegral_sub`); for `0 < s` and `z ∈ (0, 1)`, the
+  printed `1 / z` expression equals `Real.polylog s z` if and only if `Real.Gamma s = z`
   (`boseEinstein_inv_z_prefactor_eq_iff`), which fails at `(s, z) = (2, 1 / 2)`
   (`boseEinstein_inv_z_prefactor_ne_polylog_two_half`). Furthermore, at `z = 1` the Bose–Einstein
   integral converges if and only if `1 < s` (`Real.integrableOn_boseEinsteinZetaKernel_iff`) and
   equals `Γ(s) Li_s(1)` for all `1 < s`, including `1 < s < 2`
   (`polylog_one_eq_inv_Gamma_mul_boseEinsteinZeta`).
-* **Section 4, `\label{eq:li_special_case-3}` (`Li_{-3}(z)` numerator)**:
-  The preprint displays `Li_{-3}(z) = z (1 + + z ^ 2) / (1 - z) ^ 4`, omitting `4 z` in the
-  quadratic factor. On `z ∈ (0, 1)`, `Real.polylog (-3) z = z (1 + 4 z + z ^ 2) / (1 - z) ^ 4`
+* **Section 4, `Li_{-3}(z)` numerator (`paper.tex:472`)**: The preprint displays
+  `Li_{-3}(z) = z (1 + + z ^ 2) / (1 - z) ^ 4`, omitting `4 z` in the quadratic factor. On
+  `z ∈ (0, 1)`, `Real.polylog (-3) z = z (1 + 4 z + z ^ 2) / (1 - z) ^ 4`
   (`Real.polylog_neg_three_eq`, `quantile_polylogQuantileMeasure_neg_three`) and is strictly larger
   than `z (1 + z ^ 2) / (1 - z) ^ 4` (`polylog_neg_three_ne_printed_formula`,
   `polylog_neg_three_half_ne_ten`).
@@ -167,9 +169,9 @@ namespace Papers.arxiv_2012_06019
 
 /-! ### 1. Bose–Einstein Integral Continuation and Prefactor / Endpoint Analysis -/
 
-/-- For `0 < s` and `z ∈ (0, 1)`, the `1 / z`-prefactored Bose–Einstein integral
-`(1 / z) * ∫ t in Ioi 0, t ^ (s - 1) / (exp t / z - 1)` agrees with `Real.polylog s z` if and only
-if `Real.Gamma s = z`. -/
+/-- Section 4, Equation (3) (`paper.tex:448-454`): for `0 < s` and `z ∈ (0, 1)`, the
+`1 / z`-prefactored Bose–Einstein integral `(1 / z) * ∫ t in Ioi 0, t ^ (s - 1) / (exp t / z - 1)`
+agrees with `Real.polylog s z` if and only if `Real.Gamma s = z`. -/
 theorem boseEinstein_inv_z_prefactor_eq_iff {s z : ℝ} (hs : 0 < s) (hz : z ∈ Ioo 0 1) :
     (1 / z) * (∫ t in Ioi (0 : ℝ), t ^ (s - 1) / (Real.exp t / z - 1)) = Real.polylog s z ↔
       Real.Gamma s = z := by
@@ -180,8 +182,8 @@ theorem boseEinstein_inv_z_prefactor_eq_iff {s z : ℝ} (hs : 0 < s) (hz : z ∈
     right_ne_zero_of_mul hpoly.ne'
   rw [mul_left_inj' hI_ne, one_div, inv_inj, eq_comm]
 
-/-- At `s = 2` and `z = 1 / 2 ∈ (0, 1)`, the `1 / z`-prefactored Bose–Einstein integral does not
-equal `Real.polylog 2 (1 / 2)`. -/
+/-- Section 4, Equation (3) (`paper.tex:448-454`): at `s = 2` and `z = 1 / 2 ∈ (0, 1)`, the
+`1 / z`-prefactored Bose–Einstein integral does not equal `Real.polylog 2 (1 / 2)`. -/
 theorem boseEinstein_inv_z_prefactor_ne_polylog_two_half :
     Real.polylog 2 (1 / 2) ≠
       (1 / (1 / 2 : ℝ)) * ∫ t in Ioi (0 : ℝ), t ^ ((2 : ℝ) - 1) / (Real.exp t / (1 / 2) - 1) := by
@@ -191,8 +193,9 @@ theorem boseEinstein_inv_z_prefactor_ne_polylog_two_half :
   rw [show (2 : ℝ) = 1 + 1 by norm_num, Real.Gamma_add_one one_ne_zero, Real.Gamma_one] at hΓ
   norm_num at hΓ
 
-/-- Bose–Einstein integral representation of `Real.polylog s z` with prefactor `z / Γ(s)` for
-`0 < s` and `z ∈ (0, 1)` over the unscaled denominator `Real.exp t - z`. -/
+/-- Section 4, Equation (3) (`paper.tex:448-454`): Bose–Einstein integral representation of
+`Real.polylog s z` with prefactor `z / Γ(s)` for `0 < s` and `z ∈ (0, 1)` over the unscaled
+denominator `Real.exp t - z`. -/
 theorem polylog_eq_div_Gamma_mul_setIntegral_sub {s z : ℝ} (hs : 0 < s) (hz : z ∈ Ioo 0 1) :
     Real.polylog s z =
       (z / Real.Gamma s) * ∫ t in Ioi (0 : ℝ), t ^ (s - 1) / (Real.exp t - z) := by
@@ -206,7 +209,8 @@ theorem polylog_eq_div_Gamma_mul_setIntegral_sub {s z : ℝ} (hs : 0 < s) (hz : 
       div_div_eq_mul_div, mul_comm, mul_div_assoc]
   rw [hcongr, ← mul_assoc, inv_mul_eq_div]
 
-/-- Unit-argument Bose–Einstein integral representation: for every `1 < s` (including `1 < s < 2`),
+/-- Section 4, Equation (3) (`paper.tex:448-454`): unit-argument Bose–Einstein integral
+representation for every `1 < s` (including `1 < s < 2`),
 `Real.polylog s 1 = (Real.Gamma s)⁻¹ * ∫ t in Ioi 0, t ^ (s - 1) / (Real.exp t - 1)`. -/
 theorem polylog_one_eq_inv_Gamma_mul_boseEinsteinZeta {s : ℝ} (hs : 1 < s) :
     Real.polylog s 1 =
@@ -294,23 +298,23 @@ theorem quantile_polylogQuantileMeasure_neg_two {p : ℝ} (hp : p ∈ Ioo 0 1) :
   rw [quantile_polylogQuantileMeasure (-2) hp,
     Real.polylog_neg_two_eq (by rw [abs_of_pos hp.1]; exact hp.2)]
 
-/-- Closed-form quantile of `polylogQuantileMeasure (-3)` on `(0, 1)`:
-`p * (1 + 4 * p + p ^ 2) / (1 - p) ^ 4`. -/
+/-- Section 4, `Li_{-3}(z)` (`paper.tex:472`): closed-form quantile of
+`polylogQuantileMeasure (-3)` on `(0, 1)`, `p * (1 + 4 * p + p ^ 2) / (1 - p) ^ 4`. -/
 theorem quantile_polylogQuantileMeasure_neg_three {p : ℝ} (hp : p ∈ Ioo 0 1) :
     (polylogQuantileMeasure (-3)).quantile p = p * (1 + 4 * p + p ^ 2) / (1 - p) ^ 4 := by
   rw [quantile_polylogQuantileMeasure (-3) hp,
     Real.polylog_neg_three_eq (by rw [abs_of_pos hp.1]; exact hp.2)]
 
-/-- For every `z ∈ (0, 1)`, `Real.polylog (-3) z` is strictly greater than (and hence unequal to)
-`z * (1 + z ^ 2) / (1 - z) ^ 4`. -/
+/-- Section 4, `Li_{-3}(z)` (`paper.tex:472`): for every `z ∈ (0, 1)`, `Real.polylog (-3) z` is
+strictly greater than (and hence unequal to) `z * (1 + z ^ 2) / (1 - z) ^ 4`. -/
 theorem polylog_neg_three_ne_printed_formula {z : ℝ} (hz : z ∈ Ioo 0 1) :
     Real.polylog (-3) z ≠ z * (1 + z ^ 2) / (1 - z) ^ 4 := by
   rw [Real.polylog_neg_three_eq (by rw [abs_of_pos hz.1]; exact hz.2)]
   refine ne_of_gt (div_lt_div_of_pos_right ?_ (pow_pos (sub_pos.mpr hz.2) 4))
   nlinarith [hz.1, sq_pos_of_pos hz.1]
 
-/-- At `z = 1 / 2`, `Real.polylog (-3) (1 / 2)` (`= 26`) differs from
-`(1 / 2) * (1 + (1 / 2) ^ 2) / (1 - 1 / 2) ^ 4` (`= 10`). -/
+/-- Section 4, `Li_{-3}(z)` (`paper.tex:472`): at `z = 1 / 2`, `Real.polylog (-3) (1 / 2)`
+(`= 26`) differs from `(1 / 2) * (1 + (1 / 2) ^ 2) / (1 - 1 / 2) ^ 4` (`= 10`). -/
 theorem polylog_neg_three_half_ne_ten :
     Real.polylog (-3) (1 / 2) ≠ (1 / 2 : ℝ) * (1 + (1 / 2) ^ 2) / (1 - 1 / 2) ^ 4 :=
   polylog_neg_three_ne_printed_formula ⟨by norm_num, by norm_num⟩

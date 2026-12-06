@@ -58,7 +58,7 @@ All declarations live in `Papers.arxiv_2011_01034`:
 * Section 4, Remark 4.2: `remark_reg_at_beta`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory ODE Set Topology
 open scoped ContDiff
@@ -189,7 +189,7 @@ section Thresholds
 
 /-- Critical threshold speed `c^*_{p,l}` for semi-wavefronts from `1` to `β` on `[β, 1]` under
 negative-to-positive diffusivity. -/
-def thresholdPL (h D g : ℝ → ℝ) (β : ℝ) : ℝ :=
+@[expose] def thresholdPL (h D g : ℝ → ℝ) (β : ℝ) : ℝ :=
   sInf {c : ℝ | singularFlux β 1 h D g c 0 β = 0}
 
 /-- Definitional expansion of `thresholdPL`. -/
@@ -198,7 +198,7 @@ theorem thresholdPL_def (h D g : ℝ → ℝ) (β : ℝ) :
 
 /-- Critical threshold speed `c^*_{n,r}` for semi-wavefronts from `β` to `0` on `[0, β]` under
 negative-to-positive diffusivity, defined by reflection from `thresholdPL`. -/
-def thresholdNR (h D g : ℝ → ℝ) (β : ℝ) : ℝ :=
+@[expose] def thresholdNR (h D g : ℝ → ℝ) (β : ℝ) : ℝ :=
   thresholdPL (fun ρ ↦ h (1 - ρ)) (reflectDiffusivity 1 D) (reflectReaction 1 g) (1 - β)
 
 /-- Definitional expansion of `thresholdNR`. -/
@@ -208,7 +208,7 @@ theorem thresholdNR_def (h D g : ℝ → ℝ) (β : ℝ) :
 
 /-- Global wavefront threshold speed `c^*_{np} = max {c^*_{n,r}, c^*_{p,l}}` under
 negative-to-positive diffusivity. -/
-def thresholdNP (h D g : ℝ → ℝ) (β : ℝ) : ℝ :=
+@[expose] def thresholdNP (h D g : ℝ → ℝ) (β : ℝ) : ℝ :=
   max (thresholdNR h D g β) (thresholdPL h D g β)
 
 /-- Definitional expansion of `thresholdNP`. -/
@@ -365,8 +365,9 @@ theorem thresholdNR_gt_right_of_ge {f h D g : ℝ → ℝ} {β r₀ : ℝ}
   rw [show reflectReaction 1 h = fun ρ ↦ h (1 - ρ) from rfl] at h1
   simpa only [thresholdNR_def, sub_sub_cancel] using h1
 
-/-- Explicit lower and upper bounds on the global threshold `thresholdNP`, combining the
-positive-diffusivity and negative-diffusivity threshold bounds. -/
+/-- **Remark 4.1** (`BCM2_DCDS_A_rev15.tex:1237-1242`): explicit lower and upper bounds on the
+global threshold `thresholdNP`, combining the positive-diffusivity and negative-diffusivity
+threshold bounds. -/
 theorem remark_c_star_np_bounds {f h D g : ℝ → ℝ} {β : ℝ}
     (hf : IsConvectionFlux f h) (hg : IsMonostableReaction g) (hD : IsDiffusivityNP D β) :
     max (max (sSup (diffQuot f β '' Ico 0 β)) (sSup (diffQuot f β '' Ioc β 1)))
@@ -391,9 +392,10 @@ end Thresholds
 
 section SemiWavefronts
 
-/-- Existence, shift uniqueness, threshold speed bounds, limiting flux dichotomy, right-endpoint
-slope classification at `ξ_β⁻`, and classical-versus-sharp regularity at `1` for semi-wavefronts
-from `1` to `β` under negative-to-positive diffusivity. -/
+/-- **Proposition 4.1** (label: `prop:cm-dpde`, Eq. (4.1), `BCM2_DCDS_A_rev15.tex:1072-1103`):
+existence, shift uniqueness, threshold speed bounds, limiting flux dichotomy, right-endpoint slope
+classification at `ξ_β⁻`, and classical-versus-sharp regularity at `1` for semi-wavefronts from
+`1` to `β` under negative-to-positive diffusivity. -/
 theorem prop_swf_from_one_dnp {f h D g : ℝ → ℝ} {β : ℝ}
     (hf : IsConvectionFlux f h) (hg : IsMonostableReaction g) (hD : IsDiffusivityNP D β) :
     let c_pl := thresholdPL h D g β
@@ -466,9 +468,10 @@ theorem prop_swf_from_one_dnp {f h D g : ℝ → ℝ} {β : ℝ}
       rw [hd1] at hneg_sl hzero_sl
       exact ⟨ξ₁, hξ₁, hconst, hlt, isSharpAtLiteral_mono_range hsub hsharp, hneg_sl, hzero_sl⟩
 
-/-- Existence, shift uniqueness, threshold speed bounds, limiting flux dichotomy, left-endpoint
-slope classification at `ξ_β⁺`, and classical-versus-sharp regularity at `0` for semi-wavefronts
-from `β` to `0` under negative-to-positive diffusivity. -/
+/-- **Proposition 4.2** (label: `prop:D1minus`, Eq. (4.2), `BCM2_DCDS_A_rev15.tex:1144-1175`):
+existence, shift uniqueness, threshold speed bounds, limiting flux dichotomy, left-endpoint slope
+classification at `ξ_β⁺`, and classical-versus-sharp regularity at `0` for semi-wavefronts from
+`β` to `0` under negative-to-positive diffusivity. -/
 theorem prop_swf_to_zero_dnp {f h D g : ℝ → ℝ} {β : ℝ}
     (hf : IsConvectionFlux f h) (hg : IsMonostableReaction g) (hD : IsDiffusivityNP D β) :
     let c_nr := thresholdNR h D g β
@@ -720,11 +723,12 @@ private lemma exists_wavefront_dnp_of_ge {f h D g : ℝ → ℝ} {β c : ℝ}
     hφ₂.tendsto_atTop.congr' (eventually_of_mem (Ioi_mem_atTop 0) fun τ hτ ↦ (heqR hτ).symm)
   exact ⟨φ, isWavefront_of_tendsto hK hanti hbot htop⟩
 
-/-- **Global wavefront existence, shift uniqueness, and regularity under `(D_np)`**: a global
-wavefront connecting `1` to `0` at speed `c` exists (and is unique up to horizontal shift) if and
-only if `c ≥ thresholdNP h D g β`; every wavefront attains `β` at a unique point `ξ_β`, is
-strictly decreasing wherever `φ ∈ (0, 1) \ {β}`, satisfies the exact one-sided slope formulas at
-`ξ_β⁻` and `ξ_β⁺`, and obeys the classical-versus-sharp regularity dichotomy at `0` and `1`. -/
+/-- **Theorem 2.2** (label: `thm:wf2`, Eq. (2.16), `BCM2_DCDS_A_rev15.tex:584-715`): global
+wavefront existence, shift uniqueness, and regularity under `(D_np)` — a global wavefront
+connecting `1` to `0` at speed `c` exists (and is unique up to horizontal shift) if and only if
+`c ≥ thresholdNP h D g β`; every wavefront attains `β` at a unique point `ξ_β`, is strictly
+decreasing wherever `φ ∈ (0, 1) \ {β}`, satisfies the exact one-sided slope formulas at `ξ_β⁻`
+and `ξ_β⁺`, and obeys the classical-versus-sharp regularity dichotomy at `0` and `1`. -/
 theorem thm_wf_dnp {f h D g : ℝ → ℝ} {β : ℝ}
     (hf : IsConvectionFlux f h) (hg : IsMonostableReaction g) (hD : IsDiffusivityNP D β) :
     let c_pl := thresholdPL h D g β
@@ -835,8 +839,9 @@ theorem thm_wf_dnp {f h D g : ℝ → ℝ} {β : ℝ}
         exact ⟨isSharpAt_mono_domain (subset_univ _) (hsh.isSharpAt isOpen_Iio),
           ξ₁, hξ₁, hconst ξ₁ le_rfl, hlt, hconst, hsl_n, hsl_z⟩
 
-/-- A priori comparison of the one-sided slopes `φ'(ξ_β⁻)` and `φ'(ξ_β⁺)` at `φ(ξ_β) = β` across
-the four cases of wave speed `c` relative to `thresholdPL` and `thresholdNR`. -/
+/-- **Remark 4.2** (label: `rem:reg at beta`, `BCM2_DCDS_A_rev15.tex:1244-1260`): a priori
+comparison of the one-sided slopes `φ'(ξ_β⁻)` and `φ'(ξ_β⁺)` at `φ(ξ_β) = β` across the four cases
+of wave speed `c` relative to `thresholdPL` and `thresholdNR`. -/
 theorem remark_reg_at_beta {f h D g : ℝ → ℝ} {β c ξ_β : ℝ} {φ : ℝ → ℝ}
     (hf : IsConvectionFlux f h) (hg : IsMonostableReaction g) (hD : IsDiffusivityNP D β)
     (hφ : IsWavefront f D g c φ) (hξβ : φ ξ_β = β) :

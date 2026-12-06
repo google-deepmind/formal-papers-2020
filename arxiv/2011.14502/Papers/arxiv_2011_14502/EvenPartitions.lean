@@ -362,8 +362,10 @@ theorem evenBoxSolSet_sdiff_evenFracSolSet_eq {t : ℕ} (ht : 2 ≤ t) :
       intro ⟨_, _, hlt, _⟩
       exact lt_irrefl _ hlt
 
-/-- For every integer `t ≥ 2`, there are exactly two integral solutions in `evenBoxSolSet t` that
-do not satisfy `0 < y < x < t`. -/
+/-- Section 6.1, Lemma 1.1
+(`Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:666-668`, requiring
+`2 ≤ t`): for every integer `t ≥ 2`, there are exactly two integral solutions in
+`evenBoxSolSet t` that do not satisfy `0 < y < x < t`. -/
 theorem card_evenBoxSolSet_sdiff_evenFracSolSet {t : ℕ} (ht : 2 ≤ t) :
     (evenBoxSolSet t \ evenFracSolSet t).card = 2 := by
   rw [evenBoxSolSet_sdiff_evenFracSolSet_eq ht, Finset.card_pair]
@@ -554,7 +556,9 @@ private lemma evenBoxPartitions_prod_prime_pow {s : Finset ℕ}
     rw [Finset.prod_cons, Finset.prod_cons,
       evenBoxPartitions_mul_of_coprime hq_pos hs_pos hcop, ih hs_prime]
 
-/-- For every positive integer `t`, `evenBoxPartitions t` equals the product of
+/-- Section 6.1, Lemma 1.2
+(`Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:674-676`):
+for every positive integer `t`, `evenBoxPartitions t` equals the product of
 `evenBoxPartitions (p ^ t.factorization p)` over the prime factors `p` of `t`. -/
 theorem evenBoxPartitions_eq_prod_primeFactors {t : ℕ} (ht : 0 < t) :
     evenBoxPartitions t = ∏ p ∈ t.primeFactors, evenBoxPartitions (p ^ t.factorization p) := by
@@ -564,7 +568,9 @@ theorem evenBoxPartitions_eq_prod_primeFactors {t : ℕ} (ht : 0 < t) :
   conv_lhs => rw [← hprod]
   exact evenBoxPartitions_prod_prime_pow (fun _ hp ↦ Nat.prime_of_mem_primeFactors hp) _
 
-/-- For every integer `t ≥ 2`, any relaxed box solution `(x, y) ∈ evenBoxSolSet t` with
+/-- Section 6.1, Lemma 1.3
+(`Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:694-696`, requiring
+`2 ≤ t`): for every integer `t ≥ 2`, any relaxed box solution `(x, y) ∈ evenBoxSolSet t` with
 `x ≠ t - 1` shares at least one prime factor with `t`. -/
 theorem exists_prime_dvd_of_mem_evenBoxSolSet {t x y : ℕ} (ht : 2 ≤ t)
     (hmem : (x, y) ∈ evenBoxSolSet t) (hx : x ≠ t - 1) :
@@ -634,7 +640,9 @@ theorem evenBoxSolSet_of_prime {t : ℕ} (ht : t.Prime) :
         ring
     · exact ⟨by omega, le_rfl, by omega, le_rfl, by ring⟩
 
-/-- When `t` is prime, there are exactly `2` solutions in `evenBoxSolSet t`. -/
+/-- Section 6.1, Lemma 1.4
+(`Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:710-712`):
+when `t` is prime, there are exactly `2` solutions in `evenBoxSolSet t`. -/
 theorem evenBoxPartitions_of_prime {t : ℕ} (ht : t.Prime) :
     evenBoxPartitions t = 2 := by
   have ht2 : 2 ≤ t := ht.two_le
@@ -685,7 +693,9 @@ theorem evenBoxPartitions_prime_pow {p n : ℕ} (hp : p.Prime) (hn : 0 < n) :
   rw [hset, Finset.card_pair]
   omega
 
-/-- For any prime `p` and positive exponent `n`, `p ^ n` has the same number of relaxed box
+/-- Section 6.1, Lemma 1.5
+(`Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:720-722`):
+for any prime `p` and positive exponent `n`, `p ^ n` has the same number of relaxed box
 solutions as `p`. -/
 theorem evenBoxPartitions_prime_pow_eq {p n : ℕ} (hp : p.Prime) (hn : 0 < n) :
     evenBoxPartitions (p ^ n) = evenBoxPartitions p := by
@@ -728,9 +738,10 @@ theorem evenFracPartitions_int_eq {t : ℕ} (ht : 2 ≤ t) :
   push_cast at hcast
   linarith
 
-/-- Closed-form identity in `ℕ` for `t ≥ 2`: the number of even-numerator fraction partitions
-satisfies `evenFracPartitions t = 2 ^ ω(t) - 2` (with `2 ≤ 2 ^ ω(t)` guaranteed by
-`two_le_two_pow_omega`). -/
+/-- Theorem 0.5
+(`Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:332-335`,
+requiring `2 ≤ t`): closed-form identity in `ℕ` for `t ≥ 2`, `evenFracPartitions t = 2 ^ ω(t) - 2`
+(with `2 ≤ 2 ^ ω(t)` guaranteed by `two_le_two_pow_omega`). -/
 theorem evenFracPartitions_eq {t : ℕ} (ht : 2 ≤ t) :
     evenFracPartitions t = 2 ^ ω t - 2 := by
   have hbox := evenBoxPartitions_eq_evenFracPartitions_add_two ht

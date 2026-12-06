@@ -177,9 +177,9 @@ theorem exists_geometricRatio_of_dimH {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
   ⟨geometricRatioOfDimH r s₀, geometricRatioOfDimH_pos r s₀,
     geometricRatioOfDimH_lt hr0 hr1 hs₀, dimH_geometricRatioOfDimH hr0 hs₀⟩
 
-/-- Equation `(11)` (`Lemma 3.1(i)`): thin Uniform Cantor fractal
-$F_{r,0,s_0} = C_{\{\beta_n(s_0,\beta_0,0)\}}(s_0, 0)$ of Hausdorff dimension $r \in (0, 1)$
-and Lebesgue measure $0$. -/
+/-- Equation (11) (label: `eleven`, `Lemma 3.1(i)`, label: `Lemma3.1`, `main.tex:215-218`): thin
+Uniform Cantor fractal $F_{r,0,s_0} = C_{\{\beta_n(s_0,\beta_0,0)\}}(s_0, 0)$ of Hausdorff dimension
+$r \in (0, 1)$ and Lebesgue measure $0$. -/
 noncomputable def oneDimFractalZeroMeasure (r : ℝ) (s₀ : ℕ) : Set ℝ :=
   uniformCantorSet (geometricRemovingSeq s₀ (geometricRatioOfDimH r s₀) 0) s₀
 
@@ -260,9 +260,9 @@ theorem isFractal_oneDimFractalZeroMeasure {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
   rw [dimH_oneDimFractalZeroMeasure hr0 hr1 hs₀]
   exact ENNReal.ofReal_pos.mpr hr0
 
-/-- Equation `(12)` (`Lemma 3.1(ii)`): countable union
-$F_{1,0,s_0}^* = \bigcup_{n \in \mathbb{N}} F_{(n+1)/(n+2), 0, s_0}$ of thin fractals with
-Hausdorff dimension $1$, small inductive dimension $0$, and Lebesgue measure $0$. -/
+/-- Equation (12) (label: `twelve`, `Lemma 3.1(ii)`, label: `Lemma3.1`, `main.tex:222-225`):
+countable union $F_{1,0,s_0}^* = \bigcup_{n \in \mathbb{N}} F_{(n+1)/(n+2), 0, s_0}$ of thin
+fractals with Hausdorff dimension $1$, small inductive dimension $0$, and Lebesgue measure $0$. -/
 noncomputable def oneDimFractalFullDimZeroMeasure (s₀ : ℕ) : Set ℝ :=
   ⋃ n : ℕ, oneDimFractalZeroMeasure ((n + 1 : ℝ) / (n + 2 : ℝ)) s₀
 
@@ -345,7 +345,7 @@ theorem isFractal_oneDimFractalFullDimZeroMeasure {s₀ : ℕ} (hs₀ : 1 ≤ s�
   rw [dimH_oneDimFractalFullDimZeroMeasure hs₀]
   exact zero_lt_one
 
-/-- `Lemma 3.1(iii)`: fat Uniform Cantor fractal
+/-- `Lemma 3.1(iii)` (label: `Lemma3.1`, `main.tex:228`): fat Uniform Cantor fractal
 $F_{1, l/(\lfloor l \rfloor + 1), s_0} = (\lfloor l \rfloor + 1) \cdot
 C_{\{\beta_n(s_0, \beta_0, l/(\lfloor l \rfloor + 1))\}}(s_0, l/(\lfloor l \rfloor + 1))$
 with Hausdorff dimension $1$, small inductive dimension $0$, and Lebesgue measure $l > 0$. -/
@@ -465,9 +465,9 @@ theorem isFractal_oneDimFractalPosMeasure {l : ℝ} (hl0 : 0 < l) {s₀ : ℕ} (
   rw [dimH_oneDimFractalPosMeasure hl0 hs₀]
   exact zero_lt_one
 
-/-- `Lemma 3.1` (`main.tex:206-229`): for any real $0 < r \le 1$ and $l \ge 0$, there exists a
-fractal $F \subseteq \mathbb{R}$ with Hausdorff dimension $1_{\{0\}}(l) \cdot r + 1_{(0,\infty)}(l)$
-and Lebesgue measure $l$. -/
+/-- `Lemma 3.1` (label: `Lemma3.1`, label: `eleven`, label: `twelve`, `main.tex:206-229`):
+for any real $0 < r \le 1$ and $l \ge 0$, there exists a fractal $F \subseteq \mathbb{R}$ with
+Hausdorff dimension $1_{\{0\}}(l) \cdot r + 1_{(0,\infty)}(l)$ and Lebesgue measure $l$. -/
 theorem exists_fractal_real {r l : ℝ} (hr0 : 0 < r) (hr1 : r ≤ 1) (hl0 : 0 ≤ l) :
     ∃ F : Set ℝ,
       IsFractal F ∧
@@ -551,9 +551,9 @@ private lemma mem_dyadicPiece_Ioo_not_mem_other {m m' : ℕ} (hne : m' ≠ m)
       pow_le_pow_of_le_one (by positivity) (by norm_num) hle
     linarith [hsub.2]
 
-/-- Equation `(13)` (`Lemma 3.2(i)`): continuum-indexed family
-$F_{r,0}^I = \bigcup_{m \in I} (\frac{1}{2^{m+1}} F_{r,0,m+1} + \frac{1}{2^{m+1}})$
-of distinct fractals in `[0, 1]` with Hausdorff dimension $r \in (0, 1)$
+/-- Equation (13) (label: `thirteen`, `Lemma 3.2(i)`, label: `Lemma3.2`, `main.tex:241-244`):
+continuum-indexed family $F_{r,0}^I = \bigcup_{m \in I} (\frac{1}{2^{m+1}} F_{r,0,m+1} +
+\frac{1}{2^{m+1}})$ of distinct fractals in `[0, 1]` with Hausdorff dimension $r \in (0, 1)$
 and Lebesgue measure $0$. -/
 noncomputable def oneDimFractalZeroMeasureFamily (r : ℝ) (I : Set ℕ) : Set ℝ :=
   ⋃ m ∈ I, dyadicPiece m (oneDimFractalZeroMeasure r (m + 1))
@@ -682,10 +682,10 @@ theorem oneDimFractalZeroMeasureFamily_injective {r : ℝ} (hr0 : 0 < r) (hr1 : 
       exact ⟨m, hm, ⟨y, hy_mem, rfl⟩⟩
   rw [← hx_iff I₁, ← hx_iff I₂, h]
 
-/-- Equation `(14)` (`Lemma 3.2(ii)`): continuum-indexed family
-${F^*}_{1,0}^I = \bigcup_{n \in \mathbb{N}}
-(\frac{1}{2^{n+1}} F_{(n+1)/(n+2), 0}^I + \frac{1}{2^{n+1}})$
-of distinct fractals in `[0, 1]` with Hausdorff dimension $1$ and Lebesgue measure $0$. -/
+/-- Equation (14) (label: `fourteen`, `Lemma 3.2(ii)`, label: `Lemma3.2`, `main.tex:248-251`):
+continuum-indexed family ${F^*}_{1,0}^I = \bigcup_{n \in \mathbb{N}}
+(\frac{1}{2^{n+1}} F_{(n+1)/(n+2), 0}^I + \frac{1}{2^{n+1}})$ of distinct fractals in `[0, 1]`
+with Hausdorff dimension $1$ and Lebesgue measure $0$. -/
 noncomputable def oneDimFractalFullDimZeroMeasureFamily (I : Set ℕ) : Set ℝ :=
   ⋃ n : ℕ, dyadicPiece n (oneDimFractalZeroMeasureFamily ((n + 1 : ℝ) / (n + 2 : ℝ)) I)
 
@@ -867,8 +867,8 @@ $\bigcup_{m \in I} (\frac{1}{2^{m+1}} F_{1, l/(\lfloor l \rfloor + 1), m+1}
 noncomputable def oneDimFractalPosMeasureUnnorm (l : ℝ) (I : Set ℕ) : Set ℝ :=
   ⋃ m ∈ I, posDyadicPiece l m (oneDimFractalPosMeasure l (m + 1))
 
-/-- Equation `(15)` (`Lemma 3.2(iii)`): continuum-indexed family
-${F^*}^I_{1,l} = \frac{l}{\lambda_1(U_I)} \cdot U_I$ of distinct fractals
+/-- Equation (15) (label: `fiftheen`, `Lemma 3.2(iii)`, label: `Lemma3.2`, `main.tex:255-258`):
+continuum-indexed family ${F^*}^I_{1,l} = \frac{l}{\lambda_1(U_I)} \cdot U_I$ of distinct fractals
 with Hausdorff dimension $1$ and Lebesgue measure $l > 0$. -/
 noncomputable def oneDimFractalPosMeasureFamily (l : ℝ) (I : Set ℕ) : Set ℝ :=
   (l / (volume (oneDimFractalPosMeasureUnnorm l I)).toReal) • oneDimFractalPosMeasureUnnorm l I
@@ -1232,7 +1232,8 @@ theorem oneDimFractalPosMeasureFamily_injOn {l : ℝ} (hl0 : 0 < l) :
       exact ⟨m, hm, ⟨y, hy_mem, rfl⟩⟩
   rw [← hx_iff I₁, ← hx_iff I₂, hunnorm_eq]
 
-/-- `Lemma 3.2` (`main.tex:232-261`): for any real $0 < r \le 1$ and $l \ge 0$, there exists a
+/-- `Lemma 3.2` (label: `Lemma3.2`, label: `thirteen`, label: `fourteen`,
+label: `fiftheen`, `main.tex:232-261`): for any real $0 < r \le 1$ and $l \ge 0$, there exists a
 continuum (`𝔠`) of distinct fractals in $\mathbb{R}$ with Hausdorff dimension
 $1_{\{0\}}(l) \cdot r + 1_{(0,\infty)}(l)$ and Lebesgue measure $l$. -/
 theorem exists_continuum_fractals_real {r l : ℝ} (hr0 : 0 < r) (hr1 : r ≤ 1) (hl0 : 0 ≤ l) :

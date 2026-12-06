@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-2011.05246"
+  description: "Lean 4 formalization of \"Regularity and energy transfer for a nonlinear beam equation\" (arXiv:2011.05246)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Regularity and energy transfer for a nonlinear beam equation"
+    authors:
+      - "Giuseppe Maria Coclite"
+      - "Giuseppe Fanizza"
+      - "Francesco Maddalena"
+    id: "https://arxiv.org/abs/2011.05246"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC0-1.0"
+    license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
+    author_endorsement: "not-contacted"
+    year: 2020
+    url: "https://arxiv.org/abs/2011.05246"
+    source_category: "arxiv"
+    arxiv: "2011.05246"
+    arxiv_version: "v1"
+    submitted_date: "2020-11-10"
+    doi: "10.1016/j.aml.2020.106959"
+    venue: "Applied Mathematics Letters Volume 115, May 2021, 106959"
+
+classification:
+  arxiv:
+    - "math.AP"
+    - "math-ph"
+    - "math.MP"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Gidon Ernst, "A Complete Approach to Loop
-   Verification with Invariants and Summaries", arXiv:2010.05812,
+   Verification with Invariants and Summaries", arXiv:2010.05812v1,
    https://arxiv.org/abs/2010.05812. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Mathlib.Order.FixedPoints
 # Relational Semantics of Loops and Hoare Triples
 
 This module formalizes Section 3.1 (`sec:preliminaries`, `main.tex:679-729`) of Gidon Ernst,
-"A Complete Approach to Loop Verification with Invariants and Summaries" (`arXiv:2010.05812`).
+"A Complete Approach to Loop Verification with Invariants and Summaries" (`arXiv:2010.05812v1`).
 
 ## Main definitions
 

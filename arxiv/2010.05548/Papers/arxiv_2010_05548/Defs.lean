@@ -44,7 +44,7 @@ on generalized f.pk-space form and hypersurfaces of generalized f.pk-space form"
   (`main.tex:146-162`).
 - Generalized `f.pk`-space forms, constant `φ`-sectional curvature
   `c = F₁ + 3 F₂`, `S`-space forms (`Remark 3.2`), generalized Sasakian/Kenmotsu/cosymplectic
-  reductions for `s = 1` (`Remark 3.3`), and parallel bilinear tensor commutator `\label{eq-H}`
+  reductions for `s = 1` (`Remark 3.3`), and parallel bilinear tensor commutator Eq. `(3.2)`
   (`main.tex:173-219`).
 - Pseudo-Ricci-symmetric, Ricci-symmetric, Ricci-semisymmetric, and Ricci-flat predicates
   reusing `PaperLib.Geometry.Riemannian.ParallelBilinearTensor`.
@@ -826,7 +826,7 @@ variable
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- Equation `\label{eq-H}` (`main.tex:217-219`): any parallel
+/-- Equation `(3.2)` (`main.tex:217-219`): any parallel
 `(0, 2)`-tensor `H` satisfies `H(R(u, v)w, z) + H(w, R(u, v)z) = 0`. -/
 theorem IsParallelBilinear.curvature_eq_zero
     {H : (x : M) → TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ}

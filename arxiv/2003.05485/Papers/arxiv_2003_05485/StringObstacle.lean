@@ -68,18 +68,19 @@ with the repaired value of $s$.
 ## Source correspondence
 
 * `FazioNTMFree2019.tex`, Section 3 (lines 170–217) and `TAB1.tex`:
-  * `\label{eq:free:string}`: `stringObstacleOmega`, `stringTotalLength`, `stringTotalLength_sq_gt`.
-  * `\label{eq:exact}`: `stringExactFreeBoundary`, `stringExactProfile`,
+  * Equation `(3.1)` (lines 172–176): `stringObstacleOmega`, `stringTotalLength`,
+    `stringTotalLength_sq_gt`.
+  * Equation `(3.2)` (lines 185–189): `stringExactFreeBoundary`, `stringExactProfile`,
     `isSecondOrderFreeBVPSol_stringExact`, `isSecondOrderFreeBVPSol_stringObstacle_unique`,
     `existsUnique_isSecondOrderFreeBVPSol_stringObstacle`, `isAuxBackwardIVPSol_stringObstacle`.
-  * `\label{eq:exactdu}`: `stringExactInitSlope`, `derivWithin_stringExactProfile_zero`,
+  * Equation `(3.3)` (line 192): `stringExactInitSlope`, `derivWithin_stringExactProfile_zero`,
     `stringExactInitSlope_eq_exp`, `stringExactInitSlope_eq_neg_sqrt`.
-  * `\label{eq:ex}` and `\label{Fazio:Iacono:tb}` (`TAB1.tex`): `stringBenchmark_initSlope_approx`,
+  * Equation `(3.4)` (line 196) and Table 1 (`TAB1.tex`): `stringBenchmark_initSlope_approx`,
     `stringBenchmark_freeBoundary_bounds`, `stringBenchmark_freeBoundary_approx`,
     `stringBenchmark_freeBoundary_printed_discrepancy`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Function Metric Set
 open scoped Interval NNReal Topology
@@ -90,7 +91,7 @@ namespace Papers.arxiv_2003_05485
 
 /-- Nonlinear curvature right-hand side $\Omega_\theta(u, v) = \theta \sqrt{1 + v^2}$ governing the
 equilibrium profile of a uniform string under gravity above a flat obstacle. -/
-noncomputable def stringObstacleOmega (θ : ℝ) (_u v : ℝ) : ℝ :=
+@[expose] noncomputable def stringObstacleOmega (θ : ℝ) (_u v : ℝ) : ℝ :=
   θ * Real.sqrt (1 + v ^ 2)
 
 /-- Defining equation for `stringObstacleOmega`. -/
@@ -130,7 +131,7 @@ private lemma exists_lipschitzOnWith_stringObstacleOmega (θ : ℝ) :
 /-- Exact detached free boundary
 $s(\theta, u_0) = \theta^{-1} \ln\bigl(\theta u_0 + 1 + \sqrt{(\theta u_0 + 1)^2 - 1}\bigr)$
 for the string obstacle problem. -/
-noncomputable def stringExactFreeBoundary (θ u₀ : ℝ) : ℝ :=
+@[expose] noncomputable def stringExactFreeBoundary (θ u₀ : ℝ) : ℝ :=
   θ⁻¹ * Real.log (θ * u₀ + 1 + Real.sqrt ((θ * u₀ + 1) ^ 2 - 1))
 
 /-- Defining equation for `stringExactFreeBoundary`. -/
@@ -147,7 +148,7 @@ lemma stringExactFreeBoundary_apply (θ u₀ : ℝ) :
 
 /-- Exact catenary displacement profile $u(x) = \theta^{-1} (\cosh(\theta(x - s)) - 1)$ for the
 string obstacle problem with detachment point $s$. -/
-noncomputable def stringExactProfile (θ s x : ℝ) : ℝ :=
+@[expose] noncomputable def stringExactProfile (θ s x : ℝ) : ℝ :=
   θ⁻¹ * (Real.cosh (θ * (x - s)) - 1)
 
 /-- Defining equation for `stringExactProfile`. -/
@@ -161,7 +162,7 @@ lemma stringExactProfile_apply (θ s x : ℝ) :
   rfl
 
 /-- Exact initial slope $\sinh(-\theta s)$ of the catenary obstacle profile at $x = 0$. -/
-noncomputable def stringExactInitSlope (θ s : ℝ) : ℝ :=
+@[expose] noncomputable def stringExactInitSlope (θ s : ℝ) : ℝ :=
   Real.sinh (-θ * s)
 
 /-- Defining equation for `stringExactInitSlope`. -/
@@ -419,7 +420,7 @@ theorem isAuxBackwardIVPSol_stringObstacle {θ u₀ : ℝ} (hθ : 0 < θ) (hu₀
 /-- Total Euclidean length
 $L = \int_0^s \sqrt{1 + u'(x)^2}\,\mathrm{d}x + (b - s)$ of the string profile extending flat along
 the obstacle on $[s, b]$. -/
-noncomputable def stringTotalLength (θ s b : ℝ) : ℝ :=
+@[expose] noncomputable def stringTotalLength (θ s b : ℝ) : ℝ :=
   (∫ x in (0 : ℝ)..s, Real.sqrt (1 + (deriv (stringExactProfile θ s) x) ^ 2)) + (b - s)
 
 /-- Defining equation for `stringTotalLength`. -/
@@ -546,7 +547,7 @@ theorem stringTotalLength_sq_gt {θ u₀ b : ℝ} (hθ : 0 < θ) (hu₀ : 0 < u�
     linarith
   exact htri.trans_lt (pow_lt_pow_left₀ hsum_lt hsum_pos two_ne_zero)
 
-/-! ### Nine-Decimal Benchmark Verification and Errata Counterexample (`θ = 1 / 10`, `u₀ = 1`) -/
+/-! ### Nine-Decimal Benchmark and Printed-Value Discrepancy (`θ = 1 / 10`, `u₀ = 1`) -/
 
 /-- Exact radical value $-\sqrt{21} / 10$ of the initial slope at $\theta = 1 / 10$, $u_0 = 1$. -/
 theorem stringBenchmark_initSlope_eq :
@@ -659,7 +660,7 @@ theorem stringBenchmark_freeBoundary_approx :
   rw [abs_lt]
   constructor <;> linarith
 
-/-- **Errata Counterexample for the Printed Free Boundary `4.356825433`**: at $\theta = 1 / 10$
+/-- **Printed-Value Discrepancy for `4.356825433`**: at $\theta = 1 / 10$
 and $u_0 = 1$, `stringExactFreeBoundary (1 / 10) 1` differs from the printed string `4.356825433`
 by more than $0.07$. -/
 theorem stringBenchmark_freeBoundary_printed_discrepancy :

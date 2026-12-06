@@ -28,13 +28,16 @@ Thiago Bergamaschi, *Simulated Quantum Annealing is Efficient on the Spike Hamil
 literal copying typo `π(Ω_G) ≥ 1 - 3 a² ρ̃ θ π(Ω_θ)` in `main.tex:243`.
 
 - `omegaThetaSet`: the low-ratio bad set `Ω_θ = {x : π(x) ≤ θ π̃(x)}`.
+- `CanonicalFlowOn` and `HasFlowCongestionOn`: multi-commodity canonical flows routed inside
+  a subset `H` connecting pairs in `G` and their length-weighted congestion bound `ρ`.
 - `most_paths_comparison_two_hop`: produces `G ⊆ Ω \ Ω_θ` with
   `π(G) ≥ 1 - π(Ω_θ) - 3 a² ρ̃ π̃(Ω_θ)` and the two-hop Poincaré inequality over edges in
   `Ω \ Ω_θ` with constant `12 R a² ρ̃ θ⁻¹ ≤ 16 R a² ρ̃ θ⁻¹`.
-- `most_paths_comparison_pruned_conductance`: submodular conductance pruning of `Ω \ Ω_θ` yielding
-  a single subset `G' ⊆ Ω \ Ω_θ` with `π(G') ≥ 1 - π(Ω_θ) - 6 a² ρ̃ π̃(Ω_θ)` whose internal cut
-  conductance satisfies `Q(S, G' \ S) ≥ (1 / (16 ρ₀)) π(S)` for every `S ⊆ G'` with
-  `π(S) ≤ π(G') / 2`.
+- `most_paths_comparison_pruned_conductance` and `most_paths_comparison_pruned_conductance_of_lt`:
+  submodular conductance pruning of `Ω \ Ω_θ` yielding a single subset `G' ⊆ Ω \ Ω_θ` with
+  `π(G') ≥ 1 - π(Ω_θ) - 6 a² ρ̃ π̃(Ω_θ)` and internal cut conductance lower bound (both under
+  `π(Ω_θ) + 6 a² ρ̃ π̃(Ω_θ) ≤ 1/6` with constant `1/(16 ρ₀)` and under the relaxed threshold
+  `π(Ω_θ) + 12 a² ρ̃ π̃(Ω_θ) < 1`).
 - `most_paths_comparison_witness`: concrete non-degenerate 3-state witness inhabiting all
   hypotheses of the repaired theorems.
 -/
@@ -217,6 +220,79 @@ private theorem sum_pi_hitting_le {S : Type*} [Fintype S] [DecidableEq S]
         nlinarith
     _ = a ^ 2 * ρtilde * ∑ v ∈ B, (πtilde v).toReal := by ring
 
+/-! ### Multi-Commodity Canonical Flows -/
+
+/-- A multi-commodity canonical flow for `P` connecting every pair `(x, y) ∈ G × G` by a
+probability-weighted collection of simple `P`-adjacent paths contained in `H`. -/
+@[ext]
+structure CanonicalFlowOn {S : Type*} (P : Cslib.Probability.MarkovChain S)
+    (G H : Finset S) where
+  /-- Weighted list of paths `(w, p)` routing between `x` and `y`. -/
+  flow : S → S → List (ℝ × List S)
+  /-- Every path weight is nonnegative. -/
+  nonneg : ∀ x ∈ G, ∀ y ∈ G, ∀ pw ∈ flow x y, 0 ≤ pw.1
+  /-- Weights for each pair `(x, y) ∈ G × G` sum to `1`. -/
+  sum_one : ∀ x ∈ G, ∀ y ∈ G, ((flow x y).map Prod.fst).sum = 1
+  /-- Every path for `(x, y)` starts at `x`. -/
+  head_eq : ∀ x ∈ G, ∀ y ∈ G, ∀ pw ∈ flow x y, pw.2.head? = some x
+  /-- Every path for `(x, y)` ends at `y`. -/
+  last_eq : ∀ x ∈ G, ∀ y ∈ G, ∀ pw ∈ flow x y, pw.2.getLast? = some y
+  /-- Every vertex along any flow path lies in `H`. -/
+  mem_sub : ∀ x ∈ G, ∀ y ∈ G, ∀ pw ∈ flow x y, ∀ v ∈ pw.2, v ∈ H
+  /-- Every directed edge along any flow path has positive transition probability in `P`. -/
+  adj : ∀ x ∈ G, ∀ y ∈ G, ∀ pw ∈ flow x y, ∀ e ∈ pathEdges pw.2, P e.1 e.2 ≠ 0
+  /-- Every flow path is simple (no repeated vertices). -/
+  nodup : ∀ x ∈ G, ∀ y ∈ G, ∀ pw ∈ flow x y, pw.2.Nodup
+
+/-- Sinclair's length-weighted edge congestion bound `ρ` for a multi-commodity canonical flow `F`
+connecting pairs in `G` via paths inside `H`. -/
+@[expose] def HasFlowCongestionOn {S : Type*} [DecidableEq S]
+    (P : Cslib.Probability.MarkovChain S) (π : PMF S) (G H : Finset S)
+    (F : CanonicalFlowOn P G H) (ρ : ℝ) : Prop :=
+  ∀ u ∈ H, ∀ v ∈ H, u ≠ v → P u v ≠ 0 →
+    ∑ x ∈ G, ∑ y ∈ G,
+      ((F.flow x y).map fun pw ↦
+        if (u, v) ∈ pathEdges pw.2 then
+          pw.1 * (π x).toReal * (π y).toReal * (pathLen pw.2 : ℝ)
+        else 0).sum ≤
+      ρ * (π u).toReal * (P u v).toReal
+
+/-- Any single-path canonical paths system `Γ` on `G` induces a unit-weight multi-commodity
+canonical flow inside `G`. -/
+def CanonicalFlowOn.ofCanonicalPaths {S : Type*} {P : Cslib.Probability.MarkovChain S}
+    {G : Finset S} (Γ : CanonicalPathsOn P G) : CanonicalFlowOn P G G where
+  flow x y := [(1, Γ.path x y)]
+  nonneg _ _ _ _ pw hpw := by
+    rw [List.mem_singleton.mp hpw]
+    norm_num
+  sum_one _ _ _ _ := by simp
+  head_eq x hx y hy pw hpw := by
+    rw [List.mem_singleton.mp hpw]
+    exact Γ.head_eq x hx y hy
+  last_eq x hx y hy pw hpw := by
+    rw [List.mem_singleton.mp hpw]
+    exact Γ.last_eq x hx y hy
+  mem_sub x hx y hy pw hpw v hv := by
+    rw [List.mem_singleton.mp hpw] at hv
+    exact Γ.mem_sub x hx y hy v hv
+  adj x hx y hy pw hpw e he := by
+    rw [List.mem_singleton.mp hpw] at he
+    exact Γ.adj x hx y hy e he
+  nodup x hx y hy pw hpw := by
+    rw [List.mem_singleton.mp hpw]
+    exact Γ.nodup x hx y hy
+
+/-- A single-path canonical paths system with congestion `ρ` induces a multi-commodity canonical
+flow with the same congestion `ρ`. -/
+theorem hasFlowCongestionOn_ofCanonicalPaths {S : Type*} [DecidableEq S]
+    {P : Cslib.Probability.MarkovChain S} {π : PMF S} {G : Finset S}
+    {Γ : CanonicalPathsOn P G} {ρ : ℝ} (hΓ : HasPathCongestionOn P π G Γ ρ) :
+    HasFlowCongestionOn P π G G (CanonicalFlowOn.ofCanonicalPaths Γ) ρ := by
+  intro u hu v hv huv hP
+  simp only [CanonicalFlowOn.ofCanonicalPaths, List.map_cons,
+    List.map_nil, List.sum_cons, List.sum_nil, add_zero, one_mul]
+  exact hΓ u hu v hv huv hP
+
 /-! ### Repaired Theorem 3.1: Two-Hop Comparison and Pruned Internal Conductance -/
 
 /-- **Repaired Theorem 3.1 (Most-Paths Comparison Method — Two-Hop Poincaré Bound,
@@ -229,7 +305,7 @@ there exists `G ⊆ Ω \ Ω_θ` such that
 2. for every observable `f : S → ℝ`,
    `∑_{x,y ∈ G} π(x) π(y) (f x - f y)²` is bounded above by
    `12 (R a² ρ̃ θ⁻¹) π(G) ∑_{u,v ∈ Ω₀} π(u) P(u, v) (f u - f v)²`
-   (with constant `12 ≤ 16`, matching Eq. (245)). -/
+   (with constant `12 ≤ 16`, matching Eq. (21), `main.tex:245`). -/
 theorem most_paths_comparison_two_hop {S : Type*} [Fintype S] [DecidableEq S]
     {P Ptilde : Cslib.Probability.MarkovChain S} {π πtilde : PMF S}
     (hrev_tilde : Ptilde.IsReversible πtilde)
@@ -878,6 +954,212 @@ theorem most_paths_comparison_pruned_conductance {S : Type*} [Fintype S] [Decida
         have h4 : (pG / 16) * ∑ x ∈ U', (π x).toReal ≤ (1 / 16) * 1 :=
           mul_le_mul (by linarith) hU'_le1
             (Finset.sum_nonneg fun _ _ ↦ ENNReal.toReal_nonneg) (by norm_num)
+        linarith
+      exact h1.trans_le h3
+    linarith [hprod_ge, hcut_U', hupper]
+
+/-- **Repaired Theorem 3.1 (Pruned Internal Conductance under `π(Ω_θ) + 12 a² ρ̃ π̃(Ω_θ) < 1`)**:
+Relaxes the bad-set threshold of `most_paths_comparison_pruned_conductance` from
+`π(Ω_θ) + 6 a² ρ̃ π̃(Ω_θ) ≤ 1 / 6` to `m := 1 - π(Ω_θ) - 12 a² ρ̃ π̃(Ω_θ) > 0`, yielding
+`G' ⊆ Ω \ Ω_θ` with `π(G') ≥ 1 - π(Ω_θ) - 6 a² ρ̃ π̃(Ω_θ)` and internal conductance at least
+`m² / (4 ρ₀)` where `ρ₀ = 12 R a² ρ̃ θ⁻¹`. -/
+theorem most_paths_comparison_pruned_conductance_of_lt {S : Type*} [Fintype S] [DecidableEq S]
+    {P Ptilde : Cslib.Probability.MarkovChain S} {π πtilde : PMF S}
+    (hrev : P.IsReversible π) (hrev_tilde : Ptilde.IsReversible πtilde)
+    {a θ R ρtilde : ℝ} (ha_pos : 0 < a) (hθ_pos : 0 < θ) (hR_pos : 0 < R) (hρ_pos : 0 < ρtilde)
+    (ha : ∀ x : S, (π x).toReal ≤ a * (πtilde x).toReal)
+    (hR : ∀ u ∈ Finset.univ \ omegaThetaSet π πtilde θ,
+      ∀ v ∈ Finset.univ \ omegaThetaSet π πtilde θ,
+      (Ptilde u v).toReal ≤ R * (P u v).toReal)
+    {Γ : CanonicalPathsOn Ptilde Finset.univ}
+    (hcong : HasPathCongestionOn Ptilde πtilde Finset.univ Γ ρtilde)
+    (hsmall : (∑ x ∈ omegaThetaSet π πtilde θ, (π x).toReal) +
+      12 * a ^ 2 * ρtilde * (∑ x ∈ omegaThetaSet π πtilde θ, (πtilde x).toReal) < 1) :
+    let Ωθ := omegaThetaSet π πtilde θ
+    let Ω0 := Finset.univ \ Ωθ
+    let ρ0 := 12 * (R * a ^ 2 * ρtilde * θ⁻¹)
+    let m := 1 - (∑ x ∈ Ωθ, (π x).toReal) - 12 * a ^ 2 * ρtilde * (∑ x ∈ Ωθ, (πtilde x).toReal)
+    ∃ G' : Finset S, G' ⊆ Ω0 ∧
+      1 - (∑ x ∈ Ωθ, (π x).toReal) - 6 * a ^ 2 * ρtilde * (∑ x ∈ Ωθ, (πtilde x).toReal) ≤
+        ∑ x ∈ G', (π x).toReal ∧
+      ∀ A : Finset S, A ⊆ G' →
+        ∑ x ∈ A, (π x).toReal ≤ (∑ x ∈ G', (π x).toReal) / 2 →
+        (m ^ 2 / (4 * ρ0)) * (∑ x ∈ A, (π x).toReal) ≤
+          ∑ u ∈ A, ∑ v ∈ G' \ A, (π u).toReal * (P u v).toReal := by
+  classical
+  set Ωθ : Finset S := omegaThetaSet π πtilde θ
+  set Ω0 : Finset S := Finset.univ \ Ωθ
+  set ρ0 : ℝ := 12 * (R * a ^ 2 * ρtilde * θ⁻¹)
+  have hρ0_pos : 0 < ρ0 := by positivity
+  obtain ⟨G, hG_sub, hG_mass, _, hpoinc⟩ :=
+    most_paths_comparison_two_hop hrev_tilde ha_pos.le hθ_pos hρ_pos.le ha hR hcong
+  set pθ : ℝ := ∑ x ∈ Ωθ, (π x).toReal
+  set p0 : ℝ := ∑ x ∈ Ω0, (π x).toReal
+  set pG : ℝ := ∑ x ∈ G, (π x).toReal
+  set δ : ℝ := ∑ x ∈ Ω0 \ G, (π x).toReal
+  set m : ℝ := 1 - pθ - 12 * a ^ 2 * ρtilde * (∑ x ∈ Ωθ, (πtilde x).toReal)
+  have hpθ_nn : 0 ≤ pθ := Finset.sum_nonneg fun _ _ ↦ ENNReal.toReal_nonneg
+  have hθt_nn : 0 ≤ ∑ x ∈ Ωθ, (πtilde x).toReal :=
+    Finset.sum_nonneg fun _ _ ↦ ENNReal.toReal_nonneg
+  have hm_pos : 0 < m := by linarith
+  have hm_le1 : m ≤ 1 := by
+    have hnonneg : 0 ≤ 12 * a ^ 2 * ρtilde * ∑ x ∈ Ωθ, (πtilde x).toReal := by positivity
+    linarith
+  have hp0_eq : p0 = 1 - pθ := by
+    have ht := Cslib.Probability.PMF.sum_toReal π
+    rw [← Finset.sum_add_sum_compl Ωθ (fun x ↦ (π x).toReal)] at ht
+    have hc : Ωθᶜ = Ω0 := by ext x; simp [Ω0]
+    rw [hc] at ht
+    linarith
+  have hδ_eq : δ = p0 - pG := Finset.sum_sdiff_eq_sub hG_sub
+  have hδ_le : δ ≤ 3 * a ^ 2 * ρtilde * (∑ x ∈ Ωθ, (πtilde x).toReal) := by linarith
+  have hδ_nn : 0 ≤ δ := Finset.sum_nonneg fun _ _ ↦ ENNReal.toReal_nonneg
+  have hp0_le1 : p0 ≤ 1 := by linarith
+  have hpG_le1 : pG ≤ 1 := by linarith
+  have hm_le_sub : m ≤ p0 - 4 * δ := by linarith
+  have hpG_pos : 0 < pG := by linarith
+  have hcut : ∀ U : Finset S, U ⊆ Ω0 →
+      (∑ x ∈ U ∩ G, (π x).toReal) * (∑ x ∈ G \ U, (π x).toReal) ≤
+        ρ0 * pG * ∑ u ∈ U, ∑ v ∈ Ω0 \ U, (π u).toReal * (P u v).toReal :=
+    fun _ hU ↦ cut_lower_bound_of_two_hop hrev hpoinc hU
+  set c : ℝ := m ^ 2 / (4 * ρ0)
+  let cands : Finset (Finset S) := Ω0.powerset.filter fun U ↦
+    ∑ x ∈ U, (π x).toReal ≤ p0 / 2 ∧
+      ∑ u ∈ U, ∑ v ∈ Ω0 \ U, (π u).toReal * (P u v).toReal ≤ c * ∑ x ∈ U, (π x).toReal
+  have hne_cands : cands.Nonempty := by
+    refine ⟨∅, Finset.mem_filter.mpr ⟨Finset.empty_mem_powerset Ω0, ?_, ?_⟩⟩
+    · simp only [Finset.sum_empty]; linarith
+    · simp
+  obtain ⟨U, hU_mem, hU_max⟩ := Finset.exists_max_image cands Finset.card hne_cands
+  have hU_sub : U ⊆ Ω0 := Finset.mem_powerset.mp (Finset.mem_filter.mp hU_mem).1
+  have hU_half : ∑ x ∈ U, (π x).toReal ≤ p0 / 2 := (Finset.mem_filter.mp hU_mem).2.1
+  have hU_cut :
+      ∑ u ∈ U, ∑ v ∈ Ω0 \ U, (π u).toReal * (P u v).toReal ≤ c * ∑ x ∈ U, (π x).toReal :=
+    (Finset.mem_filter.mp hU_mem).2.2
+  have hU_split :
+      (∑ x ∈ U, (π x).toReal) = (∑ x ∈ U ∩ G, (π x).toReal) + ∑ x ∈ U \ G, (π x).toReal :=
+    (sum_inter_add_sum_sdiff U G (fun x ↦ (π x).toReal)).symm
+  have hUdiffG_le : ∑ x ∈ U \ G, (π x).toReal ≤ δ :=
+    Finset.sum_le_sum_of_subset_of_nonneg (Finset.sdiff_subset_sdiff hU_sub subset_rfl)
+      fun _ _ _ ↦ ENNReal.toReal_nonneg
+  have hGdiffU_eq : (∑ x ∈ G \ U, (π x).toReal) = pG - ∑ x ∈ U ∩ G, (π x).toReal := by
+    have h1 := sum_inter_add_sum_sdiff G U (fun x ↦ (π x).toReal)
+    rw [Finset.inter_comm] at h1
+    linarith
+  have hUG_le_U : ∑ x ∈ U ∩ G, (π x).toReal ≤ ∑ x ∈ U, (π x).toReal :=
+    Finset.sum_le_sum_of_subset_of_nonneg Finset.inter_subset_left fun _ _ _ ↦ ENNReal.toReal_nonneg
+  have hGdiffU_ge : m / 2 ≤ ∑ x ∈ G \ U, (π x).toReal := by linarith
+  have hU_bound : ∑ x ∈ U, (π x).toReal ≤ 2 * δ := by
+    have h1 := hcut U hU_sub
+    have hUG_nn : 0 ≤ ∑ x ∈ U ∩ G, (π x).toReal := Finset.sum_nonneg fun _ _ ↦ ENNReal.toReal_nonneg
+    have h2 : (m / 2) * ∑ x ∈ U ∩ G, (π x).toReal ≤
+        (∑ x ∈ U ∩ G, (π x).toReal) * ∑ x ∈ G \ U, (π x).toReal :=
+      mul_le_mul_of_nonneg_left hGdiffU_ge hUG_nn |> le_trans (le_of_eq (mul_comm _ _))
+    have hU_nn : 0 ≤ ∑ x ∈ U, (π x).toReal := Finset.sum_nonneg fun _ _ ↦ ENNReal.toReal_nonneg
+    have hm2_le : m ^ 2 ≤ m := by nlinarith
+    have h3 : ρ0 * pG * ∑ u ∈ U, ∑ v ∈ Ω0 \ U, (π u).toReal * (P u v).toReal ≤
+        (m / 4) * ∑ x ∈ U, (π x).toReal := by
+      have h4 : ρ0 * pG * ∑ u ∈ U, ∑ v ∈ Ω0 \ U, (π u).toReal * (P u v).toReal ≤
+          ρ0 * pG * (c * ∑ x ∈ U, (π x).toReal) :=
+        mul_le_mul_of_nonneg_left hU_cut (by positivity)
+      have h5 : ρ0 * pG * c = pG * m ^ 2 / 4 := by dsimp only [c]; field_simp [hρ0_pos.ne']
+      rw [← mul_assoc, h5] at h4
+      have h6 : pG * m ^ 2 / 4 ≤ m / 4 := by
+        have h6a : pG * m ^ 2 ≤ m :=
+          (mul_le_of_le_one_left (sq_nonneg m) hpG_le1).trans hm2_le
+        linarith
+      exact h4.trans (mul_le_mul_of_nonneg_right h6 hU_nn)
+    have hle4 : (m / 2) * ∑ x ∈ U ∩ G, (π x).toReal ≤ (m / 4) * ∑ x ∈ U, (π x).toReal :=
+      h2.trans (h1.trans h3)
+    have hUG_half : 2 * ∑ x ∈ U ∩ G, (π x).toReal ≤ ∑ x ∈ U, (π x).toReal := by
+      have hpos4 : 0 < m / 4 := by positivity
+      have : (m / 4) * (2 * ∑ x ∈ U ∩ G, (π x).toReal) ≤ (m / 4) * ∑ x ∈ U, (π x).toReal := by
+        linarith
+      exact le_of_mul_le_mul_left this hpos4
+    linarith
+  let G' : Finset S := Ω0 \ U
+  have hG'_sub : G' ⊆ Ω0 := Finset.sdiff_subset
+  have hG'_mass_eq : ∑ x ∈ G', (π x).toReal = p0 - ∑ x ∈ U, (π x).toReal :=
+    Finset.sum_sdiff_eq_sub hU_sub
+  have hG'_mass :
+      1 - pθ - 6 * a ^ 2 * ρtilde * (∑ x ∈ Ωθ, (πtilde x).toReal) ≤ ∑ x ∈ G', (π x).toReal := by
+    linarith [hG'_mass_eq, hp0_eq, hU_bound, hδ_le]
+  refine ⟨G', hG'_sub, hG'_mass, fun A hA_sub hA_half ↦ ?_⟩
+  by_contra hlt
+  push Not at hlt
+  have hA_ne : A.Nonempty := by
+    by_contra hemp
+    rw [Finset.not_nonempty_iff_eq_empty] at hemp
+    subst hemp; simp at hlt
+  have hdisj : Disjoint U A := Finset.disjoint_of_subset_right hA_sub Finset.disjoint_sdiff
+  let U' : Finset S := U ∪ A
+  have hU'_sub : U' ⊆ Ω0 := Finset.union_subset hU_sub (hA_sub.trans hG'_sub)
+  have hU'_mass : ∑ x ∈ U', (π x).toReal = (∑ x ∈ U, (π x).toReal) + ∑ x ∈ A, (π x).toReal :=
+    Finset.sum_union hdisj
+  have hU'_compl : Ω0 \ U' = G' \ A := by
+    ext x; simp only [U', G', Finset.mem_sdiff, Finset.mem_union, not_or]; tauto
+  have hU'_cut :
+      ∑ u ∈ U', ∑ v ∈ Ω0 \ U', (π u).toReal * (P u v).toReal < c * ∑ x ∈ U', (π x).toReal := by
+    rw [Finset.sum_union hdisj, hU'_compl]
+    have hsub1 :
+        ∑ u ∈ U, ∑ v ∈ G' \ A, (π u).toReal * (P u v).toReal ≤
+          ∑ u ∈ U, ∑ v ∈ Ω0 \ U, (π u).toReal * (P u v).toReal :=
+      Finset.sum_le_sum fun _ _ ↦
+        Finset.sum_le_sum_of_subset_of_nonneg (Finset.sdiff_subset (s := G'))
+          fun _ _ _ ↦ mul_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg
+    rw [hU'_mass, mul_add]
+    linarith [hsub1, hU_cut, hlt]
+  by_cases hU'_half : ∑ x ∈ U', (π x).toReal ≤ p0 / 2
+  · have hU'_mem : U' ∈ cands :=
+      Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr hU'_sub, hU'_half, hU'_cut.le⟩
+    have hcard_le : U'.card ≤ U.card := hU_max U' hU'_mem
+    have hcard_gt : U.card < U'.card := by
+      rw [Finset.card_union_of_disjoint hdisj]
+      have := hA_ne.card_pos; omega
+    omega
+  · push Not at hU'_half
+    have hU'_G_ge : m / 2 ≤ ∑ x ∈ U' ∩ G, (π x).toReal := by
+      have hsp := sum_inter_add_sum_sdiff U' G (fun x ↦ (π x).toReal)
+      have hdiff : ∑ x ∈ U' \ G, (π x).toReal ≤ δ :=
+        Finset.sum_le_sum_of_subset_of_nonneg (Finset.sdiff_subset_sdiff hU'_sub subset_rfl)
+          fun _ _ _ ↦ ENNReal.toReal_nonneg
+      linarith
+    have hGdiffU'_ge : m / 2 ≤ ∑ x ∈ G \ U', (π x).toReal := by
+      have hcompl_ge : (p0 - 2 * δ) / 2 ≤ ∑ x ∈ Ω0 \ U', (π x).toReal := by
+        rw [Finset.sum_sdiff_eq_sub hU'_sub]
+        linarith [hU'_mass, hA_half, hG'_mass_eq, hU_bound]
+      have hsp := sum_inter_add_sum_sdiff (Ω0 \ U') G (fun x ↦ (π x).toReal)
+      have heq : (Ω0 \ U') ∩ G = G \ U' := by
+        ext x; simp only [Finset.mem_inter, Finset.mem_sdiff]
+        exact ⟨fun ⟨⟨_, h2⟩, h3⟩ ↦ ⟨h3, h2⟩, fun ⟨h1, h2⟩ ↦ ⟨⟨hG_sub h1, h2⟩, h1⟩⟩
+      have hdiff : ∑ x ∈ (Ω0 \ U') \ G, (π x).toReal ≤ δ :=
+        Finset.sum_le_sum_of_subset_of_nonneg
+          (Finset.sdiff_subset_sdiff Finset.sdiff_subset subset_rfl)
+          fun _ _ _ ↦ ENNReal.toReal_nonneg
+      rw [heq] at hsp
+      linarith
+    have hcut_U' := hcut U' hU'_sub
+    have hprod_ge : m ^ 2 / 4 ≤
+        (∑ x ∈ U' ∩ G, (π x).toReal) * (∑ x ∈ G \ U', (π x).toReal) := by
+      calc m ^ 2 / 4 = (m / 2) * (m / 2) := by ring
+        _ ≤ (∑ x ∈ U' ∩ G, (π x).toReal) * (∑ x ∈ G \ U', (π x).toReal) :=
+          mul_le_mul hU'_G_ge hGdiffU'_ge (by positivity) (by linarith)
+    have hU'_le1 : ∑ x ∈ U', (π x).toReal ≤ 1 := by
+      calc ∑ x ∈ U', (π x).toReal
+          ≤ ∑ x : S, (π x).toReal := Finset.sum_le_univ_sum_of_nonneg fun _ ↦ ENNReal.toReal_nonneg
+        _ = 1 := Cslib.Probability.PMF.sum_toReal π
+    have hupper : ρ0 * pG * ∑ u ∈ U', ∑ v ∈ Ω0 \ U', (π u).toReal * (P u v).toReal < m ^ 2 / 4 := by
+      have h1 : ρ0 * pG * ∑ u ∈ U', ∑ v ∈ Ω0 \ U', (π u).toReal * (P u v).toReal <
+          ρ0 * pG * (c * ∑ x ∈ U', (π x).toReal) :=
+        mul_lt_mul_of_pos_left hU'_cut (by positivity)
+      have h2 : ρ0 * pG * c = pG * m ^ 2 / 4 := by dsimp only [c]; field_simp [hρ0_pos.ne']
+      rw [← mul_assoc, h2] at h1
+      have h3 : (pG * m ^ 2 / 4) * ∑ x ∈ U', (π x).toReal ≤ m ^ 2 / 4 := by
+        have hpm : pG * m ^ 2 / 4 ≤ m ^ 2 / 4 :=
+          div_le_div_of_nonneg_right (mul_le_of_le_one_left (sq_nonneg m) hpG_le1) (by norm_num)
+        have h4 : (pG * m ^ 2 / 4) * ∑ x ∈ U', (π x).toReal ≤ (m ^ 2 / 4) * 1 :=
+          mul_le_mul hpm hU'_le1
+            (Finset.sum_nonneg fun _ _ ↦ ENNReal.toReal_nonneg) (by positivity)
         linarith
       exact h1.trans_le h3
     linarith [hprod_ge, hcut_U', hupper]

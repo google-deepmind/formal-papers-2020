@@ -50,7 +50,7 @@ witnesses and concrete benchmarks from Section VI under standard Lean axioms:
      (`m = 1 < N = 2`, Chebyshev period `T = 2` contraction factor `9/41`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2011_11927
 
@@ -543,37 +543,38 @@ theorem chebyshev_beta_benchmarks_sec6 :
 /-! ### 3. Concrete Small-Graph Benchmarks and Intended-Domain Non-Vacuity (Section VI) -/
 
 /-- Boolean adjacency predicate for the 10-vertex Krackhardt kite graph. -/
-def krackhardtAdj (u v : Fin 10) : Bool :=
+@[expose, nolint defsWithUnderscore] def krackhardtAdj (u v : Fin 10) : Bool :=
   let a := min u.val v.val
   let b := max u.val v.val
   (a == 0 && (b == 1 || b == 2 || b == 3 || b == 5)) ||
   (a == 1 && (b == 3 || b == 4 || b == 6)) ||
-  (a == 2 && (b == 3 || b == 5 || b == 7)) ||
+  (a == 2 && (b == 3 || b == 5)) ||
   (a == 3 && (b == 4 || b == 5 || b == 6)) ||
   (a == 4 && b == 6) ||
-  (a == 5 && b == 7) ||
+  (a == 5 && (b == 6 || b == 7)) ||
   (a == 6 && b == 7) ||
   (a == 7 && b == 8) ||
   (a == 8 && b == 9)
 
 /-- The 10-vertex, 18-edge Krackhardt kite graph from Table I (`arXiv:2011.11927v1`, Section VI-B).
 -/
-def krackhardtKiteGraph : SimpleGraph (Fin 10) where
+@[expose, nolint defsWithUnderscore] def krackhardtKiteGraph : SimpleGraph (Fin 10) where
   Adj u v := krackhardtAdj u v = true
   symm := ⟨fun {u v} h ↦ by
     simpa [krackhardtAdj, Nat.min_comm u.val v.val, Nat.max_comm u.val v.val] using h⟩
   loopless := ⟨fun u ↦ by revert u; decide⟩
 
-instance : DecidableRel krackhardtKiteGraph.Adj := by
-  unfold krackhardtKiteGraph; infer_instance
+@[nolint defsWithUnderscore]
+instance : DecidableRel krackhardtKiteGraph.Adj :=
+  fun u v ↦ inferInstanceAs (Decidable (krackhardtAdj u v = true))
 
 /-- The Krackhardt kite graph is connected, has `10` vertices, `18` edges, and degree sequence
-`[4, 4, 4, 6, 3, 4, 4, 4, 2, 1]`. -/
+`[4, 4, 3, 6, 3, 5, 5, 3, 2, 1]` (sorted `[6, 5, 5, 4, 4, 3, 3, 3, 2, 1]`). -/
 theorem krackhardtKiteGraph_properties :
     krackhardtKiteGraph.Connected ∧
       Fintype.card (Fin 10) = 10 ∧
       krackhardtKiteGraph.edgeFinset.card = 18 ∧
-      (∀ v : Fin 10, krackhardtKiteGraph.degree v = ![4, 4, 4, 6, 3, 4, 4, 4, 2, 1] v) := by
+      (∀ v : Fin 10, krackhardtKiteGraph.degree v = ![4, 4, 3, 6, 3, 5, 5, 3, 2, 1] v) := by
   have hreach : ∀ v : Fin 10, krackhardtKiteGraph.Reachable 0 v := by
     intro v
     fin_cases v
@@ -586,26 +587,26 @@ theorem krackhardtKiteGraph_properties :
     · exact (by decide : krackhardtKiteGraph.Adj 0 5).reachable
     · exact (by decide : krackhardtKiteGraph.Adj 0 1).reachable.trans
         (by decide : krackhardtKiteGraph.Adj 1 6).reachable
-    · exact (by decide : krackhardtKiteGraph.Adj 0 2).reachable.trans
-        (by decide : krackhardtKiteGraph.Adj 2 7).reachable
-    · exact ((by decide : krackhardtKiteGraph.Adj 0 2).reachable.trans
-        (by decide : krackhardtKiteGraph.Adj 2 7).reachable).trans
+    · exact (by decide : krackhardtKiteGraph.Adj 0 5).reachable.trans
+        (by decide : krackhardtKiteGraph.Adj 5 7).reachable
+    · exact ((by decide : krackhardtKiteGraph.Adj 0 5).reachable.trans
+        (by decide : krackhardtKiteGraph.Adj 5 7).reachable).trans
         (by decide : krackhardtKiteGraph.Adj 7 8).reachable
-    · exact (((by decide : krackhardtKiteGraph.Adj 0 2).reachable.trans
-        (by decide : krackhardtKiteGraph.Adj 2 7).reachable).trans
+    · exact (((by decide : krackhardtKiteGraph.Adj 0 5).reachable.trans
+        (by decide : krackhardtKiteGraph.Adj 5 7).reachable).trans
         (by decide : krackhardtKiteGraph.Adj 7 8).reachable).trans
         (by decide : krackhardtKiteGraph.Adj 8 9).reachable
   have hconn : krackhardtKiteGraph.Connected :=
     ⟨fun u v ↦ (krackhardtKiteGraph.reachable_comm.mp (hreach u)).trans (hreach v)⟩
   have hedges : krackhardtKiteGraph.edgeFinset.card = 18 := by decide
   have hdeg : ∀ v : Fin 10,
-      krackhardtKiteGraph.degree v = ![4, 4, 4, 6, 3, 4, 4, 4, 2, 1] v := by
+      krackhardtKiteGraph.degree v = ![4, 4, 3, 6, 3, 5, 5, 3, 2, 1] v := by
     intro v
     fin_cases v <;> decide
   exact ⟨hconn, Fintype.card_fin 10, hedges, hdeg⟩
 
 /-- Boolean adjacency predicate for the 12-vertex Chvátal graph. -/
-def chvatalAdj (u v : Fin 12) : Bool :=
+@[expose, nolint defsWithUnderscore] def chvatalAdj (u v : Fin 12) : Bool :=
   let a := min u.val v.val
   let b := max u.val v.val
   (a == 0 && (b == 1 || b == 4 || b == 5 || b == 6)) ||
@@ -621,14 +622,15 @@ def chvatalAdj (u v : Fin 12) : Bool :=
 
 /-- The 12-vertex, 24-edge 4-regular triangle-free 4-chromatic Chvátal graph from Table I
 (`arXiv:2011.11927v1`, Section VI-B). -/
-def chvatalGraph : SimpleGraph (Fin 12) where
+@[expose, nolint defsWithUnderscore] def chvatalGraph : SimpleGraph (Fin 12) where
   Adj u v := chvatalAdj u v = true
   symm := ⟨fun {u v} h ↦ by
     simpa [chvatalAdj, Nat.min_comm u.val v.val, Nat.max_comm u.val v.val] using h⟩
   loopless := ⟨fun u ↦ by revert u; decide⟩
 
-instance : DecidableRel chvatalGraph.Adj := by
-  unfold chvatalGraph; infer_instance
+@[nolint defsWithUnderscore]
+instance : DecidableRel chvatalGraph.Adj :=
+  fun u v ↦ inferInstanceAs (Decidable (chvatalAdj u v = true))
 
 /-- The Chvátal graph is connected, 4-regular, triangle-free, non-3-colorable (`χ = 4`), and has
 `12` vertices and `24` edges. -/
@@ -720,7 +722,7 @@ theorem chvatalGraph_properties :
   exact ⟨hconn, hreg, htri, hnot3, Fintype.card_fin 12, by omega⟩
 
 /-- Boolean adjacency predicate for the 18-vertex Pappus graph. -/
-def pappusAdj (u v : Fin 18) : Bool :=
+@[expose, nolint defsWithUnderscore] def pappusAdj (u v : Fin 18) : Bool :=
   let d1 := (u.val + 18 - v.val) % 18
   let d2 := (v.val + 18 - u.val) % 18
   (d1 == 1 || (u.val % 6 == 0 && d1 == 13) ||
@@ -730,15 +732,16 @@ def pappusAdj (u v : Fin 18) : Bool :=
 
 /-- The 18-vertex, 27-edge 3-regular Pappus graph (LCF `[5, 7, -7, 7, -7, -5]^3`) from Table I
 (`arXiv:2011.11927v1`, Section VI-B). -/
-def pappusGraph : SimpleGraph (Fin 18) where
+@[expose, nolint defsWithUnderscore] def pappusGraph : SimpleGraph (Fin 18) where
   Adj u v := pappusAdj u v = true
   symm := ⟨fun {u v} h ↦ by
     simp only [pappusAdj, Bool.or_eq_true] at h ⊢
     exact h.symm⟩
   loopless := ⟨fun u ↦ by revert u; decide⟩
 
-instance : DecidableRel pappusGraph.Adj := by
-  unfold pappusGraph; infer_instance
+@[nolint defsWithUnderscore]
+instance : DecidableRel pappusGraph.Adj :=
+  fun u v ↦ inferInstanceAs (Decidable (pappusAdj u v = true))
 
 /-- The Pappus graph is connected, 3-regular, and has `18` vertices and `27` edges. -/
 theorem pappusGraph_properties :

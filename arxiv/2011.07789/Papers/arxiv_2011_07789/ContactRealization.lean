@@ -25,7 +25,7 @@ This module complements Sections 3–5 of Weng–Chen–Huang–O'Regan (`arXiv:
 components under standard Lean axioms:
 
 1. **Clamped Korn Coercivity Corollaries for Section 5**:
-   `exists_korn_bound_contactDisplacementSpace`, `kornConst_contactDisplacementSpace`,
+   `exists_korn_bound_contactDisplacementSpace`, `kornConstContactDisplacementSpace`,
    `existsUnique_contact_abstract_of_partition`, and
    `existsUnique_contact_variational_of_partition`, deriving Korn's inequality directly from
    domain connectedness and `IsContactBoundaryPartition` (`σ_∂(Σ₁) > 0`).
@@ -60,26 +60,28 @@ section KornPartitionCorollaries
 
 variable {d m : ℕ}
 
-/-- **Korn's first clamped inequality on `ContactDisplacementSpace`** (`\label{e.6.v11}`):
+/-- **Korn's first clamped inequality on `ContactDisplacementSpace`** (Eq. (30)):
 on a connected bounded Lipschitz domain `Ω ⊆ ℝ^d` (`0 < d`) equipped with a three-way boundary
 partition `∂Ω = Σ₁ ∪ Σ₂ ∪ Σ₃` satisfying `σ_∂(Σ₁) > 0`, there exists `C_korn > 0` such that
-`C_korn ‖u‖² ≤ ‖contactStrainL u‖²` for every `u ∈ 𝒱`. -/
+`C_korn ‖(u : MixedDirichletH1Vec hd hΩ S₁)‖² ≤ ‖u‖²` for every `u ∈ 𝒱`. -/
 theorem exists_korn_bound_contactDisplacementSpace (hd : 0 < d)
     {Ω : Opens (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
     (hconn : IsConnected (Ω : Set (EuclideanSpace ℝ (Fin d))))
     {S₁ S₂ S₃ : Set (EuclideanSpace ℝ (Fin d))}
     (hpart : IsContactBoundaryPartition Ω S₁ S₂ S₃) :
-    ∃ C_korn : ℝ, 0 < C_korn ∧ ∀ u : ContactDisplacementSpace hd hΩ S₁,
-      C_korn * ‖u‖ ^ 2 ≤ ‖contactStrainL hd hΩ S₁ u‖ ^ 2 := by
+    ∃ C_korn : ℝ, 0 < C_korn ∧
+      ∀ u : ContactDisplacementSpace hd hΩ hconn S₁ hpart.clampedMeasurable
+          hpart.clampedSubset hpart.clampedMeasurePos,
+        C_korn * ‖(u : MixedDirichletH1Vec hd hΩ S₁)‖ ^ 2 ≤ ‖u‖ ^ 2 := by
   obtain ⟨C_korn, hC_pos, hkorn⟩ := exists_korn_bound_mixedDirichletH1Vec hd hΩ hconn hpart
   refine ⟨C_korn, hC_pos, fun u ↦ ?_⟩
-  obtain ⟨hnorm, hstrain⟩ := norm_toMixedDirichlet_and_contactStrainL hd hΩ S₁ u
-  simpa only [hnorm, hstrain] using hkorn (u : MixedDirichletH1Vec hd hΩ S₁)
+  rw [norm_contactDisplacementSpace_eq_strain, contactStrainL_eq_sobolevSymmStrainL]
+  exact hkorn (u : MixedDirichletH1Vec hd hΩ S₁)
 
 /-- Canonical clamped Korn coercivity constant on `ContactDisplacementSpace` extracted from
 `IsConnected Ω` and `IsContactBoundaryPartition Ω S₁ S₂ S₃`. -/
-def kornConst_contactDisplacementSpace (hd : 0 < d)
+def kornConstContactDisplacementSpace (hd : 0 < d)
     {Ω : Opens (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
     (hconn : IsConnected (Ω : Set (EuclideanSpace ℝ (Fin d))))
@@ -87,31 +89,33 @@ def kornConst_contactDisplacementSpace (hd : 0 < d)
     (hpart : IsContactBoundaryPartition Ω S₁ S₂ S₃) : ℝ :=
   (exists_korn_bound_contactDisplacementSpace hd hΩ hconn hpart).choose
 
-/-- Positivity of `kornConst_contactDisplacementSpace`. -/
+/-- Positivity of `kornConstContactDisplacementSpace`. -/
 theorem kornConst_contactDisplacementSpace_pos (hd : 0 < d)
     {Ω : Opens (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
     (hconn : IsConnected (Ω : Set (EuclideanSpace ℝ (Fin d))))
     {S₁ S₂ S₃ : Set (EuclideanSpace ℝ (Fin d))}
     (hpart : IsContactBoundaryPartition Ω S₁ S₂ S₃) :
-    0 < kornConst_contactDisplacementSpace hd hΩ hconn hpart :=
+    0 < kornConstContactDisplacementSpace hd hΩ hconn hpart :=
   (exists_korn_bound_contactDisplacementSpace hd hΩ hconn hpart).choose_spec.1
 
-/-- Strain coercivity estimate for `kornConst_contactDisplacementSpace`. -/
+/-- Strain coercivity estimate for `kornConstContactDisplacementSpace`. -/
 theorem kornConst_contactDisplacementSpace_bound (hd : 0 < d)
     {Ω : Opens (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
     (hconn : IsConnected (Ω : Set (EuclideanSpace ℝ (Fin d))))
     {S₁ S₂ S₃ : Set (EuclideanSpace ℝ (Fin d))}
     (hpart : IsContactBoundaryPartition Ω S₁ S₂ S₃)
-    (u : ContactDisplacementSpace hd hΩ S₁) :
-    kornConst_contactDisplacementSpace hd hΩ hconn hpart * ‖u‖ ^ 2 ≤
-      ‖contactStrainL hd hΩ S₁ u‖ ^ 2 :=
+    (u : ContactDisplacementSpace hd hΩ hconn S₁ hpart.clampedMeasurable
+      hpart.clampedSubset hpart.clampedMeasurePos) :
+    kornConstContactDisplacementSpace hd hΩ hconn hpart *
+        ‖(u : MixedDirichletH1Vec hd hΩ S₁)‖ ^ 2 ≤
+      ‖u‖ ^ 2 :=
   (exists_korn_bound_contactDisplacementSpace hd hΩ hconn hpart).choose_spec.2 u
 
-/-- **Partition form of Theorem 5.1 (`\label{hvinqdl}`, abstract formulation)**:
-unique solvability of Problem 5.3 (`\label{p4}`) directly from `IsConnected Ω` and
-`IsContactBoundaryPartition Ω S₁ S₂ S₃`, deriving Korn coercivity internally. -/
+/-- **Partition form of Theorem 5.1 (abstract formulation)**:
+unique solvability of Problem 5.3 directly from `IsConnected Ω` and
+`IsContactBoundaryPartition Ω S₁ S₂ S₃`. -/
 theorem existsUnique_contact_abstract_of_partition (g : ImpulseGrid m) (hd : 0 < d)
     {Ω : Opens (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
@@ -126,7 +130,9 @@ theorem existsUnique_contact_abstract_of_partition (g : ImpulseGrid m) (hd : 0 <
     {κ p M₁ L_𝔸 m_𝔸 c_bar0 α_ν1 c_bar1 α_ν2 c₀ : ℝ}
     {φ : ℝ → ℝ}
     {Θ : Fin m → BoundaryL2Vec Ω S₂ → BoundaryL2Vec Ω S₂}
-    {F_op : ℝ → BoundaryL2Vec Ω S₂ → ContactDisplacementSpace hd hΩ S₁ → BoundaryL2Vec Ω S₂}
+    {F_op : ℝ → BoundaryL2Vec Ω S₂ →
+      ContactDisplacementSpace hd hΩ hconn S₁ hpart.clampedMeasurable hpart.clampedSubset
+        hpart.clampedMeasurePos → BoundaryL2Vec Ω S₂}
     {𝔸 : EuclideanSpace ℝ (Fin d) → SymmMatrix d → SymmMatrix d}
     {j_ν : EuclideanSpace ℝ (Fin d) → ℝ → ℝ}
     {j_τ : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ}
@@ -137,23 +143,25 @@ theorem existsUnique_contact_abstract_of_partition (g : ImpulseGrid m) (hd : 0 <
     (hjτ : HypContactJTau Ω S₃ c_bar1 α_ν2 j_τ)
     (hf₀ : HypContactBodyForce g f₀)
     (hc₀_pos : 0 < c₀)
-    (hc₀_trace : ‖contactTraceLpL hd hΩ S₁ S₃‖ ≤ c₀)
-    (hc₀_trac : ‖tractionTraceL hd hΩ S₁ S₂‖ ≤ c₀)
-    (h0 : HypContactSmallness g κ M₁
-      (m_𝔸 * kornConst_contactDisplacementSpace hd hΩ hconn hpart) α_ν1 α_ν2 c₀)
+    (hc₀_trace : ‖contactTraceLpL hd hΩ hconn S₁ hpart.clampedMeasurable hpart.clampedSubset
+      hpart.clampedMeasurePos S₃‖ ≤ c₀)
+    (hc₀_trac : ‖tractionTraceL hd hΩ hconn S₁ hpart.clampedMeasurable hpart.clampedSubset
+      hpart.clampedMeasurePos S₂‖ ≤ c₀)
+    (h0 : HypContactSmallness g κ M₁ m_𝔸 α_ν1 α_ν2 c₀)
     (f₂₀ : BoundaryL2Vec Ω S₂) :
     ∃! sol : ImpulsiveCont g (BoundaryL2Vec Ω S₂) ×
-        ImpulsiveCont g (ContactDisplacementSpace hd hΩ S₁),
+        ImpulsiveCont g (ContactDisplacementSpace hd hΩ hconn S₁ hpart.clampedMeasurable
+          hpart.clampedSubset hpart.clampedMeasurePos),
       IsAbstractContactSolution hd hΩ S₁ S₂ S₃ ν κ f₂₀ Θ F_op
-        (fun _ ↦ contactElasticOp hd hΩ S₁ 𝔸) (fun _ ↦ j_ν) (fun _ ↦ j_τ) f₀ sol.1 sol.2 :=
+        (fun _ ↦ contactElasticOp hd hΩ hconn S₁ hpart.clampedMeasurable hpart.clampedSubset
+          hpart.clampedMeasurePos 𝔸)
+        (fun _ ↦ j_ν) (fun _ ↦ j_τ) f₀ sol.1 sol.2 :=
   existsUnique_contact_abstract g hd hΩ hν_meas hν_unit h𝔸
-    (kornConst_contactDisplacementSpace_pos hd hΩ hconn hpart)
-    (kornConst_contactDisplacementSpace_bound hd hΩ hconn hpart)
     hF hjν hjτ hf₀ hc₀_pos hc₀_trace hc₀_trac h0 f₂₀
 
-/-- **Partition form of Theorem 5.1 (`\label{hvinqdl}`, variational formulation)**:
-unique solvability of Problem 5.2 (`\label{p3}`) directly from `IsConnected Ω` and
-`IsContactBoundaryPartition Ω S₁ S₂ S₃`, deriving Korn coercivity internally. -/
+/-- **Partition form of Theorem 5.1 (variational formulation)**:
+unique solvability of Problem 5.2 directly from `IsConnected Ω` and
+`IsContactBoundaryPartition Ω S₁ S₂ S₃`. -/
 theorem existsUnique_contact_variational_of_partition (g : ImpulseGrid m) (hd : 0 < d)
     {Ω : Opens (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsBoundedLipschitzDomain (Ω : Set (EuclideanSpace ℝ (Fin d))))
@@ -168,7 +176,9 @@ theorem existsUnique_contact_variational_of_partition (g : ImpulseGrid m) (hd : 
     {κ p M₁ L_𝔸 m_𝔸 c_bar0 α_ν1 c_bar1 α_ν2 c₀ : ℝ}
     {φ : ℝ → ℝ}
     {Θ : Fin m → BoundaryL2Vec Ω S₂ → BoundaryL2Vec Ω S₂}
-    {F_op : ℝ → BoundaryL2Vec Ω S₂ → ContactDisplacementSpace hd hΩ S₁ → BoundaryL2Vec Ω S₂}
+    {F_op : ℝ → BoundaryL2Vec Ω S₂ →
+      ContactDisplacementSpace hd hΩ hconn S₁ hpart.clampedMeasurable hpart.clampedSubset
+        hpart.clampedMeasurePos → BoundaryL2Vec Ω S₂}
     {𝔸 : EuclideanSpace ℝ (Fin d) → SymmMatrix d → SymmMatrix d}
     {j_ν : EuclideanSpace ℝ (Fin d) → ℝ → ℝ}
     {j_τ : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ}
@@ -179,18 +189,18 @@ theorem existsUnique_contact_variational_of_partition (g : ImpulseGrid m) (hd : 
     (hjτ : HypContactJTau Ω S₃ c_bar1 α_ν2 j_τ)
     (hf₀ : HypContactBodyForce g f₀)
     (hc₀_pos : 0 < c₀)
-    (hc₀_trace : ‖contactTraceLpL hd hΩ S₁ S₃‖ ≤ c₀)
-    (hc₀_trac : ‖tractionTraceL hd hΩ S₁ S₂‖ ≤ c₀)
-    (h0 : HypContactSmallness g κ M₁
-      (m_𝔸 * kornConst_contactDisplacementSpace hd hΩ hconn hpart) α_ν1 α_ν2 c₀)
+    (hc₀_trace : ‖contactTraceLpL hd hΩ hconn S₁ hpart.clampedMeasurable hpart.clampedSubset
+      hpart.clampedMeasurePos S₃‖ ≤ c₀)
+    (hc₀_trac : ‖tractionTraceL hd hΩ hconn S₁ hpart.clampedMeasurable hpart.clampedSubset
+      hpart.clampedMeasurePos S₂‖ ≤ c₀)
+    (h0 : HypContactSmallness g κ M₁ m_𝔸 α_ν1 α_ν2 c₀)
     (f₂₀ : BoundaryL2Vec Ω S₂) :
     ∃! sol : ImpulsiveCont g (BoundaryL2Vec Ω S₂) ×
-        ImpulsiveCont g (ContactDisplacementSpace hd hΩ S₁),
+        ImpulsiveCont g (ContactDisplacementSpace hd hΩ hconn S₁ hpart.clampedMeasurable
+          hpart.clampedSubset hpart.clampedMeasurePos),
       IsVariationalContactSolution hd hΩ S₁ S₂ S₃ ν κ f₂₀ Θ F_op 𝔸 f₀
         (fun _ ↦ j_ν) (fun _ ↦ j_τ) sol.1 sol.2 :=
   existsUnique_contact_variational g hd hΩ hν_meas hν_unit h𝔸
-    (kornConst_contactDisplacementSpace_pos hd hΩ hconn hpart)
-    (kornConst_contactDisplacementSpace_bound hd hΩ hconn hpart)
     hF hjν hjτ hf₀ hc₀_pos hc₀_trace hc₀_trac h0 f₂₀
 
 end KornPartitionCorollaries
@@ -951,43 +961,37 @@ theorem hypElasticity_unitDiskHookeTensor :
     dsimp only [unitDiskHookeTensor]
     rw [← smul_sub, real_inner_smul_left, real_inner_self_eq_norm_sq]
 
-/-- Clamped Korn coercivity constant on `unitDiskOpens` with clamped boundary
-`unitDiskClampedS1`. -/
-def unitDiskKornConst : ℝ :=
-  kornConst_contactDisplacementSpace (by decide : 0 < 2) isBoundedLipschitzDomain_unitDisk
-    isConnected_unitDisk isContactBoundaryPartition_unitDisk
-
 /-- Combined trace operator bound `c₀ ≥ 1` on `unitDiskOpens`. -/
 def unitDiskTraceBound : ℝ :=
   max ‖contactTraceLpL (by decide : 0 < 2) isBoundedLipschitzDomain_unitDisk
-    unitDiskClampedS1 unitDiskContactS3‖
+    isConnected_unitDisk unitDiskClampedS1
+    isContactBoundaryPartition_unitDisk.clampedMeasurable
+    isContactBoundaryPartition_unitDisk.clampedSubset
+    isContactBoundaryPartition_unitDisk.clampedMeasurePos unitDiskContactS3‖
     (max ‖tractionTraceL (by decide : 0 < 2) isBoundedLipschitzDomain_unitDisk
-      unitDiskClampedS1 unitDiskTractionS2‖ 1)
-
-private lemma unitDiskKornConst_pos : 0 < unitDiskKornConst :=
-  kornConst_contactDisplacementSpace_pos (by decide : 0 < 2) isBoundedLipschitzDomain_unitDisk
-    isConnected_unitDisk isContactBoundaryPartition_unitDisk
+      isConnected_unitDisk unitDiskClampedS1
+      isContactBoundaryPartition_unitDisk.clampedMeasurable
+      isContactBoundaryPartition_unitDisk.clampedSubset
+      isContactBoundaryPartition_unitDisk.clampedMeasurePos unitDiskTractionS2‖ 1)
 
 private lemma one_le_unitDiskTraceBound : 1 ≤ unitDiskTraceBound :=
   (le_max_right _ _).trans (le_max_right _ _)
 
 /-- Calibrated normal/tangential contact stiffness parameter `α_0 > 0` on `unitDiskContactS3`. -/
 def unitDiskCouplingStiffness : ℝ :=
-  unitDiskKornConst / (4 * unitDiskTraceBound ^ 2)
+  1 / (3 * unitDiskTraceBound ^ 2)
 
 /-- Calibrated traction feedback Lipschitz gain `M₁ > 0` on `unitDiskTractionS2`. -/
 def unitDiskFeedbackGain : ℝ :=
-  unitDiskKornConst / (8 * unitDiskTraceBound)
+  1 / (4 * unitDiskTraceBound)
 
 private lemma unitDiskCouplingStiffness_pos : 0 < unitDiskCouplingStiffness := by
   dsimp only [unitDiskCouplingStiffness]
-  have h1 := unitDiskKornConst_pos
   have h2 : 0 < unitDiskTraceBound := lt_of_lt_of_le zero_lt_one one_le_unitDiskTraceBound
   positivity
 
 private lemma unitDiskFeedbackGain_pos : 0 < unitDiskFeedbackGain := by
   dsimp only [unitDiskFeedbackGain]
-  have h1 := unitDiskKornConst_pos
   have h2 : 0 < unitDiskTraceBound := lt_of_lt_of_le zero_lt_one one_le_unitDiskTraceBound
   positivity
 
@@ -1209,10 +1213,16 @@ theorem hypContactI_unitDiskTractionImpulse :
 def unitDiskTractionFeedback (t : ℝ)
     (f₂ : BoundaryL2Vec unitDiskOpens unitDiskTractionS2)
     (u : ContactDisplacementSpace (by decide : 0 < 2) isBoundedLipschitzDomain_unitDisk
-      unitDiskClampedS1) :
+      isConnected_unitDisk unitDiskClampedS1
+      isContactBoundaryPartition_unitDisk.clampedMeasurable
+      isContactBoundaryPartition_unitDisk.clampedSubset
+      isContactBoundaryPartition_unitDisk.clampedMeasurePos) :
     BoundaryL2Vec unitDiskOpens unitDiskTractionS2 :=
   let γ₂ := tractionTraceL (by decide : 0 < 2) isBoundedLipschitzDomain_unitDisk
-    unitDiskClampedS1 unitDiskTractionS2
+    isConnected_unitDisk unitDiskClampedS1
+    isContactBoundaryPartition_unitDisk.clampedMeasurable
+    isContactBoundaryPartition_unitDisk.clampedSubset
+    isContactBoundaryPartition_unitDisk.clampedMeasurePos unitDiskTractionS2
   (unitDiskFeedbackGain / (4 * max ‖γ₂‖ 1)) • ((1 + t) • (radialCap f₂ + radialCap (γ₂ u)))
 
 /-- Concrete `m = 1` realization of `\bm{H}(F)` (`HypContactF`) on `unitDiskOpens`. -/
@@ -1223,7 +1233,10 @@ theorem hypContactF_unitDiskTractionFeedback :
   have : IsFiniteMeasure (volume.restrict (Icc 0 unitHalfImpulseGrid.T)) :=
     ⟨by rw [Measure.restrict_apply_univ]; exact measure_Icc_lt_top⟩
   let γ₂ := tractionTraceL (by decide : 0 < 2) isBoundedLipschitzDomain_unitDisk
-    unitDiskClampedS1 unitDiskTractionS2
+    isConnected_unitDisk unitDiskClampedS1
+    isContactBoundaryPartition_unitDisk.clampedMeasurable
+    isContactBoundaryPartition_unitDisk.clampedSubset
+    isContactBoundaryPartition_unitDisk.clampedMeasurePos unitDiskTractionS2
   have hη := unitDiskFeedbackGain_pos
   have hM_pos : 0 < max ‖γ₂‖ 1 := lt_of_lt_of_le zero_lt_one (le_max_right _ _)
   rw [hypContactF_iff, hypf_iff]
@@ -1289,52 +1302,48 @@ theorem hypContactF_unitDiskTractionFeedback :
 /-- Concrete `m = 1` realization of `\bm{H}(0)` (`HypContactSmallness`) on `unitDiskOpens`. -/
 theorem hypContactSmallness_unitDiskModel :
     HypContactSmallness unitHalfImpulseGrid (1 / 2) unitDiskFeedbackGain
-      (2 * unitDiskKornConst) unitDiskCouplingStiffness unitDiskCouplingStiffness
-      unitDiskTraceBound := by
+      2 unitDiskCouplingStiffness unitDiskCouplingStiffness unitDiskTraceBound := by
   rw [hypContactSmallness_iff, unitHalfImpulseGrid_T, Real.one_rpow]
-  have hK := unitDiskKornConst_pos
   have hc0 : 0 < unitDiskTraceBound := lt_of_lt_of_le zero_lt_one one_le_unitDiskTraceBound
   have hgam : 1 < Real.Gamma (1 / 2) := one_lt_gamma_half
   have hprod1 : (unitDiskCouplingStiffness + unitDiskCouplingStiffness) *
-      unitDiskTraceBound ^ 2 = unitDiskKornConst / 2 := by
+      unitDiskTraceBound ^ 2 = 2 / 3 := by
     dsimp only [unitDiskCouplingStiffness]
     field_simp
     ring
-  have hprod2 : 1 * unitDiskFeedbackGain * unitDiskTraceBound = unitDiskKornConst / 8 := by
+  have hprod2 : 1 * unitDiskFeedbackGain * unitDiskTraceBound = 1 / 4 := by
     dsimp only [unitDiskFeedbackGain]
     field_simp
   rw [hprod1, hprod2]
-  refine ⟨by linarith, ?_⟩
+  refine ⟨by norm_num, ?_⟩
   rw [div_lt_one (by nlinarith)]
   nlinarith
 
 /-- Concrete `m = 1` realization of `\bm{H}(0^*)` (`HypContactSmallnessStar`) on `unitDiskOpens`. -/
 theorem hypContactSmallnessStar_unitDiskModel :
-    HypContactSmallnessStar unitHalfImpulseGrid (1 / 2) unitDiskFeedbackGain
-      (2 * unitDiskKornConst)
+    HypContactSmallnessStar unitHalfImpulseGrid (1 / 2) unitDiskFeedbackGain 2
       (fun δ ↦ unitDiskCouplingStiffness * (1 + (1 / 2) * min (max δ 0) 1))
       (fun δ ↦ unitDiskCouplingStiffness * (1 + (1 / 2) * min (max δ 0) 1))
       unitDiskTraceBound := by
   rw [hypContactSmallnessStar_iff]
-  have hK := unitDiskKornConst_pos
   have hc0 : 0 < unitDiskTraceBound := lt_of_lt_of_le zero_lt_one one_le_unitDiskTraceBound
   have hgam : 1 < Real.Gamma (1 / 2) := one_lt_gamma_half
-  refine ⟨unitDiskKornConst, hK, by linarith, fun δ _ ↦ ?_⟩
+  refine ⟨3 / 2, by norm_num, by norm_num, fun δ _ ↦ ?_⟩
   rw [unitHalfImpulseGrid_T, Real.one_rpow]
   have hmin_le : min (max δ 0) 1 ≤ 1 := min_le_right _ _
   have hmin_nn : 0 ≤ min (max δ 0) 1 := by positivity
   have hprod_le : (unitDiskCouplingStiffness * (1 + (1 / 2) * min (max δ 0) 1) +
       unitDiskCouplingStiffness * (1 + (1 / 2) * min (max δ 0) 1)) * unitDiskTraceBound ^ 2 ≤
-      (3 / 4) * unitDiskKornConst := by
+      1 := by
     have heq : (unitDiskCouplingStiffness * (1 + (1 / 2) * min (max δ 0) 1) +
         unitDiskCouplingStiffness * (1 + (1 / 2) * min (max δ 0) 1)) * unitDiskTraceBound ^ 2 =
-        (unitDiskKornConst / 2) * (1 + (1 / 2) * min (max δ 0) 1) := by
+        (2 / 3) * (1 + (1 / 2) * min (max δ 0) 1) := by
       dsimp only [unitDiskCouplingStiffness]
       field_simp
       ring
     rw [heq]
     nlinarith
-  have hprod2 : 1 * unitDiskFeedbackGain * unitDiskTraceBound = unitDiskKornConst / 8 := by
+  have hprod2 : 1 * unitDiskFeedbackGain * unitDiskTraceBound = 1 / 4 := by
     dsimp only [unitDiskFeedbackGain]
     field_simp
   rw [hprod2]
@@ -1349,7 +1358,10 @@ theorem existsUnique_unitDisk_contact_variational
     ∃! sol : ImpulsiveCont unitHalfImpulseGrid (BoundaryL2Vec unitDiskOpens unitDiskTractionS2) ×
         ImpulsiveCont unitHalfImpulseGrid
           (ContactDisplacementSpace (by decide : 0 < 2) isBoundedLipschitzDomain_unitDisk
-            unitDiskClampedS1),
+            isConnected_unitDisk unitDiskClampedS1
+            isContactBoundaryPartition_unitDisk.clampedMeasurable
+            isContactBoundaryPartition_unitDisk.clampedSubset
+            isContactBoundaryPartition_unitDisk.clampedMeasurePos),
       IsVariationalContactSolution (by decide : 0 < 2) isBoundedLipschitzDomain_unitDisk
         unitDiskClampedS1 unitDiskTractionS2 unitDiskContactS3 unitDiskOutwardNormal (1 / 2) f₂₀
         unitDiskTractionImpulse unitDiskTractionFeedback unitDiskHookeTensor
@@ -1373,17 +1385,26 @@ theorem witness_theorem52_unitDisk_contact
     ∃ f₂ : ImpulsiveCont unitHalfImpulseGrid (BoundaryL2Vec unitDiskOpens unitDiskTractionS2),
     ∃ u : ImpulsiveCont unitHalfImpulseGrid
       (ContactDisplacementSpace (by decide : 0 < 2) isBoundedLipschitzDomain_unitDisk
-        unitDiskClampedS1),
+        isConnected_unitDisk unitDiskClampedS1
+        isContactBoundaryPartition_unitDisk.clampedMeasurable
+        isContactBoundaryPartition_unitDisk.clampedSubset
+        isContactBoundaryPartition_unitDisk.clampedMeasurePos),
     ∃ f₂δ : ℝ → ImpulsiveCont unitHalfImpulseGrid
       (BoundaryL2Vec unitDiskOpens unitDiskTractionS2),
     ∃ uδ : ℝ → ImpulsiveCont unitHalfImpulseGrid
       (ContactDisplacementSpace (by decide : 0 < 2) isBoundedLipschitzDomain_unitDisk
-        unitDiskClampedS1),
+        isConnected_unitDisk unitDiskClampedS1
+        isContactBoundaryPartition_unitDisk.clampedMeasurable
+        isContactBoundaryPartition_unitDisk.clampedSubset
+        isContactBoundaryPartition_unitDisk.clampedMeasurePos),
       IsAbstractContactSolution (by decide : 0 < 2) isBoundedLipschitzDomain_unitDisk
         unitDiskClampedS1 unitDiskTractionS2 unitDiskContactS3 unitDiskOutwardNormal (1 / 2) f₂₀
         unitDiskTractionImpulse unitDiskTractionFeedback
         (fun _ ↦ contactElasticOp (by decide : 0 < 2) isBoundedLipschitzDomain_unitDisk
-          unitDiskClampedS1 unitDiskHookeTensor)
+          isConnected_unitDisk unitDiskClampedS1
+          isContactBoundaryPartition_unitDisk.clampedMeasurable
+          isContactBoundaryPartition_unitDisk.clampedSubset
+          isContactBoundaryPartition_unitDisk.clampedMeasurePos unitDiskHookeTensor)
         (fun _ ↦ unitDiskNormalPotential) (fun _ ↦ unitDiskTangentialPotential)
         unitDiskStepBodyForce f₂ u ∧
       (∀ δ > 0, IsPerturbedAbstractContactSolution unitHalfImpulseGrid (by decide : 0 < 2)
@@ -1398,26 +1419,33 @@ theorem witness_theorem52_unitDisk_contact
         Tendsto (fun δ ↦ uδ δ t) (𝓝[>] 0) (𝓝 (u t)) := by
   have hc₀_pos : 0 < unitDiskTraceBound := lt_of_lt_of_le zero_lt_one one_le_unitDiskTraceBound
   have hc₀_trace : ‖contactTraceLpL (by decide : 0 < 2) isBoundedLipschitzDomain_unitDisk
-      unitDiskClampedS1 unitDiskContactS3‖ ≤ unitDiskTraceBound := le_max_left _ _
+      isConnected_unitDisk unitDiskClampedS1
+      isContactBoundaryPartition_unitDisk.clampedMeasurable
+      isContactBoundaryPartition_unitDisk.clampedSubset
+      isContactBoundaryPartition_unitDisk.clampedMeasurePos unitDiskContactS3‖ ≤
+      unitDiskTraceBound := le_max_left _ _
   have hc₀_trac : ‖tractionTraceL (by decide : 0 < 2) isBoundedLipschitzDomain_unitDisk
-      unitDiskClampedS1 unitDiskTractionS2‖ ≤ unitDiskTraceBound :=
+      isConnected_unitDisk unitDiskClampedS1
+      isContactBoundaryPartition_unitDisk.clampedMeasurable
+      isContactBoundaryPartition_unitDisk.clampedSubset
+      isContactBoundaryPartition_unitDisk.clampedMeasurePos unitDiskTractionS2‖ ≤
+      unitDiskTraceBound :=
     (le_max_left _ _).trans (le_max_right _ _)
-  have hC_korn := kornConst_contactDisplacementSpace_pos (by decide : 0 < 2)
-    isBoundedLipschitzDomain_unitDisk isConnected_unitDisk isContactBoundaryPartition_unitDisk
-  have hkorn := kornConst_contactDisplacementSpace_bound (by decide : 0 < 2)
-    isBoundedLipschitzDomain_unitDisk isConnected_unitDisk isContactBoundaryPartition_unitDisk
   have hex0 := existsUnique_contact_abstract unitHalfImpulseGrid (by decide : 0 < 2)
     isBoundedLipschitzDomain_unitDisk aestronglyMeasurable_unitDiskOutwardNormal
     norm_unitDiskOutwardNormal_ae (Θ := unitDiskTractionImpulse)
-    hypElasticity_unitDiskHookeTensor hC_korn hkorn
-    hypContactF_unitDiskTractionFeedback hypContactJNu_unitDiskNormalPotential
-    hypContactJTau_unitDiskTangentialPotential hypContactBodyForce_unitDiskStepBodyForce
-    hc₀_pos hc₀_trace hc₀_trac hypContactSmallness_unitDiskModel f₂₀
+    hypElasticity_unitDiskHookeTensor hypContactF_unitDiskTractionFeedback
+    hypContactJNu_unitDiskNormalPotential hypContactJTau_unitDiskTangentialPotential
+    hypContactBodyForce_unitDiskStepBodyForce hc₀_pos hc₀_trace hc₀_trac
+    hypContactSmallness_unitDiskModel f₂₀
   have hexδ : ∀ δ > 0, ∃! sol :
       ImpulsiveCont unitHalfImpulseGrid (BoundaryL2Vec unitDiskOpens unitDiskTractionS2) ×
       ImpulsiveCont unitHalfImpulseGrid
         (ContactDisplacementSpace (by decide : 0 < 2) isBoundedLipschitzDomain_unitDisk
-          unitDiskClampedS1),
+          isConnected_unitDisk unitDiskClampedS1
+          isContactBoundaryPartition_unitDisk.clampedMeasurable
+          isContactBoundaryPartition_unitDisk.clampedSubset
+          isContactBoundaryPartition_unitDisk.clampedMeasurePos),
       IsPerturbedAbstractContactSolution unitHalfImpulseGrid (by decide : 0 < 2)
         isBoundedLipschitzDomain_unitDisk unitDiskClampedS1 unitDiskTractionS2 unitDiskContactS3
         unitDiskOutwardNormal (1 / 2) f₂₀ unitDiskTractionImpulse unitDiskTractionFeedback
@@ -1426,8 +1454,7 @@ theorem witness_theorem52_unitDisk_contact
     fun δ hδ ↦ existsUnique_perturbed_contact_abstract unitHalfImpulseGrid (by decide : 0 < 2)
       isBoundedLipschitzDomain_unitDisk aestronglyMeasurable_unitDiskOutwardNormal
       norm_unitDiskOutwardNormal_ae (Θ := unitDiskTractionImpulse)
-      hypElasticity_unitDiskHookeTensor hC_korn hkorn
-      hypContactF_unitDiskTractionFeedback
+      hypElasticity_unitDiskHookeTensor hypContactF_unitDiskTractionFeedback
       (fun δ _ ↦ hypContactJNu_unitDiskPerturbedNormalPotential δ)
       (fun δ _ ↦ hypContactJTau_unitDiskPerturbedTangentialPotential δ)
       hypContactBodyForce_unitDiskStepBodyForce hc₀_pos hc₀_trace hc₀_trac
@@ -1438,7 +1465,10 @@ theorem witness_theorem52_unitDisk_contact
       ImpulsiveCont unitHalfImpulseGrid (BoundaryL2Vec unitDiskOpens unitDiskTractionS2) ×
       ImpulsiveCont unitHalfImpulseGrid
         (ContactDisplacementSpace (by decide : 0 < 2) isBoundedLipschitzDomain_unitDisk
-          unitDiskClampedS1) :=
+          isConnected_unitDisk unitDiskClampedS1
+          isContactBoundaryPartition_unitDisk.clampedMeasurable
+          isContactBoundaryPartition_unitDisk.clampedSubset
+          isContactBoundaryPartition_unitDisk.clampedMeasurePos) :=
     fun δ ↦ if hδ : 0 < δ then (hexδ δ hδ).choose else 0
   have hsolδ : ∀ δ > 0, IsPerturbedAbstractContactSolution unitHalfImpulseGrid (by decide : 0 < 2)
       isBoundedLipschitzDomain_unitDisk unitDiskClampedS1 unitDiskTractionS2 unitDiskContactS3
@@ -1452,7 +1482,7 @@ theorem witness_theorem52_unitDisk_contact
   exact ⟨sol0.1, sol0.2, fun δ ↦ (solδ δ).1, fun δ ↦ (solδ δ).2, hsol0, hsolδ,
     converges_perturbed_contact_abstract unitHalfImpulseGrid (by decide : 0 < 2)
       isBoundedLipschitzDomain_unitDisk aestronglyMeasurable_unitDiskOutwardNormal
-      norm_unitDiskOutwardNormal_ae hypElasticity_unitDiskHookeTensor hC_korn hkorn
+      norm_unitDiskOutwardNormal_ae hypElasticity_unitDiskHookeTensor
       hypContactF_unitDiskTractionFeedback hypContactI_unitDiskTractionImpulse
       hypContactJNu_unitDiskNormalPotential hypContactJTau_unitDiskTangentialPotential
       (fun δ _ ↦ hypContactJNu_unitDiskPerturbedNormalPotential δ)

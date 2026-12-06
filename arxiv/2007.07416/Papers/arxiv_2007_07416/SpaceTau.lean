@@ -54,10 +54,21 @@ This module formalizes:
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2007.07416v4`), Section 2 (`126, 221–228, 253`) and Section 3.2 (`482–600`).
-- Non-strict `r`-disjointness (`126`): `Papers.arxiv_2007_07416.IsNonStrictScaleDisjointFamily`.
+- `main.tex` (`arXiv:2007.07416v4`), Section 2 (`126, 138–273`) and Section 3.2 (`482–600`).
+- Non-strict `r`-disjointness (`main.tex:126`):
+  `Papers.arxiv_2007_07416.IsNonStrictScaleDisjointFamily`.
+- Definitions 2.1, 2.3, 2.4 (`138–151, 217–233, 248–262`):
+  `Papers.arxiv_2007_07416.asdimLE`, `Papers.arxiv_2007_07416.metricTrasdim`,
+  `Papers.arxiv_2007_07416.metricCoasdim`.
+- Lemma 2.5 (`235–240`), Remark 2.1 (`263–266`), Lemma 2.6 (`268–273`):
+  `Papers.arxiv_2007_07416.ord_trasdimFamilySet_eq_trasdimTwoFamilySet`,
+  `Papers.arxiv_2007_07416.coasdim_le_natCast_iff_hasAsymptoticDimLE`,
+  `Papers.arxiv_2007_07416.coasdimSet_union`.
+- Definitions 3.2, 3.3 (`482–493`) & Lemma 3.6 (`494–497`):
+  `Papers.arxiv_2007_07416.isPartition`, `Papers.arxiv_2007_07416.isEpsPartition`,
+  `Papers.arxiv_2007_07416.engelking_cube_partition`.
 - Lemma 3.7 (`498–503`): `Papers.arxiv_2007_07416.partition2`.
-- Definition of `X_τ` (`548–552`): `Papers.arxiv_2007_07416.spaceTauSet`,
+- Definition 3.4 (`548–552`): `Papers.arxiv_2007_07416.spaceTauSet`,
   `Papers.arxiv_2007_07416.SpaceTau`.
 - Proposition 3.2 (`554–557`): `Papers.arxiv_2007_07416.mem_trasdimTwoFamilyNonStrict_spaceTau`,
   `Papers.arxiv_2007_07416.mem_trasdimTwoFamily_spaceTau`.
@@ -71,11 +82,47 @@ This module formalizes:
   identical under both conventions; see `README.md`.
 -/
 
-@[expose] public section
+public section
 
 open Set Finset
 
 namespace Papers.arxiv_2007_07416
+
+/-! ### 0. Section 2 Preliminaries (`trasdim` and `coasdim`) -/
+
+/-- **Definition 2.1** (`main.tex:138-151`): finite asymptotic dimension bound `asdim(X) ≤ n`. -/
+abbrev asdimLE (n : ℕ) (X : Type*) [PseudoMetricSpace X] : Prop :=
+  @CoarseSpace.HasAsymptoticDimLE n X (CoarseSpace.ofPseudoMetricSpace X)
+
+/-- **Definition 2.3** (`main.tex:217-233`): Radul's transfinite asymptotic dimension
+`trasdim(X) = Ord A(X, d)`. -/
+noncomputable abbrev metricTrasdim (X : Type*) [PseudoMetricSpace X] : WithTop Ordinal.{0} :=
+  Metric.trasdim X
+
+/-- **Lemma 2.5** (`main.tex:235-240`):
+`Borst.ord (Metric.trasdimFamilySet S) = Borst.ord (Metric.trasdimTwoFamilySet S)`. -/
+theorem ord_trasdimFamilySet_eq_trasdimTwoFamilySet {X : Type*} [PseudoMetricSpace X]
+    (S : Set X) :
+    Borst.ord (Metric.trasdimFamilySet S) = Borst.ord (Metric.trasdimTwoFamilySet S) :=
+  Metric.ord_trasdimFamilySet_eq_trasdimTwoFamilySet S
+
+/-- **Definition 2.4** (`main.tex:248-262`): Wu--Zhu's complementary-finite asymptotic dimension
+`coasdim(X)`. -/
+noncomputable abbrev metricCoasdim (X : Type*) [PseudoMetricSpace X] :
+    WithBot (WithTop Ordinal.{0}) :=
+  Metric.coasdim X
+
+/-- **Remark 2.1** (`main.tex:263-266`): for every `n : ℕ`,
+`Metric.HasCoasdimLE (n : Ordinal.{0}) X ↔ asdimLE n X`. -/
+theorem coasdim_le_natCast_iff_hasAsymptoticDimLE {n : ℕ} {X : Type*} [PseudoMetricSpace X] :
+    Metric.HasCoasdimLE (n : Ordinal.{0}) X ↔ asdimLE n X :=
+  Metric.hasCoasdimLE_natCast_iff_hasAsymptoticDimLE
+
+/-- **Lemma 2.6** (`main.tex:268-273`):
+`Metric.coasdimSet (A ∪ B) = max (Metric.coasdimSet A) (Metric.coasdimSet B)`. -/
+theorem coasdimSet_union {X : Type*} [PseudoMetricSpace X] (A B : Set X) :
+    Metric.coasdimSet (A ∪ B) = max (Metric.coasdimSet A) (Metric.coasdimSet B) :=
+  Metric.coasdimSet_union A B
 
 /-! ### 1. Non-Strict `r`-Disjointness and Invariance of `trasdim` / `coasdim` -/
 
@@ -125,7 +172,8 @@ theorem trasdimFamilyNonStrict_def (X : Type*) [PseudoMetricSpace X] :
       {σ : Finset ℕ | σ.Nonempty ∧ ¬ ∃ (D : ℝ) (_ : 0 ≤ D) (𝒰 : σ → Set (Set X)),
         (∀ i, Metric.IsBoundedCover D (𝒰 i)) ∧
         (∀ i, IsNonStrictScaleDisjointFamily (i.1 : ℝ) (𝒰 i)) ∧
-        (Set.univ : Set X) ⊆ ⋃ i : σ, ⋃₀ (𝒰 i)} := rfl
+        (Set.univ : Set X) ⊆ ⋃ i : σ, ⋃₀ (𝒰 i)} := by
+  unfold trasdimFamilyNonStrict; rfl
 
 /-- Radul's dyadic-scale finset family `A₂(X, d)` using `main.tex:126`'s non-strict
 `2^i`-disjointness (`d(U, V) ≥ 2^i`). -/
@@ -141,7 +189,8 @@ theorem trasdimTwoFamilyNonStrict_def (X : Type*) [PseudoMetricSpace X] :
       {σ : Finset ℕ | σ.Nonempty ∧ ¬ ∃ (D : ℝ) (_ : 0 ≤ D) (𝒰 : σ → Set (Set X)),
         (∀ i, Metric.IsBoundedCover D (𝒰 i)) ∧
         (∀ i, IsNonStrictScaleDisjointFamily ((2 : ℝ) ^ i.1) (𝒰 i)) ∧
-        (Set.univ : Set X) ⊆ ⋃ i : σ, ⋃₀ (𝒰 i)} := rfl
+        (Set.univ : Set X) ⊆ ⋃ i : σ, ⋃₀ (𝒰 i)} := by
+  unfold trasdimTwoFamilyNonStrict; rfl
 
 /-- Non-strict membership in `trasdimFamilyNonStrict X` implies strict membership in
 `Metric.trasdimFamily X`. -/
@@ -179,7 +228,8 @@ theorem ord_trasdimFamilyNonStrict_eq_trasdim (X : Type*) [PseudoMetricSpace X] 
   refine Set.mem_iUnion.mpr ⟨⟨k, hkσ⟩, U, ?_, hxU⟩
   dsimp only; convert hU using 2; exact Subtype.ext hkj
 
-/-- Invariance of dyadic-scale `trasdim` under non-strict vs. strict `r`-disjointness:
+/-- Invariance of dyadic-scale `trasdim` (`main.tex:235-240`) under
+non-strict vs. strict `r`-disjointness:
 `Borst.ord (trasdimTwoFamilyNonStrict X) = Metric.trasdim X`. -/
 theorem ord_trasdimTwoFamilyNonStrict_eq_trasdim (X : Type*) [PseudoMetricSpace X] :
     Borst.ord (trasdimTwoFamilyNonStrict X) = Metric.trasdim X := by
@@ -261,7 +311,25 @@ theorem hasCoasdimLENonStrict_iff_hasCoasdimLE (γ : Ordinal.{0}) (X : Type*)
     HasCoasdimLENonStrict γ X ↔ Metric.HasCoasdimLE γ X :=
   hasCoasdimLESetNonStrict_iff_hasCoasdimLESet Set.univ γ
 
-/-! ### 2. Iterated Cube `ε`-Partition Lemma (Lemma 3.7) -/
+/-! ### 2. Iterated Cube `ε`-Partition Lemma (Definitions 3.2–3.3, Lemmas 3.6–3.7) -/
+
+/-- **Definition 3.2** (`main.tex:482-486`): topological partition of `X` between `A` and `B`. -/
+abbrev isPartition {X : Type*} [TopologicalSpace X] (L A B : Set X) : Prop :=
+  IsPartition L A B
+
+/-- **Definition 3.3** (`main.tex:488-493`): metric `ε`-partition of `X` between `A` and `B`. -/
+abbrev isEpsPartition {X : Type*} [PseudoMetricSpace X] (ε : ℝ) (L A B : Set X) : Prop :=
+  Metric.IsEpsPartition ε L A B
+
+/-- **Lemma 3.6** (`main.tex:494-497`, Engelking Lemma 1.8.14): if
+`L_0 = [0, B]^n ⊇ L_1 ⊇ … ⊇ L_n` (`0 < B`) satisfies that each `L_{k+1}` is a partition on `L_k`
+between opposite faces, then `L_n` is nonempty. -/
+theorem engelking_cube_partition {B : ℝ} (hB : 0 < B) (n : ℕ)
+    (L : Fin (n + 1) → Set (Fin n → ℝ)) (hL₀ : L 0 = cubeSet B n)
+    (hL : ∀ k : Fin n, IsPartitionOn (L k.castSucc) (L k.succ)
+      (cubeFacePos B n k) (cubeFaceNeg B n k)) :
+    (L (Fin.last n)).Nonempty :=
+  exists_mem_cubeSet_of_forall_isPartitionOn hB n L hL₀ hL
 
 private noncomputable def faceEmbed {n : ℕ} (k : Fin n) (val : ℝ) (y : Fin k.1 → ℝ) :
     Fin n → ℝ :=
@@ -327,11 +395,11 @@ private lemma exists_mem_iterated_face {B : ℝ} (hB : 0 < B) {n : ℕ} (k : Fin
     exact hrec k.1 hy
   exact ⟨y, hy_cube, hy_sub k.1 le_rfl hy⟩
 
-/-- **Lemma 3.7** (`arXiv:2007.07416v4`, §3.2): given `0 < B`, `0 < ε < B / 6`, and non-strict
-`ε`-disjoint (`d(U, V) ≥ ε`) `(B / 3)`-bounded families `𝒰_k` in `[0, B]^n`, there exists a
-decreasing sequence `L_0 = [0, B]^n ⊇ L_1 ⊇ … ⊇ L_n` where each `L_{k+1}` is an `ε`-partition on
-`L_k` between `cubeFacePos B n k` and `cubeFaceNeg B n k` avoiding `⋃₀ 𝒰_k`, and `L_n` is nonempty.
--/
+/-- **Lemma 3.7** (`main.tex:498-503`, `arXiv:2007.07416v4`, §3.2): given
+`0 < B`, `0 < ε < B / 6`, and non-strict `ε`-disjoint (`d(U, V) ≥ ε`) `(B / 3)`-bounded families
+`𝒰_k` in `[0, B]^n`, there exists a decreasing sequence `L_0 = [0, B]^n ⊇ L_1 ⊇ … ⊇ L_n` where
+each `L_{k+1}` is an `ε`-partition on `L_k` between `cubeFacePos B n k` and `cubeFaceNeg B n k`
+avoiding `⋃₀ 𝒰_k`, and `L_n` is nonempty. -/
 theorem partition2 {B ε : ℝ} (hB : 0 < B) (hε : 0 < ε) (hεB : ε < B / 6) (n : ℕ)
     (𝒰 : Fin n → Set (Set (Fin n → ℝ)))
     (hDisj : ∀ k : Fin n, IsNonStrictScaleDisjointFamily ε (𝒰 k))
@@ -402,7 +470,8 @@ def tauElem (τ : Finset ℕ) (p : Fin τ.card) : ℕ :=
 
 /-- Definitional unfolding of `tauElem`. -/
 theorem tauElem_def (τ : Finset ℕ) (p : Fin τ.card) :
-    tauElem τ p = τ.orderEmbOfFin rfl p := rfl
+    tauElem τ p = τ.orderEmbOfFin rfl p := by
+  unfold tauElem; rfl
 
 /-- The dyadic exponent `k_p = t_p - 2` associated with the `p`-th sorted element of `τ`. -/
 def tauExp (τ : Finset ℕ) (p : Fin τ.card) : ℕ :=
@@ -410,7 +479,8 @@ def tauExp (τ : Finset ℕ) (p : Fin τ.card) : ℕ :=
 
 /-- Definitional unfolding of `tauExp`. -/
 theorem tauExp_def (τ : Finset ℕ) (p : Fin τ.card) :
-    tauExp τ p = tauElem τ p - 2 := rfl
+    tauExp τ p = tauElem τ p - 2 := by
+  unfold tauExp; rfl
 
 /-- `tauElem τ` is strictly monotone in `p : Fin τ.card`. -/
 theorem tauElem_strictMono (τ : Finset ℕ) : StrictMono (tauElem τ) :=
@@ -420,8 +490,10 @@ theorem tauElem_strictMono (τ : Finset ℕ) : StrictMono (tauElem τ) :=
 theorem tauExp_mono (τ : Finset ℕ) : Monotone (tauExp τ) :=
   fun _ _ h ↦ Nat.sub_le_sub_right ((tauElem_strictMono τ).monotone h) 2
 
-/-- The subset `X_τ ⊆ (Fin τ.card → ℤ)` consisting of integer tuples having at most `p`
-coordinates not divisible by `2 ^ (tauExp τ p)` for every `p : Fin τ.card`. -/
+/-- **Definition 3.4** (`main.tex:548-552`): the subset `X_τ ⊆ (Fin τ.card → ℤ)` consisting of
+integer tuples having at most `p` coordinates not divisible by `2 ^ (tauExp τ p)` for every
+`p : Fin τ.card`. -/
+@[expose]
 def spaceTauSet (τ : Finset ℕ) : Set (Fin τ.card → ℤ) :=
   {x : Fin τ.card → ℤ |
     ∀ p : Fin τ.card,
@@ -451,8 +523,8 @@ theorem zero_mem_spaceTauSet (τ : Finset ℕ) : (0 : Fin τ.card → ℤ) ∈ s
 theorem spaceTauSet_nonempty (τ : Finset ℕ) : (spaceTauSet τ).Nonempty :=
   ⟨0, zero_mem_spaceTauSet τ⟩
 
-/-- The witness metric space `X_τ := ↥(spaceTauSet τ)` equipped with the induced `ℓ^∞`
-sup-metric from `Fin τ.card → ℤ`. -/
+/-- **Definition 3.4** (`main.tex:548-552`): the witness metric space `X_τ := ↥(spaceTauSet τ)`
+equipped with the induced `ℓ^∞` sup-metric from `Fin τ.card → ℤ`. -/
 abbrev SpaceTau (τ : Finset ℕ) : Type := ↥(spaceTauSet τ)
 
 /-- Basepoint `0 ∈ SpaceTau τ`. -/
@@ -707,9 +779,10 @@ private lemma exists_gridStage {d : ℕ} (hd : 0 < d) {k : Fin d → ℕ}
       hCover := by rw [hL'_last]; exact hCov_next
     }⟩
 
-/-- **Proposition 3.2** (`arXiv:2007.07416v4`, §3.2): for every countable ordinal `ξ`
-and every `τ ∈ shiftedFamilyS ξ`, we have `τ ∈ trasdimTwoFamilyNonStrict (SpaceTau τ)`
-(i.e. `τ ∈ A₂(X_τ, d)` with `main.tex:126`'s non-strict `2^i`-disjointness `d(U, V) ≥ 2^i`). -/
+/-- **Proposition 3.2** (`main.tex:554-557`, `arXiv:2007.07416v4`, §3.2): for
+every countable ordinal `ξ` and every `τ ∈ shiftedFamilyS ξ`, we have
+`τ ∈ trasdimTwoFamilyNonStrict (SpaceTau τ)` (i.e. `τ ∈ A₂(X_τ, d)` with `main.tex:126`'s
+non-strict `2^i`-disjointness `d(U, V) ≥ 2^i`). -/
 theorem mem_trasdimTwoFamilyNonStrict_spaceTau {ξ : Ordinal.{0}} {τ : Finset ℕ}
     (hτ : τ ∈ shiftedFamilyS ξ) : τ ∈ trasdimTwoFamilyNonStrict (SpaceTau τ) := by
   have hd : 0 < τ.card := shiftedFamilyS_card_pos hτ
@@ -848,8 +921,9 @@ theorem mem_trasdimTwoFamilyNonStrict_spaceTau {ξ : Ordinal.{0}} {τ : Finset �
   exact Set.disjoint_left.mp (st.hDisj ⟨d - 1 - p.1, by omega⟩) hx₀
     ⟨U, hp_back.symm ▸ hU, hx₀U⟩
 
-/-- Strict-disjointness corollary of **Proposition 3.2**: for every countable ordinal `ξ` and every
-`τ ∈ shiftedFamilyS ξ`, `τ ∈ Metric.trasdimTwoFamily (SpaceTau τ)`. -/
+/-- Strict-disjointness corollary of **Proposition 3.2** (`main.tex:554-557`):
+for every countable ordinal `ξ` and every `τ ∈ shiftedFamilyS ξ`,
+`τ ∈ Metric.trasdimTwoFamily (SpaceTau τ)`. -/
 theorem mem_trasdimTwoFamily_spaceTau {ξ : Ordinal.{0}} {τ : Finset ℕ}
     (hτ : τ ∈ shiftedFamilyS ξ) : τ ∈ Metric.trasdimTwoFamily (SpaceTau τ) :=
   trasdimTwoFamilyNonStrict_subset_trasdimTwoFamily (SpaceTau τ)

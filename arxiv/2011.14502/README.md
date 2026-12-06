@@ -43,6 +43,32 @@ $\omega(t)$*, `arXiv:2011.14502v1` (`Counting_Restricted_Partitions_of_Integers_
   0.7 (`omegaComplexExt_natCast`, `tsum_pnat_sum_normSinc_gamma_eq_zeta_sq_div`) hold for all
   positive integers $t \ge 1$.
 
+### 2. Branch-Cut and Positivity Domain for $\omega_{\mathbb{C}}(z)$ and $\omega_{\mathbb{R}}(r)$ in Corollary 0.6
+
+- **Compiled source locations (`arXiv:2011.14502v1`)**:
+  - Analyticity remark before Corollary 0.6 (Section 1, lines 337–338): *"This is not analytic
+    everywhere, though it is analytic in many places, such as $z \in \mathbb{R}, n < z < n + 1,
+    n \in \mathbb{N}$."*
+  - Corollary 0.6 (Section 1, lines 339–344) and its proof in Subsection 6.2 (lines 758–840).
+- **Mathematical discrepancy inside open strips**:
+  On every open vertical strip $n < \operatorname{Re}(z) < n + 1$, the ceiling $\lceil \operatorname{Re}(z) \rceil = n + 1$
+  is locally constant, so the inner finite $\operatorname{sinc}$-sum `omegaExpExt` is unconditionally
+  complex-analytic (`analyticAt_omegaExpExt_of_mem_strip`). However, $\omega(z) = \log_2(\omega_{\exp}(z))$
+  composes `omegaExpExt` with the principal branch of the logarithm, which fails to be analytic on
+  zeros and on the branch cut $(-\infty, 0]$ outside `Complex.slitPlane` (and on $(-\infty, 0]$ for
+  the real logarithm). Inside the strip $0 < \operatorname{Re}(z) < 1$ ($n = 0$), at $z = \frac{1}{2}$
+  we have $\lceil \frac{1}{2} \rceil = 1$ and
+  $$\omega_{\exp}\!\left(\frac{1}{2}\right) = \operatorname{sinc}\!\left(\prod_{y=1}^{2}(2 - y \cdot \tfrac{1}{2})\right) = \operatorname{sinc}\!\left(\frac{3}{2}\right) = -\frac{2}{3\pi} < 0,$$
+  which lies strictly on the negative real branch cut (`omegaExpExt_one_half_neg`,
+  `omegaExpExt_one_half_not_mem_slitPlane`).
+- **Amended statements**:
+  While `omegaExpExt` is proved unconditionally analytic on every strip
+  (`analyticAt_omegaExpExt_of_mem_strip`), `analyticAt_omegaComplexExt_of_mem_strip` includes the
+  sharp branch-cut guard `omegaExpExt z ∈ Complex.slitPlane`, and `analyticAt_omegaRealExt_of_mem_Ioo`
+  includes `0 < (omegaExpExt (r : ℂ)).re`, together with concrete non-vacuous analyticity witnesses
+  at $z = \frac{3}{4}$ (`analyticAt_omegaComplexExt_three_fourths`,
+  `analyticAt_omegaRealExt_three_fourths`) in `Papers/arxiv_2011_14502/OmegaContinuation.lean`.
+
 ## Source & Attribution
 
 - **Title**: *Counting Restricted Partitions of Integers into Fractions: Symmetry and Modes of the Generating Function and a Connection to $\omega(t)$*
@@ -71,7 +97,11 @@ This directory formalizes `arXiv:2011.14502v1` in Lean 4 inside `namespace Paper
 - **Boundary note**: In Section 6.1 and Theorem 0.5, the formula $F_E(t) = 2^{\omega(t)} - 2$
   requires $t \ge 2$ (at $t = 1$, $F_E(1) = 0$ whereas $2^{\omega(1)} - 2 = -1$); see `## Formalization Notes`
   for details and verified Lean witnesses. The box root count $R(t) = 2^{\omega(t)}$ and
-  Corollaries 0.6 and 0.7 hold for all positive integers $t \ge 1$.
+  Corollaries 0.6 and 0.7 hold for all positive integers $t \ge 1$, while strip analyticity of
+  $\omega_{\mathbb{C}}(z)$ and $\omega_{\mathbb{R}}(r)$ in Corollary 0.6 requires the inner
+  $\operatorname{sinc}$-sum `omegaExpExt` to stay off the logarithm branch cut $(-\infty, 0]$
+  (see the $z = \frac{1}{2}$ counterexample and $z = \frac{3}{4}$ analyticity witness in
+  `## Formalization Notes`).
 
 ## Section-to-Module Mapping
 
@@ -83,4 +113,34 @@ This directory formalizes `arXiv:2011.14502v1` in Lean 4 inside `namespace Paper
 | Section 3, Section 7, Section 8, Section 10 | `Papers/arxiv_2011_14502/TwoTermsAndDiophantine.lean` | Closed-form formulas and recurrences for $h = 2$ ($k = 1, 2, 3$ and $k > 3$), general vanishing for $k \ge 2h$ ($h \ge 1$), table verifications for $h = 3, \dots, 8$, and Proposition 0.1 (Section 10) on solutions of $2(n_1 + \dots + n_h) - (kj + h) = 0$. |
 | Section 1 (Theorem 0.5), Section 6.1, Section 9 | `Papers/arxiv_2011_14502/EvenPartitions.lean` | Even-numerator fractional partitions $F_E(t)$, equivalence with $\frac{x^2 + x}{y} = t$ and $x^2 + x \equiv 0 \pmod t$, Chinese Remainder Theorem multiplicativity, prime-power root counts, $F_E(t) = 2^{\omega(t)} - 2$ for $t \ge 2$ (plus $t = 1$ counterexamples), and Section 9 sub-partition examples. |
 | Section 1 (Corollaries 0.6–0.7), Sections 6.2–6.3 | `Papers/arxiv_2011_14502/OmegaContinuation.lean` | Normalized $\mathrm{sinc}$ on $\mathbb{R}$ and $\mathbb{C}$, polynomial $\Psi_t$, unit-circle contour integral representation, complex continuation of $\omega(z)$ and strip analyticity (Corollary 0.6), and Pochhammer, reciprocal Gamma, and Dirichlet series identity for $\zeta(s)^2 / \zeta(2s)$ for $s > 2$ (Corollary 0.7). |
-| Umbrella export | `Papers/arxiv_2011_14502.lean` | Re-exports all six modules of the formalization. |
+
+## Compiled Statement Index
+
+All 22 core statements and 1 remark in `Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex` are mapped below to their primary Lean 4 declarations under `namespace Papers.arxiv_2011_14502`:
+
+| Compiled source statement | Source span | Primary Lean declaration(s) | Module |
+|:--- |:--- |:--- |:--- |
+| Conjecture 0.1 | `Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:200-202` | `LazyCatererPartitionConjecture`, `CakeNumberPartitionConjecture` | `Defs.lean` |
+| Theorem 0.2 | `Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:289-292` | `rOddCardPoly_unimodal_symm_max` | `OddSymmetryUnimodal.lean` |
+| Proposition 0.3 | `Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:294-297` | `oddFracPartitions_sub` | `OddSymmetryUnimodal.lean` |
+| Conjecture 0.4 | `Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:303-305` | `ROddUnimodalOrBimodalConjecture` | `Defs.lean` |
+| Theorem 0.5 ($t \ge 2$) | `Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:332-335` | `evenFracPartitions_eq`, `evenFracPartitions_int_eq` | `EvenPartitions.lean` |
+| Corollary 0.6 | `Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:339-344` | `omegaComplexExt_natCast`, `omegaRealExt_natCast`, `analyticAt_omegaComplexExt_of_mem_strip` | `OmegaContinuation.lean` |
+| Corollary 0.7 | `Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:346-352` | `tsum_pnat_sum_normSinc_gamma_eq_zeta_sq_div` | `OmegaContinuation.lean` |
+| Proposition 0.8 | `Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:431-434` | `exists_oddFrac_subset_sum_eq` | `Defs.lean` |
+| Section 4.2, Remark 2.1 | `Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:480-485` | `oddFracPartitions_two_one` | `Defs.lean` |
+| Section 5.1, Lemma 1.1 | `Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:499-502` | `isUnimodalFin_nonzeroOddCardSeq` | `OddSymmetryUnimodal.lean` |
+| Section 5.1, Lemma 1.2 | `Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:582-585` | `coeff_rOddCardPoly_two_mul_sub` | `OddSymmetryUnimodal.lean` |
+| Section 5.1, Lemma 1.3 | `Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:611-614` | `sum_centeredOddIndices_odd_div`, `sum_splitEndOddIndices_odd_div` | `OddSymmetryUnimodal.lean` |
+| Section 6.1, Lemma 1.1 ($t \ge 2$) | `Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:666-668` | `card_evenBoxSolSet_sdiff_evenFracSolSet` | `EvenPartitions.lean` |
+| Section 6.1, Lemma 1.2 | `Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:674-676` | `evenBoxPartitions_eq_prod_primeFactors` | `EvenPartitions.lean` |
+| Section 6.1, Lemma 1.3 ($t \ge 2$) | `Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:694-696` | `exists_prime_dvd_of_mem_evenBoxSolSet` | `EvenPartitions.lean` |
+| Section 6.1, Lemma 1.4 | `Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:710-712` | `evenBoxPartitions_of_prime` | `EvenPartitions.lean` |
+| Section 6.1, Lemma 1.5 | `Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:720-722` | `evenBoxPartitions_prime_pow_eq` | `EvenPartitions.lean` |
+| Section 7, Lemma 0.1 | `Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:898-901` | `oddFracPartitionsCard_two_one_complex` | `TwoTermsAndDiophantine.lean` |
+| Section 7, Lemma 0.2 | `Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:930-933` | `two_terms_sum_eq_two_iff` | `TwoTermsAndDiophantine.lean` |
+| Section 7, Lemma 0.3 | `Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:963-966` | `oddFracPartitionsCard_two_two_complex` | `TwoTermsAndDiophantine.lean` |
+| Section 7, Lemma 0.4 | `Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:975-978` | `oddFracPartitionsCard_two_three_complex` | `TwoTermsAndDiophantine.lean` |
+| Section 7, Lemma 0.5 | `Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:987-990` | `oddFracPartitionsCard_two_eq_zero_of_three_lt` | `TwoTermsAndDiophantine.lean` |
+| Section 10, Proposition 0.1 | `Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:1327-1345` | `oddDiophantine_characterization` | `TwoTermsAndDiophantine.lean` |
+

@@ -57,8 +57,7 @@ and Zhang (`arXiv:2012.07218v1`) under standard Lean axioms:
 ## Source correspondence
 
 Anchored to `manuscript.tex` (`arXiv:2012.07218v1`):
-- `\label{problemtheta1}`, Section IV-B
-  (`manuscript.tex:641`): monotone convergence of Algorithm 1 and the
+- Section IV-A–IV-B (Eqs. (26)–(28), Algorithm 1): monotone convergence of Algorithm 1 and the
   Shen--Yu 2018 KKT point correspondence between Eqs. (28), (27), and (26).
 -/
 
@@ -325,7 +324,7 @@ private theorem slice_kkt_three_way_iff {f : ℝ → ℂ} {g L : ℝ → ℝ} {v
       simpa only [hd0, neg_zero] using htr.1
 
 /-- **Two-way Shen--Yu KKT equivalence between Eqs. (28), (27), and (26)**
-(`\label{trans_prob}`, Section IV-B `manuscript.tex:641`).
+(Theorem 4 and Section IV-B).
 For any phase pair `(φUStar, φDStar)` with non-vanishing `numerAmp1` and optimal auxiliary variable
 `vStar = bcdUpdateV P C φUStar φDStar`:
 1. Both real and imaginary partial derivatives of `quadTransformObj1` with respect to `v` vanish at

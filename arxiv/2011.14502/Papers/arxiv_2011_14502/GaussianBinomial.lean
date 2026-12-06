@@ -96,7 +96,7 @@ Source file:
   `IsModeOfFin.comp_monotone_of_eq`, `IsUnimodalFin.comp_monotone`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2011_14502
 
@@ -104,7 +104,7 @@ section GeneratingFunction
 
 /-- The number of $h$-element subsets of $\{1, \dots, j\}$ whose elements sum to $m$, counting
 partitions of $m$ into $h$ distinct parts in $\{1, \dots, j\}$. -/
-def boundedDistinctPartCount (j h m : ℕ) : ℕ :=
+@[expose] def boundedDistinctPartCount (j h m : ℕ) : ℕ :=
   (((Finset.Icc 1 j).powersetCard h).filter (fun A ↦ ∑ n ∈ A, n = m)).card
 
 /-- Explicit unfolding of `boundedDistinctPartCount` as the cardinality of the filtered
@@ -419,7 +419,7 @@ theorem coeff_polyQBinom_sub {j h c : ℕ} (hhj : h ≤ j) (hc : c ≤ h * (j - 
 
 /-- A polynomial $p \in R[X]$ is palindromic at formal degree $d$ if $\deg(p) \le d$ and
 $[X^{d - k}] p = [X^k] p$ for all $k \le d$. -/
-def IsPalindromicAt {R : Type*} [Semiring R] (p : Polynomial R) (d : ℕ) : Prop :=
+@[expose] def IsPalindromicAt {R : Type*} [Semiring R] (p : Polynomial R) (d : ℕ) : Prop :=
   p.natDegree ≤ d ∧ ∀ k ≤ d, p.coeff (d - k) = p.coeff k
 
 /-- Coefficient characterization of `IsPalindromicAt`. -/
@@ -1198,6 +1198,7 @@ theorem isUnimodalFin_polyQBinom_nat (j h : ℕ) :
 /-- A polynomial $p \in R[X]$ over an ordered semiring is Lefschetz at formal degree $d$ if it is
 palindromic at degree $d$, has nonnegative coefficients, and its coefficient sequence on
 $\mathrm{Fin}\, (d + 1)$ has a mode at $\lfloor d / 2 \rfloor$ (hence is unimodal). -/
+@[expose]
 def IsLefschetzAt {R : Type*} [Semiring R] [PartialOrder R] (p : Polynomial R) (d : ℕ) : Prop :=
   IsPalindromicAt p d ∧ (∀ k : ℕ, 0 ≤ p.coeff k) ∧
     IsModeOfFin (fun i : Fin (d + 1) ↦ p.coeff i)

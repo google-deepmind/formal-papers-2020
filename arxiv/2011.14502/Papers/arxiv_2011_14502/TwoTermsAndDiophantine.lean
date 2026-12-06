@@ -11,7 +11,7 @@ module
    authors is implied. See README.md.
 -/
 
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Nat.Factorial.Basic
 public import Papers.arxiv_2011_14502.Defs
@@ -310,7 +310,9 @@ private lemma pow_four_mul_add {z : ℂ} (hz : z ^ 4 = 1) (q r : ℕ) :
     z ^ (4 * q + r) = z ^ r := by
   rw [pow_add, pow_mul, hz, one_pow, one_mul]
 
-/-- Closed-form complex expression for two-part odd-numerator partitions of $1$:
+/-- Section 7, Lemma 0.1
+(`Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:898-901`):
+closed-form complex expression for two-part odd-numerator partitions of $1$,
 $f_{O_j, 2}(1) = \frac{1}{8}\bigl((-1)^{1+j} - 1 + (-i)^j + i^j + (-1)^j j + j\bigr)$. -/
 theorem oddFracPartitionsCard_two_one_complex (j : ℕ) :
     (oddFracPartitionsCard j 2 1 : ℂ) =
@@ -352,7 +354,9 @@ theorem oddFracPartitionsCard_two_one_complex (j : ℕ) :
     push_cast
     ring
 
-/-- Uniqueness of equidistant pairs summing to $2$: for $j > 0$ and $n_1, n_2 \in \{1, \dots, j\}$,
+/-- Section 7, Lemma 0.2
+(`Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:930-933`):
+uniqueness of equidistant pairs summing to $2$; for $j > 0$ and $n_1, n_2 \in \{1, \dots, j\}$,
 $\frac{2n_1 - 1}{j} + \frac{2n_2 - 1}{j} = 2$ if and only if $n_1 + n_2 = j + 1$. -/
 theorem two_terms_sum_eq_two_iff {j n₁ n₂ : ℕ} (hj : 0 < j) (hn₁ : n₁ ∈ Finset.Icc 1 j)
     (hn₂ : n₂ ∈ Finset.Icc 1 j) :
@@ -470,7 +474,9 @@ theorem oddFracPartitionsCard_two_two_rat (j : ℕ) :
     push_cast
     ring
 
-/-- Closed-form complex expression for two-part odd-numerator partitions of $2$:
+/-- Section 7, Lemma 0.3
+(`Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:963-966`):
+closed-form complex expression for two-part odd-numerator partitions of $2$,
 $f_{O_j, 2}(2) = \frac{1}{4}\bigl((-1)^j + 2j - 1\bigr)$. -/
 theorem oddFracPartitionsCard_two_two_complex (j : ℕ) :
     (oddFracPartitionsCard j 2 2 : ℂ) = ((-1 : ℂ) ^ j + 2 * (j : ℂ) - 1) / 4 := by
@@ -500,7 +506,9 @@ theorem oddFracPartitionsCard_two_three_nat (j : ℕ) :
     oddFracPartitionsCard j 2 3 = if Even j then j / 4 else 0 := by
   rw [oddFracPartitionsCard_two_three_eq_two_one, oddFracPartitionsCard_two_one_nat]
 
-/-- Closed-form complex expression for two-part odd-numerator partitions of $3$:
+/-- Section 7, Lemma 0.4
+(`Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:975-978`):
+closed-form complex expression for two-part odd-numerator partitions of $3$,
 $f_{O_j, 2}(3) = \frac{1}{8}\bigl((-1)^{1+j} - 1 + (-i)^j + i^j + (-1)^j j + j\bigr)$. -/
 theorem oddFracPartitionsCard_two_three_complex (j : ℕ) :
     (oddFracPartitionsCard j 2 3 : ℂ) =
@@ -529,7 +537,9 @@ theorem oddFracPartitionsCard_eq_zero_of_two_mul_le {j h k : ℕ} (hh : 1 ≤ h)
     have hle : 2 * h * j ≤ k * j := Nat.mul_le_mul_right j hk
     omega
 
-/-- For $k > 3$, there are no two-part odd-numerator fractional partitions of $k$. -/
+/-- Section 7, Lemma 0.5
+(`Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:987-990`):
+for $k > 3$, there are no two-part odd-numerator fractional partitions of $k$. -/
 theorem oddFracPartitionsCard_two_eq_zero_of_three_lt {j k : ℕ} (hk : 3 < k) :
     oddFracPartitionsCard j 2 k = 0 :=
   oddFracPartitionsCard_eq_zero_of_two_mul_le (by omega) (by omega)
@@ -996,7 +1006,9 @@ theorem two_mul_sub_lt_of_oddDiophantineSols_nonempty {j h k₁ : ℕ} (hk₀ : 
   rw [card_oddDiophantineSols_two_mul_sub hk₀ hkh hhj] at hcard
   exact (Finset.card_pos.mpr hne).ne' hcard
 
-/-- Full characterization of the variable-arity nonlinear Diophantine equation
+/-- Proposition 0.1 (Section 10,
+`Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:1327-1345`):
+full characterization of the variable-arity nonlinear Diophantine equation
 $2(n_1 + \dots + n_h) - (kj + h) = 0$ on distinct $n_i \in \{1, \dots, j\}$:
 (1) impossibility for $j < 3$ or $k \ge 2h$;
 (2) contingent solvability in $0 < k < 2h$ and $j > 2$; and

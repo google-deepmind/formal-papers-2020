@@ -17,7 +17,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Integral
 
 This module formalizes the expectation, series representations, shift recurrence, higher-moment
 thresholds, variance, and large-shape moment limits of the polylogarithm quantile distribution
-`Papers.«arxiv-2012.06019».polylogQuantileMeasure s` introduced in `arXiv:2012.06019v1`
+`Papers.arxiv_2012_06019.polylogQuantileMeasure s` introduced in `arXiv:2012.06019v1`
 (Sections 3.4–3.5).
 
 We first establish the general quantile-integral expectation identity on `(0, 1)` for arbitrary
@@ -40,28 +40,28 @@ threshold `1 / 2 < s`, the unit-rate exponential benchmark values `1` at `s = 1`
 
 ## Main declarations
 
-* `Papers.«arxiv-2012.06019».integrable_iff_integrableOn_quantile`,
+* `Papers.arxiv_2012_06019.integrable_iff_integrableOn_quantile`,
   `integrable_iff_intervalIntegrable_quantile`, `integral_eq_setIntegral_quantile`,
   `integral_eq_intervalIntegral_quantile`, `integrable_of_hasLaw_iff_integrableOn_quantile`,
   `integrable_of_hasLaw_iff_intervalIntegrable_quantile`,
   `integral_of_hasLaw_eq_setIntegral_quantile`, `integral_of_hasLaw_eq_intervalIntegral_quantile`:
   expectation and `L¹` integrability of a real random variable via its quantile function on
   `(0, 1)`.
-* `Papers.«arxiv-2012.06019».integral_id_polylogQuantileMeasure_eq_setIntegral`,
+* `Papers.arxiv_2012_06019.integral_id_polylogQuantileMeasure_eq_setIntegral`,
   `integral_id_polylogQuantileMeasure_eq_intervalIntegral`,
   `lintegral_ofReal_polylogQuantileMeasure`, `polylogExpectationTerm_le_rpow_inv`,
   `rpow_inv_le_polylogExpectationTerm`, `summable_polylogExpectationTerm_iff`,
   `tsum_polylogExpectationTerm_sandwich`, `tendsto_intervalIntegral_polylog_nhdsLT_one_of_pos`,
   `tendsto_intervalIntegral_polylog_nhdsLT_one_of_nonpos`: quantile integral, series sandwich, and
   left-endpoint truncated-integral limits for the first moment.
-* `Papers.«arxiv-2012.06019».integrable_id_polylogQuantileMeasure_iff`,
+* `Papers.arxiv_2012_06019.integrable_id_polylogQuantileMeasure_iff`,
   `hasSum_integral_id_polylogQuantileMeasure`, `integral_id_polylogQuantileMeasure`,
   `lintegral_ofReal_polylogQuantileMeasure_of_nonpos`, `lintegral_ofReal_polylogQuantileMeasure_eq`,
   `integrable_of_hasLaw_polylogQuantileMeasure_iff`, `integral_of_hasLaw_polylogQuantileMeasure`,
   `unbounded_support_and_integrable_id_polylogQuantileMeasure`, `intervalIntegral_polylog_ibp`,
   `integral_id_polylogQuantileMeasure_shift`: first-moment threshold `0 < s`, series evaluation,
   infinite-support/finite-mean regime `(0, 1]`, and zeta shift recurrence.
-* `Papers.«arxiv-2012.06019».integral_pow_polylogQuantileMeasure_eq_setIntegral`,
+* `Papers.arxiv_2012_06019.integral_pow_polylogQuantileMeasure_eq_setIntegral`,
   `integral_pow_polylogQuantileMeasure_eq_intervalIntegral`,
   `lintegral_ofReal_pow_polylogQuantileMeasure`, `polylogQuantileMeasure_Ici_polylog_one_sub`,
   `ofReal_polylog_one_sub_pow_mul_le_lintegral`, `polylog_one_sub_pow_mul_le_integral_pow`,
@@ -77,7 +77,7 @@ threshold `1 / 2 < s`, the unit-rate exponential benchmark values `1` at `s = 1`
   `integrable_moments_up_to_iff_mem_Ioc`: higher-moment quantile integrals, Chebyshev tail lower
   bound, sharp threshold `1 - 1 / m < s`, and exact half-open interval
   `(1 - 1 / n, 1 - 1 / (n + 1)]` for moments `1..n`.
-* `Papers.«arxiv-2012.06019».memLp_two_id_polylogQuantileMeasure_iff`,
+* `Papers.arxiv_2012_06019.memLp_two_id_polylogQuantileMeasure_iff`,
   `evariance_id_polylogQuantileMeasure_eq_top_iff`, `variance_id_polylogQuantileMeasure_eq`,
   `integral_id_polylogQuantileMeasure_one`, `variance_id_polylogQuantileMeasure_one`,
   `tendsto_integral_pow_polylogQuantileMeasure_atTop`,
@@ -88,14 +88,14 @@ threshold `1 / 2 < s`, the unit-rate exponential benchmark values `1` at `s = 1`
 ## Source correspondence
 
 * `paper.tex` (`arXiv:2012.06019v1`):
-  - Section 3.4, Lemma 3.1: `integrable_iff_integrableOn_quantile`,
+  - Section 3.4, Lemma 3.1 (`paper.tex:316-321`): `integrable_iff_integrableOn_quantile`,
     `integrable_iff_intervalIntegrable_quantile`, `integral_eq_setIntegral_quantile`,
     `integral_eq_intervalIntegral_quantile`, `integrable_of_hasLaw_iff_integrableOn_quantile`,
     `integrable_of_hasLaw_iff_intervalIntegrable_quantile`,
     `integral_of_hasLaw_eq_setIntegral_quantile`,
     `integral_of_hasLaw_eq_intervalIntegral_quantile`.
-  - Section 3.4 (expectation series, sandwich bounds, `(0, 1]` support/mean regime, and zeta shift
-    identity): `integral_id_polylogQuantileMeasure_eq_setIntegral`,
+  - Section 3.4 (`paper.tex:331-383`, expectation series, sandwich bounds, `(0, 1]` support/mean
+    regime, and zeta shift identity): `integral_id_polylogQuantileMeasure_eq_setIntegral`,
     `integral_id_polylogQuantileMeasure_eq_intervalIntegral`,
     `lintegral_ofReal_polylogQuantileMeasure`, `polylogExpectationTerm_le_rpow_inv`,
     `rpow_inv_le_polylogExpectationTerm`, `summable_polylogExpectationTerm_iff`,
@@ -107,13 +107,15 @@ threshold `1 / 2 < s`, the unit-rate exponential benchmark values `1` at `s = 1`
     `integral_of_hasLaw_polylogQuantileMeasure`,
     `unbounded_support_and_integrable_id_polylogQuantileMeasure`, `intervalIntegral_polylog_ibp`,
     `integral_id_polylogQuantileMeasure_shift`.
-  - Section 3.4, `\label{fig:ex}` & Section 4 (`s → +∞` limit):
-    `memLp_two_id_polylogQuantileMeasure_iff`, `evariance_id_polylogQuantileMeasure_eq_top_iff`,
-    `variance_id_polylogQuantileMeasure_eq`, `integral_id_polylogQuantileMeasure_one`,
-    `variance_id_polylogQuantileMeasure_one`, `tendsto_integral_pow_polylogQuantileMeasure_atTop`,
+  - Section 3.4, Figure 2 (`paper.tex:352-364`) & Section 4 (`s → +∞` limit,
+    `paper.tex:500-505`): `memLp_two_id_polylogQuantileMeasure_iff`,
+    `evariance_id_polylogQuantileMeasure_eq_top_iff`, `variance_id_polylogQuantileMeasure_eq`,
+    `integral_id_polylogQuantileMeasure_one`, `variance_id_polylogQuantileMeasure_one`,
+    `tendsto_integral_pow_polylogQuantileMeasure_atTop`,
     `tendsto_integral_id_polylogQuantileMeasure_atTop`,
     `tendsto_variance_id_polylogQuantileMeasure_atTop`.
-  - Section 3.5, Theorem 3.1 & Remark: `integral_pow_polylogQuantileMeasure_eq_setIntegral`,
+  - Section 3.5, Theorem 3.1 (`paper.tex:396-400`) & Remark (`paper.tex:428-435`):
+    `integral_pow_polylogQuantileMeasure_eq_setIntegral`,
     `integral_pow_polylogQuantileMeasure_eq_intervalIntegral`,
     `lintegral_ofReal_pow_polylogQuantileMeasure`, `polylogQuantileMeasure_Ici_polylog_one_sub`,
     `ofReal_polylog_one_sub_pow_mul_le_lintegral`, `polylog_one_sub_pow_mul_le_integral_pow`,
@@ -130,16 +132,17 @@ threshold `1 / 2 < s`, the unit-rate exponential benchmark values `1` at `s = 1`
 
 ## Formalization notes
 
-* **Section 3.5, Remark (endpoint inclusion on moment-finiteness intervals, line 434)**: The
-  remark writes `[1 - 1 / n, 1 - 1 / (n + 1))` for the parameter interval on which all moments up
-  to order `n` are finite and the `(n + 1)`th moment is infinite. Because `Li_s(1 - p) ~
-  Γ(1 - s) p ^ (s - 1)` as `p → 0⁺` for every `s < 1`, the `m`th moment `∫_0^1 Li_s(x) ^ m dx`
-  behaves near `x = 1⁻` like `∫_0^δ p ^ (m (s - 1)) dp`, which diverges at the critical exponent
-  `m (s - 1) = -1` (`s = 1 - 1 / m`). In particular, at the left endpoint `s = 1 - 1 / n` (such as
-  `s = 0` for `n = 1`, already shown in Section 3.4 to have infinite expectation), the `n`th moment
-  is infinite (`not_integrable_pow_polylogQuantileMeasure_at_threshold`), whereas at the right
-  endpoint `s = 1 - 1 / (n + 1)` all moments of orders `1, ..., n` are finite and the `(n + 1)`th
-  moment is infinite. The exact parameter set is the left-open, right-closed interval
+* **Section 3.5, Remark (endpoint inclusion on moment-finiteness intervals,
+  `paper.tex:433-435`)**: The remark writes `[1 - 1 / n, 1 - 1 / (n + 1))` for the parameter
+  interval on which all moments up to order `n` are finite and the `(n + 1)`th moment is infinite.
+  Because `Li_s(1 - p) ~ Γ(1 - s) p ^ (s - 1)` as `p → 0⁺` for every `s < 1`, the `m`th moment
+  `∫_0^1 Li_s(x) ^ m dx` behaves near `x = 1⁻` like `∫_0^δ p ^ (m (s - 1)) dp`, which diverges at
+  the critical exponent `m (s - 1) = -1` (`s = 1 - 1 / m`). In particular, at the left endpoint
+  `s = 1 - 1 / n` (such as `s = 0` for `n = 1`, already shown in Section 3.4 to have infinite
+  expectation), the `n`th moment is infinite
+  (`not_integrable_pow_polylogQuantileMeasure_at_threshold`), whereas at the right endpoint
+  `s = 1 - 1 / (n + 1)` all moments of orders `1, ..., n` are finite and the `(n + 1)`th moment is
+  infinite. The exact parameter set is the left-open, right-closed interval
   `Set.Ioc (1 - 1 / (n : ℝ)) (1 - 1 / ((n + 1 : ℕ) : ℝ))` (`integrable_moments_up_to_iff_mem_Ioc`).
 -/
 
@@ -160,9 +163,9 @@ section MapQuantile
 
 variable [IsProbabilityMeasure P] {Y : Ω → ℝ}
 
-/-- An almost-everywhere measurable real random variable `Y` on a probability space `(Ω, P)` is
-Bochner integrable if and only if the quantile function of its law `P.map Y` is integrable on
-`Set.Ioo 0 1` with respect to Lebesgue measure. -/
+/-- Lemma 3.1 (`paper.tex:316-321`): an almost-everywhere measurable real random variable `Y` on a
+probability space `(Ω, P)` is Bochner integrable if and only if the quantile function of its law
+`P.map Y` is integrable on `Set.Ioo 0 1` with respect to Lebesgue measure. -/
 theorem integrable_iff_integrableOn_quantile (hY : AEMeasurable Y P) :
     Integrable Y P ↔ IntegrableOn (P.map Y).quantile (Ioo 0 1) volume := by
   let _ : IsProbabilityMeasure (P.map Y) := (Measure.isProbabilityMeasure_map_iff hY).mpr ‹_›
@@ -170,25 +173,26 @@ theorem integrable_iff_integrableOn_quantile (hY : AEMeasurable Y P) :
     integrable_map_measure aestronglyMeasurable_id hY
   exact hid.symm.trans (Measure.integrableOn_quantile_iff (P.map Y)).symm
 
-/-- An almost-everywhere measurable real random variable `Y` on a probability space `(Ω, P)` is
-Bochner integrable if and only if the quantile function of its law `P.map Y` is interval integrable
-on `0..1`. -/
+/-- Lemma 3.1 (`paper.tex:316-321`): an almost-everywhere measurable real random variable `Y` on a
+probability space `(Ω, P)` is Bochner integrable if and only if the quantile function of its law
+`P.map Y` is interval integrable on `0..1`. -/
 theorem integrable_iff_intervalIntegrable_quantile (hY : AEMeasurable Y P) :
     Integrable Y P ↔ IntervalIntegrable (P.map Y).quantile volume 0 1 :=
   (integrable_iff_integrableOn_quantile hY).trans
     (intervalIntegrable_iff_integrableOn_Ioo_of_le zero_le_one).symm
 
-/-- The expectation of an almost-everywhere measurable real random variable `Y` on a probability
-space `(Ω, P)` equals the Lebesgue integral of `(P.map Y).quantile` over `Set.Ioo 0 1` (with both
-sides vanishing when `Y` is not integrable). -/
+/-- Lemma 3.1 (`paper.tex:316-321`): the expectation of an almost-everywhere measurable real random
+variable `Y` on a probability space `(Ω, P)` equals the Lebesgue integral of `(P.map Y).quantile`
+over `Set.Ioo 0 1` (with both sides vanishing when `Y` is not integrable). -/
 theorem integral_eq_setIntegral_quantile (hY : AEMeasurable Y P) :
     ∫ ω, Y ω ∂P = ∫ p in Ioo (0 : ℝ) 1, (P.map Y).quantile p := by
   let _ : IsProbabilityMeasure (P.map Y) := (Measure.isProbabilityMeasure_map_iff hY).mpr ‹_›
   rw [Measure.setIntegral_quantile_eq_integral (P.map Y)]
   exact (integral_map hY aestronglyMeasurable_id).symm
 
-/-- The expectation of an almost-everywhere measurable real random variable `Y` on a probability
-space `(Ω, P)` equals the interval integral `∫ p in (0 : ℝ)..1, (P.map Y).quantile p`. -/
+/-- Lemma 3.1 (`paper.tex:316-321`): the expectation of an almost-everywhere measurable real random
+variable `Y` on a probability space `(Ω, P)` equals the interval integral
+`∫ p in (0 : ℝ)..1, (P.map Y).quantile p`. -/
 theorem integral_eq_intervalIntegral_quantile (hY : AEMeasurable Y P) :
     ∫ ω, Y ω ∂P = ∫ p in (0 : ℝ)..1, (P.map Y).quantile p := by
   rw [integral_eq_setIntegral_quantile hY, intervalIntegral.integral_of_le zero_le_one,
@@ -200,30 +204,30 @@ section HasLawQuantile
 
 variable {μ : Measure ℝ} [IsProbabilityMeasure μ] {Y : Ω → ℝ}
 
-/-- If `Y` has probability law `μ` under `P`, then `Y` is integrable under `P` if and only if
-`μ.quantile` is integrable on `Set.Ioo 0 1`. -/
+/-- Lemma 3.1 (`paper.tex:316-321`, `HasLaw` form): if `Y` has probability law `μ` under `P`, then
+`Y` is integrable under `P` if and only if `μ.quantile` is integrable on `Set.Ioo 0 1`. -/
 theorem integrable_of_hasLaw_iff_integrableOn_quantile (hY : HasLaw Y μ P) :
     Integrable Y P ↔ IntegrableOn μ.quantile (Ioo 0 1) volume := by
   have hP : IsProbabilityMeasure P := hY.isProbabilityMeasure
   simpa only [hY.map_eq] using @integrable_iff_integrableOn_quantile Ω _ P hP Y hY.aemeasurable
 
-/-- If `Y` has probability law `μ` under `P`, then `Y` is integrable under `P` if and only if
-`μ.quantile` is interval integrable on `0..1`. -/
+/-- Lemma 3.1 (`paper.tex:316-321`, `HasLaw` form): if `Y` has probability law `μ` under `P`, then
+`Y` is integrable under `P` if and only if `μ.quantile` is interval integrable on `0..1`. -/
 theorem integrable_of_hasLaw_iff_intervalIntegrable_quantile (hY : HasLaw Y μ P) :
     Integrable Y P ↔ IntervalIntegrable μ.quantile volume 0 1 := by
   have hP : IsProbabilityMeasure P := hY.isProbabilityMeasure
   simpa only [hY.map_eq] using
     @integrable_iff_intervalIntegrable_quantile Ω _ P hP Y hY.aemeasurable
 
-/-- If `Y` has probability law `μ` under `P`, then `∫ ω, Y ω ∂P` equals the integral of
-`μ.quantile` over `Set.Ioo 0 1`. -/
+/-- Lemma 3.1 (`paper.tex:316-321`, `HasLaw` form): if `Y` has probability law `μ` under `P`, then
+`∫ ω, Y ω ∂P` equals the integral of `μ.quantile` over `Set.Ioo 0 1`. -/
 theorem integral_of_hasLaw_eq_setIntegral_quantile (hY : HasLaw Y μ P) :
     ∫ ω, Y ω ∂P = ∫ p in Ioo (0 : ℝ) 1, μ.quantile p := by
   have hP : IsProbabilityMeasure P := hY.isProbabilityMeasure
   simpa only [hY.map_eq] using @integral_eq_setIntegral_quantile Ω _ P hP Y hY.aemeasurable
 
-/-- If `Y` has probability law `μ` under `P`, then `∫ ω, Y ω ∂P` equals the interval integral
-`∫ p in (0 : ℝ)..1, μ.quantile p`. -/
+/-- Lemma 3.1 (`paper.tex:316-321`, `HasLaw` form): if `Y` has probability law `μ` under `P`, then
+`∫ ω, Y ω ∂P` equals the interval integral `∫ p in (0 : ℝ)..1, μ.quantile p`. -/
 theorem integral_of_hasLaw_eq_intervalIntegral_quantile (hY : HasLaw Y μ P) :
     ∫ ω, Y ω ∂P = ∫ p in (0 : ℝ)..1, μ.quantile p := by
   have hP : IsProbabilityMeasure P := hY.isProbabilityMeasure
@@ -791,8 +795,9 @@ private lemma integrableOn_polylog_one_sub_pow_of_lt_one {m : ℕ} (hm : 1 ≤ m
   rw [← hunion]
   exact integrableOn_union.mpr ⟨hleft, hright⟩
 
-/-- Sharp `m`th-moment integrability criterion (`1 ≤ m`): `x ↦ x ^ m` is Bochner integrable under
-`polylogQuantileMeasure s` if and only if `1 - 1 / (m : ℝ) < s`. -/
+/-- Theorem 3.1 (`paper.tex:396-400`), sharp `m`th-moment integrability criterion (`1 ≤ m`):
+`x ↦ x ^ m` is Bochner integrable under `polylogQuantileMeasure s` if and only if
+`1 - 1 / (m : ℝ) < s`. -/
 theorem integrable_pow_polylogQuantileMeasure_iff {m : ℕ} (hm : 1 ≤ m) (s : ℝ) :
     Integrable (fun x : ℝ ↦ x ^ m) (polylogQuantileMeasure s) ↔ 1 - 1 / (m : ℝ) < s := by
   rw [integrable_pow_polylogQuantileMeasure_iff_one_sub]
@@ -836,8 +841,8 @@ theorem integrable_pow_polylogQuantileMeasure_iff {m : ℕ} (hm : 1 ≤ m) (s : 
     exact pow_le_pow_left₀ (Real.polylog_nonneg_of_nonneg s h1q.1.le)
       ((Real.strictAnti_polylog_left h1q).antitone hs₀_lt_s.le) m
 
-/-- Sharp extended-Lebesgue moment divergence criterion (`1 ≤ m`):
-`∫⁻ x, ENNReal.ofReal (x ^ m) ∂polylogQuantileMeasure s = ⊤` if and only if
+/-- Theorem 3.1 (`paper.tex:396-400`), sharp extended-Lebesgue moment divergence criterion
+(`1 ≤ m`): `∫⁻ x, ENNReal.ofReal (x ^ m) ∂polylogQuantileMeasure s = ⊤` if and only if
 `s ≤ 1 - 1 / (m : ℝ)`. -/
 theorem lintegral_ofReal_pow_polylogQuantileMeasure_eq_top_iff {m : ℕ} (hm : 1 ≤ m) (s : ℝ) :
     ∫⁻ x, ENNReal.ofReal (x ^ m) ∂polylogQuantileMeasure s = ⊤ ↔ s ≤ 1 - 1 / (m : ℝ) := by
@@ -851,16 +856,16 @@ theorem lintegral_ofReal_pow_polylogQuantileMeasure_eq_top_iff {m : ℕ} (hm : 1
     exact and_iff_right ((continuous_pow m).aestronglyMeasurable)
   rw [← not_lt, ← integrable_pow_polylogQuantileMeasure_iff hm s, hint_iff, not_lt, top_le_iff]
 
-/-- For `1 ≤ m` and `s < 1 - 1 / (m : ℝ)`, `x ↦ x ^ m` is not integrable under
-`polylogQuantileMeasure s`. -/
+/-- Theorem 3.1 (`paper.tex:396-400`): for `1 ≤ m` and `s < 1 - 1 / (m : ℝ)`, `x ↦ x ^ m` is not
+integrable under `polylogQuantileMeasure s`. -/
 theorem not_integrable_pow_polylogQuantileMeasure_of_lt {m : ℕ} {s : ℝ} (hm : 1 ≤ m)
     (hs : s < 1 - 1 / (m : ℝ)) :
     ¬ Integrable (fun x : ℝ ↦ x ^ m) (polylogQuantileMeasure s) := by
   rw [integrable_pow_polylogQuantileMeasure_iff hm s]
   exact not_lt.mpr hs.le
 
-/-- For `1 ≤ m` and `s < 1 - 1 / (m : ℝ)`, the `m`th extended Lebesgue moment of
-`polylogQuantileMeasure s` is `⊤`. -/
+/-- Theorem 3.1 (`paper.tex:396-400`, extended-Lebesgue form): for `1 ≤ m` and
+`s < 1 - 1 / (m : ℝ)`, the `m`th extended Lebesgue moment of `polylogQuantileMeasure s` is `⊤`. -/
 theorem lintegral_ofReal_pow_polylogQuantileMeasure_eq_top_of_lt {m : ℕ} {s : ℝ} (hm : 1 ≤ m)
     (hs : s < 1 - 1 / (m : ℝ)) :
     ∫⁻ x, ENNReal.ofReal (x ^ m) ∂polylogQuantileMeasure s = ⊤ :=
@@ -870,24 +875,26 @@ section HasLawMoments
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {Y : Ω → ℝ}
 
-/-- Sharp `m`th-moment integrability criterion for any random variable `Y` with law
-`polylogQuantileMeasure s` under `P`. -/
+/-- Theorem 3.1 (`paper.tex:396-400`, sharp `HasLaw` form): `m`th-moment integrability criterion for
+any random variable `Y` with law `polylogQuantileMeasure s` under `P`. -/
 theorem integrable_pow_of_hasLaw_polylogQuantileMeasure_iff {m : ℕ} {s : ℝ} (hm : 1 ≤ m)
     (hY : HasLaw Y (polylogQuantileMeasure s) P) :
     Integrable (fun ω ↦ (Y ω) ^ m) P ↔ 1 - 1 / (m : ℝ) < s := by
   rw [← integrable_pow_polylogQuantileMeasure_iff hm s, ← hY.map_eq]
   exact (integrable_map_measure ((continuous_pow m).aestronglyMeasurable) hY.aemeasurable).symm
 
-/-- For `1 ≤ m` and `s < 1 - 1 / (m : ℝ)`, any random variable `Y` with law
-`polylogQuantileMeasure s` under `P` has non-integrable `m`th power. -/
+/-- Theorem 3.1 (`paper.tex:396-400`, `HasLaw` form): for `1 ≤ m` and `s < 1 - 1 / (m : ℝ)`, any
+random variable `Y` with law `polylogQuantileMeasure s` under `P` has non-integrable `m`th power.
+-/
 theorem not_integrable_pow_of_hasLaw_polylogQuantileMeasure_of_lt {m : ℕ} {s : ℝ} (hm : 1 ≤ m)
     (hs : s < 1 - 1 / (m : ℝ)) (hY : HasLaw Y (polylogQuantileMeasure s) P) :
     ¬ Integrable (fun ω ↦ (Y ω) ^ m) P := by
   rw [integrable_pow_of_hasLaw_polylogQuantileMeasure_iff hm hY]
   exact not_lt.mpr hs.le
 
-/-- For `1 ≤ m` and `s < 1 - 1 / (m : ℝ)`, any random variable `Y` with law
-`polylogQuantileMeasure s` under `P` has infinite `m`th extended Lebesgue moment `⊤`. -/
+/-- Theorem 3.1 (`paper.tex:396-400`, `HasLaw` extended-Lebesgue form): for `1 ≤ m` and
+`s < 1 - 1 / (m : ℝ)`, any random variable `Y` with law `polylogQuantileMeasure s` under `P` has
+infinite `m`th extended Lebesgue moment `⊤`. -/
 theorem lintegral_ofReal_pow_of_hasLaw_polylogQuantileMeasure_eq_top_of_lt {m : ℕ} {s : ℝ}
     (hm : 1 ≤ m) (hs : s < 1 - 1 / (m : ℝ)) (hY : HasLaw Y (polylogQuantileMeasure s) P) :
     ∫⁻ ω, ENNReal.ofReal ((Y ω) ^ m) ∂P = ⊤ := by
@@ -896,9 +903,9 @@ theorem lintegral_ofReal_pow_of_hasLaw_polylogQuantileMeasure_eq_top_of_lt {m : 
 
 end HasLawMoments
 
-/-- Critical-endpoint divergence: for `1 ≤ n`, the left endpoint `s = 1 - 1 / (n : ℝ)` belongs to
-`Set.Ico (1 - 1 / (n : ℝ)) (1 - 1 / ((n + 1 : ℕ) : ℝ))`, yet the `n`th moment of
-`polylogQuantileMeasure (1 - 1 / (n : ℝ))` is infinite. -/
+/-- Section 3.5, Remark (`paper.tex:428-435`), critical-endpoint divergence: for `1 ≤ n`, the left
+endpoint `s = 1 - 1 / (n : ℝ)` belongs to `Set.Ico (1 - 1 / (n : ℝ)) (1 - 1 / ((n + 1 : ℕ) : ℝ))`,
+yet the `n`th moment of `polylogQuantileMeasure (1 - 1 / (n : ℝ))` is infinite. -/
 theorem not_integrable_pow_polylogQuantileMeasure_at_threshold {n : ℕ} (hn : 1 ≤ n) :
     1 - 1 / (n : ℝ) ∈ Ico (1 - 1 / (n : ℝ)) (1 - 1 / ((n + 1 : ℕ) : ℝ)) ∧
       ¬ Integrable (fun x : ℝ ↦ x ^ n) (polylogQuantileMeasure (1 - 1 / (n : ℝ))) ∧
@@ -911,8 +918,9 @@ theorem not_integrable_pow_polylogQuantileMeasure_at_threshold {n : ℕ} (hn : 1
   rw [integrable_pow_polylogQuantileMeasure_iff hn]
   exact lt_irrefl _
 
-/-- Exact half-open parameter interval for moment finiteness up to order `n` (`1 ≤ n`): all moments
-of orders `1 ≤ k ≤ n` are finite while the `(n + 1)`th moment is infinite if and only if
+/-- Section 3.5, Remark (`paper.tex:428-435`), exact half-open parameter interval for moment
+finiteness up to order `n` (`1 ≤ n`): all moments of orders `1 ≤ k ≤ n` are finite while the
+`(n + 1)`th moment is infinite if and only if
 `s ∈ Set.Ioc (1 - 1 / (n : ℝ)) (1 - 1 / ((n + 1 : ℕ) : ℝ))`. -/
 theorem integrable_moments_up_to_iff_mem_Ioc {n : ℕ} (hn : 1 ≤ n) (s : ℝ) :
     ((∀ k : ℕ, 1 ≤ k → k ≤ n → Integrable (fun x : ℝ ↦ x ^ k) (polylogQuantileMeasure s)) ∧

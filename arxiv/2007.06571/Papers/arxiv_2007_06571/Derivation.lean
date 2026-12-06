@@ -55,14 +55,15 @@ cached evaluation iteration, and Newton's classical cubic rootfinding benchmark.
 ## Source correspondence
 
 - `InverseCubicIteration.tex`, Section 1 (Introduction),
-  Section 2 (Derivation of the Formula), and Section 3 (A numerically more stable expression).
+  Section 2 (Derivation of the Formula, Equations `(1)` and `(2)`), and Section 3 (A numerically
+  more stable expression, Equation `(4)`, Footnote 1, and Section 5 forward reference).
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 open Polynomial
 open NumericalAnalysis.NonlinearEquations
@@ -94,8 +95,9 @@ section InverseHermite
 variable {K : Type*} [Field K]
 
 /-- Two-point inverse cubic Hermite polynomial interpolating `(fa, a)` with slope `f'a⁻¹`
-and `(fb, b)` with slope `f'b⁻¹`, constructed on `cubicHermitePoly`. -/
-noncomputable def invCubicHermitePoly (a b fa fb f'a f'b : K) : K[X] :=
+and `(fb, b)` with slope `f'b⁻¹`, constructed on `cubicHermitePoly` (Equations `(1)` and `(2)`).
+-/
+@[expose] noncomputable def invCubicHermitePoly (a b fa fb f'a f'b : K) : K[X] :=
   cubicHermitePoly fa fb a b f'a⁻¹ f'b⁻¹
 
 /-- Definitional unfolding of `invCubicHermitePoly`. -/
@@ -105,7 +107,7 @@ theorem invCubicHermitePoly_def (a b fa fb f'a f'b : K) :
   rfl
 
 /-- Explicit dimensionless-coordinate representation `s = (X - fa) / (fb - fa)` of
-`invCubicHermitePoly`. -/
+`invCubicHermitePoly` matching Equation `(2)`. -/
 theorem invCubicHermitePoly_formula (a b fa fb f'a f'b : K) :
     invCubicHermitePoly a b fa fb f'a f'b =
       let Δ := fb - fa
@@ -167,7 +169,7 @@ theorem invCubicHermitePoly_eq_hermiteInterpolant (a b : K) {fa fb : K} (hfa : f
 
 /-- Direct substitution formula obtained by setting `y = 0` in the inverse cubic Hermite
 interpolant (`s = -fa / Δ` with `Δ = fb - fa`). -/
-def invCubicHermiteZero (a b fa fb f'a f'b : K) : K :=
+@[expose] def invCubicHermiteZero (a b fa fb f'a f'b : K) : K :=
   let Δ := fb - fa
   ((1 - 2 * (fa / Δ)) * a - fa / f'a) * (1 + fa / Δ) ^ 2 +
     (fa ^ 2 / Δ ^ 2) * ((3 + 2 * (fa / Δ)) * b - (Δ / f'b) * (1 + fa / Δ))
@@ -203,7 +205,7 @@ section FieldCase
 variable {K : Type*} [Field K]
 
 /-- Left Newton weight `y₁ ^ 2 / (y₀ - y₁) ^ 2` in the inverse cubic step. -/
-def iciWeightLeft (y₀ y₁ : K) : K :=
+@[expose] def iciWeightLeft (y₀ y₁ : K) : K :=
   y₁ ^ 2 / (y₀ - y₁) ^ 2
 
 /-- Definitional unfolding of `iciWeightLeft`. -/
@@ -212,7 +214,7 @@ theorem iciWeightLeft_def (y₀ y₁ : K) :
   rfl
 
 /-- Right Newton weight `y₀ ^ 2 / (y₀ - y₁) ^ 2` in the inverse cubic step. -/
-def iciWeightRight (y₀ y₁ : K) : K :=
+@[expose] def iciWeightRight (y₀ y₁ : K) : K :=
   y₀ ^ 2 / (y₀ - y₁) ^ 2
 
 /-- Definitional unfolding of `iciWeightRight`. -/
@@ -221,7 +223,7 @@ theorem iciWeightRight_def (y₀ y₁ : K) :
   rfl
 
 /-- Secant weight `-(2 * y₀ * y₁ / (y₀ - y₁) ^ 2)` in the inverse cubic step. -/
-def iciWeightSecant (y₀ y₁ : K) : K :=
+@[expose] def iciWeightSecant (y₀ y₁ : K) : K :=
   -(2 * y₀ * y₁ / (y₀ - y₁) ^ 2)
 
 /-- Definitional unfolding of `iciWeightSecant`. -/
@@ -270,7 +272,7 @@ theorem iciWeightLeft_add_right_add_secant {y₀ y₁ : K} (hy : y₀ ≠ y₁) 
 
 /-- Two-point Inverse Cubic Iteration (ICI) update step as a weighted average of two scalar Newton
 steps and one scalar secant step. -/
-def iciStep (f f' : K → K) (x₀ x₁ : K) : K :=
+@[expose] def iciStep (f f' : K → K) (x₀ x₁ : K) : K :=
   iciWeightLeft (f x₀) (f x₁) * newtonScalarStep f f' x₀ +
     iciWeightRight (f x₀) (f x₁) * newtonScalarStep f f' x₁ +
     iciWeightSecant (f x₀) (f x₁) * secantScalarStep f x₀ x₁
@@ -458,7 +460,7 @@ section OrbitAndCachedLoop
 variable {K : Type*} [Field K]
 
 /-- Two-point Inverse Cubic Iteration orbit starting from `(x₀, x₁)`. -/
-def iciPairOrbit (f f' : K → K) (x₀ x₁ : K) : ℕ → K
+@[expose] def iciPairOrbit (f f' : K → K) (x₀ x₁ : K) : ℕ → K
   | 0 => x₀
   | 1 => x₁
   | n + 2 => iciStep f f' (iciPairOrbit f f' x₀ x₁ n) (iciPairOrbit f f' x₀ x₁ (n + 1))
@@ -484,7 +486,7 @@ theorem iciPairOrbit_succ_succ (f f' : K → K) (x₀ x₁ : K) (n : ℕ) :
 
 /-- Single-initial-guess ICI orbit starting from `x₀`, generating `x₁ = newtonScalarStep f f' x₀`
 and `x_{n+2} = iciStep f f' x_n x_{n+1}`. -/
-def iciOrbit (f f' : K → K) (x₀ : K) : ℕ → K :=
+@[expose] def iciOrbit (f f' : K → K) (x₀ : K) : ℕ → K :=
   iciPairOrbit f f' x₀ (newtonScalarStep f f' x₀)
 
 /-- Definitional unfolding of `iciOrbit`. -/
@@ -512,7 +514,7 @@ theorem iciOrbit_succ_succ (f f' : K → K) (x₀ : K) (n : ℕ) :
 
 /-- Purely algebraic ICI step consuming cached values `(x₀, x₁, y₀, y₁, y'₀, y'₁)` without
 performing any new evaluations of `f` or `f'`. -/
-def iciCachedStep (x₀ x₁ y₀ y₁ y'₀ y'₁ : K) : K :=
+@[expose] def iciCachedStep (x₀ x₁ y₀ y₁ y'₀ y'₁ : K) : K :=
   iciWeightLeft y₀ y₁ * (x₀ - y₀ / y'₀) +
     iciWeightRight y₀ y₁ * (x₁ - y₁ / y'₁) +
     iciWeightSecant y₀ y₁ * (x₁ - y₁ * (x₁ - x₀) / (y₁ - y₀))
@@ -533,7 +535,7 @@ theorem iciStep_eq_iciCachedStep (f f' : K → K) (x₀ x₁ : K) :
 /-- Purely algebraic single-evaluation state transition: given the cached tuple
 `s = (xPrev, yPrev, y'Prev, xCurr)` and the single new pair `(yCurr, y'Curr)` evaluated at
 `xCurr`, advances to `(xCurr, yCurr, y'Curr, xNext)` with zero evaluations of `f` or `f'`. -/
-def iciCachedAdvance (s : K × K × K × K) (yCurr y'Curr : K) : K × K × K × K :=
+@[expose] def iciCachedAdvance (s : K × K × K × K) (yCurr y'Curr : K) : K × K × K × K :=
   (s.2.2.2, yCurr, y'Curr, iciCachedStep s.1 s.2.2.2 s.2.1 yCurr s.2.2.1 y'Curr)
 
 /-- Definitional unfolding of `iciCachedAdvance`. -/
@@ -545,7 +547,7 @@ theorem iciCachedAdvance_def (s : K × K × K × K) (yCurr y'Curr : K) :
 /-- Cached single-guess ICI loop starting from `x₀`: initializes `(x₀, f x₀, f' x₀, x₁)` with
 `x₁ = x₀ - f x₀ / f' x₀` and at each subsequent step evaluates `(f, f')` at only the single
 new iterate `s.2.2.2`. -/
-def iciCachedIter (f f' : K → K) (x₀ : K) : ℕ → K × K × K × K
+@[expose] def iciCachedIter (f f' : K → K) (x₀ : K) : ℕ → K × K × K × K
   | 0 =>
       let y₀ := f x₀
       let y'₀ := f' x₀
@@ -573,14 +575,14 @@ end OrbitAndCachedLoop
 section NewtonCubicBenchmark
 
 /-- Newton's classical benchmark cubic `f(x) = x ^ 3 - 2 * x - 5`. -/
-def newtonCubicPoly {K : Type*} [Ring K] (x : K) : K := x ^ 3 - 2 * x - 5
+@[expose] def newtonCubicPoly {K : Type*} [Ring K] (x : K) : K := x ^ 3 - 2 * x - 5
 
 /-- Definitional unfolding of `newtonCubicPoly`. -/
 theorem newtonCubicPoly_def {K : Type*} [Ring K] (x : K) :
     newtonCubicPoly x = x ^ 3 - 2 * x - 5 := rfl
 
 /-- Derivative `f'(x) = 3 * x ^ 2 - 2` of Newton's classical benchmark cubic. -/
-def newtonCubicDeriv {K : Type*} [Ring K] (x : K) : K := 3 * x ^ 2 - 2
+@[expose] def newtonCubicDeriv {K : Type*} [Ring K] (x : K) : K := 3 * x ^ 2 - 2
 
 /-- Definitional unfolding of `newtonCubicDeriv`. -/
 theorem newtonCubicDeriv_def {K : Type*} [Ring K] (x : K) :

@@ -32,16 +32,16 @@ This module formalizes Section 4.1 and Appendix A
 of `arXiv:2011.15094`:
 
 - `tiltedPMF_spikeTime_moment_le` and `spike_time_low_moments`: non-asymptotic and asymptotic
-  proofs of **Lemma 4.2** (`\label{lowmoments}`, `main.tex:307-310`, `415-418`), establishing
+  proofs of **Lemma 4.2** (`main.tex:307-310`, `415-418`), establishing
   `𝔼[ST^m] ≤ (1 + ε) (L n^(η - 1/2))^m` for every fixed `m ≥ 1` and `η ∈ (0, 1)` via greedy
   separated-seed decomposition and `tiltedPMF_k_slice_spikeRegion_dist_le` (plus the companion
   bound `spike_time_low_moments_eta_zero` with constant `2` for `η = 0`).
 - `spike_time_mgf_exact_identity`: the true exact MGF expansion over subsets `S ⊆ Fin L`.
 - `composition_identity_false`: concrete `L = 2, m = 3` refutation of the combinatorial
   composition step at `main.tex:327-331`.
-- `refute_large_spike_time_moments`: complete disproof of **Lemma 4.3** (`\label{largemomlemma}`,
-  `main.tex:315-323`) showing that for every `n ≥ 4, L ≥ 2, β > 0, s ∈ [0, 1), η ≥ 0`, there
-  exists `m ≥ 2 L` violating `𝔼[ST^m] ≤ m^L L^L n^(L (η - 1/2))`.
+- `refute_large_spike_time_moments`: complete disproof of **Lemma 4.3** (`main.tex:315-323`)
+  showing that for every `n ≥ 4, L ≥ 2, β > 0, s ∈ [0, 1), η ≥ 0`, there exists `m ≥ 2 L`
+  violating `𝔼[ST^m] ≤ m^L L^L n^(L (η - 1/2))`.
 - `refute_spike_time_mgf` and `refute_spike_time_mgf_paper_regime`: complete disproofs of
   **Lemma 4.4** (`main.tex:344-346`) and the Chernoff step (`main.tex:369-371`), both for fixed
   `(n, L)` at large `λ` and along the paper's exact asymptotic choice `λ = c_λ n^α β log n`.
@@ -579,7 +579,7 @@ theorem spikeless_spikeTime_moment_le {n L m g0 : ℕ} (hL : 0 < L) (hm : 0 < m)
           rw [← Real.exp_nat_mul]; congr 1; field_simp [hL_pos.ne']
   gcongr
 
-/-! ### Asymptotic Proof of Lemma 4.2 (`\label{lowmoments}`, `main.tex:307-310`) -/
+/-! ### Asymptotic Proof of Lemma 4.2 (`main.tex:307-310`) -/
 
 private theorem two_pow_mul_le_exp_two_mul (m : ℕ) :
     (2 : ℝ) ^ m * (m : ℝ) ≤ Real.exp ((2 * m : ℕ) : ℝ) := by
@@ -659,7 +659,7 @@ private theorem pow_tail_cmp {n m : ℕ} {η δ0 : ℝ} (hn1 : (1 : ℝ) ≤ (n 
     _ = ((2 : ℝ) / (n : ℝ)) * ((n : ℝ) ^ (η - 1 / 2)) ^ m := hident2
     _ ≤ δ0 * ((n : ℝ) ^ (η - 1 / 2)) ^ m := mul_le_mul_of_nonneg_right h2n (by positivity)
 
-/-- **Lemma 4.2 (`\label{lowmoments}`, `main.tex:307-310`, Appendix A `main.tex:415-418`)**:
+/-- **Lemma 4.2 (`main.tex:307-310`, Appendix A `main.tex:415-418`)**:
 For every fixed `m ≥ 1`, `η ∈ (0, 1)`, and sequences `(L n, β n, s n)` with `β n ≤ L n` and
 `β n / (max (n^(1/2 - η)) 1 * log n) → +∞`, we have
 `𝔼[ST^m]_{\tilde{\pi}} ≤ (1 + ε) (L n * n^(η - 1/2))^m` eventually for every `ε > 0`. -/
@@ -1145,7 +1145,7 @@ theorem composition_identity_false :
       ∑ l ∈ Finset.Icc 1 2, Nat.choose (3 - 1) (l - 1) * Nat.choose 2 l := by
   decide
 
-/-- **Refutation of Lemma 4.3 (`\label{largemomlemma}`, `main.tex:315-323`)**:
+/-- **Refutation of Lemma 4.3 (`main.tex:315-323`)**:
 For every `n ≥ 4`, `L ≥ 2`, `η ≥ 0`, `β > 0`, and `0 ≤ s < 1`, there exists `m ≥ 2 * L` such that
 the claimed bound `𝔼[ST^m] ≤ m^L L^L n^(L (η - 1/2))` strictly fails. -/
 theorem refute_large_spike_time_moments {n L : ℕ} (hn : 4 ≤ n) (hL2 : 2 ≤ L)

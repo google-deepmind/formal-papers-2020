@@ -16,13 +16,13 @@ import CslibFrontier.Computability.WordRAM.SymbolicExec
 import Mathlib.Tactic.Ring
 
 /-!
-# Linear-Time and Linear-Space Word-RAM Visualization Algorithm (Section 4, Lemma 1)
+# Linear-Time and Linear-Space Word-RAM Visualization Algorithm (Section 4, Lemma 4.1 / Lemma 1)
 
 This module implements the Section 4 digraph visualization algorithm of Trahtman
 (arXiv:2011.05575, `main.tex:292-392`) as a deterministic, width-independent, `rand`-free
 standard-basis Word-RAM program (`visualizationProgram : Program .standard 28`) built on top of
 Kosaraju's linear-time SCC algorithm (`Cslib.Algorithms.WordRAM.DFS.sccIndexCode`), and proves
-**Lemma 1** (, `main.tex:385-388`):
+**Lemma 4.1** (sole lemma of the paper / Lemma 1, source label `p4`, `main.tex:385-388`):
 
 - **Linear Word-RAM time:** `≤ 400 * (G.n + G.m + 1)` instructions (`ComputesListInTime`),
 - **Linear Word-RAM space:** read/write memory footprints `R.card, W.card ≤ 400 * (G.n + G.m + 1)`
@@ -42,10 +42,10 @@ Kosaraju's linear-time SCC algorithm (`Cslib.Algorithms.WordRAM.DFS.sccIndexCode
 
 - `visualizationCode_spec`: end-to-end Word-RAM functional correctness and `400 * (n + m + 1) - 1`
   instruction bound.
-- `lemma_1_visualization_linear_complexity`: **Lemma 1** (, `main.tex:385-388`) proving
-  both linear Word-RAM time (`ComputesListInTime`) and linear Word-RAM space (bounded read/write
-  memory footprints via `Runs.exists_footprints`) for arbitrary complete or partial automaton
-  transition graphs.
+- `lemma_1_visualization_linear_complexity`: **Lemma 4.1** (source label `p4`, `main.tex:385-388`)
+  proving both linear Word-RAM time (`ComputesListInTime`) and linear Word-RAM space (bounded
+  read/write memory footprints via `Runs.exists_footprints`) for arbitrary complete or partial
+  automaton transition graphs.
 -/
 
 public section

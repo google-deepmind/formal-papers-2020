@@ -20,7 +20,7 @@ public import Papers.arxiv_2012_11071.Multiplicative
 # Proportional Feedback Impulse Cycle Stabilization: Combined Multiplicative and Additive Noise
 
 This module formalizes the combined multiplicative and additive stochastic proportional feedback
-equation and Proposition `\label{prop:combined}` of E. Braverman, J. Diblík,
+equation and Proposition 1 of E. Braverman, J. Diblík,
 A. Rodkina, and Z. Šmarda, *Stabilization of cycles for difference equations with a noisy PF
 control* (`arXiv:2012.11071v1`), proved under standard Lean axioms.
 
@@ -31,22 +31,35 @@ control* (`arXiv:2012.11071v1`), proved under standard Lean axioms.
   when $k \mid n$ and $x_{n+1} = f(x_n)$ otherwise.
 - `exists_delta_prob_ge_combinedPFOrbit_near_cycle`: finite-time high-probability cycle
   stabilization for `combinedPFOrbit` under `IsPFSlopeMap`, strict positivity on $(0, \infty)$,
-  and `IsPFUpperChargedNoise` (Proposition `\label{prop:combined}`).
+  and `IsPFUpperChargedNoise` for $0 \le \ell_1 \le \delta_1$, $0 \le \ell_2 \le \delta_2$
+  (Proposition 1).
 - `IsPFDensityNoise.exists_delta_prob_ge_combinedPFOrbit_near_cycle`: density-noise
-  specialization of Proposition `\label{prop:combined}`.
+  specialization of Proposition 1.
+- `exists_delta_prob_ge_combinedPFOrbit_near_cycle_of_pos`,
+  `IsPFDensityNoise.exists_delta_prob_ge_combinedPFOrbit_near_cycle_of_pos`:
+  strict-positivity-free Proposition 1 for $0 \le \ell_1 \le \delta_1$ and
+  strictly positive additive noise $0 < \ell_2 \le \delta_2$.
 
 ## Source correspondence
 
 Corresponds to `PF_impulse_cycle_AUT_for_arxiv.tex`
-(`arXiv:2012.11071v1`, Equation `\label{5_new}` at line 342 and Proposition `\label{prop:combined}`
+(`arXiv:2012.11071v1`, Eq. (7) at line 342 and Proposition 1
 at lines 1075–1090).
 
 ## Formalization Notes
 
-None.
+- **Zero-truncation in Eq. (7)**: Unlike Eq. (4),
+  Eq. (7) in the source paper omits zero-truncation $\max(\cdot, 0)$ at the
+  impulse step $n \mid k$. Without truncation, negative additive kicks can exit $[0, \infty)$, so
+  `combinedPFOrbit` applies $\max(f((\nu + \ell_1 \chi_{n+1}) x_n) + \ell_2 \chi_{n+1}, 0)$.
+- **Standing nonnegativity and zero-noise boundary $\ell_2 = 0$**: Proposition 1
+  assumes $0 \le \ell_1 \le \delta_1$ and $0 \le \ell_2 \le \delta_2$.
+  When $\ell_2 = 0$, strict positivity $\forall x > 0,\; 0 < f(x)$ is needed for arbitrary
+  $x_0 > 0$ (as in Section 3); when $0 < \ell_2 \le \delta_2$, `*_of_pos` establishes
+  Proposition 1 under `IsPFSlopeMap` alone.
 -/
 
-@[expose] public section
+public section
 
 open Set Filter Function MeasureTheory ProbabilityTheory
 open scoped ENNReal Topology
@@ -60,6 +73,7 @@ additive stochastic perturbations at every step $n$ divisible by $k$:
 $x_0$ at $n = 0$,
 $x_{n+1} = \max(f((\nu + \ell_1 \chi_{n+1}(\omega)) x_n) + \ell_2 \chi_{n+1}(\omega), 0)$
 when $k \mid n$, and $x_{n+1} = f(x_n)$ otherwise. -/
+@[nolint defsWithUnderscore]
 noncomputable def combinedPFOrbit {Ω : Type*} (f : ℝ → ℝ) (k : ℕ) (ν ℓ₁ ℓ₂ : ℝ)
     (χ : ℕ → Ω → ℝ) (x₀ : ℝ) (ω : Ω) : ℕ → ℝ
   | 0 => x₀
@@ -73,7 +87,7 @@ noncomputable def combinedPFOrbit {Ω : Type*} (f : ℝ → ℝ) (k : ℕ) (ν �
 @[simp, grind =]
 theorem combinedPFOrbit_zero {Ω : Type*} (f : ℝ → ℝ) (k : ℕ) (ν ℓ₁ ℓ₂ : ℝ)
     (χ : ℕ → Ω → ℝ) (x₀ : ℝ) (ω : Ω) :
-    combinedPFOrbit f k ν ℓ₁ ℓ₂ χ x₀ ω 0 = x₀ := rfl
+    combinedPFOrbit f k ν ℓ₁ ℓ₂ χ x₀ ω 0 = x₀ := by rfl
 
 /-- One-step unfolding of `combinedPFOrbit`. -/
 theorem combinedPFOrbit_succ {Ω : Type*} (f : ℝ → ℝ) (k : ℕ) (ν ℓ₁ ℓ₂ : ℝ)
@@ -83,7 +97,7 @@ theorem combinedPFOrbit_succ {Ω : Type*} (f : ℝ → ℝ) (k : ℕ) (ν ℓ₁
         max (f ((ν + ℓ₁ * χ (n + 1) ω) * combinedPFOrbit f k ν ℓ₁ ℓ₂ χ x₀ ω n) +
           ℓ₂ * χ (n + 1) ω) 0
       else
-        f (combinedPFOrbit f k ν ℓ₁ ℓ₂ χ x₀ ω n) := rfl
+        f (combinedPFOrbit f k ν ℓ₁ ℓ₂ χ x₀ ω n) := by rfl
 
 @[simp]
 theorem combinedPFOrbit_succ_of_dvd {Ω : Type*} (f : ℝ → ℝ) {k : ℕ} (ν ℓ₁ ℓ₂ : ℝ)
@@ -246,7 +260,7 @@ private lemma combined_step_invariant {f : ℝ → ℝ} {b : ℝ} (hf : IsPFSlop
       (hfj_mono hy_Icc hy_hi_Icc (by linarith)).trans_lt (hphase_hi j hj₁ hj₂)⟩
 
 private lemma combined_upper_step {f : ℝ → ℝ} {b : ℝ} (hf : IsPFSlopeMap f b)
-    (hf_pos : ∀ x > 0, 0 < f x) {k : ℕ} (hk : 1 ≤ k)
+    {k : ℕ} (hk : 1 ≤ k)
     {ν δ₁ δ₂ δ_uc μ₂ a₀ c₀ q_hi U_max W_max ℓ₁ ℓ₂ w χ₁ χ₂ : ℝ}
     (hν_lo_pos : 0 < ν - δ₁)
     (ha₀_pos : 0 < a₀) (hc₀_pos : 0 < c₀) (hc₀_lt_B : c₀ < pfThreshold f b k)
@@ -263,7 +277,7 @@ private lemma combined_upper_step {f : ℝ → ℝ} {b : ℝ} (hf : IsPFSlopeMap
   have hfk := hf.iterate hk
   have hw_pos : 0 < w := hc₀_pos.trans_le hw
   have hν₂_le : ν + ℓ₁ * χ₂ ≤ ν + δ₁ := by nlinarith [hχ₂.2]
-  have hfk_c₀_pos : 0 < (f^[k]) c₀ := iterate_pos_of_pos' hf_pos k c₀ hc₀_pos
+  have hfk_c₀_pos : 0 < (f^[k]) c₀ := hfk.pos_of_mem_Ioc ⟨hc₀_pos, hc₀_lt_B.le⟩
   have hfk_bound : (ν + δ₁) * (f^[k]) w ≤ q_hi * w := by
     have hdiv_le : (f^[k]) w / w ≤ (f^[k]) c₀ / c₀ := by
       rcases le_or_gt w (pfThreshold f b k) with hwB | hBw
@@ -329,12 +343,13 @@ private lemma combined_upper_step {f : ℝ → ℝ} {b : ℝ} (hf : IsPFSlopeMap
       _ ≤ q_hi * w + (1 - q_hi) * a₀ / 2 := by linarith
 
 private lemma combined_global_bounds {Ω : Type*} {f : ℝ → ℝ} {b : ℝ} (hf : IsPFSlopeMap f b)
-    (hf_pos : ∀ x > 0, 0 < f x) {k : ℕ} (hk : 1 ≤ k)
+    {k : ℕ} (hk : 1 ≤ k)
     {ν δ₁ δ₂ a₀ c₀ q_hi y_max0 U_max ℓ₁ ℓ₂ x₀ : ℝ} {χ : ℕ → Ω → ℝ}
     (hν_lo_pos : 0 < ν - δ₁) (ha₀_pos : 0 < a₀) (ha₀_lt_c₀ : a₀ < c₀)
     (hc₀_le_b : c₀ ≤ b) (hq_hi_lt_one : q_hi < 1) (hx₀ : 0 < x₀)
     (hℓ₁_nonneg : 0 ≤ ℓ₁) (hℓ₁_le : ℓ₁ ≤ δ₁) (hℓ₂_pos : 0 < ℓ₂) (hℓ₂_le : ℓ₂ ≤ δ₂)
-    (hδ₂_le_one : δ₂ ≤ 1)
+    (hδ₂_le_one : δ₂ ≤ 1) (hfc₀_add : f c₀ + δ₂ ≤ pfThreshold f b (k - 1))
+    (hfc₀_ok : (ν + δ₁) * (f^[k - 1]) (f c₀ + δ₂) < c₀)
     (hy_max0 : ∀ y ∈ Set.Icc 0 (f b + 1), (f^[k - 1]) y ≤ (f^[k - 1]) y_max0)
     (hU_def : U_max = max ((ν + δ₁) * x₀) (max c₀ ((ν + δ₁) * (f^[k - 1]) y_max0)))
     (hupper : ∀ {w χ₁ χ₂ : ℝ}, c₀ ≤ w → w ≤ U_max →
@@ -342,12 +357,15 @@ private lemma combined_global_bounds {Ω : Type*} {f : ℝ → ℝ} {b : ℝ} (h
       (ν + ℓ₁ * χ₂) * (f^[k - 1]) (max (f w + ℓ₂ * χ₁) 0) ≤ q_hi * w + (1 - q_hi) * a₀ / 2) :
     ∃ L₁ : ℝ, 0 < L₁ ∧
       (∀ {ω : Ω}, (∀ n, χ n ω ∈ Set.Icc (-1 : ℝ) 1) → ∀ m : ℕ,
+        0 ≤ (ν + ℓ₁ * χ (m * k + 1) ω) * combinedPFOrbit f k ν ℓ₁ ℓ₂ χ x₀ ω (m * k) ∧
         (ν + ℓ₁ * χ (m * k + 1) ω) * combinedPFOrbit f k ν ℓ₁ ℓ₂ χ x₀ ω (m * k) ≤ U_max) ∧
       (∀ {ω : Ω} {m : ℕ}, (∀ n, χ n ω ∈ Set.Icc (-1 : ℝ) 1) →
-        χ (m * k + 1) ω ∈ Set.Icc (1 / 2 : ℝ) 1 →
+        (ν + ℓ₁ * χ (m * k + 1) ω) * combinedPFOrbit f k ν ℓ₁ ℓ₂ χ x₀ ω (m * k) ∈ Set.Icc 0 a₀ →
         (ν + ℓ₁ * χ ((m + 1) * k + 1) ω) *
-          combinedPFOrbit f k ν ℓ₁ ℓ₂ χ x₀ ω ((m + 1) * k) ∈ Set.Icc (min L₁ a₀) U_max) := by
-  have hcont_fk1 := continuousOn_iterate_nonneg' hf (k - 1)
+          combinedPFOrbit f k ν ℓ₁ ℓ₂ χ x₀ ω ((m + 1) * k) ≤ c₀ ∧
+        (χ (m * k + 1) ω ∈ Set.Icc (1 / 2 : ℝ) 1 →
+          (ν + ℓ₁ * χ ((m + 1) * k + 1) ω) *
+            combinedPFOrbit f k ν ℓ₁ ℓ₂ χ x₀ ω ((m + 1) * k) ∈ Set.Icc (min L₁ a₀) c₀)) := by
   have hU_pos : 0 < U_max := by
     rw [hU_def]; exact (mul_pos (by linarith) hx₀).trans_le (le_max_left _ _)
   let u : Ω → ℕ → ℝ := fun ω m ↦
@@ -398,41 +416,58 @@ private lemma combined_global_bounds {Ω : Type*} {f : ℝ → ℝ} {b : ℝ} (h
           have : a₀ < u ω m := ha₀_lt_c₀.trans hgt_c₀
           nlinarith [sub_pos.mpr hq_hi_lt_one]
         exact huc.trans (hlt_w.trans ih)
-  let Y_max := f b + δ₂ + (f b / b) * U_max
-  have hslope_U_nonneg : 0 ≤ (f b / b) * U_max :=
-    mul_nonneg (div_nonneg hf.map_b_pos.le hf.b_pos.le) hU_pos.le
-  obtain ⟨y_min, hy_min_mem, hy_min⟩ := isCompact_Icc.exists_isMinOn
-    (Set.nonempty_Icc.mpr (show ℓ₂ / 2 ≤ Y_max by linarith [hf.map_b_pos]))
-    (hcont_fk1.mono fun y hy ↦ (half_pos hℓ₂_pos).le.trans hy.1)
-  let L₁ := (ν - δ₁) * (f^[k - 1]) y_min
-  refine ⟨L₁, mul_pos hν_lo_pos
-    (iterate_pos_of_pos' hf_pos (k - 1) y_min ((half_pos hℓ₂_pos).trans_le hy_min_mem.1)),
-    hu_le_U, fun {ω m} hω hχm ↦ ?_⟩
-  have hfu_le : f (u ω m) ≤ f b + (f b / b) * U_max := by
-    rcases le_or_gt (u ω m) b with hleb | hgtb
-    · have h1 := hf.strictMonoOn_Icc.monotoneOn ⟨hu_nonneg hω m, hleb⟩ ⟨hf.b_pos.le, le_rfl⟩ hleb
-      linarith
-    · have h1 : f (u ω m) ≤ (f b / b) * u ω m :=
-        (div_le_iff₀ (hf.b_pos.trans hgtb)).mp (hf.div_lt_div_of_gt hgtb).le
-      have h2 := mul_le_mul_of_nonneg_left (hu_le_U hω m)
-        (div_nonneg hf.map_b_pos.le hf.b_pos.le)
-      linarith [hf.map_b_pos]
-  have hfu_nonneg : 0 ≤ f (u ω m) := hf.nonneg (hu_nonneg hω m)
-  have hy_pos : 0 < f (u ω m) + ℓ₂ * χ (m * k + 1) ω := by nlinarith [hχm.1]
-  have hy_mem : f (u ω m) + ℓ₂ * χ (m * k + 1) ω ∈ Set.Icc (ℓ₂ / 2) Y_max :=
-    ⟨by nlinarith [hχm.1], by nlinarith [hχm.2]⟩
-  change u ω (m + 1) ∈ Set.Icc (min L₁ a₀) U_max
-  refine ⟨(min_le_left _ _).trans ?_, hu_le_U hω (m + 1)⟩
-  rw [hstep_u, max_eq_left hy_pos.le]
+  have hℓ₂_half_le : ℓ₂ / 2 ≤ pfThreshold f b (k - 1) := by
+    have hfc₀_nn : 0 ≤ f c₀ := hf.nonneg (ha₀_pos.trans ha₀_lt_c₀).le
+    linarith [hℓ₂_pos, hℓ₂_le, hfc₀_add]
+  have hfk1_half_pos : 0 < (f^[k - 1]) (ℓ₂ / 2) := by
+    rcases Nat.eq_zero_or_pos (k - 1) with hk0 | hk1
+    · rw [hk0]; simpa using half_pos hℓ₂_pos
+    · have hmono := strictMonoOn_iterate_Icc_pred hf hk le_rfl
+      have h0 : (f^[k - 1]) 0 = 0 := iterate_zero' hf (k - 1)
+      rw [← h0]
+      exact hmono ⟨le_rfl, (hf.pfThreshold_pos (k - 1)).le⟩
+        ⟨(half_pos hℓ₂_pos).le, hℓ₂_half_le⟩ (half_pos hℓ₂_pos)
+  let L₁ := (ν - δ₁) * (f^[k - 1]) (ℓ₂ / 2)
+  refine ⟨L₁, mul_pos hν_lo_pos hfk1_half_pos,
+    fun {ω} hω m ↦ ⟨hu_nonneg hω m, hu_le_U hω m⟩, fun {ω m} hω hm_Icc ↦ ?_⟩
+  have hfu_le_fc₀ : f (u ω m) ≤ f c₀ := hf.strictMonoOn_Icc.monotoneOn
+    ⟨hm_Icc.1, hm_Icc.2.trans (ha₀_lt_c₀.le.trans hc₀_le_b)⟩
+    ⟨(ha₀_pos.trans ha₀_lt_c₀).le, hc₀_le_b⟩ (hm_Icc.2.trans ha₀_lt_c₀.le)
+  have hy_le_top : max (f (u ω m) + ℓ₂ * χ (m * k + 1) ω) 0 ≤ f c₀ + δ₂ := by
+    have hℓχ : ℓ₂ * χ (m * k + 1) ω ≤ δ₂ := by nlinarith [(hω (m * k + 1)).2]
+    exact max_le (by linarith) (add_nonneg (hf.nonneg (ha₀_pos.trans ha₀_lt_c₀).le)
+      (hℓ₂_pos.trans_le hℓ₂_le).le)
+  have hfk1_le : (f^[k - 1]) (max (f (u ω m) + ℓ₂ * χ (m * k + 1) ω) 0) ≤
+      (f^[k - 1]) (f c₀ + δ₂) :=
+    (strictMonoOn_iterate_Icc_pred hf hk le_rfl).monotoneOn
+      ⟨le_max_right _ _, hy_le_top.trans hfc₀_add⟩
+      ⟨(le_max_right _ _).trans hy_le_top, hfc₀_add⟩ hy_le_top
+  have hupper_c₀ : u ω (m + 1) ≤ c₀ := by
+    rw [hstep_u]
+    have hν_hi : ν + ℓ₁ * χ ((m + 1) * k + 1) ω ≤ ν + δ₁ := by
+      nlinarith [(hω ((m + 1) * k + 1)).2]
+    exact ((mul_le_mul_of_nonneg_right hν_hi
+      (iterate_nonneg_of_nonneg' hf (k - 1) _ (le_max_right _ _))).trans
+      (mul_le_mul_of_nonneg_left hfk1_le (by linarith))).trans hfc₀_ok.le
+  refine ⟨hupper_c₀, fun hχm ↦ ⟨(min_le_left _ _).trans ?_, hupper_c₀⟩⟩
+  have hfu_nn : 0 ≤ f (u ω m) := hf.nonneg hm_Icc.1
+  have hy_ge : ℓ₂ / 2 ≤ f (u ω m) + ℓ₂ * χ (m * k + 1) ω := by nlinarith [hχm.1]
+  have hy_pos : 0 < f (u ω m) + ℓ₂ * χ (m * k + 1) ω := (half_pos hℓ₂_pos).trans_le hy_ge
+  have hfk1_ge : (f^[k - 1]) (ℓ₂ / 2) ≤
+      (f^[k - 1]) (max (f (u ω m) + ℓ₂ * χ (m * k + 1) ω) 0) := by
+    rw [max_eq_left hy_pos.le]
+    exact (strictMonoOn_iterate_Icc_pred hf hk le_rfl).monotoneOn
+      ⟨(half_pos hℓ₂_pos).le, hℓ₂_half_le⟩
+      ⟨hy_pos.le, ((le_max_left _ _).trans hy_le_top).trans hfc₀_add⟩ hy_ge
   have hν_le : ν - δ₁ ≤ ν + ℓ₁ * χ ((m + 1) * k + 1) ω := by
     nlinarith [(hω ((m + 1) * k + 1)).1]
-  have hfk1_nonneg := iterate_nonneg_of_nonneg' hf (k - 1) y_min
-    ((half_pos hℓ₂_pos).le.trans hy_min_mem.1)
-  exact (mul_le_mul_of_nonneg_left (hy_min hy_mem) (hν_lo_pos.le.trans hν_le)).trans'
-    (mul_le_mul_of_nonneg_right hν_le hfk1_nonneg)
+  change L₁ ≤ u ω (m + 1)
+  rw [hstep_u]
+  exact (mul_le_mul_of_nonneg_left hfk1_ge (hν_lo_pos.le.trans hν_le)).trans'
+    (mul_le_mul_of_nonneg_right hν_le hfk1_half_pos.le)
 
 private lemma combined_block_hits {Ω : Type*} {f : ℝ → ℝ} {b : ℝ} (hf : IsPFSlopeMap f b)
-    (hf_pos : ∀ x > 0, 0 < f x) {k : ℕ} (hk : 1 ≤ k)
+    {k : ℕ} (hk : 1 ≤ k)
     {ν δ₁ δ₂ μ₁ a₀ c₀ q_hi q_lo U_max L₁ ℓ₁ ℓ₂ x₀ : ℝ} {χ : ℕ → Ω → ℝ}
     (hν_lo_pos : 0 < ν - δ₁)
     (hμ₁_pos : 0 < μ₁) (hμ₁_mem : μ₁ ∈ Set.Ioo (pfPsi f k 0) (pfPsi f k (pfThreshold f b k)))
@@ -454,19 +489,22 @@ private lemma combined_block_hits {Ω : Type*} {f : ℝ → ℝ} {b : ℝ} (hf :
     (hupper : ∀ {w χ₁ χ₂ : ℝ}, c₀ ≤ w → w ≤ U_max →
       χ₁ ∈ Set.Icc (-1 : ℝ) 1 → χ₂ ∈ Set.Icc (-1 : ℝ) 1 →
       (ν + ℓ₁ * χ₂) * (f^[k - 1]) (max (f w + ℓ₂ * χ₁) 0) ≤ q_hi * w + (1 - q_hi) * a₀ / 2)
-    (hkick_pos : ∀ {ω : Ω} {m : ℕ}, (∀ n, χ n ω ∈ Set.Icc (-1 : ℝ) 1) →
-      χ (m * k + 1) ω ∈ Set.Icc (1 / 2 : ℝ) 1 →
-      (ν + ℓ₁ * χ ((m + 1) * k + 1) ω) * combinedPFOrbit f k ν ℓ₁ ℓ₂ χ x₀ ω ((m + 1) * k) ∈
-        Set.Icc (min L₁ a₀) U_max)
-    (hu_le_U : ∀ {ω : Ω}, (∀ n, χ n ω ∈ Set.Icc (-1 : ℝ) 1) → ∀ m : ℕ,
+    (hkick_low : ∀ {ω : Ω} {m : ℕ}, (∀ n, χ n ω ∈ Set.Icc (-1 : ℝ) 1) →
+      (ν + ℓ₁ * χ (m * k + 1) ω) * combinedPFOrbit f k ν ℓ₁ ℓ₂ χ x₀ ω (m * k) ∈ Set.Icc 0 a₀ →
+      (ν + ℓ₁ * χ ((m + 1) * k + 1) ω) * combinedPFOrbit f k ν ℓ₁ ℓ₂ χ x₀ ω ((m + 1) * k) ≤ c₀ ∧
+      (χ (m * k + 1) ω ∈ Set.Icc (1 / 2 : ℝ) 1 →
+        (ν + ℓ₁ * χ ((m + 1) * k + 1) ω) * combinedPFOrbit f k ν ℓ₁ ℓ₂ χ x₀ ω ((m + 1) * k) ∈
+          Set.Icc (min L₁ a₀) c₀))
+    (hu_bounds : ∀ {ω : Ω}, (∀ n, χ n ω ∈ Set.Icc (-1 : ℝ) 1) → ∀ m : ℕ,
+      0 ≤ (ν + ℓ₁ * χ (m * k + 1) ω) * combinedPFOrbit f k ν ℓ₁ ℓ₂ χ x₀ ω (m * k) ∧
       (ν + ℓ₁ * χ (m * k + 1) ω) * combinedPFOrbit f k ν ℓ₁ ℓ₂ χ x₀ ω (m * k) ≤ U_max)
     {ω : Ω} (hω : ∀ n, χ n ω ∈ Set.Icc (-1 : ℝ) 1)
-    {q : ℕ} (hblock : ∀ i < r_hi + r_lo + 1,
-      χ ((q * (r_hi + r_lo + 1) + i) * k + 1) ω ∈ Set.Icc (1 / 2 : ℝ) 1) :
-    (ν + ℓ₁ * χ (((q + 1) * (r_hi + r_lo + 1)) * k + 1) ω) *
-      combinedPFOrbit f k ν ℓ₁ ℓ₂ χ x₀ ω (((q + 1) * (r_hi + r_lo + 1)) * k) ∈
+    {q : ℕ} (hblock : ∀ i < r_hi + 1 + r_lo,
+      χ ((q * (r_hi + 1 + r_lo) + i) * k + 1) ω ∈ Set.Icc (1 / 2 : ℝ) 1) :
+    (ν + ℓ₁ * χ (((q + 1) * (r_hi + 1 + r_lo)) * k + 1) ω) *
+      combinedPFOrbit f k ν ℓ₁ ℓ₂ χ x₀ ω (((q + 1) * (r_hi + 1 + r_lo)) * k) ∈
         Set.Icc a₀ c₀ := by
-  let r := r_hi + r_lo + 1
+  let r := r_hi + 1 + r_lo
   let u : ℕ → ℝ := fun m ↦
     (ν + ℓ₁ * χ (m * k + 1) ω) * combinedPFOrbit f k ν ℓ₁ ℓ₂ χ x₀ ω (m * k)
   have hstep_u : ∀ m, u (m + 1) =
@@ -475,17 +513,25 @@ private lemma combined_block_hits {Ω : Type*} {f : ℝ → ℝ} {b : ℝ} (hf :
     dsimp [u]; rw [combinedPFOrbit_succ_mul hk m]
   have hfk_split : ∀ y : ℝ, (f^[k]) y = (f^[k - 1]) (f y) := fun y ↦ by
     conv_lhs => rw [show k = (k - 1) + 1 by omega, Function.iterate_succ_apply]
+  have hc₀_inv : ∀ {m : ℕ}, u m ∈ Set.Icc 0 c₀ → u (m + 1) ∈ Set.Icc 0 c₀ := fun {m} hm ↦ by
+    refine ⟨(hu_bounds hω (m + 1)).1, ?_⟩
+    rcases le_or_gt (u m) a₀ with hle | hgt
+    · exact (hkick_low hω ⟨hm.1, hle⟩).1
+    · exact (hstep_one hω ⟨hgt.le, hm.2⟩).2
   have hlow_step : ∀ {m : ℕ}, χ (m * k + 1) ω ∈ Set.Icc (1 / 2 : ℝ) 1 →
       u m ∈ Set.Icc (min L₁ a₀) a₀ → q_lo * u m ≤ u (m + 1) := by
     intro m hχm hm
     have hw_pos : 0 < u m := (lt_min hL₁_pos ha₀_mem.1).trans_le hm.1
-    have hfw_pos : 0 < f (u m) := hf_pos _ hw_pos
+    have hw_le_b : u m ≤ b := hm.2.trans (ha₀_mem.2.le.trans (hf.pfThreshold_le_self hk))
+    have hfw_pos : 0 < f (u m) := hf.pos_of_mem_Ioc ⟨hw_pos, hw_le_b⟩
+    have hfk_w_pos : 0 < (f^[k]) (u m) :=
+      (hf.iterate hk).pos_of_mem_Ioc ⟨hw_pos, hm.2.trans ha₀_mem.2.le⟩
     have hy_pos : 0 < f (u m) + ℓ₂ * χ (m * k + 1) ω := by nlinarith [hχm.1]
     have hfa₀_le_fc₀ : f a₀ ≤ f c₀ := hf.strictMonoOn_Icc.monotoneOn
       ⟨ha₀_mem.1.le, ha₀_mem.2.le.trans (hf.pfThreshold_le_self hk)⟩
       ⟨hc₀_mem.1.le, hc₀_mem.2.le.trans (hf.pfThreshold_le_self hk)⟩ ha₀_lt_c₀.le
     have hfw_le : f (u m) ≤ f a₀ := hf.strictMonoOn_Icc.monotoneOn
-      ⟨hw_pos.le, hm.2.trans (ha₀_mem.2.le.trans (hf.pfThreshold_le_self hk))⟩
+      ⟨hw_pos.le, hw_le_b⟩
       ⟨ha₀_mem.1.le, ha₀_mem.2.le.trans (hf.pfThreshold_le_self hk)⟩ hm.2
     have hfw_le_top : f (u m) ≤ pfThreshold f b (k - 1) := hfw_le.trans
       (hfa₀_le_fc₀.trans ((le_add_of_nonneg_right (hℓ₂_pos.trans_le hℓ₂_le).le).trans hfc₀_add))
@@ -504,7 +550,7 @@ private lemma combined_block_hits {Ω : Type*} {f : ℝ → ℝ} {b : ℝ} (hf :
       rw [pfPsi_of_pos f k hw_pos] at hpsi_le
       have hfk_w : u m / μ₁ ≤ (f^[k]) (u m) := by
         rw [div_le_iff₀ hμ₁_pos]
-        have := (div_le_iff₀ (iterate_pos_of_pos' hf_pos k _ hw_pos)).mp hpsi_le
+        have := (div_le_iff₀ hfk_w_pos).mp hpsi_le
         linarith
       calc
         q_lo * u m = (ν - δ₁) * (u m / μ₁) := by rw [hq_lo_eq]; ring
@@ -512,8 +558,7 @@ private lemma combined_block_hits {Ω : Type*} {f : ℝ → ℝ} {b : ℝ} (hf :
     have hν_ge : ν - δ₁ ≤ ν + ℓ₁ * χ ((m + 1) * k + 1) ω := by
       nlinarith [(hω ((m + 1) * k + 1)).1]
     rw [hstep_u, max_eq_left hy_pos.le]
-    exact hfk_ge.trans (mul_le_mul hν_ge hfk1_ge
-      (iterate_pos_of_pos' hf_pos k _ hw_pos).le (hν_lo_pos.le.trans hν_ge))
+    exact hfk_ge.trans (mul_le_mul hν_ge hfk1_ge hfk_w_pos.le (hν_lo_pos.le.trans hν_ge))
   have hsub_step : ∀ {m : ℕ}, χ (m * k + 1) ω ∈ Set.Icc (1 / 2 : ℝ) 1 →
       u m ∈ Set.Icc (min L₁ a₀) c₀ → u (m + 1) ∈ Set.Icc (min L₁ a₀) c₀ := by
     intro m hχm hm
@@ -525,9 +570,11 @@ private lemma combined_block_hits {Ω : Type*} {f : ℝ → ℝ} {b : ℝ} (hf :
       · exact (min_le_right _ _).trans (hstep_one hω ⟨hw_gt.le, hm.2⟩).1
     · rcases le_or_gt (u m) a₀ with hw_a₀ | hw_gt_a₀
       · have hw_pos : 0 < u m := (lt_min hL₁_pos ha₀_mem.1).trans_le hm.1
-        have hfw_pos : 0 < f (u m) := hf_pos _ hw_pos
+        have hw_le_b : u m ≤ b :=
+          hw_a₀.trans (ha₀_mem.2.le.trans (hf.pfThreshold_le_self hk))
+        have hfw_pos : 0 < f (u m) := hf.pos_of_mem_Ioc ⟨hw_pos, hw_le_b⟩
         have hfw_le : f (u m) ≤ f c₀ := hf.strictMonoOn_Icc.monotoneOn
-          ⟨hw_pos.le, hw_a₀.trans (ha₀_mem.2.le.trans (hf.pfThreshold_le_self hk))⟩
+          ⟨hw_pos.le, hw_le_b⟩
           ⟨hc₀_mem.1.le, hc₀_mem.2.le.trans (hf.pfThreshold_le_self hk)⟩
           (hw_a₀.trans ha₀_lt_c₀.le)
         have hy_pos : 0 < f (u m) + ℓ₂ * χ (m * k + 1) ω :=
@@ -542,65 +589,69 @@ private lemma combined_block_hits {Ω : Type*} {f : ℝ → ℝ} {b : ℝ} (hf :
           (iterate_nonneg_of_nonneg' hf (k - 1) _ hy_Icc.1)).trans
           (mul_le_mul_of_nonneg_left hfk1_le (by linarith))).trans hfc₀_ok.le
       · exact (hstep_one hω ⟨hw_gt_a₀.le, hm.2⟩).2
-  have hstart : u (q * r + 1) ∈ Set.Icc (min L₁ a₀) U_max :=
-    hkick_pos hω (hblock 0 (by omega))
-  have hphase1 : ∀ s ≤ r_hi, u (q * r + 1 + s) ∈ Set.Icc (min L₁ a₀) c₀ ∨
-      (min L₁ a₀ ≤ u (q * r + 1 + s) ∧ u (q * r + 1 + s) ≤ q_hi ^ s * U_max + a₀ / 2) := by
+  have hphase1 : ∀ s ≤ r_hi, u (q * r + s) ∈ Set.Icc 0 c₀ ∨
+      (0 ≤ u (q * r + s) ∧ u (q * r + s) ≤ q_hi ^ s * U_max + a₀ / 2) := by
     intro s hs
     induction s with
     | zero =>
       right
-      exact ⟨hstart.1, by
-        simpa using hstart.2.trans (le_add_of_nonneg_right (half_pos ha₀_mem.1).le)⟩
+      exact ⟨(hu_bounds hω (q * r + 0)).1, by
+        simpa using (hu_bounds hω (q * r + 0)).2.trans
+          (le_add_of_nonneg_right (half_pos ha₀_mem.1).le)⟩
     | succ s ih =>
-      have hidx : q * r + 1 + (s + 1) = (q * r + 1 + s) + 1 := by omega
-      have hχs : χ ((q * r + 1 + s) * k + 1) ω ∈ Set.Icc (1 / 2 : ℝ) 1 := by
-        convert hblock (1 + s) (by omega) using 2; ring
-      rcases ih (by omega) with hin | ⟨hlow_s, hhi_s⟩
-      · left; rw [hidx]; exact hsub_step hχs hin
-      · rcases le_or_gt (u (q * r + 1 + s)) c₀ with hle_c₀ | hgt_c₀
-        · left; rw [hidx]; exact hsub_step hχs ⟨hlow_s, hle_c₀⟩
+      have hidx : q * r + (s + 1) = (q * r + s) + 1 := by omega
+      rcases ih (by omega) with hin | ⟨_, hhi_s⟩
+      · left; rw [hidx]; exact hc₀_inv hin
+      · rcases le_or_gt (u (q * r + s)) c₀ with hle_c₀ | hgt_c₀
+        · left; rw [hidx]; exact hc₀_inv ⟨(hu_bounds hω _).1, hle_c₀⟩
         · right; rw [hidx]
-          refine ⟨(hkick_pos hω hχs).1, ?_⟩
+          refine ⟨(hu_bounds hω _).1, ?_⟩
           rw [hstep_u]
-          have huc := hupper hgt_c₀.le (hu_le_U hω (q * r + 1 + s))
-            (hω ((q * r + 1 + s) * k + 1)) (hω ((q * r + 1 + s + 1) * k + 1))
-          have hstep_mul : q_hi * u (q * r + 1 + s) ≤ q_hi * (q_hi ^ s * U_max + a₀ / 2) :=
+          have huc := hupper hgt_c₀.le (hu_bounds hω (q * r + s)).2
+            (hω ((q * r + s) * k + 1)) (hω ((q * r + s + 1) * k + 1))
+          have hstep_mul : q_hi * u (q * r + s) ≤ q_hi * (q_hi ^ s * U_max + a₀ / 2) :=
             mul_le_mul_of_nonneg_left hhi_s hq_hi_pos.le
           have hstep_eq : q_hi * (q_hi ^ s * U_max + a₀ / 2) + (1 - q_hi) * a₀ / 2 =
               q_hi ^ (s + 1) * U_max + a₀ / 2 := by ring
           exact huc.trans ((add_le_add_left hstep_mul _).trans_eq hstep_eq)
-  have hin_c₀ : u (q * r + 1 + r_hi) ∈ Set.Icc (min L₁ a₀) c₀ := by
+  have hin_c₀ : u (q * r + r_hi) ∈ Set.Icc 0 c₀ := by
     rcases hphase1 r_hi le_rfl with hin | ⟨hlow, hhi⟩
     · exact hin
     · exact ⟨hlow, hhi.trans hr_hi.le⟩
-  have hphase2 : ∀ s ≤ r_lo, u (q * r + 1 + r_hi + s) ∈ Set.Icc a₀ c₀ ∨
-      (q_lo ^ s * min L₁ a₀ ≤ u (q * r + 1 + r_hi + s) ∧ u (q * r + 1 + r_hi + s) ≤ c₀) := by
+  have hkick_in : u (q * r + r_hi + 1) ∈ Set.Icc (min L₁ a₀) c₀ := by
+    have hχ_kick : χ ((q * r + r_hi) * k + 1) ω ∈ Set.Icc (1 / 2 : ℝ) 1 :=
+      hblock r_hi (by omega)
+    rcases le_or_gt (u (q * r + r_hi)) a₀ with hle_a₀ | hgt_a₀
+    · exact (hkick_low hω ⟨hin_c₀.1, hle_a₀⟩).2 hχ_kick
+    · have h1 := hstep_one hω ⟨hgt_a₀.le, hin_c₀.2⟩
+      exact ⟨(min_le_right _ _).trans h1.1, h1.2⟩
+  have hphase2 : ∀ s ≤ r_lo, u (q * r + r_hi + 1 + s) ∈ Set.Icc a₀ c₀ ∨
+      (q_lo ^ s * min L₁ a₀ ≤ u (q * r + r_hi + 1 + s) ∧ u (q * r + r_hi + 1 + s) ≤ c₀) := by
     intro s hs
     induction s with
-    | zero => right; simpa using hin_c₀
+    | zero => right; simpa using hkick_in
     | succ s ih =>
-      have hidx : q * r + 1 + r_hi + (s + 1) = (q * r + 1 + r_hi + s) + 1 := by omega
-      have hχs : χ ((q * r + 1 + r_hi + s) * k + 1) ω ∈ Set.Icc (1 / 2 : ℝ) 1 := by
-        convert hblock (1 + r_hi + s) (by omega) using 2; ring
+      have hidx : q * r + r_hi + 1 + (s + 1) = (q * r + r_hi + 1 + s) + 1 := by omega
+      have hχs : χ ((q * r + r_hi + 1 + s) * k + 1) ω ∈ Set.Icc (1 / 2 : ℝ) 1 := by
+        convert hblock (r_hi + 1 + s) (by omega) using 2; ring
       rcases ih (by omega) with hin | ⟨hlow_s, hhi_s⟩
       · left; rw [hidx]; exact hstep_one hω hin
-      · rcases le_or_gt a₀ (u (q * r + 1 + r_hi + s)) with hge_a₀ | hlt_a₀
+      · rcases le_or_gt a₀ (u (q * r + r_hi + 1 + s)) with hge_a₀ | hlt_a₀
         · left; rw [hidx]; exact hstep_one hω ⟨hge_a₀, hhi_s⟩
         · right; rw [hidx]
           have hpow_ge : min L₁ a₀ ≤ q_lo ^ s * min L₁ a₀ :=
             le_mul_of_one_le_left (lt_min hL₁_pos ha₀_mem.1).le (one_le_pow₀ hq_lo_gt_one.le)
-          have hmem_s : u (q * r + 1 + r_hi + s) ∈ Set.Icc (min L₁ a₀) c₀ :=
+          have hmem_s : u (q * r + r_hi + 1 + s) ∈ Set.Icc (min L₁ a₀) c₀ :=
             ⟨hpow_ge.trans hlow_s, hhi_s⟩
           refine ⟨?_, (hsub_step hχs hmem_s).2⟩
           calc
             q_lo ^ (s + 1) * min L₁ a₀ = q_lo * (q_lo ^ s * min L₁ a₀) := by ring
-            _ ≤ q_lo * u (q * r + 1 + r_hi + s) :=
+            _ ≤ q_lo * u (q * r + r_hi + 1 + s) :=
                 mul_le_mul_of_nonneg_left hlow_s (zero_lt_one.trans hq_lo_gt_one).le
-            _ ≤ u (q * r + 1 + r_hi + s + 1) :=
+            _ ≤ u (q * r + r_hi + 1 + s + 1) :=
                 hlow_step hχs ⟨hmem_s.1, hlt_a₀.le⟩
   change u ((q + 1) * r) ∈ Set.Icc a₀ c₀
-  rw [show (q + 1) * r = q * r + 1 + r_hi + r_lo by dsimp [r]; ring]
+  rw [show (q + 1) * r = q * r + r_hi + 1 + r_lo by dsimp [r]; ring]
   rcases hphase2 r_lo le_rfl with hin | ⟨hlow, hhi⟩
   · exact hin
   · exact ⟨hr_lo.trans hlow, hhi⟩
@@ -699,7 +750,7 @@ private lemma combined_zero_l2_case {Ω : Type*} [MeasurableSpace Ω]
 
 private lemma combined_pos_l2_case {Ω : Type*} [MeasurableSpace Ω]
     {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]
-    {f : ℝ → ℝ} {b : ℝ} (hf : IsPFSlopeMap f b) (hf_pos : ∀ x > 0, 0 < f x)
+    {f : ℝ → ℝ} {b : ℝ} (hf : IsPFSlopeMap f b)
     {k : ℕ} (hk : 1 ≤ k) {χ : ℕ → Ω → ℝ} (hχ : IsPFUpperChargedNoise P χ)
     {xHat ν δ₁ δ₂ δ_uc μ₁ μ₂ a₀ c₀ q_hi y_max0 U_max W_max x₀ ε γ ℓ₁ ℓ₂ : ℝ}
     (hν_lo_pos : 0 < ν - δ₁) (hν_sub_gt : μ₁ < ν - δ₁)
@@ -765,13 +816,13 @@ private lemma combined_pos_l2_case {Ω : Type*} [MeasurableSpace Ω]
   have hupper : ∀ {w χ₁ χ₂ : ℝ}, c₀ ≤ w → w ≤ U_max →
       χ₁ ∈ Set.Icc (-1 : ℝ) 1 → χ₂ ∈ Set.Icc (-1 : ℝ) 1 →
       (ν + ℓ₁ * χ₂) * (f^[k - 1]) (max (f w + ℓ₂ * χ₁) 0) ≤ q_hi * w + (1 - q_hi) * a₀ / 2 :=
-    fun hw hw_top hχ₁ hχ₂ ↦ combined_upper_step hf hf_pos hk hν_lo_pos
+    fun hw hw_top hχ₁ hχ₂ ↦ combined_upper_step hf hk hν_lo_pos
       ha₀_mem.1 hc₀_mem.1 hc₀_mem.2 hμ₂_pos hc₀_eq hq_hi_eq hq_hi_lt_one hW_eq
       hℓ₁_nonneg hℓ₁_le hℓ₂_pos.le hℓ₂_le hδ₂_le_one hδ₂_le_uc hδ_uc hw hw_top hχ₁ hχ₂
   obtain ⟨L₁, hL₁_pos, hu_le_U, hkick_pos⟩ :=
-    combined_global_bounds hf hf_pos hk hν_lo_pos ha₀_mem.1 ha₀_lt_c₀
+    combined_global_bounds hf hk hν_lo_pos ha₀_mem.1 ha₀_lt_c₀
       (hc₀_mem.2.le.trans (hf.pfThreshold_le_self hk)) hq_hi_lt_one hx₀
-      hℓ₁_nonneg hℓ₁_le hℓ₂_pos hℓ₂_le hδ₂_le_one hy_max0 hU_eq hupper
+      hℓ₁_nonneg hℓ₁_le hℓ₂_pos hℓ₂_le hδ₂_le_one hfc₀_add hfc₀_ok.1 hy_max0 hU_eq hupper
   let q_lo := (ν - δ₁) / μ₁
   have hq_lo_gt_one : 1 < q_lo := (one_lt_div hμ₁_pos).mpr hν_sub_gt
   have htend_hi : Tendsto (fun j : ℕ ↦ q_hi ^ j * U_max + a₀ / 2) atTop (𝓝 (a₀ / 2)) := by
@@ -782,7 +833,7 @@ private lemma combined_pos_l2_case {Ω : Type*} [MeasurableSpace Ω]
   have htend_lo : Tendsto (fun j : ℕ ↦ q_lo ^ j * min L₁ a₀) atTop atTop :=
     (tendsto_pow_atTop_atTop_of_one_lt hq_lo_gt_one).atTop_mul_const (lt_min hL₁_pos ha₀_mem.1)
   obtain ⟨r_lo, hr_lo⟩ := (htend_lo.eventually (eventually_ge_atTop a₀)).exists
-  let r := r_hi + r_lo + 1
+  let r := r_hi + 1 + r_lo
   obtain ⟨Q, hQ_enn, hQ_real⟩ := hχ.exists_prob_gt_block_mem_Icc
     (idx := fun q (i : Fin r) ↦ (0 + q * r + i.1) * k + 1)
     (injective_strideBlockIndex 0 r hk) (by norm_num : (0 : ℝ) < 1 / 2) hγ
@@ -797,7 +848,7 @@ private lemma combined_pos_l2_case {Ω : Type*} [MeasurableSpace Ω]
       have hmem := hblock ⟨i, hi⟩
       rwa [Nat.zero_add, show (1 : ℝ) - 1 / 2 = 1 / 2 by norm_num] at hmem
     have hin_end : u ω ((q + 1) * r) ∈ Set.Icc a₀ c₀ :=
-      combined_block_hits hf hf_pos hk hν_lo_pos hμ₁_pos hμ₁_mem
+      combined_block_hits hf hk hν_lo_pos hμ₁_pos hμ₁_mem
         ha₀_mem hc₀_mem ha₀_lt_c₀ ha₀_eq hfc₀_add hfc₀_ok.1 hq_hi_pos rfl hq_lo_gt_one
         hL₁_pos hℓ₁_nonneg hℓ₁_le hℓ₂_pos hℓ₂_le hr_hi hr_lo
         (fun {ω' m'} hω' hm' ↦ (hstep_one hω' hm').1) hupper hkick_pos hu_le_U hω hblock'
@@ -827,20 +878,14 @@ private lemma combined_pos_l2_case {Ω : Type*} [MeasurableSpace Ω]
   rw [measureReal_def] at hQ_real ⊢
   exact hQ_real.le.trans (ENNReal.toReal_mono (measure_ne_top P _) hmono)
 
-/-- **Proposition `\label{prop:combined}`**: Under Assumption `\label{as:slope}`
-(`IsPFSlopeMap f b`), strict positivity on $(0, \infty)$, and the upper-tail noise condition
-`IsPFUpperChargedNoise P χ`, for every $\hat{x} \in (0, b_k)$, $x_0 > 0$, $\varepsilon > 0$, and
-$\gamma < 1$, there exist $\delta_1, \delta_2 > 0$ such that for all $0 \le \ell_1 \le \delta_1$
-and $0 \le \ell_2 \le \delta_2$ there is a nonrandom $M \in \mathbb{N}$ with
-$\mathbb{P}\{x_{m k + j} \in (f^j(\hat{x}) - \varepsilon, f^j(\hat{x}) + \varepsilon)\;
-\forall m \ge M,\; 1 \le j \le k\} \ge \gamma$. -/
-theorem exists_delta_prob_ge_combinedPFOrbit_near_cycle {Ω : Type*} [MeasurableSpace Ω]
+private lemma exists_delta_prob_ge_combinedPFOrbit_near_cycle_core {Ω : Type*} [MeasurableSpace Ω]
     {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]
-    {f : ℝ → ℝ} {b : ℝ} (hf : IsPFSlopeMap f b) (hf_pos : ∀ x > 0, 0 < f x)
+    {f : ℝ → ℝ} {b : ℝ} (hf : IsPFSlopeMap f b)
     {k : ℕ} (hk : 1 ≤ k) {χ : ℕ → Ω → ℝ} (hχ : IsPFUpperChargedNoise P χ)
     {xHat : ℝ} (hxHat : xHat ∈ Set.Ioo 0 (pfThreshold f b k))
     {x₀ : ℝ} (hx₀ : 0 < x₀) {ε : ℝ} (hε : 0 < ε) {γ : ℝ} (hγ : γ < 1) :
     ∃ δ₁ > 0, ∃ δ₂ > 0, ∀ ℓ₁ ℓ₂ : ℝ, 0 ≤ ℓ₁ → ℓ₁ ≤ δ₁ → 0 ≤ ℓ₂ → ℓ₂ ≤ δ₂ →
+      (ℓ₂ = 0 → ∀ x > 0, 0 < f x) →
       ∃ M : ℕ,
         ENNReal.ofReal γ ≤
           P {ω | ∀ m ≥ M, ∀ j, 1 ≤ j → j ≤ k →
@@ -901,8 +946,9 @@ theorem exists_delta_prob_ge_combinedPFOrbit_near_cycle {Ω : Type*} [Measurable
   have hμ₁_pos : 0 < μ₁ := (pfPsi_zero_nonneg hf hk).trans_lt hμ₁_gt
   have hμ₂_pos : 0 < μ₂ := (pfPsi_zero_nonneg hf hk).trans_lt hμ₂_mem.1
   have hν_lo_pos : 0 < ν - δ₁ := hμ₁_pos.trans hν_sub_gt_μ₁
-  have hfk_a₀_pos : 0 < (f^[k]) a₀ := iterate_pos_of_pos' hf_pos k a₀ ha₀_mem.1
-  have hfk_c₀_pos : 0 < (f^[k]) c₀ := iterate_pos_of_pos' hf_pos k c₀ hc₀_mem.1
+  have hfk := hf.iterate hk
+  have hfk_a₀_pos : 0 < (f^[k]) a₀ := hfk.pos_of_mem_Ioc ⟨ha₀_mem.1, ha₀_mem.2.le⟩
+  have hfk_c₀_pos : 0 < (f^[k]) c₀ := hfk.pos_of_mem_Ioc ⟨hc₀_mem.1, hc₀_mem.2.le⟩
   have ha₀_eq : μ₁ * (f^[k]) a₀ = a₀ := by
     have hpsi := pfPsi_pfPsiInv hf hk hμ₁_mem
     change pfPsi f k a₀ = μ₁ at hpsi
@@ -921,8 +967,10 @@ theorem exists_delta_prob_ge_combinedPFOrbit_near_cycle {Ω : Type*} [Measurable
     rw [← hfk_split]; calc
       (ν + δ₁) * (f^[k]) c₀ < μ₂ * (f^[k]) c₀ := mul_lt_mul_of_pos_right hν_add_lt_μ₂ hfk_c₀_pos
       _ = c₀ := hc₀_eq
-  have hfa₀_pos : 0 < f a₀ := hf_pos a₀ ha₀_mem.1
-  have hfc₀_pos : 0 < f c₀ := hf_pos c₀ hc₀_mem.1
+  have hfa₀_pos : 0 < f a₀ :=
+    hf.pos_of_mem_Ioc ⟨ha₀_mem.1, ha₀_mem.2.le.trans (hf.pfThreshold_le_self hk)⟩
+  have hfc₀_pos : 0 < f c₀ :=
+    hf.pos_of_mem_Ioc ⟨hc₀_mem.1, hc₀_mem.2.le.trans (hf.pfThreshold_le_self hk)⟩
   have hfc₀_lt_pred : f c₀ < pfThreshold f b (k - 1) := by
     have hlt := hf.strictMonoOn_Icc ⟨hc₀_mem.1.le, hc₀_mem.2.le.trans (hf.pfThreshold_le_self hk)⟩
       ⟨(hf.pfThreshold_pos k).le, hf.pfThreshold_le_self hk⟩ hc₀_mem.2
@@ -980,16 +1028,43 @@ theorem exists_delta_prob_ge_combinedPFOrbit_near_cycle {Ω : Type*} [Measurable
     (min_le_right _ _).trans ((min_le_left _ _).trans (min_le_left _ _))
   have hδ₂_le_uc : δ₂ ≤ δ_uc :=
     (min_le_right _ _).trans ((min_le_left _ _).trans (min_le_right _ _))
-  refine ⟨δ₁, hδ₁_pos, δ₂, hδ₂_pos, fun ℓ₁ ℓ₂ hℓ₁_nonneg hℓ₁_le hℓ₂_nonneg hℓ₂_le ↦ ?_⟩
+  refine ⟨δ₁, hδ₁_pos, δ₂, hδ₂_pos, fun ℓ₁ ℓ₂ hℓ₁_nonneg hℓ₁_le hℓ₂_nonneg hℓ₂_le hzero ↦ ?_⟩
   rcases hℓ₂_nonneg.eq_or_lt with rfl | hℓ₂_pos
-  · exact combined_zero_l2_case hf hf_pos hk hχ hμ₁_gt hν_sub_gt_μ₁ hν_add_lt_μ₂ hμ₂_lt
+  · exact combined_zero_l2_case hf (hzero rfl) hk hχ hμ₁_gt hν_sub_gt_μ₁ hν_add_lt_μ₂ hμ₂_lt
       hν_lo_pos hx₀ hε hγ hℓ₁_nonneg hℓ₁_le
       (fun j hj ↦ (Set.mem_iInter₂.mp (hη₀ hμ₁_ball) j hj).1)
       (fun j hj ↦ (Set.mem_iInter₂.mp (hη₀ hμ₂_ball) j hj).2)
-  · exact combined_pos_l2_case hf hf_pos hk hχ hν_lo_pos hν_sub_gt_μ₁ hμ₁_pos hμ₁_mem hμ₂_pos
+  · exact combined_pos_l2_case hf hk hχ hν_lo_pos hν_sub_gt_μ₁ hμ₁_pos hμ₁_mem hμ₂_pos
       ha₀_mem hc₀_mem ha₀_lt_c₀ rfl hc₀_eq rfl hq_hi_pos hq_hi_lt_one
       hy_max0 rfl rfl hδ_uc hfa₀_sub hfc₀_add hfa₀_ok hfc₀_ok hδ₂_le_one hδ₂_le_uc
       hx₀ hγ hℓ₁_nonneg hℓ₁_le hℓ₂_pos hℓ₂_le
+
+/-- **Proposition 1**: Under Assumption 1
+(`IsPFSlopeMap f b`), strict positivity on $(0, \infty)$, and the upper-tail noise condition
+`IsPFUpperChargedNoise P χ`, for every $\hat{x} \in (0, b_k)$, $x_0 > 0$, $\varepsilon > 0$, and
+$\gamma < 1$, there exist $\delta_1, \delta_2 > 0$ such that for all $0 \le \ell_1 \le \delta_1$
+and $0 \le \ell_2 \le \delta_2$ there is a nonrandom $M \in \mathbb{N}$ with
+$\mathbb{P}\{x_{m k + j} \in (f^j(\hat{x}) - \varepsilon, f^j(\hat{x}) + \varepsilon)\;
+\forall m \ge M,\; 1 \le j \le k\} \ge \gamma$. -/
+theorem exists_delta_prob_ge_combinedPFOrbit_near_cycle {Ω : Type*} [MeasurableSpace Ω]
+    {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]
+    {f : ℝ → ℝ} {b : ℝ} (hf : IsPFSlopeMap f b) (hf_pos : ∀ x > 0, 0 < f x)
+    {k : ℕ} (hk : 1 ≤ k) {χ : ℕ → Ω → ℝ} (hχ : IsPFUpperChargedNoise P χ)
+    {xHat : ℝ} (hxHat : xHat ∈ Set.Ioo 0 (pfThreshold f b k))
+    {x₀ : ℝ} (hx₀ : 0 < x₀) {ε : ℝ} (hε : 0 < ε) {γ : ℝ} (hγ : γ < 1) :
+    ∃ δ₁ > 0, ∃ δ₂ > 0, ∀ ℓ₁ ℓ₂ : ℝ, 0 ≤ ℓ₁ → ℓ₁ ≤ δ₁ → 0 ≤ ℓ₂ → ℓ₂ ≤ δ₂ →
+      ∃ M : ℕ,
+        ENNReal.ofReal γ ≤
+          P {ω | ∀ m ≥ M, ∀ j, 1 ≤ j → j ≤ k →
+            combinedPFOrbit f k (pfControlParam f b k ((f^[k]) xHat)) ℓ₁ ℓ₂ χ x₀ ω
+              (m * k + j) ∈ Set.Ioo ((f^[j]) xHat - ε) ((f^[j]) xHat + ε)} ∧
+        γ ≤
+          P.real {ω | ∀ m ≥ M, ∀ j, 1 ≤ j → j ≤ k →
+            combinedPFOrbit f k (pfControlParam f b k ((f^[k]) xHat)) ℓ₁ ℓ₂ χ x₀ ω
+              (m * k + j) ∈ Set.Ioo ((f^[j]) xHat - ε) ((f^[j]) xHat + ε)} := by
+  obtain ⟨δ₁, hδ₁, δ₂, hδ₂, hmain⟩ :=
+    exists_delta_prob_ge_combinedPFOrbit_near_cycle_core hf hk hχ hxHat hx₀ hε hγ
+  exact ⟨δ₁, hδ₁, δ₂, hδ₂, fun ℓ₁ ℓ₂ h1 h2 h3 h4 ↦ hmain ℓ₁ ℓ₂ h1 h2 h3 h4 fun _ ↦ hf_pos⟩
 
 /-- Density-noise corollary of `exists_delta_prob_ge_combinedPFOrbit_near_cycle`. -/
 theorem IsPFDensityNoise.exists_delta_prob_ge_combinedPFOrbit_near_cycle {Ω : Type*}
@@ -1010,6 +1085,55 @@ theorem IsPFDensityNoise.exists_delta_prob_ge_combinedPFOrbit_near_cycle {Ω : T
             combinedPFOrbit f k (pfControlParam f b k ((f^[k]) xHat)) ℓ₁ ℓ₂ χ x₀ ω
               (m * k + j) ∈ Set.Ioo ((f^[j]) xHat - ε) ((f^[j]) xHat + ε)} :=
   Papers.arxiv_2012_11071.exists_delta_prob_ge_combinedPFOrbit_near_cycle hf hf_pos hk
+    hχ.isPFUpperChargedNoise hxHat hx₀ hε hγ
+
+/-- **Proposition 1 (strictly positive additive noise)**: Under
+Assumption 1 (`IsPFSlopeMap f b`) and `IsPFUpperChargedNoise P χ` alone
+(without strict positivity of $f$ on $(0, \infty)$), for every $\hat{x} \in (0, b_k)$, $x_0 > 0$,
+$\varepsilon > 0$, and $\gamma < 1$, there exist $\delta_1, \delta_2 > 0$ such that for all
+$0 \le \ell_1 \le \delta_1$ and $0 < \ell_2 \le \delta_2$ there is a nonrandom $M \in \mathbb{N}$
+with $\mathbb{P}\{x_{m k + j} \in (f^j(\hat{x}) - \varepsilon, f^j(\hat{x}) + \varepsilon)\;
+\forall m \ge M,\; 1 \le j \le k\} \ge \gamma$. -/
+theorem exists_delta_prob_ge_combinedPFOrbit_near_cycle_of_pos {Ω : Type*} [MeasurableSpace Ω]
+    {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]
+    {f : ℝ → ℝ} {b : ℝ} (hf : IsPFSlopeMap f b)
+    {k : ℕ} (hk : 1 ≤ k) {χ : ℕ → Ω → ℝ} (hχ : IsPFUpperChargedNoise P χ)
+    {xHat : ℝ} (hxHat : xHat ∈ Set.Ioo 0 (pfThreshold f b k))
+    {x₀ : ℝ} (hx₀ : 0 < x₀) {ε : ℝ} (hε : 0 < ε) {γ : ℝ} (hγ : γ < 1) :
+    ∃ δ₁ > 0, ∃ δ₂ > 0, ∀ ℓ₁ ℓ₂ : ℝ, 0 ≤ ℓ₁ → ℓ₁ ≤ δ₁ → 0 < ℓ₂ → ℓ₂ ≤ δ₂ →
+      ∃ M : ℕ,
+        ENNReal.ofReal γ ≤
+          P {ω | ∀ m ≥ M, ∀ j, 1 ≤ j → j ≤ k →
+            combinedPFOrbit f k (pfControlParam f b k ((f^[k]) xHat)) ℓ₁ ℓ₂ χ x₀ ω
+              (m * k + j) ∈ Set.Ioo ((f^[j]) xHat - ε) ((f^[j]) xHat + ε)} ∧
+        γ ≤
+          P.real {ω | ∀ m ≥ M, ∀ j, 1 ≤ j → j ≤ k →
+            combinedPFOrbit f k (pfControlParam f b k ((f^[k]) xHat)) ℓ₁ ℓ₂ χ x₀ ω
+              (m * k + j) ∈ Set.Ioo ((f^[j]) xHat - ε) ((f^[j]) xHat + ε)} := by
+  obtain ⟨δ₁, hδ₁, δ₂, hδ₂, hmain⟩ :=
+    exists_delta_prob_ge_combinedPFOrbit_near_cycle_core hf hk hχ hxHat hx₀ hε hγ
+  exact ⟨δ₁, hδ₁, δ₂, hδ₂, fun ℓ₁ ℓ₂ h1 h2 h3 h4 ↦
+    hmain ℓ₁ ℓ₂ h1 h2 h3.le h4 fun h0 ↦ absurd h0 h3.ne'⟩
+
+/-- Density-noise corollary of `exists_delta_prob_ge_combinedPFOrbit_near_cycle_of_pos`. -/
+theorem IsPFDensityNoise.exists_delta_prob_ge_combinedPFOrbit_near_cycle_of_pos {Ω : Type*}
+    [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]
+    {χ : ℕ → Ω → ℝ} {ϕ : ℝ → ℝ} (hχ : IsPFDensityNoise P χ ϕ)
+    {f : ℝ → ℝ} {b : ℝ} (hf : IsPFSlopeMap f b)
+    {k : ℕ} (hk : 1 ≤ k)
+    {xHat : ℝ} (hxHat : xHat ∈ Set.Ioo 0 (pfThreshold f b k))
+    {x₀ : ℝ} (hx₀ : 0 < x₀) {ε : ℝ} (hε : 0 < ε) {γ : ℝ} (hγ : γ < 1) :
+    ∃ δ₁ > 0, ∃ δ₂ > 0, ∀ ℓ₁ ℓ₂ : ℝ, 0 ≤ ℓ₁ → ℓ₁ ≤ δ₁ → 0 < ℓ₂ → ℓ₂ ≤ δ₂ →
+      ∃ M : ℕ,
+        ENNReal.ofReal γ ≤
+          P {ω | ∀ m ≥ M, ∀ j, 1 ≤ j → j ≤ k →
+            combinedPFOrbit f k (pfControlParam f b k ((f^[k]) xHat)) ℓ₁ ℓ₂ χ x₀ ω
+              (m * k + j) ∈ Set.Ioo ((f^[j]) xHat - ε) ((f^[j]) xHat + ε)} ∧
+        γ ≤
+          P.real {ω | ∀ m ≥ M, ∀ j, 1 ≤ j → j ≤ k →
+            combinedPFOrbit f k (pfControlParam f b k ((f^[k]) xHat)) ℓ₁ ℓ₂ χ x₀ ω
+              (m * k + j) ∈ Set.Ioo ((f^[j]) xHat - ε) ((f^[j]) xHat + ε)} :=
+  Papers.arxiv_2012_11071.exists_delta_prob_ge_combinedPFOrbit_near_cycle_of_pos hf hk
     hχ.isPFUpperChargedNoise hxHat hx₀ hε hγ
 
 end CombinedStabilization

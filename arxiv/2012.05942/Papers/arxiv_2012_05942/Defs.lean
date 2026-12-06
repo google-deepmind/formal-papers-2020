@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Chin-Wei Huang, Ricky T. Q. Chen, Christos
    Tsirigotis, Aaron Courville, "Convex Potential Flows: Universal Probability Distributions
-   with Optimal Transport and Convex Optimization", arXiv:2012.05942 (v1),
+   with Optimal Transport and Convex Optimization", arXiv:2012.05942 (v2),
    https://arxiv.org/abs/2012.05942. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,10 +21,10 @@ import Mathlib.Analysis.Convex.Deriv
 import TauCeti.Analysis.Calculus.Gradient
 
 /-!
-# Core Definitions for Convex Potential Flows (`arXiv:2012.05942v1`)
+# Core Definitions for Convex Potential Flows (`arXiv:2012.05942v2`)
 
 Core mathematical definitions and foundational algebraic/analytic APIs for Convex Potential Flows
-(CP-Flows), formalizing the shared carriers of `arXiv:2012.05942v1` under standard Lean axioms.
+(CP-Flows), formalizing the shared carriers of `arXiv:2012.05942v2` under standard Lean axioms.
 
 ## Main declarations
 
@@ -47,14 +47,14 @@ Core mathematical definitions and foundational algebraic/analytic APIs for Conve
 
 ## Source correspondence
 
-- `appendix/softplus.tex` (Definition 1 & lines 13–16): `IsSoftplusType`,
+- Appendix B, Definition 1 & lines 13–15 (`appendix/softplus.tex:4-15`): `IsSoftplusType`,
   `IsSoftplusType.continuous`, `IsSoftplusType.monotone`,
   `IsSoftplusType.tendstoUniformly_div_relu`, `isSoftplusType_softplus`.
-- `main.tex` §2 (`eq:monge`): `quadraticCost`, `halfQuadraticCost`, `mongeCost_quadraticCost_eq`,
-  `isMongeMinimizer_quadraticCost_iff`.
-- `main.tex` §3.1 (`sec:modeling`, `alg:invert`): `ficnnPotential`, `IsIcnnPotential`,
+- Section 2, Equation (2) (`main.tex:193-199`): `quadraticCost`, `halfQuadraticCost`,
+  `mongeCost_quadraticCost_eq`, `isMongeMinimizer_quadraticCost_iff`.
+- Section 3.1 & Algorithm 1 (`main.tex:256-308`): `ficnnPotential`, `IsIcnnPotential`,
   `cpPotential`, `cpFlow`, `cpConjugateLoss`.
-- `main.tex` §5 (lines 530–546): `AugIcnn`, `AugIcnn.evalHidden`, `AugIcnn.evalPotential`,
+- Section 5 (`main.tex:532-546`): `AugIcnn`, `AugIcnn.evalHidden`, `AugIcnn.evalPotential`,
   `AugIcnn.convexOn_evalPotential`.
 
 ## Formalization Notes
@@ -71,9 +71,9 @@ open scoped InnerProductSpace ENNReal
 
 /-! ### 1. Softplus-Type Activation Functions -/
 
-/-- A scalar function `s : ℝ → ℝ` is of the **softplus type** if it dominates `Real.relu`
-pointwise, is convex on `ℝ`, and approaches `Real.relu` at both `-∞` and `+∞`
-(`|s x - r x| → 0` as `|x| → ∞`). -/
+/-- **Definition 1** (`appendix/softplus.tex:4-11`): a scalar function `s : ℝ → ℝ` is of the
+**softplus type** if it dominates `Real.relu` pointwise, is convex on `ℝ`, and approaches
+`Real.relu` at both `-∞` and `+∞` (`|s x - r x| → 0` as `|x| → ∞`). -/
 def IsSoftplusType (s : ℝ → ℝ) : Prop :=
   (∀ x : ℝ, Real.relu x ≤ s x) ∧
     ConvexOn ℝ Set.univ s ∧
@@ -88,7 +88,7 @@ theorem isSoftplusType_def (s : ℝ → ℝ) :
         Tendsto (fun x : ℝ ↦ |s x - Real.relu x|) atTop (𝓝 0)) := by
   rfl
 
-@[simp, grind =]
+@[grind =]
 theorem isSoftplusType_iff (s : ℝ → ℝ) :
     IsSoftplusType s ↔
       (∀ x : ℝ, Real.relu x ≤ s x) ∧
@@ -304,7 +304,7 @@ theorem isIcnnPotential_def {d : ℕ} (s : ℝ → ℝ) (F : EuclideanSpace ℝ 
         net.IsNonnegWeights ∧ F = ficnnPotential net s := by
   rfl
 
-@[simp, grind =]
+@[grind =]
 theorem isIcnnPotential_iff {d : ℕ} (s : ℝ → ℝ) (F : EuclideanSpace ℝ (Fin d) → ℝ) :
     IsIcnnPotential s F ↔
       ∃ (k : ℕ) (width : Fin (k + 1) → ℕ) (net : Optimization.Ficnn d 1 width),
@@ -354,11 +354,10 @@ variable {k d : ℕ} {mainWidth augWidth : Fin (k + 1) → ℕ}
 def IsNonnegWeights (net : AugIcnn d mainWidth augWidth) : Prop :=
   (∀ l i j, 0 ≤ net.interWeight l i j) ∧ ∀ j, 0 ≤ net.outWeight j
 
-@[simp, grind =]
+@[grind =]
 theorem isNonnegWeights_iff (net : AugIcnn d mainWidth augWidth) :
     net.IsNonnegWeights ↔
-      (∀ l i j, 0 ≤ net.interWeight l i j) ∧ ∀ j, 0 ≤ net.outWeight j :=
-  Iff.rfl
+      (∀ l i j, 0 ≤ net.interWeight l i j) ∧ ∀ j, 0 ≤ net.outWeight j := by rfl
 
 /-- Concatenated hidden state `h_l = concat([h̃_l, h_l^{aug}])` at layer `l : Fin (k + 1)` of an
 `AugIcnn`. -/
@@ -378,8 +377,7 @@ theorem evalHidden_zero (net : AugIcnn d mainWidth augWidth) (s : ℝ → ℝ) (
     net.evalHidden s x 0 =
       Fin.append
         (fun i ↦ s ((net.firstMainSkip *ᵥ x + net.firstMainBias) i))
-        (fun i ↦ s ((net.augSkip 0 *ᵥ x + net.augBias 0) i)) := by
-  exact Fin.induction_zero ..
+        (fun i ↦ s ((net.augSkip 0 *ᵥ x + net.augBias 0) i)) := by rfl
 
 @[simp, grind =]
 theorem evalHidden_succ (net : AugIcnn d mainWidth augWidth) (s : ℝ → ℝ) (x : Fin d → ℝ)
@@ -388,8 +386,7 @@ theorem evalHidden_succ (net : AugIcnn d mainWidth augWidth) (s : ℝ → ℝ) (
       Fin.append
         (fun i ↦ s ((net.interWeight l *ᵥ net.evalHidden s x l.castSucc +
           net.interSkip l *ᵥ x + net.interBias l) i))
-        (fun i ↦ s ((net.augSkip l.succ *ᵥ x + net.augBias l.succ) i)) := by
-  exact Fin.induction_succ ..
+        (fun i ↦ s ((net.augSkip l.succ *ᵥ x + net.augBias l.succ) i)) := by rfl
 
 /-- Scalar potential `F^{aug}(x) = L_{K+1}^+(h_K) + L_{K+1}(x)` evaluated on
 `EuclideanSpace ℝ (Fin d)`. -/
@@ -403,8 +400,7 @@ theorem evalPotential_apply (net : AugIcnn d mainWidth augWidth) (s : ℝ → �
     (x : EuclideanSpace ℝ (Fin d)) :
     net.evalPotential s x =
       dotProduct net.outWeight (net.evalHidden s x.ofLp (Fin.last k)) +
-        dotProduct net.outSkip x.ofLp + net.outBias := by
-  rfl
+        dotProduct net.outSkip x.ofLp + net.outBias := by rfl
 
 /-- Canonical embedding of an input-augmented ICNN `AugIcnn` into a standard `Optimization.Ficnn`
 of hidden widths `l ↦ mainWidth l + augWidth l` by zero-padding the recurrent block of the
@@ -469,7 +465,7 @@ theorem evalPotential_eq_ficnnPotential (net : AugIcnn d mainWidth augWidth) (s 
     (x : EuclideanSpace ℝ (Fin d)) :
     net.evalPotential s x = ficnnPotential net.toFicnn s x := by
   rw [evalPotential_apply, ficnnPotential_apply, Optimization.Ficnn.evalScalar_def,
-    Optimization.Ficnn.eval_apply, ← evalHidden_eq_toFicnn]
+    Optimization.Ficnn.eval_apply, ← net.evalHidden_eq_toFicnn]
   simp [toFicnn, mulVec, dotProduct]
 
 /-- Every input-augmented ICNN with nonnegative recurrent/output weights and convex nondecreasing
@@ -644,5 +640,11 @@ theorem isMongeMinimizer_quadraticCost_iff {Y : Type*} [NormedAddCommGroup Y]
   exact ENNReal.mul_le_mul_iff_right two_ne_zero ENNReal.ofNat_ne_top
 
 end QuadraticCost
+
+attribute [nolint defsWithUnderscore] IsSoftplusType ficnnPotential IsIcnnPotential
+  AugIcnn.firstMainSkip AugIcnn.firstMainBias AugIcnn.augSkip AugIcnn.augBias
+  AugIcnn.interWeight AugIcnn.interSkip AugIcnn.interBias AugIcnn.outWeight AugIcnn.outSkip
+  AugIcnn.outBias AugIcnn.IsNonnegWeights AugIcnn.evalHidden AugIcnn.evalPotential
+  AugIcnn.toFicnn cpPotential cpConjugateLoss cpFlow quadraticCost halfQuadraticCost
 
 end Papers.arxiv_2012_05942

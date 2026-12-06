@@ -15,14 +15,15 @@ public import CslibFrontier.Computability.WordRAM.Footprint
 import CslibFrontier.Computability.WordRAM.SymbolicExec
 
 /-!
-# Linear-Time and Linear-Space Word-RAM Visualization Algorithm (Section 4, Lemma 1)
+# Linear-Time and Linear-Space Word-RAM Visualization Algorithm (Section 4, Lemma 4.1 / Lemma 1)
 
 This module assembles the Section 4 digraph visualization algorithm of Trahtman
 (arXiv:2011.05575, `main.tex:292-392`) as a deterministic, width-independent, `rand`-free
 standard-basis Word-RAM program (`visualizationProgram : Program .standard 28`) and proves
-**Lemma 1** (, `main.tex:385-388`): linear Word-RAM time (`≤ 400 * (G.n + G.m + 1)`) and
-linear Word-RAM space (bounded read/write footprints and `visWordBound G = 24 * (G.n + G.m + 1)`)
-for arbitrary complete or partial automaton transition graphs.
+**Lemma 4.1** (sole lemma of the paper / Lemma 1, source label `p4`, `main.tex:385-388`): linear
+Word-RAM time (`≤ 400 * (G.n + G.m + 1)`) and linear Word-RAM space (bounded read/write footprints
+and `visWordBound G = 24 * (G.n + G.m + 1)`) for arbitrary complete or partial automaton transition
+graphs.
 
 ## Main definitions
 
@@ -32,7 +33,7 @@ for arbitrary complete or partial automaton transition graphs.
 ## Main results
 
 - `visualizationCode_spec`: end-to-end Word-RAM functional correctness and linear instruction bound.
-- `lemma_1_visualization_linear_complexity`: **Lemma 1** (, `main.tex:385-388`).
+- `lemma_1_visualization_linear_complexity`: **Lemma 4.1** (source label `p4`, `main.tex:385-388`).
 -/
 
 public section
@@ -470,7 +471,7 @@ private theorem visPostSCCCode_spec (G : Graph) {w : ℕ} (C : ℕ)
         | seq h5 h6 =>
           exact ⟨_, by omega, h2.seq (h3.seq (h4.seq (h5.seq (h6.seq hy))))⟩
 
-/-! ### End-to-end Word-RAM theorem and Lemma 1 (, `main.tex:385-388`) -/
+/-! ### End-to-end Word-RAM theorem and Lemma 4.1 (source label `p4`, `main.tex:385-388`) -/
 
 /-- **End-to-end Word-RAM correctness and linear-time bound (`main.tex:351-388`):**
 From the CSR input `G.encodeCSR`, `visualizationCode` computes `visualizationWords G` (size-ordered
@@ -558,7 +559,7 @@ theorem visualizationCode_spec (G : Graph) {w : ℕ} (hfit : Fits w (visWordBoun
     exact (hs₀_ex.seq (hinner.branch_neg hncond)).mono (visTimeBound_ge_steps G)
   exact ⟨y, hy_ex, hy_out_list, by rw [hy_out, length_visualizationWords]; omega⟩
 
-/-- **Lemma 1 (, `main.tex:385-388`):**
+/-- **Lemma 4.1 (sole lemma / Lemma 1, source label `p4`, `main.tex:385-388`):**
 The time and space complexity of the Section 4 visualization algorithm is linear in the sum of
 states and edges (`G.n + G.m`) of the transition graph of the automaton (complete or partial):
 1. `visualizationProgram` computes `visualizationWords G` in at most `400 * (G.n + G.m + 1)`
@@ -579,7 +580,12 @@ theorem lemma_1_visualization_linear_complexity :
         ∃ R W : Finset ℕ,
           R.card ≤ visTimeBound G ∧
           W.card ≤ visTimeBound G ∧
-          Modifies W (Data.init G.encodeCSR : Data 28).mem t.data.mem) := by
+          Modifies W (Data.init G.encodeCSR : Data 28).mem t.data.mem ∧
+          ∀ (D : Finset ℕ) (s' : State 28), Disjoint R D →
+            (State.init G.encodeCSR : State 28).pc = s'.pc →
+            Data.AgreeOutside D (State.init G.encodeCSR).data s'.data →
+            ∃ t', Runs w visualizationProgram s' t' m ∧ t.pc = t'.pc ∧
+              Data.AgreeOutside D t.data t'.data) := by
   have htime : visualizationProgram.ComputesListInTime (fun _ G => G.encodeCSR)
       (fun G _ => visTimeBound G) (fun G w => Fits w (visWordBound G)) visualizationWords := by
     intro G w hfit _
@@ -597,8 +603,8 @@ theorem lemma_1_visualization_linear_complexity :
   have hhalt : step w visualizationProgram ⟨visualizationCode.size, y⟩ =
       .halt (y.regs outReg) :=
     step_halt (by simp [visualizationProgram, Code.program, Code.length_assemble])
-  obtain ⟨R, W, hR, hW, hmod, _⟩ := hruns.exists_footprints
+  obtain ⟨R, W, hR, hW, hmod, hread⟩ := hruns.exists_footprints
   exact ⟨⟨visualizationCode.size, y⟩, steps, y.regs outReg, hruns, hhalt, hylist,
-    by omega, hv_le, R, W, by omega, by omega, hmod⟩
+    by omega, hv_le, R, W, by omega, by omega, hmod, hread⟩
 
 end Papers.arxiv_2011_05575

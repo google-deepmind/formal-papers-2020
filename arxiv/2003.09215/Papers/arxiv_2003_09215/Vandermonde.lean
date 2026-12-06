@@ -15,7 +15,7 @@ import TauCeti.GroupTheory.Perm.Inversion
 /-!
 # Vandermonde Determinant and Step 2 Transition Matrix via LGV (`arXiv:2003.09215`)
 
-Formalization of Section 2 Theorem  (lines 155–171) and Section 3 Step 2
+Formalization of Section 2 Theorem 5 (`Vandermondedet`, lines 155–171) and Section 3 Step 2
 (lines 193–200, equation `(3)`) of Rui Xiong, *Schur Polynomials through Lindström Gessel Viennot
 Lemma* (`arXiv:2003.09215v1`, `SchurPolynomialsThroughLGVLemma.tex`).
 
@@ -36,7 +36,7 @@ Lemma* (`arXiv:2003.09215v1`, `SchurPolynomialsThroughLGVLemma.tex`).
    `det_stepTwoMatrix_eq_det_vandermonde`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2003_09215
 
@@ -204,11 +204,11 @@ end PlanarLattice
 section VandermondePaths
 
 /-- Source vertex `a_{i+1} = (1, i + 1)` (`i : Fin n`) in Section 2. -/
-def vandermondeSource (n : ℕ) (i : Fin n) : ℤ × ℤ :=
+@[expose] def vandermondeSource (n : ℕ) (i : Fin n) : ℤ × ℤ :=
   (1, (i : ℤ) + 1)
 
 /-- Target vertex `b_{j+1} = (n - j, n)` (`j : Fin n`) in Section 2. -/
-def vandermondeTarget (n : ℕ) (j : Fin n) : ℤ × ℤ :=
+@[expose] def vandermondeTarget (n : ℕ) (j : Fin n) : ℤ × ℤ :=
   ((n : ℤ) - j, n)
 
 theorem vandermondeSource_mem_box {n : ℕ} (i : Fin n) :
@@ -264,7 +264,7 @@ theorem not_isNonIntersecting_vandermonde_of_ne_one {n : ℕ} {σ : Equiv.Perm (
   · dsimp [vandermondeSource, vandermondeTarget]; omega
 
 /-- Auxiliary `k`-step horizontal walk `(x, y) → (x + k, y)`. -/
-def horizWalkAux (x y : ℤ) : (k : ℕ) →
+@[expose] def horizWalkAux (x y : ℤ) : (k : ℕ) →
     TauCeti.ArrowWalk latticeDigraph.AdjHom (x, y) (x + k, y)
   | 0 => TauCeti.ArrowWalk.castTarget (t₁ := (x, y)) (t₂ := (x + (0 : ℕ), y))
       (Prod.ext (by simp) rfl) (TauCeti.ArrowWalk.nil (x, y))
@@ -272,14 +272,14 @@ def horizWalkAux (x y : ℤ) : (k : ℕ) →
     (horizWalkAux x y k).cons ⟨Or.inl ⟨by push_cast; ring, rfl⟩⟩
 
 /-- Purely horizontal lattice walk `(x₁, y) → (x₂, y)` for `x₁ ≤ x₂`. -/
-def horizWalk (x₁ x₂ y : ℤ) (h : x₁ ≤ x₂) :
+@[expose] def horizWalk (x₁ x₂ y : ℤ) (h : x₁ ≤ x₂) :
     TauCeti.ArrowWalk latticeDigraph.AdjHom (x₁, y) (x₂, y) :=
   TauCeti.ArrowWalk.castTarget (t₁ := (x₁ + (x₂ - x₁).toNat, y)) (t₂ := (x₂, y))
     (Prod.ext (by have := Int.toNat_of_nonneg (sub_nonneg.mpr h); omega) rfl)
     (horizWalkAux x₁ y (x₂ - x₁).toNat)
 
 /-- Auxiliary `k`-step vertical walk `(x, y) → (x, y + k)`. -/
-def cornerVertWalkAux (x y : ℤ) : (k : ℕ) →
+@[expose] def cornerVertWalkAux (x y : ℤ) : (k : ℕ) →
     TauCeti.ArrowWalk latticeDigraph.AdjHom (x, y) (x, y + k)
   | 0 => TauCeti.ArrowWalk.castTarget (t₁ := (x, y)) (t₂ := (x, y + (0 : ℕ)))
       (Prod.ext rfl (by simp)) (TauCeti.ArrowWalk.nil (x, y))
@@ -287,7 +287,7 @@ def cornerVertWalkAux (x y : ℤ) : (k : ℕ) →
     (cornerVertWalkAux x y k).cons ⟨Or.inr ⟨rfl, by push_cast; ring⟩⟩
 
 /-- Purely vertical lattice walk `(x, y₁) → (x, y₂)` for `y₁ ≤ y₂`. -/
-def cornerVertWalk (x y₁ y₂ : ℤ) (h : y₁ ≤ y₂) :
+@[expose] def cornerVertWalk (x y₁ y₂ : ℤ) (h : y₁ ≤ y₂) :
     TauCeti.ArrowWalk latticeDigraph.AdjHom (x, y₁) (x, y₂) :=
   TauCeti.ArrowWalk.castTarget (t₁ := (x, y₁ + (y₂ - y₁).toNat)) (t₂ := (x, y₂))
     (Prod.ext rfl (by have := Int.toNat_of_nonneg (sub_nonneg.mpr h); omega))
@@ -295,7 +295,7 @@ def cornerVertWalk (x y₁ y₂ : ℤ) (h : y₁ ≤ y₂) :
 
 /-- Canonical corner lattice walk `(u.1, u.2) → (v.1, u.2) → (v.1, v.2)` going right first and
 then up. -/
-def cornerWalk (u v : ℤ × ℤ) (h₁ : u.1 ≤ v.1) (h₂ : u.2 ≤ v.2) :
+@[expose] def cornerWalk (u v : ℤ × ℤ) (h₁ : u.1 ≤ v.1) (h₂ : u.2 ≤ v.2) :
     TauCeti.ArrowWalk latticeDigraph.AdjHom u v :=
   (horizWalk u.1 v.1 u.2 h₁).comp (cornerVertWalk v.1 u.2 v.2 h₂)
 
@@ -398,14 +398,14 @@ theorem eq_cornerWalk_of_mem_vertices_boundary {u v : ℤ × ℤ}
 
 /-- The `i`-th corner walk from `vandermondeSource n i = (1, i + 1)` to
 `vandermondeTarget n i = (n - i, n)`. -/
-def vandermondeCornerWalk (n : ℕ) (i : Fin n) :
+@[expose] def vandermondeCornerWalk (n : ℕ) (i : Fin n) :
     TauCeti.ArrowWalk latticeDigraph.AdjHom (vandermondeSource n i) (vandermondeTarget n i) :=
   cornerWalk (vandermondeSource n i) (vandermondeTarget n i)
     (by dsimp [vandermondeSource, vandermondeTarget]; omega)
     (by dsimp [vandermondeSource, vandermondeTarget]; omega)
 
 /-- The `n`-tuple of corner walks `vandermondeCornerWalk n i` (`i : Fin n`). -/
-def vandermondeCornerTuple (n : ℕ) :
+@[expose] def vandermondeCornerTuple (n : ℕ) :
     TauCeti.PathTuple latticeDigraph.AdjHom
       (vandermondeSource n) (vandermondeTarget n) 1 :=
   vandermondeCornerWalk n
@@ -516,7 +516,7 @@ theorem eq_vandermondeCornerTuple_of_isNonIntersecting {n : ℕ}
   rwa [heq] at h
 
 /-- Boxed version of `vandermondeCornerTuple n` in `latticeBoxDigraph (1, 1) (n, n)`. -/
-def vandermondeCornerWalkBox (n : ℕ) :
+@[expose] def vandermondeCornerWalkBox (n : ℕ) :
     TauCeti.PathTuple (latticeBoxDigraph (1, 1) (n, n)).AdjHom
       (fun i ↦ ⟨vandermondeSource n i, vandermondeSource_mem_box i⟩)
       (fun j ↦ ⟨vandermondeTarget n j, vandermondeTarget_mem_box j⟩) 1 :=
@@ -638,7 +638,7 @@ end VandermondePaths
 
 section VandermondeDet
 
-/-- **Section 2 Vandermonde Determinant** in `1`-indexed variables
+/-- **Theorem 5 (`Vandermondedet`, Section 2 Vandermonde Determinant)** in `1`-indexed variables
 `x 1, …, x n` vanishing for `k ≥ n + 1`, proved via the Lindström–Gessel–Viennot lemma. -/
 theorem det_vandermonde_lgv_of_vanish {R : Type*} [CommRing R] {n : ℕ} (x : ℤ → R)
     (hx : ∀ k : ℤ, (n : ℤ) + 1 ≤ k → x k = 0) :
@@ -667,7 +667,7 @@ theorem det_vandermonde_lgv_of_vanish {R : Type*} [CommRing R] {n : ℕ} (x : �
   rw [pathWeight_latticeWalkEquivBox]
   exact latticeWalkWeight_vandermondeCornerWalk x i
 
-/-- **Vandermonde Determinant** for any tuple `v : Fin n → R` over a
+/-- **Theorem 5 (`Vandermondedet`, Vandermonde Determinant)** for any tuple `v : Fin n → R` over a
 commutative ring `R`, deduced from `det_vandermonde_lgv_of_vanish`. -/
 theorem det_vandermonde_lgv {R : Type*} [CommRing R] {n : ℕ} (v : Fin n → R) :
     (Matrix.of fun i j : Fin n ↦ v i ^ (n - 1 - (j : ℕ))).det =
@@ -704,11 +704,11 @@ end VandermondeDet
 section StepTwo
 
 /-- Section 3 Step 2 source `a''_{i+1} = (1, n - i)` (`i : Fin n`). -/
-def stepTwoSource (n : ℕ) (i : Fin n) : ℤ × ℤ :=
+@[expose] def stepTwoSource (n : ℕ) (i : Fin n) : ℤ × ℤ :=
   (1, (n : ℤ) - i)
 
 /-- Section 3 Step 2 target `a'_{j+1} = (j + 1, n - j)` (`j : Fin n`). -/
-def stepTwoTarget (n : ℕ) (j : Fin n) : ℤ × ℤ :=
+@[expose] def stepTwoTarget (n : ℕ) (j : Fin n) : ℤ × ℤ :=
   ((j : ℤ) + 1, (n : ℤ) - j)
 
 /-- Above-diagonal entries (`i < j`) of the Step 2 path matrix `(e(a''_i, a'_j))` vanish
@@ -720,7 +720,7 @@ theorem latticePathWeightSum_stepTwo_eq_zero_of_lt {R : Type*} [CommSemiring R]
   dsimp [stepTwoSource, stepTwoTarget]; omega
 
 /-- On and below the diagonal (`j ≤ i`), the Step 2 path sum `e(a''_{i+1}, a'_{j+1})` under
-`mainWeight x` evaluates via  to
+`mainWeight x` evaluates via Corollary 4 (`Corollaryoflemma`) to
 `∏ k ∈ Finset.Icc (n - j + 1) n, (x (n - i) - x k)`. -/
 theorem latticePathWeightSum_stepTwo_of_le {R : Type*} [CommRing R] (x : ℤ → R)
     {n : ℕ} {i j : Fin n} (hji : j ≤ i) :

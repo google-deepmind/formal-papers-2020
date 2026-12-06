@@ -14,7 +14,7 @@ public import Papers.arxiv_2003_09215.LatticeGraph
 # Cauchy Double-Strip Digraph, Edge Weights, and Cut Decompositions (`arXiv:2003.09215`)
 
 Formalization of the double-strip lattice digraph, edge weights, reflection, and cut along
-`y = n + 1/2` in Section 4 (, lines 229–239) of Rui Xiong, *Schur Polynomials
+`y = n + 1/2` in Section 4 (Theorem 7 `CauchyID`, lines 229–239) of Rui Xiong, *Schur Polynomials
 through Lindström Gessel Viennot Lemma* (`arXiv:2003.09215v1`,
 `SchurPolynomialsThroughLGVLemma.tex`).
 
@@ -39,7 +39,7 @@ through Lindström Gessel Viennot Lemma* (`arXiv:2003.09215v1`,
   `y_{2n + 1 - j} - y_{i + 2n + 1 - j}`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2003_09215
 
@@ -52,7 +52,7 @@ section CauchyDigraph
 /-- The `2n`-row Cauchy digraph of Section 4 on `ℤ × ℤ`: vertical arcs `(i, j) → (i, j + 1)` for
 `1 ≤ j < 2 * n`, lower horizontal arcs `(i, j) → (i + 1, j)` for `1 ≤ j ≤ n`, and upper horizontal
 arcs `(i + 1, j) → (i, j)` for `n + 1 ≤ j ≤ 2 * n`. -/
-def cauchyDigraph (n : ℕ) : Digraph (ℤ × ℤ) where
+@[expose] def cauchyDigraph (n : ℕ) : Digraph (ℤ × ℤ) where
   Adj u v :=
     (v.1 = u.1 ∧ v.2 = u.2 + 1 ∧ 1 ≤ u.2 ∧ u.2 < 2 * (n : ℤ)) ∨
     (v.1 = u.1 + 1 ∧ v.2 = u.2 ∧ 1 ≤ u.2 ∧ u.2 ≤ (n : ℤ)) ∨
@@ -102,7 +102,7 @@ theorem isAcyclic_cauchyDigraph (n : ℕ) : (cauchyDigraph n).IsAcyclic := by
 
 /-- Repaired edge weight for `cauchyDigraph n` (correcting the line-233 index typo
 `y_{2n - j} - y_{i + 2n - j}` to `y_{2n + 1 - j} - y_{i + 2n + 1 - j}`). -/
-def cauchyWeight {R : Type*} [Ring R] (n : ℕ) (x y : ℤ → R) (u v : ℤ × ℤ) : R :=
+@[expose] def cauchyWeight {R : Type*} [Ring R] (n : ℕ) (x y : ℤ → R) (u v : ℤ × ℤ) : R :=
   if v.1 = u.1 + 1 then x u.2 - x (u.1 + u.2)
   else if v.1 = u.1 - 1 then y (2 * (n : ℤ) + 1 - u.2) - y (v.1 + 2 * (n : ℤ) + 1 - u.2) else 1
 
@@ -127,17 +127,18 @@ theorem cauchyWeight_left {R : Type*} [Ring R] (n : ℕ) (x y : ℤ → R) (i j 
   simp [cauchyWeight_def, show i ≠ i + 1 + 1 by omega]
 
 /-- Sources `a_1 = (1, 1), …, a_n = (1, n)` (0-indexed by `i : Fin n`). -/
-def cauchySource {n : ℕ} (i : Fin n) : ℤ × ℤ := (1, (i : ℤ) + 1)
+@[expose] def cauchySource {n : ℕ} (i : Fin n) : ℤ × ℤ := (1, (i : ℤ) + 1)
 
 theorem cauchySource_def {n : ℕ} (i : Fin n) : cauchySource i = (1, (i : ℤ) + 1) := rfl
 
 /-- Targets `b_1 = (1, 2n), …, b_n = (1, n + 1)` (0-indexed by `j : Fin n`). -/
-def cauchyTarget {n : ℕ} (j : Fin n) : ℤ × ℤ := (1, 2 * (n : ℤ) - (j : ℤ))
+@[expose] def cauchyTarget {n : ℕ} (j : Fin n) : ℤ × ℤ := (1, 2 * (n : ℤ) - (j : ℤ))
 
 theorem cauchyTarget_def {n : ℕ} (j : Fin n) : cauchyTarget j = (1, 2 * (n : ℤ) - (j : ℤ)) := rfl
 
 /-- Finite cutoff box `[1, M + 1] × [1, 2n]` in `ℤ × ℤ`. -/
-def cauchyCutoffBox (n M : ℕ) : Finset (ℤ × ℤ) := latticeBox (1, 1) ((M : ℤ) + 1, 2 * (n : ℤ))
+@[expose] def cauchyCutoffBox (n M : ℕ) : Finset (ℤ × ℤ) :=
+  latticeBox (1, 1) ((M : ℤ) + 1, 2 * (n : ℤ))
 
 theorem cauchyCutoffBox_def (n M : ℕ) :
     cauchyCutoffBox n M = latticeBox (1, 1) ((M : ℤ) + 1, 2 * (n : ℤ)) := rfl
@@ -148,7 +149,7 @@ theorem mem_cauchyCutoffBox {n M : ℕ} {z : ℤ × ℤ} :
   simp [cauchyCutoffBox_def, mem_latticeBox]
 
 /-- Induced finite digraph of `cauchyDigraph n` on `[1, M + 1] × [1, 2n]`. -/
-def cauchyCutoffDigraph (n M : ℕ) : Digraph ↥(cauchyCutoffBox n M : Set (ℤ × ℤ)) :=
+@[expose] def cauchyCutoffDigraph (n M : ℕ) : Digraph ↥(cauchyCutoffBox n M : Set (ℤ × ℤ)) :=
   (cauchyDigraph n).induce (cauchyCutoffBox n M : Set (ℤ × ℤ))
 
 theorem cauchyCutoffDigraph_def (n M : ℕ) :
@@ -168,7 +169,7 @@ theorem cauchyTarget_mem_cauchyCutoffBox {n M : ℕ} (j : Fin n) :
     cauchyTarget j ∈ cauchyCutoffBox n M := by rw [mem_cauchyCutoffBox, cauchyTarget_def]; omega
 
 /-- Source vertex `cauchySource i` inside `cauchyCutoffBox n M`. -/
-def cauchyCutoffSource (n M : ℕ) (i : Fin n) : ↥(cauchyCutoffBox n M : Set (ℤ × ℤ)) :=
+@[expose] def cauchyCutoffSource (n M : ℕ) (i : Fin n) : ↥(cauchyCutoffBox n M : Set (ℤ × ℤ)) :=
   ⟨cauchySource i, cauchySource_mem_cauchyCutoffBox i⟩
 
 @[simp, grind =]
@@ -176,7 +177,7 @@ theorem cauchyCutoffSource_coe (n M : ℕ) (i : Fin n) :
     (cauchyCutoffSource n M i).1 = (1, (i : ℤ) + 1) := rfl
 
 /-- Target vertex `cauchyTarget j` inside `cauchyCutoffBox n M`. -/
-def cauchyCutoffTarget (n M : ℕ) (j : Fin n) : ↥(cauchyCutoffBox n M : Set (ℤ × ℤ)) :=
+@[expose] def cauchyCutoffTarget (n M : ℕ) (j : Fin n) : ↥(cauchyCutoffBox n M : Set (ℤ × ℤ)) :=
   ⟨cauchyTarget j, cauchyTarget_mem_cauchyCutoffBox j⟩
 
 @[simp, grind =]
@@ -184,8 +185,8 @@ theorem cauchyCutoffTarget_coe (n M : ℕ) (j : Fin n) :
     (cauchyCutoffTarget n M j).1 = (1, 2 * (n : ℤ) - (j : ℤ)) := rfl
 
 /-- Total weight of directed walks in `cauchyCutoffDigraph n M` from `u` to `v`. -/
-noncomputable def cauchyCutoffPathWeightSum {R : Type*} [CommRing R] (n M : ℕ) (x y : ℤ → R)
-    (u v : ↥(cauchyCutoffBox n M : Set (ℤ × ℤ))) : R :=
+@[expose] noncomputable def cauchyCutoffPathWeightSum {R : Type*} [CommRing R] (n M : ℕ)
+    (x y : ℤ → R) (u v : ↥(cauchyCutoffBox n M : Set (ℤ × ℤ))) : R :=
   TauCeti.totalPathWeight
     (Digraph.isAcyclic_iff_quiverIsAcyclic.mp (isAcyclic_cauchyCutoffDigraph n M))
     (fun a b _ ↦ cauchyWeight n x y a.1 b.1) u v
@@ -301,7 +302,7 @@ private lemma vertices_latticeToLowerWalk {n M : ℕ} {a b : ℤ × ℤ}
 
 /-- Equivalence between lower-half walks (`v.1.2 ≤ n`) in `cauchyCutoffDigraph n M` and
 `latticeDigraph` walks from `u.1` to `v.1`. -/
-@[no_expose] def lowerWalkEquivLattice {n M : ℕ} {u v : ↥(cauchyCutoffBox n M : Set (ℤ × ℤ))}
+def lowerWalkEquivLattice {n M : ℕ} {u v : ↥(cauchyCutoffBox n M : Set (ℤ × ℤ))}
     (hv : v.1.2 ≤ (n : ℤ)) :
     TauCeti.ArrowWalk (cauchyCutoffDigraph n M).AdjHom u v ≃
       TauCeti.ArrowWalk latticeDigraph.AdjHom u.1 v.1 where
@@ -340,7 +341,7 @@ theorem areVertexDisjoint_lowerWalkEquivLattice_iff {n M : ℕ}
     exact h w₁ hw₁ (Subtype.ext hweq.symm ▸ hw₂)
 
 /-- Reflection `(i, j) ↦ (i, 2n + 1 - j)` swapping the upper and lower strips. -/
-def reflectPoint (n : ℕ) (z : ℤ × ℤ) : ℤ × ℤ := (z.1, 2 * (n : ℤ) + 1 - z.2)
+@[expose] def reflectPoint (n : ℕ) (z : ℤ × ℤ) : ℤ × ℤ := (z.1, 2 * (n : ℤ) + 1 - z.2)
 
 theorem reflectPoint_def (n : ℕ) (z : ℤ × ℤ) :
     reflectPoint n z = (z.1, 2 * (n : ℤ) + 1 - z.2) := rfl
@@ -445,7 +446,7 @@ private lemma vertices_latticeToUpperWalk {n M : ℕ} {a b : ℤ × ℤ}
 
 /-- Equivalence between upper-half walks (`n + 1 ≤ u.1.2`) in `cauchyCutoffDigraph n M` and
 reflected `latticeDigraph` walks from `reflectPoint n v.1` to `reflectPoint n u.1`. -/
-@[no_expose] def upperWalkEquivLattice {n M : ℕ} {u v : ↥(cauchyCutoffBox n M : Set (ℤ × ℤ))}
+def upperWalkEquivLattice {n M : ℕ} {u v : ↥(cauchyCutoffBox n M : Set (ℤ × ℤ))}
     (hu : (n : ℤ) + 1 ≤ u.1.2) :
     TauCeti.ArrowWalk (cauchyCutoffDigraph n M).AdjHom u v ≃
       TauCeti.ArrowWalk latticeDigraph.AdjHom (reflectPoint n v.1) (reflectPoint n u.1) where
@@ -499,7 +500,7 @@ theorem areVertexDisjoint_upperWalkEquivLattice_iff {n M : ℕ}
     exact h w₁ hw₁ (hweq' ▸ hw₂)
 
 /-- Lower cut vertex `((c : ℤ) + 1, n)` on row `y = n` inside `cauchyCutoffBox n M`. -/
-def cutLowerVertex (n M : ℕ) (hn : 1 ≤ n) (c : Fin (M + 1)) :
+@[expose] def cutLowerVertex (n M : ℕ) (hn : 1 ≤ n) (c : Fin (M + 1)) :
     ↥(cauchyCutoffBox n M : Set (ℤ × ℤ)) :=
   ⟨((c : ℤ) + 1, (n : ℤ)), mem_cauchyCutoffBox.mpr ⟨by omega, by omega, by omega, by omega⟩⟩
 
@@ -508,7 +509,7 @@ theorem cutLowerVertex_coe (n M : ℕ) (hn : 1 ≤ n) (c : Fin (M + 1)) :
     (cutLowerVertex n M hn c).1 = ((c : ℤ) + 1, (n : ℤ)) := rfl
 
 /-- Upper cut vertex `((c : ℤ) + 1, n + 1)` on row `y = n + 1` inside `cauchyCutoffBox n M`. -/
-def cutUpperVertex (n M : ℕ) (hn : 1 ≤ n) (c : Fin (M + 1)) :
+@[expose] def cutUpperVertex (n M : ℕ) (hn : 1 ≤ n) (c : Fin (M + 1)) :
     ↥(cauchyCutoffBox n M : Set (ℤ × ℤ)) :=
   ⟨((c : ℤ) + 1, (n : ℤ) + 1), mem_cauchyCutoffBox.mpr ⟨by omega, by omega, by omega, by omega⟩⟩
 
@@ -517,7 +518,7 @@ theorem cutUpperVertex_coe (n M : ℕ) (hn : 1 ≤ n) (c : Fin (M + 1)) :
     (cutUpperVertex n M hn c).1 = ((c : ℤ) + 1, (n : ℤ) + 1) := rfl
 
 /-- Single vertical bridge edge `((c : ℤ) + 1, n) → ((c : ℤ) + 1, n + 1)` crossing `y = n + 1/2`. -/
-def cutBridgeWalk (n M : ℕ) (hn : 1 ≤ n) (c : Fin (M + 1)) :
+@[expose] def cutBridgeWalk (n M : ℕ) (hn : 1 ≤ n) (c : Fin (M + 1)) :
     TauCeti.ArrowWalk (cauchyCutoffDigraph n M).AdjHom
       (cutLowerVertex n M hn c) (cutUpperVertex n M hn c) :=
   (TauCeti.ArrowWalk.nil _).cons ⟨Digraph.induce_adj.mpr
@@ -611,7 +612,7 @@ theorem cauchyCutWalk_bijective {n M : ℕ} (hn : 1 ≤ n)
 
 /-- Equivalence decomposing walks from `u` (`u.1.2 ≤ n`) to `v` (`n + 1 ≤ v.1.2`) across the
 horizontal cut `y = n + 1/2`. -/
-noncomputable def cauchyCutWalkEquiv (n M : ℕ) (hn : 1 ≤ n)
+@[expose] noncomputable def cauchyCutWalkEquiv (n M : ℕ) (hn : 1 ≤ n)
     {u v : ↥(cauchyCutoffBox n M : Set (ℤ × ℤ))}
     (hu : u.1.2 ≤ (n : ℤ)) (hv : (n : ℤ) + 1 ≤ v.1.2) :
     (Σ c : Fin (M + 1),

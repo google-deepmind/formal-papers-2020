@@ -297,10 +297,10 @@ end CurriedSpec
 theorem gospelPost_nonvacuity :
     let spec : CurriedSpec Kont2 [ℤ, ℤ] ℤ :=
       .step apply2 post2 (.base apply1 (fun k _ r ↦ match k with | .k1 y x => r = y + x))
-    spec.applyChain (.k2 10) (3, 4, PUnit.unit) = 13 ∧
-    spec.multiPost (.k2 10) (3, 4, PUnit.unit) 13 := by
+    spec.applyChain (.k2 10) (3, 4, ⟨⟩) = 13 ∧
+    spec.multiPost (.k2 10) (3, 4, ⟨⟩) 13 := by
   intro spec
-  have hval : spec.applyChain (.k2 10) (3, 4, PUnit.unit) = 13 := by
+  have hval : spec.applyChain (.k2 10) (3, 4, ⟨⟩) = 13 := by
     simp [spec, CurriedSpec.applyChain]
   refine ⟨hval, ?_⟩
   rw [← hval]

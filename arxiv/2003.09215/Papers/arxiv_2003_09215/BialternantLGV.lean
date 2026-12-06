@@ -15,10 +15,9 @@ public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Bialternant
 /-!
 # Jacobi Bialternant Formula via LGV (`arXiv:2003.09215`)
 
-Formalization of Section 3 Main Theorem (lines 175–219) of Rui Xiong, *Schur Polynomials through
-Lindström Gessel Viennot Lemma* (`arXiv:2003.09215v1`,
-`SchurPolynomialsThroughLGVLemma.tex`), proving Jacobi's
-bialternant formula
+Formalization of Section 3 Theorem 6 (`SchurPolynomialsThroughLGVLemma.tex:175–219`) of Rui Xiong,
+*Schur Polynomials through Lindström Gessel Viennot Lemma* (`arXiv:2003.09215v1`,
+`SchurPolynomialsThroughLGVLemma.tex`), proving Jacobi's bialternant formula
 `S_λ = det(x_i^{λ_j + n - j}) / det(x_i^{n - j})`
 by combining Steps 1, 2, and 3 via the antidiagonal cut formula and the LGV lemma.
 
@@ -34,7 +33,7 @@ by combining Steps 1, 2, and 3 via the antidiagonal cut formula and the LGV lemm
      `a''_i = (1, n - i)` to `b_j = (j + 1 + λ_{n - 1 - j}, n)` along `u + v = n + 1` gives
      `e(a''_i, b_j) = ∑_{k=0}^{n-1} e(a''_i, a'_k) * e(a'_k, b_j)`, so
      `det(e(a''_i, b_j)) = det(e(a''_i, a'_j)) * det(e(a'_i, b_j))`.
-3. **Section 3 Main Theorem (`lines 175–177`, division-free, field-quotient, and `TauCeti` forms)**:
+3. **Section 3 Theorem 6 (`lines 175–177`, division-free, field-quotient, and `TauCeti` forms)**:
    * `diagramSchurPoly_mul_vandermonde_eq_det`:
      `S_μ(x) * det(x_i^{n - j}) = det(x_i^{μ.rowLen j + n - 1 - j})` over every `[CommRing R]`.
    * `diagramSchurPoly_eq_det_div_vandermonde`:
@@ -53,8 +52,9 @@ by combining Steps 1, 2, and 3 via the antidiagonal cut formula and the LGV lemm
   `Vandermonde.lean`).
 * Section 3 (Equation `(4)`, lines 209–211): `latticePathWeightSum_stepThree_entry`,
   `det_stepThreeMatrix_eq_det_beta`.
-* Section 3 (Main Theorem, lines 175–177): `diagramSchurPoly_mul_vandermonde_eq_det`,
-  `diagramSchurPoly_eq_det_div_vandermonde`, `diagramSchurPoly_mul_alternant_from_lgv`.
+* Section 3 (Theorem 6, `SchurPolynomialsThroughLGVLemma.tex:175–177`):
+  `diagramSchurPoly_mul_vandermonde_eq_det`, `diagramSchurPoly_eq_det_div_vandermonde`,
+  `diagramSchurPoly_mul_alternant_from_lgv`.
 
 ## Formalization Notes
 
@@ -62,7 +62,7 @@ by combining Steps 1, 2, and 3 via the antidiagonal cut formula and the LGV lemm
   `{(i, j) : i + j ≥ n + 1}` (already recorded in `JacobiTrudiLGV.lean` and `Errata.lean`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2003_09215
 
@@ -203,7 +203,7 @@ theorem stepTwoMatrix_mul_stepOneMatrix_eq_stepThreeMatrix {R : Type*} [CommRing
       exact Prod.ext rfl (by ring)
     rw [hpt]
 
-/-- **Section 3 Main Theorem (division-free bialternant form, `lines 175–177`)**:
+/-- **Section 3 Theorem 6 (division-free bialternant form, `lines 175–177`)**:
 for any `n : ℕ`, any Young diagram `μ` with `μ.colLen 0 ≤ n`, and any `x : ℤ → R` with
 `x k = 0` for `k ≥ n + 1`, writing `v i = x ((i : ℤ) + 1)`,
 `S_μ(v) * det(v_i^{n - 1 - j}) = det(v_i^{μ.rowLen j + n - 1 - j})`. -/
@@ -241,7 +241,7 @@ theorem diagramSchurPoly_mul_vandermonde_eq_det {R : Type*} [CommRing R] (x : �
           latticePathWeightSum (mainWeight x) (stepTwoSource n i) (jtTarget n μ j)).det := h2
     _ = (Matrix.of fun i j : Fin n ↦ v i ^ (μ.rowLen j + (n - 1 - (j : ℕ)))).det := h4
 
-/-- **Section 3 Main Theorem (field-quotient bialternant form, `lines 175–177`)**:
+/-- **Section 3 Theorem 6 (field-quotient bialternant form, `lines 175–177`)**:
 over a field `K`, for pairwise distinct nodes `v : Fin n → K` and `μ.colLen 0 ≤ n`,
 `S_μ(v) = det(v_i^{μ.rowLen j + n - 1 - j}) / det(v_i^{n - 1 - j})`. -/
 theorem diagramSchurPoly_eq_det_div_vandermonde {K : Type*} [Field K] {n : ℕ}

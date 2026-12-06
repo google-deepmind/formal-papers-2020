@@ -112,7 +112,7 @@ December 2020):
    exact threshold `r ≤ 1 / 4 - (1 / 4) * (ρ * Δt)` holds under the paper's standing `0 ≤ r`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set
 open scoped Matrix Topology
@@ -125,7 +125,7 @@ section BalancedEigenvalueCondition
 
 /-- Balanced eigenspectrum condition: paired complementary eigenvalues satisfy
 `0 ≤ eig j + eig (Fin.rev j)` for every low-frequency index `j ≤ Fin.rev j`. -/
-def IsBalancedEigSpectrum (k : ℕ) (eig : Fin k → ℝ) : Prop :=
+@[expose] def IsBalancedEigSpectrum (k : ℕ) (eig : Fin k → ℝ) : Prop :=
   ∀ j : Fin k, j ≤ Fin.rev j → 0 ≤ eig j + eig (Fin.rev j)
 
 /-- Definitional unfolding of `Papers.arxiv_2012_14640.IsBalancedEigSpectrum`. -/
@@ -156,7 +156,7 @@ theorem isBalancedEigSpectrum_iff_forall {k : ℕ} {eig : Fin k → ℝ} :
 
 /-- Balanced modal amplitude condition: paired high-frequency amplitudes do not exceed their
 low-frequency envelope amplitudes, `|a (Fin.rev j)| ≤ |a j|` for all `j ≤ Fin.rev j`. -/
-def IsBalancedAmplitude (k : ℕ) (a : Fin k → ℝ) : Prop :=
+@[expose] def IsBalancedAmplitude (k : ℕ) (a : Fin k → ℝ) : Prop :=
   ∀ j : Fin k, j ≤ Fin.rev j → |a (Fin.rev j)| ≤ |a j|
 
 /-- Definitional unfolding of `Papers.arxiv_2012_14640.IsBalancedAmplitude`. -/
@@ -172,7 +172,7 @@ theorem isBalancedAmplitude_iff {k : ℕ} {a : Fin k → ℝ} :
 
 /-- Full **balanced eigenvalue condition**: both the eigenspectrum `eig` and the initial modal
 amplitudes `a` are balanced (`IsBalancedEigSpectrum k eig ∧ IsBalancedAmplitude k a`). -/
-def IsBalancedEigenvalueCond (k : ℕ) (eig a : Fin k → ℝ) : Prop :=
+@[expose] def IsBalancedEigenvalueCond (k : ℕ) (eig a : Fin k → ℝ) : Prop :=
   IsBalancedEigSpectrum k eig ∧ IsBalancedAmplitude k a
 
 /-- Definitional unfolding of `Papers.arxiv_2012_14640.IsBalancedEigenvalueCond`. -/

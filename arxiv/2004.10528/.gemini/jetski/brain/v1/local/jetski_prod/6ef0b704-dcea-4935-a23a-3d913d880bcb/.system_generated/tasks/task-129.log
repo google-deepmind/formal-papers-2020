@@ -1,0 +1,8 @@
+Build completed successfully (5815 jobs).
+duplicate-declarations: checked 3 local modules and 5320 dependency modules; no duplicate declarations.
+axioms: audited 169 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 1 valid PaperLib megatheorem(s).
+axioms-used: ["propext","Classical.choice","Quot.sound","PaperLib.Chebyshev.cullyHugill_dudek_theta_lt_add_two_thirds"]
+[«arxiv-2004-10528»/Papers_arxiv_2004_10528:default] Axiom audit: 266 declarations checked; axioms used: [_private.PaperLib.NumberTheory.Prime.ShortIntervalGaps.0.PaperLib.Chebyshev.cullyHugill_dudek_theta_lt_add_two_thirds.megatheoremAx, _private.PaperLib.NumberTheory.Prime.ShortIntervalGaps.0.PaperLib.Nat.dusart_exists_prime_Icc.megatheoremAx, Quot.sound, Classical.choice, propext]
+-- Linting passed for «arxiv-2004-10528»/Papers_arxiv_2004_10528:default.
+OK   /work/paper/formalization.yaml
+eligible for public

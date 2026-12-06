@@ -25,38 +25,38 @@ inverse-transform simulation, topological support dichotomy, cumulative distribu
 one-dimensional root-search characterization, quantile-density derivative, and probability density
 function of the non-negative polylogarithm quantile distribution introduced in `arXiv:2012.06019v1`.
 
-For any real shape parameter `s : ℝ`, `Papers.«arxiv-2012.06019».polylogQuantileMeasure s` is
+For any real shape parameter `s : ℝ`, `Papers.arxiv_2012_06019.polylogQuantileMeasure s` is
 defined on `ℝ` as the pushforward of `TauCeti.Probability.uniformMeasure 0 1` under the real
 polylogarithm `Real.polylog s`. Its quantile function on `Set.Ioo 0 1` equals `Real.polylog s`,
 its topological support transitions at `s = 1` from the compact interval
 `Set.Icc 0 (riemannZeta (s : ℂ)).re` (`1 < s`) to the half-line `Set.Ici 0` (`s ≤ 1`), and its
-Lebesgue density `Papers.«arxiv-2012.06019».polylogQuantilePDFReal s` takes value `1` at the
+Lebesgue density `Papers.arxiv_2012_06019.polylogQuantilePDFReal s` takes value `1` at the
 origin with right-hand limit `1` and satisfies `f(Li_s(p)) = p / Li_{s - 1}(p)` for all
 `p ∈ Set.Ioo 0 1`.
 
 ## Main declarations
 
-* `Papers.«arxiv-2012.06019».polylogQuantileMeasure`, `polylogQuantileMeasure_def`,
+* `Papers.arxiv_2012_06019.polylogQuantileMeasure`, `polylogQuantileMeasure_def`,
   `isProbabilityMeasure_polylogQuantileMeasure`, `nullSingletonClass_polylogQuantileMeasure`,
   `polylogQuantileMeasure_Iic_zero`, `polylogQuantileMeasure_Iio_zero`,
   `ae_pos_polylogQuantileMeasure`, `ae_nonneg_polylogQuantileMeasure`: Borel probability law on `ℝ`,
   atomlessness, and almost-sure positivity.
-* `Papers.«arxiv-2012.06019».hasLaw_polylog_of_hasLaw_uniformMeasure`,
+* `Papers.arxiv_2012_06019.hasLaw_polylog_of_hasLaw_uniformMeasure`,
   `hasLaw_polylog_of_isUniform_Ioc`, `hasLaw_polylog_of_isUniform_Ioo`,
   `hasLaw_polylog_of_isUniform_Icc`: inverse-transform simulation from a uniform random variable on
   `(0, 1]`, `(0, 1)`, or `[0, 1]`.
-* `Papers.«arxiv-2012.06019».quantile_polylogQuantileMeasure`,
+* `Papers.arxiv_2012_06019.quantile_polylogQuantileMeasure`,
   `upperQuantile_polylogQuantileMeasure`, `tendsto_quantile_polylogQuantileMeasure_nhdsGT_zero`,
   `tendsto_quantile_polylogQuantileMeasure_nhdsLT_one_of_one_lt`,
   `tendsto_quantile_polylogQuantileMeasure_nhdsLT_one_of_le_one`,
   `tendsto_ereal_quantile_polylogQuantileMeasure_nhdsLT_one`,
   `quantile_map_locScale_polylogQuantileMeasure`, `cdf_map_locScale_polylogQuantileMeasure`:
   quantile recovery, endpoint limits, and affine location-scale transport.
-* `Papers.«arxiv-2012.06019».support_polylogQuantileMeasure_of_one_lt`,
+* `Papers.arxiv_2012_06019.support_polylogQuantileMeasure_of_one_lt`,
   `support_polylogQuantileMeasure_of_le_one`, `support_polylogQuantileMeasure`,
   `isBounded_support_polylogQuantileMeasure_iff`: topological support dichotomy between
   `[0, ζ(s)]` (`1 < s`) and `[0, ∞)` (`s ≤ 1`).
-* `Papers.«arxiv-2012.06019».continuous_cdf_polylogQuantileMeasure`,
+* `Papers.arxiv_2012_06019.continuous_cdf_polylogQuantileMeasure`,
   `cdf_polylogQuantileMeasure_of_nonpos`, `cdf_polylogQuantileMeasure_zero`,
   `cdf_polylogQuantileMeasure_of_ge_zeta`, `cdf_polylogQuantileMeasure_polylog`,
   `strictMonoOn_cdf_polylogQuantileMeasure_of_one_lt`,
@@ -67,8 +67,8 @@ origin with right-hand limit `1` and satisfies `f(Li_s(p)) = p / Li_{s - 1}(p)` 
   `polylog_eq_iff_cdf_polylogQuantileMeasure_eq_of_le_one`,
   `existsUnique_polylog_eq_of_one_lt`, `existsUnique_polylog_eq_of_le_one`: CDF regularity, inverse
   identities, and unique 1D root-search characterization.
-* `Papers.«arxiv-2012.06019».polylogQuantilePDFReal`,
-  `Papers.«arxiv-2012.06019».polylogQuantilePDF`, `polylogQuantilePDFReal_zero`,
+* `Papers.arxiv_2012_06019.polylogQuantilePDFReal`,
+  `Papers.arxiv_2012_06019.polylogQuantilePDF`, `polylogQuantilePDFReal_zero`,
   `polylogQuantilePDFReal_polylog`,
   `hasDerivAt_quantile_polylogQuantileMeasure`, `deriv_quantile_polylogQuantileMeasure`,
   `inv_deriv_polylog_eq_polylogQuantilePDFReal`, `deriv_quantile_polylogQuantileMeasure_eq_inv_pdf`,
@@ -84,20 +84,24 @@ origin with right-hand limit `1` and satisfies `f(Li_s(p)) = p / Li_{s - 1}(p)` 
 ## Source correspondence
 
 * `paper.tex` (`arXiv:2012.06019v1`):
-  - Section 1, `\label{eq:def}`: `polylogQuantileMeasure`, `quantile_polylogQuantileMeasure`,
-    `ae_pos_polylogQuantileMeasure`, `ae_nonneg_polylogQuantileMeasure`.
-  - Section 2.1: formalized in `PaperLib.Probability.Distributions.TukeyLambda`.
-  - Section 2.2, `\label{eqn:bound}`: `tendsto_quantile_polylogQuantileMeasure_nhdsGT_zero`,
+  - Section 1, Equation (1) (`paper.tex:102-105`): `polylogQuantileMeasure`,
+    `quantile_polylogQuantileMeasure`, `ae_pos_polylogQuantileMeasure`,
+    `ae_nonneg_polylogQuantileMeasure`.
+  - Section 2.1 (`paper.tex:142-192`): comparative background formalized in
+    `PaperLib.Probability.Distributions.TukeyLambda`.
+  - Section 2.2, Equation (2) (`paper.tex:221-229`):
+    `tendsto_quantile_polylogQuantileMeasure_nhdsGT_zero`,
     `tendsto_quantile_polylogQuantileMeasure_nhdsLT_one_of_one_lt`,
     `tendsto_quantile_polylogQuantileMeasure_nhdsLT_one_of_le_one`,
     `tendsto_ereal_quantile_polylogQuantileMeasure_nhdsLT_one`.
-  - Section 3 (location-scale note): `quantile_map_locScale_polylogQuantileMeasure`,
-    `cdf_map_locScale_polylogQuantileMeasure`.
-  - Section 3.1: `support_polylogQuantileMeasure_of_one_lt`,
+  - Section 3 (location-scale note, `paper.tex:241-244`):
+    `quantile_map_locScale_polylogQuantileMeasure`, `cdf_map_locScale_polylogQuantileMeasure`.
+  - Section 3.1 (`paper.tex:248-257`): `support_polylogQuantileMeasure_of_one_lt`,
     `support_polylogQuantileMeasure_of_le_one`, `support_polylogQuantileMeasure`,
     `isBounded_support_polylogQuantileMeasure_iff`.
-  - Section 3.2: `continuous_cdf_polylogQuantileMeasure`, `cdf_polylogQuantileMeasure_polylog`,
-    `polylog_cdf_polylogQuantileMeasure_of_one_lt`, `polylog_cdf_polylogQuantileMeasure_of_le_one`,
+  - Section 3.2 (`paper.tex:261-292`): `continuous_cdf_polylogQuantileMeasure`,
+    `cdf_polylogQuantileMeasure_polylog`, `polylog_cdf_polylogQuantileMeasure_of_one_lt`,
+    `polylog_cdf_polylogQuantileMeasure_of_le_one`,
     `polylog_eq_iff_cdf_polylogQuantileMeasure_eq_of_one_lt`,
     `polylog_eq_iff_cdf_polylogQuantileMeasure_eq_of_le_one`,
     `existsUnique_polylog_eq_of_one_lt`, `existsUnique_polylog_eq_of_le_one`,
@@ -108,8 +112,9 @@ origin with right-hand limit `1` and satisfies `f(Li_s(p)) = p / Li_{s - 1}(p)` 
     `hasDerivAt_cdf_polylogQuantileMeasure_polylog`, `tendsto_polylogQuantilePDFReal_nhdsGT_zero`,
     `polylogQuantileMeasure_eq_withDensity`, `hasPDF_of_hasLaw_polylogQuantileMeasure`,
     `pdf_eq_polylogQuantilePDF_of_hasLaw_polylogQuantileMeasure`.
-  - Section 3.3: `hasLaw_polylog_of_hasLaw_uniformMeasure`, `hasLaw_polylog_of_isUniform_Ioc`,
-    `hasLaw_polylog_of_isUniform_Ioo`, `hasLaw_polylog_of_isUniform_Icc`.
+  - Section 3.3 (`paper.tex:304-309`): `hasLaw_polylog_of_hasLaw_uniformMeasure`,
+    `hasLaw_polylog_of_isUniform_Ioc`, `hasLaw_polylog_of_isUniform_Ioo`,
+    `hasLaw_polylog_of_isUniform_Icc`.
 
 ## Formalization notes
 
@@ -125,8 +130,9 @@ namespace Papers.arxiv_2012_06019
 
 /-! ### 1. Probability Law, Positivity, Quantile Recovery, Location-Scale, and Simulation -/
 
-/-- The Borel probability measure on `ℝ` whose quantile function on `(0, 1)` is `Real.polylog s`,
-defined as the pushforward of `TauCeti.Probability.uniformMeasure 0 1` under `Real.polylog s`. -/
+/-- Section 1, Equation (1) (`paper.tex:102-105`): the Borel probability measure on `ℝ` whose
+quantile function on `(0, 1)` is `Real.polylog s`, defined as the pushforward of
+`TauCeti.Probability.uniformMeasure 0 1` under `Real.polylog s`. -/
 noncomputable def polylogQuantileMeasure (s : ℝ) : Measure ℝ :=
   (TauCeti.Probability.uniformMeasure 0 1).map (Real.polylog s)
 

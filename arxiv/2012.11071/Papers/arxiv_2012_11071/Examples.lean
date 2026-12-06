@@ -16,6 +16,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Papers.arxiv_2012_11071.Preliminaries
 public import Papers.arxiv_2012_11071.Noise
 public import Papers.arxiv_2012_11071.Multiplicative
+public import Papers.arxiv_2012_11071.AdditiveSmallNoise
 public import Papers.arxiv_2012_11071.CombinedNoise
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
@@ -25,21 +26,23 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 # Proportional Feedback Impulse Cycle Stabilization: Population Models & Examples
 
 This module formalizes Section 2's concrete population dynamics model verifications and Section
-5 Examples `\label{ex:1}`–`\label{ex:3a}` of E. Braverman, J. Diblík,
+5 Examples 1–4 of E. Braverman, J. Diblík,
 A. Rodkina, and Z. Šmarda, *Stabilization of cycles for difference equations with a noisy PF
 control* (`arXiv:2012.11071v1`), all proved under standard Lean axioms.
 
 ## Main declarations
 
 - `rickerMap`, `isPFSlopeMap_ricker`, `ricker_example1_stabilization`,
-  `ricker_example1_combined_stabilization`: Ricker model (`\label{eq:ricker}`,
-  Example `\label{ex:1}`).
-- `logisticTruncMap`, `isPFSlopeMap_logisticTrunc`: truncated logistic model (line 289).
+  `ricker_example1_combined_stabilization`: Ricker model (Eq. (5), Example 1).
+- `logisticTruncMap`, `isPFSlopeMap_logisticTrunc`, `logisticTrunc_pos_noise_stabilization`:
+  truncated logistic model (line 289) and strict-positivity-free stabilization under positive
+  additive noise.
 - `quailMap`, `isPFSlopeMap_quailMap`, `quail_example2_stabilization`: bobwhite quail model
-  (`\label{eq:milton}`, Example `\label{ex:2}`).
+  (Eq. (6), Example 2).
 - `centeredPFOrbit`, `centeredMultPFOrbit`, `centeredMultPFOrbit_eq_add_multPFOrbit`,
   `centeredMultPFOrbit_eq_sub_multPFOrbit`, `cubicAlleeMap`, `cubicAllee_example3_properties`,
-  `cubicAllee_example3a_properties`: equilibrium-centered PF control and cubic Allee-effect models.
+  `cubicAllee_example3a_properties`: equilibrium-centered PF control and cubic Allee-effect models
+  (including local stability and basin attraction on both sides of $K_1 = 1/3$ in Example 3).
 
 ## Source correspondence
 
@@ -48,10 +51,13 @@ Corresponds to `PF_impulse_cycle_AUT_for_arxiv.tex`
 
 ## Formalization Notes
 
-None.
+- `logisticTrunc_pos_noise_stabilization` demonstrates that the truncated logistic map
+  $f_2(x) = \max\{r x (1 - x), 0\}$ (which vanishes on $[1, \infty)$ and thus lacks strict
+  positivity on $(0, \infty)$) satisfies the `*_of_pos` Lemma 4.2, Theorem 4.4, and
+  Proposition 1 stabilization theorems for strictly positive additive noise.
 -/
 
-@[expose] public section
+public section
 
 open Set Filter Function MeasureTheory ProbabilityTheory
 open scoped ENNReal Topology
@@ -112,11 +118,12 @@ private lemma isPFSlopeMap_of_max_mul {f q : ℝ → ℝ} {b : ℝ} (hb : 0 < b)
     · rw [max_eq_left hpos.le, mul_div_cancel_left₀ _ hx_pos.ne']; exact hq_gt x hx
 
 /-- Zero-extended Ricker map $f_1(x) = x e^{r (1 - x)}$ on $[0, \infty)$. -/
+@[nolint defsWithUnderscore]
 noncomputable def rickerMap (r x : ℝ) : ℝ := if 0 ≤ x then x * Real.exp (r * (1 - x)) else 0
 
 /-- Definitional unfolding of `rickerMap`. -/
 theorem rickerMap_def (r x : ℝ) :
-    rickerMap r x = if 0 ≤ x then x * Real.exp (r * (1 - x)) else 0 := rfl
+    rickerMap r x = if 0 ≤ x then x * Real.exp (r * (1 - x)) else 0 := by rfl
 
 @[simp]
 theorem rickerMap_of_nonneg (r : ℝ) {x : ℝ} (hx : 0 ≤ x) :
@@ -166,7 +173,7 @@ theorem isPFSlopeMap_ricker {r b : ℝ} (hr : 1 < r) (hb₁ : 0 < b) (hb₂ : b 
       Real.exp_lt_exp]
     nlinarith
 
-/-- Example `\label{ex:1}`: stabilization of $3$-cycles for the Ricker map
+/-- Example 1: stabilization of $3$-cycles for the Ricker map
 at $r = 2.8 = 14 / 5$, threshold $b = 5 / 14$, period $k = 3$, initial state $x_0 = 1 / 2$, and
 $\mathrm{Uniform}[-1, 1]$ noise (`uniformSymmMeasure`, `uniformSymmNoise`). -/
 theorem ricker_example1_stabilization :
@@ -187,7 +194,7 @@ theorem ricker_example1_stabilization :
       (by norm_num : (0 : ℝ) < 1 / 2) hε⟩
 
 /-- Combined multiplicative and additive small-noise $3$-cycle stabilization instantiated on the
-Example `\label{ex:1}` Ricker model
+Example 1 Ricker model
 ($r = 14 / 5$, $b = 5 / 14$, $k = 3$, $x_0 = 1 / 2$) under $\mathrm{Uniform}[-1, 1]$ noise. -/
 theorem ricker_example1_combined_stabilization :
     let f := rickerMap (14 / 5)
@@ -212,11 +219,12 @@ theorem ricker_example1_combined_stabilization :
 
 /-- Zero-extended truncated logistic map $f_2(x) = \max(r x (1 - x), 0)$ on $[0, \infty)$
 (line 289). -/
+@[nolint defsWithUnderscore]
 noncomputable def logisticTruncMap (r x : ℝ) : ℝ := if 0 ≤ x then max (r * x * (1 - x)) 0 else 0
 
 /-- Definitional unfolding of `logisticTruncMap`. -/
 theorem logisticTruncMap_def (r x : ℝ) :
-    logisticTruncMap r x = if 0 ≤ x then max (r * x * (1 - x)) 0 else 0 := rfl
+    logisticTruncMap r x = if 0 ≤ x then max (r * x * (1 - x)) 0 else 0 := by rfl
 
 @[simp]
 theorem logisticTruncMap_of_nonneg (r : ℝ) {x : ℝ} (hx : 0 ≤ x) :
@@ -243,14 +251,63 @@ theorem isPFSlopeMap_logisticTrunc {r b : ℝ} (hr : 2 < r) (hb₁ : 0 < b) (hb�
   linarith [mul_pos (mul_pos hr_pos (sub_pos.mpr hlt)) (by linarith [hx₁.2, hx₂.2] :
     0 < 1 - x₁ - x₂)]
 
+/-- For the truncated logistic map $f_2(x) = \max(r x (1 - x), 0)$ ($r > 2$, $0 < b \le 1 / 2$),
+even though $f_2$ vanishes on $[1, \infty)$ and fails strict positivity on $(0, \infty)$,
+Lemma 4.2, Theorem 4.4, and Proposition 1
+hold unconditionally for strictly positive additive noise under `IsPFDensityNoise`. -/
+theorem logisticTrunc_pos_noise_stabilization {Ω : Type*} [MeasurableSpace Ω]
+    {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]
+    {χ : ℕ → Ω → ℝ} {ϕ : ℝ → ℝ} (hχ : IsPFDensityNoise P χ ϕ)
+    {r b : ℝ} (hr : 2 < r) (hb₁ : 0 < b) (hb₂ : b ≤ 1 / 2)
+    {k : ℕ} (hk : 1 ≤ k) {xHat x₀ ε γ : ℝ}
+    (hxHat : xHat ∈ Set.Ioo 0 (pfThreshold (logisticTruncMap r) b k))
+    (hx₀ : 0 < x₀) (hε : 0 < ε) (hγ : γ < 1) :
+    let f := logisticTruncMap r
+    let xStar := (f^[k]) xHat
+    (∃ δ₀ > 0, IsAddNoiseBound f b k xStar δ₀ ∧
+      ∀ ℓ : ℝ, 0 < ℓ → ℓ ≤ δ₀ → ∃ M : ℕ,
+        ENNReal.ofReal γ ≤ P {ω | ∀ m ≥ M,
+          addPFSkeleton f k (pfControlParam f b k xStar) ℓ (fun m ↦ χ (m + 1) ω) x₀ m ∈
+            Set.Ioo (xStar - ε) (xStar + ε)}) ∧
+    (∃ δ₀ > 0, IsAddNoiseBound f b k xStar δ₀ ∧
+      ∀ ℓ : ℝ, 0 < ℓ → ℓ ≤ δ₀ → ∃ M : ℕ,
+        ENNReal.ofReal γ ≤ P {ω | ∀ m ≥ M, ∀ j : ℕ, 1 ≤ j → j ≤ k →
+          addPFOrbit f k (pfControlParam f b k xStar) ℓ χ x₀ ω (m * k + j) ∈
+            Set.Ioo ((f^[j]) xHat - ε) ((f^[j]) xHat + ε)}) ∧
+    (∃ δ₁ > 0, ∃ δ₂ > 0, ∀ ℓ₁ ℓ₂ : ℝ, 0 ≤ ℓ₁ → ℓ₁ ≤ δ₁ → 0 < ℓ₂ → ℓ₂ ≤ δ₂ →
+      ∃ M : ℕ,
+        ENNReal.ofReal γ ≤ P {ω | ∀ m ≥ M, ∀ j, 1 ≤ j → j ≤ k →
+          combinedPFOrbit f k (pfControlParam f b k xStar) ℓ₁ ℓ₂ χ x₀ ω (m * k + j) ∈
+            Set.Ioo ((f^[j]) xHat - ε) ((f^[j]) xHat + ε)}) := by
+  intro f xStar
+  have hf : IsPFSlopeMap f b := isPFSlopeMap_logisticTrunc hr hb₁ hb₂
+  have hfk := hf.iterate hk
+  have hxStar : xStar ∈ Set.Ioo 0 (f b) := by
+    refine ⟨hfk.pos_of_mem_Ioc ⟨hxHat.1, hxHat.2.le⟩, ?_⟩
+    rw [← hf.iterate_pfThreshold k]
+    exact hfk.strictMonoOn_Icc ⟨hxHat.1.le, hxHat.2.le⟩ ⟨(hf.pfThreshold_pos k).le, le_rfl⟩
+      hxHat.2
+  have hcenter : pfControlParam f b k xStar * xStar = xHat := by
+    rw [pfControlParam_def, pfIterInv_iterate hf k (Set.Ioo_subset_Icc_self hxHat),
+      pfPsi_of_pos f k hxHat.1, div_mul_cancel₀ _ (hxStar.1.ne')]
+  refine ⟨hχ.exists_isAddNoiseBound_prob_ge_addPFSkeleton_mem_Ioo_of_pos hf hk hxStar hx₀ hε hγ,
+    ?_, ?_⟩
+  · simpa only [hcenter] using
+      hχ.exists_isAddNoiseBound_prob_ge_addPFOrbit_near_cycle_of_pos hf hk hxStar hx₀ hε hγ
+  · obtain ⟨δ₁, hδ₁, δ₂, hδ₂, hmain⟩ :=
+      hχ.exists_delta_prob_ge_combinedPFOrbit_near_cycle_of_pos hf hk hxHat hx₀ hε hγ
+    exact ⟨δ₁, hδ₁, δ₂, hδ₂, fun ℓ₁ ℓ₂ h1 h2 h3 h4 ↦
+      let ⟨M, hM, _⟩ := hmain ℓ₁ ℓ₂ h1 h2 h3 h4; ⟨M, hM⟩⟩
+
 /-- Zero-extended bobwhite quail population map $f_3(x) = x (A + B / (1 + x^\gamma))$ on
 $[0, \infty)$. -/
+@[nolint defsWithUnderscore]
 noncomputable def quailMap (A B γ x : ℝ) : ℝ :=
   if 0 ≤ x then x * (A + B / (1 + x ^ γ)) else 0
 
 /-- Definitional unfolding of `quailMap`. -/
 theorem quailMap_def (A B γ x : ℝ) :
-    quailMap A B γ x = if 0 ≤ x then x * (A + B / (1 + x ^ γ)) else 0 := rfl
+    quailMap A B γ x = if 0 ≤ x then x * (A + B / (1 + x ^ γ)) else 0 := by rfl
 
 @[simp]
 theorem quailMap_of_nonneg (A B γ : ℝ) {x : ℝ} (hx : 0 ≤ x) :
@@ -323,7 +380,7 @@ theorem isPFSlopeMap_quailMap {A B γ b : ℝ} (hA : 0 < A) (hB : 0 < B) (hγ : 
     exact add_lt_add_right
       (div_lt_div_of_pos_left hB hden_b (by linarith : 1 + b ^ γ < 1 + x ^ γ)) A
 
-/-- Example `\label{ex:2}`: stabilization of $3$-cycles for the bobwhite
+/-- Example 2: stabilization of $3$-cycles for the bobwhite
 quail map $f(x) = x (0.55 + 3.45 / (1 + x^9))$ at threshold $b = 1 / 2$, period $k = 3$,
 initial state $x_0 = 1 / 2$, and $\mathrm{Uniform}[-1, 1]$ noise. -/
 theorem quail_example2_stabilization :
@@ -355,20 +412,23 @@ section CenteredPFAndAllee
 
 /-- Deterministic target-oriented / shifted proportional feedback trajectory centered at an
 equilibrium $K_1$: $x_0$ at $n = 0$ and $x_{n+1} = f(\nu x_n + (1 - \nu) K_1)$. -/
+@[nolint defsWithUnderscore]
 noncomputable def centeredPFOrbit (f : ℝ → ℝ) (K₁ ν x₀ : ℝ) : ℕ → ℝ
   | 0 => x₀
   | n + 1 => f (ν * centeredPFOrbit f K₁ ν x₀ n + (1 - ν) * K₁)
 
 @[simp, grind =]
 theorem centeredPFOrbit_zero (f : ℝ → ℝ) (K₁ ν x₀ : ℝ) :
-    centeredPFOrbit f K₁ ν x₀ 0 = x₀ := rfl
+    centeredPFOrbit f K₁ ν x₀ 0 = x₀ := by rfl
 
 @[simp, grind =]
 theorem centeredPFOrbit_succ (f : ℝ → ℝ) (K₁ ν x₀ : ℝ) (n : ℕ) :
-    centeredPFOrbit f K₁ ν x₀ (n + 1) = f (ν * centeredPFOrbit f K₁ ν x₀ n + (1 - ν) * K₁) := rfl
+    centeredPFOrbit f K₁ ν x₀ (n + 1) =
+      f (ν * centeredPFOrbit f K₁ ν x₀ n + (1 - ν) * K₁) := by rfl
 
 /-- Shifted proportional feedback trajectory centered at $K_1$ with multiplicative noise applied
 when $k \mid n$. -/
+@[nolint defsWithUnderscore]
 noncomputable def centeredMultPFOrbit {Ω : Type*} (f : ℝ → ℝ) (K₁ : ℝ) (k : ℕ)
     (ν ℓ₁ : ℝ) (χ : ℕ → Ω → ℝ) (x₀ : ℝ) (ω : Ω) : ℕ → ℝ
   | 0 => x₀
@@ -382,7 +442,7 @@ noncomputable def centeredMultPFOrbit {Ω : Type*} (f : ℝ → ℝ) (K₁ : ℝ
 @[simp, grind =]
 theorem centeredMultPFOrbit_zero {Ω : Type*} (f : ℝ → ℝ) (K₁ : ℝ) (k : ℕ)
     (ν ℓ₁ : ℝ) (χ : ℕ → Ω → ℝ) (x₀ : ℝ) (ω : Ω) :
-    centeredMultPFOrbit f K₁ k ν ℓ₁ χ x₀ ω 0 = x₀ := rfl
+    centeredMultPFOrbit f K₁ k ν ℓ₁ χ x₀ ω 0 = x₀ := by rfl
 
 /-- One-step unfolding of `centeredMultPFOrbit`. -/
 theorem centeredMultPFOrbit_succ {Ω : Type*} (f : ℝ → ℝ) (K₁ : ℝ) (k : ℕ)
@@ -392,7 +452,7 @@ theorem centeredMultPFOrbit_succ {Ω : Type*} (f : ℝ → ℝ) (K₁ : ℝ) (k 
         f ((ν + ℓ₁ * χ (n + 1) ω) * centeredMultPFOrbit f K₁ k ν ℓ₁ χ x₀ ω n +
           (1 - ν - ℓ₁ * χ (n + 1) ω) * K₁)
       else
-        f (centeredMultPFOrbit f K₁ k ν ℓ₁ χ x₀ ω n) := rfl
+        f (centeredMultPFOrbit f K₁ k ν ℓ₁ χ x₀ ω n) := by rfl
 
 @[simp]
 theorem centeredMultPFOrbit_succ_of_dvd {Ω : Type*} (f : ℝ → ℝ) (K₁ : ℝ) {k : ℕ}
@@ -409,17 +469,20 @@ theorem centeredMultPFOrbit_succ_of_not_dvd {Ω : Type*} (f : ℝ → ℝ) (K₁
 
 /-- Right-shifted map $z \mapsto f(z + K_1) - K_1$ corresponding to the coordinate change
 $x = z + K_1$ to the right of $K_1$. -/
+@[nolint defsWithUnderscore]
 def rightShiftMap (f : ℝ → ℝ) (K₁ z : ℝ) : ℝ := f (z + K₁) - K₁
 
 /-- Definitional unfolding of `rightShiftMap`. -/
-theorem rightShiftMap_def (f : ℝ → ℝ) (K₁ z : ℝ) : rightShiftMap f K₁ z = f (z + K₁) - K₁ := rfl
+theorem rightShiftMap_def (f : ℝ → ℝ) (K₁ z : ℝ) : rightShiftMap f K₁ z = f (z + K₁) - K₁ := by
+  rfl
 
 /-- Left-shifted map $y \mapsto K_1 - f(K_1 - y)$ corresponding to the coordinate change
 $x = K_1 - y$ to the left of $K_1$. -/
+@[nolint defsWithUnderscore]
 def leftShiftMap (f : ℝ → ℝ) (K₁ y : ℝ) : ℝ := K₁ - f (K₁ - y)
 
 /-- Definitional unfolding of `leftShiftMap`. -/
-theorem leftShiftMap_def (f : ℝ → ℝ) (K₁ y : ℝ) : leftShiftMap f K₁ y = K₁ - f (K₁ - y) := rfl
+theorem leftShiftMap_def (f : ℝ → ℝ) (K₁ y : ℝ) : leftShiftMap f K₁ y = K₁ - f (K₁ - y) := by rfl
 
 /-- Exact right-shift conjugacy between `centeredMultPFOrbit` and
 `multPFOrbit (rightShiftMap f K₁)` via $x_n = z_n + K_1$. -/
@@ -454,20 +517,24 @@ theorem centeredMultPFOrbit_eq_sub_multPFOrbit {Ω : Type*} (f : ℝ → ℝ) (K
     · rw [leftShiftMap_def]; ring
 
 /-- Cubic Allee-effect population map $f(x) = c x^2 (1 - x)$. -/
+@[nolint defsWithUnderscore]
 def cubicAlleeMap (c x : ℝ) : ℝ := c * x ^ 2 * (1 - x)
 
 /-- Definitional unfolding of `cubicAlleeMap`. -/
-theorem cubicAlleeMap_def (c x : ℝ) : cubicAlleeMap c x = c * x ^ 2 * (1 - x) := rfl
+theorem cubicAlleeMap_def (c x : ℝ) : cubicAlleeMap c x = c * x ^ 2 * (1 - x) := by rfl
+
+private lemma hasDerivAt_cubicAlleeMap (c x : ℝ) :
+    HasDerivAt (cubicAlleeMap c) (2 * c * x - 3 * c * x ^ 2) x := by
+  have hd_sq : HasDerivAt (fun t : ℝ ↦ t ^ 2) (2 * x) x := by
+    simpa [sq, two_mul] using (hasDerivAt_id x).fun_mul (hasDerivAt_id x)
+  change HasDerivAt (fun t : ℝ ↦ c * t ^ 2 * (1 - t)) (2 * c * x - 3 * c * x ^ 2) x
+  convert (hd_sq.const_mul c).fun_mul
+    (by simpa using (hasDerivAt_const x (1 : ℝ)).fun_sub (hasDerivAt_id x)) using 1
+  ring
 
 private lemma deriv_cubicAlleeMap (c : ℝ) :
     deriv (cubicAlleeMap c) = fun x ↦ 2 * c * x - 3 * c * x ^ 2 := by
-  ext x
-  have hd_sq : HasDerivAt (fun t : ℝ ↦ t ^ 2) (2 * x) x := by
-    simpa [sq, two_mul] using (hasDerivAt_id x).fun_mul (hasDerivAt_id x)
-  have hd : HasDerivAt (fun t : ℝ ↦ c * t ^ 2 * (1 - t)) (2 * c * x - 3 * c * x ^ 2) x := by
-    convert (hd_sq.const_mul c).fun_mul
-      (by simpa using (hasDerivAt_const x (1 : ℝ)).fun_sub (hasDerivAt_id x)) using 1; ring
-  exact hd.deriv
+  ext x; exact (hasDerivAt_cubicAlleeMap c x).deriv
 
 private lemma second_deriv_cubicAlleeMap (c : ℝ) :
     deriv (deriv (cubicAlleeMap c)) = fun x ↦ 2 * c - 6 * c * x := by
@@ -482,14 +549,15 @@ private lemma second_deriv_cubicAlleeMap (c : ℝ) :
   exact hd.deriv
 
 /-- Zero-extended shifted map $g(z) = \max(\frac{3}{2} z (1 - 3 z^2), 0)$ on $[0, \infty)$ arising
-on both sides of $K_1 = 1 / 3$ for $f(x) = \frac{9}{2} x^2 (1 - x)$ in Example `\label{ex:3}`. -/
+on both sides of $K_1 = 1 / 3$ for $f(x) = \frac{9}{2} x^2 (1 - x)$ in Example 3. -/
+@[nolint defsWithUnderscore]
 noncomputable def cubicAlleeNineHalvesShiftZeroExt (z : ℝ) : ℝ :=
   if 0 ≤ z then max ((3 / 2 : ℝ) * z * (1 - 3 * z ^ 2)) 0 else 0
 
 /-- Definitional unfolding of `cubicAlleeNineHalvesShiftZeroExt`. -/
 theorem cubicAlleeNineHalvesShiftZeroExt_def (z : ℝ) :
     cubicAlleeNineHalvesShiftZeroExt z =
-      if 0 ≤ z then max ((3 / 2 : ℝ) * z * (1 - 3 * z ^ 2)) 0 else 0 := rfl
+      if 0 ≤ z then max ((3 / 2 : ℝ) * z * (1 - 3 * z ^ 2)) 0 else 0 := by rfl
 
 /-- On $[0, 1 / 2]$, `cubicAlleeNineHalvesShiftZeroExt` matches both the right-shifted map
 $z \mapsto f(z + 1/3) - 1/3$ and the left-shifted map $y \mapsto 1/3 - f(1/3 - y)$ for
@@ -519,14 +587,15 @@ theorem isPFSlopeMap_cubicAlleeNineHalvesShift :
   linarith [mul_pos (mul_pos (by norm_num : (0 : ℝ) < 3 / 2) (sub_pos.mpr hlt))
     (by nlinarith [hz₁.1, hz₁.2, hz₂.1, hz₂.2] : 0 < 1 - 3 * (z₁ ^ 2 + z₁ * z₂ + z₂ ^ 2))]
 
-/-- Complete verification of Example `\label{ex:3}` (`\label{def:efx}`, $f(x) = \frac{9}{2} x^2
+/-- Complete verification of Example 3 (Eq. (37), $f(x) = \frac{9}{2} x^2
 (1 - x)$):
 1. Maximum value $2 / 3$ on $[0, 1]$ achieved at $x_{\max} = 2 / 3$.
 2. Inflection point $x^* = 1 / 3$ with $f''(x) > 0$ on $(0, 1 / 3)$ and $f''(x) < 0$ on
    $(1 / 3, 1)$.
 3. Equilibria $K_1 = 1 / 3$ and $K_2 = 2 / 3$, with $f'(1 / 3) = 3 / 2 > 1$.
-4. For every $\nu \in (2 / 3, 1)$, `\label{eq:TOC}` possesses two positive equilibria
-   $x_- \in (0, 1 / 3)$ and $x_+ \in (1 / 3, 2 / 3)$ on either side of $K_1 = 1 / 3$.
+4. For every $\nu \in (2 / 3, 1)$, Eq. (36) possesses two positive locally stable
+   equilibria $x_- \in (0, 1 / 3)$ and $x_+ \in (1 / 3, 2 / 3)$ on either side of $K_1 = 1 / 3$,
+   attracting all orbits started in $(0, 1 / 3)$ and $(1 / 3, 2 / 3)$ respectively.
 5. Both the right-shifted and left-shifted maps around $K_1 = 1 / 3$ satisfy `IsPFSlopeMap` at
    $b = 1 / 6$. -/
 theorem cubicAllee_example3_properties :
@@ -537,19 +606,25 @@ theorem cubicAllee_example3_properties :
     (∀ x ∈ Set.Ioo (0 : ℝ) (1 / 3), 0 < deriv (deriv f) x) ∧
     (∀ x ∈ Set.Ioo (1 / 3 : ℝ) 1, deriv (deriv f) x < 0) ∧
     f (1 / 3) = 1 / 3 ∧
-    f (2 / 3) = 2 / 3 ∧
     deriv f (1 / 3) = 3 / 2 ∧
     (∀ ν ∈ Set.Ioo (2 / 3 : ℝ) 1,
-      (∃ x_lo ∈ Set.Ioo (0 : ℝ) (1 / 3), f (ν * x_lo + (1 - ν) * (1 / 3)) = x_lo) ∧
-      (∃ x_hi ∈ Set.Ioo (1 / 3 : ℝ) (2 / 3), f (ν * x_hi + (1 - ν) * (1 / 3)) = x_hi)) ∧
+      (∃ x_lo ∈ Set.Ioo (0 : ℝ) (1 / 3),
+        f (ν * x_lo + (1 - ν) * (1 / 3)) = x_lo ∧
+        |deriv (fun x ↦ f (ν * x + (1 - ν) * (1 / 3))) x_lo| < 1 ∧
+        ∀ x₀ ∈ Set.Ioo (0 : ℝ) (1 / 3),
+          Filter.Tendsto (centeredPFOrbit f (1 / 3) ν x₀) Filter.atTop (𝓝 x_lo)) ∧
+      (∃ x_hi ∈ Set.Ioo (1 / 3 : ℝ) (2 / 3),
+        f (ν * x_hi + (1 - ν) * (1 / 3)) = x_hi ∧
+        |deriv (fun x ↦ f (ν * x + (1 - ν) * (1 / 3))) x_hi| < 1 ∧
+        ∀ x₀ ∈ Set.Ioo (1 / 3 : ℝ) (2 / 3),
+          Filter.Tendsto (centeredPFOrbit f (1 / 3) ν x₀) Filter.atTop (𝓝 x_hi))) ∧
     IsPFSlopeMap cubicAlleeNineHalvesShiftZeroExt (1 / 6) := by
   let f := cubicAlleeMap (9 / 2)
   have h2deriv : deriv (deriv f) = fun x ↦ 9 - 27 * x := by
     ext x; change deriv (deriv (cubicAlleeMap (9 / 2))) x = 9 - 27 * x
     rw [second_deriv_cubicAlleeMap]; ring
   refine ⟨by norm_num [f, cubicAlleeMap], ?_, ?_, ?_, ?_,
-    by norm_num [f, cubicAlleeMap], by norm_num [f, cubicAlleeMap], ?_, ?_,
-    isPFSlopeMap_cubicAlleeNineHalvesShift⟩
+    by norm_num [f, cubicAlleeMap], ?_, ?_, isPFSlopeMap_cubicAlleeNineHalvesShift⟩
   · intro x hx; dsimp [f, cubicAlleeMap]
     linarith [mul_nonneg (sq_nonneg (3 * x - 2)) (by linarith [hx.1] : 0 ≤ 3 * x + 1)]
   · rw [h2deriv]; norm_num
@@ -557,12 +632,14 @@ theorem cubicAllee_example3_properties :
   · intro x hx; rw [h2deriv]; linarith [hx.1]
   · rw [deriv_cubicAlleeMap]; norm_num
   · intro ν hν
+    have hν_pos : 0 < ν := by linarith [hν.1]
     have hnum_pos : 0 < 3 * ν - 2 := by linarith [hν.1]
-    have hden_pos : 0 < 9 * ν ^ 3 := by positivity [show (0 : ℝ) < ν by linarith [hν.1]]
+    have hden_pos : 0 < 9 * ν ^ 3 := by positivity
     let d := Real.sqrt ((3 * ν - 2) / (9 * ν ^ 3))
     have hd_pos : 0 < d := Real.sqrt_pos.mpr (div_pos hnum_pos hden_pos)
     have hd_sq : d ^ 2 = (3 * ν - 2) / (9 * ν ^ 3) :=
       Real.sq_sqrt (div_nonneg hnum_pos.le hden_pos.le)
+    have hcube : 9 * ν ^ 3 * d ^ 2 = 3 * ν - 2 := by rw [hd_sq, mul_div_cancel₀ _ hden_pos.ne']
     have hd_lt : d < 1 / 3 := by
       have hsq_lt : d ^ 2 < (1 / 3 : ℝ) ^ 2 := by
         rw [hd_sq, div_lt_iff₀ hden_pos]
@@ -572,31 +649,206 @@ theorem cubicAllee_example3_properties :
     have hfixed : ∀ s : ℝ, s ^ 2 = 1 →
         f (ν * (1 / 3 + s * d) + (1 - ν) * (1 / 3)) = 1 / 3 + s * d := by
       intro s hs; dsimp [f, cubicAlleeMap]
-      have hcube : 9 * ν ^ 3 * d ^ 2 = 3 * ν - 2 := by rw [hd_sq, mul_div_cancel₀ _ hden_pos.ne']
       rw [show (9 / 2 : ℝ) * (ν * (1 / 3 + s * d) + (1 - ν) * (1 / 3)) ^ 2 *
           (1 - (ν * (1 / 3 + s * d) + (1 - ν) * (1 / 3))) =
           1 / 3 + (3 / 2 : ℝ) * ν * s * d - (1 / 2 : ℝ) * s * (s ^ 2) *
             (9 * ν ^ 3 * d ^ 2) * d by ring, hs, hcube]; ring
-    exact ⟨⟨1 / 3 - d, ⟨by linarith, by linarith⟩, by
-        simpa [sub_eq_add_neg] using hfixed (-1) (by norm_num)⟩,
-      ⟨1 / 3 + d, ⟨by linarith, by linarith⟩, by simpa using hfixed 1 (by norm_num)⟩⟩
+    have hstab : ∀ s : ℝ, s ^ 2 = 1 →
+        |deriv (fun x ↦ f (ν * x + (1 - ν) * (1 / 3))) (1 / 3 + s * d)| < 1 := by
+      intro s hs
+      have hu : HasDerivAt (fun x : ℝ ↦ ν * x + (1 - ν) * (1 / 3)) ν (1 / 3 + s * d) := by
+        simpa using ((hasDerivAt_id (1 / 3 + s * d)).const_mul ν).add_const ((1 - ν) * (1 / 3))
+      have hd_comp : HasDerivAt (fun x ↦ f (ν * x + (1 - ν) * (1 / 3)))
+          ((2 * (9 / 2) * (ν * (1 / 3 + s * d) + (1 - ν) * (1 / 3)) -
+            3 * (9 / 2) * (ν * (1 / 3 + s * d) + (1 - ν) * (1 / 3)) ^ 2) * ν)
+          (1 / 3 + s * d) :=
+        (hasDerivAt_cubicAlleeMap (9 / 2) _).comp (1 / 3 + s * d) hu
+      have hderiv_val : (2 * (9 / 2) * (ν * (1 / 3 + s * d) + (1 - ν) * (1 / 3)) -
+            3 * (9 / 2) * (ν * (1 / 3 + s * d) + (1 - ν) * (1 / 3)) ^ 2) * ν =
+          3 * (1 - ν) := by
+        rw [show (2 * (9 / 2 : ℝ) * (ν * (1 / 3 + s * d) + (1 - ν) * (1 / 3)) -
+            3 * (9 / 2) * (ν * (1 / 3 + s * d) + (1 - ν) * (1 / 3)) ^ 2) * ν =
+            (3 / 2 : ℝ) * ν - (3 / 2 : ℝ) * (s ^ 2) * (9 * ν ^ 3 * d ^ 2) by ring, hs, hcube]
+        ring
+      rw [hd_comp.deriv, hderiv_val, abs_of_pos (by linarith [hν.2])]
+      linarith [hν.1]
+    let h : ℝ → ℝ := fun y ↦ (3 / 2 : ℝ) * ν * y * (1 - 3 * ν ^ 2 * y ^ 2)
+    have hh_cont : Continuous h := by fun_prop
+    have hh_zero : h 0 = 0 := by simp [h]
+    have hh_d : h d = d := by
+      dsimp [h]
+      rw [show (3 / 2 : ℝ) * ν * d * (1 - 3 * ν ^ 2 * d ^ 2) =
+          (3 / 2 : ℝ) * ν * d - (1 / 2 : ℝ) * (9 * ν ^ 3 * d ^ 2) * d by ring, hcube]
+      ring
+    have hh_mono : StrictMonoOn h (Set.Icc 0 (1 / 3)) := by
+      intro y₁ hy₁ y₂ hy₂ hlt
+      have hdiff : h y₂ - h y₁ = (3 / 2 : ℝ) * ν * (y₂ - y₁) *
+          (1 - ν ^ 2 * (3 * (y₁ ^ 2 + y₁ * y₂ + y₂ ^ 2))) := by dsimp [h]; ring
+      have hsum : 3 * (y₁ ^ 2 + y₁ * y₂ + y₂ ^ 2) ≤ 1 := by
+        nlinarith [hy₁.1, hy₁.2, hy₂.1, hy₂.2]
+      have hν_sq : ν ^ 2 < 1 := by nlinarith [hν.1, hν.2]
+      have hfac : 0 < 1 - ν ^ 2 * (3 * (y₁ ^ 2 + y₁ * y₂ + y₂ ^ 2)) := by
+        nlinarith [sq_nonneg ν, hy₁.1, hy₂.1]
+      rw [← sub_pos, hdiff]
+      exact mul_pos (mul_pos (by positivity) (sub_pos.mpr hlt)) hfac
+    have hh_diff : ∀ y : ℝ, h y - y = (9 / 2 : ℝ) * ν ^ 3 * y * (d ^ 2 - y ^ 2) := fun y ↦ by
+      dsimp [h]
+      rw [show (3 / 2 : ℝ) * ν * y * (1 - 3 * ν ^ 2 * y ^ 2) - y =
+          (1 / 2 : ℝ) * y * ((3 * ν - 2) - 9 * ν ^ 3 * y ^ 2) by ring, ← hcube]
+      ring
+    have hh_fix : ∀ y ∈ Set.Ioc (0 : ℝ) (1 / 3), h y = y → y = d := by
+      intro y hy hfy
+      have hzero : (9 / 2 : ℝ) * ν ^ 3 * y * (d ^ 2 - y ^ 2) = 0 := by
+        rw [← hh_diff y, hfy, sub_self]
+      have hsq_eq : d ^ 2 - y ^ 2 = 0 :=
+        (mul_eq_zero.mp hzero).resolve_left (mul_pos (by positivity) hy.1).ne'
+      nlinarith [hy.1, hd_pos]
+    have hh_tend : ∀ y₀ ∈ Set.Ioo (0 : ℝ) (1 / 3),
+        Filter.Tendsto (fun n ↦ (h^[n]) y₀) Filter.atTop (𝓝 d) := by
+      intro y₀ hy₀
+      let y : ℕ → ℝ := fun n ↦ (h^[n]) y₀
+      have hy_succ : ∀ n, y (n + 1) = h (y n) := fun n ↦ Function.iterate_succ_apply' h n y₀
+      rcases le_or_gt y₀ d with hy₀_le | hlt_y₀
+      · have hprop : ∀ n, y n ∈ Set.Ioo 0 (1 / 3) ∧ y n ≤ d ∧ y n ≤ y (n + 1) := by
+          intro n
+          induction n with
+          | zero =>
+            refine ⟨hy₀, hy₀_le, ?_⟩
+            rw [hy_succ 0]
+            change y₀ ≤ h y₀
+            have : 0 ≤ h y₀ - y₀ := by
+              rw [hh_diff]
+              exact mul_nonneg (mul_nonneg (by positivity) hy₀.1.le) (by nlinarith [hy₀.1, hy₀_le])
+            linarith
+          | succ n ih =>
+            have hstep : y (n + 1) ∈ Set.Ioo 0 (1 / 3) ∧ y (n + 1) ≤ d := by
+              rw [hy_succ]
+              have h0_lt : 0 < h (y n) := by
+                rw [← hh_zero]
+                exact hh_mono ⟨le_rfl, by norm_num⟩ ⟨ih.1.1.le, ih.1.2.le⟩ ih.1.1
+              have hle_d : h (y n) ≤ d := by
+                rw [← hh_d]
+                exact hh_mono.monotoneOn ⟨ih.1.1.le, ih.1.2.le⟩ ⟨hd_pos.le, hd_lt.le⟩ ih.2.1
+              exact ⟨⟨h0_lt, hle_d.trans_lt hd_lt⟩, hle_d⟩
+            refine ⟨hstep.1, hstep.2, ?_⟩
+            rw [hy_succ (n + 1)]
+            have : 0 ≤ h (y (n + 1)) - y (n + 1) := by
+              rw [hh_diff]
+              exact mul_nonneg (mul_nonneg (by positivity) hstep.1.1.le)
+                (by nlinarith [hstep.1.1, hstep.2])
+            linarith
+        have hmono_y : Monotone y := monotone_nat_of_le_succ fun n ↦ (hprop n).2.2
+        have hbdd : BddAbove (Set.range y) := ⟨d, Set.forall_mem_range.mpr fun n ↦ (hprop n).2.1⟩
+        have htend := tendsto_atTop_ciSup hmono_y hbdd
+        let L := ⨆ n, y n
+        have hL_mem : L ∈ Set.Ioc (0 : ℝ) (1 / 3) :=
+          ⟨hy₀.1.trans_le (le_ciSup hbdd 0), (ciSup_le fun n ↦ (hprop n).2.1).trans hd_lt.le⟩
+        have hL_fix : h L = L := by
+          have ht1 : Filter.Tendsto (fun n ↦ h (y n)) Filter.atTop (𝓝 (h L)) :=
+            hh_cont.continuousAt.tendsto.comp htend
+          have ht2 : Filter.Tendsto (fun n ↦ y (n + 1)) Filter.atTop (𝓝 L) :=
+            (tendsto_add_atTop_iff_nat 1).mpr htend
+          have heq_fn : (fun n ↦ h (y n)) = (fun n ↦ y (n + 1)) := by
+            ext n; exact (hy_succ n).symm
+          rw [heq_fn] at ht1
+          exact tendsto_nhds_unique ht1 ht2
+        rwa [← hh_fix L hL_mem hL_fix]
+      · have hprop : ∀ n, d ≤ y n ∧ y n < 1 / 3 ∧ y (n + 1) ≤ y n := by
+          intro n
+          induction n with
+          | zero =>
+            refine ⟨hlt_y₀.le, hy₀.2, ?_⟩
+            rw [hy_succ 0]
+            change h y₀ ≤ y₀
+            have : h y₀ - y₀ ≤ 0 := by
+              rw [hh_diff]
+              exact mul_nonpos_of_nonneg_of_nonpos (mul_nonneg (by positivity) hy₀.1.le)
+                (by nlinarith [hd_pos, hlt_y₀])
+            linarith
+          | succ n ih =>
+            have hstep : d ≤ y (n + 1) ∧ y (n + 1) < 1 / 3 := by
+              rw [hy_succ]
+              have hge_d : d ≤ h (y n) := by
+                rw [← hh_d]
+                exact hh_mono.monotoneOn ⟨hd_pos.le, hd_lt.le⟩
+                  ⟨(hd_pos.trans_le ih.1).le, ih.2.1.le⟩ ih.1
+              exact ⟨hge_d, (hh_mono.monotoneOn ⟨(hd_pos.trans_le ih.1).le, ih.2.1.le⟩
+                ⟨(hd_pos.trans_le ih.1).le, ih.2.1.le⟩ le_rfl).trans_lt
+                ((show h (y n) ≤ y n from (hy_succ n ▸ ih.2.2)).trans_lt ih.2.1)⟩
+            refine ⟨hstep.1, hstep.2, ?_⟩
+            rw [hy_succ (n + 1)]
+            have : h (y (n + 1)) - y (n + 1) ≤ 0 := by
+              rw [hh_diff]
+              exact mul_nonpos_of_nonneg_of_nonpos
+                (mul_nonneg (by positivity) (hd_pos.trans_le hstep.1).le)
+                (by nlinarith [hd_pos, hstep.1])
+            linarith
+        have hanti_y : Antitone y := antitone_nat_of_succ_le fun n ↦ (hprop n).2.2
+        have hbdd : BddBelow (Set.range y) := ⟨d, Set.forall_mem_range.mpr fun n ↦ (hprop n).1⟩
+        have htend := tendsto_atTop_ciInf hanti_y hbdd
+        let L := ⨅ n, y n
+        have hL_mem : L ∈ Set.Ioc (0 : ℝ) (1 / 3) :=
+          ⟨hd_pos.trans_le (le_ciInf fun n ↦ (hprop n).1),
+            (ciInf_le hbdd 0).trans hy₀.2.le⟩
+        have hL_fix : h L = L := by
+          have ht1 : Filter.Tendsto (fun n ↦ h (y n)) Filter.atTop (𝓝 (h L)) :=
+            hh_cont.continuousAt.tendsto.comp htend
+          have ht2 : Filter.Tendsto (fun n ↦ y (n + 1)) Filter.atTop (𝓝 L) :=
+            (tendsto_add_atTop_iff_nat 1).mpr htend
+          have heq_fn : (fun n ↦ h (y n)) = (fun n ↦ y (n + 1)) := by
+            ext n; exact (hy_succ n).symm
+          rw [heq_fn] at ht1
+          exact tendsto_nhds_unique ht1 ht2
+        rwa [← hh_fix L hL_mem hL_fix]
+    have horbit_sub : ∀ x₀ : ℝ, ∀ n : ℕ,
+        centeredPFOrbit f (1 / 3) ν x₀ n = 1 / 3 - (h^[n]) (1 / 3 - x₀) := by
+      intro x₀ n
+      induction n with
+      | zero => simp
+      | succ n ih =>
+        rw [centeredPFOrbit_succ, ih, Function.iterate_succ_apply']
+        dsimp [f, cubicAlleeMap, h]; ring
+    have horbit_add : ∀ x₀ : ℝ, ∀ n : ℕ,
+        centeredPFOrbit f (1 / 3) ν x₀ n = 1 / 3 + (h^[n]) (x₀ - 1 / 3) := by
+      intro x₀ n
+      induction n with
+      | zero => simp
+      | succ n ih =>
+        rw [centeredPFOrbit_succ, ih, Function.iterate_succ_apply']
+        dsimp [f, cubicAlleeMap, h]; ring
+    refine ⟨⟨1 / 3 - d, ⟨by linarith, by linarith⟩,
+        by simpa [sub_eq_add_neg] using hfixed (-1) (by norm_num),
+        by simpa [sub_eq_add_neg] using hstab (-1) (by norm_num), fun x₀ hx₀ ↦ ?_⟩,
+      ⟨1 / 3 + d, ⟨by linarith, by linarith⟩,
+        by simpa using hfixed 1 (by norm_num),
+        by simpa using hstab 1 (by norm_num), fun x₀ hx₀ ↦ ?_⟩⟩
+    · exact (tendsto_const_nhds.sub
+        (hh_tend (1 / 3 - x₀) ⟨by linarith [hx₀.2], by linarith [hx₀.1]⟩)).congr
+        fun n ↦ (horbit_sub x₀ n).symm
+    · exact (tendsto_const_nhds.add
+        (hh_tend (x₀ - 1 / 3) ⟨by linarith [hx₀.1], by linarith [hx₀.2]⟩)).congr
+        fun n ↦ (horbit_add x₀ n).symm
 
 /-- Positive equilibrium $K_1 = (3 - \sqrt{3}) / 6 \in (0, 1 / 3)$ of $f(x) = 6 x^2 (1 - x)$ in
-Example `\label{ex:3a}`. -/
+Example 4. -/
+@[nolint defsWithUnderscore]
 noncomputable def cubicAlleeSixEquilibrium : ℝ := (3 - Real.sqrt 3) / 6
 
 /-- Definitional unfolding of `cubicAlleeSixEquilibrium`. -/
-theorem cubicAlleeSixEquilibrium_def : cubicAlleeSixEquilibrium = (3 - Real.sqrt 3) / 6 := rfl
+theorem cubicAlleeSixEquilibrium_def :
+    cubicAlleeSixEquilibrium = (3 - Real.sqrt 3) / 6 := by rfl
 
 /-- Zero-extended left-shifted map $y \mapsto \max(K_1 - f(K_1 - y), 0)$ around
-$K_1 = (3 - \sqrt{3}) / 6$ for $f(x) = 6 x^2 (1 - x)$ in Example `\label{ex:3a}`. -/
+$K_1 = (3 - \sqrt{3}) / 6$ for $f(x) = 6 x^2 (1 - x)$ in Example 4. -/
+@[nolint defsWithUnderscore]
 noncomputable def cubicAlleeSixLeftShiftZeroExt (y : ℝ) : ℝ :=
   if 0 ≤ y then max (leftShiftMap (cubicAlleeMap 6) cubicAlleeSixEquilibrium y) 0 else 0
 
 /-- Definitional unfolding of `cubicAlleeSixLeftShiftZeroExt`. -/
 theorem cubicAlleeSixLeftShiftZeroExt_def (y : ℝ) :
     cubicAlleeSixLeftShiftZeroExt y =
-      if 0 ≤ y then max (leftShiftMap (cubicAlleeMap 6) cubicAlleeSixEquilibrium y) 0 else 0 := rfl
+      if 0 ≤ y then max (leftShiftMap (cubicAlleeMap 6) cubicAlleeSixEquilibrium y) 0
+      else 0 := by rfl
 
 private lemma sqrt3_bounds : (3 / 2 : ℝ) < Real.sqrt 3 ∧ Real.sqrt 3 < 2 :=
   ⟨by rw [Real.lt_sqrt (by norm_num)]; norm_num, by rw [Real.sqrt_lt' (by norm_num)]; norm_num⟩
@@ -615,7 +867,7 @@ private lemma cubicAlleeSixLeftShift_formula (y : ℝ) :
         y * (Real.sqrt 3 - 3 * (Real.sqrt 3 - 1) * y - 6 * y ^ 2) +
         (Real.sqrt 3 ^ 2 - 3) * (-(1 / 2 : ℝ) * y) by ring, hsq, hcube]; ring
 
-/-- Example `\label{ex:3a}` (`\label{def:efx6}`, $f(x) = 6 x^2 (1 - x)$):
+/-- Example 4 (Eq. (39), $f(x) = 6 x^2 (1 - x)$):
 1. $K_1 = (3 - \sqrt{3}) / 6 \in (0, 1 / 3)$ is a positive equilibrium of $f$.
 2. The zero-extended left-shifted map around $K_1$ satisfies `IsPFSlopeMap` at threshold
    $b = 1 / 12$. -/

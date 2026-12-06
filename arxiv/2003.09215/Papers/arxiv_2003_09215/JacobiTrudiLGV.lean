@@ -16,8 +16,8 @@ public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Basic
 /-!
 # Jacobi–Trudi Identity via LGV and Step 1 Reduction (`arXiv:2003.09215`)
 
-Formalization of Section 1 (, lines 71–105) and Section 3 Step 1
-(lines 179–192) of Rui Xiong, *Schur Polynomials through Lindström Gessel Viennot Lemma*
+Formalization of Section 1 (Theorem 2 `JacobiTrudyidentity`, lines 71–105) and Section 3
+Step 1 (lines 179–192) of Rui Xiong, *Schur Polynomials through Lindström Gessel Viennot Lemma*
 (`arXiv:2003.09215v1`, `SchurPolynomialsThroughLGVLemma.tex`).
 
 ## Main declarations
@@ -37,7 +37,7 @@ Formalization of Section 1 (, lines 71–105) and Section 3 Step 1
 
 ## Source correspondence
 
-* Section 1 (, lines 78–104):
+* Section 1 (Theorem 2 `JacobiTrudyidentity`, `SchurPolynomialsThroughLGVLemma.tex:78–104`):
   `jacobiTrudiWeight`, `latticePathWeightSum_jacobiTrudiWeight_eq_aeval_hsymmInt`,
   `det_latticePathWeightSum_jacobiTrudiWeight_eq_det_hsymmInt`,
   `not_isNonIntersecting_jt_of_ne_one`, `jtNonIntersectingEquivBoundedSSYT`,
@@ -50,7 +50,7 @@ Formalization of Section 1 (, lines 71–105) and Section 3 Step 1
 ## Formalization Notes
 
 * In `SchurPolynomialsThroughLGVLemma.tex` (`arXiv:2003.09215v1`),
-  Section 1 (, lines 80 and 101) writes the Jacobi–Trudi matrix entry
+  Section 1 (Theorem 2 `JacobiTrudyidentity`, lines 80 and 101) writes the Jacobi–Trudi matrix entry
   as $h_{\lambda_i + i - j}$ instead of $h_{\lambda_i - i + j}$; with $a_k = (k, 1)$ and
   $b_l = (l + \lambda_{n+1-l}, n)$, the total path weight from $a_k$ to $b_l$ is
   $h_{\lambda_{n+1-l} + l - k} = h_{\lambda_i - i + j}$ under $i = n + 1 - l$, $j = n + 1 - k$.
@@ -60,7 +60,7 @@ Formalization of Section 1 (, lines 71–105) and Section 3 Step 1
   $x_j - x_{i+j}$ and thus matches $x_j$ on $\{(i, j) : i + j \geq n + 1\}$.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2003_09215
 
@@ -72,7 +72,7 @@ section SinglePath
 
 /-- Section 1 lattice edge weight `jacobiTrudiWeight x`: assigns `x j` to horizontal arcs
 `(i, j) → (i + 1, j)` and `1` to vertical arcs `(i, j) → (i, j + 1)`. -/
-def jacobiTrudiWeight {R : Type*} [Ring R] (x : ℤ → R) (u v : ℤ × ℤ) : R :=
+@[expose] def jacobiTrudiWeight {R : Type*} [Ring R] (x : ℤ → R) (u v : ℤ × ℤ) : R :=
   if v.1 = u.1 + 1 then x u.2 else 1
 
 theorem jacobiTrudiWeight_def {R : Type*} [Ring R] (x : ℤ → R) (u v : ℤ × ℤ) :
@@ -328,7 +328,7 @@ section TableauBijection
 local instance instQuiverLatticeTab : _root_.Quiver (ℤ × ℤ) := ⟨latticeDigraph.AdjHom⟩
 
 /-- Vertical lattice walk of `k` north steps from `(x, y₁)` to `(x, y₁ + k)`. -/
-def vertWalkAux (x y₁ : ℤ) :
+@[expose] def vertWalkAux (x y₁ : ℤ) :
     (k : ℕ) → TauCeti.ArrowWalk latticeDigraph.AdjHom (x, y₁) (x, y₁ + k)
   | 0 => TauCeti.ArrowWalk.castTarget (show (x, y₁) = (x, y₁ + (0 : ℕ)) by simp)
       (TauCeti.ArrowWalk.nil (x, y₁) : TauCeti.ArrowWalk latticeDigraph.AdjHom (x, y₁) (x, y₁))
@@ -338,7 +338,7 @@ def vertWalkAux (x y₁ : ℤ) :
         latticeDigraph.AdjHom (x, y₁ + (k : ℤ)) (x, y₁ + ((k + 1 : ℕ) : ℤ)))
 
 /-- Vertical lattice walk from `(x, y₁)` to `(x, y₂)` for `y₁ ≤ y₂`. -/
-def vertWalk (x y₁ y₂ : ℤ) (h : y₁ ≤ y₂) :
+@[expose] def vertWalk (x y₁ y₂ : ℤ) (h : y₁ ≤ y₂) :
     TauCeti.ArrowWalk latticeDigraph.AdjHom (x, y₁) (x, y₂) :=
   TauCeti.ArrowWalk.castTarget
     (show (x, y₁ + ((y₂ - y₁).toNat : ℤ)) = (x, y₂) by
@@ -347,7 +347,7 @@ def vertWalk (x y₁ y₂ : ℤ) (h : y₁ ≤ y₂) :
     (vertWalkAux x y₁ (y₂ - y₁).toNat)
 
 /-- Single horizontal east step `(x, y) → (x + 1, y)`. -/
-def eastStep (x y : ℤ) : TauCeti.ArrowWalk latticeDigraph.AdjHom (x, y) (x + 1, y) :=
+@[expose] def eastStep (x y : ℤ) : TauCeti.ArrowWalk latticeDigraph.AdjHom (x, y) (x + 1, y) :=
   (TauCeti.ArrowWalk.nil (x, y) : TauCeti.ArrowWalk latticeDigraph.AdjHom (x, y) (x, y)).cons
     ⟨Or.inl ⟨rfl, rfl⟩⟩
 
@@ -409,7 +409,7 @@ lemma vertices_vertWalk_succ (x y₁ y₂ : ℤ) (h : y₁ ≤ y₂) :
 
 /-- Constructs the unique lattice walk from `(x₀, 1)` to `(x₀ + L, yEnd)` whose `c`-th east step
 (`0 ≤ c < L`) occurs at height `t c`. -/
-def monoToWalkAux (x₀ : ℤ) :
+@[expose] def monoToWalkAux (x₀ : ℤ) :
     (L : ℕ) → (yEnd : ℤ) → 1 ≤ yEnd → (t : Fin L → ℤ) →
     (∀ c, 1 ≤ t c) → (∀ c, t c ≤ yEnd) → (∀ c₁ c₂, c₁ ≤ c₂ → t c₁ ≤ t c₂) →
     TauCeti.ArrowWalk latticeDigraph.AdjHom (x₀, 1) (x₀ + L, yEnd)
@@ -549,7 +549,7 @@ lemma mem_vertices_monoToWalkAux_iff (x₀ : ℤ) (L : ℕ) (yEnd : ℤ) (hy : 1
 
 /-- Extracts the sequence of east-step heights from any directed lattice walk starting at
 `(x₀, 1)`. -/
-def walkToMonoAux (x₀ : ℤ) :
+@[expose] def walkToMonoAux (x₀ : ℤ) :
     {z : ℤ × ℤ} → TauCeti.ArrowWalk latticeDigraph.AdjHom (x₀, 1) z →
     Fin (z.1 - x₀).toNat → ℤ
   | _, Quiver.Path.nil => fun c ↦ (Fin.elim0 : Fin 0 → ℤ) (c.cast (by simp))
@@ -793,7 +793,7 @@ lemma areVertexDisjoint_jtBox_symm {n : ℕ} (μ : YoungDiagram)
 /-- Forward map from non-intersecting Jacobi–Trudi path tuples (`σ = 1`) to
 `TauCeti.BoundedSSYT n μ`, mapping path `k` (`0 ≤ k < n`) to row `r = n - 1 - k` of the
 tableau via its horizontal-step heights `y - 1`. -/
-def jtPathTupleToBoundedSSYT {n : ℕ} {μ : YoungDiagram} (hμ : μ.colLen 0 ≤ n)
+@[expose] def jtPathTupleToBoundedSSYT {n : ℕ} {μ : YoungDiagram} (hμ : μ.colLen 0 ≤ n)
     (P : JTNonIntersecting n μ) : TauCeti.BoundedSSYT n μ := by
   let p : ∀ k : Fin n, TauCeti.ArrowWalk latticeDigraph.AdjHom (jtSource k) (jtTarget n μ k) :=
     fun k ↦ (jtBoxWalkEquiv μ (jtSource_mem_jtBox μ k) (jtTarget_mem_jtBox μ k)).symm (P.1 k)
@@ -931,8 +931,8 @@ lemma boundedSSYT_row_monotone {n : ℕ} {μ : YoungDiagram} (T : TauCeti.Bounde
   omega
 
 /-- Lattice walk encoding row `n - 1 - k` of `T : TauCeti.BoundedSSYT n μ`. -/
-def boundedSSYTRowWalk {n : ℕ} {μ : YoungDiagram} (T : TauCeti.BoundedSSYT n μ) (k : Fin n) :
-    TauCeti.ArrowWalk latticeDigraph.AdjHom (jtSource k) (jtTarget n μ k) :=
+@[expose] def boundedSSYTRowWalk {n : ℕ} {μ : YoungDiagram} (T : TauCeti.BoundedSSYT n μ)
+    (k : Fin n) : TauCeti.ArrowWalk latticeDigraph.AdjHom (jtSource k) (jtTarget n μ k) :=
   monoToWalkAux ((k : ℤ) + 1) (μ.rowLen (n - 1 - (k : ℕ))) (n : ℤ) (by have := k.isLt; omega)
     (fun c ↦ (T.1 (n - 1 - (k : ℕ)) c.1 : ℤ) + 1) (fun _ ↦ by omega)
     (fun c ↦ by have := T.entry_lt (YoungDiagram.mem_iff_lt_rowLen.mpr c.isLt); omega)
@@ -941,7 +941,7 @@ def boundedSSYTRowWalk {n : ℕ} {μ : YoungDiagram} (T : TauCeti.BoundedSSYT n 
 /-- Inverse map from `TauCeti.BoundedSSYT n μ` to non-intersecting Jacobi–Trudi path tuples
 (`σ = 1`), sending row `r` of `T` to path `k = n - 1 - r` with `c`-th east step at height
 `T r c + 1`. -/
-def boundedSSYTToJtPathTuple {n : ℕ} {μ : YoungDiagram} (T : TauCeti.BoundedSSYT n μ) :
+@[expose] def boundedSSYTToJtPathTuple {n : ℕ} {μ : YoungDiagram} (T : TauCeti.BoundedSSYT n μ) :
     JTNonIntersecting n μ := by
   let P_box : ∀ k : Fin n,
       TauCeti.ArrowWalk
@@ -981,7 +981,7 @@ private lemma boundedSSYTToJtPathTuple_apply {n : ℕ} {μ : YoungDiagram}
 
 /-- Explicit bijection between non-intersecting path tuples (`σ = 1`) in the Jacobi–Trudi
 lattice network and `TauCeti.BoundedSSYT n μ`. -/
-def jtNonIntersectingEquivBoundedSSYT {n : ℕ} {μ : YoungDiagram} (hμ : μ.colLen 0 ≤ n) :
+@[expose] def jtNonIntersectingEquivBoundedSSYT {n : ℕ} {μ : YoungDiagram} (hμ : μ.colLen 0 ≤ n) :
     JTNonIntersecting n μ ≃ TauCeti.BoundedSSYT n μ where
   toFun := jtPathTupleToBoundedSSYT hμ
   invFun := boundedSSYTToJtPathTuple
@@ -1103,8 +1103,8 @@ theorem pathTupleWeight_jacobiTrudiWeight_boundedSSYTToJtPathTuple {R : Type*} [
     rw [hfib, Finset.prod_const, hfilt, TauCeti.BoundedSSYT.weight_apply,
       SemistandardYoungTableau.content_apply]
 
-/-- **Jacobi–Trudi identity**: for any Young diagram `μ` with at
-most `n` rows (`μ.colLen 0 ≤ n`) and any `x : ℤ → R`, the `n`-variable Schur polynomial
+/-- **Theorem 2 (`JacobiTrudyidentity`, Jacobi–Trudi identity)**: for any Young diagram `μ` with
+at most `n` rows (`μ.colLen 0 ≤ n`) and any `x : ℤ → R`, the `n`-variable Schur polynomial
 `TauCeti.diagramSchurPoly n R μ` evaluated at `i ↦ x (i + 1)` equals the determinant of
 `TauCeti.hsymmInt (Fin n) R (μ.rowLen i - i + j)`. -/
 theorem aeval_diagramSchurPoly_eq_det_hsymmInt {R : Type*} [CommRing R] (x : ℤ → R)
@@ -1292,7 +1292,7 @@ private lemma eq_vertWalk_of_fst_eq {x y₁ y₂ : ℤ}
     (vertices_eq_vertWalk_of_fst_eq (rfl : (x, y₁).1 = x) (rfl : (x, y₂).1 = x) q)
 
 /-- Vertical prefix walk from `jtSource i` to `step1Source n i`. -/
-def step1PrefixWalk (n : ℕ) (i : Fin n) :
+@[expose] def step1PrefixWalk (n : ℕ) (i : Fin n) :
     TauCeti.ArrowWalk latticeDigraph.AdjHom (jtSource i) (step1Source n i) :=
   vertWalk ((i : ℤ) + 1) 1 ((n : ℤ) - (i : ℕ)) (by have := i.isLt; omega)
 
@@ -1302,8 +1302,8 @@ lemma mem_vertices_step1PrefixWalk_iff (n : ℕ) (i : Fin n) (v : ℤ × ℤ) :
   mem_vertices_vertWalk_iff ((i : ℤ) + 1) 1 ((n : ℤ) - (i : ℕ)) (by have := i.isLt; omega) v
 
 /-- Truncates each path in `P : JTNonIntersecting n μ` at `step1Source n i`. -/
-noncomputable def jtToStep1NonIntersecting {n : ℕ} {μ : YoungDiagram} (hμ : μ.colLen 0 ≤ n)
-    (P : JTNonIntersecting n μ) : Step1NonIntersecting n μ := by
+@[expose] noncomputable def jtToStep1NonIntersecting {n : ℕ} {μ : YoungDiagram}
+    (hμ : μ.colLen 0 ≤ n) (P : JTNonIntersecting n μ) : Step1NonIntersecting n μ := by
   refine ⟨fun i ↦ jtBoxWalkEquiv μ (step1Source_mem_jtBox μ i) (jtTarget_mem_jtBox μ i)
     (TauCeti.splitSuffix (jtUnboxWalk μ P i) (step1Source_mem_vertices_jt hμ P i)), ?_⟩
   intro i j hij; dsimp only [Equiv.Perm.coe_one, id_eq]
@@ -1320,7 +1320,7 @@ noncomputable def jtToStep1NonIntersecting {n : ℕ} {μ : YoungDiagram} (hμ : 
     v (hmem i hvi) (hmem j hvj)
 
 /-- Prepends `step1PrefixWalk n i` to each path in `P' : Step1NonIntersecting n μ`. -/
-noncomputable def step1ToJtNonIntersecting {n : ℕ} {μ : YoungDiagram}
+@[expose] noncomputable def step1ToJtNonIntersecting {n : ℕ} {μ : YoungDiagram}
     (P' : Step1NonIntersecting n μ) : JTNonIntersecting n μ := by
   have hlt_disj : ∀ {i j : Fin n}, (i : ℕ) < (j : ℕ) → TauCeti.AreVertexDisjoint
       ((step1PrefixWalk n i).comp (step1UnboxWalk μ P' i))
@@ -1345,7 +1345,7 @@ noncomputable def step1ToJtNonIntersecting {n : ℕ} {μ : YoungDiagram}
 
 /-- Weight-preserving bijection between non-intersecting path tuples (`σ = 1`) from `jtSource`
 and from `step1Source n` to `jtTarget n μ`. -/
-noncomputable def jtNonIntersectingEquivStep1NonIntersecting {n : ℕ} {μ : YoungDiagram}
+@[expose] noncomputable def jtNonIntersectingEquivStep1NonIntersecting {n : ℕ} {μ : YoungDiagram}
     (hμ : μ.colLen 0 ≤ n) : JTNonIntersecting n μ ≃ Step1NonIntersecting n μ where
   toFun := jtToStep1NonIntersecting hμ
   invFun := step1ToJtNonIntersecting

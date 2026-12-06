@@ -31,9 +31,11 @@ existence and uniqueness theorem by comparison, and a concrete non-constant glob
 - `Papers.arxiv_2007_09132.not_global_abCFDESolution_of_comparison_without_lipschitz`:
   finite-time fold-singularity counterexample refuting the literal global continuation claim of
   Theorem 6.2 when `f` lacks sub-critical local Lipschitz regularity (`L₂ < B(α) / (1 - α)`).
-- `Papers.arxiv_2007_09132.exists_global_abCFDESolution_of_comparison`: sharp repaired global
+- `Papers.arxiv_2007_09132.exists_global_abCFDESolution_of_comparison_on_bound`,
+  `Papers.arxiv_2007_09132.exists_global_abCFDESolution_of_comparison`: sharp repaired global
   existence, strict comparison bound `|ω τ| < η τ`, and finite-horizon uniqueness on `[0, ∞)`
-  under `f 0 ω₀ = 0` and sub-critical local joint Lipschitz bounds on every `abCylinder T 0 b`.
+  under `f 0 ω₀ = 0` and sub-critical local joint Lipschitz bounds (either on a cylinder
+  `abCylinder T 0 b` bounding `η` on `[0, T]`, or on every `abCylinder T 0 b`).
 - `Papers.arxiv_2007_09132.exists_global_abCFDESolution_of_comparison_witness`: concrete
   non-constant global solution witness for `exists_global_abCFDESolution_of_comparison` with
   `ω 1 ≠ 0`.
@@ -43,6 +45,7 @@ existence and uniqueness theorem by comparison, and a concrete non-constant glob
 * `main.tex`:
   - Section 6, Theorem 6.2 (lines 668–730):
     `Papers.arxiv_2007_09132.not_global_abCFDESolution_of_comparison_without_lipschitz`,
+    `Papers.arxiv_2007_09132.exists_global_abCFDESolution_of_comparison_on_bound`,
     `Papers.arxiv_2007_09132.exists_global_abCFDESolution_of_comparison`,
     `Papers.arxiv_2007_09132.exists_global_abCFDESolution_of_comparison_witness`.
 
@@ -67,11 +70,13 @@ existence and uniqueness theorem by comparison, and a concrete non-constant glob
      value problem anchored at `τ = β` (lines 724–728), ignoring the nonlocal memory from `0`.
    - *Sharp repair*: assuming `f(0, ω₀) = 0`, `|f(τ, x)| ≤ g(τ, |x|)`, `|ω₀| < u₀`, a global
      comparison solution `η` on `[0, ∞)`, and a sub-critical joint Lipschitz bound
-     `L₂ < B(α) / (1 - α)` on every cylinder `abCylinder T 0 b` (`T > 0, b > 0`), clamping `f`
-     to compact cylinders `[0, n + 1] × [-R_n, R_n]` yields unique solutions `ω_n` staying
-     strictly inside `|ω_n(τ)| < η(τ)` via the fractional Kato inequality and
-     `IsABCFDESolutionOn.abs_lt_of_comparison_lt_zero`; these solutions glue coherently to a
-     unique global solution on `[0, ∞)` (`exists_global_abCFDESolution_of_comparison`).
+     `L₂ < B(α) / (1 - α)` on a cylinder `abCylinder T 0 b` enclosing `η` on `[0, T]` (or on
+     every `abCylinder T 0 b`), clamping `f` to compact cylinders `[0, n + 1] × [-R_n, R_n]` yields
+     unique solutions `ω_n` staying strictly inside `|ω_n(τ)| < η(τ)` via the fractional Kato
+     inequality and `IsABCFDESolutionOn.abs_lt_of_comparison_lt_zero`; these solutions glue
+     coherently to a unique global solution on `[0, ∞)`
+     (`exists_global_abCFDESolution_of_comparison_on_bound`,
+     `exists_global_abCFDESolution_of_comparison`).
 -/
 
 public section
@@ -310,18 +315,18 @@ private lemma eta_bound_on_Icc
     linarith [abs_nonneg ω₀]
   exact ⟨R, hR_pos, fun τ hτ ↦ by simpa only [Real.norm_eq_abs] using hR τ hτ⟩
 
-private lemma eqOn_of_comparison_of_locallyLipschitz
+private lemma eqOn_of_comparison_of_boundLipschitz
     {B : ℝ → ℝ} {α T ω₀ u₀ : ℝ} {f g : ℝ → ℝ → ℝ} {η v₁ v₂ : ℝ → ℝ}
     (hT : 0 < T) (hα0 : 0 < α) (hα1 : α < 1) (hB : 0 < B α)
     (hfg : ∀ τ ≥ 0, ∀ x : ℝ, |f τ x| ≤ g τ |x|)
     (hη : IsGlobalABCFDESolution B α g u₀ η) (hinit : |ω₀| < u₀)
-    (hf_lip : ∀ T > 0, ∀ b > 0, ∃ L₁ L₂ : ℝ, L₂ < B α / (1 - α) ∧
-      ∀ p ∈ abCylinder T 0 b, ∀ q ∈ abCylinder T 0 b,
-        |f p.1 p.2 - f q.1 q.2| ≤ L₁ * |p.1 - q.1| + L₂ * |p.2 - q.2|)
+    (hf_lip : ∀ T > 0, ∃ b > 0, (∀ τ ∈ Icc 0 T, |η τ| ≤ b) ∧
+      ∃ L₁ L₂ : ℝ, L₂ < B α / (1 - α) ∧
+        ∀ p ∈ abCylinder T 0 b, ∀ q ∈ abCylinder T 0 b,
+          |f p.1 p.2 - f q.1 q.2| ≤ L₁ * |p.1 - q.1| + L₂ * |p.2 - q.2|)
     (hv₁ : IsABCFDESolutionOn B α T f ω₀ v₁) (hv₂ : IsABCFDESolutionOn B α T f ω₀ v₂) :
     EqOn v₁ v₂ (Icc 0 T) := by
-  obtain ⟨R, hR_pos, hR_bd⟩ := eta_bound_on_Icc hT hη hinit
-  obtain ⟨L₁, L₂, hL₂, hlip⟩ := hf_lip T hT R hR_pos
+  obtain ⟨R, _, hR_bd, L₁, L₂, hL₂, hlip⟩ := hf_lip T hT
   have hv₁_lt := hv₁.abs_lt_of_comparison_lt_zero hα0 hα1 hB (hη T hT)
     (fun τ hτ x _ ↦ hfg τ hτ.1 x) hinit
   have hv₂_lt := hv₂.abs_lt_of_comparison_lt_zero hα0 hα1 hB (hη T hT)
@@ -334,22 +339,25 @@ private lemma eqOn_of_comparison_of_locallyLipschitz
     exact (hv₂_lt τ hτ).le.trans ((le_abs_self _).trans (hR_bd τ hτ))
   exact hv₁.eqOn_of_mem_abCylinder hv₂ hα0 hα1 hB hcyl₁ hcyl₂ hL₂ hlip
 
-/-- Sharp repaired Theorem 6.2: assume $0 < \alpha < 1$, $B(\alpha) > 0$,
-$f(0, \omega_0) = 0$, $|f(\tau, x)| \le g(\tau, |x|)$ for all $\tau \ge 0$ and $x \in \mathbb{R}$,
-$\eta$ is a global solution of ${}^{\mathrm{ABC}}_0 \mathcal{D}_\tau^\alpha u = g(\tau, u)$ with
-$u(0) = u_0 > |\omega_0|$, and $f$ satisfies a sub-critical joint Lipschitz condition on every
-compact cylinder `abCylinder T 0 b` ($T > 0$, $b > 0$) with $L_2 < B(\alpha) / (1 - \alpha)$.
-Then there exists a global solution $\omega$ of the Atangana–Baleanu–Caputo initial value problem
-on $[0, \infty)$ satisfying $|\omega(\tau)| < \eta(\tau)$ for all $\tau \ge 0$, unique on every
-compact interval $[0, T]$ ($T > 0$). -/
-theorem exists_global_abCFDESolution_of_comparison
+/-- Sharp repaired Theorem 6.2 (comparison-envelope cylinder form): assume $0 < \alpha < 1$,
+$B(\alpha) > 0$, $f(0, \omega_0) = 0$, $|f(\tau, x)| \le g(\tau, |x|)$ for all $\tau \ge 0$ and
+$x \in \mathbb{R}$, $\eta$ is a global solution of
+${}^{\mathrm{ABC}}_0 \mathcal{D}_\tau^\alpha u = g(\tau, u)$ with $u(0) = u_0 > |\omega_0|$, and
+for every $T > 0$ there is a radius $b > 0$ bounding $|\eta(\tau)| \le b$ on $[0, T]$ on whose
+cylinder `abCylinder T 0 b` the nonlinearity $f$ satisfies a sub-critical joint Lipschitz bound
+with $L_2 < B(\alpha) / (1 - \alpha)$. Then there exists a global solution $\omega$ of the
+Atangana–Baleanu–Caputo initial value problem on $[0, \infty)$ satisfying
+$|\omega(\tau)| < \eta(\tau)$ for all $\tau \ge 0$, unique on every compact interval $[0, T]$
+($T > 0$). -/
+theorem exists_global_abCFDESolution_of_comparison_on_bound
     {B : ℝ → ℝ} {α ω₀ u₀ : ℝ} {f g : ℝ → ℝ → ℝ} {η : ℝ → ℝ}
     (hα0 : 0 < α) (hα1 : α < 1) (hB : 0 < B α) (hf0 : f 0 ω₀ = 0)
     (hfg : ∀ τ ≥ 0, ∀ x : ℝ, |f τ x| ≤ g τ |x|)
     (hη : IsGlobalABCFDESolution B α g u₀ η) (hinit : |ω₀| < u₀)
-    (hf_lip : ∀ T > 0, ∀ b > 0, ∃ L₁ L₂ : ℝ, L₂ < B α / (1 - α) ∧
-      ∀ p ∈ abCylinder T 0 b, ∀ q ∈ abCylinder T 0 b,
-        |f p.1 p.2 - f q.1 q.2| ≤ L₁ * |p.1 - q.1| + L₂ * |p.2 - q.2|) :
+    (hf_lip : ∀ T > 0, ∃ b > 0, (∀ τ ∈ Icc 0 T, |η τ| ≤ b) ∧
+      ∃ L₁ L₂ : ℝ, L₂ < B α / (1 - α) ∧
+        ∀ p ∈ abCylinder T 0 b, ∀ q ∈ abCylinder T 0 b,
+          |f p.1 p.2 - f q.1 q.2| ≤ L₁ * |p.1 - q.1| + L₂ * |p.2 - q.2|) :
     ∃ ω : ℝ → ℝ,
       IsGlobalABCFDESolution B α f ω₀ ω ∧
         (∀ τ ≥ 0, |ω τ| < η τ) ∧
@@ -361,8 +369,7 @@ theorem exists_global_abCFDESolution_of_comparison
     intro n
     let T_n : ℝ := (n : ℝ) + 1
     have hTn_pos : 0 < T_n := by dsimp [T_n]; positivity
-    obtain ⟨R_n, hRn_pos, hRn_bd⟩ := eta_bound_on_Icc hTn_pos hη hinit
-    obtain ⟨L₁, L₂, hL₂, hlip⟩ := hf_lip T_n hTn_pos R_n hRn_pos
+    obtain ⟨R_n, hRn_pos, hRn_bd, L₁, L₂, hL₂, hlip⟩ := hf_lip T_n hTn_pos
     let fExt : ℝ → ℝ → ℝ := fun τ x ↦ f τ (abClamp 0 R_n x)
     have hfExt0 : fExt 0 ω₀ = 0 := by
       have h0_mem : (0 : ℝ) ∈ Icc 0 T_n := ⟨le_rfl, hTn_pos.le⟩
@@ -405,7 +412,7 @@ theorem exists_global_abCFDESolution_of_comparison
     intro m n hmn
     have hm_pos : 0 < (m : ℝ) + 1 := by positivity
     have hm_le : (m : ℝ) + 1 ≤ (n : ℝ) + 1 := by exact_mod_cast Nat.succ_le_succ hmn
-    exact eqOn_of_comparison_of_locallyLipschitz hm_pos hα0 hα1 hB hfg hη hinit hf_lip
+    exact eqOn_of_comparison_of_boundLipschitz hm_pos hα0 hα1 hB hfg hη hinit hf_lip
       (hω_sol m) ((hω_sol n).mono hm_pos.le hm_le)
   let ω : ℝ → ℝ := fun τ ↦ ω_sol (Nat.floor (max τ 0)) τ
   have hω_eqOn : ∀ T > 0, EqOn (ω_sol (Nat.floor T)) ω (Icc 0 T) := by
@@ -426,8 +433,33 @@ theorem exists_global_abCFDESolution_of_comparison
       rw [max_eq_left hτ]
       exact ⟨hτ, (Nat.lt_floor_add_one τ).le⟩
     exact hω_lt (Nat.floor (max τ 0)) τ hτ_mem
-  · exact eqOn_of_comparison_of_locallyLipschitz hT hα0 hα1 hB hfg hη hinit hf_lip
+  · exact eqOn_of_comparison_of_boundLipschitz hT hα0 hα1 hB hfg hη hinit hf_lip
       hv (hω_glob T hT)
+
+/-- Sharp repaired Theorem 6.2: assume $0 < \alpha < 1$, $B(\alpha) > 0$,
+$f(0, \omega_0) = 0$, $|f(\tau, x)| \le g(\tau, |x|)$ for all $\tau \ge 0$ and $x \in \mathbb{R}$,
+$\eta$ is a global solution of ${}^{\mathrm{ABC}}_0 \mathcal{D}_\tau^\alpha u = g(\tau, u)$ with
+$u(0) = u_0 > |\omega_0|$, and $f$ satisfies a sub-critical joint Lipschitz condition on every
+compact cylinder `abCylinder T 0 b` ($T > 0$, $b > 0$) with $L_2 < B(\alpha) / (1 - \alpha)$.
+Then there exists a global solution $\omega$ of the Atangana–Baleanu–Caputo initial value problem
+on $[0, \infty)$ satisfying $|\omega(\tau)| < \eta(\tau)$ for all $\tau \ge 0$, unique on every
+compact interval $[0, T]$ ($T > 0$). -/
+theorem exists_global_abCFDESolution_of_comparison
+    {B : ℝ → ℝ} {α ω₀ u₀ : ℝ} {f g : ℝ → ℝ → ℝ} {η : ℝ → ℝ}
+    (hα0 : 0 < α) (hα1 : α < 1) (hB : 0 < B α) (hf0 : f 0 ω₀ = 0)
+    (hfg : ∀ τ ≥ 0, ∀ x : ℝ, |f τ x| ≤ g τ |x|)
+    (hη : IsGlobalABCFDESolution B α g u₀ η) (hinit : |ω₀| < u₀)
+    (hf_lip : ∀ T > 0, ∀ b > 0, ∃ L₁ L₂ : ℝ, L₂ < B α / (1 - α) ∧
+      ∀ p ∈ abCylinder T 0 b, ∀ q ∈ abCylinder T 0 b,
+        |f p.1 p.2 - f q.1 q.2| ≤ L₁ * |p.1 - q.1| + L₂ * |p.2 - q.2|) :
+    ∃ ω : ℝ → ℝ,
+      IsGlobalABCFDESolution B α f ω₀ ω ∧
+        (∀ τ ≥ 0, |ω τ| < η τ) ∧
+        ∀ T > 0, ∀ v : ℝ → ℝ, IsABCFDESolutionOn B α T f ω₀ v → EqOn v ω (Icc 0 T) := by
+  refine exists_global_abCFDESolution_of_comparison_on_bound hα0 hα1 hB hf0 hfg hη hinit
+    fun T hT ↦ ?_
+  obtain ⟨R, hR_pos, hR_bd⟩ := eta_bound_on_Icc hT hη hinit
+  exact ⟨R, hR_pos, hR_bd, hf_lip T hT R hR_pos⟩
 
 end RepairedGlobalExistence
 

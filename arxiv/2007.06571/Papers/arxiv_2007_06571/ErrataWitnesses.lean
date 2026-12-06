@@ -65,7 +65,7 @@ and Section 7):
 
 ## Source correspondence
 
-- `InverseCubicIteration.tex`, Section 4 (The order of the method),
+- `InverseCubicIteration.tex`, Section 4 (The order of the method, Equation `(5)`),
   Figure 1, Section 5 (The cost of the method), and Section 7 (Multiple roots and infinite
   derivatives).
 
@@ -74,7 +74,7 @@ and Section 7):
 See `README.md#formalization-notes` for full mathematical context on all five items.
 -/
 
-@[expose] public section
+public section
 
 open Filter Topology
 open scoped Real
@@ -160,7 +160,7 @@ private lemma iteratedDeriv4_poly4 (a b c : ℝ) :
 /-- Printed asymptotic error coefficient formula
 `(f⁽⁴⁾(r) f''(r) - 10 f'(r) f''(r) f'''(r) + 15 f''(r)³) / (24 f'(r)³)`, which prints
 `f''(r)` instead of `f'(r)²` in the leading numerator term. -/
-noncomputable def printedAsymptoticErrorCoeff (f : ℝ → ℝ) (r : ℝ) : ℝ :=
+@[expose] noncomputable def printedAsymptoticErrorCoeff (f : ℝ → ℝ) (r : ℝ) : ℝ :=
   (iteratedDeriv 4 f r * iteratedDeriv 2 f r -
     10 * deriv f r * iteratedDeriv 2 f r * iteratedDeriv 3 f r +
     15 * iteratedDeriv 2 f r ^ 3) / (24 * deriv f r ^ 3)
@@ -175,7 +175,7 @@ theorem printedAsymptoticErrorCoeff_def (f : ℝ → ℝ) (r : ℝ) :
 
 /-- Smooth witness `f(x) = x + x ^ 4` separating `printedAsymptoticErrorCoeff` (`0`) from the true
 ICI asymptotic error constant `asymptoticErrorConst` (`1`) at `r = 0`. -/
-def quarticPerturbedLinear (x : ℝ) : ℝ := x + x ^ 4
+@[expose] def quarticPerturbedLinear (x : ℝ) : ℝ := x + x ^ 4
 
 /-- Definitional unfolding of `quarticPerturbedLinear`. -/
 theorem quarticPerturbedLinear_def (x : ℝ) : quarticPerturbedLinear x = x + x ^ 4 := rfl
@@ -454,7 +454,7 @@ theorem iciPairOrbit_quarticPerturbedLinear_exact_order {x₀ x₁ : ℝ}
 
 /-- Smooth witness `f(x) = 2 * x + x ^ 4` (`f(0) = 0`, `f'(0) = 2`) distinguishing
 iterate-normalized residual limits (`1`) from residual-to-residual limits (`1 / 16`). -/
-def scaledQuarticWitness (x : ℝ) : ℝ := 2 * x + x ^ 4
+@[expose] def scaledQuarticWitness (x : ℝ) : ℝ := 2 * x + x ^ 4
 
 /-- Definitional unfolding of `scaledQuarticWitness`. -/
 theorem scaledQuarticWitness_def (x : ℝ) : scaledQuarticWitness x = 2 * x + x ^ 4 := rfl
@@ -549,7 +549,7 @@ theorem erratum_residualDenominator_disproof :
 /-! ### 3. Section 4 Prose Benchmark vs Figure 1 Caption -/
 
 /-- Prose exponential benchmark function `f(x) = (x ^ 2 + 1) * exp (-x) - 1 / 3`. -/
-noncomputable def proseBenchmarkFun (x : ℝ) : ℝ :=
+@[expose] noncomputable def proseBenchmarkFun (x : ℝ) : ℝ :=
   (x ^ 2 + 1) * Real.exp (-x) - 1 / 3
 
 /-- Definitional unfolding of `proseBenchmarkFun`. -/

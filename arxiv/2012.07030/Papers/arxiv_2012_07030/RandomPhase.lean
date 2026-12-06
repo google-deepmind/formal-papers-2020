@@ -149,7 +149,7 @@ theorem avgRandomPhaseRate_eq_expectation_terms (M N : ℕ) (c : Fin K → ℝ) 
   rw [avgRandomPhaseRate_def, avgRandomPhaseSinr_eq_expectation_terms _ _ _ _ _ _ _ _ haNt hhbar k]
 
 /-- Asymptotic random-phase SINR ($\mathrm{SINR}_k^{(\mathrm{rm})}$ in Section III, Corollary 4,
-Eq. (14), line 252). -/
+Eq. (14), `IRS_direct_links_final.tex:249-254`). -/
 def randomPhaseSinr (M : ℕ) (δ : ℝ) (α p : Fin K → ℝ) (k : Fin K) : ℝ :=
   (p k * α k * ((M : ℝ) * (2 * δ ^ 2 + 2 * δ + 1) + 2 * δ + 1)) /
     (∑ i ∈ Finset.univ.erase k, p i * α i * ((M : ℝ) * δ ^ 2 + 2 * δ + 1))
@@ -176,7 +176,7 @@ theorem randomPhaseSinr_nonneg {M : ℕ} {δ : ℝ} {α p : Fin K → ℝ}
   exact div_nonneg hnum hden
 
 /-- Asymptotic random-phase ergodic data rate ($R_k^{(\mathrm{rm})}$ in Section III, Corollary 4,
-line 250). -/
+`IRS_direct_links_final.tex:249-254`). -/
 def randomPhaseRate (M : ℕ) (δ : ℝ) (α p : Fin K → ℝ) (k : Fin K) : ℝ :=
   Real.logb 2 (1 + randomPhaseSinr M δ α p k)
 
@@ -390,7 +390,8 @@ theorem tendsto_avgRandomPhaseRate_along {M : ℕ} (hM : 0 < M) {β δ : ℝ} (�
   simp_rw [avgRandomPhaseRate_def, randomPhaseRate_def]
   exact hlog.tendsto.comp (tendsto_const_nhds.add hsinr)
 
-/-- **Section III, Corollary 4 (Random Phase Shifts $N \to \infty$ SINR Limit, lines 250–255)**:
+/-- **Section III, Corollary 4, Eq. (14) (`IRS_direct_links_final.tex:249-256`, Random Phase Shifts
+$N \to \infty$ SINR Limit)**:
 As $N \to \infty$, `avgRandomPhaseSinr` converges to $\mathrm{SINR}_k^{(\mathrm{rm})}$
 (`randomPhaseSinr`). -/
 theorem tendsto_avgRandomPhaseSinr_atTop {M : ℕ} (hM : 0 < M) {β δ : ℝ} (σSq : ℝ)
@@ -405,8 +406,8 @@ theorem tendsto_avgRandomPhaseSinr_atTop {M : ℕ} (hM : 0 < M) {β δ : ℝ} (�
       atTop (nhds (randomPhaseSinr M δ α p k)) :=
   tendsto_avgRandomPhaseSinr_along hM σSq γ hβ hδ hαk hε hden tendsto_id hhbar
 
-/-- **Section III, Corollary 4 (Random Phase Shifts $N \to \infty$ Ergodic Rate Limit,
-lines 250–255)**:
+/-- **Section III, Corollary 4, Eq. (14) (`IRS_direct_links_final.tex:249-256`, Random Phase Shifts
+$N \to \infty$ Ergodic Rate Limit)**:
 As $N \to \infty$, `avgRandomPhaseRate` converges to $R_k^{(\mathrm{rm})}$ (`randomPhaseRate`). -/
 theorem tendsto_avgRandomPhaseRate_atTop {M : ℕ} (hM : 0 < M) {β δ : ℝ} (σSq : ℝ)
     {α ε : Fin K → ℝ} (γ : Fin K → ℝ) {p : Fin K → ℝ} {k : Fin K}
@@ -421,7 +422,8 @@ theorem tendsto_avgRandomPhaseRate_atTop {M : ℕ} (hM : 0 < M) {β δ : ℝ} (�
       atTop (nhds (randomPhaseRate M δ α p k)) :=
   tendsto_avgRandomPhaseRate_along hM σSq γ hβ hδ hα hαk hε hp hden tendsto_id hhbar
 
-/-- **Section III, Corollary 4 (USPA Square-Array $N = S^2 \to \infty$ SINR Limit)**:
+/-- **Section III, Corollary 4, Eq. (14) (`IRS_direct_links_final.tex:249-256`, USPA Square-Array
+$N = S^2 \to \infty$ SINR Limit)**:
 For USPA LoS steering vectors `losUserRisVec` with $N = S^2$ elements and distinct spatial
 frequencies modulo $2\pi$ between user $k$ and each interfering user $i \neq k$, the random-phase
 expectation-substituted SINR converges to `randomPhaseSinr` as $S \to \infty$. -/
@@ -446,7 +448,8 @@ theorem tendsto_avgRandomPhaseSinr_uspa_atTop {M : ℕ} (hM : 0 < M) {β δ : �
   simpa only [Nat.cast_pow] using tendsto_norm_sq_hermInner_losUserRisVec_div_atTop
     d lam (φkr_a k) (φkr_e k) (φkr_a i) (φkr_e i) (hdiff i hi)
 
-/-- **Section III, Corollary 4 (USPA Square-Array $N = S^2 \to \infty$ Ergodic Rate Limit)**:
+/-- **Section III, Corollary 4, Eq. (14) (`IRS_direct_links_final.tex:249-256`, USPA Square-Array
+$N = S^2 \to \infty$ Ergodic Rate Limit)**:
 Under the USPA model with distinct spatial frequencies modulo $2\pi$ for $i \neq k$,
 `avgRandomPhaseRate` converges to `randomPhaseRate` ($R_k^{(\mathrm{rm})}$) as $S \to \infty$. -/
 theorem tendsto_avgRandomPhaseRate_uspa_atTop {M : ℕ} (hM : 0 < M) {β δ : ℝ} (σSq : ℝ)
@@ -471,6 +474,129 @@ theorem tendsto_avgRandomPhaseRate_uspa_atTop {M : ℕ} (hM : 0 < M) {β δ : �
   simpa only [Nat.cast_pow] using tendsto_norm_sq_hermInner_losUserRisVec_div_atTop
     d lam (φkr_a k) (φkr_e k) (φkr_a i) (φkr_e i) (hdiff i hi)
 
+/-- **Sharpness of Spatial Decorrelation for Corollary 4 (`IRS_direct_links_final.tex:249-256`)**:
+In a two-user Rician system ($\varepsilon_j > 0$) where both users share identical USPA AoAs,
+$|\bar{\mathbf{h}}_k^H \bar{\mathbf{h}}_i|^2 = N^2$, so `avgRandomPhaseSinr` converges as
+$N \to \infty$ to a limit strictly smaller than `randomPhaseSinr` (Eq. (14)). -/
+theorem tendsto_avgRandomPhaseSinr_sameAngles_lt {M : ℕ} (hM : 0 < M) {β δ : ℝ} (σSq : ℝ)
+    {α ε : Fin 2 → ℝ} (γ : Fin 2 → ℝ) {p : Fin 2 → ℝ} (d lam φa φe : ℝ) (k : Fin 2)
+    (hβ : 0 < β) (hδ : 0 ≤ δ) (hα : ∀ j, 0 < α j) (hε : ∀ j, 0 < ε j) (hp : ∀ j, 0 < p j) :
+    ∃ L : ℝ, L < randomPhaseSinr M δ α p k ∧
+      Tendsto (fun N : ℕ ↦ avgRandomPhaseSinr M N
+          (fun j ↦ cascadedScale β (α j) δ (ε j)) δ σSq ε γ p
+          (fun _ ↦ hermInner (losUserRisVec d lam φa φe N) (losUserRisVec d lam φa φe N)) k)
+        atTop (nhds L) := by
+  let ck (j : Fin 2) : ℝ := cascadedScale β (α j) δ (ε j)
+  let i₀ : Fin 2 := k + 1
+  have herase : (Finset.univ : Finset (Fin 2)).erase k = {i₀} := by
+    fin_cases k <;> decide
+  have hck_mul (j : Fin 2) : ck j * (ε j + 1) = (β / (δ + 1)) * α j := by
+    dsimp only [ck]; rw [cascadedScale_def]
+    have hεj : ε j + 1 ≠ 0 := by linarith [hε j]
+    have hδ1 : δ + 1 ≠ 0 := by linarith
+    field_simp
+  have hck_pos (j : Fin 2) : 0 < ck j := by
+    dsimp only [ck]; rw [cascadedScale_def]
+    have hαj := hα j; have hεj := hε j
+    positivity
+  let A₂ : ℝ := (M : ℝ) * ck k ^ 2 * (ε k + 1) ^ 2 *
+    ((M : ℝ) * (2 * δ ^ 2 + 2 * δ + 1) + 2 * δ + 1)
+  let B₂ : ℝ := (M : ℝ) * ck k * ck i₀ * (ε k + 1) * (ε i₀ + 1) * ((M : ℝ) * δ ^ 2 + 2 * δ + 1)
+  let B_h : ℝ := (M : ℝ) ^ 2 * ck k * ck i₀ * ε k * ε i₀ * (δ + 1) ^ 2
+  have hMpos : (0 : ℝ) < (M : ℝ) := Nat.cast_pos.mpr hM
+  have hA₂pos : 0 < p k * A₂ := by
+    have hpk := hp k; have hckk := hck_pos k; have hεk := hε k; positivity
+  have hB₂pos : 0 < p i₀ * B₂ := by
+    have hpi := hp i₀; have hckk := hck_pos k; have hcki := hck_pos i₀
+    have hεk := hε k; have hεi := hε i₀; positivity
+  have hBhpos : 0 < p i₀ * B_h := by
+    have hpi := hp i₀; have hckk := hck_pos k; have hcki := hck_pos i₀
+    have hεk := hε k; have hεi := hε i₀; positivity
+  have hinner (N : ℕ) :
+      hermInner (losUserRisVec d lam φa φe N) (losUserRisVec d lam φa φe N) = (N : ℂ) := by
+    simpa only [losUserRisVec_def] using hermInner_uspaSteeringVec_self d lam φa φe N
+  have hnorm1 : Tendsto (fun N : ℕ ↦ ‖(N : ℂ)‖ ^ 2 / (N : ℝ) ^ 2) atTop (nhds 1) := by
+    refine tendsto_const_nhds.congr' ?_
+    filter_upwards [eventually_gt_atTop 0] with N hN
+    have hNne : (N : ℝ) ≠ 0 := (Nat.cast_pos.mpr hN).ne'
+    simp [div_self (pow_ne_zero 2 hNne)]
+  have hint_lim :
+      Tendsto (fun N : ℕ ↦ avgInterferenceTerm M N (ck k) (ck i₀) δ (ε k) (ε i₀) (γ k) (γ i₀)
+        (N : ℂ) / (N : ℝ) ^ 2) atTop (nhds (B₂ + B_h)) := by
+    let B₁ : ℝ := -((M : ℝ) ^ 2 * ck k * ck i₀ * δ ^ 2 * ε k * ε i₀) +
+      (M : ℝ) * ck k * δ * ε k * (ck i₀ * (2 * (M : ℝ)) + γ i₀) +
+      (M : ℝ) * ck i₀ * δ * ε i₀ * (ck k * (2 * (M : ℝ)) + γ k) +
+      (M : ℝ) ^ 2 * ck k * ck i₀ * (2 * δ + ε i₀ + ε k + 1) +
+      (M : ℝ) * (ck i₀ * γ k * (δ + ε i₀ + 1) + ck k * γ i₀ * (δ + ε k + 1))
+    let B₀ : ℝ := (M : ℝ) * (γ i₀ * γ k)
+    have hrew : (fun N : ℕ ↦ avgInterferenceTerm M N (ck k) (ck i₀) δ (ε k) (ε i₀) (γ k) (γ i₀)
+        (N : ℂ) / (N : ℝ) ^ 2) =ᶠ[atTop]
+        fun N : ℕ ↦ B₂ + B_h * (‖(N : ℂ)‖ ^ 2 / (N : ℝ) ^ 2) +
+          B₁ * ((N : ℝ))⁻¹ + B₀ * (((N : ℝ))⁻¹) ^ 2 := by
+      filter_upwards [eventually_gt_atTop 0] with N hN
+      have hNne : (N : ℝ) ≠ 0 := (Nat.cast_pos.mpr hN).ne'
+      dsimp only [B₂, B_h, B₁, B₀]
+      rw [avgInterferenceTerm_def, Complex.norm_natCast]
+      field_simp; ring
+    rw [tendsto_congr' hrew]
+    have hinv : Tendsto (fun N : ℕ ↦ ((N : ℝ))⁻¹) atTop (nhds 0) :=
+      tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop
+    have h1 : Tendsto (fun N : ℕ ↦ B₂ + B_h * (‖(N : ℂ)‖ ^ 2 / (N : ℝ) ^ 2) +
+        B₁ * ((N : ℝ))⁻¹ + B₀ * (((N : ℝ))⁻¹) ^ 2) atTop
+        (nhds (B₂ + B_h * 1 + B₁ * 0 + B₀ * 0 ^ 2)) :=
+      (((tendsto_const_nhds.add (tendsto_const_nhds.mul hnorm1)).add
+        (tendsto_const_nhds.mul hinv)).add (tendsto_const_nhds.mul (hinv.pow 2)))
+    simpa only [mul_one, mul_zero, add_zero, zero_pow two_ne_zero] using h1
+  have hrew_sinr : (fun N : ℕ ↦ avgRandomPhaseSinr M N ck δ σSq ε γ p
+      (fun _ ↦ hermInner (losUserRisVec d lam φa φe N) (losUserRisVec d lam φa φe N)) k) =ᶠ[atTop]
+      fun N : ℕ ↦ (p k * (avgSignalTerm M N (ck k) δ (ε k) (γ k) / (N : ℝ) ^ 2)) /
+        (p i₀ * (avgInterferenceTerm M N (ck k) (ck i₀) δ (ε k) (ε i₀) (γ k) (γ i₀)
+          (N : ℂ) / (N : ℝ) ^ 2) +
+          σSq * (avgNoiseTerm M N (ck k) δ (ε k) (γ k) / (N : ℝ) ^ 2)) := by
+    filter_upwards [eventually_gt_atTop 0] with N hN
+    have hN2 : (N : ℝ) ^ 2 ≠ 0 := pow_ne_zero 2 (Nat.cast_pos.mpr hN).ne'
+    rw [avgRandomPhaseSinr_def, herase, Finset.sum_singleton, hinner N,
+      ← div_div_div_cancel_right₀ hN2, mul_div_assoc]
+    congr 1
+    rw [add_div, mul_div_assoc]
+    congr 1
+    exact mul_div_assoc _ _ _
+  have hnum := tendsto_const_nhds (x := p k).mul
+    (tendsto_avgSignalTerm_div_sq_along M (ck k) δ (ε k) (γ k) tendsto_id)
+  have hnoise := tendsto_const_nhds (x := σSq).mul
+    (tendsto_avgNoiseTerm_div_sq_along M (ck k) δ (ε k) (γ k) tendsto_id)
+  have hden := (tendsto_const_nhds (x := p i₀).mul hint_lim).add hnoise
+  have hden_val : p i₀ * (B₂ + B_h) + σSq * 0 = p i₀ * B₂ + p i₀ * B_h := by ring
+  have hden_ne : p i₀ * (B₂ + B_h) + σSq * 0 ≠ 0 := by rw [hden_val]; linarith
+  refine ⟨(p k * A₂) / (p i₀ * B₂ + p i₀ * B_h), ?_, ?_⟩
+  · have hscale : (M : ℝ) * (β / (δ + 1)) ^ 2 * α k ≠ 0 := by
+      have hδ1 : δ + 1 ≠ 0 := by linarith
+      exact mul_ne_zero (mul_ne_zero hMpos.ne' (pow_ne_zero 2 (div_ne_zero hβ.ne' hδ1)))
+        (hα k).ne'
+    have hrm_eq : randomPhaseSinr M δ α p k = (p k * A₂) / (p i₀ * B₂) := by
+      rw [randomPhaseSinr_def, herase, Finset.sum_singleton, ← mul_div_mul_left _ _ hscale]
+      congr 1
+      · dsimp only [A₂]; calc
+          (M : ℝ) * (β / (δ + 1)) ^ 2 * α k *
+              (p k * α k * ((M : ℝ) * (2 * δ ^ 2 + 2 * δ + 1) + 2 * δ + 1))
+            = p k * ((M : ℝ) * (ck k * (ε k + 1)) ^ 2 *
+                ((M : ℝ) * (2 * δ ^ 2 + 2 * δ + 1) + 2 * δ + 1)) := by rw [hck_mul k]; ring
+          _ = p k * ((M : ℝ) * ck k ^ 2 * (ε k + 1) ^ 2 *
+                ((M : ℝ) * (2 * δ ^ 2 + 2 * δ + 1) + 2 * δ + 1)) := by ring
+      · dsimp only [B₂]; calc
+          (M : ℝ) * (β / (δ + 1)) ^ 2 * α k *
+              (p i₀ * α i₀ * ((M : ℝ) * δ ^ 2 + 2 * δ + 1))
+            = p i₀ * ((M : ℝ) * (ck k * (ε k + 1)) * (ck i₀ * (ε i₀ + 1)) *
+                ((M : ℝ) * δ ^ 2 + 2 * δ + 1)) := by rw [hck_mul k, hck_mul i₀]; ring
+          _ = p i₀ * ((M : ℝ) * ck k * ck i₀ * (ε k + 1) * (ε i₀ + 1) *
+                ((M : ℝ) * δ ^ 2 + 2 * δ + 1)) := by ring
+    rw [hrm_eq]
+    exact div_lt_div_of_pos_left hA₂pos hB₂pos (by linarith)
+  · rw [tendsto_congr' hrew_sinr]
+    have hlim := hnum.div hden hden_ne
+    rw [hden_val] at hlim
+    exact hlim
+
 end Corollary4Limits
 
 /-! ### 3. Corollary 5: Two-User Random-Phase Threshold vs. Non-RIS Massive MIMO -/
@@ -482,8 +608,8 @@ private lemma sum_erase_fin_two {α : Type*} [AddCommMonoid α] (k : Fin 2) (v :
   rw [Finset.sum_const, Finset.card_erase_of_mem (Finset.mem_univ k),
     Finset.card_univ, Fintype.card_fin, one_nsmul]
 
-/-- **Section III, Corollary 5, Eq. (15)
-(Random-Phase SINR Threshold vs. Non-RIS Massive MIMO)**:
+/-- **Section III, Corollary 5, Eq. (15) (`IRS_direct_links_final.tex:258-263`, Random-Phase SINR
+Threshold vs. Non-RIS Massive MIMO)**:
 In the two-user symmetric regime ($K = 2$, $\alpha_1 = \alpha_2 = \alpha > 0$,
 $\gamma_1 = \gamma_2 = \gamma > 0$, $p_1 = p_2 = p > 0$, $\sigma^2 > 0$, $\delta > 0$, $M > 1$),
 $\mathrm{SINR}_k^{(\mathrm{rm})} > \mathrm{SINR}_k^{(\mathrm{w})}$ holds if and only if
@@ -515,7 +641,8 @@ theorem randomPhaseSinr_gt_withoutRisSinr_iff {M : ℕ} (hM : 1 < M)
   rw [hrew, div_lt_div_iff₀ hσ hdenR]
   exact ⟨fun h ↦ by linarith, fun h ↦ by linarith⟩
 
-/-- **Section III, Corollary 5 (Random-Phase Ergodic Rate Threshold)**:
+/-- **Section III, Corollary 5, Eq. (15) (`IRS_direct_links_final.tex:258-263`, Random-Phase
+Ergodic Rate Threshold)**:
 Under the hypotheses of Corollary 5, $R_k^{(\mathrm{rm})} > R_k^{(\mathrm{w})}$ holds if and only
 if Eq. (15) holds. -/
 theorem randomPhaseRate_gt_withoutRisRate_iff {M : ℕ} (hM : 1 < M)
@@ -536,6 +663,25 @@ theorem randomPhaseRate_gt_withoutRisRate_iff {M : ℕ} (hM : 1 < M)
     rw [randomPhaseSinr_def, sum_erase_fin_two]; positivity
   rw [Real.logb_lt_logb_iff (by norm_num) hWpos hRMpos, add_lt_add_iff_left,
     randomPhaseSinr_gt_withoutRisSinr_iff hM hα hγ hp hσ hδ k]
+
+/-- **Sharpness at $\delta = 0$ for Corollary 5, Eq. (15) (`IRS_direct_links_final.tex:258-263`)**:
+When $\delta = 0$, the denominator $\delta^2(M^2 - M)$ in Eq. (15) vanishes, yet
+$\mathrm{SINR}_k^{(\mathrm{w})} < \mathrm{SINR}_k^{(\mathrm{rm})}$ holds unconditionally for all
+$M > 0, \alpha > 0, \gamma > 0, p > 0, \sigma^2 > 0$. -/
+theorem withoutRisSinr_lt_randomPhaseSinr_at_zero_delta {M : ℕ} (hM : 0 < M)
+    {α γ p σSq : ℝ} (hα : 0 < α) (hγ : 0 < γ) (hp : 0 < p) (hσ : 0 < σSq) (k : Fin 2) :
+    withoutRisSinr M σSq (fun _ : Fin 2 ↦ γ) (fun _ : Fin 2 ↦ p) k <
+      randomPhaseSinr M 0 (fun _ : Fin 2 ↦ α) (fun _ : Fin 2 ↦ p) k := by
+  have hM0 : (0 : ℝ) < (M : ℝ) := Nat.cast_pos.mpr hM
+  rw [withoutRisSinr_def, randomPhaseSinr_def, sum_erase_fin_two, sum_erase_fin_two]
+  have hdenW : 0 < p * γ + σSq := by positivity
+  have hdenRM : 0 < p * α * ((M : ℝ) * (0 : ℝ) ^ 2 + 2 * 0 + 1) := by norm_num; positivity
+  rw [div_lt_div_iff₀ hdenW hdenRM, ← sub_pos]
+  have hkey : p * α * ((M : ℝ) * (2 * (0 : ℝ) ^ 2 + 2 * 0 + 1) + 2 * 0 + 1) * (p * γ + σSq) -
+      p * ((M : ℝ) + 1) * γ * (p * α * ((M : ℝ) * (0 : ℝ) ^ 2 + 2 * 0 + 1)) =
+      p * α * σSq * ((M : ℝ) + 1) := by ring
+  rw [hkey]
+  positivity
 
 end Corollary5
 

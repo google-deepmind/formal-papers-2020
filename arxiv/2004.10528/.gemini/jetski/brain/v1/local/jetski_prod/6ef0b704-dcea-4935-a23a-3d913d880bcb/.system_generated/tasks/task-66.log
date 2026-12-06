@@ -1,0 +1,6 @@
+✔ [2/5] Built Axioms (2.4s)
+✔ [4/5] Built Axioms:c.o (1.3s)
+✔ [5/5] Built axioms:exe (1.2s)
+duplicate-declarations: checked 3 local modules and 5320 dependency modules; no duplicate declarations.
+axioms: audited 169 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 1 valid PaperLib megatheorem(s).
+axioms-used: ["propext","Classical.choice","Quot.sound","PaperLib.Chebyshev.cullyHugill_dudek_theta_lt_add_two_thirds"]

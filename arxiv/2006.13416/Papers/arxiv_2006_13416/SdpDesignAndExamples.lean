@@ -44,7 +44,8 @@ and noise-only monotonicity `main.tex:1388-1521`) of Katewa, Anguluri, and Pasqu
     `swingSampledAttackMatrix`, `swingContinuousStateMatrix_mul_sampledAttackMatrix`,
     `simSampleTime`, `simHorizon`.
   - Three IEEE 39-bus privacy mechanisms $\mathcal{M}^{(0)}, \mathcal{M}^{(1)}, \mathcal{M}^{(2)}$
-    (`simMech₂_0`, `simMech₃_0`, `simMech₂_1`, `simMech₃_1`, `simMech₂_2`, `simMech₃_2`) and
+    (`simMech₂Case0`, `simMech₃Case0`, `simMech₂Case1`, `simMech₃Case1`,
+    `simMech₂Case2`, `simMech₃Case2`) and
     certified privacy ordering $\mathcal{M}^{(2)} \ge \mathcal{M}^{(1)} \ge \mathcal{M}^{(0)}$
     (`simExample_mechanism_chain`).
   - Noise-only $\sigma$-parameterized mechanisms `simNoiseOnlyMech₂`, `simNoiseOnlyMech₃` with
@@ -168,7 +169,7 @@ theorem privTraceWeight_posSemidef {n p m : Type*}
   simpa only [conjTranspose_eq_transpose_of_trivial] using
     (Matrix.posSemidef_conjTranspose_mul_self (mech.S * C).pinv)
 
-/-- **Section 5.1 Lemma 5.4 (privacy constraint, `main.tex:1350-1363`)**: if $C_i$ has full row
+/-- **Lemma 5.4 (SDP privacy trace decomposition, `main.tex:1339-1363`)**: if $C_i$ has full row
 rank and $\Sigma_{v_i} > 0$, then
 $\mathrm{Tr}(\Sigma_{e_i}) = g_i + T \cdot \mathrm{Tr}(G_i \Sigma_{\tilde{r}_i})$. -/
 theorem sdpTraceLemma_privacy {n p m : Type*}
@@ -363,7 +364,7 @@ private lemma trace_proj_mul_one_kronecker {T : ℕ} {n₁ : Type*} [Fintype n�
       _ = ∑ t : Fin T, ∑ i : n₁, ∑ j : n₁, P₁ (t, i) (t, j) * A j i := Finset.sum_comm
   exact hL.trans hR.symm
 
-/-- **Section 5.1 Lemma 5.4 (SNR pseudoinverse objective, `main.tex:1340-1353`, `1365-1375`)**:
+/-- **Lemma 5.4 (SDP SNR pseudoinverse trace decomposition, `main.tex:1339-1375`)**:
 if $F(I)$ and $C_j$ ($j \in \mathcal{S}_{-1}$) have full row rank, $\Sigma_{v_j} > 0$, and $M$ is
 an elimination matrix, then
 $\mathrm{Tr}(\Lambda^+) = l_1 + \mathrm{Tr}(L_1 \Sigma_{\tilde{r}_{-1}})$. -/
@@ -986,7 +987,7 @@ private lemma selectPrefixRows_vecMul_injective {m p : ℕ} (hmp : m ≤ p) :
 
 /-- Case 0 privacy mechanism $\mathcal{M}_2^{(0)}$ for Subsystem 2 ($S_2 = I_8$,
 $\Sigma_{\tilde{r}_2} = 0$, `main.tex:1414-1418`). -/
-noncomputable def simMech₂_0 : PrivacyMechanism (Fin 8) (Fin 8) where
+noncomputable def simMech₂Case0 : PrivacyMechanism (Fin 8) (Fin 8) where
   S := 1
   covRTil := 0
   hS := fun _ _ h ↦ by simpa [one_vecMul] using h
@@ -994,7 +995,7 @@ noncomputable def simMech₂_0 : PrivacyMechanism (Fin 8) (Fin 8) where
 
 /-- Case 0 privacy mechanism $\mathcal{M}_3^{(0)}$ for Subsystem 3 ($S_3 = I_6$,
 $\Sigma_{\tilde{r}_3} = 0$, `main.tex:1414-1418`). -/
-noncomputable def simMech₃_0 : PrivacyMechanism (Fin 6) (Fin 6) where
+noncomputable def simMech₃Case0 : PrivacyMechanism (Fin 6) (Fin 6) where
   S := 1
   covRTil := 0
   hS := fun _ _ h ↦ by simpa [one_vecMul] using h
@@ -1002,11 +1003,11 @@ noncomputable def simMech₃_0 : PrivacyMechanism (Fin 6) (Fin 6) where
 
 /-- Case 1 privacy mechanism $\mathcal{M}_2^{(1)}$ for Subsystem 2 ($S_2 = I_8$,
 $\Sigma_{\tilde{r}_2} = 0$, `main.tex:1419-1420`). -/
-noncomputable def simMech₂_1 : PrivacyMechanism (Fin 8) (Fin 8) := simMech₂_0
+noncomputable def simMech₂Case1 : PrivacyMechanism (Fin 8) (Fin 8) := simMech₂Case0
 
 /-- Case 1 privacy mechanism $\mathcal{M}_3^{(1)}$ for Subsystem 3 ($S_3 = [e_1, e_2, e_3, e_4]^T$,
 $\Sigma_{\tilde{r}_3} = I_4$, `main.tex:1420-1423`). -/
-noncomputable def simMech₃_1 : PrivacyMechanism (Fin 6) (Fin 4) where
+noncomputable def simMech₃Case1 : PrivacyMechanism (Fin 6) (Fin 4) where
   S := selectPrefixRows 4 6
   covRTil := 1
   hS := selectPrefixRows_vecMul_injective (by decide : 4 ≤ 6)
@@ -1014,7 +1015,7 @@ noncomputable def simMech₃_1 : PrivacyMechanism (Fin 6) (Fin 4) where
 
 /-- Case 2 privacy mechanism $\mathcal{M}_2^{(2)}$ for Subsystem 2
 ($S_2 = [e_1, \dots, e_6]^T$, $\Sigma_{\tilde{r}_2} = I_6$, `main.tex:1424-1428`). -/
-noncomputable def simMech₂_2 : PrivacyMechanism (Fin 8) (Fin 6) where
+noncomputable def simMech₂Case2 : PrivacyMechanism (Fin 8) (Fin 6) where
   S := selectPrefixRows 6 8
   covRTil := 1
   hS := selectPrefixRows_vecMul_injective (by decide : 6 ≤ 8)
@@ -1022,7 +1023,7 @@ noncomputable def simMech₂_2 : PrivacyMechanism (Fin 8) (Fin 6) where
 
 /-- Case 2 privacy mechanism $\mathcal{M}_3^{(2)}$ for Subsystem 3
 ($S_3 = [e_1, e_2, e_3, e_4]^T$, $\Sigma_{\tilde{r}_3} = I_4$, `main.tex:1424-1428`). -/
-noncomputable def simMech₃_2 : PrivacyMechanism (Fin 6) (Fin 4) := simMech₃_1
+noncomputable def simMech₃Case2 : PrivacyMechanism (Fin 6) (Fin 4) := simMech₃Case1
 
 /-- **Certified IEEE 39-bus privacy mechanism hierarchy (`main.tex:1431-1433`)**:
 $\mathcal{M}_2^{(2)} \ge \mathcal{M}_2^{(1)} \ge \mathcal{M}_2^{(0)}$ and
@@ -1033,36 +1034,36 @@ theorem simExample_mechanism_chain
     (C₂ : Matrix (Fin 8) (Fin 8) ℝ) (C₃ : Matrix (Fin 6) (Fin 6) ℝ)
     {covV₂ : Matrix (Fin 8) (Fin 8) ℝ} (hCovV₂ : covV₂.PosDef)
     {covV₃ : Matrix (Fin 6) (Fin 6) ℝ} (hCovV₃ : covV₃.PosDef) (T : ℕ) :
-    MorePrivate simMech₂_1 simMech₂_0 C₂ covV₂ T ∧
-      MorePrivate simMech₂_2 simMech₂_1 C₂ covV₂ T ∧
-      MorePrivate simMech₂_2 simMech₂_0 C₂ covV₂ T ∧
-      MorePrivate simMech₃_1 simMech₃_0 C₃ covV₃ T ∧
-      MorePrivate simMech₃_2 simMech₃_1 C₃ covV₃ T ∧
-      MorePrivate simMech₃_2 simMech₃_0 C₃ covV₃ T := by
-  have h2_10 : MorePrivate simMech₂_1 simMech₂_0 C₂ covV₂ T :=
-    MorePrivate.refl simMech₂_0 C₂ hCovV₂ T
-  have h2_21 : MorePrivate simMech₂_2 simMech₂_1 C₂ covV₂ T := by
+    MorePrivate simMech₂Case1 simMech₂Case0 C₂ covV₂ T ∧
+      MorePrivate simMech₂Case2 simMech₂Case1 C₂ covV₂ T ∧
+      MorePrivate simMech₂Case2 simMech₂Case0 C₂ covV₂ T ∧
+      MorePrivate simMech₃Case1 simMech₃Case0 C₃ covV₃ T ∧
+      MorePrivate simMech₃Case2 simMech₃Case1 C₃ covV₃ T ∧
+      MorePrivate simMech₃Case2 simMech₃Case0 C₃ covV₃ T := by
+  have h2_10 : MorePrivate simMech₂Case1 simMech₂Case0 C₂ covV₂ T :=
+    MorePrivate.refl simMech₂Case0 C₂ hCovV₂ T
+  have h2_21 : MorePrivate simMech₂Case2 simMech₂Case1 C₂ covV₂ T := by
     refine morePrivate_of_factor_and_noise_le hCovV₂ T
       (P := selectPrefixRows 6 8)
       (selectPrefixRows_vecMul_injective (by decide : 6 ≤ 8)) ?_ ?_
     · change selectPrefixRows 6 8 = selectPrefixRows 6 8 * 1
       rw [Matrix.mul_one]
-    · simp only [simMech₂_1, simMech₂_0, simMech₂_2, Matrix.mul_zero, Matrix.zero_mul,
+    · simp only [simMech₂Case1, simMech₂Case0, simMech₂Case2, Matrix.mul_zero, Matrix.zero_mul,
         Matrix.le_iff, sub_zero]
       exact Matrix.PosSemidef.one
-  have h2_20 : MorePrivate simMech₂_2 simMech₂_0 C₂ covV₂ T := h2_21.trans hCovV₂ T h2_10
-  have h3_10 : MorePrivate simMech₃_1 simMech₃_0 C₃ covV₃ T := by
+  have h2_20 : MorePrivate simMech₂Case2 simMech₂Case0 C₂ covV₂ T := h2_21.trans hCovV₂ T h2_10
+  have h3_10 : MorePrivate simMech₃Case1 simMech₃Case0 C₃ covV₃ T := by
     refine morePrivate_of_factor_and_noise_le hCovV₃ T
       (P := selectPrefixRows 4 6)
       (selectPrefixRows_vecMul_injective (by decide : 4 ≤ 6)) ?_ ?_
     · change selectPrefixRows 4 6 = selectPrefixRows 4 6 * 1
       rw [Matrix.mul_one]
-    · simp only [simMech₃_1, simMech₃_0, Matrix.mul_zero, Matrix.zero_mul,
+    · simp only [simMech₃Case1, simMech₃Case0, Matrix.mul_zero, Matrix.zero_mul,
         Matrix.le_iff, sub_zero]
       exact Matrix.PosSemidef.one
-  have h3_21 : MorePrivate simMech₃_2 simMech₃_1 C₃ covV₃ T :=
-    MorePrivate.refl simMech₃_1 C₃ hCovV₃ T
-  have h3_20 : MorePrivate simMech₃_2 simMech₃_0 C₃ covV₃ T := h3_10
+  have h3_21 : MorePrivate simMech₃Case2 simMech₃Case1 C₃ covV₃ T :=
+    MorePrivate.refl simMech₃Case1 C₃ hCovV₃ T
+  have h3_20 : MorePrivate simMech₃Case2 simMech₃Case0 C₃ covV₃ T := h3_10
   exact ⟨h2_10, h2_21, h2_20, h3_10, h3_21, h3_20⟩
 
 /-- Noise-only $\sigma$-parameterized privacy mechanism $S = I$, $\Sigma_{\tilde{r}} = \sigma^2 I$

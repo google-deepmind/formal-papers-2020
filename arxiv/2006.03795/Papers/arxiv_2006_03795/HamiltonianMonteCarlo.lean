@@ -97,7 +97,7 @@ under standard Lean axioms:
     `Papers.arxiv_2006_03795.invariant_parallelZeroPotentialHmcKernel`.
 -/
 
-@[expose] public section
+public section
 
 open MeasureTheory ProbabilityTheory Set
 open scoped BigOperators ENNReal Matrix Matrix.Norms.Frobenius RealInnerProductSpace
@@ -108,7 +108,7 @@ section MatrixEuclideanPhaseSpace
 
 /-- Frobenius-norm linear isometric equivalence identifying `d × d` real matrices with
 `EuclideanSpace ℝ (Fin d × Fin d)`. -/
-noncomputable def matEuclideanEquiv (d : ℕ) :
+@[expose] noncomputable def matEuclideanEquiv (d : ℕ) :
     Matrix (Fin d) (Fin d) ℝ ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d × Fin d) where
   toFun A := WithLp.toLp 2 (V := ∀ _ : Fin d × Fin d, ℝ) (fun p : Fin d × Fin d ↦ A p.1 p.2)
   invFun x := Matrix.of (fun i j ↦ x (i, j))
@@ -171,6 +171,7 @@ section KoopmanHamiltonian
 
 /-- Negative log-likelihood potential $U(K) = -\log \mathcal{L}(K \mid K_0) =
 -\log p_D(d_k(K, K_0))$ from Eq. (8). -/
+@[expose]
 noncomputable def koopmanPotential {α : Type*} (p_D : ℝ → ℝ) (k : α → α → ℝ) (K₀ K : α) : ℝ :=
   -Real.log (kernelLikelihood p_D k K₀ K)
 
@@ -185,7 +186,7 @@ theorem koopmanPotential_apply {α : Type*} (p_D : ℝ → ℝ) (k : α → α �
 
 /-- Separable Koopman Hamiltonian $H(K, R) = U(K) + \frac{1}{2}\mathrm{Tr}(R^{\mathsf{T}} R)$ on
 `d × d` position and momentum matrices from Eq. (9). -/
-noncomputable def koopmanHamiltonian {d : ℕ} (p_D : ℝ → ℝ)
+@[expose] noncomputable def koopmanHamiltonian {d : ℕ} (p_D : ℝ → ℝ)
     (k : Matrix (Fin d) (Fin d) ℝ → Matrix (Fin d) (Fin d) ℝ → ℝ)
     (K₀ K R : Matrix (Fin d) (Fin d) ℝ) : ℝ :=
   koopmanPotential p_D k K₀ K + (1 / 2 : ℝ) * (Rᵀ * R).trace
@@ -340,7 +341,7 @@ section KoopmanHmcKernel
 
 /-- HMC transition kernel on `EuclideanSpace ℝ (Fin d × Fin d)` with identity mass matrix `M = 1`
 and negative log-likelihood potential $U(K) = -\log p_D(d_k(K, K_0))$ (Section IV.C). -/
-noncomputable def koopmanHmcKernel (d : ℕ) (p_D : ℝ → ℝ)
+@[expose] noncomputable def koopmanHmcKernel (d : ℕ) (p_D : ℝ → ℝ)
     (k : Matrix (Fin d) (Fin d) ℝ → Matrix (Fin d) (Fin d) ℝ → ℝ)
     (K₀ : Matrix (Fin d) (Fin d) ℝ)
     (gradU : EuclideanSpace ℝ (Fin d × Fin d) → EuclideanSpace ℝ (Fin d × Fin d))
@@ -500,6 +501,7 @@ theorem invariant_zeroPotential_hmcKernel {ι : Type*} [Fintype ι] [DecidableEq
 /-- $k$-fold parallel product of a transition kernel $\kappa : \mathrm{Kernel}\,\alpha\,\beta$ on
 state tuples `Fin k → α`, running $k$ independent copies in parallel via
 `ProbabilityTheory.Kernel.parallelComp` (`∥ₖ`). -/
+@[expose]
 noncomputable def parallelChainKernel {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] :
     (k : ℕ) → Kernel α β → Kernel (Fin k → α) (Fin k → β)
   | 0, _ => ProbabilityTheory.Kernel.const (Fin 0 → α) (Measure.dirac Fin.elim0)

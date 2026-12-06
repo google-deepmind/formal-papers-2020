@@ -69,7 +69,7 @@ Formalization of Section 5 (Remarks, *Newton interpolation formula*, lines 306�
   (requiring confluent / `completeHomog` divided differences once `i + j ≥ n + 3`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2003_09215
 
@@ -78,7 +78,7 @@ open Finset
 section NewtonInterpolation
 
 /-- Prefix Newton basis product `∏ r ∈ Finset.Icc (1 : ℤ) k, (x 0 - x r)` for `k : ℕ`. -/
-def newtonPolyFactors {R : Type*} [CommRing R] (x : ℤ → R) (k : ℕ) : R :=
+@[expose] def newtonPolyFactors {R : Type*} [CommRing R] (x : ℤ → R) (k : ℕ) : R :=
   ∏ r ∈ Finset.Icc (1 : ℤ) k, (x 0 - x r)
 
 theorem newtonPolyFactors_def {R : Type*} [CommRing R] (x : ℤ → R) (k : ℕ) :

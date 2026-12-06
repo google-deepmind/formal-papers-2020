@@ -19,7 +19,7 @@ import Mathlib.Data.Fintype.Quotient
 /-!
 # Road Coloring Theorem and $k$-Synchronizing Coloring (`arXiv:2011.05575`)
 
-This module proves **Theorem 1** (, `main.tex:241-247`, Trahtman's Road Coloring
+This module proves **Theorem 1** (source label `t2`, `main.tex:241-247`, Trahtman's Road Coloring
 Theorem) and the generalized **$k$-synchronizing coloring characterization** (Subsection 3.1,
 `main.tex:268-291`) of Avraham N. Trahtman, *Some new Features and Algorithms for the Study of DFA*
 (`arXiv:2011.05575`), completely under standard Lean axioms.
@@ -34,9 +34,9 @@ Theorem) and the generalized **$k$-synchronizing coloring characterization** (Su
   $k$-synchronizing coloring iff its cycle-length gcd is at most `k`.
 - `Papers.arxiv_2011_05575.minimal_kSynchronizing_eq_cycleGcd`: the minimal `k` admitting a
   $k$-synchronizing coloring equals `G.cycleGcd` (`main.tex:284-286`).
-- `Papers.arxiv_2011_05575.theorem_1_road_coloring`: **Theorem 1** (`main.tex:241-247`): a
-  finite strongly connected multigraph with constant outdegree has a synchronizing coloring iff
-  `G.cycleGcd = 1`.
+- `Papers.arxiv_2011_05575.theorem_1_road_coloring`: **Theorem 1** (source label `t2`,
+  `main.tex:241-247`): a finite strongly connected multigraph with constant outdegree has a
+  synchronizing coloring iff `G.cycleGcd = 1`.
 -/
 
 public section
@@ -873,7 +873,7 @@ theorem minimal_kSynchronizing_eq_cycleGcd [Finite V] [Finite E] [Nonempty V]
   ⟨(hasKSynchronizingColoring_iff hSC hd hd_pos G.cycleGcd).mpr le_rfl,
     fun k hk => (hasKSynchronizingColoring_iff hSC hd hd_pos k).mp hk⟩
 
-/-- **Theorem 1 (`main.tex:241-247`, , Trahtman's Road Coloring Theorem):**
+/-- **Theorem 1 (`main.tex:241-247`, source label `t2`, Trahtman's Road Coloring Theorem):**
 Let every vertex of a finite strongly connected directed multigraph `Γ` have the same number of
 outgoing edges. Then `Γ` has a synchronizing coloring if and only if the greatest common divisor
 of lengths of all its cycles is `1`. -/

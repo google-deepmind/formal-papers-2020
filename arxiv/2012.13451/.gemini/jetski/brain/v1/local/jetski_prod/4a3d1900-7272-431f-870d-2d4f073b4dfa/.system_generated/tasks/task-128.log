@@ -1,0 +1,176 @@
+✖ [11692/11693] Building Papers.arxiv_2012_13451.FermatIteration (5.1s)
+trace: .> LEAN_PATH=/paperlib/.lake/packages/Cli/.lake/build/lib/lean:/paperlib/.lake/packages/batteries/.lake/build/lib/lean:/paperlib/.lake/packages/Qq/.lake/build/lib/lean:/paperlib/.lake/packages/aesop/.lake/build/lib/lean:/paperlib/.lake/packages/proofwidgets/.lake/build/lib/lean:/paperlib/.lake/packages/importGraph/.lake/build/lib/lean:/paperlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/paperlib/.lake/packages/plausible/.lake/build/lib/lean:/paperlib/.lake/packages/mathlib/.lake/build/lib/lean:/paperlib/.lake/packages/TauCeti/.lake/build/lib/lean:/paperlib/.lake/packages/cslib/.lake/build/lib/lean:/paperlib/.lake/packages/cslib-frontier/.lake/build/lib/lean:/paperlib/.lake/build/lib/lean:/work/paper/.lake/build/lib/lean /opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /work/paper/Papers/arxiv_2012_13451/FermatIteration.lean -o /work/paper/.lake/build/lib/lean/Papers/arxiv_2012_13451/FermatIteration.olean -i /work/paper/.lake/build/lib/lean/Papers/arxiv_2012_13451/FermatIteration.ilean -c /work/paper/.lake/build/ir/Papers/arxiv_2012_13451/FermatIteration.c --setup /work/paper/.lake/build/ir/Papers/arxiv_2012_13451/FermatIteration.setup.json --json
+error: Papers/arxiv_2012_13451/FermatIteration.lean:572:66: Type mismatch
+  rfl
+has type
+  ?m.111 = ?m.111
+but is expected to have type
+  padicValInt 2 q.num = padicValNat 2 q.num.natAbs
+error: Papers/arxiv_2012_13451/FermatIteration.lean:581:41: `padicValNat.eq_zero_of_not_dvd` has been deprecated: Use `multiplicity_eq_zero_of_not_dvd` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.eq_zero_of_not_dvd` to `multiplicity_eq_zero_of_not_dvd x`).
+
+Hint: Replace the deprecated name:
+  p̵a̵d̵i̵c̵V̵a̵l̵N̵a̵t̵.̵e̵q̵_̵z̵e̵r̵o̵_̵o̵f̵_̵n̵o̵t̵_̵d̵v̵d̵m̲u̲l̲t̲i̲p̲l̲i̲c̲i̲t̲y̲_̲e̲q̲_̲z̲e̲r̲o̲_̲o̲f̲_̲n̲o̲t̲_̲d̲v̲d̲
+error: Papers/arxiv_2012_13451/FermatIteration.lean:581:41: Type mismatch
+  padicValNat.eq_zero_of_not_dvd hden_not_dvd
+has type
+  multiplicity 2 q.den = 0
+but is expected to have type
+  padicValNat 2 q.den = 0
+error: Papers/arxiv_2012_13451/FermatIteration.lean:583:6: `one_le_padicValNat_of_dvd` has been deprecated: Use `one_le_multiplicity_of_dvd` instead
+
+Hint: Replace the deprecated name:
+  o̵n̵e̵_̵l̵e̵_̵p̵a̵d̵i̵c̵V̵a̵l̵N̵a̵t̵_̵o̵f̵_̵d̵v̵d̵o̲n̲e̲_̲l̲e̲_̲m̲u̲l̲t̲i̲p̲l̲i̲c̲i̲t̲y̲_̲o̲f̲_̲d̲v̲d̲
+error: Papers/arxiv_2012_13451/FermatIteration.lean:583:6: Type mismatch
+  one_le_padicValNat_of_dvd (Int.natAbs_ne_zero.mpr hnum_ne_int) hdvd
+has type
+  1 ≤ multiplicity 2 q.num.natAbs
+but is expected to have type
+  1 ≤ padicValNat 2 q.num.natAbs
+error: Papers/arxiv_2012_13451/FermatIteration.lean:587:48: `padicValNat.eq_zero_of_not_dvd` has been deprecated: Use `multiplicity_eq_zero_of_not_dvd` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.eq_zero_of_not_dvd` to `multiplicity_eq_zero_of_not_dvd x`).
+
+Hint: Replace the deprecated name:
+  p̵a̵d̵i̵c̵V̵a̵l̵N̵a̵t̵.̵e̵q̵_̵z̵e̵r̵o̵_̵o̵f̵_̵n̵o̵t̵_̵d̵v̵d̵m̲u̲l̲t̲i̲p̲l̲i̲c̲i̲t̲y̲_̲e̲q̲_̲z̲e̲r̲o̲_̲o̲f̲_̲n̲o̲t̲_̲d̲v̲d̲
+error: Papers/arxiv_2012_13451/FermatIteration.lean:587:48: Type mismatch
+  padicValNat.eq_zero_of_not_dvd hnum_not_dvd
+has type
+  multiplicity 2 q.num.natAbs = 0
+but is expected to have type
+  padicValNat 2 q.num.natAbs = 0
+error: Papers/arxiv_2012_13451/FermatIteration.lean:588:43: `one_le_padicValNat_of_dvd` has been deprecated: Use `one_le_multiplicity_of_dvd` instead
+
+Hint: Replace the deprecated name:
+  o̵n̵e̵_̵l̵e̵_̵p̵a̵d̵i̵c̵V̵a̵l̵N̵a̵t̵_̵o̵f̵_̵d̵v̵d̵o̲n̲e̲_̲l̲e̲_̲m̲u̲l̲t̲i̲p̲l̲i̲c̲i̲t̲y̲_̲o̲f̲_̲d̲v̲d̲
+error: Papers/arxiv_2012_13451/FermatIteration.lean:588:43: Type mismatch
+  one_le_padicValNat_of_dvd q.den_nz hdvd
+has type
+  1 ≤ multiplicity 2 q.den
+but is expected to have type
+  1 ≤ padicValNat 2 q.den
+error: Papers/arxiv_2012_13451/FermatIteration.lean:599:47: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≥ 0
+  e ≥ 0
+  d ≥ 0
+  c ≥ 0
+where
+ c := ↑(padicValNat 2 q.den)
+ d := ↑q.den / 2
+ e := q.num / 2
+ f := ↑w.natAbs / 2
+error: Papers/arxiv_2012_13451/FermatIteration.lean:603:19: `padicValNat.eq_zero_of_not_dvd` has been deprecated: Use `multiplicity_eq_zero_of_not_dvd` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.eq_zero_of_not_dvd` to `multiplicity_eq_zero_of_not_dvd x`).
+
+Hint: Replace the deprecated name:
+  p̵a̵d̵i̵c̵V̵a̵l̵N̵a̵t̵.̵e̵q̵_̵z̵e̵r̵o̵_̵o̵f̵_̵n̵o̵t̵_̵d̵v̵d̵m̲u̲l̲t̲i̲p̲l̲i̲c̲i̲t̲y̲_̲e̲q̲_̲z̲e̲r̲o̲_̲o̲f̲_̲n̲o̲t̲_̲d̲v̲d̲
+error: Papers/arxiv_2012_13451/FermatIteration.lean:606:19: `padicValNat.eq_zero_of_not_dvd` has been deprecated: Use `multiplicity_eq_zero_of_not_dvd` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.eq_zero_of_not_dvd` to `multiplicity_eq_zero_of_not_dvd x`).
+
+Hint: Replace the deprecated name:
+  p̵a̵d̵i̵c̵V̵a̵l̵N̵a̵t̵.̵e̵q̵_̵z̵e̵r̵o̵_̵o̵f̵_̵n̵o̵t̵_̵d̵v̵d̵m̲u̲l̲t̲i̲p̲l̲i̲c̲i̲t̲y̲_̲e̲q̲_̲z̲e̲r̲o̲_̲o̲f̲_̲n̲o̲t̲_̲d̲v̲d̲
+error: Papers/arxiv_2012_13451/FermatIteration.lean:613:55: Application type mismatch: The argument
+  hden_ne
+has type
+  ↑q.den ≠ 0
+of sort `Prop` but is expected to have type
+  ℚ
+of sort `Type` in the application
+  @padicValRat.pow ?m.583 ?m.584 hden_ne
+error: Papers/arxiv_2012_13451/FermatIteration.lean:564:66: unsolved goals
+q : ℚ
+hq : q ≠ 0
+hv : padicValRat 2 q = 0
+hnum_ne_int : q.num ≠ 0
+hnum_ne : ↑q.num ≠ 0
+hden_ne : ↑q.den ≠ 0
+hval_eq : padicValNat 2 q.num.natAbs = padicValNat 2 q.den
+hnum_not_dvd : ¬2 ∣ q.num.natAbs
+hden_not_dvd : ¬2 ∣ q.den
+hnum_mod : q.num % 2 = 1
+hden_mod : ↑q.den % 2 = 1
+a : ℤ := q.num / 2
+b : ℤ := ↑q.den / 2
+w : ℤ := 2 * a * (a + 1) + 2 * b * (b + 1) + 1
+hz_eq : q.num ^ 2 + ↑q.den ^ 2 = 2 * w
+hw_not_dvd : ¬2 ∣ w.natAbs
+hw_ne : ↑w ≠ 0
+hw_val : padicValRat 2 ↑w = 0
+hden_val : padicValRat 2 ↑q.den = 0
+hrew : 1 + q ^ 2 = 2 * ↑w / ↑q.den ^ 2
+⊢ padicValRat 2 2 + padicValRat 2 ↑w - padicValRat 2 (↑q.den ^ 2) = 1
+error: Papers/arxiv_2012_13451/FermatIteration.lean:633:24: Application type mismatch: The argument
+  hc
+has type
+  c ≠ 0
+of sort `Prop` but is expected to have type
+  ℚ
+of sort `Type` in the application
+  @padicValRat.pow ?m.362 ?m.363 hc
+error: Papers/arxiv_2012_13451/FermatIteration.lean:648:49: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  padicValRat ?m.855 ↑?m.855
+in the target expression
+  padicValRat 2 2 + padicValRat 2 ↑3 = 1
+
+u v c : ℚ
+hu : u ≠ 0
+hv : v ≠ 0
+hc : c ≠ 0
+hpyth : u ^ 2 + v ^ 2 = c ^ 2
+hdiff : v ^ 2 - u ^ 2 ≠ 0
+ku : ℤ := padicValRat 2 u
+kv : ℤ := padicValRat 2 v
+hlt : ku < kv
+hu2_ne : u ^ 2 ≠ 0
+hv2_ne : v ^ 2 ≠ 0
+hu2_val : padicValRat 2 (u ^ 2) = 2 * ku
+hv2_val : padicValRat 2 (v ^ 2) = 2 * kv
+hc2_val : padicValRat 2 (c ^ 2) = 2 * ku
+hc_val : padicValRat 2 c = ku
+hdiff_val : padicValRat 2 (v ^ 2 - u ^ 2) = 2 * ku
+hnum_eq : c ^ 4 + 4 * u ^ 2 * v ^ 2 = u ^ 4 + (6 * u ^ 2 * v ^ 2 + v ^ 4)
+hnum_pos : 0 < c ^ 4 + 4 * u ^ 2 * v ^ 2
+hrem_pos : 0 < 6 * u ^ 2 * v ^ 2 + v ^ 4
+hu4_val : padicValRat 2 (u ^ 4) = 4 * ku
+hv4_val : padicValRat 2 (v ^ 4) = 4 * kv
+⊢ padicValRat 2 2 + padicValRat 2 ↑3 = 1
+error: Papers/arxiv_2012_13451/FermatIteration.lean:648:70: Expected type must not contain metavariables
+  1 < ?m.855
+error: Papers/arxiv_2012_13451/FermatIteration.lean:679:29: Application type mismatch: The argument
+  div_ne_zero hc ha
+has type
+  T.c / T.a ≠ 0
+of sort `Prop` but is expected to have type
+  ℚ
+of sort `Type` in the application
+  @padicValRat.pow ?m.220 ?m.221 (div_ne_zero hc ha)
+error: Papers/arxiv_2012_13451/FermatIteration.lean:703:54: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  padicValRat ?m.1026 ↑?m.1026
+in the target expression
+  4 * padicValRat 2 T.c - (padicValRat 2 2 + padicValRat 2 T.c + 2 * padicValRat 2 T.c) = padicValRat 2 T.c - 1
+
+N : ℕ
+T : ThetaTriple RationalCosineAngle.piDivTwo N
+hN : 0 < N
+hd : T.b ^ 2 - T.a ^ 2 ≠ 0
+ha : T.a ≠ 0
+hb : T.b ≠ 0
+hc : T.c ≠ 0
+hpyth : T.a ^ 2 + T.b ^ 2 = T.c ^ 2
+harea : T.a * T.b = 2 * ↑N
+hne_val : padicValRat 2 T.a ≠ padicValRat 2 T.b
+h4ab : 16 * ↑N ^ 2 * (↑RationalCosineAngle.piDivTwo.r ^ 2 - ↑RationalCosineAngle.piDivTwo.s ^ 2) = 4 * T.a ^ 2 * T.b ^ 2
+hvals :
+  padicValRat 2 (T.b ^ 2 - T.a ^ 2) = 2 * padicValRat 2 T.c ∧
+    padicValRat 2 (T.c ^ 4 + 4 * T.a ^ 2 * T.b ^ 2) = 4 * padicValRat 2 T.c
+hnum_pos : 0 < T.c ^ 4 + 4 * T.a ^ 2 * T.b ^ 2
+h2c_ne : 2 * T.c ≠ 0
+hden_ne : 2 * T.c * (T.b ^ 2 - T.a ^ 2) ≠ 0
+⊢ 4 * padicValRat 2 T.c - (padicValRat 2 2 + padicValRat 2 T.c + 2 * padicValRat 2 T.c) = padicValRat 2 T.c - 1
+Some required targets logged failures:
+- Papers.arxiv_2012_13451.FermatIteration
+error: build failed

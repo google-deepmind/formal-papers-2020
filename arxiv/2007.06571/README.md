@@ -19,7 +19,7 @@ mathematical analysis, together with compiling Lean counterexamples and amended 
 ### 1. Section 4 Asymptotic Error Coefficient (Equation `(5)`, line 121)
 
 - **Source location**: `InverseCubicIteration.tex`, Section 4 (*The order of the method*),
-  Equation `(5)` (`\eqref{eq:errorformula}`, line 121).
+  Equation `(5)` (line 121).
 - **Printed statement**:
   \[
     x_{n+1} = r + (\varepsilon_{n-1}\varepsilon_n)^2
@@ -192,9 +192,12 @@ custom axioms.
     rule, residual-to-iterate and residual-to-residual asymptotic limits, backward-error property
     $f(x_k) - y_k = 0$, closed-form Binet solution and ratio limit $1 + \sqrt{3}$ for the
     logarithmic error recurrence, unconditional single-guess and two-point local convergence on
-    $\mathbb{R}$ and $\mathbb{C}$ with Q-order and R-order equal to $1 + \sqrt{3}$ (plus an
-    explicit non-vacuity instantiation `iciPairOrbit_quarticPerturbedLinear_exact_order`), and
-    existence, uniqueness, derivative sign, and local order $1 + \sqrt{3}$ convergence for the
+    $\mathbb{R}$ and $\mathbb{C}$ with Q-order and R-order equal to $1 + \sqrt{3}$ (both for the
+    root-stopped orbit `guardedIciOrbit` in `iciOrbit_local_convergence` and for the unguarded
+    orbits `iciOrbit` and `iciPairOrbit` in `exists_ball_iciOrbit_converges`,
+    `exists_ball_iciPairOrbit_converges`, `iciOrbit_exact_order`, and `iciPairOrbit_exact_order`,
+    plus an explicit non-vacuity instantiation `iciPairOrbit_quarticPerturbedLinear_exact_order`),
+    and existence, uniqueness, derivative sign, and local order $1 + \sqrt{3}$ convergence for the
     exponential benchmark $(x^2 + x)\exp(-x) - 1/3$ on $(2, 5)$.
   - **Section 5 (Dyadic error-exponent comparison with Newton's method)**: exact dyadic exponent
     recurrence and comparison for initial errors $2^{-2}$, $2^{-1}$, and $2^{-3}$ against IEEE
@@ -218,9 +221,8 @@ custom axioms.
 
 | Source Section | Module | Key Declarations |
 |:--- |:--- |:--- |
-| Top-level re-export | `Papers/arxiv_2007_06571.lean` | Re-exports `Derivation`, `LocalConvergence`, `MultipleRoots`, and `ErrataWitnesses` in `Papers.arxiv_2007_06571` |
 | Sections 1--3, Footnote 1 | `Papers/arxiv_2007_06571/Derivation.lean` | `rolle_horizontal_tangent_of_eq`, `invCubicHermitePoly`, `invCubicHermiteZero`, `iciStep`, `iciWeightLeft_add_right_add_secant`, `iciWeights_pos_of_bracket`, `iciStep_eq_eval_zero_invCubicHermitePoly`, `iciStep_eq_footnote_incremental`, `iciOrbit`, `iciCachedAdvance`, `iciCachedIter_eq_iciOrbit`, `iciOrbit_newtonCubic_seven_accuracy`, `iciOrbit_newtonCubic_eight_accuracy` |
-| Sections 4--5, Figure 1 | `Papers/arxiv_2007_06571/LocalConvergence.lean` | `asymptoticErrorConst`, `residualErrorConst`, `iciStep_sub_div_sq_tendsto`, `iciStep_residual_ratio_tendsto`, `iciOrbit_backward_error`, `log_error_recurrence_solution`, `guardedIciStep`, `guardedIciOrbit`, `iciOrbit_local_convergence`, `iciPairOrbit_exact_order`, `existsUnique_expBenchmarkFun_root`, `expBenchmarkFun_local_ici_convergence`, `dyadicNewtonExponent_lt_dyadicIciExponent`, `dyadic_comparison_init_quarter` |
+| Sections 4--5, Figure 1 | `Papers/arxiv_2007_06571/LocalConvergence.lean` | `asymptoticErrorConst`, `residualErrorConst`, `iciStep_sub_div_sq_tendsto`, `iciStep_residual_ratio_tendsto`, `iciOrbit_backward_error`, `log_error_recurrence_solution`, `guardedIciStep`, `guardedIciOrbit`, `iciOrbit_local_convergence`, `exists_ball_iciOrbit_converges`, `iciPairOrbit_exact_order`, `iciOrbit_exact_order`, `existsUnique_expBenchmarkFun_root`, `expBenchmarkFun_local_ici_convergence`, `dyadicNewtonExponent_lt_dyadicIciExponent`, `dyadic_comparison_init_quarter` |
 | Sections 7--8 | `Papers/arxiv_2007_06571/MultipleRoots.lean` | `doubleRootTwo`, `iciOrbit_sub_const_eq`, `doubleRootTwo_iciOrbit_linear_convergence`, `doubleRootTwo_half_error_bounds`, `doubleRootTwo_residual_ratio_tendsto_atTop`, `iciWeight_denom_eq_zero_of_eq`, `exists_ball_guardedIciOrbit_nondegenerate`, `inverseQuinticOrder`, `inverseQuinticOrder_sq` |
 | Sections 4--5, Figure 1, Section 7 (discrepancies) | `Papers/arxiv_2007_06571/ErrataWitnesses.lean` | `printedAsymptoticErrorCoeff`, `erratum_asymptoticCoeff_disproof`, `iciPairOrbit_quarticPerturbedLinear_exact_order`, `erratum_residualDenominator_disproof`, `erratum_expBenchmark_criticalPoints`, `erratum_halfInit_exponent_indexing`, `erratum_halfInit_doublePrecision_step`, `erratum_doubleRootTwo_ten_iterations` |
 | Reusable library theory | `PaperLib/NumericalAnalysis/NonlinearEquations/CubicHermite.lean` | `cubicHermitePoly`, `natDegree_cubicHermitePoly_le`, `eval_cubicHermitePoly_left`, `eval_cubicHermitePoly_right`, `eval_derivative_cubicHermitePoly_left`, `eval_derivative_cubicHermitePoly_right`, `cubicHermitePoly_eq_hermiteInterpolant` |

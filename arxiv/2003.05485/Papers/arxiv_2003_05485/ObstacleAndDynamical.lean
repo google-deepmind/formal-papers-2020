@@ -70,24 +70,26 @@ both nonlinear dynamical free boundary problems studied in Section 4:
   `naExponentialOmega`, `contDiff_naExponentialOmega`, `locallyLipschitz_naExponentialOmega`,
   `naPotential`, `hasDerivAt_naPotential`, `naMechanicalEnergy`, `naMechanicalEnergy_conserved`,
   `naInitSpeed`, `naExponential_initSlope_eq_or_neg`, `naInitSpeed_bounds`,
-  `naInitSpeed_paper_approx`, `exists_strictMono_isSecondOrderFreeBVPSol_naExponential`,
+  `naInitSpeed_paper_approx`, `naInitSpeed_nine_decimal_approx`,
+  `naInitSpeed_printed_discrepancy`, `exists_strictMono_isSecondOrderFreeBVPSol_naExponential`,
   `naExponentialFreeBoundarySet`, `countable_and_infinite_naExponential_freeBoundaries`.
 
 ## Source correspondence
 
 * `FazioNTMFree2019.tex`, Section 4 (lines 218–250) and `TAB2.tex`:
-  * `\label{eq:free:dyn}` and `\label{Fazio:Iacono:tb3}` (`TAB2.tex`): `meyerDynamicalOmega`,
+  * Equation `(4.1)` (lines 221–225) and Table 2 (`TAB2.tex`): `meyerDynamicalOmega`,
     `meyerEnergy`, `meyerEnergy_conserved`, `meyerDynamical_initSlope_eq`,
     `meyerInitVelocity_bounds`, `existsUnique_isSecondOrderFreeBVPSol_meyerDynamical`,
     `meyerDynamical_freeBoundary_bounds`.
-  * Lines 245–250 (Na's exponential-force problem): `naExponentialOmega`, `naPotential`,
-    `naMechanicalEnergy`, `naMechanicalEnergy_conserved`, `naInitSpeed`,
+  * Lines 245–250 (Na's exponential-force problem, eq. `(4.2)`): `naExponentialOmega`,
+    `naPotential`, `naMechanicalEnergy`, `naMechanicalEnergy_conserved`, `naInitSpeed`,
     `naExponential_initSlope_eq_or_neg`, `naInitSpeed_paper_approx`,
+    `naInitSpeed_nine_decimal_approx`, `naInitSpeed_printed_discrepancy`,
     `exists_strictMono_isSecondOrderFreeBVPSol_naExponential`,
     `countable_and_infinite_naExponential_freeBoundaries`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Function Metric Set
 open scoped Interval NNReal Topology
@@ -114,7 +116,7 @@ private lemma eq_of_continuousOn_hasDerivAt_zero {a b : ℝ} {f : ℝ → ℝ}
 
 /-- Nonlinear force right-hand side $\Omega(u, v) = -1 - u - v^2$ governing a unit-mass particle
 moving against position-dependent restoring force and quadratic drag. -/
-def meyerDynamicalOmega (u v : ℝ) : ℝ :=
+@[expose] def meyerDynamicalOmega (u v : ℝ) : ℝ :=
   -1 - u - v ^ 2
 
 /-- Defining equation for `meyerDynamicalOmega`. -/
@@ -147,7 +149,7 @@ private lemma exists_lipschitzOnWith_meyerDynamicalOmega :
 /-- Integrating-factor energy invariant
 $E(u, v) = e^{2 u}\bigl(v^2 + u + \tfrac{1}{2}\bigr)$ conserved along trajectories of
 $u'' = -1 - u - (u')^2$. -/
-noncomputable def meyerEnergy (u v : ℝ) : ℝ :=
+@[expose] noncomputable def meyerEnergy (u v : ℝ) : ℝ :=
   Real.exp (2 * u) * (v ^ 2 + u + 1 / 2)
 
 /-- Defining equation for `meyerEnergy`. -/
@@ -163,7 +165,7 @@ lemma meyerEnergy_apply (u v : ℝ) :
 /-- Reduced squared-velocity curve
 $g(u) = \tfrac{3}{2} e^{2(1 - u)} - u - \tfrac{1}{2}$ along the terminal energy level
 $E(1, 0) = \tfrac{3}{2} e^2$ of Meyer's dynamical problem. -/
-noncomputable def meyerVelocitySq (u : ℝ) : ℝ :=
+@[expose] noncomputable def meyerVelocitySq (u : ℝ) : ℝ :=
   (3 / 2) * Real.exp (2 * (1 - u)) - u - 1 / 2
 
 /-- Defining equation for `meyerVelocitySq`. -/
@@ -280,7 +282,7 @@ private lemma meyerEnergy_backward_conserved {T : ℝ} {γ : ℝ → ℝ × ℝ}
 
 /-- Exact missing initial velocity $v_0 = \sqrt{\tfrac{3}{2} e^2 - \tfrac{1}{2}}$ for Meyer's
 dynamical free BVP. -/
-noncomputable def meyerInitVelocity : ℝ :=
+@[expose] noncomputable def meyerInitVelocity : ℝ :=
   Real.sqrt ((3 / 2) * Real.exp 2 - 1 / 2)
 
 /-- Defining equation for `meyerInitVelocity`. -/
@@ -684,7 +686,7 @@ theorem meyerDynamical_freeBoundary_bounds {s : ℝ} {u : ℝ → ℝ}
 
 /-- Conservative nonlinear force $\Omega(u, v) = -u e^{-u}$ studied by Na and Fazio, yielding a
 free BVP with countably infinitely many solutions. -/
-noncomputable def naExponentialOmega (u _v : ℝ) : ℝ :=
+@[expose] noncomputable def naExponentialOmega (u _v : ℝ) : ℝ :=
   -u * Real.exp (-u)
 
 /-- Defining equation for `naExponentialOmega`. -/
@@ -716,7 +718,7 @@ private lemma exists_lipschitzOnWith_naExponentialOmega :
 
 /-- Potential energy $V(u) = 1 - (u + 1) e^{-u}$ satisfying $V(0) = 0$ and $V'(u) = u e^{-u} =
 -\Omega(u, v)$. -/
-noncomputable def naPotential (u : ℝ) : ℝ :=
+@[expose] noncomputable def naPotential (u : ℝ) : ℝ :=
   1 - (u + 1) * Real.exp (-u)
 
 /-- Defining equation for `naPotential`. -/
@@ -739,7 +741,7 @@ theorem hasDerivAt_naPotential (u : ℝ) :
   exact ((h1.mul h2).const_sub 1).congr_deriv (by ring)
 
 /-- Total mechanical energy $H(u, v) = \tfrac{1}{2} v^2 + V(u)$ for Na's exponential-force ODE. -/
-noncomputable def naMechanicalEnergy (u v : ℝ) : ℝ :=
+@[expose] noncomputable def naMechanicalEnergy (u v : ℝ) : ℝ :=
   v ^ 2 / 2 + naPotential u
 
 /-- Defining equation for `naMechanicalEnergy`. -/
@@ -787,7 +789,7 @@ theorem naMechanicalEnergy_conserved {B C a b : ℝ} {u : ℝ → ℝ}
   simpa [f, h.eval_right, h.derivWithin_right] using heq
 
 /-- Exact missing initial speed $\sqrt{2 - 4 e^{-1}}$ for Na's exponential-force free BVP. -/
-noncomputable def naInitSpeed : ℝ :=
+@[expose] noncomputable def naInitSpeed : ℝ :=
   Real.sqrt (2 - 4 * Real.exp (-1))
 
 /-- Defining equation for `naInitSpeed`. -/
@@ -832,12 +834,29 @@ theorem naInitSpeed_bounds :
   · rw [Real.sqrt_lt' (by norm_num)]
     nlinarith
 
-/-- Verification against the seven-decimal approximation `0.726967811` (`< 3e-8`). -/
+/-- Verification against the printed value `0.726967811` (agreeing to seven decimal places, within
+`3e-8`). -/
 theorem naInitSpeed_paper_approx :
     |naInitSpeed - 0.726967811| < 3e-8 := by
   obtain ⟨hlo, hhi⟩ := naInitSpeed_bounds
   rw [abs_lt]
   constructor <;> linarith
+
+/-- **Nine-Decimal Enclosure of `naInitSpeed`**: $\sqrt{2 - 4 e^{-1}} = 0.7269678365\dots$ rounds
+to `0.726967837` within `1e-9`. -/
+theorem naInitSpeed_nine_decimal_approx :
+    |naInitSpeed - 0.726967837| < 1e-9 := by
+  obtain ⟨hlo, hhi⟩ := naInitSpeed_bounds
+  rw [abs_lt]
+  constructor <;> linarith
+
+/-- **Printed-Value Discrepancy for `0.726967811`**: the exact initial speed `naInitSpeed` differs
+from the printed value `0.726967811` in the eighth decimal digit by more than `2e-8`. -/
+theorem naInitSpeed_printed_discrepancy :
+    2e-8 < |naInitSpeed - 0.726967811| := by
+  have hlo := naInitSpeed_bounds.1
+  rw [abs_of_pos (by linarith)]
+  linarith
 
 private lemma strictMonoOn_naPotential_Ici : StrictMonoOn naPotential (Ici 0) := by
   refine strictMonoOn_of_deriv_pos (convex_Ici 0)
@@ -1371,7 +1390,7 @@ theorem exists_strictMono_isSecondOrderFreeBVPSol_naExponential :
 
 /-- Set of all free boundaries $s > 0$ admitting a solution $u$ of Na's exponential-force free BVP.
 -/
-def naExponentialFreeBoundarySet : Set ℝ :=
+@[expose] def naExponentialFreeBoundarySet : Set ℝ :=
   {s : ℝ | ∃ u, IsSecondOrderFreeBVPSol naExponentialOmega 1 0 0 1 0 s u}
 
 /-- Defining equation for `naExponentialFreeBoundarySet`. -/

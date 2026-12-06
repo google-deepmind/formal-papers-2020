@@ -25,9 +25,10 @@ Formalization of the matrix identities and optimization lemmas in the Appendix a
 Katewa, Anguluri, and Pasqualetti (`arXiv:2006.13416v1`):
 
 - **Moore–Penrose & Gram identities**: `(Aᵀ * A).pinv = A.pinv * A.pinvᵀ`, normal-equation
-  absorption identities, invariance of the row-space projector `(Hᵀ * Σ⁻¹ * H).pinv * (Hᵀ * Σ⁻¹ * H)
-  = H.pinv * H` for positive-definite `Σ`, and Hartwig's Loewner inequality
-  `A * B.pinv * A ≤ A` for `0 ≤ A ≤ B` (`[REH:78, Lemma 1]`).
+  absorption and projector identities (`pinv_transpose_mul_self_mul_self`,
+  `transpose_mul_self_mul_pinv_transpose_mul_self`), invariance of the row-space projector
+  `(Hᵀ * Σ⁻¹ * H).pinv * (Hᵀ * Σ⁻¹ * H) = H.pinv * H` for positive-definite `Σ`, and Hartwig's
+  Loewner inequality `A * B.pinv * A ≤ A` for `0 ≤ A ≤ B` (`[REH:78, Lemma 1]`).
 - **Weighted least squares (Lemma A.1)**: quadratic objective `wlsObj H Σ y x`, affine family of
   global minimizers `x* = H̃⁺ Hᵀ Σ⁻¹ y + (I - H̃⁺ H̃) d`, and optimal cost
   `yᵀ (Σ⁻¹ - Σ⁻¹ H H̃⁺ Hᵀ Σ⁻¹) y`.
@@ -267,7 +268,7 @@ section LoewnerHelpers
 variable {n : Type*} [Fintype n]
 
 /-- Congruence monotonicity in the Loewner order: if `A ≤ B`, then `Pᵀ * A * P ≤ Pᵀ * B * P`. -/
-theorem PosSemidef.mul_conj_le {m : Type*} [Finite m]
+theorem PosSemidef.mul_conj_le {m : Type*}
     {A B : Matrix n n ℝ} (hAB : A ≤ B) (P : Matrix n m ℝ) :
     Pᵀ * A * P ≤ Pᵀ * B * P := by
   rw [Matrix.le_iff] at hAB ⊢
@@ -277,7 +278,7 @@ theorem PosSemidef.mul_conj_le {m : Type*} [Finite m]
   simpa only [conjTranspose_eq_transpose_of_trivial] using hAB.conjTranspose_mul_mul_same P
 
 /-- Right-transposed congruence monotonicity: if `A ≤ B`, then `P * A * Pᵀ ≤ P * B * Pᵀ`. -/
-theorem PosSemidef.conj_mul_le {m : Type*} [Finite m]
+theorem PosSemidef.conj_mul_le {m : Type*}
     {A B : Matrix n n ℝ} (hAB : A ≤ B) (P : Matrix m n ℝ) :
     P * A * Pᵀ ≤ P * B * Pᵀ := by
   simpa only [transpose_transpose] using PosSemidef.mul_conj_le hAB Pᵀ
@@ -403,8 +404,8 @@ private lemma posSemidef_weighted_gram [DecidableEq m] [Finite n]
   rw [hgram]
   exact posSemidef_transpose_mul_self (Rᵀ * H)
 
-/-- **Appendix Lemma A.1 (optimal value, Eq. (46))**: for any `d : n → ℝ`, evaluating
-`wlsObj` at `x₀ + (1 - H̃.pinv * H̃) *ᵥ d` yields
+/-- **Appendix Lemma A.1 (`lem:WLS`, `eq:WLS_cost`, optimal value, Eq. (46))**:
+for any `d : n → ℝ`, evaluating `wlsObj` at `x₀ + (1 - H̃.pinv * H̃) *ᵥ d` yields
 `y ⬝ᵥ ((Σ⁻¹ - Σ⁻¹ * H * H̃.pinv * Hᵀ * Σ⁻¹) *ᵥ y)`. -/
 theorem wls_opt_cost [DecidableEq m] [DecidableEq n]
     (H : Matrix m n ℝ) {Sigma : Matrix m m ℝ} (hSigma : Sigma.PosDef) (y : m → ℝ) (d : n → ℝ) :
@@ -437,8 +438,8 @@ theorem wls_opt_cost [DecidableEq m] [DecidableEq n]
     _ = y ⬝ᵥ ((Sigma⁻¹ - Sigma⁻¹ * H * Htilde.pinv * Hᵀ * Sigma⁻¹) *ᵥ y) := by
           simp only [mulVec_sub, mulVec_mulVec, sub_mulVec, Matrix.mul_assoc]
 
-/-- **Appendix Lemma A.1 (global optimality)**: for all `x : n → ℝ`,
-`wlsObj H Σ y x₀ ≤ wlsObj H Σ y x`. -/
+/-- **Appendix Lemma A.1 (`lem:WLS`, `eq:WLS`, global optimality)**:
+for all `x : n → ℝ`, `wlsObj H Σ y x₀ ≤ wlsObj H Σ y x`. -/
 theorem wls_isMin [DecidableEq m]
     (H : Matrix m n ℝ) {Sigma : Matrix m m ℝ} (hSigma : Sigma.PosDef) (y : m → ℝ) (x : n → ℝ) :
     let Htilde := Hᵀ * Sigma⁻¹ * H
@@ -451,7 +452,7 @@ theorem wls_isMin [DecidableEq m]
     (posSemidef_weighted_gram H hSigma).re_dotProduct_nonneg (x - x₀)
   linarith
 
-/-- **Appendix Lemma A.1 (full characterization of minimizers, Eq. (45))**:
+/-- **Appendix Lemma A.1 (`lem:WLS`, `eq:WLS_soln`, `main.tex:1547-1560`)**:
 `wlsObj H Σ y x ≤ wlsObj H Σ y x₀ ↔ ∃ d : n → ℝ, x = x₀ + (1 - H̃.pinv * H̃) *ᵥ d`. -/
 theorem wls_minimizer_iff [DecidableEq m] [DecidableEq n]
     (H : Matrix m n ℝ) {Sigma : Matrix m m ℝ} (hSigma : Sigma.PosDef) (y : m → ℝ) (x : n → ℝ) :
@@ -504,9 +505,9 @@ section SchurCompBound
 
 variable {m n : Type*} [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
 
-/-- **Appendix Lemma A.2 (`main.tex:1563-1583`)**: if `fromBlocks A B Bᵀ D` is
-positive definite (which implies `D.PosSemidef`), `A > 0`, and `M ≥ 0`, then
-`fromBlocks (A + M)⁻¹ 0 0 0 ≤ (fromBlocks A B Bᵀ D)⁻¹`. -/
+/-- **Appendix Lemma A.2 (`lem:schur_comp`, `main.tex:1563-1583`)**: if
+`fromBlocks A B Bᵀ D` is positive definite (which implies `D.PosSemidef`), `A > 0`, and `M ≥ 0`,
+then `fromBlocks (A + M)⁻¹ 0 0 0 ≤ (fromBlocks A B Bᵀ D)⁻¹`. -/
 theorem inv_fromBlocks_ge_diag_add_inv
     {A M : Matrix m m ℝ} {B : Matrix m n ℝ} {D : Matrix n n ℝ}
     (hBlock : (fromBlocks A B Bᵀ D).PosDef)
@@ -596,8 +597,8 @@ theorem posDef_transpose_mul_posDef_mul_add_posSemidef
     simpa only [star_trivial] using hgram.dotProduct_mulVec_pos hx
   exact add_pos_of_pos_of_nonneg h1 (hSigmaA.re_dotProduct_nonneg x)
 
-/-- **Appendix Lemma A.3 (`main.tex:1585-1618`)**: if `Σ > 0`, `Σa ≥ 0`, and `S`
-has full column rank (`Function.Injective S.mulVec`), then
+/-- **Appendix Lemma A.3 (`lem:sigma_ordering`, `main.tex:1585-1618`)**: if `Σ > 0`,
+`Σa ≥ 0`, and `S` has full column rank (`Function.Injective S.mulVec`), then
 `S * (Sᵀ * Σ * S + Σa)⁻¹ * Sᵀ ≤ Σ⁻¹`. -/
 theorem posDef_inv_ge_of_fullColRank [DecidableEq m] [DecidableEq n]
     {Sigma : Matrix n n ℝ} {SigmaA : Matrix m m ℝ} {S : Matrix n m ℝ}
@@ -699,10 +700,10 @@ private lemma dotProduct_symm_mulVec_comm {n : Type*} [Fintype n]
     _ = (Aᵀ *ᵥ u) ⬝ᵥ v := by rw [mulVec_transpose]
     _ = v ⬝ᵥ (A *ᵥ u) := by rw [hA.eq, dotProduct_comm]
 
-/-- **Sharp positive-definite repair of Appendix Lemma A.4 (`main.tex:1620-1641`)**:
-when `M₁` is symmetric, `M₂ > 0`, and `M₂ ≤ M₁`, there exist generalized eigenvalues
-`1 ≤ μMin ≤ μMax` bounding all generalized eigenvalues and enclosing `x ⬝ᵥ (M₁ *ᵥ x)` in
-`[lam * μMin, lam * μMax]` for every `lam : ℝ` and `x` satisfying `x ⬝ᵥ (M₂ *ᵥ x) = lam`. -/
+/-- **Sharp positive-definite repair of Appendix Lemma A.4 (`lem:qcqp`,
+`main.tex:1620-1641`)**: when `M₁` is symmetric, `M₂ > 0`, and `M₂ ≤ M₁`, there exist generalized
+eigenvalues `1 ≤ μMin ≤ μMax` bounding all generalized eigenvalues and enclosing `x ⬝ᵥ (M₁ *ᵥ x)`
+in `[lam * μMin, lam * μMax]` for every `lam : ℝ` and `x` satisfying `x ⬝ᵥ (M₂ *ᵥ x) = lam`. -/
 theorem qcqp_posDef_bounds {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
     {M₁ M₂ : Matrix ι ι ℝ} (hM₁ : M₁.IsSymm) (hM₂ : M₂.PosDef) (hle : M₂ ≤ M₁) :
     ∃ μMin μMax : ℝ,
@@ -1255,9 +1256,9 @@ section FullRowRankGramPinv
 
 variable {p q : Type*} [Fintype p] [Fintype q]
 
-/-- **Appendix Lemma A.5 (`main.tex:1643-1653`)**: if `Σ : Matrix p p ℝ` is positive
-definite and `H : Matrix p q ℝ` has full row rank (`Function.Injective H.vecMul`), then
-`(Hᵀ * Σ⁻¹ * H).pinv = H.pinv * Σ * H.pinvᵀ`. -/
+/-- **Appendix Lemma A.5 (`lem:H_til_pinv`, `main.tex:1643-1653`)**: if `Σ : Matrix p p ℝ`
+is positive definite and `H : Matrix p q ℝ` has full row rank (`Function.Injective H.vecMul`),
+then `(Hᵀ * Σ⁻¹ * H).pinv = H.pinv * Σ * H.pinvᵀ`. -/
 theorem gram_inv_pinv_eq [DecidableEq p]
     (H : Matrix p q ℝ) {Sigma : Matrix p p ℝ} (hSigma : Sigma.PosDef)
     (hH : Function.Injective H.vecMul) :

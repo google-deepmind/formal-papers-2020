@@ -119,7 +119,8 @@ theorem integral_total_interference_eq_interferenceTerm {β δ : ℝ} {α ε γ 
     interferenceTerm_def]
   ring
 
-/-- **Section III, Theorem 1 (Moment-Ratio SINR Evaluation)**:
+/-- **Section III, Theorem 1 (Moment-Ratio SINR Evaluation,
+`IRS_direct_links_final.tex:166-171, 380-384`)**:
 Under the Rician/Rayleigh system model of Section II with unitary RIS reflection matrix
 $\mathbf{\Phi}$ ($\mathbf{\Phi}^H \mathbf{\Phi} = \mathbf{I}_N$,
 $\mathbf{\Phi} \mathbf{\Phi}^H = \mathbf{I}_N$) and rank-one LoS matrix
@@ -144,7 +145,7 @@ theorem momentRatioSinr_eq_approxSinr {β δ : ℝ} (σSq : ℝ) {α ε γ : Fin
   rw [integral_total_interference_eq_interferenceTerm (Finset.ne_of_mem_erase hi)
     hβ hδ (hα k) (hα i) (hε k) (hε i) (hγ k) (hγ i) haM haNt (hhbar k) (hhbar i) hΦ₁ hΦ₂]
 
-/-- **Section III, Theorem 1, Eqs. (7)–(10)**:
+/-- **Section III, Theorem 1, Eqs. (7)–(10) (`IRS_direct_links_final.tex:166-190, 380-384`)**:
 In an RIS-aided massive MIMO system with direct links and MRC at the BS, the moment-ratio
 ergodic data rate $\hat{R}_k(\mathbf{\Phi})$ of Appendix A, Eq. (16)
 evaluates in closed form to $R_k(\mathbf{\Phi})$ (`approxErgodicRate`), Eq. (7). -/
@@ -160,7 +161,7 @@ theorem momentRatioErgodicRate_eq_approxErgodicRate {β δ : ℝ} (σSq : ℝ) {
   rw [momentRatioErgodicRate_def, approxErgodicRate_def,
     momentRatioSinr_eq_approxSinr σSq p k hβ hδ hα hε hγ haM haNt hhbar hΦ₁ hΦ₂]
 
-/-- **Section III, Theorem 1 (Full USPA Specialization, Eqs. (7)–(11))**:
+/-- **Section III, Theorem 1 (`IRS_direct_links_final.tex:166-196`, Eqs. (7)–(11))**:
 Under the USPA LoS steering model ($\bar{\mathbf{H}}_2 = \mathbf{a}_M \mathbf{a}_{N,t}^H$,
 $\bar{\mathbf{h}}_j = \mathbf{a}_N(\varphi_{jr}^a, \varphi_{jr}^e)$) and diagonal RIS phase-shift
 matrix $\mathbf{\Phi} = \mathrm{diag}(e^{j\theta_1}, \dots, e^{j\theta_N})$, the moment-ratio
@@ -185,7 +186,8 @@ theorem theorem1_uspa {β δ : ℝ} (σSq : ℝ) {α ε γ : Fin K → ℝ} (p :
     (risConfigMatrix_conjTranspose_mul_self θ)
     (risConfigMatrix_mul_conjTranspose_self θ)
 
-/-- **Section III, Theorem 1 Explicit Trigonometric-Sum Form (Eqs. (7)–(11))**:
+/-- **Section III, Theorem 1 Explicit Trigonometric-Sum Form
+(`IRS_direct_links_final.tex:166-196`, Eqs. (7)–(11))**:
 Substitutes the USPA phase-difference expansion $f_j(\mathbf{\Phi}) =
 \sum_{n=1}^N e^{j(\zeta_n^j + \theta_n)}$ (Eq. (11)) into Eq. (7). -/
 theorem theorem1_uspa_trigSum {β δ : ℝ} (σSq : ℝ) {α ε γ : Fin K → ℝ} (p : Fin K → ℝ)

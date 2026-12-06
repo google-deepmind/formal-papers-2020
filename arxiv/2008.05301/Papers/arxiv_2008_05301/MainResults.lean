@@ -151,7 +151,8 @@ theorem mul_greenMaxIntegral_lt_one_iff {σ a b K : ℝ}
 
 /-- Existence and uniqueness of a solution to the nonlinear Hadamard fractional two-point boundary
 value problem on $[a, b]$ under assumption $(H_1)$ and the sharp exponential ratio bound
-$b / a < \mathrm{sharpHadamardBound}(\sigma, K)$. -/
+$b / a < \mathrm{sharpHadamardBound}(\sigma, K)$
+(Theorem 9, Eq. (17), `main.tex:403-443`). -/
 theorem theorem_9_unique_solution {σ a b B K : ℝ} {F : ℝ → ℝ → ℝ}
     (hσ1 : 1 < σ) (hσ2 : σ ≤ 2) (ha : 0 < a) (hab : a < b)
     (hF : ContinuousOn (Function.uncurry F) (Icc a b ×ˢ univ))
@@ -278,7 +279,8 @@ theorem theorem_9_unique_solution {σ a b B K : ℝ} {F : ℝ → ℝ → ℝ}
 /-! ### Eigenvalue Lower Bound (Theorem 10) and Nonexistence (Corollary 11) -/
 
 /-- Sharp lower bound on the modulus of every eigenvalue of the Hadamard fractional eigenvalue
-problem on $[a, b]$. -/
+problem on $[a, b]$
+(Theorem 10, Eq. (18), `main.tex:448-481`). -/
 theorem theorem_10_eigenvalue_lower_bound {σ a b lam : ℝ} {u : ℝ → ℝ}
     (hσ1 : 1 < σ) (hσ2 : σ ≤ 2) (ha : 0 < a) (hab : a < b)
     (hsol : IsHadamardEigenvalueProb σ a b lam u)
@@ -332,7 +334,8 @@ theorem theorem_10_eigenvalue_lower_bound {σ a b lam : ℝ} {u : ℝ → ℝ}
   exact hone_le
 
 /-- Nonexistence of nontrivial solutions to the Hadamard fractional eigenvalue problem whenever
-$|\lambda| < \mathrm{eigenvalueLowerBound}(\sigma, a, b)$. -/
+$|\lambda| < \mathrm{eigenvalueLowerBound}(\sigma, a, b)$
+(Corollary 11, Eq. (19), `main.tex:488-501`). -/
 theorem corollary_11_no_nontrivial_eigenfunction {σ a b lam : ℝ} {u : ℝ → ℝ}
     (hσ1 : 1 < σ) (hσ2 : σ ≤ 2) (ha : 0 < a) (hab : a < b)
     (hlam : |lam| < eigenvalueLowerBound σ a b)
@@ -464,7 +467,8 @@ theorem exp_one_lt_sharpHadamardBound_three_halves_one :
   exact lt_of_pow_lt_pow_left₀ 3 hrhs_nn hcube
 
 /-- Existence and uniqueness of a solution to the nonlinear Hadamard fractional boundary value
-problem on $[1, e]$ at order $\sigma = 3/2$ with right-hand side `example12RHS` and $B = 1$. -/
+problem on $[1, e]$ at order $\sigma = 3/2$ with right-hand side `example12RHS` and $B = 1$
+(Example 12, Eq. (20), `main.tex:503-532`). -/
 theorem example_12_unique_solution :
     (∃ u : ℝ → ℝ, IsHadamardBVP (3 / 2) 1 (Real.exp 1) 1 (fun x v ↦ -example12RHS x v) u) ∧
       ∀ u₁ u₂ : ℝ → ℝ,
@@ -505,7 +509,8 @@ theorem eigenvalueLowerBound_example13 :
   ring
 
 /-- Lower bound $9\sqrt{3\pi} / 8 \le |\lambda|$ for every eigenvalue of the Hadamard fractional
-eigenvalue problem on $[1, e]$ at order $\sigma = 3/2$. -/
+eigenvalue problem on $[1, e]$ at order $\sigma = 3/2$
+(Example 13, Eq. (21), `main.tex:534-552`). -/
 theorem example_13_eigenvalue_lower_bound {lam : ℝ} {u : ℝ → ℝ}
     (hsol : IsHadamardEigenvalueProb (3 / 2) 1 (Real.exp 1) lam u)
     (hne : ∃ x ∈ Icc 1 (Real.exp 1), u x ≠ 0) :

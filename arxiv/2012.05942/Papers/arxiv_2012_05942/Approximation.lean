@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Chin-Wei Huang, Ricky T. Q. Chen, Christos
    Tsirigotis, Aaron Courville, "Convex Potential Flows: Universal Probability Distributions
-   with Optimal Transport and Convex Optimization", arXiv:2012.05942 (v1),
+   with Optimal Transport and Convex Optimization", arXiv:2012.05942 (v2),
    https://arxiv.org/abs/2012.05942. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import TauCeti.Analysis.Convex.Differentiability
 import TauCeti.Analysis.Convex.SubgradientImage
 
 /-!
-# Convex Potential Approximation and Gradient Convergence (`arXiv:2012.05942v1`)
+# Convex Potential Approximation and Gradient Convergence (`arXiv:2012.05942v2`)
 
 Constructive universal approximation of convex functions by maxout units and Input Convex Neural
 Networks (ICNNs) with ReLU or softplus-type activations, together with almost-everywhere gradient
@@ -37,35 +37,36 @@ convergence for pointwise convergent sequences of convex potentials under standa
 - `Papers.arxiv_2012_05942.closedCube`, `Papers.arxiv_2012_05942.unitCube`, and
   `Papers.arxiv_2012_05942.convexContOn`: coordinate cubes `[a, b]^d` and `[0, 1]^d` in
   `EuclideanSpace ℝ (Fin d)` and the space of continuous convex functions on `Ω`.
-- `Papers.arxiv_2012_05942.IsMaxout`, `Papers.arxiv_2012_05942.prop_maxout_closedCube`, and
-  `Papers.arxiv_2012_05942.prop_maxout`: pointwise maxima of finite affine families and their
-  uniform density from below on `[a, b]^d` and `[0, 1]^d`.
-- `Papers.arxiv_2012_05942.IsMaxout.isIcnnPotential_relu`,
-  `Papers.arxiv_2012_05942.prop_icnn_density_convex`, and
+- `Papers.arxiv_2012_05942.prop_maxout`, `Papers.arxiv_2012_05942.prop_maxout_closedCube`, and
+  `Papers.arxiv_2012_05942.IsMaxout`: pointwise maxima of finite affine families and their
+  uniform density from below on `[0, 1]^d` and `[a, b]^d` (Appendix C, Proposition 2).
+- `Papers.arxiv_2012_05942.prop_icnn_density_convex`,
+  `Papers.arxiv_2012_05942.IsMaxout.isIcnnPotential_relu`, and
   `Papers.arxiv_2012_05942.exists_seq_icnnPotential_tendsto`: exact width-1 ReLU-ICNN ladder
   representation of maxout units, uniform density of ReLU and softplus-type ICNNs on compact
-  cubes, and global pointwise approximation on `ℝ^d` via compact cube exhaustion.
-- `Papers.arxiv_2012_05942.tendsto_gradient_of_convexOn_differentiableAt`,
-  `Papers.arxiv_2012_05942.thm_diff_convex_converge`,
+  cubes (Appendix C, Proposition 3), and global pointwise approximation on `ℝ^d` via compact cube
+  exhaustion.
+- `Papers.arxiv_2012_05942.thm_diff_convex_converge`,
+  `Papers.arxiv_2012_05942.tendsto_gradient_of_convexOn_differentiableAt`,
   `Papers.arxiv_2012_05942.ae_tendsto_gradient_of_convexOn_tendsto`, and
   `Papers.arxiv_2012_05942.ae_tendsto_gradient_toReal_of_mem_interior`: pointwise and Lebesgue
-  almost-everywhere gradient convergence `∇ F_n(x) → ∇ G(x)` for convex potential sequences.
+  almost-everywhere gradient convergence `∇ F_n(x) → ∇ G(x)` for convex potential sequences
+  (Section 4, Theorem 2).
 - `Papers.arxiv_2012_05942.exists_proper_ereal_convex_not_ae_differentiable`: extended-real
   counterexample showing that if `G : ℝ^d → (-∞, +∞]` takes `⊤` outside `[-1, 1]`, smooth convex
   approximants `F_n → G` need not have almost-everywhere finite or convergent gradients on `ℝ^d`.
 
 ## Source correspondence
 
-- `appendix/universal_proof.tex` lines 3–41 (`prop:maxout`): `closedCube`, `unitCube`,
-  `convexContOn`, `IsMaxout`, `prop_maxout_closedCube`, `prop_maxout`.
-- `appendix/universal_proof.tex` lines 46–73 & 120–121 (`prop:icnn_density_convex`):
-  `IsMaxout.isIcnnPotential_relu`, `rescaleFicnn`, `prop_icnn_density_convex_closedCube`,
-  `prop_icnn_density_convex`, `prop_icnn_density_convex_relu`,
+- Appendix C, Proposition 2 (`appendix/universal_proof.tex:17-41`): `prop_maxout`,
+  `prop_maxout_closedCube`, `closedCube`, `unitCube`, `convexContOn`, `IsMaxout`.
+- Appendix C, Proposition 3 (`appendix/universal_proof.tex:47-74, 121-122`):
+  `prop_icnn_density_convex`, `prop_icnn_density_convex_closedCube`,
+  `prop_icnn_density_convex_relu`, `IsMaxout.isIcnnPotential_relu`, `rescaleFicnn`,
   `exists_seq_icnnPotential_tendsto`.
-- `main.tex` lines 483–490 & `appendix/universal_proof.tex` lines 76–109
-  (`thm:diff_convex_converge`): `tendsto_gradient_of_convexOn_differentiableAt`,
-  `thm_diff_convex_converge`, `ae_tendsto_gradient_of_convexOn_tendsto`,
-  `ae_tendsto_gradient_toReal_of_mem_interior`.
+- Section 4, Theorem 2 & Appendix C (`main.tex:484-491`, `appendix/universal_proof.tex:77-110`):
+  `thm_diff_convex_converge`, `tendsto_gradient_of_convexOn_differentiableAt`,
+  `ae_tendsto_gradient_of_convexOn_tendsto`, `ae_tendsto_gradient_toReal_of_mem_interior`.
 
 ## Formalization Notes
 
@@ -81,7 +82,7 @@ namespace Papers.arxiv_2012_05942
 open Filter Matrix MeasureTheory Metric Set Topology
 open scoped InnerProductSpace ENNReal
 
-/-! ### 1. Convex Continuous Function Spaces and Maxout Density (`prop:maxout`) -/
+/-! ### 1. Convex Continuous Function Spaces and Maxout Density (Appendix C, Proposition 2) -/
 
 /-- Axis-aligned closed coordinate cube `[a, b]^d` in `EuclideanSpace ℝ (Fin d)`. -/
 def closedCube (d : ℕ) (a b : ℝ) : Set (EuclideanSpace ℝ (Fin d)) :=
@@ -143,7 +144,7 @@ theorem convexContOn_def {d : ℕ} (Ω : Set (EuclideanSpace ℝ (Fin d))) :
     convexContOn Ω = {f | ContinuousOn f Ω ∧ ConvexOn ℝ Ω f} := by
   rfl
 
-@[simp, grind =]
+@[grind =]
 theorem mem_convexContOn_iff {d : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin d))}
     {f : EuclideanSpace ℝ (Fin d) → ℝ} :
     f ∈ convexContOn Ω ↔ ContinuousOn f Ω ∧ ConvexOn ℝ Ω f := by
@@ -161,7 +162,7 @@ theorem isMaxout_def {d : ℕ} (f : EuclideanSpace ℝ (Fin d) → ℝ) :
         ∀ x, f x = Finset.univ.sup' Finset.univ_nonempty (fun j ↦ ⟪a j, x⟫_ℝ + b j) := by
   rfl
 
-@[simp, grind =]
+@[grind =]
 theorem isMaxout_iff {d : ℕ} (f : EuclideanSpace ℝ (Fin d) → ℝ) :
     IsMaxout f ↔
       ∃ (k : ℕ) (a : Fin (k + 1) → EuclideanSpace ℝ (Fin d)) (b : Fin (k + 1) → ℝ),
@@ -207,8 +208,9 @@ private lemma abs_ofLp_le_norm {d : ℕ} (x : EuclideanSpace ℝ (Fin d)) (i : F
 private noncomputable def coordCLM (d : ℕ) (j : Fin d) : EuclideanSpace ℝ (Fin d) →L[ℝ] ℝ :=
   (ContinuousLinearMap.proj j).comp (EuclideanSpace.equiv (Fin d) ℝ).toContinuousLinearMap
 
-/-- **Maxout density on compact cubes**: any continuous convex function `f` on `[a, b]^d` (`a ≤ b`)
-can be uniformly approximated from below within `ε > 0` by a finite maxout function. -/
+/-- **Appendix C, Proposition 2 (general cube `[a, b]^d`)** (`appendix/universal_proof.tex:17-20`):
+any continuous convex function `f` on `[a, b]^d` (`a ≤ b`) can be uniformly approximated from below
+within `ε > 0` by a finite maxout function. -/
 theorem prop_maxout_closedCube {d : ℕ} {a b : ℝ} (hab : a ≤ b)
     {f : EuclideanSpace ℝ (Fin d) → ℝ}
     (hf_cont : ContinuousOn f (closedCube d a b))
@@ -361,15 +363,16 @@ theorem prop_maxout_closedCube {d : ℕ} {a b : ℝ} (hab : a ≤ b)
   rw [abs_of_nonneg (sub_nonneg.mpr (hg_le_f x hx))]
   linarith [(abs_lt.mp (hT_approx x hx)).1, (abs_lt.mp hu_diff).2, (abs_lt.mp hcs).1]
 
-/-- Pointwise maxima of finite families of affine functions are uniformly dense from below in the
-space of continuous convex functions on `[0, 1]^d`. -/
+/-- **Appendix C, Proposition 2** (`appendix/universal_proof.tex:17-20`): pointwise maxima of
+finite families of affine functions are uniformly dense from below in the space of continuous
+convex functions on `[0, 1]^d`. -/
 theorem prop_maxout {d : ℕ} {f : EuclideanSpace ℝ (Fin d) → ℝ}
     (hf : f ∈ convexContOn (unitCube d)) {ε : ℝ} (hε : 0 < ε) :
     ∃ g : EuclideanSpace ℝ (Fin d) → ℝ,
       IsMaxout g ∧ (∀ x ∈ unitCube d, g x ≤ f x) ∧ ∀ x ∈ unitCube d, |f x - g x| < ε :=
   prop_maxout_closedCube zero_le_one hf.1 hf.2 hε
 
-/-! ### 2. ICNN Representation of Maxout and Softplus-Type Density (`prop:icnn_density_convex`) -/
+/-! ### 2. ICNN Representation of Maxout and Softplus-Type Density (Appendix C, Proposition 3) -/
 
 /-- `Real.relu` itself satisfies `IsSoftplusType`, unifying ReLU and softplus-type density. -/
 theorem isSoftplusType_relu : IsSoftplusType Real.relu := by
@@ -739,9 +742,10 @@ theorem exists_isIcnnPotential_approx_relu_global {d : ℕ} {s : ℝ → ℝ} (h
       rw [hshift x, abs_lt]
       exact ⟨by linarith, by linarith⟩⟩
 
-/-- ICNN density on compact cubes: for any softplus-type activation `s` (including both
-`Real.relu` and `Real.softplus`), ICNN potentials with activation `s` are uniformly dense from below
-in the continuous convex functions on `[a, b]^d` (`a ≤ b`). -/
+/-- **Appendix C, Proposition 3 (general cube `[a, b]^d`)** (`appendix/universal_proof.tex:47-50`):
+for any softplus-type activation `s` (including both `Real.relu` and `Real.softplus`), ICNN
+potentials with activation `s` are uniformly dense from below in the continuous convex functions
+on `[a, b]^d` (`a ≤ b`). -/
 theorem prop_icnn_density_convex_closedCube {d : ℕ} {a b : ℝ} (hab : a ≤ b)
     {s : ℝ → ℝ} (hs : IsSoftplusType s) {f : EuclideanSpace ℝ (Fin d) → ℝ}
     (hf_cont : ContinuousOn f (closedCube d a b))
@@ -756,8 +760,8 @@ theorem prop_icnn_density_convex_closedCube {d : ℕ} {a b : ℝ} (hab : a ≤ b
   refine ⟨g, hg_icnn, fun x hx ↦ (hg_le_max x).trans (hg_le x hx), fun x hx ↦ ?_⟩
   linarith [abs_sub_le (f x) (g_max x) (g x), hg_err x hx, hg_err_max x]
 
-/-- ICNNs with any softplus-type activation `s` are uniformly dense from below in
-`convexContOn (unitCube d)`. -/
+/-- **Appendix C, Proposition 3** (`appendix/universal_proof.tex:47-50`): ICNNs with any
+softplus-type activation `s` are uniformly dense from below in `convexContOn (unitCube d)`. -/
 theorem prop_icnn_density_convex {d : ℕ} {s : ℝ → ℝ} (hs : IsSoftplusType s)
     {f : EuclideanSpace ℝ (Fin d) → ℝ} (hf : f ∈ convexContOn (unitCube d))
     {ε : ℝ} (hε : 0 < ε) :
@@ -766,8 +770,8 @@ theorem prop_icnn_density_convex {d : ℕ} {s : ℝ → ℝ} (hs : IsSoftplusTyp
         ∀ x ∈ unitCube d, |f x - g x| < ε :=
   prop_icnn_density_convex_closedCube zero_le_one hs hf.1 hf.2 hε
 
-/-- ICNNs with `Real.relu` activation are uniformly dense from below in
-`convexContOn (unitCube d)`. -/
+/-- **Appendix C, Proposition 3 (ReLU case)** (`appendix/universal_proof.tex:47-50`): ICNNs with
+`Real.relu` activation are uniformly dense from below in `convexContOn (unitCube d)`. -/
 theorem prop_icnn_density_convex_relu {d : ℕ} {f : EuclideanSpace ℝ (Fin d) → ℝ}
     (hf : f ∈ convexContOn (unitCube d)) {ε : ℝ} (hε : 0 < ε) :
     ∃ g : EuclideanSpace ℝ (Fin d) → ℝ,
@@ -811,7 +815,7 @@ theorem exists_seq_icnnPotential_tendsto {d : ℕ} {s : ℝ → ℝ} (hs : IsSof
   rw [div_lt_iff₀ (by positivity : (0 : ℝ) < (n : ℝ) + 1)]
   linarith [(div_lt_iff₀ hε).mp (by linarith : 1 / ε < (n : ℝ) + 1)]
 
-/-! ### 3. Gradient Convergence for Convex Potential Sequences (`thm:diff_convex_converge`) -/
+/-! ### 3. Gradient Convergence for Convex Potential Sequences (Section 4, Theorem 2) -/
 
 private lemma hasDerivAt_line_gradient {d : ℕ} {u : EuclideanSpace ℝ (Fin d) → ℝ}
     {x : EuclideanSpace ℝ (Fin d)} (hd : DifferentiableAt ℝ u x)
@@ -918,7 +922,8 @@ theorem tendsto_gradient_of_convexOn_differentiableAt {d : ℕ}
   simpa [Function.comp_def] using
     (EuclideanSpace.equiv (Fin d) ℝ).symm.continuous.continuousAt.tendsto.comp hpi
 
-/-- Almost-everywhere gradient convergence for differentiable convex potentials: if
+/-- **Section 4, Theorem 2** (`main.tex:484-491`, `appendix/universal_proof.tex:77-110`):
+almost-everywhere gradient convergence for differentiable convex potentials: if
 `F_n : EuclideanSpace ℝ (Fin d) → ℝ` are differentiable convex functions converging pointwise
 everywhere to a convex function `G`, then for Lebesgue-almost every `x ∈ ℝ^d`, `G` is
 differentiable at `x` and `∇ F_n(x) → ∇ G(x)`. -/
@@ -1134,5 +1139,7 @@ theorem exists_proper_ereal_convex_not_ae_differentiable :
         (tendsto_natCast_atTop_atTop.atTop_mul_const (by linarith : 0 < 2 * (x 0 - 1)))
         (v 0) hconv0
     exact hU_meas (measure_mono_null hsub (ae_iff.mp hae))
+
+attribute [nolint defsWithUnderscore] closedCube unitCube convexContOn IsMaxout rescaleFicnn
 
 end Papers.arxiv_2012_05942

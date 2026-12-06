@@ -61,14 +61,15 @@ open Cslib.Algorithms.WordRAM.DFS
 /-! ### Bridges from complete and partial DFAs to CSR graphs (`main.tex:389-391`) -/
 
 /-- Transition graph of a partial (possibly non-complete) DFA on `Fin n` over alphabet `Fin d` as a
-`Cslib.Algorithms.WordRAM.DFS.Graph` (recording defined transitions in letter order so edge color
-is recovered from its letter index without text labels, `main.tex:375-378, 389-391`). -/
+`Cslib.Algorithms.WordRAM.DFS.Graph`, recording the defined transitions of each state in letter
+order (`List.filterMap` omits undefined transitions; for complete DFAs `fltsToDFSGraph` retains all
+`d` transitions in letter-index order, `main.tex:375-378, 389-391`). -/
 @[expose] def PartialDFA.toDFSGraph {n d : ℕ} (M : PartialDFA (Fin n) (Fin d)) : Graph where
   n := n
   adj u := (List.finRange d).filterMap fun a => M.step u a
 
 /-- Transition graph of a complete DFA (`Cslib.FLTS`) on `Fin n` over alphabet `Fin d` as a
-`Cslib.Algorithms.WordRAM.DFS.Graph`. -/
+`Cslib.Algorithms.WordRAM.DFS.Graph` (recording all `d` transitions in letter-index order). -/
 @[expose] def fltsToDFSGraph {n d : ℕ} (A : Cslib.FLTS (Fin n) (Fin d)) : Graph where
   n := n
   adj u := (List.finRange d).map fun a => A.tr u a

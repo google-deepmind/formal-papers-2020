@@ -24,8 +24,9 @@ import Mathlib.Tactic.Ring
 # Type-II Censoring Likelihood, Score Equations, and Observed Fisher Information
 
 Formalization of Section II-A (Section 2.1, Eqs. (6)–(11)) and Section II-B (Section 2.2,
-Eqs. (12)–(13) and (17)–(22)) of Aida Calviño, *Inference for a Step-Stress Model With Type-II and
-Progressive Type-II Censoring and Lognormally Distributed Lifetimes* (`arXiv:2005.06860v1`).
+Eq. (13) and Eqs. (17)–(22), approximating the background expected Fisher information in
+Eq. (12)) of Aida Calviño, *Inference for a Step-Stress Model With Type-II and Progressive
+Type-II Censoring and Lognormally Distributed Lifetimes* (`arXiv:2005.06860v1`).
 
 ## Main declarations
 
@@ -56,12 +57,23 @@ Progressive Type-II Censoring and Lognormally Distributed Lifetimes* (`arXiv:200
 ## Source correspondence
 
 Compiled source `StepStressCalvino.tex` (`arXiv:2005.06860v1`):
-- Section II-A (Section 2.1, Eqs. (6)–(11)): `TypeIICensoredSample`, `typeIILikelihood`,
-  `typeIILogLikelihood`, `log_typeIILikelihood`, `beta3`–`beta1`, `typeIIScore*`, first-order
-  `HasDerivAt` theorems, and complete-sample score characterizations.
-- Section II-B (Section 2.2, Eqs. (12)–(13) and (17)–(22)): `beta5`, `beta4`,
-  `typeIILogLikHessian`, `typeIIObservedFisher`, symmetry theorems, and second-order `HasDerivAt`
-  theorems.
+- Section II-A (Section 2.1, label `s22` @ `StepStressCalvino.tex:142`):
+  - Eq. (6) (`e2c` @ `StepStressCalvino.tex:144`): `TypeIICensoredSample`, `typeIILikelihood`,
+    `typeIILikelihood_pos`.
+  - Eq. (7) (`e2d` @ `StepStressCalvino.tex:150`): `transformedTime`, `stdResidual`,
+    `typeIILogLikelihood`, `log_typeIILikelihood`.
+  - Eqs. (8)–(10) (`e2e`, `e2f`, `e2g` @ `StepStressCalvino.tex:164-168`): `beta3`–`beta1`,
+    `typeIIScoreGamma0`, `typeIIScoreGamma1`, `typeIIScoreSigma`, and first-order `HasDerivAt`
+    theorems.
+  - Eq. (11) (`e13` @ `StepStressCalvino.tex:178`): `typeIIScoreVec` and complete-sample score
+    characterizations.
+- Section II-B (Section 2.2, label `s23` @ `StepStressCalvino.tex:189`):
+  - Eq. (12) (`e14` @ `StepStressCalvino.tex:192`): background expected Fisher information
+    $\mathcal{F}(\bm\theta)$ (not derived explicitly in source; approximated by Eq. (13)).
+  - Eq. (13) (`e14a` @ `StepStressCalvino.tex:196`): `typeIIObservedFisher`,
+    `isSymm_typeIIObservedFisher`.
+  - Eqs. (17)–(22) (`eqA`–`eqB` @ `StepStressCalvino.tex:219-224`): `beta5`, `beta4`,
+    `typeIILogLikHessian`, symmetry theorems, and all nine second-order `HasDerivAt` theorems.
 
 ## Formalization notes
 
@@ -263,12 +275,13 @@ def maxTransformedTime (γ₁ : ℝ) : ℝ :=
 /-- Standardized residual $z_{(r)}$ at the largest observed failure $t_{(r)}$. -/
 def maxStdResidual (γ₀ γ₁ σ : ℝ) : ℝ :=
   (maxTransformedTime d s γ₁ - linearLink γ₀ γ₁ (d.stress s.maxFailureStep)) / σ
-/-- Type-II censored likelihood function $L(\gamma_0, \gamma_1, \sigma)$ (Eq. (6)). -/
+/-- Type-II censored likelihood function $L(\gamma_0, \gamma_1, \sigma)$ (Eq. (6), label `e2c`). -/
 def typeIILikelihood (γ₀ γ₁ σ : ℝ) : ℝ :=
   ((s.n.factorial : ℝ) / ((s.n - s.r).factorial : ℝ)) *
     (∏ i : Fin m, ∏ j : Fin (s.stepCount i), d.cumExposurePdf γ₀ γ₁ σ (s.failureTime i j)) *
     (1 - d.cumExposureCdf γ₀ γ₁ σ s.maxFailureTime) ^ (s.n - s.r)
-/-- Type-II censored log-likelihood function $l(\gamma_0, \gamma_1, \sigma)$ (Eq. (7)). -/
+/-- Type-II censored log-likelihood function $l(\gamma_0, \gamma_1, \sigma)$ (Eq. (7), label `e2d`).
+-/
 def typeIILogLikelihood (γ₀ γ₁ σ : ℝ) : ℝ :=
   -(s.r : ℝ) * Real.log σ -
     (1 / 2 : ℝ) * ∑ i : Fin m, ∑ j : Fin (s.stepCount i), (stdResidual d s γ₀ γ₁ σ i j) ^ 2 -
@@ -474,22 +487,22 @@ theorem hasDerivAt_maxStdResidual_sigma (γ₀ γ₁ : ℝ) {σ : ℝ} (hσ : σ
     HasDerivAt (fun u ↦ maxStdResidual d s γ₀ γ₁ u) (-maxStdResidual d s γ₀ γ₁ σ / σ) σ :=
   (hasDerivAt_const_div _ hσ).congr_deriv (by rw [maxStdResidual]; ring)
 
-/-- Score component $\partial l(\bm\theta) / \partial \gamma_0$ (Eq. (8)). -/
+/-- Score component $\partial l(\bm\theta) / \partial \gamma_0$ (Eq. (8), label `e2e`). -/
 def typeIIScoreGamma0 (γ₀ γ₁ σ : ℝ) : ℝ :=
   (1 / σ) * (∑ i : Fin m, ∑ j : Fin (s.stepCount i), stdResidual d s γ₀ γ₁ σ i j +
     ((s.n - s.r : ℕ) : ℝ) * stdNormHazard (maxStdResidual d s γ₀ γ₁ σ))
-/-- Score component $\partial l(\bm\theta) / \partial \gamma_1$ (Eq. (9)). -/
+/-- Score component $\partial l(\bm\theta) / \partial \gamma_1$ (Eq. (9), label `e2f`). -/
 def typeIIScoreGamma1 (γ₀ γ₁ σ : ℝ) : ℝ :=
   -(∑ i : Fin m, ∑ j : Fin (s.stepCount i), stdResidual d s γ₀ γ₁ σ i j * beta1 d s γ₁ σ i j) -
     (∑ i : Fin m, ∑ j : Fin (s.stepCount i), beta2 d s γ₁ i j) -
     ((s.n - s.r : ℕ) : ℝ) * stdNormHazard (maxStdResidual d s γ₀ γ₁ σ) * maxBeta1 d s γ₁ σ
-/-- Score component $\partial l(\bm\theta) / \partial \sigma$ (Eq. (10)). -/
+/-- Score component $\partial l(\bm\theta) / \partial \sigma$ (Eq. (10), label `e2g`). -/
 def typeIIScoreSigma (γ₀ γ₁ σ : ℝ) : ℝ :=
   (1 / σ) * (-(s.r : ℝ) +
     ∑ i : Fin m, ∑ j : Fin (s.stepCount i), (stdResidual d s γ₀ γ₁ σ i j) ^ 2 +
     ((s.n - s.r : ℕ) : ℝ) * maxStdResidual d s γ₀ γ₁ σ *
       stdNormHazard (maxStdResidual d s γ₀ γ₁ σ))
-/-- Score vector $\nabla l(\bm\theta) \in \mathbb{R}^3$ (Eq. (11)). -/
+/-- Score vector $\nabla l(\bm\theta) \in \mathbb{R}^3$ (Eq. (11), label `e13`). -/
 def typeIIScoreVec (γ₀ γ₁ σ : ℝ) : Fin 3 → ℝ :=
   ![typeIIScoreGamma0 d s γ₀ γ₁ σ, typeIIScoreGamma1 d s γ₀ γ₁ σ, typeIIScoreSigma d s γ₀ γ₁ σ]
 
@@ -633,7 +646,7 @@ theorem hasDerivAt_maxBeta1_sigma (γ₁ : ℝ) {σ : ℝ} (hσ : σ ≠ 0) :
 
 /-- Hessian matrix
 $(\partial^2 l(\bm\theta) / \partial\theta_a\partial\theta_b)_{a,b \in \{0,1,2\}}$
-of the Type-II censored log-likelihood (Eqs. (17)–(22)). -/
+of the Type-II censored log-likelihood (Eqs. (17)–(22), labels `eqA`–`eqB`). -/
 def typeIILogLikHessian (γ₀ γ₁ σ : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
   let zMax := maxStdResidual d s γ₀ γ₁ σ
   let lam := stdNormHazard zMax
@@ -655,7 +668,7 @@ def typeIILogLikHessian (γ₀ γ₁ σ : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
       stdResidual d s γ₀ γ₁ σ i j * beta1 d s γ₁ σ i j)
   !![h00, h01, h02; h01, h11, h12; h02, h12, h22]
 /-- Observed Fisher information matrix
-$\mathcal{I}_{obs}(\bm\theta) = -\nabla^2 l(\bm\theta)$ (Eq. (13)). -/
+$\mathcal{I}_{obs}(\bm\theta) = -\nabla^2 l(\bm\theta)$ (Eq. (13), label `e14a`). -/
 def typeIIObservedFisher (γ₀ γ₁ σ : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
   -typeIILogLikHessian d s γ₀ γ₁ σ
 /-- Symmetry of the log-likelihood Hessian matrix. -/
@@ -923,4 +936,5 @@ theorem typeIIObservedFisher_zero_zero_ne_hessian :
     simp [typeIILogLikHessian, erratumSample2]
   rw [typeIIObservedFisher, Matrix.neg_apply, hhess]; norm_num
 end TypeIILikelihood
+
 end Papers.arxiv_2005_06860

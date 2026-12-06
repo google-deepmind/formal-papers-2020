@@ -13,12 +13,12 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
 /-!
-# Facility Location Objective (`\label{eq:objective}`)
+# Facility Location Objective (Eq. (1))
 
 Formalization of the facility location objective on arbitrary domains $D \subseteq \mathbb{R}^d$
-and its specialization to $[0, 1]^2 \subseteq \mathbb{R}^2$ from Section 1 (`\label{eq:objective}`)
-of Sandeep Silwal, *A Concentration Inequality for the Facility Location Problem*
-(`arXiv:2012.04488v2`, lines 146–149):
+and its specialization to $[0, 1]^2 \subseteq \mathbb{R}^2$ from Section 1 (Eq. (1),
+`main.tex:146–149`) of Sandeep Silwal, *A Concentration Inequality for the Facility Location
+Problem* (`arXiv:2012.04488v2`):
 
 1. **The Unit Square $[0, 1]^2$**: `unitSquare`, `isClosed_unitSquare`, `isCompact_unitSquare`,
    `dist_le_sqrt_two_of_mem_unitSquare`.

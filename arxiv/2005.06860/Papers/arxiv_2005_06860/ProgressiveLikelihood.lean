@@ -58,12 +58,20 @@ Lifetimes* (`arXiv:2005.06860v1`).
 ## Source correspondence
 
 Compiled source `StepStressCalvino.tex` (`arXiv:2005.06860v1`):
-- Section III (Section 3; Eq. (14), normalizing constant $C$, Eqs. (15)–(16), Eq. (23),
-  Eqs. (26)–(31)): `ProgressiveCensoredSample`, `progNormConst`, `progLikelihood`,
-  `progLogLikelihood`, `progScore*`, `progLogLikHessian`, `progObservedFisher`, and
-  specialization theorems.
-- Section V (Section 5, Table I): `illustrativeDesign`, `illustrativeSample`,
-  `illustrative_joint_witness`.
+- Section III (Section 3, label `s3` @ `StepStressCalvino.tex:234`):
+  - Eq. (14) (`e2c2` @ `StepStressCalvino.tex:244`) & normalizing constant $C$ (`line 248`):
+    `ProgressiveCensoredSample`, `progNormConst`, `progLikelihood`, `progLogLikelihood`,
+    `log_progLikelihood`.
+  - Eqs. (15)–(16) (`e4c`, `e4d` @ `StepStressCalvino.tex:254-255`) and Eq. (23) (`e4e` @
+    `StepStressCalvino.tex:259`): `progScoreGamma0`, `progScoreGamma1`, `progScoreSigma`,
+    `progScoreVec`, and first-order `HasDerivAt` theorems.
+  - Eqs. (26)–(31) (`eqC`–`eqD` @ `StepStressCalvino.tex:281-286`): `progLogLikHessian`,
+    `progObservedFisher`, symmetry theorems, and all nine second-order `HasDerivAt` theorems.
+  - Complete-sample & Type-II reductions (`StepStressCalvino.tex:236`): `progNormConst_typeII`,
+    `progLikelihood_typeII`, `progLikelihood_complete`.
+- Section V (Section 5, label `s6` @ `StepStressCalvino.tex:354`, Table I `t5` @
+  `StepStressCalvino.tex:358-374`): `illustrativeDesign`, `illustrativeDesign_stress_strictAnti`,
+  `illustrativeSample`, `illustrative_joint_witness`.
 
 ## Formalization notes
 
@@ -113,7 +121,7 @@ section ProgressiveLikelihood
 /-- Progressively Type-II censored sample from an `m`-step design `d`: extends the underlying
 failure-time data `toSample : TypeIICensoredSample d` with a global failure-order bijection
 $k(i, j) \in \{0, \dots, r-1\}$ and a pre-fixed removal scheme $R_0, \dots, R_{r-1}$ summing to
-$n - r$ (Section III, Eq. (14)). -/
+$n - r$ (Section III, label `s3`, Eq. (14), label `e2c2`). -/
 structure ProgressiveCensoredSample {m : ℕ} (d : StepStressDesign m) where
   /-- Underlying failure counts, step-ordered failure times, and largest failure $t_{(r)}$. -/
   toSample : TypeIICensoredSample d
@@ -122,10 +130,13 @@ structure ProgressiveCensoredSample {m : ℕ} (d : StepStressDesign m) where
   /-- Global order positions enumerate the `r` observed failures bijectively. -/
   globalOrder_bij :
     Function.Bijective (fun p : Σ i : Fin m, Fin (toSample.stepCount i) ↦ globalOrder p.1 p.2)
-  /-- The unique failure with global order $r - 1$ is the largest observed failure $t_{(r)}$. -/
-  maxFailure_globalOrder : ∀ i j,
-    globalOrder i j = ⟨toSample.r - 1, Nat.sub_lt toSample.hr_pos zero_lt_one⟩ →
-      toSample.maxFailureStep = i ∧ toSample.maxFailureTime = toSample.failureTime i j
+  /-- Global order preserves chronological failure-time order across all steps:
+  $t_{i_1, j_1} < t_{i_2, j_2} \implies k(i_1, j_1) < k(i_2, j_2)$
+  (Section III, `StepStressCalvino.tex:247`). -/
+  globalOrder_strictMono : ∀ (i₁ : Fin m) (j₁ : Fin (toSample.stepCount i₁))
+    (i₂ : Fin m) (j₂ : Fin (toSample.stepCount i₂)),
+    toSample.failureTime i₁ j₁ < toSample.failureTime i₂ j₂ →
+      globalOrder i₁ j₁ < globalOrder i₂ j₂
   /-- Pre-fixed progressive removal counts $R_1, \dots, R_r$ (`0`-indexed). -/
   removal : Fin toSample.r → ℕ
   /-- Total removed units equal $n - r$, i.e. $R_r = n - r - R_1 - \dots - R_{r-1}$. -/
@@ -143,6 +154,82 @@ def stepRemoval (i : Fin m) (j : Fin (s.toSample.stepCount i)) : ℕ :=
 noncomputable def orderEquiv :
     (Σ i : Fin m, Fin (s.toSample.stepCount i)) ≃ Fin s.toSample.r :=
   Equiv.ofBijective _ s.globalOrder_bij
+
+/-- Chronological order equivalence:
+$k(i_1, j_1) < k(i_2, j_2) \iff t_{i_1, j_1} < t_{i_2, j_2}$. -/
+theorem globalOrder_lt_iff (i₁ : Fin m) (j₁ : Fin (s.toSample.stepCount i₁))
+    (i₂ : Fin m) (j₂ : Fin (s.toSample.stepCount i₂)) :
+    s.globalOrder i₁ j₁ < s.globalOrder i₂ j₂ ↔
+      s.toSample.failureTime i₁ j₁ < s.toSample.failureTime i₂ j₂ := by
+  refine ⟨fun hord ↦ ?_, s.globalOrder_strictMono i₁ j₁ i₂ j₂⟩
+  rcases lt_trichotomy (s.toSample.failureTime i₁ j₁) (s.toSample.failureTime i₂ j₂) with
+    hlt | heq | hgt
+  · exact hlt
+  · have hne : (⟨i₁, j₁⟩ : Σ i : Fin m, Fin (s.toSample.stepCount i)) ≠ ⟨i₂, j₂⟩ := by
+      intro h
+      cases h
+      exact lt_irrefl _ hord
+    rcases lt_trichotomy i₁ i₂ with hi | rfl | hi
+    · have hi1 : i₁.val + 1 < m := lt_of_le_of_lt (Nat.succ_le_of_lt (Fin.lt_def.mp hi)) i₂.isLt
+      have h1 : s.toSample.failureTime i₁ j₁ ≤ d.changeTime ⟨i₁.val + 1, hi1⟩ :=
+        s.toSample.failureTime_le_changeTime i₁ j₁ hi1
+      have h2 : d.changeTime ⟨i₁.val + 1, hi1⟩ ≤ d.changeTime i₂ :=
+        d.strictMono_changeTime.monotone (Fin.mk_le_mk.mpr (Nat.succ_le_of_lt (Fin.lt_def.mp hi)))
+      have h3 : d.changeTime i₂ < s.toSample.failureTime i₂ j₂ :=
+        s.toSample.changeTime_lt_failureTime i₂ j₂
+      linarith
+    · have hj : j₁ ≠ j₂ := fun h ↦ hne (congrArg (Sigma.mk i₁) h)
+      exact absurd heq ((s.toSample.strictMono_failureTime i₁).injective.ne hj)
+    · have hi1 : i₂.val + 1 < m := lt_of_le_of_lt (Nat.succ_le_of_lt (Fin.lt_def.mp hi)) i₁.isLt
+      have h1 : s.toSample.failureTime i₂ j₂ ≤ d.changeTime ⟨i₂.val + 1, hi1⟩ :=
+        s.toSample.failureTime_le_changeTime i₂ j₂ hi1
+      have h2 : d.changeTime ⟨i₂.val + 1, hi1⟩ ≤ d.changeTime i₁ :=
+        d.strictMono_changeTime.monotone (Fin.mk_le_mk.mpr (Nat.succ_le_of_lt (Fin.lt_def.mp hi)))
+      have h3 : d.changeTime i₁ < s.toSample.failureTime i₁ j₁ :=
+        s.toSample.changeTime_lt_failureTime i₁ j₁
+      linarith
+  · exact absurd (lt_trans hord (s.globalOrder_strictMono i₂ j₂ i₁ j₁ hgt)) (lt_irrefl _)
+
+/-- The unique failure with global order $r - 1$ is the largest observed failure $t_{(r)}$. -/
+theorem maxFailure_globalOrder (i : Fin m) (j : Fin (s.toSample.stepCount i))
+    (hord : s.globalOrder i j =
+      ⟨s.toSample.r - 1, Nat.sub_lt s.toSample.hr_pos zero_lt_one⟩) :
+    s.toSample.maxFailureStep = i ∧ s.toSample.maxFailureTime = s.toSample.failureTime i j := by
+  let iStar := s.toSample.maxFailureStep
+  let jStar : Fin (s.toSample.stepCount iStar) :=
+    ⟨s.toSample.stepCount iStar - 1,
+      Nat.sub_lt s.toSample.stepCount_maxFailureStep_pos zero_lt_one⟩
+  have hmax_def : s.toSample.maxFailureTime = s.toSample.failureTime iStar jStar :=
+    s.toSample.maxFailureTime_def
+  have hle : s.toSample.failureTime i j ≤ s.toSample.failureTime iStar jStar := by
+    rw [← hmax_def]
+    exact s.toSample.failureTime_le_maxFailureTime i j
+  have heq_time : s.toSample.failureTime i j = s.toSample.failureTime iStar jStar := by
+    refine le_antisymm hle ?_
+    by_contra hlt
+    have hlt' : s.toSample.failureTime i j < s.toSample.failureTime iStar jStar :=
+      lt_of_not_ge hlt
+    have hlt_ord := s.globalOrder_strictMono i j iStar jStar hlt'
+    rw [hord, Fin.lt_def] at hlt_ord
+    dsimp at hlt_ord
+    have := (s.globalOrder iStar jStar).isLt
+    omega
+  have hi_eq : s.toSample.maxFailureStep = i := by
+    rcases lt_trichotomy i iStar with hi | rfl | hi
+    · have hi1 : i.val + 1 < m :=
+        lt_of_le_of_lt (Nat.succ_le_of_lt (Fin.lt_def.mp hi)) iStar.isLt
+      have h1 : s.toSample.failureTime i j ≤ d.changeTime ⟨i.val + 1, hi1⟩ :=
+        s.toSample.failureTime_le_changeTime i j hi1
+      have h2 : d.changeTime ⟨i.val + 1, hi1⟩ ≤ d.changeTime iStar :=
+        d.strictMono_changeTime.monotone
+          (Fin.mk_le_mk.mpr (Nat.succ_le_of_lt (Fin.lt_def.mp hi)))
+      have h3 : d.changeTime iStar < s.toSample.failureTime iStar jStar :=
+        s.toSample.changeTime_lt_failureTime iStar jStar
+      linarith
+    · rfl
+    · have hzero : s.toSample.stepCount i = 0 := s.toSample.stepCount_eq_zero_of_gt i hi
+      exact absurd (lt_of_lt_of_eq j.isLt hzero) (Nat.not_lt_zero _)
+  exact ⟨hi_eq, hmax_def.trans heq_time.symm⟩
 
 end ProgressiveCensoredSample
 
@@ -162,7 +249,7 @@ theorem progNormConst_pos : 0 < progNormConst d s := by
   exact ⟨j, Finset.mem_filter.mpr ⟨Finset.mem_univ j, le_rfl⟩⟩
 
 /-- Progressive Type-II censored likelihood function $L(\gamma_0, \gamma_1, \sigma)$
-(Eq. (14)). -/
+(Eq. (14), label `e2c2`). -/
 def progLikelihood (γ₀ γ₁ σ : ℝ) : ℝ :=
   progNormConst d s *
     ∏ i : Fin m, ∏ j : Fin (s.toSample.stepCount i),
@@ -250,14 +337,14 @@ theorem log_progLikelihood (γ₀ γ₁ : ℝ) {σ : ℝ} (hσ : 0 < σ) :
 
 /-! ### Progressive score equations (Eqs. (15)–(16) and Eq. (23)) -/
 
-/-- Score component $\partial l(\bm\theta) / \partial \gamma_0$ (Eq. (15)). -/
+/-- Score component $\partial l(\bm\theta) / \partial \gamma_0$ (Eq. (15), label `e4c`). -/
 def progScoreGamma0 (γ₀ γ₁ σ : ℝ) : ℝ :=
   (1 / σ) * (∑ i : Fin m, ∑ j : Fin (s.toSample.stepCount i),
       stdResidual d s.toSample γ₀ γ₁ σ i j +
     ∑ i : Fin m, ∑ j : Fin (s.toSample.stepCount i),
       (s.stepRemoval i j : ℝ) * stdNormHazard (stdResidual d s.toSample γ₀ γ₁ σ i j))
 
-/-- Score component $\partial l(\bm\theta) / \partial \gamma_1$ (Eq. (16)). -/
+/-- Score component $\partial l(\bm\theta) / \partial \gamma_1$ (Eq. (16), label `e4d`). -/
 def progScoreGamma1 (γ₀ γ₁ σ : ℝ) : ℝ :=
   -(∑ i : Fin m, ∑ j : Fin (s.toSample.stepCount i),
       stdResidual d s.toSample γ₀ γ₁ σ i j * beta1 d s.toSample γ₁ σ i j) -
@@ -266,7 +353,7 @@ def progScoreGamma1 (γ₀ γ₁ σ : ℝ) : ℝ :=
       (s.stepRemoval i j : ℝ) * stdNormHazard (stdResidual d s.toSample γ₀ γ₁ σ i j) *
         beta1 d s.toSample γ₁ σ i j
 
-/-- Score component $\partial l(\bm\theta) / \partial \sigma$ (Eq. (23)). -/
+/-- Score component $\partial l(\bm\theta) / \partial \sigma$ (Eq. (23), label `e4e`). -/
 def progScoreSigma (γ₀ γ₁ σ : ℝ) : ℝ :=
   (1 / σ) * (-(s.toSample.r : ℝ) +
     ∑ i : Fin m, ∑ j : Fin (s.toSample.stepCount i),
@@ -368,7 +455,7 @@ theorem hasDerivAt_progLogLikelihood_sigma (γ₀ γ₁ : ℝ) {σ : ℝ} (hσ :
 
 /-- Hessian matrix
 $(\partial^2 l(\bm\theta) / \partial\theta_a\partial\theta_b)_{a,b \in \{0,1,2\}}$
-of the progressive Type-II censored log-likelihood (Eqs. (26)–(31)). -/
+of the progressive Type-II censored log-likelihood (Eqs. (26)–(31), labels `eqC`–`eqD`). -/
 def progLogLikHessian (γ₀ γ₁ σ : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
   let h00 := (1 / σ ^ 2) * (-(s.toSample.r : ℝ) +
     ∑ i : Fin m, ∑ j : Fin (s.toSample.stepCount i),
@@ -418,7 +505,7 @@ def progLogLikHessian (γ₀ γ₁ σ : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
   !![h00, h01, h02; h01, h11, h12; h02, h12, h22]
 
 /-- Observed Fisher information matrix
-$\mathcal{I}_{obs}(\bm\theta) = -\nabla^2 l(\bm\theta)$ (Eq. (13)). -/
+$\mathcal{I}_{obs}(\bm\theta) = -\nabla^2 l(\bm\theta)$ (Eq. (13), label `e14a`). -/
 def progObservedFisher (γ₀ γ₁ σ : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
   -progLogLikHessian d s γ₀ γ₁ σ
 
@@ -709,6 +796,118 @@ theorem hasDerivAt_progScoreSigma_sigma (γ₀ γ₁ : ℝ) {σ : ℝ} (hσ : σ
     exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ by ring
   linarith [hS]
 
+/-- Mixed second partial derivative $\partial^2 l / \partial\gamma_0\partial\gamma_1 = H_{10}$
+(Eq. (29) by Hessian symmetry). -/
+theorem hasDerivAt_progScoreGamma1_gamma0 (γ₀ γ₁ : ℝ) {σ : ℝ} (hσ : σ ≠ 0) :
+    HasDerivAt (fun g₀ ↦ progScoreGamma1 d s g₀ γ₁ σ)
+      (progLogLikHessian d s γ₀ γ₁ σ 1 0) γ₀ := by
+  have ht1 := hasDerivAt_double_sum_prog Finset.univ (fun _ ↦ Finset.univ)
+    (fun i j g₀ ↦ stdResidual d s.toSample g₀ γ₁ σ i j * beta1 d s.toSample γ₁ σ i j)
+    (fun i j ↦ (-1 / σ) * beta1 d s.toSample γ₁ σ i j) γ₀
+    fun i _ j _ ↦ (hasDerivAt_stdResidual_gamma0 d s.toSample γ₀ γ₁ σ i j).mul_const _
+  have hhaz := hasDerivAt_double_sum_prog Finset.univ (fun _ ↦ Finset.univ)
+    (fun i j g₀ ↦ (s.stepRemoval i j : ℝ) *
+      stdNormHazard (stdResidual d s.toSample g₀ γ₁ σ i j) * beta1 d s.toSample γ₁ σ i j)
+    (fun i j ↦ (s.stepRemoval i j : ℝ) *
+      (-stdNormHazard (stdResidual d s.toSample γ₀ γ₁ σ i j) *
+        (stdResidual d s.toSample γ₀ γ₁ σ i j -
+          stdNormHazard (stdResidual d s.toSample γ₀ γ₁ σ i j)) * (-1 / σ)) *
+      beta1 d s.toSample γ₁ σ i j) γ₀
+    fun i _ j _ ↦ (((hasDerivAt_stdNormHazard _).comp γ₀
+      (hasDerivAt_stdResidual_gamma0 d s.toSample γ₀ γ₁ σ i j)).const_mul _).mul_const _
+  refine ((ht1.neg.sub (hasDerivAt_const γ₀ _)).sub hhaz).congr_deriv ?_
+  rw [← (isSymm_progLogLikHessian d s γ₀ γ₁ σ).apply 1 0, prog_hess_01]
+  have h1 : ∀ i j, (-1 / σ) * beta1 d s.toSample γ₁ σ i j =
+      (-1 / σ) * beta1 d s.toSample γ₁ σ i j := fun _ _ ↦ rfl
+  have h2 : ∀ i j, (s.stepRemoval i j : ℝ) *
+      (-stdNormHazard (stdResidual d s.toSample γ₀ γ₁ σ i j) *
+        (stdResidual d s.toSample γ₀ γ₁ σ i j -
+          stdNormHazard (stdResidual d s.toSample γ₀ γ₁ σ i j)) * (-1 / σ)) *
+      beta1 d s.toSample γ₁ σ i j =
+      (1 / σ) * ((s.stepRemoval i j : ℝ) * beta1 d s.toSample γ₁ σ i j *
+        stdNormHazard (stdResidual d s.toSample γ₀ γ₁ σ i j) *
+        (stdResidual d s.toSample γ₀ γ₁ σ i j -
+          stdNormHazard (stdResidual d s.toSample γ₀ γ₁ σ i j))) := fun i j ↦ by ring
+  simp_rw [h2, ← Finset.mul_sum]; field_simp; ring
+
+/-- Mixed second partial derivative $\partial^2 l / \partial\gamma_0\partial\sigma = H_{20}$
+(Eq. (30) by Hessian symmetry). -/
+theorem hasDerivAt_progScoreSigma_gamma0 (γ₀ γ₁ : ℝ) {σ : ℝ} (hσ : σ ≠ 0) :
+    HasDerivAt (fun g₀ ↦ progScoreSigma d s g₀ γ₁ σ)
+      (progLogLikHessian d s γ₀ γ₁ σ 2 0) γ₀ := by
+  have hsq := hasDerivAt_double_sum_prog Finset.univ (fun _ ↦ Finset.univ)
+    (fun i j g₀ ↦ (stdResidual d s.toSample g₀ γ₁ σ i j) ^ 2)
+    (fun i j ↦ 2 * stdResidual d s.toSample γ₀ γ₁ σ i j * (-1 / σ)) γ₀
+    fun i _ j _ ↦ ((hasDerivAt_stdResidual_gamma0 d s.toSample γ₀ γ₁ σ i j).pow 2).congr_deriv
+      (by norm_num)
+  have hhaz := hasDerivAt_double_sum_prog Finset.univ (fun _ ↦ Finset.univ)
+    (fun i j g₀ ↦ (s.stepRemoval i j : ℝ) * stdResidual d s.toSample g₀ γ₁ σ i j *
+      stdNormHazard (stdResidual d s.toSample g₀ γ₁ σ i j))
+    (fun i j ↦ (s.stepRemoval i j : ℝ) * (-1 / σ) *
+        stdNormHazard (stdResidual d s.toSample γ₀ γ₁ σ i j) +
+      (s.stepRemoval i j : ℝ) * stdResidual d s.toSample γ₀ γ₁ σ i j *
+        (-stdNormHazard (stdResidual d s.toSample γ₀ γ₁ σ i j) *
+          (stdResidual d s.toSample γ₀ γ₁ σ i j -
+            stdNormHazard (stdResidual d s.toSample γ₀ γ₁ σ i j)) * (-1 / σ))) γ₀
+    fun i _ j _ ↦ ((hasDerivAt_stdResidual_gamma0 d s.toSample γ₀ γ₁ σ i j).const_mul _).mul
+      ((hasDerivAt_stdNormHazard _).comp γ₀
+        (hasDerivAt_stdResidual_gamma0 d s.toSample γ₀ γ₁ σ i j))
+  refine (((hsq.const_add (-(s.toSample.r : ℝ))).add hhaz).const_mul (1 / σ)).congr_deriv ?_
+  rw [← (isSymm_progLogLikHessian d s γ₀ γ₁ σ).apply 2 0, prog_hess_02]
+  have h1 : ∀ i j, 2 * stdResidual d s.toSample γ₀ γ₁ σ i j * (-1 / σ) =
+      (-1 / σ) * (2 * stdResidual d s.toSample γ₀ γ₁ σ i j) := fun i j ↦ by ring
+  have h2 : ∀ i j, (s.stepRemoval i j : ℝ) * (-1 / σ) *
+        stdNormHazard (stdResidual d s.toSample γ₀ γ₁ σ i j) +
+      (s.stepRemoval i j : ℝ) * stdResidual d s.toSample γ₀ γ₁ σ i j *
+        (-stdNormHazard (stdResidual d s.toSample γ₀ γ₁ σ i j) *
+          (stdResidual d s.toSample γ₀ γ₁ σ i j -
+            stdNormHazard (stdResidual d s.toSample γ₀ γ₁ σ i j)) * (-1 / σ)) =
+      (-1 / σ) * ((s.stepRemoval i j : ℝ) *
+        stdNormHazard (stdResidual d s.toSample γ₀ γ₁ σ i j) *
+        (1 - stdResidual d s.toSample γ₀ γ₁ σ i j *
+          (stdResidual d s.toSample γ₀ γ₁ σ i j -
+            stdNormHazard (stdResidual d s.toSample γ₀ γ₁ σ i j)))) := fun i j ↦ by ring
+  simp_rw [h1, h2, ← Finset.mul_sum]; field_simp; ring
+
+/-- Mixed second partial derivative $\partial^2 l / \partial\gamma_1\partial\sigma = H_{21}$
+(Eq. (31) by Hessian symmetry). -/
+theorem hasDerivAt_progScoreSigma_gamma1 (γ₀ γ₁ σ : ℝ) :
+    HasDerivAt (fun g₁ ↦ progScoreSigma d s γ₀ g₁ σ)
+      (progLogLikHessian d s γ₀ γ₁ σ 2 1) γ₁ := by
+  have hsq := hasDerivAt_double_sum_prog Finset.univ (fun _ ↦ Finset.univ)
+    (fun i j g₁ ↦ (stdResidual d s.toSample γ₀ g₁ σ i j) ^ 2)
+    (fun i j ↦ 2 * stdResidual d s.toSample γ₀ γ₁ σ i j * beta1 d s.toSample γ₁ σ i j) γ₁
+    fun i _ j _ ↦ ((hasDerivAt_stdResidual_gamma1 d s.toSample γ₀ γ₁ σ i j).pow 2).congr_deriv
+      (by norm_num)
+  have hhaz := hasDerivAt_double_sum_prog Finset.univ (fun _ ↦ Finset.univ)
+    (fun i j g₁ ↦ (s.stepRemoval i j : ℝ) * stdResidual d s.toSample γ₀ g₁ σ i j *
+      stdNormHazard (stdResidual d s.toSample γ₀ g₁ σ i j))
+    (fun i j ↦ (s.stepRemoval i j : ℝ) * beta1 d s.toSample γ₁ σ i j *
+        stdNormHazard (stdResidual d s.toSample γ₀ γ₁ σ i j) +
+      (s.stepRemoval i j : ℝ) * stdResidual d s.toSample γ₀ γ₁ σ i j *
+        (-stdNormHazard (stdResidual d s.toSample γ₀ γ₁ σ i j) *
+          (stdResidual d s.toSample γ₀ γ₁ σ i j -
+            stdNormHazard (stdResidual d s.toSample γ₀ γ₁ σ i j)) *
+          beta1 d s.toSample γ₁ σ i j)) γ₁
+    fun i _ j _ ↦ ((hasDerivAt_stdResidual_gamma1 d s.toSample γ₀ γ₁ σ i j).const_mul _).mul
+      ((hasDerivAt_stdNormHazard _).comp γ₁
+        (hasDerivAt_stdResidual_gamma1 d s.toSample γ₀ γ₁ σ i j))
+  refine (((hsq.const_add (-(s.toSample.r : ℝ))).add hhaz).const_mul (1 / σ)).congr_deriv ?_
+  rw [← (isSymm_progLogLikHessian d s γ₀ γ₁ σ).apply 2 1, prog_hess_12]
+  have h2 : ∀ i j, (s.stepRemoval i j : ℝ) * beta1 d s.toSample γ₁ σ i j *
+        stdNormHazard (stdResidual d s.toSample γ₀ γ₁ σ i j) +
+      (s.stepRemoval i j : ℝ) * stdResidual d s.toSample γ₀ γ₁ σ i j *
+        (-stdNormHazard (stdResidual d s.toSample γ₀ γ₁ σ i j) *
+          (stdResidual d s.toSample γ₀ γ₁ σ i j -
+            stdNormHazard (stdResidual d s.toSample γ₀ γ₁ σ i j)) *
+          beta1 d s.toSample γ₁ σ i j) =
+      (s.stepRemoval i j : ℝ) * beta1 d s.toSample γ₁ σ i j *
+        stdNormHazard (stdResidual d s.toSample γ₀ γ₁ σ i j) *
+        (1 - stdResidual d s.toSample γ₀ γ₁ σ i j *
+          (stdResidual d s.toSample γ₀ γ₁ σ i j -
+            stdNormHazard (stdResidual d s.toSample γ₀ γ₁ σ i j))) := fun i j ↦ by ring
+  simp_rw [h2, mul_assoc, ← Finset.mul_sum]
+
 /-! ### Specializations to complete samples and conventional Type-II censoring (Section III) -/
 
 private lemma prod_sub_factorial (r n : ℕ) (hrn : r ≤ n) :
@@ -833,11 +1032,11 @@ theorem progLikelihood_complete (γ₀ γ₁ σ : ℝ)
 
 /-! ### Concrete 3-step intended-domain witness (Section V, Table I) -/
 
-/-- Concrete 3-step Arrhenius design from Section V (Table I) and Section VI:
-change times $\tau_0 = 0, \tau_1 = 95, \tau_2 = 97.5$ and strictly decreasing Kelvin Arrhenius
-stress covariates $x_i = 1 / (k V_i)$ with $k = 8.6173 \times 10^{-5}\,\text{eV/K}$
-and temperatures $50^\circ\text{C} = 323.15\,\text{K}$, $150^\circ\text{C} = 423.15\,\text{K}$,
-and $300^\circ\text{C} = 573.15\,\text{K}$. -/
+/-- Concrete 3-step Arrhenius design from Section V (label `s6`, Table I, label `t5`) and
+Section VI (label `s5`): change times $\tau_0 = 0, \tau_1 = 95, \tau_2 = 97.5$ and strictly
+decreasing Kelvin Arrhenius stress covariates $x_i = 1 / (k V_i)$ with
+$k = 8.6173 \times 10^{-5}\,\text{eV/K}$ and temperatures $50^\circ\text{C} = 323.15\,\text{K}$,
+$150^\circ\text{C} = 423.15\,\text{K}$, and $300^\circ\text{C} = 573.15\,\text{K}$. -/
 def illustrativeDesign : StepStressDesign 3 where
   hm := by omega
   stress := ![arrheniusStress 8.6173e-5 323.15, arrheniusStress 8.6173e-5 423.15,
@@ -886,10 +1085,10 @@ def illustrativeSample : ProgressiveCensoredSample illustrativeDesign where
       · exact ⟨⟨⟨0, by decide⟩, ⟨0, by decide⟩⟩, rfl⟩
       · exact ⟨⟨⟨1, by decide⟩, ⟨0, by decide⟩⟩, rfl⟩
       · exact ⟨⟨⟨2, by decide⟩, ⟨0, by decide⟩⟩, rfl⟩
-  maxFailure_globalOrder := by
-    intro i j h
-    fin_cases i <;> fin_cases j <;>
-      simp [Fin.ext_iff, TypeIICensoredSample.maxFailureTime_def] at h ⊢
+  globalOrder_strictMono := by
+    intro i₁ j₁ i₂ j₂ hlt
+    fin_cases i₁ <;> fin_cases i₂ <;> fin_cases j₁ <;> fin_cases j₂ <;>
+      dsimp at hlt ⊢ <;> norm_num at hlt <;> decide
   removal := ![32, 0, 0]
   sum_removal := by simp [Fin.sum_univ_three]
 

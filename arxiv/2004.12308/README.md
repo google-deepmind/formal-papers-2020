@@ -22,21 +22,34 @@ networked coupling effects"*, `arXiv:2004.12308v1`
   parameterizations $\lambda(t) = \lambda_0(1 - e^{\lambda_1 t})$ and
   $\kappa(t) = \kappa_0 e^{-\kappa_1 t}$ from Section 4 and non-vacuous parameter and trajectory
   witnesses (`sampleSEIHDRParams`, `sampleValidSEIHDRParams`, `sampleSEIHDR_global_wellPosed`,
-  `sampleSEIHDR_dfe_stable`, `sampleSEIHDR_dfe_nonlinear_decay`).
-- **Volterra mild-solution formulation ($0 < \alpha \le 1$)**: Lemma 2.1
-  (`IsNonautonomousVolterraSolOn`) and Theorems 3.1–3.3 (`IsSEIHDRVolterraSolOn`) formalize
-  solutions in the standard mild Riemann–Liouville Volterra integral form
-  $x(t) = x_0 + (I_{t_0^+}^\alpha f(\cdot, x(\cdot)))(t)$ for continuous trajectories. At
-  $\alpha = 1$, `hasDerivWithinAt_of_isNonautonomousVolterraSolOn_one` and
-  `hasDerivWithinAt_of_isSEIHDRVolterraSolOn_one` recover exact classical ODE differentiability
-  `HasDerivWithinAt` on $[0, T]$; for $0 < \alpha < 1$, passing directly to `caputoDeriv` would
-  require additional $C^1$ regularity hypotheses not implied by continuity alone.
+  `sampleSEIHDR_global_caputo_wellPosed`, `sampleSEIHDR_dfe_stable`,
+  `sampleSEIHDR_dfe_nonlinear_decay`, `sampleSEIHDR_dfe_nonlinear_caputo_decay`).
+- **Pointwise Caputo and mild Volterra formulations ($0 < \alpha \le 1$)**: Lemma 2.1 and
+  Theorems 3.1–3.3 are formalized both in the mild Riemann–Liouville Volterra integral form
+  $x(t) = x_0 + (I_{t_0^+}^\alpha f(\cdot, x(\cdot)))(t)$ (`IsNonautonomousVolterraSolOn`,
+  `IsSEIHDRVolterraSolOn`) for continuous trajectories and, for $0 < \alpha < 1$, in the pointwise
+  Caputo-differentiable sense $({}^C D_{t_0^+}^\alpha x)(t) = f(t, x(t))$ (`IsNonautonomousCaputoSolOn`,
+  `IsSEIHDRCaputoSolOn`, with coordinatewise compartment equations `isSEIHDRCaputoSolOn_{S,E,I,H,R,D}_eq`).
+  When $f$ (respectively $\lambda_k, \kappa_k$) is jointly locally Lipschitz on $[t_0, T] \times \Omega$
+  (respectively $[0, \infty)$), a time-lifting reduction to autonomous Caputo systems yields exact
+  Volterra–Caputo equivalence (`isNonautonomousCaputoSolOn_{Icc,Ici}_iff_isNonautonomousVolterraSolOn`,
+  `isSEIHDRCaputoSolOn_{Icc,Ici}_iff_isSEIHDRVolterraSolOn`) and interior $C^1$ regularity on
+  $(t_0, T]$; at $\alpha = 1$, `hasDerivWithinAt_of_isNonautonomousVolterraSolOn_one`,
+  `hasDerivWithinAt_of_isSEIHDRVolterraSolOn_one`, and
+  `hasDerivWithinAt_of_isSEIHDRVolterraSolOn_one_Ici` recover exact classical ODE differentiability
+  `HasDerivWithinAt` (note that `caputoDeriv 1` vanishes identically by Mathlib/PaperLib totalization
+  since $\Gamma(0) = 0$).
 - **Standing parameter regularity (`IsValidSEIHDRParams`)**: Beyond the printed positivity and
   uniform bounds $|\lambda_k(t)| \le M_{1k}, |\kappa_k(t)| \le M_{2k}$ in Section 2.2,
   `IsValidSEIHDRParams` includes the biological nonnegativity and continuity regularity
-  assumptions $\lambda_k(t), \kappa_k(t) \ge 0$ ($t \ge 0$) and $\lambda_k, \kappa_k \in C(\mathbb{R})$,
-  and relaxes $\beta_{kj} > 0$ to $\beta_{kj} \ge 0$ so that decoupled networks ($\beta_{kj} = 0$
-  for $k \ne j$ in Remark 3.1) fall under the same parameter predicate.
+  assumptions $\lambda_k(t), \kappa_k(t) \ge 0$ ($t \ge 0$) and $\lambda_k, \kappa_k \in C(\mathbb{R})$
+  (without $\lambda_k, \kappa_k \ge 0$, solutions starting with $H_k(0) > 0$ can drive $R_k$ or
+  $D_k$ negative even when $|\lambda_k| \le M_{1k}$), and relaxes $\beta_{kj} > 0$ to
+  $\beta_{kj} \ge 0$ so that decoupled networks ($\beta_{kj} = 0$ for $k \ne j$ in Remark 3.1)
+  fall under the same parameter predicate. While continuous $\lambda_k, \kappa_k$ suffice for
+  mild Volterra well-posedness, passing to pointwise Caputo differentiability for $0 < \alpha < 1$
+  requires local Lipschitz regularity of $\lambda_k, \kappa_k$ in $t$ (satisfied in particular by
+  Section 4's smooth exponential rates `expRecoveryRate` and `expDeathRate`).
 - **Linear vs. nonlinear stability**: Lemma 2.2's spectral criterion is formalized for linear
   autonomous Caputo and ODE systems (`linear_caputo_asymptotic_stability`,
   `linear_ode_asymptotic_stability`, `exists_nondecaying_sol_of_nonneg_eigenvector`) and refuted
@@ -48,8 +61,8 @@ networked coupling effects"*, `arXiv:2004.12308v1`
   $H = R = D = 0$, and `infectedEI_fixedS_localExpDecay` with fixed $S_0$), while
   `NonlinearStability.lean` establishes nonlinear Lyapunov stability and asymptotic convergence
   $(E_k(t), I_k(t), H_k(t)) \to (0, 0, 0)$ directly along full $6n$-dimensional
-  `IsSEIHDRVolterraSolOn` trajectories for all $0 < \alpha \le 1$ when $R_0(S_0) < 1$ (and for
-  isolated cities when $R_0^{k_0} < 1$).
+  `IsSEIHDRVolterraSolOn` trajectories ($0 < \alpha \le 1$) and `IsSEIHDRCaputoSolOn` trajectories
+  ($0 < \alpha < 1$) when $R_0(S_0) < 1$ (and for isolated cities when $R_0^{k_0} < 1$).
 - **Statements requiring repaired hypotheses or subsystem restriction**: Several assertions in
   `arXiv:2004.12308v1` (notably Lemma 2.1 global existence without boundedness, Lemma 2.2
   nonlinear equivalence at $\lambda = 0$, Theorem 3.3 and Remark 3.1 claiming $R_0 \le 1$ local
@@ -70,19 +83,20 @@ networked coupling effects"*, `arXiv:2004.12308v1`
 | Module | Source Correspondence | Summary of Formalized Content |
 | :--- | :--- | :--- |
 | [`Model.lean`](Papers/arxiv_2004_12308/Model.lean) | Sec. 2.2 eq. (1)–(2), Sec. 3.2 $E^0$, Sec. 4 $\lambda,\kappa$ | `CityState`, `SEIHDRParams`, `IsValidSEIHDRParams`, `seihdrRhs`, `total_seihdrRhs_eq_zero`, `diseaseFreeEquilibrium`, `expRecoveryRate`, `expDeathRate`, `sampleSEIHDRParams`, `sampleValidSEIHDRParams`. |
-| [`Preliminaries.lean`](Papers/arxiv_2004_12308/Preliminaries.lean) | Sec. 2.1 Def. 2.1–2.3, Rem. 2.1, Lem. 2.1–2.2 | `gamma_eq_integral`, `caputoDerivOrder_succ_eq`, `caputoDeriv_eq_integral`, `tendsto_caputoDerivOrder_nhdsLT`, `not_integrableOn_caputoKernel_at_eq`, `IsEquilibriumPoint`, `IsNonautonomousVolterraSolOn`, global/local Volterra existence and uniqueness, Matignon/Hurwitz linear stability, and Sec. 2.1 counterexamples. |
-| [`WellPosedness.lean`](Papers/arxiv_2004_12308/WellPosedness.lean) | Sec. 3.1 Thm. 3.1 | `IsSEIHDRVolterraSolOn`, `total_eq_init_of_isSEIHDRVolterraSolOn`, `lipschitzOnWith_seihdrVecRhs_box`, `existsUnique_seihdrVolterraSolOn_Icc`, `existsUnique_seihdrVolterraSolOn_Ici` (via Prabhakar–Mittag-Leffler resolvent contraction on the conserved nonnegative simplex), `sampleSEIHDR_global_wellPosed`, and Lipschitz/$\alpha > 1$ counterexamples. |
+| [`Preliminaries.lean`](Papers/arxiv_2004_12308/Preliminaries.lean) | Sec. 2.1 Def. 2.1–2.3, Rem. 2.1, Lem. 2.1–2.2 | `gamma_eq_integral`, `caputoDerivOrder_succ_eq`, `caputoDeriv_eq_integral`, `tendsto_caputoDerivOrder_nhdsLT`, `not_integrableOn_caputoKernel_at_eq`, `IsEquilibriumPoint`, `IsNonautonomousVolterraSolOn`, `IsNonautonomousCaputoSolOn`, Volterra–Caputo equivalence for $0 < \alpha < 1$, global/local Volterra & Caputo existence/uniqueness, Matignon/Hurwitz linear stability, and Sec. 2.1 counterexamples. |
+| [`WellPosedness.lean`](Papers/arxiv_2004_12308/WellPosedness.lean) | Sec. 3.1 Thm. 3.1 | `IsSEIHDRVolterraSolOn`, `IsSEIHDRCaputoSolOn`, coordinatewise Caputo equations, `hasDerivWithinAt_of_isSEIHDRVolterraSolOn_one*`, `total_eq_init_of_isSEIHDR{Volterra,Caputo}SolOn`, `lipschitzOnWith_seihdrVecRhs_box`, `existsUnique_seihdrVolterraSolOn_Icc`, `existsUnique_seihdrVolterraSolOn_Ici` (via Prabhakar–Mittag-Leffler resolvent contraction), `sampleSEIHDR_global_wellPosed`, and Lipschitz/$\alpha > 1$ counterexamples. |
+| [`CaputoWellPosedness.lean`](Papers/arxiv_2004_12308/CaputoWellPosedness.lean) | Sec. 2.2, Sec. 3.1 Thm. 3.1, Sec. 4 $\lambda,\kappa$ | `locallyLipschitzOn_seihdrVecRhs`, `isSEIHDRCaputoSolOn_{Icc,Ici}_iff_isSEIHDRVolterraSolOn`, `existsUnique_seihdrCaputoSolOn_{Icc,Ici,Ici_of_nontrivial}`, unified $0 < \alpha \le 1$ `existsUnique_seihdrSolOn_Ici`, `locallyLipschitzOn_exp{Recovery,Death}Rate`, and `sampleSEIHDR_global_caputo_wellPosed`. |
 | [`VolterraComparison.lean`](Papers/arxiv_2004_12308/VolterraComparison.lean) | Auxiliary fractional comparison lemmas | `mittagLefflerOne_neg_le_one`, `volterra_le_mittagLefflerOne_add_prabhakar`, `volterra_le_mittagLefflerOne`, `tendsto_mittagLefflerOne_neg_atTop_zero`, `volterra_le_init_add_div_of_sub_le`, and `volterra_tendsto_zero_of_sub_le` for $0 < \alpha \le 1$. |
 | [`NGMStability.lean`](Papers/arxiv_2004_12308/NGMStability.lean) | Sec. 3.2 Thm. 3.2 | `dfeInfectionMatrix`, `ngmV10`–`ngmV31`, `ngmMatrix`, `ngmMatrix_eq_dfe_mul`, `basicReproductionNumber`, $2n \times 2n$ and $3n \times 3n$ block matrices `(ngmF2, ngmV2)`, `(ngmF3, ngmV3)`, spectral-radius equivalence (`ngm2_realSpectralRadius_eq`, `ngm3_realSpectralRadius_eq`), and singularity/transpose witnesses. |
 | [`Stability.lean`](Papers/arxiv_2004_12308/Stability.lean) | Sec. 3.2 Thm. 3.3, Rem. 3.1–3.2 | `seihdrJacobianAtDFE`, `hasFDerivAt_seihdrRhs_at_dfe`, `infectedJacobianEI` / `infectedJacobianEIH` Hurwitz and Matignon stability for $R_0 < 1$, $\alpha = 1$ auxiliary-RHS local exponential decay (`infectedEI_nonlinear_localExpDecay`), `sampleSEIHDR_dfe_stable`, `isolatedCityR0` sharp threshold `isolatedCityJacobianEI_isMatignonStable_iff`, normalized sensitivity indices `sensitivity_*`, rate-scaling identities, and Sec. 3.2 counterexamples. |
-| [`NonlinearStability.lean`](Papers/arxiv_2004_12308/NonlinearStability.lean) | Sec. 3.2 Thm. 3.3, Rem. 3.1 | `seihdr_nonneg_of_isSEIHDRVolterraSolOn`, `seihdr_S_le_init_of_isSEIHDRVolterraSolOn`, `exists_pos_basicReproductionNumber_add_lt_one`, coupled nonlinear Lyapunov stability and $(E, I, H) \to 0$ on actual `IsSEIHDRVolterraSolOn` trajectories for $0 < \alpha \le 1$ (`seihdr_infectedEIH_tendsto_zero_of_S_le`, `seihdr_dfe_neighborhood_infectedEIH_stability`), isolated-city and decoupled-network nonlinear stability (`seihdr_isolatedCity_infectedEIH_stability`, `seihdr_isolatedCity_neighborhood_infectedEIH_stability`, `seihdr_decoupled_infectedEIH_stability`), and `sampleSEIHDR_dfe_nonlinear_decay`. |
+| [`NonlinearStability.lean`](Papers/arxiv_2004_12308/NonlinearStability.lean) | Sec. 3.2 Thm. 3.3, Rem. 3.1 | `seihdr_nonneg_of_isSEIHDRVolterraSolOn`, `seihdr_S_le_init_of_isSEIHDRVolterraSolOn`, `exists_pos_basicReproductionNumber_add_lt_one`, coupled nonlinear Lyapunov stability and $(E, I, H) \to 0$ on `IsSEIHDRVolterraSolOn` and `IsSEIHDRCaputoSolOn` trajectories (`seihdr_infectedEIH_tendsto_zero_of_S_le*`, `seihdr_dfe_neighborhood_infectedEIH_stability*`), isolated-city and decoupled-network nonlinear stability (`*_caputo`), and `sampleSEIHDR_dfe_nonlinear_{decay,caputo_decay}`. |
 
 ## Upstream Canonical Foundations
 
 This formalization builds directly on canonical `Mathlib`, `TauCeti`, and `PaperLib` modules:
 - `PaperLib.Analysis.SpecialFunctions.RiemannLiouville` & `CaputoLimit`
 - `PaperLib.Analysis.SpecialFunctions.MittagLeffler` & `MittagLefflerDecay`
-- `PaperLib.Analysis.FractionalCalculus.PrabhakarKernel`, `PrabhakarOperator`, & `MatignonStability`
+- `PaperLib.Analysis.FractionalCalculus.CaputoVolterra`, `CaputoODE`, `PrabhakarKernel`, `PrabhakarOperator`, & `MatignonStability`
 - `PaperLib.Analysis.IntegralEquation.Volterra.FractionalGronwall`
 - `PaperLib.Analysis.ODE.Observability`, `LocalStability`, & `RouthHurwitz`
 - `PaperLib.Probability.Queueing.HypoexponentialRate` & `PaperLib.Combinatorics.SpectralGraph.SpectralRadius`
@@ -149,10 +163,12 @@ obstruction inside `namespace Papers.arxiv_2004_12308` verified under standard L
   (printed $\Gamma \in \mathbb{R}^n$), if $f(t, x)$ is locally Lipschitz in $x$, there exists a
   unique solution (without restricting the time interval or imposing boundedness/linear growth).
 - **Discrepancy**: Local Lipschitz continuity on $[t_0, \infty) \times \mathbb{R}^n$ ensures local
-  existence and uniqueness of mild Volterra solutions on a sufficiently small interval $[t_0, T_1]$
-  (`existsUnique_localNonautonomousVolterra_Icc`), or global existence on $[t_0, T]$ under a
-  uniform global Lipschitz hypothesis (`existsUnique_globalNonautonomousVolterra_Icc`), but does not
-  guarantee global solutions on $[t_0, \infty)$ or fixed intervals $[t_0, T]$.
+  existence and uniqueness on a sufficiently small interval $[t_0, T_1]$ in both the mild Volterra
+  (`existsUnique_localNonautonomousVolterra_Icc`) and—when $f$ is jointly locally Lipschitz in
+  $(t, x)$ and $0 < \alpha < 1$—pointwise Caputo (`existsUnique_localNonautonomousCaputo_Icc`)
+  senses, or global existence on $[t_0, T]$ under a uniform global Lipschitz hypothesis
+  (`existsUnique_globalNonautonomousVolterra_Icc`, `existsUnique_globalNonautonomousCaputo_Icc`),
+  but does not guarantee global solutions on $[t_0, \infty)$ or fixed intervals $[t_0, T]$.
 - **Formalization & counterexample**:
   - Counterexample: `not_exists_global_of_local_lipschitz_blowup` in
     [`Preliminaries.lean`](Papers/arxiv_2004_12308/Preliminaries.lean) ($\alpha = 1$, $t_0 = 1$, $x_0 = 1$, $f(t, y) = y^2$:
@@ -193,7 +209,12 @@ obstruction inside `namespace Papers.arxiv_2004_12308` verified under standard L
     hypotheses with biological nonnegativity and continuity of $\lambda_k, \kappa_k$) are proved via
     a Prabhakar–Mittag-Leffler resolvent contraction on the invariant nonnegative simplex
     (`existsUnique_seihdrVolterraSolOn_Icc`, `existsUnique_seihdrVolterraSolOn_Ici`,
-    `existsUnique_seihdrVolterraSolOn_Ici_of_nontrivial`).
+    `existsUnique_seihdrVolterraSolOn_Ici_of_nontrivial`), and strengthened in
+    [`CaputoWellPosedness.lean`](Papers/arxiv_2004_12308/CaputoWellPosedness.lean) to pointwise Caputo-differentiable
+    solutions (`existsUnique_seihdrCaputoSolOn_Icc`, `existsUnique_seihdrCaputoSolOn_Ici`,
+    `existsUnique_seihdrCaputoSolOn_Ici_of_nontrivial`, and unified `existsUnique_seihdrSolOn_Ici`)
+    whenever $\lambda_k, \kappa_k$ are locally Lipschitz for $0 < \alpha < 1$, recovering classical
+    `HasDerivWithinAt` at $\alpha = 1$.
 - **Necessity of $\alpha \le 1$ vs. Section 4 fitted orders (line 324)**: Theorem 3.1 assumes
   $0 < \alpha \le 1$, whereas Section 4 reports fitted parameters $\alpha \in \{1.1913, 1.2873,
   1.4343, 1.2403\} > 1$. Nonnegativity fails in general for $\alpha > 1$, as witnessed by
@@ -231,13 +252,16 @@ obstruction inside `namespace Papers.arxiv_2004_12308` verified under standard L
     conservation-coupled $S_k = S_0(k) - E_k - I_k$ on $H=R=D=0$, and
     `infectedEI_fixedS_localExpDecay` with fixed $S_0$).
   - **Genuine nonlinear trajectory stability ($0 < \alpha \le 1$)**: For the full coupled $6n$-dimensional
-    SEIHDR Volterra solutions `IsSEIHDRVolterraSolOn` across all $0 < \alpha \le 1$, [`NonlinearStability.lean`](Papers/arxiv_2004_12308/NonlinearStability.lean)
+    SEIHDR Volterra solutions `IsSEIHDRVolterraSolOn` across all $0 < \alpha \le 1$ (and pointwise
+    Caputo solutions `IsSEIHDRCaputoSolOn` for $0 < \alpha < 1$), [`NonlinearStability.lean`](Papers/arxiv_2004_12308/NonlinearStability.lean)
     establishes Lyapunov stability and asymptotic eradication $(E_k(t), I_k(t), H_k(t)) \to (0, 0, 0)$
-    whenever $R_0(S_0) < 1$ and $\lambda_k(t) + \kappa_k(t) \ge c_H > 0$
-    (`seihdr_infectedEIH_tendsto_zero_of_S_le`, `seihdr_dfe_neighborhood_infectedEIH_stability`), as
-    well as for isolated cities with $R_0^{k_0} < 1$ (`seihdr_isolatedCity_infectedEIH_stability`,
-    `seihdr_isolatedCity_neighborhood_infectedEIH_stability`,
-    `seihdr_decoupled_infectedEIH_stability`).
+    whenever $R_0(S_0) < 1$ and $\lambda_k(t) + \kappa_k(t) \ge c_H > 0$ (without a uniform
+    positive lower bound $c_H > 0$, even $R_0 = 0 < 1$ with $\lambda_k(t) + \kappa_k(t) =
+    e^{-t} > 0$ allows $H_k(t) \to e^{-1} > 0$)
+    (`seihdr_infectedEIH_tendsto_zero_of_S_le*`, `seihdr_dfe_neighborhood_infectedEIH_stability*`), as
+    well as for isolated cities with $R_0^{k_0} < 1$ (`seihdr_isolatedCity_infectedEIH_stability*`,
+    `seihdr_isolatedCity_neighborhood_infectedEIH_stability*`,
+    `seihdr_decoupled_infectedEIH_stability*`).
 - **Strict threshold $R_0 < 1$ vs. printed $R_0 \le 1$ (Theorem 3.3 and Remark 3.1)**: At $R_0 = 1$,
   even the infected $(E, I)$ Jacobian has a zero eigenvalue and admits nonzero non-decaying Caputo
   and ODE solutions, failing both Matignon and Hurwitz stability.

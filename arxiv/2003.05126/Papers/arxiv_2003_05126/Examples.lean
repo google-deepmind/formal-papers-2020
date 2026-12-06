@@ -34,26 +34,30 @@ Formalization of the four analytical examples and test systems from Section 4 of
 Sergey P. Shary, *"A variability measure for estimates of parameters in interval data fitting"*
 (`arXiv:2003.05126v1`):
 
-1. **Unstable $2 \times 2$ interval linear system** (Eqs. (22)–(23)): exact characterization of
+1. **Unstable $2 \times 2$ interval linear system** (Eq. (23), `UnstableISys`,
+   `SShary-VariabilityMeasure.tex:842-885`): exact characterization of
    $\varXi_{\mathrm{tol}}(\mathbf{A}, \mathbf{b})$ as the line segment joining $(0, -1)$ and
    $(1, 0)$ of Euclidean diameter $\sqrt{2}$ for every $\eta \ge 0$, proof that $\mathrm{Tol}$
    attains its unconstrained global maximum $0$ at $(1/2, -1/2)$ so `ive` / `iveExt` and `rve` /
    `rveExt` vanish, and proof that arbitrarily small endpoint perturbations render
    $\varXi_{\mathrm{tol}}$ empty.
-2. **Overdetermined $3 \times 2$ interval linear system** (Eqs. (25)–(26)): containment of a
-   rank-1 singular point matrix and a full-column-rank point matrix, absence of point columns,
-   unboundedness of $\varXi_{\mathrm{uni}}$, nonemptiness and boundedness of
-   $\varXi_{\mathrm{tol}}$ via Irene Sharaya's criterion, and exact Euclidean norm
-   $\|\hat{\mathbf{b}}\|_2 = \sqrt{124100}$.
-3. **Underdetermined $2 \times 3$ interval linear system** (Eq. (28)): transposed coefficient
-   matrix containing a rank-1 point matrix, transpose invariance of $\min_{A \in \mathbf{A}}
-   \mathrm{cond}_2(A) \ge 1$, absence of point columns, unboundedness of
-   $\varXi_{\mathrm{uni}}$, nonemptiness and boundedness of $\varXi_{\mathrm{tol}}$, and exact
-   Euclidean norm $\|\hat{\mathbf{b}}\|_2 = \sqrt{84100}$.
-4. **Neumaier-type $n \times n$ interval linear system** (Eq. (29)): existence of a singular point
-   matrix in $\mathbf{A}(\theta)$ for $n \ge 2$ and $0 \le \theta \le 2$, and injectivity
-   (nonsingularity) of every point matrix in $\mathbf{A}(\theta)$ in the strictly diagonally
-   dominant regime $\theta > 2(n - 1)$.
+2. **Overdetermined $3 \times 2$ interval linear system** (Eqs. (25)–(26), `1stSampleISys`,
+   `Rank1Matr`, `SShary-VariabilityMeasure.tex:929-1008`): containment of a rank-1 singular point
+   matrix and a full-column-rank point matrix, absence of point columns, unboundedness of
+   $\varXi_{\mathrm{uni}}$, nonemptiness and boundedness of $\varXi_{\mathrm{tol}}$ via Irene
+   Sharaya's criterion, and exact Euclidean norm $\|\hat{\mathbf{b}}\|_2 = \sqrt{124100}$.
+3. **Underdetermined $2 \times 3$ interval linear system** (Eq. (28), `2ndSampleISys`,
+   `SShary-VariabilityMeasure.tex:1028-1100`): transposed coefficient matrix containing a rank-1
+   point matrix, transpose invariance of $\min_{A \in \mathbf{A}} \mathrm{cond}_2(A) \ge 1$,
+   absence of point columns, unboundedness of $\varXi_{\mathrm{uni}}$, nonemptiness and
+   boundedness of $\varXi_{\mathrm{tol}}$, and exact Euclidean norm
+   $\|\hat{\mathbf{b}}\|_2 = \sqrt{84100}$.
+4. **Neumaier-type $n \times n$ interval linear system** (Eq. (29), `NeumNelSys`,
+   `SShary-VariabilityMeasure.tex:1104-1187`): existence of a singular point matrix in
+   $\mathbf{A}(\theta)$ for $n \ge 2$ and $0 \le \theta \le 2$, injectivity in the strictly
+   diagonally dominant regime $\theta > 2(n - 1)$, and the exact sharp Neumaier regularity
+   criterion `neumaierMatrix_regular_iff` ($\theta > n$ for even $n$ and
+   $\theta > \sqrt{n^2 - 1}$ for odd $n$).
 
 ## Main declarations
 
@@ -74,7 +78,21 @@ Sergey P. Shary, *"A variability measure for estimates of parameters in interval
   `sample2_tolerableSolutionSet_nonempty`, `sample2_tolerableSolutionSet_isBounded`,
   `sample2_unitedSolutionSet_unbounded`, `sample2_representativeRhs_norm`.
 - Example 4: `neumaierMatrix`, `neumaierMatrix_contains_singular`,
-  `neumaierMatrix_strict_diag_dom_injective`.
+  `neumaierMatrix_strict_diag_dom_injective`, `neumaierMatrix_regular_iff`.
+
+## Source correspondence
+
+From `SShary-VariabilityMeasure.tex` (`arXiv:2003.05126v1`):
+- Section 4, Example 1, Eq. (23) (`UnstableISys`, `SShary-VariabilityMeasure.tex:842-885`):
+  `unstableSysA`, `unstableSysB`, and `unstableSys_*`.
+- Section 4, Example 2, Eqs. (24)–(26) (`2LinFunc`, `1stSampleISys`, `Rank1Matr`,
+  `SShary-VariabilityMeasure.tex:889-1008`): `sample1A`, `sample1B`, `sample1Rank1Mat`,
+  `sample1WellCondMat`, and `sample1_*`.
+- Section 4, Example 3, Eqs. (27)–(28) (`3vLinFun`, `2ndSampleISys`,
+  `SShary-VariabilityMeasure.tex:1012-1100`): `sample2A`, `sample2B`, and `sample2_*`.
+- Section 4, Example 4, Eq. (29) (`NeumNelSys`, `SShary-VariabilityMeasure.tex:1104-1187`):
+  `neumaierMatrix`, `neumaierMatrix_contains_singular`,
+  `neumaierMatrix_strict_diag_dom_injective`, `neumaierMatrix_regular_iff`.
 -/
 
 public section
@@ -854,6 +872,493 @@ theorem neumaierMatrix_strict_diag_dom_injective (n : ℕ) (θ : ℝ)
             Nat.cast_sub hn_pos, Nat.cast_one]
           ring
   nlinarith
+
+/-- Exact Neumaier regularity criterion (Section 4, Eq. (29), `NeumNelSys`,
+`SShary-VariabilityMeasure.tex:1171-1175`): for $n \ge 1$ and $\theta \ge 0$, every point matrix
+$A \in \mathbf{A}(\theta)$ is nonsingular (injective) if and only if $\theta > n$ (when $n$ is
+even) or $\theta > \sqrt{n^2 - 1}$ (when $n$ is odd). -/
+theorem neumaierMatrix_regular_iff (n : ℕ) (hn : 1 ≤ n) (θ : ℝ) (hθ : 0 ≤ θ) :
+    (∀ A : Matrix (Fin n) (Fin n) ℝ,
+      MatrixMem (neumaierMatrix n θ) A → Function.Injective A.mulVec) ↔
+    if Even n then (n : ℝ) < θ else Real.sqrt ((n : ℝ) ^ 2 - 1) < θ := by
+  constructor
+  · intro hreg
+    by_contra hnot
+    by_cases heven : Even n
+    · simp only [heven, ↓reduceIte, not_lt] at hnot
+      obtain ⟨k, hk⟩ := heven
+      have hn_eq : n = 2 * k := by omega
+      have hk_pos : 1 ≤ k := by omega
+      have hk_real_pos : (0 : ℝ) < (k : ℝ) := Nat.cast_pos.mpr hk_pos
+      let c : ℝ := θ / (k : ℝ)
+      have hc0 : 0 ≤ c := div_nonneg hθ hk_real_pos.le
+      have hc2 : c ≤ 2 := by
+        rw [div_le_iff₀ hk_real_pos]
+        have hn_cast : (n : ℝ) = 2 * (k : ℝ) := by exact_mod_cast hn_eq
+        linarith
+      let A : Matrix (Fin n) (Fin n) ℝ := Matrix.of fun i j ↦
+        if i = j then θ else if (i.val < k) ≠ (j.val < k) then c else 0
+      have hA : MatrixMem (neumaierMatrix n θ) A := by
+        intro i j
+        simp only [neumaierMatrix, A, Matrix.of_apply]
+        split_ifs with hij hdiff
+        · rw [NonemptyInterval.mem_pure]
+        · exact ⟨hc0, hc2⟩
+        · exact ⟨le_rfl, by norm_num⟩
+      let v : Fin n → ℝ := fun j ↦ if j.val < k then 1 else -1
+      have hv_ne : v ≠ 0 := by
+        intro hv0
+        have h0 := congrFun hv0 ⟨0, by omega⟩
+        dsimp [v] at h0
+        split_ifs at h0
+        · norm_num at h0
+        · omega
+      have hAv : A.mulVec v = 0 := by
+        ext i
+        rw [Matrix.mulVec, dotProduct, Pi.zero_apply]
+        have hcard_lt :
+            (Finset.univ.filter (fun j : Fin n ↦ (j : ℕ) < k)).card = k := by
+          have hset : Finset.univ.filter (fun j : Fin n ↦ (j : ℕ) < k) =
+              Finset.univ.image (fun a : Fin k ↦ (⟨a.1, by omega⟩ : Fin n)) := by
+            ext j
+            simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
+            exact ⟨fun hj ↦ ⟨⟨j.1, hj⟩, Fin.ext rfl⟩, by rintro ⟨a, rfl⟩; exact a.isLt⟩
+          rw [hset, Finset.card_image_of_injective _ (fun a b h ↦ Fin.ext (Fin.mk.inj h)),
+            Finset.card_fin]
+        have hcard_ge :
+            (Finset.univ.filter (fun j : Fin n ↦ k ≤ (j : ℕ))).card = k := by
+          have hset : Finset.univ.filter (fun j : Fin n ↦ k ≤ (j : ℕ)) =
+              Finset.univ.image (fun a : Fin k ↦ (⟨k + a.1, by omega⟩ : Fin n)) := by
+            ext j
+            simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
+            refine ⟨fun hj ↦ ⟨⟨j.1 - k, by omega⟩, Fin.ext (by dsimp; omega)⟩, ?_⟩
+            rintro ⟨a, rfl⟩
+            dsimp
+            omega
+          rw [hset, Finset.card_image_of_injective _ (fun a b h ↦ Fin.ext (by
+            have := Fin.mk.inj h; omega)), Finset.card_fin]
+        by_cases hi : (i : ℕ) < k
+        · have hterm : ∀ j : Fin n, A i j * v j =
+              (if j = i then θ else 0) + (if k ≤ (j : ℕ) then -c else 0) := by
+            intro j
+            dsimp only [A, v]
+            rw [Matrix.of_apply]
+            by_cases hij : i = j
+            · subst hij
+              have hge : ¬k ≤ (i : ℕ) := by omega
+              simp only [hi, hge, ↓reduceIte]
+              ring
+            · have hji : j ≠ i := Ne.symm hij
+              by_cases hj : (j : ℕ) < k
+              · have hdiff : ¬((i.val < k) ≠ (j.val < k)) := by simp [hi, hj]
+                have hge : ¬k ≤ (j : ℕ) := by omega
+                simp only [hdiff, ↓reduceIte]
+                simp only [hij, hji, hj, hge, ↓reduceIte]
+                ring
+              · have hdiff : (i.val < k) ≠ (j.val < k) := by simp [hi, hj]
+                have hge : k ≤ (j : ℕ) := by omega
+                simp only [eq_true hdiff, ↓reduceIte]
+                simp only [hij, hji, hj, hge, ↓reduceIte]
+                ring
+          have hsum_eq : ∑ j : Fin n, A i j * v j =
+              ∑ j : Fin n, ((if j = i then θ else 0) + (if k ≤ (j : ℕ) then -c else 0)) :=
+            Finset.sum_congr rfl fun j _ ↦ hterm j
+          rw [hsum_eq, Finset.sum_add_distrib, Finset.sum_ite_eq',
+            ite_eq_left_iff.mpr (fun h ↦ absurd (Finset.mem_univ i) h),
+            ← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, hcard_ge]
+          have hck : (k : ℝ) * -c = -θ := by
+            dsimp [c]
+            field_simp [hk_real_pos.ne']
+          linarith
+        · have hterm : ∀ j : Fin n, A i j * v j =
+              (if j = i then -θ else 0) + (if (j : ℕ) < k then c else 0) := by
+            intro j
+            dsimp only [A, v]
+            rw [Matrix.of_apply]
+            by_cases hij : i = j
+            · subst hij
+              simp only [hi, ↓reduceIte]
+              ring
+            · have hji : j ≠ i := Ne.symm hij
+              by_cases hj : (j : ℕ) < k
+              · have hdiff : (i.val < k) ≠ (j.val < k) := by simp [hi, hj]
+                simp only [eq_true hdiff, ↓reduceIte]
+                simp only [hij, hji, hj, ↓reduceIte]
+                ring
+              · have hdiff : ¬((i.val < k) ≠ (j.val < k)) := by simp [hi, hj]
+                simp only [hdiff, ↓reduceIte]
+                simp only [hij, hji, hj, ↓reduceIte]
+                ring
+          have hsum_eq : ∑ j : Fin n, A i j * v j =
+              ∑ j : Fin n, ((if j = i then -θ else 0) + (if (j : ℕ) < k then c else 0)) :=
+            Finset.sum_congr rfl fun j _ ↦ hterm j
+          rw [hsum_eq, Finset.sum_add_distrib, Finset.sum_ite_eq',
+            ite_eq_left_iff.mpr (fun h ↦ absurd (Finset.mem_univ i) h),
+            ← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, hcard_lt]
+          have hck : (k : ℝ) * c = θ := by
+            dsimp [c]
+            field_simp [hk_real_pos.ne']
+          linarith
+      have hv0 : v = 0 := hreg A hA (hAv.trans (Matrix.mulVec_zero A).symm)
+      exact hv_ne hv0
+    · simp only [heven, ↓reduceIte, not_lt] at hnot
+      rcases eq_or_lt_of_le hn with rfl | hn_gt1
+      · have hθ0 : θ = 0 := by
+          norm_num at hnot
+          linarith
+        subst hθ0
+        let A : Matrix (Fin 1) (Fin 1) ℝ := 0
+        have hA : MatrixMem (neumaierMatrix 1 0) A := by
+          intro i j
+          fin_cases i; fin_cases j
+          simp [neumaierMatrix, A, NonemptyInterval.mem_def]
+        have hv0 : (fun _ : Fin 1 ↦ (1 : ℝ)) = 0 :=
+          hreg A hA (by ext i; simp [A])
+        have h1 : (1 : ℝ) = 0 := congrFun hv0 0
+        norm_num at h1
+      · have hn_ge3 : 3 ≤ n := by
+          by_contra hlt
+          have hn2 : n = 2 := by omega
+          subst hn2
+          exact heven ⟨1, rfl⟩
+        by_cases hθ0 : θ = 0
+        · subst hθ0
+          let A : Matrix (Fin n) (Fin n) ℝ := 0
+          have hA : MatrixMem (neumaierMatrix n 0) A := by
+            intro i j
+            simp only [neumaierMatrix, A, Matrix.zero_apply, Matrix.of_apply]
+            split_ifs
+            · simp [NonemptyInterval.mem_def]
+            · exact ⟨le_rfl, by norm_num⟩
+          have hv0 : (fun _ : Fin n ↦ (1 : ℝ)) = 0 :=
+            hreg A hA (by ext i; simp [A])
+          have h1 : (1 : ℝ) = 0 := congrFun hv0 ⟨0, by omega⟩
+          norm_num at h1
+        · have hθ_pos : 0 < θ := lt_of_le_of_ne hθ (Ne.symm hθ0)
+          let k : ℕ := n / 2
+          have hk_pos : 1 ≤ k := by omega
+          have hn_eq : n = 2 * k + 1 := by
+            have hmod : n % 2 = 1 := Nat.not_even_iff_odd.mp heven |> Nat.odd_iff.mp
+            omega
+          have hk_real_pos : (0 : ℝ) < (k : ℝ) := Nat.cast_pos.mpr hk_pos
+          have hrad_pos : 0 < (n : ℝ) ^ 2 - 1 := by
+            have hn3 : (3 : ℝ) ≤ (n : ℝ) := Nat.cast_le.mpr hn_ge3
+            nlinarith
+          have hsqrt_pos : 0 < Real.sqrt ((n : ℝ) ^ 2 - 1) := Real.sqrt_pos.mpr hrad_pos
+          let c : ℝ := 2 * θ / Real.sqrt ((n : ℝ) ^ 2 - 1)
+          have hc0 : 0 ≤ c := by positivity
+          have hc2 : c ≤ 2 := by
+            rw [div_le_iff₀ hsqrt_pos]
+            nlinarith
+          have hc_sq : c ^ 2 * (k : ℝ) * ((k : ℝ) + 1) = θ ^ 2 := by
+            have hn_cast : (n : ℝ) = 2 * (k : ℝ) + 1 := by exact_mod_cast hn_eq
+            have h4k : (n : ℝ) ^ 2 - 1 = 4 * (k : ℝ) * ((k : ℝ) + 1) := by rw [hn_cast]; ring
+            dsimp [c]
+            rw [div_pow, Real.sq_sqrt hrad_pos.le, h4k]
+            field_simp [hk_real_pos.ne']
+            ring
+          let A : Matrix (Fin n) (Fin n) ℝ := Matrix.of fun i j ↦
+            if i = j then θ else if (i.val < k) ≠ (j.val < k) then c else 0
+          have hA : MatrixMem (neumaierMatrix n θ) A := by
+            intro i j
+            simp only [neumaierMatrix, A, Matrix.of_apply]
+            split_ifs with hij hdiff
+            · rw [NonemptyInterval.mem_pure]
+            · exact ⟨hc0, hc2⟩
+            · exact ⟨le_rfl, by norm_num⟩
+          let v : Fin n → ℝ := fun j ↦ if j.val < k then ((k : ℝ) + 1) * c else -θ
+          have hv_ne : v ≠ 0 := by
+            intro hv0
+            have h0 := congrFun hv0 ⟨k, by omega⟩
+            dsimp [v] at h0
+            split_ifs at h0
+            · omega
+            · exact hθ0 (neg_eq_zero.mp h0)
+          have hAv : A.mulVec v = 0 := by
+            ext i
+            rw [Matrix.mulVec, dotProduct, Pi.zero_apply]
+            have hcard_lt :
+                (Finset.univ.filter (fun j : Fin n ↦ (j : ℕ) < k)).card = k := by
+              have hset : Finset.univ.filter (fun j : Fin n ↦ (j : ℕ) < k) =
+                  Finset.univ.image (fun a : Fin k ↦ (⟨a.1, by omega⟩ : Fin n)) := by
+                ext j
+                simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
+                exact ⟨fun hj ↦ ⟨⟨j.1, hj⟩, Fin.ext rfl⟩, by rintro ⟨a, rfl⟩; exact a.isLt⟩
+              rw [hset, Finset.card_image_of_injective _ (fun a b h ↦ Fin.ext (Fin.mk.inj h)),
+                Finset.card_fin]
+            have hcard_ge :
+                (Finset.univ.filter (fun j : Fin n ↦ k ≤ (j : ℕ))).card = k + 1 := by
+              have hset : Finset.univ.filter (fun j : Fin n ↦ k ≤ (j : ℕ)) =
+                  Finset.univ.image (fun a : Fin (k + 1) ↦ (⟨k + a.1, by omega⟩ : Fin n)) := by
+                ext j
+                simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
+                refine ⟨fun hj ↦ ⟨⟨j.1 - k, by omega⟩, Fin.ext (by dsimp; omega)⟩, ?_⟩
+                rintro ⟨a, rfl⟩
+                dsimp
+                omega
+              rw [hset, Finset.card_image_of_injective _ (fun a b h ↦ Fin.ext (by
+                have := Fin.mk.inj h; omega)), Finset.card_fin]
+            by_cases hi : (i : ℕ) < k
+            · have hterm : ∀ j : Fin n, A i j * v j =
+                  (if j = i then θ * (((k : ℝ) + 1) * c) else 0) +
+                    (if k ≤ (j : ℕ) then -(c * θ) else 0) := by
+                intro j
+                dsimp only [A, v]
+                rw [Matrix.of_apply]
+                by_cases hij : i = j
+                · subst hij
+                  have hge : ¬k ≤ (i : ℕ) := by omega
+                  simp only [hi, hge, ↓reduceIte]
+                  ring
+                · have hji : j ≠ i := Ne.symm hij
+                  by_cases hj : (j : ℕ) < k
+                  · have hdiff : ¬((i.val < k) ≠ (j.val < k)) := by simp [hi, hj]
+                    have hge : ¬k ≤ (j : ℕ) := by omega
+                    simp only [hdiff, ↓reduceIte]
+                    simp only [hij, hji, hj, hge, ↓reduceIte]
+                    ring
+                  · have hdiff : (i.val < k) ≠ (j.val < k) := by simp [hi, hj]
+                    have hge : k ≤ (j : ℕ) := by omega
+                    simp only [eq_true hdiff, ↓reduceIte]
+                    simp only [hij, hji, hj, hge, ↓reduceIte]
+                    ring
+              have hsum_eq : ∑ j : Fin n, A i j * v j =
+                  ∑ j : Fin n, ((if j = i then θ * (((k : ℝ) + 1) * c) else 0) +
+                    (if k ≤ (j : ℕ) then -(c * θ) else 0)) :=
+                Finset.sum_congr rfl fun j _ ↦ hterm j
+              rw [hsum_eq, Finset.sum_add_distrib, Finset.sum_ite_eq',
+                ite_eq_left_iff.mpr (fun h ↦ absurd (Finset.mem_univ i) h),
+                ← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, hcard_ge]
+              push_cast
+              ring
+            · have hterm : ∀ j : Fin n, A i j * v j =
+                  (if j = i then -(θ ^ 2) else 0) +
+                    (if (j : ℕ) < k then c * (((k : ℝ) + 1) * c) else 0) := by
+                intro j
+                dsimp only [A, v]
+                rw [Matrix.of_apply]
+                by_cases hij : i = j
+                · subst hij
+                  simp only [hi, ↓reduceIte]
+                  ring
+                · have hji : j ≠ i := Ne.symm hij
+                  by_cases hj : (j : ℕ) < k
+                  · have hdiff : (i.val < k) ≠ (j.val < k) := by simp [hi, hj]
+                    simp only [eq_true hdiff, ↓reduceIte]
+                    simp only [hij, hji, hj, ↓reduceIte]
+                    ring
+                  · have hdiff : ¬((i.val < k) ≠ (j.val < k)) := by simp [hi, hj]
+                    simp only [hdiff, ↓reduceIte]
+                    simp only [hij, hji, hj, ↓reduceIte]
+                    ring
+              have hsum_eq : ∑ j : Fin n, A i j * v j =
+                  ∑ j : Fin n, ((if j = i then -(θ ^ 2) else 0) +
+                    (if (j : ℕ) < k then c * (((k : ℝ) + 1) * c) else 0)) :=
+                Finset.sum_congr rfl fun j _ ↦ hterm j
+              rw [hsum_eq, Finset.sum_add_distrib, Finset.sum_ite_eq',
+                ite_eq_left_iff.mpr (fun h ↦ absurd (Finset.mem_univ i) h),
+                ← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, hcard_lt]
+              linarith [hc_sq]
+          have hv0 : v = 0 := hreg A hA (hAv.trans (Matrix.mulVec_zero A).symm)
+          exact hv_ne hv0
+  · intro hbound A hA v₁ v₂ h12
+    have hsub : A.mulVec (v₁ - v₂) = 0 := by
+      rw [Matrix.mulVec_sub, h12, sub_self]
+    rw [← sub_eq_zero]
+    set v : Fin n → ℝ := v₁ - v₂
+    by_contra hv0
+    have hθ_pos : 0 < θ := by
+      split_ifs at hbound with heven
+      · have hn_pos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr hn
+        linarith
+      · exact lt_of_le_of_lt (Real.sqrt_nonneg _) hbound
+    let P : Finset (Fin n) := Finset.univ.filter (fun j : Fin n ↦ 0 < v j)
+    let N : Finset (Fin n) := Finset.univ.filter (fun j : Fin n ↦ v j < 0)
+    have hdisj : Disjoint P N := by
+      rw [Finset.disjoint_left]
+      intro j hjP hjN
+      simp only [P, N, Finset.mem_filter, Finset.mem_univ, true_and] at hjP hjN
+      linarith
+    have hcard_le : P.card + N.card ≤ n := by
+      rw [← Finset.card_union_of_disjoint hdisj]
+      exact (Finset.card_le_univ _).trans_eq (Fintype.card_fin n)
+    have hA_diag : ∀ i : Fin n, A i i = θ := by
+      intro i
+      have hm := hA i i
+      simp only [neumaierMatrix, Matrix.of_apply, ↓reduceIte, NonemptyInterval.mem_pure] at hm
+      exact hm
+    have hA_off : ∀ i j : Fin n, i ≠ j → 0 ≤ A i j ∧ A i j ≤ 2 := by
+      intro i j hij
+      have hm := hA i j
+      simp only [neumaierMatrix, Matrix.of_apply, hij, ↓reduceIte, NonemptyInterval.mem_mk] at hm
+      exact hm
+    have hP_ne : P.Nonempty := by
+      by_contra hP_empty
+      rw [Finset.not_nonempty_iff_eq_empty] at hP_empty
+      have hv_nonpos : ∀ j : Fin n, v j ≤ 0 := by
+        intro j
+        by_contra hgt
+        push Not at hgt
+        have hjP : j ∈ P := Finset.mem_filter.mpr ⟨Finset.mem_univ j, hgt⟩
+        rw [hP_empty] at hjP
+        simp at hjP
+      obtain ⟨i₀, hi₀_ne⟩ := Function.ne_iff.mp hv0
+      have hi₀_neg : v i₀ < 0 := lt_of_le_of_ne (hv_nonpos i₀) hi₀_ne
+      have hrow := congrFun hsub i₀
+      rw [Matrix.mulVec, dotProduct, Pi.zero_apply,
+        ← Finset.add_sum_erase _ _ (Finset.mem_univ i₀), hA_diag i₀] at hrow
+      have hsum_nonpos : ∑ j ∈ Finset.univ.erase i₀, A i₀ j * v j ≤ 0 := by
+        refine Finset.sum_nonpos fun j hj ↦ ?_
+        have hji : i₀ ≠ j := (Finset.mem_erase.mp hj).1.symm
+        exact mul_nonpos_of_nonneg_of_nonpos (hA_off i₀ j hji).1 (hv_nonpos j)
+      have hterm_neg : θ * v i₀ < 0 := mul_neg_of_pos_of_neg hθ_pos hi₀_neg
+      linarith
+    have hN_ne : N.Nonempty := by
+      by_contra hN_empty
+      rw [Finset.not_nonempty_iff_eq_empty] at hN_empty
+      have hv_nonneg : ∀ j : Fin n, 0 ≤ v j := by
+        intro j
+        by_contra hlt
+        push Not at hlt
+        have hjN : j ∈ N := Finset.mem_filter.mpr ⟨Finset.mem_univ j, hlt⟩
+        rw [hN_empty] at hjN
+        simp at hjN
+      obtain ⟨i₀, hi₀_ne⟩ := Function.ne_iff.mp hv0
+      have hi₀_pos : 0 < v i₀ := lt_of_le_of_ne (hv_nonneg i₀) (Ne.symm hi₀_ne)
+      have hrow := congrFun hsub i₀
+      rw [Matrix.mulVec, dotProduct, Pi.zero_apply,
+        ← Finset.add_sum_erase _ _ (Finset.mem_univ i₀), hA_diag i₀] at hrow
+      have hsum_nonneg : 0 ≤ ∑ j ∈ Finset.univ.erase i₀, A i₀ j * v j := by
+        refine Finset.sum_nonneg fun j hj ↦ ?_
+        have hji : i₀ ≠ j := (Finset.mem_erase.mp hj).1.symm
+        exact mul_nonneg (hA_off i₀ j hji).1 (hv_nonneg j)
+      have hterm_pos : 0 < θ * v i₀ := mul_pos hθ_pos hi₀_pos
+      linarith
+    obtain ⟨ip, hip_mem, hip_max⟩ := Finset.exists_max_image P v hP_ne
+    obtain ⟨ineg, hineg_mem, hineg_max⟩ := Finset.exists_max_image N (fun j ↦ -v j) hN_ne
+    have hip_pos : 0 < v ip := (Finset.mem_filter.mp hip_mem).2
+    have hineg_pos : 0 < -v ineg := by
+      have hlt : v ineg < 0 := (Finset.mem_filter.mp hineg_mem).2
+      linarith
+    have hrow_p : θ * v ip ≤ 2 * (N.card : ℝ) * (-v ineg) := by
+      have hrow := congrFun hsub ip
+      rw [Matrix.mulVec, dotProduct, Pi.zero_apply,
+        ← Finset.add_sum_erase _ _ (Finset.mem_univ ip), hA_diag ip] at hrow
+      have hlb : ∑ j ∈ Finset.univ.erase ip, (if j ∈ N then -(2 * (-v ineg)) else 0) ≤
+          ∑ j ∈ Finset.univ.erase ip, A ip j * v j := by
+        refine Finset.sum_le_sum fun j hj ↦ ?_
+        have hji : ip ≠ j := (Finset.mem_erase.mp hj).1.symm
+        have hAj := hA_off ip j hji
+        by_cases hjN : j ∈ N
+        · simp only [hjN, ↓reduceIte]
+          have hj_neg : v j < 0 := (Finset.mem_filter.mp hjN).2
+          have hj_le : -v j ≤ -v ineg := hineg_max j hjN
+          nlinarith
+        · simp only [hjN, ↓reduceIte]
+          have hj_nonneg : 0 ≤ v j :=
+            not_lt.mp fun h ↦ hjN (Finset.mem_filter.mpr ⟨Finset.mem_univ j, h⟩)
+          exact mul_nonneg hAj.1 hj_nonneg
+      have hip_not_N : ip ∉ N := by
+        simp only [N, Finset.mem_filter, Finset.mem_univ, true_and, not_lt]
+        exact hip_pos.le
+      have hsum_eq : ∑ j ∈ Finset.univ.erase ip, (if j ∈ N then -(2 * (-v ineg)) else 0) =
+          -(2 * (N.card : ℝ) * (-v ineg)) := by
+        rw [Finset.sum_ite_mem, Finset.inter_comm]
+        have hinter : N ∩ Finset.univ.erase ip = N := by
+          ext j
+          simp only [Finset.mem_inter, Finset.mem_erase, Finset.mem_univ, and_true]
+          exact ⟨fun h ↦ h.1, fun h ↦ ⟨h, fun hjeq ↦ hip_not_N (hjeq ▸ h)⟩⟩
+        rw [hinter, Finset.sum_const, nsmul_eq_mul]
+        ring
+      rw [hsum_eq] at hlb
+      linarith
+    have hrow_n : θ * (-v ineg) ≤ 2 * (P.card : ℝ) * v ip := by
+      have hrow := congrFun hsub ineg
+      rw [Matrix.mulVec, dotProduct, Pi.zero_apply,
+        ← Finset.add_sum_erase _ _ (Finset.mem_univ ineg), hA_diag ineg] at hrow
+      have hlb : ∑ j ∈ Finset.univ.erase ineg, (if j ∈ P then -(2 * v ip) else 0) ≤
+          ∑ j ∈ Finset.univ.erase ineg, -(A ineg j * v j) := by
+        refine Finset.sum_le_sum fun j hj ↦ ?_
+        have hji : ineg ≠ j := (Finset.mem_erase.mp hj).1.symm
+        have hAj := hA_off ineg j hji
+        by_cases hjP : j ∈ P
+        · simp only [hjP, ↓reduceIte]
+          have hj_pos : 0 < v j := (Finset.mem_filter.mp hjP).2
+          have hj_le : v j ≤ v ip := hip_max j hjP
+          nlinarith
+        · simp only [hjP, ↓reduceIte]
+          have hj_nonpos : v j ≤ 0 :=
+            not_lt.mp fun h ↦ hjP (Finset.mem_filter.mpr ⟨Finset.mem_univ j, h⟩)
+          have : A ineg j * v j ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hAj.1 hj_nonpos
+          linarith
+      have hineg_not_P : ineg ∉ P := by
+        simp only [P, Finset.mem_filter, Finset.mem_univ, true_and, not_lt]
+        linarith
+      have hsum_eq : ∑ j ∈ Finset.univ.erase ineg, (if j ∈ P then -(2 * v ip) else 0) =
+          -(2 * (P.card : ℝ) * v ip) := by
+        rw [Finset.sum_ite_mem, Finset.inter_comm]
+        have hinter : P ∩ Finset.univ.erase ineg = P := by
+          ext j
+          simp only [Finset.mem_inter, Finset.mem_erase, Finset.mem_univ, and_true]
+          exact ⟨fun h ↦ h.1, fun h ↦ ⟨h, fun hjeq ↦ hineg_not_P (hjeq ▸ h)⟩⟩
+        rw [hinter, Finset.sum_const, nsmul_eq_mul]
+        ring
+      rw [hsum_eq, Finset.sum_neg_distrib] at hlb
+      linarith
+    have hprod : θ ^ 2 * (v ip * (-v ineg)) ≤
+        (4 * (P.card : ℝ) * (N.card : ℝ)) * (v ip * (-v ineg)) := by
+      have h1 : 0 ≤ θ * v ip := mul_nonneg hθ_pos.le hip_pos.le
+      have h2 : 0 ≤ θ * (-v ineg) := mul_nonneg hθ_pos.le hineg_pos.le
+      have hmul := mul_le_mul hrow_p hrow_n h2 (by positivity)
+      linarith
+    have hvp_pos : 0 < v ip * (-v ineg) := mul_pos hip_pos hineg_pos
+    have hθ_sq : θ ^ 2 ≤ 4 * (P.card : ℝ) * (N.card : ℝ) :=
+      le_of_mul_le_mul_right hprod hvp_pos
+    split_ifs at hbound with heven
+    · have hpq : 4 * (P.card : ℝ) * (N.card : ℝ) ≤ (n : ℝ) ^ 2 := by
+        have hcast : (P.card : ℝ) + (N.card : ℝ) ≤ (n : ℝ) := by exact_mod_cast hcard_le
+        have h0 : 0 ≤ (P.card : ℝ) + (N.card : ℝ) := by positivity
+        nlinarith [sq_nonneg ((P.card : ℝ) - (N.card : ℝ))]
+      have hn0 : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
+      nlinarith
+    · have hpq_nat : 4 * P.card * N.card ≤ n ^ 2 - 1 := by
+        rcases eq_or_lt_of_le hcard_le with heq | hlt
+        · have hne : P.card ≠ N.card := by
+            intro hpeq
+            exact heven ⟨P.card, by omega⟩
+          have hdiff : 1 ≤ ((P.card : ℤ) - (N.card : ℤ)) ^ 2 := by
+            have hne_int : (P.card : ℤ) - (N.card : ℤ) ≠ 0 := by omega
+            have hpos : 0 < ((P.card : ℤ) - (N.card : ℤ)) ^ 2 := sq_pos_of_ne_zero hne_int
+            omega
+          have hz : (4 * (P.card : ℤ) * (N.card : ℤ)) ≤ (n : ℤ) ^ 2 - 1 := by
+            have heq_int : (P.card : ℤ) + (N.card : ℤ) = (n : ℤ) := by exact_mod_cast heq
+            nlinarith
+          have hn1 : 1 ≤ n ^ 2 := by nlinarith
+          zify [hn1]
+          exact hz
+        · have hle_pred : P.card + N.card ≤ n - 1 := by omega
+          have h1 : 4 * P.card * N.card ≤ (P.card + N.card) ^ 2 := by
+            zify
+            nlinarith [sq_nonneg ((P.card : ℤ) - (N.card : ℤ))]
+          have h2 : (P.card + N.card) ^ 2 ≤ (n - 1) ^ 2 := Nat.pow_le_pow_left hle_pred 2
+          have h3 : (n - 1) ^ 2 ≤ n ^ 2 - 1 := by
+            zify [hn, (by nlinarith : 1 ≤ n ^ 2)]
+            have : (1 : ℤ) ≤ (n : ℤ) := by exact_mod_cast hn
+            nlinarith
+          exact h1.trans (h2.trans h3)
+      have hpq_real : 4 * (P.card : ℝ) * (N.card : ℝ) ≤ (n : ℝ) ^ 2 - 1 := by
+        have hn1 : 1 ≤ n ^ 2 := by nlinarith
+        have hcast : ((4 * P.card * N.card : ℕ) : ℝ) ≤ ((n ^ 2 - 1 : ℕ) : ℝ) :=
+          Nat.cast_le.mpr hpq_nat
+        rw [Nat.cast_sub hn1] at hcast
+        push_cast at hcast
+        linarith
+      have hrad_nonneg : 0 ≤ (n : ℝ) ^ 2 - 1 := by
+        have : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
+        nlinarith
+      have hsqrt_sq : Real.sqrt ((n : ℝ) ^ 2 - 1) ^ 2 = (n : ℝ) ^ 2 - 1 :=
+        Real.sq_sqrt hrad_nonneg
+      nlinarith [Real.sqrt_nonneg ((n : ℝ) ^ 2 - 1)]
 
 end Example4
 

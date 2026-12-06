@@ -23,7 +23,7 @@ import Mathlib.Topology.MetricSpace.Contracting
 In Section 5 (`\bm{H}(\bm{f})`, line 763 of `main.tex`), the volume body-force density `f₀` is
 allowed to lie in `ℐ𝒞(Q; L²(V; ℝⁿ))` rather than `C([0, T]; L²(V; ℝⁿ))`, so the induced load
 `t ↦ g(t, z)` is piecewise continuous on the subintervals of `g` (`IsImpulsiveCont g`) rather
-than globally continuous on `[0, T]`. This module extends Theorem 3.1 (`\label{hv+zxdl}`) to
+than globally continuous on `[0, T]`. This module extends Theorem 3.1 to
 piecewise-continuous `m_g`-Lipschitz loads `gOp`.
 
 ## Main declarations
@@ -629,7 +629,7 @@ variable [NormedAddCommGroup Z₁] [NormedSpace ℝ Z₁] [CompleteSpace Z₁]
 variable [NormedAddCommGroup Z₂] [NormedSpace ℝ Z₂] [TopologicalSpace.SeparableSpace Z₂]
 variable [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
-/-- **Impulsive-load extension of Theorem 3.1 (`\label{hv+zxdl}`, mild formulation)**:
+/-- **Impulsive-load extension of Theorem 3.1 (mild formulation)**:
 under `(HA)`, `(Hf)`, `(HN)`, `(HJ)`, `(HO)`, and a load `gOp` that is `m_g`-Lipschitz in `z` and
 piecewise-continuous (`IsImpulsiveCont g`) in `t` for each `z`, Problem 2.1 admits a unique mild
 solution `(z, y) : ImpulsiveCont g Z₁ × ImpulsiveCont g Z₂`. -/
@@ -796,7 +796,7 @@ theorem existsUnique_fidhvi_of_impulsiveLoad
       rw [hy'_eq t ht, hz'_eq, hy_eq t ht]
     exact Prod.ext hz'_eq hy'_imp
 
-/-- **Impulsive-load extension of Theorem 3.1 (`\label{hv+zxdl}`, regularized Caputo differential
+/-- **Impulsive-load extension of Theorem 3.1 (regularized Caputo differential
 formulation)**: under `(HA)`, `(Hf)`, `(HN)`, `(HJ)`, `(HO)`, and an impulsive-continuous
 `m_g`-Lipschitz load `gOp`, Problem 2.1 admits a unique regularized Caputo differential solution
 (`IsFIDHVIDiffSolution`). -/

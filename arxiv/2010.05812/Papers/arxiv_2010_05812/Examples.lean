@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Gidon Ernst, "A Complete Approach to Loop
-   Verification with Invariants and Summaries", arXiv:2010.05812,
+   Verification with Invariants and Summaries", arXiv:2010.05812v1,
    https://arxiv.org/abs/2010.05812. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Tactic.FinCases
 
 This module formalizes the motivating verification examples from Section 2
 (`sec:motivation`, `main.tex:282-653`) of Gidon Ernst, "A Complete Approach to Loop Verification
-with Invariants and Summaries" (`arXiv:2010.05812`), serving simultaneously as concrete
+with Invariants and Summaries" (`arXiv:2010.05812v1`), serving simultaneously as concrete
 intended-domain non-vacuity witnesses for the invariants, summaries, bridge, combined-approach,
 and syntactic Hoare logic theorems.
 

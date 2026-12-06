@@ -158,9 +158,9 @@ theorem antitone_preimage_image_coordProj (t : ℕ → unitInterval) (E : Set Wi
   rcases hx with ⟨y, hyE, hyx⟩
   exact ⟨y, hyE, coordProj_prefixTime_eq_of_le hmn hyx⟩
 
-/-- Structural relation for compact subsets of $\mathbf{C}$: if $t : \mathbb{N} \to [0, 1]$ has
-dense range in $[0, 1]$ and $K \subseteq \mathbf{C}$ is compact, then
-$K = \bigcap_{n = 0}^\infty \pi_{t_0, \dots, t_n}^{-1}(\pi_{t_0, \dots, t_n}(K))$. -/
+/-- Structural relation (Equation `(1)`, `main.tex:62-64`) for compact subsets of $\mathbf{C}$:
+if $t : \mathbb{N} \to [0, 1]$ has dense range in $[0, 1]$ and $K \subseteq \mathbf{C}$ is compact,
+then $K = \bigcap_{n = 0}^\infty \pi_{t_0, \dots, t_n}^{-1}(\pi_{t_0, \dots, t_n}(K))$. -/
 theorem eq_iInter_preimage_image_coordProj_of_isCompact {t : ℕ → unitInterval}
     (ht_dense : Dense (Set.range t)) {K : Set WienerPath0} (hK : IsCompact K) :
     K = ⋂ n : ℕ, coordProj (prefixTime t n) ⁻¹' (coordProj (prefixTime t n) '' K) := by
@@ -215,8 +215,8 @@ theorem antitone_fddGaussian_toReal_image_of_isCompact (t : ℕ → unitInterval
   fun _ _ hmn ↦ ENNReal.toReal_mono (measure_ne_top _ _)
     (antitone_fddGaussian_image_of_isCompact t hK hmn)
 
-/-- For an injective sequence $t : \mathbb{N} \to (0, 1]$ and any compact subset
-$K \subseteq \mathbf{C}$, the cylinder probabilities
+/-- Theorem 1.1 (`main.tex:69-73`): for an injective sequence $t : \mathbb{N} \to (0, 1]$ and any
+compact subset $K \subseteq \mathbf{C}$, the cylinder probabilities
 $\alpha_{t_0, \dots, t_n}(\pi_{t_0, \dots, t_n}^{-1}(\pi_{t_0, \dots, t_n}(K)))$ form a
 monotonically decreasing sequence of real numbers. -/
 theorem antitone_cylMeasure_preimage_image_of_isCompact {t : ℕ → unitInterval}
@@ -249,8 +249,8 @@ theorem tendsto_fddGaussian_toReal_compactPhiReal (t : ℕ → unitInterval)
   exact (ENNReal.tendsto_toReal (compactPhi_ne_top t K)).comp
     (tendsto_fddGaussian_image_compactPhi t hK)
 
-/-- Limit characterization of $\varphi(K)$ via cylinder measures: for an injective sequence
-$t : \mathbb{N} \to (0, 1]$ and compact $K \subseteq \mathbf{C}$,
+/-- Limit characterization of $\varphi(K)$ (Equation `(2)`, `main.tex:91-94`) via cylinder
+measures: for injective $t : \mathbb{N} \to (0, 1]$ and compact $K \subseteq \mathbf{C}$,
 $\lim_{n \to \infty} \alpha_{t_0, \dots, t_n}(\pi_{t_0, \dots, t_n}^{-1}(\pi_{t_0, \dots, t_n}(K)))
 = \varphi(K)$. -/
 theorem tendsto_cylMeasure_toReal_compactPhiReal {t : ℕ → unitInterval}
@@ -362,8 +362,8 @@ theorem compactPhi_union {t : ℕ → unitInterval} (ht_dense : Dense (Set.range
     rw [Set.image_union, measure_union (hN n hn) hmeas₂]
   exact tendsto_nhds_unique hlim_union (hlim_sum.congr' hev.symm)
 
-/-- Additivity of $\varphi$ on two disjoint compact subsets of $\mathbf{C}$:
-$\varphi(K_1 \cup K_2) = \varphi(K_1) + \varphi(K_2)$. -/
+/-- Lemma 1.2 (`main.tex:99-101`): additivity of $\varphi$ on two disjoint compact subsets of
+$\mathbf{C}$, $\varphi(K_1 \cup K_2) = \varphi(K_1) + \varphi(K_2)$. -/
 theorem compactPhiReal_union {t : ℕ → unitInterval} (ht_dense : Dense (Set.range t))
     {K₁ K₂ : Set WienerPath0} (hK₁ : IsCompact K₁) (hK₂ : IsCompact K₂)
     (hdisj : Disjoint K₁ K₂) :
@@ -394,8 +394,8 @@ theorem compactPhi_biUnion_finset {ι : Type*} {t : ℕ → unitInterval}
       ih (fun i hi ↦ hK i (Finset.mem_cons_of_mem hi))
         (hdisj.subset (Finset.coe_subset.mpr (Finset.subset_cons ha)))]
 
-/-- Finite additivity of $\varphi$ over any pairwise disjoint finite family of compact subsets of
-$\mathbf{C}$. -/
+/-- Remark 1(a) (`main.tex:131`): finite additivity of $\varphi$ over any pairwise disjoint finite
+family of compact subsets of $\mathbf{C}$. -/
 theorem compactPhiReal_biUnion_finset {ι : Type*} {t : ℕ → unitInterval}
     (ht_dense : Dense (Set.range t)) {s : Finset ι} {K : ι → Set WienerPath0}
     (hK : ∀ i ∈ s, IsCompact (K i)) (hdisj : (s : Set ι).PairwiseDisjoint K) :
@@ -426,9 +426,9 @@ theorem compactPhi_eq_zero_of_volume_coordProj_image_eq_zero {t : ℕ → unitIn
   rw [fddGaussian_eq_zero_of_volume_eq_zero (prefixTime_pos ht_pos r)
     (injective_prefixTime ht_inj r) hr]
 
-/-- Real-valued companion to `compactPhi_eq_zero_of_volume_coordProj_image_eq_zero`: if some
-coordinate projection $\pi_{t_0, \dots, t_r}(E)$ has Lebesgue measure zero, then
-$\varphi(E) = 0$. -/
+/-- Amended Theorem 1.4(i) (`main.tex:143, 148`), real-valued companion to
+`compactPhi_eq_zero_of_volume_coordProj_image_eq_zero`: if some coordinate projection
+$\pi_{t_0, \dots, t_r}(E)$ has Lebesgue measure zero, then $\varphi(E) = 0$. -/
 theorem compactPhiReal_eq_zero_of_volume_coordProj_image_eq_zero {t : ℕ → unitInterval}
     (ht_pos : ∀ n, 0 < (t n : ℝ)) (ht_inj : Function.Injective t) {E : Set WienerPath0}
     (hvol : ∃ r : ℕ, volume (coordProj (prefixTime t r) '' E) = 0) :
@@ -491,8 +491,9 @@ theorem compactPhi_eq_zero_of_subset_finiteDimensional {t : ℕ → unitInterval
   exact compactPhi_eq_zero_of_volume_coordProj_image_eq_zero ht_pos ht_inj
     ⟨r, measure_mono_null hsub hvol_range⟩
 
-/-- For an injective sequence $t : \mathbb{N} \to (0, 1]$, every subset $E$ contained in a
-finite-dimensional linear subspace $V \le \mathbf{C}$ satisfies $\varphi(E) = 0$. -/
+/-- Amended Theorem 1.4(i) (`main.tex:143, 148`): for an injective sequence
+$t : \mathbb{N} \to (0, 1]$, every subset $E$ contained in a finite-dimensional linear subspace
+$V \le \mathbf{C}$ satisfies $\varphi(E) = 0$. -/
 theorem compactPhiReal_eq_zero_of_subset_finiteDimensional {t : ℕ → unitInterval}
     (ht_pos : ∀ n, 0 < (t n : ℝ)) (ht_inj : Function.Injective t)
     {V : Submodule ℝ WienerPath0} [FiniteDimensional ℝ V]
@@ -559,9 +560,9 @@ theorem tendsto_compactPhi_iInter_of_antitone {t : ℕ → unitInterval}
   rw [compactPhi_iInter_of_antitone hK hant]
   exact tendsto_atTop_iInf (antitone_compactPhi_of_antitone hant)
 
-/-- Continuity of $\varphi$ from above along decreasing compact sets: if $K_n$ ($n \in \mathbb{N}$)
-are compact subsets of $\mathbf{C}$ with $K_n \downarrow \bigcap_n K_n$, then
-$\varphi(K_n) \to \varphi(\bigcap_n K_n)$ as $n \to \infty$. -/
+/-- Theorem 1.4(iii) (`main.tex:145`): continuity of $\varphi$ from above along decreasing compact
+sets; if $K_n$ ($n \in \mathbb{N}$) are compact subsets of $\mathbf{C}$ with
+$K_n \downarrow \bigcap_n K_n$, then $\varphi(K_n) \to \varphi(\bigcap_n K_n)$ as $n \to \infty$. -/
 theorem tendsto_compactPhiReal_iInter_of_antitone {t : ℕ → unitInterval}
     {K : ℕ → Set WienerPath0} (hK : ∀ n, IsCompact (K n)) (hant : Antitone K) :
     Tendsto (fun n : ℕ ↦ compactPhiReal t (K n)) atTop

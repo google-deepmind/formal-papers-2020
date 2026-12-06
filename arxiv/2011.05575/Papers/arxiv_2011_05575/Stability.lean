@@ -21,7 +21,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 /-!
 # Stability Relation Congruence, Recoloring Lift, and Unique-Maximal-Tree Stability
 
-This module proves **Theorem 2** (, `main.tex:249-257`) of Avraham N. Trahtman,
+This module proves **Theorem 2** (source label `ck`, `main.tex:249-257`) of Avraham N. Trahtman,
 *Some new Features and Algorithms for the Study of DFA* (`arXiv:2011.05575`), citing
 Culik–Karhumäki–Kari (2002) and Trahtman (2008), together with the cyclic-partition lower bound
 and the unique-maximal-tree stability theorem needed for the road coloring theorem.
@@ -650,7 +650,8 @@ theorem liftRecoloring_isSynchronizing [Finite V] {G : Multidigraph V E}
       (liftRecoloring_isKSynchronizing c cQ hk)
   exact ⟨w, (isKSynchronizingWord_one_iff _ w).mp hw⟩
 
-/-- **Theorem 2 (`main.tex:249-257`, , Culik–Karhumäki–Kari 2002 / Trahtman 2008):**
+/-- **Theorem 2 (`main.tex:249-257`, source label `ck`, Culik–Karhumäki–Kari 2002 /
+Trahtman 2008):**
 For any complete coloring `c` of an AGW graph `Γ`, let `ρ` be the reflexive and transitive closure
 of the stability relation on the obtained automaton. Then:
 1. `ρ` is a congruence relation,

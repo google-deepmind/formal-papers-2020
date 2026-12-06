@@ -10,25 +10,26 @@ module
 -/
 
 public import Papers.arxiv_2012_04488.LocalRadii
+public import Papers.arxiv_2012_04488.Objective
 
 /-!
 # Local Radius Approximation of Facility Location Cost (Propositions 2.2, 2.3, Lemma 2.4)
 
-This module formalizes Propositions 2.2–2.3 and Lemma 2.4 from Section 2 (`\label{sec:prelim}`) of
+This module formalizes Propositions 2.2–2.3 and Lemma 2.4 from Section 2 (`main.tex:175–245`) of
 Sandeep Silwal, *A Concentration Inequality for the Facility Location Problem*
-(`arXiv:2012.04488v2`, lines 217–245) in arbitrary Euclidean dimension `EuclideanSpace ℝ (Fin d)`
-and arbitrary domains $D \subseteq \mathbb{R}^d$, together with specializations to $[0, 1]^2$:
+(`arXiv:2012.04488v2`) in arbitrary Euclidean dimension `EuclideanSpace ℝ (Fin d)` and arbitrary
+domains $D \subseteq \mathbb{R}^d$, together with specializations to $[0, 1]^2$:
 
-1. **Proposition 2.2 (`\label{lem:radii_ub}`)**:
+1. **Proposition 2.2 (`main.tex:217–223`)**:
    For any $q \in B(p, r_p) \cap X$, $r_q \le 3 r_p$ (`indexedPointRadius_le_three_mul`,
    `setPointRadius_le_three_mul`, `pointRadius_le_three_mul`).
-2. **Proposition 2.3 (`\label{prob:nearby}`)**:
+2. **Proposition 2.3 (`main.tex:225–232`)**:
    In any optimal solution $F$ of the facility location objective for points in $D \subseteq
    \mathbb{R}^d$, every $p \in X$ has a facility $f \in F$ within distance $3 r_p$
    (`exists_facility_dist_le_three_mul_indexedPointRadiusIn`,
    `exists_facility_dist_le_three_mul_setPointRadiusIn`,
    `exists_facility_dist_le_three_mul_pointRadiusIn`, and unit-square specializations).
-3. **Lemma 2.4 (`\label{lem:const}`)**:
+3. **Lemma 2.4 (`main.tex:235–245`)**:
    Constant-factor approximation
    $\frac{1}{3} \sum_{p \in X} r_p \le C_n(X) \le 3 \sum_{p \in X} r_p$
    (`indexedFacilityLocationCostIn_bounds`, `facilityLocationSetCostIn_bounds`,
@@ -37,38 +38,38 @@ and arbitrary domains $D \subseteq \mathbb{R}^d$, together with specializations 
 
 ## Main declarations
 
-* `Papers.«arxiv-2012.04488».indexedPointRadius_le_three_mul`,
-  `Papers.«arxiv-2012.04488».setPointRadius_le_three_mul`,
-  `Papers.«arxiv-2012.04488».pointRadius_le_three_mul`
-* `Papers.«arxiv-2012.04488».exists_facility_dist_le_three_mul_indexedPointRadiusIn`,
-  `Papers.«arxiv-2012.04488».exists_facility_dist_le_three_mul_setPointRadiusIn`,
-  `Papers.«arxiv-2012.04488».exists_facility_dist_le_three_mul_pointRadiusIn`
-* `Papers.«arxiv-2012.04488».exists_facility_dist_le_three_mul_indexedPointRadius`,
-  `Papers.«arxiv-2012.04488».exists_facility_dist_le_three_mul_setPointRadius`,
-  `Papers.«arxiv-2012.04488».exists_facility_dist_le_three_mul_pointRadius`
-* `Papers.«arxiv-2012.04488».sum_indexedPointRadius_le_three_mul_indexedFacilityCost`,
-  `Papers.«arxiv-2012.04488».indexedFacilityLocationCostIn_le_three_mul_sum_indexedPointRadius`,
-  `Papers.«arxiv-2012.04488».indexedFacilityLocationCostIn_bounds`,
-  `Papers.«arxiv-2012.04488».indexedFacilityLocationCost_bounds`
-* `Papers.«arxiv-2012.04488».facilityLocationSetCostIn_bounds`,
-  `Papers.«arxiv-2012.04488».exists_const_facilityLocationSetCostIn_bounds`,
-  `Papers.«arxiv-2012.04488».facilityLocationSetCost_bounds`,
-  `Papers.«arxiv-2012.04488».exists_const_facilityLocationSetCost_bounds`
-* `Papers.«arxiv-2012.04488».facilityLocationCostIn_bounds`,
-  `Papers.«arxiv-2012.04488».exists_const_facilityLocationCostIn_bounds`,
-  `Papers.«arxiv-2012.04488».facilityLocationCost_bounds`,
-  `Papers.«arxiv-2012.04488».exists_const_facilityLocationCost_bounds`
+* `Papers.arxiv_2012_04488.indexedPointRadius_le_three_mul`,
+  `Papers.arxiv_2012_04488.setPointRadius_le_three_mul`,
+  `Papers.arxiv_2012_04488.pointRadius_le_three_mul`
+* `Papers.arxiv_2012_04488.exists_facility_dist_le_three_mul_indexedPointRadiusIn`,
+  `Papers.arxiv_2012_04488.exists_facility_dist_le_three_mul_setPointRadiusIn`,
+  `Papers.arxiv_2012_04488.exists_facility_dist_le_three_mul_pointRadiusIn`
+* `Papers.arxiv_2012_04488.exists_facility_dist_le_three_mul_indexedPointRadius`,
+  `Papers.arxiv_2012_04488.exists_facility_dist_le_three_mul_setPointRadius`,
+  `Papers.arxiv_2012_04488.exists_facility_dist_le_three_mul_pointRadius`
+* `Papers.arxiv_2012_04488.sum_indexedPointRadius_le_three_mul_indexedFacilityCost`,
+  `Papers.arxiv_2012_04488.indexedFacilityLocationCostIn_le_three_mul_sum_indexedPointRadius`,
+  `Papers.arxiv_2012_04488.indexedFacilityLocationCostIn_bounds`,
+  `Papers.arxiv_2012_04488.indexedFacilityLocationCost_bounds`
+* `Papers.arxiv_2012_04488.facilityLocationSetCostIn_bounds`,
+  `Papers.arxiv_2012_04488.exists_const_facilityLocationSetCostIn_bounds`,
+  `Papers.arxiv_2012_04488.facilityLocationSetCost_bounds`,
+  `Papers.arxiv_2012_04488.exists_const_facilityLocationSetCost_bounds`
+* `Papers.arxiv_2012_04488.facilityLocationCostIn_bounds`,
+  `Papers.arxiv_2012_04488.exists_const_facilityLocationCostIn_bounds`,
+  `Papers.arxiv_2012_04488.facilityLocationCost_bounds`,
+  `Papers.arxiv_2012_04488.exists_const_facilityLocationCost_bounds`
 
 ## Source correspondence
 
 * `main.tex` (`arXiv:2012.04488v2`):
-  - `\label{lem:radii_ub}` (Proposition 2.2, lines 217–223):
+  - Proposition 2.2 (`main.tex:217–223`):
     `indexedPointRadius_le_three_mul`, `setPointRadius_le_three_mul`, `pointRadius_le_three_mul`.
-  - `\label{prob:nearby}` (Proposition 2.3, lines 225–232):
+  - Proposition 2.3 (`main.tex:225–232`):
     `exists_facility_dist_le_three_mul_indexedPointRadiusIn`,
     `exists_facility_dist_le_three_mul_setPointRadiusIn`,
     `exists_facility_dist_le_three_mul_pointRadiusIn`, and unit-square specializations.
-  - `\label{lem:const}` (Lemma 2.4, lines 235–245):
+  - Lemma 2.4 (`main.tex:235–245`):
     `indexedFacilityLocationCostIn_bounds`, `facilityLocationSetCostIn_bounds`,
     `exists_const_facilityLocationSetCostIn_bounds`, `facilityLocationCostIn_bounds`,
     `exists_const_facilityLocationCostIn_bounds`, and unit-square specializations.
@@ -103,14 +104,13 @@ private lemma sum_biUnion_le_sum_of_nonneg {α β : Type*} [DecidableEq β] (s :
       linarith
     linarith
 
-/-! ### 1. Proposition 2.2 (`\label{lem:radii_ub}`), Proposition 2.3 (`\label{prob:nearby}`),
-and Lemma 2.4 (`\label{lem:const}`) in Indexed Form -/
+/-! ### 1. Proposition 2.2, Proposition 2.3, and Lemma 2.4 in Indexed Form -/
 
 section IndexedApproximation
 
 variable {d : ℕ} {ι : Type*}
 
-/-- **Proposition 2.2 (`\label{lem:radii_ub}`, indexed form)**: if `j ∈ B(X_i, r_{X_i}) ∩ X`,
+/-- **Proposition 2.2 (indexed form)**: if `j ∈ B(X_i, r_{X_i}) ∩ X`,
 then `r_{X_j} ≤ 3 r_{X_i}`. -/
 theorem indexedPointRadius_le_three_mul {I : Finset ι}
     (X : ι → EuclideanSpace ℝ (Fin d)) {i j : ι} (hi : i ∈ I)
@@ -122,7 +122,7 @@ theorem indexedPointRadius_le_three_mul {I : Finset ι}
   have hpos := indexedPointRadius_pos X hi
   linarith
 
-/-- **Proposition 2.3 (`\label{prob:nearby}`, indexed general-domain form)**: in any optimal
+/-- **Proposition 2.3 (indexed general-domain form)**: in any optimal
 solution `F` for `(I, X)` over `D` with `X_i ∈ D` for all `i ∈ I`, every point `X i` (`i ∈ I`)
 has some facility `f ∈ F` at distance at most `3 r_{X_i}`. -/
 theorem exists_facility_dist_le_three_mul_indexedPointRadiusIn
@@ -179,7 +179,7 @@ theorem exists_facility_dist_le_three_mul_indexedPointRadiusIn
   have hopt_le := indexedFacilityLocationCostIn_le_of_isAdmissible D I X hF'_adm
   linarith
 
-/-- **Proposition 2.3 (`\label{prob:nearby}`, indexed form)**: in any optimal solution `F` of the
+/-- **Proposition 2.3 (indexed form)**: in any optimal solution `F` of the
 facility location problem for `(I, X)` with `X ⊆ [0, 1]^2`, every point `X i` (`i ∈ I`) has some
 facility `f ∈ F` at distance at most `3 r_{X_i}`. -/
 theorem exists_facility_dist_le_three_mul_indexedPointRadius {I : Finset ι}
@@ -194,7 +194,7 @@ theorem exists_facility_dist_le_three_mul_indexedPointRadius {I : Finset ι}
     exact hF
   exact exists_facility_dist_le_three_mul_indexedPointRadiusIn hX hF' hi
 
-/-- Lower bound of Lemma 2.4 (`\label{lem:const}`): for every nonempty facility set `F`,
+/-- Lower bound of Lemma 2.4: for every nonempty facility set `F`,
 $\sum_{i \in I} r_{X_i} \le 3 \, \mathrm{indexedFacilityCost}(I, X, F)$. -/
 theorem sum_indexedPointRadius_le_three_mul_indexedFacilityCost (I : Finset ι)
     (X : ι → EuclideanSpace ℝ (Fin d)) {F : Finset (EuclideanSpace ℝ (Fin d))}
@@ -338,7 +338,7 @@ private lemma exists_disjoint_ball_cover (I : Finset ι) (X : ι → EuclideanSp
       subst hS
       exact ⟨∅, Finset.Subset.refl ∅, by simp, by simp⟩
 
-/-- Upper bound of Lemma 2.4 (`\label{lem:const}`, general-domain indexed form): for every
+/-- Upper bound of Lemma 2.4 (general-domain indexed form): for every
 indexed point configuration `(I, X)` with `X_i ∈ D` for `i ∈ I`,
 $\mathrm{indexedFacilityLocationCostIn}(D, I, X) \le 3 \sum_{i \in I} r_{X_i}$ when `I` is
 nonempty. -/
@@ -402,7 +402,7 @@ theorem indexedFacilityLocationCostIn_le_three_mul_sum_indexedPointRadius
     _ ≤ (∑ i ∈ I, r i) + 2 * ∑ i ∈ I, r i := add_le_add hcard_le hdist_sum_le
     _ = 3 * ∑ i ∈ I, r i := by ring
 
-/-- Upper bound of Lemma 2.4 (`\label{lem:const}`): for every indexed point configuration `(I, X)`
+/-- Upper bound of Lemma 2.4: for every indexed point configuration `(I, X)`
 with `X ⊆ [0, 1]^2`,
 $\mathrm{indexedFacilityLocationCost}(I, X) \le 3 \sum_{i \in I} r_{X_i}$ when `I` is nonempty. -/
 theorem indexedFacilityLocationCost_le_three_mul_sum_indexedPointRadius {I : Finset ι}
@@ -411,7 +411,7 @@ theorem indexedFacilityLocationCost_le_three_mul_sum_indexedPointRadius {I : Fin
   rw [indexedFacilityLocationCost_eq_in]
   exact indexedFacilityLocationCostIn_le_three_mul_sum_indexedPointRadius hI hX
 
-/-- Two-sided constant-factor bounds of Lemma 2.4 (`\label{lem:const}`, general-domain indexed
+/-- Two-sided constant-factor bounds of Lemma 2.4 (general-domain indexed
 form): for every nonempty index set `I` and `X` with `X_i ∈ D` (`i ∈ I`),
 $\frac{1}{3} \sum_{i \in I} r_{X_i} \le C_n(X) \le 3 \sum_{i \in I} r_{X_i}$. -/
 theorem indexedFacilityLocationCostIn_bounds {D : Set (EuclideanSpace ℝ (Fin d))} {I : Finset ι}
@@ -430,7 +430,7 @@ theorem indexedFacilityLocationCostIn_bounds {D : Set (EuclideanSpace ℝ (Fin d
     (isAdmissibleFacilitySetIn_iff.mp hF).1
   linarith
 
-/-- Two-sided constant-factor bounds of Lemma 2.4 (`\label{lem:const}`, indexed form): for every
+/-- Two-sided constant-factor bounds of Lemma 2.4 (indexed form): for every
 nonempty index set `I` and `X ⊆ [0, 1]^2`,
 $\frac{1}{3} \sum_{i \in I} r_{X_i} \le C_n(X) \le 3 \sum_{i \in I} r_{X_i}$. -/
 theorem indexedFacilityLocationCost_bounds {I : Finset ι} (hI : I.Nonempty)
@@ -444,7 +444,7 @@ end IndexedApproximation
 
 /-! ### 2. Set and Tuple Specializations -/
 
-/-- **Proposition 2.2 (`\label{lem:radii_ub}`, finite point-set form)**: if `q ∈ B(p, r_p) ∩ X`
+/-- **Proposition 2.2 (finite point-set form)**: if `q ∈ B(p, r_p) ∩ X`
 with `p ∈ X`, then `r_q ≤ 3 r_p`. -/
 theorem setPointRadius_le_three_mul {d : ℕ} {X : Finset (EuclideanSpace ℝ (Fin d))}
     {p q : EuclideanSpace ℝ (Fin d)} (hp : p ∈ X)
@@ -454,7 +454,7 @@ theorem setPointRadius_le_three_mul {d : ℕ} {X : Finset (EuclideanSpace ℝ (F
   rw [ballInSet_eq_indexedBall, setPointRadius_eq_indexedPointRadius] at hq
   exact indexedPointRadius_le_three_mul id hp hq
 
-/-- **Proposition 2.3 (`\label{prob:nearby}`, finite point-set general-domain form)**: in any
+/-- **Proposition 2.3 (finite point-set general-domain form)**: in any
 optimal solution `F` over `D` for a finite point set `X ⊆ D`, every point `p ∈ X` has a facility
 `f ∈ F` at distance at most `3 r_p`. -/
 theorem exists_facility_dist_le_three_mul_setPointRadiusIn
@@ -468,7 +468,7 @@ theorem exists_facility_dist_le_three_mul_setPointRadiusIn
   exact exists_facility_dist_le_three_mul_indexedPointRadiusIn (fun _ hq ↦ hX hq)
     ((isOptimalFacilitySetIn_iff_indexed D X F).mp hF) hp
 
-/-- **Proposition 2.3 (`\label{prob:nearby}`, finite point-set form)**: in any optimal solution `F`
+/-- **Proposition 2.3 (finite point-set form)**: in any optimal solution `F`
 for a finite point set `X ⊆ [0, 1]^2`, every point `p ∈ X` has a facility `f ∈ F` at distance at
 most `3 r_p`. -/
 theorem exists_facility_dist_le_three_mul_setPointRadius
@@ -481,7 +481,7 @@ theorem exists_facility_dist_le_three_mul_setPointRadius
   exact exists_facility_dist_le_three_mul_indexedPointRadius (fun _ hq ↦ hX hq)
     ((isOptimalFacilitySet_iff_indexed X F).mp hF) hp
 
-/-- Explicit constant-factor bounds of Lemma 2.4 (`\label{lem:const}`, finite point-set
+/-- Explicit constant-factor bounds of Lemma 2.4 (finite point-set
 general-domain form): for every nonempty finite point set `X ⊆ D`,
 $\frac{1}{3} \sum_{p \in X} r_p \le C(X) \le 3 \sum_{p \in X} r_p$. -/
 theorem facilityLocationSetCostIn_bounds {d : ℕ} {D : Set (EuclideanSpace ℝ (Fin d))}
@@ -493,7 +493,7 @@ theorem facilityLocationSetCostIn_bounds {d : ℕ} {D : Set (EuclideanSpace ℝ 
   rw [facilityLocationSetCostIn_eq_indexed]
   exact indexedFacilityLocationCostIn_bounds hXne fun _ hp ↦ hX hp
 
-/-- **Lemma 2.4 (`\label{lem:const}`, finite point-set general-domain form)**: there exist
+/-- **Lemma 2.4 (finite point-set general-domain form)**: there exist
 universal constants `c, C > 0` such that for every dimension `d`, domain `D ⊆ ℝ^d`, and nonempty
 finite point set `X ⊆ D`, $c \sum_{p \in X} r_p \le C(X) \le C \sum_{p \in X} r_p$. -/
 theorem exists_const_facilityLocationSetCostIn_bounds :
@@ -506,7 +506,7 @@ theorem exists_const_facilityLocationSetCostIn_bounds :
   ⟨1 / 3, 3, by norm_num, by norm_num,
     fun _ _ hXne hX ↦ facilityLocationSetCostIn_bounds hXne hX⟩
 
-/-- Explicit constant-factor bounds of Lemma 2.4 (`\label{lem:const}`, finite point-set form): for
+/-- Explicit constant-factor bounds of Lemma 2.4 (finite point-set form): for
 every nonempty finite point set `X ⊆ [0, 1]^2`,
 $\frac{1}{3} \sum_{p \in X} r_p \le C(X) \le 3 \sum_{p \in X} r_p$. -/
 theorem facilityLocationSetCost_bounds {X : Finset (EuclideanSpace ℝ (Fin 2))} (hXne : X.Nonempty)
@@ -516,7 +516,7 @@ theorem facilityLocationSetCost_bounds {X : Finset (EuclideanSpace ℝ (Fin 2))}
   rw [facilityLocationSetCost_eq_in]
   exact facilityLocationSetCostIn_bounds hXne hX
 
-/-- **Lemma 2.4 (`\label{lem:const}`, finite point-set form)**: there exist universal constants
+/-- **Lemma 2.4 (finite point-set form)**: there exist universal constants
 `c, C > 0` such that for every nonempty finite point set `X ⊆ [0, 1]^2`,
 $c \sum_{p \in X} r_p \le C(X) \le C \sum_{p \in X} r_p$. -/
 theorem exists_const_facilityLocationSetCost_bounds :
@@ -527,7 +527,7 @@ theorem exists_const_facilityLocationSetCost_bounds :
           facilityLocationSetCost X ≤ C * ∑ p ∈ X, setPointRadius X p :=
   ⟨1 / 3, 3, by norm_num, by norm_num, fun _ hXne hX ↦ facilityLocationSetCost_bounds hXne hX⟩
 
-/-- **Proposition 2.2 (`\label{lem:radii_ub}`, tuple form)**: if `j ∈ B(X_i, r_{X_i}) ∩ X`, then
+/-- **Proposition 2.2 (tuple form)**: if `j ∈ B(X_i, r_{X_i}) ∩ X`, then
 `r_{X_j} ≤ 3 r_{X_i}`. -/
 theorem pointRadius_le_three_mul {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) {i j : Fin n}
     (hj : j ∈ ballIndices X (X i) (pointRadius X (X i))) :
@@ -536,7 +536,7 @@ theorem pointRadius_le_three_mul {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (
   rw [ballIndices_eq_indexedBall, pointRadius_eq_indexedPointRadius] at hj
   exact indexedPointRadius_le_three_mul X (Finset.mem_univ i) hj
 
-/-- **Proposition 2.3 (`\label{prob:nearby}`, tuple general-domain form)**: in any optimal
+/-- **Proposition 2.3 (tuple general-domain form)**: in any optimal
 solution `F` over `D` for `X : Fin n → EuclideanSpace ℝ (Fin d)` with `X_i ∈ D`, every point
 `X i` has some facility `f ∈ F` at distance at most `3 r_{X_i}`. -/
 theorem exists_facility_dist_le_three_mul_pointRadiusIn
@@ -549,7 +549,7 @@ theorem exists_facility_dist_le_three_mul_pointRadiusIn
   exact exists_facility_dist_le_three_mul_indexedPointRadiusIn (fun j _ ↦ hX j)
     ((isOptimalTupleFacilitySetIn_iff_indexed D X F).mp hF) (Finset.mem_univ i)
 
-/-- **Proposition 2.3 (`\label{prob:nearby}`, tuple form)**: in any optimal solution `F` of the
+/-- **Proposition 2.3 (tuple form)**: in any optimal solution `F` of the
 facility location problem for `X : Fin n → EuclideanSpace ℝ (Fin 2)` with `X_i ∈ [0, 1]^2`, every
 point `X i` has some facility `f ∈ F` at distance at most `3 r_{X_i}`. -/
 theorem exists_facility_dist_le_three_mul_pointRadius {n : ℕ}
@@ -560,7 +560,7 @@ theorem exists_facility_dist_le_three_mul_pointRadius {n : ℕ}
   exact exists_facility_dist_le_three_mul_indexedPointRadius (fun j _ ↦ hX j)
     ((isOptimalTupleFacilitySet_iff_indexed X F).mp hF) (Finset.mem_univ i)
 
-/-- Explicit constant-factor bounds of Lemma 2.4 (`\label{lem:const}`, tuple general-domain form):
+/-- Explicit constant-factor bounds of Lemma 2.4 (tuple general-domain form):
 for `n ≥ 1` and `X : Fin n → EuclideanSpace ℝ (Fin d)` with `X_i ∈ D`,
 $\frac{1}{3} \sum_{i=1}^n r_{X_i} \le C_n(X) \le 3 \sum_{i=1}^n r_{X_i}$. -/
 theorem facilityLocationCostIn_bounds {d : ℕ} {D : Set (EuclideanSpace ℝ (Fin d))} {n : ℕ}
@@ -572,7 +572,7 @@ theorem facilityLocationCostIn_bounds {d : ℕ} {D : Set (EuclideanSpace ℝ (Fi
   rw [facilityLocationCostIn_eq_indexed]
   exact indexedFacilityLocationCostIn_bounds Finset.univ_nonempty (fun i _ ↦ hX i)
 
-/-- **Lemma 2.4 (`\label{lem:const}`, tuple general-domain form)**: there exist universal constants
+/-- **Lemma 2.4 (tuple general-domain form)**: there exist universal constants
 `c, C > 0` such that for every dimension `d`, domain `D ⊆ ℝ^d`, `n ≥ 1`, and
 `X : Fin n → EuclideanSpace ℝ (Fin d)` in `D`,
 $c \sum_{i=1}^n r_{X_i} \le C_n(X) \le C \sum_{i=1}^n r_{X_i}$. -/
@@ -587,7 +587,7 @@ theorem exists_const_facilityLocationCostIn_bounds :
     intro _ _ _ hn _ hX
     exact facilityLocationCostIn_bounds hn hX⟩
 
-/-- Explicit constant-factor bounds of Lemma 2.4 (`\label{lem:const}`, tuple form): for `n ≥ 1` and
+/-- Explicit constant-factor bounds of Lemma 2.4 (tuple form): for `n ≥ 1` and
 `X : Fin n → EuclideanSpace ℝ (Fin 2)` with `X_i ∈ [0, 1]^2`,
 $\frac{1}{3} \sum_{i=1}^n r_{X_i} \le C_n(X) \le 3 \sum_{i=1}^n r_{X_i}$. -/
 theorem facilityLocationCost_bounds {n : ℕ} (hn : 0 < n)
@@ -597,7 +597,7 @@ theorem facilityLocationCost_bounds {n : ℕ} (hn : 0 < n)
   rw [facilityLocationCost_eq_in]
   exact facilityLocationCostIn_bounds hn hX
 
-/-- **Lemma 2.4 (`\label{lem:const}`, tuple form)**: there exist universal constants `c, C > 0`
+/-- **Lemma 2.4 (tuple form)**: there exist universal constants `c, C > 0`
 such that for every `n ≥ 1` and `X : Fin n → EuclideanSpace ℝ (Fin 2)` in `[0, 1]^2`,
 $c \sum_{i=1}^n r_{X_i} \le C_n(X) \le C \sum_{i=1}^n r_{X_i}$. -/
 theorem exists_const_facilityLocationCost_bounds :

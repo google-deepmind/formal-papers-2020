@@ -36,6 +36,11 @@ The notes below record three statements in Mohsen Soltanifar, *A Generalization 
   which differs from $l$ for every $n \ge 2$ and every $l > 0$ with $l \ne 1$ (for instance, for $n = 3$ and $l = 2$, $2^{-3} = 1/8 \ne 2$).
 - **Adjusted formulation (`tableTwoPosMeasureScale`, `tableTwoPosMeasureScale_pow`, and `volume_euclideanFractalFamily` in [`MainTheorem.lean`](Papers/arxiv_2007_07991/MainTheorem.lean))**: Replacing the coordinate scaling factor by $c = (1/l)^{(n-1)/n}$ gives $c^n \cdot l^n = (1/l)^{n-1} l^n = l$, so $(1/l)^{(n-1)/n} \prod_{j=1}^n {F^*}_{1, l}^{I_j}$ has $n$-dimensional Lebesgue measure $l$ for every $n \ge 1$ and $l > 0$.
 
+### 4. Nonemptiness Guard in Mandelbrot's Fractal Definition (`Definition 2.8`, `main.tex:178-185`)
+
+- **Statement in `arXiv:2007.07991v1`**: `Definition 2.8` (`main.tex:178-185`, eq. `(9)`) defines $C \subseteq \mathbb{R}^n$ to be a fractal whenever $\dim_H(C) > \dim_{\mathrm{ind}}(C)$. For $C = \emptyset$, $\dim_{\mathrm{ind}}(\emptyset) = -1 < 0 = \dim_H(\emptyset)$, even though Section 1 (`main.tex:52`) specifies that every fractal has Hausdorff dimension in $(0, +\infty)$.
+- **Formalization in [`Dimensions.lean`](Papers/arxiv_2007_07991/Dimensions.lean)**: `IsFractal` explicitly includes `C.Nonempty` alongside $\dim_{\mathrm{ind}}(C) < \dim_H(C)$ (via `∀ k : ℕ, (k : WithBot ℕ∞) ≤ smallInductiveDimension C → (k : ℝ≥0∞) < dimH C`). On nonempty subsets of $\mathbb{R}^n$ (where $\dim_{\mathrm{ind}}(C) \le n < \infty$), this condition is strictly equivalent to $\dim_{\mathrm{ind}}(C) < \dim_H(C)$, and all constructed fractal families in Sections 3 (`Lemmas 3.1–3.3`, `Theorem 3.4`) are nonempty.
+
 ## Source & Attribution
 
 - **Title**: *A Generalization of the Hausdorff Dimension Theorem for Fractals*

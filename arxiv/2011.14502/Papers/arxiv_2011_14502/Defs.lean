@@ -797,8 +797,9 @@ lemma enablesAllFracPartitions_iff {seq : ℕ → ℕ} :
         (k : ℤ) < ⌊∑ n ∈ Finset.Icc 1 j, ((seq n : ℚ) / (j : ℚ))⌋ →
         ∃ A ⊆ Finset.Icc 1 j, ∑ n ∈ A, ((seq n : ℚ) / (j : ℚ)) = (k : ℚ) := Iff.rfl
 
-/-- Open conjecture of Hoelscher and Palsson (`arXiv:2011.14502`): the Lazy Caterer's sequence
-(OEIS A000124) satisfies `EnablesAllFracPartitions`. -/
+/-- Open conjecture of Hoelscher and Palsson (Conjecture 0.1,
+`Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:200-202`):
+the Lazy Caterer's sequence (OEIS A000124) satisfies `EnablesAllFracPartitions`. -/
 def LazyCatererPartitionConjecture : Prop := EnablesAllFracPartitions lazyCaterer
 
 lemma lazyCatererPartitionConjecture_def :
@@ -808,8 +809,9 @@ lemma lazyCatererPartitionConjecture_def :
 lemma lazyCatererPartitionConjecture_iff :
     LazyCatererPartitionConjecture ↔ EnablesAllFracPartitions lazyCaterer := Iff.rfl
 
-/-- Open conjecture of Hoelscher and Palsson (`arXiv:2011.14502`): the Cake numbers (OEIS A000125)
-satisfy `EnablesAllFracPartitions`. -/
+/-- Open conjecture of Hoelscher and Palsson (Conjecture 0.1,
+`Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:200-202`):
+the Cake numbers (OEIS A000125) satisfy `EnablesAllFracPartitions`. -/
 def CakeNumberPartitionConjecture : Prop := EnablesAllFracPartitions cakeNumber
 
 lemma cakeNumberPartitionConjecture_def :
@@ -939,9 +941,10 @@ lemma rOddSeq_def (j : ℕ) :
 lemma rOddSeq_apply (j : ℕ) (i : Fin (j - 1)) :
     rOddSeq j i = oddFracPartitions j (i.1 + 1) := by rfl
 
-/-- Open conjecture of Hoelscher and Palsson (`arXiv:2011.14502`): for every $j > 2$, the
-coefficient sequence $(f_{O_j}(1), \dots, f_{O_j}(j - 1))$ of $r(x)$ is either unimodal or
-bimodal. -/
+/-- Open conjecture of Hoelscher and Palsson (Conjecture 0.4,
+`Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:303-305`):
+for every $j > 2$, the coefficient sequence $(f_{O_j}(1), \dots, f_{O_j}(j - 1))$ of $r(x)$ is
+either unimodal or bimodal. -/
 def ROddUnimodalOrBimodalConjecture : Prop :=
   ∀ j : ℕ, 2 < j → IsUnimodalFin (rOddSeq j) ∨ IsBimodalFin (rOddSeq j)
 
@@ -1216,7 +1219,9 @@ private lemma sum_pairUnion_two_mul_sub_one {j r : ℕ} (hr : 2 * r ≤ j) :
   rw [Finset.sum_union hdisj, sum_Icc_two_mul_sub_one]
   nlinarith [Nat.sub_add_cancel (show r ≤ j by omega)]
 
-/-- For every denominator $j > 2$ and every integer $0 < k < j$, there exists a subset
+/-- Proposition 0.8
+(`Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:431-434`):
+for every denominator $j > 2$ and every integer $0 < k < j$, there exists a subset
 $A \subseteq \{1, \dots, j\}$ whose odd-numerator fractions $\frac{2n - 1}{j}$ sum to $k$. -/
 theorem exists_oddFrac_subset_sum_eq {j k : ℕ} (hj : 2 < j) (hk₀ : 0 < k) (hkj : k < j) :
     ∃ A ⊆ Finset.Icc 1 j, ∑ n ∈ A, ((2 * (n : ℚ) - 1) / (j : ℚ)) = (k : ℚ) := by
@@ -1292,7 +1297,9 @@ theorem enablesAllFracPartitions_odd : EnablesAllFracPartitions (fun n ↦ 2 * n
   obtain ⟨A, hA, hsum⟩ := exists_oddFrac_subset_sum_eq hj hk₀ hk
   exact ⟨A, hA, by rw [hcast A hA, hsum]⟩
 
-/-- Sharpness of $j > 2$: at $j = 2$, no subset of $\left\{\frac{1}{2}, \frac{3}{2}\right\}$ sums
+/-- Section 4.2, Remark 2.1
+(`Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:480-485`):
+sharpness of $j > 2$; at $j = 2$, no subset of $\left\{\frac{1}{2}, \frac{3}{2}\right\}$ sums
 to $k = 1$, so $f_{O_2}(1) = 0$. -/
 theorem oddFracPartitions_two_one : oddFracPartitions 2 1 = 0 := by
   rw [oddFracPartitions_eq_qOdd (by omega), ← qOddDP_eq_qOdd]

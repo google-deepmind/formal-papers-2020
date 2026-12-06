@@ -61,15 +61,15 @@ for all-singular interval matrices).
 ## Source correspondence
 
 From `SShary-VariabilityMeasure.tex` (`arXiv:2003.05126v1`):
-- Section 2.1, Eqs. (3)–(4): `MatrixMem`, `VecMem`,
-  `unitedSolutionSet` ($\varXi_{\mathrm{uni}}(\mathbf{A}, \mathbf{b})$),
+- Section 2.1, Eqs. (3)–(4) (`InteLAS1`, `InteLAS2`, `SShary-VariabilityMeasure.tex:210-249`):
+  `MatrixMem`, `VecMem`, `unitedSolutionSet` ($\varXi_{\mathrm{uni}}(\mathbf{A}, \mathbf{b})$),
   `tolerableSolutionSet` ($\varXi_{\mathrm{tol}}(\mathbf{A}, \mathbf{b})$).
-- Section 2.1, Eq. (5): `intervalModulus`, `intervalRowDot`, `tol` ($\mathrm{Tol}$),
-  `IsMaxTolPoint`, `maxTol`.
-- Section 2.2, Eqs. (6)–(8): `sigmaMax`, `sigmaMin`,
-  `spectralCond2` ($\mathrm{cond}_2$), `HasFullRankMember`, `minSpectralCond2`,
-  `minSpectralCond2Ext`, `representativeRhs` ($\hat{\mathbf{b}}$),
-  `ive` ($\mathrm{IVE}$), `rve` ($\mathrm{RVE}$), `iveExt`, `rveExt`.
+- Section 2.1, Eq. (5) (`TolAbExpr`, `SShary-VariabilityMeasure.tex:298-338`):
+  `intervalModulus`, `intervalRowDot`, `tol` ($\mathrm{Tol}$), `IsMaxTolPoint`, `maxTol`.
+- Section 2.2, Eqs. (6)–(8) (`IVE`, `hatbFormula`, `RVE`, `SShary-VariabilityMeasure.tex:367-439`):
+  `sigmaMax`, `sigmaMin`, `spectralCond2` ($\mathrm{cond}_2$), `HasFullRankMember`,
+  `minSpectralCond2`, `minSpectralCond2Ext`, `representativeRhs` ($\hat{\mathbf{b}}$),
+  `euclideanNorm`, `ive` ($\mathrm{IVE}$), `rve` ($\mathrm{RVE}$), `iveExt`, `rveExt`.
 -/
 
 public section

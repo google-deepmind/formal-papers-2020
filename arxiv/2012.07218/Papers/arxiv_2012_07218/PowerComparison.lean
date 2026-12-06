@@ -52,17 +52,14 @@ and C) of Cai, Zhao, Xu, and Zhang (`arXiv:2012.07218v1`), proved under standard
 ## Source correspondence
 
 Anchored to `manuscript.tex` (`arXiv:2012.07218v1`):
-- `\label{theorem_1}`, `\label{proof_of_The1}` (`eq:64`):
+- Theorem 1 (Eq. (12)) and Appendix A (Eq. (40)):
   `U1`, `U1_sub_le_scaled_diff`, `theorem1_deterministic`, `theorem1_deterministic_le_tildeL1`.
-- `\label{condition3}`: `LNoIRS`, `tildeLNoIRS`, `remark1_noIRS_iff`.
-- `\label{theorem_2}`, `\label{appendixA}`
-  (`eq:differentcase1`): `U2`, `U2_sub_le_scaled_diff`, `theorem2_deterministic`,
-  `theorem2_deterministic_le_tildeL2`.
-- `\label{powerconsumption2222}` (Section III-A.3): `U3`, `case3_deterministic`,
-  `case3_deterministic_le_tildeL3`.
-- `\label{Theorem_3}`, `\label{appendixBB}` (`powerconsumption3`),
-  `\label{powerconsumption2}`: `tildeU1`, `theorem3_upperBound`, `case2_lowerBound`,
-  `case3_lowerBound`.
+- Remark 1 (Eq. (14)): `LNoIRS`, `tildeLNoIRS`, `remark1_noIRS_iff`.
+- Theorem 2 (Eq. (21)) and Appendix B (Eq. (47)):
+  `U2`, `U2_sub_le_scaled_diff`, `theorem2_deterministic`, `theorem2_deterministic_le_tildeL2`.
+- Section III-A (Eq. (23)): `U3`, `case3_deterministic`, `case3_deterministic_le_tildeL3`.
+- Theorem 3 (Eqs. (24)–(25)) and Appendix C (Eq. (52)):
+  `tildeU1`, `theorem3_upperBound`, `case2_lowerBound`, `case3_lowerBound`.
 
 ## Formalization Notes
 
@@ -70,7 +67,7 @@ None in the deterministic bounds formalized here; see `README.md#formalization-n
 asymptotic notes in Section III.
 -/
 
-@[expose] public section
+public section
 
 open Matrix Real
 
@@ -267,7 +264,7 @@ theorem U1_def {N₁ N₂ : ℕ} (P : SystemParams) (C : Case1Channels N₁ N₂
           2 * ‖C.hAU‖ * ‖star C.fAU ⬝ᵥ cgmThetaU C‖) * ((2 : ℝ) ^ P.γD - 1) * P.σDSq /
           (6 * ((2 : ℝ) ^ P.γA - 1) * P.σASq * (N : ℝ) ^ 2) -
         P.κA * (‖star C.fDU ⬝ᵥ cgmThetaU C‖ ^ 2 + ‖star C.gDU ⬝ᵥ cgmThetaD C‖ ^ 2) /
-          (N : ℝ) ^ 2 := rfl
+          (N : ℝ) ^ 2 := by rfl
 
 /-- Three-term Cauchy-Schwarz upper bound on the Case 1 UL-to-DL interference gain
 $\lambda_{DU}(\boldsymbol{\theta}_U, \boldsymbol{\theta}_D) \le
@@ -369,7 +366,8 @@ theorem U1_sub_le_scaled_diff {N₁ N₂ : ℕ} (P : SystemParams) {C : Case1Cha
     ring
   linarith
 
-/-- Deterministic Case 1 FD-vs-HD power comparison under CGM passive beamforming:
+/-- **Theorem 1 deterministic Case 1 FD-vs-HD power comparison (Theorem 1, Eq. (12)).**
+Under CGM passive beamforming,
 if $N > 0$, $\lambda_U(\boldsymbol{\theta}_U^{**}) > 0$,
 $\lambda_D(\boldsymbol{\theta}_D^{**}) > 0$, and
 $\frac{\kappa_A \|g\|^2}{N^2} \le U_1(P, C, N)$, then
@@ -415,12 +413,12 @@ theorem theorem1_deterministic_weightedPower {N₁ N₂ : ℕ} {P : SystemParams
   refine ⟨isFeasibleFD1_optPowers (P := P)
     (isUnitModulus_cgmThetaU C) (isUnitModulus_cgmThetaD C) hcgmU hcgmD, ?_⟩
   have hpU_eq : optPU1 P C (cgmThetaU C) =
-      ((2 : ℝ) ^ P.γA - 1) * P.σASq / C.lambdaU (cgmThetaU C) := rfl
+      ((2 : ℝ) ^ P.γA - 1) * P.σASq / C.lambdaU (cgmThetaU C) := by rfl
   have hpA_eq : optPA1 P C (cgmThetaU C) (cgmThetaD C) =
       ((2 : ℝ) ^ P.γD - 1) * P.σASq * ((2 : ℝ) ^ P.γA - 1) *
           C.lambdaDU (cgmThetaU C) (cgmThetaD C) /
           (C.lambdaD (cgmThetaD C) * C.lambdaU (cgmThetaU C)) +
-        ((2 : ℝ) ^ P.γD - 1) * P.σDSq / C.lambdaD (cgmThetaD C) := rfl
+        ((2 : ℝ) ^ P.γD - 1) * P.σDSq / C.lambdaD (cgmThetaD C) := by rfl
   have heq : weightedPower P (optPU1 P C (cgmThetaU C))
       (optPA1 P C (cgmThetaU C) (cgmThetaD C)) = L1 P C (cgmThetaU C) (cgmThetaD C) := by
     rw [weightedPower_def, hpU_eq, hpA_eq, L1_def, γBar1_def, γBar2_def, γBar3_def]
@@ -449,18 +447,19 @@ noncomputable def tildeLNoIRS (P : SystemParams) (hAU hDA : ℂ) : ℝ :=
 theorem LNoIRS_def (P : SystemParams) (hAU hDA g : ℂ) :
     LNoIRS P hAU hDA g =
       γBar1 P * ‖g‖ ^ 2 / (‖hDA‖ ^ 2 * ‖hAU‖ ^ 2) +
-        γBar2 P / ‖hDA‖ ^ 2 + γBar3 P / ‖hAU‖ ^ 2 := rfl
+        γBar2 P / ‖hDA‖ ^ 2 + γBar3 P / ‖hAU‖ ^ 2 := by rfl
 
 theorem tildeLNoIRS_def (P : SystemParams) (hAU hDA : ℂ) :
     tildeLNoIRS P hAU hDA =
       P.κU * ((2 : ℝ) ^ (2 * P.γA) - 1) * P.σASq / (2 * ‖hAU‖ ^ 2) +
-        P.κA * ((2 : ℝ) ^ (2 * P.γD) - 1) * P.σDSq / (2 * ‖hDA‖ ^ 2) := rfl
+        P.κA * ((2 : ℝ) ^ (2 * P.γD) - 1) * P.σDSq / (2 * ‖hDA‖ ^ 2) := by rfl
 
 /-- When both IRS sizes vanish ($N_1 = N_2 = 0$), the FD Case 1 objective $L_1$ reduces
 identically to `LNoIRS`. -/
 theorem L1_zero_eq_LNoIRS (P : SystemParams) (C : Case1Channels 0 0)
     (θU θD : Fin 0 → ℂ) :
     L1 P C θU θD = LNoIRS P C.hAU C.hDA C.g := by
+  rcases C with ⟨hAU, hDA, g, fIU, fAI, fDI, gIA, gDI, gIU⟩
   simp [L1_def, LNoIRS_def, Case1Channels.lambdaU_def, Case1Channels.lambdaD_def,
     Case1Channels.lambdaDU_def]
 
@@ -469,10 +468,12 @@ identically to `tildeLNoIRS`. -/
 theorem tildeL1_zero_eq_tildeLNoIRS (P : SystemParams) (C : Case1Channels 0 0)
     (θU θD : Fin 0 → ℂ) :
     tildeL1 P C θU θD = tildeLNoIRS P C.hAU C.hDA := by
+  rcases C with ⟨hAU, hDA, g, fIU, fAI, fDI, gIA, gDI, gIU⟩
   simp [tildeL1_def, tildeLNoIRS_def, Case1Channels.lambdaU_def, Case1Channels.lambdaD_def]
 
-/-- Exact necessary and sufficient condition for the FD system without IRSs to achieve no higher
-weighted power consumption than its HD counterpart when $h_{AU} \ne 0$ and $h_{DA} \ne 0$. -/
+/-- **Remark 1 (Eq. (14)).** Exact necessary and sufficient condition for
+the FD system without IRSs to achieve no higher weighted power consumption than its HD counterpart
+when $h_{AU} \ne 0$ and $h_{DA} \ne 0$. -/
 theorem remark1_noIRS_iff (P : SystemParams) {hAU hDA : ℂ} (g : ℂ)
     (hhAU : hAU ≠ 0) (hhDA : hDA ≠ 0) :
     LNoIRS P hAU hDA g ≤ tildeLNoIRS P hAU hDA ↔
@@ -648,7 +649,7 @@ theorem U2_def {N : ℕ} (P : SystemParams) (C : Case2Channels N) :
           (4 * ((2 : ℝ) ^ P.γD - 1) * (N : ℝ) ^ 2) +
         P.κA * ((2 : ℝ) ^ P.γD - 1) * ‖C.hAU‖ ^ 2 * P.σDSq /
           (4 * ((2 : ℝ) ^ P.γA - 1) * P.σASq * (N : ℝ) ^ 2) -
-        P.κA * ‖star C.gTildeDU ⬝ᵥ cgmThetaDU2 C‖ ^ 2 / (N : ℝ) ^ 2 := rfl
+        P.κA * ‖star C.gTildeDU ⬝ᵥ cgmThetaDU2 C‖ ^ 2 / (N : ℝ) ^ 2 := by rfl
 
 /-- Scaled lower bound on the HD-minus-FD Case 2 power gap under CGM passive beamforming. -/
 theorem U2_sub_le_scaled_diff {N : ℕ} (P : SystemParams) {C : Case2Channels N}
@@ -698,7 +699,8 @@ theorem U2_sub_le_scaled_diff {N : ℕ} (P : SystemParams) {C : Case2Channels N}
     ring
   linarith
 
-/-- Deterministic Case 2 FD-vs-HD power comparison under CGM passive beamforming:
+/-- **Theorem 2 deterministic Case 2 FD-vs-HD power comparison (Theorem 2, Eq. (21)).**
+Under CGM passive beamforming,
 if $N > 0$, $h_{AU} \ne 0$, $\omega_D(\boldsymbol{\theta}_{DU}^{**}) > 0$, and
 $\frac{\kappa_A \|g\|^2}{N^2} \le U_2(P, C)$, then
 $L_2(\boldsymbol{\theta}_{DU}^{**}) \le \tilde{L}_2(\boldsymbol{\theta}_{DU}^{**})$. -/
@@ -869,7 +871,7 @@ theorem U3_def {N : ℕ} (P : SystemParams) (C : Case3Channels N) :
           (‖C.hAU‖ ^ 2 + ‖star C.fTildeAU ⬝ᵥ cgmThetaDU3 C‖ ^ 2 -
             2 * ‖C.hAU‖ * ‖star C.fTildeAU ⬝ᵥ cgmThetaDU3 C‖) * P.σDSq /
           (4 * ((2 : ℝ) ^ P.γA - 1) * P.σASq * (N : ℝ) ^ 2) -
-        P.κA * ‖star C.fTildeDU ⬝ᵥ cgmThetaDU3 C‖ ^ 2 / (N : ℝ) ^ 2 := rfl
+        P.κA * ‖star C.fTildeDU ⬝ᵥ cgmThetaDU3 C‖ ^ 2 / (N : ℝ) ^ 2 := by rfl
 
 /-- Scaled lower bound on the HD-minus-FD Case 3 power gap under CGM passive beamforming. -/
 theorem U3_sub_le_scaled_diff {N : ℕ} (P : SystemParams) {C : Case3Channels N}
@@ -970,9 +972,10 @@ theorem tildeU1_def {N₁ N₂ : ℕ} (P : SystemParams) (C : Case1Channels N₁
         γBar2 P / (‖C.hDA‖ ^ 2 + ‖star C.gDA ⬝ᵥ cgmThetaD C‖ ^ 2 -
             2 * ‖C.hDA‖ * ‖star C.gDA ⬝ᵥ cgmThetaD C‖) +
         γBar3 P / (‖C.hAU‖ ^ 2 + ‖star C.fAU ⬝ᵥ cgmThetaU C‖ ^ 2 -
-            2 * ‖C.hAU‖ * ‖star C.fAU ⬝ᵥ cgmThetaU C‖) := rfl
+            2 * ‖C.hAU‖ * ‖star C.fAU ⬝ᵥ cgmThetaU C‖) := by rfl
 
-/-- Deterministic upper bound on FD Case 1 power consumption: whenever
+/-- **Theorem 3 deterministic upper bound on FD Case 1 power consumption (Theorem 3, Appendix C,
+Eq. (52)).** Whenever
 $\|h_{AU}\| \ne \|\mathbf{f}_{AU}^H \boldsymbol{\theta}_U^{**}\|$ and
 $\|h_{DA}\| \ne \|\mathbf{g}_{DA}^H \boldsymbol{\theta}_D^{**}\|$,
 $L_1(\boldsymbol{\theta}_U^{**}, \boldsymbol{\theta}_D^{**}) \le \tilde{U}_1(P, C)$. -/

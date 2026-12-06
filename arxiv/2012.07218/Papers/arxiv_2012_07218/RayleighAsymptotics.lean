@@ -43,33 +43,32 @@ Xu, and Zhang (`arXiv:2012.07218v1`) under standard Lean axioms, building on `Ra
 
 ## Main declarations
 
-- `Papers.arxiv_2012_07218.U1_seq`, `Papers.arxiv_2012_07218.theorem1Limit`,
+- `Papers.arxiv_2012_07218.U1Seq`, `Papers.arxiv_2012_07218.theorem1Limit`,
   `Papers.arxiv_2012_07218.theorem1Limit_pos`,
   `Papers.arxiv_2012_07218.theorem1_asymptotic_limit`,
   `Papers.arxiv_2012_07218.theorem1_eventually_fd_le_hd`.
-- `Papers.arxiv_2012_07218.U2_seq`, `Papers.arxiv_2012_07218.theorem2Limit`,
+- `Papers.arxiv_2012_07218.U2Seq`, `Papers.arxiv_2012_07218.theorem2Limit`,
   `Papers.arxiv_2012_07218.theorem2Limit_pos`,
   `Papers.arxiv_2012_07218.theorem2_asymptotic_limit`,
   `Papers.arxiv_2012_07218.theorem2_eventually_fd_le_hd`.
-- `Papers.arxiv_2012_07218.U3_seq`, `Papers.arxiv_2012_07218.case3Limit`,
+- `Papers.arxiv_2012_07218.U3Seq`, `Papers.arxiv_2012_07218.case3Limit`,
   `Papers.arxiv_2012_07218.case3Limit_pos`,
   `Papers.arxiv_2012_07218.case3_asymptotic_limit`,
   `Papers.arxiv_2012_07218.case3_eventually_fd_le_hd`.
-- `Papers.arxiv_2012_07218.tildeU1_seq`,
+- `Papers.arxiv_2012_07218.tildeU1Seq`,
   `Papers.arxiv_2012_07218.theorem3_quadratic_decay`,
   `Papers.arxiv_2012_07218.distributed_outperforms_centralized_eventually`.
 
 ## Source correspondence
 
 Anchored to `manuscript.tex` (`arXiv:2012.07218v1`):
-- `\label{theorem_1}`, and Appendix A
-  `\label{proof_of_The1}`: Case 1 Rayleigh fading limit and FD-vs-HD asymptotic dominance.
-- `\label{theorem_2}`, and Appendix B
-  `\label{appendixA}`: Case 2 Rayleigh fading limit and FD-vs-HD asymptotic dominance.
-- Section III-A.3 (`:474-483`), `\label{powerconsumption2222}`: Case 3 Rayleigh fading limit and
+- Theorem 1 (Eq. (13)) and Appendix A (Eqs. (43)–(45)): Case 1 Rayleigh fading limit and
   FD-vs-HD asymptotic dominance.
-- `\label{Theorem_3}`, and Appendix C
-  `\label{appendixBB}`: Case 1 $O(1/N^2)$ power decay and distributed-vs-centralized comparison.
+- Theorem 2 (Eq. (22)) and Appendix B: Case 2 Rayleigh fading limit and FD-vs-HD asymptotic
+  dominance.
+- Section III-A (Eq. (23), Case 3): Case 3 Rayleigh fading limit and FD-vs-HD asymptotic dominance.
+- Theorem 3 (Eqs. (24)–(25)) and Appendix C (Eq. (56)): Case 1 $O(1/N^2)$ power decay and
+  distributed-vs-centralized comparison.
 
 ## Formalization Notes
 
@@ -337,7 +336,7 @@ private theorem cgm_case1_limits_ae {Ω : Type*} [MeasurableSpace Ω] {μ : Meas
 /-- Case 1 FD-vs-HD comparison quantity $U(\boldsymbol{\theta}_U^{**}, \boldsymbol{\theta}_D^{**})$
 from Eq. (12) along an element-split sequence $(N_1(k), N_2(k))$
 with total element count $N(k) = N_1(k) + N_2(k)$. -/
-noncomputable def U1_seq {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+noncomputable def U1Seq {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     (P : SystemParams) (R : RayleighChannelProcess Ω μ) (N₁ N₂ : ℕ → ℕ) (k : ℕ) (ω : Ω) : ℝ :=
   let C := R.channels (N₁ k) (N₂ k) ω
   let θU := cgmThetaU C
@@ -384,7 +383,7 @@ theorem theorem1Limit_pos {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
   have h11 := Real.pi_pos
   positivity
 
-/-- **Theorem 1 asymptotic limit (`\label{theorem_1}`, Eq. (13) `\label{condition22}`).**
+/-- **Theorem 1 asymptotic limit (Theorem 1, Eq. (13)).**
 Along any element-split sequence $(N_1(k), N_2(k))$ with $N(k) = N_1(k) + N_2(k) \to \infty$ and
 $N_1(k) / N(k) \to \rho \in (0, 1)$, $U(\boldsymbol{\theta}_U^{**}, \boldsymbol{\theta}_D^{**})$
 converges almost surely to `theorem1Limit P R ρ > 0`. -/
@@ -393,7 +392,7 @@ theorem theorem1_asymptotic_limit {Ω : Type*} [MeasurableSpace Ω] {μ : Measur
     (hρ₀ : 0 < ρ) (hρ₁ : ρ < 1)
     (hN : Tendsto (fun k ↦ N₁ k + N₂ k) atTop atTop)
     (hN₁ : Tendsto (fun k ↦ (N₁ k : ℝ) / ((N₁ k + N₂ k : ℕ) : ℝ)) atTop (𝓝 ρ)) :
-    (∀ᵐ ω ∂μ, Tendsto (fun k ↦ U1_seq P R N₁ N₂ k ω) atTop (𝓝 (theorem1Limit P R ρ))) ∧
+    (∀ᵐ ω ∂μ, Tendsto (fun k ↦ U1Seq P R N₁ N₂ k ω) atTop (𝓝 (theorem1Limit P R ρ))) ∧
       0 < theorem1Limit P R ρ := by
   have h2D := (two_rpow_γD_sub_one_pos P).ne'
   have h2A := (two_rpow_γA_sub_one_pos P).ne'
@@ -446,7 +445,7 @@ theorem theorem1_asymptotic_limit {Ω : Type*} [MeasurableSpace Ω] {μ : Measur
   refine htot.congr' ?_
   filter_upwards [hN.eventually_gt_atTop 0] with k hk
   have hNk : ((N₁ k + N₂ k : ℕ) : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hk.ne'
-  dsimp only [U1_seq]
+  dsimp only [U1Seq]
   have hhAU : (R.channels (N₁ k) (N₂ k) ω).hAU = R.hAU := rfl
   have hhDA : (R.channels (N₁ k) (N₂ k) ω).hDA = R.hDA := rfl
   rw [hhAU, hhDA]
@@ -551,7 +550,7 @@ theorem theorem1_eventually_fd_le_hd {Ω : Type*} [MeasurableSpace Ω] {μ : Mea
   have hpos := theorem1Limit_pos P R hρ₀ hρ₁
   have hg_zero := tendsto_const_div_nat_sq (P.κA * ‖R.g‖ ^ 2) hN
   filter_upwards [hlim, cgm_case1_limits_ae R hρ₀ hρ₁ hN hN₁] with ω hU1 ⟨hfAU, hgDA, _, _⟩
-  have hU1_gt : ∀ᶠ k in atTop, theorem1Limit P R ρ / 2 ≤ U1_seq P R N₁ N₂ k ω :=
+  have hU1_gt : ∀ᶠ k in atTop, theorem1Limit P R ρ / 2 ≤ U1Seq P R N₁ N₂ k ω :=
     hU1.eventually (Ici_mem_nhds (by linarith))
   have hg_lt : ∀ᶠ k in atTop,
       P.κA * ‖R.g‖ ^ 2 / ((N₁ k + N₂ k : ℕ) : ℝ) ^ 2 ≤ theorem1Limit P R ρ / 2 :=
@@ -592,7 +591,7 @@ theorem theorem1_eventually_fd_le_hd {Ω : Type*} [MeasurableSpace Ω] {μ : Mea
     positivity
   refine ⟨hlamU, hlamD, ?_⟩
   have hmain := tildeL1_sub_L1_cgm_ge P C hk hlamU hlamD
-  have hlhs : U1_seq P R N₁ N₂ k ω - P.κA * ‖R.g‖ ^ 2 / ((N₁ k + N₂ k : ℕ) : ℝ) ^ 2 =
+  have hlhs : U1Seq P R N₁ N₂ k ω - P.κA * ‖R.g‖ ^ 2 / ((N₁ k + N₂ k : ℕ) : ℝ) ^ 2 =
       P.κU * (‖C.hDA‖ ^ 2 + ‖star C.gDA ⬝ᵥ cgmThetaD C‖ ^ 2 -
           2 * ‖C.hDA‖ * ‖star C.gDA ⬝ᵥ cgmThetaD C‖) *
         ((2 : ℝ) ^ P.γA - 1) / (6 * ((2 : ℝ) ^ P.γD - 1) * ((N₁ k + N₂ k : ℕ) : ℝ) ^ 2) +
@@ -602,7 +601,7 @@ theorem theorem1_eventually_fd_le_hd {Ω : Type*} [MeasurableSpace Ω] {μ : Mea
         (6 * ((2 : ℝ) ^ P.γA - 1) * P.σASq * ((N₁ k + N₂ k : ℕ) : ℝ) ^ 2) -
       P.κA * (‖C.g‖ ^ 2 + ‖star C.fDU ⬝ᵥ cgmThetaU C‖ ^ 2 + ‖star C.gDU ⬝ᵥ cgmThetaD C‖ ^ 2) /
         ((N₁ k + N₂ k : ℕ) : ℝ) ^ 2 := by
-    dsimp only [U1_seq]
+    dsimp only [U1Seq]
     have hg : C.g = R.g := rfl
     rw [hg]
     ring
@@ -627,7 +626,7 @@ theorem theorem1_eventually_fd_le_hd {Ω : Type*} [MeasurableSpace Ω] {μ : Mea
 
 /-- Case 2 FD-vs-HD comparison quantity $U(\boldsymbol{\theta}_{DU}^{**})$ from Eq. (21) along
 an element-count sequence $N(k)$. -/
-noncomputable def U2_seq {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+noncomputable def U2Seq {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     (P : SystemParams) (R : Case2RayleighProcess Ω μ) (N : ℕ → ℕ) (k : ℕ) (ω : Ω) : ℝ :=
   let C := R.channels (N k) ω
   let θDU := cgmThetaDU2 C
@@ -736,13 +735,13 @@ private theorem cgm_case2_limits_ae {Ω : Type*} [MeasurableSpace Ω] {μ : Meas
           (star (Fg (0, n) ω ()) * unitPhase (star (Fg (1, n) ω ()) * Fg (0, n) ω ()))) (N k)
     rw [← hdot, div_pow]
 
-/-- **Theorem 2 asymptotic limit (`\label{theorem_2}`, Eq. (22) `\label{condition2}`).**
+/-- **Theorem 2 asymptotic limit (Theorem 2, Eq. (22)).**
 Along any sequence $N(k) \to \infty$, $U(\boldsymbol{\theta}_{DU}^{**})$ converges almost surely
 to `theorem2Limit P R > 0`. -/
 theorem theorem2_asymptotic_limit {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     (P : SystemParams) (R : Case2RayleighProcess Ω μ) {N : ℕ → ℕ}
     (hN : Tendsto N atTop atTop) :
-    (∀ᵐ ω ∂μ, Tendsto (fun k ↦ U2_seq P R N k ω) atTop (𝓝 (theorem2Limit P R))) ∧
+    (∀ᵐ ω ∂μ, Tendsto (fun k ↦ U2Seq P R N k ω) atTop (𝓝 (theorem2Limit P R))) ∧
       0 < theorem2Limit P R := by
   have h2D := (two_rpow_γD_sub_one_pos P).ne'
   have h2A := (two_rpow_γA_sub_one_pos P).ne'
@@ -779,7 +778,7 @@ theorem theorem2_asymptotic_limit {Ω : Type*} [MeasurableSpace Ω] {μ : Measur
   refine htot.congr' ?_
   filter_upwards [hN.eventually_gt_atTop 0] with k hk
   have hNk : (N k : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hk.ne'
-  dsimp only [U2_seq]
+  dsimp only [U2Seq]
   have hhAU : (R.channels (N k) ω).hAU = R.hAU := rfl
   have hhDA : (R.channels (N k) ω).hDA = R.hDA := rfl
   rw [hhAU, hhDA]
@@ -860,7 +859,7 @@ theorem theorem2_eventually_fd_le_hd {Ω : Type*} [MeasurableSpace Ω] {μ : Mea
   have hpos := theorem2Limit_pos P R
   have hg_zero := tendsto_const_div_nat_sq (P.κA * ‖R.g‖ ^ 2) hN
   filter_upwards [hlim, cgm_case2_limits_ae R hN] with ω hU2 ⟨hgDA, _⟩
-  have hU2_gt : ∀ᶠ k in atTop, theorem2Limit P R / 2 ≤ U2_seq P R N k ω :=
+  have hU2_gt : ∀ᶠ k in atTop, theorem2Limit P R / 2 ≤ U2Seq P R N k ω :=
     hU2.eventually (Ici_mem_nhds (by linarith))
   have hg_lt : ∀ᶠ k in atTop, P.κA * ‖R.g‖ ^ 2 / (N k : ℝ) ^ 2 ≤ theorem2Limit P R / 2 :=
     hg_zero.eventually (Iic_mem_nhds (by linarith))
@@ -882,7 +881,7 @@ theorem theorem2_eventually_fd_le_hd {Ω : Type*} [MeasurableSpace Ω] {μ : Mea
     positivity
   refine ⟨homD, ?_⟩
   have hmain := tildeL2_sub_L2_cgm_ge P C hk hhAU homD
-  have hlhs : U2_seq P R N k ω - P.κA * ‖R.g‖ ^ 2 / (N k : ℝ) ^ 2 =
+  have hlhs : U2Seq P R N k ω - P.κA * ‖R.g‖ ^ 2 / (N k : ℝ) ^ 2 =
       P.κU * ((2 : ℝ) ^ P.γA - 1) *
         (‖C.hDA‖ ^ 2 + ‖star C.gTildeDA ⬝ᵥ cgmThetaDU2 C‖ ^ 2 -
           2 * ‖C.hDA‖ * ‖star C.gTildeDA ⬝ᵥ cgmThetaDU2 C‖) /
@@ -890,7 +889,7 @@ theorem theorem2_eventually_fd_le_hd {Ω : Type*} [MeasurableSpace Ω] {μ : Mea
       P.κA * ((2 : ℝ) ^ P.γD - 1) * ‖C.hAU‖ ^ 2 * P.σDSq /
         (4 * ((2 : ℝ) ^ P.γA - 1) * P.σASq * (N k : ℝ) ^ 2) -
       P.κA * (‖C.g‖ ^ 2 + ‖star C.gTildeDU ⬝ᵥ cgmThetaDU2 C‖ ^ 2) / (N k : ℝ) ^ 2 := by
-    dsimp only [U2_seq]
+    dsimp only [U2Seq]
     have hg : C.g = R.g := rfl
     rw [hg]
     ring
@@ -913,7 +912,7 @@ theorem theorem2_eventually_fd_le_hd {Ω : Type*} [MeasurableSpace Ω] {μ : Mea
 
 /-- Case 3 FD-vs-HD comparison quantity $U_3(\tilde{\boldsymbol{\theta}}_{DU}^{**})$ along an
 element-count sequence $N(k)$ (Section III-A.3, `manuscript.tex:482`). -/
-noncomputable def U3_seq {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+noncomputable def U3Seq {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     (P : SystemParams) (R : Case3RayleighProcess Ω μ) (N : ℕ → ℕ) (k : ℕ) (ω : Ω) : ℝ :=
   let C := R.channels (N k) ω
   let θDU := cgmThetaDU3 C
@@ -1024,7 +1023,7 @@ almost surely to `case3Limit P R > 0`. -/
 theorem case3_asymptotic_limit {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     (P : SystemParams) (R : Case3RayleighProcess Ω μ) {N : ℕ → ℕ}
     (hN : Tendsto N atTop atTop) :
-    (∀ᵐ ω ∂μ, Tendsto (fun k ↦ U3_seq P R N k ω) atTop (𝓝 (case3Limit P R))) ∧
+    (∀ᵐ ω ∂μ, Tendsto (fun k ↦ U3Seq P R N k ω) atTop (𝓝 (case3Limit P R))) ∧
       0 < case3Limit P R := by
   have h2D := (two_rpow_γD_sub_one_pos P).ne'
   have h2A := (two_rpow_γA_sub_one_pos P).ne'
@@ -1061,7 +1060,7 @@ theorem case3_asymptotic_limit {Ω : Type*} [MeasurableSpace Ω] {μ : Measure �
   refine htot.congr' ?_
   filter_upwards [hN.eventually_gt_atTop 0] with k hk
   have hNk : (N k : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hk.ne'
-  dsimp only [U3_seq]
+  dsimp only [U3Seq]
   have hhAU : (R.channels (N k) ω).hAU = R.hAU := rfl
   have hhDA : (R.channels (N k) ω).hDA = R.hDA := rfl
   rw [hhAU, hhDA]
@@ -1144,7 +1143,7 @@ theorem case3_eventually_fd_le_hd {Ω : Type*} [MeasurableSpace Ω] {μ : Measur
   have hpos := case3Limit_pos P R
   have hg_zero := tendsto_const_div_nat_sq (P.κA * ‖R.g‖ ^ 2) hN
   filter_upwards [hlim, cgm_case3_limits_ae R hN] with ω hU3 ⟨hfAU, _⟩
-  have hU3_gt : ∀ᶠ k in atTop, case3Limit P R / 2 ≤ U3_seq P R N k ω :=
+  have hU3_gt : ∀ᶠ k in atTop, case3Limit P R / 2 ≤ U3Seq P R N k ω :=
     hU3.eventually (Ici_mem_nhds (by linarith))
   have hg_lt : ∀ᶠ k in atTop, P.κA * ‖R.g‖ ^ 2 / (N k : ℝ) ^ 2 ≤ case3Limit P R / 2 :=
     hg_zero.eventually (Iic_mem_nhds (by linarith))
@@ -1166,14 +1165,14 @@ theorem case3_eventually_fd_le_hd {Ω : Type*} [MeasurableSpace Ω] {μ : Measur
     positivity
   refine ⟨hxiU, ?_⟩
   have hmain := tildeL3_sub_L3_cgm_ge P C hk hhDA hxiU
-  have hlhs : U3_seq P R N k ω - P.κA * ‖R.g‖ ^ 2 / (N k : ℝ) ^ 2 =
+  have hlhs : U3Seq P R N k ω - P.κA * ‖R.g‖ ^ 2 / (N k : ℝ) ^ 2 =
       P.κU * ((2 : ℝ) ^ P.γA - 1) * ‖C.hDA‖ ^ 2 / (4 * ((2 : ℝ) ^ P.γD - 1) * (N k : ℝ) ^ 2) +
       P.κA * ((2 : ℝ) ^ P.γD - 1) *
         (‖C.hAU‖ ^ 2 + ‖star C.fTildeAU ⬝ᵥ cgmThetaDU3 C‖ ^ 2 -
           2 * ‖C.hAU‖ * ‖star C.fTildeAU ⬝ᵥ cgmThetaDU3 C‖) * P.σDSq /
         (4 * ((2 : ℝ) ^ P.γA - 1) * P.σASq * (N k : ℝ) ^ 2) -
       P.κA * (‖C.g‖ ^ 2 + ‖star C.fTildeDU ⬝ᵥ cgmThetaDU3 C‖ ^ 2) / (N k : ℝ) ^ 2 := by
-    dsimp only [U3_seq]
+    dsimp only [U3Seq]
     have hg : C.g = R.g := rfl
     rw [hg]
     ring
@@ -1196,7 +1195,7 @@ theorem case3_eventually_fd_le_hd {Ω : Type*} [MeasurableSpace Ω] {μ : Measur
 
 /-- Upper bound $\tilde{U}(\boldsymbol{\theta}_U^{**}, \boldsymbol{\theta}_D^{**})$ on the Case 1
 FD minimum power objective from Appendix C Eq. (52). -/
-noncomputable def tildeU1_seq {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+noncomputable def tildeU1Seq {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     (P : SystemParams) (R : RayleighChannelProcess Ω μ) (N₁ N₂ : ℕ → ℕ) (k : ℕ) (ω : Ω) : ℝ :=
   let C := R.channels (N₁ k) (N₂ k) ω
   let θU := cgmThetaU C
@@ -1269,7 +1268,7 @@ private theorem L1_cgm_le_tildeU1 {N₁ N₂ : ℕ} (P : SystemParams) (C : Case
     div_le_div_of_nonneg_left hγ3 hdU hlbU
   linarith
 
-/-- **Theorem 3 quadratic decay (`\label{Theorem_3}`, Appendix C `\label{appendixBB}`).**
+/-- **Theorem 3 quadratic decay (Theorem 3, Appendix C).**
 Along any element-split sequence $(N_1(k), N_2(k))$ with $N(k) = N_1(k) + N_2(k) \to \infty$ and
 $N_1(k) / N(k) \to \rho \in (0, 1)$, let
 $\varpi_g = \pi \varrho_{g_{IA}} \varrho_{g_{DI}} (1-\rho)$ and
@@ -1290,13 +1289,13 @@ theorem theorem3_quadratic_decay {Ω : Type*} [MeasurableSpace Ω] {μ : Measure
     let ϖf := Real.pi * R.ϱfIU * R.ϱfAI * ρ
     0 < 16 * γBar2 P / ϖg ^ 2 + 16 * γBar3 P / ϖf ^ 2 ∧
       ∀ᵐ ω ∂μ,
-        Tendsto (fun k ↦ ((N₁ k + N₂ k : ℕ) : ℝ) ^ 2 * tildeU1_seq P R N₁ N₂ k ω)
+        Tendsto (fun k ↦ ((N₁ k + N₂ k : ℕ) : ℝ) ^ 2 * tildeU1Seq P R N₁ N₂ k ω)
           atTop (𝓝 (16 * γBar2 P / ϖg ^ 2 + 16 * γBar3 P / ϖf ^ 2)) ∧
-        Tendsto (fun k ↦ tildeU1_seq P R N₁ N₂ k ω) atTop (𝓝 0) ∧
+        Tendsto (fun k ↦ tildeU1Seq P R N₁ N₂ k ω) atTop (𝓝 0) ∧
         ∀ᶠ k in atTop,
           let C := R.channels (N₁ k) (N₂ k) ω
           0 < C.lambdaU (cgmThetaU C) ∧ 0 < C.lambdaD (cgmThetaD C) ∧
-            L1 P C (cgmThetaU C) (cgmThetaD C) ≤ tildeU1_seq P R N₁ N₂ k ω := by
+            L1 P C (cgmThetaU C) (cgmThetaD C) ≤ tildeU1Seq P R N₁ N₂ k ω := by
   intro ϖg ϖf
   have hϖg_pos : 0 < ϖg := by
     have := R.ϱgIA_pos; have := R.ϱgDI_pos; have := Real.pi_pos
@@ -1353,7 +1352,7 @@ theorem theorem3_quadratic_decay {Ω : Type*} [MeasurableSpace Ω] {μ : Measure
     simpa using (tendsto_const_nhds (x := 3 * γBar1 P)).mul
       (((tendsto_const_div_nat_sq (‖R.g‖ ^ 2) hN).add hfDU).add hgDU)
   have hden_ne : (ϖf ^ 2 / 16) * (ϖg ^ 2 / 16) ≠ 0 := by positivity
-  have hscaled : Tendsto (fun k ↦ ((N₁ k + N₂ k : ℕ) : ℝ) ^ 2 * tildeU1_seq P R N₁ N₂ k ω)
+  have hscaled : Tendsto (fun k ↦ ((N₁ k + N₂ k : ℕ) : ℝ) ^ 2 * tildeU1Seq P R N₁ N₂ k ω)
       atTop (𝓝 (16 * γBar2 P / ϖg ^ 2 + 16 * γBar3 P / ϖf ^ 2)) := by
     have ht1 := hnum_lim.div (hdU_lim.mul hdD_lim) hden_ne
     have ht2 := (tendsto_const_nhds (x := γBar2 P)).div hdD_lim (by positivity : ϖg ^ 2 / 16 ≠ 0)
@@ -1371,12 +1370,12 @@ theorem theorem3_quadratic_decay {Ω : Type*} [MeasurableSpace Ω] {μ : Measure
     have hNk_pos : (0 : ℝ) < ((N₁ k + N₂ k : ℕ) : ℝ) := Nat.cast_pos.mpr hk
     have hdU_pos : 0 < dU k := (div_pos_iff_of_pos_right (pow_pos hNk_pos 2)).mp hdUk
     have hdD_pos : 0 < dD k := (div_pos_iff_of_pos_right (pow_pos hNk_pos 2)).mp hdDk
-    dsimp only [tildeU1_seq, dU, dD] at hdU_pos hdD_pos ⊢
+    dsimp only [tildeU1Seq, dU, dD] at hdU_pos hdD_pos ⊢
     simp only [Pi.div_apply] at hdU_pos hdD_pos ⊢
     have hg : (R.channels (N₁ k) (N₂ k) ω).g = R.g := rfl
     rw [hg]
     field_simp [hNk_pos.ne', hdU_pos.ne', hdD_pos.ne']
-  have hzero : Tendsto (fun k ↦ tildeU1_seq P R N₁ N₂ k ω) atTop (𝓝 0) := by
+  have hzero : Tendsto (fun k ↦ tildeU1Seq P R N₁ N₂ k ω) atTop (𝓝 0) := by
     have hprod := (tendsto_const_div_nat_sq 1 hN).mul hscaled
     rw [zero_mul] at hprod
     refine hprod.congr' ?_
@@ -1386,7 +1385,7 @@ theorem theorem3_quadratic_decay {Ω : Type*} [MeasurableSpace Ω] {μ : Measure
   have hev : ∀ᶠ k in atTop,
       let C := R.channels (N₁ k) (N₂ k) ω
       0 < C.lambdaU (cgmThetaU C) ∧ 0 < C.lambdaD (cgmThetaD C) ∧
-        L1 P C (cgmThetaU C) (cgmThetaD C) ≤ tildeU1_seq P R N₁ N₂ k ω := by
+        L1 P C (cgmThetaU C) (cgmThetaD C) ≤ tildeU1Seq P R N₁ N₂ k ω := by
     filter_upwards [hN.eventually_gt_atTop 0,
       hdU_lim.eventually (Ioi_mem_nhds (by positivity : 0 < ϖf ^ 2 / 16)),
       hdD_lim.eventually (Ioi_mem_nhds (by positivity : 0 < ϖg ^ 2 / 16))] with k hk hdUk hdDk

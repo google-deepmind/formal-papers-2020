@@ -12,18 +12,18 @@ module
 public import Papers.arxiv_2012_04488.InsertionAndMartingale
 
 /-!
-# Strong Concentration for Uniform Points and Non-Vacuity (`\label{thm:strong}`)
+# Strong Concentration for Uniform Points and Non-Vacuity (Theorem 3.3)
 
 This module specializes the martingale concentration bounds of `InsertionAndMartingale` to i.i.d.
-uniform points in $[0, 1]^2$, proving Theorem 3.3 (`\label{thm:strong}`, lines 330–370), the
-$n^{1/6}$-scale fluctuation bound from Section 1 (lines 151–153), large-deviation prefactor-1
+uniform points in $[0, 1]^2$, proving Theorem 3.3 (`main.tex:330–370`), the
+$n^{1/6}$-scale fluctuation bound from Section 1 (`main.tex:151–153`), large-deviation prefactor-1
 corollaries, and joint non-vacuity witnesses for both the uniform unit-square setting and the
-general-domain / general-distribution setting (lines 263–265, 351–359) of `arXiv:2012.04488v2`
+general-domain / general-distribution setting (`main.tex:263–265, 351–359`) of `arXiv:2012.04488v2`
 (Sandeep Silwal, *A Concentration Inequality for the Facility Location Problem*):
 
 1. **Uniform Sub-Gaussian MGF Bound**:
    - `integral_exp_mul_facilityLocationCost_sub_expectation_le`.
-2. **Theorem 3.3 (`\label{thm:strong}`) and Section 1 Fluctuation Scale**:
+2. **Theorem 3.3 and Section 1 Fluctuation Scale**:
    - One-sided tails (`strong_concentration_facilityLocationCost_upper_tail`,
      `strong_concentration_facilityLocationCost_lower_tail`) with prefactor `1` and constant
      `1300142`.
@@ -35,54 +35,58 @@ general-domain / general-distribution setting (lines 263–265, 351–359) of `a
      `strong_concentration_facilityLocationCost_scaled_large_dev`,
      `exists_const_strong_concentration_facilityLocationCost_scaled_large_dev`).
 3. **Intended-Domain and General-Domain Non-Vacuity Witnesses**:
-   - `benchmarkConfig8`, `benchmarkConfig8_mem_unitSquare`, and
+   - `benchmarkConfig8`, `benchmarkConfig8_def`, `benchmarkConfig8_mem_unitSquare`, and
      `intended_domain_joint_nonvacuity_witness` (`[0, 1]^2`, `n = 8`).
-   - `unitCube3`, `benchmarkConfig3_4`, `benchmarkConfig3_4_mem_unitCube3`,
+   - `unitCube3`, `benchmarkConfig3x4`, `benchmarkConfig3x4_def`,
+     `benchmarkConfig3x4_mem_unitCube3`, `benchmarkConfig3_4_mem_unitCube3`,
      `cube3TwoPointMeasure`, `isProbabilityMeasure_cube3TwoPointMeasure`,
      `ae_mem_unitCube3_cube3TwoPointMeasure`, and `general_domain_joint_nonvacuity_witness`
      (`d = 3`, `D = unitCube3`, `n = 4`).
 
 ## Main declarations
 
-* `Papers.«arxiv-2012.04488».integral_exp_mul_facilityLocationCost_sub_expectation_le`
-* `Papers.«arxiv-2012.04488».strong_concentration_facilityLocationCost_upper_tail`,
-  `Papers.«arxiv-2012.04488».strong_concentration_facilityLocationCost_lower_tail`,
-  `Papers.«arxiv-2012.04488».strong_concentration_facilityLocationCost`,
-  `Papers.«arxiv-2012.04488».strong_concentration_facilityLocationCost_scaled`,
-  `Papers.«arxiv-2012.04488».exists_const_strong_concentration_facilityLocationCost`
-* `Papers.«arxiv-2012.04488».strong_concentration_facilityLocationCost_large_dev`,
-  `Papers.«arxiv-2012.04488».strong_concentration_facilityLocationCost_scaled_large_dev`
+* `Papers.arxiv_2012_04488.integral_exp_mul_facilityLocationCost_sub_expectation_le`
+* `Papers.arxiv_2012_04488.strong_concentration_facilityLocationCost_upper_tail`,
+  `Papers.arxiv_2012_04488.strong_concentration_facilityLocationCost_lower_tail`,
+  `Papers.arxiv_2012_04488.strong_concentration_facilityLocationCost`,
+  `Papers.arxiv_2012_04488.strong_concentration_facilityLocationCost_scaled`,
+  `Papers.arxiv_2012_04488.exists_const_strong_concentration_facilityLocationCost`
+* `Papers.arxiv_2012_04488.strong_concentration_facilityLocationCost_large_dev`,
+  `Papers.arxiv_2012_04488.strong_concentration_facilityLocationCost_scaled_large_dev`
 * Large-deviation existential bound:
-`Papers.«arxiv-2012.04488».exists_const_strong_concentration_facilityLocationCost_scaled_large_dev`
-* `Papers.«arxiv-2012.04488».benchmarkConfig8`,
-  `Papers.«arxiv-2012.04488».benchmarkConfig8_mem_unitSquare`,
-  `Papers.«arxiv-2012.04488».intended_domain_joint_nonvacuity_witness`
-* `Papers.«arxiv-2012.04488».unitCube3`, `Papers.«arxiv-2012.04488».benchmarkConfig3_4`,
-  `Papers.«arxiv-2012.04488».benchmarkConfig3_4_mem_unitCube3`,
-  `Papers.«arxiv-2012.04488».cube3TwoPointMeasure`,
-  `Papers.«arxiv-2012.04488».isProbabilityMeasure_cube3TwoPointMeasure`,
-  `Papers.«arxiv-2012.04488».ae_mem_unitCube3_cube3TwoPointMeasure`,
-  `Papers.«arxiv-2012.04488».general_domain_joint_nonvacuity_witness`
+  `Papers.arxiv_2012_04488.exists_const_strong_concentration_facilityLocationCost_scaled_large_dev`
+* `Papers.arxiv_2012_04488.benchmarkConfig8`,
+  `Papers.arxiv_2012_04488.benchmarkConfig8_def`,
+  `Papers.arxiv_2012_04488.benchmarkConfig8_mem_unitSquare`,
+  `Papers.arxiv_2012_04488.intended_domain_joint_nonvacuity_witness`
+* `Papers.arxiv_2012_04488.unitCube3`, `Papers.arxiv_2012_04488.benchmarkConfig3x4`,
+  `Papers.arxiv_2012_04488.benchmarkConfig3x4_def`,
+  `Papers.arxiv_2012_04488.benchmarkConfig3x4_mem_unitCube3`,
+  `Papers.arxiv_2012_04488.benchmarkConfig3_4_mem_unitCube3`,
+  `Papers.arxiv_2012_04488.cube3TwoPointMeasure`,
+  `Papers.arxiv_2012_04488.isProbabilityMeasure_cube3TwoPointMeasure`,
+  `Papers.arxiv_2012_04488.ae_mem_unitCube3_cube3TwoPointMeasure`,
+  `Papers.arxiv_2012_04488.general_domain_joint_nonvacuity_witness`
 
 ## Source correspondence
 
 * `main.tex` (`arXiv:2012.04488v2`):
-  - Section 1 (lines 151–153): `strong_concentration_facilityLocationCost_scaled`,
+  - Section 1 (`main.tex:151–153`): `strong_concentration_facilityLocationCost_scaled`,
     `exists_const_strong_concentration_facilityLocationCost_scaled_large_dev`.
-  - `\label{thm:strong}` (Theorem 3.3, lines 330–370):
+  - Theorem 3.3 (`main.tex:330–370`):
     `strong_concentration_facilityLocationCost_upper_tail`,
     `strong_concentration_facilityLocationCost_lower_tail`,
     `strong_concentration_facilityLocationCost`,
     `strong_concentration_facilityLocationCost_large_dev`.
-  - General-domain and general-distribution remarks (lines 263–265, 351–359):
-    `unitCube3`, `benchmarkConfig3_4`, `cube3TwoPointMeasure`,
+  - General-domain and general-distribution remarks (`main.tex:263–265, 351–359`):
+    `unitCube3`, `benchmarkConfig3x4`, `cube3TwoPointMeasure`,
     `general_domain_joint_nonvacuity_witness`.
 
 ## Formalization Notes
 
-See `Papers/arxiv-2012.04488/README.md` (`## Formalization Notes`) and
-`Papers/arxiv-2012.04488/PrefactorCounterexamples.lean` for discussion of the omitted prefactor `2`
-in Theorem 3.3 and Section 1 (lines 151–153).
+See `Papers/arxiv_2012_04488/README.md` (`## Formalization Notes`) and
+`Papers/arxiv_2012_04488/PrefactorCounterexamples.lean` for discussion of the omitted prefactor `2`
+in Theorem 3.3 and Section 1 (`main.tex:151–153`).
 -/
 
 public section
@@ -185,7 +189,7 @@ theorem strong_concentration_facilityLocationCost_lower_tail {n : ℕ} (hn : 0 <
   rw [neg_div, neg_div, neg_le_neg_iff]
   exact div_le_div_of_nonneg_left (sq_nonneg t) (by positivity) hV_le
 
-/-- **Theorem 3.3 (`\label{thm:strong}`, sharp constant `2`)**: two-sided strong concentration of
+/-- **Theorem 3.3 (`main.tex:330–332`, sharp constant `2`)**: two-sided strong concentration of
 the facility location cost around its expectation for `n ≥ 1` i.i.d. uniform points in $[0, 1]^2$:
 for all $t \ge 0$,
 $\Pr(|C_n - \mathbb{E}[C_n]| \ge t) \le 2 \exp(-t^2 / (1300142 n^{1/3}))$. -/
@@ -209,7 +213,7 @@ theorem strong_concentration_facilityLocationCost {n : ℕ} (hn : 0 < n)
   linarith
 
 /-- Strong concentration of the facility location cost in the $n^{1/6}$ fluctuation scale
-(Section 1, lines 151–153): for `n ≥ 1` and $t \ge 0$,
+(Section 1, `main.tex:151–153`): for `n ≥ 1` and $t \ge 0$,
 $\Pr(|C_n - \mathbb{E}[C_n]| \ge t n^{1/6}) \le 2 \exp(-t^2 / 1300142)$. -/
 theorem strong_concentration_facilityLocationCost_scaled {n : ℕ} (hn : 0 < n)
     {t : ℝ} (ht : 0 ≤ t) :
@@ -229,7 +233,7 @@ theorem strong_concentration_facilityLocationCost_scaled {n : ℕ} (hn : 0 < n)
   rw [mul_pow, hsq]
   field_simp [hrpow3_pos.ne']
 
-/-- Existential universal-constant form of Theorem 3.3 (`\label{thm:strong}`): there exists
+/-- Existential universal-constant form of Theorem 3.3 (`main.tex:330–332`): there exists
 $C > 0$ such that for every `n ≥ 1` and $t \ge 0$,
 $\Pr(|C_n - \mathbb{E}[C_n]| \ge t) \le 2 \exp(-t^2 / (C n^{1/3}))$. -/
 theorem exists_const_strong_concentration_facilityLocationCost :
@@ -257,7 +261,7 @@ private lemma two_mul_exp_le_exp_of_strong_threshold {N C t : ℝ} (hN : 0 < N) 
   rw [hsplit]
   nlinarith [Real.exp_pos (-(t ^ 2) / (2 * C * N))]
 
-/-- Large-deviation prefactor-1 form of Theorem 3.3 (`\label{thm:strong}`): when
+/-- Large-deviation prefactor-1 form of Theorem 3.3 (`main.tex:330–332`): when
 $\sqrt{2600284 \log 2}\, n^{1/6} \le t$,
 $\Pr(|C_n - \mathbb{E}[C_n]| \ge t) \le \exp(-t^2 / (2600284 n^{1/3}))$. -/
 theorem strong_concentration_facilityLocationCost_large_dev {n : ℕ} (hn : 0 < n) {t : ℝ}
@@ -326,6 +330,12 @@ theorem exists_const_strong_concentration_facilityLocationCost_scaled_large_dev 
 paper's geometric and probabilistic theorems on a genuine non-degenerate sample size (`n = 8`). -/
 noncomputable def benchmarkConfig8 : Fin 8 → EuclideanSpace ℝ (Fin 2) :=
   fun i ↦ (EuclideanSpace.equiv (Fin 2) ℝ).symm ![(i.1 : ℝ) / 8, ((7 - i.1 : ℕ) : ℝ) / 8]
+
+/-- Definitional unfolding of `benchmarkConfig8`. -/
+theorem benchmarkConfig8_def :
+    benchmarkConfig8 = fun i : Fin 8 ↦
+      (EuclideanSpace.equiv (Fin 2) ℝ).symm ![(i.1 : ℝ) / 8, ((7 - i.1 : ℕ) : ℝ) / 8] := by
+  rfl
 
 /-- Every point of `benchmarkConfig8` lies in the unit square $[0, 1]^2$. -/
 theorem benchmarkConfig8_mem_unitSquare (i : Fin 8) :
@@ -410,16 +420,25 @@ private lemma measurableSet_unitCube3 : MeasurableSet unitCube3 :=
 
 /-- Concrete non-degenerate $4$-point configuration in `unitCube3`:
 $(0, 0, 0)$, $(1/2, 0, 0)$, $(0, 1/2, 0)$, $(0, 0, 1/2)$. -/
-noncomputable def benchmarkConfig3_4 : Fin 4 → EuclideanSpace ℝ (Fin 3) :=
+noncomputable def benchmarkConfig3x4 : Fin 4 → EuclideanSpace ℝ (Fin 3) :=
   ![0,
     (EuclideanSpace.equiv (Fin 3) ℝ).symm ![1 / 2, 0, 0],
     (EuclideanSpace.equiv (Fin 3) ℝ).symm ![0, 1 / 2, 0],
     (EuclideanSpace.equiv (Fin 3) ℝ).symm ![0, 0, 1 / 2]]
 
-/-- Every point of `benchmarkConfig3_4` lies in the three-dimensional unit cube
+/-- Definitional unfolding of `benchmarkConfig3x4`. -/
+theorem benchmarkConfig3x4_def :
+    benchmarkConfig3x4 =
+      ![0,
+        (EuclideanSpace.equiv (Fin 3) ℝ).symm ![1 / 2, 0, 0],
+        (EuclideanSpace.equiv (Fin 3) ℝ).symm ![0, 1 / 2, 0],
+        (EuclideanSpace.equiv (Fin 3) ℝ).symm ![0, 0, 1 / 2]] := by
+  rfl
+
+/-- Every point of `benchmarkConfig3x4` lies in the three-dimensional unit cube
 `unitCube3`. -/
-theorem benchmarkConfig3_4_mem_unitCube3 (i : Fin 4) :
-    benchmarkConfig3_4 i ∈ unitCube3 := by
+theorem benchmarkConfig3x4_mem_unitCube3 (i : Fin 4) :
+    benchmarkConfig3x4 i ∈ unitCube3 := by
   rw [mem_unitCube3_iff]
   intro k
   fin_cases i
@@ -437,16 +456,22 @@ theorem benchmarkConfig3_4_mem_unitCube3 (i : Fin 4) :
     · change 0 ≤ (0 : ℝ) ∧ (0 : ℝ) ≤ 1; norm_num
     · change 0 ≤ (1 / 2 : ℝ) ∧ (1 / 2 : ℝ) ≤ 1; norm_num
 
+/-- Preserved alias for `benchmarkConfig3x4_mem_unitCube3` (keeping the original theorem
+name after renaming `benchmarkConfig3_4` to `benchmarkConfig3x4` for `defsWithUnderscore`). -/
+theorem benchmarkConfig3_4_mem_unitCube3 (i : Fin 4) :
+    benchmarkConfig3x4 i ∈ unitCube3 :=
+  benchmarkConfig3x4_mem_unitCube3 i
+
 /-- Symmetric two-point probability measure on `unitCube3` supported on
 `{0, (1/2, 0, 0)}`. -/
 noncomputable def cube3TwoPointMeasure : Measure (EuclideanSpace ℝ (Fin 3)) :=
-  (1 / 2 : ℝ≥0∞) • Measure.dirac 0 + (1 / 2 : ℝ≥0∞) • Measure.dirac (benchmarkConfig3_4 1)
+  (1 / 2 : ℝ≥0∞) • Measure.dirac 0 + (1 / 2 : ℝ≥0∞) • Measure.dirac (benchmarkConfig3x4 1)
 
 /-- Definitional unfolding of `cube3TwoPointMeasure`. -/
 theorem cube3TwoPointMeasure_def :
     cube3TwoPointMeasure =
       (1 / 2 : ℝ≥0∞) • Measure.dirac 0 +
-        (1 / 2 : ℝ≥0∞) • Measure.dirac (benchmarkConfig3_4 1) := by
+        (1 / 2 : ℝ≥0∞) • Measure.dirac (benchmarkConfig3x4 1) := by
   rfl
 
 /-- `cube3TwoPointMeasure` is a probability measure on `EuclideanSpace ℝ (Fin 3)`. -/
@@ -463,8 +488,8 @@ theorem ae_mem_unitCube3_cube3TwoPointMeasure :
   rw [ae_iff]
   change cube3TwoPointMeasure unitCube3ᶜ = 0
   have h0 : (0 : EuclideanSpace ℝ (Fin 3)) ∉ unitCube3ᶜ := fun h ↦ h zero_mem_unitCube3
-  have h1 : benchmarkConfig3_4 1 ∉ unitCube3ᶜ :=
-    fun h ↦ h (benchmarkConfig3_4_mem_unitCube3 1)
+  have h1 : benchmarkConfig3x4 1 ∉ unitCube3ᶜ :=
+    fun h ↦ h (benchmarkConfig3x4_mem_unitCube3 1)
   rw [cube3TwoPointMeasure_def, FunLike.coe_add, FunLike.coe_smul, FunLike.coe_smul,
     Pi.add_apply, Pi.smul_apply, Pi.smul_apply, smul_eq_mul, smul_eq_mul,
     Measure.dirac_apply' _ measurableSet_unitCube3.compl,
@@ -472,18 +497,18 @@ theorem ae_mem_unitCube3_cube3TwoPointMeasure :
     Set.indicator_of_notMem h0, Set.indicator_of_notMem h1, mul_zero, add_zero]
 
 /-- Joint general-domain (`d = 3`, `D = unitCube3`, `n = 4`) non-vacuity witness: the
-configuration `benchmarkConfig3_4` and i.i.d. product measure over `cube3TwoPointMeasure`
+configuration `benchmarkConfig3x4` and i.i.d. product measure over `cube3TwoPointMeasure`
 simultaneously satisfy the deterministic radius approximation bounds
 (`facilityLocationCostIn_bounds`), general-domain weak concentration
 (`weak_concentration_general_domain`), and general-domain i.i.d. strong concentration
 (`strong_concentration_general_domain_iid`). -/
 theorem general_domain_joint_nonvacuity_witness :
-    (∀ i : Fin 4, benchmarkConfig3_4 i ∈ unitCube3) ∧
-    0 < facilityLocationCostIn unitCube3 benchmarkConfig3_4 ∧
-    (1 / 3 : ℝ) * ∑ i : Fin 4, pointRadius benchmarkConfig3_4 (benchmarkConfig3_4 i) ≤
-      facilityLocationCostIn unitCube3 benchmarkConfig3_4 ∧
-    facilityLocationCostIn unitCube3 benchmarkConfig3_4 ≤
-      3 * ∑ i : Fin 4, pointRadius benchmarkConfig3_4 (benchmarkConfig3_4 i) ∧
+    (∀ i : Fin 4, benchmarkConfig3x4 i ∈ unitCube3) ∧
+    0 < facilityLocationCostIn unitCube3 benchmarkConfig3x4 ∧
+    (1 / 3 : ℝ) * ∑ i : Fin 4, pointRadius benchmarkConfig3x4 (benchmarkConfig3x4 i) ≤
+      facilityLocationCostIn unitCube3 benchmarkConfig3x4 ∧
+    facilityLocationCostIn unitCube3 benchmarkConfig3x4 ≤
+      3 * ∑ i : Fin 4, pointRadius benchmarkConfig3x4 (benchmarkConfig3x4 i) ∧
     (∃ M : ℝ,
       ((Measure.pi (fun _ : Fin 4 ↦ cube3TwoPointMeasure)).map
         (facilityLocationCostIn unitCube3)).IsMedian M ∧
@@ -496,10 +521,10 @@ theorem general_domain_joint_nonvacuity_witness :
           ∂Measure.pi (fun _ : Fin 4 ↦ cube3TwoPointMeasure)|} ≤
       2 * Real.exp (-(1 ^ 2) / ((19 ^ 2 / 2 : ℝ) * 4)) := by
   have h4 : 0 < (4 : ℕ) := by decide
-  have hmem := benchmarkConfig3_4_mem_unitCube3
+  have hmem := benchmarkConfig3x4_mem_unitCube3
   have hbounds := facilityLocationCostIn_bounds (D := unitCube3) h4 hmem
-  have hpos_sum : 0 < ∑ i : Fin 4, pointRadius benchmarkConfig3_4 (benchmarkConfig3_4 i) :=
-    Finset.sum_pos (fun i _ ↦ pointRadius_pos benchmarkConfig3_4 i) Finset.univ_nonempty
+  have hpos_sum : 0 < ∑ i : Fin 4, pointRadius benchmarkConfig3x4 (benchmarkConfig3x4 i) :=
+    Finset.sum_pos (fun i _ ↦ pointRadius_pos benchmarkConfig3x4 i) Finset.univ_nonempty
   let P3 : Measure (Fin 4 → EuclideanSpace ℝ (Fin 3)) :=
     Measure.pi (fun _ : Fin 4 ↦ cube3TwoPointMeasure)
   let M3 : ℝ := (P3.map (facilityLocationCostIn unitCube3)).quantile 2⁻¹

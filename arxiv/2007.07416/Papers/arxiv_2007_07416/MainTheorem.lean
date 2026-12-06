@@ -46,18 +46,26 @@ main theorems of Wu--Zhu--Radul (`arXiv:2007.07416v4`, §3.2):
 - `Papers.arxiv_2007_07416.hasCoasdimLE_spaceXi`,
   `Papers.arxiv_2007_07416.coasdim_spaceXi_le`: Theorem 3.2.
 - `Papers.arxiv_2007_07416.coasdim_and_trasdim_spaceXi`,
+  `Papers.arxiv_2007_07416.trasdim_spaceXi`,
   `Papers.arxiv_2007_07416.trasdim_spaceXi_zero`,
-  `Papers.arxiv_2007_07416.coasdim_spaceXi_zero`: Theorem 3.3 and the `ξ = 0` boundary case.
+  `Papers.arxiv_2007_07416.coasdim_spaceXi_zero`,
+  `Papers.arxiv_2007_07416.not_coasdim_spaceXi_zero`,
+  `Papers.arxiv_2007_07416.trasdim_le_coasdim`,
+  `Papers.arxiv_2007_07416.not_trasdim_le_coasdim_spaceXi_zero`: Lemma 3.8, Theorem 3.3, and the
+  `ξ = 0` / empty-space boundary cases.
 
 ## Source correspondence
 
 - `main.tex` (`arXiv:2007.07416v4`), Section 3.2 (`611–696`).
-- Definition of `⨁ ℤ`, `i_τ`, `X_ξ`, `d_ξ`: `Papers.arxiv_2007_07416.finsuppIntDist`,
+- Definition 3.5 (`611–631`): `Papers.arxiv_2007_07416.finsuppIntDist`,
   `Papers.arxiv_2007_07416.embedTau`, `Papers.arxiv_2007_07416.SpaceXi`.
-- Theorem 3.1: `Papers.arxiv_2007_07416.le_trasdim_spaceXi`.
-- Theorem 3.2: `Papers.arxiv_2007_07416.hasCoasdimLE_spaceXi`,
+- Theorem 3.1 (`643–646`): `Papers.arxiv_2007_07416.le_trasdim_spaceXi`.
+- Theorem 3.2 (`656–657`): `Papers.arxiv_2007_07416.hasCoasdimLE_spaceXi`,
   `Papers.arxiv_2007_07416.coasdim_spaceXi_le`.
-- Theorem 3.3 (`687–689`): `Papers.arxiv_2007_07416.coasdim_and_trasdim_spaceXi`.
+- Lemma 3.8 (`679–684`): `Papers.arxiv_2007_07416.trasdim_le_coasdim`,
+  `Papers.arxiv_2007_07416.not_trasdim_le_coasdim_spaceXi_zero`.
+- Theorem 3.3 (`687–689`): `Papers.arxiv_2007_07416.coasdim_and_trasdim_spaceXi`,
+  `Papers.arxiv_2007_07416.trasdim_spaceXi`, `Papers.arxiv_2007_07416.not_coasdim_spaceXi_zero`.
 
 ## Formalization notes
 
@@ -67,7 +75,7 @@ main theorems of Wu--Zhu--Radul (`arXiv:2007.07416v4`, §3.2):
   `0 < ξ < ω₁`, `SpaceXi ξ` is nonempty and both equalities hold verbatim. See `README.md`.
 -/
 
-@[expose] public section
+public section
 
 open Set Finset Ordinal Order
 
@@ -75,7 +83,8 @@ namespace Papers.arxiv_2007_07416
 
 /-! ### 1. Finitely Supported Sequences `⨁ ℤ` (`ℕ →₀ ℤ`) and Isometric Embeddings `i_τ` -/
 
-/-- The `ℓ^∞` sup-distance `ρ(x, y) = sup_{i ∈ ℕ} |x_i - y_i|` on `ℕ →₀ ℤ`. -/
+/-- **Definition 3.5** (`main.tex:611-631`): the `ℓ^∞` sup-distance
+`ρ(x, y) = sup_{i ∈ ℕ} |x_i - y_i|` on `ℕ →₀ ℤ`. -/
 noncomputable def finsuppIntDist (x y : ℕ →₀ ℤ) : ℝ :=
   (((x - y).support.sup fun i ↦ (x i - y i).natAbs : ℕ) : ℝ)
 
@@ -128,8 +137,8 @@ noncomputable scoped instance instMetricSpaceFinsuppInt : MetricSpace (ℕ →�
     have h0n : (x i - y i).natAbs = 0 := le_antisymm (Nat.cast_le.mp h0) (Nat.zero_le _)
     exact sub_eq_zero.mp (Int.natAbs_eq_zero.mp h0n)
 
-/-- Canonical coordinate embedding `i_τ : SpaceTau τ → (ℕ →₀ ℤ)` padding coordinates beyond
-`τ.card` by `0`. -/
+/-- **Definition 3.5** (`main.tex:613-617`): canonical coordinate embedding
+`i_τ : SpaceTau τ → (ℕ →₀ ℤ)` padding coordinates beyond `τ.card` by `0`. -/
 noncomputable def embedTau (τ : Finset ℕ) (x : SpaceTau τ) : ℕ →₀ ℤ :=
   Finsupp.onFinset (Finset.range τ.card)
     (fun i ↦ if hi : i < τ.card then x.1 ⟨i, hi⟩ else 0)
@@ -284,8 +293,9 @@ noncomputable scoped instance instMetricSpaceFamilySpace (ℱ : Set (Finset ℕ)
           ((le_max_left _ _).trans (le_max_left _ _))
       linarith
 
-/-- The metric space `X_ξ := FamilySpace (shiftedFamilyS ξ)` constructed for every countable
-ordinal `ξ` in Wu--Zhu--Radul (`arXiv:2007.07416v4`, §3.2, line `621`). -/
+/-- **Definition 3.5** (`main.tex:619-631`): the metric space
+`X_ξ := FamilySpace (shiftedFamilyS ξ)` constructed for every countable ordinal `ξ` in
+Wu--Zhu--Radul (`arXiv:2007.07416v4`, §3.2). -/
 abbrev SpaceXi (ξ : Ordinal.{0}) : Type :=
   FamilySpace (shiftedFamilyS ξ)
 
@@ -346,8 +356,8 @@ theorem isEmpty_spaceXi_zero : IsEmpty (SpaceXi 0) := by
 
 /-! ### 3. Lower Bound `trasdim(X_ξ) ≥ ξ` (Theorem 3.1) -/
 
-/-- **Theorem 3.1** (`arXiv:2007.07416v4`, §3.2): for every countable ordinal `ξ < ω₁`,
-`ξ ≤ Metric.trasdim (SpaceXi ξ)`. -/
+/-- **Theorem 3.1** (`main.tex:643-646`, `arXiv:2007.07416v4`, §3.2):
+for every countable ordinal `ξ < ω₁`, `ξ ≤ Metric.trasdim (SpaceXi ξ)`. -/
 theorem le_trasdim_spaceXi {ξ : Ordinal.{0}} (hξ : ξ < ω₁) :
     (ξ : WithTop Ordinal.{0}) ≤ Metric.trasdim (SpaceXi ξ) := by
   have hsub : shiftedFamilyS ξ ⊆ Metric.trasdimTwoFamily (SpaceXi ξ) := by
@@ -863,8 +873,9 @@ private lemma hasCoasdimLE_sumFamilySpace_fin {m : ℕ} {ℱ : Fin (m + 1) → S
       exact (isometry_sumFamilySpaceSigma ℱ j).hasCoasdimLESet_image_iff.mpr (h j)
     simpa only [max_self] using hPiece.union ih
 
-/-- **Theorem 3.2** (`arXiv:2007.07416v4`, §3.2): for every countable ordinal `ξ < ω₁`,
-`SpaceXi ξ` has complementary-finite asymptotic dimension at most `ξ`. -/
+/-- **Theorem 3.2** (`main.tex:656-657`, `arXiv:2007.07416v4`, §3.2):
+for every countable ordinal `ξ < ω₁`, `SpaceXi ξ` has complementary-finite asymptotic dimension
+at most `ξ`. -/
 theorem hasCoasdimLE_spaceXi {ξ : Ordinal.{0}} (hξ : ξ < ω₁) :
     Metric.HasCoasdimLE ξ (SpaceXi ξ) := by
   induction ξ using WellFoundedLT.induction with
@@ -906,8 +917,9 @@ theorem hasCoasdimLE_spaceXi {ξ : Ordinal.{0}} (hξ : ξ < ω₁) :
             {x : Fin τ.1.card → ℤ | {j : Fin τ.1.card | ¬ ((2 ^ p : ℤ) ∣ x j)}.ncard ≤ n} := by
         intro τ hτT x hx
         have hn_lt : n < τ.1.card := by have := hτT.2.1; omega
-        have hnth_eq : nthOrMax τ.1 n = tauElem τ.1 ⟨n, hn_lt⟩ :=
-          nthOrMax_eq_orderEmbOfFin (shiftedFamilyS_nonempty τ.2) n hn_lt
+        have hnth_eq : nthOrMax τ.1 n = tauElem τ.1 ⟨n, hn_lt⟩ := by
+          rw [tauElem_def]
+          exact nthOrMax_eq_orderEmbOfFin (shiftedFamilyS_nonempty τ.2) n hn_lt
         have hp_le_exp : p ≤ tauExp τ.1 ⟨n, hn_lt⟩ := by
           have h1 := hτT.2.2; rw [hnth_eq] at h1; rw [tauExp_def]; omega
         have hdvd_pow : ((2 ^ p : ℤ) ∣ (2 ^ (tauExp τ.1 ⟨n, hn_lt⟩) : ℤ)) :=
@@ -1101,16 +1113,23 @@ theorem hasCoasdimLE_spaceXi {ξ : Ordinal.{0}} (hξ : ξ < ω₁) :
         exact Metric.hasCoasdimLESet_mono_set
           (hinclKp_iso.hasCoasdimLESet_image_iff.mpr hKp_space) hR_sub
 
-/-- Corollary of `hasCoasdimLE_spaceXi` (**Theorem 3.2**): `Metric.coasdim (SpaceXi ξ) ≤ ξ` for
-every countable ordinal `ξ < ω₁`. -/
+/-- Corollary of `hasCoasdimLE_spaceXi` (**Theorem 3.2**, `main.tex:656-657`):
+`Metric.coasdim (SpaceXi ξ) ≤ ξ` for every countable ordinal `ξ < ω₁`. -/
 theorem coasdim_spaceXi_le {ξ : Ordinal.{0}} (hξ : ξ < ω₁) :
     Metric.coasdim (SpaceXi ξ) ≤
       ((ξ : WithTop Ordinal.{0}) : WithBot (WithTop Ordinal.{0})) :=
   Metric.coasdim_le_coe_iff.mpr (hasCoasdimLE_spaceXi hξ)
 
-/-! ### 5. Exact Dimension Identities (Theorem 3.3, lines `687–689`) -/
+/-! ### 5. Comparison Lemma and Exact Dimension Identities (Lemma 3.8 & Theorem 3.3) -/
 
-/-- **Theorem 3.3** (`arXiv:2007.07416v4`, §3.2, lines `687–689`): for every nonzero
+/-- **Lemma 3.8** (`main.tex:679-684`): on any nonempty metric space `X`
+with complementary-finite asymptotic dimension (and unconditionally under `[Nonempty X]`),
+`(Metric.trasdim X : WithBot (WithTop Ordinal.{0})) ≤ Metric.coasdim X`. -/
+theorem trasdim_le_coasdim (X : Type*) [PseudoMetricSpace X] [Nonempty X] :
+    (Metric.trasdim X : WithBot (WithTop Ordinal.{0})) ≤ Metric.coasdim X :=
+  Metric.trasdim_le_coasdim X
+
+/-- **Theorem 3.3** (`arXiv:2007.07416v4`, §3.2, `main.tex:687-689`): for every nonzero
 countable ordinal `0 < ξ < ω₁`, `Metric.coasdim (SpaceXi ξ) = ξ` and
 `Metric.trasdim (SpaceXi ξ) = ξ`. -/
 theorem coasdim_and_trasdim_spaceXi {ξ : Ordinal.{0}} (hξ0 : 0 < ξ) (hξ : ξ < ω₁) :
@@ -1127,6 +1146,12 @@ theorem coasdim_and_trasdim_spaceXi {ξ : Ordinal.{0}} (hξ0 : 0 < ξ) (hξ : ξ
   rw [htras_eq] at htrans
   exact ⟨le_antisymm hcoas_le htrans, htras_eq⟩
 
+/-- **Theorem 3.3** (`trasdim` half, `main.tex:687-689`): for every countable ordinal `ξ < ω₁`
+(including `ξ = 0`), `Metric.trasdim (SpaceXi ξ) = (ξ : WithTop Ordinal.{0})`. -/
+theorem trasdim_spaceXi {ξ : Ordinal.{0}} (hξ : ξ < ω₁) :
+    Metric.trasdim (SpaceXi ξ) = (ξ : WithTop Ordinal.{0}) :=
+  le_antisymm (hasCoasdimLE_spaceXi hξ).trasdim_le (le_trasdim_spaceXi hξ)
+
 /-- At `ξ = 0`, `Metric.trasdim (SpaceXi 0) = 0`. -/
 theorem trasdim_spaceXi_zero : Metric.trasdim (SpaceXi 0) = 0 :=
   @Metric.trasdim_of_isEmpty (SpaceXi 0) _ isEmpty_spaceXi_zero
@@ -1134,5 +1159,24 @@ theorem trasdim_spaceXi_zero : Metric.trasdim (SpaceXi 0) = 0 :=
 /-- At `ξ = 0`, `Metric.coasdim (SpaceXi 0) = ⊥`. -/
 theorem coasdim_spaceXi_zero : Metric.coasdim (SpaceXi 0) = ⊥ :=
   @Metric.coasdim_of_isEmpty (SpaceXi 0) _ isEmpty_spaceXi_zero
+
+/-- Boundary counterexample to **Theorem 3.3** (`main.tex:687-689`) at `ξ = 0`: since
+`SpaceXi 0` is empty, `Metric.coasdim (SpaceXi 0) = ⊥ ≠ 0`. -/
+theorem not_coasdim_spaceXi_zero :
+    Metric.coasdim (SpaceXi 0) ≠
+      (((0 : Ordinal.{0}) : WithTop Ordinal.{0}) : WithBot (WithTop Ordinal.{0})) := by
+  rw [coasdim_spaceXi_zero]
+  exact WithBot.bot_ne_coe
+
+/-- Boundary counterexample to **Lemma 3.8** (`main.tex:679-684`) on the
+empty metric space `SpaceXi 0`: `SpaceXi 0` has complementary-finite asymptotic dimension
+(`Metric.HasCoasdimLE 0 (SpaceXi 0)`), yet `trasdim (SpaceXi 0) = 0 ≰ ⊥ = coasdim (SpaceXi 0)`. -/
+theorem not_trasdim_le_coasdim_spaceXi_zero :
+    Metric.HasCoasdimLE 0 (SpaceXi 0) ∧
+      ¬ ((Metric.trasdim (SpaceXi 0) : WithBot (WithTop Ordinal.{0})) ≤
+        Metric.coasdim (SpaceXi 0)) := by
+  refine ⟨hasCoasdimLE_spaceXi (Ordinal.omega_pos 1), ?_⟩
+  rw [trasdim_spaceXi_zero, coasdim_spaceXi_zero]
+  simp
 
 end Papers.arxiv_2007_07416

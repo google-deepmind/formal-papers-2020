@@ -341,7 +341,7 @@ theorem subsysGramMatrix_isSymm {n p m : Type*} [Fintype p] [Fintype m]
     Matrix.mul_assoc]
 
 /-- Positive semidefiniteness of `subsysGramMatrix` when $\Sigma_{v_i} > 0$. -/
-theorem subsysGramMatrix_posSemidef {n p m : Type*} [Finite n] [Fintype p] [Fintype m]
+theorem subsysGramMatrix_posSemidef {n p m : Type*} [Fintype p] [Fintype m]
     [DecidableEq m] (mech : PrivacyMechanism p m) (C : Matrix p n ℝ)
     {covV : Matrix p p ℝ} (hCovV : covV.PosDef) (T : ℕ) :
     (subsysGramMatrix mech C covV T).PosSemidef := by
@@ -560,8 +560,9 @@ theorem subsysEstProj_eq_kronecker {n p m : Type*} [Fintype n] [Fintype p] [Fint
 
 /-! ### 3. Privacy Ordering (Definition 1, Eq. (31)) -/
 
-/-- Privacy ordering $\mathcal{M}_i^{(2)} \ge \mathcal{M}_i^{(1)}$ (Definition 1, Eq. (31)):
-mechanism $\mathcal{M}_i^{(2)}$ is at least as private as
+/-- Privacy ordering $\mathcal{M}_i^{(2)} \ge \mathcal{M}_i^{(1)}$
+(**Definition 1**, `def:priv_order`, `eq:priv_order`, Eq. (31),
+`main.tex:987-996`): mechanism $\mathcal{M}_i^{(2)}$ is at least as private as
 $\mathcal{M}_i^{(1)}$ when (i) $\mathrm{Im}((S_i^{(2)})^T) \subseteq \mathrm{Im}((S_i^{(1)})^T)$
 and (ii) $\Sigma_{e_i}^{(2)} \ge \mathcal{P}_i^{(2)} \Sigma_{e_i}^{(1)} \mathcal{P}_i^{(2)}$. -/
 def MorePrivate {n p m₁ m₂ : Type*} [Fintype n] [Fintype p] [Fintype m₁] [Fintype m₂]
@@ -1023,7 +1024,8 @@ theorem exists_fullRowRank_factor_of_range_transpose_le {p m₁ m₂ : Type*}
     exact sub_eq_zero.mp (hker (v₁ - v₂) hsub)
   exact ⟨P, hP_inj, hS⟩
 
-/-- **Sufficient condition for privacy ordering (Lemma 4.1, `main.tex:1061-1090`)**:
+/-- **Lemma 4.1 (Sufficient condition for privacy ordering, `eq:suff_cond_priv_order`,
+`eq:noise_relation`, `main.tex:1061-1090`)**:
 if $P$ has full row rank with $S_i^{(2)} = P S_i^{(1)}$ and
 $\Sigma_{\tilde{r}_i}^{(2)} \ge P \Sigma_{\tilde{r}_i}^{(1)} P^T$, then
 $\mathcal{M}_i^{(2)}$ is more private than $\mathcal{M}_i^{(1)}$. -/
@@ -1102,8 +1104,8 @@ theorem morePrivate_of_factor_and_noise_le {n p m₁ m₂ : Type*}
     rfl
   rwa [hleft, hright] at hconj
 
-/-- **Post-processing increases privacy (`main.tex:1099-1115`)**: if $\mathcal{M}_i^{(2)}$
-further compresses and adds independent noise to $\mathcal{M}_i^{(1)}$ via
+/-- **Lemma 4.2 (Post-processing increases privacy, `main.tex:1099-1115`)**: if
+$\mathcal{M}_i^{(2)}$ further compresses and adds independent noise to $\mathcal{M}_i^{(1)}$ via
 $S_i^{(2)} = S S_i^{(1)}$ (with $S$ full row rank) and
 $\Sigma_{\tilde{r}_i}^{(2)} = S \Sigma_{\tilde{r}_i}^{(1)} S^T + \Sigma_{n_i}$ with
 $\Sigma_{n_i} \ge 0$, then $\mathcal{M}_i^{(2)}$ is more private than $\mathcal{M}_i^{(1)}$. -/

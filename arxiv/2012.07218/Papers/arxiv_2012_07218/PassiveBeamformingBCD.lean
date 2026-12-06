@@ -82,12 +82,10 @@ standard Lean axioms:
 ## Source correspondence
 
 Anchored to `manuscript.tex` (`arXiv:2012.07218v1`):
-- `\label{Section4:passivebeamformingalgorithm}` (`problemtheta1`, `eq_problemtheta2222`,
-  `trans_prob`, `phi1_subproblem`--`phi2_subproblem`, `tab:table1`, `problemtheta12222`,
-  `problemtheta13333`): phase parameterization, Theorem 4, BCD Steps 1--3, Algorithm 1,
-  Case 2/3 specializations, and Section IV-B KKT convergence analysis.
-- `\label{appendixB}` (`appendixCCCCC1`, `eq_problemtheta2222appendix`): Appendix D proof of
-  Theorem 4.
+- Section IV (Eqs. (26)–(35), Theorem 4, Algorithm 1): phase parameterization, Theorem 4,
+  BCD Steps 1–3, Algorithm 1, Case 2/3 specializations, and Section IV-B KKT convergence
+  analysis.
+- Appendix D (Eqs. (57)–(58)): proof of Theorem 4.
 
 ## Formalization Notes
 
@@ -242,7 +240,7 @@ theorem L1_eq_denomPow1_div {N₁ N₂ : ℕ} {P : SystemParams} {C : Case1Chann
   field_simp [hU.ne', hD.ne']
 
 /-- Reciprocal identity connecting the single-ratio maximization objective
-(`eq_problemtheta2222`) to $(L_1)^{-1}$. -/
+(Eq. (27)) to $(L_1)^{-1}$. -/
 theorem fracObj1_eq_inv_L1 {N₁ N₂ : ℕ} {P : SystemParams} {C : Case1Channels N₁ N₂}
     {θU : Fin N₁ → ℂ} {θD : Fin N₂ → ℂ} (hU : 0 < C.lambdaU θU) (hD : 0 < C.lambdaD θD) :
     ‖numerAmp1 C θU θD‖ ^ 2 / denomPow1 P C θU θD = (L1 P C θU θD)⁻¹ := by
@@ -303,8 +301,8 @@ theorem quadTransformObj1_eq {N₁ N₂ : ℕ} (P : SystemParams) (C : Case1Chan
       ‖v‖ ^ 2 * denomPow1 P C (phaseVec φU) (phaseVec φD) -
         2 * (star v * numerAmp1 C (phaseVec φU) (phaseVec φD)).re := by rfl
 
-/-- **Global optimality equivalence via the complex quadratic transform.** Whenever `denomPow1`
-is strictly positive for all phase pairs,
+/-- **Theorem 4 global optimality equivalence via the complex quadratic transform
+(Theorem 4, Eqs. (27)–(28)).** Whenever `denomPow1` is strictly positive for all phase pairs,
 $(\boldsymbol{\phi}_U^*, \boldsymbol{\phi}_D^*)$ globally maximizes the fractional objective
 `‖numerAmp1‖ ^ 2 / denomPow1` if and only if $(v^*, (\boldsymbol{\phi}_U^*,
 \boldsymbol{\phi}_D^*))$ with $v^* = \text{numerAmp1} / \text{denomPow1}$ globally minimizes

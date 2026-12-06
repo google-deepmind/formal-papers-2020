@@ -27,7 +27,10 @@ Parabolic PDEs* (`FinalDraft.tex`), building directly on
   `Papers.arxiv_2012_14640.dstCoeff_eq_sineEigMatrix_mulVec`,
   `Papers.arxiv_2012_14640.dstCoeff_discreteSineMode`, `Papers.arxiv_2012_14640.dstCoeff_add`,
   `Papers.arxiv_2012_14640.dstCoeff_sub`, `Papers.arxiv_2012_14640.dstCoeff_smul`,
-  `Papers.arxiv_2012_14640.eq_sum_smul_dstCoeff`.
+  `Papers.arxiv_2012_14640.eq_sum_smul_dstCoeff`, `Papers.arxiv_2012_14640.dstModeComponent`,
+  `Papers.arxiv_2012_14640.dstModeComponent_def`,
+  `Papers.arxiv_2012_14640.dstModeComponent_apply`,
+  `Papers.arxiv_2012_14640.sum_dstModeComponent_eq`.
 * Shifted Laplacian Toeplitz (`r • T₀ - c • I`) and rational step actions:
   `Papers.arxiv_2012_14640.isSymm_shiftedLaplacianToeplitz`,
   `Papers.arxiv_2012_14640.posSemidef_neg_shiftedLaplacianToeplitz`,
@@ -48,6 +51,8 @@ Parabolic PDEs* (`FinalDraft.tex`), building directly on
   `Papers.arxiv_2012_14640.IsModalOscillationFree`,
   `Papers.arxiv_2012_14640.isModalOscillationFree_def`,
   `Papers.arxiv_2012_14640.isModalOscillationFree_iff`,
+  `Papers.arxiv_2012_14640.isModalOscillationFree_iff_modeComponent_dotProduct_nonneg`,
+  `Papers.arxiv_2012_14640.isModalOscillationFree_iff_modeComponent_spatial_nonneg`,
   `Papers.arxiv_2012_14640.fundamental_theorem_numerical_oscillations_shifted`,
   `Papers.arxiv_2012_14640.fundamental_theorem_numerical_oscillations`,
   `Papers.arxiv_2012_14640.fundamental_theorem_numerical_oscillations_of_tendsto_pow_zero`,
@@ -70,19 +75,25 @@ Parabolic PDEs* (`FinalDraft.tex`), building directly on
   `Papers.arxiv_2012_14640.crankNicolson_eig_neg_suffix`,
   `Papers.arxiv_2012_14640.crankNicolson_last_eig_neg_of_exists_neg`,
   `Papers.arxiv_2012_14640.crankNicolson_three_oscillation_witness`,
-  `Papers.arxiv_2012_14640.crankNicolson_three_smooth_initial_witness`.
+  `Papers.arxiv_2012_14640.crankNicolson_three_smooth_initial_witness`,
+  `Papers.arxiv_2012_14640.spatial_sign_alternation_without_modal_oscillation_witness`,
+  `Papers.arxiv_2012_14640.summed_pointwise_positive_despite_modal_oscillation_witness`.
 
 ## Source correspondence
 
 * `FinalDraft.tex`, Section 3 (lines 98–141):
   * Spectral expansion and DST coefficients (lines 118–125):
     `Papers.arxiv_2012_14640.dstCoeff`, `Papers.arxiv_2012_14640.eq_sum_smul_dstCoeff`,
+    `Papers.arxiv_2012_14640.dstModeComponent`,
+    `Papers.arxiv_2012_14640.sum_dstModeComponent_eq`,
     `Papers.arxiv_2012_14640.affineStepSeq_rational_spectral_expansion`,
     `Papers.arxiv_2012_14640.dstCoeff_affineStepSeq_sub`,
     `Papers.arxiv_2012_14640.affineStepSeq_shifted_spectral_expansion`,
     `Papers.arxiv_2012_14640.dstCoeff_affineStepSeq_shifted_sub`.
   * Theorem 3 (Fundamental Theorem of Numerical Oscillations, lines 100–129):
     `Papers.arxiv_2012_14640.IsModalOscillationFree`,
+    `Papers.arxiv_2012_14640.isModalOscillationFree_iff_modeComponent_dotProduct_nonneg`,
+    `Papers.arxiv_2012_14640.isModalOscillationFree_iff_modeComponent_spatial_nonneg`,
     `Papers.arxiv_2012_14640.fundamental_theorem_numerical_oscillations`,
     `Papers.arxiv_2012_14640.fundamental_theorem_numerical_oscillations_of_tendsto_pow_zero`,
     `Papers.arxiv_2012_14640.fundamental_theorem_numerical_oscillations_shifted`,
@@ -104,13 +115,30 @@ Parabolic PDEs* (`FinalDraft.tex`), building directly on
 
 ## Formalization notes
 
-None for the formalized Section 3 statements (note that Section 3.2 writes that the
-Crank–Nicolson eigenspectrum is increasing on `(-4, 0)`, whereas as a function of the scaled
-eigenvalue `r * λ_j < 0`, `(1 + x / 2) / (1 - x / 2)` is strictly increasing on all of
-`(-∞, 2)`, yielding strict antitone ordering in `j` for every `r > 0`).
+1. **Theorem 3 ("numerical oscillations are absent", lines 100–129)**: `FinalDraft.tex` leaves
+   "numerical oscillations are absent" informal in the statement of Theorem 3, and in the proof
+   (lines 124–128) characterizes it by the absence of sign-alternating powers `a_j R(r λ_j)^n` in
+   the modal expansion: *"if `R(r λ_j) < 0`, solution components will oscillate as they are being
+   powered up unless `|a_j| = 0`"*. Accordingly, `IsModalOscillationFree k u uBar` formalizes this
+   non-circularly as consecutive-step modal sign-preservation `0 ≤ dstCoeff k (u n - uBar) j *
+   dstCoeff k (u (n + 1) - uBar) j`—equivalently, consecutive-step sign-preservation of every
+   spatial eigenmode component `dstModeComponent k (u n - uBar) j m` at every spatial node `m`
+   (`isModalOscillationFree_iff_modeComponent_spatial_nonneg`). By contrast, pointwise spatial
+   sign-alternation or summed-trajectory temporal sign-alternation of `u n - uBar` is strictly
+   non-equivalent to `∀ j, 0 ≤ |a_j| * R(r λ_j)`
+   (`spatial_sign_alternation_without_modal_oscillation_witness`,
+   `summed_pointwise_positive_despite_modal_oscillation_witness`).
+2. **Theorem 3 stability assumption (lines 115–118)**: the source proof uses `M^n → 0` to
+   identify `uBar = (I - M)⁻¹ *ᵥ B`. `fundamental_theorem_numerical_oscillations` holds for any
+   steady state satisfying `M *ᵥ uBar + B = uBar`, and
+   `fundamental_theorem_numerical_oscillations_of_tendsto_pow_zero` specializes it under `M^n → 0`.
+3. **Section 3.2 Crank–Nicolson monotonicity interval (line 138)**: the paper writes that the
+   Crank–Nicolson eigenspectrum is increasing on `(-4, 0)`, whereas as a function of the scaled
+   eigenvalue `r * λ_j < 0`, `(1 + x / 2) / (1 - x / 2)` is strictly increasing on all of
+   `(-∞, 2)`, yielding strict antitone ordering in `j` for every `r > 0`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set
 open scoped Matrix
@@ -124,7 +152,7 @@ section DiscreteSineTransform
 /-- The `j`-th discrete finite sine transform (DST) coefficient
 `a_j = x_j ⬝ᵥ v` of a vector `v : Fin k → ℝ` against the `j`-th discrete sine mode
 `Matrix.discreteSineMode k j`. -/
-noncomputable def dstCoeff (k : ℕ) (v : Fin k → ℝ) (j : Fin k) : ℝ :=
+@[expose] noncomputable def dstCoeff (k : ℕ) (v : Fin k → ℝ) (j : Fin k) : ℝ :=
   dotProduct (Matrix.discreteSineMode k j) v
 
 /-- Definitional unfolding of `Papers.arxiv_2012_14640.dstCoeff`. -/
@@ -193,6 +221,33 @@ theorem eq_sum_smul_dstCoeff (k : ℕ) (v : Fin k → ℝ) :
   rw [Matrix.mulVec, dotProduct, Finset.sum_apply]
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   rw [Pi.smul_apply, smul_eq_mul, sineEigMatrix_apply, dstCoeff_eq_sineEigMatrix_mulVec, mul_comm]
+
+/-- The `j`-th spatial eigenmode solution component of a vector `v : Fin k → ℝ`:
+`dstModeComponent k v j = (2 / (k + 1)) • (dstCoeff k v j • Matrix.discreteSineMode k j)`. -/
+@[expose] noncomputable def dstModeComponent (k : ℕ) (v : Fin k → ℝ) (j : Fin k) : Fin k → ℝ :=
+  (2 / ((k : ℝ) + 1)) • (dstCoeff k v j • Matrix.discreteSineMode k j)
+
+/-- Definitional unfolding of `Papers.arxiv_2012_14640.dstModeComponent`. -/
+theorem dstModeComponent_def (k : ℕ) (v : Fin k → ℝ) (j : Fin k) :
+    dstModeComponent k v j =
+      (2 / ((k : ℝ) + 1)) • (dstCoeff k v j • Matrix.discreteSineMode k j) :=
+  rfl
+
+/-- Evaluation formula for `Papers.arxiv_2012_14640.dstModeComponent`. -/
+@[simp, grind =]
+theorem dstModeComponent_apply (k : ℕ) (v : Fin k → ℝ) (j m : Fin k) :
+    dstModeComponent k v j m =
+      (2 / ((k : ℝ) + 1)) * (dstCoeff k v j * Matrix.discreteSineMode k j m) :=
+  rfl
+
+/-- Every vector `v : Fin k → ℝ` is the sum of its spatial eigenmode solution components. -/
+theorem sum_dstModeComponent_eq (k : ℕ) (v : Fin k → ℝ) :
+    (∑ j : Fin k, dstModeComponent k v j) = v := by
+  have hsum : (∑ j : Fin k, dstModeComponent k v j) =
+      (2 / ((k : ℝ) + 1)) • ∑ j : Fin k, dstCoeff k v j • Matrix.discreteSineMode k j := by
+    rw [Finset.smul_sum]
+    rfl
+  rw [hsum, ← eq_sum_smul_dstCoeff k v]
 
 end DiscreteSineTransform
 
@@ -446,7 +501,7 @@ section FundamentalTheorem
 relative to a steady state `uBar : Fin k → ℝ` if no discrete sine transform mode reverses sign
 between consecutive steps: `0 ≤ dstCoeff k (u n - uBar) j * dstCoeff k (u (n + 1) - uBar) j`
 for all modes `j : Fin k` and all steps `n : ℕ`. -/
-def IsModalOscillationFree (k : ℕ) (u : ℕ → Fin k → ℝ) (uBar : Fin k → ℝ) : Prop :=
+@[expose] def IsModalOscillationFree (k : ℕ) (u : ℕ → Fin k → ℝ) (uBar : Fin k → ℝ) : Prop :=
   ∀ j : Fin k, ∀ n : ℕ, 0 ≤ dstCoeff k (u n - uBar) j * dstCoeff k (u (n + 1) - uBar) j
 
 /-- Definitional unfolding of `Papers.arxiv_2012_14640.IsModalOscillationFree`. -/
@@ -461,6 +516,57 @@ theorem isModalOscillationFree_iff {k : ℕ} {u : ℕ → Fin k → ℝ} {uBar :
     IsModalOscillationFree k u uBar ↔
       ∀ j : Fin k, ∀ n : ℕ, 0 ≤ dstCoeff k (u n - uBar) j * dstCoeff k (u (n + 1) - uBar) j :=
   Iff.rfl
+
+/-- `IsModalOscillationFree k u uBar` holds if and only if consecutive spatial eigenmode
+solution components `dstModeComponent k (u n - uBar) j` and
+`dstModeComponent k (u (n + 1) - uBar) j` have nonnegative Euclidean inner product for every mode
+`j` and step `n`. -/
+theorem isModalOscillationFree_iff_modeComponent_dotProduct_nonneg
+    {k : ℕ} {u : ℕ → Fin k → ℝ} {uBar : Fin k → ℝ} :
+    IsModalOscillationFree k u uBar ↔
+      ∀ j : Fin k, ∀ n : ℕ,
+        0 ≤ dotProduct (dstModeComponent k (u n - uBar) j)
+          (dstModeComponent k (u (n + 1) - uBar) j) := by
+  have hk_pos : (0 : ℝ) < 2 / ((k : ℝ) + 1) := by positivity
+  have hdot : ∀ (j : Fin k) (n : ℕ),
+      dotProduct (dstModeComponent k (u n - uBar) j)
+          (dstModeComponent k (u (n + 1) - uBar) j) =
+        (2 / ((k : ℝ) + 1)) *
+          (dstCoeff k (u n - uBar) j * dstCoeff k (u (n + 1) - uBar) j) := by
+    intro j n
+    rw [dstModeComponent_def, dstModeComponent_def, dotProduct_smul, smul_dotProduct,
+      dotProduct_smul, smul_dotProduct, Matrix.dotProduct_discreteSineMode_self]
+    simp only [smul_eq_mul]
+    have hk_ne : ((k : ℝ) + 1) ≠ 0 := by positivity
+    field_simp [hk_ne]
+  simp only [isModalOscillationFree_iff, hdot]
+  refine forall₂_congr fun j n ↦ ?_
+  exact ⟨fun h ↦ mul_nonneg hk_pos.le h, fun h ↦ nonneg_of_mul_nonneg_right h hk_pos⟩
+
+/-- `IsModalOscillationFree k u uBar` holds if and only if for every eigenmode `j`, step `n`,
+and spatial grid node `m`, the `j`-th spatial solution component
+`dstModeComponent k (u n - uBar) j m` does not reverse sign between step `n` and step `n + 1`. -/
+theorem isModalOscillationFree_iff_modeComponent_spatial_nonneg
+    {k : ℕ} {u : ℕ → Fin k → ℝ} {uBar : Fin k → ℝ} :
+    IsModalOscillationFree k u uBar ↔
+      ∀ j : Fin k, ∀ n : ℕ, ∀ m : Fin k,
+        0 ≤ dstModeComponent k (u n - uBar) j m *
+          dstModeComponent k (u (n + 1) - uBar) j m := by
+  constructor
+  · intro h j n m
+    have hj := isModalOscillationFree_iff.mp h j n
+    have hprod :
+        dstModeComponent k (u n - uBar) j m * dstModeComponent k (u (n + 1) - uBar) j m =
+          ((2 / ((k : ℝ) + 1)) * Matrix.discreteSineMode k j m) ^ 2 *
+            (dstCoeff k (u n - uBar) j * dstCoeff k (u (n + 1) - uBar) j) := by
+      simp only [dstModeComponent_apply]
+      ring
+    rw [hprod]
+    exact mul_nonneg (sq_nonneg _) hj
+  · intro h
+    refine isModalOscillationFree_iff_modeComponent_dotProduct_nonneg.mpr fun j n ↦ ?_
+    rw [dotProduct]
+    exact Finset.sum_nonneg fun m _ ↦ h j n m
 
 private lemma forall_pow_mul_nonneg_iff_abs_mul_nonneg (a R : ℝ) :
     (∀ n : ℕ, 0 ≤ (a * R ^ n) * (a * R ^ (n + 1))) ↔ 0 ≤ |a| * R := by
@@ -934,6 +1040,207 @@ theorem crankNicolson_three_smooth_initial_witness :
   · dsimp only [u₀]
     rw [sub_zero, dstCoeff_discreteSineMode]
     norm_num
+
+private lemma discreteSineMode_three_zero_pos (m : Fin 3) :
+    0 < Matrix.discreteSineMode 3 0 m := by
+  rw [Matrix.discreteSineMode_apply]
+  refine Real.sin_pos_of_pos_of_lt_pi ?_ ?_
+  · positivity
+  · rw [div_lt_iff₀ (by positivity)]
+    have hm : (((m.1 + 1) * ((0 : Fin 3).1 + 1) : ℕ) : ℝ) < ((3 : ℕ) : ℝ) + 1 := by
+      exact_mod_cast (by omega : (m.1 + 1) * ((0 : Fin 3).1 + 1) < 4)
+    nlinarith [mul_lt_mul_of_pos_right hm Real.pi_pos]
+
+/-- **Spatial sign-alternation without modal oscillation (`k = 3`, Backward Euler at `r = 1`)**:
+for `u₀ = Matrix.discreteSineMode 3 2` and `B = 0, uBar = 0`, all FTNO inequalities
+`0 ≤ |a_j| * R(r λ_j)` hold and the trajectory is `IsModalOscillationFree`, yet the solution
+alternates sign spatially between adjacent nodes `0` and `1` at every time step `n`. -/
+theorem spatial_sign_alternation_without_modal_oscillation_witness :
+    let M := rationalStepMatrix 1 backwardEulerDenom ((1 : ℝ) • laplacianToeplitz 3)
+    let u₀ : Fin 3 → ℝ := Matrix.discreteSineMode 3 2
+    let u := affineStepSeq M 0 u₀
+    (∀ j : Fin 3, 0 ≤ |dstCoeff 3 (u₀ - 0) j| *
+        ((1 : Polynomial ℝ).eval ((1 : ℝ) * laplacianToeplitzEig 3 j) *
+          (backwardEulerDenom.eval ((1 : ℝ) * laplacianToeplitzEig 3 j))⁻¹)) ∧
+      IsModalOscillationFree 3 u 0 ∧
+      ∀ n : ℕ, (u n - 0) 0 * (u n - 0) 1 < 0 := by
+  intro M u₀ u
+  have hr : (0 : ℝ) ≤ 1 := by norm_num
+  have hpsd : (-((1 : ℝ) • laplacianToeplitz 3)).PosSemidef := by
+    simpa only [zero_smul, sub_zero] using
+      posSemidef_neg_shiftedLaplacianToeplitz (k := 3) hr le_rfl
+  have hq := isUnit_aeval_backwardEulerDenom hpsd
+  have huBar : M *ᵥ 0 + 0 = 0 := by simp [M]
+  have hfree : IsModalOscillationFree 3 u 0 :=
+    isModalOscillationFree_backwardEuler hr huBar
+  have hftno := (fundamental_theorem_numerical_oscillations hq huBar).mp hfree
+  refine ⟨hftno, hfree, fun n ↦ ?_⟩
+  have hMpow : (M ^ n) *ᵥ u₀ =
+      (backwardEulerEval ((1 : ℝ) * laplacianToeplitzEig 3 2) ^ n) • u₀ := by
+    have heig := mulVec_pow_rationalStepMatrix_laplacianToeplitz (p := 1) hq (2 : Fin 3) n
+    simpa only [M, Polynomial.eval_one, one_mul, backwardEulerDenom_eval,
+      ← backwardEulerEval_def] using heig
+  have hun : u n - 0 = (backwardEulerEval ((1 : ℝ) * laplacianToeplitzEig 3 2) ^ n) • u₀ := by
+    dsimp only [u]
+    rw [affineStepSeq_sub_steadyState huBar n, sub_zero, hMpow]
+  have hx0_pos := discreteSineMode_three_zero_pos 0
+  have hx1_pos := discreteSineMode_three_zero_pos 1
+  have hu0_eq : u₀ 0 = Matrix.discreteSineMode 3 0 0 := by
+    have hrev := discreteSineMode_rev 3 0 (0 : Fin 3)
+    have hrev2 : Fin.rev (0 : Fin 3) = 2 := by decide
+    rw [hrev2] at hrev
+    simpa [u₀] using hrev.symm
+  have hu1_eq : u₀ 1 = -Matrix.discreteSineMode 3 0 1 := by
+    have hrev := discreteSineMode_rev 3 1 (0 : Fin 3)
+    have hrev2 : Fin.rev (0 : Fin 3) = 2 := by decide
+    rw [hrev2] at hrev
+    dsimp only [u₀]
+    rw [hrev]
+    norm_num
+  have heig_pos : 0 < backwardEulerEval ((1 : ℝ) * laplacianToeplitzEig 3 2) := by
+    apply backwardEulerEval_pos
+    have hlam : laplacianToeplitzEig 3 2 ≤ 0 := (laplacianToeplitzEig_neg 3 2).le
+    nlinarith
+  have hpow_pos : 0 < backwardEulerEval ((1 : ℝ) * laplacianToeplitzEig 3 2) ^ n :=
+    pow_pos heig_pos n
+  rw [hun]
+  simp only [Pi.smul_apply, smul_eq_mul, hu0_eq, hu1_eq]
+  nlinarith [sq_pos_of_pos hpow_pos, mul_pos hx0_pos hx1_pos]
+
+/-- **Summed pointwise temporal positivity despite modal oscillation (`k = 3`, Forward Euler at
+`r = 3 / 8`)**: for `u₀ = 10 • discreteSineMode 3 0 + discreteSineMode 3 2` and `B = 0, uBar = 0`,
+mode `2` violates FTNO (`|a_2| * R(r λ_2) < 0`) and `¬ IsModalOscillationFree 3 u 0`, yet the
+summed solution `u n m` stays strictly positive at every spatial node `m` and every step `n`
+(so `0 < (u n - 0) m * (u (n + 1) - 0) m` everywhere). -/
+theorem summed_pointwise_positive_despite_modal_oscillation_witness :
+    let M := rationalStepMatrix (taylorPoly 1) 1 ((3 / 8 : ℝ) • laplacianToeplitz 3)
+    let u₀ : Fin 3 → ℝ := (10 : ℝ) • Matrix.discreteSineMode 3 0 + Matrix.discreteSineMode 3 2
+    let u := affineStepSeq M 0 u₀
+    |dstCoeff 3 (u₀ - 0) 2| *
+        ((taylorPoly 1).eval ((3 / 8 : ℝ) * laplacianToeplitzEig 3 2) *
+          ((1 : Polynomial ℝ).eval ((3 / 8 : ℝ) * laplacianToeplitzEig 3 2))⁻¹) < 0 ∧
+      ¬ IsModalOscillationFree 3 u 0 ∧
+      (∀ (n : ℕ) (m : Fin 3), 0 < u n m) ∧
+      ∀ (n : ℕ) (m : Fin 3), 0 < (u n - 0) m * (u (n + 1) - 0) m := by
+  intro M u₀ u
+  have hq : IsUnit (Polynomial.aeval ((3 / 8 : ℝ) • laplacianToeplitz 3) (1 : Polynomial ℝ)) := by
+    rw [map_one]
+    exact isUnit_one
+  have huBar : M *ᵥ 0 + 0 = 0 := by simp [M]
+  have hlam2_lt : laplacianToeplitzEig 3 2 < -3 := by
+    rw [laplacianToeplitzEig_eq]
+    have hpi3 : Real.pi / 3 < ((2 + 1 : ℝ) * Real.pi) / (2 * ((3 : ℝ) + 1)) := by
+      nlinarith [Real.pi_pos]
+    have hpi2 : ((2 + 1 : ℝ) * Real.pi) / (2 * ((3 : ℝ) + 1)) < Real.pi / 2 := by
+      nlinarith [Real.pi_pos]
+    have hmem1 : Real.pi / 3 ∈ Set.Icc (-(Real.pi / 2)) (Real.pi / 2) := by
+      constructor <;> linarith [Real.pi_pos]
+    have hmem2 : ((2 + 1 : ℝ) * Real.pi) / (2 * ((3 : ℝ) + 1)) ∈
+        Set.Icc (-(Real.pi / 2)) (Real.pi / 2) := by
+      constructor <;> linarith [Real.pi_pos]
+    have hsin : Real.sqrt 3 / 2 <
+        Real.sin (((2 + 1 : ℝ) * Real.pi) / (2 * ((3 : ℝ) + 1))) := by
+      rw [← Real.sin_pi_div_three]
+      exact Real.strictMonoOn_sin hmem1 hmem2 hpi3
+    have hsq : 3 / 4 < Real.sin (((2 + 1 : ℝ) * Real.pi) / (2 * ((3 : ℝ) + 1))) ^ 2 := by
+      have hpos : 0 < Real.sqrt 3 / 2 := by positivity
+      have hsq_lt : (Real.sqrt 3 / 2) ^ 2 <
+          Real.sin (((2 + 1 : ℝ) * Real.pi) / (2 * ((3 : ℝ) + 1))) ^ 2 := by
+        nlinarith
+      have hsqrt : (Real.sqrt 3 / 2) ^ 2 = 3 / 4 := by
+        rw [div_pow, Real.sq_sqrt (by norm_num)]
+        norm_num
+      linarith
+    have hcoe : ((2 : Fin 3).1 : ℝ) = 2 := by norm_num
+    rw [hcoe]
+    linarith
+  have hlam2_gt : -4 < laplacianToeplitzEig 3 2 := laplacianToeplitzEig_gt_neg_four 3 2
+  have hadd : laplacianToeplitzEig 3 0 + laplacianToeplitzEig 3 2 = -4 := by
+    have h := laplacianToeplitzEig_add_rev 3 0
+    have hrev : Fin.rev (0 : Fin 3) = 2 := by decide
+    rwa [hrev] at h
+  have hlam0_gt : -1 < laplacianToeplitzEig 3 0 := by linarith
+  have hlam0_lt : laplacianToeplitzEig 3 0 < 0 := laplacianToeplitzEig_neg 3 0
+  let e0 : ℝ := (taylorPoly 1).eval ((3 / 8 : ℝ) * laplacianToeplitzEig 3 0)
+  let e2 : ℝ := (taylorPoly 1).eval ((3 / 8 : ℝ) * laplacianToeplitzEig 3 2)
+  have he0_def : e0 = 1 + (3 / 8 : ℝ) * laplacianToeplitzEig 3 0 := by
+    simp [e0, taylorPoly_one, Polynomial.eval_add, Polynomial.eval_one, Polynomial.eval_X]
+  have he2_def : e2 = 1 + (3 / 8 : ℝ) * laplacianToeplitzEig 3 2 := by
+    simp [e2, taylorPoly_one, Polynomial.eval_add, Polynomial.eval_one, Polynomial.eval_X]
+  have he0_gt : 5 / 8 < e0 := by linarith
+  have he2_neg : e2 < 0 := by linarith
+  have he2_gt : -1 / 2 < e2 := by linarith
+  have ha2 : dstCoeff 3 (u₀ - 0) 2 = 2 := by
+    dsimp only [u₀]
+    rw [sub_zero, dstCoeff_add, dstCoeff_smul, dstCoeff_discreteSineMode,
+      dstCoeff_discreteSineMode]
+    norm_num
+  have hneg2 : |dstCoeff 3 (u₀ - 0) 2| *
+      ((taylorPoly 1).eval ((3 / 8 : ℝ) * laplacianToeplitzEig 3 2) *
+        ((1 : Polynomial ℝ).eval ((3 / 8 : ℝ) * laplacianToeplitzEig 3 2))⁻¹) < 0 := by
+    rw [ha2, Polynomial.eval_one, inv_one, mul_one]
+    norm_num
+    linarith [show (taylorPoly 1).eval ((3 / 8 : ℝ) * laplacianToeplitzEig 3 2) < 0 from he2_neg]
+  have hnotfree : ¬ IsModalOscillationFree 3 u 0 := by
+    intro hfree
+    have hcond := (fundamental_theorem_numerical_oscillations hq huBar).mp hfree 2
+    linarith
+  have hpos_all : ∀ (n : ℕ) (m : Fin 3), 0 < u n m := by
+    intro n m
+    have hun : u n = (10 : ℝ) • ((e0 ^ n) • Matrix.discreteSineMode 3 0) +
+        (e2 ^ n) • Matrix.discreteSineMode 3 2 := by
+      dsimp only [u]
+      have hsub := affineStepSeq_sub_steadyState (u₀ := u₀) huBar n
+      rw [sub_zero] at hsub
+      rw [hsub]
+      dsimp only [u₀]
+      rw [sub_zero, Matrix.mulVec_add, Matrix.mulVec_smul]
+      have hpow0 : (M ^ n) *ᵥ Matrix.discreteSineMode 3 0 =
+          e0 ^ n • Matrix.discreteSineMode 3 0 := by
+        simpa [M, e0, Polynomial.eval_one, inv_one, mul_one] using
+          mulVec_pow_rationalStepMatrix_laplacianToeplitz hq 0 n
+      have hpow2 : (M ^ n) *ᵥ Matrix.discreteSineMode 3 2 =
+          e2 ^ n • Matrix.discreteSineMode 3 2 := by
+        simpa [M, e2, Polynomial.eval_one, inv_one, mul_one] using
+          mulVec_pow_rationalStepMatrix_laplacianToeplitz hq 2 n
+      rw [hpow0, hpow2]
+    have hrev_mode : Matrix.discreteSineMode 3 2 m =
+        (-1 : ℝ) ^ (m.1 + 2) * Matrix.discreteSineMode 3 0 m := by
+      have hrev := discreteSineMode_rev 3 m (0 : Fin 3)
+      have hrev2 : Fin.rev (0 : Fin 3) = 2 := by decide
+      rw [hrev2] at hrev
+      have hsq : (-1 : ℝ) ^ (m.1 + 2) * (-1 : ℝ) ^ (m.1 + 2) = 1 := by
+        rw [← pow_add, ← two_mul]
+        simp
+      calc
+        Matrix.discreteSineMode 3 2 m
+            = 1 * Matrix.discreteSineMode 3 2 m := (one_mul _).symm
+        _ = (-1 : ℝ) ^ (m.1 + 2) *
+              ((-1 : ℝ) ^ (m.1 + 2) * Matrix.discreteSineMode 3 2 m) := by
+              rw [← mul_assoc, hsq]
+        _ = (-1 : ℝ) ^ (m.1 + 2) * Matrix.discreteSineMode 3 0 m := by rw [← hrev]
+    have hxm_pos := discreteSineMode_three_zero_pos m
+    have habs_le : |e2| ≤ e0 := abs_le.mpr ⟨by linarith, by linarith⟩
+    have hpow_le : |e2 ^ n| ≤ e0 ^ n := by
+      rw [abs_pow]
+      exact pow_le_pow_left₀ (abs_nonneg _) habs_le n
+    have he0_pow_pos : 0 < e0 ^ n := pow_pos (by linarith) n
+    have hcoef_pos : 0 < 10 * e0 ^ n + (-1 : ℝ) ^ (m.1 + 2) * e2 ^ n := by
+      have hneg_pow : |(-1 : ℝ) ^ (m.1 + 2) * e2 ^ n| ≤ e0 ^ n := by
+        rw [abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul]
+        exact hpow_le
+      linarith [(abs_le.mp hneg_pow).1]
+    rw [hun]
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, hrev_mode]
+    have hfac : 10 * (e0 ^ n * Matrix.discreteSineMode 3 0 m) +
+        e2 ^ n * ((-1 : ℝ) ^ (m.1 + 2) * Matrix.discreteSineMode 3 0 m) =
+        (10 * e0 ^ n + (-1 : ℝ) ^ (m.1 + 2) * e2 ^ n) * Matrix.discreteSineMode 3 0 m := by
+      ring
+    rw [hfac]
+    exact mul_pos hcoef_pos hxm_pos
+  refine ⟨hneg2, hnotfree, hpos_all, fun n m ↦ ?_⟩
+  simp only [Pi.sub_apply, Pi.zero_apply, sub_zero]
+  exact mul_pos (hpos_all n m) (hpos_all (n + 1) m)
 
 end Witness
 

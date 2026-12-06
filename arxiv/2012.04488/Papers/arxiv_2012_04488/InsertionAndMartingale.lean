@@ -17,15 +17,15 @@ import TauCeti.MeasureTheory.Integral.Pi
 import TauCeti.Probability.Moments.Azuma
 
 /-!
-# Insertion Bounds, Variance Estimate, and Martingale MGF Induction (`\label{eq:var}`)
+# Insertion Bounds, Variance Estimate, and Martingale MGF Induction (Eq. (4))
 
-This module provides the geometric insertion estimates (`\label{eq:ref1}`), variance proxy sum
-bound (`\label{eq:var}`), and inductive Doob-martingale exponential-moment bounds underlying
-Theorem 3.3 (`\label{thm:strong}`, lines 335–369) and the general-domain / general-distribution
-remarks (lines 263–265 and 351–359) of Sandeep Silwal, *A Concentration Inequality for the
-Facility Location Problem* (`arXiv:2012.04488v2`):
+This module provides the geometric insertion estimates (Eq. (3)), variance proxy sum bound
+(Eq. (4)), and inductive Doob-martingale exponential-moment bounds underlying Theorem 3.3
+(`main.tex:330–369`) and the general-domain / general-distribution remarks
+(`main.tex:263–265, 351–359`) of Sandeep Silwal, *A Concentration Inequality for the Facility
+Location Problem* (`arXiv:2012.04488v2`):
 
-1. **One-Point Insertion and Single-Coordinate Replacement Bounds (`\label{eq:ref1}`)**:
+1. **One-Point Insertion and Single-Coordinate Replacement Bounds (Eq. (3))**:
    - General-domain (`{d : ℕ}`, `D : Set (EuclideanSpace ℝ (Fin d))`):
      `indexedFacilityLocationCostIn_le_insert`, `indexedFacilityLocationCostIn_insert_le`,
      `facilityLocationSetCostIn_insert_le`, `facilityLocationCostIn_cons_le`,
@@ -33,14 +33,14 @@ Facility Location Problem* (`arXiv:2012.04488v2`):
    - Unit-square specializations (`indexedFacilityLocationCost_le_insert`,
      `indexedFacilityLocationCost_insert_le`, `facilityLocationSetCost_insert_le`,
      `facilityLocationCost_cons_le`, `facilityLocationCost_sub_update_le`).
-2. **Variance Proxy Bound (`\label{eq:var}`) and Prefix-Oscillation Martingale MGF**:
+2. **Variance Proxy Bound (Eq. (4)) and Prefix-Oscillation Martingale MGF**:
    - `rpow_neg_two_thirds_le_three_mul_sub`,
      `sum_rpow_neg_two_thirds_le`: $\sum_{i=0}^{n-1} (i + 1)^{-2/3} \le 3 n^{1/3}$.
    - `integral_exp_mul_sub_integral_le_of_prefix_osc` and
      `integral_exp_mul_sub_integral_le_of_prefix_osc_iid`: general Doob-martingale exponential
      moment bounds for measurable functions bounded on `D^m` under prefix conditional-expectation
      oscillations `φ s` (without requiring `MeasurableSet D`).
-3. **General-Domain Independent & I.I.D. Martingale Concentration (lines 263–265, 351–359)**:
+3. **General-Domain Independent & I.I.D. Martingale Concentration (`main.tex:263–265, 351–359`)**:
    - Arbitrary independent (`μ`) and i.i.d. (`ν`) bounds on `D`:
      `integral_exp_mul_facilityLocationCostIn_sub_expectation_le_indep`,
      `strong_concentration_general_domain_indep_upper_tail`, `_lower_tail`,
@@ -52,48 +52,48 @@ Facility Location Problem* (`arXiv:2012.04488v2`):
 
 ## Main declarations
 
-* `Papers.«arxiv-2012.04488».indexedFacilityLocationCostIn_le_insert`,
-  `Papers.«arxiv-2012.04488».indexedFacilityLocationCostIn_insert_le`,
-  `Papers.«arxiv-2012.04488».facilityLocationSetCostIn_insert_le`,
-  `Papers.«arxiv-2012.04488».facilityLocationCostIn_cons_le`,
-  `Papers.«arxiv-2012.04488».facilityLocationCostIn_sub_update_le`,
-  `Papers.«arxiv-2012.04488».pointRadius_cons_succ_le`
-* `Papers.«arxiv-2012.04488».indexedFacilityLocationCost_le_insert`,
-  `Papers.«arxiv-2012.04488».indexedFacilityLocationCost_insert_le`,
-  `Papers.«arxiv-2012.04488».facilityLocationSetCost_insert_le`,
-  `Papers.«arxiv-2012.04488».facilityLocationCost_cons_le`,
-  `Papers.«arxiv-2012.04488».facilityLocationCost_sub_update_le`
-* `Papers.«arxiv-2012.04488».rpow_neg_two_thirds_le_three_mul_sub`,
-  `Papers.«arxiv-2012.04488».sum_rpow_neg_two_thirds_le`
-* `Papers.«arxiv-2012.04488».integral_exp_mul_sub_integral_le_of_prefix_osc`,
-  `Papers.«arxiv-2012.04488».integral_exp_mul_sub_integral_le_of_prefix_osc_iid`
-* `Papers.«arxiv-2012.04488».integral_exp_mul_facilityLocationCostIn_sub_expectation_le_indep`,
-  `Papers.«arxiv-2012.04488».strong_concentration_general_domain_indep_upper_tail`,
-  `Papers.«arxiv-2012.04488».strong_concentration_general_domain_indep_lower_tail`,
-  `Papers.«arxiv-2012.04488».strong_concentration_general_domain_indep`
-* `Papers.«arxiv-2012.04488».integral_exp_mul_facilityLocationCostIn_sub_expectation_le_iid`,
-  `Papers.«arxiv-2012.04488».strong_concentration_general_domain_iid_upper_tail`,
-  `Papers.«arxiv-2012.04488».strong_concentration_general_domain_iid_lower_tail`,
-  `Papers.«arxiv-2012.04488».strong_concentration_general_domain_iid`
-* `Papers.«arxiv-2012.04488».integral_exp_mul_sub_integral_le_of_pointRadius_diff_iid`,
-  `Papers.«arxiv-2012.04488».integral_exp_mul_facilityLocationCost_sub_expectation_le_iid`,
-  `Papers.«arxiv-2012.04488».strong_concentration_general_iid_upper_tail`,
-  `Papers.«arxiv-2012.04488».strong_concentration_general_iid_lower_tail`,
-  `Papers.«arxiv-2012.04488».strong_concentration_general_iid`
+* `Papers.arxiv_2012_04488.indexedFacilityLocationCostIn_le_insert`,
+  `Papers.arxiv_2012_04488.indexedFacilityLocationCostIn_insert_le`,
+  `Papers.arxiv_2012_04488.facilityLocationSetCostIn_insert_le`,
+  `Papers.arxiv_2012_04488.facilityLocationCostIn_cons_le`,
+  `Papers.arxiv_2012_04488.facilityLocationCostIn_sub_update_le`,
+  `Papers.arxiv_2012_04488.pointRadius_cons_succ_le`
+* `Papers.arxiv_2012_04488.indexedFacilityLocationCost_le_insert`,
+  `Papers.arxiv_2012_04488.indexedFacilityLocationCost_insert_le`,
+  `Papers.arxiv_2012_04488.facilityLocationSetCost_insert_le`,
+  `Papers.arxiv_2012_04488.facilityLocationCost_cons_le`,
+  `Papers.arxiv_2012_04488.facilityLocationCost_sub_update_le`
+* `Papers.arxiv_2012_04488.rpow_neg_two_thirds_le_three_mul_sub`,
+  `Papers.arxiv_2012_04488.sum_rpow_neg_two_thirds_le`
+* `Papers.arxiv_2012_04488.integral_exp_mul_sub_integral_le_of_prefix_osc`,
+  `Papers.arxiv_2012_04488.integral_exp_mul_sub_integral_le_of_prefix_osc_iid`
+* `Papers.arxiv_2012_04488.integral_exp_mul_facilityLocationCostIn_sub_expectation_le_indep`,
+  `Papers.arxiv_2012_04488.strong_concentration_general_domain_indep_upper_tail`,
+  `Papers.arxiv_2012_04488.strong_concentration_general_domain_indep_lower_tail`,
+  `Papers.arxiv_2012_04488.strong_concentration_general_domain_indep`
+* `Papers.arxiv_2012_04488.integral_exp_mul_facilityLocationCostIn_sub_expectation_le_iid`,
+  `Papers.arxiv_2012_04488.strong_concentration_general_domain_iid_upper_tail`,
+  `Papers.arxiv_2012_04488.strong_concentration_general_domain_iid_lower_tail`,
+  `Papers.arxiv_2012_04488.strong_concentration_general_domain_iid`
+* `Papers.arxiv_2012_04488.integral_exp_mul_sub_integral_le_of_pointRadius_diff_iid`,
+  `Papers.arxiv_2012_04488.integral_exp_mul_facilityLocationCost_sub_expectation_le_iid`,
+  `Papers.arxiv_2012_04488.strong_concentration_general_iid_upper_tail`,
+  `Papers.arxiv_2012_04488.strong_concentration_general_iid_lower_tail`,
+  `Papers.arxiv_2012_04488.strong_concentration_general_iid`
 
 ## Source correspondence
 
 * `main.tex` (`arXiv:2012.04488v2`):
-  - `\label{eq:ref1}`, `\label{eq:var}`, and `\label{thm:strong}` (Theorem 3.3, lines 335–369):
-    insertion and replacement bounds, variance proxy estimate `sum_rpow_neg_two_thirds_le`,
-    and Doob-martingale exponential-moment induction.
-  - General-domain and general-distribution remarks (lines 263–265 and 351–359):
+  - Eq. (3) (`main.tex:336–338`), Eq. (4) (`main.tex:362–364`), and Theorem 3.3
+    (`main.tex:330–369`): insertion and replacement bounds, variance proxy estimate
+    `sum_rpow_neg_two_thirds_le`, and Doob-martingale exponential-moment induction.
+  - General-domain and general-distribution remarks (`main.tex:263–265, 351–359`):
     `integral_exp_mul_sub_integral_le_of_prefix_osc`,
     `strong_concentration_general_domain_indep`, `strong_concentration_general_domain_iid`.
 
 ## Formalization Notes
 
-See `Papers/arxiv-2012.04488/README.md` and `Papers/arxiv-2012.04488/PrefactorCounterexamples.lean`
+See `Papers/arxiv_2012_04488/README.md` and `Papers/arxiv_2012_04488/PrefactorCounterexamples.lean`
 (Theorem 3.3 omits the front factor `2` in `exp(-t^2 / sum f(i))` for small `t > 0`; it holds with
 prefactor `2` for all `t ≥ 0` and with prefactor `1` in the large-deviation regime).
 -/
@@ -109,7 +109,7 @@ private lemma norm_sub_triangle {d : ℕ} (x y z : EuclideanSpace ℝ (Fin d)) :
     ‖x - z‖ ≤ ‖x - y‖ + ‖y - z‖ := by
   simpa [sub_add_sub_cancel] using norm_add_le (x - y) (y - z)
 
-/-! ### 1. One-Point Insertion and Single-Coordinate Replacement Bounds (`\label{eq:ref1}`) -/
+/-! ### 1. One-Point Insertion and Single-Coordinate Replacement Bounds (Eq. (3)) -/
 
 section InsertionBounds
 
@@ -216,7 +216,7 @@ theorem indexedFacilityLocationCost_le_insert [DecidableEq ι] (I : Finset ι)
   rw [indexedFacilityLocationCost_eq_in, indexedFacilityLocationCost_eq_in]
   exact indexedFacilityLocationCostIn_le_insert unitSquare_nonempty I i X
 
-/-- One-point insertion bound (`\label{eq:ref1}`) for `indexedFacilityLocationCostIn` over an
+/-- One-point insertion bound (Eq. (3)) for `indexedFacilityLocationCostIn` over an
 arbitrary domain `D ⊆ ℝ^d`: for any index set `I`, index `i`, and point configuration `X` with
 `∀ j ∈ insert i I, X j ∈ D`,
 $C(I \cup \{i\}) \le C(I) + 19 r_{X_i}^{I \cup \{i\}}$. -/
@@ -329,7 +329,7 @@ theorem indexedFacilityLocationCost_insert_le [DecidableEq ι] (I : Finset ι) (
   rw [indexedFacilityLocationCost_eq_in, indexedFacilityLocationCost_eq_in]
   exact indexedFacilityLocationCostIn_insert_le I i hX
 
-/-- One-point insertion bound (`\label{eq:ref1}`) for finite point sets over an arbitrary domain
+/-- One-point insertion bound (Eq. (3)) for finite point sets over an arbitrary domain
 `D ⊆ ℝ^d`: for `S ⊆ D` and `p ∈ D`,
 $C(S \cup \{p\}) \le C(S) + 19 r_p^{S \cup \{p\}}$. -/
 theorem facilityLocationSetCostIn_insert_le {d : ℕ}
@@ -356,7 +356,7 @@ theorem facilityLocationSetCost_insert_le
   rw [facilityLocationSetCost_eq_in, facilityLocationSetCost_eq_in]
   exact facilityLocationSetCostIn_insert_le hS hp
 
-/-- One-point insertion bound (`\label{eq:ref1}`) for point tuples over an arbitrary domain
+/-- One-point insertion bound (Eq. (3)) for point tuples over an arbitrary domain
 `D ⊆ ℝ^d`: for `Y : Fin m → ℝ^d` in `D` and `p ∈ D`,
 $C_{m+1}(\mathrm{Fin.cons}\ p\ Y) \le C_m(Y) + 19 r_p(\mathrm{Fin.cons}\ p\ Y)$. -/
 theorem facilityLocationCostIn_cons_le {d m : ℕ}
@@ -451,7 +451,7 @@ theorem pointRadius_cons_succ_le {d m : ℕ} (p : EuclideanSpace ℝ (Fin d))
 
 end InsertionBounds
 
-/-! ### 2. Variance Bound (`\label{eq:var}`) and Prefix-Oscillation Martingale MGF -/
+/-! ### 2. Variance Bound (Eq. (4)) and Prefix-Oscillation Martingale MGF -/
 
 /-- Elementary algebraic step for the variance sum bound: for every `m : ℕ`,
 $(m + 1)^{-2/3} \le 3 (m + 1)^{1/3} - 3 m^{1/3}$. -/
@@ -488,7 +488,7 @@ theorem rpow_neg_two_thirds_le_three_mul_sub (m : ℕ) :
   rwa [one_mul, mul_assoc, ← Real.rpow_add hm1_pos,
     show (2 / 3 : ℝ) + -(2 / 3 : ℝ) = 0 by ring, Real.rpow_zero, mul_one] at hmul
 
-/-- Variance proxy bound (`\label{eq:var}`): for every `n : ℕ`,
+/-- Variance proxy bound (Eq. (4)): for every `n : ℕ`,
 $\sum_{i \in \mathrm{range}(n)} (i + 1)^{-2/3} \le 3 n^{1/3}$. -/
 theorem sum_rpow_neg_two_thirds_le (n : ℕ) :
     ∑ i ∈ Finset.range n, ((i : ℝ) + 1) ^ (-(2 / 3 : ℝ)) ≤ 3 * (n : ℝ) ^ (1 / 3 : ℝ) := by

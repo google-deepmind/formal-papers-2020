@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Chin-Wei Huang, Ricky T. Q. Chen, Christos
    Tsirigotis, Aaron Courville, "Convex Potential Flows: Universal Probability Distributions
-   with Optimal Transport and Convex Optimization", arXiv:2012.05942 (v1),
+   with Optimal Transport and Convex Optimization", arXiv:2012.05942 (v2),
    https://arxiv.org/abs/2012.05942. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,9 +24,9 @@ import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Analysis.SpecialFunctions.Sigmoid
 
 /-!
-# Softplus-Type Activations from Mean-Zero Probability Densities (`arXiv:2012.05942v1`)
+# Softplus-Type Activations from Mean-Zero Probability Densities (`arXiv:2012.05942v2`)
 
-Complete formalization of Appendix A (`appendix/softplus.tex`) of `arXiv:2012.05942v1` under
+Complete formalization of Appendix B (`appendix/softplus.tex:1-93`) of `arXiv:2012.05942v2` under
 standard Lean axioms: mean-zero probability densities, ReLU convolution representations,
 cumulative distribution function integrals, softplus-type verification, higher-order regularity
 and sharpness, and the closed-form Logistic, Laplace, and Gaussian softplus families.
@@ -43,10 +43,12 @@ and sharpness, and the closed-form Logistic, Laplace, and Gaussian softplus fami
 - `Papers.arxiv_2012_05942.tendsto_mul_densityCdf_atBot`,
   `Papers.arxiv_2012_05942.softplusConv_eq_mul_densityCdf_add_integral_Ioi`,
   `Papers.arxiv_2012_05942.softplusConv_eq_integral_Iic_densityCdf`,
-  `Papers.arxiv_2012_05942.hasDerivAt_softplusConv`, and
-  `Papers.arxiv_2012_05942.isSoftplusType_softplusConv`: full chain of reasoning showing that
-  every mean-zero probability density `p` produces a `C^1` softplus-type activation
-  `s(x) = ∫_{-∞}^x F_p(y) dy`.
+  `Papers.arxiv_2012_05942.hasDerivAt_softplusConv`,
+  `Papers.arxiv_2012_05942.isSoftplusType_softplusConv`,
+  `Papers.arxiv_2012_05942.prop_softplus_conv_unconditional`, and
+  `Papers.arxiv_2012_05942.prop_softplus_conv`: full chain of reasoning showing that every
+  mean-zero probability density `p` produces a `C^1` softplus-type activation
+  `s(x) = ∫_{-∞}^x F_p(y) dy`, and `C^2` regularity when `p` is continuous.
 - `Papers.arxiv_2012_05942.contDiff_two_softplusConv`,
   `Papers.arxiv_2012_05942.differentiable_deriv_softplusConv`, and
   `Papers.arxiv_2012_05942.uniformSymPdf`: sharp twice-differentiability under `Continuous p`
@@ -58,32 +60,32 @@ and sharpness, and the closed-form Logistic, Laplace, and Gaussian softplus fami
 
 ## Source correspondence
 
-- `appendix/softplus.tex`, Proposition 1 & proof (`eq:softplus_first`, `eq:softplus_second`,
-  lines 19–61): `IsMeanZeroPdf`, `softplusConv`, `densityCdf`, `tendsto_mul_densityCdf_atBot`,
+- Appendix B, Proposition 1 & proof (`appendix/softplus.tex:19-61`, Equations (8)–(9)):
+  `IsMeanZeroPdf`, `softplusConv`, `densityCdf`, `tendsto_mul_densityCdf_atBot`,
   `tendsto_mul_one_sub_densityCdf_atTop`, `softplusConv_eq_integral_max`,
   `softplusConv_eq_mul_densityCdf_add_integral_Ioi`, `hasDerivAt_softplusConv`,
   `softplusConv_eq_integral_Iic_densityCdf`, `integral_Iic_densityCdf_eq_mul_add_integral_Ioi`,
   `isSoftplusType_softplusConv`, `contDiff_two_softplusConv`,
-  `differentiable_deriv_softplusConv`.
-- `appendix/softplus.tex`, Table 1 (`tab:softplus`, lines 64–84): `logisticPdf`,
+  `differentiable_deriv_softplusConv`, `prop_softplus_conv_unconditional`, `prop_softplus_conv`.
+- Appendix B, Table 4 (`appendix/softplus.tex:69-84`): `logisticPdf`,
   `softplusConv_logisticPdf`, `laplacePdf`, `softplusConv_laplacePdf`, `gaussianPdf`,
   `softplusConv_gaussianPdf_eq_erf`, `softplusConv_gaussianPdf_eq_intervalIntegral`.
 
 ## Formalization Notes
 
-In `appendix/softplus.tex`, Proposition 1 (lines 19–23, 48) states for an arbitrary probability
-density function `p` of a mean-zero random variable that `s := p * r` is "at least twice
-differentiable", arguing on line 48 that "Twice differentiability follows from the
-differentiability of `F_p`." All softplus-type conclusions (`IsSoftplusType (softplusConv p)`,
+In `appendix/softplus.tex:19-23` (Proposition 1) and `appendix/softplus.tex:48`, the source states
+for an arbitrary probability density function `p` of a mean-zero random variable that `s := p * r`
+is "at least twice differentiable", arguing on line 48 that "Twice differentiability follows from
+the differentiability of `F_p`." All softplus-type conclusions (`IsSoftplusType (softplusConv p)`,
 `s(x) = ∫_{-∞}^x F_p(y) dy`, and continuous first derivative `s' = F_p`) hold unconditionally for
-every `L^1` mean-zero density `p`. However, for a discontinuous `L^1` density `p`, the cumulative
-distribution function `F_p` need not be differentiable everywhere: for the symmetric uniform
-density `uniformSymPdf = (1/2) 1_{[-1, 1]}` (`isMeanZeroPdf_uniformSymPdf`), `s' = F_p` has left
-derivative `1/2` and right derivative `0` at `x = 1`
-(`not_differentiableAt_deriv_softplusConv_uniformSymPdf_one`). Adding `Continuous p` (or pointwise
-`ContinuousAt p x`, satisfied by all smooth densities and every entry of Table 1) restores global
-`C^2` regularity (`contDiff_two_softplusConv`, `differentiable_deriv_softplusConv`). See
-`README.md#formalization-notes`.
+every `L^1` mean-zero density `p` (`prop_softplus_conv_unconditional`). However, for a discontinuous
+`L^1` density `p`, the cumulative distribution function `F_p` need not be differentiable everywhere:
+for the symmetric uniform density `uniformSymPdf = (1/2) 1_{[-1, 1]}`
+(`isMeanZeroPdf_uniformSymPdf`), `s' = F_p` has left derivative `1/2` and right derivative `0` at
+`x = 1` (`not_differentiableAt_deriv_softplusConv_uniformSymPdf_one`). Adding `Continuous p` (or
+pointwise `ContinuousAt p x`, satisfied by all smooth densities and every entry of Table 4) restores
+global `C^2` regularity (`contDiff_two_softplusConv`, `differentiable_deriv_softplusConv`,
+`prop_softplus_conv`). See `README.md` (`## Formalization Notes`).
 -/
 
 public section
@@ -105,7 +107,7 @@ theorem isMeanZeroPdf_def (p : ℝ → ℝ) :
     IsMeanZeroPdf p = ((∀ y : ℝ, 0 ≤ p y) ∧ Integrable p volume ∧ (∫ y : ℝ, p y = 1) ∧
       Integrable (fun y : ℝ ↦ y * p y) volume ∧ (∫ y : ℝ, y * p y = 0)) := by rfl
 
-@[simp, grind =]
+@[grind =]
 theorem isMeanZeroPdf_iff (p : ℝ → ℝ) :
     IsMeanZeroPdf p ↔ (∀ y : ℝ, 0 ≤ p y) ∧ Integrable p volume ∧ (∫ y : ℝ, p y = 1) ∧
       Integrable (fun y : ℝ ↦ y * p y) volume ∧ (∫ y : ℝ, y * p y = 0) := Iff.rfl
@@ -592,7 +594,8 @@ theorem convexOn_softplusConv {p : ℝ → ℝ} (hp_nonneg : ∀ y, 0 ≤ p y)
     rw [deriv_softplusConv hp_nonneg hp_int hmean_int]; exact monotone_densityCdf hp_nonneg hp_int
   exact hmono.convexOn_univ_of_deriv hdiff
 
-/-- Every mean-zero Lebesgue probability density `p` produces a softplus-type activation
+/-- **Appendix B, Proposition 1 (softplus-type part)** (`appendix/softplus.tex:19-23`): every
+mean-zero Lebesgue probability density `p` produces a softplus-type activation
 `softplusConv p`. -/
 theorem isSoftplusType_softplusConv {p : ℝ → ℝ} (hp : IsMeanZeroPdf p) :
     IsSoftplusType (softplusConv p) := by
@@ -668,8 +671,9 @@ theorem differentiableAt_deriv_softplusConv_of_continuousAt {p : ℝ → ℝ}
     DifferentiableAt ℝ (deriv (softplusConv p)) x :=
   (hasDerivAt_deriv_softplusConv_of_continuousAt hp_nonneg hp_int hmean_int hcont).differentiableAt
 
-/-- Sharp repaired regularity theorem: when `p` is continuous on `ℝ`, `softplusConv p` is `C^2`
-everywhere on `ℝ` (`ContDiff ℝ 2 (softplusConv p)`). -/
+/-- **Appendix B, Proposition 1 (sharp `C^2` regularity)** (`appendix/softplus.tex:19-23, 48`):
+when `p` is continuous on `ℝ`, `softplusConv p` is `C^2` everywhere on `ℝ`
+(`ContDiff ℝ 2 (softplusConv p)`). -/
 theorem contDiff_two_softplusConv {p : ℝ → ℝ} (hp_nonneg : ∀ y, 0 ≤ p y)
     (hp_int : Integrable p volume) (hmean_int : Integrable (fun y : ℝ ↦ y * p y) volume)
     (hp_cont : Continuous p) : ContDiff ℝ 2 (softplusConv p) := by
@@ -690,6 +694,28 @@ theorem differentiable_deriv_softplusConv {p : ℝ → ℝ} (hp_nonneg : ∀ y, 
     (hp_cont : Continuous p) : Differentiable ℝ (deriv (softplusConv p)) := fun x ↦
   differentiableAt_deriv_softplusConv_of_continuousAt hp_nonneg hp_int hmean_int
     (hp_cont.continuousAt (x := x))
+
+/-- **Appendix B, Proposition 1 (unconditional part)** (`appendix/softplus.tex:19-23`): for every
+mean-zero probability density `p` (`IsMeanZeroPdf p`), `softplusConv p` is of softplus type,
+satisfies `s(x) = ∫_{-∞}^x F_p(y) dy`, and is `C^1` on `ℝ`. -/
+theorem prop_softplus_conv_unconditional {p : ℝ → ℝ} (hp : IsMeanZeroPdf p) :
+    IsSoftplusType (softplusConv p) ∧
+      (∀ x : ℝ, softplusConv p x = ∫ y in Set.Iic x, densityCdf p y) ∧
+      ContDiff ℝ 1 (softplusConv p) :=
+  ⟨isSoftplusType_softplusConv hp,
+    softplusConv_eq_integral_Iic_densityCdf hp.nonneg hp.integrable hp.integrable_mul_id,
+    contDiff_one_softplusConv hp.nonneg hp.integrable hp.integrable_mul_id⟩
+
+/-- **Appendix B, Proposition 1 (full repaired statement)** (`appendix/softplus.tex:19-23, 48`):
+for any continuous mean-zero probability density `p`, `softplusConv p` is of softplus type,
+satisfies `s(x) = ∫_{-∞}^x F_p(y) dy`, and is `C^2` on `ℝ`. -/
+theorem prop_softplus_conv {p : ℝ → ℝ} (hp : IsMeanZeroPdf p) (hp_cont : Continuous p) :
+    IsSoftplusType (softplusConv p) ∧
+      (∀ x : ℝ, softplusConv p x = ∫ y in Set.Iic x, densityCdf p y) ∧
+      ContDiff ℝ 2 (softplusConv p) :=
+  ⟨isSoftplusType_softplusConv hp,
+    softplusConv_eq_integral_Iic_densityCdf hp.nonneg hp.integrable hp.integrable_mul_id,
+    contDiff_two_softplusConv hp.nonneg hp.integrable hp.integrable_mul_id hp_cont⟩
 
 /-- Symmetric uniform probability density `(1 / 2) * 1_{[-1, 1]}` on `ℝ`, used as a genuine
 mean-zero `L^1` counterexample to global twice differentiability without continuity of `p`. -/
@@ -1187,5 +1213,8 @@ theorem softplusConv_gaussianPdf_eq_intervalIntegral (x : ℝ) :
     calc Real.sqrt 2 ^ 3 = Real.sqrt 2 ^ 2 * Real.sqrt 2 := by ring
       _ = 2 * Real.sqrt 2 := by rw [h2sq]
   linear_combination (Real.sqrt Real.pi * x * (I + 1)) * h2sq.symm + E * h2cube.symm
+
+attribute [nolint defsWithUnderscore] IsMeanZeroPdf softplusConv densityCdf uniformSymPdf
+  logisticPdf laplacePdf gaussianPdf
 
 end Papers.arxiv_2012_05942

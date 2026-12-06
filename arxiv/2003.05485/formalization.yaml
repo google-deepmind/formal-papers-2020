@@ -48,14 +48,14 @@ automation:
 
 status:
   axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
+    - propext
+    - Classical.choice
+    - Quot.sound
   sorry_count: 0
   sorry_in_definitions: 0
 
 fidelity:
-  divergences: "Two minor typographical slips in the source manuscript (Section 2 event-locator abscissa and Section 3 equation (3.4) tenths digit) are documented with counterexamples and repaired theorems in README.md."
+  divergences: "Minor typographical/numerical slips in the source manuscript (Section 2 event-locator abscissa, Section 3 equation (3.4) tenths digit, and Section 4 Na initial-slope eighth digit) and the Section 6 eq. (6.1) bounded free-boundary domain [0, s] are documented with counterexamples/enclosures and repaired theorems in README.md."
 
 review:
   status: "agent-reviewed"

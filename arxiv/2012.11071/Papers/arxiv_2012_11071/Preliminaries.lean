@@ -53,27 +53,27 @@ and deterministic PF trajectory (`detPFOrbit`) to the $k$-step skeleton iteratio
 Corresponds to `PF_impulse_cycle_AUT_for_arxiv.tex`
 (`arXiv:2012.11071v1`, lines 178–206, 259–311, 350–579):
 
-- Equation `\label{2}`: `detPFOrbit`, `detPFOrbit_mul_add`,
+- Eq. (2): `detPFOrbit`, `detPFOrbit_mul_add`,
   `detPFOrbit_mul_eq_varPFSkeleton`.
-- Assumption `\label{as:slope}`: `IsPFSlopeMap`, `exists_isPFSlopeMap`.
-- Remark `\label{rem:bb1}`: `IsPFSlopeMap.mono`.
-- Equations `\label{def_bk}` and `\label{bk_ineq}`: `pfInv`, `pfThreshold`,
+- Assumption 1: `IsPFSlopeMap`, `exists_isPFSlopeMap`.
+- Remark 1: `IsPFSlopeMap.mono`.
+- Eqs. (8) and (9): `pfInv`, `pfThreshold`,
   `pfIterInv`, `IsPFSlopeMap.pfThreshold_one`,
   `IsPFSlopeMap.map_pfThreshold_succ`, `IsPFSlopeMap.pfThreshold_pos`,
   `IsPFSlopeMap.pfThreshold_strictAnti`.
-- Lemma `\label{iterate}`: `IsPFSlopeMap.iterate`.
-- Equations `\label{def:Psi}`, `\label{def:psi0}` and Lemma `\label{lem:psi-1}`:
+- Lemma 2.1: `IsPFSlopeMap.iterate`.
+- Eqs. (10), (11) and Lemma 2.2:
   `pfPsi`, `pfPsiInv`,
   `IsPFSlopeMap.tendsto_div_iterate_nhdsWithin_Ioi_zero`, `pfPsi_zero_eq_sInf`,
   `bijOn_pfPsi_Ioo`, `bijOn_pfPsiInv_Ioo`, `pfPsi_zero_nonneg`,
   `pfPsi_zero_lt_pfPsi_threshold`, `pfPsi_threshold_lt_one`,
   `strictMonoOn_pfPsi_Icc`, `continuousOn_pfPsi_Icc`,
   `strictMonoOn_pfPsiInv_Ioo`, `continuousOn_pfPsiInv_Ioo`.
-- Equation `\label{def:nux*}` and Lemma `\label{lem:fixg}`: `pfControlParam`,
+- Eq. (12) and Lemma 2.3: `pfControlParam`,
   `pfControlParam_eq_div`, `iterate_pfControlParam_mul_self`,
   `pfControlParam_mem_Ioo_pfPsi`, `Ioo_pfPsi_subset_Ioo_zero_one`,
   `strictMonoOn_pfControlParam_Ioo`.
-- Equations `\label{eq:var_imp}` and `\label{eq:var}`: `varPFOrbit`,
+- Eqs. (13) and (14): `varPFOrbit`,
   `varPFSkeleton`, `varPFOrbit_mul_add`,
   `varPFOrbit_mul_eq_varPFSkeleton`.
 
@@ -82,7 +82,7 @@ Corresponds to `PF_impulse_cycle_AUT_for_arxiv.tex`
 None.
 -/
 
-@[expose] public section
+public section
 
 open Set Filter Function
 open scoped Topology
@@ -128,6 +128,7 @@ private lemma continuousOn_invFunOn_of_image {g : ℝ → ℝ} {s t : Set ℝ} [
 threshold $b > 0$: $f$ maps $[0, \infty)$ continuously into $[0, \infty)$ with $f(0) = 0$, $f$ is
 strictly increasing and $x \mapsto f(x) / x$ is strictly decreasing on $(0, b]$, $b < f(b)$, and
 $f(x) / x < f(b) / b$ for all $x > b$. -/
+@[expose, nolint defsWithUnderscore]
 def IsPFSlopeMap (f : ℝ → ℝ) (b : ℝ) : Prop :=
   0 < b ∧
   Set.MapsTo f (Set.Ici 0) (Set.Ici 0) ∧
@@ -148,7 +149,7 @@ theorem isPFSlopeMap_def (f : ℝ → ℝ) (b : ℝ) :
         StrictMonoOn f (Set.Ioc 0 b) ∧
         StrictAntiOn (fun x ↦ f x / x) (Set.Ioc 0 b) ∧
         b < f b ∧
-        ∀ ⦃x : ℝ⦄, b < x → f x / x < f b / b) := rfl
+        ∀ ⦃x : ℝ⦄, b < x → f x / x < f b / b) := by rfl
 
 @[simp, grind =]
 theorem isPFSlopeMap_iff {f : ℝ → ℝ} {b : ℝ} :
@@ -160,7 +161,7 @@ theorem isPFSlopeMap_iff {f : ℝ → ℝ} {b : ℝ} :
         StrictMonoOn f (Set.Ioc 0 b) ∧
         StrictAntiOn (fun x ↦ f x / x) (Set.Ioc 0 b) ∧
         b < f b ∧
-        ∀ ⦃x : ℝ⦄, b < x → f x / x < f b / b := Iff.rfl
+        ∀ ⦃x : ℝ⦄, b < x → f x / x < f b / b := by exact Iff.rfl
 
 section IsPFSlopeMapAPI
 
@@ -328,12 +329,13 @@ theorem exists_isPFSlopeMap : ∃ (f : ℝ → ℝ) (b : ℝ), IsPFSlopeMap f b 
 /-! ### Local inverse `pfInv`, threshold sequence `pfThreshold`, and $k$-step inverse `pfIterInv` -/
 
 /-- Local inverse $f^{-1} : [0, f(b)] \to [0, b]$ of $f$ on $[0, b]$. -/
+@[nolint defsWithUnderscore]
 noncomputable def pfInv (f : ℝ → ℝ) (b y : ℝ) : ℝ :=
   Function.invFunOn f (Set.Icc 0 b) y
 
 /-- Definitional unfolding of `pfInv`. -/
 theorem pfInv_def (f : ℝ → ℝ) (b y : ℝ) :
-    pfInv f b y = Function.invFunOn f (Set.Icc 0 b) y := rfl
+    pfInv f b y = Function.invFunOn f (Set.Icc 0 b) y := by rfl
 
 section pfInvAPI
 
@@ -418,16 +420,17 @@ end pfInvAPI
 
 /-- Preimage threshold sequence $b_j = f^{1-j}(b)$ with $b_0 = f(b)$, $b_1 = b$, and
 $b_{j+1} = f^{-1}(b_j)$ for $j \in \mathbb{N}$. -/
+@[nolint defsWithUnderscore]
 noncomputable def pfThreshold (f : ℝ → ℝ) (b : ℝ) : ℕ → ℝ
   | 0 => f b
   | j + 1 => pfInv f b (pfThreshold f b j)
 
 @[simp, grind =]
-theorem pfThreshold_zero (f : ℝ → ℝ) (b : ℝ) : pfThreshold f b 0 = f b := rfl
+theorem pfThreshold_zero (f : ℝ → ℝ) (b : ℝ) : pfThreshold f b 0 = f b := by rfl
 
 @[simp, grind =]
 theorem pfThreshold_succ (f : ℝ → ℝ) (b : ℝ) (j : ℕ) :
-    pfThreshold f b (j + 1) = pfInv f b (pfThreshold f b j) := rfl
+    pfThreshold f b (j + 1) = pfInv f b (pfThreshold f b j) := by rfl
 
 section pfThresholdAPI
 
@@ -491,15 +494,16 @@ end pfThresholdAPI
 
 /-- Iterated local inverse $f^{-k} : [0, f(b)] \to [0, b_k]$ defined by $k$-fold iteration of
 `pfInv f b`. -/
+@[nolint defsWithUnderscore]
 noncomputable def pfIterInv (f : ℝ → ℝ) (b : ℝ) (k : ℕ) (y : ℝ) : ℝ :=
   (pfInv f b)^[k] y
 
 /-- Definitional unfolding of `pfIterInv`. -/
 theorem pfIterInv_def (f : ℝ → ℝ) (b : ℝ) (k : ℕ) (y : ℝ) :
-    pfIterInv f b k y = (pfInv f b)^[k] y := rfl
+    pfIterInv f b k y = (pfInv f b)^[k] y := by rfl
 
 @[simp, grind =]
-theorem pfIterInv_zero (f : ℝ → ℝ) (b y : ℝ) : pfIterInv f b 0 y = y := rfl
+theorem pfIterInv_zero (f : ℝ → ℝ) (b y : ℝ) : pfIterInv f b 0 y = y := by rfl
 
 /-- Step recurrence `pfIterInv f b (k + 1) y = pfInv f b (pfIterInv f b k y)`. -/
 theorem pfIterInv_succ (f : ℝ → ℝ) (b : ℝ) (k : ℕ) (y : ℝ) :
@@ -734,6 +738,7 @@ theorem IsPFSlopeMap.iterate {f : ℝ → ℝ} {b : ℝ} (hf : IsPFSlopeMap f b)
 
 /-- The ratio map $\Psi_k(x) = x / f^k(x)$ for $x \ne 0$, extended to $x = 0$ by the right-hand
 limit $\lim_{y \to 0^+} y / f^k(y)$. -/
+@[nolint defsWithUnderscore]
 noncomputable def pfPsi (f : ℝ → ℝ) (k : ℕ) (x : ℝ) : ℝ :=
   if x = 0 then limUnder (𝓝[>] (0 : ℝ)) (fun y ↦ y / (f^[k]) y)
   else x / (f^[k]) x
@@ -742,7 +747,7 @@ noncomputable def pfPsi (f : ℝ → ℝ) (k : ℕ) (x : ℝ) : ℝ :=
 theorem pfPsi_def (f : ℝ → ℝ) (k : ℕ) (x : ℝ) :
     pfPsi f k x =
       if x = 0 then limUnder (𝓝[>] (0 : ℝ)) (fun y ↦ y / (f^[k]) y)
-      else x / (f^[k]) x := rfl
+      else x / (f^[k]) x := by rfl
 
 @[simp, grind =]
 theorem pfPsi_zero (f : ℝ → ℝ) (k : ℕ) :
@@ -761,12 +766,13 @@ theorem pfPsi_of_pos (f : ℝ → ℝ) (k : ℕ) {x : ℝ} (hx : 0 < x) :
 
 /-- Inverse $\Psi_k^{-1} : (\Psi_k(0), \Psi_k(b_k)) \to (0, b_k)$ of `pfPsi f k` on
 $(0, b_k)$. -/
+@[nolint defsWithUnderscore]
 noncomputable def pfPsiInv (f : ℝ → ℝ) (b : ℝ) (k : ℕ) (μ : ℝ) : ℝ :=
   Function.invFunOn (pfPsi f k) (Set.Ioo 0 (pfThreshold f b k)) μ
 
 /-- Definitional unfolding of `pfPsiInv`. -/
 theorem pfPsiInv_def (f : ℝ → ℝ) (b : ℝ) (k : ℕ) (μ : ℝ) :
-    pfPsiInv f b k μ = Function.invFunOn (pfPsi f k) (Set.Ioo 0 (pfThreshold f b k)) μ := rfl
+    pfPsiInv f b k μ = Function.invFunOn (pfPsi f k) (Set.Ioo 0 (pfThreshold f b k)) μ := by rfl
 
 section pfPsiAPI
 
@@ -977,12 +983,13 @@ end pfPsiAPI
 
 /-- Control parameter $\nu(x^*) = \Psi_k(f^{-k}(x^*))$ associated with a target state
 $x^* \in (0, f(b))$. -/
+@[nolint defsWithUnderscore]
 noncomputable def pfControlParam (f : ℝ → ℝ) (b : ℝ) (k : ℕ) (xStar : ℝ) : ℝ :=
   pfPsi f k (pfIterInv f b k xStar)
 
 /-- Definitional unfolding of `pfControlParam`. -/
 theorem pfControlParam_def (f : ℝ → ℝ) (b : ℝ) (k : ℕ) (xStar : ℝ) :
-    pfControlParam f b k xStar = pfPsi f k (pfIterInv f b k xStar) := rfl
+    pfControlParam f b k xStar = pfPsi f k (pfIterInv f b k xStar) := by rfl
 
 section pfControlParamAPI
 
@@ -1059,6 +1066,7 @@ end pfControlParamAPI
 /-- Trajectory of the proportional feedback difference equation with variable control intensity
 sequence `νSeq` applied at every step $n$ divisible by $k$:
 $x_0$ at $n = 0$, $x_{n+1} = f(\nu_n x_n)$ when $k \mid n$, and $x_{n+1} = f(x_n)$ otherwise. -/
+@[nolint defsWithUnderscore]
 noncomputable def varPFOrbit (f : ℝ → ℝ) (k : ℕ) (νSeq : ℕ → ℝ) (x₀ : ℝ) : ℕ → ℝ
   | 0 => x₀
   | n + 1 =>
@@ -1067,13 +1075,13 @@ noncomputable def varPFOrbit (f : ℝ → ℝ) (k : ℕ) (νSeq : ℕ → ℝ) (
 
 @[simp, grind =]
 theorem varPFOrbit_zero (f : ℝ → ℝ) (k : ℕ) (νSeq : ℕ → ℝ) (x₀ : ℝ) :
-    varPFOrbit f k νSeq x₀ 0 = x₀ := rfl
+    varPFOrbit f k νSeq x₀ 0 = x₀ := by rfl
 
 /-- One-step unfolding of `varPFOrbit`. -/
 theorem varPFOrbit_succ (f : ℝ → ℝ) (k : ℕ) (νSeq : ℕ → ℝ) (x₀ : ℝ) (n : ℕ) :
     varPFOrbit f k νSeq x₀ (n + 1) =
       if k ∣ n then f (νSeq n * varPFOrbit f k νSeq x₀ n)
-      else f (varPFOrbit f k νSeq x₀ n) := rfl
+      else f (varPFOrbit f k νSeq x₀ n) := by rfl
 
 @[simp]
 theorem varPFOrbit_succ_of_dvd (f : ℝ → ℝ) {k : ℕ} (νSeq : ℕ → ℝ) (x₀ : ℝ) {n : ℕ}
@@ -1089,22 +1097,23 @@ theorem varPFOrbit_succ_of_not_dvd (f : ℝ → ℝ) {k : ℕ} (νSeq : ℕ → 
 
 /-- Deterministic proportional feedback trajectory with constant reduction factor $\nu$ applied at
 every $k$-th step ($k \mid n$). -/
+@[nolint defsWithUnderscore]
 noncomputable def detPFOrbit (f : ℝ → ℝ) (k : ℕ) (ν x₀ : ℝ) : ℕ → ℝ :=
   varPFOrbit f k (fun _ ↦ ν) x₀
 
 /-- Definitional unfolding of `detPFOrbit`. -/
 theorem detPFOrbit_def (f : ℝ → ℝ) (k : ℕ) (ν x₀ : ℝ) :
-    detPFOrbit f k ν x₀ = varPFOrbit f k (fun _ ↦ ν) x₀ := rfl
+    detPFOrbit f k ν x₀ = varPFOrbit f k (fun _ ↦ ν) x₀ := by rfl
 
 @[simp, grind =]
 theorem detPFOrbit_zero (f : ℝ → ℝ) (k : ℕ) (ν x₀ : ℝ) :
-    detPFOrbit f k ν x₀ 0 = x₀ := rfl
+    detPFOrbit f k ν x₀ 0 = x₀ := by rfl
 
 /-- One-step unfolding of `detPFOrbit`. -/
 theorem detPFOrbit_succ (f : ℝ → ℝ) (k : ℕ) (ν x₀ : ℝ) (n : ℕ) :
     detPFOrbit f k ν x₀ (n + 1) =
       if k ∣ n then f (ν * detPFOrbit f k ν x₀ n)
-      else f (detPFOrbit f k ν x₀ n) := rfl
+      else f (detPFOrbit f k ν x₀ n) := by rfl
 
 @[simp]
 theorem detPFOrbit_succ_of_dvd (f : ℝ → ℝ) {k : ℕ} (ν x₀ : ℝ) {n : ℕ} (h : k ∣ n) :
@@ -1117,17 +1126,18 @@ theorem detPFOrbit_succ_of_not_dvd (f : ℝ → ℝ) {k : ℕ} (ν x₀ : ℝ) {
   simp [detPFOrbit_succ, h]
 
 /-- $k$-step skeleton trajectory $z_0$ at $m = 0$ and $z_{m+1} = f^k(\nu_m z_m)$. -/
+@[expose, nolint defsWithUnderscore]
 noncomputable def varPFSkeleton (f : ℝ → ℝ) (k : ℕ) (νSeq : ℕ → ℝ) (z₀ : ℝ) : ℕ → ℝ
   | 0 => z₀
   | m + 1 => (f^[k]) (νSeq m * varPFSkeleton f k νSeq z₀ m)
 
 @[simp, grind =]
 theorem varPFSkeleton_zero (f : ℝ → ℝ) (k : ℕ) (νSeq : ℕ → ℝ) (z₀ : ℝ) :
-    varPFSkeleton f k νSeq z₀ 0 = z₀ := rfl
+    varPFSkeleton f k νSeq z₀ 0 = z₀ := by rfl
 
 @[simp, grind =]
 theorem varPFSkeleton_succ (f : ℝ → ℝ) (k : ℕ) (νSeq : ℕ → ℝ) (z₀ : ℝ) (m : ℕ) :
-    varPFSkeleton f k νSeq z₀ (m + 1) = (f^[k]) (νSeq m * varPFSkeleton f k νSeq z₀ m) := rfl
+    varPFSkeleton f k νSeq z₀ (m + 1) = (f^[k]) (νSeq m * varPFSkeleton f k νSeq z₀ m) := by rfl
 
 section OrbitDecomposition
 

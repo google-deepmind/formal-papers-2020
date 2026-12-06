@@ -98,7 +98,7 @@ This module formalizes Section IV.F Formulation 2 and Section V of Srinivasan an
   `README.md` (`## Formalization Notes`).
 -/
 
-@[expose] public section
+public section
 
 open Filter Topology
 open scoped Matrix
@@ -111,7 +111,7 @@ section TrajectoryKernel
 
 /-- Literal $m = 2$ trajectory kernel summing $k(x_i, x_j) k(x_{0,i}, x_{0,j}) -
 k(x_i, x_{0,j}) k(x_{0,i}, x_j)$ over all ordered pairs $(i, j)$ of time indices. -/
-def paperTrajKernel2 {T d : ℕ} (k : (Fin d → ℝ) → (Fin d → ℝ) → ℝ)
+@[expose] def paperTrajKernel2 {T d : ℕ} (k : (Fin d → ℝ) → (Fin d → ℝ) → ℝ)
     (X X₀ : Fin T → (Fin d → ℝ)) : ℝ :=
   ∑ i : Fin T, ∑ j : Fin T,
     (k (X i) (X j) * k (X₀ i) (X₀ j) - k (X i) (X₀ j) * k (X₀ i) (X j))
@@ -179,7 +179,7 @@ theorem paperTrajKernel2_counterexample :
 
 /-- Discounted cross-time trajectory Gram matrix
 $G^{T, \lambda}_{ij}(X, X_0) = e^{-\lambda (i + j) / 2} k(X_i, X_{0,j})$. -/
-noncomputable def bcTrajGram {α : Type*} (T : ℕ) (lambda : ℝ) (k : α → α → ℝ)
+@[expose] noncomputable def bcTrajGram {α : Type*} (T : ℕ) (lambda : ℝ) (k : α → α → ℝ)
     (X X₀ : Fin T → α) : Matrix (Fin T) (Fin T) ℝ :=
   Matrix.of fun i j : Fin T ↦ Real.exp (-lambda * ((i : ℝ) + (j : ℝ)) / 2) * k (X i) (X₀ j)
 
@@ -200,7 +200,7 @@ theorem bcTrajGram_apply {α : Type*} (T : ℕ) (lambda : ℝ) (k : α → α �
 
 /-- Repaired order-$m$ discounted Binet–Cauchy trajectory kernel
 $\mathrm{Tr}(\bigwedge^m G^{T, \lambda}(X, X_0))$. -/
-noncomputable def bcTrajKernel {α : Type*} (m : ℕ) {T : ℕ} (lambda : ℝ) (k : α → α → ℝ)
+@[expose] noncomputable def bcTrajKernel {α : Type*} (m : ℕ) {T : ℕ} (lambda : ℝ) (k : α → α → ℝ)
     (X X₀ : Fin T → α) : ℝ :=
   (Matrix.compound m (bcTrajGram T lambda k X X₀)).trace
 
@@ -362,31 +362,31 @@ section LTI2D
 
 /-- Trace–determinant classification predicate for a $2 \times 2$ center ($\mathrm{tr}\,A = 0$
 and $\det A > 0$). -/
-def IsCenter2D (A : Matrix (Fin 2) (Fin 2) ℝ) : Prop :=
+@[expose] def IsCenter2D (A : Matrix (Fin 2) (Fin 2) ℝ) : Prop :=
   A.trace = 0 ∧ 0 < A.det
 
 /-- Trace–determinant classification predicate for a $2 \times 2$ spiral sink
 ($\mathrm{tr}\,A < 0$ and $(\mathrm{tr}\,A)^2 - 4 \det A < 0$). -/
-def IsSpiralSink2D (A : Matrix (Fin 2) (Fin 2) ℝ) : Prop :=
+@[expose] def IsSpiralSink2D (A : Matrix (Fin 2) (Fin 2) ℝ) : Prop :=
   A.trace < 0 ∧ A.trace ^ 2 - 4 * A.det < 0
 
 /-- Trace–determinant classification predicate for a $2 \times 2$ spiral source
 ($\mathrm{tr}\,A > 0$ and $(\mathrm{tr}\,A)^2 - 4 \det A < 0$). -/
-def IsSpiralSource2D (A : Matrix (Fin 2) (Fin 2) ℝ) : Prop :=
+@[expose] def IsSpiralSource2D (A : Matrix (Fin 2) (Fin 2) ℝ) : Prop :=
   0 < A.trace ∧ A.trace ^ 2 - 4 * A.det < 0
 
 /-- Trace–determinant classification predicate for a $2 \times 2$ saddle ($\det A < 0$). -/
-def IsSaddle2D (A : Matrix (Fin 2) (Fin 2) ℝ) : Prop :=
+@[expose] def IsSaddle2D (A : Matrix (Fin 2) (Fin 2) ℝ) : Prop :=
   A.det < 0
 
 /-- Undamped harmonic oscillator matrix $\begin{pmatrix} 0 & -\omega \\ \omega & 0 \end{pmatrix}$
 with angular frequency $\omega$. -/
-def centerMat2D (ω : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+@[expose] def centerMat2D (ω : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   ![![0, -ω], ![ω, 0]]
 
 /-- Damped/undamped spiral perturbation matrix
 $\begin{pmatrix} -\varepsilon & -\omega \\ \omega & -\varepsilon \end{pmatrix}$. -/
-def spiralMat2D (ε ω : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+@[expose] def spiralMat2D (ε ω : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   ![![-ε, -ω], ![ω, -ε]]
 
 private lemma trace_spiralMat2D (ε ω : ℝ) : (spiralMat2D ε ω).trace = -2 * ε := by
@@ -474,7 +474,7 @@ open scoped Matrix.Norms.Frobenius
 
 /-- Exact matrix-exponential time discretization $A_d = e^{A \Delta t}$ of a $2 \times 2$ linear
 time-invariant system $\dot{x} = A x$. -/
-noncomputable def ltiDiscretize (dt : ℝ) (A : Matrix (Fin 2) (Fin 2) ℝ) :
+@[expose] noncomputable def ltiDiscretize (dt : ℝ) (A : Matrix (Fin 2) (Fin 2) ℝ) :
     Matrix (Fin 2) (Fin 2) ℝ :=
   NormedSpace.exp (dt • A)
 
@@ -627,7 +627,7 @@ end LTI2D
 section Duffing
 
 /-- Vector field $(y, -0.3 y + x - x^3)$ of the unforced damped Duffing oscillator. -/
-noncomputable def duffingField (p : ℝ × ℝ) : ℝ × ℝ :=
+@[expose] noncomputable def duffingField (p : ℝ × ℝ) : ℝ × ℝ :=
   (p.2, -(3 / 10 : ℝ) * p.2 + p.1 - p.1 ^ 3)
 
 /-- Definitional unfolding of `duffingField`. -/
@@ -637,7 +637,7 @@ theorem duffingField_def (p : ℝ × ℝ) :
 
 /-- Mechanical energy $E(x, y) = \frac{1}{2} y^2 - \frac{1}{2} x^2 + \frac{1}{4} x^4$ of the
 unforced Duffing oscillator. -/
-noncomputable def duffingEnergy (p : ℝ × ℝ) : ℝ :=
+@[expose] noncomputable def duffingEnergy (p : ℝ × ℝ) : ℝ :=
   (1 / 2 : ℝ) * p.2 ^ 2 - (1 / 2 : ℝ) * p.1 ^ 2 + (1 / 4 : ℝ) * p.1 ^ 4
 
 /-- Definitional unfolding of `duffingEnergy`. -/

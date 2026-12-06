@@ -28,9 +28,10 @@ Nonlinear Fractional Differential Equations Involving Atangana--Baleanu--Caputo 
 - `Papers.arxiv_2007_09132.abVolterra_sub_le`,
   `Papers.arxiv_2007_09132.IsABCFDESolutionOn.abs_sub_le`,
   `Papers.arxiv_2007_09132.equicontinuous_abVolterraSolution_family`,
-  `Papers.arxiv_2007_09132.equicontinuous_abCFDESolution_family`: Theorem 5.2 quantitative
-  fractional Hölder-Lipschitz increment bound and compact-interval equicontinuity for
-  cylinder-bounded solution families.
+  `Papers.arxiv_2007_09132.equicontinuous_abCFDESolution_family`,
+  `Papers.arxiv_2007_09132.equicontinuous_abCFDESolution_family_of_global_lipschitz`: Theorem 5.2
+  quantitative fractional Hölder-Lipschitz increment bound and compact-interval equicontinuity for
+  both cylinder-bounded and globally sub-critically Lipschitz solution families.
 - `Papers.arxiv_2007_09132.not_exists_abCFDESolutionOn_of_inconsistent`,
   `Papers.arxiv_2007_09132.exists_local_abCFDESolutionOn`,
   `Papers.arxiv_2007_09132.IsABCFDESolutionOn.eqOn_of_mem_abCylinder`,
@@ -47,7 +48,8 @@ Nonlinear Fractional Differential Equations Involving Atangana--Baleanu--Caputo 
     `Papers.arxiv_2007_09132.abVolterra_sub_le`,
     `Papers.arxiv_2007_09132.IsABCFDESolutionOn.abs_sub_le`,
     `Papers.arxiv_2007_09132.equicontinuous_abVolterraSolution_family`,
-    `Papers.arxiv_2007_09132.equicontinuous_abCFDESolution_family`.
+    `Papers.arxiv_2007_09132.equicontinuous_abCFDESolution_family`,
+    `Papers.arxiv_2007_09132.equicontinuous_abCFDESolution_family_of_global_lipschitz`.
   - Section 5, Theorem 5.3 (lines 473–548):
     `Papers.arxiv_2007_09132.not_exists_abCFDESolutionOn_of_inconsistent`,
     `Papers.arxiv_2007_09132.exists_local_abCFDESolutionOn`,
@@ -61,7 +63,13 @@ Nonlinear Fractional Differential Equations Involving Atangana--Baleanu--Caputo 
    `arXiv:2007.09132v1`)**:
    - The proof bounds $|f(\sigma, \omega_\epsilon(\sigma))| \le M$ from $|f| \le M$ on $R_0$
      (lines 454–455), which requires each trajectory $\omega_\epsilon$ in the family to stay inside
-     $R_0$ (`∀ τ ∈ Icc 0 T, |ω i τ - ω₀| ≤ b`), as holds in Theorems 5.3 and 5.4.
+     $R_0$ (`∀ τ ∈ Icc 0 T, |ω i τ - ω₀| ≤ b`) when Lipschitz regularity is only assumed on $R_0$
+     (`equicontinuous_abCFDESolution_family`, used in Theorems 5.3 and 5.4). Under the literal
+     global-in-state Lipschitz condition on $[0, T] \times \mathbb{R}$ (line 442), initial
+     consistency $f(0, \omega_i(0)) = 0$ and the Bielecki exponential weight estimate force a
+     uniform bound on $|\omega_i(\tau) - \omega_i(0)|$ across all $i$, yielding equicontinuity on
+     $[0, T]$ without assuming cylinder containment
+     (`equicontinuous_abCFDESolution_family_of_global_lipschitz`).
    - Line 461 writes $(\tau_2 - \tau_1)^\alpha \le \tau_2 - \tau_1$ for $0 < \alpha < 1$, which
      reverses for $0 < \tau_2 - \tau_1 < 1$; nevertheless, the preceding quantitative estimate on
      line 459 (`Papers.arxiv_2007_09132.abVolterra_sub_le`,
@@ -328,6 +336,172 @@ theorem equicontinuous_abCFDESolution_family
   have hT : 0 ≤ T := x₀.2.1.trans x₀.2.2
   exact equicontinuous_abVolterraSolution_family hα0 hα1 hB hL₂
     (fun i ↦ ((hsol i).isABVolterraSolutionOn hT hα0 hα1 hB).1) hcyl hf_bdd hf_lip x₀
+
+/-- Literal global-Lipschitz Theorem 5.2: any family `ω : ι → ℝ → ℝ` of solutions of the
+Atangana–Baleanu–Caputo differential equation
+${}^{\mathrm{ABC}}_0 \mathcal{D}_\tau^\alpha \omega_i = f(\tau, \omega_i)$ on $[0, T]$ under the
+global-in-state sub-critical Lipschitz condition
+$|f(\tau_1, x) - f(\tau_2, y)| \le L_1 |\tau_1 - \tau_2| + L_2 |x - y|$ on
+$[0, T] \times \mathbb{R}$ with $L_2 < B(\alpha) / (1 - \alpha)$ is equicontinuous on $[0, T]$
+without requiring an a priori cylinder bound. -/
+theorem equicontinuous_abCFDESolution_family_of_global_lipschitz
+    {ι : Type*} {B : ℝ → ℝ} {α T L₁ L₂ : ℝ} {f : ℝ → ℝ → ℝ} {ω : ι → ℝ → ℝ}
+    (hα0 : 0 < α) (hα1 : α < 1) (hB : 0 < B α) (hL₂ : L₂ < B α / (1 - α))
+    (hsol : ∀ i, IsABCFDESolutionOn B α T f (ω i 0) (ω i))
+    (hf_lip : ∀ τ₁ ∈ Icc 0 T, ∀ τ₂ ∈ Icc 0 T, ∀ x y : ℝ,
+      |f τ₁ x - f τ₂ y| ≤ L₁ * |τ₁ - τ₂| + L₂ * |x - y|) :
+    Equicontinuous (fun i (τ : Icc 0 T) ↦ ω i τ) := by
+  intro x₀
+  rw [Metric.equicontinuousAt_iff]
+  intro ε hε
+  have hT : 0 ≤ T := x₀.2.1.trans x₀.2.2
+  have h1α : 0 < 1 - α := sub_pos.mpr hα1
+  have hG : 0 < Real.Gamma α := Real.Gamma_pos_of_pos hα0
+  let K₁ : ℝ := max L₁ 0
+  let K₂ : ℝ := max L₂ 0
+  have hK₁_nn : 0 ≤ K₁ := le_max_right _ _
+  have hK₂_nn : 0 ≤ K₂ := le_max_right _ _
+  have hK₂_lt : K₂ < B α / (1 - α) := max_lt hL₂ (div_pos hB h1α)
+  obtain ⟨μ, hμ_pos, hρ_lt⟩ := exists_bielecki_rate hα0 hα1 hB hK₂_nn hK₂_lt
+  let c₀ : ℝ := (1 - α) / B α + (α / B α) * μ ^ (-α)
+  let ρ : ℝ := c₀ * K₂
+  have hc₀_pos : 0 < c₀ := by
+    dsimp [c₀]
+    positivity
+  have h1ρ_pos : 0 < 1 - ρ := sub_pos.mpr hρ_lt
+  let C_unif : ℝ := c₀ * K₁ * T / (1 - ρ)
+  have hC_unif_nn : 0 ≤ C_unif := by
+    dsimp [C_unif]
+    positivity
+  let b_unif : ℝ := C_unif * Real.exp (μ * T)
+  have hb_unif_nn : 0 ≤ b_unif := mul_nonneg hC_unif_nn (Real.exp_pos _).le
+  let M_unif : ℝ := K₁ * T + K₂ * b_unif
+  have hM_unif_nn : 0 ≤ M_unif :=
+    add_nonneg (mul_nonneg hK₁_nn hT) (mul_nonneg hK₂_nn hb_unif_nn)
+  have hcyl_i : ∀ i, ∀ τ ∈ Icc 0 T, |ω i τ - ω i 0| ≤ b_unif := by
+    intro i
+    obtain ⟨hvolt_i, hf0_i⟩ := (hsol i).isABVolterraSolutionOn hT hα0 hα1 hB
+    obtain ⟨hcont_i, heq_i⟩ := isABVolterraSolutionOn_iff.mp hvolt_i
+    let φ : ℝ → ℝ := fun τ ↦ Real.exp (-(μ * τ)) * |ω i τ - ω i 0|
+    have hφ_cont : ContinuousOn φ (Icc 0 T) :=
+      (Real.continuous_exp.comp
+        (continuous_neg.comp (continuous_const.mul continuous_id))).continuousOn.mul
+        ((hcont_i.sub continuousOn_const).abs)
+    obtain ⟨τstar, hτstar_mem, hτstar_max⟩ :=
+      isCompact_Icc.exists_isMaxOn ⟨0, le_rfl, hT⟩ hφ_cont
+    let Cᵢ : ℝ := φ τstar
+    have hCᵢ_nn : 0 ≤ Cᵢ := mul_nonneg (Real.exp_pos _).le (abs_nonneg _)
+    have hbd_exp : ∀ σ ∈ Icc 0 T, |ω i σ - ω i 0| ≤ Cᵢ * Real.exp (μ * σ) := fun σ hσ ↦ by
+      have hmax := hτstar_max hσ
+      dsimp [φ] at hmax
+      calc |ω i σ - ω i 0|
+          = (Real.exp (-(μ * σ)) * |ω i σ - ω i 0|) * Real.exp (μ * σ) := by
+            rw [mul_comm, ← mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, one_mul]
+        _ ≤ Cᵢ * Real.exp (μ * σ) := mul_le_mul_of_nonneg_right hmax (Real.exp_pos _).le
+    have hg_le : ∀ σ ∈ Icc 0 T, |f σ (ω i σ)| ≤ (K₁ * T + K₂ * Cᵢ) * Real.exp (μ * σ) := by
+      intro σ hσ
+      have h1 := hf_lip σ hσ 0 ⟨le_rfl, hT⟩ (ω i σ) (ω i 0)
+      rw [hf0_i, sub_zero, sub_zero, abs_of_nonneg hσ.1] at h1
+      have hL₁_le : L₁ * σ ≤ K₁ * T :=
+        (mul_le_mul_of_nonneg_right (le_max_left L₁ 0) hσ.1).trans
+          (mul_le_mul_of_nonneg_left hσ.2 hK₁_nn)
+      have hL₂_le : L₂ * |ω i σ - ω i 0| ≤ K₂ * (Cᵢ * Real.exp (μ * σ)) :=
+        (mul_le_mul_of_nonneg_right (le_max_left L₂ 0) (abs_nonneg _)).trans
+          (mul_le_mul_of_nonneg_left (hbd_exp σ hσ) hK₂_nn)
+      have hexp_ge1 : 1 ≤ Real.exp (μ * σ) := Real.one_le_exp (mul_nonneg hμ_pos.le hσ.1)
+      have hKT_le : K₁ * T ≤ K₁ * T * Real.exp (μ * σ) :=
+        le_mul_of_one_le_right (mul_nonneg hK₁_nn hT) hexp_ge1
+      calc |f σ (ω i σ)|
+          ≤ L₁ * σ + L₂ * |ω i σ - ω i 0| := h1
+        _ ≤ K₁ * T + K₂ * (Cᵢ * Real.exp (μ * σ)) := add_le_add hL₁_le hL₂_le
+        _ ≤ K₁ * T * Real.exp (μ * σ) + K₂ * Cᵢ * Real.exp (μ * σ) := by linarith
+        _ = (K₁ * T + K₂ * Cᵢ) * Real.exp (μ * σ) := by ring
+    have h_int_le := abs_atanganaBaleanuIntegral_le_of_exp_bound hα0 hα1 hB hμ_pos hτstar_mem
+      (add_nonneg (mul_nonneg hK₁_nn hT) (mul_nonneg hK₂_nn hCᵢ_nn)) hg_le
+    have hω_sub : ω i τstar - ω i 0 =
+        atanganaBaleanuIntegral (B α) α 0 (fun σ ↦ f σ (ω i σ)) τstar :=
+      sub_eq_iff_eq_add'.mpr (heq_i τstar hτstar_mem)
+    rw [← hω_sub] at h_int_le
+    have hCᵢ_le_rhs : Cᵢ ≤ c₀ * K₁ * T + ρ * Cᵢ := by
+      dsimp [Cᵢ, φ, c₀, ρ]
+      calc Real.exp (-(μ * τstar)) * |ω i τstar - ω i 0|
+          ≤ Real.exp (-(μ * τstar)) *
+              (((1 - α) / B α + α / B α * μ ^ (-α)) *
+                (K₁ * T + K₂ * Cᵢ) * Real.exp (μ * τstar)) :=
+            mul_le_mul_of_nonneg_left h_int_le (Real.exp_pos _).le
+        _ = (((1 - α) / B α + α / B α * μ ^ (-α)) * K₁ * T +
+              ((1 - α) / B α + α / B α * μ ^ (-α)) * K₂ * Cᵢ) *
+              (Real.exp (-(μ * τstar)) * Real.exp (μ * τstar)) := by ring
+        _ = ((1 - α) / B α + α / B α * μ ^ (-α)) * K₁ * T +
+              ((1 - α) / B α + α / B α * μ ^ (-α)) * K₂ * Cᵢ := by
+            rw [← Real.exp_add, neg_add_cancel, Real.exp_zero, mul_one]
+    have hCᵢ_le : Cᵢ ≤ C_unif := by
+      rw [le_div_iff₀ h1ρ_pos]
+      linarith
+    intro τ hτ
+    have hexp_le : Real.exp (μ * τ) ≤ Real.exp (μ * T) :=
+      Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hτ.2 hμ_pos.le)
+    calc |ω i τ - ω i 0|
+        ≤ Cᵢ * Real.exp (μ * τ) := hbd_exp τ hτ
+      _ ≤ C_unif * Real.exp (μ * T) :=
+        mul_le_mul hCᵢ_le hexp_le (Real.exp_pos _).le hC_unif_nn
+  have hbdd_i : ∀ i, ∀ p ∈ abCylinder T (ω i 0) b_unif, |f p.1 p.2| ≤ M_unif := by
+    intro i p hp
+    obtain ⟨hp1, hp2⟩ := mem_abCylinder_iff.mp hp
+    have hf0_i : f 0 (ω i 0) = 0 := ((hsol i).isABVolterraSolutionOn hT hα0 hα1 hB).2
+    have h1 := hf_lip p.1 hp1 0 ⟨le_rfl, hT⟩ p.2 (ω i 0)
+    rw [hf0_i, sub_zero, sub_zero, abs_of_nonneg hp1.1] at h1
+    have hL₁_le : L₁ * p.1 ≤ K₁ * T :=
+      (mul_le_mul_of_nonneg_right (le_max_left L₁ 0) hp1.1).trans
+        (mul_le_mul_of_nonneg_left hp1.2 hK₁_nn)
+    have hL₂_le : L₂ * |p.2 - ω i 0| ≤ K₂ * b_unif :=
+      (mul_le_mul_of_nonneg_right (le_max_left L₂ 0) (abs_nonneg _)).trans
+        (mul_le_mul_of_nonneg_left hp2 hK₂_nn)
+    exact h1.trans (add_le_add hL₁_le hL₂_le)
+  have hdenom : 0 < 1 - (1 - α) * L₂ / B α := by
+    linarith [(div_lt_one hB).mpr (by linarith [(lt_div_iff₀ h1α).mp hL₂] : (1 - α) * L₂ < B α)]
+  let C₁ : ℝ := (1 - (1 - α) * L₂ / B α)⁻¹ * ((1 - α) * K₁ / B α)
+  let C₂ : ℝ := (1 - (1 - α) * L₂ / B α)⁻¹ * (2 * M_unif / (B α * Real.Gamma α))
+  let Φ : ℝ → ℝ := fun d ↦ C₁ * |d| + C₂ * |d| ^ α
+  have hΦ_cont : Continuous Φ := (continuous_const.mul continuous_abs).add
+    (continuous_const.mul (continuous_abs.rpow_const fun _ ↦ Or.inr hα0.le))
+  have hΦ0 : Φ 0 = 0 := by simp [Φ, Real.zero_rpow hα0.ne']
+  obtain ⟨δ, hδ_pos, hδ⟩ := Metric.continuousAt_iff.mp hΦ_cont.continuousAt ε hε
+  refine ⟨δ, hδ_pos, fun x hx i ↦ ?_⟩
+  have h_ord : ∀ {u v : Icc 0 T}, (u : ℝ) ≤ v →
+      |ω i u - ω i v| ≤ C₁ * (v - u) + C₂ * (v - u) ^ α := fun {u v} huv ↦ by
+    have hbd := abVolterra_sub_le hα0 hα1 hB hL₂
+      (((hsol i).isABVolterraSolutionOn hT hα0 hα1 hB).1) (hcyl_i i) (hbdd_i i)
+      (fun p hp q hq ↦ hf_lip p.1 (mem_abCylinder_iff.mp hp).1 q.1
+        (mem_abCylinder_iff.mp hq).1 p.2 q.2) u.2.1 huv v.2.2
+    have hrpow_le : (u : ℝ) ^ α ≤ (v : ℝ) ^ α := Real.rpow_le_rpow u.2.1 huv hα0.le
+    have hL₁_le : (1 - α) * L₁ / B α * (v - u) ≤ (1 - α) * K₁ / B α * (v - u) :=
+      mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right
+        (mul_le_mul_of_nonneg_left (le_max_left _ _) h1α.le) hB.le) (sub_nonneg.mpr huv)
+    have hM_le : M_unif / (B α * Real.Gamma α) *
+          (2 * ((v : ℝ) - u) ^ α + (u : ℝ) ^ α - (v : ℝ) ^ α) ≤
+          2 * M_unif / (B α * Real.Gamma α) * ((v : ℝ) - u) ^ α := by
+      have h1 : 2 * ((v : ℝ) - u) ^ α + (u : ℝ) ^ α - (v : ℝ) ^ α ≤ 2 * ((v : ℝ) - u) ^ α := by
+        linarith
+      exact (mul_le_mul_of_nonneg_left h1 (div_nonneg hM_unif_nn (mul_pos hB hG).le)).trans_eq
+        (by ring)
+    calc |ω i u - ω i v|
+        ≤ (1 - (1 - α) * L₂ / B α)⁻¹ * ((1 - α) * K₁ / B α * (v - u) +
+              2 * M_unif / (B α * Real.Gamma α) * ((v : ℝ) - u) ^ α) :=
+          hbd.trans (mul_le_mul_of_nonneg_left (add_le_add hL₁_le hM_le) (inv_pos.mpr hdenom).le)
+      _ = C₁ * (v - u) + C₂ * (v - u) ^ α := by dsimp [C₁, C₂]; ring
+  have hmod_le : dist (ω i x₀) (ω i x) ≤ Φ (dist x x₀) := by
+    have hdist_sub : dist x x₀ = |(x : ℝ) - x₀| := rfl
+    rw [Real.dist_eq, hdist_sub]; dsimp [Φ]; rw [abs_abs]
+    rcases le_total (x : ℝ) x₀ with hle | hge
+    · rw [abs_sub_comm (ω i x₀) (ω i x), abs_of_nonpos (sub_nonpos.mpr hle), neg_sub]
+      exact h_ord hle
+    · rw [abs_of_nonneg (sub_nonneg.mpr hge)]; exact h_ord hge
+  have hΦ_lt : Φ (dist x x₀) < ε := by
+    have h1 := hδ (x := dist x x₀)
+      (by rwa [Real.dist_eq, sub_zero, abs_of_nonneg (dist_nonneg : 0 ≤ dist x x₀)])
+    rw [hΦ0, Real.dist_eq, sub_zero] at h1; exact (le_abs_self _).trans_lt h1
+  exact hmod_le.trans_lt hΦ_lt
 
 end Theorem52
 

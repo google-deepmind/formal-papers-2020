@@ -26,7 +26,10 @@ In `main.tex:243`, Theorem 3.1 states the good-set mass bound as
 constructs an explicit 7-state lazy reversible Metropolis chain pair on the path graph
 `0 - 1 - 2 - 3 - 4 - 5 - 6` satisfying every hypothesis of Theorem 3.1 (`3 a² ρ̃ π̃(Ω_θ) < 1`),
 for which every subset `G` satisfying the literal bound and every canonical path system on `G`
-violates the claimed congestion bound `16 max (P̃/P) a² ρ̃ θ⁻¹`.
+violates the claimed congestion bound `16 max (P̃/P) a² ρ̃ θ⁻¹`. See
+`MostPathsFlowCounterexample.lean` for the 2004-state counterexample showing that even after
+fixing the mass typo, no multi-commodity canonical flow inside `Ω \ Ω_θ` or `Ω_G` achieves
+length-weighted congestion `≤ 16 R a² ρ̃ θ⁻¹`.
 -/
 
 public section
@@ -524,8 +527,7 @@ private theorem ce_congestion :
         fin_cases y <;> simp_all
     · rw [hsum_0to5, Cslib.Probability.PMF.sum_toReal _, one_mul]
 
-/-- **Counterexample to the literal copying typo in Theorem 3.1 (`\label{mostpaths}`,
-`main.tex:243`)**:
+/-- **Counterexample to the literal copying typo in Theorem 3.1 (`main.tex:243`)**:
 In `main.tex:243`, the bound `π(Ω_G) ≥ 1 - 3 a² ρ̃ θ π(Ω_θ)` is written in place of Crosson–Harrow's
 `1 - 3 a² ρ̃ π̃(Ω_θ)`. On the 7-state path graph `0 - 1 - 2 - 3 - 4 - 5 - 6` with lazy reversible
 Metropolis chains `(P, π)` and `(P̃, π̃)` sharing the exact same edge set, exact maximum ratio

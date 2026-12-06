@@ -18,10 +18,11 @@ public import Papers.arxiv_2012_11071.AdditiveSmallNoise
 
 This module provides the concrete Beverton–Holt counterexample (`addExampleMap`,
 `refute_th_additive_unshifted_lower_bound`) refuting the unshifted lower phase bound in
-Theorem `\label{th:additive}` (and Equation `\label{add_2star}`) of E. Braverman, J. Diblík,
+Theorem 4.3 (and Eq. (34)) of E. Braverman, J. Diblík,
 A. Rodkina, and Z. Šmarda, *Stabilization of cycles for difference equations with a noisy PF
-control* (`arXiv:2012.11071v1`), together with joint non-vacuity witnesses for Theorem
-`\label{th:additive}` at both period $k = 1$ (`nonvacuous_addPFOrbit`) and period $k = 2$
+control* (`arXiv:2012.11071v1`), together with joint non-vacuity witnesses for Theorem 4.3 at both
+period $k = 1$ (`nonvacuous_addPFOrbit`) and period $k = 2$.
+
 ## Main declarations
 
 - `addExampleMap`, `isPFSlopeMap_addExampleMap`, `addExampleMap_pos`,
@@ -30,7 +31,7 @@ control* (`arXiv:2012.11071v1`), together with joint non-vacuity witnesses for T
   (`uniformSymmMeasure`, `uniformSymmNoise`) showing $\liminf_{m \to \infty} x_{m+1} < f(\hat{x}_1)$
   almost surely when $\ell = \delta_0 = 1 / 8$.
 - `nonvacuous_addPFOrbit`, `nonvacuous_addPFOrbit_cycle`: joint intended-domain non-vacuity
-  witnesses for repaired Theorem `\label{th:additive}` at periods $k = 1$ and $k = 2$.
+  witnesses for repaired Theorem 4.3 at periods $k = 1$ and $k = 2$.
 
 ## Source correspondence
 
@@ -39,13 +40,13 @@ Corresponds to `PF_impulse_cycle_AUT_for_arxiv.tex`
 
 ## Formalization Notes
 
-- **Impulse-step lower endpoint shift in `\label{th:additive}`**: Formalizes the counterexample
+- **Impulse-step lower endpoint shift in Theorem 4.3**: Formalizes the counterexample
   (`refute_th_additive_unshifted_lower_bound`) showing that at period $k = 1$ with
   $\ell = \delta_0$, the lower blurred-cycle endpoint is $\max\{f(\hat{x}_1) - \ell, 0\}$ rather
   than $f(\hat{x}_1)$.
 -/
 
-@[expose] public section
+public section
 
 open Set Filter Function MeasureTheory ProbabilityTheory
 open scoped Topology
@@ -56,6 +57,7 @@ section CounterexampleAndNonVacuity
 
 /-- Beverton–Holt map $f(x) = 5 x / (1 + x)$ on $[0, \infty)$ (extended by $0$ on $(-\infty, 0)$),
 satisfying both `IsPFSlopeMap` at $b = 1$ and strict positivity on $(0, \infty)$. -/
+@[nolint defsWithUnderscore]
 noncomputable def addExampleMap (x : ℝ) : ℝ :=
   if 0 ≤ x then 5 * x / (1 + x) else 0
 
@@ -142,10 +144,10 @@ private lemma addExample_isAddNoiseBound : IsAddNoiseBound addExampleMap 1 1 2 (
       (1 / 8 : ℝ) < 1 / 4 := by norm_num
       _ = (addExampleMap^[1]) (pfControlParam addExampleMap 1 1 2 * 1) - 1 := hex1.symm
       _ ≤ addMaxExcess addExampleMap 1 (pfControlParam addExampleMap 1 1 2) 2 :=
-        le_csSup hbdd ⟨1, h1_mem, rfl⟩
+        by rw [addMaxExcess_def]; exact le_csSup hbdd ⟨1, h1_mem, rfl⟩
 
 /-- Counterexample refuting the unshifted lower bound $f^j(\hat{x}_1) \le x_{k m + j}$ in
-Theorem `\label{th:additive}` (and Equation `\label{add_2star}`): for `addExampleMap`
+Theorem 4.3 (and Eq. (34)): for `addExampleMap`
 ($f(x) = 5 x / (1 + x)$ on $[0, \infty)$), $b = 1$, $k = 1$, $x^* = 2 \in (0, f(1))$,
 $\delta_0 = \ell_0 = 1 / 8$, and $x_0 = 2$ under (`uniformSymmMeasure`, `uniformSymmNoise`),
 $\liminf_{m \to \infty} x_{m \cdot 1 + 1}(\omega) < f(\hat{x}_1)$ almost surely. -/

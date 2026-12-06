@@ -58,15 +58,17 @@ $\mathrm{Tol}(x, \mathbf{A}, \mathbf{b})$ from Section 2.1 (and Sections 3, 5) o
 ## Source correspondence
 
 From `SShary-VariabilityMeasure.tex` (`arXiv:2003.05126v1`):
-- Section 2.1, Eq. (5) and Irene Sharaya's boundedness criterion:
+- Section 2.1, Eq. (5) (`TolAbExpr`, `SShary-VariabilityMeasure.tex:298-338`) and Irene Sharaya's
+  boundedness criterion (`SShary-VariabilityMeasure.tex:345-348`):
   `mem_tolerableSolutionSet_iff_abs_sub_mid_add_rad`, `tol_nonneg_iff_mem_tolerableSolutionSet`,
   `tol_pos_implies_mem_interior`, `tol_continuous`, `tolerableSolutionSet_convex`,
   `tolerableSolutionSet_isClosed`, `maxTol_nonneg_of_nonempty`,
   `tolerableSolutionSet_eq_empty_of_maxTol_neg`, `IsPointColumn`,
   `HasLinearlyDependentPointColumns`, `sharaya_boundedness_criterion`,
   `exists_isMaxTolPoint_of_not_hasLinearlyDependentPointColumns`.
-- Section 3.3, Eq. (19): `tolerableSolutionSet_eq_iInter`.
-- Section 5 (concavity of $\mathrm{Tol}$): `tol_concave`.
+- Section 3.3, Eq. (19) (`IxSSRepres`, `SShary-VariabilityMeasure.tex:756-760`):
+  `tolerableSolutionSet_eq_iInter`.
+- Section 5 (`SShary-VariabilityMeasure.tex:1232-1233`, concavity of $\mathrm{Tol}$): `tol_concave`.
 -/
 
 public section

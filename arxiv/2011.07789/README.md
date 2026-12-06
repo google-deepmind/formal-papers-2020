@@ -4,7 +4,7 @@ Complete, `sorry`-free Lean 4 formalization of:
 
 > Yun-hua Weng, Tao Chen, Nan-jing Huang, and Donal O'Regan, *"A new class of fractional impulsive differential hemivariational inequalities with an application"*, `arXiv:2011.07789v1` (2020), <https://arxiv.org/abs/2011.07789>.
 
-All declarations are proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) inside `namespace Papers.arxiv_2011_07789` and exported through [`Papers/arxiv-2011.07789.lean`](Papers/arxiv_2011_07789/).
+All declarations are proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) inside `namespace Papers.arxiv_2011_07789` under [`Papers/arxiv_2011_07789/`](Papers/arxiv_2011_07789/).
 
 ## Scope & Mathematical Content
 
@@ -20,26 +20,25 @@ This formalization covers all definitions, foundational lemmas, existence/unique
 3. **Section 4 — Stability and Convergence (`Convergence.lean`)**:
    - Perturbed unique solvability Theorem 4.1(i) (`existsUnique_perturbed_fidhvi`, `existsUnique_perturbed_fidhvi_diff`), pointwise inclusion perturbation bound (`perturbed_inclusion_error_pointwise`), impulsive Gronwall trajectory stability (`perturbed_state_gronwall_bound`), uniform trajectory boundedness (`uniform_bound_perturbed_fidhvi`), linear-in-state trajectory convergence (`converges_perturbed_fidhvi_of_linear_trajectory_bound`, `converges_perturbed_fidhvi_of_linear_trajectory_bound_impulsive`), and Theorem 4.1(ii) (`converges_perturbed_fidhvi`).
 4. **Section 5 — Frictional Contact Application (`ContactProblem.lean`, `ContactSolvability.lean`, `ContactRealization.lean`)**:
-   - Canonical Sobolev displacement space $\mathcal{V} = \{v \in H^1(\Omega; \mathbb{R}^d) \mid v = 0 \text{ on } \Sigma_1\}$, compact boundary traces (`isCompactOperator_contactTrace`, `isCompactOperator_contactTraceLpL`), non-surjectivity of the trace onto infinite-dimensional $L^2(\Sigma_3; \mathbb{R}^d)$ (`not_surjective_contactTraceLpL`), Green's formula derivation (`strongContactSolution_to_variational`), and node-guarded Problems 5.1–5.3 with piecewise-continuous equivalence (`isVariationalContactSolution_iff_isAbstractContactSolution`).
+   - Canonical Sobolev contact displacement space $\mathcal{V} = \{v \in H^1(\Omega; \mathbb{R}^d) \mid v = 0 \text{ on } \Sigma_1\}$ equipped with the symmetric strain inner product $(\bm{u}, \bm{v})_{\mathcal{V}} = (\bm{\varepsilon}(\bm{u}), \bm{\varepsilon}(\bm{v}))_{\mathcal{H}}$ and norm $\|\bm{u}\|_{\mathcal{V}} = \|\bm{\varepsilon}(\bm{u})\|_{L^2(\Omega)}$ (`ContactDisplacementSpace`), compact boundary traces (`isCompactOperator_contactTrace`, `isCompactOperator_contactTraceLpL`), non-surjectivity of the trace onto infinite-dimensional $L^2(\Sigma_3; \mathbb{R}^d)$ (`not_surjective_contactTraceLpL`), Green's formula derivation (`strongContactSolution_to_variational`), and node-guarded Problems 5.1–5.3 with piecewise-continuous equivalence (`isVariationalContactSolution_iff_isAbstractContactSolution`).
    - Verification of standing and perturbation hypotheses for impulsive body forces $\bm{f}_0 \in \mathcal{IC}(Q; L^2(\Omega; \mathbb{R}^d))$ (`HypContactBodyForce`, `isImpulsiveCont_contactLoadOp`), unique solvability of the contact problem (Theorem 5.1: `existsUnique_contact_abstract`, `existsUnique_contact_variational`, `existsUnique_contact_variational_of_partition`), Problem 5.4 (`IsPerturbedAbstractContactSolution`), convergence as $\delta \to 0^+$ (Theorem 5.2: `existsUnique_perturbed_contact_abstract`, `converges_perturbed_contact_abstract`), and concrete $m = 1$ realizations on $\mathbb{R}$ and on the 2D unit disk $B(0, 1) \subset \mathbb{R}^2$ (`existsUnique_scalarModel_diff`, `witness_theorem41_scalarModel`, `existsUnique_unitDisk_contact_variational`, `witness_theorem52_unitDisk_contact`).
 
 ## Module Map
 
 | Module | Role |
 |:--- |:--- |
-| [`Papers/arxiv-2011.07789.lean`](Papers/arxiv_2011_07789/) | Public umbrella module re-exporting all seven paper modules |
-| [`Papers/arxiv-2011.07789/Defs.lean`](Papers/arxiv_2011_07789/Defs.lean) | Problem 2.1 formulations, Definition 2.6, Lemmas 2.1–2.5, and hypotheses `(HA)`–`(HO^*)` |
-| [`Papers/arxiv-2011.07789/Existence.lean`](Papers/arxiv_2011_07789/Existence.lean) | Section 3: Lemma 3.1 and Theorem 3.1 |
-| [`Papers/arxiv-2011.07789/ImpulsiveLoad.lean`](Papers/arxiv_2011_07789/ImpulsiveLoad.lean) | Impulsive-load extension of Lemma 3.1 and Theorem 3.1 for piecewise-continuous loads |
-| [`Papers/arxiv-2011.07789/Convergence.lean`](Papers/arxiv_2011_07789/Convergence.lean) | Section 4: Theorem 4.1(i)–(ii) perturbation solvability and convergence |
-| [`Papers/arxiv-2011.07789/ContactProblem.lean`](Papers/arxiv_2011_07789/ContactProblem.lean) | Section 5: contact spaces, compact traces, Green's formula, Problems 5.1–5.3 |
-| [`Papers/arxiv-2011.07789/ContactSolvability.lean`](Papers/arxiv_2011_07789/ContactSolvability.lean) | Subsections 5.1–5.2: Theorem 5.1, Problem 5.4, Theorem 5.2 |
-| [`Papers/arxiv-2011.07789/ContactRealization.lean`](Papers/arxiv_2011_07789/ContactRealization.lean) | Clamped Korn partition corollaries and concrete $m = 1$ impulsive realizations |
+| [`Papers/arxiv_2011_07789/Defs.lean`](Papers/arxiv_2011_07789/Defs.lean) | Problem 2.1 formulations, Definition 2.6, Lemmas 2.1–2.5, and hypotheses `(HA)`–`(HO^*)` |
+| [`Papers/arxiv_2011_07789/Existence.lean`](Papers/arxiv_2011_07789/Existence.lean) | Section 3: Lemma 3.1 and Theorem 3.1 |
+| [`Papers/arxiv_2011_07789/ImpulsiveLoad.lean`](Papers/arxiv_2011_07789/ImpulsiveLoad.lean) | Impulsive-load extension of Lemma 3.1 and Theorem 3.1 for piecewise-continuous loads |
+| [`Papers/arxiv_2011_07789/Convergence.lean`](Papers/arxiv_2011_07789/Convergence.lean) | Section 4: Theorem 4.1(i)–(ii) perturbation solvability and convergence |
+| [`Papers/arxiv_2011_07789/ContactProblem.lean`](Papers/arxiv_2011_07789/ContactProblem.lean) | Section 5: contact spaces, compact traces, Green's formula, Problems 5.1–5.3 |
+| [`Papers/arxiv_2011_07789/ContactSolvability.lean`](Papers/arxiv_2011_07789/ContactSolvability.lean) | Subsections 5.1–5.2: Theorem 5.1, Problem 5.4, Theorem 5.2 |
+| [`Papers/arxiv_2011_07789/ContactRealization.lean`](Papers/arxiv_2011_07789/ContactRealization.lean) | Clamped Korn partition corollaries and concrete $m = 1$ impulsive realizations |
 | `## Formalization Notes` | Scholarly notes on minor mathematical nuances and their formalization in `arXiv:2011.07789v1` |
 
 ## Formalization Notes
 
-The notes below record the minor technical clarifications encountered while formalizing Yun-hua Weng, Tao Chen, Nan-jing Huang, and Donal O'Regan, *"A new class of fractional impulsive differential hemivariational inequalities with an application"* (`arXiv:2011.07789v1`, `main.tex`), together with their faithful treatment in `Papers/arxiv-2011.07789/`.
+The notes below record the minor technical clarifications encountered while formalizing Yun-hua Weng, Tao Chen, Nan-jing Huang, and Donal O'Regan, *"A new class of fractional impulsive differential hemivariational inequalities with an application"* (`arXiv:2011.07789v1`, `main.tex`), together with their faithful treatment in `Papers/arxiv_2011_07789/`.
 
 ---
 
@@ -88,14 +87,14 @@ The notes below record the minor technical clarifications encountered while form
 
 ---
 
-### 5. $H^1$-Norm Korn Scaling in Section 5 (Section 5, lines 697–768 & 820)
+### 5. Exact Strain Inner Product on $\mathcal{V}$ and Trace Constant $c_0$ (Section 5, lines 697–768 & 820)
 
 - **Source passage**:
-  - Section 5, lines 697–768 and 820: equips $\mathcal{V} = \{v \in H^1(\Omega; \mathbb{R}^d) \mid v = 0 \text{ on } \Sigma_1\}$ with the strain inner product $(\bm{u}, \bm{v})_{\mathcal{V}} = (\bm{\varepsilon}(\bm{u}), \bm{\varepsilon}(\bm{v}))_{\mathcal{H}}$ and sets $m_A = m_{\mathbb{A}}$ in `(HA)` and $\bm{H}(0)$.
+  - Section 5, lines 697–768 and 820: equips $\mathcal{V} = \{v \in H^1(\Omega; \mathbb{R}^d) \mid v = 0 \text{ on } \Sigma_1\}$ with the symmetric strain inner product $(\bm{u}, \bm{v})_{\mathcal{V}} = (\bm{\varepsilon}(\bm{u}), \bm{\varepsilon}(\bm{v}))_{\mathcal{H}}$, sets $m_A = m_{\mathbb{A}}$ in `(HA)` and $\bm{H}(0)$, and defines $c_0$ via $\|\bm{v}_{\Sigma_3}\|_{L^2(\Sigma_3)} \le c_0 \|\bm{v}\|_{\mathcal{V}}$ (while in line 820 also bounding the Lipschitz constant of the Neumann traction load $\bm{f}_2 \mapsto g(t, \bm{f}_2)$ on $L^2(\Sigma_2; \mathbb{R}^d)$ by $c_0$).
 - **Observation**:
-  - In Lean, `ContactDisplacementSpace` (`MixedDirichletH1Vec`) is equipped with the standard $H^1(\Omega; \mathbb{R}^d)$ Sobolev norm, which is equivalent to the strain norm via Korn's first clamped inequality `C_korn * ‖u‖² ≤ ‖ε(u)‖²` (`exists_korn_bound_contactDisplacementSpace`, proved from connectedness of $\Omega$ and `IsContactBoundaryPartition`).
+  - Completeness of $\mathcal{V}$ under the strain inner product $(\bm{\varepsilon}(\bm{u}), \bm{\varepsilon}(\bm{v}))_{\mathcal{H}}$ follows from Korn's first clamped inequality `C_korn * ‖u‖_{H^1}² ≤ ‖ε(u)‖²` (`exists_korn_bound_mixedDirichletH1Vec`, proved from connectedness of $\Omega$ and `IsContactBoundaryPartition`). Moreover, since $\Sigma_2$ and $\Sigma_3$ are disjoint boundary subsets, the operator norm bound $\|\gamma\|_{L^2(\Sigma_3)} \le c_0$ does not automatically bound $\|\gamma_{\Sigma_2}\|_{L^2(\Sigma_2)}$.
 - **Formalization**:
-  - Under the standard $H^1(\Omega; \mathbb{R}^d)$ norm, `contactElasticOp` satisfies `(HA)` with strong monotonicity modulus $m_A = m_{\mathbb{A}} C_{\mathrm{korn}}$ (`hypA_contactElasticOp`), and Theorems 5.1 and 5.2 invoke `HypContactSmallness` and `HypContactSmallnessStar` with $m_A = m_{\mathbb{A}} C_{\mathrm{korn}}$ and $0 < c_0$ bounding both $\|\gamma\|_{\mathcal{V} \to L^2(\Sigma_3)}$ and $\|\gamma_{\Sigma_2}\|_{\mathcal{V} \to L^2(\Sigma_2)}$.
+  - `ContactDisplacementSpace` wraps `ClampedStrainSpace` directly with the exact strain inner product and norm `‖u‖ = ‖ε(u)‖_{L²(Ω)}` (`norm_contactDisplacementSpace_eq_strain`, `inner_contactDisplacementSpace_eq_strain`); `contactElasticOp` satisfies `(HA)` with exact strong monotonicity modulus $m_A = m_{\mathbb{A}}$ (`hypA_contactElasticOp`) without $C_{\mathrm{korn}}$ scaling; and Theorems 5.1 and 5.2 take $0 < c_0$ bounding both $\|\gamma\|_{\mathcal{V} \to L^2(\Sigma_3)}$ (`contactTraceLpL`) and $\|\gamma_{\Sigma_2}\|_{\mathcal{V} \to L^2(\Sigma_2)}$ (`tractionTraceL`).
 
 ---
 
@@ -105,6 +104,17 @@ The notes below record the minor technical clarifications encountered while form
   - Section 1 assumes $Y, Z_1, Z_2$ are reflexive and separable Banach spaces globally, while the standalone statement of Lemma 2.2 mentions only reflexivity of $U_0$.
 - **Formalization**:
   - `browderHess_surjective` makes `[TopologicalSpace.SeparableSpace U₀]` explicit as a typeclass argument, matching the Section 1 standing assumption and satisfied automatically by `ContactDisplacementSpace` in Section 5.
+
+---
+
+### 7. Regularized Caputo Derivative for Non-$C^1$ Solutions (Section 2, Definition 2.2 & Problem 2.1)
+
+- **Source passage**:
+  - Section 2, Definition 2.2 (line 171) and Problem 2.1 (line 239): defines ${}^C D_0^\kappa z(s)$ using $z'$ and states that Problem 2.1 is equivalent to the mild Volterra formulation (Definition 2.6, Eqs. (5)–(7)) via Lemma 2.4.
+- **Observation**:
+  - Under hypothesis `(Hf)`, the right-hand side $f(t, z(t), y(t))$ is bounded only in $L^{1/p}([0, T])$ ($0 < p < \kappa < 1$), so the mild solution $z \in \mathcal{IC}(Q; Z_1)$ is $(\kappa - p)$-Hölder continuous on each piece rather than $C^1$ (even for constant $f = 1$, $t^\kappa$ is not differentiable at $t = 0$).
+- **Formalization**:
+  - `IsFIDHVIDiffSolution` (and Problems 5.1–5.4) interprets ${}^C D_0^\kappa z(t)$ off the impulse nodes via the Kilbas–Srivastava–Trujillo regularized Riemann–Liouville derivative $\frac{d}{dt} I_{0^+}^{1-\kappa}(z_{\mathrm{cont}} - z_{\mathrm{cont}}(0))(t)$, which is proved equivalent to `IsFIDHVIMildSolution` (`isFIDHVIDiffSolution_iff_isFIDHVIMildSolution`), while `IsFIDHVIClassicalSolution` retains the classical $C^1$ formulation and is proved to imply `IsFIDHVIMildSolution` (`isFIDHVIClassicalSolution_to_mild`).
 
 ## Source & Attribution
 

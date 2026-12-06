@@ -32,7 +32,8 @@ axioms.
   `posDef_coopLmsBlockDiag_of_mul_lt_one`, `posDef_coopLmsBlockDiag_of_lt_inv`.
 * **Symmetric similarity and weighted positivity of `coopLmsMatrix`**: `coopLmsSymmMatrix`,
   `coopLmsSymmMatrix_def`, `posDef_coopLmsSymmMatrix`, `coopLmsMatrix_eq_conj`,
-  `charpoly_coopLmsMatrix_eq`, `coopLmsMatrix_eigenvalue_pos`, `invSqrtMatrix_sq_mul_coopLmsMatrix`,
+  `charpoly_coopLmsMatrix_eq`, `coopLmsMatrix_eigenvalue_pos`,
+  `coopLmsMatrix_complex_eigenvalue_real_and_pos`, `invSqrtMatrix_sq_mul_coopLmsMatrix`,
   `coopLmsMatrix_weighted_posDef`, `coopLmsMatrix_weighted_dotProduct_pos`.
 * **Block-diagonal gradient operator norm and underdetermined maximum eigenvalue**:
   `l2_opNorm_coopLmsBlockDiag_eq_maxEigenvalue`, `l2_opNorm_coopLmsBlockDiag_le_one`,
@@ -42,13 +43,14 @@ axioms.
   `mul_maxLapEigenvalue_lt_one_of_quadPosDef`, `coopLms_error_norm_le_of_quadPosDef`.
 * **Spectrum localization, strict contraction, and linear convergence**:
   `coopLmsMatrix_eigenvalue_mem_Ioc`, `coopLmsMatrix_eigenvalue_mem_Ioo_iff`,
+  `coopLmsMatrix_complex_eigenvalue_mem_Ioo_iff`,
   `l2_opNorm_coopLmsMatrix_lt_one_of_ker_eq_bot`, `existsUnique_isCoopLmsFixedPoint`,
   `coopLmsGlobalIter_error_norm_le_pow`, `coopLmsGlobalIter_tendsto_fixedPoint`.
 * **Step-size selection rules**: `optimalEta`, `optimalEta_def`, `optimalMu`, `optimalMu_def`,
   `optimalEta_pos_and_lt`, `optimalMu_pos_and_lt`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2011_11927
 
@@ -64,12 +66,13 @@ private lemma dotProduct_self_pos_of_ne_zero {n : Type*} [Fintype n] {x : n → 
 /-! ### Gram matrices and positive definiteness of consensus and gradient blocks -/
 
 /-- Agent Gram matrix `Hᵀ * H` associated with a local observation matrix `H`. -/
+@[nolint defsWithUnderscore]
 def agentGramMatrix {m N : ℕ} (H : Matrix (Fin m) (Fin N) ℝ) : Matrix (Fin N) (Fin N) ℝ :=
   Hᵀ * H
 
 /-- Definitional unfolding of `agentGramMatrix`. -/
 lemma agentGramMatrix_def {m N : ℕ} (H : Matrix (Fin m) (Fin N) ℝ) :
-    agentGramMatrix H = Hᵀ * H := rfl
+    agentGramMatrix H = Hᵀ * H := by rfl
 
 /-- The agent Gram matrix `agentGramMatrix H` is Hermitian. -/
 theorem isHermitian_agentGramMatrix {m N : ℕ} (H : Matrix (Fin m) (Fin N) ℝ) :
@@ -117,6 +120,7 @@ theorem posDef_coopLmsBlockDiag_of_mul_lt_one {V : Type*} [DecidableEq V] {m N :
     (coopLmsBlockDiag H μ).PosDef := by
   rw [coopLmsBlockDiag_def, posDef_agentBlockDiag_iff]
   intro k
+  rw [localGradMatrix_def, ← agentGramMatrix_def]
   exact posDef_one_sub_smul_of_mul_lt_one (isHermitian_agentGramMatrix (H k))
     (posSemidef_agentGramMatrix (H k)) (hμ k)
 
@@ -135,6 +139,7 @@ theorem posDef_coopLmsBlockDiag_of_lt_inv {V : Type*} [DecidableEq V] {m N : ℕ
 
 /-- Symmetric matrix `M^{1/2} * D * M^{1/2}` similar to `coopLmsMatrix G H η μ` when
 `M = consensusMatrix G N η` is positive definite. -/
+@[nolint defsWithUnderscore]
 noncomputable def coopLmsSymmMatrix {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] {m N : ℕ}
     (H : V → Matrix (Fin m) (Fin N) ℝ) (η μ : ℝ)
@@ -148,7 +153,7 @@ lemma coopLmsSymmMatrix_def {V : Type*} [Fintype V] [DecidableEq V]
     (H : V → Matrix (Fin m) (Fin N) ℝ) (η μ : ℝ)
     (hM : (consensusMatrix G N η).PosDef) :
     coopLmsSymmMatrix G H η μ hM =
-      sqrtMatrix hM.posSemidef * coopLmsBlockDiag H μ * sqrtMatrix hM.posSemidef := rfl
+      sqrtMatrix hM.posSemidef * coopLmsBlockDiag H μ * sqrtMatrix hM.posSemidef := by rfl
 
 /-- The symmetric conjugate `coopLmsSymmMatrix G H η μ hM` is positive definite when
 `coopLmsBlockDiag H μ` is positive definite. -/
@@ -166,8 +171,9 @@ theorem coopLmsMatrix_eq_conj {V : Type*} [Fintype V] [DecidableEq V]
     {H : V → Matrix (Fin m) (Fin N) ℝ} {η μ : ℝ}
     (hM : (consensusMatrix G N η).PosDef) :
     coopLmsMatrix G H η μ =
-      sqrtMatrix hM.posSemidef * coopLmsSymmMatrix G H η μ hM * invSqrtMatrix hM :=
-  posDef_mul_posDef_eq_conj (D := coopLmsBlockDiag H μ) hM
+      sqrtMatrix hM.posSemidef * coopLmsSymmMatrix G H η μ hM * invSqrtMatrix hM := by
+  rw [coopLmsMatrix_def, coopLmsSymmMatrix_def]
+  exact posDef_mul_posDef_eq_conj (D := coopLmsBlockDiag H μ) hM
 
 /-- Characteristic polynomial equality `(coopLmsMatrix G H η μ).charpoly =
 (coopLmsSymmMatrix G H η μ hM).charpoly`. -/
@@ -175,8 +181,9 @@ theorem charpoly_coopLmsMatrix_eq {V : Type*} [Fintype V] [DecidableEq V]
     {G : SimpleGraph V} [DecidableRel G.Adj] {m N : ℕ}
     {H : V → Matrix (Fin m) (Fin N) ℝ} {η μ : ℝ}
     (hM : (consensusMatrix G N η).PosDef) :
-    (coopLmsMatrix G H η μ).charpoly = (coopLmsSymmMatrix G H η μ hM).charpoly :=
-  charpoly_posDef_mul_posDef (D := coopLmsBlockDiag H μ) hM
+    (coopLmsMatrix G H η μ).charpoly = (coopLmsSymmMatrix G H η μ hM).charpoly := by
+  rw [coopLmsMatrix_def, coopLmsSymmMatrix_def]
+  exact charpoly_posDef_mul_posDef (D := coopLmsBlockDiag H μ) hM
 
 /-- Every real eigenvalue of `coopLmsMatrix G H η μ` is strictly positive when both
 `consensusMatrix G N η` and `coopLmsBlockDiag H μ` are positive definite. -/
@@ -210,6 +217,100 @@ theorem coopLmsMatrix_eigenvalue_pos {V : Type*} [Fintype V] [DecidableEq V]
     simpa using (posDef_coopLmsSymmMatrix hM hD).dotProduct_mulVec_pos hw_ne
   rw [hw_eig, dotProduct_smul, smul_eq_mul] at hpos
   exact pos_of_mul_pos_left hpos (dotProduct_self_pos_of_ne_zero hw_ne).le
+
+/-- Every complex eigenvalue of `coopLmsMatrix G H η μ` is real and strictly positive when both
+`consensusMatrix G N η` and `coopLmsBlockDiag H μ` are positive definite. -/
+theorem coopLmsMatrix_complex_eigenvalue_real_and_pos {V : Type*} [Fintype V] [DecidableEq V]
+    {G : SimpleGraph V} [DecidableRel G.Adj] {m N : ℕ}
+    {H : V → Matrix (Fin m) (Fin N) ℝ} {η μ : ℝ}
+    (hM : (consensusMatrix G N η).PosDef)
+    (hD : (coopLmsBlockDiag H μ).PosDef)
+    {v : V × Fin N → ℂ} {z : ℂ} (hv : v ≠ 0)
+    (heig : (coopLmsMatrix G H η μ).map (algebraMap ℝ ℂ) *ᵥ v = z • v) :
+    z.im = 0 ∧ 0 < z.re := by
+  let f : ℝ →+* ℂ := algebraMap ℝ ℂ
+  let w : V × Fin N → ℂ := (invSqrtMatrix hM).map f *ᵥ v
+  have hw_ne : w ≠ 0 := fun hw0 ↦ hv <| by
+    calc v = ((sqrtMatrix hM.posSemidef * invSqrtMatrix hM).map f) *ᵥ v := by
+          rw [sqrtMatrix_mul_invSqrtMatrix, Matrix.map_one f (map_zero f) (map_one f),
+            Matrix.one_mulVec]
+      _ = (sqrtMatrix hM.posSemidef).map f *ᵥ w := by
+          rw [Matrix.map_mul, ← Matrix.mulVec_mulVec]
+      _ = 0 := by rw [hw0, Matrix.mulVec_zero]
+  have hw_eig : (coopLmsSymmMatrix G H η μ hM).map f *ᵥ w = z • w := by
+    calc (coopLmsSymmMatrix G H η μ hM).map f *ᵥ w
+        = ((invSqrtMatrix hM * sqrtMatrix hM.posSemidef).map f) *ᵥ
+            ((coopLmsSymmMatrix G H η μ hM).map f *ᵥ ((invSqrtMatrix hM).map f *ᵥ v)) := by
+          rw [invSqrtMatrix_mul_sqrtMatrix, Matrix.map_one f (map_zero f) (map_one f),
+            Matrix.one_mulVec]
+      _ = (invSqrtMatrix hM).map f *ᵥ
+            (((sqrtMatrix hM.posSemidef * coopLmsSymmMatrix G H η μ hM *
+              invSqrtMatrix hM).map f) *ᵥ v) := by
+          simp only [Matrix.map_mul, Matrix.mulVec_mulVec, Matrix.mul_assoc]
+      _ = (invSqrtMatrix hM).map f *ᵥ ((coopLmsMatrix G H η μ).map f *ᵥ v) := by
+          rw [← coopLmsMatrix_eq_conj hM]
+      _ = z • w := by rw [heig, Matrix.mulVec_smul]
+  let A := coopLmsSymmMatrix G H η μ hM
+  have hA_pd : A.PosDef := posDef_coopLmsSymmMatrix hM hD
+  have hAt : Aᵀ = A := by
+    ext i j
+    simpa [Matrix.conjTranspose_apply] using congr_fun (congr_fun hA_pd.isHermitian.eq i) j
+  let wRe : V × Fin N → ℝ := fun p ↦ (w p).re
+  let wIm : V × Fin N → ℝ := fun p ↦ (w p).im
+  have hne_or : wRe ≠ 0 ∨ wIm ≠ 0 := by
+    by_contra h
+    push Not at h
+    apply hw_ne
+    ext p
+    exact Complex.ext (congr_fun h.1 p) (congr_fun h.2 p)
+  have hnorm_pos : 0 < wRe ⬝ᵥ wRe + wIm ⬝ᵥ wIm := by
+    have hnnRe : 0 ≤ wRe ⬝ᵥ wRe :=
+      Finset.sum_nonneg fun p _ ↦ mul_self_nonneg (wRe p)
+    have hnnIm : 0 ≤ wIm ⬝ᵥ wIm :=
+      Finset.sum_nonneg fun p _ ↦ mul_self_nonneg (wIm p)
+    rcases hne_or with h | h
+    · linarith [dotProduct_self_pos_of_ne_zero h]
+    · linarith [dotProduct_self_pos_of_ne_zero h]
+  have hquad_pos : 0 < wRe ⬝ᵥ (A *ᵥ wRe) + wIm ⬝ᵥ (A *ᵥ wIm) := by
+    have hnnRe : 0 ≤ wRe ⬝ᵥ (A *ᵥ wRe) := by
+      simpa using hA_pd.posSemidef.dotProduct_mulVec_nonneg wRe
+    have hnnIm : 0 ≤ wIm ⬝ᵥ (A *ᵥ wIm) := by
+      simpa using hA_pd.posSemidef.dotProduct_mulVec_nonneg wIm
+    rcases hne_or with h | h
+    · have hp : 0 < wRe ⬝ᵥ (A *ᵥ wRe) := by simpa using hA_pd.dotProduct_mulVec_pos h
+      linarith
+    · have hp : 0 < wIm ⬝ᵥ (A *ᵥ wIm) := by simpa using hA_pd.dotProduct_mulVec_pos h
+      linarith
+  have hRe : A *ᵥ wRe = z.re • wRe - z.im • wIm := by
+    ext p
+    have hp := congr_arg Complex.re (congr_fun hw_eig p)
+    simpa [A, f, Matrix.mulVec, dotProduct, Complex.mul_re, Complex.smul_re, wRe, wIm] using hp
+  have hIm : A *ᵥ wIm = z.re • wIm + z.im • wRe := by
+    ext p
+    have hp := congr_arg Complex.im (congr_fun hw_eig p)
+    simpa [A, f, Matrix.mulVec, dotProduct, Complex.mul_im, Complex.smul_im, wRe, wIm] using hp
+  have hsymm_cross : wIm ⬝ᵥ (A *ᵥ wRe) = wRe ⬝ᵥ (A *ᵥ wIm) := by
+    rw [dotProduct_mulVec, ← vecMul_transpose, hAt, dotProduct_comm]
+  have hdot1 : wIm ⬝ᵥ (A *ᵥ wRe) = z.re * (wIm ⬝ᵥ wRe) - z.im * (wIm ⬝ᵥ wIm) := by
+    rw [hRe, dotProduct_sub, dotProduct_smul, dotProduct_smul, smul_eq_mul, smul_eq_mul]
+  have hdot2 : wRe ⬝ᵥ (A *ᵥ wIm) = z.re * (wRe ⬝ᵥ wIm) + z.im * (wRe ⬝ᵥ wRe) := by
+    rw [hIm, dotProduct_add, dotProduct_smul, dotProduct_smul, smul_eq_mul, smul_eq_mul]
+  have him_eq : z.im * (wRe ⬝ᵥ wRe + wIm ⬝ᵥ wIm) = 0 := by
+    have hc : wIm ⬝ᵥ wRe = wRe ⬝ᵥ wIm := dotProduct_comm _ _
+    calc z.im * (wRe ⬝ᵥ wRe + wIm ⬝ᵥ wIm)
+        = (z.re * (wRe ⬝ᵥ wIm) + z.im * (wRe ⬝ᵥ wRe)) -
+            (z.re * (wIm ⬝ᵥ wRe) - z.im * (wIm ⬝ᵥ wIm)) := by rw [hc]; ring
+      _ = wRe ⬝ᵥ (A *ᵥ wIm) - wIm ⬝ᵥ (A *ᵥ wRe) := by rw [← hdot1, ← hdot2]
+      _ = 0 := by rw [hsymm_cross, sub_self]
+  have hz_im : z.im = 0 := (mul_eq_zero.mp him_eq).resolve_right hnorm_pos.ne'
+  have hre_eq : z.re * (wRe ⬝ᵥ wRe + wIm ⬝ᵥ wIm) =
+      wRe ⬝ᵥ (A *ᵥ wRe) + wIm ⬝ᵥ (A *ᵥ wIm) := by
+    have h1 : wRe ⬝ᵥ (A *ᵥ wRe) = z.re * (wRe ⬝ᵥ wRe) := by
+      rw [hRe, hz_im, zero_smul, sub_zero, dotProduct_smul, smul_eq_mul]
+    have h2 : wIm ⬝ᵥ (A *ᵥ wIm) = z.re * (wIm ⬝ᵥ wIm) := by
+      rw [hIm, hz_im, zero_smul, add_zero, dotProduct_smul, smul_eq_mul]
+    linarith
+  exact ⟨hz_im, pos_of_mul_pos_left (hre_eq.symm ▸ hquad_pos) hnorm_pos.le⟩
 
 /-- Algebraic identity `(M^{-1/2} * M^{-1/2}) * Q = D` relating `coopLmsMatrix` to
 `coopLmsBlockDiag` via the `M⁻¹`-metric. -/
@@ -312,7 +413,9 @@ private lemma dotProduct_coopLmsBlockDiag_mulVec {V : Type*} [Fintype V] [Decida
         μ • agentBlockDiag (fun k ↦ (H k)ᵀ * H k) := by
     rw [coopLmsBlockDiag_def]
     have hfun : (fun k ↦ localGradMatrix (H k) μ) =
-        (1 : V → Matrix (Fin N) (Fin N) ℝ) - μ • (fun k ↦ (H k)ᵀ * H k) := rfl
+        (1 : V → Matrix (Fin N) (Fin N) ℝ) - μ • (fun k ↦ (H k)ᵀ * H k) := by
+      ext k i j
+      simp [localGradMatrix_def]
     rw [hfun, agentBlockDiag_sub, agentBlockDiag_one', agentBlockDiag_smul]
   rw [hdecom, Matrix.sub_mulVec, Matrix.one_mulVec, Matrix.smul_mulVec, dotProduct_sub,
     dotProduct_smul, smul_eq_mul]
@@ -429,8 +532,9 @@ theorem coopLms_error_norm_le_of_stepSizes {V : Type*} [Fintype V] [DecidableEq 
   calc ‖WithLp.toLp 2 (coopLmsMatrix G H η μ *ᵥ e)‖
       ≤ ‖coopLmsMatrix G H η μ‖ * ‖WithLp.toLp 2 e‖ :=
         Matrix.l2_opNorm_mulVec (coopLmsMatrix G H η μ) (WithLp.toLp 2 e)
-    _ ≤ (‖consensusMatrix G N η‖ * ‖coopLmsBlockDiag H μ‖) * ‖WithLp.toLp 2 e‖ :=
-        mul_le_mul_of_nonneg_right (Matrix.l2_opNorm_mul _ _) (norm_nonneg _)
+    _ ≤ (‖consensusMatrix G N η‖ * ‖coopLmsBlockDiag H μ‖) * ‖WithLp.toLp 2 e‖ := by
+        rw [coopLmsMatrix_def]
+        exact mul_le_mul_of_nonneg_right (Matrix.l2_opNorm_mul _ _) (norm_nonneg _)
     _ = maxEigenvalue (isHermitian_coopLmsBlockDiag H μ) * ‖WithLp.toLp 2 e‖ := by
         rw [l2_opNorm_consensusMatrix_eq_one G N hη0 hη1.le, one_mul,
           l2_opNorm_coopLmsBlockDiag_eq_maxEigenvalue hD]
@@ -527,7 +631,8 @@ theorem mul_maxLapEigenvalue_lt_one_of_quadPosDef {V : Type*} [Fintype V] [Decid
   have hD : (coopLmsBlockDiag H μ).PosDef := posDef_coopLmsBlockDiag_of_quadPosDef G hmN H hquad
   obtain ⟨u, hu_ne, hu_eig⟩ := exists_eigenvector_maxEigenvalue (G.isHermitian_lapMatrix ℝ)
   have hmax : G.maxLapEigenvalue = maxEigenvalue (G.isHermitian_lapMatrix ℝ) := by
-    simp only [SimpleGraph.maxLapEigenvalue_def, Fintype.card_pos, ↓reduceDIte]; rfl
+    rw [SimpleGraph.maxLapEigenvalue_def, maxEigenvalue_def]
+    simp [Fintype.card_pos]
   rw [← hmax] at hu_eig
   let z : Fin N → ℝ := fun _ ↦ 1
   let χ : V × Fin N → ℝ := fun p ↦ u p.1 * z p.2
@@ -779,7 +884,8 @@ theorem coopLmsMatrix_eigenvalue_mem_Ioc {V : Type*} [Fintype V] [DecidableEq V]
   have hx_pos : 0 < ‖x‖ := norm_pos_iff.mpr fun h ↦ hv (congrArg WithLp.ofLp h)
   have hQ_le : ‖coopLmsMatrix G H η μ‖ ≤ 1 := by
     calc ‖coopLmsMatrix G H η μ‖
-        ≤ ‖consensusMatrix G N η‖ * ‖coopLmsBlockDiag H μ‖ := Matrix.l2_opNorm_mul _ _
+        ≤ ‖consensusMatrix G N η‖ * ‖coopLmsBlockDiag H μ‖ := by
+          rw [coopLmsMatrix_def]; exact Matrix.l2_opNorm_mul _ _
       _ = ‖coopLmsBlockDiag H μ‖ := by
           rw [l2_opNorm_consensusMatrix_eq_one G N hη0 hη1.le, one_mul]
       _ ≤ 1 := l2_opNorm_coopLmsBlockDiag_le_one H hμ0 hD
@@ -830,6 +936,50 @@ theorem coopLmsMatrix_eigenvalue_mem_Ioo_iff {V : Type*} [Fintype V] [DecidableE
     rw [h1, one_smul] at heig
     exact eq_zero_of_norm_coopLmsMatrix_mulVec_eq hG H hη0 hη1 hμ0 hD hH (by rw [heig])
 
+/-- Complex-spectrum version of `coopLmsMatrix_eigenvalue_mem_Ioo_iff`: on a connected graph with
+strictly positive step sizes `0 < η` (`η * G.maxLapEigenvalue < 1`) and `0 < μ`
+(`(coopLmsBlockDiag H μ).PosDef`), every complex eigenvalue `z : ℂ` of `coopLmsMatrix G H η μ` is
+real and satisfies `z.re ∈ Set.Ioo 0 1` if and only if the stacked observation map has trivial
+kernel. -/
+theorem coopLmsMatrix_complex_eigenvalue_mem_Ioo_iff {V : Type*} [Fintype V] [DecidableEq V]
+    {G : SimpleGraph V} [DecidableRel G.Adj] (hG : G.Connected) {m N : ℕ} [NeZero N]
+    (H : V → Matrix (Fin m) (Fin N) ℝ) {η μ : ℝ}
+    (hη0 : 0 < η) (hη1 : η * G.maxLapEigenvalue < 1)
+    (hμ0 : 0 < μ) (hD : (coopLmsBlockDiag H μ).PosDef) :
+    (∀ (v : V × Fin N → ℂ) (z : ℂ), v ≠ 0 →
+      (coopLmsMatrix G H η μ).map (algebraMap ℝ ℂ) *ᵥ v = z • v →
+      z.im = 0 ∧ z.re ∈ Set.Ioo 0 1) ↔
+    (∀ x : Fin N → ℝ, (∀ k : V, H k *ᵥ x = 0) → x = 0) := by
+  have : Nonempty V := hG.nonempty
+  have hM : (consensusMatrix G N η).PosDef := posDef_consensusMatrix_of_mul_lt_one G N hη1
+  rw [← coopLmsMatrix_eigenvalue_mem_Ioo_iff hG H hη0 hη1 hμ0 hD]
+  refine ⟨fun hC v lam hv heig ↦ ?_, fun hR v z hv heig ↦ ?_⟩
+  · let vC : V × Fin N → ℂ := fun p ↦ (v p : ℂ)
+    have hvC : vC ≠ 0 := fun h0 ↦ hv <| funext fun p ↦ Complex.ofReal_injective (congr_fun h0 p)
+    have heigC : (coopLmsMatrix G H η μ).map (algebraMap ℝ ℂ) *ᵥ vC = (lam : ℂ) • vC := by
+      ext p
+      have hp := congr_arg (algebraMap ℝ ℂ) (congr_fun heig p)
+      simpa [vC, Matrix.mulVec, dotProduct] using hp
+    simpa using (hC vC (lam : ℂ) hvC heigC).2
+  · have hpos := coopLmsMatrix_complex_eigenvalue_real_and_pos hM hD hv heig
+    refine ⟨hpos.1, ?_⟩
+    let vRe : V × Fin N → ℝ := fun p ↦ (v p).re
+    let vIm : V × Fin N → ℝ := fun p ↦ (v p).im
+    have hvRe : coopLmsMatrix G H η μ *ᵥ vRe = z.re • vRe := by
+      ext p
+      have hp := congr_arg Complex.re (congr_fun heig p)
+      simpa [Matrix.mulVec, dotProduct, Complex.mul_re, Complex.smul_re, hpos.1, vRe] using hp
+    have hvIm : coopLmsMatrix G H η μ *ᵥ vIm = z.re • vIm := by
+      ext p
+      have hp := congr_arg Complex.im (congr_fun heig p)
+      simpa [Matrix.mulVec, dotProduct, Complex.mul_im, Complex.smul_im, hpos.1, vIm] using hp
+    by_cases hre0 : vRe ≠ 0
+    · exact hR vRe z.re hre0 hvRe
+    · push Not at hre0
+      have him0 : vIm ≠ 0 := fun h0 ↦ hv <| funext fun p ↦
+        Complex.ext (congr_fun hre0 p) (congr_fun h0 p)
+      exact hR vIm z.re him0 hvIm
+
 private lemma norm_mulVec_eq_of_conjTranspose_mul_self_eig {n : Type*} [Fintype n]
     {Q : Matrix n n ℝ} {v : n → ℝ} (hv : (Qᴴ * Q) *ᵥ v = v) :
     ‖WithLp.toLp 2 (Q *ᵥ v)‖ = ‖WithLp.toLp 2 v‖ := by
@@ -857,7 +1007,8 @@ theorem l2_opNorm_coopLmsMatrix_lt_one_of_ker_eq_bot {V : Type*} [Fintype V] [De
   have : Nonempty V := hG.nonempty
   have hQ_le : ‖coopLmsMatrix G H η μ‖ ≤ 1 := by
     calc ‖coopLmsMatrix G H η μ‖
-        ≤ ‖consensusMatrix G N η‖ * ‖coopLmsBlockDiag H μ‖ := Matrix.l2_opNorm_mul _ _
+        ≤ ‖consensusMatrix G N η‖ * ‖coopLmsBlockDiag H μ‖ := by
+          rw [coopLmsMatrix_def]; exact Matrix.l2_opNorm_mul _ _
       _ = ‖coopLmsBlockDiag H μ‖ := by
           rw [l2_opNorm_consensusMatrix_eq_one G N hη0.le hη1.le, one_mul]
       _ ≤ 1 := l2_opNorm_coopLmsBlockDiag_le_one H hμ0.le hD
@@ -972,14 +1123,16 @@ theorem coopLmsGlobalIter_tendsto_fixedPoint {V : Type*} [Fintype V] [DecidableE
 /-! ### Step-size selection rules -/
 
 /-- Near-optimal consensus step size `η = (1 - eps) / λ_max(L)`. -/
+@[nolint defsWithUnderscore]
 noncomputable def optimalEta {V : Type*} [Fintype V] (G : SimpleGraph V) (eps : ℝ) : ℝ :=
   (1 - eps) / G.maxLapEigenvalue
 
 /-- Definitional unfolding of `optimalEta`. -/
 lemma optimalEta_def {V : Type*} [Fintype V] (G : SimpleGraph V) (eps : ℝ) :
-    optimalEta G eps = (1 - eps) / G.maxLapEigenvalue := rfl
+    optimalEta G eps = (1 - eps) / G.maxLapEigenvalue := by rfl
 
 /-- Near-optimal local gradient step size `μ = (1 - eps) / max_k λ_max(H_kᵀ H_k)`. -/
+@[nolint defsWithUnderscore]
 noncomputable def optimalMu {V : Type*} [Fintype V] [Nonempty V] {m N : ℕ} [NeZero N]
     (H : V → Matrix (Fin m) (Fin N) ℝ) (eps : ℝ) : ℝ :=
   (1 - eps) /
@@ -992,7 +1145,7 @@ lemma optimalMu_def {V : Type*} [Fintype V] [Nonempty V] {m N : ℕ} [NeZero N]
     optimalMu H eps =
       (1 - eps) /
         Finset.univ.sup' Finset.univ_nonempty
-          fun k : V ↦ maxEigenvalue (isHermitian_agentGramMatrix (H k)) := rfl
+          fun k : V ↦ maxEigenvalue (isHermitian_agentGramMatrix (H k)) := by rfl
 
 /-- For a connected graph with at least two vertices and `0 < eps < 1`, `optimalEta G eps` lies in
 `(0, 1 / G.maxLapEigenvalue)`. -/

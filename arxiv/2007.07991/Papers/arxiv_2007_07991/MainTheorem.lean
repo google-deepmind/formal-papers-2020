@@ -172,10 +172,10 @@ private lemma dimH_diag_affine_image_euclideanBox {n : ℕ} {c : Fin n → ℝ} 
 
 /-! ### Lemma 3.3: Table 2 Scaling Adjustment and Continuum Families in `ℝ^n` -/
 
-/-- Counterexample demonstrating the scaling discrepancy in `Table 2` (`main.tex:296`): in
-$\mathbb{R}^n$ ($n \ge 2$), scaling a set of $n$-dimensional Lebesgue measure $l^n$ by
-$(1/l)^{n-1}$ yields Lebesgue measure $((1/l)^{n-1})^n \cdot l^n = l^{-n(n-2)} \ne l$ whenever
-$l > 0$ and $l \ne 1$, whereas scaling by $(1/l)^{(n-1)/n}$ yields Lebesgue measure $l$. -/
+/-- Counterexample demonstrating the scaling discrepancy in `Table 2` (label: `Table2`,
+`main.tex:296`): in $\mathbb{R}^n$ ($n \ge 2$), scaling a set of $n$-dimensional Lebesgue measure
+$l^n$ by $(1/l)^{n-1}$ yields Lebesgue measure $((1/l)^{n-1})^n \cdot l^n = l^{-n(n-2)} \ne l$
+whenever $l > 0$ and $l \ne 1$, whereas scaling by $(1/l)^{(n-1)/n}$ yields Lebesgue measure $l$. -/
 theorem not_table2_unscaled_power_volume {n : ℕ} (hn : 2 ≤ n) {l : ℝ} (hl0 : 0 < l)
     (hl1 : l ≠ 1) :
     ENNReal.ofReal (((1 / l) ^ (n - 1)) ^ n) * ENNReal.ofReal (l ^ n) ≠ ENNReal.ofReal l := by
@@ -204,11 +204,12 @@ theorem not_table2_unscaled_power_volume {n : ℕ} (hn : 2 ≤ n) {l : ℝ} (hl0
     · exact (pow_right_strictMono₀ hl_gt).injective hmul_eq
   omega
 
-/-- Coordinate-level family from `Table 1` (`main.tex:272-286`) for `Lemma 3.3`:
-for $r > 0$, $l \ge 0$, $n \ge 1$ with $r \le n$, and $I \subseteq \mathbb{N}$:
-- if $l = 0$ and $r < n$, returns $F_{r/n, 0}^I$ (`eq. 13`);
-- if $l = 0$ and $r = n$, returns ${F^*}_{1, 0}^I$ (`eq. 14`);
-- if $l > 0$, returns ${F^*}_{1, l}^I$ (`eq. 15`). -/
+/-- Coordinate-level family from `Table 1` (label: `Table1`, `main.tex:272-286`) for `Lemma 3.3`
+(label: `Lemma3.3`): for $r > 0$, $l \ge 0$, $n \ge 1$ with $r \le n$, and $I \subseteq
+\mathbb{N}$:
+- if $l = 0$ and $r < n$, returns $F_{r/n, 0}^I$ (eq. 13);
+- if $l = 0$ and $r = n$, returns ${F^*}_{1, 0}^I$ (eq. 14);
+- if $l > 0$, returns ${F^*}_{1, l}^I$ (eq. 15). -/
 noncomputable def tableOneCoordFractal (r l : ℝ) (n : ℕ) (I : Set ℕ) : Set ℝ :=
   if l = 0 then
     if r < (n : ℝ) then
@@ -218,8 +219,8 @@ noncomputable def tableOneCoordFractal (r l : ℝ) (n : ℕ) (I : Set ℕ) : Set
   else
     oneDimFractalPosMeasureFamily l I
 
-/-- Repaired scaling factor $(1 / l)^{(n - 1)/n}$ for `Table 2` (`main.tex:296`, cell
-$(r \in \mathbb{N}, l > 0)$), whose $n$-th power equals $(1 / l)^{n - 1}$ so that scaling
+/-- Repaired scaling factor $(1 / l)^{(n - 1)/n}$ for `Table 2` (label: `Table2`, `main.tex:296`,
+cell $(r \in \mathbb{N}, l > 0)$), whose $n$-th power equals $(1 / l)^{n - 1}$ so that scaling
 $\prod_{j=1}^n {F^*}_{1,l}^{I_j}$ produces $n$-dimensional Lebesgue measure $l$. -/
 noncomputable def tableTwoPosMeasureScale (l : ℝ) (n : ℕ) : ℝ :=
   (1 / l) ^ (((n : ℝ) - 1) / (n : ℝ))
@@ -247,7 +248,7 @@ theorem tableTwoPosMeasureScale_pow {l : ℝ} (hl0 : 0 < l) {n : ℕ} (hn : 1 �
   rw [hsplit, ← mul_assoc, inv_mul_cancel₀ (pow_ne_zero _ hl0.ne'), one_mul]
 
 /-- Construction of the continuum family of fractals in $\mathbb{R}^n$ (`Table 2`,
-`main.tex:289-302`) for `Lemma 3.3`:
+label: `Table2`, `main.tex:289-302`) for `Lemma 3.3` (label: `Lemma3.3`):
 - if $l = 0$, the Cartesian box $\prod_{j=1}^n \text{tableOneCoordFractal } r\ 0\ n\ I_j$;
 - if $l > 0$, the scaled Cartesian box
   $(1 / l)^{(n - 1)/n} \cdot \prod_{j=1}^n {F^*}_{1, l}^{I_j}$. -/
@@ -705,10 +706,10 @@ theorem euclideanFractalFamily_injOn {r l : ℝ} (hr0 : 0 < r) (hl0 : 0 ≤ l)
     funext j
     exact oneDimFractalPosMeasureFamily_injOn hl_pos (hI₁ j) (hI₂ j) (hcoord_eq j)
 
-/-- `Lemma 3.3` (`main.tex:264-303`): for any real $r > 0$, $l \ge 0$, and $n \in \mathbb{N}$ with
-$-\lfloor -r \rfloor \le n$, there exists a continuum (`𝔠`) of distinct fractals in $\mathbb{R}^n$
-with Hausdorff dimension $1_{\{0\}}(l) \cdot r + 1_{(0,\infty)}(l) \cdot n$ and Lebesgue
-measure $l$. -/
+/-- `Lemma 3.3` (label: `Lemma3.3`, label: `Table1`, label: `Table2`, `main.tex:264-303`): for
+any real $r > 0$, $l \ge 0$, and $n \in \mathbb{N}$ with $-\lfloor -r \rfloor \le n$, there exists
+a continuum (`𝔠`) of distinct fractals in $\mathbb{R}^n$ with Hausdorff dimension
+$1_{\{0\}}(l) \cdot r + 1_{(0,\infty)}(l) \cdot n$ and Lebesgue measure $l$. -/
 theorem exists_continuum_fractals_euclidean {r l : ℝ} (hr0 : 0 < r) (hl0 : 0 ≤ l)
     {n : ℕ} (hn : -⌊-r⌋ ≤ (n : ℤ)) :
     ∃ ℱ : Set (Set (EuclideanSpace ℝ (Fin n))),
@@ -782,10 +783,11 @@ private lemma euclideanFractalFamily_subset_box {r l : ℝ} (hr0 : 0 < r) (hl0 :
           mul_le_mul_of_nonneg_left hxj.2 (le_of_lt hscale_pos)
       _ = 2 * tableTwoPosMeasureScale l n * (Nat.floor l + 1 : ℝ) := by ring
 
-/-- Equation `(16)` seed $F_{00} = (C_{\{\beta_k(1, \beta_{00}, 0)\}}(1, 0) + M(l, n) + 1)^n
-\subseteq \mathbb{R}^n$ in `Theorem 3.4` (`main.tex:316`), having $\dim_H(F_{00}) = r / 4 < r / 2$,
-$\lambda_n(F_{00}) = 0$, $\dim_{\mathrm{ind}}(F_{00}) = 0$, cardinality $\mathfrak{c}$, and
-$F_{00} \cap F_2 = \emptyset$ for every $F_2$ in the `Lemma 3.3` family. -/
+/-- Equation (16) (label: `sixtheen`) seed $F_{00} = (C_{\{\beta_k(1, \beta_{00}, 0)\}}(1, 0) +
+M(l, n) + 1)^n \subseteq \mathbb{R}^n$ in `Theorem 3.4` (label: `Theorem3.4`, `main.tex:316`),
+having $\dim_H(F_{00}) = r / 4 < r / 2$, $\lambda_n(F_{00}) = 0$, $\dim_{\mathrm{ind}}(F_{00}) = 0$,
+cardinality $\mathfrak{c}$, and $F_{00} \cap F_2 = \emptyset$ for every $F_2$ in the `Lemma 3.3`
+family. -/
 noncomputable def thinCantorDustSeed (r l : ℝ) (n : ℕ) : Set (EuclideanSpace ℝ (Fin n)) :=
   euclideanBox fun _ ↦
     (fun x : ℝ ↦ x + (euclideanFractalUpperBound l n + 1)) ''
@@ -1017,20 +1019,21 @@ private lemma exists_countable_isClosed_cover_euclideanFractalFamily (r l : ℝ)
       · rintro ⟨m, y, hy, rfl⟩
         exact ⟨y, fun j ↦ ⟨m j, hy j⟩, rfl⟩
 
-/-- Equation `(18)` family $\mathcal{F}(r, l) = \{F_1 \cup F_2 \mid F_1 \subseteq F_{00},\
-F_2 \in \mathcal{F}_2(r, l)\}$ in `Theorem 3.4` (`main.tex:328`), having cardinality
-$\beth_2 = 2^{\mathfrak{c}}$. -/
+/-- Equation (18) family $\mathcal{F}(r, l) = \{F_1 \cup F_2 \mid F_1 \subseteq F_{00},\
+F_2 \in \mathcal{F}_2(r, l)\}$ (label: `seventheen`, `Theorem 3.4`, label: `Theorem3.4`,
+`main.tex:322-329`), having cardinality $\beth_2 = 2^{\mathfrak{c}}$. -/
 noncomputable def generalFractalFamily (r l : ℝ) (n : ℕ) :
     Set (Set (EuclideanSpace ℝ (Fin n))) :=
   {F | ∃ F₁ F₂, F₁ ⊆ thinCantorDustSeed r l n ∧
     F₂ ∈ euclideanFractalFamily r l n '' {I : Fin n → Set ℕ | ∀ j, 0 ∈ I j ∧ (I j).Infinite} ∧
     F = F₁ ∪ F₂}
 
-/-- `Theorem 3.4` (`main.tex:307-340`, **The General Hausdorff Dimension Theorem**, eqs. `16`–`20`):
-for any real $r > 0$, $l \ge 0$, and $n \in \mathbb{N}$ with $-\lfloor -r \rfloor \le n$, there is a
-set $\mathcal{F}(r, l)$ of $\beth_2$ (`Cardinal.beth 2`) distinct fractals in $\mathbb{R}^n$, each
-having Hausdorff dimension $1_{\{0\}}(l) \cdot r + 1_{(0,\infty)}(l) \cdot n$, small inductive
-dimension $0$, and $n$-dimensional Lebesgue measure $l$. -/
+/-- `Theorem 3.4` (label: `Theorem3.4`, **The General Hausdorff Dimension Theorem**, eqs.
+label: `sixtheen`, label: `seventheen`, `main.tex:307-340`): for any real $r > 0$, $l \ge 0$, and
+$n \in \mathbb{N}$ with $-\lfloor -r \rfloor \le n$, there is a set $\mathcal{F}(r, l)$ of $\beth_2$
+(`Cardinal.beth 2`) distinct fractals in $\mathbb{R}^n$, each having Hausdorff dimension
+$1_{\{0\}}(l) \cdot r + 1_{(0,\infty)}(l) \cdot n$, small inductive dimension $0$, and
+$n$-dimensional Lebesgue measure $l$. -/
 theorem general_hausdorff_dimension_theorem {r l : ℝ} (hr0 : 0 < r) (hl0 : 0 ≤ l)
     {n : ℕ} (hn : -⌊-r⌋ ≤ (n : ℤ)) :
     #(generalFractalFamily r l n) = Cardinal.beth 2 ∧

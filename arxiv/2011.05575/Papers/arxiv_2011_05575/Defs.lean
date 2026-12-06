@@ -84,7 +84,7 @@ variable {V : Type u} {E : Type v}
 @[simp]
 theorem toDigraph_adj (G : Multidigraph V E) {x y : V} :
     G.toDigraph.Adj x y ↔ ∃ e : E, G.src e = x ∧ G.tgt e = y :=
-  Cslib.Multidigraph.toDigraph_adj
+  Cslib.Multidigraph.toDigraph_adj (src := G.src) (tgt := G.tgt)
 
 /-- A directed walk (path as a sequence of edges, `main.tex:116-117`) in a multidigraph `G` from
 vertex `x` to vertex `y`. -/
@@ -190,7 +190,7 @@ def IsStronglyConnected (G : Multidigraph V E) : Prop :=
   ∀ x y : V, Nonempty (G.Walk x y)
 
 theorem isStronglyConnected_iff (G : Multidigraph V E) :
-    G.IsStronglyConnected ↔ ∀ x y : V, Nonempty (G.Walk x y) := Iff.rfl
+    G.IsStronglyConnected ↔ ∀ x y : V, Nonempty (G.Walk x y) := by rfl
 
 /-- Strong connectivity of `G` coincides with mutual reachability in `G.toDigraph`. -/
 theorem isStronglyConnected_iff_reflTransGen (G : Multidigraph V E) :
@@ -221,27 +221,27 @@ def HasConstantOutdegree (G : Multidigraph V E) (d : ℕ) : Prop :=
   ∀ v : V, Nat.card {e : E // G.src e = v} = d
 
 theorem hasConstantOutdegree_iff (G : Multidigraph V E) (d : ℕ) :
-    G.HasConstantOutdegree d ↔ ∀ v : V, Nat.card {e : E // G.src e = v} = d := Iff.rfl
+    G.HasConstantOutdegree d ↔ ∀ v : V, Nat.card {e : E // G.src e = v} = d := by rfl
 
 theorem hasConstantOutdegree_iff_card_filter [Fintype E] [DecidableEq V]
     (G : Multidigraph V E) (d : ℕ) :
     G.HasConstantOutdegree d ↔ ∀ v : V, (Finset.univ.filter fun e => G.src e = v).card = d := by
-  simp only [HasConstantOutdegree, Nat.card_eq_fintype_card, Fintype.card_subtype]
+  simp only [G.hasConstantOutdegree_iff, Nat.card_eq_fintype_card, Fintype.card_subtype]
 
 /-- Set of lengths of all directed closed walks of positive length in `G`. -/
 def cycleLengths (G : Multidigraph V E) : Set ℕ :=
   {n : ℕ | 0 < n ∧ ∃ (x : V) (p : G.Walk x x), p.length = n}
 
 theorem mem_cycleLengths_iff (G : Multidigraph V E) (n : ℕ) :
-    n ∈ G.cycleLengths ↔ 0 < n ∧ ∃ (x : V) (p : G.Walk x x), p.length = n := Iff.rfl
+    n ∈ G.cycleLengths ↔ 0 < n ∧ ∃ (x : V) (p : G.Walk x x), p.length = n := by rfl
 
 /-- Set of lengths of all simple directed cycles in `G`. -/
 def simpleCycleLengths (G : Multidigraph V E) : Set ℕ :=
   {n : ℕ | ∃ (x : V) (p : G.Walk x x), p.IsSimpleCycle ∧ p.length = n}
 
 theorem mem_simpleCycleLengths_iff (G : Multidigraph V E) (n : ℕ) :
-    n ∈ G.simpleCycleLengths ↔ ∃ (x : V) (p : G.Walk x x), p.IsSimpleCycle ∧ p.length = n :=
-  Iff.rfl
+    n ∈ G.simpleCycleLengths ↔
+      ∃ (x : V) (p : G.Walk x x), p.IsSimpleCycle ∧ p.length = n := by rfl
 
 /-- Greatest common divisor of the lengths of all cycles of `G` (`0` if `G` has no cycles). -/
 noncomputable def cycleGcd (G : Multidigraph V E) : ℕ :=
@@ -356,7 +356,7 @@ def IsAGWGraph (G : Multidigraph V E) : Prop :=
 theorem isAGWGraph_iff (G : Multidigraph V E) :
     G.IsAGWGraph ↔
       Finite V ∧ Finite E ∧ G.IsStronglyConnected ∧
-        (∃ d : ℕ, G.HasConstantOutdegree d) ∧ G.cycleGcd = 1 := Iff.rfl
+        (∃ d : ℕ, G.HasConstantOutdegree d) ∧ G.cycleGcd = 1 := by rfl
 
 end Multidigraph
 
@@ -561,7 +561,8 @@ theorem isSynchronizingWord_iff_ncard_eq_one (A : Cslib.FLTS V α) (s : List α)
     exact hx
 
 /-- A nonempty word `s ∈ Σ⁺` is $k$-synchronizing for `A` if it maps the state set into a subset
-of size at most `k` (`main.tex:270-272`, `main.tex:284-286`). -/
+of size at most `k` (`main.tex:270-272`, `main.tex:284-286`; see `README.md` regarding the literal
+`"at least on k-element subset"` phrasing at `main.tex:272`). -/
 def IsKSynchronizingWord (A : Cslib.FLTS V α) (k : ℕ) (s : List α) : Prop :=
   s ≠ [] ∧ ∃ S : Finset V, S.card ≤ k ∧ ∀ x : V, A.mtr x s ∈ S
 
@@ -626,7 +627,7 @@ def Multidigraph.HasSynchronizingColoring (G : Multidigraph V E) : Prop :=
 
 theorem Multidigraph.hasSynchronizingColoring_iff (G : Multidigraph V E) :
     G.HasSynchronizingColoring ↔
-      ∃ (d : ℕ) (c : G.CompleteColoring (Fin d)), c.IsSynchronizing := Iff.rfl
+      ∃ (d : ℕ) (c : G.CompleteColoring (Fin d)), c.IsSynchronizing := by rfl
 
 /-- A multidigraph `G` has a $k$-synchronizing coloring if there exists a complete deterministic
 edge coloring over `Fin d` possessing a $k$-synchronizing word (`main.tex:272-276`). -/
@@ -635,7 +636,7 @@ def Multidigraph.HasKSynchronizingColoring (G : Multidigraph V E) (k : ℕ) : Pr
 
 theorem Multidigraph.hasKSynchronizingColoring_iff (G : Multidigraph V E) (k : ℕ) :
     G.HasKSynchronizingColoring k ↔
-      ∃ (d : ℕ) (c : G.CompleteColoring (Fin d)), c.IsKSynchronizing k := Iff.rfl
+      ∃ (d : ℕ) (c : G.CompleteColoring (Fin d)), c.IsKSynchronizing k := by rfl
 
 theorem Multidigraph.hasSynchronizingColoring_iff_exists_finite_alphabet {G : Multidigraph V E} :
     G.HasSynchronizingColoring ↔

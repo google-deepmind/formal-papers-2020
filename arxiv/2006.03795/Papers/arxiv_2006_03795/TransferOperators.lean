@@ -11,92 +11,53 @@ module
    authors is implied. See README.md.
 -/
 
+public import PaperLib.Analysis.InnerProductSpace.ExteriorPower.Complex
 public import PaperLib.Dynamics.KoopmanOperator.Basic
 public import PaperLib.LinearAlgebra.Matrix.Adjugate
 public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.Normed.Lp.lpSpace
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.Probability.Kernel.Basic
 
-import Mathlib.Analysis.MeanInequalities
+import PaperLib.LinearAlgebra.Determinant.Compound
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
 # Transfer Operators, Stochastic Duality, and Dynamical System Kernels
 
-This module formalizes Section III.A–III.C of Srinivasan and Takeishi (`arXiv:2006.03795v1`):
+Formalizes Section III.A–III.C of Srinivasan & Takeishi (`arXiv:2006.03795v1`):
 
-1. **Deterministic composition Koopman operators**: pointwise pullback `koopmanEval` and linear
-   operator `koopmanLin` for `F : M → M`, contravariant functoriality `koopmanEval_comp`,
-   iterate identity `koopmanEval_iterate`, scalar and vector-valued eigenfunction propagation
-   `Φ (F^[t] x) = (Λ ^ t) *ᵥ Φ x`, and almost-everywhere bridges to `MeasureTheory.koopmanL2CLM`.
-2. **Finite-state stochastic Koopman and Perron–Frobenius operators**: Markov transition matrix
-   predicate `IsTransitionMatrix`, the stochastic Koopman operator `stochasticKoopmanMat`
-   (constant preservation, monotonicity, `‖·‖_∞` contractivity, and matrix-power iterate law),
-   the right-adjoint Perron–Frobenius operator `perronFrobeniusMat`, exact bilinear duality, a
-   coupling bridge to `MeasureTheory.stochasticKoopman`, and a concrete `Fin 2` asymmetric Markov
-   chain witness.
-3. **Finite observable dictionaries and regularized DMD/EDMD estimators**: weighted and empirical
-   cross-covariance matrices `crossCovMat` and `empiricalCrossCovMat`, symmetry and positive
-   semidefiniteness of `C_XX`, strict positive definiteness (`Matrix.PosDef`) and invertibility
-   (`IsUnit`) of `C_XX + ε • 1` for `ε > 0`, regularized Koopman and Perron–Frobenius estimators
-   `dmdKoopmanEst` and `dmdPerronFrobeniusEst`, exact recovery on linear-invariant observable
-   subspaces, and a concrete `Fin 2` witness.
-4. **Dynamical system kernels**: the baseline Frobenius trace inner product `traceKernel`
-   (symmetry, bilinearity, Cauchy–Schwarz inequality, and positive definiteness) and the
-   finite-dimensional Perron–Frobenius Binet–Cauchy kernel `pfBinetCauchyKernel` built from
-   `Matrix.compound` (principal-minor expansion, symmetry, order-`0` and order-`1` reductions,
-   self-kernel nonnegativity, and a concrete `Fin 2` witness).
+1. **Deterministic Koopman**: `koopmanEval`, `koopmanLin`, functoriality, eigenfunction iterates,
+   and `MeasureTheory.koopmanL2CLM` bridges (`root.tex:153-179`).
+2. **Stochastic Koopman & Perron–Frobenius**: general measurable-space `IsTransitionDensity`,
+   `stochasticKoopmanInt`, `perronFrobeniusInt`, `stochasticKoopmanKernel`, `L²` integrability,
+   Fubini pairing duality, mass conservation, `[0, 1]` continuous witness
+   `unitIntervalTransitionDensity_witness`; plus finite-state `IsTransitionMatrix`,
+   `stochasticKoopmanMat`, `perronFrobeniusMat`, counting-measure and
+   `MeasureTheory.stochasticKoopman` bridges, and `twoStateMarkovMat_witness` (`root.tex:180-203`,
+   Eq. (1)).
+3. **Observables & regularized DMD/EDMD**: `crossCovMat`, `empiricalCrossCovMat`, PSD `C_XX`,
+   PD `posDef_add_smul_one_of_posSemidef`, `IsUnit (C_XX + ε • 1)`, `dmdKoopmanEst`,
+   `dmdPerronFrobeniusEst`, exact linear-subspace recovery, and `finTwoDmd_witness`
+   (`root.tex:204-211`, Eqs. (2)–(3)).
+4. **Dynamical kernels**: `traceKernel` (`root.tex:218`), general complex Hilbert-space (including
+   infinite-dimensional RKHS) PF Binet–Cauchy kernel `pfBinetCauchyKernelOp` via `pfCrossGramOp`
+   (`root.tex:222-225`, Eq. (4)), minor expansion, conjugate symmetry, self-nonnegativity,
+   Cauchy–Schwarz, matrix bridge `pfBinetCauchyKernelOp_eq_pfBinetCauchyKernel`, `ℓ²(ℕ, ℂ)` witness
+   `l2ShiftBinetCauchy_witness`, and real-matrix `pfCrossGram` / `pfBinetCauchyKernel`.
 
-## Main declarations
-
-- Deterministic Koopman: `koopmanEval`, `koopmanLin`, `koopmanEval_comp`, `koopmanEval_iterate`,
-  `koopman_scalar_eigenfunction_iterate`, `koopman_vec_eigenfunction_iterate`,
-  `coeFn_koopmanL2CLM_eq_koopmanEval`, `coeFn_koopmanL2CLM_pow_eq_koopmanEval`.
-- Stochastic transfer & duality: `IsTransitionMatrix`, `stochasticKoopmanMat`,
-  `stochasticKoopmanMat_const`, `stochasticKoopmanMat_mono`, `norm_stochasticKoopmanMat_le`,
-  `stochasticKoopmanMat_pow_apply`, `perronFrobeniusMat`,
-  `sum_mul_stochasticKoopmanMat_eq_sum_perronFrobeniusMat_mul`,
-  `stochasticKoopman_eq_stochasticKoopmanMat`, `twoStateMarkovMat_witness`.
-- Cross-covariances & DMD/EDMD: `crossCovMat`, `empiricalCrossCovMat`, `crossCovMat_self_isSymm`,
-  `crossCovMat_self_posSemidef`, `posDef_add_smul_one_of_posSemidef`,
-  `isUnit_add_smul_one_of_posSemidef`, `dmdKoopmanEst`, `dmdPerronFrobeniusEst`,
-  `dmdKoopmanEst_eq_of_linear_observable`, `dmdKoopmanEst_zero_eq_of_linear_observable`,
-  `finTwoDmd_witness`.
-- Kernels: `traceKernel`, `traceKernel_symm`, `traceKernel_sq_le`, `traceKernel_self_eq_zero_iff`,
-  `pfCrossGram`, `pfBinetCauchyKernel`, `pfBinetCauchyKernel_eq_sum_principalMinor`,
-  `pfBinetCauchyKernel_symm`, `pfBinetCauchyKernel_self_nonneg`, `finTwoBinetCauchy_witness`.
-
-## Source correspondence
-
-Corresponds to `root.tex` (`arXiv:2006.03795v1`, Section III):
-
-- Section III.A (Transfer operator theory of nonlinear dynamics, lines 153–179):
-  `koopmanEval`, `koopmanLin`, `koopmanEval_comp`, `koopmanEval_iterate`,
-  `koopman_scalar_eigenfunction_iterate`, `koopman_vec_eigenfunction_iterate`,
-  `coeFn_koopmanL2CLM_eq_koopmanEval`, `coeFn_koopmanL2CLM_pow_eq_koopmanEval`.
-- Section III.B (Transfer operators for stochastic processes, lines 180–211, Eq. (1),
-  Eqs. (2)–(3)): `IsTransitionMatrix`, `stochasticKoopmanMat`, `stochasticKoopmanMat_const`,
-  `stochasticKoopmanMat_mono`, `norm_stochasticKoopmanMat_le`, `stochasticKoopmanMat_pow_apply`,
-  `perronFrobeniusMat`, `sum_mul_stochasticKoopmanMat_eq_sum_perronFrobeniusMat_mul`,
-  `stochasticKoopman_eq_stochasticKoopmanMat`, `twoStateMarkovMat_witness`, `crossCovMat`,
-  `empiricalCrossCovMat`, `crossCovMat_self_isSymm`, `crossCovMat_self_posSemidef`,
-  `posDef_add_smul_one_of_posSemidef`, `isUnit_add_smul_one_of_posSemidef`, `dmdKoopmanEst`,
-  `dmdPerronFrobeniusEst`, `dmdKoopmanEst_eq_of_linear_observable`,
-  `dmdKoopmanEst_zero_eq_of_linear_observable`, `finTwoDmd_witness`.
-- Section III.C (Kernels over dynamical systems, lines 212–227, Eq. (4)):
-  `traceKernel`, `traceKernel_symm`, `traceKernel_sq_le`, `traceKernel_self_eq_zero_iff`,
-  `pfCrossGram`, `pfBinetCauchyKernel`, `pfBinetCauchyKernel_eq_sum_principalMinor`,
-  `pfBinetCauchyKernel_symm`, `pfBinetCauchyKernel_self_nonneg`, `finTwoBinetCauchy_witness`.
-
-## Formalization notes
-
-See `README.md` (`## Formalization Notes`) for the Section III.B Perron–Frobenius pushforward
-variable clarification (`root.tex` line 192) and the reconciliation of Eq. (2)'s cross-covariance
-ordering with Section V.B (`root.tex` line 517).
+See `README.md` (`## Formalization Notes`) for the Section III.B PF pushforward variable
+clarification (`root.tex:192`) and cross-covariance ordering (`root.tex:204,517`).
 -/
 
-@[expose] public section
+public section
 
-open Filter Function Matrix Set
-open scoped BoundedContinuousFunction Matrix
+open Filter Function Matrix MeasureTheory Set
+open scoped BoundedContinuousFunction ComplexConjugate ENNReal InnerProductSpace Matrix
 
 namespace Papers.arxiv_2006_03795
 
@@ -109,7 +70,7 @@ section Pointwise
 variable {M α : Type*}
 
 /-- Pointwise deterministic composition Koopman operator `φ ↦ φ ∘ F` for `F : M → M`. -/
-def koopmanEval (F : M → M) (φ : M → α) : M → α := fun x ↦ φ (F x)
+@[expose] def koopmanEval (F : M → M) (φ : M → α) : M → α := fun x ↦ φ (F x)
 
 /-- Definitional unfolding of `koopmanEval`. -/
 lemma koopmanEval_def (F : M → M) (φ : M → α) : koopmanEval F φ = fun x ↦ φ (F x) := rfl
@@ -132,10 +93,8 @@ theorem koopmanEval_iterate (F : M → M) (t : ℕ) (φ : M → α) :
   induction t generalizing φ with
   | zero => rfl
   | succ t ih =>
-    ext x
-    rw [koopmanEval_apply, Function.iterate_succ_apply', Function.iterate_succ_apply]
-    change koopmanEval (F^[t]) (koopmanEval F φ) x = (koopmanEval F)^[t] (koopmanEval F φ) x
-    rw [ih]
+    ext x; rw [koopmanEval_apply, Function.iterate_succ_apply', Function.iterate_succ_apply]
+    exact congrArg (fun h ↦ h x) (ih (koopmanEval F φ))
 
 end Pointwise
 
@@ -144,7 +103,7 @@ section Linear
 variable (R : Type*) [Semiring R] {M : Type*}
 
 /-- The deterministic Koopman operator on scalar observables `M → R` as an `R`-linear map. -/
-def koopmanLin (F : M → M) : (M → R) →ₗ[R] (M → R) where
+@[expose] def koopmanLin (F : M → M) : (M → R) →ₗ[R] (M → R) where
   toFun := koopmanEval F
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
@@ -170,8 +129,7 @@ theorem koopmanLin_pow_apply (F : M → M) (t : ℕ) (φ : M → R) :
   induction t with
   | zero => rfl
   | succ t ih =>
-    rw [pow_succ', mul_apply_eq_comp, ih]
-    ext x
+    rw [pow_succ', mul_apply_eq_comp, ih]; ext x
     rw [koopmanLin_apply, koopmanEval_apply, koopmanEval_apply, Function.iterate_succ_apply]
 
 end Linear
@@ -213,9 +171,239 @@ theorem coeFn_koopmanL2CLM_pow_eq_koopmanEval {X : Type*} [MeasurableSpace X]
 
 end DeterministicKoopman
 
-/-! ### 2. Finite-State Stochastic Koopman and Perron–Frobenius Operators -/
+/-! ### 2. Measurable-Space and Finite-State Stochastic Transfer Operators -/
 
 section StochasticTransfer
+
+section MeasurableState
+
+variable {X : Type*} [MeasurableSpace X]
+
+/-- Markov transition density predicate on `(X, μ)` supported on a measurable subspace `Ω`:
+`p x y` represents the transition density `p(y | x)` with respect to `μ` on `Ω`, satisfying
+nonnegativity, integrability on `Ω`, and unit normalization `∫ y in Ω, p x y ∂μ = 1` for
+every `x ∈ Ω` (`root.tex:185-191`, Eq. (1)). -/
+structure IsTransitionDensity (μ : Measure X) (Ω : Set X) (p : X → X → ℝ) : Prop where
+  /-- Nonnegativity of transition densities `p x y` on `Ω × Ω`. -/
+  nonneg : ∀ x ∈ Ω, ∀ y ∈ Ω, 0 ≤ p x y
+  /-- Integrability of `y ↦ p x y` on `Ω` for every `x ∈ Ω`. -/
+  integrable_on : ∀ x ∈ Ω, IntegrableOn (p x) Ω μ
+  /-- Unit integral normalization `∫ y in Ω, p x y ∂μ = 1` for every `x ∈ Ω`. -/
+  integral_eq_one : ∀ x ∈ Ω, ∫ y in Ω, p x y ∂μ = 1
+
+/-- Characterization of `IsTransitionDensity`. -/
+theorem isTransitionDensity_iff (μ : Measure X) (Ω : Set X) (p : X → X → ℝ) :
+    IsTransitionDensity μ Ω p ↔
+      (∀ x ∈ Ω, ∀ y ∈ Ω, 0 ≤ p x y) ∧
+      (∀ x ∈ Ω, IntegrableOn (p x) Ω μ) ∧
+      (∀ x ∈ Ω, ∫ y in Ω, p x y ∂μ = 1) :=
+  ⟨fun h ↦ ⟨h.nonneg, h.integrable_on, h.integral_eq_one⟩, fun h ↦ ⟨h.1, h.2.1, h.2.2⟩⟩
+
+/-- General measurable-space stochastic Koopman operator (`root.tex:188-191`, Eq. (1)):
+`stochasticKoopmanInt μ Ω p g x = ∫ y in Ω, algebraMap ℝ 𝕜 (p x y) * g y ∂μ` for observables
+`g : X → 𝕜` (`[RCLike 𝕜]`, including `ℝ` and `ℂ`, e.g., `g ∈ L²(μ)`). -/
+@[expose] noncomputable def stochasticKoopmanInt {𝕜 : Type*} [RCLike 𝕜]
+    (μ : Measure X) (Ω : Set X) (p : X → X → ℝ) (g : X → 𝕜) (x : X) : 𝕜 :=
+  ∫ y in Ω, algebraMap ℝ 𝕜 (p x y) * g y ∂μ
+
+/-- Definitional unfolding of `stochasticKoopmanInt`. -/
+theorem stochasticKoopmanInt_def {𝕜 : Type*} [RCLike 𝕜]
+    (μ : Measure X) (Ω : Set X) (p : X → X → ℝ) (g : X → 𝕜) (x : X) :
+    stochasticKoopmanInt μ Ω p g x = ∫ y in Ω, algebraMap ℝ 𝕜 (p x y) * g y ∂μ := rfl
+
+/-- Additivity of `stochasticKoopmanInt` under `IntegrableOn` hypotheses. -/
+theorem stochasticKoopmanInt_add {𝕜 : Type*} [RCLike 𝕜]
+    (μ : Measure X) (Ω : Set X) (p : X → X → ℝ) {g₁ g₂ : X → 𝕜} (x : X)
+    (h₁ : IntegrableOn (fun y ↦ algebraMap ℝ 𝕜 (p x y) * g₁ y) Ω μ)
+    (h₂ : IntegrableOn (fun y ↦ algebraMap ℝ 𝕜 (p x y) * g₂ y) Ω μ) :
+    stochasticKoopmanInt μ Ω p (fun y ↦ g₁ y + g₂ y) x =
+      stochasticKoopmanInt μ Ω p g₁ x + stochasticKoopmanInt μ Ω p g₂ x := by
+  simp only [stochasticKoopmanInt_def, mul_add]; exact integral_add h₁ h₂
+
+/-- `𝕜`-scalar homogeneity of `stochasticKoopmanInt`. -/
+theorem stochasticKoopmanInt_smul {𝕜 : Type*} [RCLike 𝕜]
+    (μ : Measure X) (Ω : Set X) (p : X → X → ℝ) (c : 𝕜) (g : X → 𝕜) (x : X) :
+    stochasticKoopmanInt μ Ω p (fun y ↦ c * g y) x =
+      c * stochasticKoopmanInt μ Ω p g x := by
+  simp only [stochasticKoopmanInt_def]
+  have hmul : (fun y ↦ algebraMap ℝ 𝕜 (p x y) * (c * g y)) =
+      fun y ↦ c * (algebraMap ℝ 𝕜 (p x y) * g y) := by ext y; ring
+  rw [hmul, integral_const_mul]
+
+/-- `stochasticKoopmanInt` preserves constant observables `x ↦ c` at every `x ∈ Ω` when
+`IsTransitionDensity μ Ω p`. -/
+theorem stochasticKoopmanInt_const {𝕜 : Type*} [RCLike 𝕜]
+    {μ : Measure X} {Ω : Set X} {p : X → X → ℝ}
+    (hp : IsTransitionDensity μ Ω p) (c : 𝕜) {x : X} (hx : x ∈ Ω) :
+    stochasticKoopmanInt μ Ω p (fun _ ↦ c) x = c := by
+  simp only [stochasticKoopmanInt_def]
+  have h1 : (fun y ↦ algebraMap ℝ 𝕜 (p x y) * c) = fun y ↦ p x y • c := by
+    ext y; simp [Algebra.smul_def]
+  rw [h1, integral_smul_const, hp.integral_eq_one x hx, one_smul]
+
+/-- Order monotonicity of real `stochasticKoopmanInt` on measurable `Ω`. -/
+theorem stochasticKoopmanInt_mono {μ : Measure X} {Ω : Set X} (hΩ : MeasurableSet Ω)
+    {p : X → X → ℝ} {g₁ g₂ : X → ℝ} {x : X} (hp : ∀ y ∈ Ω, 0 ≤ p x y)
+    (hg : ∀ y ∈ Ω, g₁ y ≤ g₂ y)
+    (h₁ : IntegrableOn (fun y ↦ p x y * g₁ y) Ω μ)
+    (h₂ : IntegrableOn (fun y ↦ p x y * g₂ y) Ω μ) :
+    stochasticKoopmanInt μ Ω p g₁ x ≤ stochasticKoopmanInt μ Ω p g₂ x := by
+  simp only [stochasticKoopmanInt_def, Algebra.algebraMap_self, RingHom.id_apply]
+  exact setIntegral_mono_on h₁ h₂ hΩ fun y hy ↦ mul_le_mul_of_nonneg_left (hg y hy) (hp y hy)
+
+/-- Positivity preservation of real `stochasticKoopmanInt` on measurable `Ω`. -/
+theorem stochasticKoopmanInt_nonneg {μ : Measure X} {Ω : Set X} (hΩ : MeasurableSet Ω)
+    {p : X → X → ℝ} {g : X → ℝ} {x : X} (hp : ∀ y ∈ Ω, 0 ≤ p x y) (hg : ∀ y ∈ Ω, 0 ≤ g y) :
+    0 ≤ stochasticKoopmanInt μ Ω p g x := by
+  simp only [stochasticKoopmanInt_def, Algebra.algebraMap_self, RingHom.id_apply]
+  exact setIntegral_nonneg hΩ fun y hy ↦ mul_nonneg (hp y hy) (hg y hy)
+
+/-- Pointwise bound `‖stochasticKoopmanInt μ Ω p g x‖ ≤ C` when `x ∈ Ω`, `‖g y‖ ≤ C` on `Ω`,
+and `p x · * g` is integrable on `Ω`. -/
+theorem norm_stochasticKoopmanInt_apply_le {𝕜 : Type*} [RCLike 𝕜]
+    {μ : Measure X} {Ω : Set X} (hΩ : MeasurableSet Ω) {p : X → X → ℝ}
+    (hp : IsTransitionDensity μ Ω p) {g : X → 𝕜} {x : X} (hx : x ∈ Ω) {C : ℝ}
+    (hC : ∀ y ∈ Ω, ‖g y‖ ≤ C)
+    (hint : IntegrableOn (fun y ↦ algebraMap ℝ 𝕜 (p x y) * g y) Ω μ) :
+    ‖stochasticKoopmanInt μ Ω p g x‖ ≤ C := by
+  rw [stochasticKoopmanInt_def]
+  calc
+    ‖∫ y in Ω, algebraMap ℝ 𝕜 (p x y) * g y ∂μ‖
+      ≤ ∫ y in Ω, ‖algebraMap ℝ 𝕜 (p x y) * g y‖ ∂μ := norm_integral_le_integral_norm _
+    _ ≤ ∫ y in Ω, p x y * C ∂μ := by
+      refine setIntegral_mono_on hint.norm ((hp.integrable_on x hx).mul_const C) hΩ fun y hy ↦ ?_
+      rw [norm_mul, Algebra.algebraMap_eq_smul_one, norm_smul, norm_one, mul_one,
+        Real.norm_of_nonneg (hp.nonneg x hx y hy)]
+      exact mul_le_mul_of_nonneg_left (hC y hy) (hp.nonneg x hx y hy)
+    _ = (∫ y in Ω, p x y ∂μ) * C := integral_mul_const C _
+    _ = C := by rw [hp.integral_eq_one x hx, one_mul]
+
+/-- `L²` integrability of `(algebraMap ℝ 𝕜 (p x y)) * g y` on `Ω` for `g ∈ L²(Ω, μ)` when
+`p x ∈ L²(Ω, μ)`. -/
+theorem integrableOn_stochasticKoopmanInt_of_memLp {𝕜 : Type*} [RCLike 𝕜]
+    {μ : Measure X} {Ω : Set X} {p : X → X → ℝ} {g : X → 𝕜} {x : X}
+    (hp : MemLp (p x) 2 (μ.restrict Ω)) (hg : MemLp g 2 (μ.restrict Ω)) :
+    IntegrableOn (fun y ↦ algebraMap ℝ 𝕜 (p x y) * g y) Ω μ := by
+  have hmap : MemLp (fun y ↦ algebraMap ℝ 𝕜 (p x y)) 2 (μ.restrict Ω) := by
+    simpa [Function.comp_def, RCLike.ofReal_alg, Algebra.algebraMap_eq_smul_one] using
+      (RCLike.ofRealCLM : ℝ →L[ℝ] 𝕜).comp_memLp' hp
+  exact hmap.integrable_mul hg
+
+/-- General measurable-space Perron–Frobenius pushforward (`root.tex:192`, pushed forward to next
+state `y`): `perronFrobeniusInt μ Ω p ρ y = ∫ x in Ω, algebraMap ℝ 𝕜 (p x y) * ρ x ∂μ`. -/
+@[expose] noncomputable def perronFrobeniusInt {𝕜 : Type*} [RCLike 𝕜]
+    (μ : Measure X) (Ω : Set X) (p : X → X → ℝ) (ρ : X → 𝕜) (y : X) : 𝕜 :=
+  ∫ x in Ω, algebraMap ℝ 𝕜 (p x y) * ρ x ∂μ
+
+/-- Definitional unfolding of `perronFrobeniusInt`. -/
+theorem perronFrobeniusInt_def {𝕜 : Type*} [RCLike 𝕜]
+    (μ : Measure X) (Ω : Set X) (p : X → X → ℝ) (ρ : X → 𝕜) (y : X) :
+    perronFrobeniusInt μ Ω p ρ y = ∫ x in Ω, algebraMap ℝ 𝕜 (p x y) * ρ x ∂μ := rfl
+
+/-- Additivity of `perronFrobeniusInt` under `IntegrableOn` hypotheses. -/
+theorem perronFrobeniusInt_add {𝕜 : Type*} [RCLike 𝕜]
+    (μ : Measure X) (Ω : Set X) (p : X → X → ℝ) {ρ₁ ρ₂ : X → 𝕜} (y : X)
+    (h₁ : IntegrableOn (fun x ↦ algebraMap ℝ 𝕜 (p x y) * ρ₁ x) Ω μ)
+    (h₂ : IntegrableOn (fun x ↦ algebraMap ℝ 𝕜 (p x y) * ρ₂ x) Ω μ) :
+    perronFrobeniusInt μ Ω p (fun x ↦ ρ₁ x + ρ₂ x) y =
+      perronFrobeniusInt μ Ω p ρ₁ y + perronFrobeniusInt μ Ω p ρ₂ y := by
+  simp only [perronFrobeniusInt_def, mul_add]; exact integral_add h₁ h₂
+
+/-- `𝕜`-scalar homogeneity of `perronFrobeniusInt`. -/
+theorem perronFrobeniusInt_smul {𝕜 : Type*} [RCLike 𝕜]
+    (μ : Measure X) (Ω : Set X) (p : X → X → ℝ) (c : 𝕜) (ρ : X → 𝕜) (y : X) :
+    perronFrobeniusInt μ Ω p (fun x ↦ c * ρ x) y = c * perronFrobeniusInt μ Ω p ρ y := by
+  simp only [perronFrobeniusInt_def]
+  have hmul : (fun x ↦ algebraMap ℝ 𝕜 (p x y) * (c * ρ x)) =
+      fun x ↦ c * (algebraMap ℝ 𝕜 (p x y) * ρ x) := by ext x; ring
+  rw [hmul, integral_const_mul]
+
+/-- Positivity preservation of real `perronFrobeniusInt` on measurable `Ω`. -/
+theorem perronFrobeniusInt_nonneg {μ : Measure X} {Ω : Set X} (hΩ : MeasurableSet Ω)
+    {p : X → X → ℝ} {ρ : X → ℝ} {y : X} (hp : ∀ x ∈ Ω, 0 ≤ p x y) (hρ : ∀ x ∈ Ω, 0 ≤ ρ x) :
+    0 ≤ perronFrobeniusInt μ Ω p ρ y := by
+  simp only [perronFrobeniusInt_def, Algebra.algebraMap_self, RingHom.id_apply]
+  exact setIntegral_nonneg hΩ fun x hx ↦ mul_nonneg (hp x hx) (hρ x hx)
+
+/-- Exact Fubini pairing duality between `stochasticKoopmanInt` and its right adjoint
+`perronFrobeniusInt` on `(X, μ)` over `Ω`:
+`∫ x in Ω, ρ x * stochasticKoopmanInt μ Ω p g x ∂μ =
+  ∫ y in Ω, perronFrobeniusInt μ Ω p ρ y * g y ∂μ`. -/
+theorem integral_mul_stochasticKoopmanInt_eq_integral_perronFrobeniusInt_mul
+    {𝕜 : Type*} [RCLike 𝕜] {μ : Measure X} [SFinite μ] (Ω : Set X) (p : X → X → ℝ)
+    (ρ g : X → 𝕜)
+    (hint : Integrable (fun z : X × X ↦ ρ z.1 * (algebraMap ℝ 𝕜 (p z.1 z.2) * g z.2))
+      ((μ.restrict Ω).prod (μ.restrict Ω))) :
+    ∫ x in Ω, ρ x * stochasticKoopmanInt μ Ω p g x ∂μ =
+      ∫ y in Ω, perronFrobeniusInt μ Ω p ρ y * g y ∂μ := by
+  simp only [stochasticKoopmanInt_def, perronFrobeniusInt_def]
+  have hL : (fun x ↦ ρ x * ∫ y in Ω, algebraMap ℝ 𝕜 (p x y) * g y ∂μ) =
+      fun x ↦ ∫ y in Ω, ρ x * (algebraMap ℝ 𝕜 (p x y) * g y) ∂μ := by
+    ext x; rw [integral_const_mul]
+  have hR : (fun y ↦ (∫ x in Ω, algebraMap ℝ 𝕜 (p x y) * ρ x ∂μ) * g y) =
+      fun y ↦ ∫ x in Ω, ρ x * (algebraMap ℝ 𝕜 (p x y) * g y) ∂μ := by
+    ext y; rw [← integral_mul_const]
+    exact integral_congr_ae (Eventually.of_forall fun x ↦ by ring)
+  rw [hL, hR]; exact integral_integral_swap hint
+
+/-- Total-mass conservation of `perronFrobeniusInt` on measurable `Ω` when `IsTransitionDensity`
+and joint product integrability hold. -/
+theorem integral_perronFrobeniusInt {𝕜 : Type*} [RCLike 𝕜]
+    {μ : Measure X} [SFinite μ] {Ω : Set X} (hΩ : MeasurableSet Ω) {p : X → X → ℝ}
+    (hp : IsTransitionDensity μ Ω p) (ρ : X → 𝕜)
+    (hint : Integrable (fun z : X × X ↦ ρ z.1 * (algebraMap ℝ 𝕜 (p z.1 z.2) * (1 : 𝕜)))
+      ((μ.restrict Ω).prod (μ.restrict Ω))) :
+    ∫ y in Ω, perronFrobeniusInt μ Ω p ρ y ∂μ = ∫ x in Ω, ρ x ∂μ := by
+  have hdual := integral_mul_stochasticKoopmanInt_eq_integral_perronFrobeniusInt_mul
+    Ω p ρ (fun _ ↦ (1 : 𝕜)) hint
+  simp only [mul_one] at hdual
+  rw [← hdual]
+  exact setIntegral_congr_fun hΩ fun x hx ↦ by
+    rw [stochasticKoopmanInt_const hp (1 : 𝕜) hx, mul_one]
+
+/-- Markov-kernel stochastic Koopman operator `(stochasticKoopmanKernel κ g) x = ∫ y, g y ∂(κ x)`
+expressing `E[g(F(X)) | X = x]` for any `Kernel X X` (`root.tex:188-191`, Eq. (1)). -/
+@[expose] noncomputable def stochasticKoopmanKernel
+    {𝕜 : Type*} [NormedAddCommGroup 𝕜] [NormedSpace ℝ 𝕜]
+    (κ : ProbabilityTheory.Kernel X X) (g : X → 𝕜) (x : X) : 𝕜 :=
+  ∫ y, g y ∂(κ x)
+
+/-- Definitional unfolding of `stochasticKoopmanKernel`. -/
+theorem stochasticKoopmanKernel_def {𝕜 : Type*} [NormedAddCommGroup 𝕜] [NormedSpace ℝ 𝕜]
+    (κ : ProbabilityTheory.Kernel X X) (g : X → 𝕜) (x : X) :
+    stochasticKoopmanKernel κ g x = ∫ y, g y ∂(κ x) := rfl
+
+/-- A Markov kernel preserves constant observables `x ↦ c`. -/
+theorem stochasticKoopmanKernel_const {𝕜 : Type*} [NormedAddCommGroup 𝕜] [NormedSpace ℝ 𝕜]
+    [CompleteSpace 𝕜] (κ : ProbabilityTheory.Kernel X X) [ProbabilityTheory.IsMarkovKernel κ]
+    (c : 𝕜) (x : X) :
+    stochasticKoopmanKernel κ (fun _ ↦ c) x = c := by
+  rw [stochasticKoopmanKernel_def, integral_const, MeasureTheory.probReal_univ, one_smul]
+
+/-- Pointwise bound `‖stochasticKoopmanKernel κ g x‖ ≤ C` for a Markov kernel when `‖g y‖ ≤ C`. -/
+theorem norm_stochasticKoopmanKernel_apply_le {𝕜 : Type*} [NormedAddCommGroup 𝕜] [NormedSpace ℝ 𝕜]
+    (κ : ProbabilityTheory.Kernel X X) [ProbabilityTheory.IsMarkovKernel κ]
+    {g : X → 𝕜} (x : X) {C : ℝ} (hC : ∀ y, ‖g y‖ ≤ C) :
+    ‖stochasticKoopmanKernel κ g x‖ ≤ C := by
+  rw [stochasticKoopmanKernel_def]
+  exact (norm_integral_le_of_norm_le_const (Eventually.of_forall hC)).trans_eq (by simp)
+
+/-- Coincidence between `stochasticKoopmanKernel` and `stochasticKoopmanInt` when `κ x` has
+density `p x ·` with respect to `μ.restrict Ω`. -/
+theorem stochasticKoopmanKernel_withDensity_eq {𝕜 : Type*} [RCLike 𝕜]
+    {μ : Measure X} {Ω : Set X} {p : X → X → ℝ}
+    (κ : ProbabilityTheory.Kernel X X) (x : X)
+    (hp_meas : Measurable (p x)) (hp_nonneg : ∀ y, 0 ≤ p x y)
+    (hκ : κ x = (μ.restrict Ω).withDensity (fun y ↦ ENNReal.ofReal (p x y)))
+    (g : X → 𝕜) :
+    stochasticKoopmanKernel κ g x = stochasticKoopmanInt μ Ω p g x := by
+  rw [stochasticKoopmanKernel_def, hκ, stochasticKoopmanInt_def,
+    integral_withDensity_eq_integral_toReal_smul (Measurable.ennreal_ofReal hp_meas)
+      (Eventually.of_forall fun y ↦ ENNReal.ofReal_lt_top)]
+  refine integral_congr_ae (Eventually.of_forall fun y ↦ ?_)
+  dsimp only; rw [ENNReal.toReal_ofReal (hp_nonneg y), Algebra.smul_def]
+
+end MeasurableState
 
 section FiniteState
 
@@ -257,7 +445,7 @@ theorem IsTransitionMatrix.pow [DecidableEq S] {P : Matrix S S ℝ}
   | succ t ih => rw [pow_succ]; exact ih.mul hP
 
 /-- Finite-state stochastic Koopman operator `(stochasticKoopmanMat P g) x = ∑ y, P x y * g y`. -/
-def stochasticKoopmanMat (P : Matrix S S ℝ) : (S → ℝ) →ₗ[ℝ] (S → ℝ) where
+@[expose] def stochasticKoopmanMat (P : Matrix S S ℝ) : (S → ℝ) →ₗ[ℝ] (S → ℝ) where
   toFun g x := ∑ y, P x y * g y
   map_add' g₁ g₂ := by ext x; simp [mul_add, Finset.sum_add_distrib]
   map_smul' c g := by ext x; simp [Finset.mul_sum, mul_left_comm]
@@ -278,8 +466,7 @@ theorem stochasticKoopmanMat_eq_mulVec (P : Matrix S S ℝ) (g : S → ℝ) :
 /-- `stochasticKoopmanMat P` preserves constant observables when `IsTransitionMatrix P`. -/
 theorem stochasticKoopmanMat_const {P : Matrix S S ℝ} (hP : IsTransitionMatrix P) (c : ℝ) :
     stochasticKoopmanMat P (fun _ ↦ c) = fun _ ↦ c := by
-  ext x
-  rw [stochasticKoopmanMat_apply, ← Finset.sum_mul, hP.row_sum x, one_mul]
+  ext x; rw [stochasticKoopmanMat_apply, ← Finset.sum_mul, hP.row_sum x, one_mul]
 
 /-- `stochasticKoopmanMat P` fixes the unit observable `1` when `IsTransitionMatrix P`. -/
 @[simp]
@@ -304,13 +491,10 @@ theorem abs_stochasticKoopmanMat_apply_le {P : Matrix S S ℝ} (hP : IsTransitio
     |stochasticKoopmanMat P g x| ≤ ‖g‖ := by
   calc
     |∑ y, P x y * g y| ≤ ∑ y, |P x y * g y| := Finset.abs_sum_le_sum_abs _ _
-    _ = ∑ y, P x y * |g y| := by
-      refine Finset.sum_congr rfl fun y _ ↦ ?_
-      rw [abs_mul, abs_of_nonneg (hP.nonneg x y)]
-    _ ≤ ∑ y, P x y * ‖g‖ :=
-      Finset.sum_le_sum fun y _ ↦
-        mul_le_mul_of_nonneg_left (by simpa [Real.norm_eq_abs] using norm_le_pi_norm g y)
-          (hP.nonneg x y)
+    _ = ∑ y, P x y * |g y| :=
+      Finset.sum_congr rfl fun y _ ↦ by rw [abs_mul, abs_of_nonneg (hP.nonneg x y)]
+    _ ≤ ∑ y, P x y * ‖g‖ := Finset.sum_le_sum fun y _ ↦ mul_le_mul_of_nonneg_left
+      (by simpa [Real.norm_eq_abs] using norm_le_pi_norm g y) (hP.nonneg x y)
     _ = (∑ y, P x y) * ‖g‖ := (Finset.sum_mul _ _ _).symm
     _ = ‖g‖ := by rw [hP.row_sum x, one_mul]
 
@@ -318,16 +502,13 @@ theorem abs_stochasticKoopmanMat_apply_le {P : Matrix S S ℝ} (hP : IsTransitio
 theorem norm_stochasticKoopmanMat_le {P : Matrix S S ℝ} (hP : IsTransitionMatrix P) (g : S → ℝ) :
     ‖stochasticKoopmanMat P g‖ ≤ ‖g‖ := by
   rw [pi_norm_le_iff_of_nonneg (norm_nonneg g)]
-  intro x
-  rw [Real.norm_eq_abs]
-  exact abs_stochasticKoopmanMat_apply_le hP g x
+  exact fun x ↦ by rw [Real.norm_eq_abs]; exact abs_stochasticKoopmanMat_apply_le hP g x
 
 /-- Multi-step iterate law `(stochasticKoopmanMat P ^ t) g x = ∑ y, (P ^ t) x y * g y`. -/
 theorem stochasticKoopmanMat_pow_apply [DecidableEq S] (P : Matrix S S ℝ) (t : ℕ) (g : S → ℝ)
     (x : S) :
     (stochasticKoopmanMat P ^ t) g x = ∑ y, (P ^ t) x y * g y := by
-  have hvec : ∀ k : ℕ, (stochasticKoopmanMat P ^ k) g = (P ^ k) *ᵥ g := by
-    intro k
+  have hvec : ∀ k : ℕ, (stochasticKoopmanMat P ^ k) g = (P ^ k) *ᵥ g := fun k ↦ by
     induction k with
     | zero => simp
     | succ k ih =>
@@ -336,7 +517,7 @@ theorem stochasticKoopmanMat_pow_apply [DecidableEq S] (P : Matrix S S ℝ) (t :
   rw [hvec t, Matrix.mulVec, dotProduct]
 
 /-- Finite-state Perron–Frobenius pushforward `(perronFrobeniusMat P ρ) y = ∑ x, P x y * ρ x`. -/
-def perronFrobeniusMat (P : Matrix S S ℝ) : (S → ℝ) →ₗ[ℝ] (S → ℝ) where
+@[expose] def perronFrobeniusMat (P : Matrix S S ℝ) : (S → ℝ) →ₗ[ℝ] (S → ℝ) where
   toFun ρ y := ∑ x, P x y * ρ x
   map_add' ρ₁ ρ₂ := by ext y; simp [mul_add, Finset.sum_add_distrib]
   map_smul' c ρ := by ext y; simp [Finset.mul_sum, mul_left_comm]
@@ -362,8 +543,7 @@ theorem sum_mul_stochasticKoopmanMat_eq_sum_perronFrobeniusMat_mul (P : Matrix S
     ∑ x, ρ x * stochasticKoopmanMat P g x = ∑ y, perronFrobeniusMat P ρ y * g y := by
   simp only [stochasticKoopmanMat_apply, perronFrobeniusMat_apply, Finset.mul_sum, Finset.sum_mul]
   rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun y _ ↦ Finset.sum_congr rfl fun x _ ↦ ?_
-  ring
+  exact Finset.sum_congr rfl fun y _ ↦ Finset.sum_congr rfl fun x _ ↦ by ring
 
 /-- Total mass conservation of `perronFrobeniusMat P` when `IsTransitionMatrix P`. -/
 theorem sum_perronFrobeniusMat {P : Matrix S S ℝ} (hP : IsTransitionMatrix P) (ρ : S → ℝ) :
@@ -377,21 +557,19 @@ theorem sum_perronFrobeniusMat {P : Matrix S S ℝ} (hP : IsTransitionMatrix P) 
 theorem perronFrobeniusMat_pow_apply [DecidableEq S] (P : Matrix S S ℝ) (t : ℕ) (ρ : S → ℝ)
     (y : S) :
     (perronFrobeniusMat P ^ t) ρ y = ∑ x, (P ^ t) x y * ρ x := by
-  have hvec : ∀ k : ℕ, (perronFrobeniusMat P ^ k) ρ = (P ^ k)ᵀ *ᵥ ρ := by
-    intro k
+  have hvec : ∀ k : ℕ, (perronFrobeniusMat P ^ k) ρ = (P ^ k)ᵀ *ᵥ ρ := fun k ↦ by
     induction k with
     | zero => simp
     | succ k ih =>
       rw [pow_succ', mul_apply_eq_comp, ih, perronFrobeniusMat_eq_transpose_mulVec,
         Matrix.mulVec_mulVec, ← Matrix.transpose_mul, ← pow_succ]
-  rw [hvec t, Matrix.mulVec, dotProduct]
-  rfl
+  rw [hvec t, Matrix.mulVec, dotProduct]; rfl
 
 end FiniteState
 
 /-- Transition matrix induced on `S` by a random map `f : Ω → S → S` over `(Ω, μ)`. -/
-noncomputable def transitionMatrixOfRandomMap {Ω S : Type*} [Fintype Ω] [MeasurableSpace Ω]
-    [DecidableEq S] (μ : MeasureTheory.Measure Ω) (f : Ω → S → S) :
+@[expose] noncomputable def transitionMatrixOfRandomMap {Ω S : Type*} [Fintype Ω]
+    [MeasurableSpace Ω] [DecidableEq S] (μ : MeasureTheory.Measure Ω) (f : Ω → S → S) :
     Matrix S S ℝ :=
   Matrix.of fun x y ↦ ∑ ω, if f ω x = y then μ.real {ω} else 0
 
@@ -408,18 +586,12 @@ theorem isTransitionMatrix_transitionMatrixOfRandomMap {Ω S : Type*} [Fintype �
     (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (f : Ω → S → S) :
     IsTransitionMatrix (transitionMatrixOfRandomMap μ f) where
   nonneg x y := Finset.sum_nonneg fun ω _ ↦ by
-    split_ifs
-    · exact MeasureTheory.measureReal_nonneg
-    · exact le_rfl
+    split_ifs <;> [exact MeasureTheory.measureReal_nonneg; exact le_rfl]
   row_sum x := by
-    simp only [transitionMatrixOfRandomMap_apply]
-    rw [Finset.sum_comm]
-    have hsum : ∀ ω : Ω, (∑ y : S, if f ω x = y then μ.real {ω} else 0) = μ.real {ω} := fun ω ↦ by
-      simp
-    simp_rw [hsum]
-    have huniv : (∑ ω : Ω, μ.real {ω}) = μ.real Set.univ := by
-      simp [MeasureTheory.sum_measureReal_singleton]
-    rw [huniv, MeasureTheory.probReal_univ]
+    simp only [transitionMatrixOfRandomMap_apply]; rw [Finset.sum_comm]
+    simp_rw [fun ω : Ω ↦ (by simp : (∑ y : S, if f ω x = y then μ.real {ω} else 0) = μ.real {ω})]
+    rw [(by simp [MeasureTheory.sum_measureReal_singleton] :
+      (∑ ω : Ω, μ.real {ω}) = μ.real Set.univ), MeasureTheory.probReal_univ]
 
 /-- Bridge between `MeasureTheory.stochasticKoopman` and `stochasticKoopmanMat` on a finite
 discrete state space `S` driven by a random map `f : Ω → S → S` on a finite probability space. -/
@@ -436,33 +608,101 @@ theorem stochasticKoopman_eq_stochasticKoopmanMat {Ω S : Type*} [Fintype Ω] [M
     stochasticKoopmanMat_apply]
   simp only [transitionMatrixOfRandomMap_apply, Finset.sum_mul, smul_eq_mul]
   rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun ω _ ↦ ?_
-  have hinner :
-      (∑ y : S, (if f ω x = y then μ.real {ω} else 0) * φ y) = μ.real {ω} * φ (f ω x) := by
-    simp
-  exact hinner.symm
+  exact Finset.sum_congr rfl fun ω _ ↦ by simp
 
 /-- Concrete asymmetric two-state Markov transition matrix on `Fin 2` with transition probabilities
 `P 0 0 = 3/4`, `P 0 1 = 1/4`, `P 1 0 = 1/2`, `P 1 1 = 1/2`. -/
-noncomputable def twoStateMarkovMat : Matrix (Fin 2) (Fin 2) ℝ :=
+@[expose] noncomputable def twoStateMarkovMat : Matrix (Fin 2) (Fin 2) ℝ :=
   Matrix.of fun i j : Fin 2 ↦
     if i = 0 then (if j = 0 then (3 / 4 : ℝ) else 1 / 4) else (1 / 2 : ℝ)
 
-/-- Witness theorem verifying `IsTransitionMatrix twoStateMarkovMat`, its stationary distribution
-`(2/3, 1/3)` under `perronFrobeniusMat`, and strict asymmetry between `stochasticKoopmanMat` and
-`perronFrobeniusMat`. -/
+/-- Witness verifying `IsTransitionMatrix twoStateMarkovMat`, stationary distribution `(2/3, 1/3)`,
+and strict asymmetry between `stochasticKoopmanMat` and `perronFrobeniusMat`. -/
 theorem twoStateMarkovMat_witness :
     IsTransitionMatrix twoStateMarkovMat ∧
       perronFrobeniusMat twoStateMarkovMat (![(2 / 3 : ℝ), 1 / 3]) = ![(2 / 3 : ℝ), 1 / 3] ∧
       stochasticKoopmanMat twoStateMarkovMat (![(1 : ℝ), 0]) 1 ≠
         perronFrobeniusMat twoStateMarkovMat (![(1 : ℝ), 0]) 1 := by
-  refine ⟨?_, ?_, ?_⟩
-  · refine ⟨fun i j ↦ ?_, fun i ↦ ?_⟩
-    · fin_cases i <;> fin_cases j <;> simp [twoStateMarkovMat]; norm_num
-    · fin_cases i <;> simp [Fin.sum_univ_two, twoStateMarkovMat]; norm_num
-  · ext j
-    fin_cases j <;> simp [Fin.sum_univ_two, twoStateMarkovMat] <;> norm_num
+  refine ⟨⟨fun i j ↦ ?_, fun i ↦ ?_⟩, ?_, ?_⟩
+  · fin_cases i <;> fin_cases j <;> simp [twoStateMarkovMat]; norm_num
+  · fin_cases i <;> simp [Fin.sum_univ_two, twoStateMarkovMat]; norm_num
+  · ext j; fin_cases j <;> simp [Fin.sum_univ_two, twoStateMarkovMat] <;> norm_num
   · simp [Fin.sum_univ_two, twoStateMarkovMat]
+
+section BridgesAndMeasurableWitness
+
+/-- On a finite discrete state space `S` with counting measure `Measure.count`,
+`stochasticKoopmanInt` specializes to `stochasticKoopmanMat`. -/
+theorem stochasticKoopmanInt_count_eq_stochasticKoopmanMat {S : Type*} [Fintype S]
+    [MeasurableSpace S] [MeasurableSingletonClass S] (P : Matrix S S ℝ) (g : S → ℝ) (x : S) :
+    stochasticKoopmanInt Measure.count Set.univ P g x = stochasticKoopmanMat P g x := by
+  change ∫ y in Set.univ, P x y * g y ∂Measure.count = ∑ y, P x y * g y
+  rw [setIntegral_univ, integral_count]
+
+/-- On a finite discrete state space `S` with counting measure `Measure.count`,
+`perronFrobeniusInt` specializes to `perronFrobeniusMat`. -/
+theorem perronFrobeniusInt_count_eq_perronFrobeniusMat {S : Type*} [Fintype S]
+    [MeasurableSpace S] [MeasurableSingletonClass S] (P : Matrix S S ℝ) (ρ : S → ℝ) (y : S) :
+    perronFrobeniusInt Measure.count Set.univ P ρ y = perronFrobeniusMat P ρ y := by
+  change ∫ x in Set.univ, P x y * ρ x ∂Measure.count = ∑ x, P x y * ρ x
+  rw [setIntegral_univ, integral_count]
+
+/-- Asymmetric continuous-space Markov transition density on `Ω = [0, 1] ⊆ ℝ`:
+`p(y | x) = (1 - x) * (2 * y) + x * (2 * (1 - y))` on `[0, 1] × [0, 1]`. -/
+@[expose] noncomputable def unitIntervalTransitionDensity (x y : ℝ) : ℝ :=
+  (1 - x) * (2 * y) + x * (2 * (1 - y))
+
+/-- Witness verifying `IsTransitionDensity volume (Icc 0 1) unitIntervalTransitionDensity`,
+non-constancy of `stochasticKoopmanInt` (`2/3 ≠ 1/3`), and exact Fubini duality on `[0, 1]`. -/
+theorem unitIntervalTransitionDensity_witness :
+    IsTransitionDensity volume (Icc (0 : ℝ) 1) unitIntervalTransitionDensity ∧
+      stochasticKoopmanInt volume (Icc (0 : ℝ) 1) unitIntervalTransitionDensity (fun y ↦ y) 0 =
+        (2 / 3 : ℝ) ∧
+      stochasticKoopmanInt volume (Icc (0 : ℝ) 1) unitIntervalTransitionDensity (fun y ↦ y) 1 =
+        (1 / 3 : ℝ) ∧
+      ∫ x in Icc (0 : ℝ) 1, x *
+          stochasticKoopmanInt volume (Icc (0 : ℝ) 1) unitIntervalTransitionDensity
+            (fun y ↦ y) x =
+        ∫ y in Icc (0 : ℝ) 1,
+          perronFrobeniusInt volume (Icc (0 : ℝ) 1) unitIntervalTransitionDensity
+            (fun x ↦ x) y * y := by
+  have hInt : ∀ a b c : ℝ,
+      ∫ y in Icc (0 : ℝ) 1, (a * y ^ 2 + b * y + c) = a / 3 + b / 2 + c := fun a b c ↦ by
+    rw [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le zero_le_one]
+    have hderiv : ∀ y ∈ uIcc (0 : ℝ) 1,
+        HasDerivAt (fun t : ℝ ↦ a / 3 * t ^ 3 + b / 2 * t ^ 2 + c * t)
+          (a * y ^ 2 + b * y + c) y := fun y _ ↦ by
+      have hd := ((((hasDerivAt_id y).fun_pow 3).const_mul (a / 3)).add
+        (((hasDerivAt_id y).fun_pow 2).const_mul (b / 2))).add ((hasDerivAt_id y).const_mul c)
+      convert hd using 1
+      · ext t; simp
+      · simp; ring
+    rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv
+      (Continuous.intervalIntegrable (by fun_prop) 0 1)]; ring
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · refine ⟨fun x hx y hy ↦ ?_, fun x _ ↦ ?_, fun x _ ↦ ?_⟩
+    · simp only [mem_Icc] at hx hy; unfold unitIntervalTransitionDensity
+      nlinarith [hx.1, hx.2, hy.1, hy.2]
+    · exact ((by unfold unitIntervalTransitionDensity; fun_prop :
+        Continuous (unitIntervalTransitionDensity x)).continuousOn).integrableOn_Icc
+    · have heq : unitIntervalTransitionDensity x = fun y ↦ 0 * y ^ 2 + (2 - 4 * x) * y + 2 * x := by
+        ext y; unfold unitIntervalTransitionDensity; ring
+      rw [heq, hInt]; ring
+  · have heq : (fun y ↦ algebraMap ℝ ℝ (unitIntervalTransitionDensity 0 y) * y) =
+        fun y ↦ 2 * y ^ 2 + 0 * y + 0 := by ext y; simp [unitIntervalTransitionDensity]; ring
+    rw [stochasticKoopmanInt_def, heq, hInt]; norm_num
+  · have heq : (fun y ↦ algebraMap ℝ ℝ (unitIntervalTransitionDensity 1 y) * y) =
+        fun y ↦ (-2) * y ^ 2 + 2 * y + 0 := by ext y; simp [unitIntervalTransitionDensity]; ring
+    rw [stochasticKoopmanInt_def, heq, hInt]; norm_num
+  · refine integral_mul_stochasticKoopmanInt_eq_integral_perronFrobeniusInt_mul
+      (Icc (0 : ℝ) 1) unitIntervalTransitionDensity (fun x ↦ x) (fun y ↦ y) ?_
+    have hcont : Continuous fun z : ℝ × ℝ ↦
+        z.1 * (unitIntervalTransitionDensity z.1 z.2 * z.2) := by
+      unfold unitIntervalTransitionDensity; fun_prop
+    simpa [IntegrableOn, Measure.prod_restrict] using
+      hcont.continuousOn.integrableOn_compact (isCompact_Icc.prod isCompact_Icc)
+
+end BridgesAndMeasurableWitness
 
 end StochasticTransfer
 
@@ -475,7 +715,7 @@ section SampleCov
 variable {M ι : Type*} [Fintype ι] {d : ℕ}
 
 /-- Weighted sample cross-covariance matrix `∑ i, w i • vecMulVec (Φ (x i)) (Ψ (y i))`. -/
-def crossCovMat (w : ι → ℝ) (Φ Ψ : M → (Fin d → ℝ)) (x y : ι → M) :
+@[expose] def crossCovMat (w : ι → ℝ) (Φ Ψ : M → (Fin d → ℝ)) (x y : ι → M) :
     Matrix (Fin d) (Fin d) ℝ :=
   ∑ i, w i • Matrix.vecMulVec (Φ (x i)) (Ψ (y i))
 
@@ -509,15 +749,13 @@ theorem dotProduct_mulVec_crossCovMat_self (w : ι → ℝ) (Φ : M → (Fin d �
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   have h1 :
       (∑ j : Fin d, ∑ k : Fin d, v j * (w i * Φ (x i) j * Φ (x i) k * v k)) =
-        ∑ j : Fin d, (w i * (Φ (x i) j * v j)) * ∑ k : Fin d, Φ (x i) k * v k := by
-    refine Finset.sum_congr rfl fun j _ ↦ ?_
-    rw [Finset.mul_sum]
-    exact Finset.sum_congr rfl fun k _ ↦ by ring
+        ∑ j : Fin d, (w i * (Φ (x i) j * v j)) * ∑ k : Fin d, Φ (x i) k * v k :=
+    Finset.sum_congr rfl fun j _ ↦ by
+      rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun k _ ↦ by ring
   have h2 :
       (∑ j : Fin d, w i * (Φ (x i) j * v j)) = w i * ∑ j : Fin d, Φ (x i) j * v j :=
-    (Finset.mul_sum (Finset.univ : Finset (Fin d)) (fun j ↦ Φ (x i) j * v j) (w i)).symm
-  rw [h1, ← Finset.sum_mul, h2]
-  simp only [Finset.mul_sum, Finset.sum_mul, mul_assoc]
+    (Finset.mul_sum Finset.univ (fun j ↦ Φ (x i) j * v j) (w i)).symm
+  rw [h1, ← Finset.sum_mul, h2]; simp only [Finset.mul_sum, Finset.sum_mul, mul_assoc]
 
 /-- For nonnegative weights `w i ≥ 0`, `crossCovMat w Φ Φ x x` is positive semidefinite. -/
 theorem crossCovMat_self_posSemidef {w : ι → ℝ} (hw : ∀ i, 0 ≤ w i) (Φ : M → (Fin d → ℝ))
@@ -536,8 +774,7 @@ theorem crossCovMat_future_past_eq_mul (w : ι → ℝ) (Φ : M → (Fin d → �
   simp only [crossCovMat_apply, hlin, Matrix.mulVec, dotProduct, Matrix.mul_apply, Finset.sum_mul,
     Finset.mul_sum]
   rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun l _ ↦ ?_
-  ring
+  exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun l _ ↦ by ring
 
 /-- When `Φ (F z) = K *ᵥ Φ z`, `crossCovMat w Φ Φ x (F ∘ x) = crossCovMat w Φ Φ x x * Kᵀ`. -/
 theorem crossCovMat_past_future_eq_mul_transpose (w : ι → ℝ) (Φ : M → (Fin d → ℝ)) (x : ι → M)
@@ -549,7 +786,7 @@ theorem crossCovMat_past_future_eq_mul_transpose (w : ι → ℝ) (Φ : M → (F
 end SampleCov
 
 /-- Empirical cross-covariance matrix with uniform snapshot weights `1 / N` on `Fin N`. -/
-noncomputable def empiricalCrossCovMat {M : Type*} {N d : ℕ}
+@[expose] noncomputable def empiricalCrossCovMat {M : Type*} {N d : ℕ}
     (Φ Ψ : M → (Fin d → ℝ)) (x y : Fin N → M) : Matrix (Fin d) (Fin d) ℝ :=
   crossCovMat (fun _ ↦ (N : ℝ)⁻¹) Φ Ψ x y
 
@@ -584,7 +821,7 @@ theorem isUnit_add_smul_one_of_posSemidef {C : Matrix (Fin d) (Fin d) ℝ}
   (posDef_add_smul_one_of_posSemidef hC hε).isUnit
 
 /-- Regularized DMD/EDMD finite-dimensional Koopman matrix estimator `C_XY * (C_XX + ε • 1)⁻¹`. -/
-noncomputable def dmdKoopmanEst (C_XY C_XX : Matrix (Fin d) (Fin d) ℝ) (ε : ℝ) :
+@[expose] noncomputable def dmdKoopmanEst (C_XY C_XX : Matrix (Fin d) (Fin d) ℝ) (ε : ℝ) :
     Matrix (Fin d) (Fin d) ℝ :=
   C_XY * (C_XX + ε • 1)⁻¹
 
@@ -593,7 +830,7 @@ lemma dmdKoopmanEst_def (C_XY C_XX : Matrix (Fin d) (Fin d) ℝ) (ε : ℝ) :
     dmdKoopmanEst C_XY C_XX ε = C_XY * (C_XX + ε • 1)⁻¹ := rfl
 
 /-- Regularized DMD/EDMD Perron–Frobenius matrix estimator `C_YX * (C_XX + ε • 1)⁻¹`. -/
-noncomputable def dmdPerronFrobeniusEst (C_YX C_XX : Matrix (Fin d) (Fin d) ℝ) (ε : ℝ) :
+@[expose] noncomputable def dmdPerronFrobeniusEst (C_YX C_XX : Matrix (Fin d) (Fin d) ℝ) (ε : ℝ) :
     Matrix (Fin d) (Fin d) ℝ :=
   C_YX * (C_XX + ε • 1)⁻¹
 
@@ -650,12 +887,12 @@ theorem dmdKoopmanEst_zero_eq_of_linear_observable {M ι : Type*} [Fintype ι] {
   dmdKoopmanEst_zero_eq_of_eq_mul (crossCovMat_future_past_eq_mul w Φ x hlin) hunit
 
 /-- Concrete non-diagonal `2 × 2` linear dynamics matrix `[[2, 1], [0, 3]]` on `Fin 2 → ℝ`. -/
-noncomputable def finTwoShearMat : Matrix (Fin 2) (Fin 2) ℝ :=
+@[expose] noncomputable def finTwoShearMat : Matrix (Fin 2) (Fin 2) ℝ :=
   Matrix.of fun i j : Fin 2 ↦
     if i = 0 then (if j = 0 then (2 : ℝ) else 1) else (if j = 0 then 0 else 3)
 
 /-- Standard basis snapshot pair `x 0 = (1, 0)`, `x 1 = (0, 1)` in `Fin 2 → ℝ`. -/
-def finTwoBasisSnapshots : Fin 2 → (Fin 2 → ℝ)
+@[expose] def finTwoBasisSnapshots : Fin 2 → (Fin 2 → ℝ)
   | 0 => ![1, 0]
   | 1 => ![0, 1]
 
@@ -672,17 +909,13 @@ theorem finTwoDmd_witness :
       dmdKoopmanEst C_YX C_XX 0 = finTwoShearMat := by
   intro Φ F C_XX C_YX
   have hCXX : C_XX = ((2 : ℝ)⁻¹) • (1 : Matrix (Fin 2) (Fin 2) ℝ) := by
-    ext i j
-    fin_cases i <;> fin_cases j <;>
+    ext i j; fin_cases i <;> fin_cases j <;>
       simp [C_XX, empiricalCrossCovMat_def, crossCovMat_apply, finTwoBasisSnapshots,
         Fin.sum_univ_two, Φ]
-  have hPosDef : C_XX.PosDef := by
-    rw [hCXX]; exact Matrix.PosDef.one.smul (by norm_num)
-  have hUnitReg : IsUnit (C_XX + (1 / 2 : ℝ) • 1) :=
-    isUnit_add_smul_one_of_posSemidef hPosDef.posSemidef (by norm_num)
-  have hRec : dmdKoopmanEst C_YX C_XX 0 = finTwoShearMat :=
-    dmdKoopmanEst_zero_eq_of_linear_observable _ Φ finTwoBasisSnapshots (fun _ ↦ rfl) hPosDef.isUnit
-  exact ⟨hCXX, hPosDef, hUnitReg, hRec⟩
+  have hPosDef : C_XX.PosDef := by rw [hCXX]; exact Matrix.PosDef.one.smul (by norm_num)
+  exact ⟨hCXX, hPosDef, isUnit_add_smul_one_of_posSemidef hPosDef.posSemidef (by norm_num),
+    dmdKoopmanEst_zero_eq_of_linear_observable _ Φ finTwoBasisSnapshots (fun _ ↦ rfl)
+      hPosDef.isUnit⟩
 
 end CrossCovarianceDMD
 
@@ -695,7 +928,7 @@ section TraceKernel
 variable {m n : Type*} [Fintype m] [Fintype n]
 
 /-- Baseline Frobenius trace inner product `traceKernel A B = (Aᵀ * B).trace`. -/
-def traceKernel (A B : Matrix m n ℝ) : ℝ := (Aᵀ * B).trace
+@[expose] def traceKernel (A B : Matrix m n ℝ) : ℝ := (Aᵀ * B).trace
 
 /-- Definitional unfolding of `traceKernel`. -/
 lemma traceKernel_def (A B : Matrix m n ℝ) : traceKernel A B = (Aᵀ * B).trace := rfl
@@ -709,7 +942,7 @@ theorem traceKernel_eq_sum (A B : Matrix m n ℝ) :
 /-- Symmetry `traceKernel A B = traceKernel B A`. -/
 theorem traceKernel_symm (A B : Matrix m n ℝ) : traceKernel A B = traceKernel B A := by
   simp only [traceKernel_eq_sum]
-  refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ mul_comm _ _
+  exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ mul_comm _ _
 
 /-- Left additivity of `traceKernel`. -/
 theorem traceKernel_add_left (A₁ A₂ B : Matrix m n ℝ) :
@@ -744,35 +977,27 @@ theorem traceKernel_self_eq_zero_iff (A : Matrix m n ℝ) : traceKernel A A = 0 
     (Finset.sum_eq_zero_iff_of_nonneg fun i _ ↦
       Finset.sum_nonneg fun j _ ↦ mul_self_nonneg _).mp h
   ext i j
-  have hentry : A i j * A i j = 0 :=
-    (Finset.sum_eq_zero_iff_of_nonneg fun k _ ↦ mul_self_nonneg _).mp
-      (hrow i (Finset.mem_univ i)) j (Finset.mem_univ j)
-  exact mul_self_eq_zero.mp hentry
+  exact mul_self_eq_zero.mp ((Finset.sum_eq_zero_iff_of_nonneg fun k _ ↦ mul_self_nonneg _).mp
+    (hrow i (Finset.mem_univ i)) j (Finset.mem_univ j))
 
 /-- Strict positivity `0 < traceKernel A A ↔ A ≠ 0`. -/
 theorem traceKernel_self_pos_iff (A : Matrix m n ℝ) : 0 < traceKernel A A ↔ A ≠ 0 := by
-  rw [lt_iff_le_and_ne, ne_comm]
-  simp [traceKernel_self_nonneg, traceKernel_self_eq_zero_iff]
+  rw [lt_iff_le_and_ne, ne_comm]; simp [traceKernel_self_nonneg, traceKernel_self_eq_zero_iff]
 
 /-- Cauchy–Schwarz inequality `(traceKernel A B) ^ 2 ≤ traceKernel A A * traceKernel B B`. -/
 theorem traceKernel_sq_le (A B : Matrix m n ℝ) :
     (traceKernel A B) ^ 2 ≤ traceKernel A A * traceKernel B B := by
-  have h1 : traceKernel A B = ∑ p : m × n, A p.1 p.2 * B p.1 p.2 := by
-    rw [traceKernel_eq_sum, Fintype.sum_prod_type]
-  have h2 : traceKernel A A = ∑ p : m × n, A p.1 p.2 ^ 2 := by
-    simp only [traceKernel_eq_sum, sq, Fintype.sum_prod_type]
-  have h3 : traceKernel B B = ∑ p : m × n, B p.1 p.2 ^ 2 := by
-    simp only [traceKernel_eq_sum, sq, Fintype.sum_prod_type]
-  rw [h1, h2, h3]
-  exact Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun p : m × n ↦ A p.1 p.2)
-    (fun p : m × n ↦ B p.1 p.2)
+  have h : ∀ X Y : Matrix m n ℝ, traceKernel X Y = ∑ p : m × n, X p.1 p.2 * Y p.1 p.2 :=
+    fun X Y ↦ by rw [traceKernel_eq_sum, Fintype.sum_prod_type]
+  rw [h A B, h A A, h B B]; simp only [← sq]
+  exact Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun p : m × n ↦ A p.1 p.2) _
 
 end TraceKernel
 
 /-- Horizon-`T` trajectory cross-Gram matrix
 `∑ t ∈ Finset.range T, (L₁ * P₁ ^ t * I₁)ᵀ * (L₂ * P₂ ^ t * I₂)` appearing inside the
 Ishikawa–Fujii–Hashimoto–Kawahara Perron–Frobenius Binet–Cauchy kernel. -/
-def pfCrossGram (T : ℕ) {n d₁ d₂ p : ℕ}
+@[expose] def pfCrossGram (T : ℕ) {n d₁ d₂ p : ℕ}
     (L₁ : Matrix (Fin p) (Fin d₁) ℝ) (P₁ : Matrix (Fin d₁) (Fin d₁) ℝ)
     (I₁ : Matrix (Fin d₁) (Fin n) ℝ) (L₂ : Matrix (Fin p) (Fin d₂) ℝ)
     (P₂ : Matrix (Fin d₂) (Fin d₂) ℝ) (I₂ : Matrix (Fin d₂) (Fin n) ℝ) :
@@ -789,7 +1014,7 @@ lemma pfCrossGram_def (T : ℕ) {n d₁ d₂ p : ℕ}
 
 /-- Finite-dimensional Perron–Frobenius Binet–Cauchy kernel of exterior order `m` and horizon `T`:
 `Tr(⋀^m ∑_{t=0}^{T-1} (L₁ P₁^t I₁)ᵀ (L₂ P₂^t I₂))`, formalized via `Matrix.compound m`. -/
-noncomputable def pfBinetCauchyKernel (m T : ℕ) {n d₁ d₂ p : ℕ}
+@[expose] noncomputable def pfBinetCauchyKernel (m T : ℕ) {n d₁ d₂ p : ℕ}
     (L₁ : Matrix (Fin p) (Fin d₁) ℝ) (P₁ : Matrix (Fin d₁) (Fin d₁) ℝ)
     (I₁ : Matrix (Fin d₁) (Fin n) ℝ) (L₂ : Matrix (Fin p) (Fin d₂) ℝ)
     (P₂ : Matrix (Fin d₂) (Fin d₂) ℝ) (I₂ : Matrix (Fin d₂) (Fin n) ℝ) : ℝ :=
@@ -867,8 +1092,7 @@ theorem pfBinetCauchyKernel_self_nonneg (m T : ℕ) {n d p : ℕ}
     simpa [Matrix.conjTranspose_eq_transpose_of_trivial] using
       Matrix.posSemidef_conjTranspose_mul_self (L * P ^ t * I)
   refine Finset.sum_nonneg fun s _ ↦ ?_
-  rw [Matrix.principalMinor_def]
-  exact (hpsd.submatrix (Subtype.val : s → Fin n)).det_nonneg
+  rw [Matrix.principalMinor_def]; exact (hpsd.submatrix (Subtype.val : s → Fin n)).det_nonneg
 
 /-- Concrete `Fin 2` witness evaluating `pfBinetCauchyKernel` at order `m = 2`, horizon `T = 2`
 for `P = finTwoShearMat` with identity embeddings `L = 1`, `I = 1`, yielding `51`. -/
@@ -876,24 +1100,395 @@ theorem finTwoBinetCauchy_witness :
     let I₂ : Matrix (Fin 2) (Fin 2) ℝ := 1
     pfBinetCauchyKernel 2 2 I₂ finTwoShearMat I₂ I₂ finTwoShearMat I₂ = 51 := by
   intro I₂
-  rw [pfBinetCauchyKernel_eq_sum_principalMinor]
-  have hpow : (Finset.univ : Finset (Fin 2)).powersetCard 2 = {Finset.univ} := by
-    simpa using (Finset.powersetCard_self (Finset.univ : Finset (Fin 2)))
   let e : (Finset.univ : Finset (Fin 2)) ≃ Fin 2 :=
     ⟨Subtype.val, fun x ↦ ⟨x, Finset.mem_univ x⟩, fun ⟨_, _⟩ ↦ rfl, fun _ ↦ rfl⟩
-  rw [hpow, Finset.sum_singleton, Matrix.principalMinor_def]
+  have hpow : (Finset.univ : Finset (Fin 2)).powersetCard 2 = {Finset.univ} := by
+    simpa using Finset.powersetCard_self (Finset.univ : Finset (Fin 2))
+  rw [pfBinetCauchyKernel_eq_sum_principalMinor, hpow, Finset.sum_singleton,
+    Matrix.principalMinor_def]
   change ((pfCrossGram 2 I₂ finTwoShearMat I₂ I₂ finTwoShearMat I₂).submatrix e e).det = 51
   rw [Matrix.det_submatrix_equiv_self e]
   have hgram : pfCrossGram 2 I₂ finTwoShearMat I₂ I₂ finTwoShearMat I₂ =
       Matrix.of fun i j : Fin 2 ↦
         if i = 0 then (if j = 0 then (5 : ℝ) else 2) else (if j = 0 then 2 else 11) := by
-    ext i j
-    fin_cases i <;> fin_cases j <;>
+    ext i j; fin_cases i <;> fin_cases j <;>
       simp [pfCrossGram_def, Finset.sum_range_succ, finTwoShearMat, I₂, Matrix.mul_apply,
         Function.swap, Fin.sum_univ_two] <;> norm_num
   rw [hgram, Matrix.det_fin_two]
-  simp only [Matrix.of_apply, Fin.isValue, ↓reduceIte, one_ne_zero]
-  norm_num
+  simp only [Matrix.of_apply, Fin.isValue, ↓reduceIte, one_ne_zero]; norm_num
+
+section HilbertBinetCauchy
+
+variable {n : ℕ} {H₁ H₂ H_ob : Type*}
+  [NormedAddCommGroup H₁] [InnerProductSpace ℂ H₁]
+  [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂]
+  [NormedAddCommGroup H_ob] [InnerProductSpace ℂ H_ob] [CompleteSpace H_ob]
+
+/-- General complex Hilbert-space Perron–Frobenius cross-Gram operator (`root.tex:222-225`,
+Eq. (4)): `∑ t ∈ range T, (L₁ ∘ P₁^t ∘ I₁)† ∘ (L₂ ∘ P₂^t ∘ I₂)` on `ℂ^n` for arbitrary
+(possibly infinite-dimensional) complex inner product / Hilbert spaces `H₁`, `H₂`, and `H_ob`. -/
+@[expose] noncomputable def pfCrossGramOp (T : ℕ)
+    (L₁ : H₁ →L[ℂ] H_ob) (P₁ : H₁ →L[ℂ] H₁) (I₁ : EuclideanSpace ℂ (Fin n) →L[ℂ] H₁)
+    (L₂ : H₂ →L[ℂ] H_ob) (P₂ : H₂ →L[ℂ] H₂) (I₂ : EuclideanSpace ℂ (Fin n) →L[ℂ] H₂) :
+    EuclideanSpace ℂ (Fin n) →L[ℂ] EuclideanSpace ℂ (Fin n) :=
+  ∑ t ∈ Finset.range T,
+    (L₁.comp ((P₁ ^ t).comp I₁)).adjoint.comp (L₂.comp ((P₂ ^ t).comp I₂))
+
+/-- Definitional unfolding of `pfCrossGramOp`. -/
+theorem pfCrossGramOp_def (T : ℕ)
+    (L₁ : H₁ →L[ℂ] H_ob) (P₁ : H₁ →L[ℂ] H₁) (I₁ : EuclideanSpace ℂ (Fin n) →L[ℂ] H₁)
+    (L₂ : H₂ →L[ℂ] H_ob) (P₂ : H₂ →L[ℂ] H₂) (I₂ : EuclideanSpace ℂ (Fin n) →L[ℂ] H₂) :
+    pfCrossGramOp T L₁ P₁ I₁ L₂ P₂ I₂ =
+      ∑ t ∈ Finset.range T,
+        (L₁.comp ((P₁ ^ t).comp I₁)).adjoint.comp (L₂.comp ((P₂ ^ t).comp I₂)) := rfl
+
+/-- Taking the Hilbert-space adjoint of `pfCrossGramOp` swaps systems `1` and `2`. -/
+theorem pfCrossGramOp_adjoint (T : ℕ)
+    (L₁ : H₁ →L[ℂ] H_ob) (P₁ : H₁ →L[ℂ] H₁) (I₁ : EuclideanSpace ℂ (Fin n) →L[ℂ] H₁)
+    (L₂ : H₂ →L[ℂ] H_ob) (P₂ : H₂ →L[ℂ] H₂) (I₂ : EuclideanSpace ℂ (Fin n) →L[ℂ] H₂) :
+    (pfCrossGramOp T L₁ P₁ I₁ L₂ P₂ I₂).adjoint = pfCrossGramOp T L₂ P₂ I₂ L₁ P₁ I₁ := by
+  simp [pfCrossGramOp_def, map_sum, ContinuousLinearMap.adjoint_comp]
+
+/-- Standard-basis `n × n` complex Gram matrix of `pfCrossGramOp`. -/
+@[expose] noncomputable def pfCrossGramOpMat (T : ℕ)
+    (L₁ : H₁ →L[ℂ] H_ob) (P₁ : H₁ →L[ℂ] H₁) (I₁ : EuclideanSpace ℂ (Fin n) →L[ℂ] H₁)
+    (L₂ : H₂ →L[ℂ] H_ob) (P₂ : H₂ →L[ℂ] H₂) (I₂ : EuclideanSpace ℂ (Fin n) →L[ℂ] H₂) :
+    Matrix (Fin n) (Fin n) ℂ :=
+  Matrix.of fun i j ↦
+    ∑ t ∈ Finset.range T,
+      ⟪(L₁.comp ((P₁ ^ t).comp I₁)) (EuclideanSpace.basisFun (Fin n) ℂ i),
+       (L₂.comp ((P₂ ^ t).comp I₂)) (EuclideanSpace.basisFun (Fin n) ℂ j)⟫_ℂ
+
+/-- Entrywise adjoint-inner-product identity linking `pfCrossGramOp` to `pfCrossGramOpMat`. -/
+theorem pfCrossGramOpMat_apply (T : ℕ)
+    (L₁ : H₁ →L[ℂ] H_ob) (P₁ : H₁ →L[ℂ] H₁) (I₁ : EuclideanSpace ℂ (Fin n) →L[ℂ] H₁)
+    (L₂ : H₂ →L[ℂ] H_ob) (P₂ : H₂ →L[ℂ] H₂) (I₂ : EuclideanSpace ℂ (Fin n) →L[ℂ] H₂)
+    (i j : Fin n) :
+    pfCrossGramOpMat T L₁ P₁ I₁ L₂ P₂ I₂ i j =
+      ⟪EuclideanSpace.basisFun (Fin n) ℂ i,
+       pfCrossGramOp T L₁ P₁ I₁ L₂ P₂ I₂ (EuclideanSpace.basisFun (Fin n) ℂ j)⟫_ℂ := by
+  simp only [pfCrossGramOpMat, Matrix.of_apply, pfCrossGramOp_def, sum_apply,
+    inner_sum, ContinuousLinearMap.comp_apply, ContinuousLinearMap.adjoint_inner_right]
+
+/-- General complex Hilbert-space Perron–Frobenius Binet–Cauchy kernel (`root.tex:222-225`,
+Eq. (4)): `Tr(⋀^m ∑_{t=0}^{T-1} (L₁ P₁^t I₁)* (L₂ P₂^t I₂))` for arbitrary (possibly
+infinite-dimensional) complex Hilbert spaces `H₁`, `H₂`, and `H_ob`. -/
+@[expose] noncomputable def pfBinetCauchyKernelOp (m T : ℕ)
+    (L₁ : H₁ →L[ℂ] H_ob) (P₁ : H₁ →L[ℂ] H₁) (I₁ : EuclideanSpace ℂ (Fin n) →L[ℂ] H₁)
+    (L₂ : H₂ →L[ℂ] H_ob) (P₂ : H₂ →L[ℂ] H₂) (I₂ : EuclideanSpace ℂ (Fin n) →L[ℂ] H₂) : ℂ :=
+  LinearMap.trace ℂ (⋀[ℂ]^m (EuclideanSpace ℂ (Fin n)))
+    (exteriorPower.map m (pfCrossGramOp T L₁ P₁ I₁ L₂ P₂ I₂).toLinearMap)
+
+/-- Definitional unfolding of `pfBinetCauchyKernelOp`. -/
+theorem pfBinetCauchyKernelOp_def (m T : ℕ)
+    (L₁ : H₁ →L[ℂ] H_ob) (P₁ : H₁ →L[ℂ] H₁) (I₁ : EuclideanSpace ℂ (Fin n) →L[ℂ] H₁)
+    (L₂ : H₂ →L[ℂ] H_ob) (P₂ : H₂ →L[ℂ] H₂) (I₂ : EuclideanSpace ℂ (Fin n) →L[ℂ] H₂) :
+    pfBinetCauchyKernelOp m T L₁ P₁ I₁ L₂ P₂ I₂ =
+      LinearMap.trace ℂ (⋀[ℂ]^m (EuclideanSpace ℂ (Fin n)))
+        (exteriorPower.map m (pfCrossGramOp T L₁ P₁ I₁ L₂ P₂ I₂).toLinearMap) := rfl
+
+/-- Principal-minor expansion of `pfBinetCauchyKernelOp` in the standard basis of `ℂ^n`. -/
+theorem pfBinetCauchyKernelOp_eq_sum_principalMinor (m T : ℕ)
+    (L₁ : H₁ →L[ℂ] H_ob) (P₁ : H₁ →L[ℂ] H₁) (I₁ : EuclideanSpace ℂ (Fin n) →L[ℂ] H₁)
+    (L₂ : H₂ →L[ℂ] H_ob) (P₂ : H₂ →L[ℂ] H₂) (I₂ : EuclideanSpace ℂ (Fin n) →L[ℂ] H₂) :
+    pfBinetCauchyKernelOp m T L₁ P₁ I₁ L₂ P₂ I₂ =
+      ∑ s ∈ (Finset.univ : Finset (Fin n)).powersetCard m,
+        (pfCrossGramOpMat T L₁ P₁ I₁ L₂ P₂ I₂).principalMinor s := by
+  let b := EuclideanSpace.basisFun (Fin n) ℂ
+  let bm := b.exteriorPowerComplex m
+  let G := pfCrossGramOp T L₁ P₁ I₁ L₂ P₂ I₂
+  rw [pfBinetCauchyKernelOp_def, LinearMap.trace_eq_matrix_trace ℂ bm.toBasis]
+  simp only [Matrix.trace, Matrix.diag, LinearMap.toMatrix_apply, OrthonormalBasis.coe_toBasis]
+  have hdiag : ∀ s : Set.powersetCard (Fin n) m,
+      bm.repr (exteriorPower.map m G.toLinearMap (bm s)) s =
+        (pfCrossGramOpMat T L₁ P₁ I₁ L₂ P₂ I₂).principalMinor s.1 := fun s ↦ by
+    rw [bm.repr_apply_apply, OrthonormalBasis.exteriorPowerComplex_apply]
+    change ⟪exteriorPower.ιMulti ℂ m (b ∘ Set.powersetCard.ofFinEmbEquiv.symm s),
+      exteriorPower.map m G.toLinearMap
+        (exteriorPower.ιMulti ℂ m (b ∘ Set.powersetCard.ofFinEmbEquiv.symm s))⟫_ℂ = _
+    rw [exteriorPower.map_apply_ιMulti, exteriorPower.inner_ιMulti_ιMulti_complex]
+    simp only [Function.comp_apply, ContinuousLinearMap.coe_coe]
+    have hmat : (Matrix.of fun i j : Fin m ↦ ⟪b (Set.powersetCard.ofFinEmbEquiv.symm s j),
+        G (b (Set.powersetCard.ofFinEmbEquiv.symm s i))⟫_ℂ) =
+          ((pfCrossGramOpMat T L₁ P₁ I₁ L₂ P₂ I₂).submatrix
+            (Set.powersetCard.ofFinEmbEquiv.symm s)
+            (Set.powersetCard.ofFinEmbEquiv.symm s))ᵀ := by
+      ext i j; rw [Matrix.of_apply, Matrix.transpose_apply, Matrix.submatrix_apply,
+        pfCrossGramOpMat_apply]
+    rw [hmat, Matrix.det_transpose, Set.powersetCard.ofFinEmbEquiv_symm_apply,
+      Matrix.principalMinor_def,
+      ← Matrix.det_submatrix_equiv_self (s.1.orderIsoOfFin s.2).toEquiv,
+      Matrix.submatrix_submatrix]; rfl
+  change (∑ s : Set.powersetCard (Fin n) m,
+      bm.repr (exteriorPower.map m G.toLinearMap (bm s)) s) = _
+  simp_rw [hdiag]; symm
+  exact Finset.sum_bij
+    (fun s hs ↦ (⟨s, (Finset.mem_powersetCard.mp hs).2⟩ : Set.powersetCard (Fin n) m))
+    (fun _ _ ↦ Finset.mem_univ _) (fun _ _ _ _ h ↦ congrArg Subtype.val h)
+    (fun t _ ↦ ⟨t.1, Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _, t.2⟩, Subtype.ext rfl⟩)
+    (fun _ _ ↦ rfl)
+
+/-- Compound-trace identity `pfBinetCauchyKernelOp = (Matrix.compound m pfCrossGramOpMat).trace`.
+-/
+theorem pfBinetCauchyKernelOp_eq_trace_compound (m T : ℕ)
+    (L₁ : H₁ →L[ℂ] H_ob) (P₁ : H₁ →L[ℂ] H₁) (I₁ : EuclideanSpace ℂ (Fin n) →L[ℂ] H₁)
+    (L₂ : H₂ →L[ℂ] H_ob) (P₂ : H₂ →L[ℂ] H₂) (I₂ : EuclideanSpace ℂ (Fin n) →L[ℂ] H₂) :
+    pfBinetCauchyKernelOp m T L₁ P₁ I₁ L₂ P₂ I₂ =
+      (Matrix.compound m (pfCrossGramOpMat T L₁ P₁ I₁ L₂ P₂ I₂)).trace := by
+  rw [pfBinetCauchyKernelOp_eq_sum_principalMinor, Matrix.trace_compound_eq_sum_principalMinor]
+
+private lemma compound_conjTranspose {m k n : ℕ} (A : Matrix (Fin k) (Fin n) ℂ) :
+    Matrix.compound m Aᴴ = (Matrix.compound m A)ᴴ := by
+  have h1 : Aᴴ = (A.map (starRingEnd ℂ))ᵀ := by ext i j; simp
+  have h2 : (Matrix.compound m A)ᴴ = ((Matrix.compound m A).map (starRingEnd ℂ))ᵀ := by
+    ext i j; simp
+  rw [h1, h2, Matrix.compound_transpose, Matrix.map_compound]
+
+/-- Conjugate symmetry of `pfBinetCauchyKernelOp` under swapping systems `1` and `2`. -/
+theorem pfBinetCauchyKernelOp_symm (m T : ℕ)
+    (L₁ : H₁ →L[ℂ] H_ob) (P₁ : H₁ →L[ℂ] H₁) (I₁ : EuclideanSpace ℂ (Fin n) →L[ℂ] H₁)
+    (L₂ : H₂ →L[ℂ] H_ob) (P₂ : H₂ →L[ℂ] H₂) (I₂ : EuclideanSpace ℂ (Fin n) →L[ℂ] H₂) :
+    pfBinetCauchyKernelOp m T L₁ P₁ I₁ L₂ P₂ I₂ =
+      star (pfBinetCauchyKernelOp m T L₂ P₂ I₂ L₁ P₁ I₁) := by
+  have hconj : pfCrossGramOpMat T L₁ P₁ I₁ L₂ P₂ I₂ =
+      (pfCrossGramOpMat T L₂ P₂ I₂ L₁ P₁ I₁)ᴴ := by
+    ext i j
+    simp only [pfCrossGramOpMat, Matrix.of_apply, Matrix.conjTranspose_apply, star_sum,
+      Complex.star_def, inner_conj_symm]
+  rw [pfBinetCauchyKernelOp_eq_trace_compound, pfBinetCauchyKernelOp_eq_trace_compound,
+    hconj, compound_conjTranspose, Matrix.trace_conjTranspose]
+
+omit [CompleteSpace H_ob] in
+private lemma exists_compound_gram_factorization (m T : ℕ)
+    (L₁ : H₁ →L[ℂ] H_ob) (P₁ : H₁ →L[ℂ] H₁) (I₁ : EuclideanSpace ℂ (Fin n) →L[ℂ] H₁)
+    (L₂ : H₂ →L[ℂ] H_ob) (P₂ : H₂ →L[ℂ] H₂) (I₂ : EuclideanSpace ℂ (Fin n) →L[ℂ] H₂) :
+    ∃ (k : ℕ) (C₁ C₂ : Matrix (Fin (k.choose m)) (Fin (n.choose m)) ℂ),
+      Matrix.compound m (pfCrossGramOpMat T L₁ P₁ I₁ L₂ P₂ I₂) = C₁ᴴ * C₂ ∧
+      Matrix.compound m (pfCrossGramOpMat T L₁ P₁ I₁ L₁ P₁ I₁) = C₁ᴴ * C₁ ∧
+      Matrix.compound m (pfCrossGramOpMat T L₂ P₂ I₂ L₂ P₂ I₂) = C₂ᴴ * C₂ := by
+  classical
+  let b := EuclideanSpace.basisFun (Fin n) ℂ
+  let E_T := PiLp 2 (fun _ : Fin T ↦ H_ob)
+  let u : Fin n → E_T := fun i ↦
+    WithLp.toLp 2 (fun t : Fin T ↦ (L₁.comp ((P₁ ^ (t : ℕ)).comp I₁)) (b i))
+  let v : Fin n → E_T := fun j ↦
+    WithLp.toLp 2 (fun t : Fin T ↦ (L₂.comp ((P₂ ^ (t : ℕ)).comp I₂)) (b j))
+  let S : Finset E_T := Finset.univ.image u ∪ Finset.univ.image v
+  let W := Submodule.span ℂ (S : Set E_T)
+  have : FiniteDimensional ℂ W := FiniteDimensional.span_of_finite ℂ S.finite_toSet
+  let k := Module.finrank ℂ W
+  let bW := stdOrthonormalBasis ℂ W
+  have huW : ∀ i, u i ∈ W := fun i ↦
+    Submodule.subset_span (Finset.mem_union_left _ (Finset.mem_image_of_mem u (Finset.mem_univ i)))
+  have hvW : ∀ j, v j ∈ W := fun j ↦
+    Submodule.subset_span (Finset.mem_union_right _ (Finset.mem_image_of_mem v (Finset.mem_univ j)))
+  let M₁ : Matrix (Fin k) (Fin n) ℂ := Matrix.of fun r i ↦ ⟪bW r, ⟨u i, huW i⟩⟫_ℂ
+  let M₂ : Matrix (Fin k) (Fin n) ℂ := Matrix.of fun r j ↦ ⟪bW r, ⟨v j, hvW j⟩⟫_ℂ
+  have hgram : ∀ {a₁ a₂ : Fin n → E_T} (ha₁ : ∀ i, a₁ i ∈ W) (ha₂ : ∀ j, a₂ j ∈ W)
+      (Ma₁ Ma₂ : Matrix (Fin k) (Fin n) ℂ)
+      (hMa₁ : ∀ r i, Ma₁ r i = ⟪bW r, ⟨a₁ i, ha₁ i⟩⟫_ℂ)
+      (hMa₂ : ∀ r j, Ma₂ r j = ⟪bW r, ⟨a₂ j, ha₂ j⟩⟫_ℂ),
+      (Matrix.of fun i j ↦ ⟪a₁ i, a₂ j⟫_ℂ) = Ma₁ᴴ * Ma₂ := by
+    intro a₁ a₂ ha₁ ha₂ Ma₁ Ma₂ hMa₁ hMa₂; ext i j
+    rw [Matrix.of_apply, Matrix.mul_apply]
+    change ⟪(⟨a₁ i, ha₁ i⟩ : W), (⟨a₂ j, ha₂ j⟩ : W)⟫_ℂ = _
+    rw [← bW.sum_inner_mul_inner]
+    exact Finset.sum_congr rfl fun r _ ↦ by
+      rw [Matrix.conjTranspose_apply, hMa₁, hMa₂, ← starRingEnd_apply, inner_conj_symm]
+  have h12 : pfCrossGramOpMat T L₁ P₁ I₁ L₂ P₂ I₂ = M₁ᴴ * M₂ := by
+    rw [← hgram huW hvW M₁ M₂ (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)]
+    ext i j; rw [Matrix.of_apply, PiLp.inner_apply, pfCrossGramOpMat, Matrix.of_apply]
+    exact (Fin.sum_univ_eq_sum_range (fun t ↦
+      ⟪(L₁.comp ((P₁ ^ t).comp I₁)) (b i), (L₂.comp ((P₂ ^ t).comp I₂)) (b j)⟫_ℂ) T).symm
+  have h11 : pfCrossGramOpMat T L₁ P₁ I₁ L₁ P₁ I₁ = M₁ᴴ * M₁ := by
+    rw [← hgram huW huW M₁ M₁ (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)]
+    ext i j; rw [Matrix.of_apply, PiLp.inner_apply, pfCrossGramOpMat, Matrix.of_apply]
+    exact (Fin.sum_univ_eq_sum_range (fun t ↦
+      ⟪(L₁.comp ((P₁ ^ t).comp I₁)) (b i), (L₁.comp ((P₁ ^ t).comp I₁)) (b j)⟫_ℂ) T).symm
+  have h22 : pfCrossGramOpMat T L₂ P₂ I₂ L₂ P₂ I₂ = M₂ᴴ * M₂ := by
+    rw [← hgram hvW hvW M₂ M₂ (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)]
+    ext i j; rw [Matrix.of_apply, PiLp.inner_apply, pfCrossGramOpMat, Matrix.of_apply]
+    exact (Fin.sum_univ_eq_sum_range (fun t ↦
+      ⟪(L₂.comp ((P₂ ^ t).comp I₂)) (b i), (L₂.comp ((P₂ ^ t).comp I₂)) (b j)⟫_ℂ) T).symm
+  exact ⟨k, Matrix.compound m M₁, Matrix.compound m M₂,
+    by rw [h12, Matrix.compound_mul, compound_conjTranspose],
+    by rw [h11, Matrix.compound_mul, compound_conjTranspose],
+    by rw [h22, Matrix.compound_mul, compound_conjTranspose]⟩
+
+/-- Diagonal `pfBinetCauchyKernelOp` has zero imaginary part on arbitrary complex Hilbert spaces
+`H` and `H_ob`. -/
+theorem pfBinetCauchyKernelOp_self_im_eq_zero (m T : ℕ)
+    (L : H₁ →L[ℂ] H_ob) (P : H₁ →L[ℂ] H₁) (I : EuclideanSpace ℂ (Fin n) →L[ℂ] H₁) :
+    (pfBinetCauchyKernelOp m T L P I L P I).im = 0 := by
+  obtain ⟨k, C, _, _, hCC, _⟩ := exists_compound_gram_factorization m T L P I L P I
+  rw [pfBinetCauchyKernelOp_eq_trace_compound, hCC]
+  simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply,
+    Complex.im_sum]
+  exact Finset.sum_eq_zero fun i _ ↦ Finset.sum_eq_zero fun j _ ↦ by
+    rw [← starRingEnd_apply, Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_im]
+
+/-- Nonnegativity `0 ≤ (pfBinetCauchyKernelOp m T L P I L P I).re` of the diagonal self-kernel on
+arbitrary complex Hilbert spaces `H` and `H_ob`. -/
+theorem pfBinetCauchyKernelOp_self_nonneg (m T : ℕ)
+    (L : H₁ →L[ℂ] H_ob) (P : H₁ →L[ℂ] H₁) (I : EuclideanSpace ℂ (Fin n) →L[ℂ] H₁) :
+    0 ≤ (pfBinetCauchyKernelOp m T L P I L P I).re := by
+  obtain ⟨k, C, _, _, hCC, _⟩ := exists_compound_gram_factorization m T L P I L P I
+  rw [pfBinetCauchyKernelOp_eq_trace_compound, hCC]
+  simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply,
+    Complex.re_sum]
+  exact Finset.sum_nonneg fun i _ ↦ Finset.sum_nonneg fun j _ ↦ by
+    rw [← starRingEnd_apply, Complex.conj_mul']; norm_cast; exact sq_nonneg _
+
+/-- Cauchy–Schwarz inequality for `pfBinetCauchyKernelOp` on arbitrary (possibly
+infinite-dimensional) complex Hilbert spaces `H₁`, `H₂`, and `H_ob`. -/
+theorem pfBinetCauchyKernelOp_sq_le (m T : ℕ)
+    (L₁ : H₁ →L[ℂ] H_ob) (P₁ : H₁ →L[ℂ] H₁) (I₁ : EuclideanSpace ℂ (Fin n) →L[ℂ] H₁)
+    (L₂ : H₂ →L[ℂ] H_ob) (P₂ : H₂ →L[ℂ] H₂) (I₂ : EuclideanSpace ℂ (Fin n) →L[ℂ] H₂) :
+    ‖pfBinetCauchyKernelOp m T L₁ P₁ I₁ L₂ P₂ I₂‖ ^ 2 ≤
+      (pfBinetCauchyKernelOp m T L₁ P₁ I₁ L₁ P₁ I₁).re *
+        (pfBinetCauchyKernelOp m T L₂ P₂ I₂ L₂ P₂ I₂).re := by
+  obtain ⟨k, C₁, C₂, h12, h11, h22⟩ := exists_compound_gram_factorization m T L₁ P₁ I₁ L₂ P₂ I₂
+  rw [pfBinetCauchyKernelOp_eq_trace_compound, pfBinetCauchyKernelOp_eq_trace_compound,
+    pfBinetCauchyKernelOp_eq_trace_compound, h12, h11, h22]
+  have hnorm : ‖(C₁ᴴ * C₂).trace‖ ≤
+      ∑ p : Fin (n.choose m) × Fin (k.choose m), ‖C₁ p.2 p.1‖ * ‖C₂ p.2 p.1‖ := by
+    calc
+      ‖(C₁ᴴ * C₂).trace‖ = ‖∑ p : Fin (n.choose m) × Fin (k.choose m),
+          star (C₁ p.2 p.1) * C₂ p.2 p.1‖ := by
+        simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply,
+          Fintype.sum_prod_type]
+      _ ≤ ∑ p : Fin (n.choose m) × Fin (k.choose m), ‖star (C₁ p.2 p.1) * C₂ p.2 p.1‖ :=
+        norm_sum_le _ _
+      _ = ∑ p : Fin (n.choose m) × Fin (k.choose m), ‖C₁ p.2 p.1‖ * ‖C₂ p.2 p.1‖ :=
+        Finset.sum_congr rfl fun p _ ↦ by rw [norm_mul, norm_star]
+  have hsq : ∀ C : Matrix (Fin (k.choose m)) (Fin (n.choose m)) ℂ,
+      (Cᴴ * C).trace.re = ∑ p : Fin (n.choose m) × Fin (k.choose m), ‖C p.2 p.1‖ ^ 2 := fun C ↦ by
+    simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply,
+      Complex.re_sum, Fintype.sum_prod_type]
+    exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ by
+      rw [← starRingEnd_apply, Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_re]
+  rw [hsq C₁, hsq C₂]
+  exact (pow_le_pow_left₀ (norm_nonneg _) hnorm 2).trans
+    (Finset.sum_mul_sq_le_sq_mul_sq Finset.univ _ _)
+
+end HilbertBinetCauchy
+
+section HilbertMatrixBridgeAndWitness
+
+/-- Real matrix `A : Matrix (Fin a) (Fin b) ℝ` lifted to a `ℂ`-continuous linear map
+`EuclideanSpace ℂ (Fin b) →L[ℂ] EuclideanSpace ℂ (Fin a)`. -/
+@[expose] noncomputable def realMatCLM {a b : ℕ} (A : Matrix (Fin a) (Fin b) ℝ) :
+    EuclideanSpace ℂ (Fin b) →L[ℂ] EuclideanSpace ℂ (Fin a) :=
+  ((A.map (algebraMap ℝ ℂ)).mulVecLin.comp
+    (WithLp.linearEquiv 2 ℂ (Fin b → ℂ)).toLinearMap |>.comp
+    (LinearMap.id : EuclideanSpace ℂ (Fin b) →ₗ[ℂ] EuclideanSpace ℂ (Fin b)) |> fun f ↦
+      ((WithLp.linearEquiv 2 ℂ (Fin a → ℂ)).symm.toLinearMap.comp f).toContinuousLinearMap)
+
+private lemma realMatCLM_apply {a b : ℕ} (A : Matrix (Fin a) (Fin b) ℝ)
+    (x : EuclideanSpace ℂ (Fin b)) (i : Fin a) :
+    realMatCLM A x i = ∑ j : Fin b, ((A i j : ℝ) : ℂ) * x j := by
+  simp [realMatCLM, Matrix.mulVec, dotProduct]
+
+private lemma realMatCLM_comp {a b c : ℕ} (A : Matrix (Fin a) (Fin b) ℝ)
+    (B : Matrix (Fin b) (Fin c) ℝ) :
+    (realMatCLM A).comp (realMatCLM B) = realMatCLM (A * B) := by
+  ext x i
+  simp only [ContinuousLinearMap.comp_apply, realMatCLM_apply, Matrix.mul_apply,
+    Complex.ofReal_sum, Complex.ofReal_mul, Finset.sum_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun k _ ↦ Finset.sum_congr rfl fun j _ ↦ by ring
+
+/-- Bridge specializing `pfBinetCauchyKernelOp` to `EuclideanSpace ℂ` with real-matrix
+operators `(L₁, P₁, I₁)` and `(L₂, P₂, I₂)`, recovering `(pfBinetCauchyKernel m T ... : ℂ)`. -/
+theorem pfBinetCauchyKernelOp_eq_pfBinetCauchyKernel (m T : ℕ) {n d₁ d₂ p : ℕ}
+    (L₁ : Matrix (Fin p) (Fin d₁) ℝ) (P₁ : Matrix (Fin d₁) (Fin d₁) ℝ)
+    (I₁ : Matrix (Fin d₁) (Fin n) ℝ) (L₂ : Matrix (Fin p) (Fin d₂) ℝ)
+    (P₂ : Matrix (Fin d₂) (Fin d₂) ℝ) (I₂ : Matrix (Fin d₂) (Fin n) ℝ) :
+    pfBinetCauchyKernelOp m T (realMatCLM L₁) (realMatCLM P₁) (realMatCLM I₁)
+        (realMatCLM L₂) (realMatCLM P₂) (realMatCLM I₂) =
+      (pfBinetCauchyKernel m T L₁ P₁ I₁ L₂ P₂ I₂ : ℂ) := by
+  have hpow : ∀ {d : ℕ} (P : Matrix (Fin d) (Fin d) ℝ) (t : ℕ),
+      realMatCLM P ^ t = realMatCLM (P ^ t) := fun {d} P t ↦ by
+    induction t with
+    | zero => ext x i; simp [realMatCLM_apply, Matrix.one_apply, apply_ite]
+    | succ t ih => rw [pow_succ, ContinuousLinearMap.mul_def, ih, realMatCLM_comp, ← pow_succ]
+  have hgram :
+      pfCrossGramOpMat T (realMatCLM L₁) (realMatCLM P₁) (realMatCLM I₁)
+          (realMatCLM L₂) (realMatCLM P₂) (realMatCLM I₂) =
+        (pfCrossGram T L₁ P₁ I₁ L₂ P₂ I₂).map (algebraMap ℝ ℂ) := by
+    ext i j
+    rw [pfCrossGramOpMat, Matrix.of_apply, Matrix.map_apply, pfCrossGram_def, Matrix.sum_apply,
+      map_sum]
+    refine Finset.sum_congr rfl fun t _ ↦ ?_
+    have hcomp : ∀ a : ℕ, ∀ (A : Matrix (Fin p) (Fin a) ℝ) (B : Matrix (Fin a) (Fin a) ℝ)
+        (C : Matrix (Fin a) (Fin n) ℝ) (u : Fin n) (r : Fin p),
+        ((realMatCLM A).comp ((realMatCLM B).comp (realMatCLM C))
+            (EuclideanSpace.basisFun (Fin n) ℂ u)) r =
+          (((A * B * C) r u : ℝ) : ℂ) := fun _ A B C u r ↦ by
+      rw [realMatCLM_comp, realMatCLM_comp, Matrix.mul_assoc]
+      simp [realMatCLM_apply, EuclideanSpace.basisFun_apply, PiLp.single_apply]
+    simp only [hpow, PiLp.inner_apply, RCLike.inner_apply, hcomp, map_sum, map_mul,
+      Complex.conj_ofReal, Matrix.mul_apply, Matrix.transpose_apply, Complex.coe_algebraMap,
+      Complex.ofReal_sum, Complex.ofReal_mul]
+    exact Finset.sum_congr rfl fun r _ ↦ mul_comm _ _
+  rw [pfBinetCauchyKernelOp_eq_trace_compound, hgram, ← Matrix.map_compound,
+    pfBinetCauchyKernel_def]
+  simp [Matrix.trace, Matrix.diag]
+
+/-- Concrete infinite-dimensional complex Hilbert-space witness on `ℓ²(ℕ, ℂ)` evaluating
+`pfBinetCauchyKernelOp 2 2` with scaling dynamics `P = 2 • id` and coordinate embedding
+`ℂ² ↪ ℓ²(ℕ, ℂ)` to `25`. -/
+theorem l2ShiftBinetCauchy_witness :
+    let H := lp (fun _ : ℕ ↦ ℂ) 2
+    let I : EuclideanSpace ℂ (Fin 2) →L[ℂ] H :=
+      ((lp.singleContinuousLinearMap ℂ (fun _ : ℕ ↦ ℂ) 2 (0 : ℕ)).comp
+          (EuclideanSpace.proj (0 : Fin 2))) +
+        ((lp.singleContinuousLinearMap ℂ (fun _ : ℕ ↦ ℂ) 2 (1 : ℕ)).comp
+          (EuclideanSpace.proj (1 : Fin 2)))
+    let P : H →L[ℂ] H := (2 : ℂ) • ContinuousLinearMap.id ℂ H
+    let L : H →L[ℂ] H := ContinuousLinearMap.id ℂ H
+    ¬ FiniteDimensional ℂ H ∧ pfBinetCauchyKernelOp 2 2 L P I L P I = 25 := by
+  intro H I P L
+  have hnotfd : ¬ FiniteDimensional ℂ H := by
+    intro hfd
+    have hlin : LinearIndependent ℂ (fun k : Fin (Module.finrank ℂ H + 1) ↦
+        lp.single (E := fun _ : ℕ ↦ ℂ) 2 (k : ℕ) (1 : ℂ)) := by
+      refine linearIndependent_iff.mpr fun l hl ↦ ?_; ext k
+      have hk := congrArg (fun f : H ↦ f (k : ℕ)) hl
+      simp only [Finsupp.linearCombination_apply, Finsupp.sum, lp.coeFn_sum, lp.coeFn_smul,
+        Finset.sum_apply, Pi.smul_apply, smul_eq_mul, lp.single_apply, lp.coeFn_zero,
+        Pi.zero_apply] at hk
+      have hsum : (∑ c ∈ l.support, l c *
+          Pi.single (M := fun _ : ℕ ↦ ℂ) (c : ℕ) (1 : ℂ) (k : ℕ)) = l k := by
+        by_cases hmem : k ∈ l.support
+        · rw [Finset.sum_eq_single k (fun c _ h ↦ by simp [Fin.val_inj.ne.mpr h])
+            (fun h ↦ absurd hmem h)]; simp
+        · rw [Finsupp.notMem_support_iff.mp hmem]
+          exact Finset.sum_eq_zero fun c hc ↦ by
+            simp [(Fin.val_inj.ne.mpr (fun (h : c = k) ↦ hmem (h ▸ hc))).symm]
+      exact hsum ▸ hk
+    have hcard := hlin.fintype_card_le_finrank
+    rw [Fintype.card_fin] at hcard; exact Nat.not_succ_le_self _ hcard
+  have hgram : pfCrossGramOpMat 2 L P I L P I = (5 : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+    ext i j
+    simp only [pfCrossGramOpMat, Matrix.of_apply, Finset.sum_range_succ, Finset.range_zero,
+      Finset.sum_empty, zero_add, pow_zero, pow_one, ContinuousLinearMap.comp_apply]
+    fin_cases i <;> fin_cases j <;>
+      simp [I, P, L, smul_apply, lp.norm_single (by norm_num : (0 : ℝ≥0∞) < 2), norm_smul,
+        inner_smul_left, inner_smul_right, lp.inner_single_left (𝕜 := ℂ)] <;> norm_num
+  have hker : pfBinetCauchyKernelOp 2 2 L P I L P I = 25 := by
+    let e : (Finset.univ : Finset (Fin 2)) ≃ Fin 2 :=
+      ⟨Subtype.val, fun x ↦ ⟨x, Finset.mem_univ x⟩, fun ⟨_, _⟩ ↦ rfl, fun _ ↦ rfl⟩
+    have hpow : (Finset.univ : Finset (Fin 2)).powersetCard 2 = {Finset.univ} := by
+      simpa using Finset.powersetCard_self (Finset.univ : Finset (Fin 2))
+    rw [pfBinetCauchyKernelOp_eq_sum_principalMinor, hgram, hpow, Finset.sum_singleton,
+      Matrix.principalMinor_def]
+    change (((5 : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)).submatrix e e).det = 25
+    rw [Matrix.det_submatrix_equiv_self e, Matrix.det_smul, Fintype.card_fin, Matrix.det_one]
+    norm_num
+  exact ⟨hnotfd, hker⟩
+
+end HilbertMatrixBridgeAndWitness
 
 end DynamicalKernels
 

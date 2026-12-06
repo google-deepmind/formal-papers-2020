@@ -61,7 +61,7 @@ All declarations live in `Papers.arxiv_2011_01034`:
 * Remark 6.2: `remark_npn_sharp_at_zero`, `remark_npn_sharp_at_one_only_if`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory ODE Set Topology
 open scoped ContDiff
@@ -76,7 +76,7 @@ section Thresholds
 
 /-- Minimal speed threshold `c*_{αβ}` for strict zero-flux bounded traveling waves across `(α, β)`
 when `D < 0` on `(α, β)`, defined via reflection duality to `(1 - β, 1 - α)`. -/
-def thresholdAlphaBeta (h D g : ℝ → ℝ) (α β : ℝ) : ℝ :=
+@[expose] def thresholdAlphaBeta (h D g : ℝ → ℝ) (α β : ℝ) : ℝ :=
   sInf {c : ℝ | singularFlux (1 - β) (1 - α) (fun ρ ↦ h (1 - ρ)) (reflectDiffusivity 1 D)
     (reflectReaction 1 g) c 0 (1 - β) = 0}
 
@@ -88,7 +88,7 @@ theorem thresholdAlphaBeta_def (h D g : ℝ → ℝ) (α β : ℝ) :
 
 /-- Minimal speed threshold `c*_{βα}` for strict zero-flux bounded traveling waves across `(β, α)`
 when `D > 0` on `(β, α)`. -/
-def thresholdBetaAlpha (h D g : ℝ → ℝ) (β α : ℝ) : ℝ :=
+@[expose] def thresholdBetaAlpha (h D g : ℝ → ℝ) (β α : ℝ) : ℝ :=
   sInf {c : ℝ | singularFlux β α h D g c 0 β = 0}
 
 /-- Definitional expansion of `thresholdBetaAlpha`. -/
@@ -97,7 +97,7 @@ theorem thresholdBetaAlpha_def (h D g : ℝ → ℝ) (β α : ℝ) :
 
 /-- Minimal wavefront speed threshold `c*_{pnp}` for a diffusivity satisfying `(D_pnp)`, equal to
 the maximum of the three connected-component thresholds on `(0, α)`, `(β, 1)`, and `(α, β)`. -/
-def thresholdPNP (h D g : ℝ → ℝ) (α β : ℝ) : ℝ :=
+@[expose] def thresholdPNP (h D g : ℝ → ℝ) (α β : ℝ) : ℝ :=
   max (sInf {c : ℝ | singularFlux 0 α h D g c 0 0 = 0})
     (max (sInf {c : ℝ | singularFlux β 1 h D g c 0 β = 0}) (thresholdAlphaBeta h D g α β))
 
@@ -110,7 +110,7 @@ theorem thresholdPNP_def (h D g : ℝ → ℝ) (α β : ℝ) :
 
 /-- Minimal wavefront speed threshold `c*_{npn}` for a diffusivity satisfying `(D_npn)`, defined
 by reflection duality from `thresholdPNP`. -/
-def thresholdNPN (h D g : ℝ → ℝ) (β α : ℝ) : ℝ :=
+@[expose] def thresholdNPN (h D g : ℝ → ℝ) (β α : ℝ) : ℝ :=
   thresholdPNP (fun ρ ↦ h (1 - ρ)) (reflectDiffusivity 1 D) (reflectReaction 1 g)
     (1 - α) (1 - β)
 
@@ -778,10 +778,11 @@ private lemma pnp_wavefront_decomp {f h D g : ℝ → ℝ} {α β c : ℝ} {φ :
     · exact hneg_R ξ h2 (lt_of_le_of_ne (hφ.isKirchhoffTWSol.1.2.1 ξ (mem_univ _)).1 hne0.symm)
         (hlt_R ξ h2)
 
-/-- Named-threshold wavefront existence, shift uniqueness, interior crossings, and strict
-monotonicity off `{0, α, β, 1}` under `(D_pnp)`: a wavefront at speed `c` exists if and only if
-`thresholdPNP h D g α β ≤ c`, is unique up to horizontal translation, crosses `β` and `α` at
-unique points `ξ_β < ξ_α`, and satisfies `deriv φ ξ < 0` wherever `φ ξ ∉ {0, α, β, 1}`. -/
+/-- Named-threshold refinement of **Theorem 6.1** (label: `thm:pnp`,
+`BCM2_DCDS_A_rev15.tex:1462-1465`): wavefront existence, shift uniqueness, interior crossings, and
+strict monotonicity off `{0, α, β, 1}` under `(D_pnp)` — a wavefront at speed `c` exists if and
+only if `thresholdPNP h D g α β ≤ c`, is unique up to horizontal translation, crosses `β` and `α`
+at unique points `ξ_β < ξ_α`, and satisfies `deriv φ ξ < 0` wherever `φ ξ ∉ {0, α, β, 1}`. -/
 theorem thm_wf_pnp_threshold {f h D g : ℝ → ℝ} {α β : ℝ}
     (hf : IsConvectionFlux f h) (hD : IsDiffusivityPNP D α β)
     (hg : IsMonostableReaction g) (hDg : HasBoundaryProdGrowthLeft D g) :
@@ -865,9 +866,10 @@ theorem thm_wf_pnp_threshold {f h D g : ℝ → ℝ} {α β : ℝ}
       pnp_wavefront_decomp hf hD hg hφ
     exact ⟨⟨ξ_β, ξ_α, hξ, hβ, hα⟩, hneg⟩
 
-/-- Existence and shift uniqueness of global wavefronts under `(D_pnp)` and `(Dg)_1`: there exists
-a minimal wave speed `c_star` such that a wavefront at speed `c` exists if and only if
-`c_star ≤ c`, and any two wavefronts at the same speed `c` are shift-equivalent. -/
+/-- **Theorem 6.1** (label: `thm:pnp`, `BCM2_DCDS_A_rev15.tex:1462-1465`): existence and shift
+uniqueness of global wavefronts under `(D_pnp)` and `(Dg)_1`: there exists a minimal wave speed
+`c_star` such that a wavefront at speed `c` exists if and only if `c_star ≤ c`, and any two
+wavefronts at the same speed `c` are shift-equivalent. -/
 theorem thm_wf_pnp {f h D g : ℝ → ℝ} {α β : ℝ}
     (hf : IsConvectionFlux f h) (hD : IsDiffusivityPNP D α β)
     (hg : IsMonostableReaction g) (hDg : HasBoundaryProdGrowthLeft D g) :
@@ -883,10 +885,12 @@ end TheoremPNP
 
 section TheoremNPN
 
-/-- Named-threshold wavefront existence, shift uniqueness, interior crossings, and strict
-monotonicity off `{0, β, α, 1}` under `(D_npn)`: a wavefront at speed `c` exists if and only if
-`thresholdNPN h D g β α ≤ c`, is unique up to horizontal translation, crosses `α` and `β` at
-unique points `ξ_α < ξ_β`, and satisfies `deriv φ ξ < 0` wherever `φ ξ ∉ {0, β, α, 1}`. -/
+/-- Named-threshold refinement of **Theorem 6.2** (label: `thm:npn`,
+`BCM2_DCDS_A_rev15.tex:1467-1470`): wavefront existence, shift uniqueness, interior crossings, and
+strictly decreasing profiles off `{0, β, α, 1}` under `(D_npn)` — a wavefront at speed `c` exists if
+and only if `thresholdNPN h D g β α ≤ c`, is unique up to horizontal translation, crosses `α` and
+`β` at unique points `ξ_α < ξ_β`, and satisfies `deriv φ ξ < 0` wherever
+`φ ξ ∉ {0, β, α, 1}`. -/
 theorem thm_wf_npn_threshold {f h D g : ℝ → ℝ} {β α : ℝ}
     (hf : IsConvectionFlux f h) (hD : IsDiffusivityNPN D β α)
     (hg : IsMonostableReaction g) (hDg : HasBoundaryProdGrowthRight D g) :
@@ -933,9 +937,10 @@ theorem thm_wf_npn_threshold {f h D g : ℝ → ℝ} {β α : ℝ}
         (fun heq ↦ hne0 (by simp only [reflectProfile_apply, neg_neg] at heq; linarith))
       simpa only [deriv_reflectProfile_one, neg_neg] using h
 
-/-- Existence and shift uniqueness of global wavefronts under `(D_npn)` and `(Dg)_2`: there exists
-a minimal wave speed `c_star` such that a wavefront at speed `c` exists if and only if
-`c_star ≤ c`, and any two wavefronts at the same speed `c` are shift-equivalent. -/
+/-- **Theorem 6.2** (label: `thm:npn`, `BCM2_DCDS_A_rev15.tex:1467-1470`): existence and shift
+uniqueness of global wavefronts under `(D_npn)` and `(Dg)_2` — there exists a minimal wave speed
+`c_star` such that a wavefront at speed `c` exists if and only if `c_star ≤ c`, and any two
+wavefronts at the same speed `c` are shift-equivalent. -/
 theorem thm_wf_npn {f h D g : ℝ → ℝ} {β α : ℝ}
     (hf : IsConvectionFlux f h) (hD : IsDiffusivityNPN D β α)
     (hg : IsMonostableReaction g) (hDg : HasBoundaryProdGrowthRight D g) :
@@ -956,8 +961,9 @@ private lemma isClassicalTWOn_mono_range {a₀ b₀ a₁ b₁ : ℝ} {h D g : �
     (hφ : IsClassicalTWOn a₀ b₀ h D g c I φ) : IsClassicalTWOn a₁ b₁ h D g c I φ :=
   ⟨fun ξ hξ ↦ hsub (hφ.1 ξ hξ), hφ.2.1, hφ.2.2.1, hφ.2.2.2⟩
 
-/-- Sharpness at `1` for wavefronts under `(D_pnp)`: whenever `D 1 = 0` and `c < h 1`, any
-wavefront `φ` at speed `c` is sharp at `1`. -/
+/-- **Remark 6.1** (Part 1, label: `rem:final1`, `BCM2_DCDS_A_rev15.tex:1585-1593`): sharpness at
+`1` for wavefronts under `(D_pnp)` — whenever `D 1 = 0` and `c < h 1`, any wavefront `φ` at speed
+`c` is sharp at `1`. -/
 theorem remark_pnp_sharp_at_one {f h D g : ℝ → ℝ} {α β c : ℝ} {φ : ℝ → ℝ}
     (hf : IsConvectionFlux f h) (hD : IsDiffusivityPNP D α β)
     (hg : IsMonostableReaction g) (hDg : HasBoundaryProdGrowthLeft D g)
@@ -984,8 +990,9 @@ theorem remark_pnp_sharp_at_one {f h D g : ℝ → ℝ} {α β c : ℝ} {φ : �
   exact ⟨ξ, mem_univ _, hval, hnd, δ, hδ, subset_univ _,
     isClassicalTWOn_mono_range hsubL hcL, isClassicalTWOn_mono_range hsubL hcR⟩
 
-/-- Necessary condition for sharpness at `0` under `(D_pnp)`: a wavefront `φ` at speed `c` can be
-sharp at `0` only if `D 0 = 0` and `c = thresholdPNP h D g α β`. -/
+/-- **Remark 6.1** (Part 2, label: `rem:final1`, `BCM2_DCDS_A_rev15.tex:1585-1593`): necessary
+condition for sharpness at `0` under `(D_pnp)` — a wavefront `φ` at speed `c` can be sharp at `0`
+only if `D 0 = 0` and `c = thresholdPNP h D g α β`. -/
 theorem remark_pnp_sharp_at_zero_only_if {f h D g : ℝ → ℝ} {α β c : ℝ} {φ : ℝ → ℝ}
     (hf : IsConvectionFlux f h) (hD : IsDiffusivityPNP D α β)
     (hg : IsMonostableReaction g) (hDg : HasBoundaryProdGrowthLeft D g)
@@ -1030,8 +1037,9 @@ theorem remark_pnp_sharp_at_zero_only_if {f h D g : ℝ → ℝ} {α β c : ℝ}
     (hcpr_le.trans_lt hc_gt) hSW_R hfl_αR).1
   exact hnd (hcl.2.1 ξ_0 hξ0_gt)
 
-/-- Sharpness at `0` for wavefronts under `(D_npn)`: whenever `D 0 = 0` and `c < h 0`, any
-wavefront `φ` at speed `c` is sharp at `0`. -/
+/-- **Remark 6.2** (Part 1, label: `rem:final2`, `BCM2_DCDS_A_rev15.tex:1602-1608`): sharpness at
+`0` for wavefronts under `(D_npn)` — whenever `D 0 = 0` and `c < h 0`, any wavefront `φ` at speed
+`c` is sharp at `0`. -/
 theorem remark_npn_sharp_at_zero {f h D g : ℝ → ℝ} {β α c : ℝ} {φ : ℝ → ℝ}
     (hf : IsConvectionFlux f h) (hD : IsDiffusivityNPN D β α)
     (hg : IsMonostableReaction g) (hDg : HasBoundaryProdGrowthRight D g)
@@ -1047,8 +1055,9 @@ theorem remark_npn_sharp_at_zero {f h D g : ℝ → ℝ} {β α c : ℝ} {φ : �
   simp only [zero_add, sub_zero, preimage_univ] at href
   exact href.mp hsh
 
-/-- Necessary condition for sharpness at `1` under `(D_npn)`: a wavefront `φ` at speed `c` can be
-sharp at `1` only if `D 1 = 0` and `c = thresholdNPN h D g β α`. -/
+/-- **Remark 6.2** (Part 2, label: `rem:final2`, `BCM2_DCDS_A_rev15.tex:1602-1608`): necessary
+condition for sharpness at `1` under `(D_npn)` — a wavefront `φ` at speed `c` can be sharp at `1`
+only if `D 1 = 0` and `c = thresholdNPN h D g β α`. -/
 theorem remark_npn_sharp_at_one_only_if {f h D g : ℝ → ℝ} {β α c : ℝ} {φ : ℝ → ℝ}
     (hf : IsConvectionFlux f h) (hD : IsDiffusivityNPN D β α)
     (hg : IsMonostableReaction g) (hDg : HasBoundaryProdGrowthRight D g)

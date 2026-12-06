@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Gidon Ernst, "A Complete Approach to Loop
-   Verification with Invariants and Summaries", arXiv:2010.05812,
+   Verification with Invariants and Summaries", arXiv:2010.05812v1,
    https://arxiv.org/abs/2010.05812. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2010_05812.Semantics
 
 This module formalizes Sections 3.2 and 3.3 (`sec:invariants`, `sec:summaries`,
 `main.tex:730-898`) of Gidon Ernst, "A Complete Approach to Loop Verification with Invariants and
-Summaries" (`arXiv:2010.05812`).
+Summaries" (`arXiv:2010.05812v1`).
 
 ## Main definitions
 

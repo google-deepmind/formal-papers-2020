@@ -11,6 +11,7 @@ module
    authors is implied. See README.md.
 -/
 
+public import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
 public import PaperLib.Analysis.FractionalCalculus.HadamardDerivative
 
 /-!
@@ -18,8 +19,9 @@ public import PaperLib.Analysis.FractionalCalculus.HadamardDerivative
 
 Defines the Lipschitz assumption $(H_1)$, the classical, Riemann--Liouville, Caputo, and
 Hadamard two-point boundary value problems from Laadjal and Adjeroud (`arXiv:2008.05301v1`),
-the Hadamard eigenvalue problem, the Green's function $G(x, \tau)$, the sharp and printed
-exponential existence bounds, and the Ferreira Caputo kernel norm $M(\sigma, a, b)$.
+the $AC_\delta^n[a, b]$ space from Definition 5, the Hadamard eigenvalue problem, the Green's
+function $G(x, \tau)$, the sharp and printed exponential existence bounds, and the Ferreira
+Caputo kernel norm $M(\sigma, a, b)$.
 
 ## Main declarations
 
@@ -27,6 +29,8 @@ exponential existence bounds, and the Ferreira Caputo kernel norm $M(\sigma, a, 
   $[a, b] \times \mathbb{R}$.
 - `Papers.arxiv_2008_05301.IsClassicalBVP`, `Papers.arxiv_2008_05301.IsRLBVP`,
   `Papers.arxiv_2008_05301.IsCaputoBVP`: introductory two-point BVPs Eqs. (1)--(3).
+- `Papers.arxiv_2008_05301.iteratedDeltaDerivWithin`, `Papers.arxiv_2008_05301.IsACDeltaN`:
+  iterated $\delta$-derivative within a set and the space $AC_\delta^n[a, b]$ from Definition 5.
 - `Papers.arxiv_2008_05301.IsHadamardBVP`, `Papers.arxiv_2008_05301.IsLinearHadamardBVP`,
   `Papers.arxiv_2008_05301.IsHadamardEigenvalueProb`: nonlinear Hadamard BVP Eq. (4), linear
   Hadamard BVP Eq. (10), and Hadamard eigenvalue problem Eq. (5).
@@ -61,7 +65,7 @@ def SatisfiesH1 (a b K : ℝ) (F : ℝ → ℝ → ℝ) : Prop :=
 
 /-! ### Introductory Two-Point BVPs (1)--(3) -/
 
-/-- Classical two-point boundary value problem (1) (`main.tex:97-104`):
+/-- Classical two-point boundary value problem Eq. (1) (`main.tex:97-104`):
 $u''(x) = \mathcal{F}(x, u(x))$ on $(a, b)$, $u(a) = A$, $u(b) = B$. -/
 def IsClassicalBVP (a b A B : ℝ) (F : ℝ → ℝ → ℝ) (u : ℝ → ℝ) : Prop :=
   ContinuousOn u (Icc a b) ∧ ContDiffOn ℝ 2 u (Ioo a b) ∧
@@ -78,9 +82,9 @@ theorem isClassicalBVP_zero_witness :
     IsClassicalBVP 0 1 0 0 (fun _ _ ↦ 0) (fun _ ↦ 0) :=
   ⟨continuousOn_const, contDiffOn_const, rfl, rfl, fun _ _ ↦ by simp⟩
 
-/-- Riemann--Liouville fractional two-point BVP (2) (`main.tex:123-131`) for $1 < \sigma \le 2$:
-${}^{\mathcal{R}}\mathfrak{D}_{a^+}^\sigma u(x) = -\mathcal{F}(x, u(x))$ on $(a, b)$,
-$u(a) = 0$, $u(b) = B$. -/
+/-- Riemann--Liouville fractional two-point BVP Eq. (2) (`main.tex:123-131`) for
+$1 < \sigma \le 2$: ${}^{\mathcal{R}}\mathfrak{D}_{a^+}^\sigma u(x) = -\mathcal{F}(x, u(x))$ on
+$(a, b)$, $u(a) = 0$, $u(b) = B$. -/
 def IsRLBVP (σ a b B : ℝ) (F : ℝ → ℝ → ℝ) (u : ℝ → ℝ) : Prop :=
   ContinuousOn u (Icc a b) ∧
     ContDiffOn ℝ 2 (if σ = 2 then u else riemannLiouvilleIntegral (2 - σ) a u) (Ioo a b) ∧
@@ -121,9 +125,9 @@ lemma caputoDerivReg_def (σ a b : ℝ) (u : ℝ → ℝ) (x : ℝ) :
       else riemannLiouvilleDerivOrder 2 σ a
         (fun t ↦ u t - u a - derivWithin u (Icc a b) a * (t - a)) x := by rfl
 
-/-- Caputo fractional two-point BVP (3) (`main.tex:144-152`) for $1 < \sigma \le 2$:
-${}^{\mathcal{C}}\mathfrak{D}_{a^+}^\sigma u(x) = -\mathcal{F}(x, u(x))$ on $(a, b)$,
-$u(a) = A$, $u(b) = B$, with $u \in C^1([a, b])$ and interior $C^2$ regularity of
+/-- Caputo fractional two-point BVP Eq. (3) (`main.tex:144-152`) for
+$1 < \sigma \le 2$: ${}^{\mathcal{C}}\mathfrak{D}_{a^+}^\sigma u(x) = -\mathcal{F}(x, u(x))$ on
+$(a, b)$, $u(a) = A$, $u(b) = B$, with $u \in C^1([a, b])$ and interior $C^2$ regularity of
 $I_{a^+}^{2 - \sigma}(u - u(a) - u'_{[a,b]}(a)(\cdot - a))$ (or $u \in C^2(a, b)$ at
 $\sigma = 2$). -/
 def IsCaputoBVP (σ a b A B : ℝ) (F : ℝ → ℝ → ℝ) (u : ℝ → ℝ) : Prop :=
@@ -152,20 +156,55 @@ def IsCaputoBVP (σ a b A B : ℝ) (F : ℝ → ℝ → ℝ) (u : ℝ → ℝ) :
 
 /-! ### Hadamard Two-Point BVPs Eqs. (4), (10), and Eigenvalue Problem Eq. (5) -/
 
-/-- Paper-level specification of Definition 4 (Eq. (6), `main.tex:218-227`):
-the unital left-sided Hadamard fractional integral satisfies
-${}^{\mathcal{H}}\mathcal{I}_{a}^0 g(x) = g(x)$ and agrees with `hadamardIntegral` for
-$\sigma > 0$. -/
+/-- Paper-level specification of Definition 4 (Eq. (6), `main.tex:218-227`): the unital left-sided
+Hadamard fractional integral satisfies ${}^{\mathcal{H}}\mathcal{I}_{a}^0 g(x) = g(x)$ and agrees
+with `hadamardIntegral` for $\sigma > 0$. -/
 theorem definition_4_hadamardIntegralUnital (a : ℝ) (g : ℝ → ℝ) (x : ℝ) :
     hadamardIntegralUnital 0 a g x = g x ∧
       ∀ σ : ℝ, 0 < σ → hadamardIntegralUnital σ a g x = hadamardIntegral σ a g x :=
   ⟨hadamardIntegralUnital_zero a g x,
     fun _ hσ ↦ hadamardIntegralUnital_of_ne_zero hσ.ne' a g x⟩
 
-/-- Paper-level specification of Definition 5 (Eq. (7), `main.tex:229-243`):
-the left-sided Hadamard fractional derivative satisfies
-${}^{\mathcal{H}}\mathfrak{D}_{a}^0 g(x) = g(x)$ and, for $\sigma > 0$ with
-$n = \lceil \sigma \rceil$, equals $\delta^n (J_{a^+}^{n - \sigma} g)(x)$. -/
+/-- Iterated $\delta$-derivative within a set $s \subseteq \mathbb{R}$, where
+$\delta_s f(t) = t \cdot \mathrm{derivWithin}\; f\; s\; t$ (Definition 5, `main.tex:229-243`). -/
+noncomputable def iteratedDeltaDerivWithin (n : ℕ) (s : Set ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
+  ((fun (g : ℝ → ℝ) (t : ℝ) ↦ t * derivWithin g s t)^[n] f) x
+
+/-- Definitional unfolding of `iteratedDeltaDerivWithin`. -/
+lemma iteratedDeltaDerivWithin_def (n : ℕ) (s : Set ℝ) (f : ℝ → ℝ) (x : ℝ) :
+    iteratedDeltaDerivWithin n s f x =
+      ((fun (g : ℝ → ℝ) (t : ℝ) ↦ t * derivWithin g s t)^[n] f) x := by rfl
+
+/-- Base case `n = 0` for `iteratedDeltaDerivWithin`. -/
+@[simp] theorem iteratedDeltaDerivWithin_zero (s : Set ℝ) (f : ℝ → ℝ) (x : ℝ) :
+    iteratedDeltaDerivWithin 0 s f x = f x := by
+  rw [iteratedDeltaDerivWithin_def, Function.iterate_zero, id_eq]
+
+/-- Recursive step `n + 1` for `iteratedDeltaDerivWithin`. -/
+theorem iteratedDeltaDerivWithin_succ (n : ℕ) (s : Set ℝ) (f : ℝ → ℝ) (x : ℝ) :
+    iteratedDeltaDerivWithin (n + 1) s f x =
+      x * derivWithin (iteratedDeltaDerivWithin n s f) s x := by
+  rw [iteratedDeltaDerivWithin_def, Function.iterate_succ_apply']
+  rfl
+
+/-- The space $AC_\delta^n[a, b]$ from Definition 5 (`main.tex:229-243`):
+for $n \ge 1$, $\delta_{[a, b]}^k g$ is differentiable on $[a, b]$ for every $k < n - 1$, and
+$\delta_{[a, b]}^{n - 1} g \in AC[a, b]$ (`AbsolutelyContinuousOnInterval`). -/
+def IsACDeltaN (n : ℕ) (a b : ℝ) (g : ℝ → ℝ) : Prop :=
+  (∀ k < n - 1, DifferentiableOn ℝ (iteratedDeltaDerivWithin k (Icc a b) g) (Icc a b)) ∧
+    AbsolutelyContinuousOnInterval (iteratedDeltaDerivWithin (n - 1) (Icc a b) g) a b
+
+/-- Unfolding equivalence for `IsACDeltaN`. -/
+@[simp, grind =] theorem isACDeltaN_iff (n : ℕ) (a b : ℝ) (g : ℝ → ℝ) :
+    IsACDeltaN n a b g ↔
+      (∀ k < n - 1, DifferentiableOn ℝ (iteratedDeltaDerivWithin k (Icc a b) g) (Icc a b)) ∧
+        AbsolutelyContinuousOnInterval (iteratedDeltaDerivWithin (n - 1) (Icc a b) g) a b := by
+  rfl
+
+/-- Paper-level specification of Definition 5 (Eq. (7), `main.tex:229-243`): the left-sided
+Hadamard fractional derivative satisfies ${}^{\mathcal{H}}\mathfrak{D}_{a}^0 g(x) = g(x)$ and,
+for $\sigma > 0$ with $n = \lceil \sigma \rceil$, equals
+$\delta^n (J_{a^+}^{n - \sigma} g)(x)$. -/
 theorem definition_5_hadamardDeriv (a : ℝ) (g : ℝ → ℝ) (x : ℝ) :
     hadamardDeriv 0 a g x = g x ∧
       ∀ σ : ℝ, 0 < σ →
@@ -175,9 +214,10 @@ theorem definition_5_hadamardDeriv (a : ℝ) (g : ℝ → ℝ) (x : ℝ) :
   ⟨hadamardDeriv_zero a g x, fun σ hσ ↦ by
     rw [hadamardDeriv_def, ite_eq_right_iff.mpr fun h ↦ absurd h hσ.ne']⟩
 
-/-- Nonlinear Hadamard fractional two-point BVP Eq. (4) (`main.tex:192-200`) for $1 < \sigma \le 2$
-and $0 < a < b$: ${}^{\mathcal{H}}\mathfrak{D}_{a^+}^\sigma u(x) = -\mathcal{F}(x, u(x))$ on
-$(a, b)$, $u(a) = 0$, $u(b) = B$. -/
+/-- Nonlinear Hadamard fractional two-point BVP Eq. (4) (`main.tex:192-200`) for
+$1 < \sigma \le 2$ and $0 < a < b$:
+${}^{\mathcal{H}}\mathfrak{D}_{a^+}^\sigma u(x) = -\mathcal{F}(x, u(x))$ on $(a, b)$,
+$u(a) = 0$, $u(b) = B$. -/
 def IsHadamardBVP (σ a b B : ℝ) (F : ℝ → ℝ → ℝ) (u : ℝ → ℝ) : Prop :=
   ContinuousOn u (Icc a b) ∧
     ContDiffOn ℝ 2 (hadamardIntegralUnital (2 - σ) a u) (Ioo a b) ∧
@@ -327,9 +367,9 @@ lemma eigenvalueLowerBound_def (σ a b : ℝ) :
     eigenvalueLowerBound σ a b =
       σ ^ (σ + 1) * Real.Gamma σ / ((σ - 1) ^ (σ - 1) * (Real.log (b / a)) ^ σ) := by rfl
 
-/-- Repaired sign-change root $\varphi(x)$ of the Caputo Green's function (Ferreira 2019,
-Theorem 3, repairing `- 1` to `- x` in `main.tex:164`), extended continuously to $x = b$ by
-$\varphi(b) = b$. -/
+/-- Repaired sign-change root $\varphi(x)$ of the Caputo Green's function (Ferreira,
+Appl. Math. Lett. 90, Theorem 3, repairing `- 1` to `- x` in `main.tex:164`), extended
+continuously to $x = b$ by $\varphi(b) = b$. -/
 noncomputable def caputoZeroPoint (σ a b x : ℝ) : ℝ :=
   if x = b then b
   else (((x - a) / (b - a)) ^ (1 / (σ - 1)) * b - x) /

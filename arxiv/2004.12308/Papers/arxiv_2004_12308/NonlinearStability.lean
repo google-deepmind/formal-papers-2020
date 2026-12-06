@@ -24,14 +24,16 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Papers.arxiv_2004_12308.CaputoWellPosedness
 import Papers.arxiv_2004_12308.VolterraComparison
 
 /-!
 # Nonlinear Trajectory Stability of the Infected Subsystems (`0 < α ≤ 1`)
 
 Formalizes nonlinear Lyapunov stability and asymptotic convergence $(E_k(t), I_k(t), H_k(t))
-\to (0, 0, 0)$ directly along genuine global SEIHDR Volterra solutions `IsSEIHDRVolterraSolOn`
-for all fractional orders $0 < \alpha \le 1$, covering both the inter-city coupled network
+\to (0, 0, 0)$ along genuine global SEIHDR Volterra solutions `IsSEIHDRVolterraSolOn` for all
+$0 < \alpha \le 1$, as well as along pointwise Caputo-differentiable trajectories
+`IsSEIHDRCaputoSolOn` for $0 < \alpha < 1$, covering both the inter-city coupled network
 (Theorem 3.3) and isolated / decoupled cities (Remark 3.1).
 
 ## Main declarations
@@ -43,24 +45,25 @@ for all fractional orders $0 < \alpha \le 1$, covering both the inter-city coupl
 - `Papers.arxiv_2004_12308.exists_pos_basicReproductionNumber_add_lt_one`: spectral stability
   persistence $R_0(S_0 + \delta) < 1$ for small $\delta > 0$ when $R_0(S_0) < 1$.
 - `Papers.arxiv_2004_12308.seihdr_infectedEIH_tendsto_zero_of_S_le`,
-  `Papers.arxiv_2004_12308.seihdr_dfe_neighborhood_infectedEIH_stability`: coupled nonlinear
-  Lyapunov stability and Mittag-Leffler / Volterra asymptotic convergence $(E, I, H) \to 0$ on
-  actual SEIHDR trajectories for $0 < \alpha \le 1$.
+  `Papers.arxiv_2004_12308.seihdr_dfe_neighborhood_infectedEIH_stability` (and `_caputo`):
+  coupled nonlinear Lyapunov stability and asymptotic convergence $(E, I, H) \to 0$ on actual
+  SEIHDR trajectories.
 - `Papers.arxiv_2004_12308.seihdr_isolatedCity_infectedEIH_stability`,
   `Papers.arxiv_2004_12308.seihdr_isolatedCity_neighborhood_infectedEIH_stability`,
-  `Papers.arxiv_2004_12308.seihdr_decoupled_infectedEIH_stability`: Remark 3.1 isolated-city
-  and decoupled-network nonlinear trajectory stability for $0 < \alpha \le 1$.
-- `Papers.arxiv_2004_12308.sampleSEIHDR_dfe_nonlinear_decay`: concrete $2$-city witness
+  `Papers.arxiv_2004_12308.seihdr_decoupled_infectedEIH_stability` (and `_caputo`): Remark 3.1
+  isolated-city and decoupled-network nonlinear trajectory stability.
+- `Papers.arxiv_2004_12308.sampleSEIHDR_dfe_nonlinear_decay`,
+  `Papers.arxiv_2004_12308.sampleSEIHDR_dfe_nonlinear_caputo_decay`: concrete $2$-city witnesses
   ($\alpha = 1/2$, $S_0 \equiv 300$, $R_0 = 47/63 < 1$) exhibiting $(E, I, H) \to 0$.
 
 ## Source correspondence
 
 * `ND_luzhenzhen-submitted_version.tex` (`arXiv:2004.12308v1`):
   - Section 3.2, Theorem 3.3 (lines 271–295): `seihdr_infectedEIH_tendsto_zero_of_S_le`,
-    `seihdr_dfe_neighborhood_infectedEIH_stability`.
+    `seihdr_dfe_neighborhood_infectedEIH_stability`, and `_caputo` variants.
   - Section 3.2, Remark 3.1 (lines 296–298): `seihdr_isolatedCity_infectedEIH_stability`,
     `seihdr_isolatedCity_neighborhood_infectedEIH_stability`,
-    `seihdr_decoupled_infectedEIH_stability`.
+    `seihdr_decoupled_infectedEIH_stability`, and `_caputo` variants.
 -/
 
 public section
@@ -1277,7 +1280,156 @@ theorem sampleSEIHDR_dfe_nonlinear_decay :
   exact ⟨x, hx_sol, fun t ht k ↦ ⟨(hx_bd t ht k).1, (hx_bd t ht k).2.2.1, (hx_bd t ht k).2.2.2⟩,
     htend⟩
 
+/-- Non-vacuous pointwise Caputo nonlinear trajectory stability witness on `sampleSEIHDRParams`
+($\alpha = 1/2$, $S_0 \equiv 300$, $R_0 = 47 / 63 < 1$): starting from
+$x_0 \equiv (300, 10, 5, 2, 683, 0)$, the unique global pointwise Caputo trajectory `x` satisfies
+nonnegativity, population conservation, boundedness, and $(E_k(t), I_k(t), H_k(t)) \to (0, 0, 0)$.
+-/
+theorem sampleSEIHDR_dfe_nonlinear_caputo_decay :
+    let x₀ : Fin 2 → CityState := fun _ ↦ ⟨300, 10, 5, 2, 683, 0⟩
+    ∃ x : ℝ → Fin 2 → CityState,
+      IsSEIHDRCaputoSolOn sampleSEIHDRParams (Ici 0) x₀ x ∧
+      (∀ t ≥ (0 : ℝ), ∀ k : Fin 2,
+        (x t k).Nonneg ∧ (x t k).total = sampleSEIHDRParams.N k ∧
+          (x t k).BoundedBy (sampleSEIHDRParams.N k)) ∧
+      (∀ k : Fin 2,
+        Tendsto (fun t ↦ (x t k).E) atTop (𝓝 0) ∧
+        Tendsto (fun t ↦ (x t k).I) atTop (𝓝 0) ∧
+        Tendsto (fun t ↦ (x t k).H) atTop (𝓝 0)) := by
+  obtain ⟨x, hx_vol, hx_bd, htend⟩ := sampleSEIHDR_dfe_nonlinear_decay
+  exact ⟨x, hx_vol.isSEIHDRCaputoSolOn_Ici sampleValidSEIHDRParams
+    (by change (1 / 2 : ℝ) < 1; norm_num)
+    (fun _ ↦ locallyLipschitzOn_expRecoveryRate _ _)
+    (fun _ ↦ locallyLipschitzOn_expDeathRate _ _), hx_bd, htend⟩
+
 end ConcreteWitness
+
+section CaputoNonlinearStability
+
+/-- **Theorem 3.3 (Pointwise Caputo formulation, $0 < \alpha < 1$)**: nonlinear Mittag-Leffler
+decay, hospitalization bound, and $(E_k, I_k, H_k) \to (0, 0, 0)$ along every pointwise Caputo
+solution `IsSEIHDRCaputoSolOn` with $S_k(0) \le S_{\mathrm{hi},k}$. -/
+theorem seihdr_infectedEIH_tendsto_zero_of_S_le_caputo {n : ℕ} {p : SEIHDRParams n}
+    (hp : IsValidSEIHDRParams p) (hα1 : p.α < 1) {S_hi : Fin n → ℝ} (hS_hi : ∀ k, 0 ≤ S_hi k)
+    (hR0 : basicReproductionNumber p S_hi < 1) {cH : ℝ} (hcH : 0 < cH)
+    (hH_rate : ∀ t ≥ (0 : ℝ), ∀ k : Fin n, cH ≤ p.lam k t + p.κ k t) :
+    ∃ (wE wI : Fin n → ℝ) (c : ℝ), (∀ k, 0 < wE k) ∧ (∀ k, 0 < wI k) ∧ 0 < c ∧
+      ∀ {x₀ : Fin n → CityState} {x : ℝ → Fin n → CityState},
+        (∀ k, (x₀ k).Nonneg) → (∀ k, (x₀ k).S ≤ S_hi k) →
+        IsSEIHDRCaputoSolOn p (Ici 0) x₀ x →
+        let W : (Fin n → CityState) → ℝ := fun z ↦ ∑ k, (wE k * (z k).E + wI k * (z k).I)
+        (∀ t ≥ 0, W (x t) ≤ W x₀ * Real.mittagLefflerOne p.α (-c * t ^ p.α)) ∧
+        (∀ t ≥ 0, W (x t) ≤ W x₀) ∧
+        (∀ t ≥ 0, ∀ k, (x t k).H ≤ (x₀ k).H + (p.δ k / (cH * wI k)) * W x₀) ∧
+        (∀ k, Tendsto (fun t ↦ (x t k).E) atTop (𝓝 0) ∧
+          Tendsto (fun t ↦ (x t k).I) atTop (𝓝 0) ∧
+          Tendsto (fun t ↦ (x t k).H) atTop (𝓝 0)) := by
+  obtain ⟨wE, wI, c, hwE, hwI, hc, hmain⟩ :=
+    seihdr_infectedEIH_tendsto_zero_of_S_le hp hS_hi hR0 hcH hH_rate
+  exact ⟨wE, wI, c, hwE, hwI, hc, fun hx₀ hxS hx_cap ↦
+    hmain hx₀ hxS (hx_cap.isSEIHDRVolterraSolOn hp.hα_pos hα1 self_mem_Ici Subset.rfl)⟩
+
+/-- **Theorem 3.3 (Local neighborhood nonlinear stability for Caputo trajectories,
+$0 < \alpha < 1$)**: Lyapunov stability and $(E_k, I_k, H_k) \to (0, 0, 0)$ along every pointwise
+Caputo SEIHDR trajectory starting near $E^0$. -/
+theorem seihdr_dfe_neighborhood_infectedEIH_stability_caputo {n : ℕ} {p : SEIHDRParams n}
+    (hp : IsValidSEIHDRParams p) (hα1 : p.α < 1) {S₀ : Fin n → ℝ} (hS₀ : ∀ k, 0 ≤ S₀ k)
+    (hR0 : basicReproductionNumber p S₀ < 1) {cH : ℝ} (hcH : 0 < cH)
+    (hH_rate : ∀ t ≥ (0 : ℝ), ∀ k : Fin n, cH ≤ p.lam k t + p.κ k t) :
+    ∃ δ > (0 : ℝ), basicReproductionNumber p (fun k ↦ S₀ k + δ) < 1 ∧
+      ∀ ε > (0 : ℝ), ∃ η > (0 : ℝ),
+        ∀ {x₀ : Fin n → CityState} {x : ℝ → Fin n → CityState},
+          (∀ k, (x₀ k).Nonneg) → (∀ k, (x₀ k).S ≤ S₀ k + δ) →
+          (∀ k, (x₀ k).E < η ∧ (x₀ k).I < η ∧ (x₀ k).H < η) →
+          IsSEIHDRCaputoSolOn p (Ici 0) x₀ x →
+          ∀ k : Fin n,
+            (∀ t ≥ (0 : ℝ), (x t k).E < ε ∧ (x t k).I < ε ∧ (x t k).H < ε) ∧
+            Tendsto (fun t ↦ (x t k).E) atTop (𝓝 0) ∧
+            Tendsto (fun t ↦ (x t k).I) atTop (𝓝 0) ∧
+            Tendsto (fun t ↦ (x t k).H) atTop (𝓝 0) := by
+  obtain ⟨δ, hδ, hR0_δ, hstab⟩ :=
+    seihdr_dfe_neighborhood_infectedEIH_stability hp hS₀ hR0 hcH hH_rate
+  refine ⟨δ, hδ, hR0_δ, fun ε hε ↦ ?_⟩
+  obtain ⟨η, hη, hstep⟩ := hstab ε hε
+  exact ⟨η, hη, fun hx₀ hxS hx_lt hx_cap ↦
+    hstep hx₀ hxS hx_lt (hx_cap.isSEIHDRVolterraSolOn hp.hα_pos hα1 self_mem_Ici Subset.rfl)⟩
+
+/-- **Remark 3.1 (Isolated-city nonlinear Caputo stability, $0 < \alpha < 1$)**: Lyapunov bounds,
+Mittag-Leffler decay, and $(E_{k_0}, I_{k_0}, H_{k_0}) \to (0, 0, 0)$ along pointwise Caputo
+trajectories. -/
+theorem seihdr_isolatedCity_infectedEIH_stability_caputo {n : ℕ} {p : SEIHDRParams n}
+    (hp : IsValidSEIHDRParams p) (hα1 : p.α < 1) (k₀ : Fin n)
+    (hiso : ∀ j : Fin n, j ≠ k₀ → p.β k₀ j = 0) {S_hi : ℝ} (hS_hi : 0 ≤ S_hi)
+    (hR0 : isolatedCityR0 p (fun _ ↦ S_hi) k₀ < 1) {cH : ℝ} (hcH : 0 < cH)
+    (hH_rate : ∀ t ≥ (0 : ℝ), cH ≤ p.lam k₀ t + p.κ k₀ t) :
+    ∃ (wI c : ℝ), 0 < wI ∧ 0 < c ∧
+      ∀ {x₀ : Fin n → CityState} {x : ℝ → Fin n → CityState},
+        (∀ k, (x₀ k).Nonneg) → (x₀ k₀).S ≤ S_hi →
+        IsSEIHDRCaputoSolOn p (Ici 0) x₀ x →
+        let W : CityState → ℝ := fun z ↦ z.E + wI * z.I
+        (∀ t ≥ 0, W (x t k₀) ≤ W (x₀ k₀) * Real.mittagLefflerOne p.α (-c * t ^ p.α)) ∧
+        (∀ t ≥ 0, W (x t k₀) ≤ W (x₀ k₀)) ∧
+        (∀ t ≥ 0, (x t k₀).H ≤ (x₀ k₀).H + (p.δ k₀ / (cH * wI)) * W (x₀ k₀)) ∧
+        (Tendsto (fun t ↦ (x t k₀).E) atTop (𝓝 0) ∧
+          Tendsto (fun t ↦ (x t k₀).I) atTop (𝓝 0) ∧
+          Tendsto (fun t ↦ (x t k₀).H) atTop (𝓝 0)) := by
+  obtain ⟨wI, c, hwI, hc, hmain⟩ :=
+    seihdr_isolatedCity_infectedEIH_stability hp k₀ hiso hS_hi hR0 hcH hH_rate
+  exact ⟨wI, c, hwI, hc, fun hx₀ hxS hx_cap ↦
+    hmain hx₀ hxS (hx_cap.isSEIHDRVolterraSolOn hp.hα_pos hα1 self_mem_Ici Subset.rfl)⟩
+
+/-- **Remark 3.1 (Local neighborhood nonlinear Caputo stability for an isolated city,
+$0 < \alpha < 1$)**: Lyapunov stability and $(E_{k_0}, I_{k_0}, H_{k_0}) \to (0, 0, 0)$ along
+pointwise Caputo trajectories when $\beta_{k_0 j} = 0$ ($j \ne k_0$) and
+$R_0^{k_0}(S_{0,k_0}) < 1$. -/
+theorem seihdr_isolatedCity_neighborhood_infectedEIH_stability_caputo {n : ℕ}
+    {p : SEIHDRParams n} (hp : IsValidSEIHDRParams p) (hα1 : p.α < 1) (k₀ : Fin n)
+    (hiso : ∀ j : Fin n, j ≠ k₀ → p.β k₀ j = 0) {S₀ : Fin n → ℝ} (hS₀ : 0 ≤ S₀ k₀)
+    (hR0 : isolatedCityR0 p S₀ k₀ < 1) {cH : ℝ} (hcH : 0 < cH)
+    (hH_rate : ∀ t ≥ (0 : ℝ), cH ≤ p.lam k₀ t + p.κ k₀ t) :
+    ∃ δ > (0 : ℝ), isolatedCityR0 p (fun _ ↦ S₀ k₀ + δ) k₀ < 1 ∧
+      ∀ ε > (0 : ℝ), ∃ η > (0 : ℝ),
+        ∀ {x₀ : Fin n → CityState} {x : ℝ → Fin n → CityState},
+          (∀ k, (x₀ k).Nonneg) → (x₀ k₀).S ≤ S₀ k₀ + δ →
+          (x₀ k₀).E < η ∧ (x₀ k₀).I < η ∧ (x₀ k₀).H < η →
+          IsSEIHDRCaputoSolOn p (Ici 0) x₀ x →
+          (∀ t ≥ (0 : ℝ), (x t k₀).E < ε ∧ (x t k₀).I < ε ∧ (x t k₀).H < ε) ∧
+          Tendsto (fun t ↦ (x t k₀).E) atTop (𝓝 0) ∧
+          Tendsto (fun t ↦ (x t k₀).I) atTop (𝓝 0) ∧
+          Tendsto (fun t ↦ (x t k₀).H) atTop (𝓝 0) := by
+  obtain ⟨δ, hδ, hR0_δ, hstab⟩ :=
+    seihdr_isolatedCity_neighborhood_infectedEIH_stability hp k₀ hiso hS₀ hR0 hcH hH_rate
+  refine ⟨δ, hδ, hR0_δ, fun ε hε ↦ ?_⟩
+  obtain ⟨η, hη, hstep⟩ := hstab ε hε
+  exact ⟨η, hη, fun hx₀ hxS hx_lt hx_cap ↦
+    hstep hx₀ hxS hx_lt (hx_cap.isSEIHDRVolterraSolOn hp.hα_pos hα1 self_mem_Ici Subset.rfl)⟩
+
+/-- **Remark 3.1 (Decoupled-network nonlinear Caputo trajectory stability, $0 < \alpha < 1$)**:
+Lyapunov stability and $(E_k, I_k, H_k) \to (0, 0, 0)$ in every city along pointwise Caputo
+trajectories when $\beta_{kj} = 0$ ($k \ne j$) and $R_0(S_0) < 1$. -/
+theorem seihdr_decoupled_infectedEIH_stability_caputo {n : ℕ} [NeZero n] {p : SEIHDRParams n}
+    (hp : IsValidSEIHDRParams p) (hα1 : p.α < 1) (hdec : ∀ k j : Fin n, k ≠ j → p.β k j = 0)
+    {S₀ : Fin n → ℝ} (hS₀ : ∀ k, 0 ≤ S₀ k) (hR0 : basicReproductionNumber p S₀ < 1)
+    {cH : ℝ} (hcH : 0 < cH) (hH_rate : ∀ t ≥ (0 : ℝ), ∀ k : Fin n, cH ≤ p.lam k t + p.κ k t) :
+    ∃ δ > (0 : ℝ), (∀ k, isolatedCityR0 p (fun _ ↦ S₀ k + δ) k < 1) ∧
+      ∀ ε > (0 : ℝ), ∃ η > (0 : ℝ),
+        ∀ {x₀ : Fin n → CityState} {x : ℝ → Fin n → CityState},
+          (∀ k, (x₀ k).Nonneg) → (∀ k, (x₀ k).S ≤ S₀ k + δ) →
+          (∀ k, (x₀ k).E < η ∧ (x₀ k).I < η ∧ (x₀ k).H < η) →
+          IsSEIHDRCaputoSolOn p (Ici 0) x₀ x →
+          ∀ k : Fin n,
+            (∀ t ≥ (0 : ℝ), (x t k).E < ε ∧ (x t k).I < ε ∧ (x t k).H < ε) ∧
+            Tendsto (fun t ↦ (x t k).E) atTop (𝓝 0) ∧
+            Tendsto (fun t ↦ (x t k).I) atTop (𝓝 0) ∧
+            Tendsto (fun t ↦ (x t k).H) atTop (𝓝 0) := by
+  obtain ⟨δ, hδ, hR0_δ, hstab⟩ :=
+    seihdr_decoupled_infectedEIH_stability hp hdec hS₀ hR0 hcH hH_rate
+  refine ⟨δ, hδ, hR0_δ, fun ε hε ↦ ?_⟩
+  obtain ⟨η, hη, hstep⟩ := hstab ε hε
+  exact ⟨η, hη, fun hx₀ hxS hx_lt hx_cap ↦
+    hstep hx₀ hxS hx_lt (hx_cap.isSEIHDRVolterraSolOn hp.hα_pos hα1 self_mem_Ici Subset.rfl)⟩
+
+end CaputoNonlinearStability
 
 end
 

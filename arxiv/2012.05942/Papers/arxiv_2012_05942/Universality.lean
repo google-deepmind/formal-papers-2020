@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Chin-Wei Huang, Ricky T. Q. Chen, Christos
    Tsirigotis, Aaron Courville, "Convex Potential Flows: Universal Probability Distributions
-   with Optimal Transport and Convex Optimization", arXiv:2012.05942 (v1),
+   with Optimal Transport and Convex Optimization", arXiv:2012.05942 (v2),
    https://arxiv.org/abs/2012.05942. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -40,10 +40,11 @@ import TauCeti.MeasureTheory.OptimalTransport.Cost.Quadratic
 import TauCeti.MeasureTheory.OptimalTransport.Existence.Basic
 
 /-!
-# Brenier's Theorem and Distributional Universality of CP-Flows (`arXiv:2012.05942v1`)
+# Brenier's Theorem and Distributional Universality of CP-Flows (`arXiv:2012.05942v2`)
 
-Brenier's quadratic optimal transport theorem and distributional universality of CP-Flows
-(`main.tex` §§2, 4; `appendix/universal_proof.tex`) under standard Lean axioms.
+Brenier's quadratic optimal transport theorem (Section 2, Theorem 1) and distributional
+universality of CP-Flows (Section 4, Theorem 3; Appendix C, `appendix/universal_proof.tex:116-147`)
+under standard Lean axioms.
 
 ## Main declarations
 
@@ -54,10 +55,24 @@ Brenier's quadratic optimal transport theorem and distributional universality of
 - `tendstoInDistribution_of_ae_norm_sub_tendsto_zero`, `thm_cpflow_universal`,
   `thm_cpflow_universal_cpFlow`
 
-## Source correspondence & errata
+## Source correspondence
 
-`main.tex` lines 201–205 (`eq:monge`) & 495–503 (`thm:cpflow_universal`);
-`appendix/universal_proof.tex` lines 115–146. See `README.md#formalization-notes`.
+- Section 2, Equation (2) & Theorem 1 (Brenier's Theorem, `main.tex:196-205`): `thm_brenier`,
+  `thm_brenier_withDensity`.
+- Section 4, Theorem 3 & Appendix C (`main.tex:496-500`, `appendix/universal_proof.tex:116-147`):
+  `thm_cpflow_universal`, `thm_cpflow_universal_cpFlow`,
+  `exists_convexOn_univ_brenier_of_bounded_target`,
+  `exists_seq_icnnPotential_tendstoInDistribution_of_bounded`.
+
+## Formalization Notes
+
+In `appendix/universal_proof.tex:117-124`, the finite-second-moment paragraph writes Brenier's
+potential as a globally finite real-valued function `G : ℝ^d → ℝ`, which fails for unbounded
+targets (`not_exists_convexOn_univ_gradient_hasLaw_gaussian`). For bounded targets, a globally
+finite Lipschitz convex potential exists (`exists_convexOn_univ_brenier_of_bounded_target`), and
+the truncation/redistribution argument (`appendix/universal_proof.tex:126-140`) yields the full
+unweakened Theorem 3 (`thm_cpflow_universal`, `thm_cpflow_universal_cpFlow`). See `README.md`
+(`## Formalization Notes`).
 -/
 
 public section
@@ -94,9 +109,10 @@ private lemma transportCost_halfQuadraticCost_ne_top {d : ℕ}
     (by rw [(TauCeti.isCoupling_prod μ ν).lintegral_norm_sub_sq_div_two hμ2 hν2]; simp)
     (TauCeti.transportCost_le_lintegral (TauCeti.isCoupling_prod μ ν) _)
 
-/-- Brenier's theorem: for probability measures `μ, ν` on `ℝ^d` with finite second moments and
-`μ ≪ volume`, there is a proper LSC convex potential `G` whose gradient uniquely solves the
-Kantorovich and Monge problems for `quadraticCost`. -/
+/-- **Section 2, Theorem 1 (Brenier's Theorem)** (`main.tex:201-205`): for probability measures
+`μ, ν` on `ℝ^d` with finite second moments and `μ ≪ volume`, there is a proper LSC convex
+potential `G` whose gradient uniquely solves the Kantorovich and Monge problems for
+`quadraticCost`. -/
 theorem thm_brenier {d : ℕ} {μ ν : Measure (EuclideanSpace ℝ (Fin d))}
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     (hμ2 : MemLp id 2 μ) (hν2 : MemLp id 2 ν) (hμ : μ ≪ volume) :
@@ -120,7 +136,8 @@ theorem thm_brenier {d : ℕ} {μ ν : Measure (EuclideanSpace ℝ (Fin d))}
     huniq S (hcost ▸ TauCeti.isKantorovichOptimalTransportMap_iff.mpr
       ⟨isMongeMinimizer_quadraticCost_iff.mp hS, hKant_half.mongeCost_eq_transportCost⟩)⟩
 
-/-- Brenier's theorem specialized to source measures given by a Lebesgue density. -/
+/-- **Section 2, Theorem 1 (Brenier's Theorem, density form)** (`main.tex:201-205`): specialized
+to source measures given by a Lebesgue density `pX`. -/
 theorem thm_brenier_withDensity {d : ℕ} {μ ν : Measure (EuclideanSpace ℝ (Fin d))}
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     (hμ2 : MemLp id 2 μ) (hν2 : MemLp id 2 ν) {pX : EuclideanSpace ℝ (Fin d) → ℝ}
@@ -321,7 +338,7 @@ theorem not_exists_convexOn_univ_gradient_hasLaw_gaussian :
         change C < ‖ι t‖; rw [norm_euclidean_fin_one]
         exact (abs_of_pos (hC_pos.trans ht)).symm ▸ ht) hν_U_zero))
 
-/-! ### 3. Distributional Universality of CP-Flows (`thm:cpflow_universal`) -/
+/-! ### 3. Distributional Universality of CP-Flows (Section 4, Theorem 3) -/
 
 /-- Bounded-target ICNN universality: when `μ ≪ volume` has finite second moment and `ν` is
 supported in a closed ball of radius `R`, gradients of ICNN potentials with softplus-type
@@ -666,7 +683,9 @@ theorem measure_limsup_norm_map_truncateRedistributeRV_eq_zero {d : ℕ} {Ω : T
     linarith [(Nat.cast_le (α := ℝ)).mpr hk]
   exact (le_antisymm hle (norm_nonneg _)).symm
 
-/-- Distributional universality of convex potential flows: given `X ~ μ` and `Y ~ ν` on `ℝ^d`
+/-- **Section 4, Theorem 3 (Universality)** (`main.tex:496-500`,
+`appendix/universal_proof.tex:116-147`):
+distributional universality of convex potential flows: given `X ~ μ` and `Y ~ ν` on `ℝ^d`
 with `μ ≪ volume` (and no moment assumptions), for any softplus-type activation `s` there exists a
 sequence of ICNN potentials `F_n` with activation `s` such that `∇ F_n(X) → Y` in distribution. -/
 theorem thm_cpflow_universal {d : ℕ} {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
@@ -761,9 +780,10 @@ theorem thm_cpflow_universal {d : ℕ} {Ω Ω' : Type*} [MeasurableSpace Ω] [Me
   simp only [ProbabilityMeasure.coe_mk]; exact (AEMeasurable.map_map_of_aemeasurable
     (hg := hfst_eq.symm ▸ hmeas_FX k) measurable_fst.aemeasurable).symm.trans (by rw [hfst_eq])
 
-/-- Strongly convex CP-Flow universality: for any vanishing quadratic weights `α n → 0`, there
-exist ICNN potentials `F_n` whose regularized flows `cpFlow (α n) (F n)` push `X` to `Y` in
-distribution and are globally bijective whenever `0 < α n` and `s` is differentiable. -/
+/-- **Section 4, Theorem 3 (strongly convex CP-Flow corollary)** (`main.tex:496-500`): for any
+vanishing quadratic weights `α n → 0`, there exist ICNN potentials `F_n` whose regularized flows
+`cpFlow (α n) (F n)` push `X` to `Y` in distribution and are globally bijective whenever `0 < α n`
+and `s` is differentiable. -/
 theorem thm_cpflow_universal_cpFlow {d : ℕ} {Ω Ω' : Type*}
     [MeasurableSpace Ω] [MeasurableSpace Ω'] {P : Measure Ω} [IsProbabilityMeasure P]
     {P' : Measure Ω'} [IsProbabilityMeasure P'] {μ ν : Measure (EuclideanSpace ℝ (Fin d))}
@@ -794,5 +814,8 @@ theorem thm_cpflow_universal_cpFlow {d : ℕ} {Ω Ω' : Type*}
   exact ⟨F, hF_icnn,
     fun n hαn hs_diff ↦ bijective_cpFlow hαn (hF_conv n) ((hF_icnn n).differentiable hs_diff),
     tendstoInDistribution_of_ae_norm_sub_tendsto_zero hF_dist hmeas_cp hae_err⟩
+
+attribute [nolint defsWithUnderscore] ballUniformMeasure truncateRedistributeLaw
+  augmentedUniformSpaceMeasure liftedRV ballNoiseRV truncateRedistributeRV
 
 end Papers.arxiv_2012_05942

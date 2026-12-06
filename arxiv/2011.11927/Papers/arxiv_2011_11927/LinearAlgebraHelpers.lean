@@ -62,7 +62,7 @@ supporting the convergence and spectral analysis of cooperative LMS and Chebyshe
   `posDef_consensusMatrix_of_mul_lt_one`, `l2_opNorm_consensusMatrix_eq_one`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2011_11927
 
@@ -86,11 +86,17 @@ private lemma eigenvalue_mem_range_eigenvalues {A : Matrix n n ℝ} (hA : A.IsHe
 
 /-- The largest eigenvalue $\lambda_{\max}(A)$ of a real Hermitian matrix $A$ on a nonempty finite
 index type. -/
+@[nolint defsWithUnderscore]
 noncomputable def maxEigenvalue [Nonempty n] {A : Matrix n n ℝ} (hA : A.IsHermitian) : ℝ :=
   hA.eigenvalues₀ ⟨0, Fintype.card_pos⟩
 
+/-- Definitional unfolding of `maxEigenvalue`. -/
+lemma maxEigenvalue_def [Nonempty n] {A : Matrix n n ℝ} (hA : A.IsHermitian) :
+    maxEigenvalue hA = hA.eigenvalues₀ ⟨0, Fintype.card_pos⟩ := by rfl
+
 /-- The smallest eigenvalue $\lambda_{\min}(A)$ of a real Hermitian matrix $A$ on a nonempty finite
 index type. -/
+@[nolint defsWithUnderscore]
 noncomputable def minEigenvalue [Nonempty n] {A : Matrix n n ℝ} (hA : A.IsHermitian) : ℝ :=
   hA.eigenvalues₀ ⟨Fintype.card n - 1, Nat.sub_lt Fintype.card_pos Nat.one_pos⟩
 
@@ -308,6 +314,7 @@ section SpectralSqrt
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- Spectral square root $A^{1/2}$ of a real positive semidefinite matrix $A$. -/
+@[nolint defsWithUnderscore]
 noncomputable def sqrtMatrix {A : Matrix n n ℝ} (hA : A.PosSemidef) : Matrix n n ℝ :=
   Unitary.conjStarAlgAut ℝ (Matrix n n ℝ) hA.isHermitian.eigenvectorUnitary
     (Matrix.diagonal (fun i ↦ Real.sqrt (hA.isHermitian.eigenvalues i)))
@@ -347,6 +354,7 @@ theorem isUnit_sqrtMatrix {A : Matrix n n ℝ} (hA : A.PosDef) :
 
 /-- Spectral inverse square root $A^{-1/2} = (A^{1/2})^{-1}$ of a real positive definite matrix.
 -/
+@[nolint defsWithUnderscore]
 noncomputable def invSqrtMatrix {A : Matrix n n ℝ} (hA : A.PosDef) : Matrix n n ℝ :=
   (sqrtMatrix hA.posSemidef)⁻¹
 
@@ -429,6 +437,7 @@ section AgentBlockAndConsensus
 open scoped Kronecker Matrix.Norms.L2Operator
 
 /-- Block-diagonal matrix on `V × Fin N` whose `v`-th diagonal block is `A v`. -/
+@[nolint defsWithUnderscore]
 def agentBlockDiag {V : Type*} [DecidableEq V] {N : ℕ}
     (A : V → Matrix (Fin N) (Fin N) ℝ) : Matrix (V × Fin N) (V × Fin N) ℝ :=
   (Matrix.blockDiagonal A).submatrix Prod.swap Prod.swap
@@ -437,7 +446,7 @@ def agentBlockDiag {V : Type*} [DecidableEq V] {N : ℕ}
 @[simp, grind =]
 theorem agentBlockDiag_apply {V : Type*} [DecidableEq V] {N : ℕ}
     (A : V → Matrix (Fin N) (Fin N) ℝ) (x y : V × Fin N) :
-    agentBlockDiag A x y = if x.1 = y.1 then A x.1 x.2 y.2 else 0 := rfl
+    agentBlockDiag A x y = if x.1 = y.1 then A x.1 x.2 y.2 else 0 := by rfl
 
 /-- Action of `agentBlockDiag A` on a vector `x : V × Fin N → ℝ` at agent `v` and coordinate `i`.
 -/
@@ -604,6 +613,7 @@ theorem l2_opNorm_agentBlockDiag_le {V : Type*} [Fintype V] [DecidableEq V] {N :
   exact h1.trans h2
 
 /-- The Kronecker consensus matrix $(I_{|V|} - \eta L(G)) \otimes I_N$ on `V × Fin N`. -/
+@[nolint defsWithUnderscore]
 def consensusMatrix {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
     [DecidableRel G.Adj] (N : ℕ) (η : ℝ) : Matrix (V × Fin N) (V × Fin N) ℝ :=
   (1 - η • G.lapMatrix ℝ) ⊗ₖ (1 : Matrix (Fin N) (Fin N) ℝ)
@@ -611,7 +621,7 @@ def consensusMatrix {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
 /-- Definitional unfolding of `consensusMatrix`. -/
 lemma consensusMatrix_def {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (N : ℕ) (η : ℝ) :
-    consensusMatrix G N η = (1 - η • G.lapMatrix ℝ) ⊗ₖ (1 : Matrix (Fin N) (Fin N) ℝ) :=
+    consensusMatrix G N η = (1 - η • G.lapMatrix ℝ) ⊗ₖ (1 : Matrix (Fin N) (Fin N) ℝ) := by
   rfl
 
 /-- `consensusMatrix G N η` is Hermitian (symmetric). -/

@@ -50,20 +50,21 @@ strongly continuous semigroup `S` on a real Hilbert space `X` with control space
 
 From `Semilinear_heat_equation_with_NII.tex` (`arXiv:2008.02094v3`):
 
-- Section 1–2, partition, $\mathcal{PW}$, $\mathcal{PC}$, `(2.1)`–`(2.2)`, Def. 2.1 (`\label{Mild}`,
-  `(2.3)`), standing uniqueness assumption (line 461): `ImpulsivePartition`, `IsPiecewiseHistory`,
-  `historyNorm`, `IsImpulsiveTrajectory`, `memoryDelayForcing`, `IsImpulsiveMildSolution`,
-  `HasUniqueImpulsiveMildSolution`.
-- Section 4, Theorem 4.1 (`\label{4.2}` on `(4.1)`), Remark 4.1 (`obs`):
-  `IsApproxControllableImpulsive`, `isApproxControllableImpulsive_of_pointDelay`,
-  `isApproxControllableImpulsive_of_bounded_memory`, `continuousOn_pow_add_const`.
+- Section 1–2, Definition 2.1 (`Mild`, `Semilinear_heat_equation_with_NII.tex:443-458`),
+  uniqueness (`Semilinear_heat_equation_with_NII.tex:461`): `ImpulsivePartition`,
+  `IsPiecewiseHistory`, `historyNorm`, `IsImpulsiveTrajectory`, `memoryDelayForcing`,
+  `IsImpulsiveMildSolution`, `HasUniqueImpulsiveMildSolution`.
+- Section 4, Theorem 4.1 (`4.2`, `Semilinear_heat_equation_with_NII.tex:591-598`), Remark 4.1
+  (`Semilinear_heat_equation_with_NII.tex:673-675`): `IsApproxControllableImpulsive`,
+  `isApproxControllableImpulsive_of_pointDelay`, `isApproxControllableImpulsive_of_bounded_memory`,
+  `continuousOn_pow_add_const`.
 
 ## Formalization notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -101,7 +102,7 @@ variable {N : ℕ} {T : ℝ}
 def sLast (p : ImpulsivePartition N T) : ℝ := p.s (Fin.last N)
 
 /-- Definitional equation for `ImpulsivePartition.sLast`. -/
-theorem sLast_def (p : ImpulsivePartition N T) : p.sLast = p.s (Fin.last N) := rfl
+theorem sLast_def (p : ImpulsivePartition N T) : p.sLast = p.s (Fin.last N) := by rfl
 
 /-- Strict monotonicity of the switching times `p.t`. -/
 theorem strictMono_t (p : ImpulsivePartition N T) : StrictMono p.t :=
@@ -170,7 +171,8 @@ section PiecewiseContinuous
 
 /-- A function `φ : ℝ → X` is piecewise continuous on `[a, b]` if it is continuous outside a
 finite subset of `[a, b]` and admits left limits on `(a, b]` and right limits on `[a, b)`. -/
-def IsPiecewiseContinuousOn {X : Type*} [TopologicalSpace X] (φ : ℝ → X) (a b : ℝ) : Prop :=
+@[expose] def IsPiecewiseContinuousOn {X : Type*} [TopologicalSpace X]
+    (φ : ℝ → X) (a b : ℝ) : Prop :=
   ∃ pts : Finset ℝ, ContinuousOn φ (Set.Icc a b \ (pts : Set ℝ)) ∧
     (∀ t ∈ Set.Ioc a b, ∃ y : X, Filter.Tendsto φ (𝓝[<] t) (𝓝 y)) ∧
     (∀ t ∈ Set.Ico a b, ∃ y : X, Filter.Tendsto φ (𝓝[>] t) (𝓝 y))
@@ -180,7 +182,7 @@ theorem isPiecewiseContinuousOn_def {X : Type*} [TopologicalSpace X] (φ : ℝ �
     IsPiecewiseContinuousOn φ a b =
       (∃ pts : Finset ℝ, ContinuousOn φ (Set.Icc a b \ (pts : Set ℝ)) ∧
         (∀ t ∈ Set.Ioc a b, ∃ y : X, Filter.Tendsto φ (𝓝[<] t) (𝓝 y)) ∧
-        (∀ t ∈ Set.Ico a b, ∃ y : X, Filter.Tendsto φ (𝓝[>] t) (𝓝 y))) := rfl
+        (∀ t ∈ Set.Ico a b, ∃ y : X, Filter.Tendsto φ (𝓝[>] t) (𝓝 y))) := by rfl
 
 /-- Logical unfolding of `IsPiecewiseContinuousOn`. -/
 @[simp, grind =]
@@ -188,20 +190,20 @@ theorem isPiecewiseContinuousOn_iff {X : Type*} [TopologicalSpace X] (φ : ℝ �
     IsPiecewiseContinuousOn φ a b ↔
       ∃ pts : Finset ℝ, ContinuousOn φ (Set.Icc a b \ (pts : Set ℝ)) ∧
         (∀ t ∈ Set.Ioc a b, ∃ y : X, Filter.Tendsto φ (𝓝[<] t) (𝓝 y)) ∧
-        (∀ t ∈ Set.Ico a b, ∃ y : X, Filter.Tendsto φ (𝓝[>] t) (𝓝 y)) := Iff.rfl
+        (∀ t ∈ Set.Ico a b, ∃ y : X, Filter.Tendsto φ (𝓝[>] t) (𝓝 y)) := by rfl
 
 /-- A piecewise continuous initial history on `[-r, 0]`. -/
-def IsPiecewiseHistory {X : Type*} [TopologicalSpace X] (φ : ℝ → X) (r : ℝ) : Prop :=
+@[expose] def IsPiecewiseHistory {X : Type*} [TopologicalSpace X] (φ : ℝ → X) (r : ℝ) : Prop :=
   IsPiecewiseContinuousOn φ (-r) 0
 
 /-- Definitional equation for `IsPiecewiseHistory`. -/
 theorem isPiecewiseHistory_def {X : Type*} [TopologicalSpace X] (φ : ℝ → X) (r : ℝ) :
-    IsPiecewiseHistory φ r = IsPiecewiseContinuousOn φ (-r) 0 := rfl
+    IsPiecewiseHistory φ r = IsPiecewiseContinuousOn φ (-r) 0 := by rfl
 
 /-- Logical unfolding of `IsPiecewiseHistory`. -/
 @[simp, grind =]
 theorem isPiecewiseHistory_iff {X : Type*} [TopologicalSpace X] (φ : ℝ → X) (r : ℝ) :
-    IsPiecewiseHistory φ r ↔ IsPiecewiseContinuousOn φ (-r) 0 := Iff.rfl
+    IsPiecewiseHistory φ r ↔ IsPiecewiseContinuousOn φ (-r) 0 := by rfl
 
 /-- Uniform supremum norm on `[-r, 0]` for piecewise continuous histories. -/
 def historyNorm {X : Type*} [NormedAddCommGroup X] (r : ℝ) (φ : ℝ → X) : ℝ :=
@@ -209,7 +211,7 @@ def historyNorm {X : Type*} [NormedAddCommGroup X] (r : ℝ) (φ : ℝ → X) : 
 
 /-- Definitional equation for `historyNorm`. -/
 theorem historyNorm_def {X : Type*} [NormedAddCommGroup X] (r : ℝ) (φ : ℝ → X) :
-    historyNorm r φ = sSup ((fun t ↦ ‖φ t‖) '' Set.Icc (-r) 0) := rfl
+    historyNorm r φ = sSup ((fun t ↦ ‖φ t‖) '' Set.Icc (-r) 0) := by rfl
 
 private theorem tendsto_nhdsWithin_Iio_of_continuousOn_diff_finite {X : Type*} [TopologicalSpace X]
     {φ : ℝ → X} {a b : ℝ} {pts : Finset ℝ} (hcont : ContinuousOn φ (Set.Icc a b \ (pts : Set ℝ)))
@@ -392,7 +394,7 @@ theorem IsPiecewiseContinuousOn.aestronglyMeasurable_Ioc {X : Type*} [NormedAddC
 /-- Membership in `mathcal{PC}([-r, T]; X)`: piecewise continuous on `[-r, 0]`, continuous on
 `[0, T] \ {t₁, ..., t_N}`, left-continuous at each `t_i`, and admitting right limits at each
 `t_i`. -/
-def IsImpulsiveTrajectory {X : Type*} [TopologicalSpace X] {N : ℕ} {T : ℝ}
+@[expose] def IsImpulsiveTrajectory {X : Type*} [TopologicalSpace X] {N : ℕ} {T : ℝ}
     (p : ImpulsivePartition N T) (r : ℝ) (φ : ℝ → X) : Prop :=
   IsPiecewiseHistory φ r ∧ ContinuousOn φ
     (Set.Icc 0 T \ (Finset.image (fun i : Fin N ↦ p.t i.succ.castSucc) Finset.univ : Set ℝ)) ∧
@@ -406,7 +408,7 @@ theorem isImpulsiveTrajectory_def {X : Type*} [TopologicalSpace X] {N : ℕ} {T 
       (IsPiecewiseHistory φ r ∧ ContinuousOn φ (Set.Icc 0 T \
         (Finset.image (fun i : Fin N ↦ p.t i.succ.castSucc) Finset.univ : Set ℝ)) ∧
       (∀ i : Fin N, Filter.Tendsto φ (𝓝[<] p.t i.succ.castSucc) (𝓝 (φ (p.t i.succ.castSucc)))) ∧
-      (∀ i : Fin N, ∃ y : X, Filter.Tendsto φ (𝓝[>] p.t i.succ.castSucc) (𝓝 y))) := rfl
+      (∀ i : Fin N, ∃ y : X, Filter.Tendsto φ (𝓝[>] p.t i.succ.castSucc) (𝓝 y))) := by rfl
 
 /-- Logical unfolding of `IsImpulsiveTrajectory`. -/
 @[simp, grind =]
@@ -416,7 +418,7 @@ theorem isImpulsiveTrajectory_iff {X : Type*} [TopologicalSpace X] {N : ℕ} {T 
       IsPiecewiseHistory φ r ∧ ContinuousOn φ (Set.Icc 0 T \
         (Finset.image (fun i : Fin N ↦ p.t i.succ.castSucc) Finset.univ : Set ℝ)) ∧
       (∀ i : Fin N, Filter.Tendsto φ (𝓝[<] p.t i.succ.castSucc) (𝓝 (φ (p.t i.succ.castSucc)))) ∧
-      (∀ i : Fin N, ∃ y : X, Filter.Tendsto φ (𝓝[>] p.t i.succ.castSucc) (𝓝 y)) := Iff.rfl
+      (∀ i : Fin N, ∃ y : X, Filter.Tendsto φ (𝓝[>] p.t i.succ.castSucc) (𝓝 y)) := by rfl
 
 /-- An impulsive trajectory is piecewise continuous on `[0, T]`. -/
 theorem IsImpulsiveTrajectory.isPiecewiseContinuousOn_Icc_zero {X : Type*} [TopologicalSpace X]
@@ -574,20 +576,20 @@ variable {U X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 /-- The combined memory and delayed-reaction forcing term
 `f²(t, ω, u(t)) = ∫ s in (0, t], M(t, s) • g₁(ω(s - r)) + f₁(t, ω(t - r), u(t))`. -/
-def memoryDelayForcing (M : ℝ → ℝ → ℝ) (g₁ : X → X) (f₁ : ℝ → X → U → X)
+@[expose] def memoryDelayForcing (M : ℝ → ℝ → ℝ) (g₁ : X → X) (f₁ : ℝ → X → U → X)
     (r : ℝ) (ω : ℝ → X) (u : ℝ → U) (t : ℝ) : X :=
   (∫ s in Set.Ioc 0 t, M t s • g₁ (ω (s - r))) + f₁ t (ω (t - r)) (u t)
 
 /-- Definitional equation for `memoryDelayForcing`. -/
 theorem memoryDelayForcing_def (M : ℝ → ℝ → ℝ) (g₁ : X → X) (f₁ : ℝ → X → U → X)
     (r : ℝ) (ω : ℝ → X) (u : ℝ → U) : memoryDelayForcing M g₁ f₁ r ω u =
-      fun t ↦ (∫ s in Set.Ioc 0 t, M t s • g₁ (ω (s - r))) + f₁ t (ω (t - r)) (u t) := rfl
+      fun t ↦ (∫ s in Set.Ioc 0 t, M t s • g₁ (ω (s - r))) + f₁ t (ω (t - r)) (u t) := by rfl
 
 /-- Pointwise evaluation of `memoryDelayForcing`. -/
 @[simp, grind =]
 theorem memoryDelayForcing_apply (M : ℝ → ℝ → ℝ) (g₁ : X → X) (f₁ : ℝ → X → U → X)
     (r : ℝ) (ω : ℝ → X) (u : ℝ → U) (t : ℝ) : memoryDelayForcing M g₁ f₁ r ω u t =
-      (∫ s in Set.Ioc 0 t, M t s • g₁ (ω (s - r))) + f₁ t (ω (t - r)) (u t) := rfl
+      (∫ s in Set.Ioc 0 t, M t s • g₁ (ω (s - r))) + f₁ t (ω (t - r)) (u t) := by rfl
 
 end MemoryDelayDef
 
@@ -599,9 +601,11 @@ variable {U X : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
   {N : ℕ} {T : ℝ} (p : ImpulsivePartition N T) (r : ℝ)
   (M : ℝ → ℝ → ℝ) (g₁ : X → X) (f₁ : ℝ → X → U → X) (G₁ : Fin N → ℝ → X → U → X)
 
-/-- An impulsive mild solution `ω : ℝ → X` of the non-instantaneous impulsive semilinear system
-with memory, delay `r`, history `h`, and control `u`. -/
-def IsImpulsiveMildSolution (h : ℝ → X) (u : ℝ → U) (ω : ℝ → X) : Prop :=
+/-- **Definition 2.1** (Eq. `(2.3)`, label: `Mild`,
+`Semilinear_heat_equation_with_NII.tex:443-458`): an impulsive mild solution `ω : ℝ → X` of the
+non-instantaneous impulsive semilinear system with memory, delay `r`, history `h`, and control
+`u`. -/
+@[expose] def IsImpulsiveMildSolution (h : ℝ → X) (u : ℝ → U) (ω : ℝ → X) : Prop :=
   IsImpulsiveTrajectory p r ω ∧ (∀ t ∈ Set.Icc (-r) 0, ω t = h t) ∧
   (∀ t ∈ Set.Icc 0 (p.t (Fin.succ 0)), ω t = S.realOperator t (h 0) + ∫ s in Set.Ioc 0 t,
     S.realOperator (t - s) (B (u s) + memoryDelayForcing M g₁ f₁ r ω u s)) ∧
@@ -623,7 +627,7 @@ theorem isImpulsiveMildSolution_def (h : ℝ → X) (u : ℝ → U) (ω : ℝ �
       (∀ (i : Fin N) (t : ℝ), t ∈ Set.Ioc (p.s i.succ) (p.t i.succ.succ) → ω t =
         S.realOperator (t - p.s i.succ) (G₁ i (p.s i.succ) (ω (p.s i.succ)) (u (p.s i.succ))) +
           ∫ s in Set.Ioc (p.s i.succ) t,
-            S.realOperator (t - s) (B (u s) + memoryDelayForcing M g₁ f₁ r ω u s))) := rfl
+            S.realOperator (t - s) (B (u s) + memoryDelayForcing M g₁ f₁ r ω u s))) := by rfl
 
 /-- Logical unfolding of `IsImpulsiveMildSolution`. -/
 @[simp, grind =]
@@ -637,11 +641,12 @@ theorem isImpulsiveMildSolution_iff (h : ℝ → X) (u : ℝ → U) (ω : ℝ �
       (∀ (i : Fin N) (t : ℝ), t ∈ Set.Ioc (p.s i.succ) (p.t i.succ.succ) → ω t =
         S.realOperator (t - p.s i.succ) (G₁ i (p.s i.succ) (ω (p.s i.succ)) (u (p.s i.succ))) +
           ∫ s in Set.Ioc (p.s i.succ) t,
-            S.realOperator (t - s) (B (u s) + memoryDelayForcing M g₁ f₁ r ω u s)) := Iff.rfl
+            S.realOperator (t - s) (B (u s) + memoryDelayForcing M g₁ f₁ r ω u s)) := by rfl
 
-/-- Well-posedness hypothesis: for every piecewise continuous history `h` and square-integrable
-control `u`, the impulsive system has a unique mild solution on `[-r, T]`. -/
-def HasUniqueImpulsiveMildSolution : Prop :=
+/-- Standing well-posedness assumption (`Semilinear_heat_equation_with_NII.tex:461`): for every
+piecewise continuous history `h` and square-integrable control `u`, the impulsive system `(2.2)`
+has a unique mild solution on `[-r, T]`. -/
+@[expose] def HasUniqueImpulsiveMildSolution : Prop :=
   ∀ h : ℝ → X, IsPiecewiseHistory h r → ∀ u : ℝ → U, MemLp u 2 (volume.restrict (Set.Ioc 0 T)) →
     (∃ ω : ℝ → X, IsImpulsiveMildSolution S B p r M g₁ f₁ G₁ h u ω) ∧
     (∀ ω₁ ω₂ : ℝ → X, IsImpulsiveMildSolution S B p r M g₁ f₁ G₁ h u ω₁ →
@@ -652,7 +657,8 @@ theorem hasUniqueImpulsiveMildSolution_def : HasUniqueImpulsiveMildSolution S B 
     (∀ h : ℝ → X, IsPiecewiseHistory h r → ∀ u : ℝ → U, MemLp u 2 (volume.restrict (Set.Ioc 0 T)) →
       (∃ ω : ℝ → X, IsImpulsiveMildSolution S B p r M g₁ f₁ G₁ h u ω) ∧
       (∀ ω₁ ω₂ : ℝ → X, IsImpulsiveMildSolution S B p r M g₁ f₁ G₁ h u ω₁ →
-        IsImpulsiveMildSolution S B p r M g₁ f₁ G₁ h u ω₂ → Set.EqOn ω₁ ω₂ (Set.Icc (-r) T))) := rfl
+        IsImpulsiveMildSolution S B p r M g₁ f₁ G₁ h u ω₂ → Set.EqOn ω₁ ω₂ (Set.Icc (-r) T))) :=
+          by rfl
 
 /-- Logical unfolding of `HasUniqueImpulsiveMildSolution`. -/
 @[simp, grind =]
@@ -661,7 +667,7 @@ theorem hasUniqueImpulsiveMildSolution_iff : HasUniqueImpulsiveMildSolution S B 
       (∃ ω : ℝ → X, IsImpulsiveMildSolution S B p r M g₁ f₁ G₁ h u ω) ∧
       (∀ ω₁ ω₂ : ℝ → X, IsImpulsiveMildSolution S B p r M g₁ f₁ G₁ h u ω₁ →
         IsImpulsiveMildSolution S B p r M g₁ f₁ G₁ h u ω₂ →
-          Set.EqOn ω₁ ω₂ (Set.Icc (-r) T)) := Iff.rfl
+          Set.EqOn ω₁ ω₂ (Set.Icc (-r) T)) := by rfl
 
 /-- Prefix mild-solution equations restricted to `[-r, τ]` (clauses `(2)`–`(5)` up to `τ`). -/
 private def IsImpulsiveMildSolutionOnPrefix (h : ℝ → X) (u : ℝ → U) (τ : ℝ) (ω : ℝ → X) : Prop :=
@@ -910,7 +916,7 @@ variable {U X : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
   (M : ℝ → ℝ → ℝ) (g₁ : X → X) (f₁ : ℝ → X → U → X) (G₁ : Fin N → ℝ → X → U → X)
 
 /-- Approximate controllability of the impulsive semilinear system with memory and delay on
-`[0, T]`. -/
+`[0, T]` (Theorem 4.1, `Semilinear_heat_equation_with_NII.tex:591-603`). -/
 def IsApproxControllableImpulsive : Prop :=
   ∀ h : ℝ → X, IsPiecewiseHistory h r → ∀ ω₁ : X, ∀ ε : ℝ, 0 < ε →
     ∃ u : ℝ → U, MemLp u 2 (volume.restrict (Set.Ioc 0 T)) ∧
@@ -920,14 +926,14 @@ def IsApproxControllableImpulsive : Prop :=
 theorem isApproxControllableImpulsive_def : IsApproxControllableImpulsive S B p r M g₁ f₁ G₁ =
     (∀ h : ℝ → X, IsPiecewiseHistory h r → ∀ ω₁ : X, ∀ ε : ℝ, 0 < ε →
       ∃ u : ℝ → U, MemLp u 2 (volume.restrict (Set.Ioc 0 T)) ∧
-        ∃ ω : ℝ → X, IsImpulsiveMildSolution S B p r M g₁ f₁ G₁ h u ω ∧ ‖ω T - ω₁‖ < ε) := rfl
+        ∃ ω : ℝ → X, IsImpulsiveMildSolution S B p r M g₁ f₁ G₁ h u ω ∧ ‖ω T - ω₁‖ < ε) := by rfl
 
 /-- Logical unfolding of `IsApproxControllableImpulsive`. -/
 @[simp, grind =]
 theorem isApproxControllableImpulsive_iff : IsApproxControllableImpulsive S B p r M g₁ f₁ G₁ ↔
     ∀ h : ℝ → X, IsPiecewiseHistory h r → ∀ ω₁ : X, ∀ ε : ℝ, 0 < ε →
       ∃ u : ℝ → U, MemLp u 2 (volume.restrict (Set.Ioc 0 T)) ∧
-        ∃ ω : ℝ → X, IsImpulsiveMildSolution S B p r M g₁ f₁ G₁ h u ω ∧ ‖ω T - ω₁‖ < ε := Iff.rfl
+        ∃ ω : ℝ → X, IsImpulsiveMildSolution S B p r M g₁ f₁ G₁ h u ω ∧ ‖ω T - ω₁‖ < ε := by rfl
 
 end ApproxControllable
 
@@ -1006,11 +1012,12 @@ private lemma integrableOn_rho_comp_shift {X : Type*} [NormedAddCommGroup X]
 variable {U X : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U] [CompleteSpace U]
   [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X]
 
-/-- **Main pullback theorem**: if the impulsive semilinear system with finite point delay `r > 0`
-has unique mild solutions, integrable memory/forcing on `(s_N, T]`, a continuous growth
-envelope `ρ` on `[0, ∞)` for `f₁`, and the unperturbed linear system is approximately
-controllable on every sufficiently short terminal interval `[T - l, T]`, then the impulsive
-semilinear system is approximately controllable on `[0, T]`. -/
+/-- **Theorem 4.1** (abstract pullback theorem, Eq. `(4.1)`, label: `4.2`,
+`Semilinear_heat_equation_with_NII.tex:591-598`): if the impulsive semilinear system with finite
+point delay `r > 0` has unique mild solutions, integrable memory/forcing on `(s_N, T]`, a
+continuous growth envelope `ρ` on `[0, ∞)` for `f₁`, and the unperturbed linear system is
+approximately controllable on every sufficiently short terminal interval `[T - l, T]`, then the
+impulsive semilinear system is approximately controllable on `[0, T]`. -/
 theorem isApproxControllableImpulsive_of_pointDelay
     (S : TauCeti.Semigroups.StronglyContinuousSemigroup X) (B : U →L[ℝ] X)
     {N : ℕ} {T : ℝ} (p : ImpulsivePartition N T) {r : ℝ} (hr : 0 < r)
@@ -1134,8 +1141,10 @@ theorem isApproxControllableImpulsive_of_pointDelay
     (norm_sub_le_norm_sub_add_norm_sub _ (linearMildSolution S B (T - l) (ω (T - l)) v T) _
       |>.trans_lt (by linarith [hdiff_bound.trans_lt hl_int]))⟩
 
-/-- Corollary of the pullback theorem under bounded measurable memory kernel `M ∈ L^∞`,
-continuous `g₁`, and a.e. strongly measurable reaction `f₁`. -/
+/-- **Theorem 4.1** (bounded measurable memory corollary, Eq. `(4.1)`, label: `4.2`,
+`Semilinear_heat_equation_with_NII.tex:591-598`): pullback controllability under bounded
+measurable memory kernel `M ∈ L^∞`, continuous `g₁`, and a.e. strongly measurable reaction `f₁`.
+-/
 theorem isApproxControllableImpulsive_of_bounded_memory
     (S : TauCeti.Semigroups.StronglyContinuousSemigroup X) (B : U →L[ℝ] X)
     {N : ℕ} {T : ℝ} (p : ImpulsivePartition N T) {r : ℝ} (hr : 0 < r)
@@ -1166,8 +1175,9 @@ theorem isApproxControllableImpulsive_of_bounded_memory
   · exact (integrableOn_memory_of_bounded hr.le hM_meas hM_bound hg₁
       (hω.isPiecewiseContinuousOn hr.le)).2.mono_set (Set.Ioc_subset_Ioc_left p.sLast_nonneg)
 
-/-- Power-plus-constant growth envelope `ξ ↦ e * ξ ^ β + η` is continuous and nonnegative on
-`[0, ∞)` whenever `0 ≤ e`, `0 ≤ η`, and `1 ≤ β`. -/
+/-- **Remark 4.1** (`Semilinear_heat_equation_with_NII.tex:673-675`): power-plus-constant growth
+envelope `ξ ↦ e * ξ ^ β + η` is continuous and nonnegative on `[0, ∞)` whenever `0 ≤ e`,
+`0 ≤ η`, and `1 ≤ β`. -/
 theorem continuousOn_pow_add_const {e η β : ℝ} (he : 0 ≤ e) (hη : 0 ≤ η) (hβ : 1 ≤ β) :
     ContinuousOn (fun ξ : ℝ ↦ e * ξ ^ β + η) (Set.Ici 0) ∧
       ∀ ξ : ℝ, 0 ≤ ξ → 0 ≤ e * ξ ^ β + η :=
@@ -1183,7 +1193,7 @@ section Witnesses
 
 /-- Concrete `N = 1`, `T = 2` non-instantaneous impulsive partition with `t = [0, 1/2, 2]` and
 `s = [0, 1]`. -/
-def witnessPartition : ImpulsivePartition 1 2 where
+@[expose] def witnessPartition : ImpulsivePartition 1 2 where
   t := ![0, 1 / 2, 2]
   s := ![0, 1]
   t_zero := by simp

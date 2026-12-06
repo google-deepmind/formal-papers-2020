@@ -60,11 +60,10 @@ and Zhang (`arXiv:2012.07218v1`):
 ## Source correspondence
 
 Anchored to `manuscript.tex` (`arXiv:2012.07218v1`):
-- `\label{Section2:system}` (`eq:case3`, `eq:case1`, `eq:case2`, `problemhd1`): system model,
-  cascaded channels, effective power gains, and FD/HD optimization problems.
-- `\label{subsectionIVA}` (`optimal_p_1`, `optimal_p_2`, `eq:31`, `eq:34`, `eq:suboptimal1111`,
-  `obj_case2`, `problemhd22`, `obj_case2_HD`, `eq:suboptima2222`, `powerconsumption2222`):
-  optimal transmit powers, reduced objectives, and CGM passive beamforming.
+- Section II (Problems (3)–(6)): system model, cascaded channels, effective power gains, and
+  FD/HD optimization problems.
+- Section III-A (Eqs. (7)–(11), (15)–(20), (23)): optimal transmit powers, reduced objectives,
+  and CGM passive beamforming.
 
 ## Formalization Notes
 
@@ -76,7 +75,7 @@ repaired `+` formula; see `README.md#formalization-notes` and
 `Papers/arxiv_2012_07218/ErrataCounterexamples.lean`.
 -/
 
-@[expose] public section
+public section
 
 open Matrix Real
 
@@ -130,13 +129,13 @@ noncomputable def γBar3 (P : SystemParams) : ℝ :=
   P.κU * ((2 : ℝ) ^ P.γA - 1) * P.σASq
 
 theorem γBar1_def (P : SystemParams) :
-    γBar1 P = P.κA * ((2 : ℝ) ^ P.γD - 1) * P.σASq * ((2 : ℝ) ^ P.γA - 1) := rfl
+    γBar1 P = P.κA * ((2 : ℝ) ^ P.γD - 1) * P.σASq * ((2 : ℝ) ^ P.γA - 1) := by rfl
 
 theorem γBar2_def (P : SystemParams) :
-    γBar2 P = P.κA * ((2 : ℝ) ^ P.γD - 1) * P.σDSq := rfl
+    γBar2 P = P.κA * ((2 : ℝ) ^ P.γD - 1) * P.σDSq := by rfl
 
 theorem γBar3_def (P : SystemParams) :
-    γBar3 P = P.κU * ((2 : ℝ) ^ P.γA - 1) * P.σASq := rfl
+    γBar3 P = P.κU * ((2 : ℝ) ^ P.γA - 1) * P.σASq := by rfl
 
 theorem two_rpow_γA_sub_one_pos (P : SystemParams) : 0 < (2 : ℝ) ^ P.γA - 1 := by
   have h : (1 : ℝ) < (2 : ℝ) ^ P.γA := Real.one_lt_rpow (by norm_num) P.γA_pos
@@ -170,11 +169,12 @@ theorem γBar3_pos (P : SystemParams) : 0 < γBar3 P := by
 
 /-- Unit-modulus constraint $|\theta(n)| = 1$ for all $n \in \{1, \dots, N\}$ on the passive
 reflection coefficients of an IRS (Eqs. (3d), (4d), (5d)). -/
+@[expose]
 def IsUnitModulus {n : ℕ} (θ : Fin n → ℂ) : Prop :=
   ∀ i : Fin n, ‖θ i‖ = 1
 
 theorem isUnitModulus_def {n : ℕ} (θ : Fin n → ℂ) :
-    IsUnitModulus θ = ∀ i : Fin n, ‖θ i‖ = 1 := rfl
+    IsUnitModulus θ = ∀ i : Fin n, ‖θ i‖ = 1 := by rfl
 
 /-- Cascaded IRS channel vector $\mathrm{Diag}(\mathrm{conj}(\mathbf{f}_1))\mathbf{f}_2$,
 whose $i$-th entry is $\overline{f_{1, i}} f_{2, i}$. -/
@@ -183,7 +183,7 @@ def cascadedChannel {n : ℕ} (f₁ f₂ : Fin n → ℂ) : Fin n → ℂ :=
 
 @[simp]
 theorem cascadedChannel_apply {n : ℕ} (f₁ f₂ : Fin n → ℂ) (i : Fin n) :
-    cascadedChannel f₁ f₂ i = star (f₁ i) * f₂ i := rfl
+    cascadedChannel f₁ f₂ i = star (f₁ i) * f₂ i := by rfl
 
 /-- Equivalence between the quadratic form $\mathbf{f}_2^H \mathrm{Diag}(\boldsymbol{\theta})
 \mathbf{f}_1$ through a diagonal passive beamforming matrix $\mathbf{\Theta} =
@@ -241,10 +241,10 @@ def fDU : Fin N₁ → ℂ := cascadedChannel C.fIU C.fDI
 $\mathbf{g}_{DU} \triangleq \mathrm{Diag}(\overline{\mathbf{g}_{IU}})\mathbf{g}_{DI}$. -/
 def gDU : Fin N₂ → ℂ := cascadedChannel C.gIU C.gDI
 
-theorem fAU_def : C.fAU = cascadedChannel C.fIU C.fAI := rfl
-theorem gDA_def : C.gDA = cascadedChannel C.gIA C.gDI := rfl
-theorem fDU_def : C.fDU = cascadedChannel C.fIU C.fDI := rfl
-theorem gDU_def : C.gDU = cascadedChannel C.gIU C.gDI := rfl
+theorem fAU_def : C.fAU = cascadedChannel C.fIU C.fAI := by rfl
+theorem gDA_def : C.gDA = cascadedChannel C.gIA C.gDI := by rfl
+theorem fDU_def : C.fDU = cascadedChannel C.fIU C.fDI := by rfl
+theorem gDU_def : C.gDU = cascadedChannel C.gIU C.gDI := by rfl
 
 /-- Effective UL channel power gain $\lambda_U(\boldsymbol{\theta}_U) \triangleq
 |h_{AU} + \mathbf{f}_{AU}^H \boldsymbol{\theta}_U|^2$. -/
@@ -262,10 +262,10 @@ noncomputable def lambdaD (θD : Fin N₂ → ℂ) : ℝ :=
 noncomputable def lambdaDU (θU : Fin N₁ → ℂ) (θD : Fin N₂ → ℂ) : ℝ :=
   ‖C.g + star C.fDU ⬝ᵥ θU + star C.gDU ⬝ᵥ θD‖ ^ 2
 
-theorem lambdaU_def (θU : Fin N₁ → ℂ) : C.lambdaU θU = ‖C.hAU + star C.fAU ⬝ᵥ θU‖ ^ 2 := rfl
-theorem lambdaD_def (θD : Fin N₂ → ℂ) : C.lambdaD θD = ‖C.hDA + star C.gDA ⬝ᵥ θD‖ ^ 2 := rfl
+theorem lambdaU_def (θU : Fin N₁ → ℂ) : C.lambdaU θU = ‖C.hAU + star C.fAU ⬝ᵥ θU‖ ^ 2 := by rfl
+theorem lambdaD_def (θD : Fin N₂ → ℂ) : C.lambdaD θD = ‖C.hDA + star C.gDA ⬝ᵥ θD‖ ^ 2 := by rfl
 theorem lambdaDU_def (θU : Fin N₁ → ℂ) (θD : Fin N₂ → ℂ) :
-    C.lambdaDU θU θD = ‖C.g + star C.fDU ⬝ᵥ θU + star C.gDU ⬝ᵥ θD‖ ^ 2 := rfl
+    C.lambdaDU θU θD = ‖C.g + star C.fDU ⬝ᵥ θU + star C.gDU ⬝ᵥ θD‖ ^ 2 := by rfl
 
 theorem lambdaU_nonneg (θU : Fin N₁ → ℂ) : 0 ≤ C.lambdaU θU := sq_nonneg _
 theorem lambdaD_nonneg (θD : Fin N₂ → ℂ) : 0 ≤ C.lambdaD θD := sq_nonneg _
@@ -303,8 +303,8 @@ $\tilde{\mathbf{g}}_{DU} \triangleq
 \mathrm{Diag}(\overline{\tilde{\mathbf{g}}_{IU}})\tilde{\mathbf{g}}_{DI}$. -/
 def gTildeDU : Fin N → ℂ := cascadedChannel C.gTildeIU C.gTildeDI
 
-theorem gTildeDA_def : C.gTildeDA = cascadedChannel C.gTildeIA C.gTildeDI := rfl
-theorem gTildeDU_def : C.gTildeDU = cascadedChannel C.gTildeIU C.gTildeDI := rfl
+theorem gTildeDA_def : C.gTildeDA = cascadedChannel C.gTildeIA C.gTildeDI := by rfl
+theorem gTildeDU_def : C.gTildeDU = cascadedChannel C.gTildeIU C.gTildeDI := by rfl
 
 /-- Effective DL channel power gain $\omega_D(\boldsymbol{\theta}_{DU}) \triangleq
 |h_{DA} + \tilde{\mathbf{g}}_{DA}^H \boldsymbol{\theta}_{DU}|^2$. -/
@@ -316,8 +316,8 @@ noncomputable def omegaD (θDU : Fin N → ℂ) : ℝ :=
 noncomputable def omegaDU (θDU : Fin N → ℂ) : ℝ :=
   ‖C.g + star C.gTildeDU ⬝ᵥ θDU‖ ^ 2
 
-theorem omegaD_def (θDU : Fin N → ℂ) : C.omegaD θDU = ‖C.hDA + star C.gTildeDA ⬝ᵥ θDU‖ ^ 2 := rfl
-theorem omegaDU_def (θDU : Fin N → ℂ) : C.omegaDU θDU = ‖C.g + star C.gTildeDU ⬝ᵥ θDU‖ ^ 2 := rfl
+theorem omegaD_def (θDU : Fin N → ℂ) : C.omegaD θDU = ‖C.hDA + star C.gTildeDA ⬝ᵥ θDU‖ ^ 2 := by rfl
+theorem omegaDU_def (θDU : Fin N → ℂ) : C.omegaDU θDU = ‖C.g + star C.gTildeDU ⬝ᵥ θDU‖ ^ 2 := by rfl
 
 theorem omegaD_nonneg (θDU : Fin N → ℂ) : 0 ≤ C.omegaD θDU := sq_nonneg _
 theorem omegaDU_nonneg (θDU : Fin N → ℂ) : 0 ≤ C.omegaDU θDU := sq_nonneg _
@@ -354,8 +354,8 @@ $\tilde{\mathbf{f}}_{DU} \triangleq
 \mathrm{Diag}(\overline{\tilde{\mathbf{f}}_{DI}})\tilde{\mathbf{f}}_{IU}$. -/
 def fTildeDU : Fin N → ℂ := cascadedChannel C.fTildeDI C.fTildeIU
 
-theorem fTildeAU_def : C.fTildeAU = cascadedChannel C.fTildeIU C.fTildeAI := rfl
-theorem fTildeDU_def : C.fTildeDU = cascadedChannel C.fTildeDI C.fTildeIU := rfl
+theorem fTildeAU_def : C.fTildeAU = cascadedChannel C.fTildeIU C.fTildeAI := by rfl
+theorem fTildeDU_def : C.fTildeDU = cascadedChannel C.fTildeDI C.fTildeIU := by rfl
 
 /-- Effective UL channel power gain $\xi_U(\boldsymbol{\theta}_{DU}) \triangleq
 |h_{AU} + \tilde{\mathbf{f}}_{AU}^H \boldsymbol{\theta}_{DU}|^2$. -/
@@ -367,8 +367,8 @@ noncomputable def xiU (θDU : Fin N → ℂ) : ℝ :=
 noncomputable def xiDU (θDU : Fin N → ℂ) : ℝ :=
   ‖C.g + star C.fTildeDU ⬝ᵥ θDU‖ ^ 2
 
-theorem xiU_def (θDU : Fin N → ℂ) : C.xiU θDU = ‖C.hAU + star C.fTildeAU ⬝ᵥ θDU‖ ^ 2 := rfl
-theorem xiDU_def (θDU : Fin N → ℂ) : C.xiDU θDU = ‖C.g + star C.fTildeDU ⬝ᵥ θDU‖ ^ 2 := rfl
+theorem xiU_def (θDU : Fin N → ℂ) : C.xiU θDU = ‖C.hAU + star C.fTildeAU ⬝ᵥ θDU‖ ^ 2 := by rfl
+theorem xiDU_def (θDU : Fin N → ℂ) : C.xiDU θDU = ‖C.g + star C.fTildeDU ⬝ᵥ θDU‖ ^ 2 := by rfl
 
 theorem xiU_nonneg (θDU : Fin N → ℂ) : 0 ≤ C.xiU θDU := sq_nonneg _
 theorem xiDU_nonneg (θDU : Fin N → ℂ) : 0 ≤ C.xiDU θDU := sq_nonneg _
@@ -382,11 +382,12 @@ def weightedPower (P : SystemParams) (pU pA : ℝ) : ℝ :=
   P.κU * pU + P.κA * pA
 
 theorem weightedPower_def (P : SystemParams) (pU pA : ℝ) :
-    weightedPower P pU pA = P.κU * pU + P.κA * pA := rfl
+    weightedPower P pU pA = P.κU * pU + P.κA * pA := by rfl
 
 /-- Feasibility predicate for the **FD Case 1** power minimization problem (Eq. (3)), requiring
 $p_U, p_A \ge 0$, UL and DL base-2 Shannon rate constraints, and
 unit-modulus reflection vectors. -/
+@[expose]
 def IsFeasibleFD1 {N₁ N₂ : ℕ} (P : SystemParams) (C : Case1Channels N₁ N₂)
     (pU pA : ℝ) (θU : Fin N₁ → ℂ) (θD : Fin N₂ → ℂ) : Prop :=
   0 ≤ pU ∧ 0 ≤ pA ∧
@@ -396,6 +397,7 @@ def IsFeasibleFD1 {N₁ N₂ : ℕ} (P : SystemParams) (C : Case1Channels N₁ N
 
 /-- Feasibility predicate for the **HD Case 1** power minimization problem (Eq. (6)), with
 factor $1/2$ bandwidth/time split and no UL-to-DL interference. -/
+@[expose]
 def IsFeasibleHD1 {N₁ N₂ : ℕ} (P : SystemParams) (C : Case1Channels N₁ N₂)
     (pU pA : ℝ) (θU : Fin N₁ → ℂ) (θD : Fin N₂ → ℂ) : Prop :=
   0 ≤ pU ∧ 0 ≤ pA ∧
@@ -405,12 +407,14 @@ def IsFeasibleHD1 {N₁ N₂ : ℕ} (P : SystemParams) (C : Case1Channels N₁ N
 
 /-- Optimal FD Case 1 uplink transmit power $p_U^*(\boldsymbol{\theta}_U) =
 \frac{(2^{\gamma_A}-1)\sigma_A^2}{\lambda_U(\boldsymbol{\theta}_U)}$ (Eq. (7)). -/
+@[expose]
 noncomputable def optPU1 {N₁ N₂ : ℕ} (P : SystemParams) (C : Case1Channels N₁ N₂)
     (θU : Fin N₁ → ℂ) : ℝ :=
   ((2 : ℝ) ^ P.γA - 1) * P.σASq / C.lambdaU θU
 
 /-- Optimal FD Case 1 downlink transmit power $p_A^*(\boldsymbol{\theta}_U, \boldsymbol{\theta}_D)$
 (Eq. (8)). -/
+@[expose]
 noncomputable def optPA1 {N₁ N₂ : ℕ} (P : SystemParams) (C : Case1Channels N₁ N₂)
     (θU : Fin N₁ → ℂ) (θD : Fin N₂ → ℂ) : ℝ :=
   ((2 : ℝ) ^ P.γD - 1) * P.σASq * ((2 : ℝ) ^ P.γA - 1) * C.lambdaDU θU θD /
@@ -435,13 +439,13 @@ theorem L1_def {N₁ N₂ : ℕ} (P : SystemParams) (C : Case1Channels N₁ N₂
     (θU : Fin N₁ → ℂ) (θD : Fin N₂ → ℂ) :
     L1 P C θU θD =
       γBar1 P * C.lambdaDU θU θD / (C.lambdaD θD * C.lambdaU θU) +
-        γBar2 P / C.lambdaD θD + γBar3 P / C.lambdaU θU := rfl
+        γBar2 P / C.lambdaD θD + γBar3 P / C.lambdaU θU := by rfl
 
 theorem tildeL1_def {N₁ N₂ : ℕ} (P : SystemParams) (C : Case1Channels N₁ N₂)
     (θU : Fin N₁ → ℂ) (θD : Fin N₂ → ℂ) :
     tildeL1 P C θU θD =
       P.κU * ((2 : ℝ) ^ (2 * P.γA) - 1) * P.σASq / (2 * C.lambdaU θU) +
-        P.κA * ((2 : ℝ) ^ (2 * P.γD) - 1) * P.σDSq / (2 * C.lambdaD θD) := rfl
+        P.κA * ((2 : ℝ) ^ (2 * P.γD) - 1) * P.σDSq / (2 * C.lambdaD θD) := by rfl
 
 /-- Helper equivalence: for $x > -1$, $\gamma \le \log_2(1 + x) \iff 2^\gamma - 1 \le x$. -/
 private theorem rpow_sub_one_le_iff_le_logb {γ x : ℝ} (hx : -1 < x) :
@@ -595,6 +599,7 @@ theorem tildeL1_le_weightedPower_of_isFeasibleHD1 {N₁ N₂ : ℕ} {P : SystemP
   linarith
 
 /-- Feasibility predicate for **FD Case 2** (Eq. (4)). -/
+@[expose]
 def IsFeasibleFD2 {N : ℕ} (P : SystemParams) (C : Case2Channels N)
     (pU pA : ℝ) (θDU : Fin N → ℂ) : Prop :=
   0 ≤ pU ∧ 0 ≤ pA ∧
@@ -603,6 +608,7 @@ def IsFeasibleFD2 {N : ℕ} (P : SystemParams) (C : Case2Channels N)
   IsUnitModulus θDU
 
 /-- Feasibility predicate for **HD Case 2** (Eq. (18)). -/
+@[expose]
 def IsFeasibleHD2 {N : ℕ} (P : SystemParams) (C : Case2Channels N)
     (pU pA : ℝ) (θDU : Fin N → ℂ) : Prop :=
   0 ≤ pU ∧ 0 ≤ pA ∧
@@ -635,25 +641,26 @@ noncomputable def tildeL2 {N : ℕ} (P : SystemParams) (C : Case2Channels N) (θ
     P.κA * ((2 : ℝ) ^ (2 * P.γD) - 1) * P.σDSq / (2 * C.omegaD θDU)
 
 theorem optPU2_def {N : ℕ} (P : SystemParams) (C : Case2Channels N) :
-    optPU2 P C = ((2 : ℝ) ^ P.γA - 1) * P.σASq / ‖C.hAU‖ ^ 2 := rfl
+    optPU2 P C = ((2 : ℝ) ^ P.γA - 1) * P.σASq / ‖C.hAU‖ ^ 2 := by rfl
 
 theorem optPA2_def {N : ℕ} (P : SystemParams) (C : Case2Channels N) (θDU : Fin N → ℂ) :
     optPA2 P C θDU =
       ((2 : ℝ) ^ P.γD - 1) * P.σASq * ((2 : ℝ) ^ P.γA - 1) * C.omegaDU θDU /
           (‖C.hAU‖ ^ 2 * C.omegaD θDU) +
-        ((2 : ℝ) ^ P.γD - 1) * P.σDSq / C.omegaD θDU := rfl
+        ((2 : ℝ) ^ P.γD - 1) * P.σDSq / C.omegaD θDU := by rfl
 
 theorem L2_def {N : ℕ} (P : SystemParams) (C : Case2Channels N) (θDU : Fin N → ℂ) :
     L2 P C θDU =
       γBar1 P * C.omegaDU θDU / (‖C.hAU‖ ^ 2 * C.omegaD θDU) +
-        γBar2 P / C.omegaD θDU + γBar3 P / ‖C.hAU‖ ^ 2 := rfl
+        γBar2 P / C.omegaD θDU + γBar3 P / ‖C.hAU‖ ^ 2 := by rfl
 
 theorem tildeL2_def {N : ℕ} (P : SystemParams) (C : Case2Channels N) (θDU : Fin N → ℂ) :
     tildeL2 P C θDU =
       P.κU * ((2 : ℝ) ^ (2 * P.γA) - 1) * P.σASq / (2 * ‖C.hAU‖ ^ 2) +
-        P.κA * ((2 : ℝ) ^ (2 * P.γD) - 1) * P.σDSq / (2 * C.omegaD θDU) := rfl
+        P.κA * ((2 : ℝ) ^ (2 * P.γD) - 1) * P.σDSq / (2 * C.omegaD θDU) := by rfl
 
 /-- Feasibility predicate for **FD Case 3** (Eq. (5)). -/
+@[expose]
 def IsFeasibleFD3 {N : ℕ} (P : SystemParams) (C : Case3Channels N)
     (pU pA : ℝ) (θDU : Fin N → ℂ) : Prop :=
   0 ≤ pU ∧ 0 ≤ pA ∧
@@ -662,6 +669,7 @@ def IsFeasibleFD3 {N : ℕ} (P : SystemParams) (C : Case3Channels N)
   IsUnitModulus θDU
 
 /-- Feasibility predicate for **HD Case 3**. -/
+@[expose]
 def IsFeasibleHD3 {N : ℕ} (P : SystemParams) (C : Case3Channels N)
     (pU pA : ℝ) (θDU : Fin N → ℂ) : Prop :=
   0 ≤ pU ∧ 0 ≤ pA ∧
@@ -695,23 +703,23 @@ noncomputable def tildeL3 {N : ℕ} (P : SystemParams) (C : Case3Channels N) (θ
     P.κA * ((2 : ℝ) ^ (2 * P.γD) - 1) * P.σDSq / (2 * ‖C.hDA‖ ^ 2)
 
 theorem optPU3_def {N : ℕ} (P : SystemParams) (C : Case3Channels N) (θDU : Fin N → ℂ) :
-    optPU3 P C θDU = ((2 : ℝ) ^ P.γA - 1) * P.σASq / C.xiU θDU := rfl
+    optPU3 P C θDU = ((2 : ℝ) ^ P.γA - 1) * P.σASq / C.xiU θDU := by rfl
 
 theorem optPA3_def {N : ℕ} (P : SystemParams) (C : Case3Channels N) (θDU : Fin N → ℂ) :
     optPA3 P C θDU =
       ((2 : ℝ) ^ P.γD - 1) * P.σASq * ((2 : ℝ) ^ P.γA - 1) * C.xiDU θDU /
           (‖C.hDA‖ ^ 2 * C.xiU θDU) +
-        ((2 : ℝ) ^ P.γD - 1) * P.σDSq / ‖C.hDA‖ ^ 2 := rfl
+        ((2 : ℝ) ^ P.γD - 1) * P.σDSq / ‖C.hDA‖ ^ 2 := by rfl
 
 theorem L3_def {N : ℕ} (P : SystemParams) (C : Case3Channels N) (θDU : Fin N → ℂ) :
     L3 P C θDU =
       γBar1 P * C.xiDU θDU / (‖C.hDA‖ ^ 2 * C.xiU θDU) +
-        γBar3 P / C.xiU θDU + γBar2 P / ‖C.hDA‖ ^ 2 := rfl
+        γBar3 P / C.xiU θDU + γBar2 P / ‖C.hDA‖ ^ 2 := by rfl
 
 theorem tildeL3_def {N : ℕ} (P : SystemParams) (C : Case3Channels N) (θDU : Fin N → ℂ) :
     tildeL3 P C θDU =
       P.κU * ((2 : ℝ) ^ (2 * P.γA) - 1) * P.σASq / (2 * C.xiU θDU) +
-        P.κA * ((2 : ℝ) ^ (2 * P.γD) - 1) * P.σDSq / (2 * ‖C.hDA‖ ^ 2) := rfl
+        P.κA * ((2 : ℝ) ^ (2 * P.γD) - 1) * P.σDSq / (2 * ‖C.hDA‖ ^ 2) := by rfl
 
 /-! ### Channel Gain Maximization (CGM) Passive Beamforming -/
 
@@ -729,7 +737,7 @@ theorem phaseAlignVec_def (h : ℂ) {n : ℕ} (v : Fin n → ℂ) :
     phaseAlignVec h v =
       fun i ↦
         (if h = 0 then (1 : ℂ) else h / (‖h‖ : ℂ)) *
-          (if v i = 0 then (1 : ℂ) else v i / (‖v i‖ : ℂ)) := rfl
+          (if v i = 0 then (1 : ℂ) else v i / (‖v i‖ : ℂ)) := by rfl
 
 /-- Every entry of `phaseAlignVec h v` has modulus $1$. -/
 theorem isUnitModulus_phaseAlignVec (h : ℂ) {n : ℕ} (v : Fin n → ℂ) :
@@ -813,7 +821,7 @@ theorem norm_sq_add_star_dotProduct_le {n : ℕ} (h : ℂ) (v θ : Fin n → ℂ
   have htri : ‖h + star v ⬝ᵥ θ‖ ≤ ‖h‖ + ‖star v ⬝ᵥ θ‖ := norm_add_le _ _
   have hdot : ‖star v ⬝ᵥ θ‖ ≤ ∑ i : Fin n, ‖v i‖ := by
     calc
-      ‖star v ⬝ᵥ θ‖ = ‖∑ i : Fin n, star (v i) * θ i‖ := rfl
+      ‖star v ⬝ᵥ θ‖ = ‖∑ i : Fin n, star (v i) * θ i‖ := by rfl
       _ ≤ ∑ i : Fin n, ‖star (v i) * θ i‖ := norm_sum_le _ _
       _ = ∑ i : Fin n, ‖v i‖ := by
           refine Finset.sum_congr rfl fun i _ ↦ ?_
@@ -822,32 +830,36 @@ theorem norm_sq_add_star_dotProduct_le {n : ℕ} (h : ℂ) (v θ : Fin n → ℂ
   nlinarith [norm_nonneg (h + star v ⬝ᵥ θ)]
 
 /-- CGM passive beamforming vector $\boldsymbol{\theta}_U^{**}$ at IRS 1 in Case 1 (Eq. (11)). -/
+@[expose]
 noncomputable def cgmThetaU {N₁ N₂ : ℕ} (C : Case1Channels N₁ N₂) : Fin N₁ → ℂ :=
   phaseAlignVec C.hAU C.fAU
 
 /-- CGM passive beamforming vector $\boldsymbol{\theta}_D^{**}$ at IRS 2 in Case 1 (Eq. (11)). -/
+@[expose]
 noncomputable def cgmThetaD {N₁ N₂ : ℕ} (C : Case1Channels N₁ N₂) : Fin N₂ → ℂ :=
   phaseAlignVec C.hDA C.gDA
 
 /-- CGM passive beamforming vector $\boldsymbol{\theta}_{DU}^{**}$ in Case 2 (Eq. (20)). -/
+@[expose]
 noncomputable def cgmThetaDU2 {N : ℕ} (C : Case2Channels N) : Fin N → ℂ :=
   phaseAlignVec C.hDA C.gTildeDA
 
 /-- CGM passive beamforming vector $\tilde{\boldsymbol{\theta}}_{DU}^{**}$ in Case 3. -/
+@[expose]
 noncomputable def cgmThetaDU3 {N : ℕ} (C : Case3Channels N) : Fin N → ℂ :=
   phaseAlignVec C.hAU C.fTildeAU
 
 theorem cgmThetaU_def {N₁ N₂ : ℕ} (C : Case1Channels N₁ N₂) :
-    cgmThetaU C = phaseAlignVec C.hAU C.fAU := rfl
+    cgmThetaU C = phaseAlignVec C.hAU C.fAU := by rfl
 
 theorem cgmThetaD_def {N₁ N₂ : ℕ} (C : Case1Channels N₁ N₂) :
-    cgmThetaD C = phaseAlignVec C.hDA C.gDA := rfl
+    cgmThetaD C = phaseAlignVec C.hDA C.gDA := by rfl
 
 theorem cgmThetaDU2_def {N : ℕ} (C : Case2Channels N) :
-    cgmThetaDU2 C = phaseAlignVec C.hDA C.gTildeDA := rfl
+    cgmThetaDU2 C = phaseAlignVec C.hDA C.gTildeDA := by rfl
 
 theorem cgmThetaDU3_def {N : ℕ} (C : Case3Channels N) :
-    cgmThetaDU3 C = phaseAlignVec C.hAU C.fTildeAU := rfl
+    cgmThetaDU3 C = phaseAlignVec C.hAU C.fTildeAU := by rfl
 
 theorem isUnitModulus_cgmThetaU {N₁ N₂ : ℕ} (C : Case1Channels N₁ N₂) :
     IsUnitModulus (cgmThetaU C) := isUnitModulus_phaseAlignVec _ _

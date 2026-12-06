@@ -147,7 +147,7 @@ Nonlinear Fractional Differential Equations Involving Atangana--Baleanu--Caputo 
      \tau$ for every $\tau \in (0, T]$ (`abCaputo_prabhakar_counterexample_arbitrary_lambda`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2007_09132
 
@@ -181,7 +181,7 @@ continuous on $[a, b]$ and represents an element of the first-order Sobolev spac
 `TauCeti.W1p volume ⟨Ioo a b, isOpen_Ioo⟩ 2` almost everywhere on $(a, b)$. For an open subset
 $\Omega \subseteq \mathbb{R}$ and integer order $p \in \mathbb{N}$, $H^p(\Omega)$ is canonically
 `TauCeti.Wkp volume Ω 2 p` (at order $1$, `TauCeti.W1p volume Ω 2`). -/
-def MemSobolevH1Icc (a b : ℝ) (ω : ℝ → ℝ) : Prop :=
+@[expose] def MemSobolevH1Icc (a b : ℝ) (ω : ℝ → ℝ) : Prop :=
   ContinuousOn ω (Icc a b) ∧
     ∃ u : TauCeti.W1p volume ⟨Ioo a b, isOpen_Ioo⟩ 2,
       TauCeti.W1p.value u =ᵐ[volume.restrict (Ioo a b)] ω
@@ -444,7 +444,7 @@ section NormalizationAndInversion
 
 /-- Normalization function predicate for Atangana–Baleanu fractional operators: $B(\alpha) > 0$
 for all $\alpha \in [0, 1]$ with endpoint values $B(0) = 1$ and $B(1) = 1$. -/
-def IsABNormalization (B : ℝ → ℝ) : Prop :=
+@[expose] def IsABNormalization (B : ℝ → ℝ) : Prop :=
   (∀ α ∈ Icc (0 : ℝ) 1, 0 < B α) ∧ B 0 = 1 ∧ B 1 = 1
 
 /-- Definitional unfolding of `Papers.arxiv_2007_09132.IsABNormalization`. -/
@@ -738,6 +738,7 @@ section SolutionPredicates
 ${}^{\mathrm{ABC}}_0 \mathcal{D}_\tau^\alpha \omega(\tau) = f(\tau, \omega(\tau))$ for
 $\tau \in [0, T]$ with initial condition $\omega(0) = \omega_0$ and regularity
 $\omega \in H^1(0, T) \cap C([0, T])$. -/
+@[expose]
 def IsABCFDESolutionOn (B : ℝ → ℝ) (α T : ℝ) (f : ℝ → ℝ → ℝ) (ω₀ : ℝ) (ω : ℝ → ℝ) : Prop :=
   MemSobolevH1Icc 0 T ω ∧
     (∀ τ ∈ Icc 0 T, atanganaBaleanuCaputoDeriv (B α) α 0 ω τ = f τ (ω τ)) ∧
@@ -774,6 +775,7 @@ theorem IsABCFDESolutionOn.congr {B : ℝ → ℝ} {α T : ℝ} {f : ℝ → ℝ
 
 /-- Continuous solution on $[0, T]$ of the Atangana–Baleanu Volterra fractional integral equation
 $\omega(\tau) = \omega_0 + ({}^{\mathrm{AB}}_0 I_\tau^\alpha f(\cdot, \omega(\cdot)))(\tau)$. -/
+@[expose]
 def IsABVolterraSolutionOn (B : ℝ → ℝ) (α T : ℝ) (f : ℝ → ℝ → ℝ) (ω₀ : ℝ) (ω : ℝ → ℝ) : Prop :=
   ContinuousOn ω (Icc 0 T) ∧
     ∀ τ ∈ Icc 0 T, ω τ = ω₀ + atanganaBaleanuIntegral (B α) α 0 (fun σ ↦ f σ (ω σ)) τ
@@ -811,6 +813,7 @@ theorem IsABVolterraSolutionOn.congr
 /-- Maximal solution on $[0, T]$ of the Atangana–Baleanu–Caputo initial value problem: $\eta$ is a
 solution on $[0, T]$ dominating every solution $\omega$ with the same initial value pointwise on
 $[0, T]$. -/
+@[expose]
 def IsMaximalABCFDESolutionOn (B : ℝ → ℝ) (α T : ℝ) (f : ℝ → ℝ → ℝ) (ω₀ : ℝ) (η : ℝ → ℝ) : Prop :=
   IsABCFDESolutionOn B α T f ω₀ η ∧
     ∀ ω, IsABCFDESolutionOn B α T f ω₀ ω → ∀ τ ∈ Icc 0 T, ω τ ≤ η τ
@@ -831,6 +834,7 @@ lemma isMaximalABCFDESolutionOn_def
 /-- Minimal solution on $[0, T]$ of the Atangana–Baleanu–Caputo initial value problem: $\xi$ is a
 solution on $[0, T]$ minorizing every solution $\omega$ with the same initial value pointwise on
 $[0, T]$. -/
+@[expose]
 def IsMinimalABCFDESolutionOn (B : ℝ → ℝ) (α T : ℝ) (f : ℝ → ℝ → ℝ) (ω₀ : ℝ) (ξ : ℝ → ℝ) : Prop :=
   IsABCFDESolutionOn B α T f ω₀ ξ ∧
     ∀ ω, IsABCFDESolutionOn B α T f ω₀ ω → ∀ τ ∈ Icc 0 T, ξ τ ≤ ω τ
@@ -850,7 +854,7 @@ lemma isMinimalABCFDESolutionOn_def
 
 /-- Pair $(\eta, \xi)$ of maximal and minimal (extremal) solutions on $[0, T]$ of the
 Atangana–Baleanu–Caputo initial value problem. -/
-def IsExtremalABCFDESolutionOn
+@[expose] def IsExtremalABCFDESolutionOn
     (B : ℝ → ℝ) (α T : ℝ) (f : ℝ → ℝ → ℝ) (ω₀ : ℝ) (η ξ : ℝ → ℝ) : Prop :=
   IsMaximalABCFDESolutionOn B α T f ω₀ η ∧ IsMinimalABCFDESolutionOn B α T f ω₀ ξ
 
@@ -868,6 +872,7 @@ lemma isExtremalABCFDESolutionOn_def
 /-- Global solution on $[0, \infty)$ of the Atangana–Baleanu–Caputo initial value problem: a
 function $\omega : \mathbb{R} \to \mathbb{R}$ solving the initial value problem on $[0, T]$ for
 every finite horizon $T > 0$. -/
+@[expose]
 def IsGlobalABCFDESolution (B : ℝ → ℝ) (α : ℝ) (f : ℝ → ℝ → ℝ) (ω₀ : ℝ) (ω : ℝ → ℝ) : Prop :=
   ∀ T > 0, IsABCFDESolutionOn B α T f ω₀ ω
 
@@ -891,6 +896,7 @@ theorem IsGlobalABCFDESolution.isABCFDESolutionOn_of_nonneg
 /-- Global maximal solution on $[0, \infty)$ of the Atangana–Baleanu–Caputo initial value problem:
 $\eta$ is a global solution dominating every global solution $\omega$ with the same initial value
 for all $\tau \ge 0$. -/
+@[expose]
 def IsGlobalMaximalABCFDESolution (B : ℝ → ℝ) (α : ℝ) (f : ℝ → ℝ → ℝ) (ω₀ : ℝ) (η : ℝ → ℝ) : Prop :=
   IsGlobalABCFDESolution B α f ω₀ η ∧
     ∀ ω, IsGlobalABCFDESolution B α f ω₀ ω → ∀ τ ≥ 0, ω τ ≤ η τ

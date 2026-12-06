@@ -16,19 +16,19 @@ import Mathlib.Probability.HasLaw
 import TauCeti.MeasureTheory.Integral.Pi
 
 /-!
-# $k$-Median Concentration on $[0, 1]^2$ (`Theorem B in \cite{median}`)
+# $k$-Median Concentration on $[0, 1]^2$ (Theorem 1.1)
 
 This module formalizes and proves under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`) the $k$-median concentration inequality on $[0, 1]^2 \subseteq \mathbb{R}^2$ stated
-in Section 1 (`Theorem B in \cite{median}`, lines 155–161) of Sandeep Silwal, *A Concentration
-Inequality for the Facility Location Problem* (`arXiv:2012.04488v2`), building on the $k$-median
-objective, regularity, and deterministic relocation bounds in
-`Papers.«arxiv-2012.04488».KMedianRelocation` and the Doob-martingale inequality in
-`Papers.«arxiv-2012.04488».InsertionAndMartingale`.
+in Section 1 (Theorem 1.1 / Theorem B of Rhee & Talagrand 1989, `main.tex:155–161`) of Sandeep
+Silwal, *A Concentration Inequality for the Facility Location Problem* (`arXiv:2012.04488v2`),
+building on the $k$-median objective, regularity, and deterministic relocation bounds in
+`Papers.arxiv_2012_04488.KMedianRelocation` and the Doob-martingale inequality in
+`Papers.arxiv_2012_04488.InsertionAndMartingale`.
 
 ## Main declarations
 
-* Re-exported from `Papers.«arxiv-2012.04488».KMedianRelocation`: `IsAdmissibleKMedianSet`,
+* Re-exported from `Papers.arxiv_2012_04488.KMedianRelocation`: `IsAdmissibleKMedianSet`,
   `kMedianSetCost`, `kMedianCost`, `IsOptimalKMedianSet`, `exists_isOptimalKMedianSet`,
   `kMedianCost_cons_sub_le`, `card_ballIndices_mul_le_of_le_infDist`.
 * Concentration & witness: `kMedian_concentration_uniform` (prefactor `2` for all $t \ge 0$),
@@ -38,16 +38,16 @@ objective, regularity, and deterministic relocation bounds in
 ## Source correspondence
 
 * `main.tex` (`arXiv:2012.04488v2`):
-  - Section 1 (`Theorem B in \cite{median}`, lines 155–161):
+  - Section 1 (Theorem 1.1, `main.tex:155–161`):
     `kMedian_concentration_uniform`, `kMedian_concentration_uniform_large_dev`.
 
 ## Formalization Notes
 
-The literal statement of `Theorem B in \cite{median}` (`main.tex`,
-lines 158–161) omits the leading factor `2` (or large-deviation threshold $t \ge K \sqrt{n / k}$);
-we formalize both the all-$t \ge 0$ concentration bound with prefactor `2`
-(`kMedian_concentration_uniform`) and the prefactor-`1` large-deviation bound
-(`kMedian_concentration_uniform_large_dev`), together with the trivial zero-cost regime $n \le k$.
+The literal statement of Theorem 1.1 (`main.tex:158–161`) omits the leading factor `2` (or
+large-deviation threshold $t \ge K \sqrt{n / k}$); we formalize both the all-$t \ge 0$ concentration
+bound with prefactor `2` (`kMedian_concentration_uniform`) and the prefactor-`1` large-deviation
+bound (`kMedian_concentration_uniform_large_dev`), together with the trivial zero-cost regime
+$n \le k$.
 -/
 
 public section
@@ -640,7 +640,7 @@ private lemma kMedian_one_sided_tail_le {k n : ℕ} (hk : 0 < k) (hkn : k < n) {
   refine hdiv.trans_eq (congrArg Real.exp ?_)
   dsimp only [a, v]; field_simp [hn_pos.ne', hk_pos.ne']; ring
 
-/-- **Theorem B in `\cite{median}` (`main.tex`, lines 155–161,
+/-- **Theorem 1.1 (Theorem B of Rhee & Talagrand 1989, `main.tex:155–161`,
 sharp factor `2`, all `t ≥ 0`)**: there exists a universal constant $c > 0$ such that for all
 `0 < k`, `0 < n`, and `0 ≤ t`,
 $\Pr(|Q_n - \mathbb{E}[Q_n]| \ge t) \le 2 \exp(-c t^2 k / n)$. -/
@@ -682,7 +682,7 @@ theorem kMedian_concentration_uniform :
         intro h0; simp only [Set.mem_ofPred_eq, h0, sub_zero, abs_zero] at hX; linarith
       rw [Measure.real_def, hnull, ENNReal.toReal_zero]; positivity
 
-/-- **Theorem B in `\cite{median}` (`main.tex`, lines 155–161,
+/-- **Theorem 1.1 (Theorem B of Rhee & Talagrand 1989, `main.tex:155–161`,
 large-deviation prefactor `1`)**: there exist universal constants $c, K > 0$ such that for all
 `0 < k`, `0 < n`, and $t \ge K \sqrt{n / k}$,
 $\Pr(|Q_n - \mathbb{E}[Q_n]| \ge t) \le \exp(-c t^2 k / n)$. -/

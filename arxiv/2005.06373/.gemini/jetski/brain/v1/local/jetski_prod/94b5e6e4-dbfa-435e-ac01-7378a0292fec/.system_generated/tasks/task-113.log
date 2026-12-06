@@ -1,0 +1,133 @@
+✔ [5322/5437] Built TauCeti.SetTheory.Cardinal.Finite (2.4s)
+✔ [5925/6117] Built TauCeti.Algebra.Subalgebra.Center (3.7s)
+✔ [5977/6173] Built TauCeti.Algebra.Group.ConjFinite (2.6s)
+✔ [6321/6515] Built TauCeti.LinearAlgebra.End.Basic (3.4s)
+✔ [6436/6601] Built TauCeti.RingTheory.LocalRing.Basic (3.8s)
+✔ [6471/6647] Built TauCeti.LinearAlgebra.Trace.Basic (4.1s)
+✔ [6473/6647] Built TauCeti.Algebra.Module.Equiv.Basic (3.9s)
+✔ [6534/6701] Built TauCeti.LinearAlgebra.End.Centralizer (4.2s)
+✔ [6536/6701] Built TauCeti.Algebra.Group.Conj (4.1s)
+✔ [6591/6761] Built TauCeti.RingTheory.SimpleModule.Basic (4.2s)
+✔ [6877/6969] Built TauCeti.RepresentationTheory.CharacterTable.ClassSum.Basic (3.6s)
+✔ [6883/6971] Built TauCeti.Algebra.Matrix.Pi (3.8s)
+✔ [6885/6971] Built TauCeti.RepresentationTheory.Intertwining (6.2s)
+✔ [6918/6999] Built TauCeti.LinearAlgebra.TensorProduct.Basic (6.6s)
+✔ [6921/7007] Built TauCeti.RepresentationTheory.Character.Basic (3.5s)
+✔ [6923/7007] Built TauCeti.RingTheory.KrullSchmidt.Indecomposable (3.6s)
+✔ [6927/7011] Built TauCeti.Algebra.Polynomial.Degree.Operations (3.4s)
+✔ [6931/7013] Built TauCeti.RingTheory.Semisimple.Schur (4.6s)
+✔ [6937/7017] Built TauCeti.Analysis.RCLike.Sum (3.9s)
+✔ [6938/7017] Built TauCeti.Algebra.Polynomial.BigOperators (3.9s)
+✔ [6941/7051] Built TauCeti.LinearAlgebra.Matrix.Block (3.8s)
+✔ [6961/7069] Built TauCeti.LinearAlgebra.Matrix.Diagonal (3.6s)
+✔ [6975/7075] Built TauCeti.Algebra.Polynomial.Taylor (4.2s)
+✔ [6977/7075] Built TauCeti.LinearAlgebra.End.Aeval (4.1s)
+✔ [6987/7093] Built TauCeti.RingTheory.Semisimple.DoubleCentralizer (5.8s)
+✔ [6989/7093] Built TauCeti.RepresentationTheory.CharacterTable.ClassSum.Representation (4.2s)
+✔ [6993/7105] Built TauCeti.RingTheory.PowerBasis (3.6s)
+✔ [6995/7105] Built TauCeti.RingTheory.IntegralClosure.Rat (4.1s)
+✔ [7166/7339] Built TauCeti.Algebra.BigOperators.Finset.Range (5.5s)
+✔ [7333/7498] Built TauCeti.RepresentationTheory.Subrepresentation (5.0s)
+✔ [7335/7498] Built TauCeti.CategoryTheory.Skeletal (2.3s)
+✔ [7348/7498] Built TauCeti.GroupTheory.SpecificGroups.KleinFour (3.3s)
+✔ [7350/7498] Built TauCeti.LinearAlgebra.TensorProduct.Basis (5.2s)
+✔ [7352/7498] Built TauCeti.RingTheory.Idempotents.LinearIndependent (3.4s)
+✔ [7354/7498] Built TauCeti.RingTheory.Semisimple.CentralCharacter (4.1s)
+✔ [7356/7498] Built TauCeti.LinearAlgebra.Span.IntegralDescent (4.1s)
+✔ [7358/7498] Built TauCeti.Algebra.Group.Conj.Prod (2.9s)
+✔ [7360/7498] Built TauCeti.RepresentationTheory.CharacterTable.ClassFunction (6.2s)
+✔ [7362/7498] Built TauCeti.Algebra.MonoidAlgebra.CharacterTwist (3.3s)
+✔ [7364/7498] Built TauCeti.RingTheory.Polynomial.Resultant.Basic (5.2s)
+✔ [7366/7498] Built TauCeti.Algebra.Polynomial.Reverse (4.7s)
+✔ [7368/7498] Built TauCeti.RingTheory.RootsOfUnity.Adjoin (3.5s)
+✔ [7370/7498] Built TauCeti.GroupTheory.Commutator (4.7s)
+✔ [7372/7498] Built PaperLib.GroupTheory.GroupAction.FreeAction (3.9s)
+✔ [7374/7498] Built TauCeti.LinearAlgebra.Matrix.Charpoly.Reverse (4.5s)
+✔ [7376/7498] Built TauCeti.RepresentationTheory.Rep.Subrepresentation (4.0s)
+✔ [7378/7498] Built TauCeti.LinearAlgebra.TensorProduct.Separation (2.8s)
+✔ [7380/7498] Built TauCeti.LinearAlgebra.Matrix.Polynomial (2.7s)
+✔ [7382/7498] Built TauCeti.RepresentationTheory.CharacterTable.ClassSum.Basis (4.1s)
+✔ [7384/7498] Built TauCeti.RepresentationTheory.CharacterTable.Pairing (4.1s)
+✔ [7386/7498] Built TauCeti.RepresentationTheory.FDRep.Basic (6.8s)
+✔ [7388/7498] Built TauCeti.RepresentationTheory.Simple.Basic (3.6s)
+✔ [7390/7498] Built TauCeti.RepresentationTheory.Irreducible (3.5s)
+✔ [7392/7498] Built PaperLib.GroupTheory.Commutator.CommutingProbability (5.2s)
+✔ [7394/7498] Built TauCeti.LinearAlgebra.Matrix.Charpoly.Resultant (2.7s)
+✔ [7396/7498] Built TauCeti.RepresentationTheory.CharacterTable.Independence (2.4s)
+✔ [7398/7498] Built TauCeti.RepresentationTheory.CharacterTable.Wedderburn (2.5s)
+✔ [7400/7498] Built TauCeti.RepresentationTheory.CharacterTable.External.Product (2.6s)
+✔ [7402/7498] Built TauCeti.RepresentationTheory.CharacterTable.ClassSum.Integral (3.1s)
+✔ [7404/7498] Built TauCeti.LinearAlgebra.Matrix.Charpoly.Roots (2.2s)
+✔ [7406/7498] Built TauCeti.RepresentationTheory.LinearCharacter.Basic (3.0s)
+✔ [7408/7498] Built TauCeti.RepresentationTheory.CharacterTable.BlockRepresentation (3.3s)
+✔ [7410/7498] Built TauCeti.RepresentationTheory.CharacterTable.CentralCharacter (2.9s)
+✔ [7412/7498] Built TauCeti.RepresentationTheory.Character.Twist (3.1s)
+✔ [7414/7498] Built TauCeti.LinearAlgebra.End.FiniteOrder (3.6s)
+✔ [7416/7498] Built TauCeti.RepresentationTheory.CharacterTable.Completeness (3.4s)
+✔ [7418/7498] Built TauCeti.RepresentationTheory.CharacterTable.CentralIdempotent (3.5s)
+✔ [7420/7498] Built TauCeti.RepresentationTheory.CharacterTable.Values (3.1s)
+✔ [7422/7498] Built TauCeti.RepresentationTheory.Tensor.External (4.0s)
+✔ [7424/7498] Built TauCeti.RepresentationTheory.CharacterTable.IdempotentDecomposition (3.0s)
+✔ [7426/7498] Built TauCeti.RepresentationTheory.CharacterTable.Degree (2.0s)
+✔ [7428/7498] Built TauCeti.RepresentationTheory.CharacterTable.Table (4.2s)
+✔ [7430/7498] Built TauCeti.RepresentationTheory.CharacterTable.VirtualCharacter (5.2s)
+✔ [7432/7498] Built TauCeti.RepresentationTheory.CharacterTable.External.Basic (5.5s)
+✔ [7434/7498] Built PaperLib.RepresentationTheory.Rep.Supercharacter.Basic (8.1s)
+✔ [7436/7498] Built TauCeti.RepresentationTheory.CharacterTable.RealClasses (3.8s)
+✔ [7438/7498] Built PaperLib.RepresentationTheory.CharacterTable.Determinant (4.5s)
+✔ [7440/7498] Built PaperLib.RepresentationTheory.Rep.Supercharacter.Automorphism (7.3s)
+✔ [7442/7498] Built PaperLib.RepresentationTheory.Rep.Supercharacter.CentralSubalgebra (8.0s)
+✔ [7444/7498] Built PaperLib.RepresentationTheory.Rep.Supercharacter.Product (10s)
+✔ [7446/7498] Built Papers.arxiv_2005_06373.SchurRing (5.6s)
+✔ [7448/7498] Built PaperLib.RepresentationTheory.Rep.Supercharacter.DeltaProduct (6.4s)
+✔ [7450/7498] Built Papers.arxiv_2005_06373.SchurProducts (5.8s)
+✔ [7452/7498] Built PaperLib.RepresentationTheory.Rep.Supercharacter.SchurRing (9.5s)
+✔ [7454/7498] Built PaperLib.RepresentationTheory.Rep.Supercharacter.FourierDuality (8.3s)
+✔ [7456/7498] Built PaperLib.RepresentationTheory.Rep.Supercharacter.MultiplierDuality (12s)
+✔ [7458/7498] Built PaperLib.RepresentationTheory.Rep.Supercharacter.GaussPeriod (15s)
+✔ [7460/7498] Built PaperLib.RepresentationTheory.Rep.Supercharacter.LayerKernel (7.1s)
+✔ [7462/7498] Built Papers.arxiv_2005_06373.ZMod15Bound (62s)
+✔ [7464/7498] Built PaperLib.RepresentationTheory.Rep.Supercharacter.PureLayer (19s)
+✔ [7466/7498] Built PaperLib.RepresentationTheory.Rep.Supercharacter.PrimePowerMultiplier (24s)
+✔ [7468/7498] Built PaperLib.RepresentationTheory.Rep.Supercharacter.MinimalSupernormal (18s)
+✔ [7470/7498] Built PaperLib.RepresentationTheory.Rep.Supercharacter.HallComplement (8.5s)
+✔ [7472/7498] Built PaperLib.RepresentationTheory.Rep.Supercharacter.MixedLayer (14s)
+✔ [7474/7498] Built PaperLib.RepresentationTheory.Rep.Supercharacter.CyclicClassification (6.2s)
+✔ [7476/7498] Built Papers.arxiv_2005_06373.SchurEquiv (2.0s)
+✔ [7478/7498] Built Papers.arxiv_2005_06373.SchurWedge (3.7s)
+✔ [7480/7498] Built Papers.arxiv_2005_06373.Semiprime (6.6s)
+✖ [7482/7498] Building Papers.arxiv_2005_06373.SemiprimeCorollaries (4.7s)
+trace: .> LEAN_PATH=/paperlib/.lake/packages/Cli/.lake/build/lib/lean:/paperlib/.lake/packages/batteries/.lake/build/lib/lean:/paperlib/.lake/packages/Qq/.lake/build/lib/lean:/paperlib/.lake/packages/aesop/.lake/build/lib/lean:/paperlib/.lake/packages/proofwidgets/.lake/build/lib/lean:/paperlib/.lake/packages/importGraph/.lake/build/lib/lean:/paperlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/paperlib/.lake/packages/plausible/.lake/build/lib/lean:/paperlib/.lake/packages/mathlib/.lake/build/lib/lean:/paperlib/.lake/packages/TauCeti/.lake/build/lib/lean:/paperlib/.lake/packages/cslib/.lake/build/lib/lean:/paperlib/.lake/packages/cslib-frontier/.lake/build/lib/lean:/paperlib/.lake/build/lib/lean:/work/paper/.lake/build/lib/lean /opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /work/paper/Papers/arxiv_2005_06373/SemiprimeCorollaries.lean -o /work/paper/.lake/build/lib/lean/Papers/arxiv_2005_06373/SemiprimeCorollaries.olean -i /work/paper/.lake/build/lib/lean/Papers/arxiv_2005_06373/SemiprimeCorollaries.ilean -c /work/paper/.lake/build/ir/Papers/arxiv_2005_06373/SemiprimeCorollaries.c --setup /work/paper/.lake/build/ir/Papers/arxiv_2005_06373/SemiprimeCorollaries.setup.json --json
+error: Papers/arxiv_2005_06373/SemiprimeCorollaries.lean:59:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+✖ [7484/7498] Building Papers.arxiv_2005_06373.ExampleSemiprime (5.2s)
+trace: .> LEAN_PATH=/paperlib/.lake/packages/Cli/.lake/build/lib/lean:/paperlib/.lake/packages/batteries/.lake/build/lib/lean:/paperlib/.lake/packages/Qq/.lake/build/lib/lean:/paperlib/.lake/packages/aesop/.lake/build/lib/lean:/paperlib/.lake/packages/proofwidgets/.lake/build/lib/lean:/paperlib/.lake/packages/importGraph/.lake/build/lib/lean:/paperlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/paperlib/.lake/packages/plausible/.lake/build/lib/lean:/paperlib/.lake/packages/mathlib/.lake/build/lib/lean:/paperlib/.lake/packages/TauCeti/.lake/build/lib/lean:/paperlib/.lake/packages/cslib/.lake/build/lib/lean:/paperlib/.lake/packages/cslib-frontier/.lake/build/lib/lean:/paperlib/.lake/build/lib/lean:/work/paper/.lake/build/lib/lean /opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /work/paper/Papers/arxiv_2005_06373/ExampleSemiprime.lean -o /work/paper/.lake/build/lib/lean/Papers/arxiv_2005_06373/ExampleSemiprime.olean -i /work/paper/.lake/build/lib/lean/Papers/arxiv_2005_06373/ExampleSemiprime.ilean -c /work/paper/.lake/build/ir/Papers/arxiv_2005_06373/ExampleSemiprime.c --setup /work/paper/.lake/build/ir/Papers/arxiv_2005_06373/ExampleSemiprime.setup.json --json
+error: Papers/arxiv_2005_06373/ExampleSemiprime.lean:274:4: failed to synthesize instance of type class
+  Nontrivial Z7
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Papers/arxiv_2005_06373/ExampleSemiprime.lean:276:4: failed to synthesize instance of type class
+  Nontrivial Z7
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+✖ [7488/7498] Building Papers.arxiv_2005_06373.OrderFourPrimeSubgroups (7.4s)
+trace: .> LEAN_PATH=/paperlib/.lake/packages/Cli/.lake/build/lib/lean:/paperlib/.lake/packages/batteries/.lake/build/lib/lean:/paperlib/.lake/packages/Qq/.lake/build/lib/lean:/paperlib/.lake/packages/aesop/.lake/build/lib/lean:/paperlib/.lake/packages/proofwidgets/.lake/build/lib/lean:/paperlib/.lake/packages/importGraph/.lake/build/lib/lean:/paperlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/paperlib/.lake/packages/plausible/.lake/build/lib/lean:/paperlib/.lake/packages/mathlib/.lake/build/lib/lean:/paperlib/.lake/packages/TauCeti/.lake/build/lib/lean:/paperlib/.lake/packages/cslib/.lake/build/lib/lean:/paperlib/.lake/packages/cslib-frontier/.lake/build/lib/lean:/paperlib/.lake/build/lib/lean:/work/paper/.lake/build/lib/lean /opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /work/paper/Papers/arxiv_2005_06373/OrderFourPrimeSubgroups.lean -o /work/paper/.lake/build/lib/lean/Papers/arxiv_2005_06373/OrderFourPrimeSubgroups.olean -i /work/paper/.lake/build/lib/lean/Papers/arxiv_2005_06373/OrderFourPrimeSubgroups.ilean -c /work/paper/.lake/build/ir/Papers/arxiv_2005_06373/OrderFourPrimeSubgroups.c --setup /work/paper/.lake/build/ir/Papers/arxiv_2005_06373/OrderFourPrimeSubgroups.setup.json --json
+error: Papers/arxiv_2005_06373/OrderFourPrimeSubgroups.lean:468:21: unsolved goals
+⊢ ¬1 = 0
+error: Papers/arxiv_2005_06373/OrderFourPrimeSubgroups.lean:556:9: unsolved goals
+case inl
+y : Multiplicative (ZMod 4)
+hyC : y ∈ {Multiplicative.ofAdd 1, Multiplicative.ofAdd 3}
+hx2 : 1 = 0
+⊢ y ∈ ↑zmod4Subgroup2
+error: Papers/arxiv_2005_06373/OrderFourPrimeSubgroups.lean:584:11: failed to synthesize instance of type class
+  Nontrivial (Multiplicative (ZMod 4))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Papers/arxiv_2005_06373/OrderFourPrimeSubgroups.lean:584:60: Tactic `rcases` failed: `x✝ : ?m.38` is not an inductive datatype
+Some required targets logged failures:
+- Papers.arxiv_2005_06373.SemiprimeCorollaries
+- Papers.arxiv_2005_06373.ExampleSemiprime
+- Papers.arxiv_2005_06373.OrderFourPrimeSubgroups
+error: build failed

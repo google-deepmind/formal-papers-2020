@@ -1,0 +1,67 @@
+✖ [2/93] Running PaperLib.RepresentationTheory.Supercharacter.CentralSubalgebra
+error: no such file or directory (error code: 2)
+  file: /paperlib/PaperLib/RepresentationTheory/Supercharacter/CentralSubalgebra.lean
+✖ [2978/3060] Running Papers.arxiv_2005_06373.SchurRing
+error: Papers/arxiv_2005_06373/SchurRing.lean: bad import 'PaperLib.RepresentationTheory.Supercharacter.CentralSubalgebra'
+✖ [2980/3060] Running PaperLib.RepresentationTheory.Supercharacter.Product
+error: no such file or directory (error code: 2)
+  file: /paperlib/PaperLib/RepresentationTheory/Supercharacter/Product.lean
+✖ [2982/3060] Running Papers.arxiv_2005_06373.SchurProducts
+error: Papers/arxiv_2005_06373/SchurProducts.lean: bad import 'PaperLib.RepresentationTheory.Supercharacter.Product'
+error: Papers/arxiv_2005_06373/SchurProducts.lean: bad import 'Papers.arxiv_2005_06373.SchurRing'
+✖ [4551/4679] Running PaperLib.RepresentationTheory.Supercharacter.CyclicClassification
+error: no such file or directory (error code: 2)
+  file: /paperlib/PaperLib/RepresentationTheory/Supercharacter/CyclicClassification.lean
+✖ [4553/4679] Running Papers.arxiv_2005_06373.SchurEquiv
+error: Papers/arxiv_2005_06373/SchurEquiv.lean: bad import 'PaperLib.RepresentationTheory.Supercharacter.CyclicClassification'
+error: Papers/arxiv_2005_06373/SchurEquiv.lean: bad import 'Papers.arxiv_2005_06373.SchurProducts'
+✖ [4555/4679] Running Papers.arxiv_2005_06373.SchurWedge
+error: Papers/arxiv_2005_06373/SchurWedge.lean: bad import 'Papers.arxiv_2005_06373.SchurEquiv'
+✖ [4557/4679] Running Papers.arxiv_2005_06373.Semiprime
+error: Papers/arxiv_2005_06373/Semiprime.lean: bad import 'Papers.arxiv_2005_06373.SchurWedge'
+✖ [4559/4679] Running Papers.arxiv_2005_06373.ExampleSemiprime
+error: Papers/arxiv_2005_06373/ExampleSemiprime.lean: bad import 'Papers.arxiv_2005_06373.Semiprime'
+✖ [4561/4679] Running Papers.arxiv_2005_06373.ZMod15Bound
+error: Papers/arxiv_2005_06373/ZMod15Bound.lean: bad import 'Papers.arxiv_2005_06373.SchurRing'
+✖ [4563/4679] Running Papers.arxiv_2005_06373.SemiprimeCorollaries
+error: Papers/arxiv_2005_06373/SemiprimeCorollaries.lean: bad import 'Papers.arxiv_2005_06373.Semiprime'
+error: Papers/arxiv_2005_06373/SemiprimeCorollaries.lean: bad import 'Papers.arxiv_2005_06373.ZMod15Bound'
+✖ [4565/4679] Running Papers.arxiv_2005_06373.ExampleFourPrime
+error: Papers/arxiv_2005_06373/ExampleFourPrime.lean: bad import 'Papers.arxiv_2005_06373.ExampleSemiprime'
+error: Papers/arxiv_2005_06373/ExampleFourPrime.lean: bad import 'Papers.arxiv_2005_06373.SemiprimeCorollaries'
+✖ [4567/4679] Running Papers.arxiv_2005_06373.OrderFourPrimeSubgroups
+error: Papers/arxiv_2005_06373/OrderFourPrimeSubgroups.lean: bad import 'Papers.arxiv_2005_06373.Semiprime'
+✖ [4569/4679] Running Papers.arxiv_2005_06373.OrderFourPrimeWedge
+error: Papers/arxiv_2005_06373/OrderFourPrimeWedge.lean: bad import 'Papers.arxiv_2005_06373.OrderFourPrimeSubgroups'
+✖ [4571/4679] Running Papers.arxiv_2005_06373.ExampleTwelve
+error: Papers/arxiv_2005_06373/ExampleTwelve.lean: bad import 'Papers.arxiv_2005_06373.ExampleFourPrime'
+error: Papers/arxiv_2005_06373/ExampleTwelve.lean: bad import 'Papers.arxiv_2005_06373.OrderFourPrimeWedge'
+✖ [5836/5936] Running Papers.arxiv_2005_06373.OrderFourPrimeCyclotomic
+error: Papers/arxiv_2005_06373/OrderFourPrimeCyclotomic.lean: bad import 'Papers.arxiv_2005_06373.OrderFourPrimeSubgroups'
+✖ [5838/5936] Running Papers.arxiv_2005_06373.OrderFourPrime
+error: Papers/arxiv_2005_06373/OrderFourPrime.lean: bad import 'Papers.arxiv_2005_06373.OrderFourPrimeCyclotomic'
+error: Papers/arxiv_2005_06373/OrderFourPrime.lean: bad import 'Papers.arxiv_2005_06373.OrderFourPrimeWedge'
+error: Papers/arxiv_2005_06373/OrderFourPrime.lean: bad import 'Papers.arxiv_2005_06373.SemiprimeCorollaries'
+✔ [5928/5936] Built TauCeti.GroupTheory.SpecificGroups.Cyclic.Subgroups (2.5s)
+✔ [5930/5936] Built PaperLib.GroupTheory.Torsion.PrimaryDecomposition (10s)
+✔ [5932/5936] Built PaperLib.GroupTheory.Torsion.PiCoprimeDecomposition (2.0s)
+✔ [5934/5936] Built Papers.arxiv_2005_06373.SubgroupCounting (11s)
+Some required targets logged failures:
+- PaperLib.RepresentationTheory.Supercharacter.CentralSubalgebra
+- Papers.arxiv_2005_06373.SchurRing
+- PaperLib.RepresentationTheory.Supercharacter.Product
+- Papers.arxiv_2005_06373.SchurProducts
+- PaperLib.RepresentationTheory.Supercharacter.CyclicClassification
+- Papers.arxiv_2005_06373.SchurEquiv
+- Papers.arxiv_2005_06373.SchurWedge
+- Papers.arxiv_2005_06373.Semiprime
+- Papers.arxiv_2005_06373.ExampleSemiprime
+- Papers.arxiv_2005_06373.ZMod15Bound
+- Papers.arxiv_2005_06373.SemiprimeCorollaries
+- Papers.arxiv_2005_06373.ExampleFourPrime
+- Papers.arxiv_2005_06373.OrderFourPrimeSubgroups
+- Papers.arxiv_2005_06373.OrderFourPrimeWedge
+- Papers.arxiv_2005_06373.ExampleTwelve
+- Papers.arxiv_2005_06373.OrderFourPrimeCyclotomic
+- Papers.arxiv_2005_06373.OrderFourPrime
+error: build failed

@@ -46,7 +46,7 @@ Formalizes Section 4 (`main.tex:345-451`) of Punam Gupta and
 Sanjay Kumar Singh, *"Second Order parallel tensor on generalized f.pk-space form and hypersurfaces
 of generalized f.pk-space form"* (`arXiv:2010.05548v1`): tangential hypersurfaces and Eq. `(4.1)`,
 Theorem 4.1 (`n = 1` counterexample on `TauCeti.Nil` and `1 < n` repair), Remark 4.2, and the
-Case-2 refutation of Theorem 4.3 on `S⁵` and `S⁵ × ℝ` with Clifford-torus non-vacuity witnesses.
+refutation of Theorem 4.3 on `S⁵` and `S⁵ × ℝ` with Clifford-torus non-vacuity witnesses.
 See `README.md#formalization-notes`.
 -/
 
@@ -54,7 +54,8 @@ public noncomputable section
 
 namespace Papers.arxiv_2010_05548
 
-open Bundle FiberBundle FramedGeometry Metric Module TauCeti TauCeti.Manifold
+open Bundle FiberBundle FramedGeometry Metric Module PaperLib.Geometry.Riemannian TauCeti
+  TauCeti.Manifold
 open CovariantDerivative (leviCivitaConnection)
 open scoped ContDiff InnerProductSpace Manifold RealInnerProductSpace TauCeti
 
@@ -202,7 +203,7 @@ variable {E_M H_M M E_N H_N N : Type*}
   [IsManifold I_N ∞ N] [RiemannianBundle (fun y : N ↦ TangentSpace I_N y)]
   [IsContMDiffRiemannianBundle I_N ∞ E_N (fun y : N ↦ TangentSpace I_N y)]
 
-/-- Eq. `(4.1)` (`\label{eq-hy}`, `main.tex:361`):
+/-- Eq. `(4.1)` (`main.tex:361`):
 `(R̃.h)(u, v, w, z) = -h((R̃(dφ u, dφ v) dφ w)ᵀ, z) - h(w, (R̃(dφ u, dφ v) dφ z)ᵀ)`. -/
 def semiParallelSecondFormTensor (φ : M → N) (x : M) (ν : TangentSpace I_N (φ x))
     (u v w z : TangentSpace I_M x) : ℝ :=
@@ -807,7 +808,7 @@ theorem remark_4_2_genSasakian {S : MetricFPKStructure I_N N 1} {F₁ F₂ : N �
     (hn : 4 ≤ Module.finrank ℝ E_N) (hF₂ : ∃ x : M, F₂ (φ x) ≠ 0) :
     ¬ IsParallelHypersurface I_M I_N φ := thm_4_1_repaired I_M hSpace hTan (by omega) hF₂
 
-/-! ### Section 4.4: Case-2 Refutation of Theorem 4.3 on `S⁵` and `S⁵ × ℝ` -/
+/-! ### Section 4.4: Refutation of Theorem 4.3 on `S⁵` and `S⁵ × ℝ` -/
 
 /-- Core semi-parallelness obstruction under Eq. `(4.1)`: if `F k k (φ x) ≠ 0` and
 `∇_v ξₖ = -φ v` at `φ x`, then no tangential hypersurface `φ` can be semi-parallel. -/
@@ -879,7 +880,7 @@ attribute [local instance] TauCeti.finrank_euclideanSpace_fin_succ_fact
 private abbrev S5 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 6)) 1
 private abbrev E1 := EuclideanSpace ℝ (Fin 1)
 
-/-- **Theorem 4.3 (Case-2 refutation on `S⁵`)** (`main.tex:426-447`): no smooth nonempty tangential
+/-- **Theorem 4.3 (refutation on `S⁵`)** (`main.tex:426-447`): no smooth nonempty tangential
 hypersurface `φ : M → S⁵` in `(S⁵, stdSphereFPK 2)` is semi-parallel. -/
 theorem sphere5_not_exists_semiParallel_tangential_hypersurface
     {E_M H_M M : Type*} [NormedAddCommGroup E_M] [NormedSpace ℝ E_M] [FiniteDimensional ℝ E_M]
@@ -925,7 +926,7 @@ private theorem covDeriv_xi_stdSphere5ProdR (p : S5 × E1)
     stdSphereFPK_def, MetricFPKStructure.ofAlmostContactMetric_φ, Prod.neg_mk]
   exact Prod.ext (by simpa using h1) (by simp)
 
-/-- **Theorem 4.3 (Case-2 refutation on `S⁵ × ℝ`, rank `s = 2`)**: no smooth nonempty tangential
+/-- **Theorem 4.3 (refutation on `S⁵ × ℝ`, rank `s = 2`)**: no smooth nonempty tangential
 hypersurface `φ : M → S⁵ × ℝ` in `(S⁵ × ℝ, stdSphere5ProdRFPK)` is semi-parallel. -/
 theorem sphere5ProdR_not_exists_semiParallel_tangential_hypersurface
     {E_M H_M M : Type*} [NormedAddCommGroup E_M] [NormedSpace ℝ E_M] [FiniteDimensional ℝ E_M]

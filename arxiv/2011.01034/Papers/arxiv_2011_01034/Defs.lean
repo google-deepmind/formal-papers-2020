@@ -58,7 +58,7 @@ All declarations live in `Papers.arxiv_2011_01034`:
 `BCM2_DCDS_A_rev15.tex`, Sections 1, 2 (Definition 2.1, Eqs. (2.1)–(2.3)), and 6.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory ODE Set Topology
 open scoped ContDiff
@@ -122,7 +122,7 @@ private lemma eq_zero_of_sign_change_interior {D : ℝ → ℝ} {a b γ : ℝ} (
   simp only [Pi.neg_apply] at hR; linarith
 
 /-- Standing hypothesis **(f)**: `f ∈ C¹[0, 1]`, `f(0) = 0`, with derivative `h` on `[0, 1]`. -/
-def IsConvectionFlux (f h : ℝ → ℝ) : Prop :=
+@[expose] def IsConvectionFlux (f h : ℝ → ℝ) : Prop :=
   ContDiffOn ℝ 1 f (Icc 0 1) ∧ f 0 = 0 ∧
     ∀ ρ ∈ Icc (0 : ℝ) 1, HasDerivWithinAt f (h ρ) (Icc 0 1) ρ
 theorem isConvectionFlux_def (f h : ℝ → ℝ) : IsConvectionFlux f h =
@@ -171,7 +171,7 @@ theorem isConvectionFlux_reflectFlux_iff {f h : ℝ → ℝ} (hf0 : f 0 = 0) :
    isConvectionFlux_reflectFlux⟩
 
 /-- Standing hypothesis **(g)** on `g`: `g ∈ C⁰[0, 1]`, `g > 0` on `(0, 1)`, `g(0) = g(1) = 0`. -/
-def IsMonostableReaction (g : ℝ → ℝ) : Prop :=
+@[expose] def IsMonostableReaction (g : ℝ → ℝ) : Prop :=
   ContinuousOn g (Icc 0 1) ∧ (∀ ρ ∈ Ioo (0 : ℝ) 1, 0 < g ρ) ∧ g 0 = 0 ∧ g 1 = 0
 theorem isMonostableReaction_def (g : ℝ → ℝ) : IsMonostableReaction g =
     (ContinuousOn g (Icc 0 1) ∧ (∀ ρ ∈ Ioo (0 : ℝ) 1, 0 < g ρ) ∧ g 0 = 0 ∧ g 1 = 0) := rfl
@@ -207,7 +207,7 @@ theorem isMonostableReaction_reflectReaction_iff {g : ℝ → ℝ} :
 
 /-- Standing hypothesis **(D_pn)**: `α ∈ (0, 1)`, `D ∈ C¹[0, 1]`, `D > 0` on `(0, α)`, and
 `D < 0` on `(α, 1)`. -/
-def IsDiffusivityPN (D : ℝ → ℝ) (α : ℝ) : Prop :=
+@[expose] def IsDiffusivityPN (D : ℝ → ℝ) (α : ℝ) : Prop :=
   α ∈ Ioo (0 : ℝ) 1 ∧ ContDiffOn ℝ 1 D (Icc 0 1) ∧
     (∀ ρ ∈ Ioo 0 α, 0 < D ρ) ∧ (∀ ρ ∈ Ioo α 1, D ρ < 0)
 theorem isDiffusivityPN_def (D : ℝ → ℝ) (α : ℝ) : IsDiffusivityPN D α =
@@ -270,7 +270,7 @@ theorem isDiffusivityPN_reflectDiffusivity_iff {D : ℝ → ℝ} {α : ℝ} :
 
 /-- Standing hypothesis **(D_np)**: `β ∈ (0, 1)`, `D ∈ C¹[0, 1]`, `D < 0` on `(0, β)`, and
 `D > 0` on `(β, 1)`. -/
-def IsDiffusivityNP (D : ℝ → ℝ) (β : ℝ) : Prop :=
+@[expose] def IsDiffusivityNP (D : ℝ → ℝ) (β : ℝ) : Prop :=
   β ∈ Ioo (0 : ℝ) 1 ∧ ContDiffOn ℝ 1 D (Icc 0 1) ∧
     (∀ ρ ∈ Ioo 0 β, D ρ < 0) ∧ (∀ ρ ∈ Ioo β 1, 0 < D ρ)
 theorem isDiffusivityNP_def (D : ℝ → ℝ) (β : ℝ) : IsDiffusivityNP D β =
@@ -328,7 +328,7 @@ theorem isDiffusivityNP_reflectDiffusivity_iff {D : ℝ → ℝ} {β : ℝ} :
 
 /-- Standing hypothesis **(D_pnp)**: `0 < α < β < 1`, `D ∈ C¹[0, 1]`, `D > 0` on
 `(0, α) ∪ (β, 1)`, and `D < 0` on `(α, β)`. -/
-def IsDiffusivityPNP (D : ℝ → ℝ) (α β : ℝ) : Prop :=
+@[expose] def IsDiffusivityPNP (D : ℝ → ℝ) (α β : ℝ) : Prop :=
   0 < α ∧ α < β ∧ β < 1 ∧ ContDiffOn ℝ 1 D (Icc 0 1) ∧
     (∀ ρ ∈ Ioo 0 α, 0 < D ρ) ∧ (∀ ρ ∈ Ioo α β, D ρ < 0) ∧ (∀ ρ ∈ Ioo β 1, 0 < D ρ)
 theorem isDiffusivityPNP_def (D : ℝ → ℝ) (α β : ℝ) : IsDiffusivityPNP D α β =
@@ -342,7 +342,7 @@ theorem isDiffusivityPNP_def (D : ℝ → ℝ) (α β : ℝ) : IsDiffusivityPNP 
 
 /-- Standing hypothesis **(D_npn)**: `0 < β < α < 1`, `D ∈ C¹[0, 1]`, `D < 0` on
 `(0, β) ∪ (α, 1)`, and `D > 0` on `(β, α)`. -/
-def IsDiffusivityNPN (D : ℝ → ℝ) (β α : ℝ) : Prop :=
+@[expose] def IsDiffusivityNPN (D : ℝ → ℝ) (β α : ℝ) : Prop :=
   0 < β ∧ β < α ∧ α < 1 ∧ ContDiffOn ℝ 1 D (Icc 0 1) ∧
     (∀ ρ ∈ Ioo 0 β, D ρ < 0) ∧ (∀ ρ ∈ Ioo β α, 0 < D ρ) ∧ (∀ ρ ∈ Ioo α 1, D ρ < 0)
 theorem isDiffusivityNPN_def (D : ℝ → ℝ) (β α : ℝ) : IsDiffusivityNPN D β α =
@@ -527,21 +527,21 @@ theorem deriv_reflectDiffusivity_interior {D : ℝ → ℝ} {γ : ℝ} (hD : Dif
   exact (((hD'.comp (1 - γ) h1).neg.congr_of_eventuallyEq
     (Eventually.of_forall fun _ ↦ rfl)).congr_deriv (by ring)).deriv
 /-- Left boundary product growth condition `D⁺(D g)(0) < +∞`. -/
-def HasBoundaryProdGrowthLeft (D g : ℝ → ℝ) : Prop :=
+@[expose] def HasBoundaryProdGrowthLeft (D g : ℝ → ℝ) : Prop :=
   Real.upperRightDini (fun ρ ↦ D ρ * g ρ) 0 < ⊤
 theorem hasBoundaryProdGrowthLeft_def (D g : ℝ → ℝ) :
     HasBoundaryProdGrowthLeft D g = (Real.upperRightDini (fun ρ ↦ D ρ * g ρ) 0 < ⊤) := rfl
 @[simp, grind =] theorem hasBoundaryProdGrowthLeft_iff {D g : ℝ → ℝ} :
     HasBoundaryProdGrowthLeft D g ↔ Real.upperRightDini (fun ρ ↦ D ρ * g ρ) 0 < ⊤ := Iff.rfl
 /-- Right boundary product growth condition `D⁻(D g)(1) < +∞`. -/
-def HasBoundaryProdGrowthRight (D g : ℝ → ℝ) : Prop :=
+@[expose] def HasBoundaryProdGrowthRight (D g : ℝ → ℝ) : Prop :=
   Real.upperLeftDini (fun ρ ↦ D ρ * g ρ) 1 < ⊤
 theorem hasBoundaryProdGrowthRight_def (D g : ℝ → ℝ) :
     HasBoundaryProdGrowthRight D g = (Real.upperLeftDini (fun ρ ↦ D ρ * g ρ) 1 < ⊤) := rfl
 @[simp, grind =] theorem hasBoundaryProdGrowthRight_iff {D g : ℝ → ℝ} :
     HasBoundaryProdGrowthRight D g ↔ Real.upperLeftDini (fun ρ ↦ D ρ * g ρ) 1 < ⊤ := Iff.rfl
 /-- Combined boundary product growth conditions `D⁺(D g)(0) < +∞` and `D⁻(D g)(1) < +∞`. -/
-def HasBoundaryProdGrowth (D g : ℝ → ℝ) : Prop :=
+@[expose] def HasBoundaryProdGrowth (D g : ℝ → ℝ) : Prop :=
   HasBoundaryProdGrowthLeft D g ∧ HasBoundaryProdGrowthRight D g
 theorem hasBoundaryProdGrowth_def (D g : ℝ → ℝ) : HasBoundaryProdGrowth D g =
     (HasBoundaryProdGrowthLeft D g ∧ HasBoundaryProdGrowthRight D g) := rfl
@@ -614,8 +614,11 @@ end BoundaryProductGrowth
 
 section TravelingWaves
 
-/-- Canonical traveling-wave solution predicate on `I ⊆ ℝ` valued in `[0, 1]`. -/
-def IsPaperTWSol (f D g : ℝ → ℝ) (c : ℝ) (I : Set ℝ) (φ : ℝ → ℝ) : Prop :=
+/-- **Definition 2.1** (label: `d:tws`, Eq. (2.1), `BCM2_DCDS_A_rev15.tex:319-326`): canonical
+Kirchhoff traveling-wave solution predicate on `I ⊆ ℝ` valued in `[0, 1]`, pairing the literal
+weak integral identity `ODE.IsDegenerateTWSol` with local absolute continuity of the Kirchhoff
+flux `A ∘ φ` (`ODE.IsKirchhoffTWSol`) per [GK]. -/
+@[expose] def IsPaperTWSol (f D g : ℝ → ℝ) (c : ℝ) (I : Set ℝ) (φ : ℝ → ℝ) : Prop :=
   IsKirchhoffTWSol 0 1 zero_le_one f D g c I φ
 theorem isPaperTWSol_def (f D g : ℝ → ℝ) (c : ℝ) (I : Set ℝ) (φ : ℝ → ℝ) :
     IsPaperTWSol f D g c I φ = IsKirchhoffTWSol 0 1 zero_le_one f D g c I φ := rfl
@@ -632,7 +635,7 @@ theorem isPaperTWSol_reflectProfile_iff {p : ℝ} {f D g : ℝ → ℝ} {c : ℝ
       hI hIc hfc hD hg (φ := φ)
 
 /-- A global non-increasing wavefront connecting `1` at `-∞` to `0` at `+∞`. -/
-def IsWavefront (f D g : ℝ → ℝ) (c : ℝ) (φ : ℝ → ℝ) : Prop :=
+@[expose] def IsWavefront (f D g : ℝ → ℝ) (c : ℝ) (φ : ℝ → ℝ) : Prop :=
   IsKirchhoffTWSol 0 1 zero_le_one f D g c univ φ ∧ Antitone φ ∧
     (∃ ξ₁ ξ₂ : ℝ, φ ξ₁ ≠ φ ξ₂) ∧ Tendsto φ atBot (𝓝 1) ∧ Tendsto φ atTop (𝓝 0)
 theorem isWavefront_def (f D g : ℝ → ℝ) (c : ℝ) (φ : ℝ → ℝ) : IsWavefront f D g c φ =
@@ -683,6 +686,7 @@ private lemma nonconstant_of_tendsto_lt {p q : ℝ} (hpq : p < q) (I : Set ℝ) 
 
 /-- A non-increasing semi-wavefront to `p` on `(ξ_L, +∞)` connecting `q` at `ξ_L⁺` to `p` at
 `+∞`. -/
+@[expose]
 def IsSemiWavefrontTo (p q : ℝ) (hpq : p ≤ q) (f D g : ℝ → ℝ) (c ξ_L : ℝ) (φ : ℝ → ℝ) : Prop :=
   IsKirchhoffTWSol p q hpq f D g c (Ioi ξ_L) φ ∧ AntitoneOn φ (Ioi ξ_L) ∧
     (∃ ξ₁ ∈ Ioi ξ_L, ∃ ξ₂ ∈ Ioi ξ_L, φ ξ₁ ≠ φ ξ₂) ∧
@@ -720,6 +724,7 @@ end IsSemiWavefrontTo
 
 /-- A non-increasing semi-wavefront from `q` on `(-∞, ξ_R)` connecting `q` at `-∞` to `p` at
 `ξ_R⁻`. -/
+@[expose]
 def IsSemiWavefrontFrom (p q : ℝ) (hpq : p ≤ q) (f D g : ℝ → ℝ) (c ξ_R : ℝ) (φ : ℝ → ℝ) : Prop :=
   IsKirchhoffTWSol p q hpq f D g c (Iio ξ_R) φ ∧ AntitoneOn φ (Iio ξ_R) ∧
     (∃ ξ₁ ∈ Iio ξ_R, ∃ ξ₂ ∈ Iio ξ_R, φ ξ₁ ≠ φ ξ₂) ∧
@@ -757,6 +762,7 @@ end IsSemiWavefrontFrom
 
 /-- A non-increasing traveling-wave profile on `(ξ_L, ξ_R)` connecting `q` at `ξ_L⁺` to `p` at
 `ξ_R⁻`. -/
+@[expose]
 def IsBoundedTW (p q : ℝ) (hpq : p ≤ q) (f D g : ℝ → ℝ) (c ξ_L ξ_R : ℝ) (φ : ℝ → ℝ) : Prop :=
   ξ_L < ξ_R ∧ IsKirchhoffTWSol p q hpq f D g c (Ioo ξ_L ξ_R) φ ∧ AntitoneOn φ (Ioo ξ_L ξ_R) ∧
     (∃ ξ₁ ∈ Ioo ξ_L ξ_R, ∃ ξ₂ ∈ Ioo ξ_L ξ_R, φ ξ₁ ≠ φ ξ₂) ∧
@@ -1118,7 +1124,7 @@ end TravelingWaves
 section ShiftInvariance
 
 /-- Horizontal shift equivalence: `φ₁(ξ) = φ₂(ξ + τ)` for some `τ ∈ ℝ`. -/
-def AreShiftEquiv (φ₁ φ₂ : ℝ → ℝ) : Prop := ∃ τ : ℝ, ∀ ξ : ℝ, φ₁ ξ = φ₂ (ξ + τ)
+@[expose] def AreShiftEquiv (φ₁ φ₂ : ℝ → ℝ) : Prop := ∃ τ : ℝ, ∀ ξ : ℝ, φ₁ ξ = φ₂ (ξ + τ)
 theorem areShiftEquiv_def (φ₁ φ₂ : ℝ → ℝ) :
     AreShiftEquiv φ₁ φ₂ = (∃ τ : ℝ, ∀ ξ : ℝ, φ₁ ξ = φ₂ (ξ + τ)) := rfl
 @[simp, grind =] theorem areShiftEquiv_iff {φ₁ φ₂ : ℝ → ℝ} :
@@ -1412,6 +1418,64 @@ theorem AreShiftEquiv.isSharpAtLiteral_iff {φ₁ φ₂ : ℝ → ℝ} {ℓ : �
   obtain ⟨τ, hτ⟩ := hs; rw [funext hτ, isSharpAtLiteral_univ_shift_iff]
 end ShiftIntervals
 end ShiftInvariance
+
+section Counterexamples
+
+/-- Counterexample showing why Definition 2.1 (Eq. (2.1), `BCM2_DCDS_A_rev15.tex:319-326`)
+requires local absolute continuity of the Kirchhoff flux in `IsPaperTWSol`: for admissible
+continuous data `f = 0`, `D = 1`, `g = 0`, `c = 0`, the Cantor profile
+`φ(ξ) = 1 - TauCeti.cantorFunction ξ` satisfies `ODE.IsDegenerateTWSol` on `ℝ`, is continuous and
+antitone with limits `1` at `-∞` and `0` at `+∞`, yet violates `IsPaperTWSol`. -/
+theorem cantor_degenerateTWSol_not_kirchhoff :
+    let φ : ℝ → ℝ := fun ξ ↦ 1 - TauCeti.cantorFunction ξ
+    IsDegenerateTWSol 0 1 (fun _ ↦ 0) (fun _ ↦ 1) (fun _ ↦ 0) 0 univ φ ∧
+      Continuous φ ∧ Antitone φ ∧ Tendsto φ atBot (𝓝 1) ∧ Tendsto φ atTop (𝓝 0) ∧
+      ¬ IsPaperTWSol (fun _ ↦ 0) (fun _ ↦ 1) (fun _ ↦ 0) 0 univ φ := by
+  intro φ
+  have hcont : Continuous φ := continuous_const.sub TauCeti.continuous_cantorFunction
+  have hanti : Antitone φ := fun _ _ hxy ↦ sub_le_sub_left (TauCeti.monotone_cantorFunction hxy) 1
+  have hae : ∀ᵐ ξ ∂volume, HasDerivAt φ 0 ξ := by
+    have hnot : ∀ᵐ ξ ∂volume, ξ ∉ cantorSet := by
+      rw [ae_iff, show {a : ℝ | ¬ a ∉ cantorSet} = cantorSet from by ext; simp]
+      exact TauCeti.volume_cantorSet
+    filter_upwards [hnot] with ξ hξ
+    exact ((hasDerivAt_const ξ (1 : ℝ)).fun_sub
+      (TauCeti.hasDerivAt_cantorFunction_of_notMem hξ)).congr_deriv (sub_self 0)
+  have hderiv_ae : (fun ξ ↦ (1 : ℝ) * deriv φ ξ) =ᵐ[volume] fun _ ↦ (0 : ℝ) :=
+    hae.mono fun ξ h ↦ by simp [h.deriv]
+  have hdeg : IsDegenerateTWSol 0 1 (fun _ ↦ 0) (fun _ ↦ 1) (fun _ ↦ 0) 0 univ φ := by
+    refine ⟨hcont.continuousOn, fun ξ _ ↦ ⟨by linarith [TauCeti.cantorFunction_le_one ξ],
+      by linarith [TauCeti.cantorFunction_nonneg ξ]⟩, ?_, fun x y _ ↦ ?_, fun ψ _ _ _ ↦ ?_⟩
+    · rw [Measure.restrict_univ]; exact hae.mono fun _ h ↦ h.differentiableAt
+    · exact (intervalIntegrable_const (c := (0 : ℝ))).congr_ae (ae_restrict_of_ae hderiv_ae.symm)
+    · exact integral_eq_zero_of_ae (hderiv_ae.mono fun ξ h ↦ by
+        dsimp only at h ⊢; simp [h])
+  have hbot : Tendsto φ atBot (𝓝 1) :=
+    tendsto_const_nhds.congr' (eventually_of_mem (Iic_mem_atBot 0) fun ξ (hξ : ξ ≤ 0) ↦ by
+      have hc0 : TauCeti.cantorFunction ξ = 0 := le_antisymm
+        (TauCeti.cantorFunction_zero ▸ TauCeti.monotone_cantorFunction hξ)
+        (TauCeti.cantorFunction_nonneg ξ)
+      simp [φ, hc0])
+  have htop : Tendsto φ atTop (𝓝 0) :=
+    tendsto_const_nhds.congr' (eventually_of_mem (Ici_mem_atTop 1) fun ξ (hξ : 1 ≤ ξ) ↦ by
+      have hc1 : TauCeti.cantorFunction ξ = 1 := le_antisymm
+        (TauCeti.cantorFunction_le_one ξ)
+        (TauCeti.cantorFunction_one ▸ TauCeti.monotone_cantorFunction hξ)
+      simp [φ, hc1])
+  refine ⟨hdeg, hcont, hanti, hbot, htop, fun hk ↦ ?_⟩
+  have heq := hk.2 0 1 (subset_univ _)
+  have hL : kirchhoffFlux 0 1 zero_le_one (fun _ ↦ 1) (φ 1) -
+      kirchhoffFlux 0 1 zero_le_one (fun _ ↦ 1) (φ 0) = -1 := by
+    have hφ1 : φ 1 = 0 := by simp [φ]
+    have hφ0 : φ 0 = 1 := by simp [φ]
+    rw [hφ1, hφ0, kirchhoffFlux_left, kirchhoffFlux_def]
+    simp [clampedDiffusivity]
+  have hR : ∫ ξ in (0 : ℝ)..1, (1 : ℝ) * deriv φ ξ = 0 := by
+    rw [intervalIntegral.integral_congr_ae (hderiv_ae.mono fun ξ h _ ↦ h),
+      intervalIntegral.integral_zero]
+  linarith
+
+end Counterexamples
 
 end Papers.arxiv_2011_01034
 

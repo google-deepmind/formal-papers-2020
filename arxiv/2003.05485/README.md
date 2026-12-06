@@ -8,12 +8,13 @@ Lean 4 formalization, proved under standard Lean axioms (`propext`, `Classical.c
 
 ## Formalization Notes
 
-The notes below record two minor typographical discrepancies encountered while formalizing Riccardo Fazio
-and Salvatore Iacono, *"A Non-Iterative Transformation Method for a Class of Free Boundary Value
-Problems Governed by ODEs"*, `arXiv:2003.05485v1` (`FazioNTMFree2019.tex`).
-In both cases, the paper's underlying mathematical method and reported numerical convergence tables
-(`TAB1.tex`–`TAB3.tex`) use the intended formulas; only the two prose/display expressions noted
-below contain typographical slips.
+The notes below record the minor typographical/numerical discrepancies and domain refinements
+encountered while formalizing Riccardo Fazio and Salvatore Iacono, *"A Non-Iterative
+Transformation Method for a Class of Free Boundary Value Problems Governed by ODEs"*,
+`arXiv:2003.05485v1` (`FazioNTMFree2019.tex`).
+In each case, the paper's underlying mathematical method and numerical convergence tables
+(`TAB1.tex`–`TAB3.tex`) are preserved faithfully; the specific prose/display slips and bounded-domain
+conventions are documented below.
 
 ---
 
@@ -72,7 +73,7 @@ below contain typographical slips.
   display `4.356825433` in equation `(3.4)` omits the first tenths digit `4`, differing from $s$ by
   approximately $0.07886$. (The companion initial slope $\frac{\mathrm{d}u}{\mathrm{d}x}(0) =
   -\frac{\sqrt{21}}{10} = -0.45825756949\dots$ is accurate to nine decimal places as printed.)
-- **Lean counterexample & sharp amended statements** (`Papers/arxiv_2003_05485/StringObstacle.lean`):
+- **Lean discrepancy witness & sharp amended statements** (`Papers/arxiv_2003_05485/StringObstacle.lean`):
   - Discrepancy proof on the exact Section 3 solution ($\theta = \frac{1}{10} > 0$, $u_0 = 1 > 0$):
     `Papers.arxiv_2003_05485.stringBenchmark_freeBoundary_printed_discrepancy` proves
     `|stringExactFreeBoundary (1 / 10) 1 - 4.356825433| > 7 / 100`.
@@ -83,6 +84,40 @@ below contain typographical slips.
     `|stringExactFreeBoundary (1 / 10) 1 - 4.435682544| < 5e-10`, and
     `Papers.arxiv_2003_05485.stringBenchmark_initSlope_approx` proves
     `|stringExactInitSlope (1 / 10) (stringExactFreeBoundary (1 / 10) 1) - (-0.458257569)| < 5e-10`.
+
+---
+
+### 3. Numerical Display of Na's Exponential-Force Initial Slope (Section 4, line 248)
+
+- **Source location**: `arXiv:2003.05485v1`, Section 4 (`FazioNTMFree2019.tex`, lines 245–249).
+- **Source statement**: For Na's problem $\frac{\mathrm{d}^2 u}{\mathrm{d}x^2} = -u e^{-u}$ with
+  $u(0) = 0$ and $u(s) = 1, \frac{\mathrm{d}u}{\mathrm{d}x}(s) = 0$, line 248 displays
+  $\frac{\mathrm{d}u}{\mathrm{d}x}(0) = \pm 0.726967811$.
+- **Note**: By energy conservation $\frac{1}{2} (u')^2 + (1 - (u + 1)e^{-u}) = 1 - 2e^{-1}$, the
+  exact missing initial speed at $u(0) = 0$ is $\sqrt{2 - 4 e^{-1}} = 0.726967836506\dots$, which
+  rounds to `0.726967837` at nine decimal places and differs from `0.726967811` in the eighth
+  decimal digit (by $\approx 2.55 \times 10^{-8}$).
+- **Lean enclosures & discrepancy proof** (`Papers/arxiv_2003_05485/ObstacleAndDynamical.lean`):
+  - `Papers.arxiv_2003_05485.naInitSpeed_bounds` proves `0.726967836 < naInitSpeed ∧ naInitSpeed < 0.726967837`,
+    `Papers.arxiv_2003_05485.naInitSpeed_nine_decimal_approx` proves `|naInitSpeed - 0.726967837| < 1e-9`,
+    `Papers.arxiv_2003_05485.naInitSpeed_paper_approx` verifies agreement with `0.726967811` within `3e-8`,
+    and `Papers.arxiv_2003_05485.naInitSpeed_printed_discrepancy` proves `2e-8 < |naInitSpeed - 0.726967811|`.
+
+---
+
+### 4. Bounded Free-Boundary Domain $[0, s]$ for First-Order Systems (Section 6, eq. (6.1), line 304)
+
+- **Source location**: `arXiv:2003.05485v1`, Section 6, equation `(6.1)` (`FazioNTMFree2019.tex`, lines 302–310).
+- **Source statement**: Line 304 writes $\frac{\mathrm{d}\mathbf{u}}{\mathrm{d}x} = \mathbf{q}(\mathbf{u})$
+  with $x \in [0, \infty)$ alongside $u_j(0) = u_{j0}$ and $\mathbf{u}(s) = \mathbf{u}_s$, where $s$
+  is the free boundary.
+- **Note**: Matching Section 2's bounded free-boundary formulation $x \in (0, s)$ in equation `(2.1)`,
+  `Papers.arxiv_2003_05485.IsFirstOrderSystemFreeBVPSol` poses the ODE on the closed interval
+  `Icc 0 s` ($s > 0$) rather than $[0, \infty)$. Restricting to $[0, s]$ avoids requiring global
+  forward existence on $[s, \infty)$: for example, Meyer's dynamical problem from Section 4
+  ($u'' = -1 - u - (u')^2$) exists on $[0, s]$ and embeds equivalently as a $d = 2$ first-order
+  system via `isSecondOrderFreeBVPSol_iff_robinFirstOrderSystem`, whereas forward trajectories past
+  $s$ reach $u \to -\infty$ in finite time.
 
 ## Source & Attribution
 
@@ -107,15 +142,16 @@ Floating-point convergence runs reported in Tables 1–4 (`TAB1.tex`–`TAB4.tex
 analytically via:
 1. the exact closed-form and first-integral reference values together with rigorous decimal bounds
    (`stringBenchmark_initSlope_approx`, `stringBenchmark_freeBoundary_approx`,
-   `meyerInitVelocity_bounds`, `naInitSpeed_paper_approx`, `tubularReactor_benchmark_spec`), and
+   `meyerInitVelocity_bounds`, `naInitSpeed_nine_decimal_approx`, `tubularReactor_benchmark_spec`), and
 2. quadratic $O(|\Delta x^*|^2)$ secant event-locator error bounds and rigorous $\Delta x^* \to 0^-$
    convergence of the coupled classical fourth-order Runge–Kutta + secant event-locator scheme
    (`contDiffOn_two_secant_eventLocator_error`,
    `tendsto_ntmRK4EventLocator_of_transverse_ne_zero`).
 
-Two minor typographical slips in the source text (the subscript/sign in the prose event-locator
-abscissa on line 155 and an omitted tenths digit `4` in display `(3.4)` on line 196) are documented
-with counterexamples and sharp amended theorems in `## Formalization Notes`.
+Minor typographical/numerical slips in the source text (the subscript/sign in the prose event-locator
+abscissa on line 155, an omitted tenths digit `4` in display `(3.4)` on line 196, and the eighth-digit
+discrepancy in Na's initial slope on line 248) together with the bounded free-boundary domain
+$[0, s]$ for equation `(6.1)` are documented in `## Formalization Notes`.
 
 ## Section-to-Module Mapping
 

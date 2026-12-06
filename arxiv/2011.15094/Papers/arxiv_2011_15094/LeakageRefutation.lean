@@ -28,7 +28,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Refutation of the Leakage Probability Claim (Lemma 4.1)
 
-This module proves that **Lemma 4.1** (`\label{leakageprob}`, `main.tex:142-144, 297-299`) of
+This module proves that **Lemma 4.1** (`main.tex:142-144, 297-299`) of
 `arXiv:2011.15094` is irreparably false across the entire new polynomial-gap parameter regime
 `α, η ≥ 0`, `α + η > 1/2`, `α + 2 η ≤ 1` targeted by the paper:
 
@@ -490,7 +490,7 @@ theorem partitionFn_ratio_le_of_tilt {n L : ℕ} (hn : 1 ≤ n) (hL : 0 < L)
     norm_num
   rwa [hinv_rhs] at hinv
 
-/-! ### Main Refutation of Lemma 4.1 (`\label{leakageprob}`, `main.tex:142-144, 297-299`) -/
+/-! ### Main Refutation of Lemma 4.1 (`main.tex:142-144, 297-299`) -/
 
 private theorem var_spikeTime_ratio_small {n L : ℕ} {η β s ε : ℝ}
     (hL : 0 < L) (hβ : 0 < β) (hs0 : 0 ≤ s) (hs1 : s < 1) (hβL : β ≤ (L : ℝ))
@@ -630,7 +630,7 @@ private theorem rpow_div_log_tendsto {γ : ℝ} (hγ : 0 < γ) :
   filter_upwards [eventually_ge_atTop 2] with n _
   simp [inv_div]
 
-/-- **Refutation of Lemma 4.1 (`\label{leakageprob}`, `main.tex:142-144, 297-299`)**:
+/-- **Refutation of Lemma 4.1 (`main.tex:142-144, 297-299`)**:
 In the entire polynomial-gap parameter regime `α, η ≥ 0`, `1/2 < α + η`, `α + 2 η ≤ 1`, along
 any polynomial Trotterization `L n ≤ C_L n^K` with `β n ≥ c_β n^(1/2 + α + η)`,
 `β n / L n ≤ 1 / (200 √n)`, and `|s n - sCrit| ≤ 1 / (200 √n)` (where `sCrit = 4 - 2 √3`),

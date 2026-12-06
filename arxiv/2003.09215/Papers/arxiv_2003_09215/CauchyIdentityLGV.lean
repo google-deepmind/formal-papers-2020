@@ -9,28 +9,32 @@ and proofs translated and formalized in Lean 4; no endorsement by the original a
 implied. See README.md. -/
 
 public import Papers.arxiv_2003_09215.CauchyGraph
-public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Cauchy
 public import PaperLib.LinearAlgebra.Determinant.Cauchy
+public import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
 public import Mathlib.RingTheory.PowerSeries.Basic
 public import Mathlib.Analysis.SpecificLimits.Normed
+public import TauCeti.Combinatorics.Young.OfRowLens
+public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Basic
 
 import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.Topology.Instances.Matrix
+import Papers.arxiv_2003_09215.BialternantLGV
+import Papers.arxiv_2003_09215.CauchyCutoffHelpers
 import Papers.arxiv_2003_09215.Vandermonde
+import TauCeti.Combinatorics.Young.BetaNumbers
 import TauCeti.GroupTheory.Perm.Inversion
 import TauCeti.RingTheory.MvPolynomial.Homogeneous
-import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Bialternant
+import TauCeti.RingTheory.MvPolynomial.Symmetric.Complete.Basic
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Symmetric
 import TauCeti.RingTheory.PowerSeries.Geometric
 
 /-!
 # Cauchy Identity and Cauchy Determinant via the LGV Lemma (`arXiv:2003.09215`)
 
-Formalization of Section 4 (, lines 221–258) of Rui Xiong, *Schur Polynomials
-through Lindström Gessel Viennot Lemma* (`arXiv:2003.09215v1`,
-`SchurPolynomialsThroughLGVLemma.tex`), proved under standard Lean
-axioms via the paper's Lindström–Gessel–Viennot cut along `y = n + 1/2` (building on the digraph
-and cut equivalences in `Papers.arxiv_2003_09215.CauchyGraph`).
+Formalization of Section 4 (Theorem 7, `CauchyID`, `SchurPolynomialsThroughLGVLemma.tex:221-258`)
+of Rui Xiong, *Schur Polynomials through Lindström Gessel Viennot Lemma* (`arXiv:2003.09215v1`,
+`SchurPolynomialsThroughLGVLemma.tex`), proved under standard Lean axioms via the paper's
+Lindström–Gessel–Viennot cut along `y = n + 1/2` (building on the digraph and cut equivalences
+in `Papers.arxiv_2003_09215.CauchyGraph`).
 
 ## Main declarations & source correspondence
 
@@ -41,7 +45,7 @@ and cut equivalences in `Papers.arxiv_2003_09215.CauchyGraph`).
    `cauchyCutoff_nonIntersecting_perm_eq_one`,
    `det_cauchyCutoffPathWeightSum_eq_sum_nonIntersecting`, `boundedYoungDiagrams`,
    `mem_boundedYoungDiagrams`, `det_cauchyCutoffPathWeightSum_eq_sum_youngDiagram`.
-3. **Cauchy identity and Cauchy determinant** (Section 4, lines 225–257):
+3. **Cauchy identity and Cauchy determinant** (Theorem 7, `CauchyID`, lines 225–257):
    `det_cauchyPowerSeries_eq_vandermonde_mul_sum_schur`, `det_cauchyRecipCleared`,
    `det_cauchyRecipMatrix`, `det_cauchyRecipMatrix_div_vandermonde`,
    `cauchyIdentity_powerSeries`, `cauchyIdentity_degree`,
@@ -55,7 +59,7 @@ and cut equivalences in `Papers.arxiv_2003_09215.CauchyGraph`).
   for `b_1 = (1, 2n)` (documented and repaired in `CauchyGraph.lean` and `Errata.lean`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2003_09215
 
@@ -196,7 +200,7 @@ theorem det_cauchyCutoffPathWeightSum_eq_sum_nonIntersecting {R : Type*} [CommRi
 
 /-- Finite set of Young diagrams fitting inside the `n × k` rectangle (`μ.colLen 0 ≤ n` and
 `μ.rowLen 0 ≤ k`). -/
-noncomputable def boundedYoungDiagrams (n k : ℕ) : Finset YoungDiagram := by
+@[expose] noncomputable def boundedYoungDiagrams (n k : ℕ) : Finset YoungDiagram := by
   classical
   exact ((Fintype.piFinset fun _ : Fin n ↦ Finset.Iic k).filter
     fun f : Fin n → ℕ ↦ Antitone f).attach.image fun s ↦
@@ -241,28 +245,23 @@ private lemma det_pow_betaNumber_eq_vandermonde_mul_schur {R : Type*} [CommRing 
     (Matrix.of fun i j : Fin n ↦ u i ^ μ.betaNumber n j).det =
       (∏ i : Fin n, ∏ j ∈ Finset.Ioi i, (u i - u j)) *
         MvPolynomial.aeval u (TauCeti.diagramSchurPoly n R μ) := by
-  have hbi := congrArg (MvPolynomial.aeval u)
-    (TauCeti.diagramSchurPoly_mul_alternant (R := R) n μ hμ)
-  rw [map_mul, show MvPolynomial.aeval u (TauCeti.alternant (Fin n) R fun j ↦ μ.betaNumber n j) =
-      (Matrix.of fun i j : Fin n ↦ u i ^ μ.betaNumber n j).det by
-    rw [TauCeti.alternant_def, AlgHom.map_det]; congr 1; ext i j; simp,
-    show MvPolynomial.aeval u (TauCeti.alternant (Fin n) R fun j ↦ n - 1 - (j : ℕ)) =
-      ∏ i : Fin n, ∏ j ∈ Finset.Ioi i, (u i - u j) by
-      rw [show (fun j : Fin n ↦ n - 1 - (j : ℕ)) = (fun j : Fin n ↦ (j : ℕ)) ∘ Fin.revPerm from
-          funext fun j ↦ by simp only [Function.comp_apply, Fin.revPerm_apply, Fin.val_rev]; omega,
-        TauCeti.alternant_comp_perm, TauCeti.alternant_fin_val_eq_vandermonde,
-        Fin.sign_revPerm, Units.smul_def, zsmul_eq_mul, map_mul, map_intCast, map_prod]
-      simp only [map_prod, map_sub, MvPolynomial.aeval_X]
-      rw [show ∏ i : Fin n, ∏ j ∈ Finset.Ioi i, (u i - u j) =
-          ((-1 : R) ^ n.choose 2) * ∏ i : Fin n, ∏ j ∈ Finset.Ioi i, (u j - u i) by
-        rw [show ∏ i : Fin n, ∏ j ∈ Finset.Ioi i, (u i - u j) =
-            ∏ i : Fin n, ∏ j ∈ Finset.Ioi i, ((-1 : R) * (u j - u i)) from
-          Finset.prod_congr rfl fun _ _ ↦ Finset.prod_congr rfl fun _ _ ↦ by ring]
-        simp_rw [Finset.prod_mul_distrib, Finset.prod_const]
-        rw [Finset.prod_pow_eq_pow_sum Finset.univ (fun i : Fin n ↦ (Finset.Ioi i).card) (-1 : R),
-          sum_card_Ioi_fin]]; push_cast; rfl,
-    mul_comm] at hbi
-  exact hbi.symm
+  let x : ℤ → R := fun k ↦ if h : 1 ≤ k ∧ k ≤ (n : ℤ) then u ⟨(k - 1).toNat, by omega⟩ else 0
+  have hx : ∀ k : ℤ, (n : ℤ) + 1 ≤ k → x k = 0 := fun k hk ↦ by
+    dsimp [x]; simp [show ¬(1 ≤ k ∧ k ≤ (n : ℤ)) by omega]
+  have hxu : ∀ i : Fin n, x ((i : ℤ) + 1) = u i := fun i ↦ by
+    have hi := i.isLt
+    dsimp [x]
+    rw [dite_eq_left (⟨by omega, by omega⟩ : 1 ≤ (i : ℤ) + 1 ∧ (i : ℤ) + 1 ≤ (n : ℤ))]
+    exact congrArg u (Fin.ext (by dsimp; omega))
+  have hlgv : MvPolynomial.aeval u (TauCeti.diagramSchurPoly n R μ) *
+        (Matrix.of fun i j : Fin n ↦ u i ^ (n - 1 - (j : ℕ))).det =
+      (Matrix.of fun i j : Fin n ↦ u i ^ (μ.rowLen j + (n - 1 - (j : ℕ)))).det := by
+    simpa [hxu] using diagramSchurPoly_mul_vandermonde_eq_det x n μ hμ hx
+  rw [det_vandermonde_lgv u, mul_comm] at hlgv
+  have hmat : (Matrix.of fun i j : Fin n ↦ u i ^ μ.betaNumber n j) =
+      Matrix.of fun i j : Fin n ↦ u i ^ (μ.rowLen j + (n - 1 - (j : ℕ))) := by
+    ext i j; simp only [Matrix.of_apply, YoungDiagram.betaNumber_def]
+  rw [hmat, ← hlgv]
 
 private def walkCast {V : Type*} {Q : V → V → Type*} {a b a' b' : V}
     (ha : a = a') (hb : b = b') (p : TauCeti.ArrowWalk Q a b) :
@@ -918,7 +917,7 @@ theorem det_cauchyCutoffPathWeightSum_eq_sum_youngDiagram {R : Type*} [CommRing 
 
 end CutoffLGV
 
-/-! ### Theorem : Power-series Cauchy identity and Cauchy determinant -/
+/-! ### Theorem 7 (`CauchyID`): Power-series Cauchy identity and Cauchy determinant -/
 
 section CauchyIdentity
 
@@ -935,9 +934,9 @@ private lemma aeval_schurPoly_eq_diagram {R : Type*} [CommRing R] {n d : ℕ}
       MvPolynomial.aeval u (TauCeti.diagramSchurPoly n R (YoungDiagram.ofPartition ν)) := by
   rw [TauCeti.schurPoly_eq_rename, TauCeti.rename_diagramSchurPoly]
 
-/-- **Formal power series LGV Cauchy identity (Theorem )**:
-over any commutative ring `R`, the determinant of the formal geometric-series matrix
-`(∑_{k ≥ 0} (u_i v_j)^k T^k)` in `PowerSeries R` equals
+/-- **Theorem 7 (`CauchyID`, `SchurPolynomialsThroughLGVLemma.tex:225-228`): formal power series
+LGV Cauchy identity**: over any commutative ring `R`, the determinant of the formal geometric-series
+matrix `(∑_{k ≥ 0} (u_i v_j)^k T^k)` in `PowerSeries R` equals
 `(∏_{i < j} (u_i - u_j)) * (∏_{i < j} (v_i - v_j)) * T^{n(n-1)/2} *
   ∑_{d ≥ 0} (∑_{μ ⊢ d} s_μ(u) s_μ(v)) T^d`. -/
 theorem det_cauchyPowerSeries_eq_vandermonde_mul_sum_schur {R : Type*} [CommRing R] {n : ℕ}
@@ -1190,9 +1189,9 @@ theorem det_cauchyRecipMatrix_div_vandermonde {K : Type*} [Field K] {n : ℕ} (u
   rw [det_cauchyRecipMatrix u v huv, div_div, mul_comm (∏ i, ∏ j, _), ← div_div,
     div_self (mul_ne_zero hvu hvv), one_div]; simp_rw [← Finset.prod_inv_distrib]
 
-/-- **Cauchy identity in `PowerSeries R` (Theorem  + line 257)**, derived from
-`det_cauchyPowerSeries_eq_vandermonde_mul_sum_schur` combined with `det_cauchyRecipCleared`,
-matching `TauCeti.mk_sum_aeval_schurPoly_mul_aeval_schurPoly`. -/
+/-- **Theorem 7 (`CauchyID`, `SchurPolynomialsThroughLGVLemma.tex:225-228,257`): Cauchy identity
+in `PowerSeries R`**, derived from `det_cauchyPowerSeries_eq_vandermonde_mul_sum_schur` combined
+with `det_cauchyRecipCleared`. -/
 theorem cauchyIdentity_powerSeries {R : Type*} [CommRing R] {n : ℕ} (u v : Fin n → R) :
     PowerSeries.mk (fun d : ℕ ↦ ∑ μ : d.Partition,
         MvPolynomial.aeval u (TauCeti.schurPoly (Fin n) R μ) *
@@ -1296,7 +1295,8 @@ theorem cauchyIdentity_powerSeries {R : Type*} [CommRing R] {n : ℕ} (u v : Fin
   rw [map_mul, hmap_schur X_u μ, hmap_schur X_v μ]; simp only [hφ_u, hφ_v]
 
 /-- **Degree-`d` Cauchy identity**: extracting coefficient `d` from `cauchyIdentity_powerSeries`
-recovers `TauCeti.sum_aeval_schurPoly_mul_aeval_schurPoly`. -/
+and expanding the product of geometric series via `TauCeti.mk_aeval_hsymm_eq_prod_mk_pow` yields
+`∑_{μ ⊢ d} s_μ(u) s_μ(v) = h_d(u_i v_j)`. -/
 theorem cauchyIdentity_degree {R : Type*} [CommRing R] {n : ℕ} (u v : Fin n → R) (d : ℕ) :
     ∑ μ : d.Partition,
         MvPolynomial.aeval u (TauCeti.schurPoly (Fin n) R μ) *
@@ -1305,55 +1305,128 @@ theorem cauchyIdentity_degree {R : Type*} [CommRing R] {n : ℕ} (u v : Fin n �
         (MvPolynomial.hsymm (Fin n × Fin n) R d) := by
   have h1 := congrArg (PowerSeries.coeff d) (cauchyIdentity_powerSeries u v)
   have h2 := congrArg (PowerSeries.coeff d)
-    (TauCeti.mk_sum_aeval_schurPoly_mul_aeval_schurPoly (R := R) u v)
-  rw [PowerSeries.coeff_mk] at h1 h2; rw [h1, ← h2, TauCeti.sum_aeval_schurPoly_mul_aeval_schurPoly]
+    (TauCeti.mk_aeval_hsymm_eq_prod_mk_pow (R := R) (fun p : Fin n × Fin n ↦ u p.1 * v p.2))
+  rw [PowerSeries.coeff_mk] at h1 h2
+  rw [h1, ← Fintype.prod_prod_type (f := fun p : Fin n × Fin n ↦
+    PowerSeries.mk fun m : ℕ ↦ (u p.1 * v p.2) ^ m)]
+  exact h2.symm
 
-/-- **Analytic cutoff limit of Theorem  over a normed field `K`**:
-when `‖u i * v j‖ < 1` for all `i, j` and `u, v` are injective, the finite Young-diagram sum
-`∑_{μ ⊆ n × (M + 1 - n)} s_μ(u) s_μ(v)` converges as `M → ∞` to `∏_{i, j} (1 - u_i v_j)⁻¹`. -/
+private lemma card_boundedYoungDiagrams_le (n D : ℕ) :
+    (boundedYoungDiagrams n D).card ≤ (D + 1) ^ n := by
+  classical
+  unfold boundedYoungDiagrams
+  refine Finset.card_image_le.trans ?_
+  rw [Finset.card_attach]
+  refine (Finset.card_filter_le _ _).trans ?_
+  simp
+
+/-- **Theorem 7 (`CauchyID`, `SchurPolynomialsThroughLGVLemma.tex:225-228,257`): analytic cutoff
+limit over a normed field `K`**: whenever `‖u i * v j‖ < 1` for all `i, j`, the finite
+Young-diagram sum `∑_{μ ⊆ n × (M + 1 - n)} s_μ(u) s_μ(v)` converges as `M → ∞` to
+`∏_{i, j} (1 - u_i v_j)⁻¹`. -/
 theorem cauchyIdentity_cutoff_tendsto {K : Type*} [NormedField K] {n : ℕ}
-    (u v : Fin n → K) (hnorm : ∀ i j, ‖u i * v j‖ < 1)
-    (hu : Function.Injective u) (hv : Function.Injective v) :
+    (u v : Fin n → K) (hnorm : ∀ i j, ‖u i * v j‖ < 1) :
     Filter.Tendsto (fun M : ℕ ↦ ∑ μ ∈ boundedYoungDiagrams n (M + 1 - n),
         MvPolynomial.aeval u (TauCeti.diagramSchurPoly n K μ) *
           MvPolynomial.aeval v (TauCeti.diagramSchurPoly n K μ))
       Filter.atTop (nhds (∏ i : Fin n, ∏ j : Fin n, (1 - u i * v j)⁻¹)) := by
-  have huv : ∀ i j, 1 - u i * v j ≠ 0 := fun i j h ↦ by
-    have hlt := hnorm i j; rw [(sub_eq_zero.mp h).symm, norm_one] at hlt; exact lt_irrefl 1 hlt
-  let x : ℤ → K := fun k ↦ if h : 1 ≤ k ∧ k ≤ (n : ℤ) then u ⟨(k - 1).toNat, by omega⟩ else 0
-  let y : ℤ → K := fun k ↦ if h : 1 ≤ k ∧ k ≤ (n : ℤ) then v ⟨(k - 1).toNat, by omega⟩ else 0
-  have hx0 : ∀ k : ℤ, (n : ℤ) + 1 ≤ k → x k = 0 := fun _ _ ↦ dite_eq_right_iff.mpr fun _ ↦ by omega
-  have hy0 : ∀ k : ℤ, (n : ℤ) + 1 ≤ k → y k = 0 := fun _ _ ↦ dite_eq_right_iff.mpr fun _ ↦ by omega
-  have hxv : ∀ i : Fin n, x ((i : ℤ) + 1) = u i := fun i ↦ by
-    have h1 : 1 ≤ (i : ℤ) + 1 ∧ (i : ℤ) + 1 ≤ (n : ℤ) := by omega
-    simp only [x, h1, and_self, ↓reduceDIte]; exact congrArg u (Fin.ext (by simp))
-  have hyv : ∀ j : Fin n, y ((j : ℤ) + 1) = v j := fun j ↦ by
-    have h1 : 1 ≤ (j : ℤ) + 1 ∧ (j : ℤ) + 1 ≤ (n : ℤ) := by omega
-    simp only [y, h1, and_self, ↓reduceDIte]; exact congrArg v (Fin.ext (by simp))
-  have hmat_lim : Filter.Tendsto
-      (fun M : ℕ ↦ Matrix.of fun i j : Fin n ↦
-        cauchyCutoffPathWeightSum n M x y (cauchyCutoffSource n M i) (cauchyCutoffTarget n M j))
-      Filter.atTop (nhds (Matrix.of fun i j : Fin n ↦ (1 - u i * v j)⁻¹)) :=
-    tendsto_pi_nhds.mpr fun i ↦ tendsto_pi_nhds.mpr fun j ↦ by
-      simpa [hxv i, hyv j] using cauchyCutoffPathWeightSum_tendsto_inv n x y hx0 hy0 i j
-        (by rw [hxv i, hyv j]; exact hnorm i j)
-  let Vprod : K := (∏ i : Fin n, ∏ j ∈ Finset.Ioi i, (u i - u j)) *
-    (∏ i : Fin n, ∏ j ∈ Finset.Ioi i, (v i - v j))
-  have hVne : Vprod ≠ 0 := mul_ne_zero
-    (Finset.prod_ne_zero_iff.mpr fun i _ ↦ Finset.prod_ne_zero_iff.mpr fun j hj ↦
-      sub_ne_zero.mpr fun h ↦ (Finset.mem_Ioi.mp hj).ne (hu h))
-    (Finset.prod_ne_zero_iff.mpr fun i _ ↦ Finset.prod_ne_zero_iff.mpr fun j hj ↦
-      sub_ne_zero.mpr fun h ↦ (Finset.mem_Ioi.mp hj).ne (hv h))
-  have hdiv_lim := ((Continuous.tendsto (continuous_id.matrix_det) _).comp hmat_lim).div_const Vprod
-  dsimp only [id_eq, Function.comp_def] at hdiv_lim
-  rw [show (Matrix.of fun i j : Fin n ↦ (1 - u i * v j)⁻¹).det / Vprod =
-      ∏ i : Fin n, ∏ j : Fin n, (1 - u i * v j)⁻¹ from
-    det_cauchyRecipMatrix_div_vandermonde u v huv hu hv] at hdiv_lim
-  refine hdiv_lim.congr' ?_
-  filter_upwards [Filter.eventually_ge_atTop n] with M hM
-  rw [det_cauchyCutoffPathWeightSum_eq_sum_youngDiagram n M x y hx0 hy0,
-    ite_eq_left_iff.mpr fun h ↦ absurd (by omega : n ≤ M + 1) h]
-  simp_rw [hxv, hyv]; exact mul_div_cancel_left₀ _ hVne
+  classical
+  suffices hD : Filter.Tendsto (fun D : ℕ ↦ ∑ μ ∈ boundedYoungDiagrams n D,
+      MvPolynomial.aeval u (TauCeti.diagramSchurPoly n K μ) *
+        MvPolynomial.aeval v (TauCeti.diagramSchurPoly n K μ))
+      Filter.atTop (nhds (∏ i : Fin n, ∏ j : Fin n, (1 - u i * v j)⁻¹)) from
+    hD.comp (Filter.tendsto_atTop_atTop.mpr fun b ↦ ⟨b + n, fun m hm ↦ by omega⟩)
+  by_cases hn0 : n = 0
+  · subst hn0
+    have hbot : ∀ D : ℕ, boundedYoungDiagrams 0 D = {⊥} := fun D ↦ by
+      ext μ; rw [Finset.mem_singleton, mem_boundedYoungDiagrams]
+      exact ⟨fun ⟨hcol, _⟩ ↦ YoungDiagram.eq_of_betaNumber_eq hcol (by simp) fun _ hi ↦
+          absurd hi (Nat.not_lt_zero _),
+        fun h ↦ h ▸ ⟨by simp, by simp⟩⟩
+    simp [hbot]
+  have hn : 0 < n := Nat.pos_of_ne_zero hn0
+  let P : ℕ → K := fun D ↦
+    ∏ p : Fin n × Fin n, ∑ k ∈ Finset.range (D + 1), (u p.1 * v p.2) ^ k
+  have hP_lim : Filter.Tendsto P Filter.atTop
+      (nhds (∏ i : Fin n, ∏ j : Fin n, (1 - u i * v j)⁻¹)) := by
+    rw [← Fintype.prod_prod_type (f := fun p : Fin n × Fin n ↦ (1 - u p.1 * v p.2)⁻¹)]
+    refine tendsto_finsetProd _ fun p _ ↦ ?_
+    have hne1 : u p.1 * v p.2 ≠ 1 := fun h ↦ by
+      have hlt := hnorm p.1 p.2; rw [h, norm_one] at hlt; exact lt_irrefl 1 hlt
+    have hgeom : ∀ D : ℕ, (∑ k ∈ Finset.range (D + 1), (u p.1 * v p.2) ^ k) =
+        (1 - (u p.1 * v p.2) ^ (D + 1)) * (1 - u p.1 * v p.2)⁻¹ := fun D ↦ by
+      rw [geom_sum_eq hne1, ← neg_div_neg_eq, neg_sub, neg_sub, div_eq_mul_inv]
+    have hpow := (tendsto_pow_atTop_nhds_zero_of_norm_lt_one (hnorm p.1 p.2)).comp
+      (Filter.tendsto_add_atTop_nat 1)
+    simpa [hgeom, sub_zero, one_mul] using
+      ((tendsto_const_nhds (x := (1 : K)).sub hpow).mul_const (1 - u p.1 * v p.2)⁻¹)
+  let S_deg : ℕ → K := fun D ↦ ∑ d ∈ Finset.range (D + 1),
+    MvPolynomial.aeval (fun p : Fin n × Fin n ↦ u p.1 * v p.2)
+      (MvPolynomial.hsymm (Fin n × Fin n) K d)
+  let S_YD : ℕ → K := fun D ↦ ∑ μ ∈ boundedYoungDiagrams n D,
+    MvPolynomial.aeval u (TauCeti.diagramSchurPoly n K μ) *
+      MvPolynomial.aeval v (TauCeti.diagramSchurPoly n K μ)
+  have herr1 := cauchy_prod_geom_sub_sum_hsymm_tendsto_zero hn u v hnorm
+  have hS_deg_eq : ∀ D : ℕ, S_deg D = ∑ μ ∈ (boundedYoungDiagrams n D).filter (fun μ ↦ μ.card ≤ D),
+      MvPolynomial.aeval u (TauCeti.diagramSchurPoly n K μ) *
+        MvPolynomial.aeval v (TauCeti.diagramSchurPoly n K μ) := fun D ↦ by
+    have hpart : ∀ d ∈ Finset.range (D + 1),
+        MvPolynomial.aeval (fun p : Fin n × Fin n ↦ u p.1 * v p.2)
+          (MvPolynomial.hsymm (Fin n × Fin n) K d) =
+        ∑ ν ∈ Finset.univ.filter (fun ν : d.Partition ↦
+            (YoungDiagram.ofPartition ν).colLen 0 ≤ n),
+          MvPolynomial.aeval u (TauCeti.diagramSchurPoly n K (YoungDiagram.ofPartition ν)) *
+            MvPolynomial.aeval v
+              (TauCeti.diagramSchurPoly n K (YoungDiagram.ofPartition ν)) := by
+      intro d _
+      rw [← cauchyIdentity_degree u v d, ← Finset.sum_filter_of_ne
+        (p := fun ν : d.Partition ↦ (YoungDiagram.ofPartition ν).colLen 0 ≤ n) fun ν _ hne ↦ by
+          by_contra hgt
+          exact hne (by simp [aeval_schurPoly_eq_diagram,
+            TauCeti.diagramSchurPoly_eq_zero_of_lt_colLen (not_le.mp hgt)])]
+      exact Finset.sum_congr rfl fun ν _ ↦ by simp only [aeval_schurPoly_eq_diagram]
+    dsimp only [S_deg]
+    rw [Finset.sum_congr rfl hpart, Finset.sum_sigma' (s := Finset.range (D + 1))
+      (t := fun d ↦ Finset.univ.filter (fun ν : d.Partition ↦
+        (YoungDiagram.ofPartition ν).colLen 0 ≤ n))
+      (f := fun _ ν ↦ MvPolynomial.aeval u
+          (TauCeti.diagramSchurPoly n K (YoungDiagram.ofPartition ν)) *
+        MvPolynomial.aeval v (TauCeti.diagramSchurPoly n K (YoungDiagram.ofPartition ν)))]
+    refine Finset.sum_bij (fun s _ ↦ YoungDiagram.ofPartition s.2)
+      (fun s hs ↦ ?_) (fun s₁ _ s₂ _ h ↦ ?_) (fun μ hμ ↦ ?_) (fun _ _ ↦ rfl)
+    · rw [Finset.mem_sigma, Finset.mem_range, Finset.mem_filter] at hs
+      rw [Finset.mem_filter, mem_boundedYoungDiagrams]
+      have hrc := rowLen_zero_le_card (YoungDiagram.ofPartition s.2)
+      rw [YoungDiagram.card_ofPartition] at hrc
+      exact ⟨⟨hs.2.2, by omega⟩, by rw [YoungDiagram.card_ofPartition]; omega⟩
+    · rcases s₁ with ⟨d₁, ν₁⟩
+      rcases s₂ with ⟨d₂, ν₂⟩
+      dsimp only at h
+      have hd : d₁ = d₂ := by
+        rw [← YoungDiagram.card_ofPartition ν₁, ← YoungDiagram.card_ofPartition ν₂, h]
+      subst hd
+      exact Sigma.ext rfl (heq_of_eq (YoungDiagram.ofPartition_injective h))
+    · rw [Finset.mem_filter, mem_boundedYoungDiagrams] at hμ
+      refine ⟨⟨μ.card, μ.toPartition rfl⟩,
+        Finset.mem_sigma.mpr ⟨Finset.mem_range.mpr (Nat.lt_succ_of_le hμ.2),
+          Finset.mem_filter.mpr ⟨Finset.mem_univ _, by
+            rw [YoungDiagram.ofPartition_toPartition rfl]; exact hμ.1.1⟩⟩,
+        YoungDiagram.ofPartition_toPartition rfl⟩
+  let F : ℕ → Finset YoungDiagram := fun D ↦ (boundedYoungDiagrams n D).filter (fun μ ↦ D < μ.card)
+  have herr2_raw := cauchy_tail_diagrams_tendsto_zero hn u v hnorm F
+    (fun D μ hμ ↦ by
+      rw [Finset.mem_filter, mem_boundedYoungDiagrams] at hμ
+      exact ⟨hμ.1.1, hμ.1.2, hμ.2⟩)
+    (fun D ↦ (Finset.card_filter_le _ _).trans (card_boundedYoungDiagrams_le n D))
+  have herr2 : Filter.Tendsto (fun D ↦ S_YD D - S_deg D) Filter.atTop (nhds 0) :=
+    herr2_raw.congr fun D ↦ by
+      dsimp only [S_YD, F]
+      rw [hS_deg_eq D, ← Finset.sum_filter_add_sum_filter_not (boundedYoungDiagrams n D)
+        (fun μ ↦ μ.card ≤ D)]
+      simp_rw [not_le, add_sub_cancel_left]
+  have hlim := (hP_lim.sub herr1).add herr2
+  simp only [sub_zero, add_zero] at hlim
+  exact hlim.congr fun D ↦ by dsimp [P, S_deg, S_YD]; ring
 
 /-- Concrete non-vacuity witness on `Fin 2` over `ℚ` at `u = (1/2, 1/3)`, `v = (1/2, 1/5)`:
 verifies the Cauchy determinant Vandermonde quotient `∏_{i, j} (1 - u_i v_j)⁻¹ = 40 / 21 ≠ 0`

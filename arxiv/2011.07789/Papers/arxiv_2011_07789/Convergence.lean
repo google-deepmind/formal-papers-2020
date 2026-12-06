@@ -16,21 +16,21 @@ public import Papers.arxiv_2011_07789.ImpulsiveLoad
 /-!
 # Perturbation Stability and Convergence for Fractional Impulsive Differential HVIs
 
-This module formalizes Section 4 (`\label{sec.4}`, lines 525–650 of `main.tex`) of
+This module formalizes Section 4 (lines 525–650 of `main.tex`) of
 Weng–Chen–Huang–O'Regan (`arXiv:2011.07789v1`), establishing unique solvability of the perturbed
-FIDHVIs (Theorem 4.1(i), `\label{hvpre5dl}`), the pointwise perturbed inclusion error estimate
-(`\label{e4.017}`), the impulsive fractional Gronwall state stability bound (`\label{la2.77aa}`),
+FIDHVIs (Theorem 4.1(i)), the pointwise perturbed inclusion error estimate
+(Eq. (17)), the impulsive fractional Gronwall state stability bound (Lemma 2.5),
 uniform a priori trajectory bounds, and convergence `(z_δ(t), y_δ(t)) → (z(t), y(t))` as `δ → 0⁺`
-(Theorem 4.1(ii), `\label{hvpre5dl,e4900}`).
+(Theorem 4.1(ii), Eq. (9)).
 
 ## Main declarations
 
 * `Papers.«arxiv-2011.07789».existsUnique_perturbed_fidhvi`,
   `Papers.«arxiv-2011.07789».existsUnique_perturbed_fidhvi_diff`: Theorem 4.1(i)
-  (`\label{hvpre5dl}`, line 560 of `main.tex`), unique mild and regularized Caputo differential
+  (line 560 of `main.tex`), unique mild and regularized Caputo differential
   solvability of the perturbed FIDHVI for every `δ > 0`.
 * `Papers.«arxiv-2011.07789».perturbed_inclusion_error_pointwise`: pointwise algebraic stability
-  estimate (`\label{e4.017}`) bounding `‖y - y_δ‖` in terms of `‖z - z_δ‖` and the Clarke
+  estimate (Eq. (17)) bounding `‖y - y_δ‖` in terms of `‖z - z_δ‖` and the Clarke
   subdifferential perturbation bound `E_δ` at `(t, y_δ)`.
 * `Papers.«arxiv-2011.07789».perturbationGronwallConst`,
   `Papers.«arxiv-2011.07789».perturbationGronwallConst_nonneg`,
@@ -45,19 +45,19 @@ uniform a priori trajectory bounds, and convergence `(z_δ(t), y_δ(t)) → (z(t
   `Papers.«arxiv-2011.07789».converges_perturbed_fidhvi_of_linear_trajectory_bound_impulsive`:
   convergence under trajectory-localized and linear-in-state perturbation bounds.
 * `Papers.«arxiv-2011.07789».converges_perturbed_fidhvi`: Theorem 4.1(ii)
-  (`\label{hvpre5dl,e4900}`), uniform convergence in `ImpulsiveCont` norm and pointwise
+  (Eq. (9)), uniform convergence in `ImpulsiveCont` norm and pointwise
   convergence on `[0, T]` as `δ → 0⁺`.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2011.07789v1`, Section 4 `\label{sec.4}`):
-  - Theorem 4.1(i) (`\label{hvpre5dl}`, line 560): `existsUnique_perturbed_fidhvi`,
+* `main.tex` (`arXiv:2011.07789v1`, Section 4):
+  - Theorem 4.1(i) (line 560): `existsUnique_perturbed_fidhvi`,
     `existsUnique_perturbed_fidhvi_diff`.
-  - Pointwise inclusion error (`\label{e4.017}`): `perturbed_inclusion_error_pointwise`.
+  - Pointwise inclusion error (Eq. (17)): `perturbed_inclusion_error_pointwise`.
   - State Gronwall bound (lines 622–639): `perturbationGronwallConst`,
     `perturbationGronwallConst_nonneg`, `perturbed_state_gronwall_bound`.
   - Parameter specialization (`(HO^*)` to `(HO)`, lines 548–552): `hypOStar_to_hypO`.
-  - Theorem 4.1(ii) (`\label{hvpre5dl,e4900}`, lines 561–564): `converges_perturbed_fidhvi`,
+  - Theorem 4.1(ii) (Eq. (9), lines 561–564): `converges_perturbed_fidhvi`,
     `converges_perturbed_fidhvi_of_trajectory_bound`,
     `converges_perturbed_fidhvi_of_linear_trajectory_bound`,
     `converges_perturbed_fidhvi_of_linear_trajectory_bound_impulsive`.
@@ -205,7 +205,7 @@ private lemma perturbed_inclusion_error_pointwise_of_lip
     rw [div_mul_eq_mul_div, ← add_div, le_div_iff₀' hgap]
     exact hlin
 
-/-- **Pointwise perturbed hemivariational inclusion error estimate (`\label{e4.017}`)**:
+/-- **Pointwise perturbed hemivariational inclusion error estimate (Eq. (17))**:
 if `y` solves `A(t, y) + N^* ∂_C J(t, N y) ∋ g(t, z)` and `y_δ` solves
 `A(t, y_δ) + N^* ∂_C J_δ(t, N y_δ) ∋ g(t, z_δ)` at `t ∈ [0, T]`, and
 `‖N^* θ - N^* θ_δ‖ ≤ E_δ` for all `θ ∈ ∂_C J(t, N y_δ)` and `θ_δ ∈ ∂_C J_δ(t, N y_δ)`, then
@@ -464,7 +464,7 @@ theorem perturbed_state_gronwall_bound
 
 end PerturbationBounds
 
-/-! ### 3. Theorem 4.1: Perturbed Well-Posedness and Convergence (`\label{hvpre5dl,e4900}`) -/
+/-! ### 3. Theorem 4.1: Perturbed Well-Posedness and Convergence (Eq. (9)) -/
 
 section Theorem41
 
@@ -485,10 +485,10 @@ theorem hypOStar_to_hypO
   obtain ⟨hc_lt, hsmall_frac⟩ := hδ_cond δ hδ
   exact (hypO_iff g).mpr ⟨hc_lt.trans hmA0_lt, hsmall_frac⟩
 
-/-- **Theorem 4.1(i) (`\label{hvpre5dl}`, line 560 of `main.tex`, mild formulation)**:
+/-- **Theorem 4.1(i) (line 560 of `main.tex`, mild formulation)**:
 under `(HA)`, `(Hf)`, `(HN)`, perturbed potential hypotheses `(HJ)` for `J_δ`, `(Hg)`, and
-`(HO^*)`, for every `δ > 0` the perturbed FIDHVI (`\label{e4.05}`) admits a unique mild solution
-`(z_δ, y_δ) : ImpulsiveCont g Z₁ × ImpulsiveCont g Z₂`. -/
+`(HO^*)`, for every `δ > 0` the perturbed FIDHVI (Eq. (5) of Section 4) admits a unique mild
+solution `(z_δ, y_δ) : ImpulsiveCont g Z₁ × ImpulsiveCont g Z₂`. -/
 theorem existsUnique_perturbed_fidhvi
     [CompleteSpace Z₁] [TopologicalSpace.SeparableSpace Z₂]
     (hrefl₂ : Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ Z₂))
@@ -504,10 +504,10 @@ theorem existsUnique_perturbed_fidhvi
       IsFIDHVIMildSolution κ z₀ Θ f A N (Jδ δ) gOp sol.1 sol.2 :=
   existsUnique_fidhvi hrefl₂ hreflY hA hf hN (hJδ δ hδ) hg (hypOStar_to_hypO hOStar hδ) Θ z₀
 
-/-- **Theorem 4.1(i) (`\label{hvpre5dl}`, line 560 of `main.tex`, regularized Caputo differential
-formulation)**: under `(HA)`, `(Hf)`, `(HN)`, perturbed potential hypotheses `(HJ)` for `J_δ`,
-`(Hg)`, and `(HO^*)`, for every `δ > 0` the perturbed FIDHVI (`\label{e4.05}`) admits a unique
-regularized Caputo differential solution `(z_δ, y_δ)`. -/
+/-- **Theorem 4.1(i) (line 560 of `main.tex`, regularized Caputo differential formulation)**:
+under `(HA)`, `(Hf)`, `(HN)`, perturbed potential hypotheses `(HJ)` for `J_δ`,
+`(Hg)`, and `(HO^*)`, for every `δ > 0` the perturbed FIDHVI (Eq. (5) of Section 4) admits a
+unique regularized Caputo differential solution `(z_δ, y_δ)`. -/
 theorem existsUnique_perturbed_fidhvi_diff
     [CompleteSpace Z₁] [TopologicalSpace.SeparableSpace Z₂]
     (hrefl₂ : Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ Z₂))
@@ -696,7 +696,7 @@ private lemma uniform_bound_perturbed_fidhvi_of_impulsiveLoad
 
 /-- **Uniform a priori trajectory bound for perturbed FIDHVI solutions**:
 when `m_Jδ δ ≤ m_J_sup` for all `δ > 0` and `(HO^*)` holds, any family `(z_δ, y_δ)` of mild
-solutions to the perturbed problems (`\label{e4.05}`) is uniformly bounded on `[0, T]`
+solutions to the perturbed problems (Eq. (5) of Section 4) is uniformly bounded on `[0, T]`
 independently of `δ > 0`. -/
 theorem uniform_bound_perturbed_fidhvi
     {κ p M₁ m_A m_g m_J_sup : ℝ} {φ : ℝ → ℝ} {d : Fin m → ℝ} {m_Jδ c_Jδ : ℝ → ℝ}
@@ -912,10 +912,10 @@ theorem converges_perturbed_fidhvi_of_linear_trajectory_bound
     ((hypg_iff g).mp hg).1 (isImpulsiveCont_of_continuousOn_Icc (((hypg_iff g).mp hg).2.1 0))
     ((hypg_iff g).mp hg).2.2 hO hOStar hC_lin hV_nn hV_tendsto hpert hsol hsol_δ
 
-/-- **Theorem 4.1(ii) (`\label{hvpre5dl,e4900}`)**: under `(HA)`, `(Hf)`, `(HI)`, `(HJ)`, `(Hg)`,
+/-- **Theorem 4.1(ii) (Eq. (9))**: under `(HA)`, `(Hf)`, `(HI)`, `(HJ)`, `(Hg)`,
 `(HO)`, and `(HJ^*)`, any family `(z_δ, y_δ)` of mild solutions to the perturbed FIDHVIs
-(`\label{e4.05}`) for `δ > 0` converges as `δ → 0⁺` to the mild solution `(z, y)` of Problem 2.1
-both uniformly in `ImpulsiveCont` norm and pointwise at every `t ∈ [0, T]` (`\label{e4900}`). -/
+(Eq. (5) of Section 4) for `δ > 0` converges as `δ → 0⁺` to the mild solution `(z, y)` of
+Problem 2.1 both uniformly in `ImpulsiveCont` norm and pointwise at every `t ∈ [0, T]`. -/
 theorem converges_perturbed_fidhvi
     {κ p M₁ m_A m_J c_J m_g : ℝ} {φ : ℝ → ℝ} {d : Fin m → ℝ}
     {Θ : Fin m → Z₁ → Z₁} {z₀ : Z₁}

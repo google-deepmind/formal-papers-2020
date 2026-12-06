@@ -77,22 +77,22 @@ boundary and solution profile when $\Omega$ is locally Lipschitz.
 ## Source correspondence
 
 * `FazioNTMFree2019.tex`, Section 2 (lines 98–137):
-  * `\label{gov-t1}`, `\label{l-bound-t1}`, `\label{r-bound-t1}`: `leftBoundaryEval`,
+  * Equations `(2.1)`–`(2.3)` (lines 101–103): `leftBoundaryEval`,
     `IsRightFreeBoundaryODESol`, `IsSecondOrderFreeBVPSol`.
-  * `\label{t1}`: `translateCoord`, `translateCoordEquiv`, `translateProfile`,
+  * Equation `(2.4)` (line 108): `translateCoord`, `translateCoordEquiv`, `translateProfile`,
     `translateProfileEquiv`, `IsRightFreeBoundaryODESol.translate`,
     `isRightFreeBoundaryODESol_translateProfile_iff`.
-  * `\label{eq:IVP}`, `\label{eq:evloc}`: `IsAuxBackwardIVPSol`, `secondOrderPhaseField`,
+  * Equations `(2.5)`–`(2.6)` (lines 114–121): `IsAuxBackwardIVPSol`, `secondOrderPhaseField`,
     `backwardPhaseField`, `isLocalForwardODESol_backward_of_isRightFreeBoundaryODESol`,
     `isRightFreeBoundaryODESol_of_isLocalForwardODESol_backward`.
-  * `\label{eq:mu}`, `\label{eq:freeb}`, `\label{eq:mics}`: `ntmSimilarityParam`,
+  * Equations `(2.7)`–`(2.9)` (lines 125–134): `ntmSimilarityParam`,
     `ntmFreeBoundary`, `ntmReconstructProfile`, `isSecondOrderFreeBVPSol_ntmReconstruct`,
     `ntmReconstruct_spec`, `isAuxBackwardIVPSol_of_isSecondOrderFreeBVPSol`,
     `exists_isSecondOrderFreeBVPSol_iff_exists_auxBackwardIVPSol`,
     `auxBackwardIVPSol_shift_eq`, `ntmReconstruct_independent_of_sStar`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Function Metric Set
 open scoped NNReal Pointwise Topology
@@ -104,7 +104,7 @@ namespace Papers.arxiv_2003_05485
 /-- Linear left-boundary differential functional $(u, v) \mapsto A_1 u + A_2 v$ evaluating the left
 boundary condition $A_1 u(0) + A_2 u'(0) = A_3$ and the backward event-locator condition
 $A_1 u^*(x_0^*) + A_2 \frac{\mathrm{d}u^*}{\mathrm{d}x^*}(x_0^*) = A_3$. -/
-def leftBoundaryEval (A₁ A₂ u v : ℝ) : ℝ :=
+@[expose] def leftBoundaryEval (A₁ A₂ u v : ℝ) : ℝ :=
   A₁ * u + A₂ * v
 
 /-- Defining equation for `leftBoundaryEval`. -/
@@ -119,7 +119,7 @@ lemma leftBoundaryEval_apply (A₁ A₂ u v : ℝ) :
 
 /-- One-parameter spatial translation $x \mapsto x + \mu$ mapping original coordinates $(x, s)$ to
 transformed coordinates $(x^*, s^*) = (x + \mu, s + \mu)$. -/
-def translateCoord (μ x : ℝ) : ℝ :=
+@[expose] def translateCoord (μ x : ℝ) : ℝ :=
   x + μ
 
 /-- Defining equation for `translateCoord`. -/
@@ -145,7 +145,7 @@ lemma translateCoord_sub (μ₁ μ₂ x : ℝ) :
   simp [sub_eq_add_neg, add_assoc]
 
 /-- Coordinate translation $x \mapsto x + \mu$ bundled as a bijection `ℝ ≃ ℝ`. -/
-def translateCoordEquiv (μ : ℝ) : ℝ ≃ ℝ :=
+@[expose] def translateCoordEquiv (μ : ℝ) : ℝ ≃ ℝ :=
   Equiv.addRight μ
 
 /-- Defining equation for `translateCoordEquiv`. -/
@@ -165,7 +165,7 @@ lemma translateCoordEquiv_symm_apply (μ xStar : ℝ) :
 
 /-- Pushforward of a scalar profile $u : \mathbb{R} \to \mathbb{R}$ along the translation
 $x^* = x + \mu$, defined by $u^*(x^*) = u(x^* - \mu)$ so that $u^*(x + \mu) = u(x)$. -/
-def translateProfile (μ : ℝ) (u : ℝ → ℝ) (xStar : ℝ) : ℝ :=
+@[expose] def translateProfile (μ : ℝ) (u : ℝ → ℝ) (xStar : ℝ) : ℝ :=
   u (xStar - μ)
 
 /-- Defining equation for `translateProfile`. -/
@@ -201,7 +201,7 @@ theorem translateProfile_cancel_neg (μ : ℝ) (u : ℝ → ℝ) :
   rw [← translateProfile_add, add_neg_cancel, translateProfile_zero]
 
 /-- Profile translation bundled as an additive group equivalence `(ℝ → ℝ) ≃+ (ℝ → ℝ)`. -/
-def translateProfileEquiv (μ : ℝ) : (ℝ → ℝ) ≃+ (ℝ → ℝ) where
+@[expose] def translateProfileEquiv (μ : ℝ) : (ℝ → ℝ) ≃+ (ℝ → ℝ) where
   toFun := translateProfile μ
   invFun := translateProfile (-μ)
   left_inv := translateProfile_neg_cancel μ
@@ -320,7 +320,7 @@ theorem derivWithin_Icc_subset {a b a' b' x : ℝ} {u : ℝ → ℝ}
 /-- Solution predicate on a non-degenerate closed interval $[a, b]$ ($a < b$) for the autonomous
 second-order ODE $u''(x) = \Omega(u(x), u'(x))$ on $(a, b)$ with right-endpoint Cauchy data
 $u(b) = B$ and $u'(b) = C$ (`derivWithin` on $[a, b]$ continuous up to both endpoints). -/
-def IsRightFreeBoundaryODESol (Ω : ℝ → ℝ → ℝ) (B C a b : ℝ) (u : ℝ → ℝ) : Prop :=
+@[expose] def IsRightFreeBoundaryODESol (Ω : ℝ → ℝ → ℝ) (B C a b : ℝ) (u : ℝ → ℝ) : Prop :=
   a < b ∧ DifferentiableOn ℝ u (Icc a b) ∧
     ContinuousOn (derivWithin u (Icc a b)) (Icc a b) ∧
     (∀ x ∈ Ioo a b, HasDerivAt (deriv u) (Ω (u x) (deriv u x)) x) ∧
@@ -483,7 +483,7 @@ theorem isRightFreeBoundaryODESol_translateProfile_iff
 /-- Solution predicate for the autonomous second-order free boundary value problem on $(0, s)$:
 $s > 0$, $u''(x) = \Omega(u(x), u'(x))$ on $(0, s)$, $A_1 u(0) + A_2 u'(0) = A_3$, $u(s) = B$,
 and $u'(s) = C$. -/
-def IsSecondOrderFreeBVPSol (Ω : ℝ → ℝ → ℝ) (A₁ A₂ A₃ B C s : ℝ) (u : ℝ → ℝ) : Prop :=
+@[expose] def IsSecondOrderFreeBVPSol (Ω : ℝ → ℝ → ℝ) (A₁ A₂ A₃ B C s : ℝ) (u : ℝ → ℝ) : Prop :=
   0 < s ∧ DifferentiableOn ℝ u (Icc 0 s) ∧
     ContinuousOn (derivWithin u (Icc 0 s)) (Icc 0 s) ∧
     (∀ x ∈ Ioo 0 s, HasDerivAt (deriv u) (Ω (u x) (deriv u x)) x) ∧
@@ -578,7 +578,7 @@ theorem isSecondOrderFreeBVPSol_of_hasDerivAt
 /-- Solution predicate for the auxiliary backward initial value problem integrated from a freely
 chosen terminal abscissa $s^*$ backwards to an event point $x_0^* < s^*$ with terminal Cauchy data
 $u^*(s^*) = B$ and $\frac{\mathrm{d}u^*}{\mathrm{d}x^*}(s^*) = C$. -/
-def IsAuxBackwardIVPSol (Ω : ℝ → ℝ → ℝ) (B C sStar x0Star : ℝ) (uStar : ℝ → ℝ) : Prop :=
+@[expose] def IsAuxBackwardIVPSol (Ω : ℝ → ℝ → ℝ) (B C sStar x0Star : ℝ) (uStar : ℝ → ℝ) : Prop :=
   IsRightFreeBoundaryODESol Ω B C x0Star sStar uStar
 
 /-- Defining equation for `IsAuxBackwardIVPSol`. -/
@@ -605,7 +605,7 @@ theorem IsAuxBackwardIVPSol.mono_left
 
 /-- Non-iterative TM similarity parameter $\mu = x_0^*$ recovered from the backward event point
 $x_0^*$. -/
-def ntmSimilarityParam (x0Star : ℝ) : ℝ :=
+@[expose] def ntmSimilarityParam (x0Star : ℝ) : ℝ :=
   x0Star
 
 /-- Defining equation for `ntmSimilarityParam`. -/
@@ -620,7 +620,7 @@ lemma ntmSimilarityParam_apply (x0Star : ℝ) :
 
 /-- Non-iterative TM free boundary $s = s^* - x_0^* = s^* - \mu$ recovered from the chosen terminal
 abscissa $s^*$ and backward event point $x_0^*$. -/
-def ntmFreeBoundary (sStar x0Star : ℝ) : ℝ :=
+@[expose] def ntmFreeBoundary (sStar x0Star : ℝ) : ℝ :=
   sStar - x0Star
 
 /-- Defining equation for `ntmFreeBoundary`. -/
@@ -645,7 +645,7 @@ theorem ntmFreeBoundary_pos_iff {sStar x0Star : ℝ} :
 
 /-- Non-iterative TM reconstructed solution profile $u(x) = u^*(x + x_0^*)$ obtained by translating
 the auxiliary IVP profile $u^*$ by $-\mu = -x_0^*$. -/
-def ntmReconstructProfile (x0Star : ℝ) (uStar : ℝ → ℝ) : ℝ → ℝ :=
+@[expose] def ntmReconstructProfile (x0Star : ℝ) (uStar : ℝ → ℝ) : ℝ → ℝ :=
   translateProfile (-x0Star) uStar
 
 /-- Defining equation for `ntmReconstructProfile`. -/
@@ -756,7 +756,7 @@ theorem exists_isSecondOrderFreeBVPSol_iff_exists_auxBackwardIVPSol
 
 /-- Forward first-order phase-space vector field $(u, v) \mapsto (v, \Omega(u, v))$ associated with
 the second-order autonomous ODE $u'' = \Omega(u, u')$. -/
-def secondOrderPhaseField (Ω : ℝ → ℝ → ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
+@[expose] def secondOrderPhaseField (Ω : ℝ → ℝ → ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
   (p.2, Ω p.1 p.2)
 
 /-- Defining equation for `secondOrderPhaseField`. -/
@@ -772,7 +772,7 @@ lemma secondOrderPhaseField_apply (Ω : ℝ → ℝ → ℝ) (p : ℝ × ℝ) :
 /-- Backward first-order phase-space vector field $(y_1, y_2) \mapsto (y_2, \Omega(y_1, -y_2))$
 governing backward integration $t = b - x$ with state $y_1(t) = u(b - t)$ and
 $y_2(t) = -u'(b - t)$. -/
-def backwardPhaseField (Ω : ℝ → ℝ → ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
+@[expose] def backwardPhaseField (Ω : ℝ → ℝ → ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
   (p.2, Ω p.1 (-p.2))
 
 /-- Defining equation for `backwardPhaseField`. -/
@@ -1039,7 +1039,7 @@ theorem ntmReconstruct_independent_of_sStar
 
 /-- Constant-acceleration right-hand side $\Omega(u, v) = 2$ used as an explicit closed-form
 benchmark for the non-iterative transformation method. -/
-def constAccelOmega : ℝ → ℝ → ℝ :=
+@[expose] def constAccelOmega : ℝ → ℝ → ℝ :=
   fun _ _ ↦ 2
 
 @[simp, grind =]
@@ -1049,7 +1049,7 @@ lemma constAccelOmega_apply (u v : ℝ) :
 
 /-- Closed-form auxiliary IVP profile $u^*(x^*) = (x^* - s^*)^2$ satisfying $u'' = 2$ with
 $u^*(s^*) = 0$ and $\frac{\mathrm{d}u^*}{\mathrm{d}x^*}(s^*) = 0$. -/
-def constAccelAuxProfile (sStar xStar : ℝ) : ℝ :=
+@[expose] def constAccelAuxProfile (sStar xStar : ℝ) : ℝ :=
   (xStar - sStar) ^ 2
 
 @[simp, grind =]

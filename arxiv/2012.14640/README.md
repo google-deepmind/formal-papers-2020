@@ -96,6 +96,68 @@ of numerical oscillations in Parabolic PDEs*, December 2020).
     all $\rho \ge 0$ and $0 \le u_i \le 1$ under the sharp threshold $a \le 1/2$ (proven tight by
     `erratum_case3_true_u1_lin_counterexample`).
 
+### 4. Section 3, Theorem 3 (Fundamental Theorem of Numerical Oscillations)
+
+- **Source location**: `FinalDraft.tex`, Section 3, Theorem 3 (lines 100–129).
+- **Formalization clarification**:
+  1. The theorem statement leaves *"numerical oscillations are absent"* informal, and the proof
+     (lines 124–128) explains that *"if $R(r\lambda_j) < 0$, solution components will oscillate as
+     they are being powered up unless $|a_j| = 0$"* in $\vec{u}_n - \overline{u} = \frac{2}{k+1}
+     \sum_{j=1}^k a_j R(r\lambda_j)^n \vec{x}_j$. The formalization defines
+     `Papers.arxiv_2012_14640.IsModalOscillationFree` non-circularly on arbitrary trajectories
+     `u : ℕ → Fin k → ℝ` as consecutive-step sign preservation of every DST mode coefficient
+     `0 ≤ dstCoeff k (u n - uBar) j * dstCoeff k (u (n + 1) - uBar) j`, and proves in
+     `isModalOscillationFree_iff_modeComponent_spatial_nonneg` and
+     `isModalOscillationFree_iff_modeComponent_dotProduct_nonneg` that this is equivalent to
+     consecutive-step sign preservation of every spatial eigenmode solution component
+     `dstModeComponent k (u n - uBar) j m` at every spatial node $m$.
+  2. Concrete `k = 3` witnesses demonstrate why neither naive spatial sign alternation nor
+     summed-trajectory temporal sign alternation can replace modal sign preservation:
+     - `spatial_sign_alternation_without_modal_oscillation_witness`: Backward Euler ($r = 1$)
+       with $u_0 = \vec{x}_2$ satisfies $\forall j, |a_j| R(r\lambda_j) \ge 0$ and
+       `IsModalOscillationFree`, yet $(u_n)_0 (u_n)_1 < 0$ at every step $n$.
+     - `summed_pointwise_positive_despite_modal_oscillation_witness`: Forward Euler ($r = 3/8$)
+       with $u_0 = 10\vec{x}_0 + \vec{x}_2$ violates $|a_2| R(r\lambda_2) \ge 0$ and
+       `IsModalOscillationFree`, yet $u_n(m) > 0$ (hence $(u_n)_m (u_{n+1})_m > 0$) at every grid
+       node $m$ and every step $n$.
+  3. The source proof assumes stability ($M^n \to 0$) to identify $\overline{u} = (I - M)^{-1}\vec{B}$;
+     `fundamental_theorem_numerical_oscillations` holds for any steady state $M \overline{u} + \vec{B} = \overline{u}$,
+     and `fundamental_theorem_numerical_oscillations_of_tendsto_pow_zero` specializes it under $M^n \to 0$.
+
+### 5. Section 3.2 (Crank–Nicolson Monotonicity Interval)
+
+- **Source location**: `FinalDraft.tex`, Section 3.2 (line 138).
+- **Note**: The source writes that the Crank–Nicolson eigenspectrum is increasing on $(-4, 0)$. As
+  a function of the scaled eigenvalue $x = r\lambda_j < 0$, $(1 + x/2)/(1 - x/2)$ is strictly
+  increasing on all of $(-\infty, 2)$ (`crankNicolsonEval_strictMonoOn`), yielding strict antitone
+  ordering in $j$ for every $r > 0$ (`strictAnti_crankNicolson_eig`).
+
+### 6. Section 4.1 and Table 1 (RK3/RK5 Rounding, Crank–Nicolson Parity, Reaction–Diffusion Sign)
+
+- **Source location**: `FinalDraft.tex`, Section 4.1 (lines 162–176) and Table 1 (lines 344–371).
+- **Notes**:
+  1. In Table 1 (lines 352, 355), the source prints 5-decimal values for RK3 (`0.39902`, `0.62819`)
+     and RK5 (`0.54515`, `0.80426`). The formalization defines the exact critical roots
+     `rk3NonnegCrit`, `rk3BalCrit`, `rk5NonnegCrit`, `rk5BalCrit` and proves strict 5-decimal
+     rational enclosures (`39901/100000 < rk3NonnegCrit < 39902/100000`,
+     `62818/100000 < rk3BalCrit < 62819/100000`, `54515/100000 < rk5NonnegCrit < 54516/100000`,
+     `80426/100000 < rk5BalCrit < 80427/100000`).
+  2. For Crank–Nicolson (lines 358, 369), $r \le 1$ (and $r \le 1 - \frac{1}{2}\rho\Delta t$) is
+     sharp over $[-4, 0]$ and for every odd grid size $k = 2m + 1$ (`crankNicolson_balanced_iff`,
+     `crankNicolson_balanced_odd_iff`), and sufficient for all $k$ (`crankNicolson_isBalancedEigSpectrum`).
+  3. For Forward Euler linear reaction–diffusion (line 366), the threshold
+     $r \le \frac{1}{4} - \frac{1}{4}\rho\Delta t$ requires the paper's standing $r \ge 0$
+     hypothesis (`forwardEuler_reactionDiffusion_nonneg_iff`).
+
+### 7. Appendix Theorem 4 (Eigenpairs of Rational Matrix Functions)
+
+- **Source location**: `FinalDraft.tex`, Appendix Theorem 4 (lines 240–280).
+- **Note**: The source statement assumes $B$ is invertible rather than invertibility of the
+  denominator matrix $q(B)$; invertibility of $B$ is neither required nor sufficient for $q(B)$ to
+  be invertible (e.g., $B = I$, $q(X) = X - 1$). The formalization assumes
+  `IsUnit (Polynomial.aeval B q)` directly (`mulVec_rationalStepMatrix_of_mulVec_eq_smul`,
+  `hasEigenvector_rationalStepMatrix`, `hasEigenvalue_rationalStepMatrix`).
+
 ## Source & Attribution
 
 - **Title**: Eigenvector decomposition to determine the existence, shape, and location of numerical oscillations in Parabolic PDEs
@@ -104,24 +166,19 @@ of numerical oscillations in Parabolic PDEs*, December 2020).
 - **Source**: [arXiv:2012.14640v1](https://arxiv.org/abs/2012.14640v1) (`arXiv:math.NA`, submitted 2020-12-29; staged TeX source `FinalDraft.tex`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0), [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/) (full legal code: [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode))
 - **Disclaimer of Warranties**: Per Section 5 of CC BY 4.0, the source work and this formalization are provided as-is and without warranties of any kind.
-- **Modifications / Adaptation Notice**: All Lean 4 modules (`Papers/arxiv_2012_14640.lean` and `Papers/arxiv_2012_14640/*.lean`) and accompanying documentation (`README.md`) are an AI-generated formalization adapted from the source preprint. Mathematical definitions, theorems, and proofs were translated and formalized in Lean 4, with repaired statements and counterexamples added for discrepancies documented in `## Formalization Notes`. No endorsement by or affiliation with the original authors or copyright holders is implied.
+- **Modifications / Adaptation Notice**: All Lean 4 modules (`Papers/arxiv_2012_14640/*.lean`) and accompanying documentation (`README.md`) are an AI-generated formalization adapted from the source preprint. Mathematical definitions, theorems, and proofs were translated and formalized in Lean 4, with repaired statements and counterexamples added for discrepancies documented in `## Formalization Notes`. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
 - **Coverage**: All formal mathematical definitions, lemmas, theorems, corollaries, spectral bounds, and analytical table entries in `FinalDraft.tex` (Sections 2.1–2.3, Section 3, Sections 4.1–4.3, Appendix, Table 1, and Table 2) are formalized, together with concrete `k = 2` and `k = 3` numerical-scheme witnesses. Qualitative discussion and figure descriptions in Sections 4.2, 4.4, 4.5, and 5 (numerical plots in Figures 1–5) are outside formal theorem scope; Section 4.2's phenomenon is backed by rigorous `k = 3` Forward Euler theorems (`forwardEuler_three_half_demonstration_witness`, `forwardEuler_three_decay_dominance_witness`).
-- **Formalization Notes**:
-  - In Table 1 (lines 352, 355), the source prints 5-decimal values for RK3 (`0.39902`, `0.62819`) and RK5 (`0.54515`, `0.80426`). The formalization defines the exact critical roots `rk3NonnegCrit`, `rk3BalCrit`, `rk5NonnegCrit`, `rk5BalCrit` and proves strict 5-decimal rational enclosures (`39901/100000 < rk3NonnegCrit < 39902/100000`, `62818/100000 < rk3BalCrit < 62819/100000`, `54515/100000 < rk5NonnegCrit < 54516/100000`, `80426/100000 < rk5BalCrit < 80427/100000`).
-  - Appendix Theorem 4 requires invertibility of the denominator matrix $q(B)$ (tacit well-definedness of $q^{-1}(B)$); invertibility of $B$ itself is not needed.
-  - See `## Formalization Notes` for verified statement and proof discrepancies in Appendix Corollary 6.1 and Table 2.
 
 ## Module Architecture
 
 | Module | Contents |
 |:--- |:--- |
-| [Papers/arxiv_2012_14640.lean](Papers/arxiv_2012_14640/) | Root umbrella re-exporting all five paper modules |
 | [Toeplitz.lean](Papers/arxiv_2012_14640/Toeplitz.lean) | Central difference $O(\Delta x^2)$ consistency, $T_0$, eigenvalues $\lambda_j$, sine matrix $S$, Lemmas 1 and 2 |
 | [RationalSchemes.lean](Papers/arxiv_2012_14640/RationalSchemes.lean) | Appendix Theorem 4, semi-discrete ODE exponential, affine stepping, Taylor–RK polynomials, implicit denominator invertibility |
-| [Oscillations.lean](Papers/arxiv_2012_14640/Oscillations.lean) | Discrete finite sine transform, spectral expansion, Theorem 3 (Fundamental Theorem of Numerical Oscillations), even-RK/BE positivity, odd-RK/CN antitone oscillation shape |
+| [Oscillations.lean](Papers/arxiv_2012_14640/Oscillations.lean) | Discrete finite sine transform, modal components `dstModeComponent`, spectral expansion, Theorem 3 (FTNO), non-equivalence witnesses, even-RK/BE positivity, odd-RK/CN antitone oscillation shape |
 | [BalancedCondition.lean](Papers/arxiv_2012_14640/BalancedCondition.lean) | Balanced eigenvalue condition, envelope dominance and decay, all 12 Table 1 thresholds (FE, RK3, RK5, CN), Section 4.2 `k = 3` witnesses |
 | [NonlinearStability.lean](Papers/arxiv_2012_14640/NonlinearStability.lean) | Lemma 5, Theorem 6, Table 2 derivatives, Corollary 6.1 counterexamples & adjusted formulations |
 
@@ -134,8 +191,8 @@ of numerical oscillations in Parabolic PDEs*, December 2020).
 | Sec. 2.2, Lemma 1 (lines 55–67) | $S^T S = \frac{k+1}{2} I$ and $S^{-1} = \frac{2}{k+1} S$ | `Papers.arxiv_2012_14640.sineEigMatrix_transpose_mul_self`, `isSymm_sineEigMatrix`, `sineEigMatrix_inv` |
 | Sec. 2.2, Lemma 2 (lines 70–78) | Column-reversal symmetry $S_{n,j} = (-1)^{n+1} S_{n, k+1-j}$ | `Papers.arxiv_2012_14640.discreteSineMode_rev`, `sineEigMatrix_rev`, `sineEigMatrix_rev_pow` |
 | Sec. 2.3 (lines 80–97) | Semi-discrete ODE $e^{tA} u_0$, FE/RK/BE/CN schemes | `Papers.arxiv_2012_14640.hasDerivAt_exp_smul_mulVec`, `exp_smul_step_mulVec`, `taylorPoly`, `backwardEulerDenom`, `crankNicolsonNum`, `crankNicolsonDenom` |
-| Sec. 3, Eq. (1) (lines 106–125) | Affine steady state $(I - M)^{-1} B$ & sine expansion | `Papers.arxiv_2012_14640.affineStepSeq_eq_pow_sub_steady_of_isUnit`, `isUnit_one_sub_of_tendsto_pow_zero`, `eq_sum_smul_dstCoeff`, `affineStepSeq_rational_spectral_expansion` |
-| Sec. 3, Theorem 3 (lines 100–129) | Fundamental Theorem of Numerical Oscillations | `Papers.arxiv_2012_14640.IsModalOscillationFree`, `fundamental_theorem_numerical_oscillations`, `fundamental_theorem_numerical_oscillations_of_tendsto_pow_zero`, `modal_oscillation_alternates_of_neg` |
+| Sec. 3, Eq. (1) (lines 106–125) | Affine steady state $(I - M)^{-1} B$ & sine expansion | `Papers.arxiv_2012_14640.affineStepSeq_eq_pow_sub_steady_of_isUnit`, `isUnit_one_sub_of_tendsto_pow_zero`, `eq_sum_smul_dstCoeff`, `dstModeComponent`, `sum_dstModeComponent_eq`, `affineStepSeq_rational_spectral_expansion` |
+| Sec. 3, Theorem 3 (lines 100–129) | Fundamental Theorem of Numerical Oscillations | `Papers.arxiv_2012_14640.IsModalOscillationFree`, `isModalOscillationFree_iff_modeComponent_spatial_nonneg`, `fundamental_theorem_numerical_oscillations`, `fundamental_theorem_numerical_oscillations_of_tendsto_pow_zero`, `modal_oscillation_alternates_of_neg`, `spatial_sign_alternation_without_modal_oscillation_witness`, `summed_pointwise_positive_despite_modal_oscillation_witness` |
 | Sec. 3.1 (lines 132–136) | Even-order RK & Backward Euler positive spectrum | `Papers.arxiv_2012_14640.taylorPoly_even_pos`, `backwardEulerEval_pos`, `isModalOscillationFree_even_taylorRK`, `isModalOscillationFree_backwardEuler` |
 | Sec. 3.2 (lines 137–141) | Increasing symbols & high-frequency oscillation suffix | `Papers.arxiv_2012_14640.taylorPoly_odd_strictMono`, `crankNicolsonEval_strictMonoOn`, `strictAnti_odd_taylorRK_eig`, `strictAnti_crankNicolson_eig`, `odd_taylorRK_eig_neg_suffix`, `crankNicolson_eig_neg_suffix` |
 | Sec. 4.1 (lines 143–158) | Balanced eigenvalue condition & envelope decay dominance | `Papers.arxiv_2012_14640.IsBalancedEigSpectrum`, `IsBalancedAmplitude`, `IsBalancedEigenvalueCond`, `balanced_mode_pair_identity`, `balanced_term_abs_le`, `balanced_relative_amplitude_tendsto_zero` |

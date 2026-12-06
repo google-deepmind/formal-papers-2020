@@ -25,7 +25,7 @@ import Mathlib.Tactic.Ring
 import TauCeti.Analysis.Convex.Differentiability
 
 /-!
-# Explicit Heun Equivalence, Strict-Saddle Dichotomy, Errata Counterexamples, and 2D Witnesses
+# Explicit Heun Equivalence, Strict-Saddle Dichotomy, Discrepancy Counterexamples, and 2D Witnesses
 
 This module completes the formalization of `arXiv:2012.02387v1` on top of
 `Papers.arxiv_2012_02387.Convergence` and `Papers.arxiv_2012_02387.QuadraticForm`:

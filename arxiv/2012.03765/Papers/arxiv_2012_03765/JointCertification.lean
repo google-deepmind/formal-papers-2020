@@ -40,7 +40,7 @@ Jinyuan Jia, Yupei Liu, Xiaoyu Cao, and Neil Zhenqiang Gong,
   ordering-free sorted variant (`rnn_joint_group_certification_sorted`).
   (A concrete counterexample showing that the literal tie-unadjusted ordering of Equation (4),
   is insufficient is proved in `Witnesses.lean`.)
-- **Theorem 4** (`\label{joint_dataset_aggregate_opt}`, Appendix C): weighted-average
+- **Theorem 4** (Section 3.2, Eq. (6), Appendix C): weighted-average
   aggregation of group certified accuracy bounds over any partition of `D_te` into disjoint
   groups (`joint_certification_aggregate`, `rnn_joint_certification`,
   `rnn_joint_certification_ordered`).
@@ -59,6 +59,140 @@ public section
 namespace Papers.arxiv_2012_03765
 
 /-! ### Joint Misclassification Cost and Optimization Index -/
+
+/-- Tie-adjusted margin sort key `(s_a - s_b + I(a > b)) · I(a = y)` for an arbitrary neighborhood
+map `N : Multiset (X × L) → X → Multiset (X × L)`. -/
+noncomputable def tieAdjustedCorrectMarginOf {X L : Type*}
+    [Fintype L] [LinearOrder L] [Nontrivial L]
+    (N : Multiset (X × L) → X → Multiset (X × L))
+    (D_tr : Multiset (X × L)) (p : X × L) : ℤ :=
+  if majorityVote (N D_tr p.1) = p.2 then
+    (voteCount (N D_tr p.1) (majorityVote (N D_tr p.1)) : ℤ) -
+      (voteCount (N D_tr p.1) (runnerUpLabel (N D_tr p.1)) : ℤ) +
+      if runnerUpLabel (N D_tr p.1) < majorityVote (N D_tr p.1) then 1 else 0
+  else 0
+
+/-- Evaluation formula for `tieAdjustedCorrectMarginOf`. -/
+theorem tieAdjustedCorrectMarginOf_eq {X L : Type*}
+    [Fintype L] [LinearOrder L] [Nontrivial L]
+    (N : Multiset (X × L) → X → Multiset (X × L))
+    (D_tr : Multiset (X × L)) (p : X × L) :
+    tieAdjustedCorrectMarginOf N D_tr p =
+      if majorityVote (N D_tr p.1) = p.2 then
+        (voteCount (N D_tr p.1) (majorityVote (N D_tr p.1)) : ℤ) -
+          (voteCount (N D_tr p.1) (runnerUpLabel (N D_tr p.1)) : ℤ) +
+          if runnerUpLabel (N D_tr p.1) < majorityVote (N D_tr p.1) then 1 else 0
+      else 0 := by
+  rfl
+
+/-- Theorem 3 per-example joint misclassification cost
+`max(s_a - s_b - e + I(a > b), 0) · I(a = y)` for an arbitrary neighborhood map `N`. -/
+noncomputable def jointMisclassCostOf {X L : Type*}
+    [Fintype L] [LinearOrder L] [Nontrivial L]
+    (N : Multiset (X × L) → X → Multiset (X × L))
+    (D_tr : Multiset (X × L)) (e : ℕ) (p : X × L) : ℤ :=
+  if majorityVote (N D_tr p.1) = p.2 then
+    max ((voteCount (N D_tr p.1) (majorityVote (N D_tr p.1)) : ℤ) -
+      (voteCount (N D_tr p.1) (runnerUpLabel (N D_tr p.1)) : ℤ) -
+      (e : ℤ) +
+      if runnerUpLabel (N D_tr p.1) < majorityVote (N D_tr p.1) then 1 else 0) 0
+  else 0
+
+/-- `jointMisclassCostOf` equals `max (tieAdjustedCorrectMarginOf - e) 0`. -/
+theorem jointMisclassCostOf_eq_max_sub {X L : Type*}
+    [Fintype L] [LinearOrder L] [Nontrivial L]
+    (N : Multiset (X × L) → X → Multiset (X × L))
+    (D_tr : Multiset (X × L)) (e : ℕ) (p : X × L) :
+    jointMisclassCostOf N D_tr e p = max (tieAdjustedCorrectMarginOf N D_tr p - (e : ℤ)) 0 := by
+  unfold jointMisclassCostOf tieAdjustedCorrectMarginOf
+  by_cases hp : majorityVote (N D_tr p.1) = p.2
+  · simp only [hp, ↓reduceIte]
+    congr 1
+    omega
+  · simp only [hp, ↓reduceIte]
+    exact (max_eq_right (sub_nonpos.mpr (Int.natCast_nonneg e))).symm
+
+/-- Optimal index `w = argmin_{w' ≥ 1} w'` subject to `∑_{i=w'}^m jointMisclassCostOf(U_i) ≤ e`
+for an arbitrary neighborhood map `N`. -/
+noncomputable def jointOptIndexOf {X L : Type*}
+    [Fintype L] [LinearOrder L] [Nontrivial L]
+    (N : Multiset (X × L) → X → Multiset (X × L))
+    (D_tr : Multiset (X × L)) (U : List (X × L)) (e : ℕ) : ℕ :=
+  sInf { w' : ℕ | 1 ≤ w' ∧
+    (∑ i : Fin U.length with w' ≤ i.val + 1, jointMisclassCostOf N D_tr e U[i]) ≤ (e : ℤ) }
+
+private lemma jointOptIndexOf_feasible_length_add_one {X L : Type*}
+    [Fintype L] [LinearOrder L] [Nontrivial L]
+    (N : Multiset (X × L) → X → Multiset (X × L))
+    (D_tr : Multiset (X × L)) (U : List (X × L)) (e : ℕ) :
+    U.length + 1 ∈ { w' : ℕ | 1 ≤ w' ∧
+      (∑ i : Fin U.length with w' ≤ i.val + 1,
+        jointMisclassCostOf N D_tr e U[i]) ≤ (e : ℤ) } := by
+  refine ⟨by omega, ?_⟩
+  have hemp : (Finset.univ.filter fun i : Fin U.length ↦ U.length + 1 ≤ i.val + 1) = ∅ := by
+    ext i
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.notMem_empty, iff_false]
+    omega
+  rw [hemp, Finset.sum_empty]
+  exact Int.natCast_nonneg e
+
+/-- `jointOptIndexOf` satisfies `1 ≤ w` and the tail-sum feasibility constraint of Equation (5). -/
+theorem jointOptIndexOf_spec {X L : Type*}
+    [Fintype L] [LinearOrder L] [Nontrivial L]
+    (N : Multiset (X × L) → X → Multiset (X × L))
+    (D_tr : Multiset (X × L)) (U : List (X × L)) (e : ℕ) :
+    1 ≤ jointOptIndexOf N D_tr U e ∧
+      (∑ i : Fin U.length with jointOptIndexOf N D_tr U e ≤ i.val + 1,
+        jointMisclassCostOf N D_tr e U[i]) ≤ (e : ℤ) :=
+  Nat.sInf_mem ⟨U.length + 1, jointOptIndexOf_feasible_length_add_one N D_tr U e⟩
+
+/-- Minimality of `jointOptIndexOf`: any feasible `w' ≥ 1` satisfies `jointOptIndexOf ≤ w'`. -/
+theorem jointOptIndexOf_le_of_feasible {X L : Type*}
+    [Fintype L] [LinearOrder L] [Nontrivial L]
+    (N : Multiset (X × L) → X → Multiset (X × L))
+    (D_tr : Multiset (X × L)) (U : List (X × L)) (e : ℕ) {w' : ℕ}
+    (hw1 : 1 ≤ w')
+    (hsum : (∑ i : Fin U.length with w' ≤ i.val + 1,
+      jointMisclassCostOf N D_tr e U[i]) ≤ (e : ℤ)) :
+    jointOptIndexOf N D_tr U e ≤ w' :=
+  Nat.sInf_le ⟨hw1, hsum⟩
+
+/-- Characterization of `jointOptIndexOf` by feasibility at `w` and infeasibility below `w`. -/
+theorem jointOptIndexOf_eq_of_bounds {X L : Type*}
+    [Fintype L] [LinearOrder L] [Nontrivial L]
+    (N : Multiset (X × L) → X → Multiset (X × L))
+    (D_tr : Multiset (X × L)) (U : List (X × L)) (e : ℕ) {w : ℕ}
+    (hw1 : 1 ≤ w)
+    (hfeas : (∑ i : Fin U.length with w ≤ i.val + 1,
+      jointMisclassCostOf N D_tr e U[i]) ≤ (e : ℤ))
+    (hinfeas : ∀ w' : ℕ, 1 ≤ w' → w' < w →
+      (e : ℤ) < ∑ i : Fin U.length with w' ≤ i.val + 1,
+        jointMisclassCostOf N D_tr e U[i]) :
+    jointOptIndexOf N D_tr U e = w := by
+  apply le_antisymm
+  · exact jointOptIndexOf_le_of_feasible N D_tr U e hw1 hfeas
+  · by_contra hlt
+    push Not at hlt
+    have hspec := jointOptIndexOf_spec N D_tr U e
+    have hbad := hinfeas (jointOptIndexOf N D_tr U e) hspec.1 hlt
+    omega
+
+/-- The Theorem 3 joint certification group formula `(w - 1) / |U|` for an arbitrary neighborhood
+map `N`. -/
+noncomputable def jointGroupLowerBoundOf {X L : Type*}
+    [Fintype L] [LinearOrder L] [Nontrivial L]
+    (N : Multiset (X × L) → X → Multiset (X × L))
+    (D_tr : Multiset (X × L)) (U : List (X × L)) (e : ℕ) : ℝ :=
+  ((jointOptIndexOf N D_tr U e - 1 : ℕ) : ℝ) / (U.length : ℝ)
+
+/-- Ratio formula for `jointGroupLowerBoundOf`. -/
+theorem jointGroupLowerBoundOf_eq_div {X L : Type*}
+    [Fintype L] [LinearOrder L] [Nontrivial L]
+    (N : Multiset (X × L) → X → Multiset (X × L))
+    (D_tr : Multiset (X × L)) (U : List (X × L)) (e : ℕ) :
+    jointGroupLowerBoundOf N D_tr U e =
+      ((jointOptIndexOf N D_tr U e - 1 : ℕ) : ℝ) / (U.length : ℝ) := by
+  rfl
 
 /-- Literal margin sort key `(s_a - s_b) · I(a = y)` from Equation (4) of `arXiv:2012.03765`,
 without the tie-breaking indicator
@@ -175,7 +309,7 @@ theorem lt_jointMisclassCost_iff {X L : Type*} [PseudoMetricSpace X]
     omega
 
 /-- Optimal index `w = argmin_{w' ≥ 1} w'` subject to `∑_{i=w'}^m jointMisclassCost(U_i) ≤ e`
-(Equation (5), `\label{optimizationw}` of `arXiv:2012.03765`). -/
+(Theorem 3, Equation (5) of `arXiv:2012.03765`). -/
 noncomputable def jointOptIndex {X L : Type*} [PseudoMetricSpace X]
     [Fintype L] [LinearOrder L] [Nontrivial L]
     (r : ℝ) (D_tr : Multiset (X × L)) (U : List (X × L)) (e : ℕ) : ℕ :=
@@ -491,7 +625,7 @@ private lemma correctCount_coe_list {X L : Type*} [DecidableEq L]
 /-! ### Theorem 3: Group Joint Certification for rNN -/
 
 /-- **Theorem 3 (rNN group joint certification — sharp antitone-cost form)**
-(`\label{nn_certified_theorem_opt}` of `arXiv:2012.03765`): for any group `U` of testing examples
+(Section 3.2, Equations (4)–(5) of `arXiv:2012.03765`): for any group `U` of testing examples
 with pairwise distinct rNN predicted labels ordered so that `jointMisclassCost` is non-increasing,
 the certified accuracy of rNN on `U` at poisoning size `e` is at least `(w - 1) / |U|`. -/
 theorem rnn_joint_group_certification_of_antitone_cost {X L : Type*} [PseudoMetricSpace X]
@@ -552,7 +686,7 @@ theorem rnn_joint_group_certification_of_antitone_cost {X L : Type*} [PseudoMetr
   exact div_le_accuracy (rnnPredict r) D_tr' (U : Multiset (X × L)) (Nat.cast_le.mpr hbound_nat)
 
 /-- **Theorem 3 (rNN group joint certification — repaired Equation (4) ordering)**
-(`\label{nn_certified_theorem_opt}` of `arXiv:2012.03765`): for any group `U` of testing examples
+(Section 3.2, Equations (4)–(5) of `arXiv:2012.03765`): for any group `U` of testing examples
 with pairwise distinct rNN predicted labels ordered in non-increasing tie-adjusted margin
 `(s_{a_i} - s_{b_i} + I(a_i > b_i)) · I(a_i = y_i)`, the certified accuracy of rNN on `U` at
 poisoning size `e` is at least `(w - 1) / |U|`. -/
@@ -647,7 +781,7 @@ theorem rnn_joint_group_certification_sorted {X L : Type*} [PseudoMetricSpace X]
 
 /-! ### Theorem 4: Dataset Joint Certification -/
 
-/-- **Theorem 4 (abstract aggregation)** (`\label{joint_dataset_aggregate_opt}`, Appendix C of
+/-- **Theorem 4 (abstract aggregation)** (Section 3.2, Eq. (6), Appendix C of
 `arXiv:2012.03765`): if `D_te` is partitioned into `lam` disjoint groups `U 0, ..., U (lam - 1)`
 and `μ j` lower-bounds `CA(e)` on group `U j`, then the size-weighted average of `μ j` lower-bounds
 `CA(e)` on `D_te`. -/
@@ -680,7 +814,7 @@ theorem joint_certification_aggregate {X L : Type*} [DecidableEq L]
     simpa only [Multiset.coe_card] using hmul
 
 /-- **Theorem 4 (Joint Certification for rNN — general partition)**
-(`\label{joint_dataset_aggregate_opt}`, Equation (6) of `arXiv:2012.03765`): given any partition
+(Section 3.2, Equation (6) of `arXiv:2012.03765`): given any partition
 of `D_te` into `lam` disjoint groups each having pairwise distinct rNN predicted labels, the
 weighted average of the Theorem 3 group bounds lower-bounds `CA(e)` on `D_te`. -/
 theorem rnn_joint_certification {X L : Type*} [PseudoMetricSpace X]
@@ -698,7 +832,7 @@ theorem rnn_joint_certification {X L : Type*} [PseudoMetricSpace X]
     (fun j ↦ rnn_joint_group_certification_sorted r D_tr (U j) e (hdistinct j))
 
 /-- **Theorem 4 (Joint Certification for rNN — pre-ordered groups)**
-(`\label{joint_dataset_aggregate_opt}` of `arXiv:2012.03765`): version in which each group `U j`
+(Section 3.2, Equation (6) of `arXiv:2012.03765`): version in which each group `U j`
 is already ordered in non-increasing tie-adjusted margin, invoking Theorem 3 directly without
 re-sorting. -/
 theorem rnn_joint_certification_ordered {X L : Type*} [PseudoMetricSpace X]

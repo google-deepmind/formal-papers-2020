@@ -51,7 +51,7 @@ Formalization of Section 5 (Remarks, *Factorial Schur polynomials*, lines 262–
   on line 267.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2003_09215
 
@@ -61,7 +61,7 @@ section FallingFactorial
 
 /-- The shifted falling factorial `(y | a)^k = ∏ r ∈ Finset.range k, (y - a r)` for a
 `0`-indexed parameter sequence `a : ℕ → R`. -/
-def fallingFactorialShift {R : Type*} [CommRing R] (y : R) (a : ℕ → R) (k : ℕ) : R :=
+@[expose] def fallingFactorialShift {R : Type*} [CommRing R] (y : R) (a : ℕ → R) (k : ℕ) : R :=
   ∏ r ∈ Finset.range k, (y - a r)
 
 theorem fallingFactorialShift_def {R : Type*} [CommRing R] (y : R) (a : ℕ → R) (k : ℕ) :
@@ -84,7 +84,7 @@ theorem fallingFactorialShift_zero_seq {R : Type*} [CommRing R] (y : R) (k : ℕ
 
 /-- `1`-indexed shifted falling factorial `(y | a)_1^k = ∏ r ∈ Finset.Icc 1 k, (y - a r)`,
 matching the paper's `(y | a)^k = (y - a_1) ⋯ (y - a_k)`. -/
-def fallingFactorialShift₁ {R : Type*} [CommRing R] (y : R) (a : ℤ → R) (k : ℕ) : R :=
+@[expose] def fallingFactorialShift₁ {R : Type*} [CommRing R] (y : R) (a : ℤ → R) (k : ℕ) : R :=
   ∏ r ∈ Finset.Icc (1 : ℤ) k, (y - a r)
 
 theorem fallingFactorialShift₁_def {R : Type*} [CommRing R] (y : R) (a : ℤ → R) (k : ℕ) :
@@ -122,7 +122,7 @@ section FactorialSchurDefinition
 /-- The **factorial Schur polynomial** `S_μ(x | a)` in `n` variables `x : Fin n → R` with
 factorial parameters `a : ℕ → R`, defined as the sum over bounded semistandard Young tableaux
 `T : TauCeti.BoundedSSYT n μ` of `∏ c ∈ μ.cells.attach, (x ⟨T.1 c.1.1 c.1.2, ...⟩ - ...)`. -/
-noncomputable def factorialSchurPoly {n : ℕ} {R : Type*} [CommRing R] (μ : YoungDiagram)
+@[expose] noncomputable def factorialSchurPoly {n : ℕ} {R : Type*} [CommRing R] (μ : YoungDiagram)
     (x : Fin n → R) (a : ℕ → R) : R :=
   ∑ T : TauCeti.BoundedSSYT n μ,
     ∏ c ∈ μ.cells.attach,
@@ -183,16 +183,16 @@ section FactorialWeight
 
 /-- The Section 5 specialization of `mainWeight` obtained by setting `x_{n + k} = a_k` for
 `k ≥ 1` (`j > n`) and keeping `x_j` for `1 ≤ j ≤ n`. -/
-def factorialSchurWeight {R : Type*} [Ring R] (n : ℕ) (x a : ℤ → R) : ℤ × ℤ → ℤ × ℤ → R :=
+@[expose] def factorialSchurWeight {R : Type*} [Ring R] (n : ℕ) (x a : ℤ → R) : ℤ × ℤ → ℤ × ℤ → R :=
   mainWeight fun k : ℤ ↦ if k ≤ n then x k else a (k - n)
 
 theorem factorialSchurWeight_def {R : Type*} [Ring R] (n : ℕ) (x a : ℤ → R) :
     factorialSchurWeight n x a =
       mainWeight fun k : ℤ ↦ if k ≤ n then x k else a (k - n) := rfl
 
-/-- Specialization of  for `factorialSchurWeight`: for `m ≥ 1` and
-`t ≤ n`, the total path weight from `(1, t)` to `(m, n)` equals the `1`-indexed shifted falling
-factorial `(x t | a)_1^{m - 1}`. -/
+/-- Specialization of Corollary 4 (`Corollaryoflemma`) for `factorialSchurWeight`: for `m ≥ 1`
+and `t ≤ n`, the total path weight from `(1, t)` to `(m, n)` equals the `1`-indexed shifted
+falling factorial `(x t | a)_1^{m - 1}`. -/
 theorem latticePathWeightSum_factorialSchurWeight_one_t {R : Type*} [CommRing R] (n : ℕ)
     (x a : ℤ → R) {m t : ℤ} (hm : 1 ≤ m) (htn : t ≤ n) :
     latticePathWeightSum (factorialSchurWeight n x a) (1, t) (m, n) =
@@ -225,7 +225,7 @@ theorem latticePathWeightSum_factorialSchurWeight_one_t_nat {R : Type*} [CommRin
 
 /-- Auxiliary lattice edge weight along the upper tableau region `u₁ + u₂ ≥ n + 1`: assigns
 `x u₂ - a (u₁ + u₂ - n)` to horizontal arcs `(u₁, u₂) → (u₁ + 1, u₂)` and `1` to vertical arcs. -/
-def factorialTableauWeight {R : Type*} [Ring R] (n : ℕ) (x a : ℤ → R)
+@[expose] def factorialTableauWeight {R : Type*} [Ring R] (n : ℕ) (x a : ℤ → R)
     (u v : ℤ × ℤ) : R :=
   if v.1 = u.1 + 1 then x u.2 - a (u.1 + u.2 - n) else 1
 

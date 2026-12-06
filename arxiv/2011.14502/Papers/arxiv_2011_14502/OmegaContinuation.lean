@@ -573,7 +573,9 @@ theorem omegaExpExt_natCast {t : ℕ} (ht : 0 < t) :
   simp only [Nat.castEmbedding_apply, Int.cast_natCast, Int.cast_sub, Int.cast_add, Int.cast_pow,
     Nat.cast_mul, Int.cast_mul]
 
-/-- At every positive integer `t`, `omegaComplexExt (t : ℂ)` recovers `ω(t)`. -/
+/-- Corollary 0.6
+(`Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:339-344`):
+at every positive integer `t`, `omegaComplexExt (t : ℂ)` recovers `ω(t)`. -/
 theorem omegaComplexExt_natCast {t : ℕ} (ht : 0 < t) :
     omegaComplexExt (t : ℂ) = (ArithmeticFunction.cardDistinctFactors t : ℂ) := by
   rw [omegaComplexExt_def, omegaExpExt_natCast ht]
@@ -691,6 +693,34 @@ theorem analyticAt_omegaRealExt_three_fourths :
     AnalyticAt ℝ omegaRealExt (3 / 4 : ℝ) :=
   analyticAt_omegaRealExt_of_mem_Ioo (n := 0) (by norm_num) (by norm_num)
     omegaExpExt_three_fourths_pos
+
+/-- Sharpness witness for the branch-cut / positivity guard in
+`analyticAt_omegaComplexExt_of_mem_strip` and `analyticAt_omegaRealExt_of_mem_Ioo`: inside
+`(0, 1)`, at `z = 1 / 2`, `omegaExpExt (1 / 2) = normSincReal (3 / 2) = -2 / (3π) < 0`. -/
+theorem omegaExpExt_one_half_neg :
+    (omegaExpExt ((1 / 2 : ℝ) : ℂ)).re < 0 := by
+  rw [omegaExpExt_ofReal, Complex.ofReal_re]
+  have hceil : ⌈(1 / 2 : ℝ)⌉ = 1 := Int.ceil_eq_iff.mpr (by norm_num)
+  rw [hceil, Finset.Icc_self, Finset.sum_singleton, Int.Icc_eq_pair,
+    Finset.prod_pair (by norm_num : (1 : ℤ) ≠ 1 + 1)]
+  norm_num
+  rw [normSincReal_of_ne_zero (by norm_num)]
+  have harg : Real.pi * (3 / 2 : ℝ) = Real.pi + Real.pi / 2 := by ring
+  rw [harg, Real.sin_add, Real.sin_pi, Real.cos_pi, zero_mul, Real.sin_pi_div_two]
+  have hpi : 0 < Real.pi := Real.pi_pos
+  exact div_neg_of_neg_of_pos (by linarith) (by positivity)
+
+/-- At `z = 1 / 2` in the strip `0 < Re(z) < 1`, `omegaExpExt z` lies on the branch cut
+`(-∞, 0]` outside `Complex.slitPlane`. -/
+theorem omegaExpExt_one_half_not_mem_slitPlane :
+    omegaExpExt ((1 / 2 : ℝ) : ℂ) ∉ Complex.slitPlane := by
+  have hre : (omegaExpExt ((1 / 2 : ℝ) : ℂ)).re < 0 := omegaExpExt_one_half_neg
+  have him : (omegaExpExt ((1 / 2 : ℝ) : ℂ)).im = 0 := by
+    rw [omegaExpExt_ofReal, Complex.ofReal_im]
+  rw [Complex.mem_slitPlane_iff]
+  rintro (hlt | hne)
+  · linarith
+  · exact hne him
 
 /-! ### Dirichlet series for `2 ^ ω(n)` and Pochhammer / Gamma representations -/
 
@@ -1083,7 +1113,9 @@ theorem tsum_sincGamma_eq_zeta_sq_div {s : ℝ} (hs : 2 < s) :
   rw [hsum_c, hterm, tsum_pnat_eq_tsum_of_eq_zero (LSeries.term_zero _ _)]
   exact LSeries_omegaPow_two (by simpa using (by linarith : (1 : ℝ) < s))
 
-/-- Series identity equating the normalized-sinc Gamma Dirichlet series over `t : ℕ+` to
+/-- Corollary 0.7
+(`Counting_Restricted_Partitions_of_Integers_into_Fractions_arxiv.tex:346-352`):
+series identity equating the normalized-sinc Gamma Dirichlet series over `t : ℕ+` to
 `ζ(s) ^ 2 / ζ(2s)` for all real `s > 2`. -/
 theorem tsum_pnat_sum_normSinc_gamma_eq_zeta_sq_div {s : ℝ} (hs : 2 < s) :
     ((∑' t : ℕ+,

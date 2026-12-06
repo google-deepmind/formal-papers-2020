@@ -18,6 +18,7 @@ public import PaperLib.Analysis.SpecialFunctions.RiemannLiouville
 public import Papers.arxiv_2004_12308.Model
 public import Papers.arxiv_2004_12308.Preliminaries
 
+import PaperLib.Analysis.FractionalCalculus.CaputoODE
 import PaperLib.Analysis.FractionalCalculus.MatignonStability
 import PaperLib.Analysis.IntegralEquation.Volterra.FractionalGronwall
 import PaperLib.Analysis.SpecialFunctions.MittagLefflerDecay
@@ -38,17 +39,20 @@ import Mathlib.Topology.MetricSpace.Contracting
 Formalizes Section 3.1 (Theorem 3.1) of Lu et al. (`arXiv:2004.12308v1`): global existence,
 uniqueness, componentwise nonnegativity, exact per-city population conservation, and uniform
 boundedness on $[0, T]$ and $[0, \infty)$ for the $n$-city fractional-order SEIHDR system with
-$0 < \alpha \le 1$, together with counterexamples documenting the statement discrepancies on the
-printed Lipschitz constant formula and the necessity of $\alpha \le 1$ for nonnegativity.
+$0 < \alpha \le 1$, introducing both the mild Volterra integral predicate (`IsSEIHDRVolterraSolOn`)
+and the pointwise Caputo differential predicate (`IsSEIHDRCaputoSolOn`), plus `HasDerivWithinAt`
+recovery at $\alpha = 1$. Equivalence and Theorem 3.1 in the pointwise Caputo sense for
+$0 < \alpha < 1$ are proved in `CaputoWellPosedness.lean`.
 
 ## Main declarations
 
 - `Papers.arxiv_2004_12308.seihdrVecRhs`,
-  `Papers.arxiv_2004_12308.IsSEIHDRVolterraSolOn`: vector-space encoding of the SEIHDR
-  vector field in $\mathbb{R}^{\mathrm{Fin}\,n \times \mathrm{Fin}\,6}$ and Volterra integral
-  solution predicate.
-- `Papers.arxiv_2004_12308.total_eq_init_of_isSEIHDRVolterraSolOn`: exact per-city population
-  conservation $N_k(t) = N_k(0)$.
+  `Papers.arxiv_2004_12308.IsSEIHDRVolterraSolOn`,
+  `Papers.arxiv_2004_12308.IsSEIHDRCaputoSolOn`: vector-space encoding of the SEIHDR vector field
+  in $\mathbb{R}^{\mathrm{Fin}\,n \times \mathrm{Fin}\,6}$, mild Volterra solution predicate, and
+  pointwise Caputo differential solution predicate.
+- `Papers.arxiv_2004_12308.total_eq_init_of_isSEIHDRVolterraSolOn`,
+  `Papers.arxiv_2004_12308.total_eq_init_of_isSEIHDRCaputoSolOn`: exact per-city conservation.
 - `Papers.arxiv_2004_12308.lipschitzOnWith_seihdrVecRhs_box`: explicit Lipschitz constant on
   nonnegative bounded boxes.
 - `Papers.arxiv_2004_12308.existsUnique_seihdrVolterraSolOn_Icc`,
@@ -62,9 +66,8 @@ printed Lipschitz constant formula and the necessity of $\alpha \le 1$ for nonne
 ## Source correspondence
 
 * `ND_luzhenzhen-submitted_version.tex` (`arXiv:2004.12308v1`):
-  - Section 3.1 (Theorem 3.1, lines 207–245): `IsSEIHDRVolterraSolOn`,
-    `total_eq_init_of_isSEIHDRVolterraSolOn`, `existsUnique_seihdrVolterraSolOn_Icc`,
-    `existsUnique_seihdrVolterraSolOn_Ici`, `existsUnique_seihdrVolterraSolOn_Ici_of_nontrivial`.
+  - Section 3.1 (Theorem 3.1, lines 207–245): `IsSEIHDRVolterraSolOn`, `IsSEIHDRCaputoSolOn`,
+    `total_eq_init_of_isSEIHDRVolterraSolOn`, `existsUnique_seihdrVolterraSolOn_*`.
   - Section 3.1 (lines 222–229): `lipschitzOnWith_seihdrVecRhs_box`,
     `not_paper_L_k_lipschitz_formula`.
   - Section 3.1 & Section 4 (line 207, line 324): `not_nonneg_of_alpha_gt_one`.
@@ -327,6 +330,104 @@ theorem hasDerivWithinAt_of_isSEIHDRVolterraSolOn_one {n : ℕ} {p : SEIHDRParam
   exact hasDerivWithinAt_of_isNonautonomousVolterraSolOn_one hx1
     (continuousOn_seihdrVecRhs_comp hp hx1.continuousOn) ht
 
+/-- At $\alpha = 1$, a SEIHDR Volterra solution on $[0, \infty)$ satisfies `HasDerivWithinAt` at
+every $t \ge 0$. -/
+theorem hasDerivWithinAt_of_isSEIHDRVolterraSolOn_one_Ici {n : ℕ} {p : SEIHDRParams n}
+    (hp : IsValidSEIHDRParams p) (hα : p.α = 1) {x₀ : Fin n → CityState}
+    {x : ℝ → Fin n → CityState} (hx : IsSEIHDRVolterraSolOn p (Ici 0) x₀ x) {t : ℝ}
+    (ht : t ∈ Ici 0) :
+    HasDerivWithinAt (fun s k ↦ (x s k).toFin6)
+      (seihdrVecRhs p t (fun j ↦ (x t j).toFin6)) (Ici 0) t :=
+  (hasDerivWithinAt_of_isSEIHDRVolterraSolOn_one hp hα (hx.mono Icc_subset_Ici_self)
+    ⟨ht, le_add_of_nonneg_right zero_le_one⟩).mono_of_mem_nhdsWithin (by
+      rw [← Ici_inter_Iic]
+      exact inter_mem self_mem_nhdsWithin
+        (mem_nhdsWithin_of_mem_nhds (Iic_mem_nhds (lt_add_one t))))
+
+/-- Pointwise Caputo differential solution predicate on `I ⊆ ℝ` for the $n$-city SEIHDR system
+($0 < \alpha < 1$) with initial state `x₀`. -/
+def IsSEIHDRCaputoSolOn {n : ℕ} (p : SEIHDRParams n) (I : Set ℝ)
+    (x₀ : Fin n → CityState) (x : ℝ → Fin n → CityState) : Prop :=
+  IsNonautonomousCaputoSolOn p.α 0 I Set.univ (seihdrVecRhs p)
+    (fun k ↦ (x₀ k).toFin6) (fun t k ↦ (x t k).toFin6)
+
+lemma isSEIHDRCaputoSolOn_def {n : ℕ} (p : SEIHDRParams n) (I : Set ℝ)
+    (x₀ : Fin n → CityState) (x : ℝ → Fin n → CityState) :
+    IsSEIHDRCaputoSolOn p I x₀ x ↔ IsNonautonomousCaputoSolOn p.α 0 I Set.univ (seihdrVecRhs p)
+      (fun k ↦ (x₀ k).toFin6) (fun t k ↦ (x t k).toFin6) := Iff.rfl
+
+@[simp, grind =]
+theorem isSEIHDRCaputoSolOn_iff {n : ℕ} {p : SEIHDRParams n} {I : Set ℝ}
+    {x₀ : Fin n → CityState} {x : ℝ → Fin n → CityState} :
+    IsSEIHDRCaputoSolOn p I x₀ x ↔ x 0 = x₀ ∧
+      (∀ T ∈ I, 0 ≤ T → AbsolutelyContinuousOnInterval (fun t k ↦ (x t k).toFin6) 0 T) ∧
+      (∀ t ∈ I, 0 < t →
+        RiemannLiouvilleIntegrable (1 - p.α) 0 (deriv (fun s k ↦ (x s k).toFin6)) t) ∧
+      (∀ t ∈ I, 0 < t → caputoDeriv p.α 0 (fun s k ↦ (x s k).toFin6) t =
+        seihdrVecRhs p t (fun j ↦ (x t j).toFin6)) := by
+  rw [isSEIHDRCaputoSolOn_def, isNonautonomousCaputoSolOn_iff]
+  simp [mapsTo_univ, fun_toFin6_eq_iff]
+
+theorem IsSEIHDRCaputoSolOn.mono {n : ℕ} {p : SEIHDRParams n} {I J : Set ℝ}
+    {x₀ : Fin n → CityState} {x : ℝ → Fin n → CityState}
+    (hx : IsSEIHDRCaputoSolOn p I x₀ x) (hJI : J ⊆ I) : IsSEIHDRCaputoSolOn p J x₀ x :=
+  IsNonautonomousCaputoSolOn.mono hx hJI
+
+theorem IsSEIHDRCaputoSolOn.congr {n : ℕ} {p : SEIHDRParams n} {I : Set ℝ}
+    {x₀ : Fin n → CityState} {x y : ℝ → Fin n → CityState}
+    (hx : IsSEIHDRCaputoSolOn p I x₀ x) (h0 : (0 : ℝ) ∈ I) [OrdConnected I] (hxy : EqOn x y I) :
+    IsSEIHDRCaputoSolOn p I x₀ y :=
+  IsNonautonomousCaputoSolOn.congr hx h0 fun t ht ↦ by simp [hxy ht]
+
+/-- Every SEIHDR Caputo solution on $I$ ($0 \in I \subseteq [0, \infty)$, $0 < \alpha < 1$) is a
+mild Volterra integral solution `IsSEIHDRVolterraSolOn`. -/
+theorem IsSEIHDRCaputoSolOn.isSEIHDRVolterraSolOn {n : ℕ} {p : SEIHDRParams n} {I : Set ℝ}
+    {x₀ : Fin n → CityState} {x : ℝ → Fin n → CityState} (hx : IsSEIHDRCaputoSolOn p I x₀ x)
+    (hα0 : 0 < p.α) (hα1 : p.α < 1) (h0 : (0 : ℝ) ∈ I) [OrdConnected I] (hI : I ⊆ Ici 0) :
+    IsSEIHDRVolterraSolOn p I x₀ x :=
+  IsNonautonomousCaputoSolOn.isNonautonomousVolterraSolOn hα0 hα1 hx h0 hI
+
+private lemma isSEIHDRCaputoSolOn_coord_eq {n : ℕ} {p : SEIHDRParams n} {I : Set ℝ}
+    {x₀ : Fin n → CityState} {x : ℝ → Fin n → CityState} (hx : IsSEIHDRCaputoSolOn p I x₀ x)
+    {t : ℝ} (ht : t ∈ I) (ht0 : 0 < t) (k : Fin n) (c : Fin 6) :
+    caputoDeriv p.α 0 (fun s ↦ (x s k).toFin6 c) t = (seihdrRhs p t (x t) k).toFin6 c := by
+  have hcomp := (ODE.caputoDeriv_comp_continuousLinearMap (coordProj n k c)
+    (hx.ac_on t ht ht0.le) ⟨ht0, le_rfl⟩ (hx.rlIntegrable_deriv t ht ht0)).2
+  change caputoDeriv p.α 0 (fun s ↦ (x s k).toFin6 c) t = _ at hcomp
+  rw [hcomp, hx.caputoDeriv_eq t ht ht0, coordProj_apply, seihdrVecRhs_toFin6]
+
+/-- Coordinatewise Caputo equations for $(S_k, E_k, I_k, H_k, R_k, D_k)$. -/
+theorem isSEIHDRCaputoSolOn_S_eq {n : ℕ} {p : SEIHDRParams n} {I : Set ℝ} {x₀ : Fin n → CityState}
+    {x : ℝ → Fin n → CityState} (hx : IsSEIHDRCaputoSolOn p I x₀ x) {t : ℝ} (ht : t ∈ I)
+    (ht0 : 0 < t) (k : Fin n) :
+    caputoDeriv p.α 0 (fun s ↦ (x s k).S) t = (seihdrRhs p t (x t) k).S :=
+  isSEIHDRCaputoSolOn_coord_eq hx ht ht0 k 0
+theorem isSEIHDRCaputoSolOn_E_eq {n : ℕ} {p : SEIHDRParams n} {I : Set ℝ} {x₀ : Fin n → CityState}
+    {x : ℝ → Fin n → CityState} (hx : IsSEIHDRCaputoSolOn p I x₀ x) {t : ℝ} (ht : t ∈ I)
+    (ht0 : 0 < t) (k : Fin n) :
+    caputoDeriv p.α 0 (fun s ↦ (x s k).E) t = (seihdrRhs p t (x t) k).E :=
+  isSEIHDRCaputoSolOn_coord_eq hx ht ht0 k 1
+theorem isSEIHDRCaputoSolOn_I_eq {n : ℕ} {p : SEIHDRParams n} {I : Set ℝ} {x₀ : Fin n → CityState}
+    {x : ℝ → Fin n → CityState} (hx : IsSEIHDRCaputoSolOn p I x₀ x) {t : ℝ} (ht : t ∈ I)
+    (ht0 : 0 < t) (k : Fin n) :
+    caputoDeriv p.α 0 (fun s ↦ (x s k).I) t = (seihdrRhs p t (x t) k).I :=
+  isSEIHDRCaputoSolOn_coord_eq hx ht ht0 k 2
+theorem isSEIHDRCaputoSolOn_H_eq {n : ℕ} {p : SEIHDRParams n} {I : Set ℝ} {x₀ : Fin n → CityState}
+    {x : ℝ → Fin n → CityState} (hx : IsSEIHDRCaputoSolOn p I x₀ x) {t : ℝ} (ht : t ∈ I)
+    (ht0 : 0 < t) (k : Fin n) :
+    caputoDeriv p.α 0 (fun s ↦ (x s k).H) t = (seihdrRhs p t (x t) k).H :=
+  isSEIHDRCaputoSolOn_coord_eq hx ht ht0 k 3
+theorem isSEIHDRCaputoSolOn_R_eq {n : ℕ} {p : SEIHDRParams n} {I : Set ℝ} {x₀ : Fin n → CityState}
+    {x : ℝ → Fin n → CityState} (hx : IsSEIHDRCaputoSolOn p I x₀ x) {t : ℝ} (ht : t ∈ I)
+    (ht0 : 0 < t) (k : Fin n) :
+    caputoDeriv p.α 0 (fun s ↦ (x s k).R) t = (seihdrRhs p t (x t) k).R :=
+  isSEIHDRCaputoSolOn_coord_eq hx ht ht0 k 4
+theorem isSEIHDRCaputoSolOn_D_eq {n : ℕ} {p : SEIHDRParams n} {I : Set ℝ} {x₀ : Fin n → CityState}
+    {x : ℝ → Fin n → CityState} (hx : IsSEIHDRCaputoSolOn p I x₀ x) {t : ℝ} (ht : t ∈ I)
+    (ht0 : 0 < t) (k : Fin n) :
+    caputoDeriv p.α 0 (fun s ↦ (x s k).D) t = (seihdrRhs p t (x t) k).D :=
+  isSEIHDRCaputoSolOn_coord_eq hx ht ht0 k 5
+
 /-! ### Exact Population Conservation and Lipschitz Bounds -/
 
 private def sumCityProj (n : ℕ) (k : Fin n) : (Fin n → Fin 6 → ℝ) →L[ℝ] ℝ :=
@@ -339,25 +440,37 @@ private lemma sumCityProj_toFin6 {n : ℕ} (k : Fin n) (x : Fin n → CityState)
     sumCityProj n k (fun j ↦ (x j).toFin6) = (x k).total := by
   rw [sumCityProj_apply, Fin.sum_univ_six, CityState.total_def]; rfl
 
-/-- Exact per-city population conservation: for any SEIHDR Volterra solution on $I \subseteq
-\mathbb{R}$, $(x(t)_k).\mathrm{total} = (x_{0,k}).\mathrm{total}$ for all $t \in I$ with
-$t \ge 0$ and all cities $k$. -/
+/-- Exact per-city population conservation: for any SEIHDR Volterra solution on an order-connected
+interval $I \subseteq \mathbb{R}$ containing $0$ under valid parameters `IsValidSEIHDRParams p`,
+$(x(t)_k).\mathrm{total} = (x_{0,k}).\mathrm{total}$ for all $t \in I$ with $t \ge 0$ and all cities
+$k$. -/
 theorem total_eq_init_of_isSEIHDRVolterraSolOn {n : ℕ} {p : SEIHDRParams n} {I : Set ℝ}
+    (hp : IsValidSEIHDRParams p) (h0 : (0 : ℝ) ∈ I) [hord : OrdConnected I]
     {x₀ : Fin n → CityState} {x : ℝ → Fin n → CityState}
     (hx : IsSEIHDRVolterraSolOn p I x₀ x) {t : ℝ} (ht : t ∈ I) (ht0 : 0 ≤ t) (k : Fin n) :
     (x t k).total = (x₀ k).total := by
   rw [isSEIHDRVolterraSolOn_iff] at hx
   have hvol := congrArg (sumCityProj n k) (hx.2.2 t ht ht0)
   rw [map_add, sumCityProj_toFin6, sumCityProj_toFin6] at hvol
+  have hF_int : IntegrableOn (fun s ↦ ((t - s) ^ (p.α - 1) / Real.Gamma p.α) •
+      seihdrVecRhs p s (fun j ↦ (x s j).toFin6)) (Ioo 0 t) :=
+    riemannLiouvilleIntegrable_iff.mp <|
+      (continuousOn_seihdrVecRhs_comp hp (hx.1.mono (hord.out h0 ht))).riemannLiouvilleIntegrable
+        hp.hα_pos
   have hint0 : sumCityProj n k (riemannLiouvilleIntegral p.α 0
       (fun s ↦ seihdrVecRhs p s (fun j ↦ (x s j).toFin6)) t) = 0 := by
-    rw [riemannLiouvilleIntegral_def]
-    by_cases hInt : IntegrableOn (fun s ↦ ((t - s) ^ (p.α - 1) / Real.Gamma p.α) •
-        seihdrVecRhs p s (fun j ↦ (x s j).toFin6)) (Ioo 0 t)
-    · rw [← (sumCityProj n k).integral_comp_comm hInt]
-      simp [map_smul, sumCityProj_apply, sum_seihdrVecRhs_eq_zero]
-    · rw [integral_undef hInt, map_zero]
+    rw [riemannLiouvilleIntegral_def, ← (sumCityProj n k).integral_comp_comm hF_int]
+    simp [map_smul, sumCityProj_apply, sum_seihdrVecRhs_eq_zero]
   linarith
+
+/-- Exact per-city population conservation for SEIHDR Caputo solutions ($0 < \alpha < 1$). -/
+theorem total_eq_init_of_isSEIHDRCaputoSolOn {n : ℕ} {p : SEIHDRParams n} {I : Set ℝ}
+    (hp : IsValidSEIHDRParams p) (hα1 : p.α < 1) (h0 : (0 : ℝ) ∈ I) [OrdConnected I]
+    (hI : I ⊆ Ici 0) {x₀ : Fin n → CityState} {x : ℝ → Fin n → CityState}
+    (hx : IsSEIHDRCaputoSolOn p I x₀ x) {t : ℝ} (ht : t ∈ I) (k : Fin n) :
+    (x t k).total = (x₀ k).total :=
+  total_eq_init_of_isSEIHDRVolterraSolOn hp h0
+    (hx.isSEIHDRVolterraSolOn hp.hα_pos hα1 h0 hI) ht (hI ht) k
 
 /-- Explicit uniform Lipschitz constant on the nonnegative bounded box
 $\{v : \mathrm{Fin}\,n \to \mathrm{Fin}\,6 \to \mathbb{R} \mid
@@ -483,7 +596,8 @@ theorem lipschitzOnWith_seihdrVecRhs_box {n : ℕ} {p : SEIHDRParams n}
     (fun k c ↦ by rw [abs_of_nonneg (hv k c).1]; exact (hv k c).2)
   rwa [dist_eq_norm, dist_eq_norm, seihdrBoxLip_coe_of_valid hp hM]
 
-private lemma lipschitzOnWith_seihdrVecRhs_closedBall {n : ℕ} {p : SEIHDRParams n}
+/-- Uniform Lipschitz continuity of `seihdrVecRhs p t` on `closedBall 0 R` for $t \ge 0$. -/
+lemma lipschitzOnWith_seihdrVecRhs_closedBall {n : ℕ} {p : SEIHDRParams n}
     (hp : IsValidSEIHDRParams p) {R : ℝ} (hR : 0 ≤ R) {t : ℝ} (ht : 0 ≤ t) :
     LipschitzOnWith (seihdrBoxLip p (fun _ ↦ R)) (seihdrVecRhs p t)
       (Metric.closedBall (0 : Fin n → Fin 6 → ℝ) R) := by
@@ -1068,7 +1182,7 @@ theorem existsUnique_seihdrVolterraSolOn_Icc {n : ℕ} {p : SEIHDRParams n}
         IsSEIHDRVolterraSolOn p (Icc 0 T) x₀ y → EqOn y x (Icc 0 T)) := by
   obtain ⟨x, hx_sol, hx_nn⟩ := exists_nonneg_seihdrVolterraSolOn_Icc hp hT hx₀
   refine ⟨x, hx_sol, fun t ht k ↦ ?_, fun y hy ↦ seihdrVolterraSolOn_unique_Icc hp hT hy hx_sol⟩
-  have htot := total_eq_init_of_isSEIHDRVolterraSolOn hx_sol ht ht.1 k
+  have htot := total_eq_init_of_isSEIHDRVolterraSolOn hp (left_mem_Icc.mpr hT) hx_sol ht ht.1 k
   exact ⟨hx_nn t ht k, htot, htot ▸ CityState.boundedBy_total_of_nonneg (hx_nn t ht k)⟩
 
 /-- **Theorem 3.1 (on `[0, ∞)`)**: global existence, uniqueness, componentwise nonnegativity,

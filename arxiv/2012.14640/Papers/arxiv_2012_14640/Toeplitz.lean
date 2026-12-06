@@ -96,7 +96,7 @@ writes `+ ∑ cos(...)` in place of `- (1 / 2) ∑ cos(...)` in the double-angle
 which does not affect the lemma statement).
 -/
 
-@[expose] public section
+public section
 
 open Filter Set
 open NumericalAnalysis (truncatedArsinhLaplacian1D truncatedArsinhLaplacian1D_def
@@ -111,7 +111,7 @@ section SecondCentralDiff
 
 /-- Second-order centered finite-difference approximation to the second spatial derivative:
 `(u (x + dx) - 2 * u x + u (x - dx)) / dx ^ 2`. -/
-noncomputable def secondCentralDiff (dx : ℝ) (u : ℝ → ℝ) (x : ℝ) : ℝ :=
+@[expose] noncomputable def secondCentralDiff (dx : ℝ) (u : ℝ → ℝ) (x : ℝ) : ℝ :=
   (u (x + dx) - 2 * u x + u (x - dx)) / dx ^ 2
 
 /-- Definitional unfolding of `Papers.arxiv_2012_14640.secondCentralDiff`. -/
@@ -155,7 +155,7 @@ section LaplacianToeplitz
 /-- The `k × k` symmetric tridiagonal Toeplitz matrix `T₀ = -Matrix.poissonTridiag k`
 representing the 1D discrete Dirichlet Laplacian, with `-2` on the main diagonal, `1` on the
 first sub- and super-diagonals, and `0` elsewhere. -/
-def laplacianToeplitz (k : ℕ) : Matrix (Fin k) (Fin k) ℝ :=
+@[expose] def laplacianToeplitz (k : ℕ) : Matrix (Fin k) (Fin k) ℝ :=
   -Matrix.poissonTridiag k
 
 /-- Definitional unfolding of `Papers.arxiv_2012_14640.laplacianToeplitz`. -/
@@ -335,7 +335,7 @@ theorem secondCentralDiff_realGrid_eq_laplacianToeplitz (k : ℕ) {dx : ℝ} (hd
 
 /-- The `j`-th eigenvalue of `laplacianToeplitz k`:
 `λ_j = -4 sin²(((j + 1) π) / (2(k + 1)))`. -/
-noncomputable def laplacianToeplitzEig (k : ℕ) (j : Fin k) : ℝ :=
+@[expose] noncomputable def laplacianToeplitzEig (k : ℕ) (j : Fin k) : ℝ :=
   -Matrix.poissonTridiagEig k j
 
 /-- Definitional unfolding of `Papers.arxiv_2012_14640.laplacianToeplitzEig`. -/
@@ -451,7 +451,7 @@ theorem laplacianToeplitzEig_mid_of_odd (m : ℕ) :
 /-- The `k × k` discrete sine eigenvector matrix `S`, whose `j`-th column is the `j`-th
 discrete sine mode `Matrix.discreteSineMode k j` and whose `(n, j)`-entry is
 `sin(((n + 1)(j + 1) π) / (k + 1))`. -/
-noncomputable def sineEigMatrix (k : ℕ) : Matrix (Fin k) (Fin k) ℝ :=
+@[expose] noncomputable def sineEigMatrix (k : ℕ) : Matrix (Fin k) (Fin k) ℝ :=
   Matrix.of fun n j ↦ Matrix.discreteSineMode k j n
 
 /-- Definitional unfolding of `Papers.arxiv_2012_14640.sineEigMatrix`. -/

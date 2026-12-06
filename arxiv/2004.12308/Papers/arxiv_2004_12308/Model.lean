@@ -63,7 +63,7 @@ model with $n$ coupled cities.
   consistently across all compartments.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2004_12308
 
@@ -87,6 +87,7 @@ structure CityState where
   D : ℝ
 
 /-- Zero compartmental state $(0, 0, 0, 0, 0, 0)$. -/
+@[expose]
 def CityState.zero : CityState :=
   ⟨0, 0, 0, 0, 0, 0⟩
 
@@ -112,6 +113,7 @@ lemma CityState.zero_R : (0 : CityState).R = 0 := rfl
 lemma CityState.zero_D : (0 : CityState).D = 0 := rfl
 
 /-- Total population $S + E + I + H + R + D$ in a single city. -/
+@[expose]
 def CityState.total (x : CityState) : ℝ :=
   x.S + x.E + x.I + x.H + x.R + x.D
 
@@ -145,6 +147,7 @@ lemma CityState.boundedBy_total_of_nonneg {x : CityState} (hx : x.Nonneg) :
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
 
 /-- Coordinate encoding of `CityState` as a vector in `Fin 6 → ℝ`. -/
+@[expose]
 def CityState.toFin6 (x : CityState) : Fin 6 → ℝ
   | ⟨0, _⟩ => x.S
   | ⟨1, _⟩ => x.E
@@ -154,6 +157,7 @@ def CityState.toFin6 (x : CityState) : Fin 6 → ℝ
   | ⟨5, _⟩ => x.D
 
 /-- Coordinate decoding of `Fin 6 → ℝ` into `CityState`. -/
+@[expose]
 def CityState.ofFin6 (v : Fin 6 → ℝ) : CityState :=
   ⟨v 0, v 1, v 2, v 3, v 4, v 5⟩
 
@@ -167,6 +171,7 @@ lemma CityState.toFin6_ofFin6 (v : Fin 6 → ℝ) : (CityState.ofFin6 v).toFin6 
   fin_cases i <;> rfl
 
 /-- Bundled equivalence `CityState ≃ (Fin 6 → ℝ)` between single-city states and 6-vectors. -/
+@[expose]
 def CityState.toFin6Equiv : CityState ≃ (Fin 6 → ℝ) where
   toFun := CityState.toFin6
   invFun := CityState.ofFin6
@@ -248,6 +253,7 @@ structure IsValidSEIHDRParams {n : ℕ} (p : SEIHDRParams n) : Prop where
 /-- Force of infection
 $\sum_{j=1}^n \beta_{kj} \left(\frac{S_k I_j}{N_k} + \frac{S_k E_j}{N_k}\right)$
 entering city $k$ at state $x$. -/
+@[expose]
 def forceOfInfection {n : ℕ} (p : SEIHDRParams n) (x : Fin n → CityState) (k : Fin n) : ℝ :=
   ∑ j : Fin n, p.β k j * ((x k).S * (x j).I / p.N k + (x k).S * (x j).E / p.N k)
 
@@ -256,6 +262,7 @@ lemma forceOfInfection_def {n : ℕ} (p : SEIHDRParams n) (x : Fin n → CitySta
       ∑ j : Fin n, p.β k j * ((x k).S * (x j).I / p.N k + (x k).S * (x j).E / p.N k) := rfl
 
 /-- Right-hand side vector field $F(t, x)$ of the $n$-city SEIHDR system. -/
+@[expose]
 def seihdrRhs {n : ℕ} (p : SEIHDRParams n) (t : ℝ) (x : Fin n → CityState) (k : Fin n) :
     CityState where
   S := -forceOfInfection p x k
@@ -302,6 +309,7 @@ theorem total_seihdrRhs_eq_zero {n : ℕ} (p : SEIHDRParams n) (t : ℝ)
   ring
 
 /-- Disease-free equilibrium $E^0 = (S_1(0), 0, 0, 0, 0, 0, \dots, S_n(0), 0, 0, 0, 0, 0)$. -/
+@[expose]
 def diseaseFreeEquilibrium {n : ℕ} (S₀ : Fin n → ℝ) (k : Fin n) : CityState :=
   ⟨S₀ k, 0, 0, 0, 0, 0⟩
 
@@ -337,11 +345,13 @@ theorem seihdrRhs_diseaseFreeEquilibrium {n : ℕ} (p : SEIHDRParams n) (t : ℝ
 
 /-- Exponentially saturating hospitalization recovery rate
 $\lambda(t) = \lambda_0 (1 - e^{\lambda_1 t})$. -/
+@[expose]
 def expRecoveryRate (lam₀ lam₁ t : ℝ) : ℝ :=
   lam₀ * (1 - Real.exp (lam₁ * t))
 
 /-- Exponentially decaying hospitalization mortality rate
 $\kappa(t) = \kappa_0 e^{-\kappa_1 t}$. -/
+@[expose]
 def expDeathRate (κ₀ κ₁ t : ℝ) : ℝ :=
   κ₀ * Real.exp (-κ₁ * t)
 
@@ -380,6 +390,7 @@ lemma expDeathRate_le {κ₀ κ₁ t : ℝ} (hκ₀ : 0 ≤ κ₀) (hκ₁ : 0 �
 
 /-- Concrete $2$-city parameter instance with exponential time-varying recovery and death rates,
 serving as a non-vacuous witness for `IsValidSEIHDRParams`. -/
+@[expose]
 def sampleSEIHDRParams : SEIHDRParams 2 where
   α := 1 / 2
   β := Matrix.of fun k j ↦ if k = j then 1 / 4 else 1 / 20

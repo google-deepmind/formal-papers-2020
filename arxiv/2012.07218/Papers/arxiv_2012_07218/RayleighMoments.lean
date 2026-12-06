@@ -62,10 +62,10 @@ of Cai, Zhao, Xu, and Zhang (`arXiv:2012.07218v1`) under standard Lean axioms:
 ## Source correspondence
 
 Anchored to `manuscript.tex` (`arXiv:2012.07218v1`):
-- `\label{theorem_1}`, Section III-A.3 (`:482`): Rayleigh
-  fading channel specifications $\mathcal{CN}(\mathbf{0}, \varrho^2 \mathbf{I})$ across Cases 1–3.
-- `\label{proof_of_The1}`, `\label{appendixBB}`: Rayleigh product-modulus
-  expectations, strong-law limits, and cross-interference cancellation.
+- Section III-A (Theorems 1–2, Cases 1–3): Rayleigh fading channel specifications
+  $\mathcal{CN}(\mathbf{0}, \varrho^2 \mathbf{I})$ across Cases 1–3.
+- Appendices A–C (Eqs. (43)–(45), (55)): Rayleigh product-modulus expectations, strong-law
+  limits, and cross-interference cancellation.
 
 ## Formalization Notes
 
@@ -73,7 +73,7 @@ None in this module; see `README.md#formalization-notes` for asymptotic formula 
 Section III and Appendices A–C.
 -/
 
-@[expose] public section
+public section
 
 open Filter Function Matrix MeasureTheory ProbabilityTheory Real TauCeti.Probability
 open scoped ComplexOrder Topology
@@ -295,7 +295,7 @@ theorem norm_sq_star_dotProduct_cascadedChannel_le {M : ℕ} (f₁ f₂ θ : Fin
   have h1 : ‖star (cascadedChannel f₁ f₂) ⬝ᵥ θ‖ ≤ ∑ i : Fin M, ‖f₁ i‖ * ‖f₂ i‖ := by
     calc
       ‖star (cascadedChannel f₁ f₂) ⬝ᵥ θ‖
-        = ‖∑ i : Fin M, star (cascadedChannel f₁ f₂ i) * θ i‖ := rfl
+        = ‖∑ i : Fin M, star (cascadedChannel f₁ f₂ i) * θ i‖ := by rfl
       _ ≤ ∑ i : Fin M, ‖star (cascadedChannel f₁ f₂ i) * θ i‖ := norm_sum_le _ _
       _ = ∑ i : Fin M, ‖f₁ i‖ * ‖f₂ i‖ := by
           refine Finset.sum_congr rfl fun i _ ↦ ?_
@@ -315,7 +315,7 @@ noncomputable def unitPhase (z : ℂ) : ℂ :=
   if z = 0 then 1 else z / (‖z‖ : ℂ)
 
 theorem unitPhase_def (z : ℂ) :
-    unitPhase z = if z = 0 then 1 else z / (‖z‖ : ℂ) := rfl
+    unitPhase z = if z = 0 then 1 else z / (‖z‖ : ℂ) := by rfl
 
 theorem norm_unitPhase (z : ℂ) : ‖unitPhase z‖ = 1 := by
   simp only [unitPhase]
@@ -508,6 +508,7 @@ structure RayleighChannelProcess (Ω : Type*) [MeasurableSpace Ω] (μ : Measure
 
 /-- Specialization of a `RayleighChannelProcess` at element counts $(N_1, N_2)$ and sample point
 $\omega \in \Omega$ to `Case1Channels N₁ N₂`. -/
+@[expose]
 def RayleighChannelProcess.channels {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     (R : RayleighChannelProcess Ω μ) (N₁ N₂ : ℕ) (ω : Ω) : Case1Channels N₁ N₂ where
   hAU := R.hAU
@@ -522,27 +523,27 @@ def RayleighChannelProcess.channels {Ω : Type*} [MeasurableSpace Ω] {μ : Meas
 
 theorem RayleighChannelProcess.channels_fIU {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     (R : RayleighChannelProcess Ω μ) (N₁ N₂ : ℕ) (ω : Ω) (i : Fin N₁) :
-    (R.channels N₁ N₂ ω).fIU i = R.fIU i.1 ω () := rfl
+    (R.channels N₁ N₂ ω).fIU i = R.fIU i.1 ω () := by rfl
 
 theorem RayleighChannelProcess.channels_fAI {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     (R : RayleighChannelProcess Ω μ) (N₁ N₂ : ℕ) (ω : Ω) (i : Fin N₁) :
-    (R.channels N₁ N₂ ω).fAI i = R.fAI i.1 ω () := rfl
+    (R.channels N₁ N₂ ω).fAI i = R.fAI i.1 ω () := by rfl
 
 theorem RayleighChannelProcess.channels_fDI {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     (R : RayleighChannelProcess Ω μ) (N₁ N₂ : ℕ) (ω : Ω) (i : Fin N₁) :
-    (R.channels N₁ N₂ ω).fDI i = R.fDI i.1 ω () := rfl
+    (R.channels N₁ N₂ ω).fDI i = R.fDI i.1 ω () := by rfl
 
 theorem RayleighChannelProcess.channels_gIA {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     (R : RayleighChannelProcess Ω μ) (N₁ N₂ : ℕ) (ω : Ω) (i : Fin N₂) :
-    (R.channels N₁ N₂ ω).gIA i = R.gIA i.1 ω () := rfl
+    (R.channels N₁ N₂ ω).gIA i = R.gIA i.1 ω () := by rfl
 
 theorem RayleighChannelProcess.channels_gDI {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     (R : RayleighChannelProcess Ω μ) (N₁ N₂ : ℕ) (ω : Ω) (i : Fin N₂) :
-    (R.channels N₁ N₂ ω).gDI i = R.gDI i.1 ω () := rfl
+    (R.channels N₁ N₂ ω).gDI i = R.gDI i.1 ω () := by rfl
 
 theorem RayleighChannelProcess.channels_gIU {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     (R : RayleighChannelProcess Ω μ) (N₁ N₂ : ℕ) (ω : Ω) (i : Fin N₂) :
-    (R.channels N₁ N₂ ω).gIU i = R.gIU i.1 ω () := rfl
+    (R.channels N₁ N₂ ω).gIU i = R.gIU i.1 ω () := by rfl
 
 /-- Probabilistic **Case 2** channel process on $(\Omega, \mu)$ holding direct channels
 $(h_{AU}, h_{DA}, g)$ and three mutually independent i.i.d. Rayleigh fading link sequences
@@ -588,6 +589,7 @@ structure Case2RayleighProcess (Ω : Type*) [MeasurableSpace Ω] (μ : Measure �
 
 /-- Specialization of a `Case2RayleighProcess` at element count $N$ and sample point $\omega$ to
 `Case2Channels N`. -/
+@[expose]
 def Case2RayleighProcess.channels {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     (R : Case2RayleighProcess Ω μ) (N : ℕ) (ω : Ω) : Case2Channels N where
   hAU := R.hAU
@@ -599,17 +601,18 @@ def Case2RayleighProcess.channels {Ω : Type*} [MeasurableSpace Ω] {μ : Measur
 
 theorem Case2RayleighProcess.channels_gTildeIA {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     (R : Case2RayleighProcess Ω μ) (N : ℕ) (ω : Ω) (i : Fin N) :
-    (R.channels N ω).gTildeIA i = R.gTildeIA i.1 ω () := rfl
+    (R.channels N ω).gTildeIA i = R.gTildeIA i.1 ω () := by rfl
 
 theorem Case2RayleighProcess.channels_gTildeDI {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     (R : Case2RayleighProcess Ω μ) (N : ℕ) (ω : Ω) (i : Fin N) :
-    (R.channels N ω).gTildeDI i = R.gTildeDI i.1 ω () := rfl
+    (R.channels N ω).gTildeDI i = R.gTildeDI i.1 ω () := by rfl
 
 theorem Case2RayleighProcess.channels_gTildeIU {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     (R : Case2RayleighProcess Ω μ) (N : ℕ) (ω : Ω) (i : Fin N) :
-    (R.channels N ω).gTildeIU i = R.gTildeIU i.1 ω () := rfl
+    (R.channels N ω).gTildeIU i = R.gTildeIU i.1 ω () := by rfl
 
 /-- Projection of a `RayleighChannelProcess` onto its DL-side `Case2RayleighProcess`. -/
+@[expose]
 def RayleighChannelProcess.toCase2 {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     (R : RayleighChannelProcess Ω μ) : Case2RayleighProcess Ω μ where
   hAU := R.hAU
@@ -711,54 +714,54 @@ noncomputable def canonicalRayleighChannelProcess (hAU hDA g : ℂ)
 
 @[simp]
 theorem RayleighChannelProcess.toCase2_hDA {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
-    (R : RayleighChannelProcess Ω μ) : R.toCase2.hDA = R.hDA := rfl
+    (R : RayleighChannelProcess Ω μ) : R.toCase2.hDA = R.hDA := by rfl
 
 @[simp]
 theorem RayleighChannelProcess.toCase2_ϱgTildeIA {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
-    (R : RayleighChannelProcess Ω μ) : R.toCase2.ϱgTildeIA = R.ϱgIA := rfl
+    (R : RayleighChannelProcess Ω μ) : R.toCase2.ϱgTildeIA = R.ϱgIA := by rfl
 
 @[simp]
 theorem RayleighChannelProcess.toCase2_ϱgTildeDI {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
-    (R : RayleighChannelProcess Ω μ) : R.toCase2.ϱgTildeDI = R.ϱgDI := rfl
+    (R : RayleighChannelProcess Ω μ) : R.toCase2.ϱgTildeDI = R.ϱgDI := by rfl
 
 @[simp]
 theorem RayleighChannelProcess.toCase2_ϱgTildeIU {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
-    (R : RayleighChannelProcess Ω μ) : R.toCase2.ϱgTildeIU = R.ϱgIU := rfl
+    (R : RayleighChannelProcess Ω μ) : R.toCase2.ϱgTildeIU = R.ϱgIU := by rfl
 
 @[simp]
 theorem canonicalRayleighChannelProcess_hDA (hAU hDA g : ℂ)
     {ϱfIU ϱfAI ϱfDI ϱgIA ϱgDI ϱgIU : ℝ}
     (h1 : 0 < ϱfIU) (h2 : 0 < ϱfAI) (h3 : 0 < ϱfDI)
     (h4 : 0 < ϱgIA) (h5 : 0 < ϱgDI) (h6 : 0 < ϱgIU) :
-    (canonicalRayleighChannelProcess hAU hDA g h1 h2 h3 h4 h5 h6).hDA = hDA := rfl
+    (canonicalRayleighChannelProcess hAU hDA g h1 h2 h3 h4 h5 h6).hDA = hDA := by rfl
 
 @[simp]
 theorem canonicalRayleighChannelProcess_ϱfIU (hAU hDA g : ℂ)
     {ϱfIU ϱfAI ϱfDI ϱgIA ϱgDI ϱgIU : ℝ}
     (h1 : 0 < ϱfIU) (h2 : 0 < ϱfAI) (h3 : 0 < ϱfDI)
     (h4 : 0 < ϱgIA) (h5 : 0 < ϱgDI) (h6 : 0 < ϱgIU) :
-    (canonicalRayleighChannelProcess hAU hDA g h1 h2 h3 h4 h5 h6).ϱfIU = ϱfIU := rfl
+    (canonicalRayleighChannelProcess hAU hDA g h1 h2 h3 h4 h5 h6).ϱfIU = ϱfIU := by rfl
 
 @[simp]
 theorem canonicalRayleighChannelProcess_ϱfAI (hAU hDA g : ℂ)
     {ϱfIU ϱfAI ϱfDI ϱgIA ϱgDI ϱgIU : ℝ}
     (h1 : 0 < ϱfIU) (h2 : 0 < ϱfAI) (h3 : 0 < ϱfDI)
     (h4 : 0 < ϱgIA) (h5 : 0 < ϱgDI) (h6 : 0 < ϱgIU) :
-    (canonicalRayleighChannelProcess hAU hDA g h1 h2 h3 h4 h5 h6).ϱfAI = ϱfAI := rfl
+    (canonicalRayleighChannelProcess hAU hDA g h1 h2 h3 h4 h5 h6).ϱfAI = ϱfAI := by rfl
 
 @[simp]
 theorem canonicalRayleighChannelProcess_ϱgIA (hAU hDA g : ℂ)
     {ϱfIU ϱfAI ϱfDI ϱgIA ϱgDI ϱgIU : ℝ}
     (h1 : 0 < ϱfIU) (h2 : 0 < ϱfAI) (h3 : 0 < ϱfDI)
     (h4 : 0 < ϱgIA) (h5 : 0 < ϱgDI) (h6 : 0 < ϱgIU) :
-    (canonicalRayleighChannelProcess hAU hDA g h1 h2 h3 h4 h5 h6).ϱgIA = ϱgIA := rfl
+    (canonicalRayleighChannelProcess hAU hDA g h1 h2 h3 h4 h5 h6).ϱgIA = ϱgIA := by rfl
 
 @[simp]
 theorem canonicalRayleighChannelProcess_ϱgDI (hAU hDA g : ℂ)
     {ϱfIU ϱfAI ϱfDI ϱgIA ϱgDI ϱgIU : ℝ}
     (h1 : 0 < ϱfIU) (h2 : 0 < ϱfAI) (h3 : 0 < ϱfDI)
     (h4 : 0 < ϱgIA) (h5 : 0 < ϱgDI) (h6 : 0 < ϱgIU) :
-    (canonicalRayleighChannelProcess hAU hDA g h1 h2 h3 h4 h5 h6).ϱgDI = ϱgDI := rfl
+    (canonicalRayleighChannelProcess hAU hDA g h1 h2 h3 h4 h5 h6).ϱgDI = ϱgDI := by rfl
 
 /-- Probabilistic **Case 3** channel process on $(\Omega, \mu)$ holding direct channels
 $(h_{AU}, h_{DA}, g)$ and three mutually independent i.i.d. Rayleigh fading link sequences
@@ -804,6 +807,7 @@ structure Case3RayleighProcess (Ω : Type*) [MeasurableSpace Ω] (μ : Measure �
 
 /-- Specialization of a `Case3RayleighProcess` at element count $N$ and sample point $\omega$ to
 `Case3Channels N`. -/
+@[expose]
 def Case3RayleighProcess.channels {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     (R : Case3RayleighProcess Ω μ) (N : ℕ) (ω : Ω) : Case3Channels N where
   hAU := R.hAU
@@ -815,17 +819,18 @@ def Case3RayleighProcess.channels {Ω : Type*} [MeasurableSpace Ω] {μ : Measur
 
 theorem Case3RayleighProcess.channels_fTildeIU {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     (R : Case3RayleighProcess Ω μ) (N : ℕ) (ω : Ω) (i : Fin N) :
-    (R.channels N ω).fTildeIU i = R.fTildeIU i.1 ω () := rfl
+    (R.channels N ω).fTildeIU i = R.fTildeIU i.1 ω () := by rfl
 
 theorem Case3RayleighProcess.channels_fTildeAI {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     (R : Case3RayleighProcess Ω μ) (N : ℕ) (ω : Ω) (i : Fin N) :
-    (R.channels N ω).fTildeAI i = R.fTildeAI i.1 ω () := rfl
+    (R.channels N ω).fTildeAI i = R.fTildeAI i.1 ω () := by rfl
 
 theorem Case3RayleighProcess.channels_fTildeDI {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     (R : Case3RayleighProcess Ω μ) (N : ℕ) (ω : Ω) (i : Fin N) :
-    (R.channels N ω).fTildeDI i = R.fTildeDI i.1 ω () := rfl
+    (R.channels N ω).fTildeDI i = R.fTildeDI i.1 ω () := by rfl
 
 /-- Projection of a `RayleighChannelProcess` onto its UL-side `Case3RayleighProcess`. -/
+@[expose]
 def RayleighChannelProcess.toCase3 {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     (R : RayleighChannelProcess Ω μ) : Case3RayleighProcess Ω μ where
   hAU := R.hAU
@@ -857,22 +862,22 @@ def RayleighChannelProcess.toCase3 {Ω : Type*} [MeasurableSpace Ω] {μ : Measu
 
 @[simp]
 theorem RayleighChannelProcess.toCase3_hAU {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
-    (R : RayleighChannelProcess Ω μ) : R.toCase3.hAU = R.hAU := rfl
+    (R : RayleighChannelProcess Ω μ) : R.toCase3.hAU = R.hAU := by rfl
 
 @[simp]
 theorem RayleighChannelProcess.toCase3_hDA {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
-    (R : RayleighChannelProcess Ω μ) : R.toCase3.hDA = R.hDA := rfl
+    (R : RayleighChannelProcess Ω μ) : R.toCase3.hDA = R.hDA := by rfl
 
 @[simp]
 theorem RayleighChannelProcess.toCase3_ϱfTildeIU {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
-    (R : RayleighChannelProcess Ω μ) : R.toCase3.ϱfTildeIU = R.ϱfIU := rfl
+    (R : RayleighChannelProcess Ω μ) : R.toCase3.ϱfTildeIU = R.ϱfIU := by rfl
 
 @[simp]
 theorem RayleighChannelProcess.toCase3_ϱfTildeAI {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
-    (R : RayleighChannelProcess Ω μ) : R.toCase3.ϱfTildeAI = R.ϱfAI := rfl
+    (R : RayleighChannelProcess Ω μ) : R.toCase3.ϱfTildeAI = R.ϱfAI := by rfl
 
 @[simp]
 theorem RayleighChannelProcess.toCase3_ϱfTildeDI {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
-    (R : RayleighChannelProcess Ω μ) : R.toCase3.ϱfTildeDI = R.ϱfDI := rfl
+    (R : RayleighChannelProcess Ω μ) : R.toCase3.ϱfTildeDI = R.ϱfDI := by rfl
 
 end Papers.arxiv_2012_07218

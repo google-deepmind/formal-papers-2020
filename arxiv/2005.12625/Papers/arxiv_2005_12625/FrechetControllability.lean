@@ -692,10 +692,12 @@ theorem controllabilityMap_lipschitzOn_of_traj_bound
     (by ring)
 
 /-- **Lemma 7 (Local Lipschitz continuity of the controllability map around every
-`\bar{u} ∈ U_set`)** (`lem:SolutionMapContinuous`, `MTNS2020_sub.tex:668-760`): for every reference
-control `\bar{u} ∈ U_set`, there exist `r > 0` and `c ≥ 0` such that `Metric.ball \bar{u} r ⊆ U_set`
-and `‖S_t(u₁) - S_t(u₂)‖ ≤ c * ‖u₁ - u₂‖` for all `t ∈ [0, τ]` and
-`u₁, u₂ ∈ Metric.ball \bar{u} r`. -/
+`\bar{u} ∈ U_set`)** (`lem:SolutionMapContinuous`, `MTNS2020_sub.tex:650-652, 668-760`): for every
+reference control `\bar{u} ∈ U_set`, there exist `r > 0` and `c ≥ 0` such that
+`Metric.ball \bar{u} r ⊆ U_set` and `‖S_t(u₁) - S_t(u₂)‖ ≤ c * ‖u₁ - u₂‖` for all `t ∈ [0, τ]`
+and `u₁, u₂ ∈ Metric.ball \bar{u} r`. (See `exists_not_global_lipschitz_controllabilityMap` in
+`Instantiations.lean` for a formal counterexample showing that a single global constant over all
+`u₁, u₂ ∈ U_set` does not hold without a uniform trajectory bound.) -/
 theorem exists_ball_controllabilityMap_lipschitz_at
     {S : StronglyContinuousSemigroup X} {B : U →L[ℝ] X} {f : X → X} {τ : ℝ}
     {U_set : Set (Lp U 2 (volume.restrict (Ioc 0 τ)))}

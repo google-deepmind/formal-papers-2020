@@ -115,13 +115,13 @@ $\{b_i\}$ and eigenvalues $\{\lambda_i\}$:
 
 ## Source correspondence
 
-* Section 5 (`\label{sec:sec5}`, line 172): `quadraticFormObj`,
+* Section 5 (`sample.tex:172`): `quadraticFormObj`,
   `isSymmetric_toEuclideanLin_of_isSymm`, `quadraticFormObj_toEuclideanLin`,
   `hasGradientAt_quadraticFormObj`, `gradient_quadraticFormObj`,
   `hasFDerivAt_gradient_quadraticFormObj`, `fderiv_gradient_quadraticFormObj`,
   `contDiff_quadraticFormObj`, `lipschitzWith_gradient_quadraticFormObj`,
   `opNorm_eq_sup'_abs_eigenvalues`.
-* Section 5 (Eq. (9) `\label{eq:9}`, lines 173–176): `gdStep_quadraticFormObj`,
+* Section 5 (Eq. (9), `sample.tex:173–176`): `gdStep_quadraticFormObj`,
   `inner_eigenvec_gdIter_quadraticFormObj`, `gdIter_quadraticFormObj_eigenbasis`,
   `gdIter_quadraticFormObj_standardBasis`, `tendsto_gdIter_quadraticFormObj_zero`,
   `tendsto_gdIter_quadraticFormObj_ker`, `apply_ker_proj_eq_zero`,
@@ -140,7 +140,7 @@ $\{b_i\}$ and eigenvalues $\{\lambda_i\}$:
 See `README.md#formalization-notes` and `Papers/arxiv_2012_02387/SaddleAnalysis.lean`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2012_02387
 
@@ -158,7 +158,7 @@ noncomputable def quadraticFormObj (Q : E →L[ℝ] E) (x : E) : ℝ :=
 
 omit [CompleteSpace E] in
 theorem quadraticFormObj_def (Q : E →L[ℝ] E) (x : E) :
-    quadraticFormObj Q x = (1 / 2 : ℝ) * ⟪x, Q x⟫_ℝ :=
+    quadraticFormObj Q x = (1 / 2 : ℝ) * ⟪x, Q x⟫_ℝ := by
   rfl
 
 omit [CompleteSpace E] in
@@ -604,8 +604,8 @@ theorem norm_gradAvgStep_sub_gdStep_le {J : E → ℝ} {L : ℝ≥0}
     (hLip : LipschitzWith L (∇ J)) (α : ℝ) (x : E) :
     ‖gradAvgStep J α x - gdStep J α x‖ ≤ (1 / 2 : ℝ) * (L : ℝ) * ‖∇ J x‖ * α ^ 2 := by
   rw [gradAvgStep_sub_gdStep, norm_smul, Real.norm_eq_abs, abs_neg, abs_div, Nat.abs_ofNat]
-  have hpred : ‖∇ J (x - α • ∇ J x) - ∇ J x‖ ≤ (L : ℝ) * |α| * ‖∇ J x‖ :=
-    norm_gradient_gradAvgPredictor_sub_le' hLip α x
+  have hpred : ‖∇ J (x - α • ∇ J x) - ∇ J x‖ ≤ (L : ℝ) * |α| * ‖∇ J x‖ := by
+    simpa only [gradAvgPredictor_def] using norm_gradient_gradAvgPredictor_sub_le' hLip α x
   have hmul := mul_le_mul_of_nonneg_left hpred (by positivity : 0 ≤ |α| / 2)
   have hsq : |α| / 2 * ((L : ℝ) * |α| * ‖∇ J x‖) =
       (1 / 2 : ℝ) * (L : ℝ) * ‖∇ J x‖ * α ^ 2 := by

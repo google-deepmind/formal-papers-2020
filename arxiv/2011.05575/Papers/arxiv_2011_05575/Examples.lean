@@ -34,9 +34,13 @@ joint non-vacuity witnesses for every headline theorem in this formalization:
 - **Section 2.1 Minimal Synchronizing Word BFS** (`minimalSyncWordBFS_spec_flts`): 3-state Černý
   automaton `cerny3FLTS` where `minimalSyncWordBFS` shortens a 6-letter synchronizing word to an
   optimal 4-letter synchronizing word.
-- **Section 4 & Lemma 1** (`lemma_1_visualization_linear_complexity`,
+- **Section 4 & Lemma 4.1 / Lemma 1** (`lemma_1_visualization_linear_complexity`,
   `twoLevelCircularLayout_injective`, `twoLevelCircularLayout_diffSCC_sqDist_gt`): verified on
   both `example1FLTS` (complete 6-state DFA) and `example2PartialDFA` (non-complete 5-state DFA).
+- **Section 3.1 source-phrasing counterexamples** (`counterexample_literal_atLeastK_synchronizing`,
+  `counterexample_nonStronglyConnected_cycleGcd_one`): verify why `"at least on k-element subset"`
+  (`main.tex:270-272`) means at most `k`, and why strong connectivity (`main.tex:272-276`) is
+  required for `minimal_kSynchronizing_eq_cycleGcd`.
 -/
 
 public section
@@ -552,5 +556,97 @@ theorem witness_minimalSyncWordBFS_cerny3 :
     | _ :: _ :: _ :: _ :: _ =>
       simp at hlt
   exact ⟨u, hres, hu_sync, le_antisymm hle4 hge4⟩
+
+/-! ### Section 3.1 counterexamples (`main.tex:270-287`) -/
+
+/-- Canonical complete `Fin 2` coloring of `bipartite4Graph`. -/
+def bipartite4Coloring : bipartite4Graph.CompleteColoring (Fin 2) where
+  color e := e.2
+  deterministic := by
+    rintro ⟨x₁, a₁⟩ ⟨x₂, a₂⟩ hsrc hcol
+    exact Prod.ext hsrc hcol
+  complete x a := ⟨(x, a), rfl, rfl⟩
+
+/-- Counterexample showing why `main.tex:270-272` (`"at least on k-element subset"`) must mean at
+most `k`: on `bipartite4Graph` (`IsStronglyConnected`, `HasConstantOutdegree 2`, `cycleGcd = 2`),
+every nonempty word maps `Fin 4` onto a subset of size at least `1` (indeed at least `2`), so
+under a literal lower-bound reading `1 ≤ (graphImage c.toFLTS s).ncard`, `k = 1` would already be
+satisfied even though `cycleGcd = 2` (`main.tex:284-286`). -/
+theorem counterexample_literal_atLeastK_synchronizing :
+    bipartite4Graph.IsStronglyConnected ∧
+    bipartite4Graph.HasConstantOutdegree 2 ∧
+    bipartite4Graph.cycleGcd = 2 ∧
+    ∀ s : List (Fin 2), s ≠ [] → 1 ≤ (graphImage bipartite4Coloring.toFLTS s).ncard := by
+  refine ⟨bipartite4Graph_isStronglyConnected, bipartite4Graph_hasConstantOutdegree,
+    bipartite4Graph_cycleGcd_eq_two, fun s _ => ?_⟩
+  have hge2 := cycleGcd_le_graphImage_ncard bipartite4Graph_isStronglyConnected
+    (by rw [bipartite4Graph_cycleGcd_eq_two]; omega) bipartite4Coloring s
+  rw [bipartite4Graph_cycleGcd_eq_two] at hge2
+  omega
+
+/-- Disconnected 2-vertex graph where each vertex has a single self-loop (`outdegree = 1`,
+`cycleGcd = 1`). -/
+def disconnectedLoop2Graph : Multidigraph (Fin 2) (Fin 2) where
+  src e := e
+  tgt e := e
+
+/-- Counterexample showing why Section 3.1 (`main.tex:284-286`) requires strong connectivity
+(`main.tex:272-276`): `disconnectedLoop2Graph` has constant outdegree `1` and `cycleGcd = 1`, yet
+admits no synchronizing (`1`-synchronizing) coloring. -/
+theorem counterexample_nonStronglyConnected_cycleGcd_one :
+    disconnectedLoop2Graph.HasConstantOutdegree 1 ∧
+    disconnectedLoop2Graph.cycleGcd = 1 ∧
+    ¬ disconnectedLoop2Graph.HasSynchronizingColoring ∧
+    ¬ disconnectedLoop2Graph.HasKSynchronizingColoring 1 := by
+  have hd : disconnectedLoop2Graph.HasConstantOutdegree 1 := by
+    rw [Multidigraph.hasConstantOutdegree_iff]
+    intro v
+    have heq : {e : Fin 2 // disconnectedLoop2Graph.src e = v} ≃ Unit :=
+      { toFun := fun _ => ()
+        invFun := fun _ => ⟨v, rfl⟩
+        left_inv := fun ⟨e, he⟩ => Subtype.ext he.symm
+        right_inv := fun () => rfl }
+    rw [Nat.card_congr heq, Nat.card_unique]
+  have hgcd : disconnectedLoop2Graph.cycleGcd = 1 := by
+    have hmem1 : 1 ∈ disconnectedLoop2Graph.cycleLengths :=
+      (disconnectedLoop2Graph.mem_cycleLengths_iff 1).mpr
+        ⟨Nat.one_pos, 0, .single (0 : Fin 2), rfl⟩
+    have hdvd : disconnectedLoop2Graph.cycleGcd ∣ 1 :=
+      disconnectedLoop2Graph.cycleGcd_dvd_of_mem_cycleLengths hmem1
+    exact Nat.dvd_one.mp hdvd
+  have hfix : ∀ {d : ℕ} (c : disconnectedLoop2Graph.CompleteColoring (Fin d))
+      (x : Fin 2) (s : List (Fin d)), c.toFLTS.mtr x s = x := by
+    intro d c x s
+    induction s generalizing x with
+    | nil => rfl
+    | cons a t ih =>
+      have htr : c.toFLTS.tr x a = x := by
+        have hsrc : disconnectedLoop2Graph.src (c.edgeOf x a) = x := c.src_edgeOf x a
+        exact (c.toFLTS_tr_eq_tgt hsrc (c.color_edgeOf x a)).trans hsrc
+      change c.toFLTS.mtr (c.toFLTS.tr x a) t = x
+      rw [htr]
+      exact ih x
+  have hnosync : ¬ disconnectedLoop2Graph.HasSynchronizingColoring := by
+    rw [Multidigraph.hasSynchronizingColoring_iff]
+    rintro ⟨d, c, hc⟩
+    rw [Multidigraph.CompleteColoring.isSynchronizing_iff] at hc
+    obtain ⟨s, hs⟩ := hc
+    rw [isSynchronizingWord_iff] at hs
+    obtain ⟨_, q, hq⟩ := hs
+    have h0 := (hq 0).symm.trans (hfix c 0 s)
+    have h1 := (hq 1).symm.trans (hfix c 1 s)
+    have h01 : (0 : Fin 2) = 1 := h0.symm.trans h1
+    exact absurd h01 (by decide)
+  have hnok1 : ¬ disconnectedLoop2Graph.HasKSynchronizingColoring 1 := by
+    rw [Multidigraph.hasKSynchronizingColoring_iff]
+    rintro ⟨d, c, hc⟩
+    rw [Multidigraph.CompleteColoring.isKSynchronizing_iff] at hc
+    obtain ⟨s, hs⟩ := hc
+    obtain ⟨hs_ne, q, hq⟩ := (isSynchronizingWord_iff _ _).mp
+      ((isKSynchronizingWord_one_iff c.toFLTS s).mp hs)
+    exact hnosync ((Multidigraph.hasSynchronizingColoring_iff _).mpr
+      ⟨d, c, (Multidigraph.CompleteColoring.isSynchronizing_iff _).mpr
+        ⟨s, (isSynchronizingWord_iff _ _).mpr ⟨hs_ne, q, hq⟩⟩⟩)
+  exact ⟨hd, hgcd, hnosync, hnok1⟩
 
 end Papers.arxiv_2011_05575

@@ -44,7 +44,8 @@ Formalization of Sections 4--5 and Figure 1 of Robert M. Corless, *"Inverse Cubi
    - `guardedIciStep`, `guardedIciPairOrbit`, `guardedIciOrbit`: root-stopped ICI step and
      orbits;
    - `exists_ball_guardedIciPairOrbit_converges`, `exists_ball_iciPairOrbit_converges`,
-     `iciOrbit_local_convergence`, and `iciPairOrbit_exact_order`.
+     `iciOrbit_local_convergence`, `iciPairOrbit_exact_order`,
+     `exists_ball_iciOrbit_converges`, and `iciOrbit_exact_order`.
 3. **Exponential benchmark `(x ^ 2 + x) * exp (-x) - 1 / 3` (Section 4 & Figure 1)**:
    - `expBenchmarkFun`, `contDiff_expBenchmarkFun`, `deriv_expBenchmarkFun`,
      `deriv_expBenchmarkFun_neg_of_ge_two`, `existsUnique_expBenchmarkFun_root`, and
@@ -63,7 +64,8 @@ Formalization of Sections 4--5 and Figure 1 of Robert M. Corless, *"Inverse Cubi
 - `log_error_recurrence_solution`, `guardedIciStep`, `guardedIciStep_def`,
   `guardedIciStep_eq_iciStep`, `guardedIciPairOrbit`, `guardedIciOrbit`, `guardedIciOrbit_def`,
   `exists_ball_guardedIciPairOrbit_converges`, `exists_ball_iciPairOrbit_converges`,
-  `iciOrbit_local_convergence`, `iciPairOrbit_exact_order`
+  `iciOrbit_local_convergence`, `iciPairOrbit_exact_order`, `exists_ball_iciOrbit_converges`,
+  `iciOrbit_exact_order`
 - `expBenchmarkFun`, `expBenchmarkFun_def`, `contDiff_expBenchmarkFun`, `deriv_expBenchmarkFun`,
   `deriv_expBenchmarkFun_neg_of_ge_two`, `existsUnique_expBenchmarkFun_root`,
   `expBenchmarkFun_local_ici_convergence`
@@ -75,7 +77,7 @@ Formalization of Sections 4--5 and Figure 1 of Robert M. Corless, *"Inverse Cubi
 
 ## Source correspondence
 
-- `InverseCubicIteration.tex`, Section 4 (The order of the method),
+- `InverseCubicIteration.tex`, Section 4 (The order of the method, Equation `(5)`),
   Figure 1, and Section 5 (The cost of the method).
 
 ## Formalization Notes
@@ -84,7 +86,7 @@ See `README.md#formalization-notes` for compiled-source discrepancies in Section
 Figure 1, formalized in `Papers/arxiv_2007_06571/ErrataWitnesses.lean`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Metric Topology
 open scoped Real
@@ -99,9 +101,9 @@ section AsymptoticExpansion
 variable {𝕜 : Type*} [RCLike 𝕜]
 
 /-- Repaired fourth-derivative asymptotic error constant for `iciStep` at a simple root `r` of
-`f : 𝕜 → 𝕜` (`𝕜 ∈ {ℝ, ℂ}`):
+`f : 𝕜 → 𝕜` (`𝕜 ∈ {ℝ, ℂ}`), corresponding to Equation `(5)`:
 `(f⁽⁴⁾(r) f'(r)² - 10 f'(r) f''(r) f'''(r) + 15 f''(r)³) / (24 f'(r)³)`. -/
-noncomputable def asymptoticErrorConst (f : 𝕜 → 𝕜) (r : 𝕜) : 𝕜 :=
+@[expose] noncomputable def asymptoticErrorConst (f : 𝕜 → 𝕜) (r : 𝕜) : 𝕜 :=
   (iteratedDeriv 4 f r * deriv f r ^ 2 -
     10 * deriv f r * iteratedDeriv 2 f r * iteratedDeriv 3 f r +
     15 * iteratedDeriv 2 f r ^ 3) / (24 * deriv f r ^ 3)
@@ -114,9 +116,10 @@ theorem asymptoticErrorConst_def (f : 𝕜 → 𝕜) (r : 𝕜) :
         15 * iteratedDeriv 2 f r ^ 3) / (24 * deriv f r ^ 3) :=
   rfl
 
-/-- Residual-to-residual asymptotic error constant for `iciStep` at a simple root `r`:
+/-- Residual-to-residual asymptotic error constant for `iciStep` at a simple root `r` (repaired
+from the remark following Equation `(5)`):
 `(f⁽⁴⁾(r) f'(r)² - 10 f'(r) f''(r) f'''(r) + 15 f''(r)³) / (24 f'(r)⁶)`. -/
-noncomputable def residualErrorConst (f : 𝕜 → 𝕜) (r : 𝕜) : 𝕜 :=
+@[expose] noncomputable def residualErrorConst (f : 𝕜 → 𝕜) (r : 𝕜) : 𝕜 :=
   (iteratedDeriv 4 f r * deriv f r ^ 2 -
     10 * deriv f r * iteratedDeriv 2 f r * iteratedDeriv 3 f r +
     15 * iteratedDeriv 2 f r ^ 3) / (24 * deriv f r ^ 6)
@@ -478,7 +481,7 @@ section GuardedOrbitDefs
 /-- Root-stopped Inverse Cubic Iteration step: agrees identically with `iciStep f f' x₀ x₁`
 whenever `f x₁ ≠ 0` and `x₀ ≠ x₁`, returns `x₁` if `f x₁ = 0`, and falls back to `newtonScalarStep`
 if `x₀ = x₁`. -/
-def guardedIciStep {K : Type*} [Field K] [DecidableEq K] (f f' : K → K) (x₀ x₁ : K) : K :=
+@[expose] def guardedIciStep {K : Type*} [Field K] [DecidableEq K] (f f' : K → K) (x₀ x₁ : K) : K :=
   if f x₁ = 0 then x₁
   else if x₀ = x₁ then newtonScalarStep f f' x₁
   else iciStep f f' x₀ x₁
@@ -499,7 +502,8 @@ theorem guardedIciStep_eq_iciStep {K : Type*} [Field K] [DecidableEq K] {f f' : 
   simp only [guardedIciStep_def, h1, hx, ite_false]
 
 /-- Root-stopped two-point Inverse Cubic Iteration orbit starting from `(x₀, x₁)`. -/
-def guardedIciPairOrbit {K : Type*} [Field K] [DecidableEq K] (f f' : K → K) (x₀ x₁ : K) : ℕ → K
+@[expose] def guardedIciPairOrbit {K : Type*} [Field K] [DecidableEq K] (f f' : K → K) (x₀ x₁ : K) :
+    ℕ → K
   | 0 => x₀
   | 1 => x₁
   | n + 2 =>
@@ -529,7 +533,8 @@ theorem guardedIciPairOrbit_succ_succ {K : Type*} [Field K] [DecidableEq K] (f f
 
 /-- Root-stopped single-initial-guess ICI orbit initialized with one Newton step
 `x₁ = newtonScalarStep f f' x₀`. -/
-def guardedIciOrbit {K : Type*} [Field K] [DecidableEq K] (f f' : K → K) (x₀ : K) : ℕ → K :=
+@[expose] def guardedIciOrbit {K : Type*} [Field K] [DecidableEq K] (f f' : K → K) (x₀ : K) :
+    ℕ → K :=
   guardedIciPairOrbit f f' x₀ (newtonScalarStep f f' x₀)
 
 /-- Definitional unfolding of `guardedIciOrbit`. -/
@@ -915,12 +920,118 @@ theorem iciPairOrbit_exact_order {f : 𝕜 → 𝕜} {r x₀ x₁ : 𝕜}
   · simpa only [e, abs_of_nonneg (norm_nonneg _)] using
       tendsto_rpow_neg_log_of_mul_sq_asymptotic hL he_ne he_tend hnorm_tend
 
+/-- Unconditional single-initial-guess local convergence dichotomy for the unguarded orbit
+`iciOrbit` near any simple root `r` of a `C^4` function `f : 𝕜 → 𝕜` (`𝕜 ∈ {ℝ, ℂ}`):
+for every `x₀ ∈ ball r δ`, either
+1. `iciOrbit f (deriv f) x₀` hits `r` exactly at some finite step `N` while agreeing with
+   `guardedIciOrbit f (deriv f) x₀` on `0, ..., N` and keeping every prior active step's
+   denominator nonzero (`f (x k) ≠ f (x (k + 1))` and `x k ≠ x (k + 1)` for `k + 1 < N`), or
+2. `iciOrbit f (deriv f) x₀` never hits `r`, agrees with `guardedIciOrbit f (deriv f) x₀` for all
+   `n : ℕ`, maintains non-coincident residuals (`f (x n) ≠ f (x (n + 1))`), converges to `r`, and
+   satisfies the order `1 + √3` bound `‖x n - r‖ ≤ C ^ (-1 / 3) * η ^ (twoStepOrder ^ n)`. -/
+theorem exists_ball_iciOrbit_converges {f : 𝕜 → 𝕜} {r : 𝕜}
+    (hf : ContDiffAt 𝕜 4 f r) (hfr : f r = 0) (hf' : deriv f r ≠ 0) :
+    ∃ δ > 0, ∃ C > 0, ∀ ⦃x₀ : 𝕜⦄, x₀ ∈ ball r δ →
+      (∃ N : ℕ, iciOrbit f (deriv f) x₀ N = r ∧
+        (∀ k ≤ N, iciOrbit f (deriv f) x₀ k = guardedIciOrbit f (deriv f) x₀ k) ∧
+        (∀ k, k + 1 < N →
+          f (iciOrbit f (deriv f) x₀ k) ≠ f (iciOrbit f (deriv f) x₀ (k + 1)) ∧
+          iciOrbit f (deriv f) x₀ k ≠ iciOrbit f (deriv f) x₀ (k + 1))) ∨
+      ((∀ n : ℕ, iciOrbit f (deriv f) x₀ n ≠ r) ∧
+        (∀ n : ℕ, iciOrbit f (deriv f) x₀ n = guardedIciOrbit f (deriv f) x₀ n) ∧
+        (∀ n : ℕ, f (iciOrbit f (deriv f) x₀ n) ≠ f (iciOrbit f (deriv f) x₀ (n + 1)) ∧
+          iciOrbit f (deriv f) x₀ n ≠ iciOrbit f (deriv f) x₀ (n + 1)) ∧
+        Tendsto (iciOrbit f (deriv f) x₀) atTop (𝓝 r) ∧
+        (∃ η ∈ Set.Ico (0 : ℝ) 1, ∀ n,
+          ‖iciOrbit f (deriv f) x₀ n - r‖ ≤ C ^ (-(1 : ℝ) / 3) * η ^ (twoStepOrder ^ n))) := by
+  classical
+  obtain ⟨δ, hδ_pos, δ₀, hδ₀_pos, C, hC_pos, hinj₀, hcore⟩ :=
+    exists_ball_guardedIciOrbit_core hf hfr hf'
+  refine ⟨δ, hδ_pos, C, hC_pos, fun x₀ hx₀ ↦ ?_⟩
+  obtain ⟨htend, hinv, η, hη, hdec⟩ := hcore hx₀
+  let x : ℕ → 𝕜 := iciOrbit f (deriv f) x₀
+  let g : ℕ → 𝕜 := guardedIciOrbit f (deriv f) x₀
+  have hstep_match : ∀ n : ℕ, g n = x n → g (n + 1) = x (n + 1) → g (n + 1) ≠ r →
+      (f (x n) ≠ f (x (n + 1)) ∧ x n ≠ x (n + 1)) ∧ g (n + 2) = x (n + 2) := by
+    intro n hgn hgn1 hne_r
+    have hgn_ne : g n ≠ g (n + 1) := (hinv n).2.resolve_right hne_r
+    have hfg_ne : f (g n) ≠ f (g (n + 1)) := fun hfeq ↦
+      hgn_ne (hinj₀ _ (hinv n).1 _ (hinv (n + 1)).1 hfeq)
+    have hfg1_ne : f (g (n + 1)) ≠ 0 := fun hf0 ↦
+      hne_r (hinj₀ _ (hinv (n + 1)).1 r (mem_ball_self hδ₀_pos) (hf0.trans hfr.symm))
+    have hstep_eq : g (n + 2) = x (n + 2) := by
+      change guardedIciStep f (deriv f) (g n) (g (n + 1)) = iciStep f (deriv f) (x n) (x (n + 1))
+      rw [guardedIciStep_eq_iciStep hfg1_ne hgn_ne, hgn, hgn1]
+    refine ⟨⟨?_, ?_⟩, hstep_eq⟩
+    · simpa only [← hgn, ← hgn1] using hfg_ne
+    · simpa only [← hgn, ← hgn1] using hgn_ne
+  by_cases hhit : ∃ n : ℕ, g n = r
+  · left
+    let N : ℕ := Nat.find hhit
+    have hN : g N = r := Nat.find_spec hhit
+    have hlt_ne : ∀ m < N, g m ≠ r := fun m hm ↦ Nat.find_min hhit hm
+    have hagree : ∀ k, k ≤ N → g k = x k := by
+      intro k hk
+      induction k using Nat.strong_induction_on with
+      | ind k ih =>
+        cases k with
+        | zero => rfl
+        | succ m =>
+          cases m with
+          | zero => rfl
+          | succ m =>
+            have hm_lt : m < N := by omega
+            have hm1_lt : m + 1 < N := by omega
+            exact (hstep_match m (ih m (by omega) hm_lt.le) (ih (m + 1) (by omega) hm1_lt.le)
+              (hlt_ne (m + 1) hm1_lt)).2
+    refine ⟨N, (hagree N le_rfl).symm.trans hN, fun k hk ↦ (hagree k hk).symm, fun k hk ↦ ?_⟩
+    have hk_le : k ≤ N := by omega
+    have hk1_lt : k + 1 < N := hk
+    exact (hstep_match k (hagree k hk_le) (hagree (k + 1) hk1_lt.le) (hlt_ne (k + 1) hk1_lt)).1
+  · right
+    have hhit' : ∀ n : ℕ, g n ≠ r := fun n hn ↦ hhit ⟨n, hn⟩
+    have hagree : ∀ n : ℕ, g n = x n := by
+      intro n
+      induction n using Nat.strong_induction_on with
+      | ind n ih =>
+        cases n with
+        | zero => rfl
+        | succ m =>
+          cases m with
+          | zero => rfl
+          | succ m =>
+            exact (hstep_match m (ih m (by omega)) (ih (m + 1) (by omega)) (hhit' (m + 1))).2
+    refine ⟨fun n ↦ by simpa only [x, g, ← hagree n] using hhit' n,
+      fun n ↦ (hagree n).symm, fun n ↦ ?_, ?_, ?_⟩
+    · exact (hstep_match n (hagree n) (hagree (n + 1)) (hhit' (n + 1))).1
+    · exact htend.congr hagree
+    · exact ⟨η, hη, fun n ↦ by simpa only [x, g, ← hagree n] using hdec n⟩
+
+/-- Exact Q-order `1 + √3`, R-order `1 + √3`, and asymptotic constant
+`‖asymptoticErrorConst f r‖ ^ (1 / √3)` for any non-stationary convergent single-start
+`iciOrbit` at a simple root `r` with `asymptoticErrorConst f r ≠ 0`. -/
+theorem iciOrbit_exact_order {f : 𝕜 → 𝕜} {r x₀ : 𝕜}
+    (hf : ContDiffAt 𝕜 4 f r) (hfr : f r = 0) (hf' : deriv f r ≠ 0)
+    (hC : asymptoticErrorConst f r ≠ 0)
+    (htend : Tendsto (iciOrbit f (deriv f) x₀) atTop (𝓝 r))
+    (hdiff : ∀ᶠ n in atTop,
+      iciOrbit f (deriv f) x₀ n ≠ iciOrbit f (deriv f) x₀ (n + 1))
+    (hne : ∀ᶠ n in atTop, iciOrbit f (deriv f) x₀ n ≠ r) :
+    let x := iciOrbit f (deriv f) x₀
+    Tendsto (fun n ↦ ‖x (n + 1) - r‖ / ‖x n - r‖ ^ twoStepOrder) atTop
+      (𝓝 (‖asymptoticErrorConst f r‖ ^ (1 / √3))) ∧
+    Tendsto (fun n ↦ Real.log ‖x (n + 1) - r‖ / Real.log ‖x n - r‖) atTop
+      (𝓝 twoStepOrder) ∧
+    Tendsto (fun n ↦ (-Real.log ‖x n - r‖) ^ (1 / (n : ℝ))) atTop
+      (𝓝 twoStepOrder) :=
+  iciPairOrbit_exact_order hf hfr hf' hC htend hdiff hne
+
 end LocalConvergenceProofs
 
 /-! ### 4. Exponential Rootfinding Benchmark (Section 4 & Figure 1) -/
 
 /-- Exponential benchmark function `f(x) = (x ^ 2 + x) * exp (-x) - 1 / 3` from Figure 1. -/
-noncomputable def expBenchmarkFun (x : ℝ) : ℝ :=
+@[expose] noncomputable def expBenchmarkFun (x : ℝ) : ℝ :=
   (x ^ 2 + x) * Real.exp (-x) - 1 / 3
 
 /-- Definitional unfolding of `expBenchmarkFun`. -/
@@ -1018,7 +1129,7 @@ theorem expBenchmarkFun_local_ici_convergence {r : ℝ} (hr : expBenchmarkFun r 
 
 /-- Unit-constant dyadic error-exponent sequence `a_n` (representing error `2 ^ (-a_n)`) for
 ICI starting from initial error `2 ^ (-k)` (`a_0 = k`) and one Newton step (`a_1 = 2 * k`). -/
-def dyadicIciExponent (k : ℕ) : ℕ → ℕ
+@[expose] def dyadicIciExponent (k : ℕ) : ℕ → ℕ
   | 0 => k
   | 1 => 2 * k
   | n + 2 => 2 * (dyadicIciExponent k (n + 1) + dyadicIciExponent k n)
@@ -1044,7 +1155,7 @@ theorem dyadicIciExponent_def (k : ℕ) :
 
 /-- Unit-constant dyadic error-exponent sequence `b_n = k * 2 ^ n` (representing error
 `2 ^ (-b_n)`) for Newton's method starting from initial error `2 ^ (-k)`. -/
-def dyadicNewtonExponent (k n : ℕ) : ℕ :=
+@[expose] def dyadicNewtonExponent (k n : ℕ) : ℕ :=
   k * 2 ^ n
 
 /-- Definitional unfolding of `dyadicNewtonExponent`. -/
