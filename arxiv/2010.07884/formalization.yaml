@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2010.07884"
-  description: "Lean 4 formalization of \"Window Processing of Binary Polarization Kernels\" (arXiv:2010.07884v2)."
+  description: "Lean 4 formalization of \"Window Processing of Binary Polarization Kernels\" (arXiv:2010.07884v3)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2010.07884"
     source_category: "arxiv"
     arxiv: "2010.07884"
-    arxiv_version: "v2"
+    arxiv_version: "v3"
     submitted_date: "2020-10-15"
     updated_date: "2021-04-06"
     venue: "arXiv cs.IT (2021)"

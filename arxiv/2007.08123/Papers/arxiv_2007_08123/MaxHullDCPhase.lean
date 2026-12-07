@@ -10,7 +10,7 @@ module
 -/
 
 public import Papers.arxiv_2007_08123.MaxHullDCPhaseLR
-public import Cslib.Algorithms.Lean.TimeM
+import Cslib.Algorithms.Lean.TimeM
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Themis Matsoukas, "The Smoluchowski
-   Ensemble: Statistical Mechanics of Aggregation", arXiv:2009.07017 (v1),
+   Ensemble: Statistical Mechanics of Aggregation", arXiv:2009.07017 (v2),
    https://arxiv.org/abs/2009.07017, DOI: https://doi.org/10.3390/e22101181. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -32,7 +32,7 @@ microcanonical weight bounds, the generalized canonical most probable distributi
 Euler's fundamental identity, partial derivatives $\beta$ and $\log q$, Legendre transformation,
 Gibbs–Duhem relations, the Second Law variational inequality with an explicit non-vacuity witness,
 and thermodynamic stability for Themis Matsoukas, *The Smoluchowski Ensemble: Statistical Mechanics
-of Aggregation* (`arXiv:2009.07017v1`, *Entropy* 2020, 22(10), 1181) under standard Lean axioms.
+of Aggregation* (`arXiv:2009.07017v2`, *Entropy* 2020, 22(10), 1181) under standard Lean axioms.
 
 ## Main declarations
 
@@ -49,7 +49,7 @@ of Aggregation* (`arXiv:2009.07017v1`, *Entropy* 2020, 22(10), 1181) under stand
 
 ## Source correspondence
 
-All references are to `arXiv:2009.07017v1` (`arxiv.tex`):
+All references are to `arXiv:2009.07017v2` (`arxiv.tex`):
 - Chapter 3, §3.2 (Eqs. (21)–(25), lines 463–500): `shannonFunctional`,
   `hasDerivAt_shannonFunctional_coord`, `shannonFunctional_euler`, `shannonFunctional_add_ge`,
   `shannonFunctional_concave`.

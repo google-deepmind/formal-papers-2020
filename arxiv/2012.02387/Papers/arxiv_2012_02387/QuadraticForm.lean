@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Saugata Purkayastha, Sukannya Purkayastha,
-   "A Variant of Gradient Descent Algorithm Based on Gradient Averaging", arXiv:2012.02387 (v1),
+   "A Variant of Gradient Descent Algorithm Based on Gradient Averaging", arXiv:2012.02387 (v2),
    https://arxiv.org/abs/2012.02387. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -38,7 +38,7 @@ $f(x) = \frac{1}{2} x^T Q x$ on
 $\mathbb{R}^n = \mathrm{EuclideanSpace}\ \mathbb{R}\ (\mathrm{Fin}\ n)$) together with the
 spectral formulas, operator-norm Lipschitz constant $L = \|Q\| = \max_i |\lambda_i|$, and
 single-step and multi-step $O(\alpha^2)$ Taylor comparison between `Grad-Avg` and classical
-gradient descent (`arXiv:2012.02387v1`, Section 5 and Appendix C).
+gradient descent (`arXiv:2012.02387v2`, Section 5 and Appendix C).
 
 For a symmetric continuous linear operator $Q : E \to_L[\mathbb{R}] E$ with orthonormal eigenbasis
 $\{b_i\}$ and eigenvalues $\{\lambda_i\}$:

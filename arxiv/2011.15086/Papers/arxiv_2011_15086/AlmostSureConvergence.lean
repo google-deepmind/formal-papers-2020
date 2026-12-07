@@ -21,7 +21,7 @@ import Mathlib.Probability.Moments.SubGaussian
 # Almost Sure Pathwise Convergence of Randomised Trapezoidal Quadrature
 
 This module formalizes Theorem 3.3 of Yue Wu,
-*A randomised trapezoidal quadrature* (`arXiv:2011.15086v3`), establishing almost sure pathwise
+*A randomised trapezoidal quadrature* (`arXiv:2011.15086v2`), establishing almost sure pathwise
 convergence rates for summable step-size sequences $(h_m)_{m \in \mathbb{N}} \subset (0, 1)$ for all
 $p \in [2, \infty)$ and every $\epsilon > 0$ (in particular, all $\epsilon \in (0, 1/2)$) via
 Hoeffding's sub-Gaussian concentration inequality and the Borel–Cantelli lemma under standard Lean

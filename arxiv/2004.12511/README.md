@@ -1,14 +1,16 @@
 # Hierarchical Low-Rank Approximation of Regularized Wasserstein Distance
 
-Lean 4 formalization of Mohammad Motamed, *Hierarchical Low-Rank Approximation of Regularized Wasserstein Distance* (`arXiv:2004.12511v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Mohammad Motamed, *Hierarchical Low-Rank Approximation of Regularized Wasserstein Distance* (`arXiv:2004.12511v2`).
 
 ## Formalization Notes
 
-All citations below refer to the compiled LaTeX source `Fast_Sink.tex` of version `arXiv:2004.12511v1` (*Hierarchical Low-Rank Approximation of Regularized Wasserstein Distance*, Mohammad Motamed).
+All citations below refer to the compiled LaTeX source `Fast_Sink.tex` of version `arXiv:2004.12511v2` (*Hierarchical Low-Rank Approximation of Regularized Wasserstein Distance*, Mohammad Motamed).
 
 ### 1. Asymptotic Smoothness Constants for the Weighted $p = 2$ Gaussian Kernel and Intermediate Gaussian Bound
 
-- **Source location**: Section 3.1, Eq. (15) (`Fast_Sink.tex`, `arXiv:2004.12511v1`, lines 897–899, 921–924, and 929–930).
+- **Source location**: Section 3.1, Eq. (15) (`Fast_Sink.tex`, `arXiv:2004.12511v2`, lines 897–899, 921–924, and 929–930).
 - **Statement in source**:
   1. For $p = 2$, the paper states that the asymptotic smoothness bound Eq. (15) holds for both $\kappa(x, y) = \exp(-\lambda(x - y)^2)$ and $\hat{\kappa}(x, y) = (x - y)^2 \exp(-\lambda(x - y)^2)$ with constants $c_0 = 1$, $\alpha = 2$, $\beta = 0$, and $s = 0$ (lines 897–899 and 929–930).
   2. In the derivation for $\kappa(x, y)$ (line 923), the intermediate inequality $\exp(-z^2 / 2) \le |z|^{-m}$ is used for $z = \sqrt{\lambda}(x - y) \neq 0$ and $m \in \mathbb{N}$.
@@ -25,7 +27,7 @@ All citations below refer to the compiled LaTeX source `Fast_Sink.tex` of versio
 
 ### 2. Factor of $2$ in the Chebyshev Nodal Polynomial and Pointwise Interpolation Error Bounds
 
-- **Source location**: Section 3.2.3, Eqs. (15) and (26) (`Fast_Sink.tex`, `arXiv:2004.12511v1`, lines 1488–1489, 1502–1504, and 1532–1534).
+- **Source location**: Section 3.2.3, Eqs. (15) and (26) (`Fast_Sink.tex`, `arXiv:2004.12511v2`, lines 1488–1489, 1502–1504, and 1532–1534).
 - **Statement in source**:
   For $r \ge 1$ Chebyshev interpolation nodes $\{\hat{x}_k\}_{k=1}^r$ on $[a, b] = [\min_{i \in \tau} x_i, \max_{i \in \tau} x_i]$ with $\mathrm{diam}(\tau) = b - a$, the paper states
   $$\omega(x) = \prod_{k=1}^r (x - \hat{x}_k) \le \left(\frac{\mathrm{diam}(\tau)}{4}\right)^r$$
@@ -42,7 +44,7 @@ All citations below refer to the compiled LaTeX source `Fast_Sink.tex` of versio
 
 ### 3. Strict Positivity of Marginals for Sinkhorn Diagonal Scaling and Iteration Convergence
 
-- **Source location**: Section 2.1 (`Fast_Sink.tex`, `arXiv:2004.12511v1`, lines 231–234) and Section 2.2, Eqs. (8)–(13) (`Fast_Sink.tex`, lines 575–628).
+- **Source location**: Section 2.1 (`Fast_Sink.tex`, `arXiv:2004.12511v2`, lines 231–234) and Section 2.2, Eqs. (8)–(13) (`Fast_Sink.tex`, lines 575–628).
 - **Statement in source**:
   Probability vectors $\mathbf{f}, \mathbf{g}$ are taken in the closed probability simplex $\Sigma_n = \{ \mathbf{f} \in \mathbb{R}_+^n : \mathbf{f}^\top \mathbf{1}_n = 1 \}$, which permits zero entries. Eqs. (8)–(11) then write the regularized optimal plan $P_\lambda$ as a positive diagonal scaling $P_\lambda = \mathrm{diag}(\mathbf{u}) Q \mathrm{diag}(\mathbf{v})$ with $\mathbf{u}_i = \exp(\lambda \hat{\mathbf{f}}_i) > 0$, $\mathbf{v}_j = \exp(\lambda \hat{\mathbf{g}}_j) > 0$, and Eqs. (12)–(13) solve the nonlinear scaling system via Sinkhorn's iterative entrywise divisions.
 - **Note**:
@@ -53,7 +55,7 @@ All citations below refer to the compiled LaTeX source `Fast_Sink.tex` of versio
 
 ### 4. Cluster Bounding-Interval Separation and Non-Degenerate Interpolation Intervals
 
-- **Source location**: Section 3.2.3, Eq. (22) (`Fast_Sink.tex`, `arXiv:2004.12511v1`, lines 1494–1499).
+- **Source location**: Section 3.2.3, Eq. (22) (`Fast_Sink.tex`, `arXiv:2004.12511v2`, lines 1494–1499).
 - **Statement in source**:
   For clusters $\tau, \sigma$, the error derivation states that for every $x \in [\min_{i \in \tau} x_i, \max_{i \in \tau} x_i]$ and $y \in [\min_{j \in \sigma} y_j, \max_{j \in \sigma} y_j]$, $|x - y| \ge \mathrm{dist}(\tau, \sigma)$, and interpolates on affine Chebyshev nodes in $[\min_{i \in \tau} x_i, \max_{i \in \tau} x_i]$.
 - **Note**:
@@ -73,7 +75,7 @@ All citations below refer to the compiled LaTeX source `Fast_Sink.tex` of versio
 - **Title**: *Hierarchical Low-Rank Approximation of Regularized Wasserstein Distance*
 - **Author(s)**: Mohammad Motamed
 - **Copyright**: Copyright © 2020 Mohammad Motamed (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2004.12511 (`arXiv:2004.12511v1`); arXiv math.NA (2020)
+- **Source**: https://arxiv.org/abs/2004.12511 (`arXiv:2004.12511v2`); arXiv math.NA (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -82,7 +84,7 @@ All citations below refer to the compiled LaTeX source `Fast_Sink.tex` of versio
 
 All formalized definitions, lemmas, propositions, error estimates, complexity recurrences, algorithmic exactness results, and Section 4 sign-splitting loss comparisons are proved **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero external axioms.
 
-Four local statement refinements and one standing-convention clarification in `arXiv:2004.12511v1` are documented with compiling witnesses in `## Formalization Notes`:
+Four local statement refinements and one standing-convention clarification in `arXiv:2004.12511v2` are documented with compiling witnesses in `## Formalization Notes`:
 1. The weighted $p = 2$ Gaussian kernel $\hat{\kappa}(x, y) = (x - y)^2 \exp(-\lambda(x - y)^2)$ requires a $\lambda$-dependent leading constant $c_0 = 9 / (e \lambda)$ when $s = 0$ (or $s = -2$ uniformly in $\lambda \ge 0$), and the intermediate step $\exp(-z^2/2) \le |z|^{-m}$ fails for $m \ge 3$ (while the claimed bound for $\kappa(x, y) = \exp(-\lambda(x - y)^2)$ holds unconditionally).
 2. The Chebyshev nodal polynomial bound $\max_{x \in [a, b]} |\prod_{k=1}^r (x - \hat{x}_k)| \le 2 (\mathrm{diam}(\tau)/4)^r$ carries a sharp factor of $2$, which propagates into the pointwise interpolation error bound and adaptive local rank formula (Eq. (26)) without changing the convergence rate $(\alpha \eta / 4)^r$ or admissibility threshold $\eta < 4/\alpha$.
 3. The positive diagonal scaling characterization and Sinkhorn iteration convergence in Section 2.2 (Eqs. (8)–(13)) require strictly positive marginals ($\forall i, f_i > 0$ and $\forall j, g_j > 0$).
@@ -95,7 +97,7 @@ Empirical numerical experiments, plots, and CPU timings in Section 4 (Figures 4�
 
 All declarations live in `namespace Papers.arxiv_2004_12511` across the six modules under `Papers/arxiv_2004_12511/`.
 
-| Module | Source sections & items (`Fast_Sink.tex`, `arXiv:2004.12511v1`) | Main formalized content |
+| Module | Source sections & items (`Fast_Sink.tex`, `arXiv:2004.12511v2`) | Main formalized content |
 |:--- |:--- |:--- |
 | [`Basic.lean`](Papers/arxiv_2004_12511/Basic.lean) | Sec. 2.1, Sec. 2.2 (Eqs. (8), (14)), Sec. 3.1 Definition 2 (Eq. (15)) | Probability simplex $\Sigma_n$, metric matrix cone $\mathcal{M}^{n \times n}$, entrywise exponential, Gibbs kernels $Q, \hat{Q}$, asymptotic smoothness predicates |
 | [`OptimalTransport.lean`](Papers/arxiv_2004_12511/OptimalTransport.lean) | Sec. 2.1–2.2, Proposition 1, Eqs. (1)–(14) | Transport polytope, Kantorovich OT $T_C$, $p$-Wasserstein distance $W_p$, entropy $H(P)$, strict convexity & unique minimizer $P_\lambda$, regularization limits ($\lambda \to \infty$ max-entropy plan, $T_C^\lambda \to T_C$, $S_{p,\lambda} \to W_p$, and $\lambda \to 0^+$ limit $P_\lambda \to \mathbf{f}\mathbf{g}^\top$), Sinkhorn divergence $S_{p,\lambda} \ge W_p$, diagonal scaling characterization $P_\lambda = U Q V$, Lagrangian stationarity, $S_{p,\lambda} = (\mathbf{u}^\top \hat{Q} \mathbf{v})^{1/p}$, stopping residual, Sinkhorn iteration convergence, and boundary simplex witnesses |

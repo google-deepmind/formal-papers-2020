@@ -1,13 +1,15 @@
-# Partitioned Learned Bloom Filters (`arXiv:2006.03176v1`)
+# Partitioned Learned Bloom Filters (`arXiv:2006.03176v2`)
 
-Lean 4 (`v4.36.0`) formalization of the mathematical theory, optimization derivations, and algorithms of Kapil Vaidya, Eric Knorr, Tim Kraska, and Michael Mitzenmacher, *Partitioned Learned Bloom Filters* (`arXiv:2006.03176v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 (`v4.36.0`) formalization of the mathematical theory, optimization derivations, and algorithms of Kapil Vaidya, Eric Knorr, Tim Kraska, and Michael Mitzenmacher, *Partitioned Learned Bloom Filters* (`arXiv:2006.03176v2`).
 
 ## Source & Attribution
 
 - **Title**: *Partitioned Learned Bloom Filters*
 - **Author(s)**: Kapil Vaidya, Eric Knorr, Tim Kraska, Michael Mitzenmacher
 - **Copyright**: Copyright © 2020 Kapil Vaidya, Eric Knorr, Tim Kraska, Michael Mitzenmacher (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2006.03176v1 (`arXiv:2006.03176v1`)
+- **Source**: https://arxiv.org/abs/2006.03176v2 (`arXiv:2006.03176v2`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -28,7 +30,7 @@ The formalization lives entirely under `namespace Papers.arxiv_2006_03176`, expo
 
 ## Paper-to-Lean Fidelity Table
 
-All mathematical sections, definitions, equations, algorithms, and theoretical claims in the source paper (`arXiv:2006.03176v1`, Sections 1–5 and Appendices A–D; empirical benchmark evaluation tables/plots in Section 4 are non-theorem experimental data) are formalized as follows under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
+All mathematical sections, definitions, equations, algorithms, and theoretical claims in the source paper (`arXiv:2006.03176v2`, Sections 1–5 and Appendices A–D; empirical benchmark evaluation tables/plots in Section 4 are non-theorem experimental data) are formalized as follows under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 | Paper Reference | Informal Claim / Object | Lean 4 Declaration(s) | Module | Match | Axioms | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -45,17 +47,17 @@ All mathematical sections, definitions, equations, algorithms, and theoretical c
 
 ## Formalization Notes
 
-Three minor algebraic/indexing slips in the source preprint (`arXiv:2006.03176v1`) were encountered during formalization. Each is repairable without altering the paper's headline results; in each case, we commit both a concrete compiling counterexample to the literal formula and a full proof of the repaired result under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+Three minor algebraic/indexing slips in the source preprint (`arXiv:2006.03176v2`) were encountered during formalization. Each is repairable without altering the paper's headline results; in each case, we commit both a concrete compiling counterexample to the literal formula and a full proof of the repaired result under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
-1. **Appendix A, Eqs. (15) and (16) (`arXiv:2006.03176v1`)**:
+1. **Appendix A, Eqs. (15) and (16) (`arXiv:2006.03176v2`)**:
    - In solving `∂L / ∂f_i = -c g_i / (f_i ln 2) + λ h_i = 0`, the source writes `f_i = c ln(2) g_i λ / h_i` (Eq. (15)) and `λ = F / (c ln 2)` (Eq. (16)), inverting both `λ` and `ln 2`. The two inversions cancel when substituting `λ` back into `f_i`, so the final formula `f_i = F g_i / h_i` (Eqs. (7) and (17)) is unaffected.
    - **Witness & repair**: `Papers.arxiv_2006_03176.appendix_eq_lambda_counterexample` (`RelaxedKKT.lean`) proves on a concrete `k = 2` instance (`c = 1`, `F = 1/2`, uniform `g = fun _ ↦ 1/2`, `h = fun _ ↦ 1/2`) that the literal multiplier `F / (c ln 2)` fails KKT stationarity at `f_i = F g_i / h_i` (`∂L / ∂f_0 ≠ 0`) and differs from the unique multiplier `c / (F ln 2)`. `kkt_stationarity_iff`, `kkt_unique_solution`, and `kkt_satisfied_by_relaxedOptimalFPR` prove the exact repaired derivation.
 
-2. **Section 3.3.2, Eq. (11) (`arXiv:2006.03176v1`)**:
+2. **Section 3.3.2, Eq. (11) (`arXiv:2006.03176v2`)**:
    - The dynamic programming recurrence in Eq. (11) writes `DP_KL(n, j) = max_{i ≤ n} (DP_KL(n - i, j - 1) + (∑_{r=i}^n g_r) log₂((∑_{r=i}^n g_r)/(∑_{r=i}^n h_r)))`. Because the prefix subproblem has length `n - i` while the final region spans `r ∈ [i, n]`, the two pieces fail to partition `[1, n]` whenever `n - i ≠ i - 1` (double-counting or omitting segments).
    - **Witness & repair**: `Papers.arxiv_2006_03176.eq_recur_literal_counterexample` (`DynamicProgramming.lean`) proves on `N = 3, k = 2`, `g = ![1/6, 1/6, 2/3]`, `h = ![1/3, 1/3, 1/3]` that the true maximum 2-region KL divergence is `1/3`, while literal Eq. (11) evaluates strictly below `1/3` for `i ∈ {1, 2}` and strictly above `1/3` (`2/3 > 1/3`) at `i = 3`. The repaired recurrence `dpKL` uses `DP_KL(m, j - 1) + intervalKL(m, n)` over `j - 1 ≤ m ≤ n - 1`, for which `partitionKL_le_dpKL`, `partitionKL_dpPartition`, and `klDivBits_le_dpKL` establish exact global optimality.
 
-3. **Appendix C, Algorithm 3 (`arXiv:2006.03176v1`)**:
+3. **Appendix C, Algorithm 3 (`arXiv:2006.03176v2`)**:
    - Algorithm 3 initializes `MinSpaceUsed ← ∞` and updates the incumbent under the reversed comparison `if MinSpaceUsed < SpaceUsed(G_dis, H_dis, t, f)`. For any finite `SpaceUsed`, `∞ < SpaceUsed` is false so the update never executes; even with finite initialization, `<` selects the maximum-space split rather than the minimum-space split. (In addition, the loop range iterates 1-indexed over `{k - 1, ..., N - 1}` while slicing `G[1..(i-1)]` and `∑_{j=i}^N`, which corresponds to 0-indexed prefix lengths `i ∈ {k - 1, ..., N - 1}` so that the prefix has at least `k - 1` segments and the rightmost region has at least `1` segment.)
    - **Witness & repair**: `Papers.arxiv_2006_03176.algSolGeneral_literal_comparison_counterexample` (`GeneralOptimality.lean`) proves `∀ s : ℝ, ¬ ((⊤ : WithTop ℝ) < (s : WithTop ℝ))` and exhibits a concrete `N = 3, k = 2` instance (`g = ![1/6, 1/6, 2/3]`, `h = ![1/3, 1/3, 1/3]`, `F = 1/2`, `S_size = 1`, `c = 1`) where split `i = 2` achieves space `2/3`, strictly smaller than split `i = 1` (`> 2/3`). With the comparison direction repaired to minimize space (`algSolGeneralSpace`, `algSolGeneralPartition`, `algSolGeneralFPR`), `algSolGeneral_optimal_of_mlr` proves exact global optimality over all `k`-region discrete partitions and all general-feasible FPR vectors under monotone likelihood ratio.
 

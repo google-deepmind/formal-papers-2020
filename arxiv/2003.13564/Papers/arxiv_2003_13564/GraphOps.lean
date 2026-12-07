@@ -28,8 +28,8 @@ import Mathlib.Tactic.Ring
 /-!
 # Local Complementation, Pivoting, Hyper-Local Complementation, and Regular Hyper-Pivot
 
-This module formalizes Section 4.1 (`sec:hlc`) and the graph-theoretic and regular hyper-pivot
-portions of Section 4.2 (`s:hyper-pivot`) of Lemonnier, van de Wetering, and Kissinger,
+This module formalizes Section 4.1 and the graph-theoretic and regular hyper-pivot portions of
+Section 4.2 of Lemonnier, van de Wetering, and Kissinger,
 *"Hypergraph Simplification: Linking the Path-sum Approach to the ZH-calculus"*
 (`arXiv:2003.13564`, EPTCS 340.10).
 
@@ -40,7 +40,7 @@ portions of Section 4.2 (`s:hyper-pivot`) of Lemonnier, van de Wetering, and Kis
 * `Papers.arxiv_2003_13564.pivot`:
   graph pivot $G \star u \star v \star u$ along an edge $uv$ (Definition 4.8).
 * `Papers.arxiv_2003_13564.hlocalCompLHS`, `Papers.arxiv_2003_13564.hlocalCompRHS`:
-  LHS and RHS ZH-diagrams of hyper-local complementation (Proposition 4.4, `eq:hlocal-comp`).
+  LHS and RHS ZH-diagrams of hyper-local complementation (Proposition 4.4, Eq. (9)).
 * `Papers.arxiv_2003_13564.rhpLHS`, `Papers.arxiv_2003_13564.rhpRHS`:
   LHS and RHS ZH-diagrams of the regular hyper-pivot rule (Proposition 4.10, (RHP)).
 
@@ -52,13 +52,17 @@ portions of Section 4.2 (`s:hyper-pivot`) of Lemonnier, van de Wetering, and Kis
 * `Papers.arxiv_2003_13564.prop_hlocal_comp`, `Papers.arxiv_2003_13564.eq_local_comp`,
   `Papers.arxiv_2003_13564.hlocal_comp_corresponds_omega`:
   hyper-local complementation (Proposition 4.4), simple-graph local complementation
-  (Eq. `eq:local-comp`), and exact correspondence with the `[ω]` path-sum rule (§4.1).
+  (Eq. (8)), and exact correspondence with the `[ω]` path-sum rule (§4.1).
 * `Papers.arxiv_2003_13564.prop_hyper_pivot`, `Papers.arxiv_2003_13564.prop_pivot`,
   `Papers.arxiv_2003_13564.self_loop_removal`:
   regular hyper-pivot (Proposition 4.10), graph pivoting (Proposition 4.9), and self-loop removal.
 * `Papers.arxiv_2003_13564.rhp_derives_HS1_unlabeled`,
-  `Papers.arxiv_2003_13564.rhp_derives_BA1`, `Papers.arxiv_2003_13564.rhp_derives_BA2`:
-  derivations of `(HS1)` (unlabeled), `(BA1)`, and `(BA2)` from `(RHP)` (`main.tex:949-951`).
+  `Papers.arxiv_2003_13564.ba1_lhs_eq_rhpLHS`, `Papers.arxiv_2003_13564.ba1_rhpRHS_eq_rhs`,
+  `Papers.arxiv_2003_13564.rhp_derives_BA1`,
+  `Papers.arxiv_2003_13564.ba2_lhs_eq_rhpLHS`, `Papers.arxiv_2003_13564.ba2_rhpRHS_eq_rhs`,
+  `Papers.arxiv_2003_13564.rhp_derives_BA2`:
+  derivations of `(HS1)` (unlabeled), `(BA1)`, and `(BA2)` from `(RHP)` (Remark 4.11,
+  `main.tex:949-951`).
 -/
 
 public section
@@ -213,7 +217,7 @@ theorem pivot_involutive {V : Type*} (G : SimpleGraph V) (u v : V) :
     pivot (pivot G u v) u v = G := by
   simp only [pivot, localComp_involutive]
 
-/-! ### Proposition 4.4 (`prop:hlocal-comp`, `eq:hlocal-comp`): Hyper-Local Complementation -/
+/-! ### Proposition 4.4 (Eq. (9)): Hyper-Local Complementation -/
 
 /-- Helper: product of `(if ∀ s ∈ G_j, x s = true then a_j else 1)` over `j : Fin n`. -/
 theorem prod_list_hbox_weight {w : ℕ} {α : Type*} (l : List α)
@@ -222,7 +226,7 @@ theorem prod_list_hbox_weight {w : ℕ} {α : Type*} (l : List α)
       (l.map fun a ↦ if ∀ u ∈ legs a, assign u = true then lbl a else 1).prod := by
   simp [List.map_map, Function.comp_def, ZHNode.weight_hBox]
 
-/-- Left-hand side ZH-diagram of hyper-local complementation (Proposition 4.4, `eq:hlocal-comp`):
+/-- Left-hand side ZH-diagram of hyper-local complementation (Proposition 4.4, Eq. (9)):
 `k` boundary spiders, one internal central spider $y_0$ carrying a $\frac{\pi}{2}$ phase H-box,
 and `n` unlabeled H-boxes connecting $y_0$ to the boundary spider groups `groups j`. -/
 @[expose] noncomputable def hlocalCompLHS (k n : ℕ) (groups : Fin n → Finset (Fin k)) :
@@ -240,7 +244,7 @@ and `n` unlabeled H-boxes connecting $y_0$ to the boundary spider groups `groups
   ((List.finRange n).flatMap fun j ↦ (List.finRange n).map fun j' ↦ (j, j')).filter
     fun p ↦ decide (p.1 < p.2)
 
-/-- Right-hand side ZH-diagram of hyper-local complementation (Proposition 4.4, `eq:hlocal-comp`):
+/-- Right-hand side ZH-diagram of hyper-local complementation (Proposition 4.4, Eq. (9)):
 scalar $\sqrt{2} e^{i\pi/4}$, one $-\frac{\pi}{2}$ H-box on each group `groups j`, and one
 unlabeled H-box on `groups j ∪ groups j'` for every pair `j < j'`. -/
 @[expose] noncomputable def hlocalCompRHS (k n : ℕ) (groups : Fin n → Finset (Fin k)) :
@@ -359,7 +363,7 @@ private theorem strictPairs_prod {n : ℕ} (f : Fin n → Fin n → ℂ) :
   ext j'
   simp
 
-/-- Proposition 4.4 (`prop:hlocal-comp`, `eq:hlocal-comp`, `main.tex:780-788`):
+/-- Proposition 4.4 (Eq. (9), `main.tex:780-788`):
 the hyper-local complementation rule holds in the ZH-calculus for every `k, n : ℕ` and every
 family of `n` boundary spider groups `groups : Fin n → Finset (Fin k)`. -/
 theorem prop_hlocal_comp (k n : ℕ) (groups : Fin n → Finset (Fin k)) :
@@ -481,8 +485,8 @@ theorem prop_hlocal_comp (k n : ℕ) (groups : Fin n → Finset (Fin k)) :
   rw [hscalar, hR1, hR2]
   exact hlocal_comp_core_identity (fun j ↦ monomialBool (groups j) x)
 
-/-- Equation `eq:local-comp` (`main.tex:774`): simple-graph local complementation in ZH notation,
-obtained as the singleton-group specialization of Proposition 4.4 (`prop:hlocal-comp`). -/
+/-- Eq. (8) (`main.tex:774`): simple-graph local complementation in ZH
+notation, obtained as the singleton-group specialization of Proposition 4.4. -/
 theorem eq_local_comp (k n : ℕ) (neighbors : Fin n → Fin k) :
     (hlocalCompLHS k n (fun j ↦ {neighbors j})).eval =
       (hlocalCompRHS k n (fun j ↦ {neighbors j})).eval :=
@@ -582,10 +586,10 @@ theorem hlocal_comp_corresponds_omega {k n : ℕ} (groups : Fin n → Finset (Fi
       ring
   rw [hL, prop_hlocal_comp]
 
-/-! ### Propositions 4.9 & 4.10 (`prop:pivot`, `prop:hyper-pivot` / (RHP)) -/
+/-! ### Propositions 4.9 & 4.10: Pivoting and Regular Hyper-Pivot (RHP) -/
 
 /-- Left-hand side ZH-diagram of the regular hyper-pivot rule (RHP)
-(Proposition 4.10, `eq:regular-hyper-pivot`, `main.tex:928-933`):
+(Proposition 4.10, `main.tex:928-933`):
 two internal Z-spiders $y_0, y_1$ connected by an unlabeled H-box $(-1)$, `n` left unlabeled
 H-boxes connecting $y_0$ to `leftGroups i`, and `m` right unlabeled H-boxes connecting $y_1$
 to `rightGroups j`. -/
@@ -628,9 +632,9 @@ private theorem prod_flatMap_finRange {n m : ℕ} (f : Fin n → Fin m → ℂ) 
         prod_map_finRange]
   rw [h1, prod_map_finRange]
 
-/-- Proposition 4.10 (`prop:hyper-pivot`, `eq:regular-hyper-pivot` (RHP), `main.tex:928-935`):
-the regular hyper-pivot rule holds in the ZH-calculus for all `n, m : ℕ` and arbitrary boundary
-spider groups `leftGroups` and `rightGroups`. -/
+/-- Proposition 4.10 (Eq. (RHP), `main.tex:928-935`): the regular hyper-pivot rule holds in the
+ZH-calculus for all `n, m : ℕ` and arbitrary boundary spider groups `leftGroups` and
+`rightGroups`. -/
 theorem prop_hyper_pivot (k n m : ℕ) (leftGroups : Fin n → Finset (Fin k))
     (rightGroups : Fin m → Finset (Fin k)) :
     (rhpLHS k n m leftGroups rightGroups).eval =
@@ -799,8 +803,8 @@ theorem prop_hyper_pivot (k n m : ℕ) (leftGroups : Fin n → Finset (Fin k))
     exact prod_negOneBit_and_fin (fun i ↦ monomialBool (leftGroups i) x) qR
   exact hRprod.symm
 
-/-- Proposition 4.9 (`prop:pivot`, `main.tex:919-922`): the pivoting rule in the ZH-calculus for
-all `n, m : ℕ`, obtained as the singleton-group specialization of Proposition 4.10. -/
+/-- Proposition 4.9 (`main.tex:919-922`): the pivoting rule in the ZH-calculus
+for all `n, m : ℕ`, obtained as the singleton-group specialization of Proposition 4.10. -/
 theorem prop_pivot (k n m : ℕ) (leftVerts : Fin n → Fin k) (rightVerts : Fin m → Fin k) :
     (rhpLHS k n m (fun i ↦ {leftVerts i}) (fun j ↦ {rightVerts j})).eval =
       (rhpRHS k n m (fun i ↦ {leftVerts i}) (fun j ↦ {rightVerts j})).eval :=
@@ -818,9 +822,151 @@ theorem self_loop_removal :
     mul_one, ZHNode.weight_hBox, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
     forall_eq, and_self]
 
-/-! ### Remark (`main.tex:949-951`): Deriving `(HS1)`, `(BA1)`, and `(BA2)` from `(RHP)` -/
+/-! ### Remark 4.11 (`main.tex:949-951`): Deriving `(HS1)`, `(BA1)`, and `(BA2)` from `(RHP)` -/
 
-/-- Remark (`main.tex:949-951`): unlabeled `(HS1)` is the `n = 1, m = 1` instance of `(RHP)`. -/
+private theorem eval_rhpLHS (k n m : ℕ) (leftGroups : Fin n → Finset (Fin k))
+    (rightGroups : Fin m → Finset (Fin k)) (y : BitString 0) (x : BitString k) :
+    (rhpLHS k n m leftGroups rightGroups).eval y x =
+      ∑ y0 : Bool, ∑ y1 : Bool,
+        negOneBit (y0 && y1) *
+          (∏ i : Fin n, negOneBit (y0 && monomialBool (leftGroups i) x)) *
+          (∏ j : Fin m, negOneBit (y1 && monomialBool (rightGroups j) x)) := by
+  classical
+  dsimp only [rhpLHS]
+  rw [ZHDiagram.eval_apply]
+  let eqv : BitString (k + 2) ≃ BitString k × (Bool × Bool) :=
+    { toFun := fun a ↦ (fun i ↦ a (Fin.castAdd 2 i), (a ⟨k, by omega⟩, a ⟨k + 1, by omega⟩))
+      invFun := fun p ↦ fun w ↦
+        if h1 : w.val < k then p.1 ⟨w.val, h1⟩
+        else if w.val = k then p.2.1
+        else p.2.2
+      left_inv := fun a ↦ by
+        funext w
+        dsimp only
+        by_cases h1 : w.val < k
+        · simp only [h1, ↓reduceDIte, Fin.castAdd_mk, Fin.eta]
+        · simp only [h1, ↓reduceDIte]
+          by_cases h2 : w.val = k
+          · simp only [h2, ↓reduceIte]
+            congr 1; ext; exact h2.symm
+          · simp only [h2, ↓reduceIte]
+            congr 1; ext; dsimp; omega
+      right_inv := fun ⟨g, ⟨b0, b1⟩⟩ ↦ by
+        ext i
+        · simp [i.isLt]
+        · simp
+        · simp }
+  rw [← Equiv.sum_comp eqv.symm, Fintype.sum_prod_type]
+  have hcondL : ∀ (g : BitString k) (b : Bool × Bool),
+      ((∀ i : Fin k, eqv.symm (g, b) (Fin.castAdd 2 i) = x i) ∧
+       (∀ j : Fin 0, eqv.symm (g, b) (Fin.elim0 j) = y j)) ↔ g = x := by
+    intro g b
+    simp [eqv, funext_iff]
+  simp_rw [hcondL]
+  rw [Finset.sum_comm]
+  have hcoll : ∀ b : Bool × Bool,
+      (∑ g : BitString k,
+        if g = x then
+          ((ZHNode.hBox (-1) [⟨k, by omega⟩, ⟨k + 1, by omega⟩] ::
+            ((List.finRange n).map fun i ↦
+              ZHNode.hBox (-1) (⟨k, by omega⟩ :: (leftGroups i).toList.map (Fin.castAdd 2))) ++
+            ((List.finRange m).map fun j ↦
+              ZHNode.hBox (-1)
+                (⟨k + 1, by omega⟩ :: (rightGroups j).toList.map (Fin.castAdd 2)))).map
+            fun v ↦ v.weight (eqv.symm (g, b))).prod
+        else 0) =
+      negOneBit (b.1 && b.2) *
+      (∏ i : Fin n, negOneBit (b.1 && monomialBool (leftGroups i) x)) *
+      (∏ j : Fin m, negOneBit (b.2 && monomialBool (rightGroups j) x)) := by
+    intro ⟨y0, y1⟩
+    rw [Finset.sum_ite_eq' Finset.univ x]
+    simp only [Finset.mem_univ, ↓reduceIte, List.map_cons, List.prod_cons, List.map_append,
+      List.prod_append, prod_list_hbox_weight, prod_map_finRange]
+    congr 1
+    · congr 1
+      · simp only [ZHNode.weight_hBox, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
+          forall_eq, eqv, Equiv.coe_fn_symm_mk, lt_self_iff_false, ↓reduceDIte,
+          Nat.add_eq_left, one_ne_zero, ↓reduceIte]
+        cases y0 <;> cases y1 <;> simp
+      · refine Finset.prod_congr rfl fun i _ ↦ ?_
+        have hiff : (∀ u ∈ ⟨k, by omega⟩ :: (leftGroups i).toList.map (Fin.castAdd 2),
+            eqv.symm (x, (y0, y1)) u = true) ↔
+            (y0 && monomialBool (leftGroups i) x) = true := by
+          simp [eqv, monomialBool_eq_true_iff]
+        rw [if_congr hiff rfl rfl]
+        cases y0 && monomialBool (leftGroups i) x <;> simp
+    · refine Finset.prod_congr rfl fun j _ ↦ ?_
+      have hiff : (∀ u ∈ ⟨k + 1, by omega⟩ :: (rightGroups j).toList.map (Fin.castAdd 2),
+          eqv.symm (x, (y0, y1)) u = true) ↔
+          (y1 && monomialBool (rightGroups j) x) = true := by
+        simp [eqv, monomialBool_eq_true_iff]
+      rw [if_congr hiff rfl rfl]
+      cases y1 && monomialBool (rightGroups j) x <;> simp
+  simp_rw [hcoll, Fintype.sum_prod_type]
+
+private theorem eval_rhpRHS (k n m : ℕ) (leftGroups : Fin n → Finset (Fin k))
+    (rightGroups : Fin m → Finset (Fin k)) (y : BitString 0) (x : BitString k) :
+    (rhpRHS k n m leftGroups rightGroups).eval y x =
+      2 * ∏ i : Fin n, ∏ j : Fin m,
+        negOneBit (monomialBool (leftGroups i) x && monomialBool (rightGroups j) x) := by
+  classical
+  dsimp only [rhpRHS]
+  rw [ZHDiagram.eval_apply]
+  have hcondR : ∀ g : BitString k,
+      ((∀ i : Fin k, g i = x i) ∧ (∀ j : Fin 0, g (Fin.elim0 j) = y j)) ↔ g = x := by
+    intro g; simp [funext_iff]
+  simp only [id_eq]
+  simp_rw [hcondR]
+  rw [Finset.sum_ite_eq' Finset.univ x]
+  simp only [Finset.mem_univ, ↓reduceIte, List.map_cons, List.prod_cons]
+  have hsc : (ZHNode.hBox 2 []).weight x = 2 := by simp [ZHNode.weight_hBox]
+  rw [hsc]
+  congr 1
+  rw [List.map_flatMap]
+  have hfm :
+      (((List.finRange n).flatMap fun i ↦
+        ((List.finRange m).map fun j ↦
+          ZHNode.hBox (-1) (leftGroups i ∪ rightGroups j).toList).map fun v ↦ v.weight x).prod) =
+      (((List.finRange n).flatMap fun i ↦
+        (List.finRange m).map fun j ↦
+          negOneBit (monomialBool (leftGroups i) x && monomialBool (rightGroups j) x)).prod) := by
+    congr 1
+    refine List.flatMap_congr fun i _ ↦ ?_
+    rw [List.map_map]
+    refine List.map_congr_left fun j _ ↦ ?_
+    simp only [Function.comp_apply, ZHNode.weight_hBox]
+    have hiff : (∀ u ∈ (leftGroups i ∪ rightGroups j).toList, x u = true) ↔
+        (monomialBool (leftGroups i) x && monomialBool (rightGroups j) x) = true := by
+      simp [monomialBool_eq_true_iff, or_imp, forall_and]
+    rw [if_congr hiff rfl rfl]
+    cases monomialBool (leftGroups i) x && monomialBool (rightGroups j) x <;> simp
+  rw [hfm, prod_flatMap_finRange]
+
+private theorem monomialBool_singleton {k : ℕ} (a : Fin k) (f : BitString k) :
+    monomialBool {a} f = f a := by
+  rw [monomialBool_eq_decide]
+  cases h : f a <;> simp [h]
+
+private theorem monomialBool_image_natAdd {m n : ℕ} (x : BitString m) (y : BitString n) :
+    monomialBool (Finset.univ.image (Fin.natAdd m)) (Fin.addCases x y) =
+      decide (∀ j : Fin n, y j = true) := by
+  rw [monomialBool_eq_decide]
+  simp only [Finset.mem_image, Finset.mem_univ, true_and, forall_exists_index,
+    forall_apply_eq_imp_iff, Fin.addCases_right]
+
+private theorem zSpiderMatrix_one_apply {n : ℕ} (y : BitString n) (z : BitString 1) :
+    zSpiderMatrix 1 n y z = if ∀ j : Fin n, y j = z 0 then 1 else 0 := by
+  change ((if (∀ i : Fin 1, z i = false) ∧ (∀ j : Fin n, y j = false) then 1 else 0) +
+      (if (∀ i : Fin 1, z i = true) ∧ (∀ j : Fin n, y j = true) then 1 else 0)) = _
+  cases hz : z 0 <;> simp [Fin.forall_fin_one, hz]
+
+private theorem hBoxMatrix_one_apply {n : ℕ} (a : ℂ) (y : BitString n) (z : BitString 1) :
+    hBoxMatrix 1 n a y z = if z 0 = true ∧ ∀ j : Fin n, y j = true then a else 1 := by
+  change (if (∀ i : Fin 1, z i = true) ∧ (∀ j : Fin n, y j = true) then a else 1) = _
+  simp only [Fin.forall_fin_one]
+
+/-- Remark 4.11 (`main.tex:949-951`): unlabeled `(HS1)` is the `n = 1, m = 1` instance of
+`(RHP)`. -/
 theorem rhp_derives_HS1_unlabeled (a b : ℕ) :
     (rhpLHS (a + b) 1 1
       (fun _ ↦ Finset.univ.image (Fin.castAdd b))
@@ -830,120 +976,237 @@ theorem rhp_derives_HS1_unlabeled (a b : ℕ) :
       (fun _ ↦ Finset.univ.image (Fin.natAdd a))).eval :=
   prop_hyper_pivot (a + b) 1 1 _ _
 
-/-- Remark (`main.tex:949-951`): `(BA1)` follows from `(RHP)` after expanding the grey spider
-via `(XS)` and applying `(ZS1)`/`(HS2)`. -/
+/-- Step 1 of deriving `(BA1)` from `(RHP)` (Remark 4.11, `main.tex:949-951`): expand
+`xSpiderMatrix` via `(XS)`, fuse white spiders via `(ZS1)`, and insert `H^2 = 2 · I` via `(HS2)`
+on the `n` outputs to rewrite the LHS as a sum over output auxiliaries of `rhpLHS`. -/
+theorem ba1_lhs_eq_rhpLHS (m n : ℕ) (y : BitString n) (x : BitString m) :
+    (zSpiderMatrix 1 n * xSpiderMatrix m 1) y x =
+      (1 / 2 : ℂ) * ∑ w : BitString n,
+        (∏ j : Fin n, (1 / 2 : ℂ) * negOneBit (w j && y j)) *
+        (rhpLHS (m + n) m n
+          (fun i ↦ {Fin.castAdd n i}) (fun j ↦ {Fin.natAdd m j})).eval
+          Fin.elim0 (Fin.addCases x w) := by
+  classical
+  have hLHS :
+      (zSpiderMatrix 1 n * xSpiderMatrix m 1) y x =
+        (1 / 2 : ℂ) * ∑ y1 : Bool,
+          (if ∀ j : Fin n, y j = y1 then (1 : ℂ) else 0) *
+          ∑ y0 : Bool,
+            negOneBit (y0 && y1) * ∏ i : Fin m, negOneBit (y0 && x i) := by
+    rw [Matrix.mul_apply]
+    have hsum := Fintype.sum_equiv (Equiv.funUnique (Fin 1) Bool)
+      (fun z ↦ zSpiderMatrix 1 n y z * xSpiderMatrix m 1 z x)
+      (fun y1 ↦
+        (if ∀ j : Fin n, y j = y1 then (1 : ℂ) else 0) *
+        ((1 / 2 : ℂ) * ∑ y0 : Bool,
+          negOneBit (y0 && y1) * ∏ i : Fin m, negOneBit (y0 && x i)))
+      fun z ↦ by
+        congr 1
+        · rw [zSpiderMatrix_one_apply]
+          rfl
+        · rw [xSpiderMatrix_eq_def]
+          congr 1
+          refine Finset.sum_congr rfl fun y0 _ ↦ ?_
+          simp only [Fin.prod_univ_one]
+          have hp : (∏ i : Fin m, negOneBit (x i && y0)) =
+              ∏ i : Fin m, negOneBit (y0 && x i) :=
+            Finset.prod_congr rfl fun i _ ↦ by rw [Bool.and_comm]
+          rw [hp, Bool.and_comm (z 0) y0, mul_comm]
+          rfl
+    rw [hsum, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun y1 _ ↦ by ring
+  rw [hLHS]
+  symm
+  congr 1
+  have hrhs_rew : ∀ w : BitString n,
+      (rhpLHS (m + n) m n
+        (fun i ↦ {Fin.castAdd n i}) (fun j ↦ {Fin.natAdd m j})).eval
+        Fin.elim0 (Fin.addCases x w) =
+      ∑ y0 : Bool, ∑ y1 : Bool,
+        negOneBit (y0 && y1) * (∏ i : Fin m, negOneBit (y0 && x i)) *
+          ∏ j : Fin n, negOneBit (y1 && w j) := by
+    intro w
+    rw [eval_rhpLHS]
+    simp_rw [monomialBool_singleton, Fin.addCases_left, Fin.addCases_right]
+  simp_rw [hrhs_rew, Finset.mul_sum]
+  have hrhs_swap :
+      (∑ w : BitString n, ∑ y0 : Bool, ∑ y1 : Bool,
+        (∏ j : Fin n, (1 / 2 : ℂ) * negOneBit (w j && y j)) *
+        (negOneBit (y0 && y1) * (∏ i : Fin m, negOneBit (y0 && x i)) *
+          ∏ j : Fin n, negOneBit (y1 && w j))) =
+      ∑ y1 : Bool, ∑ w : BitString n, ∑ y0 : Bool,
+        (∏ j : Fin n, (1 / 2 : ℂ) * negOneBit (w j && y j)) *
+        (negOneBit (y0 && y1) * (∏ i : Fin m, negOneBit (y0 && x i)) *
+          ∏ j : Fin n, negOneBit (y1 && w j)) := by
+    calc
+      (∑ w : BitString n, ∑ y0 : Bool, ∑ y1 : Bool,
+        (∏ j : Fin n, (1 / 2 : ℂ) * negOneBit (w j && y j)) *
+        (negOneBit (y0 && y1) * (∏ i : Fin m, negOneBit (y0 && x i)) *
+          ∏ j : Fin n, negOneBit (y1 && w j))) =
+        ∑ w : BitString n, ∑ y1 : Bool, ∑ y0 : Bool,
+          (∏ j : Fin n, (1 / 2 : ℂ) * negOneBit (w j && y j)) *
+          (negOneBit (y0 && y1) * (∏ i : Fin m, negOneBit (y0 && x i)) *
+            ∏ j : Fin n, negOneBit (y1 && w j)) :=
+          Finset.sum_congr rfl fun _ _ ↦ Finset.sum_comm
+      _ = _ := Finset.sum_comm
+  rw [hrhs_swap]
+  refine Finset.sum_congr rfl fun y1 _ ↦ ?_
+  have hinner :
+      (∑ w : BitString n, ∑ y0 : Bool,
+        (∏ j : Fin n, (1 / 2 : ℂ) * negOneBit (w j && y j)) *
+        (negOneBit (y0 && y1) * (∏ i : Fin m, negOneBit (y0 && x i)) *
+          ∏ j : Fin n, negOneBit (y1 && w j))) =
+      ∑ y0 : Bool,
+        (negOneBit (y0 && y1) * ∏ i : Fin m, negOneBit (y0 && x i)) *
+        ∑ w : BitString n,
+          ∏ j : Fin n, ((1 / 2 : ℂ) * negOneBit (w j && y j) * negOneBit (y1 && w j)) := by
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun y0 _ ↦ ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun w _ ↦ ?_
+    have hprod_eq :
+        (∏ j : Fin n, (1 / 2 : ℂ) * negOneBit (w j && y j) * negOneBit (y1 && w j)) =
+        (∏ j : Fin n, (1 / 2 : ℂ) * negOneBit (w j && y j)) *
+          (∏ j : Fin n, negOneBit (y1 && w j)) :=
+      Finset.prod_mul_distrib
+    rw [hprod_eq]
+    ring
+  rw [hinner]
+  have hhs2 :
+      (∑ w : BitString n,
+        ∏ j : Fin n, ((1 / 2 : ℂ) * negOneBit (w j && y j) * negOneBit (y1 && w j))) =
+      if ∀ j : Fin n, y j = y1 then (1 : ℂ) else 0 := by
+    rw [← Fintype.prod_sum fun j b ↦ (1 / 2 : ℂ) * negOneBit (b && y j) * negOneBit (y1 && b)]
+    have hfactor : ∀ j : Fin n,
+        (∑ b : Bool, (1 / 2 : ℂ) * negOneBit (b && y j) * negOneBit (y1 && b)) =
+        if y j = y1 then (1 : ℂ) else 0 := by
+      intro j
+      rw [Fintype.sum_bool]
+      cases y j <;> cases y1 <;> norm_num
+    simp_rw [hfactor]
+    by_cases hy : ∀ j : Fin n, y j = y1
+    · simp [hy]
+    · simp only [iff_false_intro hy, ↓reduceIte]
+      push Not at hy
+      rcases hy with ⟨j, hj⟩
+      exact Finset.prod_eq_zero (Finset.mem_univ j) (by simp [hj])
+  simp_rw [hhs2, ← Finset.sum_mul]
+  rw [Finset.sum_mul]
+  refine Finset.sum_congr rfl fun y0 _ ↦ by ring
+
+/-- Step 2 of deriving `(BA1)` from `(RHP)` (Remark 4.11, `main.tex:949-951`): simplify `rhpRHS`
+and evaluate the `(HS2)` output sums to obtain the `(BA1)` RHS. -/
+theorem ba1_rhpRHS_eq_rhs (m n : ℕ) (y : BitString n) (x : BitString m) :
+    (1 / 2 : ℂ) * ∑ w : BitString n,
+        (∏ j : Fin n, (1 / 2 : ℂ) * negOneBit (w j && y j)) *
+        (rhpRHS (m + n) m n
+          (fun i ↦ {Fin.castAdd n i}) (fun j ↦ {Fin.natAdd m j})).eval
+          Fin.elim0 (Fin.addCases x w) =
+      ∏ j : Fin n, if y j = BoolPoly.boolXorFin x then 1 else 0 := by
+  have hrhs_rew : ∀ w : BitString n,
+      (rhpRHS (m + n) m n
+        (fun i ↦ {Fin.castAdd n i}) (fun j ↦ {Fin.natAdd m j})).eval
+        Fin.elim0 (Fin.addCases x w) =
+      2 * ∏ j : Fin n, negOneBit (BoolPoly.boolXorFin x && w j) := by
+    intro w
+    rw [eval_rhpRHS]
+    simp_rw [monomialBool_singleton, Fin.addCases_left, Fin.addCases_right]
+    congr 1
+    rw [Finset.prod_comm]
+    exact Finset.prod_congr rfl fun j _ ↦ prod_negOneBit_and_fin x (w j)
+  simp_rw [hrhs_rew]
+  have hsum :
+      (1 / 2 : ℂ) * ∑ w : BitString n,
+        (∏ j : Fin n, (1 / 2 : ℂ) * negOneBit (w j && y j)) *
+        (2 * ∏ j : Fin n, negOneBit (BoolPoly.boolXorFin x && w j)) =
+      ∑ w : BitString n,
+        ∏ j : Fin n, ((1 / 2 : ℂ) * negOneBit (w j && y j) *
+          negOneBit (BoolPoly.boolXorFin x && w j)) := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun w _ ↦ ?_
+    have hprod_eq :
+        (∏ j : Fin n, (1 / 2 : ℂ) * negOneBit (w j && y j) *
+          negOneBit (BoolPoly.boolXorFin x && w j)) =
+        (∏ j : Fin n, (1 / 2 : ℂ) * negOneBit (w j && y j)) *
+          (∏ j : Fin n, negOneBit (BoolPoly.boolXorFin x && w j)) :=
+      Finset.prod_mul_distrib
+    rw [hprod_eq]
+    ring
+  rw [hsum, ← Fintype.prod_sum fun j b ↦
+    (1 / 2 : ℂ) * negOneBit (b && y j) * negOneBit (BoolPoly.boolXorFin x && b)]
+  refine Finset.prod_congr rfl fun j _ ↦ ?_
+  rw [Fintype.sum_bool]
+  cases y j <;> cases BoolPoly.boolXorFin x <;> norm_num
+
+/-- Remark 4.11 (`main.tex:949-951`): `(BA1)` is derived directly from `(RHP)` (`prop_hyper_pivot`)
+together with `(XS)`, `(ZS1)`, and `(HS2)`. -/
 theorem rhp_derives_BA1 (m n : ℕ) (y : BitString n) (x : BitString m) :
     (zSpiderMatrix 1 n * xSpiderMatrix m 1) y x =
-      (1 / 2 : ℂ) * ∑ z : Bool,
-        (if ∀ j : Fin n, y j = z then (1 : ℂ) else 0) *
-        (∑ w : Bool, negOneBit (z && w) * ∏ i : Fin m, negOneBit (x i && w)) := by
-  rw [ZHDiagram.zh_rule_BA1]
-  have hinner : ∀ z : Bool,
-      (∑ w : Bool, negOneBit (z && w) * ∏ i : Fin m, negOneBit (x i && w)) =
-        if z = BoolPoly.boolXorFin x then 2 else 0 := by
-    intro z
-    have hp : ∀ w : Bool, (∏ i : Fin m, negOneBit (x i && w)) =
-        negOneBit (BoolPoly.boolXorFin x && w) := fun w ↦ prod_negOneBit_and_fin x w
-    simp_rw [hp, Fintype.sum_bool]
-    cases z <;> cases BoolPoly.boolXorFin x <;> norm_num
-  simp_rw [hinner, Fintype.sum_bool]
-  cases h : BoolPoly.boolXorFin x with
-  | false =>
-    simp only [↓reduceIte, Bool.true_eq_false, mul_zero, zero_add]
-    by_cases hy : ∀ j : Fin n, y j = false
-    · simp [hy]
-    · simp only [iff_false_intro hy, ↓reduceIte, zero_mul, mul_zero]
-      push Not at hy
-      rcases hy with ⟨j, hj⟩
-      exact Finset.prod_eq_zero (Finset.mem_univ j) (by cases hyj : y j <;> simp_all)
-  | true =>
-    simp only [Bool.false_eq_true, ↓reduceIte, mul_zero, add_zero]
-    by_cases hy : ∀ j : Fin n, y j = true
-    · simp [hy]
-    · simp only [iff_false_intro hy, ↓reduceIte, zero_mul, mul_zero]
-      push Not at hy
-      rcases hy with ⟨j, hj⟩
-      exact Finset.prod_eq_zero (Finset.mem_univ j) (by cases hyj : y j <;> simp_all)
+      ∏ j : Fin n, if y j = BoolPoly.boolXorFin x then 1 else 0 := by
+  rw [ba1_lhs_eq_rhpLHS, prop_hyper_pivot, ba1_rhpRHS_eq_rhs]
 
-/-- Remark (`main.tex:949-951`): `(BA2)` follows directly from `(RHP)` with `m` singleton left
-groups and `1` right group of size `n` (scaled by `1 / 2` from `(XS)`). -/
-theorem rhp_derives_BA2 (m n : ℕ) (y : BitString n) (x : BitString m) :
+/-- Step 1 of deriving `(BA2)` from `(RHP)` (Remark 4.11, `main.tex:949-951`): expand
+`xSpiderMatrix` via `(XS)` and match directly with `(1 / 2) * rhpLHS` with `m` singleton left
+groups and `1` right group of size `n`. -/
+theorem ba2_lhs_eq_rhpLHS (m n : ℕ) (y : BitString n) (x : BitString m) :
     (hBoxMatrix 1 n (-1) * xSpiderMatrix m 1) y x =
       (1 / 2 : ℂ) *
         (rhpLHS (m + n) m 1
           (fun i ↦ {Fin.castAdd n i}) (fun _ ↦ Finset.univ.image (Fin.natAdd m))).eval
           Fin.elim0 (Fin.addCases x y) := by
-  rw [ZHDiagram.zh_rule_BA2, prop_hyper_pivot]
-  dsimp only [rhpRHS]
-  rw [ZHDiagram.eval_apply]
-  let xy : BitString (m + n) := Fin.addCases x y
-  have hcond : ∀ g : BitString (m + n),
-      ((∀ i : Fin (m + n), g i = xy i) ∧
-       (∀ j : Fin 0, g (Fin.elim0 j) = Fin.elim0 j)) ↔ g = xy := by
-    intro g; simp [funext_iff]
-  simp only [id_eq]
-  change _ = (1 / 2 : ℂ) * ∑ g : BitString (m + n),
-    if (∀ i : Fin (m + n), g i = xy i) ∧ (∀ j : Fin 0, g (Fin.elim0 j) = Fin.elim0 j) then
-      (((ZHNode.hBox 2 [] ::
-        ((List.finRange m).flatMap fun i ↦
-          (List.finRange 1).map fun _ ↦
-            ZHNode.hBox (-1)
-              (({Fin.castAdd n i} : Finset (Fin (m + n))) ∪
-                Finset.univ.image (Fin.natAdd m)).toList)).map
-        fun v ↦ v.weight g).prod)
-    else 0
-  simp_rw [hcond]
-  rw [Finset.sum_eq_single xy
-    (fun g _ hg ↦ ite_eq_right_iff.mpr fun h ↦ absurd h hg) (by simp)]
-  simp only [↓reduceIte, List.map_cons, List.prod_cons, ZHNode.weight_hBox,
-    List.not_mem_nil, IsEmpty.forall_iff, implies_true]
+  rw [Matrix.mul_apply, eval_rhpLHS]
+  simp_rw [monomialBool_singleton, Fin.addCases_left, monomialBool_image_natAdd,
+    Finset.prod_const, Finset.card_univ, Fintype.card_fin, pow_one]
+  have hsum := Fintype.sum_equiv (Equiv.funUnique (Fin 1) Bool)
+    (fun z ↦ hBoxMatrix 1 n (-1) y z * xSpiderMatrix m 1 z x)
+    (fun y1 ↦
+      (if y1 = true ∧ ∀ j : Fin n, y j = true then (-1 : ℂ) else 1) *
+      ((1 / 2 : ℂ) * ∑ y0 : Bool,
+        negOneBit (y0 && y1) * ∏ i : Fin m, negOneBit (y0 && x i)))
+    fun z ↦ by
+      congr 1
+      · rw [hBoxMatrix_one_apply]
+        rfl
+      · rw [xSpiderMatrix_eq_def]
+        congr 1
+        refine Finset.sum_congr rfl fun y0 _ ↦ ?_
+        simp only [Fin.prod_univ_one]
+        have hp : (∏ i : Fin m, negOneBit (x i && y0)) =
+            ∏ i : Fin m, negOneBit (y0 && x i) :=
+          Finset.prod_congr rfl fun i _ ↦ by rw [Bool.and_comm]
+        rw [hp, Bool.and_comm (z 0) y0, mul_comm]
+        rfl
+  rw [hsum, Finset.sum_comm, Finset.mul_sum]
+  symm
+  refine Finset.sum_congr rfl fun y1 _ ↦ ?_
+  have hneg : negOneBit (y1 && decide (∀ j : Fin n, y j = true)) =
+      if y1 = true ∧ ∀ j : Fin n, y j = true then (-1 : ℂ) else 1 := by
+    by_cases hy : ∀ j : Fin n, y j = true <;> cases y1 <;> simp [hy]
+  rw [hneg, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun y0 _ ↦ by ring
+
+/-- Step 2 of deriving `(BA2)` from `(RHP)` (Remark 4.11, `main.tex:949-951`): simplify
+`(1 / 2) * rhpRHS` to the `(BA2)` RHS. -/
+theorem ba2_rhpRHS_eq_rhs (m n : ℕ) (y : BitString n) (x : BitString m) :
+    (1 / 2 : ℂ) *
+        (rhpRHS (m + n) m 1
+          (fun i ↦ {Fin.castAdd n i}) (fun _ ↦ Finset.univ.image (Fin.natAdd m))).eval
+          Fin.elim0 (Fin.addCases x y) =
+      ∏ i : Fin m, if x i = true ∧ ∀ j : Fin n, y j = true then (-1 : ℂ) else 1 := by
+  rw [eval_rhpRHS]
+  simp_rw [monomialBool_singleton, Fin.addCases_left, monomialBool_image_natAdd,
+    Finset.prod_const, Finset.card_univ, Fintype.card_fin, pow_one]
   rw [← mul_assoc]
   have hhalf : (1 / 2 : ℂ) * 2 = 1 := by norm_num
-  rw [hhalf, one_mul, List.map_flatMap]
-  have hprod :
-      (((List.finRange m).flatMap fun i ↦
-        ((List.finRange 1).map fun _ ↦
-          ZHNode.hBox (-1)
-            (({Fin.castAdd n i} : Finset (Fin (m + n))) ∪
-              Finset.univ.image (Fin.natAdd m)).toList).map
-        fun v ↦ v.weight xy).prod) =
+  rw [hhalf, one_mul]
+  refine Finset.prod_congr rfl fun i _ ↦ ?_
+  by_cases hy : ∀ j : Fin n, y j = true <;> cases hx : x i <;> simp [hy]
+
+/-- Remark 4.11 (`main.tex:949-951`): `(BA2)` is derived directly from `(RHP)` (`prop_hyper_pivot`)
+together with `(XS)` and `(ZS2)`. -/
+theorem rhp_derives_BA2 (m n : ℕ) (y : BitString n) (x : BitString m) :
+    (hBoxMatrix 1 n (-1) * xSpiderMatrix m 1) y x =
       ∏ i : Fin m, if x i = true ∧ ∀ j : Fin n, y j = true then (-1 : ℂ) else 1 := by
-    have hsimp :
-        (((List.finRange m).flatMap fun i ↦
-          ((List.finRange 1).map fun _ ↦
-            ZHNode.hBox (-1)
-              (({Fin.castAdd n i} : Finset (Fin (m + n))) ∪
-                Finset.univ.image (Fin.natAdd m)).toList).map
-          fun v ↦ v.weight xy)) =
-        (List.finRange m).map fun i ↦
-          if x i = true ∧ ∀ j : Fin n, y j = true then (-1 : ℂ) else 1 := by
-      have hfm : ∀ l : List (Fin m),
-          (l.flatMap fun i ↦
-            ((List.finRange 1).map fun _ ↦
-              ZHNode.hBox (-1)
-                (({Fin.castAdd n i} : Finset (Fin (m + n))) ∪
-                  Finset.univ.image (Fin.natAdd m)).toList).map
-            fun v ↦ v.weight xy) =
-          l.map fun i ↦ if x i = true ∧ ∀ j : Fin n, y j = true then (-1 : ℂ) else 1 := by
-        intro l
-        induction l with
-        | nil => simp
-        | cons i t ih =>
-          rw [List.flatMap_cons, List.map_cons, ih]
-          simp only [List.finRange_succ, List.finRange_zero, List.map_cons, List.map_nil,
-            List.cons_append, List.nil_append, ZHNode.weight_hBox]
-          congr 1
-          have hiff :
-              (∀ u ∈ (({Fin.castAdd n i} : Finset (Fin (m + n))) ∪
-                  Finset.univ.image (Fin.natAdd m)).toList,
-                xy u = true) ↔
-              x i = true ∧ ∀ j : Fin n, y j = true := by
-            simp only [xy, Finset.mem_toList, Finset.mem_union, Finset.mem_singleton,
-              Finset.mem_image, Finset.mem_univ, true_and, or_imp, forall_and, forall_eq,
-              Fin.addCases_left, forall_exists_index, forall_apply_eq_imp_iff, Fin.addCases_right]
-          rw [if_congr hiff rfl rfl]
-      exact hfm (List.finRange m)
-    rw [hsimp, prod_map_finRange]
-  exact hprod.symm
+  rw [ba2_lhs_eq_rhpLHS, prop_hyper_pivot, ba2_rhpRHS_eq_rhs]
 
 end Papers.arxiv_2003_13564

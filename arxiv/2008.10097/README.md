@@ -1,8 +1,10 @@
 # Formalization of *Testing correlation of unlabeled random graphs*
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 **Paper:** *Testing correlation of unlabeled random graphs*
 **Authors:** Yihong Wu, Jiaming Xu, and Sophie H. Yu
-**Identifier:** `arXiv:2008.10097v4` (published in *The Annals of Applied Probability*, DOI: `10.1214/22-aap1786`)
+**Identifier:** `arXiv:2008.10097v2` (published in *The Annals of Applied Probability*, DOI: `10.1214/22-aap1786`)
 **Entry module:** [Papers/arxiv_2008_10097.lean](Papers/arxiv_2008_10097/) (umbrella package `Papers.arxiv_2008_10097`)
 
 ## Source & Attribution
@@ -10,7 +12,7 @@
 - **Title**: *Testing correlation of unlabeled random graphs*
 - **Author(s)**: Yihong Wu, Jiaming Xu, Sophie H. Yu
 - **Copyright**: Copyright © 2023 Yihong Wu, Jiaming Xu, Sophie H. Yu (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2008.10097 (`arXiv:2008.10097v4`); DOI: https://doi.org/10.1214/22-aap1786; The Annals of Applied Probability
+- **Source**: https://arxiv.org/abs/2008.10097 (`arXiv:2008.10097v2`); DOI: https://doi.org/10.1214/22-aap1786; The Annals of Applied Probability
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -21,7 +23,7 @@ This repository formalizes the statistical detection thresholds, QAP and edge-co
 
 ## Formalization Notes
 
-1. **Lemma 2 (, `main.tex:4681-4683`, `arXiv:2008.10097v4`)**:
+1. **Lemma 2 (, `main.tex:4681-4683`, `arXiv:2008.10097v2`)**:
    - The compiled statement asserts that if $n p s^2 \le 1 - \omega(n^{-1/3})$, then $\mathcal{P}((A, B, \pi) \in \mathcal{E}) = 1 - o(1/n^3)$ (citing Frieze–Karoński Lemma 2.10).
    - That $1 - o(1/n^3)$ failure-probability rate is false under the stated hypothesis: choosing $p_n = 50/n$ and $s_n = 1/10$ for $n \ge 100$ gives $n p_n s_n^2 = 1/2$ (so $(1 - n p_n s_n^2)^3 n = n/8 \to \infty$), yet the intersection graph $A \wedge B^\pi \sim \mathcal{G}(n, 1/(2n))$ contains a $K_4 \setminus e$ diamond with probability $\ge \binom{n}{4}(4!/4) \cdot (\dots) = \Omega(1/n)$, so $n^3 \mathcal{P}(\mathcal{E}^c) = \Omega(n^2) \not\to 0$.
    - This concrete counterexample is formalized under standard Lean axioms in [`exists_sparse_er_params_not_littleO_inv_cube`](Papers/arxiv_2008_10097/SparseConditioning.lean#L300) (building on [`SimpleGraph.not_tendsto_cube_mul_binomialRandom_not_hasPseudoforestDensity_zero`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Probability/Combinatorics/BinomialRandomGraph/Pseudoforest.lean#L1371)).

@@ -24,7 +24,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 This module formalizes the closed-form Gaussian stochastic relaxation of the `n`-dimensional
 Rastrigin benchmark function and its structural optimization properties from Nils Müller and
 Tobias Glasmachers, *Non-local Optimization: Imposing Structure on Optimization Problems by
-Relaxation* (`arXiv:2011.06064v1`), under standard Lean axioms.
+Relaxation* (`arXiv:2011.06064v3`), under standard Lean axioms.
 
 Given amplitudes `a : Fin n → ℝ`, frequencies `ξ : Fin n → ℝ`, mean parameter
 `θ : EuclideanSpace ℝ (Fin n)`, and scale parameter `σ : ℝ`, the stochastic relaxation of

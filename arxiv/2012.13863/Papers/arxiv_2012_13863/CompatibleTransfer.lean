@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Longfei Gao, Omar Ghattas, and David Keyes, "Nonuniform 3D finite difference elastic wave
-simulation on staggered grids", arXiv:2012.13863 (v1), https://arxiv.org/abs/2012.13863v1.
+simulation on staggered grids", arXiv:2012.13863 (v3), https://arxiv.org/abs/2012.13863v3.
 Original paper copyright (c) 2020 the authors, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 Formalization of the norm-compatible one-dimensional and two-dimensional staggered-grid
 interpolation operators for rational lateral grid spacing ratios in Longfei Gao, Omar Ghattas, and
 David Keyes, *"Nonuniform 3D finite difference elastic wave simulation on staggered grids"*,
-`arXiv:2012.13863v1`.
+`arXiv:2012.13863v3`.
 
 ## Main declarations
 
@@ -61,7 +61,7 @@ David Keyes, *"Nonuniform 3D finite difference elastic wave simulation on stagge
 
 ## Source correspondence
 
-Anchored to `main.tex` (`arXiv:2012.13863v1`):
+Anchored to `main.tex` (`arXiv:2012.13863v3`):
 
 * Section 2.5:
   `\eqref{2D_interpolation_operators_construction}` (`InterfaceTransfer1DPair.txzPlus`, `txzMinus`,

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Claude-Alexandre Simonetti, "A new
-   mathematical symbol : the termirial", arXiv:2005.00348 (v1),
+   mathematical symbol : the termirial", arXiv:2005.00348 (v6),
    https://arxiv.org/abs/2005.00348, DOI: https://doi.org/10.13140/RG.2.2.11756.31363. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -43,7 +43,7 @@ import Papers.arxiv_2005_00348.Identities
 # Termirials: Practical Applications and Formalization Notes
 
 This module formalizes Section III (Practical applications) of Claude-Alexandre Simonetti's paper
-*A new mathematical symbol : the termirial* (`arXiv:2005.00348v1`), together with a formal
+*A new mathematical symbol : the termirial* (`arXiv:2005.00348v6`), together with a formal
 refutation of the Section III.B limiting Hausdorff-dimension claim ($D \to 2$) and explicit
 counterexamples to two typographical discrepancies in the compiled source text, under standard Lean
 axioms.

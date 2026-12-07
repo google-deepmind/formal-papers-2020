@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yihong Wu, Jiaming Xu, Sophie H. Yu,
-   "Testing correlation of unlabeled random graphs", arXiv:2008.10097 (v4),
-   https://arxiv.org/abs/2008.10097v4, DOI: https://doi.org/10.1214/22-aap1786. Original paper
+   "Testing correlation of unlabeled random graphs", arXiv:2008.10097 (v2),
+   https://arxiv.org/abs/2008.10097v2, DOI: https://doi.org/10.1214/22-aap1786. Original paper
    copyright (c) 2023 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,14 +23,14 @@ import Mathlib.Probability.ConditionalProbability
 
 This module formalizes Section 5 (`lmm:cond_high_prob_sparse_ER`, `eq:Hk`, and
 `eq:beforedecompose`) of *Testing Correlation of Unlabeled Random Graphs*
-(Wu, Xu, Yu, `arXiv:2008.10097v4`):
+(Wu, Xu, Yu, `arXiv:2008.10097v2`):
 
 1. **Sparse pseudoforest conditioning (`sparsePseudoforestEvent`, `lmm:cond_high_prob_sparse_ER`)**:
    Under `erPlantedJointMeasure V p s`, the intersection graph `A ∧ B^π` has exact distribution
    `SimpleGraph.binomialRandom V (p * s ^ 2)`. When `n * p * s ^ 2 ≤ 1 - ω(n ^ (-1/3))`,
    `P((A, B, π) ∈ ℰ) ≥ 1 - 2 / ((1 - n * p * s ^ 2) ^ 3 * n) → 1`. We also exhibit the concrete
    counterexample (`p n = 50 / n`, `s n = 1 / 10` for `n ≥ 100`) refuting the stronger
-   `1 - o(1 / n ^ 3)` error rate claimed in `arXiv:2008.10097v4`.
+   `1 - o(1 / n ^ 3)` error rate claimed in `arXiv:2008.10097v2`.
 2. **Conditioned second moment and short-orbit subgraph reduction (`eq:beforedecompose`, `eq:Hk`)**:
    Explicit Radon–Nikodym derivative of `(erPlantedJointMeasure[|ℰ]).map Prod.fst` w.r.t.
    `erNullMeasure`, and reduction of its second moment to
@@ -60,7 +60,7 @@ Source file: `main.tex`:
 
 ## Formalization notes
 
-- In `main.tex` line 4682 (`arXiv:2008.10097v4`), Lemma
+- In `main.tex` line 4682 (`arXiv:2008.10097v2`), Lemma
   `lmm:cond_high_prob_sparse_ER` states that if `n * p * s ^ 2 ≤ 1 - ω(n ^ (-1/3))` then
   `P((A, B, π) ∈ ℰ) = 1 - o(1 / n ^ 3)` (citing Frieze–Karoński Lemma 2.10). In fact, Frieze–
   Karoński Lemma 2.10 yields `1 - O(1 / ((1 - n * p * s ^ 2) ^ 3 * n)) = 1 - o(1)` (formalized in

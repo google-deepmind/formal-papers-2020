@@ -1,10 +1,12 @@
-# 2-Adic Valuations of Quadratic Sequences (`arXiv:2012.10332v3`)
+# 2-Adic Valuations of Quadratic Sequences (`arXiv:2012.10332v4`)
 
-Formalization in Lean 4 of Will Boultinghouse, Jane Long, Olena Kozhushkina, and Justin Trulen, *2-Adic Valuations of Quadratic Sequences* (`arXiv:2012.10332v3`, updated 2021-08-11; *Journal of Integer Sequences* 24 (2021), 22).
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Formalization in Lean 4 of Will Boultinghouse, Jane Long, Olena Kozhushkina, and Justin Trulen, *2-Adic Valuations of Quadratic Sequences* (`arXiv:2012.10332v4`, updated 2021-08-11; *Journal of Integer Sequences* 24 (2021), 22).
 
 ## Formalization Notes
 
-All references below are to the compiled LaTeX source `arxiv3.tex` (`arXiv:2012.10332v3`, submitted 2020-12-18, updated 2021-08-11; *Journal of Integer Sequences* 24 (2021), 22). Each mathematical statement discrepancy below is accompanied by a compiling Lean counterexample inside `namespace Papers.arxiv_2012_10332` and the corresponding amended theorem.
+All references below are to the compiled LaTeX source `arxiv3.tex` (`arXiv:2012.10332v4`, submitted 2020-12-18, updated 2021-08-11; *Journal of Integer Sequences* 24 (2021), 22). Each mathematical statement discrepancy below is accompanied by a compiling Lean counterexample inside `namespace Papers.arxiv_2012_10332` and the corresponding amended theorem.
 
 ### 1. Level-Index Shift in Proposition 8 (Section 3, lines 286–288) and Remark 11 (line 334)
 
@@ -46,7 +48,7 @@ All references below are to the compiled LaTeX source `arxiv3.tex` (`arXiv:2012.
 - **Title**: *2-Adic Valuations of Quadratic Sequences*
 - **Author(s)**: Will Boultinghouse, Jane Long, Olena Kozhushkina, Justin Trulen
 - **Copyright**: Copyright © 2020 Will Boultinghouse, Jane Long, Olena Kozhushkina, Justin Trulen (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.10332v3 (`arXiv:2012.10332v3`, submitted 2020-12-18, updated 2021-08-11); *Journal of Integer Sequences* 24 (2021), 22 (https://cs.uwaterloo.ca/journals/JIS/VOL24/Trulen/trulen5.html)
+- **Source**: https://arxiv.org/abs/2012.10332v4 (`arXiv:2012.10332v4`, submitted 2020-12-18, updated 2021-08-11); *Journal of Integer Sequences* 24 (2021), 22 (https://cs.uwaterloo.ca/journals/JIS/VOL24/Trulen/trulen5.html)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -369,7 +369,7 @@ theorem ExtractAcc.sizeOk_iff (a : ExtractAcc) :
       a.dst.size = a.src.size ∧ a.twin.size = a.src.size ∧ a.ascId.size = a.src.size ∧
       a.isP1.size = a.src.size ∧ a.src.size = 2 * a.edgeL.size ∧
       a.edgeR.size = a.edgeL.size ∧ a.apex.size = a.edgeL.size ∧
-      a.leftE.size = a.edgeL.size ∧ a.rightE.size = a.edgeL.size := Iff.rfl
+      a.leftE.size = a.edgeL.size ∧ a.rightE.size = a.edgeL.size := by cases a; rfl
 
 private theorem ExtractAcc.extends_trans {a b c : ExtractAcc}
     (h1 : a.Extends b) (h2 : b.Extends c) : a.Extends c := by

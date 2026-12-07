@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Walter D. van Suijlekom, "Gromov-Hausdorff
    convergence of state spaces for spectral truncations", arXiv:2005.08544,
-   https://arxiv.org/abs/2005.08544v1, DOI: https://doi.org/10.1016/j.geomphys.2020.104075.
+   https://arxiv.org/abs/2005.08544v2, DOI: https://doi.org/10.1016/j.geomphys.2020.104075.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical

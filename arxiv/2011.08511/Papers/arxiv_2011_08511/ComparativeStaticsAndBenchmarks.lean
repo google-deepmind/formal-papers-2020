@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pouya Agheli, Mohammad Javad Emadi, Hamzeh
    Beyranvand, "Designing Cost- and Energy-Efficient Cell-Free Massive MIMO Network with Fiber
-   and FSO Fronthaul Links", arXiv:2011.08511 (v1), https://arxiv.org/abs/2011.08511. Original
+   and FSO Fronthaul Links", arXiv:2011.08511 (v4), https://arxiv.org/abs/2011.08511. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -65,7 +65,7 @@ axioms.
 
 ## Source notes
 
-* In `arXiv:2011.08511v1`, Section IV-B (`Manuscript.tex:407`) claims Equation (20)
+* In `arXiv:2011.08511v4`, Section IV-B (`Manuscript.tex:407`) claims Equation (20)
   (`\label{Eq:Eq28}`) makes $M_{\mathrm{OF}}^*$ increase with $M$, decrease with optical-fiber
   power/cost ($\Gamma_{\mathrm{OF}}, P_{\mathrm{fh,OF}}, \mu_{\mathrm{OF}}$), and increase with
   FSO power/cost ($\Gamma_{\mathrm{FSO}}, P_{\mathrm{fh,FSO}}, \mu_{\mathrm{FSO}}$). Only the

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Riccardo Fazio, "A Non-Iterative
-   Transformation Method for an Extended Blasius Problem", arXiv:2003.06264v1,
+   Transformation Method for an Extended Blasius Problem", arXiv:2003.06264v2,
    https://arxiv.org/abs/2003.06264, DOI: https://doi.org/10.1002/mma.6902. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -21,7 +21,7 @@ import Mathlib.Topology.Order.IntermediateValue
 # Analytical Multiplicity in Liao's Critical Case `P = 2`
 
 Formalization of Section 2 (line 123) of R. Fazio, *A Non-Iterative Transformation Method for an
-Extended Blasius Problem*, `arXiv:2003.06264v1` (`ExBlasius2020.tex`), establishing Liao's
+Extended Blasius Problem*, `arXiv:2003.06264v2` (`ExBlasius2020.tex`), establishing Liao's
 analytical multiplicity results for the extended Blasius problem at `P = 2`:
 
 1. **Factored critical equation**: at `P = 2`, the differential residual factors as

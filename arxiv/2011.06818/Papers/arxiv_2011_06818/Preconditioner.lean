@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Davod Khojasteh Salkuyeh, "A new iterative
-   method for solving a class of two-by-two block complex linear systems", arXiv:2011.06818v2,
+   method for solving a class of two-by-two block complex linear systems", arXiv:2011.06818v3,
    https://arxiv.org/abs/2011.06818. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import TauCeti.LinearAlgebra.Matrix.PosDef.Kronecker
 Formalization of Global-CG inexact ASSS (`iasssGlobalCGStep`) from Section 3, the ASSS
 preconditioner `𝒫_α` and restarted GMRES(`ℓ`) convergence analysis from Section 4 of Davod
 Khojasteh Salkuyeh, *"A new iterative method for solving a class of two-by-two block complex
-linear systems"* (`arXiv:2011.06818v2`, Calcolo 2021), and the end-to-end equivalence bridging
+linear systems"* (`arXiv:2011.06818v3`, Calcolo 2021), and the end-to-end equivalence bridging
 the optimal control/KKT systems to ASSS and GMRES convergence under standard Lean axioms:
 
 1. **Global-CG inexact ASSS**: `iasssGlobalCGStep` and exact recovery
@@ -44,7 +44,7 @@ the optimal control/KKT systems to ASSS and GMRES convergence under standard Lea
 
 ## Source correspondence
 
-- `ASSS-Rev.tex` (`arXiv:2011.06818v2`):
+- `ASSS-Rev.tex` (`arXiv:2011.06818v3`):
   - Section 3 (`ASSS-Rev.tex:552-597`): `iasssGlobalCGStep`,
     `iasssGlobalCGStep_eq_asssStep_of_card_le`.
   - Section 4 (`ASSS-Rev.tex:601-650`): `symmPart_matB`, `posDef_symmPart_matB`,

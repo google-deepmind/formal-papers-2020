@@ -41,9 +41,11 @@ Lean axioms.
   `Papers.arxiv_2009_09304.avgVawPredictor_tuned_excess_risk_le_mul_log`: online-to-batch
   excess-risk bound and tuned logarithmic excess-risk bounds.
 - `Papers.arxiv_2009_09304.not_avgVawPredictor_naive_lambda_bound`,
-  `Papers.arxiv_2009_09304.vaw_naive_lambda_diverges_counterexample`: genuine-carrier
-  counterexample on `EuclideanSpace ℝ (Fin 1) × ℝ` showing that the literal parameter
-  `λ* = d m^2 / b` violates Equation (17) for every constant `C`.
+  `Papers.arxiv_2009_09304.vaw_naive_lambda_diverges_counterexample`,
+  `Papers.arxiv_2009_09304.not_avgVawPredictor_tuned_mul_log_unconditional`: genuine-carrier
+  counterexamples on `EuclideanSpace ℝ (Fin 1) × ℝ` showing that the literal parameter
+  `λ* = d m^2 / b` violates Equation (17) for every constant `C`, and that even at
+  `λ* = d m^2 / b^2` the pure multiplicative logarithmic form fails without a regime guard.
 
 ## Source correspondence
 
@@ -51,7 +53,7 @@ Lean axioms.
   `prefixResponses`, `avgVawPredictor`, `tunedVawLambda`, `vaw_regret_le`,
   `avgVawPredictor_excess_risk_le`, `avgVawPredictor_tuned_excess_risk_le`,
   `avgVawPredictor_tuned_excess_risk_le_mul_log`, `not_avgVawPredictor_naive_lambda_bound`,
-  `vaw_naive_lambda_diverges_counterexample`.
+  `vaw_naive_lambda_diverges_counterexample`, `not_avgVawPredictor_tuned_mul_log_unconditional`.
 
 ## Formalization notes
 
@@ -66,11 +68,12 @@ Lean axioms.
   `tunedVawLambda d m b = d m^2 / b^2` proves the unconditional additive bound
   `(d m^2 / n) * (1 + log(1 + r^2 b^2 n / (d^2 m^2)))` (`avgVawPredictor_tuned_excess_risk_le`)
   and, under the regime condition `d^2 * m^2 ≤ r^2 * b^2 * n`, the pure multiplicative logarithmic
-  bound of Equation (17) (`avgVawPredictor_tuned_excess_risk_le_mul_log`); see `README.md`
-  (`## Formalization Notes`).
+  bound of Equation (17) (`avgVawPredictor_tuned_excess_risk_le_mul_log`); without a regime guard,
+  the pure multiplicative logarithmic bound fails even at `λ* = d m^2 / b^2` as `r → 0⁺`
+  (`not_avgVawPredictor_tuned_mul_log_unconditional`). See `README.md` (`## Formalization Notes`).
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -86,12 +89,12 @@ def prefixCovariates {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (t :
 
 /-- Definitional expansion of `prefixCovariates`. -/
 theorem prefixCovariates_def {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (t : Fin n) :
-    prefixCovariates X t = fun k ↦ X (Fin.castLE (le_of_lt t.2) k) := rfl
+    prefixCovariates X t = fun k ↦ X (Fin.castLE (le_of_lt t.2) k) := by rfl
 
 /-- Evaluation of `prefixCovariates` at index `k`. -/
 @[simp, grind =]
 theorem prefixCovariates_apply {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (t : Fin n)
-    (k : Fin t.1) : prefixCovariates X t k = X (Fin.castLE (le_of_lt t.2) k) := rfl
+    (k : Fin t.1) : prefixCovariates X t k = X (Fin.castLE (le_of_lt t.2) k) := by rfl
 
 /-- Prefix of the first `t` responses from a sample of length `n`. -/
 def prefixResponses {n : ℕ} (Y : Fin n → ℝ) (t : Fin n) : Fin t.1 → ℝ :=
@@ -99,12 +102,12 @@ def prefixResponses {n : ℕ} (Y : Fin n → ℝ) (t : Fin n) : Fin t.1 → ℝ 
 
 /-- Definitional expansion of `prefixResponses`. -/
 theorem prefixResponses_def {n : ℕ} (Y : Fin n → ℝ) (t : Fin n) :
-    prefixResponses Y t = fun k ↦ Y (Fin.castLE (le_of_lt t.2) k) := rfl
+    prefixResponses Y t = fun k ↦ Y (Fin.castLE (le_of_lt t.2) k) := by rfl
 
 /-- Evaluation of `prefixResponses` at index `k`. -/
 @[simp, grind =]
 theorem prefixResponses_apply {n : ℕ} (Y : Fin n → ℝ) (t : Fin n) (k : Fin t.1) :
-    prefixResponses Y t k = Y (Fin.castLE (le_of_lt t.2) k) := rfl
+    prefixResponses Y t k = Y (Fin.castLE (le_of_lt t.2) k) := by rfl
 
 /-- Online-to-batch averaged Vovk–Azoury–Warmuth (VAW) non-linear predictor
 `f̃^{VAW}_λ(x) = n⁻¹ ∑_{t=0}^{n-1} ⟪ω̂_{λ, t}(x), x⟫_ℝ`. -/
@@ -117,7 +120,7 @@ theorem avgVawPredictor_def {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d
     (lam : ℝ) (x : EuclideanSpace ℝ (Fin d)) :
     avgVawPredictor X Y lam x =
       (n : ℝ)⁻¹ * ∑ t : Fin n,
-        vawPredictor (prefixCovariates X t) (prefixResponses Y t) lam x := rfl
+        vawPredictor (prefixCovariates X t) (prefixResponses Y t) lam x := by rfl
 
 /-- Regularization parameter `λ* = d m^2 / b^2` yielding the tuned logarithmic excess-risk bound
 `(d m^2 / n) * (1 + log(1 + r^2 b^2 n / (d^2 m^2)))`. -/
@@ -125,7 +128,7 @@ def tunedVawLambda (d : ℕ) (m b : ℝ) : ℝ := (d : ℝ) * m ^ 2 / b ^ 2
 
 /-- Definitional expansion of `tunedVawLambda`. -/
 theorem tunedVawLambda_def (d : ℕ) (m b : ℝ) :
-    tunedVawLambda d m b = (d : ℝ) * m ^ 2 / b ^ 2 := rfl
+    tunedVawLambda d m b = (d : ℝ) * m ^ 2 / b ^ 2 := by rfl
 
 private lemma regGram_step_le_logdet_diff {d : ℕ} (A : Matrix (Fin d) (Fin d) ℝ)
     (hA : A.PosDef) (x : EuclideanSpace ℝ (Fin d)) :
@@ -573,7 +576,8 @@ private lemma measurable_vawPredictor_prefix {d n : ℕ} (lam : ℝ) (t : Fin n)
       fun p ↦ ⟪(S p).pinv.toEuclideanLin
         (∑ k : Fin t.1, (p.2 (Fin.castLE (le_of_lt t.2) k)).2 •
           (p.2 (Fin.castLE (le_of_lt t.2) k)).1), p.1.1⟫_ℝ := by
-    ext p; rfl
+    ext p
+    simp [vawPredictor_def, vawWeight_def, S, prefixCovariates_def, prefixResponses_def]
   have hS_herm : ∀ p, (S p).IsHermitian := fun p ↦ by
     rw [Matrix.isHermitian_iff_isSymm]; ext a b
     simp [S, Matrix.add_apply, Matrix.one_apply, eq_comm, Matrix.sum_apply,
@@ -728,6 +732,7 @@ theorem integrable_erisk_avgVawPredictor {d n : ℕ}
       (Measure.pi fun _ : Fin n ↦ P) := by
   let G : (Fin n → EuclideanSpace ℝ (Fin d) × ℝ) → EuclideanSpace ℝ (Fin d) → ℝ :=
     fun u x ↦ avgVawPredictor (fun k ↦ (u k).1) (fun k ↦ (u k).2) lam x
+  simp only [erisk_def]
   exact (integral_loo_sq_eq_integral_predictorRisk G
     (integrable_prod_avgVaw_sq hn hY hlam)).1
 
@@ -839,6 +844,7 @@ theorem avgVawPredictor_excess_risk_le {d n : ℕ}
         (p.1.2 - avgVawPredictor (fun k ↦ (p.2 k).1) (fun k ↦ (p.2 k).2) lam p.1.1) ^ 2
         ∂(P.prod μn) := by
     rw [integral_prod_symm _ hint_prod]
+    simp only [erisk_def, predictorRisk_def]
     rfl
   have hn_pos : (0 : ℝ) < n := Nat.cast_pos.mpr hn
   have hpt_jensen : ∀ p : (EuclideanSpace ℝ (Fin d) × ℝ) × (Fin n → EuclideanSpace ℝ (Fin d) × ℝ),
@@ -1354,10 +1360,8 @@ theorem not_avgVawPredictor_naive_lambda_bound (C : ℝ) :
           (avgVawPredictor (fun _ : Fin n ↦ x0) (fun _ : Fin n ↦ (1 : ℝ)) lam_lit) := by
       filter_upwards [hae_s0] with s hs
       rw [hs]
-    rw [integral_congr_ae hcongr, integral_const, probReal_univ, one_smul]
-    change (∫ z, (z.2 - avgVawPredictor (fun _ : Fin n ↦ x0)
-      (fun _ : Fin n ↦ (1 : ℝ)) lam_lit z.1) ^ 2 ∂Measure.dirac z0) = _
-    rw [integral_dirac]
+    rw [integral_congr_ae hcongr, integral_const, probReal_univ, one_smul,
+      predictorRisk_def, integral_dirac]
   have hsq_ge : (1 / 4 : ℝ) ≤
       (1 - avgVawPredictor (fun _ : Fin n ↦ x0) (fun _ : Fin n ↦ (1 : ℝ)) lam_lit x0) ^ 2 := by
     nlinarith [sq_nonneg
@@ -1378,6 +1382,115 @@ theorem not_avgVawPredictor_naive_lambda_bound (C : ℝ) :
       predictorRisk P (avgVawPredictor (fun k ↦ (s k).1) (fun k ↦ (s k).2) lam_lit) ∂μn
   rw [hint_pi]
   exact hC_lt.trans_le hsq_ge
+
+/-- **Necessity of the Regime Guard for the Pure Multiplicative Logarithmic Form of Eq. (17)**:
+even at the corrected tuning `λ* = tunedVawLambda 1 1 1 = 1` (`d = n = b = m = 1`), without a
+non-degeneracy regime condition such as `d^2 * m^2 ≤ r^2 * b^2 * n`, the pure multiplicative
+logarithmic bound `C * ((d * m^2 / n) * log(1 + r^2 * b^2 * n / (d^2 * m^2)))` fails for every
+candidate constant `C : ℝ`, witnessed by `P = δ_{(r e_0, 1)}` as `r → 0⁺`. -/
+theorem not_avgVawPredictor_tuned_mul_log_unconditional (C : ℝ) :
+    ∃ (r : ℝ) (P : Measure (EuclideanSpace ℝ (Fin 1) × ℝ))
+      (ωStar : EuclideanSpace ℝ (Fin 1)),
+      0 < r ∧
+      IsProbabilityMeasure P ∧
+      IsBoundedRegressionLaw P r 1 ∧
+      IsOptimalPredictor P 1 ωStar ∧
+      C * (((1 : ℝ) * 1 ^ 2 / (1 : ℝ)) *
+          Real.log (1 + r ^ 2 * 1 ^ 2 * (1 : ℝ) / ((1 : ℝ) ^ 2 * 1 ^ 2))) <
+        (∫ s : Fin 1 → EuclideanSpace ℝ (Fin 1) × ℝ,
+            predictorRisk P
+              (avgVawPredictor (fun k ↦ (s k).1) (fun k ↦ (s k).2) (tunedVawLambda 1 1 1))
+            ∂(Measure.pi fun _ : Fin 1 ↦ P)) - risk P ωStar := by
+  let e0 : EuclideanSpace ℝ (Fin 1) := EuclideanSpace.single (0 : Fin 1) (1 : ℝ)
+  have he0_norm : ‖e0‖ = 1 :=
+    (EuclideanSpace.orthonormal_single (𝕜 := ℝ) (ι := Fin 1)).1 0
+  have he0_inner : ⟪e0, e0⟫_ℝ = 1 := by
+    rw [real_inner_self_eq_norm_sq, he0_norm, one_pow]
+  let r : ℝ := min (1 / 2 : ℝ) (1 / (max C 0 + 1))
+  have hr_pos : 0 < r := by
+    have h1 : (0 : ℝ) < max C 0 + 1 := by linarith [le_max_right C 0]
+    exact lt_min (by norm_num) (one_div_pos.mpr h1)
+  have hr_le_half : r ≤ 1 / 2 := min_le_left _ _
+  have hr_le_inv : r ≤ 1 / (max C 0 + 1) := min_le_right _ _
+  let x0 : EuclideanSpace ℝ (Fin 1) := r • e0
+  let z0 : EuclideanSpace ℝ (Fin 1) × ℝ := (x0, 1)
+  let P : Measure (EuclideanSpace ℝ (Fin 1) × ℝ) := Measure.dirac z0
+  have hP_prob : IsProbabilityMeasure P := Measure.dirac.isProbabilityMeasure
+  have hx0_norm : ‖x0‖ = r := by
+    rw [norm_smul, Real.norm_of_nonneg hr_pos.le, he0_norm, mul_one]
+  have hbdd : IsBoundedRegressionLaw P r 1 := by
+    refine ⟨⟨hr_pos.le, ?_⟩, ⟨by norm_num, ?_⟩⟩
+    · change ∀ᵐ z ∂Measure.dirac z0, (norm ∘ Prod.fst) z ≤ r
+      rw [ae_dirac_iff (measurableSet_le (measurable_norm.comp measurable_fst) measurable_const)]
+      simpa [z0] using hx0_norm.le
+    · change ∀ᵐ z ∂Measure.dirac z0, (abs ∘ Prod.snd) z ≤ 1
+      rw [ae_dirac_iff (measurableSet_le (continuous_abs.measurable.comp measurable_snd)
+        measurable_const)]
+      norm_num [z0]
+  have hrisk_eval : ∀ ω : EuclideanSpace ℝ (Fin 1),
+      risk P ω = (1 - r * ⟪ω, e0⟫_ℝ) ^ 2 := by
+    intro ω
+    rw [risk_def, integral_dirac]
+    simp [z0, x0, real_inner_smul_right]
+  have hopt : IsOptimalPredictor P 1 e0 := by
+    refine ⟨mem_ballConstraint_iff.mpr he0_norm.le, fun ω hω ↦ ?_⟩
+    rw [hrisk_eval, hrisk_eval, he0_inner, mul_one]
+    have hcs : |⟪ω, e0⟫_ℝ| ≤ 1 := by
+      calc |⟪ω, e0⟫_ℝ| ≤ ‖ω‖ * ‖e0‖ := abs_real_inner_le_norm ω e0
+        _ ≤ 1 * 1 := mul_le_mul (mem_ballConstraint_iff.mp hω) he0_norm.le
+          (norm_nonneg _) zero_le_one
+        _ = 1 := one_mul 1
+    have h1 : ⟪ω, e0⟫_ℝ ≤ 1 := (abs_le.mp hcs).2
+    have h2 : 0 ≤ 1 - r := by linarith
+    have h3 : 1 - r ≤ 1 - r * ⟪ω, e0⟫_ℝ := by nlinarith
+    exact pow_le_pow_left₀ h2 h3 2
+  have havg_zero : ∀ X Y,
+      avgVawPredictor (d := 1) (n := 1) X Y (tunedVawLambda 1 1 1) = fun _ ↦ 0 := by
+    intro X Y; ext x
+    rw [avgVawPredictor_def, Fin.sum_univ_one]
+    simp [vawPredictor_def, vawWeight_def]
+  have hint_pi : (∫ s : Fin 1 → EuclideanSpace ℝ (Fin 1) × ℝ,
+      predictorRisk P
+        (avgVawPredictor (fun k ↦ (s k).1) (fun k ↦ (s k).2) (tunedVawLambda 1 1 1))
+      ∂(Measure.pi fun _ : Fin 1 ↦ P)) = 1 := by
+    have hcongr : (fun s : Fin 1 → EuclideanSpace ℝ (Fin 1) × ℝ ↦
+        predictorRisk P
+          (avgVawPredictor (fun k ↦ (s k).1) (fun k ↦ (s k).2) (tunedVawLambda 1 1 1))) =
+        fun _ ↦ (1 : ℝ) := by
+      ext s
+      rw [havg_zero, predictorRisk_def, integral_dirac]
+      simp [z0]
+    rw [hcongr, integral_const, probReal_univ, one_smul]
+  have hrisk_star : risk P e0 = (1 - r) ^ 2 := by
+    rw [hrisk_eval, he0_inner, mul_one]
+  have hlhs_le : C * (((1 : ℝ) * 1 ^ 2 / (1 : ℝ)) *
+      Real.log (1 + r ^ 2 * 1 ^ 2 * (1 : ℝ) / ((1 : ℝ) ^ 2 * 1 ^ 2))) ≤
+      max C 0 * r ^ 2 := by
+    have hlog_nn : 0 ≤ Real.log (1 + r ^ 2) := Real.log_nonneg (by nlinarith [sq_nonneg r])
+    have hlog_le : Real.log (1 + r ^ 2) ≤ r ^ 2 := by
+      have h := Real.log_le_sub_one_of_pos (by positivity : 0 < 1 + r ^ 2)
+      linarith
+    have hC_le : C ≤ max C 0 := le_max_left C 0
+    have hmul1 : C * Real.log (1 + r ^ 2) ≤ max C 0 * Real.log (1 + r ^ 2) :=
+      mul_le_mul_of_nonneg_right hC_le hlog_nn
+    have hmul2 : max C 0 * Real.log (1 + r ^ 2) ≤ max C 0 * r ^ 2 :=
+      mul_le_mul_of_nonneg_left hlog_le (le_max_right C 0)
+    have hsimp : C * (((1 : ℝ) * 1 ^ 2 / (1 : ℝ)) *
+        Real.log (1 + r ^ 2 * 1 ^ 2 * (1 : ℝ) / ((1 : ℝ) ^ 2 * 1 ^ 2))) =
+        C * Real.log (1 + r ^ 2) := by
+      ring_nf
+    rw [hsimp]
+    exact hmul1.trans hmul2
+  have hgap : max C 0 * r ^ 2 < 1 - (1 - r) ^ 2 := by
+    have h1 : (max C 0 + 1) * r ≤ 1 := by
+      have hpos : (0 : ℝ) < max C 0 + 1 := by linarith [le_max_right C 0]
+      exact (le_div_iff₀' hpos).mp (by simpa [one_div] using hr_le_inv)
+    have h2 : max C 0 * r ≤ 1 - r := by linarith
+    have h3 : max C 0 * r ^ 2 ≤ r - r ^ 2 := by nlinarith
+    nlinarith [sq_nonneg r]
+  refine ⟨r, P, e0, hr_pos, hP_prob, hbdd, hopt, ?_⟩
+  rw [hint_pi, hrisk_star]
+  exact lt_of_le_of_lt hlhs_le hgap
 
 end Papers.arxiv_2009_09304
 

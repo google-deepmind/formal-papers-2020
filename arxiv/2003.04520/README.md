@@ -1,13 +1,15 @@
-# `arXiv:2003.04520v2` — Extensions of Some Matrix Inequalities Related to Trace and Partial Traces
+# `arXiv:2003.04520v3` — Extensions of Some Matrix Inequalities Related to Trace and Partial Traces
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Formalization in Lean 4 (`v4.36.0`, `module` system) under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`, `0` `sorry`) of:
 
 > **Yongtao Li**, *Extensions of some matrix inequalities related to trace and partial traces*,
-> *Linear Algebra and its Applications* **639** (2022), 205–224 (`arXiv:2003.04520v2`, April 2022 post-publication revision `arXiv:2003.04520v2`, updating the March 2020 manuscript `arXiv:2003.04520v1`).
+> *Linear Algebra and its Applications* **639** (2022), 205–224 (`arXiv:2003.04520v3`, April 2022 post-publication revision `arXiv:2003.04520v3`, updating the March 2020 manuscript `arXiv:2003.04520v3`).
 
 ## Formalization Notes
 
-Source file: `main.tex` (Yongtao Li, *Extensions of some matrix inequalities related to trace and partial traces*, *Linear Algebra and its Applications* **639** (2022), 205–224, `arXiv:2003.04520v2` / April 2022 revision `arXiv:2003.04520v2`).
+Source file: `main.tex` (Yongtao Li, *Extensions of some matrix inequalities related to trace and partial traces*, *Linear Algebra and its Applications* **639** (2022), 205–224, `arXiv:2003.04520v3` / April 2022 revision `arXiv:2003.04520v3`).
 
 ---
 
@@ -40,7 +42,7 @@ Source file: `main.tex` (Yongtao Li, *Extensions of some matrix inequalities rel
 - **Title**: *Extensions of some matrix inequalities related to trace and partial traces*
 - **Author(s)**: Yongtao Li
 - **Copyright**: Copyright © 2022 Yongtao Li (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2003.04520 (`arXiv:2003.04520v2` / `arXiv:2003.04520v2`); DOI: https://doi.org/10.1016/j.laa.2022.01.006; *Linear Algebra and its Applications* **639** (2022), 205–224
+- **Source**: https://arxiv.org/abs/2003.04520 (`arXiv:2003.04520v3` / `arXiv:2003.04520v3`); DOI: https://doi.org/10.1016/j.laa.2022.01.006; *Linear Algebra and its Applications* **639** (2022), 205–224
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

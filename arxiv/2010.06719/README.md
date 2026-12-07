@@ -1,18 +1,20 @@
-# Convergent Series of Integers with Missing Digits (`arXiv:2010.06719v2`)
+# Convergent Series of Integers with Missing Digits (`arXiv:2010.06719v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Formalization in Lean 4 (`module` system) of:
 
 > Melvyn B. Nathanson, *Convergent series of integers with missing digits*,
 > *The Ramanujan Journal* **58** (2022), 667–676.
 > DOI: [`10.1007/s11139-021-00444-5`](https://doi.org/10.1007/s11139-021-00444-5),
-> arXiv: [`2010.06719v2`](https://arxiv.org/abs/2010.06719v2) (December 16, 2020 manuscript).
+> arXiv: [`2010.06719v3`](https://arxiv.org/abs/2010.06719v3) (December 16, 2020 manuscript).
 
 ## Source & Attribution
 
 - **Title**: *Convergent series of integers with missing digits*
 - **Author(s)**: Melvyn B. Nathanson
 - **Copyright**: Copyright © 2020 Melvyn B. Nathanson (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2010.06719v2 (`arXiv:2010.06719v2`, December 16, 2020); DOI: https://doi.org/10.1007/s11139-021-00444-5; *The Ramanujan Journal* **58** (2022), 667–676
+- **Source**: https://arxiv.org/abs/2010.06719v3 (`arXiv:2010.06719v3`, December 16, 2020); DOI: https://doi.org/10.1007/s11139-021-00444-5; *The Ramanujan Journal* **58** (2022), 667–676
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -20,14 +22,14 @@ Formalization in Lean 4 (`module` system) of:
 ## Formalization Notes
 
 Formalization target: Melvyn B. Nathanson, *Convergent series of integers with missing digits*,
-*The Ramanujan Journal* **58** (2022), 667–676 (`arXiv:2010.06719v2`, December 16, 2020),
+*The Ramanujan Journal* **58** (2022), 667–676 (`arXiv:2010.06719v3`, December 16, 2020),
 compiled TeX in `main.tex` (lines 1–607, stopping at `\end{document}`).
 
 ---
 
 ### 1. Strict Inequality in Chernoff's Lower-Tail Bound at Zero Mean
 
-- **Source location**: `arXiv:2010.06719v2` (`main.tex`), Section 2, Theorem 3 (Chernoff,
+- **Source location**: `arXiv:2010.06719v3` (`main.tex`), Section 2, Theorem 3 (Chernoff,
   lines 206–224), and Appendix (lines 488–516).
 - **Note**:
   Theorem 3 assumes only $p_0, p_1, \dots, p_{m-1} \in [0, 1]$ and $0 < \delta < 1$, and asserts
@@ -63,7 +65,7 @@ compiled TeX in `main.tex` (lines 1–607, stopping at `\end{document}`).
 
 ### 2. Boundary Step in the Proof of Theorem 4 at $\lambda = 0$
 
-- **Source location**: `arXiv:2010.06719v2` (`main.tex`), Section 2, proof of Theorem 4
+- **Source location**: `arXiv:2010.06719v3` (`main.tex`), Section 2, proof of Theorem 4
   (lines 342–359).
 - **Statement discrepancy (proof boundary note)**:
   Theorem 4 explicitly assumes $0 \le \lambda < 1/d$ (Equation (6), line 234). In the proof,

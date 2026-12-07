@@ -38,7 +38,7 @@ sum to zero as unit vectors, for ANY valid radial spline space `segT`:
    disproving single-valued pushforward well-definedness without `IsRegularPolarMap`
    (`erratum_polar_properties_needs_regularity`).
 
-## Source correspondence (`arXiv:2012.03229v2`)
+## Source correspondence (`arXiv:2012.03229v1`)
 
 * Section 3.1 (`conics_3d.tex:157-159`):
   `err3SegS`, `erratum_polarMap_degenerate_ray`, `erratum_polarMap_det_zero_ray`,

@@ -24,7 +24,7 @@ import Mathlib.Topology.Order.IntermediateValue
 # Curvature Profiles for the Grauert and Grauert–Bergman Metrics
 
 This module defines and analyzes the one-variable real analytic curvature profiles arising in the
-proofs of the two main theorems of Gehlawat–Verma (arXiv:2007.09491v2):
+proofs of the two main theorems of Gehlawat–Verma (arXiv:2007.09491v1):
 
 - `grauertCurvProfile t`: the curvature profile along the orthogonality locus for the Grauert
   metric on `ℂⁿ \ {0}` (with `t = |z|²`), shown to be real analytic on `(0, ∞)`, negative at

@@ -1,6 +1,8 @@
-# Coded Machine Unlearning (`arXiv:2012.15721v1`)
+# Coded Machine Unlearning (`arXiv:2012.15721v2`)
 
-Lean 4 formalization of the mathematical definitions, protocols, and theorems of *"Coded Machine Unlearning"* by Nasser Aldaghri, Hessam Mahdavifar, and Ahmad Beirami (`arXiv:2012.15721v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of the mathematical definitions, protocols, and theorems of *"Coded Machine Unlearning"* by Nasser Aldaghri, Hessam Mahdavifar, and Ahmad Beirami (`arXiv:2012.15721v2`).
 
 ## Formalization Notes
 
@@ -13,14 +15,14 @@ Lean 4 formalization of the mathematical definitions, protocols, and theorems of
 - **Title**: *Coded Machine Unlearning*
 - **Author(s)**: Nasser Aldaghri, Hessam Mahdavifar, Ahmad Beirami
 - **Copyright**: Copyright © 2020 Nasser Aldaghri, Hessam Mahdavifar, Ahmad Beirami (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.15721 (`arXiv:2012.15721v1`); DOI: https://doi.org/10.1109/ACCESS.2021.3090019; arXiv cs.LG (2020)
+- **Source**: https://arxiv.org/abs/2012.15721 (`arXiv:2012.15721v2`); DOI: https://doi.org/10.1109/ACCESS.2021.3090019; arXiv cs.LG (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope
 
-This formalization covers the mathematical definitions, algorithms, and theoretical results of `arXiv:2012.15721v1` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no external axioms or conditional open-conjecture hypotheses, built on canonical `Mathlib` (`RKHS`) and `PaperLib` (`RKHS.nodalSubspace`, `ProbabilityTheory.ridgeObjective`, `ProbabilityTheory.ridgeEstimate`, `ProbabilityTheory.olsObjective`) carriers:
+This formalization covers the mathematical definitions, algorithms, and theoretical results of `arXiv:2012.15721v2` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no external axioms or conditional open-conjecture hypotheses, built on canonical `Mathlib` (`RKHS`) and `PaperLib` (`RKHS.nodalSubspace`, `ProbabilityTheory.ridgeObjective`, `ProbabilityTheory.ridgeEstimate`, `ProbabilityTheory.olsObjective`) carriers:
 
 - **Section 2.1 (Problem Setup)**:
   - Additive-noise regression model $y_i = f(\mathbf{x}_i) + \epsilon_i$ (`noisyObservation`), regularized empirical squared-error loss on a canonical reproducing kernel Hilbert space `RKHS ℝ H X ℝ` (`regularizedEmpiricalLoss`), and the finite-sample Representer Theorem (`representer_minimizer_mem_nodalSubspace`, `representer_theorem_exists_weights`, `representer_theorem_eval`) on `RKHS.nodalSubspace` for any strictly increasing regularizer $\Omega$ on $[0, \infty)$ (Eqs. (1)–(4)).

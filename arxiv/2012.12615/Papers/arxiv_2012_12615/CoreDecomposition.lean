@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jon Cockayne, Ilse C. F. Ipsen, Chris J.
    Oates, Tim W. Reid, "Probabilistic Iterative Methods for Linear Systems", arXiv:2012.12615
-   (v1), https://arxiv.org/abs/2012.12615v1. Original paper copyright (c) 2020 the author(s),
+   (v1), https://arxiv.org/abs/2012.12615v2. Original paper copyright (c) 2020 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
    mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
@@ -24,7 +24,7 @@ This module formalizes the core-nilpotent index-`1` similarity block decompositi
 (`CoreBlockDecomp`) of semisimple and diagonalizable matrices and the range, kernel, rank, and
 projected positive-definiteness identities for propagated Gaussian covariances
 $\mathbf{\Sigma}_m = \mathbf{G}^m \mathbf{\Sigma}_0 (\mathbf{G}^m)^\top$ from Appendix A Step 1
-and the opening of Step 2 of Cockayne, Ipsen, Oates, and Reid (`arXiv:2012.12615v1`,
+and the opening of Step 2 of Cockayne, Ipsen, Oates, and Reid (`arXiv:2012.12615v2`,
 `supplement_text.tex`, lines 59–120), proved under standard Lean
 axioms.
 
@@ -48,7 +48,7 @@ axioms.
 
 ## Source correspondence
 
-- `supplement_text.tex` (`arXiv:2012.12615v1`, lines 59–120):
+- `supplement_text.tex` (`arXiv:2012.12615v2`, lines 59–120):
   , , , , and
   .
 -/

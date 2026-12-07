@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Toufik Mansour, Reza Rastegar, "Fixed
-   points of a random restricted growth sequence", arXiv:2012.06891v1,
+   points of a random restricted growth sequence", arXiv:2012.06891v2,
    https://arxiv.org/abs/2012.06891. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -30,7 +30,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 This module formalizes the integral representation and higher-derivative structure of
 $T(x) = \partial_q R(x, 1; q)|_{q=1}$ and the alternating-sum formula for $E(\mathcal{F}_n)$ from
 Toufik Mansour and Reza Rastegar, *Fixed points of a random restricted growth sequence*
-(`arXiv:2012.06891v1`), proved under standard Lean axioms.
+(`arXiv:2012.06891v2`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -53,7 +53,7 @@ Toufik Mansour and Reza Rastegar, *Fixed points of a random restricted growth se
 
 ## Source correspondence and errata
 
-Source: `main.tex` (`arXiv:2012.06891v1`), lines 262–274
+Source: `main.tex` (`arXiv:2012.06891v2`), lines 262–274
 (`\label{Tn}`, Corollary 1.2 `\label{thm2}`) and lines 348–379 (`\label{eqT1}`, partial
 fractions, and proof of Corollary 1.2). Source discrepancies: None.
 -/

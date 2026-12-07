@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Madieyna Diouf, "The gap $g_n$ between two
-   consecutive primes satisfies $g_n=O({p_n}^{2/3})$", arXiv:2004.10528,
-   https://arxiv.org/abs/2004.10528, DOI: https://doi.org/10.12988/ijcms.2020.91439. Public
+   consecutive primes satisfies $g_n=O({p_n}^{2/3})$", arXiv:2004.10528v2,
+   https://arxiv.org/abs/2004.10528v2, DOI: https://doi.org/10.12988/ijcms.2020.91439. Public
    domain dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/),
    provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -24,7 +24,7 @@ import Mathlib.Tactic.Ring
 # Primes Between Consecutive Cubes
 
 This module formalizes Section 3 of Madieyna Diouf, *The Gap $g_n$ Between Two Consecutive Primes
-Satisfies* $g_n = \mathcal{O}(p_n^{2/3})$ (`arXiv:2004.10528`, *Int. J. Contemp. Math. Sci.*,
+Satisfies* $g_n = \mathcal{O}(p_n^{2/3})$ (`arXiv:2004.10528v2`, *Int. J. Contemp. Math. Sci.*,
 Vol. 15, 2020, no. 3, 113–120), inside `namespace Papers.arxiv_2004_10528`.
 
 ## Main declarations
@@ -58,10 +58,10 @@ Vol. 15, 2020, no. 3, 113–120), inside `namespace Papers.arxiv_2004_10528`.
 
 See `README.md#formalization-notes`: the intermediate
 range $17 \le N < \exp(\exp(32.892))$ depends on the unproved explicit inequality $g_n^3 < 16 p_n^2$
-(equation (48)), which relies on Corollary 2.2.
+(equation (48)), which relies on Corollary 2.2.2.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2004_10528
 

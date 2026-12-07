@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Isam Al-Darabsah, Sue Ann Campbell,
    "M-current Induced Bogdanov-Takens Bifurcation and Switching of Neuron Excitability Class",
-   arXiv:2008.01845 (v1), https://arxiv.org/abs/2008.01845. Original paper copyright (c) 2020
+   arXiv:2008.01845 (v3), https://arxiv.org/abs/2008.01845. Original paper copyright (c) 2020
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -22,7 +22,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 # Smooth Logistic Sigmoids, Biophysical Models, and Analytic Witnesses
 
 Logistic sigmoid calculus API, the three biophysical neuron models from Section 5 and the Appendix
-of `arXiv:2008.01845v1` (`AC_II__R1.tex`), and four closed-form
+of `arXiv:2008.01845v3` (`AC_II__R1.tex`), and four closed-form
 rational-parameter conductance-based models used as intended-domain witnesses and counterexamples.
 
 ## Main declarations
@@ -41,7 +41,7 @@ rational-parameter conductance-based models used as intended-domain witnesses an
 
 ## Source correspondence
 
-- `AC_II__R1.tex` (`arXiv:2008.01845v1`): Section 2 (L312–313 standing assumptions),
+- `AC_II__R1.tex` (`arXiv:2008.01845v3`): Section 2 (L312–313 standing assumptions),
   Section 5 (Eqs. (26)–(28)), and Appendix (Tables 3–5).
 
 ## Formalization notes

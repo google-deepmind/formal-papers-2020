@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Gioele Zardini, David I. Spivak, Andrea
    Censi, Emilio Frazzoli, "A Compositional Sheaf-Theoretic Framework for Event-Based Systems
-   (Extended Version)", arXiv:2005.04715 (v1), https://arxiv.org/abs/2005.04715v1, DOI:
+   (Extended Version)", arXiv:2005.04715 (v4), https://arxiv.org/abs/2005.04715v4, DOI:
    https://doi.org/10.4204/EPTCS.333.10. Original paper copyright (c) 2020 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -31,7 +31,7 @@ import Mathlib.MeasureTheory.Integral.IntegrableOn
 Formalizes 1-jet $C^1$ streams `c1Sheaf`, continuous dynamical systems (`ex:cds`), measurable
 streams `measurableStreamSheaf`, and the saturated body integrator (`def:body`) from Chapters 2
 and 4 (`20_background.tex` 90–107, `40_examples.tex` 149–172) of Zardini–Spivak–Censi–Frazzoli
-(`arXiv:2005.04715v1`) under standard Lean axioms.
+(`arXiv:2005.04715v4`) under standard Lean axioms.
 
 ## Main declarations
 

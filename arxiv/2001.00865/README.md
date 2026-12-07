@@ -1,22 +1,24 @@
-# Formalization of `arXiv:2001.00865v1`
+# Formalization of `arXiv:2001.00865v3`
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *The rank of the 2-class group of some fields with large degree*
 - **Author(s)**: Mohamed Mahmoud Chems-Eddin
 - **Copyright**: Copyright © 2020 Mohamed Mahmoud Chems-Eddin (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2001.00865 (`arXiv:2001.00865v1`); DOI: https://doi.org/10.1142/S1005386722000141; *Algebra Colloquium* 29(2):181–188 (2022)
+- **Source**: https://arxiv.org/abs/2001.00865 (`arXiv:2001.00865v3`); DOI: https://doi.org/10.1142/S1005386722000141; *Algebra Colloquium* 29(2):181–188 (2022)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and the [Formalization Notes](#formalization-notes) section are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Scope
 
-This directory contains a complete Lean 4 formalization of Mohamed Mahmoud Chems-Eddin, *"The rank of the 2-class group of some fields with large degree"* (`arXiv:2001.00865v1`), covering the $2$-class group rank $\mathrm{rk}_2(\mathrm{Cl}(L_{n,d}))$ of the relative quadratic fields $L_{n,d} = \mathbb{Q}(\zeta_{2^n}, \sqrt{d})$ for square-free integers $d$ whose prime divisors lie in $\{ \pm 3 \pmod 8, \pm 7 \pmod{16} \}$.
+This directory contains a complete Lean 4 formalization of Mohamed Mahmoud Chems-Eddin, *"The rank of the 2-class group of some fields with large degree"* (`arXiv:2001.00865v3`), covering the $2$-class group rank $\mathrm{rk}_2(\mathrm{Cl}(L_{n,d}))$ of the relative quadratic fields $L_{n,d} = \mathbb{Q}(\zeta_{2^n}, \sqrt{d})$ for square-free integers $d$ whose prime divisors lie in $\{ \pm 3 \pmod 8, \pm 7 \pmod{16} \}$.
 
 All definitions and theorems in `Papers.arxiv_2001_00865` (and the supporting `PaperLib/` modules on which they depend) are proved unconditionally under **standard Lean axioms** (`[propext, Classical.choice, Quot.sound]`).
 
-One statement discrepancy was identified in the $k \equiv 9 \pmod{16}$ case of Lemma 7 (`main.tex:501` in `arXiv:2001.00865v1`): Lemma 7 is formalized in repaired form (`lemma7_hilbertSym_mod16_seven_repaired`), accompanied by an explicit compiling counterexample (`lemma7_k9_counterexample`); see [Formalization Notes](#formalization-notes). Theorem 3 (Appendix Theorem, `thm_appendix`) remains true and is proved using the repaired Lemma 7.
+One statement discrepancy was identified in the $k \equiv 9 \pmod{16}$ case of Lemma 7 (`main.tex:501` in `arXiv:2001.00865v3`): Lemma 7 is formalized in repaired form (`lemma7_hilbertSym_mod16_seven_repaired`), accompanied by an explicit compiling counterexample (`lemma7_k9_counterexample`); see [Formalization Notes](#formalization-notes). Theorem 3 (Appendix Theorem, `thm_appendix`) remains true and is proved using the repaired Lemma 7.
 
 ## Module Map
 
@@ -30,7 +32,7 @@ One statement discrepancy was identified in the $k \equiv 9 \pmod{16}$ case of L
 
 ## Paper-to-Lean Correspondence
 
-| Paper Item (`main.tex` in `arXiv:2001.00865v1`) | Lean Declaration (`Papers.arxiv_2001_00865`) | Module |
+| Paper Item (`main.tex` in `arXiv:2001.00865v3`) | Lean Declaration (`Papers.arxiv_2001_00865`) | Module |
 | --- | --- | --- |
 | Introduction ($\mathbb{Z}_2$-tower identification, `main.tex:95-97`) | `nonempty_LField_algEquiv_zpLayer`, `twoRank_LField_eq_zpLayer` | [Tower.lean](Papers/arxiv_2001_00865/Tower.lean) |
 | Lemma 1 (`main.tex:133-141`) | `lemma1_fukuda_LField` | [Tower.lean](Papers/arxiv_2001_00865/Tower.lean) |
@@ -58,11 +60,11 @@ The formalization uses `Mathlib`, `TauCeti`, and reusable paper-independent modu
 
 ## Formalization Notes
 
-This note documents a statement discrepancy identified during the Lean 4 formalization of Mohamed Mahmoud Chems-Eddin, *"The rank of the 2-class group of some fields with large degree"* (`arXiv:2001.00865v1`, *Algebra Colloquium* 29(2):181–188, 2022).
+This note documents a statement discrepancy identified during the Lean 4 formalization of Mohamed Mahmoud Chems-Eddin, *"The rank of the 2-class group of some fields with large degree"* (`arXiv:2001.00865v3`, *Algebra Colloquium* 29(2):181–188, 2022).
 
 ### 1. Lemma 7 (`main.tex:501`): Value for $k \equiv 9 \pmod{16}$
 
-### Claim in Source (`arXiv:2001.00865v1`, `main.tex:485-516`)
+### Claim in Source (`arXiv:2001.00865v3`, `main.tex:485-516`)
 
 For an integer $n \ge 4$, a rational prime $p \equiv 7 \pmod{16}$, and a prime ideal $\mathfrak{p}_{K_n}$ of $K_n = \mathbb{Q}(\zeta_{2^n})$ dividing $p$, Lemma 7 lists the quadratic Hilbert norm residue symbols $\left(\frac{\xi_{k,n}, p}{\mathfrak{p}_{K_n}}\right)$ in terms of the residue class of $k \pmod{16}$. In particular, `main.tex:501` states:
 

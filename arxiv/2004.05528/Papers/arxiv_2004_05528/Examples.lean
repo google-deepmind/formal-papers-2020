@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mingwang Zhao, "Analytical Expression and
-   Deconstruction of the Volume of the Controllability Ellipsoid", arXiv:2004.05528 (v1),
+   Deconstruction of the Volume of the Controllability Ellipsoid", arXiv:2004.05528 (v2),
    https://arxiv.org/abs/2004.05528. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -15,7 +15,7 @@ public import Papers.arxiv_2004_05528.Deconstruction
 /-!
 # Numerical Experiment Verification (Section 5, Example 1)
 
-This module formalizes Section 5 (Example 1, Eqs. (33)–(34), and Table 1) of `arXiv:2004.05528v1`
+This module formalizes Section 5 (Example 1, Eqs. (33)–(34), and Table 1) of `arXiv:2004.05528v2`
 (`paper02v2.tex`), verifying the analytical formulas on the $3 \times 3$ companion system:
 $$A_0 = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0.432 & -1.74 & 2.3 \end{bmatrix}, \qquad
 B_0 = \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}, \qquad
@@ -50,7 +50,7 @@ Specifically, we prove:
 
 ## Source correspondence
 
-* `paper02v2.tex` (`arXiv:2004.05528v1`):
+* `paper02v2.tex` (`arXiv:2004.05528v2`):
   - Example 1, Eq. (33) -> `example1A`, `example1B`, `example1_diagonalization`,
     `example1_exact_gramian_det_and_volume`
   - Eq. (34), Table 1 -> `example1RoundedB`, `example1_shape_factors`,

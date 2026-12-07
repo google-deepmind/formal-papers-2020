@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2012.03052v3` — *Sequence elimination function and the formulas of prime numbers*
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Paper**: Ahmed Diab, *Sequence elimination function and the formulas of prime numbers*
   ([arXiv:2012.03052v3](https://arxiv.org/abs/2012.03052v3), DOI `10.17654/ME021010007`)
 - **Root module**: `Papers/arxiv_2012_03052.lean` (`Papers.«arxiv_2012_03052»`)

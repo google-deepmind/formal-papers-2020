@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Gioele Zardini, David I. Spivak, Andrea
    Censi, Emilio Frazzoli, "A Compositional Sheaf-Theoretic Framework for Event-Based Systems
-   (Extended Version)", arXiv:2005.04715 (v1), https://arxiv.org/abs/2005.04715v1, DOI:
+   (Extended Version)", arXiv:2005.04715 (v4), https://arxiv.org/abs/2005.04715v4, DOI:
    https://doi.org/10.4204/EPTCS.333.10. Original paper copyright (c) 2020 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -27,7 +27,7 @@ $\mathsf{Int}$-sheaf `posLipschitzSheaf`, inclusions into `lipschitzSheaf ℝ≥
 `lipschitzSheaf ℝ`, the logarithm sheaf morphism `posLipschitzLog`, and the counterexample
 `log_nnreal_not_continuous` for Definition  from Chapter 4 of G. Zardini,
 D. I. Spivak, A. Censi, and E. Frazzoli, *A Compositional Sheaf-Theoretic Framework for
-Event-Based Systems (Extended Version)* (`arXiv:2005.04715v1`), under standard Lean axioms.
+Event-Based Systems (Extended Version)* (`arXiv:2005.04715v4`), under standard Lean axioms.
 
 ## Main declarations
 

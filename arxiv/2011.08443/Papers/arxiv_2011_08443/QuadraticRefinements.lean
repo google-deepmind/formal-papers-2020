@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Farzaneh Pouladi Najafabadi and Hamid Reza Moradi, "Advanced Refinements of Numerical Radius
-Inequalities", arXiv:2011.08443 (v1), https://arxiv.org/abs/2011.08443. Original paper copyright
+Inequalities", arXiv:2011.08443 (v4), https://arxiv.org/abs/2011.08443. Original paper copyright
 (c) 2020 the authors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -17,7 +17,7 @@ import PaperLib.Analysis.InnerProductSpace.NumericalRangeCompression
 
 Formalization of Theorem 2.2, Remarks 2.2–2.5, Corollary 2.2, Proposition 2.1, and Theorem 2.3
 from Najafabadi and Moradi, *Advanced Refinements of Numerical Radius Inequalities*
-(`arXiv:2011.08443v1`):
+(`arXiv:2011.08443v4`):
 1. General functional-calculus quadratic refinement (Theorem 2.2, eqs. (2.3)–(2.5)), generalized
    to arbitrary continuous `f, g` on `[0, ∞)` with `f t * g t = t` without requiring `0 ≤ f t` or
    `0 ≤ g t`.
@@ -43,7 +43,7 @@ from Najafabadi and Moradi, *Advanced Refinements of Numerical Radius Inequaliti
 
 ## Source correspondence
 
-Compiled `main.tex` (`arXiv:2011.08443v1`):
+Compiled `main.tex` (`arXiv:2011.08443v4`):
 * Theorem 2.2 (eqs. (2.3)–(2.5)):
   `Papers.arxiv_2011_08443.numericalRadius_sq_le_quarter_norm_cfc_pow_four_add`.
 * Remark 2.2: `Papers.arxiv_2011_08443.numericalRadius_sq_le_quarter_norm_rpow_modulus_add`,

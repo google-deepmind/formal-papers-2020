@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2012.06797v1"
     source_category: "arxiv"
     arxiv: "2012.06797"
-    arxiv_version: "arXiv:2012.06797v1"
+    arxiv_version: "v1"
     submitted_date: "2020-12-12"
     doi: "10.1016/j.bulsci.2021.102996"
 

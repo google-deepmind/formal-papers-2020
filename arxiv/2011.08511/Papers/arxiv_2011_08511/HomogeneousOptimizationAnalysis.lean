@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pouya Agheli, Mohammad Javad Emadi, Hamzeh
    Beyranvand, "Designing Cost- and Energy-Efficient Cell-Free Massive MIMO Network with Fiber
-   and FSO Fronthaul Links", arXiv:2011.08511 (v1), https://arxiv.org/abs/2011.08511. Original
+   and FSO Fronthaul Links", arXiv:2011.08511 (v4), https://arxiv.org/abs/2011.08511. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -72,14 +72,14 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 ## Source notes
 
-* In `arXiv:2011.08511v1`, Proposition 2 (`\label{Eq:Eq28}`) claims that `prop2OptimalMOF`
+* In `arXiv:2011.08511v4`, Proposition 2 (`\label{Eq:Eq28}`) claims that `prop2OptimalMOF`
   maximizes the homogeneous energy-efficiency objective over $M_{\mathrm{OF}}$ for fixed $N$;
   strict quasiconvexity rules out interior maximizers and `prop2_table2_N4_refutation`,
   `prop2_table2_N2_lowBeta_refutation`, and `prop2_table2_N8_refutation` refute it on Table II.
-* In `arXiv:2011.08511v1`, Proposition 1 (`\label{Eq:Eq27}`) leaves a nonzero stationarity gap on
+* In `arXiv:2011.08511v4`, Proposition 1 (`\label{Eq:Eq27}`) leaves a nonzero stationarity gap on
   `lambdaObjective` (`prop1OptimalNRepaired_not_stationary_table2`) and yields $\chi < 0$ when
   $\lambda_2 > L_1$ (`prop1ChiRepaired_realisticLowBeta_neg_counterexample`).
-* In `arXiv:2011.08511v1`, Fig. 4 (`Manuscript.tex:548`) compares only five
+* In `arXiv:2011.08511v4`, Fig. 4 (`Manuscript.tex:548`) compares only five
   energy-efficiency-optimal-per-$N$ pairs $(2, 48), (3, 30), (4, 20), (7, 5), (8, 0)$, among which
   $(2, 48)$ has the largest fiber allocation; over arbitrary $(M_{\mathrm{OF}}, N)$, uplink rates
   strictly increase in $N > 0$ and (for $N > 1$) in $M_{\mathrm{OF}}$

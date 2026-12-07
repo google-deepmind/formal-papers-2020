@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Isam Al-Darabsah, Sue Ann Campbell,
    "M-current Induced Bogdanov-Takens Bifurcation and Switching of Neuron Excitability Class",
-   arXiv:2008.01845 (v1), https://arxiv.org/abs/2008.01845. Original paper copyright (c) 2020
+   arXiv:2008.01845 (v3), https://arxiv.org/abs/2008.01845. Original paper copyright (c) 2020
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -27,7 +27,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 Formal verification of the Stiefel biophysical neuron model (Example 2), compiling
 conductance-based counterexamples to the unpatched Theorem 3.1 and Remark 3.1 claims in
-`arXiv:2008.01845v1`, and shared ordinary Bogdanov–Takens spectral verifications for the
+`arXiv:2008.01845v3`, and shared ordinary Bogdanov–Takens spectral verifications for the
 three-dimensional single-gate logistic models (`ordinaryBTModel`, `case1BTCModel`,
 `degenerateBTCModel`).
 
@@ -57,7 +57,7 @@ three-dimensional single-gate logistic models (`ordinaryBTModel`, `case1BTCModel
 
 ## Source correspondence
 
-- `AC_II__R1.tex` (`arXiv:2008.01845v1`): Section 3 (Theorem 3.1, Eqs. (6)–(7), Remark 3.1),
+- `AC_II__R1.tex` (`arXiv:2008.01845v3`): Section 3 (Theorem 3.1, Eqs. (6)–(7), Remark 3.1),
   Section 4, Section 5 (Eq. (27)), and Appendix (Table 4).
 
 ## Formalization notes

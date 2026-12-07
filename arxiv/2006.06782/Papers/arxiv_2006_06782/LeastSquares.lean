@@ -15,8 +15,10 @@ module
    original authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2006_06782.ConvexConjugate
+public import Mathlib.Analysis.Convex.Strong
 public import TauCeti.Probability.Distributions.Gaussian.MixedMoments
+
+import Papers.arxiv_2006_06782.ConvexConjugate
 
 /-!
 # Growth Conditions and Least-Squares Regression Variance Bounds
@@ -29,7 +31,7 @@ least-squares regression fourth-moment bounds from Chen–Na–Kolar (arXiv:2006
    `SatisfiesWeakGrowthCondition`): bounded-noise SGD, unbiased randomized coordinate descent
    (`rcdGrad`, `rcdErr`), and strong-convexity reduction from weak growth to the growth condition.
 2. **Least-squares regression & coordinate-Gaussian model** (`lsrObj`, `lsrGrad`, `lsrStochGrad`):
-   general noiseless fourth-moment growth bound (Section 1.1, eq. (1.4)), univariate fourth
+   general noiseless fourth-moment growth bound (Section 1.1, Eq. (1.6)), univariate fourth
    Gaussian moment, and coordinate-Gaussian fourth-moment identity.
 
 ## Main declarations
@@ -48,17 +50,17 @@ least-squares regression fourth-moment bounds from Chen–Na–Kolar (arXiv:2006
 ## Source correspondence
 
 Read against `main.tex` (arXiv:2006.06782v4):
-- Section 1 (`Definition 1.1`, eq. (1.3)):
+- Section 1 (`Definition 1.1`, Eq. (1.7)):
   `SatisfiesGrowthCondition`, `SatisfiesWeakGrowthCondition`,
   `satisfiesGrowthCondition_of_ae_norm_sq_le`, `uniform_sum_abs_sq_coord_eq`,
   `rcdErr_variance_eq`, `satisfiesGrowthCondition_rcdErr`,
   `satisfiesGrowthCondition_of_satisfiesWeakGrowthCondition`.
-- Section 1.1 (least-squares regression, eq. (1.4)):
+- Section 1.1 (least-squares regression, Eq. (1.6)):
   `lsrObj`, `lsrGrad`, `lsrStochGrad`, `lsr_variance_le`, `satisfiesGrowthCondition_lsr`,
   `integral_pow_four_gaussianReal_sq`, `coordGaussian_fourth_moment_eq`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -77,7 +79,7 @@ def uniformFinMeasure (n : ℕ) : Measure (Fin n) :=
 
 /-- Defining formula for `uniformFinMeasure`. -/
 theorem uniformFinMeasure_def (n : ℕ) :
-    uniformFinMeasure n = ((n : ℝ≥0∞))⁻¹ • Measure.count := rfl
+    uniformFinMeasure n = ((n : ℝ≥0∞))⁻¹ • Measure.count := by rfl
 
 /-- Singleton measure under `uniformFinMeasure`. -/
 @[simp, grind =]
@@ -112,9 +114,11 @@ end UniformFinMeasure
 
 section GrowthConditions
 
-/-- Multiplicative-plus-additive gradient noise **growth condition** (`\label{eq:GC}`):
+/-- Multiplicative-plus-additive gradient noise **growth condition**
+(`Definition 1.1`, `Eq. (1.7)`, `main.tex` lines 230–235):
 for every iterate `ζ`, the squared norm `‖ε ζ s‖ ^ 2` is `μ`-integrable and satisfies
 `∫ s, ‖ε ζ s‖ ^ 2 ∂μ ≤ δ * ‖g ζ‖ ^ 2 + σ_sq`. -/
+@[expose]
 def SatisfiesGrowthCondition {Ω E : Type*} [MeasurableSpace Ω] [SeminormedAddCommGroup E]
     (μ : Measure Ω) (g : E → E) (ε : E → Ω → E) (δ σ_sq : ℝ) : Prop :=
   (∀ ζ, Integrable (fun s ↦ ‖ε ζ s‖ ^ 2) μ) ∧
@@ -125,7 +129,7 @@ theorem satisfiesGrowthCondition_def {Ω E : Type*} [MeasurableSpace Ω] [Semino
     (μ : Measure Ω) (g : E → E) (ε : E → Ω → E) (δ σ_sq : ℝ) :
     SatisfiesGrowthCondition μ g ε δ σ_sq =
       ((∀ ζ, Integrable (fun s ↦ ‖ε ζ s‖ ^ 2) μ) ∧
-        ∀ ζ, ∫ s, ‖ε ζ s‖ ^ 2 ∂μ ≤ δ * ‖g ζ‖ ^ 2 + σ_sq) := rfl
+        ∀ ζ, ∫ s, ‖ε ζ s‖ ^ 2 ∂μ ≤ δ * ‖g ζ‖ ^ 2 + σ_sq) := by rfl
 
 /-- Characterization of `SatisfiesGrowthCondition`. -/
 @[simp, grind =]
@@ -133,11 +137,12 @@ theorem satisfiesGrowthCondition_iff {Ω E : Type*} [MeasurableSpace Ω] [Semino
     {μ : Measure Ω} {g : E → E} {ε : E → Ω → E} {δ σ_sq : ℝ} :
     SatisfiesGrowthCondition μ g ε δ σ_sq ↔
       (∀ ζ, Integrable (fun s ↦ ‖ε ζ s‖ ^ 2) μ) ∧
-        ∀ ζ, ∫ s, ‖ε ζ s‖ ^ 2 ∂μ ≤ δ * ‖g ζ‖ ^ 2 + σ_sq := Iff.rfl
+        ∀ ζ, ∫ s, ‖ε ζ s‖ ^ 2 ∂μ ≤ δ * ‖g ζ‖ ^ 2 + σ_sq := by exact Iff.rfl
 
-/-- **Weak growth condition** (`\label{eq:WGC}`): for every iterate `ζ`, the squared norm
-`‖ε ζ s‖ ^ 2` is `μ`-integrable and satisfies
+/-- **Weak growth condition** (`Eq. (1.8)`, `main.tex` lines 260–272):
+for every iterate `ζ`, the squared norm `‖ε ζ s‖ ^ 2` is `μ`-integrable and satisfies
 `∫ s, ‖ε ζ s‖ ^ 2 ∂μ ≤ 2 * τ * L * (f ζ - f x_star)`. -/
+@[expose]
 def SatisfiesWeakGrowthCondition {Ω E : Type*} [MeasurableSpace Ω] [SeminormedAddCommGroup E]
     (μ : Measure Ω) (f : E → ℝ) (x_star : E) (ε : E → Ω → E) (τ L : ℝ) : Prop :=
   (∀ ζ, Integrable (fun s ↦ ‖ε ζ s‖ ^ 2) μ) ∧
@@ -149,7 +154,7 @@ theorem satisfiesWeakGrowthCondition_def {Ω E : Type*} [MeasurableSpace Ω]
     (τ L : ℝ) :
     SatisfiesWeakGrowthCondition μ f x_star ε τ L =
       ((∀ ζ, Integrable (fun s ↦ ‖ε ζ s‖ ^ 2) μ) ∧
-        ∀ ζ, ∫ s, ‖ε ζ s‖ ^ 2 ∂μ ≤ 2 * τ * L * (f ζ - f x_star)) := rfl
+        ∀ ζ, ∫ s, ‖ε ζ s‖ ^ 2 ∂μ ≤ 2 * τ * L * (f ζ - f x_star)) := by rfl
 
 /-- Characterization of `SatisfiesWeakGrowthCondition`. -/
 @[simp, grind =]
@@ -158,28 +163,40 @@ theorem satisfiesWeakGrowthCondition_iff {Ω E : Type*} [MeasurableSpace Ω]
     {τ L : ℝ} :
     SatisfiesWeakGrowthCondition μ f x_star ε τ L ↔
       (∀ ζ, Integrable (fun s ↦ ‖ε ζ s‖ ^ 2) μ) ∧
-        ∀ ζ, ∫ s, ‖ε ζ s‖ ^ 2 ∂μ ≤ 2 * τ * L * (f ζ - f x_star) := Iff.rfl
+        ∀ ζ, ∫ s, ‖ε ζ s‖ ^ 2 ∂μ ≤ 2 * τ * L * (f ζ - f x_star) := by exact Iff.rfl
 
 /-- Non-vacuity and non-tautology witnesses for `SatisfiesGrowthCondition` on any
-nontrivial normed group `E`: a purely multiplicative error (`σ_sq = 0`, `δ = 1`) with strictly
-positive expected squared norm, and a nonzero constant noise violating `SatisfiesGrowthCondition`
-for every `δ` when `σ_sq = 0`. -/
+nontrivial normed group `E` under a fair Rademacher distribution on `Bool`: a purely multiplicative
+error (`σ_sq = 0`, `δ = 1`) with strictly positive expected squared norm, and a nonzero Rademacher
+noise violating `SatisfiesGrowthCondition` for every `δ` when `σ_sq = 0`. -/
 theorem exists_growthCondition_witness_of_nontrivial {E : Type*} [NormedAddCommGroup E]
     [Nontrivial E] :
-    ∃ (v : E), v ≠ 0 ∧
-      SatisfiesGrowthCondition (Measure.dirac ()) (id : E → E) (fun ζ _ ↦ ζ) 1 0 ∧
-      0 < ∫ s : Unit, ‖(fun (ζ : E) (_ : Unit) ↦ ζ) v s‖ ^ 2 ∂Measure.dirac () ∧
-      SatisfiesGrowthCondition (Measure.dirac ()) (id : E → E) (fun _ _ ↦ v) 0 (‖v‖ ^ 2) ∧
+    ∃ (μ : @Measure Bool ⊤) (_ : IsProbabilityMeasure μ) (v : E), v ≠ 0 ∧
+      SatisfiesGrowthCondition μ (id : E → E) (fun ζ b ↦ if b then ζ else -ζ) 1 0 ∧
+      0 < ∫ b : Bool, ‖(fun (ζ : E) (b : Bool) ↦ if b then ζ else -ζ) v b‖ ^ 2 ∂μ ∧
+      SatisfiesGrowthCondition μ (id : E → E) (fun _ b ↦ if b then v else -v) 0 (‖v‖ ^ 2) ∧
       ∀ δ : ℝ,
-        ¬ SatisfiesGrowthCondition (Measure.dirac ()) (id : E → E) (fun _ _ ↦ v) δ 0 := by
+        ¬ SatisfiesGrowthCondition μ (id : E → E) (fun _ b ↦ if b then v else -v) δ 0 := by
+  let : MeasurableSpace Bool := ⊤
   obtain ⟨v, hv⟩ := exists_ne (0 : E)
   have hvpos : 0 < ‖v‖ ^ 2 := sq_pos_of_pos (norm_pos_iff.2 hv)
-  refine ⟨v, hv, ⟨fun ζ ↦ integrable_const _, fun ζ ↦ by simp⟩, by simpa using hvpos,
-    ⟨fun _ ↦ integrable_const _, fun _ ↦ by simp⟩, fun δ h ↦ ?_⟩
-  have h0 := h.2 0
-  simp only [integral_dirac, id_eq, norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
-    zero_pow, mul_zero, add_zero] at h0
-  linarith
+  let μ : Measure Bool := (2⁻¹ : ℝ≥0∞) • (Measure.dirac true + Measure.dirac false)
+  have hprob : IsProbabilityMeasure μ :=
+    ⟨(show μ Set.univ = 2 * 2⁻¹ by simp [μ, ← two_mul]).trans
+      (ENNReal.mul_inv_cancel two_ne_zero ENNReal.ofNat_ne_top)⟩
+  have hnorm_sq : ∀ w : E, (fun b : Bool ↦ ‖if b then w else -w‖ ^ 2) = fun _ ↦ ‖w‖ ^ 2 :=
+    fun w ↦ funext fun b ↦ by cases b <;> simp
+  refine ⟨μ, hprob, v, hv, ⟨fun ζ ↦ ?_, fun ζ ↦ ?_⟩, ?_, ⟨fun _ ↦ ?_, fun _ ↦ ?_⟩, fun δ h ↦ ?_⟩
+  · rw [hnorm_sq ζ]; exact integrable_const _
+  · rw [hnorm_sq ζ, integral_const, probReal_univ, one_smul]; simp
+  · rw [hnorm_sq v, integral_const, probReal_univ, one_smul]; exact hvpos
+  · rw [hnorm_sq v]; exact integrable_const _
+  · rw [hnorm_sq v, integral_const, probReal_univ, one_smul]; simp
+  · have h0 := h.2 0
+    rw [hnorm_sq v, integral_const, probReal_univ, one_smul] at h0
+    simp only [id_eq, norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
+      mul_zero, add_zero] at h0
+    linarith
 
 /-- **Bounded almost-sure noise**: on any probability space `(Ω, μ)`, if `ε ζ` is measurable and
 `‖ε ζ s‖ ^ 2 ≤ σ_sq` almost surely, then `ε` satisfies the growth condition with `δ = 0`. -/
@@ -214,13 +231,13 @@ def rcdGrad {d : ℕ} (g : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fi
 /-- Defining formula for `rcdGrad`. -/
 theorem rcdGrad_def {d : ℕ} (g : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
     (i : Fin d) (ζ : EuclideanSpace ℝ (Fin d)) :
-    rcdGrad g i ζ = (d : ℝ) • EuclideanSpace.single i (g ζ i) := rfl
+    rcdGrad g i ζ = (d : ℝ) • EuclideanSpace.single i (g ζ i) := by rfl
 
 /-- Evaluation formula for `rcdGrad`. -/
 @[simp, grind =]
 theorem rcdGrad_apply {d : ℕ} (g : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
     (i : Fin d) (ζ : EuclideanSpace ℝ (Fin d)) :
-    rcdGrad g i ζ = (d : ℝ) • EuclideanSpace.single i (g ζ i) := rfl
+    rcdGrad g i ζ = (d : ℝ) • EuclideanSpace.single i (g ζ i) := by rfl
 
 /-- Randomized coordinate descent error `rcdErr g i ζ = rcdGrad g i ζ - g ζ`. -/
 def rcdErr {d : ℕ} (g : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
@@ -230,13 +247,13 @@ def rcdErr {d : ℕ} (g : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin
 /-- Defining formula for `rcdErr`. -/
 theorem rcdErr_def {d : ℕ} (g : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
     (i : Fin d) (ζ : EuclideanSpace ℝ (Fin d)) :
-    rcdErr g i ζ = rcdGrad g i ζ - g ζ := rfl
+    rcdErr g i ζ = rcdGrad g i ζ - g ζ := by rfl
 
 /-- Evaluation formula for `rcdErr`. -/
 @[simp, grind =]
 theorem rcdErr_apply {d : ℕ} (g : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
     (i : Fin d) (ζ : EuclideanSpace ℝ (Fin d)) :
-    rcdErr g i ζ = rcdGrad g i ζ - g ζ := rfl
+    rcdErr g i ζ = rcdGrad g i ζ - g ζ := by rfl
 
 /-- Uniform coordinate partial-derivative norm identity:
 `(1 / d) * ∑ i, |g ζ i| ^ 2 = (1 / d) * ‖g ζ‖ ^ 2`. -/
@@ -338,13 +355,13 @@ def lsrObj {Ω E : Type*} [MeasurableSpace Ω] [Inner ℝ E] [Sub E] (μ : Measu
 /-- Defining formula for `lsrObj`. -/
 theorem lsrObj_def {Ω E : Type*} [MeasurableSpace Ω] [Inner ℝ E] [Sub E] (μ : Measure Ω)
     (a : Ω → E) (x_star x : E) :
-    lsrObj μ a x_star x = (1 / 2 : ℝ) * ∫ s, ⟪a s, x - x_star⟫ ^ 2 ∂μ := rfl
+    lsrObj μ a x_star x = (1 / 2 : ℝ) * ∫ s, ⟪a s, x - x_star⟫ ^ 2 ∂μ := by rfl
 
 /-- Evaluation formula for `lsrObj`. -/
 @[simp, grind =]
 theorem lsrObj_apply {Ω E : Type*} [MeasurableSpace Ω] [Inner ℝ E] [Sub E] (μ : Measure Ω)
     (a : Ω → E) (x_star x : E) :
-    lsrObj μ a x_star x = (1 / 2 : ℝ) * ∫ s, ⟪a s, x - x_star⟫ ^ 2 ∂μ := rfl
+    lsrObj μ a x_star x = (1 / 2 : ℝ) * ∫ s, ⟪a s, x - x_star⟫ ^ 2 ∂μ := by rfl
 
 /-- Population least-squares regression gradient `∫ s, ⟪a s, x - x_star⟫ • a s ∂μ`. -/
 def lsrGrad {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -354,13 +371,13 @@ def lsrGrad {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E] [InnerPro
 /-- Defining formula for `lsrGrad`. -/
 theorem lsrGrad_def {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] (μ : Measure Ω) (a : Ω → E) (x_star x : E) :
-    lsrGrad μ a x_star x = ∫ s, ⟪a s, x - x_star⟫ • a s ∂μ := rfl
+    lsrGrad μ a x_star x = ∫ s, ⟪a s, x - x_star⟫ • a s ∂μ := by rfl
 
 /-- Evaluation formula for `lsrGrad`. -/
 @[simp, grind =]
 theorem lsrGrad_apply {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] (μ : Measure Ω) (a : Ω → E) (x_star x : E) :
-    lsrGrad μ a x_star x = ∫ s, ⟪a s, x - x_star⟫ • a s ∂μ := rfl
+    lsrGrad μ a x_star x = ∫ s, ⟪a s, x - x_star⟫ • a s ∂μ := by rfl
 
 /-- Single-sample noiseless least-squares stochastic gradient `⟪a, x - x_star⟫ • a`. -/
 def lsrStochGrad {E : Type*} [Inner ℝ E] [Sub E] [SMul ℝ E] (a x_star x : E) : E :=
@@ -368,12 +385,12 @@ def lsrStochGrad {E : Type*} [Inner ℝ E] [Sub E] [SMul ℝ E] (a x_star x : E)
 
 /-- Defining formula for `lsrStochGrad`. -/
 theorem lsrStochGrad_def {E : Type*} [Inner ℝ E] [Sub E] [SMul ℝ E] (a x_star x : E) :
-    lsrStochGrad a x_star x = ⟪a, x - x_star⟫ • a := rfl
+    lsrStochGrad a x_star x = ⟪a, x - x_star⟫ • a := by rfl
 
 /-- Evaluation formula for `lsrStochGrad`. -/
 @[simp, grind =]
 theorem lsrStochGrad_apply {E : Type*} [Inner ℝ E] [Sub E] [SMul ℝ E] (a x_star x : E) :
-    lsrStochGrad a x_star x = ⟪a, x - x_star⟫ • a := rfl
+    lsrStochGrad a x_star x = ⟪a, x - x_star⟫ • a := by rfl
 
 /-- Hilbert-space variance decomposition `∫ s, ‖X s - ∫ t, X t ∂μ‖ ^ 2 ∂μ = ∫ s, ‖X s‖ ^ 2 ∂μ -
 ‖∫ t, X t ∂μ‖ ^ 2` under probability measure `μ`. -/
@@ -502,7 +519,7 @@ theorem lsr_variance_le {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup 
   have hXsq : Integrable (fun s ↦ ‖X s‖ ^ 2) μ := by
     rw [hXnorm]; exact hint (x - x_star)
   obtain ⟨_, _, hvar⟩ := integral_norm_sub_integral_sq hXmeas hXsq
-  have hm_eq : ∫ t, X t ∂μ = lsrGrad μ a x_star x := rfl
+  have hm_eq : ∫ t, X t ∂μ = lsrGrad μ a x_star x := by rfl
   rw [hm_eq] at hvar
   have h1 : ∫ s, ‖X s - lsrGrad μ a x_star x‖ ^ 2 ∂μ ≤
       (δ - 1) * ‖lsrGrad μ a x_star x‖ ^ 2 := by

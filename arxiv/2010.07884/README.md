@@ -1,7 +1,9 @@
-# Window Processing of Binary Polarization Kernels (`arXiv:2010.07884v2`)
+# Window Processing of Binary Polarization Kernels (`arXiv:2010.07884v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Grigorii Trofimiuk and Peter Trifonov, *"Window Processing of Binary
-Polarization Kernels"* (`arXiv:2010.07884v2`), under standard Lean axioms (`propext`,
+Polarization Kernels"* (`arXiv:2010.07884v3`), under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
@@ -9,7 +11,7 @@ Polarization Kernels"* (`arXiv:2010.07884v2`), under standard Lean axioms (`prop
 - **Title**: *Window Processing of Binary Polarization Kernels*
 - **Author(s)**: Grigorii Trofimiuk, Peter Trifonov
 - **Copyright**: Copyright © 2020–2021 Grigorii Trofimiuk, Peter Trifonov (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2010.07884 (`arXiv:2010.07884v2`, submitted 2020-10-15, updated 2021-04-06); arXiv cs.IT (2021)
+- **Source**: https://arxiv.org/abs/2010.07884 (`arXiv:2010.07884v3`, submitted 2020-10-15, updated 2021-04-06); arXiv cs.IT (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and documentation are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -18,7 +20,7 @@ Polarization Kernels"* (`arXiv:2010.07884v2`), under standard Lean axioms (`prop
 
 All definitions, theorems, corollaries, tables, worked examples, and algorithmic equivalence and
 complexity proofs in Sections II--VI (along with Figures 1--3 and Tables I--IV) of
-`arXiv:2010.07884v2` are formalized and verified under standard Lean axioms (`propext`,
+`arXiv:2010.07884v3` are formalized and verified under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`), with zero `sorry`s and no additional axioms.
 
 Section VII (*Numeric Results*) consists of empirical AWGN / BPSK simulation plots (BER/FER vs.
@@ -29,7 +31,7 @@ scaling-exponent values reported in Figure 1, Figure 3, and the prose of Section
 $E(K_{32}) = 0.521936$, $\mu(K_{32}) = 3.417$) are metadata citations to earlier kernel-construction
 papers (Trofimiuk & Trifonov, 2019), and the WP operation breakdown of $K'_{16}$ in Table I is
 explicitly deferred by the paper (Section III-B) to Trofimiuk & Trifonov (2018). Ten statement and
-index discrepancies found in `arXiv:2010.07884v2` are resolved with compiling counterexamples and
+index discrepancies found in `arXiv:2010.07884v3` are resolved with compiling counterexamples and
 repaired theorems documented in [Formalization Notes](#formalization-notes).
 
 ## Module Directory
@@ -98,7 +100,7 @@ Verified with Lean 4 (`v4.36.0`) using scoped checks:
 
 Formalization notes recording discrepancies observed between the compiled LaTeX source of
 Grigorii Trofimiuk and Peter Trifonov, *"Window Processing of Binary Polarization Kernels"*
-(`arXiv:2010.07884v2`), and the verified Lean 4 statements proved under standard Lean axioms. Every
+(`arXiv:2010.07884v3`), and the verified Lean 4 statements proved under standard Lean axioms. Every
 item below is accompanied by a compiling counterexample theorem and a proved repaired statement in
 `Papers.arxiv_2010_07884`.
 

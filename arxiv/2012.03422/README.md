@@ -1,10 +1,12 @@
 # A General Conditional BER Expression of Rectangular QAM in the Presence of Phase Noise
 
-Lean 4 formalization of **Thanh V. Pham, Thang V. Nguyen, and Anh T. Pham**, *"A General Conditional BER Expression of Rectangular QAM in the Presence of Phase Noise"*, `arXiv:2012.03422v1` (2020).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of **Thanh V. Pham, Thang V. Nguyen, and Anh T. Pham**, *"A General Conditional BER Expression of Rectangular QAM in the Presence of Phase Noise"*, `arXiv:2012.03422v3` (2020).
 
 ## Overview & Verification Scope
 
-This formalization covers the mathematical definitions, constructions, lemmas, propositions, and main closed-form bit-error rate (BER) theorems of `arXiv:2012.03422v1` inside `namespace Papers.arxiv_2012_03422`. Every theorem is proved unconditionally with zero `sorry`s under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+This formalization covers the mathematical definitions, constructions, lemmas, propositions, and main closed-form bit-error rate (BER) theorems of `arXiv:2012.03422v3` inside `namespace Papers.arxiv_2012_03422`. Every theorem is proved unconditionally with zero `sorry`s under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 Numerical Monte Carlo simulation plots in Section IV (Figures 3–4) compare the paper's analytical formulas against empirical simulation curves and are outside the mathematical theorem-proving scope.
 
@@ -24,7 +26,7 @@ Numerical Monte Carlo simulation plots in Section IV (Figures 3–4) compare the
 - **Title**: *A General Conditional BER Expression of Rectangular QAM in the Presence of Phase Noise*
 - **Author(s)**: Thanh V. Pham, Thang V. Nguyen, Anh T. Pham
 - **Copyright**: Copyright © 2020 Thanh V. Pham, Thang V. Nguyen, Anh T. Pham (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.03422 (`arXiv:2012.03422v1`); arXiv cs.IT (2020)
+- **Source**: https://arxiv.org/abs/2012.03422 (`arXiv:2012.03422v3`); arXiv cs.IT (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

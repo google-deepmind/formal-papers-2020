@@ -1,6 +1,6 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Rui Xiong, "A bijection proof of the Capelli's identity", arXiv:2006.10047 (v1),
+Rui Xiong, "A bijection proof of the Capelli's identity", arXiv:2006.10047 (v2),
 https://arxiv.org/abs/2006.10047. Original paper copyright (c) 2020 Rui Xiong, licensed under
 CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -13,7 +13,7 @@ public import Papers.arxiv_2006_10047.DiffOperators
 /-! # Bijection Proof of Capelli's Identity (Sections 1 and 3)
 
 This module formalizes Sections 1 and 3 of Rui Xiong, *A bijection proof of the Capelli's
-identity* (`arXiv:2006.10047v1`), parameterized over any $m \times n$ rectangular variable array so
+identity* (`arXiv:2006.10047v2`), parameterized over any $m \times n$ rectangular variable array so
 that Section 4 (`CapelliCauchyBinet.lean`) can reuse the algorithmic telescope directly, and
 specialized to $m = n$ for the classical Capelli identity.
 
@@ -507,7 +507,7 @@ theorem polarD_mul_rightPoly {m n : ℕ} {R : Type*} [CommRing R]
       simp only [hcj_ne, ↓reduceIte, zero_mul]
     simp_rw [hzero, mul_zero, Finset.sum_const_zero, map_zero]
 
-/-- **Theorem 1** (`arXiv:2006.10047v1`, Section 3, lines 162--164):
+/-- **Theorem 1** (`arXiv:2006.10047v2`, Section 3, lines 162--164):
 For every configuration $c = (\sigma, \varphi) \in \mathcal{C}^{r+1}$,
 $(-1)^\sigma \Delta(\sigma, \varphi, r + 1) =
 \sum_{\Lambda^r(\sigma', \varphi') = (\sigma, \varphi)}
@@ -979,7 +979,7 @@ theorem rowRevAlgEquiv_det_submatrix {m n : ℕ} {R : Type*} [CommRing R]
     rw [MvPolynomial.rename_X, rowRevEquiv_apply]
   rw [hsub, Matrix.det_permute, Units.smul_def, zsmul_eq_mul]
 
-/-- **Classical Capelli's Identity** (`arXiv:2006.10047v1`, Section 1, lines 36--55, and
+/-- **Classical Capelli's Identity** (`arXiv:2006.10047v2`, Section 1, lines 36--55, and
 Section 3, line 228):
 In the ring of polynomial differential operators on $R[x_{ij} : 0 \le i, j < n]$,
 $$\mathrm{colDet}\bigl(D_{ij} + \delta_{ij}(n - 1 - i)\bigr) =

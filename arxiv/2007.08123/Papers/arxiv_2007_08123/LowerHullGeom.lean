@@ -21,8 +21,8 @@ import Mathlib.Tactic.FieldSimp
 # 3D Lower-Hull Triangulations and Linear-Time Logarithmic-Query Tree Contraction
 
 This module provides the exact 3D lower-hull geometry and deterministic `O(k)`-build,
-`O(log k)`-query hierarchical search structure used in **Lemma 3 (`lem:linmin`,
-`main.tex:107-114`)** of David Eppstein's *Dynamic Products of Ranks* (`arXiv:2007.08123`).
+`O(log k)`-query hierarchical search structure used in **Lemma 3 (`main.tex:107-114`)** of David
+Eppstein's *Dynamic Products of Ranks* (`arXiv:2007.08123`).
 
 Given a strictly convex lower-left hull chain `H : Array Point2D` (`IsLowerLeftConvexChain
 H.toList`) lifted to `(x, y, x * y)` with deterministic symbolic tie-breaking `(x * y, x²)`:

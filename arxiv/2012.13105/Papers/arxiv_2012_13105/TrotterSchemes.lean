@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Dong An, Di Fang, Lin Lin, "Time-dependent unbounded Hamiltonian simulation with vector norm
-scaling", arXiv:2012.13105 (v1), https://arxiv.org/abs/2012.13105v1 (DOI:
+scaling", arXiv:2012.13105 (v3), https://arxiv.org/abs/2012.13105v3 (DOI:
 10.22331/q-2021-05-26-459; Quantum 5, 459 (2021)). Original paper copyright (c) 2020-2021 the
 author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -21,7 +21,7 @@ Formalization of the bilinear quantum control Hamiltonian generator, exact time-
 propagator, first- and second-order standard and generalized Trotter splitting operators, unitarity,
 variation of parameters on arbitrary compact intervals, and telescoping product estimates for
 Dong An, Di Fang, and Lin Lin, *Time-dependent unbounded Hamiltonian simulation with vector norm
-scaling* (`arXiv:2012.13105v1`), Section 3.1.
+scaling* (`arXiv:2012.13105v3`), Section 3.1.
 
 ## Main declarations
 
@@ -57,7 +57,7 @@ scaling* (`arXiv:2012.13105v1`), Section 3.1.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2012.13105v1`), Section 3.1:
+- `main.tex` (`arXiv:2012.13105v3`), Section 3.1:
   - Control Hamiltonian  and propagator :
     `controlGenerator`, `exactPropagator`.
   - First-order standard Trotter :

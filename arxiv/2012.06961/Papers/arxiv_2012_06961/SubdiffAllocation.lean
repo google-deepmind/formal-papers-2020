@@ -22,12 +22,12 @@ import Mathlib.Analysis.Calculus.FDeriv.Linear
 import TauCeti.Analysis.Convex.EffectiveDomain
 
 /-!
-# Subdifferential Budget Allocation and Proposition `uppernew2`
+# Subdifferential Budget Allocation and Proposition 1
 
 Formalizes the optimal per-period budget allocation `IsOptimalAllocation`, proves its unconditional
 existence via the Moreau–Rockafellar subdifferential sum rule on the nonnegative orthant, connects
-it to the paper's Lagrangian argmax prescription `\eqref{new2007}` under KKT or differentiability
-of the dual objective `L`, and proves Proposition `\ref{uppernew2}` for `arXiv:2012.06961`.
+it to the paper's Lagrangian argmax prescription Eq. (6) under KKT or differentiability of the
+dual objective `L`, and proves Proposition 1 for `arXiv:2012.06961`.
 
 ## Main declarations
 
@@ -38,24 +38,24 @@ of the dual objective `L`, and proves Proposition `\ref{uppernew2}` for `arXiv:2
 * `exists_optimalAllocation`, `exists_dualL_minimizer_and_optimalAllocation`: unconditional
   existence of an optimal budget allocation via Moreau–Rockafellar subdifferential decomposition.
 * `isOptimalAllocation_of_argmax_kkt`, `isOptimalAllocation_of_argmax_differentiableAt`:
-  connection to `\eqref{new2007}` when KKT complementary slackness or differentiability of `dualL`
-  holds at `p*`.
-* `sInf_dualLt_eq`, `prop_uppernew2`: Proposition `\ref{uppernew2}` establishing the shared
-  minimizer `p*` across all `L_t` and the dual decomposition upper bound on `E[R_T^*]`.
+  connection to Eq. (6) when KKT complementary slackness or differentiability of `dualL` holds at
+  `p*`.
+* `sInf_dualLt_eq`, `prop_uppernew2`: Proposition 1 establishing the shared minimizer `p*` across
+  all `L_t` and the dual decomposition upper bound on `E[R_T^*]`.
 
 ## Source correspondence
 
-Formalizes Section 3.1 (`\eqref{new p_star}`, `\eqref{new2007}`, Proposition `\ref{uppernew2}`)
-and Appendix A.2 (proof of Proposition `\ref{uppernew2}`) of `arXiv:2012.06961`.
+Formalizes Section 3.1 (Eq. (5), Eq. (6), Proposition 1) and Appendix A.2 (proof of Proposition 1)
+of `arXiv:2012.06961`.
 
 ## Formalization Notes
 
-Equations `\eqref{new2007}` and `\eqref{2007}` in `arXiv:2012.06961` define `γ_t` using an
-arbitrary pointwise Lagrangian maximizer `x*(θ)` and implicitly differentiate `L` at `p*`. When
-`L` is non-differentiable at `p*`, an arbitrary maximizer can violate complementary slackness
-`cᵀ p* = ∑ t, γ_tᵀ p*`. Here `exists_optimalAllocation` repairs this unconditionally via convex
-subdifferential decomposition, while `isOptimalAllocation_of_argmax_differentiableAt` recovers
-the exact `\eqref{new2007}` formula whenever `dualL` is differentiable at `p*`.
+Equations (6) and (10) in `arXiv:2012.06961` define `γ_t` using an arbitrary pointwise Lagrangian
+maximizer `x*(θ)` and implicitly differentiate `L` at `p*`. When `L` is non-differentiable at
+`p*`, an arbitrary maximizer can violate complementary slackness `cᵀ p* = ∑ t, γ_tᵀ p*`. Here
+`exists_optimalAllocation` repairs this unconditionally via convex subdifferential decomposition,
+while `isOptimalAllocation_of_argmax_differentiableAt` recovers the exact Eq. (6) formula
+whenever `dualL` is differentiable at `p*`.
 -/
 
 public section
@@ -454,7 +454,7 @@ theorem exists_dualL_minimizer_and_optimalAllocation (h : AssumptionOne X f g q)
 
 end AllocationExistence
 
-/-! ### 3. Connection to the Paper's Argmax Prescription `\eqref{new2007}` -/
+/-! ### 3. Connection to the Paper's Argmax Prescription Eq. (6) -/
 
 section ArgmaxSpecialization
 
@@ -509,7 +509,7 @@ theorem dualLt_le_of_argmax (h : AssumptionOne X f g q) (Q : Measure Θ) [IsProb
   simp only [dualLt_def, dualLQ_def]
   linarith
 
-/-- If `γ_t = E_{P_t}[g(x*(θ); θ)]` (equation `\eqref{new2007}`) satisfies primal feasibility and
+/-- If `γ_t = E_{P_t}[g(x*(θ); θ)]` (Eq. (6)) satisfies primal feasibility and
 complementary slackness at `p*`, then `γ` is an optimal budget allocation. -/
 theorem isOptimalAllocation_of_argmax_kkt (h : AssumptionOne X f g q)
     (P : Fin T → Measure Θ) [∀ t, IsProbabilityMeasure (P t)]
@@ -548,7 +548,7 @@ private lemma fderiv_nonneg_of_eventually_ge {E : Type*} [NormedAddCommGroup E] 
     simpa [Function.comp_apply, smul_eq_mul] using hmono
   exact ge_of_tendsto htend_pos hge
 
-/-- **Differentiable recovery of `\eqref{new2007}`**: when `dualL X f g c P` is differentiable at
+/-- **Differentiable recovery of Eq. (6)**: when `dualL X f g c P` is differentiable at
 a dual minimizer `p* ≥ 0`, every measurable pointwise Lagrangian maximizer `x*` yields an
 `IsOptimalAllocation` via the exact paper formula `γ_t = E_{P_t}[g(x*(θ); θ)]`. -/
 theorem isOptimalAllocation_of_argmax_differentiableAt (h : AssumptionOne X f g q)
@@ -647,7 +647,7 @@ theorem isOptimalAllocation_of_argmax_differentiableAt (h : AssumptionOne X f g 
 
 end ArgmaxSpecialization
 
-/-! ### 4. Proposition `uppernew2` -/
+/-! ### 4. Proposition 1 -/
 
 section PropUpperNew2
 
@@ -667,9 +667,9 @@ theorem sInf_dualLt_eq {P : Fin T → Measure Θ} {pStar : Fin m → ℝ} (hpSta
       rintro _ ⟨p, hp, rfl⟩
       exact hγ.isMinOn_dualLt t hp⟩).csInf_eq
 
-/-- **Proposition `uppernew2`** (Section 3.1, Appendix A.2): given a dual minimizer `p* ≥ 0` and an
-optimal budget allocation `γ`, every decomposed dual function `L_t` is minimized at `p*`,
-`L(p*) = ∑ t, L_t(p*)`, and
+/-- **Proposition 1** (label: `uppernew2`, Section 3.1, Appendix A.2): given a dual minimizer
+`p* ≥ 0` and an optimal budget allocation `γ`, every decomposed dual function `L_t` is minimized at
+`p*`, `L(p*) = ∑ t, L_t(p*)`, and
 `E[R_T^*] ≤ inf_{p ≥ 0} ∑ t, L_t(p) = ∑ t, inf_{p_t ≥ 0} L_t(p_t) = ∑ t, L_t(p*)`. -/
 theorem prop_uppernew2 (h : AssumptionOne X f g q) (hc : ∀ i, 0 ≤ c i)
     (P : Fin T → Measure Θ) [∀ t, IsProbabilityMeasure (P t)]

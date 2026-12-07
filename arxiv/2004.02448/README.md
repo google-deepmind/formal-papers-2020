@@ -1,7 +1,9 @@
-# Formalization of *A limitation on the KPT interpolation* (`arXiv:2004.02448v1`)
+# Formalization of *A limitation on the KPT interpolation* (`arXiv:2004.02448v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Formalization in Lean 4 of Jan Krajíček, *"A limitation on the KPT interpolation"*, Logical
-Methods in Computer Science 16(3:9)2020 (`arXiv:2004.02448v1`, submitted `2020-04-07`, published
+Methods in Computer Science 16(3:9)2020 (`arXiv:2004.02448v3`, submitted `2020-04-07`, published
 `2020-08-12`, `limitation-lmcs.tex`).
 
 ## Source & Attribution
@@ -9,7 +11,7 @@ Methods in Computer Science 16(3:9)2020 (`arXiv:2004.02448v1`, submitted `2020-0
 - **Title**: *A limitation on the KPT interpolation*
 - **Author(s)**: Jan Krajíček
 - **Copyright**: Copyright © 2020 Jan Krajíček (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2004.02448 (`arXiv:2004.02448v1`, submitted `2020-04-07`); published in *Logical Methods in Computer Science*, Vol. 16, Issue 3, Paper 9 (`2020-08-12`), DOI: https://doi.org/10.23638/lmcs-16(3:9)2020 (`limitation-lmcs.tex`).
+- **Source**: https://arxiv.org/abs/2004.02448 (`arXiv:2004.02448v3`, submitted `2020-04-07`); published in *Logical Methods in Computer Science*, Vol. 16, Issue 3, Paper 9 (`2020-08-12`), DOI: https://doi.org/10.23638/lmcs-16(3:9)2020 (`limitation-lmcs.tex`).
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source publication. No endorsement by or affiliation with the original authors or copyright holders is implied.

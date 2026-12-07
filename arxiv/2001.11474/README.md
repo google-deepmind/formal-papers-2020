@@ -1,5 +1,7 @@
 # Formalization of `arxiv-2001.11474`: *On the Ramsey–Turán Density of Triangles*
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete, `sorry`-free Lean 4 (`v4.36.0`) formalization using strictly standard Lean axioms of:
 
 > Tomasz Łuczak, Joanna Polcyn, and Christian Reiher, *On the Ramsey–Turán density of triangles* (`arXiv:2001.11474v2`, `main.tex`).

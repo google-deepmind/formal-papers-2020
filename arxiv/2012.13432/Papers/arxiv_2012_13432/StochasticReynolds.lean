@@ -16,6 +16,7 @@ import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Prod
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # Stochastic Moving-Boundary Reynolds Transport and Multi-Sphere Exterior Itô–Stefan Balance
@@ -26,17 +27,17 @@ exterior Itô–Stefan drift balance from Dimitra C. Antonopoulou, Marina Bitsak
 Georgia Karali, *The multi-dimensional Stochastic Stefan Financial Model for a portfolio of
 assets* (`arXiv:2012.13432v1`), under standard Lean axioms.
 
-## Source correspondence and errata
+## Source correspondence and discrepancy notes
 
-* Appendix Lemma 5.1 (, `\eqref{formito2}`): `ito_moving_ball_correlated`,
+* Appendix Lemma 5.1 (Eq. (5.1)): `ito_moving_ball_correlated`,
   `ito_moving_ball_spacetime`, `lemma51_formito2_counterexample`,
   `lemma51_formito2_semimartingale_counterexample`.
-* Appendix Lemma 5.2 (, `\eqref{formito}`): `ito_moving_exterior_correlated`,
+* Appendix Lemma 5.2 (Eq. (5.4)): `ito_moving_exterior_correlated`,
   `ito_moving_exterior_spacetime`, `lemma52_formito_counterexample`.
-* Section 4.3 (`\eqref{fineq}`–`\eqref{fineq11}`): `setIntegral_compl_solidPhase_eq_sub_sum`,
+* Section 4.3 (Eqs. (4.17)–(4.18)): `setIntegral_compl_solidPhase_eq_sub_sum`,
   `setIntegral_sphere_eq_four_pi_mul_of_eq_inv`, `ito_moving_compl_solidPhase_spacetime`,
   `fineq_exterior_stefan_drift_identity`.
-* Errata: `\eqref{formito2}` and `\eqref{formito}` retain `± Ṙ(t) ∫_{∂B(R(t))} u_t(s, t) ds` for
+* Discrepancy notes: Eqs. (5.1) and (5.4) retain `± Ṙ(t) ∫_{∂B(R(t))} u_t(s, t) ds` for
   deterministic time `t` and write `(Ṙ(t))²` for `σ_R(t)²`.
 -/
 
@@ -133,26 +134,64 @@ private lemma measurable_ballTimeDerivIntegral (c : EuclideanSpace ℝ (Fin 3))
   exact measurable_indicator_pos
     (contDiffOn_ballSpaceTimeIntegral c (contDiff_uncurry_deriv_time hu)).continuousOn
 
+private lemma integrable_deriv_time_of_dominated {u : EuclideanSpace ℝ (Fin 3) → ℝ → ℝ}
+    (hu : ContDiff ℝ 2 (Function.uncurry u)) (t : ℝ)
+    (hbound : ∃ F : EuclideanSpace ℝ (Fin 3) → ℝ, Integrable F volume ∧
+      ∃ ε > 0, ∀ τ ∈ Metric.ball t ε, ∀ x, ‖deriv (u x) τ‖ ≤ F x) :
+    Integrable (fun x ↦ deriv (u x) t) volume := by
+  obtain ⟨F, hF_int, ε, hε, hF⟩ := hbound
+  exact hF_int.mono'
+    ((continuous_space_slice (contDiff_uncurry_deriv_time hu) t).aestronglyMeasurable)
+    (Eventually.of_forall fun x ↦ hF t (mem_ball_self hε) x)
+
+private lemma integral_Iic_nnvolume_eq_intervalIntegral {g : ℝ≥0 → ℝ} (t : ℝ≥0) :
+    ∫ s in Set.Iic t, g s ∂nnvolume = ∫ x in (0 : ℝ)..(t : ℝ), g x.toNNReal := by
+  have hIic : nnvolume.restrict (Set.Iic t) = nnvolume.restrict (Set.Ioc 0 t) := by
+    rw [← Set.Icc_bot, ← restrict_Ioc_eq_restrict_Icc]; rfl
+  have hsub : Set.Ioc (0 : ℝ) (t : ℝ) ⊆ Set.range ((↑) : ℝ≥0 → ℝ) := fun x hx ↦ ⟨⟨x, hx.1.le⟩, rfl⟩
+  have hmap : Measure.map ((↑) : ℝ≥0 → ℝ) (nnvolume.restrict (Set.Ioc 0 t)) =
+      volume.restrict (Set.Ioc 0 (t : ℝ)) := by
+    rw [nnvolume_def, ← NNReal.comap_volume_restrict_Ioc,
+      NNReal.isClosedEmbedding_coe.measurableEmbedding.map_comap,
+      Measure.restrict_restrict NNReal.isClosedEmbedding_coe.isClosed_range.measurableSet,
+      Set.inter_eq_right.mpr hsub]
+  rw [hIic, intervalIntegral.integral_of_le t.coe_nonneg, ← hmap,
+    NNReal.isClosedEmbedding_coe.measurableEmbedding.integral_map]; simp only [Real.toNNReal_coe]
+
+private lemma fullSpaceIntegral_sub_zero_eq_interval_Iic
+    {u : EuclideanSpace ℝ (Fin 3) → ℝ → ℝ} (hu : ContDiff ℝ 1 (Function.uncurry u))
+    (hint : ∀ t, Integrable (fun x ↦ u x t) volume)
+    (hbound₁ : ∀ t₀, ∃ F : EuclideanSpace ℝ (Fin 3) → ℝ, Integrable F volume ∧
+      ∃ ε > 0, ∀ t ∈ Metric.ball t₀ ε, ∀ x, ‖deriv (u x) t‖ ≤ F x) (t : ℝ≥0) :
+    (∫ x, u x (t : ℝ)) - (∫ x, u x 0) =
+      ∫ s in Set.Iic t, (∫ x, deriv (u x) (s : ℝ)) ∂nnvolume := by
+  have hd : ∀ τ ∈ Set.uIcc (0 : ℝ) (t : ℝ),
+      HasDerivAt (fun s ↦ ∫ x, u x s) (∫ x, deriv (u x) τ) τ := fun τ _ ↦
+    (hasDerivAt_fullSpaceIntegral_of_dominated hu (hint τ) (hbound₁ τ)).2.1
+  have hc : Continuous (fun τ ↦ ∫ x, deriv (u x) τ) :=
+    continuous_iff_continuousAt.mpr fun τ ↦
+      continuousAt_fullSpaceIntegral_deriv_of_dominated hu (hbound₁ τ)
+  rw [← intervalIntegral.integral_eq_sub_of_hasDerivAt hd (hc.intervalIntegrable 0 t),
+    integral_Iic_nnvolume_eq_intervalIntegral]
+  exact intervalIntegral.integral_congr fun τ hτ ↦ by
+    have hτ0 : 0 ≤ τ := (Set.uIcc_of_le t.coe_nonneg ▸ hτ).1
+    rw [Real.coe_toNNReal τ hτ0]
+
 private lemma measurable_exteriorTimeDerivIntegral (c : EuclideanSpace ℝ (Fin 3))
     {u : EuclideanSpace ℝ (Fin 3) → ℝ → ℝ} (hu : ContDiff ℝ 2 (Function.uncurry u))
-    (hsupp : ∃ M, ∀ x t, M ≤ ‖x - c‖ → u x t = 0) :
+    (hbound₁ : ∀ t₀, ∃ F : EuclideanSpace ℝ (Fin 3) → ℝ, Integrable F volume ∧
+      ∃ ε > 0, ∀ t ∈ Metric.ball t₀ ε, ∀ x, ‖deriv (u x) t‖ ≤ F x) :
     Measurable fun p : ℝ × ℝ ↦ ∫ x in (Metric.ball c p.1)ᶜ, deriv (u x) p.2 := by
-  obtain ⟨M, hM⟩ := hsupp; let R₀ : ℝ := max M 0 + 1
   have hm := measurable_ballTimeDerivIntegral c hu
+  have hcont : Continuous fun t : ℝ ↦ ∫ x, deriv (u x) t :=
+    continuous_iff_continuousAt.mpr fun t ↦
+      continuousAt_fullSpaceIntegral_deriv_of_dominated (hu.of_le one_le_two) (hbound₁ t)
   rw [show (fun p : ℝ × ℝ ↦ ∫ x in (Metric.ball c p.1)ᶜ, deriv (u x) p.2) = fun p ↦
-      (∫ x in Metric.ball c R₀, deriv (u x) p.2) -
-        ∫ x in Metric.ball c p.1, deriv (u x) p.2 from by
+      (∫ x, deriv (u x) p.2) - ∫ x in Metric.ball c p.1, deriv (u x) p.2 from by
     ext ⟨r, t⟩
-    have hM_du x (hx : R₀ ≤ ‖x - c‖) : deriv (u x) t = 0 := by
-      simp [show u x = 0 by ext s; exact hM x s (by linarith [le_max_left M 0])]
-    have hint := (continuous_space_slice (contDiff_uncurry_deriv_time hu) t)
-      |>.integrable_of_hasCompactSupport (μ := volume)
-        (.of_support_subset_isCompact (isCompact_closedBall c R₀) fun x hx ↦ by
-          rw [mem_closedBall, dist_eq_norm]; by_contra h; exact hx (hM_du x (by linarith)))
-    have htot := setIntegral_eq_integral_of_forall_compl_eq_zero (μ := volume) fun x hx ↦ hM_du x
-      (by rw [mem_ball, dist_eq_norm, not_lt] at hx; exact hx)
-    linarith [integral_add_compl (s := Metric.ball c r) measurableSet_ball hint, htot]]
-  exact (hm.comp (measurable_const.prodMk measurable_snd)).sub hm
+    have hint := integrable_deriv_time_of_dominated hu t (hbound₁ t)
+    linarith [integral_add_compl (s := Metric.ball c r) measurableSet_ball hint]]
+  exact (hcont.comp continuous_snd).measurable.sub hm
 
 private lemma isStronglyPredictable_indicator_Iic_mul {X Y σ : ℝ≥0 → Ω → ℝ} {g : ℝ × ℝ → ℝ}
     (T : ℝ≥0) (hg : Measurable g) (hX : IsStronglyPredictable ℱ X)
@@ -440,11 +479,17 @@ theorem lemma51_formito2_semimartingale_counterexample (hW : IsFilteredPreBrowni
 /-! ### Moving-Exterior Stochastic Reynolds Transport and Discrepancy Witness -/
 
 /-- **Correlated moving-exterior Itô–Wentzell–Reynolds transport in `ℝ³`** for
-`∫_{(B(c, R_t))ᶜ} u(x, Y_t) dx`, exhibiting `-σR_s * σY_s * ∫_{∂B(c, R_s)} ∂_y u(z, Y_s)`. -/
+`∫_{(B(c, R_t))ᶜ} u(x, Y_t) dx`, under spatial integrability and local integrable domination of
+`∂_t u` and `∂_{tt} u`, exhibiting `-σR_s * σY_s * ∫_{∂B(c, R_s)} ∂_y u(z, Y_s)`. -/
 theorem ito_moving_exterior_correlated (hW : IsFilteredPreBrownianReal ℱ W P)
     (hc : ∀ᵐ ω ∂P, Continuous fun t ↦ W t ω) (c : EuclideanSpace ℝ (Fin 3))
     {u : EuclideanSpace ℝ (Fin 3) → ℝ → ℝ} (hu : ContDiff ℝ 2 (Function.uncurry u))
-    (hsupp : ∃ M, ∀ x t, M ≤ ‖x - c‖ → u x t = 0) {T : ℝ≥0} {R Y σR σY bR bY : ℝ≥0 → Ω → ℝ}
+    (hint : ∀ t, Integrable (fun x ↦ u x t) volume)
+    (hbound₁ : ∀ t₀, ∃ F : EuclideanSpace ℝ (Fin 3) → ℝ, Integrable F volume ∧
+      ∃ ε > 0, ∀ t ∈ Metric.ball t₀ ε, ∀ x, ‖deriv (u x) t‖ ≤ F x)
+    (hbound₂ : ∀ t₀, ∃ F : EuclideanSpace ℝ (Fin 3) → ℝ, Integrable F volume ∧
+      ∃ ε > 0, ∀ t ∈ Metric.ball t₀ ε, ∀ x, ‖deriv (deriv (u x)) t‖ ≤ F x)
+    {T : ℝ≥0} {R Y σR σY bR bY : ℝ≥0 → Ω → ℝ}
     (hR_pred : IsStronglyPredictable ℱ R) (hR_cont : ∀ᵐ ω ∂P, Continuous fun t ↦ R t ω)
     (hY_pred : IsStronglyPredictable ℱ Y) (hY_cont : ∀ᵐ ω ∂P, Continuous fun t ↦ Y t ω)
     (hR_pos : ∀ᵐ ω ∂P, ∀ t ≤ T, 0 < R t ω) (hσR : LocallyBrownianIntegrable ℱ P σR)
@@ -468,27 +513,95 @@ theorem ito_moving_exterior_correlated (hW : IsFilteredPreBrownianReal ℱ W P)
         (σY s ω) ^ 2 / 2 * (∫ x in (Metric.ball c (R s ω))ᶜ, deriv (deriv (u x)) (Y s ω)) -
         σR s ω * σY s ω *
           ∫ y in Metric.sphere c (R s ω), deriv (u y) (Y s ω) ∂μHE[2]) ∂nnvolume := by
-  filter_upwards [ito_correlated_pos_congr hW hc (contDiffOn_exteriorSpaceTimeIntegral c hu hsupp)
+  have hF_cd := contDiffOn_exteriorSpaceTimeIntegral c hu hint
+    (contDiff_two_fullSpaceIntegral_of_dominated hu hint hbound₁ hbound₂)
+  filter_upwards [ito_correlated_pos_congr hW hc hF_cd
     (measurable_sphereIntegral c (hu.of_le one_le_two)).neg
-    (measurable_exteriorTimeDerivIntegral c hu hsupp)
-    (fun y hy z ↦ deriv_fst_exteriorSpaceTimeIntegral c z (continuous_space_slice hu z) hsupp hy)
-    (fun y _ z ↦ deriv_snd_exteriorSpaceTimeIntegral c (hu.of_le one_le_two) hsupp y z)
+    (measurable_exteriorTimeDerivIntegral c hu hbound₁)
+    (fun y hy z ↦ deriv_fst_exteriorSpaceTimeIntegral c z (continuous_space_slice hu z)
+      (hint z) hy)
+    (fun y _ z ↦ deriv_snd_exteriorSpaceTimeIntegral c (hu.of_le one_le_two) y z
+      (hint z) (hbound₁ z))
     hR_pred hR_cont hY_pred hY_cont hR_pos hσR hσY hbR hbY hR hY, hR_pos] with ω hito hpos t ht
   have h1 := hito t ht; dsimp only [Pi.neg_apply] at h1
   rw [← exteriorSpaceTimeIntegral_apply, ← exteriorSpaceTimeIntegral_apply]
   refine h1.trans (congrArg _ (setIntegral_congr_fun measurableSet_Iic fun s hs ↦ ?_))
   rw [iterated_deriv_fst_exteriorSpaceTimeIntegral c (Y s ω) (contDiff_space_slice_one hu (Y s ω))
-      hsupp (hpos s (hs.trans ht)),
-    iterated_deriv_snd_exteriorSpaceTimeIntegral c hu hsupp (R s ω) (Y s ω),
-    mixed_deriv_exteriorSpaceTimeIntegral c (hu.of_le one_le_two) hsupp (hpos s (hs.trans ht))
-      (Y s ω)]; ring
+      (hint (Y s ω)) (hpos s (hs.trans ht)),
+    iterated_deriv_snd_exteriorSpaceTimeIntegral c hu (R s ω) (Y s ω)
+      (hint (Y s ω)) (hbound₁ (Y s ω)) (hbound₂ (Y s ω)),
+    mixed_deriv_exteriorSpaceTimeIntegral c (hu.of_le one_le_two) (hpos s (hs.trans ht))
+      (Y s ω) (Eventually.of_forall hint)]; ring
+
+private lemma locallyBrownianIntegrable_sphere_mul (c : EuclideanSpace ℝ (Fin 3))
+    {u : EuclideanSpace ℝ (Fin 3) → ℝ → ℝ} (hu : ContDiff ℝ 2 (Function.uncurry u))
+    {T : ℝ≥0} {R σR : ℝ≥0 → Ω → ℝ}
+    (hR_pred : IsStronglyPredictable ℱ R) (hR_cont : ∀ᵐ ω ∂P, Continuous fun t ↦ R t ω)
+    (hR_pos : ∀ᵐ ω ∂P, ∀ t ≤ T, 0 < R t ω) (hσR : LocallyBrownianIntegrable ℱ P σR) :
+    LocallyBrownianIntegrable ℱ P fun s ω' ↦ (Set.Iic T).indicator (fun _ ↦
+      (∫ y in Metric.sphere c (R s ω'), u y (s : ℝ) ∂μHE[2]) * σR s ω') s := by
+  let Yt : ℝ≥0 → Ω → ℝ := fun s _ ↦ (s : ℝ)
+  refine (locallyBrownianIntegrable_partial_fst_comp_mul_on (isOpen_Ioi.prod isOpen_univ)
+    (contDiffOn_ballSpaceTimeIntegral c hu) (fun t ↦ (hR_pred.stronglyAdapted t).measurable)
+    hR_cont (fun _ ↦ measurable_const) (.of_forall fun _ ↦ NNReal.continuous_coe)
+    (hR_pos.mono fun _ h t ht ↦ ⟨h t ht, trivial⟩) hσR).congr
+    (isStronglyPredictable_indicator_Iic_mul T
+      (measurable_sphereIntegral c (hu.of_le one_le_two)) hR_pred
+      ((show StronglyAdapted ℱ Yt from fun _ ↦ stronglyMeasurable_const)
+        |>.isStronglyPredictable_of_continuous fun _ ↦ NNReal.continuous_coe)
+      hσR.isStronglyPredictable) ?_
+  filter_upwards [hR_cont, hR_pos] with ω' hcR hp _; refine .of_forall fun s ↦ ?_
+  change (Set.Iic T).indicator (fun _ ↦ (Set.Ioi 0 ×ˢ Set.univ).indicator (fun p : ℝ × ℝ ↦
+    deriv (fun ρ ↦ ballSpaceTimeIntegral c u (ρ, p.2)) p.1)
+      (predictableLeftSample R s ω', predictableLeftSample Yt s ω') * σR s ω') s = _
+  rw [predictableLeftSample_eq_of_continuous hcR s,
+    predictableLeftSample_eq_of_continuous NNReal.continuous_coe s]
+  by_cases hs : s ≤ T
+  · have hmem : (R s ω', (s : ℝ)) ∈ Set.Ioi (0 : ℝ) ×ˢ (Set.univ : Set ℝ) := ⟨hp s hs, trivial⟩
+    simp only [Yt, show s ∈ Set.Iic T from hs, hmem, indicator_of_mem,
+      deriv_fst_ballSpaceTimeIntegral c (s : ℝ) (continuous_space_slice hu (s : ℝ)) (hp s hs)]
+  · simp [hs]
+
+private lemma integrableOn_ball_moving_drift (c : EuclideanSpace ℝ (Fin 3))
+    {u : EuclideanSpace ℝ (Fin 3) → ℝ → ℝ} (hu : ContDiff ℝ 2 (Function.uncurry u))
+    {t : ℝ≥0} {R bR σR : ℝ≥0 → ℝ} (hcR : Continuous R) (hpos : ∀ s ≤ t, 0 < R s)
+    (hb : IntegrableOn bR (Set.Iic t) nnvolume)
+    (hσ : IntegrableOn (fun s ↦ (σR s) ^ 2) (Set.Iic t) nnvolume) :
+    IntegrableOn (fun s ↦
+      (∫ x in Metric.ball c (R s), deriv (u x) (s : ℝ)) +
+      bR s * (∫ y in Metric.sphere c (R s), u y (s : ℝ) ∂μHE[2]) +
+      (σR s) ^ 2 / 2 * ((2 / R s) * (∫ y in Metric.sphere c (R s), u y (s : ℝ) ∂μHE[2]) +
+        ∫ y in Metric.sphere c (R s),
+          ⟪∇ (fun x ↦ u x (s : ℝ)) y, sphereOutwardNormal c y⟫_ℝ ∂μHE[2]))
+      (Set.Iic t) nnvolume := by
+  have hKt : IsCompact (Set.Iic t) := (Set.Icc_bot (a := t)) ▸ isCompact_Icc
+  have hV : IsOpen (Set.Ioi (0 : ℝ) ×ˢ (Set.univ : Set ℝ)) := isOpen_Ioi.prod isOpen_univ
+  have hp_cont := (hcR.prodMk NNReal.continuous_coe).continuousOn (s := Set.Iic t)
+  have hp_maps : Set.MapsTo (fun s : ℝ≥0 ↦ (R s, (s : ℝ))) (Set.Iic t) (Set.Ioi 0 ×ˢ Set.univ) :=
+    fun s (hs : s ≤ t) ↦ ⟨hpos s hs, trivial⟩
+  have hd1 := contDiffOn_partial_fst (n := 1) hV (contDiffOn_ballSpaceTimeIntegral c hu)
+  refine (((((contDiffOn_ballSpaceTimeIntegral c (contDiff_uncurry_deriv_time hu))
+      |>.continuousOn.comp hp_cont hp_maps).integrableOn_compact hKt).add
+      (IntegrableOn.mul_continuousOn hb (hd1.continuousOn.comp hp_cont hp_maps) hKt)).add
+      (IntegrableOn.mul_continuousOn (hσ.div_const 2)
+      ((contDiffOn_partial_fst (n := 0) hV hd1).continuousOn.comp hp_cont hp_maps)
+      hKt)).congr_fun (fun s (hs : s ≤ t) ↦ ?_) measurableSet_Iic
+  dsimp only [Pi.add_apply, Function.comp_def]
+  rw [ballSpaceTimeIntegral_apply, deriv_fst_ballSpaceTimeIntegral c (s : ℝ)
+      (continuous_space_slice hu (s : ℝ)) (hpos s hs),
+    iterated_deriv_fst_ballSpaceTimeIntegral c (s : ℝ)
+      (contDiff_space_slice_one hu (s : ℝ)) (hpos s hs)]
 
 /-- **Space-time moving-exterior Itô–Reynolds transport in `ℝ³`** on `(Metric.ball c (R t ω))ᶜ`
-under uniform spatial support bounds, with zero mixed time-radius term. -/
+under spatial integrability and local integrable domination of `∂_t u`, with zero mixed
+time-radius term. -/
 theorem ito_moving_exterior_spacetime (hW : IsFilteredPreBrownianReal ℱ W P)
     (hc : ∀ᵐ ω ∂P, Continuous fun t ↦ W t ω) (c : EuclideanSpace ℝ (Fin 3))
     {u : EuclideanSpace ℝ (Fin 3) → ℝ → ℝ} (hu : ContDiff ℝ 2 (Function.uncurry u))
-    (hsupp : ∃ M, ∀ x t, M ≤ ‖x - c‖ → u x t = 0) {T : ℝ≥0} {R σR bR : ℝ≥0 → Ω → ℝ}
+    (hint : ∀ t, Integrable (fun x ↦ u x t) volume)
+    (hbound₁ : ∀ t₀, ∃ F : EuclideanSpace ℝ (Fin 3) → ℝ, Integrable F volume ∧
+      ∃ ε > 0, ∀ t ∈ Metric.ball t₀ ε, ∀ x, ‖deriv (u x) t‖ ≤ F x)
+    {T : ℝ≥0} {R σR bR : ℝ≥0 → Ω → ℝ}
     (hR_pred : IsStronglyPredictable ℱ R) (hR_cont : ∀ᵐ ω ∂P, Continuous fun t ↦ R t ω)
     (hR_pos : ∀ᵐ ω ∂P, ∀ t ≤ T, 0 < R t ω) (hσR : LocallyBrownianIntegrable ℱ P σR)
     (hbR : ∀ᵐ ω ∂P, IntegrableOn (fun s ↦ bR s ω) (Set.Iic T) nnvolume)
@@ -503,14 +616,42 @@ theorem ito_moving_exterior_spacetime (hW : IsFilteredPreBrownianReal ℱ W P)
         (σR s ω) ^ 2 / 2 * ((2 / R s ω) * (∫ y in Metric.sphere c (R s ω), u y (s : ℝ) ∂μHE[2]) +
           ∫ y in Metric.sphere c (R s ω),
             ⟪∇ (fun x ↦ u x (s : ℝ)) y, sphereOutwardNormal c y⟫_ℝ ∂μHE[2])) ∂nnvolume := by
-  obtain ⟨hYp, hσ0, hb1, hY⟩ := const_add_mul_time_ito hW hc T 0 1
-  simp only [zero_add, one_mul, mul_zero] at hYp hY
-  filter_upwards [ito_moving_exterior_correlated hW hc c hu hsupp hR_pred hR_cont hYp
-    (.of_forall fun _ ↦ NNReal.continuous_coe) hR_pos hσR hσ0 hbR hb1 hR
-    (hY.mono fun _ h t ht ↦ by simp only [NNReal.coe_zero, zero_add]; exact h t ht)]
-    with ω hito t ht
-  have h1 := hito t ht; simp only [NNReal.coe_zero, Pi.zero_apply, mul_zero, add_zero] at h1
-  exact h1.trans (congrArg _ (setIntegral_congr_fun measurableSet_Iic fun _ _ ↦ by ring))
+  let H : ℝ≥0 → Ω → ℝ := fun s ω' ↦ (Set.Iic T).indicator (fun _ ↦
+    (∫ y in Metric.sphere c (R s ω'), u y (s : ℝ) ∂μHE[2]) * σR s ω') s
+  have hH_int := locallyBrownianIntegrable_sphere_mul c hu hR_pred hR_cont hR_pos hσR
+  have hσ_sq : ∀ᵐ ω ∂P, IntegrableOn (fun s ↦ (σR s ω) ^ 2) (Set.Iic T) nnvolume :=
+    hσR.ae_integrableOn_sq.mono fun ω hω ↦ by
+      rw [IntegrableOn, show nnvolume.restrict (Set.Iic T) = nnvolume.restrict (Set.Ioc 0 T) by
+        rw [← Set.Icc_bot, ← restrict_Ioc_eq_restrict_Icc]; rfl]; exact hω T
+  filter_upwards [ito_moving_ball_spacetime hW hc c hu hR_pred hR_cont hR_pos hσR hbR hR,
+    hW.localItoIntegral_neg_indist hc hH_int, hR_pos, hR_cont, hbR, hσ_sq]
+    with ω hball hneg hpos hcR hbω hσω t ht
+  have hKt : IsCompact (Set.Iic t) := (Set.Icc_bot (a := t)) ▸ isCompact_Icc
+  have htot_int : IntegrableOn (fun s : ℝ≥0 ↦ ∫ x, deriv (u x) (s : ℝ)) (Set.Iic t) nnvolume :=
+    (((continuous_iff_continuousAt.mpr fun τ ↦
+      continuousAt_fullSpaceIntegral_deriv_of_dominated (hu.of_le one_le_two) (hbound₁ τ)).comp
+      NNReal.continuous_coe).continuousOn).integrableOn_compact hKt
+  have hball_int := integrableOn_ball_moving_drift c hu hcR (fun s hs ↦ hpos s (hs.trans ht))
+    (hbω.mono_set (Iic_subset_Iic.mpr ht)) (hσω.mono_set (Iic_subset_Iic.mpr ht))
+  have hneg_eval : -hW.localItoIntegral H t ω =
+      hW.localItoIntegral (fun s ω' ↦ (Set.Iic T).indicator (fun _ ↦
+        -(∫ y in Metric.sphere c (R s ω'), u y (s : ℝ) ∂μHE[2]) * σR s ω') s) t ω := by
+    have h1 := hneg t
+    rw [show -H = fun s ω' ↦ (Set.Iic T).indicator (fun _ ↦
+        -(∫ y in Metric.sphere c (R s ω'), u y (s : ℝ) ∂μHE[2]) * σR s ω') s by
+      ext s _; by_cases hs : s ≤ T <;> simp [H, hs]] at h1
+    exact h1.symm
+  rw [← exteriorSpaceTimeIntegral_apply, ← exteriorSpaceTimeIntegral_apply,
+    exteriorSpaceTimeIntegral_eq_sub_ballSpaceTimeIntegral c (R t ω) (t : ℝ) (hint (t : ℝ)),
+    exteriorSpaceTimeIntegral_eq_sub_ballSpaceTimeIntegral c (R 0 ω) 0 (hint 0),
+    ballSpaceTimeIntegral_apply, ballSpaceTimeIntegral_apply, sub_sub_sub_comm,
+    fullSpaceIntegral_sub_zero_eq_interval_Iic (hu.of_le one_le_two) hint hbound₁ t,
+    hball t ht, sub_add_eq_sub_sub, sub_right_comm, ← integral_sub htot_int hball_int,
+    sub_eq_neg_add, hneg_eval]
+  refine congrArg _ (setIntegral_congr_fun measurableSet_Iic fun s _ ↦ ?_)
+  have hint_du := integrable_deriv_time_of_dominated hu (s : ℝ) (hbound₁ (s : ℝ))
+  have hadd := integral_add_compl (s := Metric.ball c (R s ω)) measurableSet_ball hint_du
+  linarith
 
 /-- **Counterexample to the literal moving-exterior formula on `(B(c, R(t)))ᶜ`** using a
 compactly supported radial bump `χ ∈ C^∞_c(ℝ³)` equal to `1` on `closedBall c 2`. -/
@@ -535,18 +676,21 @@ theorem lemma52_formito_counterexample (c : EuclideanSpace ℝ (Fin 3)) :
   refine ⟨χ, hχ, b.hasCompactSupport, fun _ hx ↦ b.one_of_mem_closedBall hx, ?_⟩
   let u : EuclideanSpace ℝ (Fin 3) → ℝ → ℝ := fun x t ↦ t * χ x
   let R : ℝ → ℝ := fun t ↦ 1 + t
-  have hsupp : ∃ M, ∀ x τ, M ≤ ‖x - c‖ → u x τ = 0 := ⟨3, fun x τ hx ↦ by
-    simp [u, show χ x = 0 from b.zero_of_le_dist (by simpa [dist_eq_norm] using hx)]⟩
-  have hdu x : deriv (u x) 0 = χ x := by
-    simpa only [id_eq, one_mul] using ((hasDerivAt_id (0 : ℝ)).mul_const (χ x)).deriv
+  have hdu_all x τ : deriv (u x) τ = χ x := by
+    simpa only [id_eq, one_mul] using ((hasDerivAt_id τ).mul_const (χ x)).deriv
+  have hdu x : deriv (u x) 0 = χ x := hdu_all x 0
+  have hbound : ∃ F : EuclideanSpace ℝ (Fin 3) → ℝ, Integrable F volume ∧
+      ∃ ε > 0, ∀ τ ∈ Metric.ball (0 : ℝ) ε, ∀ x, ‖deriv (u x) τ‖ ≤ F x :=
+    ⟨fun x ↦ ‖χ x‖, hχ.continuous.norm.integrable_of_hasCompactSupport b.hasCompactSupport.norm,
+      1, zero_lt_one, fun τ _ x ↦ by rw [hdu_all x τ]⟩
   have hint_du0 : IntegrableOn (fun x ↦ deriv (u x) 0) (Metric.ball c 1)ᶜ volume := by
     simpa only [hdu] using (hχ.continuous.integrable_of_hasCompactSupport
       (μ := volume) b.hasCompactSupport).integrableOn
   have htrue : HasDerivAt (fun τ ↦ ∫ x in (Metric.ball c (R τ))ᶜ, u x τ)
       (∫ x in (Metric.ball c 1)ᶜ, χ x) 0 := by
     have hd := hasDerivAt_moving_exterior_integral c
-      ((contDiff_snd.mul (hχ.comp contDiff_fst)).of_le (by simp)) hsupp (by simp)
-      ((hasDerivAt_id' (0 : ℝ)).const_add 1)
+      ((contDiff_snd.mul (hχ.comp contDiff_fst)).of_le (by simp)) (by simp)
+      ((hasDerivAt_id' (0 : ℝ)).const_add 1) (by simp [u]) hbound
     rw [show 1 + (0 : ℝ) = 1 by norm_num, show ∫ s in Metric.sphere c 1, u s 0 ∂μHE[2] = 0 by
       simp [u], mul_zero, sub_zero] at hd; simpa only [hdu] using hd
   have hsphere_du : ∫ s in Metric.sphere c 1, deriv (u s) 0 ∂μHE[2] = 4 * Real.pi := by
@@ -587,11 +731,15 @@ theorem setIntegral_sphere_eq_four_pi_mul_of_eq_inv (c : EuclideanSpace ℝ (Fin
     measureReal_sphere_fin_three c hR]; have : R ≠ 0 := hR.ne'; field_simp
 
 /-- **Multi-sphere exterior space-time Itô–Reynolds transport in `ℝ³`** on
-`(solidPhase xc (R t ω))ᶜ`. -/
+`(solidPhase xc (R t ω))ᶜ` under spatial integrability and local integrable domination of
+`∂_t u`. -/
 theorem ito_moving_compl_solidPhase_spacetime {I : ℕ} (hW : IsFilteredPreBrownianReal ℱ W P)
     (hc : ∀ᵐ ω ∂P, Continuous fun t ↦ W t ω) (xc : Fin I → EuclideanSpace ℝ (Fin 3))
     {u : EuclideanSpace ℝ (Fin 3) → ℝ → ℝ} (hu : ContDiff ℝ 2 (Function.uncurry u))
-    (hsupp : ∃ M, ∀ x t, M ≤ ‖x‖ → u x t = 0) {T : ℝ≥0} {R σR bR : ℝ≥0 → Ω → Fin I → ℝ}
+    (hint : ∀ t, Integrable (fun x ↦ u x t) volume)
+    (hbound₁ : ∀ t₀, ∃ F : EuclideanSpace ℝ (Fin 3) → ℝ, Integrable F volume ∧
+      ∃ ε > 0, ∀ t ∈ Metric.ball t₀ ε, ∀ x, ‖deriv (u x) t‖ ≤ F x)
+    {T : ℝ≥0} {R σR bR : ℝ≥0 → Ω → Fin I → ℝ}
     (hR_pred : ∀ i, IsStronglyPredictable ℱ fun t ω ↦ R t ω i)
     (hR_cont : ∀ i, ∀ᵐ ω ∂P, Continuous fun t ↦ R t ω i)
     (hR_pos : ∀ᵐ ω ∂P, ∀ t ≤ T, ∀ i, 0 < R t ω i)
@@ -611,78 +759,28 @@ theorem ito_moving_compl_solidPhase_spacetime {I : ℕ} (hW : IsFilteredPreBrown
            (∫ y in Metric.sphere (xc i) (R s ω i), u y (s : ℝ) ∂μHE[2]) +
            ∫ y in Metric.sphere (xc i) (R s ω i), ⟪∇ (fun x ↦ u x (s : ℝ)) y,
              sphereOutwardNormal (xc i) y⟫_ℝ ∂μHE[2]))) ∂nnvolume := by
-  obtain ⟨M, hM⟩ := hsupp; let R₀ : ℝ := max M 0 + 1
-  have hR₀_pos : 0 < R₀ := by dsimp [R₀]; positivity
-  have hball_eq {g : EuclideanSpace ℝ (Fin 3) → ℝ} (hg : Continuous g)
-      (h0 : ∀ x, R₀ ≤ ‖x‖ → g x = 0) :
-      Integrable g volume ∧ ∫ x in Metric.ball 0 R₀, g x = ∫ x, g x :=
-    ⟨hg.integrable_of_hasCompactSupport (.of_support_subset_isCompact (isCompact_closedBall 0 R₀)
-        fun x hx ↦ by
-          rw [mem_closedBall, dist_zero_right]; by_contra h; exact hx (h0 x (by linarith))),
-      setIntegral_eq_integral_of_forall_compl_eq_zero fun x hx ↦ h0 x
-        (by rw [mem_ball, dist_zero_right, not_lt] at hx; exact hx)⟩
-  have hbu τ :=
-    hball_eq (continuous_space_slice hu τ) fun x hx ↦ hM x τ (by linarith [le_max_left M 0])
-  have hbdu τ := hball_eq (continuous_space_slice (contDiff_uncurry_deriv_time hu) τ) fun x hx ↦ by
-    simp [show u x = 0 by ext τ'; exact hM x τ' (by linarith [le_max_left M 0])]
-  obtain ⟨hR0p, hσ0, hb0, hR0s⟩ := const_add_mul_time_ito hW hc T R₀ 0
-  simp only [zero_mul, add_zero] at hR0p hR0s
-  have htot_ito : ∀ᵐ ω ∂P, ∀ t ≤ T, (∫ x, u x (t : ℝ)) - (∫ x, u x 0) =
-      ∫ s in Set.Iic t, (∫ x, deriv (u x) (s : ℝ)) ∂nnvolume := by
-    filter_upwards [ito_moving_ball_spacetime hW hc 0 hu hR0p
-      (.of_forall fun _ ↦ continuous_const) (.of_forall fun _ _ _ ↦ hR₀_pos) hσ0 hb0 hR0s,
-      hW.localItoIntegral_zero_indist hc] with ω h0_ito hz t ht
-    have h1 := h0_ito t ht
-    rw [show (fun (s : ℝ≥0) (ω' : Ω) ↦ (Set.Iic T).indicator (fun _ ↦
-        (∫ y in Metric.sphere 0 R₀, u y (s : ℝ) ∂μHE[2]) * (0 : ℝ≥0 → Ω → ℝ) s ω') s) = 0 by
-      ext; simp, hz t] at h1
-    simpa only [Pi.zero_apply, zero_add, zero_mul, add_zero, zero_pow two_ne_zero, zero_div,
-      (hbu _).2, (hbdu _).2] using h1
   let Hi : Fin I → ℝ≥0 → Ω → ℝ := fun i s ω' ↦ (Set.Iic T).indicator (fun _ ↦
     (∫ y in Metric.sphere (xc i) (R s ω' i), u y (s : ℝ) ∂μHE[2]) * σR s ω' i) s
-  have hHi_int (i : Fin I) : LocallyBrownianIntegrable ℱ P (Hi i) := by
-    let Ri : ℝ≥0 → Ω → ℝ := fun t ω ↦ R t ω i; let Yt : ℝ≥0 → Ω → ℝ := fun s _ ↦ (s : ℝ)
-    have hRi_pos := hR_pos.mono fun _ h t ht ↦ h t ht i
-    refine (locallyBrownianIntegrable_partial_fst_comp_mul_on (isOpen_Ioi.prod isOpen_univ)
-      (contDiffOn_ballSpaceTimeIntegral (xc i) hu)
-      (fun t ↦ ((hR_pred i).stronglyAdapted t).measurable) (hR_cont i)
-      (fun _ ↦ measurable_const) (.of_forall fun _ ↦ NNReal.continuous_coe)
-      (hRi_pos.mono fun _ h t ht ↦ ⟨h t ht, trivial⟩) (hσR i)).congr
-      (isStronglyPredictable_indicator_Iic_mul T
-        (measurable_sphereIntegral (xc i) (hu.of_le one_le_two)) (hR_pred i)
-        ((show StronglyAdapted ℱ Yt from fun _ ↦ stronglyMeasurable_const)
-          |>.isStronglyPredictable_of_continuous fun _ ↦ NNReal.continuous_coe)
-        (hσR i).isStronglyPredictable) ?_
-    filter_upwards [hR_cont i, hRi_pos] with ω' hcRi hpi _; refine .of_forall fun s ↦ ?_
-    change (Set.Iic T).indicator (fun _ ↦ (Set.Ioi 0 ×ˢ Set.univ).indicator (fun p : ℝ × ℝ ↦
-      deriv (fun ρ ↦ ballSpaceTimeIntegral (xc i) u (ρ, p.2)) p.1)
-        (predictableLeftSample Ri s ω', predictableLeftSample Yt s ω') * σR s ω' i) s = Hi i s ω'
-    have hL1 : predictableLeftSample Ri s ω' = Ri s ω' :=
-      predictableLeftSample_eq_of_continuous hcRi s
-    have hL2 : predictableLeftSample Yt s ω' = Yt s ω' :=
-      predictableLeftSample_eq_of_continuous NNReal.continuous_coe s
-    rw [hL1, hL2]; by_cases hs : s ≤ T
-    · have hp : (R s ω' i, (s : ℝ)) ∈ Set.Ioi (0 : ℝ) ×ˢ (Set.univ : Set ℝ) := ⟨hpi s hs, trivial⟩
-      simp only [Hi, Ri, Yt, show s ∈ Set.Iic T from hs, hp, indicator_of_mem,
-        deriv_fst_ballSpaceTimeIntegral (xc i) (s : ℝ) (continuous_space_slice hu (s : ℝ))
-          (hpi s hs)]
-    · simp [Hi, hs]
+  have hHi_int (i : Fin I) : LocallyBrownianIntegrable ℱ P (Hi i) :=
+    locallyBrownianIntegrable_sphere_mul (xc i) hu (hR_pred i) (hR_cont i)
+      (hR_pos.mono fun _ h t ht ↦ h t ht i) (hσR i)
   have hσ_sq : ∀ᵐ ω ∂P, ∀ i : Fin I, IntegrableOn (fun s ↦ (σR s ω i) ^ 2) (Set.Iic T) nnvolume :=
     ae_all_iff.mpr fun i ↦ ((hσR i).ae_integrableOn_sq).mono fun ω hω ↦ by
       rw [IntegrableOn, show nnvolume.restrict (Set.Iic T) = nnvolume.restrict (Set.Ioc 0 T) by
         rw [← Set.Icc_bot, ← restrict_Ioc_eq_restrict_Icc]; rfl]; exact hω T
-  filter_upwards [htot_ito, ae_all_iff.mpr fun i ↦ ito_moving_ball_spacetime hW hc (xc i) hu
+  filter_upwards [ae_all_iff.mpr fun i ↦ ito_moving_ball_spacetime hW hc (xc i) hu
       (hR_pred i) (hR_cont i) (hR_pos.mono fun _ h t ht ↦ h t ht i) (hσR i) (hbR i) (hR i),
     localItoIntegral_finset_sum_indist hW hc Finset.univ fun i _ ↦ hHi_int i,
     hW.localItoIntegral_neg_indist hc (locallyBrownianIntegrable_finset_sum Finset.univ
       fun i _ ↦ hHi_int i), hdisj, hR_pos, ae_all_iff.mpr hR_cont, ae_all_iff.mpr hbR, hσ_sq]
-    with ω htot hbi hsum hneg hdj hpos hcR hbω hσω t ht
+    with ω hbi hsum hneg hdj hpos hcR hbω hσω t ht
   have hdj_open s (hs : s ≤ T) : Pairwise fun i j ↦
       Disjoint (Metric.ball (xc i) (R s ω i)) (Metric.ball (xc j) (R s ω j)) :=
     fun _ _ hij ↦ (hdj s hs hij).mono ball_subset_closedBall ball_subset_closedBall
-  rw [setIntegral_compl_solidPhase_eq_sub_sum xc (R t ω) (hdj_open t ht) (hbu (t : ℝ)).1,
-    setIntegral_compl_solidPhase_eq_sub_sum xc (R 0 ω) (hdj_open 0 (zero_le : 0 ≤ T)) (hbu 0).1,
-    sub_sub_sub_comm, ← Finset.sum_sub_distrib, htot t ht]
+  rw [setIntegral_compl_solidPhase_eq_sub_sum xc (R t ω) (hdj_open t ht) (hint (t : ℝ)),
+    setIntegral_compl_solidPhase_eq_sub_sum xc (R 0 ω) (hdj_open 0 (zero_le : 0 ≤ T)) (hint 0),
+    sub_sub_sub_comm, ← Finset.sum_sub_distrib,
+    fullSpaceIntegral_sub_zero_eq_interval_Iic (hu.of_le one_le_two) hint hbound₁ t]
   have hKt : IsCompact (Set.Iic t) := (Set.Icc_bot (a := t)) ▸ isCompact_Icc
   let Gi : Fin I → ℝ≥0 → ℝ := fun i s ↦
     (∫ x in Metric.ball (xc i) (R s ω i), deriv (u x) (s : ℝ)) +
@@ -691,24 +789,9 @@ theorem ito_moving_compl_solidPhase_spacetime {I : ℕ} (hW : IsFilteredPreBrown
       (∫ y in Metric.sphere (xc i) (R s ω i), u y (s : ℝ) ∂μHE[2]) +
       ∫ y in Metric.sphere (xc i) (R s ω i),
         ⟪∇ (fun x ↦ u x (s : ℝ)) y, sphereOutwardNormal (xc i) y⟫_ℝ ∂μHE[2])
-  have hdrift_int (i : Fin I) : IntegrableOn (Gi i) (Set.Iic t) nnvolume := by
-    have hV : IsOpen (Set.Ioi (0 : ℝ) ×ˢ (Set.univ : Set ℝ)) := isOpen_Ioi.prod isOpen_univ
-    have hp_cont := ((hcR i).prodMk NNReal.continuous_coe).continuousOn (s := Set.Iic t)
-    have hp_maps : Set.MapsTo (fun s : ℝ≥0 ↦ (R s ω i, (s : ℝ))) (Set.Iic t)
-        (Set.Ioi 0 ×ˢ Set.univ) := fun s (hs : s ≤ t) ↦ ⟨hpos s (hs.trans ht) i, trivial⟩
-    have hd1 := contDiffOn_partial_fst (n := 1) hV (contDiffOn_ballSpaceTimeIntegral (xc i) hu)
-    refine (((((contDiffOn_ballSpaceTimeIntegral (xc i) (contDiff_uncurry_deriv_time hu))
-        |>.continuousOn.comp hp_cont hp_maps).integrableOn_compact hKt).add
-        (IntegrableOn.mul_continuousOn ((hbω i).mono_set (Iic_subset_Iic.mpr ht))
-        (hd1.continuousOn.comp hp_cont hp_maps) hKt)).add
-        (IntegrableOn.mul_continuousOn (((hσω i).mono_set (Iic_subset_Iic.mpr ht)).div_const 2)
-        ((contDiffOn_partial_fst (n := 0) hV hd1).continuousOn.comp hp_cont hp_maps)
-        hKt)).congr_fun (fun s (hs : s ≤ t) ↦ ?_) measurableSet_Iic
-    dsimp only [Pi.add_apply, Function.comp_def, Gi]
-    rw [ballSpaceTimeIntegral_apply, deriv_fst_ballSpaceTimeIntegral (xc i) (s : ℝ)
-        (continuous_space_slice hu (s : ℝ)) (hpos s (hs.trans ht) i),
-      iterated_deriv_fst_ballSpaceTimeIntegral (xc i) (s : ℝ)
-        (contDiff_space_slice_one hu (s : ℝ)) (hpos s (hs.trans ht) i)]
+  have hdrift_int (i : Fin I) : IntegrableOn (Gi i) (Set.Iic t) nnvolume :=
+    integrableOn_ball_moving_drift (xc i) hu (hcR i) (fun s hs ↦ hpos s (hs.trans ht) i)
+      ((hbω i).mono_set (Iic_subset_Iic.mpr ht)) ((hσω i).mono_set (Iic_subset_Iic.mpr ht))
   have hito_neg_eval : -(∑ i : Fin I, hW.localItoIntegral (Hi i) t ω) =
       hW.localItoIntegral (fun s ω' ↦ (Set.Iic T).indicator (fun _ ↦ -∑ i : Fin I,
         (∫ y in Metric.sphere (xc i) (R s ω' i), u y (s : ℝ) ∂μHE[2]) * σR s ω' i) s) t ω := by
@@ -717,11 +800,10 @@ theorem ito_moving_compl_solidPhase_spacetime {I : ℕ} (hW : IsFilteredPreBrown
         -∑ i : Fin I, (∫ y in Metric.sphere (xc i) (R s ω' i), u y (s : ℝ) ∂μHE[2]) *
           σR s ω' i) s by ext s _; by_cases hs : s ≤ T <;> simp [Hi, hs]] at h2
     simp only [Pi.neg_apply] at h2; linarith
-  have htot_int : IntegrableOn (fun s : ℝ≥0 ↦ ∫ x, deriv (u x) (s : ℝ)) (Set.Iic t) nnvolume := by
-    simp_rw [← (hbdu _).2, ← ballSpaceTimeIntegral_apply]
-    exact ((contDiffOn_ballSpaceTimeIntegral 0 (contDiff_uncurry_deriv_time hu)).continuousOn.comp
-      (continuous_const.prodMk NNReal.continuous_coe).continuousOn
-      fun _ _ ↦ ⟨hR₀_pos, trivial⟩).integrableOn_compact hKt
+  have htot_int : IntegrableOn (fun s : ℝ≥0 ↦ ∫ x, deriv (u x) (s : ℝ)) (Set.Iic t) nnvolume :=
+    (((continuous_iff_continuousAt.mpr fun τ ↦
+      continuousAt_fullSpaceIntegral_deriv_of_dominated (hu.of_le one_le_two) (hbound₁ τ)).comp
+      NNReal.continuous_coe).continuousOn).integrableOn_compact hKt
   rw [Finset.sum_congr rfl fun i _ ↦ (hbi i t ht : _ = hW.localItoIntegral (Hi i) t ω +
       ∫ s in Set.Iic t, Gi i s ∂nnvolume), Finset.sum_add_distrib,
     ← integral_finsetSum Finset.univ fun i _ ↦ hdrift_int i, sub_add_eq_sub_sub, sub_right_comm,
@@ -729,17 +811,21 @@ theorem ito_moving_compl_solidPhase_spacetime {I : ℕ} (hW : IsFilteredPreBrown
     sub_eq_neg_add, hito_neg_eval]
   exact congrArg _ (setIntegral_congr_fun measurableSet_Iic fun s hs ↦ by
     dsimp only [Gi]; rw [setIntegral_compl_solidPhase_eq_sub_sum xc (R s ω)
-      (hdj_open s (hs.trans ht)) (hbdu (s : ℝ)).1]
+      (hdj_open s (hs.trans ht)) (integrable_deriv_time_of_dominated hu (s : ℝ) (hbound₁ (s : ℝ)))]
     simp only [add_assoc, Finset.sum_add_distrib]; ring)
 
 /-- **Instantaneous multi-sphere exterior Itô–Stefan drift identity** under Gibbs–Thomson
-(`1 / R_i`) and Stefan normal-flux laws on pairwise disjoint closed balls. -/
+(`1 / R_i`) and Stefan normal-flux laws on pairwise disjoint closed balls, assuming integrable
+exterior Laplacian and vanishing far-field spherical flux. -/
 theorem fineq_exterior_stefan_drift_identity {I : ℕ}
     (xc : Fin I → EuclideanSpace ℝ (Fin 3)) (R Rdot bR σR : Fin I → ℝ) (α : ℝ) (hR : ∀ i, 0 < R i)
     (hdisj : Pairwise fun i j ↦
       Disjoint (Metric.closedBall (xc i) (R i)) (Metric.closedBall (xc j) (R j)))
     {W : Set (EuclideanSpace ℝ (Fin 3))} (hW : IsOpen W) (hsub : (solidPhase xc R)ᶜ ⊆ W)
-    {v vt : EuclideanSpace ℝ (Fin 3) → ℝ} (hv : ContDiffOn ℝ 2 v W) (hsupp : HasCompactSupport v)
+    {v vt : EuclideanSpace ℝ (Fin 3) → ℝ} (hv : ContDiffOn ℝ 2 v W)
+    (hΔ : IntegrableOn (Δ v) (solidPhase xc R)ᶜ volume)
+    (hfar : Tendsto (fun L : ℝ ↦
+      ∫ s in Metric.sphere 0 L, ⟪∇ v s, sphereOutwardNormal 0 s⟫_ℝ ∂μHE[2]) atTop (𝓝 0))
     (hvt : ∀ x ∈ (solidPhase xc R)ᶜ, vt x = α * Δ v x)
     (hGT : ∀ i, ∀ s ∈ Metric.sphere (xc i) (R i), v s = 1 / R i)
     (hStefan : ∀ i, Rdot i = (1 / (4 * Real.pi * (R i) ^ 2)) *
@@ -754,7 +840,7 @@ theorem fineq_exterior_stefan_drift_identity {I : ℕ}
         ∑ i : Fin I, (σR i) ^ 2 * (4 * Real.pi + 2 * Real.pi * (R i) ^ 2 * Rdot i) := by
   rw [setIntegral_congr_fun (isOpen_solidPhase xc R).isClosed_compl.measurableSet hvt,
     integral_const_mul_laplacian_compl_solidPhase_of_stefan xc R Rdot α hR hdisj hW hsub hv
-      hsupp hStefan]
+      hΔ hfar hStefan]
   have hterm i : bR i * (∫ s in Metric.sphere (xc i) (R i), v s ∂μHE[2]) +
       (σR i) ^ 2 / 2 * ((2 / R i) * (∫ s in Metric.sphere (xc i) (R i), v s ∂μHE[2]) +
         ∫ s in Metric.sphere (xc i) (R i), ⟪∇ v s, sphereOutwardNormal (xc i) s⟫_ℝ ∂μHE[2]) =

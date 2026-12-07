@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Chrysafis Hartonas, "A Characterization
-   Result for Non-Distributive Logics", arXiv:2001.00232v1, https://arxiv.org/abs/2001.00232.
+   Result for Non-Distributive Logics", arXiv:2001.00232v2, https://arxiv.org/abs/2001.00232.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -29,7 +29,7 @@ import Mathlib.Logic.Encodable.Lattice
 
 This module introduces the foundational two-sorted algebraic, relational, and syntactic definitions
 used throughout the formalization of Chrysafis Hartonas, *A Characterization Result for
-Non-Distributive Logics* (`arXiv:2001.00232v1`).
+Non-Distributive Logics* (`arXiv:2001.00232v2`).
 
 ## Main declarations
 
@@ -51,7 +51,7 @@ Non-Distributive Logics* (`arXiv:2001.00232v1`).
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2001.00232v1`):
+- `main.tex` (`arXiv:2001.00232v2`):
   - Section 2 (lines 179–191): `Sort2`, `DistType`, `SimilarityType`, `IsNormalOp`,
     `NormalLatticeExpansion`.
   - Section 2 (lines 202–221, 248–264, 285): `NLEFormula`, `Polarity`, `SortedFrame`,
@@ -675,7 +675,7 @@ private def satAux (M : SortedModel.{u} τ) :
       M.frame.rel idx x ws ∧ ∀ j : Fin (τ.dist idx).arity, satAux M (args j) (ws j)
 
 /-- Sorted Kripke satisfaction `M.Sat x φ` (`a ⊨ α` at sort `1`, `b ⊧ β` at sort `∂`) for
-`ModalFormula τ`, following Table 2 of `arXiv:2001.00232v1`. -/
+`ModalFormula τ`, following Table 2 of `arXiv:2001.00232v2`. -/
 def Sat (M : SortedModel.{u} τ) {s : Sort2} (x : M.frame.toPolarity.carrier s)
     (φ : ModalFormula τ s) : Prop :=
   satAux M φ x

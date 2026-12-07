@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: William M. Kirby, Andrew Tranter, Peter J.
    Love, "Contextual Subspace Variational Quantum Eigensolver", Quantum 5, 456 (2021),
-   arXiv:2011.10027v3, https://arxiv.org/abs/2011.10027,
+   arXiv:2011.10027v2, https://arxiv.org/abs/2011.10027,
    DOI: https://doi.org/10.22331/q-2021-05-14-456. Original paper copyright (c) 2021 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:

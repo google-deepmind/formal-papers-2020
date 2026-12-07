@@ -25,7 +25,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 
 This module completes Section 3.2 (`\label{sec:rtr}`, Theorem `\label{thm:random_trap}`) of Yue
 Wu, *A randomised trapezoidal quadrature*
-(`arXiv:2011.15086v3`), establishing the symmetric midpoint decomposition for $\sigma \in (1, 2)$
+(`arXiv:2011.15086v2`), establishing the symmetric midpoint decomposition for $\sigma \in (1, 2)$
 and the maximal and terminal $L^p$ error bounds of order $O(h^{1/2 + \sigma})$ under standard
 Lean axioms.
 

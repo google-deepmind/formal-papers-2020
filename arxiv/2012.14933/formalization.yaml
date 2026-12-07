@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2012.14933"
     source_category: "arxiv"
     arxiv: "2012.14933"
+    arxiv_version: "v1"
     submitted_date: "2020-12-29"
 
 classification:

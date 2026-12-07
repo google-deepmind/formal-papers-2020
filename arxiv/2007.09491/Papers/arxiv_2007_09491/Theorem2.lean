@@ -29,7 +29,7 @@ import TauCeti.Analysis.Complex.Wirtinger.Basic
 # Proof of Theorem 1.2: Curvature of the Grauert–Bergman Metric on `𝔹^N \ A`
 
 This module formalizes Section 3 (`main.tex:159–179, 334–421`) of Gehlawat–Verma
-(arXiv:2007.09491v2), establishing:
+(arXiv:2007.09491v1), establishing:
 1. The ambient saddle-node holomorphic vector field `ambientSaddleVectorField` on `𝔹^N \ A`
    (`2 ≤ n ≤ N`), its singular locus `A`, its explicit flow `ambientSaddleFlow` preserving each
    coordinate slice `D_w`, and the biholomorphic slice embedding `sliceEmbed` identifying

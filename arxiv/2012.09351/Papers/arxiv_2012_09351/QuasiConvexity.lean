@@ -35,7 +35,7 @@ import Mathlib.Tactic.Ring
 This module formalizes the calculus, unimodality, quasiconvexity, and discrete threshold
 minimization of the low-after-threshold average cost function $y \mapsto J_1(y, k_1, \beta)$ in
 Guidan Yao, Ahmed M. Bedewy, and Ness B. Shroff, *"Battle between Rate and Error in Minimizing Age
-of Information"* (`arXiv:2012.09351v1`), verified under standard Lean axioms.
+of Information"* (`arXiv:2012.09351v2`), verified under standard Lean axioms.
 
 ## Main declarations
 

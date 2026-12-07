@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Nasser Aldaghri, Hessam Mahdavifar, Ahmad
-   Beirami, "Coded Machine Unlearning", arXiv:2012.15721 (v1), https://arxiv.org/abs/2012.15721,
+   Beirami, "Coded Machine Unlearning", arXiv:2012.15721 (v2), https://arxiv.org/abs/2012.15721,
    DOI: https://doi.org/10.1109/ACCESS.2021.3090019. Original paper copyright (c) 2020 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -20,7 +20,7 @@ public import PaperLib.Statistics.RidgeRegression.Basic
 
 This module formalizes the regression setup of Section II-A (Eqs. (1)–(8)) and the random
 projection and polynomial feature expansions of Section III and Appendix A (Eqs. (14)–(17)) of
-`arXiv:2012.15721v1` on canonical `Mathlib` (`RKHS`) and `PaperLib`
+`arXiv:2012.15721v2` on canonical `Mathlib` (`RKHS`) and `PaperLib`
 (`RKHS.nodalSubspace`, `ProbabilityTheory.ridgeObjective`, `ProbabilityTheory.ridgeEstimate`,
 `ProbabilityTheory.olsObjective`, `ProbabilityTheory.multipleOlsEstimate`) carriers under standard
 Lean axioms.

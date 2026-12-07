@@ -1,5 +1,7 @@
 # Fixed points of a random restricted growth sequence (`arXiv:2012.06891v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Toufik Mansour and Reza Rastegar, *Fixed points of a random restricted
 growth sequence* (`arXiv:2012.06891v2`, `math.CO`, submitted 2020-12-12, updated 2021-06-24),
 verified unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).

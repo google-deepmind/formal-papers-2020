@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohit Mishra, Rene Schoof, Lawrence C.
-   Washington, "Class groups of real cyclotomic fields", arXiv:2011.07409v1,
+   Washington, "Class groups of real cyclotomic fields", arXiv:2011.07409v3,
    https://arxiv.org/abs/2011.07409, DOI: https://doi.org/10.1007/s00605-020-01499-0. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -39,7 +39,7 @@ import TauCeti.RingTheory.DedekindDomain.AdicValuation.RamificationIndex
 # Main Theorem: Real Cyclotomic Fields with Prescribed Class-Group Subgroups
 
 This module completes the formalization of Theorem 1 of Mishra–Schoof–Washington
-(*Class groups of real cyclotomic fields*, `arXiv:2011.07409v1`) by giving both independent proofs
+(*Class groups of real cyclotomic fields*, `arXiv:2011.07409v3`) by giving both independent proofs
 from the paper under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 1. **First proof (Section 3)**: decomposes a finite abelian group $G = G_2 \oplus G_2'$, lifts

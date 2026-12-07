@@ -78,8 +78,8 @@ constructions built on canonical `Mathlib`, `TauCeti`, and `PaperLib` matrix car
   - Generalized matrix function $\mathrm{d}_\chi^G(A)$ (lines 78–92) -> `genMatrixFun`,
     `genMatrixFun_top_sign`, `genMatrixFun_top_one`, `genMatrixFun_bot_one`
   - Kronecker tensor powers (lines 143–175) -> `tensorPower`
-  - Symmetrizer (Eq. (5), lines 165–168) and Merris–Schur identity (Eq. (6), lines 181–183) ->
-    `symmetrizerVec`, `genMatrixFun_transpose_eq`
+  - Symmetrizer (Eq. (5), label `eeq5`, lines 165–168) and Merris–Schur identity (Eq. (6),
+    label `eeq6`, lines 181–183) -> `symmetrizerVec`, `genMatrixFun_transpose_eq`
   - Additional supporting constructions -> `antisymmPower`, `symmPower`, `powerSumTrace`,
     `elemSymmTrace`, `completeSymmTrace`
 -/
@@ -840,7 +840,8 @@ theorem genMatrixFun_bot_one {n : ℕ} {R : Type*} [CommRing R]
   rw [h1]
   rfl
 
-/-- The decomposable symmetrized standard basis tensor
+/-- The decomposable symmetrized standard basis tensor (Section 1, Eq. (5), label `eeq5`,
+`main.tex:165-168`, restoring Merris's omitted $\deg \chi$ normalization factor)
 $e^* = \frac{\deg \chi}{|G|} \sum_{\sigma \in G} \chi(\sigma) e_{\sigma^{-1}(1)} \otimes \cdots
 \otimes e_{\sigma^{-1}(n)}$ in coordinates on `Fin n → Fin n`. -/
 def symmetrizerVec {n : ℕ} (G : Subgroup (Equiv.Perm (Fin n))) [Fintype G]
@@ -940,9 +941,9 @@ private lemma irred_char_convolution {G : Type*} [Group G] [Fintype G] {W : Type
     simp only [map_smul, smul_eq_mul, ← hmul, Representation.character]
   exact hT_tau_sum.symm.trans hT_tau
 
-/-- **Merris–Schur symmetrizer identity (Section 1, Eq. (6))**: for a subgroup
-`G ≤ Equiv.Perm (Fin n)` and a finite-dimensional irreducible complex representation `ρ` of `G` with
-character `χ` and degree `deg χ = Module.finrank ℂ W`,
+/-- **Merris–Schur symmetrizer identity (Section 1, Eq. (6), label `eeq6`, `main.tex:181-183`)**:
+for a subgroup `G ≤ Equiv.Perm (Fin n)` and a finite-dimensional irreducible complex representation
+`ρ` of `G` with character `χ` and degree `deg χ = Module.finrank ℂ W`,
 $$\mathrm{d}_\chi^G(A^T) = \frac{|G|}{\deg \chi} \langle (\otimes^n A) e^*, e^* \rangle.$$ -/
 theorem genMatrixFun_transpose_eq {n : ℕ} (G : Subgroup (Equiv.Perm (Fin n))) [Fintype G]
     {W : Type*} [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W]

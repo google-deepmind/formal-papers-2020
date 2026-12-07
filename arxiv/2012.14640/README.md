@@ -1,5 +1,7 @@
 # Eigenvector Decomposition and Numerical Oscillations in Parabolic PDEs (`arXiv:2012.14640v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 (`v4.36.0`, `module` system, standard Lean axioms) of Corban Harwood and Ethan Jensen, *Eigenvector decomposition to determine the existence, shape, and location of numerical oscillations in Parabolic PDEs* (`FinalDraft.tex`, `arXiv:2012.14640v1`, December 2020).
 
 ## Formalization Notes

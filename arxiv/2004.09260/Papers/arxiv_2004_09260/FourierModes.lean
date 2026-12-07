@@ -102,6 +102,7 @@ theorem RigidTable.neg_one_mem_degenerateModes (T : RigidTable) : (-1 : ℤ) ∈
 
 theorem RigidTable.sum_cWeight_mul_unitFoot_zpow (T : RigidTable) (k : ℤ) :
     ∑ E : TableLeg, (T.cWeight E : ℂ) * T.unitFoot E ^ k = -T.modeMultiplier k := by
+  show ∑ E : TableLeg, (T.cWeight E : ℂ) * T.unitFoot E ^ k = -T.modeMultiplier k
   simp [RigidTable.modeMultiplier]
 
 /-! ### 2. Rectangles, Isosceles Trapezoids, Rational Tables, and Lemma 5.3(b)–(d) -/
@@ -416,7 +417,8 @@ theorem isoTrapezoidTable_modeMultiplier (r α β : ℝ) (hr : 0 < r) (hα : 0 <
   push_cast
   field_simp [show (Real.sin α + Real.sin β : ℂ) ≠ 0 by exact_mod_cast hden]
 
-/-- Lemma 5.3(c) (Chebyshev form): for `k ≥ 1`, `k ∈ 𝒦` iff `U_{k-1}(cos α) = U_{k-1}(cos β)`. -/
+/-- Lemma 5.3(c) (Chebyshev form): for `k ≥ 1`, `k ∈ 𝒦` iff
+`U_{k-1}(cos α) = U_{k-1}(cos β)`. -/
 theorem isoTrapezoidTable_mem_degenerateModes_iff_chebyshev (r α β : ℝ) (hr : 0 < r)
     (hα : 0 < α) (hαβ : α < β) (hβ : β < Real.pi) (k : ℕ) :
     (k : ℤ) ∈ (isoTrapezoidTable r α β hr hα hαβ hβ).degenerateModes ↔
@@ -495,8 +497,8 @@ def RigidTable.IsRational (T : RigidTable) (n : ℕ) : Prop :=
   4 ≤ n ∧ ∃ idx : TableLeg → ZMod n,
     ∀ E : TableLeg, T.unitFoot E = rot (2 * Real.pi * ((idx E).val : ℝ) / (n : ℝ))
 
-/-- Lemma 5.3(d): if `T` is rational of denominator `n ≥ 4`, then every `k ≡ 0, ±1 (mod n)` is a
-degenerate mode. -/
+/-- Lemma 5.3(d): if `T` is rational of denominator `n ≥ 4`, then every
+`k ≡ 0, ±1 (mod n)` is a degenerate mode. -/
 theorem RigidTable.IsRational.mem_degenerateModes {T : RigidTable} {n : ℕ} (hRat : T.IsRational n)
     {k : ℤ} (hk : (n : ℤ) ∣ k ∨ (n : ℤ) ∣ (k - 1) ∨ (n : ℤ) ∣ (k + 1)) :
     k ∈ T.degenerateModes := by
@@ -797,8 +799,8 @@ theorem RigidTable.mem_degenerateModes_iff_linear_comb (T : RigidTable) (k : ℤ
       ring
     rw [hsum, neg_zero]
 
-/-- Lemma 5.3(e) (explicit coefficients and orthogonality): when `k ∈ 𝒦` and
-`e_E^k = α₀ + α₁ e_E + α₂ conj(e_E)`, we have `α₁ = m(k+1)/m(2)`, `α₂ = m(k-1)/conj(m(2))`,
+/-- Lemma 5.3(e) (explicit coefficients and orthogonality): when `k ∈ 𝒦`
+and `e_E^k = α₀ + α₁ e_E + α₂ conj(e_E)`, we have `α₁ = m(k+1)/m(2)`, `α₂ = m(k-1)/conj(m(2))`,
 and `Re(m(2) * m(k-1) * conj(m(k+1))) = 0`. -/
 theorem RigidTable.degenerateMode_coeffs_eq (T : RigidTable) {k : ℤ} {α₀ α₁ α₂ : ℂ}
     (hk : k ∈ T.degenerateModes)
@@ -911,8 +913,10 @@ theorem RigidTable.degenerateMode_coeffs_eq (T : RigidTable) {k : ℤ} {α₀ α
 noncomputable def RigidTable.footPoly (T : RigidTable) : Polynomial ℂ :=
   ∏ E : TableLeg, (Polynomial.X - Polynomial.C (T.unitFoot E))
 
-theorem RigidTable.footPoly_monic (T : RigidTable) : T.footPoly.Monic :=
-  Polynomial.monic_prod_of_monic _ _ fun _ _ ↦ Polynomial.monic_X_sub_C _
+theorem RigidTable.footPoly_monic (T : RigidTable) : T.footPoly.Monic := by
+  simpa [RigidTable.footPoly] using Polynomial.monic_prod_of_monic
+    (Finset.univ : Finset TableLeg) (fun E ↦ Polynomial.X - Polynomial.C (T.unitFoot E))
+    fun _ _ ↦ Polynomial.monic_X_sub_C _
 
 theorem RigidTable.footPoly_natDegree (T : RigidTable) : T.footPoly.natDegree = 4 := by
   rw [RigidTable.footPoly, Polynomial.natDegree_prod_of_monic _ _
@@ -920,16 +924,18 @@ theorem RigidTable.footPoly_natDegree (T : RigidTable) : T.footPoly.natDegree = 
   simp only [Polynomial.natDegree_X_sub_C, Finset.sum_const, Finset.card_univ]
   rfl
 
-/-- Elementary symmetric functions `s₁, s₂, s₃, s₄` of the four unit feet `e_A, e_B, e_C, e_D`. -/
+/-- First elementary symmetric function `s₁ = e_A + e_B + e_C + e_D` of the four unit feet. -/
 @[expose]
 noncomputable def RigidTable.symS1 (T : RigidTable) : ℂ :=
   T.unitFoot .A + T.unitFoot .B + T.unitFoot .C + T.unitFoot .D
 
+/-- Second elementary symmetric function `s₂` of the four unit feet `e_A, e_B, e_C, e_D`. -/
 @[expose]
 noncomputable def RigidTable.symS2 (T : RigidTable) : ℂ :=
   T.unitFoot .A * T.unitFoot .B + T.unitFoot .A * T.unitFoot .C + T.unitFoot .A * T.unitFoot .D +
     T.unitFoot .B * T.unitFoot .C + T.unitFoot .B * T.unitFoot .D + T.unitFoot .C * T.unitFoot .D
 
+/-- Third elementary symmetric function `s₃` of the four unit feet `e_A, e_B, e_C, e_D`. -/
 @[expose]
 noncomputable def RigidTable.symS3 (T : RigidTable) : ℂ :=
   T.unitFoot .A * T.unitFoot .B * T.unitFoot .C +
@@ -937,6 +943,7 @@ noncomputable def RigidTable.symS3 (T : RigidTable) : ℂ :=
     T.unitFoot .A * T.unitFoot .C * T.unitFoot .D +
     T.unitFoot .B * T.unitFoot .C * T.unitFoot .D
 
+/-- Fourth elementary symmetric function `s₄ = e_A e_B e_C e_D` of the four unit feet. -/
 @[expose]
 noncomputable def RigidTable.symS4 (T : RigidTable) : ℂ :=
   T.unitFoot .A * T.unitFoot .B * T.unitFoot .C * T.unitFoot .D
@@ -969,8 +976,8 @@ private theorem modByMonic_eq_of_eq_mul_add {p q s r : Polynomial ℂ} (hq : q.M
     (Polynomial.modByMonic_eq_zero_iff_dvd hq).mpr (dvd_mul_right q s), zero_add,
     (Polynomial.modByMonic_eq_self_iff hq).mpr hr]
 
-/-- Lemma 5.3(e) (polynomial remainder form): for `k : ℕ`, `k ∈ 𝒦` iff the remainder of
-`z^{k+1}` modulo `Q(z) = ∏_E (z - e_E)` has degree at most `2`. -/
+/-- Lemma 5.3(e) (polynomial remainder form): for `k : ℕ`, `k ∈ 𝒦` iff
+the remainder of `z^{k+1}` modulo `Q(z) = ∏_E (z - e_E)` has degree at most `2`. -/
 theorem RigidTable.mem_degenerateModes_iff_modByMonic (T : RigidTable) (k : ℕ) :
     (k : ℤ) ∈ T.degenerateModes ↔ (Polynomial.X ^ (k + 1) %ₘ T.footPoly).natDegree ≤ 2 := by
   rw [T.mem_degenerateModes_iff_linear_comb]

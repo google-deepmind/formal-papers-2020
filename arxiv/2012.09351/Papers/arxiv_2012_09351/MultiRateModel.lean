@@ -21,7 +21,7 @@ import Mathlib.Probability.ProbabilityMassFunction.Integrals
 
 This module constructs the general $N$-rate status update MDP discussed in Section 5 of Guidan
 Yao, Ahmed M. Bedewy, and Ness B. Shroff, *"Battle between Rate and
-Error in Minimizing Age of Information"* (`arXiv:2012.09351v1`), proving its discounted Bellman
+Error in Minimizing Age of Information"* (`arXiv:2012.09351v2`), proving its discounted Bellman
 verification theorem, its average-cost Poisson verification theorem, and average-cost optimality
 of the fastest rate when it simultaneously minimizes mean delay and
 $\beta \le (\frac{1}{1 - p_{u_*}} + \frac{1}{2}) d_{u_*}$.

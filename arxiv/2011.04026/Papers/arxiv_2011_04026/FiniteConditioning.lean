@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: James T. Wilson, Viacheslav Borovitskiy,
    Alexander Terenin, Peter Mostowsky, Marc Peter Deisenroth, "Pathwise Conditioning of Gaussian
-   Processes", Journal of Machine Learning Research 22(105):1-47 (2021), arXiv:2011.04026v1,
+   Processes", Journal of Machine Learning Research 22(105):1-47 (2021), arXiv:2011.04026v3,
    https://arxiv.org/abs/2011.04026. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import TauCeti.Probability.Moments.Covariance
 This module formalizes Section 2 ("Conditioning Gaussian distributions and random vectors") of
 James T. Wilson, Viacheslav Borovitskiy, Alexander Terenin, Peter Mostowsky, and Marc Peter
 Deisenroth, *Pathwise Conditioning of Gaussian Processes* (JMLR 22(105):1–47, 2021;
-`arXiv:2011.04026v1`).
+`arXiv:2011.04026v3`).
 
 ## Main definitions
 

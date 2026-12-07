@@ -25,7 +25,7 @@ import Mathlib.NumberTheory.ZetaValues
 # Section 1: Introduction — The Rényi–Turán Theorem and Euler Product Identity
 
 This module formalizes Section 1 (`main.tex:70-92`) of Dmitry I. Khomovsky,
-*On natural densities of sets of some type integers* (`arXiv:2011.13617v1`):
+*On natural densities of sets of some type integers* (`arXiv:2011.13617v2`):
 
 - **Theorem 2 (`main.tex:84-87`, Eq. (2))**: for any multiplicative arithmetic function
   $f : \mathbb{N} \to \mathbb{C}$ such that $\sum_{n=1}^\infty f(n)$ is absolutely convergent,

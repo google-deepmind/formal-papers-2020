@@ -1,5 +1,7 @@
 # Energy-Efficient Wireless Communications with Distributed Reconfigurable Intelligent Surfaces
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of `arXiv:2005.00269v1` (`RIS_EE_version3.tex`).
 
 ## Source & Attribution

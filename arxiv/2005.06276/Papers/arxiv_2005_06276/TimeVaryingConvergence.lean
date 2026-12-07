@@ -6,7 +6,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jie Peng, Weiyu Li, Qing Ling,
    "Byzantine-Robust Decentralized Stochastic Optimization over Static and Time-Varying
-   Networks", arXiv:2005.06276, https://arxiv.org/abs/2005.06276. Original paper copyright
+   Networks", arXiv:2005.06276v2, https://arxiv.org/abs/2005.06276. Original paper copyright
    (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import Mathlib.MeasureTheory.Measure.Real
 # Convergence Analysis over Time-Varying Networks
 
 Formalization of the time-varying convergence and robustness analysis of Peng, Li, and Ling
-(`arXiv:2005.06276`, Algorithm 2, Theorems 5–6, Appendices E–F), proved under standard Lean
+(`arXiv:2005.06276v2`, Algorithm 2, Theorems 5–6, Appendices E–F), proved under standard Lean
 axioms.
 
 ## Main declarations
@@ -36,17 +36,17 @@ axioms.
   (Eqs. (E.1)–(E.10)) over a time-varying graph without requiring sign antisymmetry on
   instantaneous regular edges.
 * `theorem5_timeVarying_convergence`, `theorem5_timeVarying_convergence_det_init`,
-  `theorem5_timeVarying_convergence_ae`: Theorem 5 (Eqs. (14)–(15)), both for a fixed graph
-  realization and almost surely over random graph sequences under `IsEmpiricalGraphLimit`
-  (Assumption 2).
+  `theorem5_timeVarying_convergence_ae`: Theorem 5 (Section 3.2, Eqs. (14)–(15)), both for a
+  fixed graph realization and almost surely over random graph sequences under
+  `IsEmpiricalGraphLimit` (Section 2.2, Assumption 2).
 * `theorem6_timeVarying_large_lambda`, `theorem6_timeVarying_small_lambda`,
   `theorem6_timeVarying_large_lambda_ae`, `theorem6_timeVarying_small_lambda_ae`: Theorem 6
-  (Eqs. (16)–(17)), combining Theorems 4 and 5 for both large (`λ ≥ λ₀`) and small (`λ < λ₀`)
-  TV penalty regimes.
+  (Section 3.2, Eqs. (16)–(17)), combining Theorems 4 and 5 for both large (`λ ≥ λ₀`) and
+  small (`λ < λ₀`) TV penalty regimes.
 
 ## Source correspondence
 
-From `desto-journal-submitted-revised-1013-black.tex` (`arXiv:2005.06276`, updated 2020-12-17):
+From `desto-journal-submitted-revised-1013-black.tex` (`arXiv:2005.06276v2`, updated 2020-12-17):
 
 * Section 2.2: Algorithm 2 and Byzantine-corrupted update Eq. (9).
 * Section 3.2: all-possible-neighbor set $\mathcal{R}_i$, Theorem 5 (Eqs. (14)–(15)), and
@@ -651,8 +651,9 @@ end ExpectationRecurrence
 
 section Theorem5
 
-/-- **Theorem 5** (fixed graph realization): under strong convexity, Lipschitz continuous
-gradients, bounded stochastic gradient variance, and the step-size rule
+/-- **Theorem 5** (Section 3.2, fixed graph realization, Eqs. (14)–(15), label: `theorem5`,
+`desto-journal-submitted-revised-1013-black.tex:587-611`): under strong convexity, Lipschitz
+continuous gradients, bounded stochastic gradient variance, and the step-size rule
 `α^k = min {α̲, ᾱ / (k + 1)}`, there is a unique switching time `k₀` giving a geometric phase
 bound (Eq. (14)) for `k < k₀` and a sublinear `O(1 / (k + 1))` bound (Eq. (15)) for `k ≥ k₀`,
 under arbitrary (possibly equivocating) Byzantine attacks. -/
@@ -738,7 +739,8 @@ theorem theorem5_timeVarying_convergence
   · exact recurrence_sublinear_phase (e := fun n ↦ ∫ ω, ‖x n ω - xStar‖ ^ 2 ∂μ)
       (integral_nonneg fun _ ↦ sq_nonneg _) heta hprod halphaOver hD4_nn hD6_nn hk₀_le hrec hk
 
-/-- **Theorem 5** (deterministic initialization): specialization of
+/-- **Theorem 5** (Section 3.2, deterministic initialization, Eqs. (14)–(15), label: `theorem5`,
+`desto-journal-submitted-revised-1013-black.tex:587-611`): specialization of
 `theorem5_timeVarying_convergence` with `x 0 = fun _ ↦ x₀`, displaying `‖x₀ - xStar‖ ^ 2`
 directly in the geometric phase bound (Eq. (14)). -/
 theorem theorem5_timeVarying_convergence_det_init
@@ -814,10 +816,12 @@ theorem theorem5_timeVarying_convergence_det_init
     rw [hx0, integral_const, probReal_univ, one_smul]
   simpa only [hint0] using hmain
 
-/-- **Theorem 5** (almost sure over random graph sequence `Gseq`): under `IsEmpiricalGraphLimit`
-(Assumption 2), strong convexity, Lipschitz gradients, and bounded variance, there exists a unique
-deterministic switching time `k₀` such that almost surely every regular edge's `liminfEdgeFreq`
-equals `a i j` and both convergence bounds (Eqs. (14)–(15)) hold. -/
+/-- **Theorem 5** (Section 3.2, almost sure over random graph sequence `Gseq`, Eqs. (14)–(15),
+label: `theorem5`, `desto-journal-submitted-revised-1013-black.tex:587-611`): under
+`IsEmpiricalGraphLimit` (Section 2.2, Assumption 2), strong convexity, Lipschitz gradients, and
+bounded variance, there exists a unique deterministic switching time `k₀` such that almost surely
+every regular edge's `liminfEdgeFreq` equals `a i j` and both convergence bounds (Eqs. (14)–(15))
+hold. -/
 theorem theorem5_timeVarying_convergence_ae
     {V Ξ Ω ΩG ΩG' : Type*} [Fintype V] [LinearOrder V]
     [MeasurableSpace Ξ] [MeasurableSpace Ω] [MeasurableSpace ΩG] [MeasurableSpace ΩG'] {p : ℕ}
@@ -905,9 +909,10 @@ end Theorem5
 
 section Theorem6
 
-/-- **Theorem 6** (large-`λ` regime, Eq. (16), fixed graph realization): combining Theorem 4 and
-Theorem 5 when `lam ≥ weightedLambda0`, the iterates reach an `O(1 / (k + 1)) + ᾱ Δ₆` neighborhood
-of `stackModel _ xTildeStar` for all `k ≥ k₀`. -/
+/-- **Theorem 6** (Section 3.2, large-`λ` regime, Eq. (16), fixed graph realization,
+label: `theorem6`, `desto-journal-submitted-revised-1013-black.tex:615-628`): combining
+Theorem 4 and Theorem 5 when `lam ≥ weightedLambda0`, the iterates reach an
+`O(1 / (k + 1)) + ᾱ Δ₆` neighborhood of `stackModel _ xTildeStar` for all `k ≥ k₀`. -/
 theorem theorem6_timeVarying_large_lambda
     {V Ξ Ω : Type*} [Fintype V] [LinearOrder V] [MeasurableSpace Ξ] [MeasurableSpace Ω] {p : ℕ}
     {μ : Measure Ω} [IsProbabilityMeasure μ]
@@ -994,7 +999,8 @@ theorem theorem6_timeVarying_large_lambda
   have hk_same : k₀ = k₀' := hk₀'_uniq k₀ hk₀_prop
   exact ⟨k₀, ⟨hk₀_prop, hsub⟩, fun k₁ hk₁ ↦ (hk₀'_uniq k₁ hk₁.1).trans hk_same.symm⟩
 
-/-- **Theorem 6** (small-`λ` regime, Eq. (17), fixed graph realization): given
+/-- **Theorem 6** (Section 3.2, small-`λ` regime, Eq. (17), fixed graph realization,
+label: `theorem6`, `desto-journal-submitted-revised-1013-black.tex:615-628`): given
 `‖xStar - stackModel _ xTildeStar‖ ^ 2 ≤ delta7`, the iterates satisfy
 `∫ ω, ‖x (k + 1) ω - stackModel _ xTildeStar‖ ^ 2 ∂μ ≤ 2 Δ₅ / (k + 1) + 2 ᾱ Δ₆ + 2 Δ₇` for all
 `k ≥ k₀`. -/
@@ -1112,10 +1118,11 @@ theorem theorem6_timeVarying_small_lambda
     ring
   linarith
 
-/-- **Theorem 6** (large-`λ` regime, Eq. (16), almost sure over random graph sequence `Gseq`):
-under `IsEmpiricalGraphLimit` (Assumption 2) and `lam ≥ weightedLambda0`, there exists a unique
-deterministic `k₀` such that almost surely every regular edge's `liminfEdgeFreq` equals `a i j`
-and Eq. (16) holds for all `k ≥ k₀`. -/
+/-- **Theorem 6** (Section 3.2, large-`λ` regime, Eq. (16), almost sure over random graph sequence
+`Gseq`, label: `theorem6`, `desto-journal-submitted-revised-1013-black.tex:615-628`): under
+`IsEmpiricalGraphLimit` (Assumption 2) and `lam ≥ weightedLambda0`, there exists a unique
+deterministic `k₀` such that almost surely every regular edge's `liminfEdgeFreq` equals `a i j` and
+Eq. (16) holds for all `k ≥ k₀`. -/
 theorem theorem6_timeVarying_large_lambda_ae
     {V Ξ Ω ΩG ΩG' : Type*} [Fintype V] [LinearOrder V]
     [MeasurableSpace Ξ] [MeasurableSpace Ω] [MeasurableSpace ΩG] [MeasurableSpace ΩG'] {p : ℕ}
@@ -1195,8 +1202,9 @@ theorem theorem6_timeVarying_large_lambda_ae
         heps heta halphaOver (hmeas_x ωG) hmeas_ξ hmap_ξ (hindep ωG) (hx0_L2 ωG) (hsReg ωG)
         (hsByz ωG) (hupd ωG)
 
-/-- **Theorem 6** (small-`λ` regime, Eq. (17), almost sure over random graph sequence `Gseq`):
-under `IsEmpiricalGraphLimit` (Assumption 2) and `‖xStar - stackModel _ xTildeStar‖ ^ 2 ≤ delta7`,
+/-- **Theorem 6** (Section 3.2, small-`λ` regime, Eq. (17), almost sure over random graph sequence
+`Gseq`, label: `theorem6`, `desto-journal-submitted-revised-1013-black.tex:615-628`): under
+`IsEmpiricalGraphLimit` (Assumption 2) and `‖xStar - stackModel _ xTildeStar‖ ^ 2 ≤ delta7`,
 there exists a unique deterministic `k₀` such that almost surely every regular edge's
 `liminfEdgeFreq` equals `a i j` and Eq. (17) holds for all `k ≥ k₀`. -/
 theorem theorem6_timeVarying_small_lambda_ae

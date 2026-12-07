@@ -48,11 +48,11 @@ This module defines the combinatorial optimization framework of Fomin, Fraigniau
 
 From `Procrastination-arxiv.tex`:
 
-- Section 2.1 (`\label{sec:modelanddefinition}`), Eq. `\eqref{eq:cost-beta}`: `OptInstance`,
+- Section 2.1, Eq. (1): `OptInstance`,
   `MinimizationProblem`, `cost`, `biasedCost`, `optMin`, `MinPlanTrace`.
-- Section 2.2 (`\label{subsec:worst_case}`): `IsMinimalFeasible` (non-superfluous solutions).
+- Section 2.2: `IsMinimalFeasible` (non-superfluous solutions).
 - Section 2.3: consistency restriction in `MinPlanTrace`.
-- Section 3 (`\label{sec:min2}`): `MaximizationProblem`, `maxBiasedCost`, `optMax`,
+- Section 3: `MaximizationProblem`, `maxBiasedCost`, `optMax`,
   `IsMaximalFeasible`, `MaxCompletionPlanTrace`.
 
 ## Formalization notes
@@ -60,7 +60,7 @@ From `Procrastination-arxiv.tex`:
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2012_14736
 
@@ -81,7 +81,8 @@ structure OptInstance (α : Type*) where
   weight_nonneg : ∀ x ∈ ground, 0 ≤ weight x
 
 /-- Construct an `OptInstance` from a natural-number weight function `w : α → ℕ`. -/
-def OptInstance.ofNatWeight {α : Type*} (ground : Finset α) (feasible : Finset (Finset α))
+@[expose] def OptInstance.ofNatWeight {α : Type*} (ground : Finset α)
+    (feasible : Finset (Finset α))
     (hsub : ∀ S ∈ feasible, S ⊆ ground) (w : α → ℕ) : OptInstance α where
   ground := ground
   feasible := feasible
@@ -90,7 +91,7 @@ def OptInstance.ofNatWeight {α : Type*} (ground : Finset α) (feasible : Finset
   weight_nonneg := fun _ _ ↦ Nat.cast_nonneg _
 
 /-- Sub-instance `I \ D` obtained after committing to elements `D`. -/
-def OptInstance.deleteSet {α : Type*} [DecidableEq α] (I : OptInstance α)
+@[expose] def OptInstance.deleteSet {α : Type*} [DecidableEq α] (I : OptInstance α)
     (D : Finset α) : OptInstance α where
   ground := I.ground \ D
   feasible := I.feasible.image (fun S ↦ S \ D)
@@ -102,10 +103,10 @@ def OptInstance.deleteSet {α : Type*} [DecidableEq α] (I : OptInstance α)
   weight_nonneg := fun x hx ↦ I.weight_nonneg x (Finset.mem_sdiff.mp hx).1
 
 /-- Additive cost `c(S) = ∑_{x ∈ S} w(x)` of a subset `S`. -/
-def cost {α : Type*} (I : OptInstance α) (S : Finset α) : ℝ :=
+@[expose] def cost {α : Type*} (I : OptInstance α) (S : Finset α) : ℝ :=
   ∑ x ∈ S, I.weight x
 
-/-- An upward-closed minimization problem instance (`\label{sec:modelanddefinition}`). -/
+/-- An upward-closed minimization problem instance (Section 2.1). -/
 structure MinimizationProblem (α : Type*) extends OptInstance α where
   /-- The entire ground set is feasible. -/
   ground_feasible : ground ∈ feasible
@@ -113,7 +114,7 @@ structure MinimizationProblem (α : Type*) extends OptInstance α where
   upward_closed : ∀ S ∈ feasible, ∀ S' ⊆ ground, S ⊆ S' → S' ∈ feasible
 
 /-- Deleting committed elements `D` preserves `MinimizationProblem`. -/
-def MinimizationProblem.deleteSet {α : Type*} [DecidableEq α]
+@[expose] def MinimizationProblem.deleteSet {α : Type*} [DecidableEq α]
     (I : MinimizationProblem α) (D : Finset α) : MinimizationProblem α where
   toOptInstance := I.toOptInstance.deleteSet D
   ground_feasible := Finset.mem_image.mpr ⟨I.ground, I.ground_feasible, rfl⟩
@@ -140,7 +141,7 @@ def MinimizationProblem.deleteSet {α : Type*} [DecidableEq α]
     · intro hxT'
       exact ⟨Or.inl hxT', (Finset.mem_sdiff.mp (hT'sub hxT')).2⟩
 
-/-- A downward-closed maximization problem instance (`\label{sec:min2}`). -/
+/-- A downward-closed maximization problem instance (Section 3). -/
 structure MaximizationProblem (α : Type*) extends OptInstance α where
   /-- The empty set is feasible. -/
   empty_feasible : ∅ ∈ feasible
@@ -148,7 +149,7 @@ structure MaximizationProblem (α : Type*) extends OptInstance α where
   downward_closed : ∀ S ∈ feasible, ∀ S' ⊆ S, S' ∈ feasible
 
 /-- Deleting committed elements `D` preserves `MaximizationProblem`. -/
-def MaximizationProblem.deleteSet {α : Type*} [DecidableEq α]
+@[expose] def MaximizationProblem.deleteSet {α : Type*} [DecidableEq α]
     (I : MaximizationProblem α) (D : Finset α) : MaximizationProblem α where
   toOptInstance := I.toOptInstance.deleteSet D
   empty_feasible := Finset.mem_image.mpr ⟨∅, I.empty_feasible, Finset.empty_sdiff D⟩
@@ -162,14 +163,6 @@ def MaximizationProblem.deleteSet {α : Type*} [DecidableEq α]
     exact ⟨fun hx ↦ hx.1, fun hx ↦ ⟨hx, (Finset.mem_sdiff.mp (hT'T hx)).2⟩⟩
 
 end Instances
-
-end Papers.arxiv_2012_14736
-
-end
-
-public section
-
-namespace Papers.arxiv_2012_14736
 
 section InstanceAPI
 
@@ -192,7 +185,11 @@ theorem deleteSet_weight {α : Type*} [DecidableEq α] (I : OptInstance α) (D :
 @[simp]
 theorem deleteSet_empty {α : Type*} [DecidableEq α] (I : OptInstance α) :
     I.deleteSet ∅ = I := by
-  ext <;> simp [OptInstance.deleteSet]
+  ext
+  · have h : (I.deleteSet ∅).ground = I.ground := Finset.sdiff_empty
+    rw [h]
+  · simp [OptInstance.deleteSet]
+  · rfl
 
 @[simp]
 theorem MinimizationProblem.toOptInstance_deleteSet {α : Type*} [DecidableEq α]
@@ -240,11 +237,13 @@ theorem cost_def (I : OptInstance α) (S : Finset α) :
 
 @[simp]
 theorem cost_empty (I : OptInstance α) : cost I ∅ = 0 := by
-  simp [cost]
+  change ∑ x ∈ (∅ : Finset α), I.weight x = 0
+  simp
 
 @[simp]
 theorem cost_singleton (I : OptInstance α) (x : α) : cost I {x} = I.weight x := by
-  simp [cost]
+  change ∑ y ∈ ({x} : Finset α), I.weight y = I.weight x
+  simp
 
 theorem cost_nonneg (I : OptInstance α) {S : Finset α} (hS : S ⊆ I.ground) :
     0 ≤ cost I S :=
@@ -261,7 +260,7 @@ theorem cost_erase_add [DecidableEq α] (I : OptInstance α) {S : Finset α} {x 
   Finset.add_sum_erase S I.weight hx
 
 /-- Present-biased minimization cost `c_β(S) = w(x*) + β * c(S \ {x*})` where `x* ∈ argmin_{y ∈ S}
-w(y)` (Eq. `\eqref{eq:cost-beta}`). -/
+w(y)` (Eq. (1)). -/
 noncomputable def biasedCost (I : OptInstance α) (β : ℝ) (S : Finset α) : ℝ :=
   if hS : S.Nonempty then
     let m := (S.image I.weight).min' (hS.image _)
@@ -287,7 +286,10 @@ theorem biasedCost_of_isMin [DecidableEq α] (I : OptInstance α) (β : ℝ) {S 
 @[simp]
 theorem biasedCost_empty (I : OptInstance α) (β : ℝ) :
     biasedCost I β ∅ = 0 := by
-  simp [biasedCost]
+  change (if hS : (∅ : Finset α).Nonempty then
+    let m := ((∅ : Finset α).image I.weight).min' (hS.image _)
+    m + β * (cost I ∅ - m) else 0) = 0
+  simp
 
 @[simp]
 theorem biasedCost_singleton (I : OptInstance α) (β : ℝ) (x : α) :
@@ -387,7 +389,10 @@ theorem maxBiasedCost_of_isMax [DecidableEq α] (I : OptInstance α) (β : ℝ) 
 @[simp]
 theorem maxBiasedCost_empty (I : OptInstance α) (β : ℝ) :
     maxBiasedCost I β ∅ = 0 := by
-  simp [maxBiasedCost]
+  change (if hS : (∅ : Finset α).Nonempty then
+    let m := ((∅ : Finset α).image I.weight).max' (hS.image _)
+    m + β * (cost I ∅ - m) else 0) = 0
+  simp
 
 @[simp]
 theorem maxBiasedCost_singleton (I : OptInstance α) (β : ℝ) (x : α) :
@@ -533,19 +538,21 @@ section PlanningTraces
 
 variable {α : Type*} [DecidableEq α]
 
-/-- A feasible solution `S` has no superfluous elements (`\label{subsec:worst_case}`). -/
+/-- A feasible solution `S` has no superfluous elements (Section 2.2). -/
 def IsMinimalFeasible (I : OptInstance α) (S : Finset α) : Prop :=
   S ∈ I.feasible ∧ ∀ x ∈ S, S.erase x ∉ I.feasible
 
 /-- Definitional unfolding of `IsMinimalFeasible`. -/
 theorem isMinimalFeasible_def (I : OptInstance α) (S : Finset α) :
     IsMinimalFeasible I S ↔ S ∈ I.feasible ∧ ∀ x ∈ S, S.erase x ∉ I.feasible := by
-  simp [IsMinimalFeasible]
+  change (S ∈ I.feasible ∧ ∀ x ∈ S, S.erase x ∉ I.feasible) ↔ _
+  exact Iff.rfl
 
 @[simp]
 theorem isMinimalFeasible_iff (I : OptInstance α) (S : Finset α) :
     IsMinimalFeasible I S ↔ S ∈ I.feasible ∧ ∀ x ∈ S, S.erase x ∉ I.feasible := by
-  simp [IsMinimalFeasible]
+  change (S ∈ I.feasible ∧ ∀ x ∈ S, S.erase x ∉ I.feasible) ↔ _
+  exact Iff.rfl
 
 /-- Every feasible solution `S ∈ I.feasible` contains an inclusion-minimal feasible subset. -/
 theorem exists_isMinimalFeasible_subset (I : OptInstance α) {S : Finset α}
@@ -576,19 +583,21 @@ theorem exists_optMin_isMinimalFeasible (I : OptInstance α) (hF : I.feasible.No
   have hge : optMin I ≤ cost I M := optMin_le_cost I hMfeas
   exact ⟨M, hMmin, le_antisymm (hopt ▸ hle) hge⟩
 
-/-- A feasible solution `S` is inclusion-wise maximal in `I` (`\label{sec:min2}`). -/
+/-- A feasible solution `S` is inclusion-wise maximal in `I` (Section 3). -/
 def IsMaximalFeasible (I : OptInstance α) (S : Finset α) : Prop :=
   S ∈ I.feasible ∧ ∀ x ∈ I.ground \ S, insert x S ∉ I.feasible
 
 /-- Definitional unfolding of `IsMaximalFeasible`. -/
 theorem isMaximalFeasible_def (I : OptInstance α) (S : Finset α) :
     IsMaximalFeasible I S ↔ S ∈ I.feasible ∧ ∀ x ∈ I.ground \ S, insert x S ∉ I.feasible := by
-  simp [IsMaximalFeasible]
+  change (S ∈ I.feasible ∧ ∀ x ∈ I.ground \ S, insert x S ∉ I.feasible) ↔ _
+  exact Iff.rfl
 
 @[simp]
 theorem isMaximalFeasible_iff (I : OptInstance α) (S : Finset α) :
     IsMaximalFeasible I S ↔ S ∈ I.feasible ∧ ∀ x ∈ I.ground \ S, insert x S ∉ I.feasible := by
-  simp [IsMaximalFeasible]
+  change (S ∈ I.feasible ∧ ∀ x ∈ I.ground \ S, insert x S ∉ I.feasible) ↔ _
+  exact Iff.rfl
 
 /-- Multi-step present-biased planning execution on a minimization instance `I` with bias `β`,
 approximation factor `α`, optional superfluous-choice avoidance `avoidSuperfluous`, and optional
@@ -641,35 +650,19 @@ structure MinPlanTrace (I : OptInstance α) (β approx : ℝ)
 
 end PlanningTraces
 
-end Papers.arxiv_2012_14736
-
-end
-
-@[expose] public section
-
-namespace Papers.arxiv_2012_14736
+section PlanningTraces
 
 variable {α : Type*} [DecidableEq α]
 
 /-- Partial solution `{x_0, ..., x_{k-1}}` after `k` steps of `tr`. -/
-def MinPlanTrace.partialSet {I : OptInstance α} {β approx : ℝ} {av co : Bool}
+@[expose] def MinPlanTrace.partialSet {I : OptInstance α} {β approx : ℝ} {av co : Bool}
     (tr : MinPlanTrace I β approx av co) (k : ℕ) : Finset α :=
   (Finset.univ.filter fun i : Fin tr.steps ↦ (i : ℕ) < k).image tr.elem
 
 /-- Final solution `{x_0, ..., x_{steps-1}}` returned by `tr`. -/
-def MinPlanTrace.solution {I : OptInstance α} {β approx : ℝ} {av co : Bool}
+@[expose] def MinPlanTrace.solution {I : OptInstance α} {β approx : ℝ} {av co : Bool}
     (tr : MinPlanTrace I β approx av co) : Finset α :=
   Finset.univ.image tr.elem
-
-end Papers.arxiv_2012_14736
-
-end
-
-public section
-
-namespace Papers.arxiv_2012_14736
-
-variable {α : Type*} [DecidableEq α]
 
 /-- Definitional unfolding of `MinPlanTrace.partialSet`. -/
 theorem MinPlanTrace.partialSet_def {I : OptInstance α} {β approx : ℝ} {av co : Bool}
@@ -681,7 +674,8 @@ theorem MinPlanTrace.partialSet_def {I : OptInstance α} {β approx : ℝ} {av c
 theorem MinPlanTrace.mem_partialSet_iff {I : OptInstance α} {β approx : ℝ} {av co : Bool}
     (tr : MinPlanTrace I β approx av co) (k : ℕ) (x : α) :
     x ∈ tr.partialSet k ↔ ∃ i : Fin tr.steps, (i : ℕ) < k ∧ tr.elem i = x := by
-  simp [MinPlanTrace.partialSet]
+  change x ∈ (Finset.univ.filter fun i : Fin tr.steps ↦ (i : ℕ) < k).image tr.elem ↔ _
+  simp
 
 /-- Definitional unfolding of `MinPlanTrace.solution`. -/
 theorem MinPlanTrace.solution_def {I : OptInstance α} {β approx : ℝ} {av co : Bool}
@@ -693,15 +687,16 @@ theorem MinPlanTrace.solution_def {I : OptInstance α} {β approx : ℝ} {av co 
 theorem MinPlanTrace.mem_solution_iff {I : OptInstance α} {β approx : ℝ} {av co : Bool}
     (tr : MinPlanTrace I β approx av co) (x : α) :
     x ∈ tr.solution ↔ ∃ i : Fin tr.steps, tr.elem i = x := by
-  simp [MinPlanTrace.solution]
-
-section PlanningTraces
+  change x ∈ Finset.univ.image tr.elem ↔ _
+  simp
 
 theorem MinPlanTrace.partialSet_steps {I : OptInstance α} {β approx : ℝ} {av co : Bool}
     (tr : MinPlanTrace I β approx av co) :
     tr.partialSet tr.steps = tr.solution := by
+  change (Finset.univ.filter fun i : Fin tr.steps ↦ (i : ℕ) < tr.steps).image tr.elem =
+    Finset.univ.image tr.elem
   ext x
-  simp [MinPlanTrace.partialSet, MinPlanTrace.solution]
+  simp
 
 theorem MinPlanTrace.elem_notMem_partialSet {I : OptInstance α} {β approx : ℝ} {av co : Bool}
     (tr : MinPlanTrace I β approx av co) (j : Fin tr.steps) :
@@ -736,7 +731,7 @@ theorem MinPlanTrace.cost_solution {I : OptInstance α} {β approx : ℝ} {av co
   rw [MinPlanTrace.solution, cost, Finset.sum_image (fun i _ j _ h ↦ tr.elem_injective h)]
 
 /-- Multi-step present-biased planning execution on a downward-closed maximization problem `I`
-with bias `β` (Section 1 / Section 3, `\label{thm:min-max-beta}`). At each step `j`, given the
+with bias `β` (Section 1 / Section 3, Theorem 5). At each step `j`, given the
 committed prefix `D_j = {x_0, ..., x_{j-1}}`, the agent evaluates feasible completions
 `T ⊆ I.ground \ D_j` with `D_j ∪ T ∈ I.feasible`, picks `cand j` maximizing `maxBiasedCost`,
 commits to `elem j ∈ argmax_{y ∈ cand j} w(y)`, and halts upon reaching an inclusion-wise
@@ -779,35 +774,19 @@ structure MaxCompletionPlanTrace (I : MaximizationProblem α) (β : ℝ) where
 
 end PlanningTraces
 
-end Papers.arxiv_2012_14736
-
-end
-
-@[expose] public section
-
-namespace Papers.arxiv_2012_14736
+section MaxCompletionPlanTraceOps
 
 variable {α : Type*} [DecidableEq α]
 
 /-- Partial solution `{x_0, ..., x_{k-1}}` after `k` steps of `tr`. -/
-def MaxCompletionPlanTrace.partialSet {I : MaximizationProblem α} {β : ℝ}
+@[expose] def MaxCompletionPlanTrace.partialSet {I : MaximizationProblem α} {β : ℝ}
     (tr : MaxCompletionPlanTrace I β) (k : ℕ) : Finset α :=
   (Finset.univ.filter fun i : Fin tr.steps ↦ (i : ℕ) < k).image tr.elem
 
 /-- Final solution `{x_0, ..., x_{steps-1}}` returned by `tr`. -/
-def MaxCompletionPlanTrace.solution {I : MaximizationProblem α} {β : ℝ}
+@[expose] def MaxCompletionPlanTrace.solution {I : MaximizationProblem α} {β : ℝ}
     (tr : MaxCompletionPlanTrace I β) : Finset α :=
   Finset.univ.image tr.elem
-
-end Papers.arxiv_2012_14736
-
-end
-
-public section
-
-namespace Papers.arxiv_2012_14736
-
-variable {α : Type*} [DecidableEq α]
 
 /-- Definitional unfolding of `MaxCompletionPlanTrace.partialSet`. -/
 theorem MaxCompletionPlanTrace.partialSet_def {I : MaximizationProblem α} {β : ℝ}
@@ -819,7 +798,8 @@ theorem MaxCompletionPlanTrace.partialSet_def {I : MaximizationProblem α} {β :
 theorem MaxCompletionPlanTrace.mem_partialSet_iff {I : MaximizationProblem α} {β : ℝ}
     (tr : MaxCompletionPlanTrace I β) (k : ℕ) (x : α) :
     x ∈ tr.partialSet k ↔ ∃ i : Fin tr.steps, (i : ℕ) < k ∧ tr.elem i = x := by
-  simp [MaxCompletionPlanTrace.partialSet]
+  change x ∈ (Finset.univ.filter fun i : Fin tr.steps ↦ (i : ℕ) < k).image tr.elem ↔ _
+  simp
 
 /-- Definitional unfolding of `MaxCompletionPlanTrace.solution`. -/
 theorem MaxCompletionPlanTrace.solution_def {I : MaximizationProblem α} {β : ℝ}
@@ -831,7 +811,8 @@ theorem MaxCompletionPlanTrace.solution_def {I : MaximizationProblem α} {β : �
 theorem MaxCompletionPlanTrace.mem_solution_iff {I : MaximizationProblem α} {β : ℝ}
     (tr : MaxCompletionPlanTrace I β) (x : α) :
     x ∈ tr.solution ↔ ∃ i : Fin tr.steps, tr.elem i = x := by
-  simp [MaxCompletionPlanTrace.solution]
+  change x ∈ Finset.univ.image tr.elem ↔ _
+  simp
 
 theorem MaxCompletionPlanTrace.elem_notMem_partialSet {I : MaximizationProblem α} {β : ℝ}
     (tr : MaxCompletionPlanTrace I β) (j : Fin tr.steps) :
@@ -867,5 +848,7 @@ theorem MaxCompletionPlanTrace.solution_mem_feasible {I : MaximizationProblem α
     (tr : MaxCompletionPlanTrace I β) :
     tr.solution ∈ I.feasible :=
   ((isMaximalFeasible_def _ _).mp tr.maximal_final).1
+
+end MaxCompletionPlanTraceOps
 
 end Papers.arxiv_2012_14736

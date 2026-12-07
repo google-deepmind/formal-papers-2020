@@ -1,14 +1,16 @@
-# A Non-Iterative Transformation Method for an Extended Blasius Problem (`arXiv:2003.06264v1`)
+# A Non-Iterative Transformation Method for an Extended Blasius Problem (`arXiv:2003.06264v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Riccardo Fazio, *A Non-Iterative Transformation Method for an Extended
-Blasius Problem* (`arXiv:2003.06264v1`, *Mathematical Methods in the Applied Sciences*, DOI:
+Blasius Problem* (`arXiv:2003.06264v2`, *Mathematical Methods in the Applied Sciences*, DOI:
 `10.1002/mma.6902`), proved unconditionally under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
 Source: Riccardo Fazio, *A Non-Iterative Transformation Method for an Extended Blasius Problem*,
-`arXiv:2003.06264v1` (`ExBlasius2020.tex`, DOI: `10.1002/mma.6902`).
+`arXiv:2003.06264v2` (`ExBlasius2020.tex`, DOI: `10.1002/mma.6902`).
 
 1. **Omitted independent variable in the classical Blasius coordinate scaling (Equation (2), line 81)**
    - **Compiled source statement**: In Section 1 (`ExBlasius2020.tex`, lines 80–83), the classical
@@ -59,7 +61,7 @@ Source: Riccardo Fazio, *A Non-Iterative Transformation Method for an Extended B
 - **Title**: *A Non-Iterative Transformation Method for an Extended Blasius Problem*
 - **Author(s)**: Riccardo Fazio
 - **Copyright**: Copyright © 2020 Riccardo Fazio (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2003.06264v1 (`arXiv:2003.06264v1`); *Mathematical Methods in the Applied Sciences*, DOI: https://doi.org/10.1002/mma.6902
+- **Source**: https://arxiv.org/abs/2003.06264v2 (`arXiv:2003.06264v2`); *Mathematical Methods in the Applied Sciences*, DOI: https://doi.org/10.1002/mma.6902
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

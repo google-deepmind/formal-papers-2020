@@ -55,23 +55,23 @@ and injectivity on positive weights for connected graphs and trees) of `arXiv:20
 
 ## Source correspondence
 * `graphNorm_top_*`: `IterativeGraphNormalization.tex` §4 (L535--540).
-* `complete_graph_convergence`: `\ref{ref_thKnconvergence}` (L546--550, proof L1847--1902);
+* `complete_graph_convergence`: Theorem 4.1 (L546--550, proof L1847--1902);
   `complete_graph_argmax_*`: multi-maxima extension (L556--561).
 * `graphNorm_pathGraph3_apply`, `isNormalizable_pathGraph3_iff`, `pathGraph3_*`,
   `taco_eq_zero_of_graphNorm_pathGraph3`, `mem_Ioo_taco_iff`, `taco_ray_unique`: §5.1--5.2
   (L607--698).
 * `graphNorm_ray_injective`, `finrank_range_fderiv_graphNorm*`, `edgeless2_graphNorm_eq_ones`,
   `k2DisjointK2*`, `pathGraph3_*_affine_*`, `taco_zeroSet_not_subset_image`, `tacoPoly_nonunique`:
-  `\ref{ref_thprojective}` (L704--712, proof L1904--1917).
+  Theorem 5.1 (L704--712, proof L1904--1917).
 * `graphNorm_injOn_pos_of_connected`, `graphNorm_injOn_pos_of_isTree`:
-  `\ref{ref_thtreeinjective}` (L718--726, proof L1919--1972), generalized to connected graphs.
+  Theorem 5.2 (L718--726, proof L1919--1972), generalized to connected graphs.
 
 ## Formalization Notes
 * §4 (L558): when `x` has multiple maxima `S = argmaxSet x` and all weights outside `S` are
   zero, weights on `S` equal `h (1 / |S|)` for all `k ≥ 1`
   (`complete_graph_argmax_eq_of_zero_outside`); strict increase holds when `∃ j ∉ S, 0 < x j`
   (`complete_graph_argmax_strictMono`).
-* §5.2 `\ref{ref_thprojective}` (L704--712): the hypersurface claim fails for disconnected graphs
+* §5.2 Theorem 5.1 (L704--712): the hypersurface claim fails for disconnected graphs
   (e.g. `⊥ : SimpleGraph (Fin 2)` has 0-dimensional image `{![1, 1]}`; `k2DisjointK2` has rank `2`
   and codimension `2` in `ℝ⁴`), repaired to differential rank `|V| - |G.ConnectedComponent|`
   (`|V| - 1` when connected); affine-line single intersection fails on `P_3` (open segment and

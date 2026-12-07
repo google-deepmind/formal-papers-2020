@@ -48,12 +48,12 @@ $P_3$ counterexamples, and non-maximal independent set repulsion.
 
 ## Source correspondence
 * `IterativeGraphNormalization.tex` §5.3.2 (L889--1041), Appendix L2008--2096
-  (`\ref{ref_thmisspectralradius}`, `\ref{ref_coro_attraction}`, `\ref{ref_thnmisrepulsive}`).
+  (Theorem 5.3, Corollary 5.3.1, Theorem 5.4).
 
 ## Formalization Notes
-* `\ref{ref_coro_attraction}` (3): single-step (`h = t^2`) and 2-step (`h = t^{5/4}`) quadratic
+* Corollary 5.3.1 (3): single-step (`h = t^2`) and 2-step (`h = t^{5/4}`) quadratic
   convergence fail on `K_2`; repaired under `h(t) = O(t^2)` near `0` and Lipschitz near `1`.
-* `\ref{ref_thnmisrepulsive}`: boundary points `![1, δ, 0]` on `P_3` converge to non-maximal `{0}`
+* Theorem 5.4: boundary points `![1, δ, 0]` on `P_3` converge to non-maximal `{0}`
   and `Tr(J)` stays bounded along `![0, δ^2, δ]`; repaired via `x > 0` perturbations & `x_{i₀} > 0`.
 -/
 
@@ -426,14 +426,19 @@ private lemma continuousWithinAt_one_ge {h : ℝ → ℝ} (h1_eq : h 1 = 1)
     (hc1.tendsto.eventually (lt_mem_nhds (h1_eq.symm ▸ hc)))
   exact ⟨ρ, hρ, fun t ht d ↦ (hsub ⟨by simpa [Metric.mem_ball, Real.dist_eq] using d, ht⟩).le⟩
 
-/-- Any right-derivative `h0` of an activation function at `0` is nonnegative. -/
-theorem IsActivationFun.hasDerivWithinAt_zero_nonneg {h : ℝ → ℝ} (hh : IsActivationFun h)
+private lemma hasDerivWithinAt_zero_nonneg_of_mapsTo {h : ℝ → ℝ}
+    (hmaps : Set.MapsTo h (Set.Icc 0 1) (Set.Icc 0 1)) (h0_eq : h 0 = 0)
     {h0 : ℝ} (hd0 : HasDerivWithinAt h h0 (Set.Ici 0) 0) : 0 ≤ h0 := by
   refine ge_of_tendsto (tendsto_slope_Ioi_of_hasDerivWithinAt hd0)
     (Filter.mem_of_superset (Filter.inter_mem self_mem_nhdsWithin
       (nhdsWithin_le_nhds (Iio_mem_nhds one_pos))) fun t ht ↦ ?_)
-  change 0 ≤ slope h 0 t; rw [slope_def_field, sub_zero, hh.map_zero, sub_zero]
-  exact div_nonneg (hh.mapsTo ⟨ht.1.le, ht.2.le⟩).1 ht.1.le
+  change 0 ≤ slope h 0 t; rw [slope_def_field, sub_zero, h0_eq, sub_zero]
+  exact div_nonneg (hmaps ⟨ht.1.le, ht.2.le⟩).1 ht.1.le
+
+/-- Any right-derivative `h0` of an activation function at `0` is nonnegative. -/
+theorem IsActivationFun.hasDerivWithinAt_zero_nonneg {h : ℝ → ℝ} (hh : IsActivationFun h)
+    {h0 : ℝ} (hd0 : HasDerivWithinAt h h0 (Set.Ici 0) 0) : 0 ≤ h0 :=
+  hasDerivWithinAt_zero_nonneg_of_mapsTo hh.mapsTo hh.map_zero hd0
 
 /-- Every activation function has right-derivative strictly less than `1` at `0`. -/
 theorem IsActivationFun.hasDerivWithinAt_zero_lt_one {h : ℝ → ℝ} (hh : IsActivationFun h)
@@ -503,7 +508,7 @@ private lemma one_sub_graphNorm_mem_le {V : Type*} [Fintype V] {G : SimpleGraph 
   exact div_le_div₀ (by positivity) hsum_le (sub_pos.mpr hη) (by linarith [hx_mem i hi])
 
 private lemma actGraphNormIter_univ_const {V : Type*} [Fintype V] {G : SimpleGraph V}
-    (hmax : Maximal G.IsIndepSet (Set.univ : Set V)) {h : ℝ → ℝ} (hh : IsActivationFun h)
+    (hmax : Maximal G.IsIndepSet (Set.univ : Set V)) {h : ℝ → ℝ} (h1_eq : h 1 = 1)
     {x : V → ℝ} (hx : ∀ i, 0 < x i) {k : ℕ} (hk : 1 ≤ k) :
     actGraphNormIter G h k x = indVec Set.univ := by
   classical
@@ -511,7 +516,7 @@ private lemma actGraphNormIter_univ_const {V : Type*} [Fintype V] {G : SimpleGra
     ext i; have hne : G.neighborFinset i = ∅ := Finset.eq_empty_iff_forall_notMem.mpr fun j hj ↦
       have a := (G.mem_neighborFinset i j).mp hj
       hmax.prop (Set.mem_univ i) (Set.mem_univ j) (G.ne_of_adj a) a
-    simp [actGraphNorm_apply, graphNorm_apply, hne, div_self (hy i).ne', hh.map_one]
+    simp [actGraphNorm_apply, graphNorm_apply, hne, div_self (hy i).ne', h1_eq]
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.pos_iff_ne_zero.mp hk)
   induction m with
   | zero => simpa [actGraphNormIter_succ] using hstep x hx
@@ -524,10 +529,13 @@ private lemma box_of_norm_lt {V : Type*} [Fintype V] {S : Set V} {δ : ℝ} {x :
   exact ⟨fun i hi ↦ by linarith [(abs_lt.mp (by simpa [hi] using hc i)).1],
     fun i hi ↦ (abs_lt.mp (by simpa [hi] using hc i)).2.le⟩
 
-/-- Local attractivity of a maximal independent set `S`: if `S = Set.univ` or
+/-- Local attractivity of a maximal independent set `S`: for any `h : [0, 1] → [0, 1]` with
+`h 0 = 0`, `h 1 = 1`, left-continuous at `1`, and right-differentiable at `0` with derivative
+`h0` (covering both `IsActivationFun h` and linear `h = id`), if `S = Set.univ` or
 `h0 < subsetDensity G S`, then `indVec S` is locally attractive for `actGraphNorm G h`. -/
 theorem mis_attractive_of_deriv_zero_lt_density {V : Type*} [Fintype V] (G : SimpleGraph V)
-    {S : Set V} (hmax : Maximal G.IsIndepSet S) {h : ℝ → ℝ} (hh : IsActivationFun h)
+    {S : Set V} (hmax : Maximal G.IsIndepSet S) {h : ℝ → ℝ}
+    (hmaps : Set.MapsTo h (Set.Icc 0 1) (Set.Icc 0 1)) (h0_eq : h 0 = 0) (h1_eq : h 1 = 1)
     (hc1 : ContinuousWithinAt h (Set.Iic 1) 1) {h0 : ℝ}
     (hd0 : HasDerivWithinAt h h0 (Set.Ici 0) 0)
     (hcond : S = Set.univ ∨ h0 < (subsetDensity G S : ℝ)) :
@@ -539,11 +547,11 @@ theorem mis_attractive_of_deriv_zero_lt_density {V : Type*} [Fintype V] (G : Sim
   · subst hU; refine ⟨1 / 2, by norm_num, fun x _ hx_dist ↦ ?_⟩
     have hx_pos (i : V) : 0 < x i := by linarith [(box_of_norm_lt hx_dist).1 i (Set.mem_univ i)]
     exact ⟨IsNormalizable.of_pos hx_pos, tendsto_const_nhds.congr' (Filter.eventually_atTop.mpr
-      ⟨1, fun k hk ↦ (actGraphNormIter_univ_const hmax hh hx_pos hk).symm⟩)⟩
+      ⟨1, fun k hk ↦ (actGraphNormIter_univ_const hmax h1_eq hx_pos hk).symm⟩)⟩
   · have hne : (Sᶜ).Nonempty := Set.nonempty_compl.mpr hU
     have hd_rpos : (0 : ℝ) < subsetDensity G S :=
       Nat.cast_pos.mpr (subsetDensity_pos_of_mis hmax hne)
-    have h0_nn := hh.hasDerivWithinAt_zero_nonneg hd0
+    have h0_nn := hasDerivWithinAt_zero_nonneg_of_mapsTo hmaps h0_eq hd0
     let d : ℝ := subsetDensity G S; let θ : ℝ := (1 + h0 / d) / 2
     let θ' : ℝ := (h0 / d + θ) / 2; let η₀ : ℝ := min (1 / 2) ((1 - θ' / θ) / 2)
     have hhd : h0 / d < 1 := (div_lt_one hd_rpos).mpr (hcond.resolve_left hU)
@@ -556,10 +564,10 @@ theorem mis_attractive_of_deriv_zero_lt_density {V : Type*} [Fintype V] (G : Sim
     have hη_ratio : θ' / (1 - η₀) ≤ θ := (div_le_iff₀ (sub_pos.mpr hη_lt1)).mpr <| by
       have h2 : θ' / θ ≤ 1 - η₀ := by linarith [min_le_right (1 / 2 : ℝ) ((1 - θ' / θ) / 2)]
       nlinarith [div_mul_cancel₀ θ' hθ_pos.ne']
-    obtain ⟨t₀, ht₀, ht₀_le⟩ := slope_le_of_hasDerivWithinAt hh.map_zero hd0
+    obtain ⟨t₀, ht₀, ht₀_le⟩ := slope_le_of_hasDerivWithinAt h0_eq hd0
       ((div_lt_iff₀ hd_rpos).mp (by dsimp [θ', θ]; linarith) : h0 < θ' * d)
     obtain ⟨ρ, hρ, hρ_prop⟩ :=
-      continuousWithinAt_one_ge hh.map_one hc1 (by linarith : 1 - η₀ < 1)
+      continuousWithinAt_one_ge h1_eq hc1 (by linarith : 1 - η₀ < 1)
     have ⟨i_c, _⟩ := hne; let n : ℝ := Fintype.card V
     have hV_pos : 0 < n := Nat.cast_pos.mpr (Fintype.card_pos_iff.mpr ⟨i_c⟩)
     let ε₀ : ℝ := min η₀ (min (t₀ * (d * (1 - η₀))) (ρ / (4 * n)))
@@ -582,7 +590,8 @@ theorem mis_attractive_of_deriv_zero_lt_density {V : Type*} [Fintype V] (G : Sim
         obtain ⟨hn, hm, ho⟩ := ih; have hnn := isNormalizable_nonneg hn
         have hθk : θ ^ k ≤ 1 := pow_le_one₀ hθ_pos.le hθ_lt1.le
         have hx1_nn (i) : 0 ≤ xk (k + 1) i := by
-          dsimp [xk]; rw [actGraphNormIter_succ]; exact (hn.actGraphNorm_mem_Icc hh i).1
+          dsimp [xk]; rw [actGraphNormIter_succ, actGraphNorm_apply]
+          exact (hmaps (hn.graphNorm_mem_Icc i)).1
         have hm1 (i) (hi : i ∈ S) : 1 - η₀ ≤ xk (k + 1) i := by
           have h1 := one_sub_graphNorm_mem_le hmax.prop hη_lt1
             (mul_nonneg (pow_nonneg hθ_pos.le k) hε₀.le) hnn hm ho hi
@@ -629,7 +638,7 @@ theorem mis_attractive_of_deriv_zero_lt_density {V : Type*} [Fintype V] (G : Sim
         (tendsto_of_tendsto_of_tendsto_of_le_of_le hlo_lim tendsto_const_nhds hlo
           fun k ↦ (hbox k).1.graphNorm_le_one i)
         (Filter.Eventually.of_forall fun k ↦ (hbox k).1.graphNorm_le_one i)
-      rw [hh.map_one] at h1
+      rw [h1_eq] at h1
       exact (Filter.tendsto_add_atTop_iff_nat 1).mp
         (h1.congr fun k ↦ by simp [xk, actGraphNormIter_succ, actGraphNorm_apply])
     · rw [indVec_apply_notMem hi]
@@ -638,17 +647,19 @@ theorem mis_attractive_of_deriv_zero_lt_density {V : Type*} [Fintype V] (G : Sim
 
 /-- Local attractivity of all maximal independent sets when `h0 < 1`. -/
 theorem mis_attractive_of_deriv_zero_lt_one {V : Type*} [Fintype V] (G : SimpleGraph V)
-    {S : Set V} (hmax : Maximal G.IsIndepSet S) {h : ℝ → ℝ} (hh : IsActivationFun h)
+    {S : Set V} (hmax : Maximal G.IsIndepSet S) {h : ℝ → ℝ}
+    (hmaps : Set.MapsTo h (Set.Icc 0 1) (Set.Icc 0 1)) (h0_eq : h 0 = 0) (h1_eq : h 1 = 1)
     (hc1 : ContinuousWithinAt h (Set.Iic 1) 1) {h0 : ℝ}
     (hd0 : HasDerivWithinAt h h0 (Set.Ici 0) 0) (hh0 : h0 < 1) :
     ∃ δ > 0, ∀ x : V → ℝ, (∀ i, 0 ≤ x i) → ‖x - indVec S‖ < δ →
       IsNormalizable G x ∧
         Filter.Tendsto (fun k ↦ actGraphNormIter G h k x) Filter.atTop (nhds (indVec S)) := by
   by_cases hU : S = Set.univ
-  · exact mis_attractive_of_deriv_zero_lt_density G hmax hh hc1 hd0 (Or.inl hU)
+  · exact mis_attractive_of_deriv_zero_lt_density G hmax hmaps h0_eq h1_eq hc1 hd0 (Or.inl hU)
   · have h1 : (1 : ℝ) ≤ subsetDensity G S := by
       exact_mod_cast subsetDensity_pos_of_mis hmax (Set.nonempty_compl.mpr hU)
-    exact mis_attractive_of_deriv_zero_lt_density G hmax hh hc1 hd0 (Or.inr (by linarith))
+    exact mis_attractive_of_deriv_zero_lt_density G hmax hmaps h0_eq h1_eq hc1 hd0
+      (Or.inr (by linarith))
 
 private lemma pathGraph3_neighborFinset_zero :
     (SimpleGraph.pathGraph 3).neighborFinset 0 = {1} := by
@@ -688,8 +699,8 @@ private lemma pathGraph3_subsetDensity (S : Finset (Fin 3))
   congr 1; ext j; simp
 
 /-- Spectral stability thresholds on `P_3` (§5.3.2): `{0, 2}` has density `2` (spectral radius
-`h'(0) / 2`, attractive for `h'(0) < 2`), while `{1}` has density `1` (spectral radius `h'(0)`,
-attractive for `h'(0) < 1`). -/
+`h'(0) / 2`, attractive for `h'(0) < 2`, covering both `IsActivationFun h` and linear `h = id`),
+while `{1}` has density `1` (spectral radius `h'(0)`, attractive for `h'(0) < 1`). -/
 theorem P3_mis_spectral_stability :
     subsetDensity (SimpleGraph.pathGraph 3) ({0, 2} : Set (Fin 3)) = 2 ∧
       subsetDensity (SimpleGraph.pathGraph 3) ({1} : Set (Fin 3)) = 1 ∧
@@ -698,7 +709,9 @@ theorem P3_mis_spectral_stability :
           (indVec ({0, 2} : Set (Fin 3))))) (h' 0 / 2) ∧
         IsGreatest (abs '' spectrum ℝ (actGraphNormJacobian (SimpleGraph.pathGraph 3) h'
           (indVec ({1} : Set (Fin 3))))) (h' 0)) ∧
-      (∀ {h : ℝ → ℝ} {h0 : ℝ}, IsActivationFun h → ContinuousWithinAt h (Set.Iic 1) 1 →
+      (∀ {h : ℝ → ℝ} {h0 : ℝ},
+        Set.MapsTo h (Set.Icc 0 1) (Set.Icc 0 1) → h 0 = 0 → h 1 = 1 →
+        ContinuousWithinAt h (Set.Iic 1) 1 →
         HasDerivWithinAt h h0 (Set.Ici 0) 0 →
         (h0 < 2 → ∃ δ > 0, ∀ x : Fin 3 → ℝ, (∀ i, 0 ≤ x i) →
           ‖x - indVec ({0, 2} : Set (Fin 3))‖ < δ → IsNormalizable (SimpleGraph.pathGraph 3) x ∧
@@ -714,7 +727,8 @@ theorem P3_mis_spectral_stability :
   have hd1 : subsetDensity (SimpleGraph.pathGraph 3) ({1} : Set (Fin 3)) = 1 := by
     rw [show ({1} : Set (Fin 3)) = ↑({1} : Finset (Fin 3)) by simp,
       pathGraph3_subsetDensity _ ⟨0, by decide⟩]; decide
-  refine ⟨hd02, hd1, fun h' hh0 ↦ ?_, fun hh hc1 hd0 ↦ ⟨fun hlt2 ↦ ?_, fun hlt1 ↦ ?_⟩⟩
+  refine ⟨hd02, hd1, fun h' hh0 ↦ ?_,
+    fun hmaps h0_eq h1_eq hc1 hd0 ↦ ⟨fun hlt2 ↦ ?_, fun hlt1 ↦ ?_⟩⟩
   · have hsr02 := actGraphNormJacobian_spectralRadius_of_mis (SimpleGraph.pathGraph 3) h'
       pathGraph3_mis_zero_two ⟨1, by simp⟩ hh0
     have hsr1 := actGraphNormJacobian_spectralRadius_of_mis (SimpleGraph.pathGraph 3) h'
@@ -722,9 +736,9 @@ theorem P3_mis_spectral_stability :
     rw [hd02] at hsr02; rw [hd1, Nat.cast_one, div_one] at hsr1
     exact ⟨by norm_num at hsr02 ⊢; exact hsr02, hsr1⟩
   · exact mis_attractive_of_deriv_zero_lt_density (SimpleGraph.pathGraph 3)
-      pathGraph3_mis_zero_two hh hc1 hd0 (Or.inr (by rw [hd02]; exact_mod_cast hlt2))
+      pathGraph3_mis_zero_two hmaps h0_eq h1_eq hc1 hd0 (Or.inr (by rw [hd02]; exact_mod_cast hlt2))
   · exact mis_attractive_of_deriv_zero_lt_density (SimpleGraph.pathGraph 3)
-      pathGraph3_mis_one hh hc1 hd0 (Or.inr (by rw [hd1]; exact_mod_cast hlt1))
+      pathGraph3_mis_one hmaps h0_eq h1_eq hc1 hd0 (Or.inr (by rw [hd1]; exact_mod_cast hlt1))
 
 private lemma quad_off_supp_step {V : Type*} [Fintype V] (G : SimpleGraph V)
     {S : Set V} (hmax : Maximal G.IsIndepSet S) (hne : (Sᶜ).Nonempty) {h : ℝ → ℝ} {C₂ η₀ : ℝ}
@@ -789,7 +803,7 @@ theorem mis_off_support_quadratic_and_two_step_quadratic {V : Type*} [Fintype V]
   · subst hU; refine ⟨1 / 2, by norm_num, 1, one_pos, 1, one_pos, fun x _ hx_dist ↦ ?_⟩
     have hx_pos (i : V) : 0 < x i := by linarith [(box_of_norm_lt hx_dist).1 i (Set.mem_univ i)]
     refine ⟨IsNormalizable.of_pos hx_pos, fun k ↦ ⟨fun i hi ↦ absurd (Set.mem_univ i) hi, ?_⟩⟩
-    rw [actGraphNormIter_univ_const hmax hh hx_pos (by omega), sub_self, norm_zero, one_mul]
+    rw [actGraphNormIter_univ_const hmax hh.map_one hx_pos (by omega), sub_self, norm_zero, one_mul]
     exact sq_nonneg _
   · obtain ⟨C₂, hC₂, η₀, hη₀, hquad_bd⟩ := hquad; obtain ⟨L, hL, η₁, hlip_pos, hlip_bd⟩ := hlip
     have hne : (Sᶜ).Nonempty := Set.nonempty_compl.mpr hU; have ⟨i_c, _⟩ := hne

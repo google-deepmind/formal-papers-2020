@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Marco De Angelis, Marco Behrendt, Liam
    Comerford, Yuanjin Zhang, Michael Beer, "Interval propagation through the discrete Fourier
-   transform", arXiv:2012.09778 (v1), https://arxiv.org/abs/2012.09778. Original paper copyright
+   transform", arXiv:2012.09778 (v2), https://arxiv.org/abs/2012.09778. Original paper copyright
    (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -58,7 +58,7 @@ at a convex-hull vertex. All results are proved under standard Lean axioms.
 
 ## Source correspondence
 
-Formalizes Section 7 and the Abstract of `arXiv:2012.09778v1`:
+Formalizes Section 7 and the Abstract of `arXiv:2012.09778v2`:
 - Section 7 (Figures 6–7, Listing 6): maximum and minimum amplitude bounds from the selective
   convex hull and the origin-enclosure condition $0 \in \mathrm{conv}(H_N)$.
 - Abstract & Sections 6–7 (Listing 7): comparison of the exact selective amplitude interval with
@@ -66,7 +66,7 @@ Formalizes Section 7 and the Abstract of `arXiv:2012.09778v1`:
 
 ## Formalization Notes
 
-In `arXiv:2012.09778v1`, Section 7 (lines 335–336) and Listing 6 (`AmplitudeBounds`, lines
+In `arXiv:2012.09778v2`, Section 7 (lines 335–336) and Listing 6 (`AmplitudeBounds`, lines
 360–364) take `numpy.argmin([abs(h) for h in convhull])` as the lower amplitude bound whenever
 `origin_in_complex_hull(convhull)` is false. Theorem `errata_vertex_min_counterexample` constructs
 an explicit $N = 4, k = 1$ interval signal where $0 \notin \mathrm{conv}(H_4)$ and all vertices of

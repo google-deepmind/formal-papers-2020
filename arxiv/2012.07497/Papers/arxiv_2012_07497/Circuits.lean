@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Saulo Queiroz, João P. Vilela, Edmundo
-   Monteiro, "Is FFT Fast Enough for Beyond-5G Communications?", arXiv:2012.07497 (v1),
-   https://arxiv.org/abs/2012.07497v1, DOI: https://doi.org/10.1109/ACCESS.2022.3210519. Original
+   Monteiro, "Is FFT Fast Enough for Beyond-5G Communications?", arXiv:2012.07497 (v4),
+   https://arxiv.org/abs/2012.07497v4, DOI: https://doi.org/10.1109/ACCESS.2022.3210519. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ Acyclic straight-line algebraic circuits over $\mathbb{C}$ (`ArithWire`, `ArithG
 (`mulCount`, `addCount`, `subCount`, `inputReads`) and the unconditional $\Omega(N)$ input-read
 and size lower bounds for any straight-line circuit computing the exact $N$-point DFT (`dftFin`) or
 unnormalized IDFT (`unnormalizedIDFTFin`) in Queiroz, Vilela, and Monteiro
-(`arXiv:2012.07497v1`).
+(`arXiv:2012.07497v4`).
 
 ## Main declarations
 
@@ -41,7 +41,7 @@ unnormalized IDFT (`unnormalizedIDFTFin`) in Queiroz, Vilela, and Monteiro
 
 ## Source correspondence
 
-* `pdft.tex` (`arXiv:2012.07497v1`):
+* `pdft.tex` (`arXiv:2012.07497v4`):
   - Lines 380--385 ( proof) and lines 586--591: unconditional $\ge N$ input-read lower bound for
     any exact
     $N$-point DFT / IDFT straight-line computation.

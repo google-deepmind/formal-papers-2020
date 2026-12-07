@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Fabio Bagagiolo, Adriano Festa, Luciano
-   Marzufero, "A hybrid control framework for an optimal visiting problem", arXiv:2012.07705v1,
+   Marzufero, "A hybrid control framework for an optimal visiting problem", arXiv:2012.07705v5,
    https://arxiv.org/abs/2012.07705, DOI: https://doi.org/10.1016/j.ifacol.2021.08.505. Original
    paper copyright (c) 2020 Fabio Bagagiolo, Adriano Festa, Luciano Marzufero, licensed under CC BY
    4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see

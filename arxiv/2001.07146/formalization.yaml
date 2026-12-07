@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2001.07146"
     source_category: "arxiv"
     arxiv: "2001.07146"
+    arxiv_version: "v1"
     submitted_date: "2020-01-20"
 
 classification:

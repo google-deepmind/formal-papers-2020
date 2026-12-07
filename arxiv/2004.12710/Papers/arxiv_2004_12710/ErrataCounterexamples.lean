@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andrei Pavlov, Iman Shames, Chris Manzie,
-   "Interior Point Differential Dynamic Programming", arXiv:2004.12710 (v1),
-   https://arxiv.org/abs/2004.12710v1. Original paper copyright (c) 2020 the author(s), licensed
+   "Interior Point Differential Dynamic Programming", arXiv:2004.12710 (v2),
+   https://arxiv.org/abs/2004.12710v2. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -21,7 +21,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Pow
 
 Compiling counterexamples backing the remaining source discrepancies in
 `README.md#formalization-notes`
-(`arXiv:2004.12710v1`):
+(`arXiv:2004.12710v2`):
 
 1. **Omission of Assumption 2 (`problemDegenerate`, Theorems 2 and 3, `ms.tex` lines 396–398,
    449–458, 626–635)**:
@@ -30,8 +30,8 @@ Compiling counterexamples backing the remaining source discrepancies in
    iterates have positive-definite $\hat Q_{uu}^0(w) > 0$ and strictly feasible forward
    passes $w^+$, yet converge only linearly (`counterexample_thm2_requires_assumption2`,
    `counterexample_thm3_requires_assumption2`).
-2. **Strict contraction boundary (`w = w^\star`, Theorems 2 and 3, `\eqref{thm1:eq}`,
-   `\eqref{lem1:eq}`, lines 450–456, 512, 627–634)**:
+2. **Strict contraction boundary (`w = w^\star`, Theorems 2 and 3, Eq. (15),
+   Eq. (20), lines 450–456, 512, 627–634)**:
    At $w = w^\star$ on `nonlinearHorizon2Problem`, every un-repaired hypothesis of Theorems 2 and 3
    holds, yet $\|w^+ - w^\star\| < \|w - w^\star\|$ reduces to $0 < 0$
    (`counterexample_thm2_boundary_eq`, `counterexample_thm3_boundary_eq`).
@@ -45,7 +45,7 @@ Compiling counterexamples backing the remaining source discrepancies in
 - `Papers.arxiv_2004_12710.counterexample_thm3_boundary_eq`
 -/
 
-@[expose] public section
+public section
 
 open Matrix Finset Filter Set
 open scoped BigOperators Topology ContDiff
@@ -62,6 +62,7 @@ section CounterexampleAssumption2
 $c(x, u) = u - 1$, $p(x) = 0$, and $q(x, u) = \frac{1}{2} u^2 - \frac{20}{3} u^3 + 5 u^4$.
 At $\mu = 0$, $(0, 0, 0, 0)$ satisfies Assumption 1; at $\mu = 1$, $u^\star = 1/2,
 s^\star = 2$ solves $F(w^\star, 1) = 0$ with $\hat Q_{uu}^0(w^\star) = 0$. -/
+@[expose]
 noncomputable def problemDegenerate : OptimalControlProblem 1 1 1 1 where
   f := fun _ _ _ ↦ 0
   c := fun _ u _ ↦ u 0 - 1
@@ -686,7 +687,7 @@ end CounterexampleAssumption2
 
 section BoundaryCounterexamples
 
-/-- **Erratum 3 (Feasible-IPDDP, `\eqref{thm1:eq}`, lines 450–456, 512)**:
+/-- **Erratum 3 (Feasible-IPDDP, Eq. (15), lines 450–456, 512)**:
 At $w = w^\star$ on `nonlinearHorizon2Problem` (which satisfies `IsC3`, strict primal-dual
 feasibility, $F(w^\star, 1) = 0$, and Assumption 2), every un-repaired hypothesis of Theorem 2
 holds, yet $\|w^+ - w^\star\| < \|w - w^\star\|$ reduces to $0 < 0$. -/
@@ -717,7 +718,7 @@ theorem counterexample_thm2_boundary_eq :
       hstrict.isPrimalDualFeasible hstat]
     simp
 
-/-- **Erratum 3 (Infeasible-IPDDP, `\eqref{lem1:eq}`, lines 627–634)**:
+/-- **Erratum 3 (Infeasible-IPDDP, Eq. (20), lines 627–634)**:
 At $w = w^\star$ on `nonlinearHorizon2Problem` (which satisfies `IsC3`, strict dual feasibility,
 $F(w^\star, 1) = 0$, and Assumption 2), every un-repaired hypothesis of Theorem 3 holds, yet
 $\|w^+ - w^\star\| < \|w - w^\star\|$ reduces to $0 < 0$. -/

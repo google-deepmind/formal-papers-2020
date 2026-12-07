@@ -23,7 +23,7 @@ import PaperLib.InformationTheory.KullbackLeibler.ProductTotalVariation
 Minimax lower bounds over Boolean hypercube subfamilies for squared $L^2$ risk (`l2MinimaxRisk`)
 and squared Hellinger risk (`hellingerMinimaxRisk`), together with the exact $\chi^2$-divergence
 formula for Lebesgue densities, following Kim and Guntuboyina (*Minimax bounds for estimating
-multivariate Gaussian location mixtures*, `arXiv:2012.00444v1`).
+multivariate Gaussian location mixtures*, `arXiv:2012.00444v2`).
 
 ## Main declarations
 
@@ -41,7 +41,7 @@ multivariate Gaussian location mixtures*, `arXiv:2012.00444v1`).
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2012.00444v1`):
+Corresponds to `main.tex` (`arXiv:2012.00444v2`):
 - Section 3.1, Lemma 3.1 (`\label{assouad}`, `\eqref{assouad.eq}`, lines 564–586):
   `chiSqDiv_withDensity_eq`, `assouad_l2MinimaxRisk_ge`, `assouad_hellingerMinimaxRisk_ge`,
   `assouad_l2MinimaxRisk_ge_min`, `assouad_hellingerMinimaxRisk_ge_min`.

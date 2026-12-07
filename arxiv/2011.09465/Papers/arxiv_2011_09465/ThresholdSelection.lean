@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shintaro Fukushima, Kenji Yamanishi,
-   "Detecting Hierarchical Changes in Latent Variable Models", arXiv:2011.09465 (v1),
+   "Detecting Hierarchical Changes in Latent Variable Models", arXiv:2011.09465 (v3),
    https://arxiv.org/abs/2011.09465. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,7 +16,7 @@ public import Papers.arxiv_2011_09465.ReliableAlarms
 # Model-Change Threshold Selection and Confidence Guarantees
 
 This module formalizes Section 4.2 of Shintaro Fukushima and Kenji Yamanishi,
-*Detecting Hierarchical Changes in Latent Variable Models* (`arXiv:2011.09465v1`), in Lean with
+*Detecting Hierarchical Changes in Latent Variable Models* (`arXiv:2011.09465v3`), in Lean with
 standard axioms:
 
 - Literal threshold formula from Section 4.2 (`eq:threshold_inequality_for_model`):
@@ -49,7 +49,7 @@ standard axioms:
 
 ## Formalization notes
 
-In `arXiv:2011.09465v1`, Section 4.2 (`eq:threshold_inequality_for_model`) writes
+In `arXiv:2011.09465v3`, Section 4.2 (`eq:threshold_inequality_for_model`) writes
 $+\log L(M_0^*)$ instead of $+L(M_0^*)$; with $+L(M_0^*)$ (`repairedModelThreshold`), the bound
 guarantees $\delta_1 \le \delta$ (`typeIErrorProb_le_of_repairedModelThreshold`), whereas
 $+\log L(M_0^*)$ can violate $\delta_1 \le \delta$

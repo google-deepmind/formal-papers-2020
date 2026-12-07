@@ -22,20 +22,18 @@ import Mathlib.Tactic.Ring
 /-!
 # Covering and Hitting Problems under Present Bias
 
-This module formalizes Section 4 (`\label{sec:hitting}`) of Fomin, Fraigniaud, and Golovach
-(`arXiv:2012.14736`):
+This module formalizes Section 4 of Fomin, Fraigniaud, and Golovach (`arXiv:2012.14736`):
 
-- **The `d`-Set Cover Problem (`SetCoverInstance`) & Theorem 7 (`\label{d-cover}`)**:
+- **The `d`-Set Cover Problem (`SetCoverInstance`) & Theorem 7**:
   `dSetCover_opt_ge_card_div`, `dSetCover_steps_le_card`, `dSetCover_biased_cost_ratio_le`, and
   `dSetCover_biased_cost_ratio_le_div`, proving that when every available set has size at most `d`
   and integer weights are at least `1`, any `α`-approximate present-biased agent avoiding
   superfluous solutions incurs cost at most `α * d * opt(I) ^ 2` (cost ratio at most
   `α * d * opt(I)`).
-- **The `d`-Hitting Set Problem (`HittingSetInstance`), Claim 4.1 (`\label{cl:step-a}`), &
-  Theorem 8 (`\label{d-hitting}`)**: `exists_private_set_of_isMinimalFeasible`,
-  `dHittingSet_steps_le_sunflower_bound`, `dHittingSet_biased_cost_ratio_le`, and
-  `dHittingSet_biased_cost_ratio_le_div`, applying the Erdős–Rado sunflower lemma
-  (`exists_sunflower_of_card_gt`) to private hyperedges of a
+- **The `d`-Hitting Set Problem (`HittingSetInstance`), Claim 4.1, & Theorem 8**:
+  `exists_private_set_of_isMinimalFeasible`, `dHittingSet_steps_le_sunflower_bound`,
+  `dHittingSet_biased_cost_ratio_le`, and `dHittingSet_biased_cost_ratio_le_div`, applying the
+  Erdős–Rado sunflower lemma (`exists_sunflower_of_card_gt`) to private hyperedges of a
   minimal-solution-avoiding agent to bound the number of steps by `d! * ((α / β) * opt(I)) ^ d`
   and the total cost by `α * d! * ((α / β) * opt(I)) ^ d * opt(I)` (cost ratio at most
   `α * d! * ((α / β) * opt(I)) ^ d`).
@@ -52,19 +50,18 @@ This module formalizes Section 4 (`\label{sec:hitting}`) of Fomin, Fraigniaud, a
 
 ## Source correspondence
 
-From `Procrastination-arxiv.tex`, Section 4 (`\label{sec:hitting}`,
-lines 641–760):
+From `Procrastination-arxiv.tex`, Section 4 (lines 641–760):
 
 - `d`-set cover definition (lines 646–648): `SetCoverInstance`,
   `SetCoverInstance.toMinimizationProblem`.
-- Theorem 7 (`\label{d-cover}`, lines 649–683): `dSetCover_opt_ge_card_div`,
+- Theorem 7 (lines 649–683): `dSetCover_opt_ge_card_div`,
   `dSetCover_steps_le_card`, `dSetCover_biased_cost_ratio_le`,
   `dSetCover_biased_cost_ratio_le_div`.
 - `d`-hitting set definition (lines 685–686): `HittingSetInstance`,
   `HittingSetInstance.toMinimizationProblem`.
 - Private hyperedge existence (lines 714–715): `exists_private_set_of_isMinimalFeasible`.
-- Claim 4.1 (`\label{cl:step-a}`, lines 720–751): `dHittingSet_steps_le_sunflower_bound`.
-- Theorem 8 (`\label{d-hitting}`, lines 695–760): `dHittingSet_biased_cost_ratio_le`,
+- Claim 4.1 (lines 720–751): `dHittingSet_steps_le_sunflower_bound`.
+- Theorem 8 (lines 695–760): `dHittingSet_biased_cost_ratio_le`,
   `dHittingSet_biased_cost_ratio_le_div`.
 
 ## Formalization notes
@@ -85,7 +82,7 @@ private def tracePrefix {I : OptInstance α} {β approx : ℝ} {av co : Bool}
     (tr : MinPlanTrace I β approx av co) (m : ℕ) : Finset α :=
   (Finset.univ.filter fun i : Fin tr.steps ↦ (i : ℕ) < m).image tr.elem
 
-/-- Lemma 1(i) (`\label{lem:biased}`): a minimum-weight element `x` of an `approx`-approximate
+/-- Lemma 1(i): a minimum-weight element `x` of an `approx`-approximate
 `c_β`-minimal feasible solution `S*` (compared against minimal feasible solutions) satisfies
 `w(x) ≤ approx * opt(I)`. -/
 private lemma step_weight_le (I : OptInstance α) {β approx : ℝ}
@@ -107,7 +104,7 @@ private lemma step_weight_le (I : OptInstance α) {β approx : ℝ}
     _ ≤ approx * cost I S_opt := mul_le_mul_of_nonneg_left hb_le hα0
     _ = approx * optMin I := by rw [hopt_eq]
 
-/-- Lemma 1(ii) (`\label{lem:biased}`): an `approx`-approximate `c_β`-minimal feasible solution
+/-- Lemma 1(ii): an `approx`-approximate `c_β`-minimal feasible solution
 `S*` (compared against minimal feasible solutions) satisfies `c(S*) ≤ (approx / β) * opt(I)`. -/
 private lemma step_cost_le (I : OptInstance α) {β approx : ℝ}
     (hβ0 : 0 < β) (hβ1 : β < 1) (hα : 1 ≤ approx)
@@ -157,7 +154,7 @@ end BiasedStepHelpers
 
 section SetCover
 
-/-- An instance of the set-cover problem (`\label{sec:hitting}`): a finite universe `«universe»`,
+/-- An instance of the set-cover problem (Section 4): a finite universe `«universe»`,
 a collection `sets` of subsets covering `«universe»`, and a positive integer weight function
 `weight : Finset V → ℕ`. -/
 @[ext]
@@ -197,19 +194,22 @@ def SetCoverInstance.toMinimizationProblem {V : Type*} [DecidableEq V]
 theorem SetCoverInstance.toMinimizationProblem_ground {V : Type*} [DecidableEq V]
     (sc : SetCoverInstance V) :
     sc.toMinimizationProblem.ground = sc.sets := by
+  show sc.toMinimizationProblem.ground = sc.sets
   simp [SetCoverInstance.toMinimizationProblem]
 
 @[simp]
 theorem SetCoverInstance.toMinimizationProblem_weight {V : Type*} [DecidableEq V]
     (sc : SetCoverInstance V) (X : Finset V) :
     sc.toMinimizationProblem.weight X = (sc.weight X : ℝ) := by
+  show sc.toMinimizationProblem.weight X = (sc.weight X : ℝ)
   simp [SetCoverInstance.toMinimizationProblem]
 
 @[simp]
 theorem SetCoverInstance.mem_toMinimizationProblem_feasible_iff {V : Type*} [DecidableEq V]
     (sc : SetCoverInstance V) {S : Finset (Finset V)} :
     S ∈ sc.toMinimizationProblem.feasible ↔ S ⊆ sc.sets ∧ S.biUnion id = sc.«universe» := by
-  simp [SetCoverInstance.toMinimizationProblem]
+  change S ∈ sc.sets.powerset.filter (fun T ↦ T.biUnion id = sc.«universe») ↔ _
+  simp
 
 /-- Lower bound `|V| ≤ d * opt(I)` for any `d`-set cover instance with positive integer weights. -/
 theorem dSetCover_opt_ge_card_div {V : Type*} [DecidableEq V] (sc : SetCoverInstance V)
@@ -342,7 +342,7 @@ theorem dSetCover_steps_le_card {V : Type*} [DecidableEq V] (sc : SetCoverInstan
       omega
   exact (hind tr.steps le_rfl).trans (Finset.card_le_card (hcov_sub tr.steps))
 
-/-- **Theorem 7 (`\label{d-cover}`)**: on a `d`-set cover instance with positive integer weights,
+/-- **Theorem 7**: on a `d`-set cover instance with positive integer weights,
 any `α`-approximate present-biased agent avoiding superfluous solutions incurs cost at most
 `α * d * opt(I) ^ 2`. -/
 theorem dSetCover_biased_cost_ratio_le {V : Type*} [DecidableEq V] (sc : SetCoverInstance V)
@@ -369,7 +369,7 @@ theorem dSetCover_biased_cost_ratio_le {V : Type*} [DecidableEq V] (sc : SetCove
       mul_le_mul_of_nonneg_right hcard_opt hmul0
     _ = approx * (d : ℝ) * (optMin I) ^ 2 := by ring
 
-/-- Ratio form of **Theorem 7 (`\label{d-cover}`)**: when the universe is non-empty,
+/-- Ratio form of **Theorem 7**: when the universe is non-empty,
 `cost(S) / opt(I) ≤ α * d * opt(I)`. -/
 theorem dSetCover_biased_cost_ratio_le_div {V : Type*} [DecidableEq V] (sc : SetCoverInstance V)
     {β approx : ℝ} {d : ℕ}
@@ -559,7 +559,7 @@ end SetCover
 
 section HittingSet
 
-/-- An instance of the hitting-set problem (`\label{sec:hitting}`): a finite universe `«universe»`,
+/-- An instance of the hitting-set problem (Section 4.2): a finite universe `«universe»`,
 a collection `sets` of non-empty subsets of `«universe»`, and a positive integer weight function
 `weight : V → ℕ`. -/
 @[ext]
@@ -600,12 +600,14 @@ def HittingSetInstance.toMinimizationProblem {V : Type*} [DecidableEq V]
 theorem HittingSetInstance.toMinimizationProblem_ground {V : Type*} [DecidableEq V]
     (hs : HittingSetInstance V) :
     hs.toMinimizationProblem.ground = hs.«universe» := by
+  show hs.toMinimizationProblem.ground = hs.«universe»
   simp [HittingSetInstance.toMinimizationProblem]
 
 @[simp]
 theorem HittingSetInstance.toMinimizationProblem_weight {V : Type*} [DecidableEq V]
     (hs : HittingSetInstance V) (v : V) :
     hs.toMinimizationProblem.weight v = (hs.weight v : ℝ) := by
+  show hs.toMinimizationProblem.weight v = (hs.weight v : ℝ)
   simp [HittingSetInstance.toMinimizationProblem]
 
 @[simp]
@@ -613,7 +615,8 @@ theorem HittingSetInstance.mem_toMinimizationProblem_feasible_iff {V : Type*} [D
     (hs : HittingSetInstance V) {S : Finset V} :
     S ∈ hs.toMinimizationProblem.feasible ↔
       S ⊆ hs.«universe» ∧ ∀ X ∈ hs.sets, (S ∩ X).Nonempty := by
-  simp [HittingSetInstance.toMinimizationProblem]
+  change S ∈ hs.«universe».powerset.filter (fun T ↦ ∀ X ∈ hs.sets, (T ∩ X).Nonempty) ↔ _
+  simp
 
 /-- Characterization of feasible subsets in the residual hitting-set instance after committing
 to `D`: `T` is feasible iff `T ⊆ hs.«universe» \ D` and `T` hits every hyperedge `X ∈ hs.sets`
@@ -649,7 +652,7 @@ private lemma mem_hittingSet_deleteSet_feasible_iff {V : Type*} [DecidableEq V]
         fun huT ↦ ⟨Or.inl huT, (Finset.mem_sdiff.mp (hTsub huT)).2⟩⟩
     exact mem_deleteSet_feasible_iff.mpr ⟨S, hSfeas, hSdiff⟩
 
-/-- Existence of a private hyperedge (`\label{sec:hitting}`, lines 714–715): if `S` is a minimal
+/-- Existence of a private hyperedge (Section 4.2, proof of Claim 4.1): if `S` is a minimal
 feasible hitting set in `I.deleteSet D` and `v ∈ S`, then there exists `X ∈ hs.sets` disjoint from
 `D` such that `S ∩ X = {v}`. -/
 theorem exists_private_set_of_isMinimalFeasible {V : Type*} [DecidableEq V]
@@ -745,7 +748,7 @@ private lemma hittingSet_opt_ge_one {V : Type*} [DecidableEq V]
     cost_le_cost_of_subset I (I.subset_ground S_opt hS_opt) (Finset.singleton_subset_iff.mpr hv₀S)
   linarith [hopt_eq]
 
-/-- **Lemma 2** (`\label{lem:sunflower}`, Erdős–Rado sunflower lemma): any `d`-uniform family
+/-- **Lemma 2** (Erdős–Rado sunflower lemma): any `d`-uniform family
 `ℱ` of cardinality strictly greater than `d! * (k - 1) ^ d` (`k ≥ 1`) contains a sunflower `𝒮`
 of `k` sets with common pairwise intersection `Y`. -/
 private lemma exists_sunflower_of_card_gt {V : Type*} [DecidableEq V]
@@ -874,7 +877,7 @@ private lemma exists_sunflower_of_card_gt {V : Type*} [DecidableEq V]
         simp only [Finset.mem_inter, Finset.mem_insert]
         tauto
 
-/-- **Claim 4.1 (`\label{cl:step-a}`)**: on a `d`-uniform hitting-set instance with positive
+/-- **Claim 4.1**: on a `d`-uniform hitting-set instance with positive
 integer weights, any `α`-approximate present-biased agent avoiding superfluous solutions takes
 at most `d! * ((α / β) * opt(I)) ^ d` steps. -/
 theorem dHittingSet_steps_le_sunflower_bound {V : Type*} [DecidableEq V]
@@ -1070,7 +1073,7 @@ theorem dHittingSet_steps_le_sunflower_bound {V : Type*} [DecidableEq V]
         mul_le_mul_of_nonneg_left hopt_le (div_nonneg hα0 (le_of_lt hβ0))
   linarith
 
-/-- **Theorem 8 (`\label{d-hitting}`)**: on a `d`-uniform hitting-set instance with positive
+/-- **Theorem 8**: on a `d`-uniform hitting-set instance with positive
 integer weights, any `α`-approximate present-biased agent avoiding superfluous solutions incurs
 cost at most `α * d! * ((α / β) * opt(I)) ^ d * opt(I)`. -/
 theorem dHittingSet_biased_cost_ratio_le {V : Type*} [DecidableEq V]
@@ -1095,7 +1098,7 @@ theorem dHittingSet_biased_cost_ratio_le {V : Type*} [DecidableEq V]
       mul_le_mul_of_nonneg_right hsteps hmul0
     _ = approx * (d.factorial : ℝ) * ((approx / β) * optMin I) ^ d * optMin I := by ring
 
-/-- Ratio form of **Theorem 8 (`\label{d-hitting}`)**: when `hs.sets` is non-empty,
+/-- Ratio form of **Theorem 8**: when `hs.sets` is non-empty,
 `cost(S) / opt(I) ≤ α * d! * ((α / β) * opt(I)) ^ d`. -/
 theorem dHittingSet_biased_cost_ratio_le_div {V : Type*} [DecidableEq V]
     (hs : HittingSetInstance V) {β approx : ℝ} {d : ℕ}

@@ -1,5 +1,7 @@
 # The Connected Domination Number of Grids (`arXiv:2011.11328v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Adarsh Srinivasan and N S Narayanaswamy, *The Connected Domination Number
 of Grids* (`arXiv:2011.11328v1`), stated on canonical `Combinatorics.Grid.rectGridGraph` and
 `SimpleGraph.IsConnectedDominatingSet` / `SimpleGraph.connectedDominationNumber` carriers and proved

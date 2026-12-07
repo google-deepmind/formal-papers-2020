@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Gioele Zardini, David I. Spivak, Andrea
    Censi, Emilio Frazzoli, "A Compositional Sheaf-Theoretic Framework for Event-Based Systems
-   (Extended Version)", arXiv:2005.04715 (v1), https://arxiv.org/abs/2005.04715v1, DOI:
+   (Extended Version)", arXiv:2005.04715 (v4), https://arxiv.org/abs/2005.04715v4, DOI:
    https://doi.org/10.4204/EPTCS.333.10. Original paper copyright (c) 2020 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -33,7 +33,7 @@ This module formalizes the event generation model, single event-camera pixel $P_
 P_2 \fatsemi P_3$, and multi-pixel event camera $\prod_{s \in \mathcal{S}} P_C$ from Sections 4.1
 and 4.2.1 of
 G. Zardini, D. I. Spivak, A. Censi, and E. Frazzoli, *A Compositional Sheaf-Theoretic Framework for
-Event-Based Systems (Extended Version)* (`arXiv:2005.04715v1`), under standard Lean axioms.
+Event-Based Systems (Extended Version)* (`arXiv:2005.04715v4`), under standard Lean axioms.
 
 ## Main declarations
 

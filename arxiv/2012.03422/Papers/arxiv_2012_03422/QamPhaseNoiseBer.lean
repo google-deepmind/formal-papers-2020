@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Thanh V. Pham, Thang V. Nguyen, Anh T.
    Pham, "A General Conditional BER Expression of Rectangular QAM in the Presence of Phase
-   Noise", arXiv:2012.03422 (v1), https://arxiv.org/abs/2012.03422v1. Original paper copyright (c)
+   Noise", arXiv:2012.03422 (v3), https://arxiv.org/abs/2012.03422v3. Original paper copyright (c)
    2020 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 # Conditional Bit-Error Rate of Rectangular QAM with Phase Noise
 
 This module formalizes Section III and the analytical specialization checks of Section IV of
-Pham–Nguyen–Pham (`arXiv:2012.03422v1`):
+Pham–Nguyen–Pham (`arXiv:2012.03422v3`):
 
 - Rectangular $M_I \times M_Q$ QAM ($M_I = 2^{m_I}$, $M_Q = 2^{m_Q}$) adjacent symbol
   half-distance $d = \sqrt{\frac{3 \log_2(M_I M_Q) E_b}{M_I^2 + M_Q^2 - 2}}$ (Eq. (19)) and
@@ -54,7 +54,7 @@ Pham–Nguyen–Pham (`arXiv:2012.03422v1`):
 ## Source correspondence
 
 - `2020.08.14.thanh-working-first-draft-pham-DONE.tex`
-  (`arXiv:2012.03422v1`, Section III–IV, Eqs. (18)–(25)):
+  (`arXiv:2012.03422v3`, Section III–IV, Eqs. (18)–(25)):
   - Eqs. (18)–(19): `qamHalfDist`, `qam_avgSymbolEnergy`.
   - Eqs. (20)–(22): `qam_passband_demod_identity`, `qamReceivedI`, `qamReceivedQ`.
   - Eqs. (23)–(25): `qamConditionalBer`, `qamIBitClosedForm`, `qamQBitClosedForm`,

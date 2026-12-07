@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2012.14861"
     source_category: "arxiv"
     arxiv: "2012.14861"
+    arxiv_version: "v2"
     doi: "10.1016/j.jpaa.2021.106842"
 
 related_formalizations:

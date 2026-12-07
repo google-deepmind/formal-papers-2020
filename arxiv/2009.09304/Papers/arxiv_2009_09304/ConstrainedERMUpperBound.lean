@@ -34,8 +34,11 @@ predictors* (`arXiv:2009.09304v2`, *Bernoulli* 29(1), 2023) in Lean 4 under stan
 - `Papers.arxiv_2009_09304.IsIIDSample.thm_main_repaired_explicit`,
   `Papers.arxiv_2009_09304.thm_main_repaired`,
   `Papers.arxiv_2009_09304.IsIIDSample.thm_main_repaired`,
-  `Papers.arxiv_2009_09304.thm_main_of_two_le_min`: constrained least squares expected excess
-  risk bound with `log (2 * min n d)` for all `n, d ≥ 1`, and `log (min n d)` for `2 ≤ min n d`.
+  `Papers.arxiv_2009_09304.thm_main_of_two_le_min`,
+  `Papers.arxiv_2009_09304.thm_main_repaired_inf`,
+  `Papers.arxiv_2009_09304.thm_main_of_two_le_min_inf`: constrained least squares expected
+  excess risk bound with `log (2 * min n d)` for all `n, d ≥ 1`, `log (min n d)` for
+  `2 ≤ min n d`, and their `⨅ lam > 0` infimum forms matching Equation (10).
 - `Papers.arxiv_2009_09304.thm_main_slowRate`,
   `Papers.arxiv_2009_09304.thm_main_fastRate_of_noise_sq_le`: `1 / √n` slow-rate and `d / n`
   bounded-noise fast-rate corollaries.
@@ -47,7 +50,8 @@ predictors* (`arXiv:2009.09304v2`, *Bernoulli* 29(1), 2023) in Lean 4 under stan
 ## Source correspondence
 
 - Section 2.1 (Theorem 2.1, Equation (10)): `thm_main_repaired_explicit`, `thm_main_repaired`,
-  `IsIIDSample.thm_main_repaired`, `thm_main_of_two_le_min`, `IsIIDSample.thm_main_of_two_le_min`.
+  `IsIIDSample.thm_main_repaired`, `thm_main_of_two_le_min`, `IsIIDSample.thm_main_of_two_le_min`,
+  `thm_main_repaired_inf`, `thm_main_of_two_le_min_inf`.
 - Section 2.4: `thm_main_slowRate`, `thm_main_fastRate_of_noise_sq_le`.
 - Section 4.1 (Multiplier Term): `integrable_multFixedPoint_sq`, `integral_multFixedPoint_sq_le`.
 
@@ -263,8 +267,8 @@ theorem integrable_multFixedPoint_sq {d n : ℕ}
       · exact hint_dom.mono' (Continuous.aestronglyMeasurable (by fun_prop))
           (hae.mono fun _ hz ↦ by rwa [Real.norm_of_nonneg (abs_nonneg _)])
       · simp only [Pi.add_apply]
-        rw [integral_add hint_sq (integrable_const _), integral_const, probReal_univ, one_smul]
-        rfl
+        rw [integral_add hint_sq (integrable_const _), integral_const, probReal_univ, one_smul,
+          risk_def]
     exact (abs_sub _ _).trans (by linarith)
   have ht₀_sq : t₀ ^ 2 = dom s := Real.sq_sqrt hdom_pos.le
   exact (pow_le_pow_left₀ (multFixedPoint_nonneg (hr.memLp_fst 2) hY hStar s)
@@ -538,6 +542,7 @@ private lemma sum_Q_quad_eq {d n : ℕ} (hn : 0 < n) {μ₀ : ℝ} (hμ₀ : 0 <
   refine Finset.sum_congr rfl fun i _ ↦ ?_; dsimp only [c, G]
   have hnf_sq : (⟪ωStar, (s i).1⟫_ℝ - (s i).2) * (⟪ωStar, (s i).1⟫_ℝ - (s i).2) =
       (noiseFunc ωStar (s i)) ^ 2 := by rw [noiseFunc_apply]; ring
+  rw [sampleCovariates_def, ← empiricalLeverage_def (fun k ↦ (s k).1) μ₀ i]
   change 10 * (n : ℝ) * ((2 * (n : ℝ)⁻¹ * (⟪ωStar, (s i).1⟫_ℝ - (s i).2)) *
     (2 * (n : ℝ)⁻¹ * (⟪ωStar, (s i).1⟫_ℝ - (s i).2)) *
     empiricalLeverage (fun k ↦ (s k).1) μ₀ i) = _
@@ -633,8 +638,10 @@ theorem integral_multFixedPoint_sq_le {d n : ℕ}
       sampleResponses_apply, popMultiplierProcess_def] using
       integral_empAvg_eq hn (by fun_prop) hg_int
   have hq_avg : ∀ v, Integrable (fun s' ↦ empQuadraticProcess (sampleCovariates s') v) Pn ∧
-      (∫ s', empQuadraticProcess (sampleCovariates s') v ∂Pn) = popQuadraticProcess P v := fun v ↦
-    integral_empAvg_eq hn (by fun_prop) (memLp_inner_fst hX v).integrable_sq
+      (∫ s', empQuadraticProcess (sampleCovariates s') v ∂Pn) =
+        popQuadraticProcess P v := fun v ↦ by
+    simpa only [empQuadraticProcess_def, popQuadraticProcess_def, sampleCovariates_apply] using
+      integral_empAvg_eq hn (by fun_prop) (memLp_inner_fst hX v).integrable_sq
   have hpt_bound : ∀ s : Sample d n, (multFixedPoint P ωStar b s) ^ 2 ≤
       (quadFixedPoint P ωStar b s) ^ 2 + 40 * (∫ s', H_star ωStar μ₀ s s' ∂Pn) +
         8 * (μ₀ * b ^ 2 / (n : ℝ)) := fun s ↦ by
@@ -762,7 +769,7 @@ theorem IsIIDSample.thm_main_repaired_explicit {Ω : Type*} [MeasurableSpace Ω]
     (hn : 0 < n) (hd : 0 < d) {b r lam : ℝ} (hb : 0 < b) (hr_pos : 0 < r) (hlam : 0 < lam)
     {ωStar : EuclideanSpace ℝ (Fin d)} (hOpt : IsOptimalPredictor P b ωStar)
     (hr : IsCovariateBounded P r) (hY : HasSquareIntegrableResponse P)
-    {ωHat : Ω → EuclideanSpace ℝ (Fin d)}
+    {ωHat : Ω → EuclideanSpace ℝ (Fin d)} (hmeas : AEMeasurable ωHat μ)
     (hERM : ∀ᵐ ω₀ ∂μ, IsConstrainedERM (fun i ↦ X i ω₀) (fun i ↦ Y i ω₀) b (ωHat ω₀)) :
     (∫ ω₀, risk P (ωHat ω₀) ∂μ) - risk P ωStar ≤
       9600 * multiplierTerm (n := n) P (lam * r ^ 2) ωStar +
@@ -784,9 +791,9 @@ theorem IsIIDSample.thm_main_repaired_explicit {Ω : Type*} [MeasurableSpace Ω]
     exact (integrable_map_measure hU_meas.aestronglyMeasurable hlaw.aemeasurable).mp hmap
   have hU_eq_μ : (∫ ω₀, U (bundleSample X Y ω₀) ∂μ) = ∫ s, U s ∂Pn :=
     hlaw.integral_comp hU_meas.aestronglyMeasurable
-  have hU_nn : 0 ≤ ∫ ω₀, U (bundleSample X Y ω₀) ∂μ :=
-    integral_nonneg fun _ ↦ by dsimp [U]; positivity
-  have hle := expected_risk_sub_le_of_ae_bound hU_int_μ hU_nn (hERM.mono fun ω₀ hω₀ ↦
+  have hint_risk : Integrable (fun ω₀ ↦ risk P (ωHat ω₀)) μ :=
+    integrable_risk_comp_of_aemeasurable hX hY hmeas (hERM.mono fun _ h ↦ h.1)
+  have hle := expected_risk_sub_le_of_ae_bound hint_risk hU_int_μ (hERM.mono fun ω₀ hω₀ ↦
     risk_sub_le_three_add_fixedPoint_sq hOpt hX hY (s := bundleSample X Y ω₀) hω₀)
   have hU_split : ∫ s, U s ∂Pn =
       3 * (∫ s, (multFixedPoint P ωStar b s) ^ 2 ∂Pn) +
@@ -805,13 +812,14 @@ theorem thm_main_repaired_explicit {d n : ℕ}
     {ωStar : EuclideanSpace ℝ (Fin d)} (hOpt : IsOptimalPredictor P b ωStar)
     (hr : IsCovariateBounded P r) (hY : HasSquareIntegrableResponse P)
     {ωHat : (Fin n → EuclideanSpace ℝ (Fin d) × ℝ) → EuclideanSpace ℝ (Fin d)}
+    (hmeas : AEMeasurable ωHat (Measure.pi fun _ : Fin n ↦ P))
     (hERM : ∀ᵐ s ∂(Measure.pi fun _ : Fin n ↦ P),
       IsConstrainedERM (sampleCovariates s) (sampleResponses s) b (ωHat s)) :
     (∫ s, risk P (ωHat s) ∂(Measure.pi fun _ : Fin n ↦ P)) - risk P ωStar ≤
       9600 * multiplierTerm (n := n) P (lam * r ^ 2) ωStar +
         42000000 * (r ^ 2 * b ^ 2 * Real.log (2 * (min n d : ℝ)) / (n : ℝ)) +
         24 * (lam * r ^ 2 * b ^ 2 / (n : ℝ)) :=
-  (isIIDSample_pi P).thm_main_repaired_explicit hn hd hb hr_pos hlam hOpt hr hY hERM
+  (isIIDSample_pi P).thm_main_repaired_explicit hn hd hb hr_pos hlam hOpt hr hY hmeas hERM
 
 /-- **Universal-constant repaired constrained ERM upper bound** valid for all `n, d ≥ 1` with
 `log(2 * min n d)`. -/
@@ -822,6 +830,7 @@ theorem thm_main_repaired :
       ∀ {ωStar : EuclideanSpace ℝ (Fin d)}, IsOptimalPredictor P b ωStar →
       IsCovariateBounded P r → HasSquareIntegrableResponse P →
       ∀ {ωHat : (Fin n → EuclideanSpace ℝ (Fin d) × ℝ) → EuclideanSpace ℝ (Fin d)},
+      AEMeasurable ωHat (Measure.pi fun _ : Fin n ↦ P) →
       (∀ᵐ s ∂(Measure.pi fun _ : Fin n ↦ P),
         IsConstrainedERM (sampleCovariates s) (sampleResponses s) b (ωHat s)) →
       (∫ s, risk P (ωHat s) ∂(Measure.pi fun _ : Fin n ↦ P)) - risk P ωStar ≤
@@ -829,8 +838,8 @@ theorem thm_main_repaired :
           r ^ 2 * b ^ 2 * Real.log (2 * (min n d : ℝ)) / (n : ℝ) +
           lam * r ^ 2 * b ^ 2 / (n : ℝ)) := by
   refine ⟨42000000, by norm_num, fun {d n P _} hn hd {b r lam} hb hr_pos hlam
-    {ωStar} hOpt hr hY {ωHat} hERM ↦ ?_⟩
-  have hmain := thm_main_repaired_explicit hn hd hb hr_pos hlam hOpt hr hY hERM
+    {ωStar} hOpt hr hY {ωHat} hmeas hERM ↦ ?_⟩
+  have hmain := thm_main_repaired_explicit hn hd hb hr_pos hlam hOpt hr hY hmeas hERM
   have hm_nn := multiplierTerm_nonneg (n := n) P (by positivity : 0 ≤ lam * r ^ 2) ωStar
   have hmin1 : (1 : ℝ) ≤ (min n d : ℝ) := by exact_mod_cast le_min hn hd
   have hlog_nn : 0 ≤ Real.log (2 * (min n d : ℝ)) := Real.log_nonneg (by linarith)
@@ -848,15 +857,15 @@ theorem IsIIDSample.thm_main_repaired {Ω : Type*} [MeasurableSpace Ω] :
       ∀ {b r lam : ℝ}, 0 < b → 0 < r → 0 < lam →
       ∀ {ωStar : EuclideanSpace ℝ (Fin d)}, IsOptimalPredictor P b ωStar →
       IsCovariateBounded P r → HasSquareIntegrableResponse P →
-      ∀ {ωHat : Ω → EuclideanSpace ℝ (Fin d)},
+      ∀ {ωHat : Ω → EuclideanSpace ℝ (Fin d)}, AEMeasurable ωHat μ →
       (∀ᵐ ω₀ ∂μ, IsConstrainedERM (fun i ↦ X i ω₀) (fun i ↦ Y i ω₀) b (ωHat ω₀)) →
       (∫ ω₀, risk P (ωHat ω₀) ∂μ) - risk P ωStar ≤
         c * (multiplierTerm (n := n) P (lam * r ^ 2) ωStar +
           r ^ 2 * b ^ 2 * Real.log (2 * (min n d : ℝ)) / (n : ℝ) +
           lam * r ^ 2 * b ^ 2 / (n : ℝ)) := by
   refine ⟨42000000, by norm_num, fun {μ _ d n P _ X Y} hIID hn hd {b r lam} hb hr_pos hlam
-    {ωStar} hOpt hr hY {ωHat} hERM ↦ ?_⟩
-  have hmain := hIID.thm_main_repaired_explicit hn hd hb hr_pos hlam hOpt hr hY hERM
+    {ωStar} hOpt hr hY {ωHat} hmeas hERM ↦ ?_⟩
+  have hmain := hIID.thm_main_repaired_explicit hn hd hb hr_pos hlam hOpt hr hY hmeas hERM
   have hm_nn := multiplierTerm_nonneg (n := n) P (by positivity : 0 ≤ lam * r ^ 2) ωStar
   have hmin1 : (1 : ℝ) ≤ (min n d : ℝ) := by exact_mod_cast le_min hn hd
   have hlog_nn : 0 ≤ Real.log (2 * (min n d : ℝ)) := Real.log_nonneg (by linarith)
@@ -873,7 +882,7 @@ theorem IsIIDSample.thm_main_of_two_le_min {Ω : Type*} [MeasurableSpace Ω] {μ
     {b r lam : ℝ} (hb : 0 < b) (hr_pos : 0 < r) (hlam : 0 < lam)
     {ωStar : EuclideanSpace ℝ (Fin d)} (hOpt : IsOptimalPredictor P b ωStar)
     (hr : IsCovariateBounded P r) (hY : HasSquareIntegrableResponse P)
-    {ωHat : Ω → EuclideanSpace ℝ (Fin d)}
+    {ωHat : Ω → EuclideanSpace ℝ (Fin d)} (hmeas : AEMeasurable ωHat μ)
     (hERM : ∀ᵐ ω₀ ∂μ, IsConstrainedERM (fun i ↦ X i ω₀) (fun i ↦ Y i ω₀) b (ωHat ω₀)) :
     (∫ ω₀, risk P (ωHat ω₀) ∂μ) - risk P ωStar ≤
       9600 * multiplierTerm (n := n) P (lam * r ^ 2) ωStar +
@@ -891,7 +900,7 @@ theorem IsIIDSample.thm_main_of_two_le_min {Ω : Type*} [MeasurableSpace Ω] {μ
     (div_le_div_of_nonneg_right
       (mul_le_mul_of_nonneg_left hlog2 (by positivity : 0 ≤ r ^ 2 * b ^ 2))
       (Nat.cast_nonneg n)).trans_eq (by ring)
-  linarith [hIID.thm_main_repaired_explicit hn hd hb hr_pos hlam hOpt hr hY hERM]
+  linarith [hIID.thm_main_repaired_explicit hn hd hb hr_pos hlam hOpt hr hY hmeas hERM]
 
 /-- **Literal `log(min n d)` constrained ERM upper bound** on `Measure.pi (fun _ : Fin n ↦ P)`
 whenever `2 ≤ min n d`. -/
@@ -901,53 +910,143 @@ theorem thm_main_of_two_le_min {d n : ℕ}
     {ωStar : EuclideanSpace ℝ (Fin d)} (hOpt : IsOptimalPredictor P b ωStar)
     (hr : IsCovariateBounded P r) (hY : HasSquareIntegrableResponse P)
     {ωHat : (Fin n → EuclideanSpace ℝ (Fin d) × ℝ) → EuclideanSpace ℝ (Fin d)}
+    (hmeas : AEMeasurable ωHat (Measure.pi fun _ : Fin n ↦ P))
     (hERM : ∀ᵐ s ∂(Measure.pi fun _ : Fin n ↦ P),
       IsConstrainedERM (sampleCovariates s) (sampleResponses s) b (ωHat s)) :
     (∫ s, risk P (ωHat s) ∂(Measure.pi fun _ : Fin n ↦ P)) - risk P ωStar ≤
       9600 * multiplierTerm (n := n) P (lam * r ^ 2) ωStar +
         84000000 * (r ^ 2 * b ^ 2 * Real.log (min n d : ℝ) / (n : ℝ)) +
         24 * (lam * r ^ 2 * b ^ 2 / (n : ℝ)) :=
-  (isIIDSample_pi P).thm_main_of_two_le_min hmin hb hr_pos hlam hOpt hr hY hERM
+  (isIIDSample_pi P).thm_main_of_two_le_min hmin hb hr_pos hlam hOpt hr hY hmeas hERM
+
+/-- **Infimum form of the universal-constant repaired constrained ERM upper bound** matching
+Equation (10) (`⨅ lam > 0`) for all `n, d ≥ 1` with `log(2 * min n d)`. -/
+theorem thm_main_repaired_inf :
+    ∃ c > (0 : ℝ), ∀ {d n : ℕ}
+      {P : Measure (EuclideanSpace ℝ (Fin d) × ℝ)} [IsProbabilityMeasure P],
+      0 < n → 0 < d → ∀ {b r : ℝ}, 0 < b → 0 < r →
+      ∀ {ωStar : EuclideanSpace ℝ (Fin d)}, IsOptimalPredictor P b ωStar →
+      IsCovariateBounded P r → HasSquareIntegrableResponse P →
+      ∀ {ωHat : (Fin n → EuclideanSpace ℝ (Fin d) × ℝ) → EuclideanSpace ℝ (Fin d)},
+      AEMeasurable ωHat (Measure.pi fun _ : Fin n ↦ P) →
+      (∀ᵐ s ∂(Measure.pi fun _ : Fin n ↦ P),
+        IsConstrainedERM (sampleCovariates s) (sampleResponses s) b (ωHat s)) →
+      (∫ s, risk P (ωHat s) ∂(Measure.pi fun _ : Fin n ↦ P)) - risk P ωStar ≤
+        c * ((⨅ lam : {lam : ℝ // 0 < lam},
+            multiplierTerm (n := n) P (lam.1 * r ^ 2) ωStar +
+              lam.1 * r ^ 2 * b ^ 2 / (n : ℝ)) +
+          r ^ 2 * b ^ 2 * Real.log (2 * (min n d : ℝ)) / (n : ℝ)) := by
+  obtain ⟨c, hc_pos, hmain⟩ := thm_main_repaired
+  refine ⟨c, hc_pos, fun {d n P _} hn hd {b r} hb hr_pos {ωStar} hOpt hr hY {ωHat}
+    hmeas hERM ↦ ?_⟩
+  have hbdd : BddBelow (Set.range fun lam : {lam : ℝ // 0 < lam} ↦
+      multiplierTerm (n := n) P (lam.1 * r ^ 2) ωStar + lam.1 * r ^ 2 * b ^ 2 / (n : ℝ)) := by
+    refine ⟨0, ?_⟩
+    rintro _ ⟨lam, rfl⟩
+    have hm_nn := multiplierTerm_nonneg (n := n) P (mul_nonneg lam.2.le (sq_nonneg r)) ωStar
+    have hr_nn : 0 ≤ lam.1 * r ^ 2 * b ^ 2 / (n : ℝ) :=
+      div_nonneg (mul_nonneg (mul_nonneg lam.2.le (sq_nonneg r)) (sq_nonneg b)) (Nat.cast_nonneg n)
+    linarith
+  have hle : ∀ lam : {lam : ℝ // 0 < lam},
+      ((∫ s, risk P (ωHat s) ∂(Measure.pi fun _ : Fin n ↦ P)) - risk P ωStar) / c -
+        r ^ 2 * b ^ 2 * Real.log (2 * (min n d : ℝ)) / (n : ℝ) ≤
+      multiplierTerm (n := n) P (lam.1 * r ^ 2) ωStar + lam.1 * r ^ 2 * b ^ 2 / (n : ℝ) := by
+    intro lam
+    have hlam := hmain hn hd hb hr_pos lam.2 hOpt hr hY hmeas hERM
+    rw [sub_le_iff_le_add, div_le_iff₀ hc_pos]
+    nlinarith
+  have hinf := le_ciInf hle
+  rw [sub_le_iff_le_add, div_le_iff₀ hc_pos] at hinf
+  linarith
+
+/-- **Infimum form of the literal `log(min n d)` constrained ERM upper bound** whenever
+`2 ≤ min n d`. -/
+theorem thm_main_of_two_le_min_inf {d n : ℕ}
+    {P : Measure (EuclideanSpace ℝ (Fin d) × ℝ)} [IsProbabilityMeasure P]
+    (hmin : 2 ≤ min n d) {b r : ℝ} (hb : 0 < b) (hr_pos : 0 < r)
+    {ωStar : EuclideanSpace ℝ (Fin d)} (hOpt : IsOptimalPredictor P b ωStar)
+    (hr : IsCovariateBounded P r) (hY : HasSquareIntegrableResponse P)
+    {ωHat : (Fin n → EuclideanSpace ℝ (Fin d) × ℝ) → EuclideanSpace ℝ (Fin d)}
+    (hmeas : AEMeasurable ωHat (Measure.pi fun _ : Fin n ↦ P))
+    (hERM : ∀ᵐ s ∂(Measure.pi fun _ : Fin n ↦ P),
+      IsConstrainedERM (sampleCovariates s) (sampleResponses s) b (ωHat s)) :
+    (∫ s, risk P (ωHat s) ∂(Measure.pi fun _ : Fin n ↦ P)) - risk P ωStar ≤
+      9600 * (⨅ lam : {lam : ℝ // 0 < lam},
+          multiplierTerm (n := n) P (lam.1 * r ^ 2) ωStar +
+            lam.1 * r ^ 2 * b ^ 2 / (n : ℝ)) +
+        84000000 * (r ^ 2 * b ^ 2 * Real.log (min n d : ℝ) / (n : ℝ)) := by
+  have hbdd : BddBelow (Set.range fun lam : {lam : ℝ // 0 < lam} ↦
+      multiplierTerm (n := n) P (lam.1 * r ^ 2) ωStar + lam.1 * r ^ 2 * b ^ 2 / (n : ℝ)) := by
+    refine ⟨0, ?_⟩
+    rintro _ ⟨lam, rfl⟩
+    have hm_nn := multiplierTerm_nonneg (n := n) P (mul_nonneg lam.2.le (sq_nonneg r)) ωStar
+    have hr_nn : 0 ≤ lam.1 * r ^ 2 * b ^ 2 / (n : ℝ) :=
+      div_nonneg (mul_nonneg (mul_nonneg lam.2.le (sq_nonneg r)) (sq_nonneg b)) (Nat.cast_nonneg n)
+    linarith
+  have hle : ∀ lam : {lam : ℝ // 0 < lam},
+      ((∫ s, risk P (ωHat s) ∂(Measure.pi fun _ : Fin n ↦ P)) - risk P ωStar -
+        84000000 * (r ^ 2 * b ^ 2 * Real.log (min n d : ℝ) / (n : ℝ))) / 9600 ≤
+      multiplierTerm (n := n) P (lam.1 * r ^ 2) ωStar + lam.1 * r ^ 2 * b ^ 2 / (n : ℝ) := by
+    intro lam
+    have hlam := thm_main_of_two_le_min hmin hb hr_pos lam.2 hOpt hr hY hmeas hERM
+    have hr_nn : 0 ≤ lam.1 * r ^ 2 * b ^ 2 / (n : ℝ) :=
+      div_nonneg (mul_nonneg (mul_nonneg lam.2.le (sq_nonneg r)) (sq_nonneg b)) (Nat.cast_nonneg n)
+    rw [div_le_iff₀ (by norm_num)]
+    linarith
+  have hinf := le_ciInf hle
+  rw [div_le_iff₀ (by norm_num)] at hinf
+  linarith
 
 /-- **Dimension-free `1 / √n` slow-rate bound** for constrained least squares under
-`IsBoundedRegressionLaw P r m`, balancing `lam` at scale `((m + r * b) / (r * b)) * √n`. -/
+`IsBoundedRegressionLaw P r m`, balancing `lam` at scale `(m / (r * b)) * √n` (or sending
+`lam → 0⁺` when `m = 0`). -/
 theorem thm_main_slowRate {d n : ℕ}
     {P : Measure (EuclideanSpace ℝ (Fin d) × ℝ)} [IsProbabilityMeasure P]
     (hn : 0 < n) (hd : 0 < d) {b r m : ℝ} (hb : 0 < b) (hr_pos : 0 < r)
     {ωStar : EuclideanSpace ℝ (Fin d)} (hOpt : IsOptimalPredictor P b ωStar)
     (hLaw : IsBoundedRegressionLaw P r m)
     {ωHat : (Fin n → EuclideanSpace ℝ (Fin d) × ℝ) → EuclideanSpace ℝ (Fin d)}
+    (hmeas : AEMeasurable ωHat (Measure.pi fun _ : Fin n ↦ P))
     (hERM : ∀ᵐ s ∂(Measure.pi fun _ : Fin n ↦ P),
       IsConstrainedERM (sampleCovariates s) (sampleResponses s) b (ωHat s)) :
     (∫ s, risk P (ωHat s) ∂(Measure.pi fun _ : Fin n ↦ P)) - risk P ωStar ≤
-      9624 * (r * b * (m + r * b) / Real.sqrt n) +
+      9624 * (r * b * m / Real.sqrt n) +
         42000000 * (r ^ 2 * b ^ 2 * Real.log (2 * (min n d : ℝ)) / (n : ℝ)) := by
   have hm_nn : 0 ≤ m := hLaw.2.1
   have hY := hLaw.2.hasSquareIntegrableResponse
-  have hsqrt_pos : 0 < Real.sqrt n := Real.sqrt_pos.mpr (Nat.cast_pos.mpr hn)
-  have hmrb_pos : 0 < m + r * b := by positivity
-  let lam : ℝ := ((m + r * b) / (r * b)) * Real.sqrt n
-  have hlam : 0 < lam := by positivity
-  have hrisk_le : risk P ωStar ≤ (m + r * b) ^ 2 := by
-    have hae : ∀ᵐ z ∂P, (z.2 - ⟪ωStar, z.1⟫_ℝ) ^ 2 ≤ (m + r * b) ^ 2 := by
-      filter_upwards [hLaw.1.2, hLaw.2.2] with z hz_x hz_y
-      have hcs := (abs_real_inner_le_norm ωStar z.1).trans
-        (mul_le_mul (mem_ballConstraint_iff.mp hOpt.1) hz_x (norm_nonneg _) hb.le)
-      have habs : |z.2 - ⟪ωStar, z.1⟫_ℝ| ≤ m + r * b :=
-        (abs_sub _ _).trans (by linarith)
-      simpa only [sq_abs] using pow_le_pow_left₀ (abs_nonneg _) habs 2
-    refine (integral_mono_ae (integrable_sq_sub_inner hLaw.1 hY ωStar)
-      (integrable_const _) hae).trans ?_
-    simp
-  have hmult_le : multiplierTerm (n := n) P (lam * r ^ 2) ωStar ≤
-      r * b * (m + r * b) / Real.sqrt n := by
-    refine (multiplierTerm_le_sq_div_mul_risk hn hLaw.1 hY (by positivity) ωStar).trans ?_
-    refine (mul_le_mul_of_nonneg_left hrisk_le (by positivity)).trans_eq ?_
-    dsimp [lam]; field_simp [hr_pos.ne', hb.ne', hmrb_pos.ne', hsqrt_pos.ne']
-  have hreg_eq : lam * r ^ 2 * b ^ 2 / (n : ℝ) = r * b * (m + r * b) / Real.sqrt n := by
-    have hsq : Real.sqrt n ^ 2 = (n : ℝ) := Real.sq_sqrt (Nat.cast_nonneg n)
-    dsimp [lam]; field_simp [hr_pos.ne', hb.ne', hsqrt_pos.ne']; rw [hsq]
-  linarith [thm_main_repaired_explicit hn hd hb hr_pos hlam hOpt hLaw.1 hY hERM]
+  have hrisk_le : risk P ωStar ≤ m ^ 2 :=
+    risk_le_sq_of_isResponseBounded hb.le hLaw.2 hOpt
+  rcases eq_or_lt_of_le hm_nn with rfl | hm_pos
+  · let base : ℝ := 42000000 * (r ^ 2 * b ^ 2 * Real.log (2 * (min n d : ℝ)) / (n : ℝ))
+    have hrisk0 : risk P ωStar = 0 := le_antisymm (by simpa using hrisk_le) (risk_nonneg P ωStar)
+    have hseq : ∀ k : ℕ, (∫ s, risk P (ωHat s) ∂(Measure.pi fun _ : Fin n ↦ P)) - risk P ωStar ≤
+        base + 24 * (((k : ℝ) + 1)⁻¹ * r ^ 2 * b ^ 2 / (n : ℝ)) := fun k ↦ by
+      have hk : 0 < ((k : ℝ) + 1)⁻¹ := by positivity
+      have hm := multiplierTerm_le_sq_div_mul_risk hn hLaw.1 hY
+        (lam := ((k : ℝ) + 1)⁻¹ * r ^ 2) (by positivity) ωStar
+      rw [hrisk0, mul_zero] at hm
+      have hmain := thm_main_repaired_explicit hn hd hb hr_pos hk hOpt hLaw.1 hY hmeas hERM
+      dsimp [base]; linarith
+    have hlim : Tendsto (fun k : ℕ ↦ base + 24 * (((k : ℝ) + 1)⁻¹ * r ^ 2 * b ^ 2 / (n : ℝ)))
+        atTop (𝓝 base) := by
+      have hinv : Tendsto (fun k : ℕ ↦ ((k : ℝ) + 1)⁻¹) atTop (𝓝 0) :=
+        tendsto_inv_atTop_zero.comp (tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds)
+      simpa [base] using tendsto_const_nhds (x := base).add
+        (((hinv.mul_const (r ^ 2)).mul_const (b ^ 2)).div_const (n : ℝ) |>.const_mul 24)
+    have hle_base := le_of_tendsto_of_tendsto' tendsto_const_nhds hlim hseq
+    simpa [base] using hle_base
+  · have hsqrt_pos : 0 < Real.sqrt n := Real.sqrt_pos.mpr (Nat.cast_pos.mpr hn)
+    let lam : ℝ := (m / (r * b)) * Real.sqrt n
+    have hlam : 0 < lam := by positivity
+    have hmult_le : multiplierTerm (n := n) P (lam * r ^ 2) ωStar ≤
+        r * b * m / Real.sqrt n := by
+      refine (multiplierTerm_le_sq_div_mul_risk hn hLaw.1 hY (by positivity) ωStar).trans ?_
+      refine (mul_le_mul_of_nonneg_left hrisk_le (by positivity)).trans_eq ?_
+      dsimp [lam]; field_simp [hr_pos.ne', hb.ne', hm_pos.ne', hsqrt_pos.ne']
+    have hreg_eq : lam * r ^ 2 * b ^ 2 / (n : ℝ) = r * b * m / Real.sqrt n := by
+      have hsq : Real.sqrt n ^ 2 = (n : ℝ) := Real.sq_sqrt (Nat.cast_nonneg n)
+      dsimp [lam]; field_simp [hr_pos.ne', hb.ne', hsqrt_pos.ne']; rw [hsq]
+    linarith [thm_main_repaired_explicit hn hd hb hr_pos hlam hOpt hLaw.1 hY hmeas hERM]
 
 /-- **Fast-rate `d / n` bound** under almost-surely bounded noise `(noiseFunc ωStar z)^2 ≤ C_noise`,
 eliminating the `lam` remainder by sending `lam → 0⁺`. -/
@@ -958,6 +1057,7 @@ theorem thm_main_fastRate_of_noise_sq_le {d n : ℕ}
     (hr : IsCovariateBounded P r) (hY : HasSquareIntegrableResponse P)
     (hC : ∀ᵐ z ∂P, (noiseFunc ωStar z) ^ 2 ≤ C_noise)
     {ωHat : (Fin n → EuclideanSpace ℝ (Fin d) × ℝ) → EuclideanSpace ℝ (Fin d)}
+    (hmeas : AEMeasurable ωHat (Measure.pi fun _ : Fin n ↦ P))
     (hERM : ∀ᵐ s ∂(Measure.pi fun _ : Fin n ↦ P),
       IsConstrainedERM (sampleCovariates s) (sampleResponses s) b (ωHat s)) :
     (∫ s, risk P (ωHat s) ∂(Measure.pi fun _ : Fin n ↦ P)) - risk P ωStar ≤
@@ -970,7 +1070,7 @@ theorem thm_main_fastRate_of_noise_sq_le {d n : ℕ}
     have hk : 0 < ((k : ℝ) + 1)⁻¹ := by positivity
     have hm := multiplierTerm_le_mul_dim_div hn (hr.memLp_fst 2) hY
       (lam := ((k : ℝ) + 1)⁻¹ * r ^ 2) (by positivity) hC
-    have hmain := thm_main_repaired_explicit hn hd hb hr_pos hk hOpt hr hY hERM
+    have hmain := thm_main_repaired_explicit hn hd hb hr_pos hk hOpt hr hY hmeas hERM
     dsimp [base]; linarith
   have hlim : Tendsto (fun k : ℕ ↦ base + 24 * (((k : ℝ) + 1)⁻¹ * r ^ 2 * b ^ 2 / (n : ℝ)))
       atTop (𝓝 base) := by
@@ -1035,9 +1135,12 @@ theorem exists_counterexample_thm_main_at_min_eq_one {d n : ℕ}
         simp [ωStar, e₀, real_inner_smul_left, real_inner_smul_right, mul_comm]
       simp [noiseFunc_apply, z₁, hin]
     · simp [noiseFunc_apply, z₀]
-  have hrisk_star : risk P ωStar = 0 := le_antisymm
-    ((integral_mono_ae (integrable_sq_sub_inner hr hY ωStar) (integrable_const 0)
-      hnoise_zero).trans_eq (by simp)) (risk_nonneg P ωStar)
+  have hrisk_star : risk P ωStar = 0 := by
+    rw [← integral_noiseFunc_sq_eq_risk P ωStar]
+    exact le_antisymm
+      ((integral_mono_ae (integrable_sq_sub_inner hr hY ωStar) (integrable_const 0)
+        hnoise_zero).trans_eq (by simp))
+      (integral_nonneg fun _ ↦ sq_nonneg _)
   have hOpt : IsOptimalPredictor P b ωStar :=
     ⟨hStar, fun ω _ ↦ hrisk_star.symm ▸ risk_nonneg P ω⟩
   obtain ⟨ermSel, herm_meas, herm_is, herm_norm⟩ :=
@@ -1065,6 +1168,7 @@ theorem exists_counterexample_thm_main_at_min_eq_one {d n : ℕ}
           (fun _ ↦ r ^ 2 * b ^ 2) {z₁} := fun z hz ↦ by
         rw [mem_singleton_iff.mp hz]; dsimp [z₁]; rw [inner_zero_left]; ring
       rw [setIntegral_congr_fun (measurableSet_singleton z₁) heq, setIntegral_const, smul_eq_mul]
+    rw [risk_def]
     exact (mul_le_mul_of_nonneg_right hreal_z₁ (by positivity)).trans (hsing ▸ hset)
   have hPn_s₀ : (2⁻¹ : ℝ) ^ n ≤ Pn.real {s₀} := by
     have hP_z₀ : (2⁻¹ : ℝ≥0∞) ≤ P {z₀} := by

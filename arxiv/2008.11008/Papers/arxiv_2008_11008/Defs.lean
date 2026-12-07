@@ -3,8 +3,8 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Melanija Mitrovic, Mahouton Norbert
    Hounkonnou, Marian Alexandru Baroni, "Theory of constructive semigroups with apartness --
-   foundations, development and practice", arXiv:2008.11008 (v1),
-   https://arxiv.org/abs/2008.11008v1. Original paper copyright (c) 2020 the author(s), licensed
+   foundations, development and practice", arXiv:2008.11008 (v4),
+   https://arxiv.org/abs/2008.11008v4. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -25,7 +25,7 @@ import PaperLib.Meta.Linter.ForbidAxioms
 This module collects the core definitions and basic API lemmas for the formalization of
 Melanija Mitrović, Mahouton Norbert Hounkonnou, and Marian Alexandru Baroni,
 *Theory of Constructive Semigroups with Apartness -- Foundations, Development and Practice*
-(`arXiv:2008.11008v1`).
+(`arXiv:2008.11008v4`).
 
 All definitions are stated on canonical `Mathlib` and `PaperLib` carriers (`Semigroup`, `MulHom`,
 `Subsemigroup`, `Con`, `Setoid`, `Quotient`, `WithOne`, `Semigroup.IsTwoSidedIdeal`), and all API
@@ -50,7 +50,7 @@ lemmas are proved constructively without `Classical.choice` (`@[constructive_zf]
 
 ## Source correspondence
 
-* `8941-final.tex` (`arXiv:2008.11008v1`):
+* `8941-final.tex` (`arXiv:2008.11008v4`):
   - Section 2.1.1 (, lines 605--750): classical semigroup subset and relation defs.
   - Section 3.1 (, lines 1032--1330): apartness axioms `(Ap1)`--`(Ap5')`, mappings,
     distinguishing subsets, relation complements, co-quasiorders.

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ziqi Liu, "Finite Hyperfields of Order
-   $n\leq 5$", arXiv:2004.07241 (v1), https://arxiv.org/abs/2004.07241v1. Original paper copyright
+   $n\leq 5$", arXiv:2004.07241 (v5), https://arxiv.org/abs/2004.07241v5. Original paper copyright
    (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import Mathlib.FieldTheory.Finite.GaloisField
 # Classification of Finite Hyperfields of Orders 2, 3, and 4 (Sections 2.1–2.3)
 
 Formalizes Sections 2.1–2.3 of Ziqi Liu's *Finite Hyperfields of Order $n\leq 5$*
-(`arXiv:2004.07241v1`) under standard Lean axioms: `Proposition \ref{F2}` (`2` classes of
+(`arXiv:2004.07241v5`) under standard Lean axioms: `Proposition \ref{F2}` (`2` classes of
 order `2`), `Proposition \ref{F3}` & Diagram 1 (`5` classes of order `3`, Case 2.1 contradiction,
 and `𝔽₃ → 𝕎 ← 𝕊`, `𝔽₃ ↛ 𝕊`), and `Proposition \ref{F4}` & Diagram 2 (`7` classes of order `4`,
 Cases 3.2≃4.2 & 5≃6, invalid Cases 2/3.1/4.1, 12 morphisms & faces, and `(𝔽₂)^{↑4} ↛ (𝔽₂)^{↑^2 4}`).

@@ -1,8 +1,8 @@
 module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Rui Xiong, "Schur Polynomials through Lindström Gessel Viennot Lemma", arXiv:2003.09215 (v1),
-https://arxiv.org/abs/2003.09215v1. Original paper copyright (c) 2020 Rui Xiong, licensed under
+Rui Xiong, "Schur Polynomials through Lindström Gessel Viennot Lemma", arXiv:2003.09215 (v2),
+https://arxiv.org/abs/2003.09215v2. Original paper copyright (c) 2020 Rui Xiong, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
 and proofs translated and formalized in Lean 4; no endorsement by the original author is
@@ -18,7 +18,7 @@ public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Basic
 
 Formalization of Section 1 (Theorem 2 `JacobiTrudyidentity`, lines 71–105) and Section 3
 Step 1 (lines 179–192) of Rui Xiong, *Schur Polynomials through Lindström Gessel Viennot Lemma*
-(`arXiv:2003.09215v1`, `SchurPolynomialsThroughLGVLemma.tex`).
+(`arXiv:2003.09215v2`, `SchurPolynomialsThroughLGVLemma.tex`).
 
 ## Main declarations
 
@@ -49,7 +49,7 @@ Step 1 (lines 179–192) of Rui Xiong, *Schur Polynomials through Lindström Ges
 
 ## Formalization Notes
 
-* In `SchurPolynomialsThroughLGVLemma.tex` (`arXiv:2003.09215v1`),
+* In `SchurPolynomialsThroughLGVLemma.tex` (`arXiv:2003.09215v2`),
   Section 1 (Theorem 2 `JacobiTrudyidentity`, lines 80 and 101) writes the Jacobi–Trudi matrix entry
   as $h_{\lambda_i + i - j}$ instead of $h_{\lambda_i - i + j}$; with $a_k = (k, 1)$ and
   $b_l = (l + \lambda_{n+1-l}, n)$, the total path weight from $a_k$ to $b_l$ is

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mousumi Mandal, Dipak Kumar Pradhan,
-   "Symbolic powers in weighted oriented graphs", arXiv:2006.16748v1,
+   "Symbolic powers in weighted oriented graphs", arXiv:2006.16748v2,
    https://arxiv.org/abs/2006.16748. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Abel
 This module formalizes the two weighted 5-cycle orientations $D_1, D_2$ and the symbolic power
 decompositions, initial degrees $\alpha(I(D)^{(s)})$, and Waldschmidt constants
 $\widehat{\alpha}(I(D))$ for weighted oriented 1-clique sums of two odd cycles of equal length from
-Section 3 of `main.tex` (`arXiv:2006.16748v1`) under standard Lean
+Section 3 of `main.tex` (`arXiv:2006.16748v2`) under standard Lean
 axioms:
 
 1. **Distinguishing 5-cycle orientations**: $D_1$ with $I(D_1)^{(s)} = I(D_1)^s$ for all $s$, vs.
@@ -54,11 +54,11 @@ axioms:
 ## Source correspondence
 
 Corresponds to Section 3 (lines 468–581) of `main.tex`
-(`arXiv:2006.16748v1`): `\label{oddcycle.figure}` (lines 468–541) and `\label{clique-sym}`
-(lines 544–581).
+(`arXiv:2006.16748v2`): **Remark 3.11** (Figure 1, `main.tex:468-541`) and **Proposition 3.12**
+(`main.tex:544-581`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2006_16748
 
@@ -195,24 +195,26 @@ end LocalHelpers
 
 section FigureOne
 
-/-- The first weighted 5-cycle orientation `D₁`: directed cycle `0 → 1 → 2 → 3 → 4 → 0`. -/
+/-- **Remark 3.11** (Figure 1, `main.tex:468-541`): the first
+weighted 5-cycle orientation `D₁`: directed cycle `0 → 1 → 2 → 3 → 4 → 0`. -/
 def fig1Digraph1 : Digraph (Fin 5) where Adj i j := j = i + 1
 
 /-- Definitional unfolding of `fig1Digraph1`. -/
-lemma fig1Digraph1_def : fig1Digraph1 = ⟨fun i j : Fin 5 ↦ j = i + 1⟩ := rfl
+lemma fig1Digraph1_def : fig1Digraph1 = ⟨fun i j : Fin 5 ↦ j = i + 1⟩ := by rfl
 
 /-- Adjacency characterization of `fig1Digraph1`. -/
 @[simp, grind =]
 theorem fig1Digraph1_adj (i j : Fin 5) : fig1Digraph1.Adj i j ↔ j = i + 1 := Iff.rfl
 
-/-- The uniform weight profile `w(x) = 2` on `Fin 5` for `D₁`. -/
+/-- **Remark 3.11** (Figure 1, `main.tex:468-541`): the uniform weight
+profile `w(x) = 2` on `Fin 5` for `D₁`. -/
 def fig1Weight1 : Fin 5 → ℕ := fun _ ↦ 2
 
 /-- Definitional unfolding of `fig1Weight1`. -/
-lemma fig1Weight1_def : fig1Weight1 = fun _ : Fin 5 ↦ 2 := rfl
+lemma fig1Weight1_def : fig1Weight1 = fun _ : Fin 5 ↦ 2 := by rfl
 
-/-- The second weighted 5-cycle orientation `D₂` with arcs
-`(0, 1), (2, 1), (2, 3), (4, 3), (0, 4)`. -/
+/-- **Remark 3.11** (Figure 1, `main.tex:468-541`): the second weighted
+5-cycle orientation `D₂` with arcs `(0, 1), (2, 1), (2, 3), (4, 3), (0, 4)`. -/
 def fig1Digraph2 : Digraph (Fin 5) where
   Adj i j :=
     (i = 0 ∧ j = 1) ∨ (i = 2 ∧ j = 1) ∨ (i = 2 ∧ j = 3) ∨ (i = 4 ∧ j = 3) ∨ (i = 0 ∧ j = 4)
@@ -222,7 +224,7 @@ lemma fig1Digraph2_def :
     fig1Digraph2 =
       ⟨fun i j : Fin 5 ↦
         (i = 0 ∧ j = 1) ∨ (i = 2 ∧ j = 1) ∨ (i = 2 ∧ j = 3) ∨ (i = 4 ∧ j = 3) ∨
-          (i = 0 ∧ j = 4)⟩ := rfl
+          (i = 0 ∧ j = 4)⟩ := by rfl
 
 /-- Adjacency characterization of `fig1Digraph2`. -/
 @[simp, grind =]
@@ -231,11 +233,12 @@ theorem fig1Digraph2_adj (i j : Fin 5) :
       (i = 0 ∧ j = 1) ∨ (i = 2 ∧ j = 1) ∨ (i = 2 ∧ j = 3) ∨ (i = 4 ∧ j = 3) ∨
         (i = 0 ∧ j = 4) := Iff.rfl
 
-/-- The weight profile `![1, 2, 1, 2, 1]` on `Fin 5` for `D₂`. -/
+/-- **Remark 3.11** (Figure 1, `main.tex:468-541`): the weight profile
+`![1, 2, 1, 2, 1]` on `Fin 5` for `D₂`. -/
 def fig1Weight2 : Fin 5 → ℕ := ![1, 2, 1, 2, 1]
 
 /-- Definitional unfolding of `fig1Weight2`. -/
-lemma fig1Weight2_def : fig1Weight2 = ![1, 2, 1, 2, 1] := rfl
+lemma fig1Weight2_def : fig1Weight2 = ![1, 2, 1, 2, 1] := by rfl
 
 /-- `fig1Digraph1` is an orientation of `SimpleGraph.cycleGraph 5`. -/
 theorem fig1Digraph1_isOrientationOf :
@@ -247,7 +250,8 @@ theorem fig1Digraph1_isOrientationOf :
     fig1Digraph1_adj]
   fin_cases i <;> fin_cases j <;> decide
 
-/-- Over any commutative semiring `K`, `weightedEdgeIdeal K fig1Digraph1 fig1Weight1` is spanned by
+/-- **Remark 3.11** (Figure 1, `main.tex:468-541`): over any commutative
+semiring `K`, `weightedEdgeIdeal K fig1Digraph1 fig1Weight1` is spanned by
 `{X 0 * X 1 ^ 2, X 1 * X 2 ^ 2, X 2 * X 3 ^ 2, X 3 * X 4 ^ 2, X 4 * X 0 ^ 2}`. -/
 theorem weightedEdgeIdeal_fig1Digraph1 (K : Type*) [CommSemiring K] :
     MvPolynomial.weightedEdgeIdeal K fig1Digraph1 fig1Weight1 =
@@ -264,8 +268,9 @@ theorem weightedEdgeIdeal_fig1Digraph1 (K : Type*) [CommSemiring K] :
     exacts [⟨0, 1, rfl, rfl⟩, ⟨1, 2, rfl, rfl⟩, ⟨2, 3, rfl, rfl⟩,
       ⟨3, 4, rfl, rfl⟩, ⟨4, 0, rfl, rfl⟩]
 
-/-- Over any field `K`, every symbolic power of `weightedEdgeIdeal K fig1Digraph1 fig1Weight1`
-coincides with its ordinary power. -/
+/-- **Remark 3.11** (Figure 1, `main.tex:468-541`): over any field `K`,
+every symbolic power of `weightedEdgeIdeal K fig1Digraph1 fig1Weight1` coincides with its ordinary
+power. -/
 theorem symbolicPower_weightedEdgeIdeal_fig1Digraph1 {K : Type*} [Field K] (s : ℕ) :
     symbolicPower (MvPolynomial.weightedEdgeIdeal K fig1Digraph1 fig1Weight1) s =
       (MvPolynomial.weightedEdgeIdeal K fig1Digraph1 fig1Weight1) ^ s := by
@@ -316,7 +321,8 @@ theorem isSink_fig1Digraph2_of_mem :
   intro x hx w; rw [nonTrivialVertices_fig1Weight2] at hx
   rcases hx with rfl | rfl <;> fin_cases w <;> simp [fig1Digraph2_adj]
 
-/-- Over any commutative semiring `K`, `weightedEdgeIdeal K fig1Digraph2 fig1Weight2` is spanned by
+/-- **Remark 3.11** (Figure 1, `main.tex:468-541`): over any commutative
+semiring `K`, `weightedEdgeIdeal K fig1Digraph2 fig1Weight2` is spanned by
 `{X 0 * X 1 ^ 2, X 1 ^ 2 * X 2, X 2 * X 3 ^ 2, X 3 ^ 2 * X 4, X 0 * X 4}`. -/
 theorem weightedEdgeIdeal_fig1Digraph2 (K : Type*) [CommSemiring K] :
     MvPolynomial.weightedEdgeIdeal K fig1Digraph2 fig1Weight2 =
@@ -339,8 +345,9 @@ theorem weightedEdgeIdeal_fig1Digraph2 (K : Type*) [CommSemiring K] :
     exacts [⟨0, 1, by simp, rfl⟩, ⟨2, 1, by simp, by simp [mul_comm]⟩, ⟨2, 3, by simp, rfl⟩,
       ⟨4, 3, by simp, by simp [mul_comm]⟩, ⟨0, 4, by simp, by simp⟩]
 
-/-- Over any field `K`, `symbolicPower (weightedEdgeIdeal K fig1Digraph2 fig1Weight2) s` equals the
-ordinary power for `s ≤ 2`. -/
+/-- **Remark 3.11** (Figure 1, `main.tex:468-541`): over any field `K`,
+`symbolicPower (weightedEdgeIdeal K fig1Digraph2 fig1Weight2) s` equals the ordinary power for
+`s ≤ 2`. -/
 theorem symbolicPower_weightedEdgeIdeal_fig1Digraph2_le {K : Type*} [Field K] {s : ℕ}
     (hs : s ≤ 2) :
     symbolicPower (MvPolynomial.weightedEdgeIdeal K fig1Digraph2 fig1Weight2) s =
@@ -349,8 +356,9 @@ theorem symbolicPower_weightedEdgeIdeal_fig1Digraph2_le {K : Type*} [Field K] {s
     (isUnicyclicWithOddCycle_cycleGraph (by decide : 1 ≤ 2)) (fun x ↦ by fin_cases x <;> decide)
     isSink_fig1Digraph2_of_mem hs
 
-/-- Over any field `K`, `symbolicPower (weightedEdgeIdeal K fig1Digraph2 fig1Weight2) s` strictly
-contains `(weightedEdgeIdeal K fig1Digraph2 fig1Weight2) ^ s` for every `s ≥ 3`. -/
+/-- **Remark 3.11** (Figure 1, `main.tex:468-541`): over any field `K`,
+`symbolicPower (weightedEdgeIdeal K fig1Digraph2 fig1Weight2) s` strictly contains
+`(weightedEdgeIdeal K fig1Digraph2 fig1Weight2) ^ s` for every `s ≥ 3`. -/
 theorem symbolicPower_weightedEdgeIdeal_fig1Digraph2_ne_pow {K : Type*} [Field K] {s : ℕ}
     (hs : 3 ≤ s) :
     symbolicPower (MvPolynomial.weightedEdgeIdeal K fig1Digraph2 fig1Weight2) s ≠
@@ -408,8 +416,9 @@ end FigureOne
 
 section OddCycleCliqueSum
 
-/-- For a weighted orientation `D` of a 1-clique sum `G` of two odd cycles `C_{2n+1}` (`1 ≤ n`),
-positive weights `1 ≤ w x`, and sinks in `V^+`, $I(D)^{(k)} = I(D)^k$ for all $k \le n$. -/
+/-- **Proposition 3.12(1)** (`main.tex:544-564`): for a weighted
+orientation `D` of a 1-clique sum `G` of two odd cycles `C_{2n+1}` (`1 ≤ n`), positive weights
+`1 ≤ w x`, and sinks in `V^+`, $I(D)^{(k)} = I(D)^k$ for all $k \le n$. -/
 theorem symbolicPower_weightedEdgeIdeal_eq_pow_of_oddCycleCliqueSum_le {V K : Type*} [Field K]
     [Finite V] {D : Digraph V} {G : SimpleGraph V} (hDG : D.IsOrientationOf G) {n : ℕ}
     {c₁ c₂ : Fin (2 * n + 1) ↪ V} (hG : IsOddCycleCliqueSum G n c₁ c₂) {w : V → ℕ}
@@ -421,9 +430,9 @@ theorem symbolicPower_weightedEdgeIdeal_eq_pow_of_oddCycleCliqueSum_le {V K : Ty
     ← map_weightSubstitutionAlgHom_edgeIdeal_pow K hDG hsink k,
     symbolicPower_edgeIdeal_eq_pow_of_oddCycleCliqueSum_le hG hk]
 
-/-- For a weighted orientation `D` of a 1-clique sum `G` of two odd cycles `c₁, c₂`, positive
-weights `1 ≤ w x`, and sinks in `V^+`,
-$I(D)^{(n + 1)} = I(D)^{n + 1} + (c_{1,w}) + (c_{2,w})$. -/
+/-- **Proposition 3.12(1)** (`main.tex:544-564`): for a weighted orientation
+`D` of a 1-clique sum `G` of two odd cycles `c₁, c₂`, positive weights `1 ≤ w x`, and sinks in
+`V^+`, $I(D)^{(n + 1)} = I(D)^{n + 1} + (c_{1,w}) + (c_{2,w})$. -/
 theorem symbolicPower_weightedEdgeIdeal_succ_of_oddCycleCliqueSum {V K : Type*} [Field K]
     [Finite V] {D : Digraph V} {G : SimpleGraph V} (hDG : D.IsOrientationOf G) {n : ℕ}
     {c₁ c₂ : Fin (2 * n + 1) ↪ V} (hG : IsOddCycleCliqueSum G n c₁ c₂) {w : V → ℕ}
@@ -437,7 +446,8 @@ theorem symbolicPower_weightedEdgeIdeal_succ_of_oddCycleCliqueSum {V K : Type*} 
     map_weightSubstitutionAlgHom_edgeIdeal_pow K hDG hsink (n + 1),
     map_weightSubstitutionAlgHom_span_prod_X, map_weightSubstitutionAlgHom_span_prod_X]
 
-/-- **Symbolic power decomposition for weighted oriented 1-clique sums of two odd cycles.** -/
+/-- **Proposition 3.12(2)** (`main.tex:544-564`): symbolic power
+decomposition for weighted oriented 1-clique sums of two odd cycles. -/
 theorem symbolicPower_weightedEdgeIdeal_eq_iSup_of_oddCycleCliqueSum {V K : Type*} [Field K]
     [Finite V] {D : Digraph V} {G : SimpleGraph V} (hDG : D.IsOrientationOf G) {n : ℕ}
     {c₁ c₂ : Fin (2 * n + 1) ↪ V} (hG : IsOddCycleCliqueSum G n c₁ c₂) {w : V → ℕ}
@@ -454,8 +464,9 @@ theorem symbolicPower_weightedEdgeIdeal_eq_iSup_of_oddCycleCliqueSum {V K : Type
     map_weightSubstitutionAlgHom_edgeIdeal K hDG hsink, map_weightSubstitutionAlgHom_span_prod_X,
     map_weightSubstitutionAlgHom_span_prod_X]
 
-/-- Euclidean-division form of `symbolicPower_weightedEdgeIdeal_eq_iSup_of_oddCycleCliqueSum` for
-$s = k(n + 1) + r$ ($r \le n$). -/
+/-- **Proposition 3.12(2)** (`main.tex:544-564`): Euclidean-division form of
+`symbolicPower_weightedEdgeIdeal_eq_iSup_of_oddCycleCliqueSum` for $s = k(n + 1) + r$ ($r \le n$).
+-/
 theorem symbolicPower_weightedEdgeIdeal_eq_iSup_of_oddCycleCliqueSum_add {V K : Type*} [Field K]
     [Finite V] {D : Digraph V} {G : SimpleGraph V} (hDG : D.IsOrientationOf G) {n : ℕ}
     {c₁ c₂ : Fin (2 * n + 1) ↪ V} (hG : IsOddCycleCliqueSum G n c₁ c₂) {w : V → ℕ}
@@ -544,8 +555,9 @@ private lemma cliqueSum_disjoint_witness {V K : Type*} [Field K] {D : Digraph V}
     rw [hβ_deg, mul_comm 2 r, mul_comm (2 * n + 1) q]
     exact sub_mul_add_mul_odd (Nat.div_mul_le_self s (n + 1))⟩
 
-/-- General form of the initial degree formula on a weighted oriented 1-clique sum of two odd
-cycles when at least one cycle is disjoint from `nonTrivialVertices w`:
+/-- **Proposition 3.12(3)** (`main.tex:544-564`): general form of the
+initial degree formula on a weighted oriented 1-clique sum of two odd cycles when at least one
+cycle is disjoint from `nonTrivialVertices w`:
 $\alpha(I(D)^{(s)}) = 2s - \lfloor s / (n + 1) \rfloor$. -/
 theorem initialDegree_symbolicPower_weightedEdgeIdeal_of_oddCycleCliqueSum_disjoint {V K : Type*}
     [Field K] [Finite V] {D : Digraph V} {G : SimpleGraph V} (hDG : D.IsOrientationOf G)
@@ -558,15 +570,16 @@ theorem initialDegree_symbolicPower_weightedEdgeIdeal_of_oddCycleCliqueSum_disjo
   have hsym_mon :=
     isMonomialIdeal_symbolicPower (MvPolynomial.isMonomialIdeal_weightedEdgeIdeal K D w) s
   refine initialDegree_eq_iff hsym_mon ?_ ?_
-  · have hadj01 := cycleGraph_adj_add_one hG.1 0
+  · have hG' := isOddCycleCliqueSum_iff.mp hG
+    have hadj01 := cycleGraph_adj_add_one hG'.1 0
     rcases hdisj with hc₁ | hc₂
     · refine cliqueSum_disjoint_witness hDG c₁ hc₁
-        ((hG.2.2.2.2 _ _).mpr (Or.inl ⟨0, 1, by simpa using hadj01, rfl, rfl⟩)) ?_
+        ((hG'.2.2.2.2 _ _).mpr (Or.inl ⟨0, 1, by simpa using hadj01, rfl, rfl⟩)) ?_
       rw [symbolicPower_weightedEdgeIdeal_eq_iSup_of_oddCycleCliqueSum hDG hG hw hsink s]
       exact le_iSup₂_of_le (s / (n + 1), 0) (show s / (n + 1) + 0 ≤ s / (n + 1) by omega)
         (by rw [add_zero, pow_zero, mul_one])
     · refine cliqueSum_disjoint_witness hDG c₂ hc₂
-        ((hG.2.2.2.2 _ _).mpr (Or.inr ⟨0, 1, by simpa using hadj01, rfl, rfl⟩)) ?_
+        ((hG'.2.2.2.2 _ _).mpr (Or.inr ⟨0, 1, by simpa using hadj01, rfl, rfl⟩)) ?_
       rw [symbolicPower_weightedEdgeIdeal_eq_iSup_of_oddCycleCliqueSum hDG hG hw hsink s]
       exact le_iSup₂_of_le (0, s / (n + 1)) (show 0 + s / (n + 1) ≤ s / (n + 1) by omega)
         (by rw [zero_add, pow_zero, mul_one])
@@ -577,9 +590,9 @@ theorem initialDegree_symbolicPower_weightedEdgeIdeal_of_oddCycleCliqueSum_disjo
       sub_mul_add_mul_odd ((Nat.le_div_iff_mul_le (Nat.succ_pos n)).mp hpq_le)] at hdeg_le
     have hle : p + q ≤ s / (n + 1) := hpq_le; omega
 
-/-- **Initial degree of `symbolicPower (weightedEdgeIdeal K D w) s` on a 1-clique sum when
-precisely one odd cycle misses `V^+`**:
-$\alpha(I(D)^{(s)}) = 2s - \lfloor s / (n + 1) \rfloor$ for all $s \in \mathbb{N}$. -/
+/-- **Proposition 3.12(3)** (`main.tex:544-564`): initial degree of
+`symbolicPower (weightedEdgeIdeal K D w) s` on a 1-clique sum when precisely one odd cycle misses
+`V^+`: $\alpha(I(D)^{(s)}) = 2s - \lfloor s / (n + 1) \rfloor$ for all $s \in \mathbb{N}$. -/
 theorem initialDegree_symbolicPower_weightedEdgeIdeal_of_oddCycleCliqueSum_one_disjoint
     {V K : Type*} [Field K] [Finite V] {D : Digraph V} {G : SimpleGraph V}
     (hDG : D.IsOrientationOf G) {n : ℕ} {c₁ c₂ : Fin (2 * n + 1) ↪ V}
@@ -594,7 +607,8 @@ theorem initialDegree_symbolicPower_weightedEdgeIdeal_of_oddCycleCliqueSum_one_d
   initialDegree_symbolicPower_weightedEdgeIdeal_of_oddCycleCliqueSum_disjoint hDG hG hw hsink
     (hdisj.imp And.left And.left) s
 
-/-- **Waldschmidt constant of a weighted oriented 1-clique sum when one cycle misses `V^+`**:
+/-- **Proposition 3.12(3)** (`main.tex:544-564`): Waldschmidt constant of a
+weighted oriented 1-clique sum when one cycle misses `V^+`:
 $\widehat{\alpha}(I(D)) = (2n + 1) / (n + 1)$. -/
 theorem waldschmidtConstant_weightedEdgeIdeal_of_oddCycleCliqueSum_one_disjoint {V K : Type*}
     [Field K] [Finite V] {D : Digraph V} {G : SimpleGraph V} (hDG : D.IsOrientationOf G)
@@ -611,8 +625,9 @@ theorem waldschmidtConstant_weightedEdgeIdeal_of_oddCycleCliqueSum_one_disjoint 
     (K := K) hDG hG hw hsink hdisj
   simp_rw [hinit]; exact tendsto_two_mul_sub_div_atTop
 
-/-- **Initial degree of `symbolicPower (weightedEdgeIdeal K D w) s` on a 1-clique sum when both
-odd cycles meet `V^+`**: $\alpha(I(D)^{(s)}) = 2s$ for all $s \in \mathbb{N}$. -/
+/-- **Proposition 3.12(4)** (`main.tex:544-564`): initial degree of
+`symbolicPower (weightedEdgeIdeal K D w) s` on a 1-clique sum when both odd cycles meet `V^+`:
+$\alpha(I(D)^{(s)}) = 2s$ for all $s \in \mathbb{N}$. -/
 theorem initialDegree_symbolicPower_weightedEdgeIdeal_of_oddCycleCliqueSum_both_inter
     {V K : Type*} [Field K] [Finite V] {D : Digraph V} {G : SimpleGraph V}
     (hDG : D.IsOrientationOf G) {n : ℕ} {c₁ c₂ : Fin (2 * n + 1) ↪ V}
@@ -625,12 +640,13 @@ theorem initialDegree_symbolicPower_weightedEdgeIdeal_of_oddCycleCliqueSum_both_
   have hsym_mon :=
     isMonomialIdeal_symbolicPower (MvPolynomial.isMonomialIdeal_weightedEdgeIdeal K D w) s
   refine initialDegree_eq_iff hsym_mon ?_ ?_
-  · have hc₁_adj : ∀ i j : Fin (2 * n + 1),
+  · have hG' := isOddCycleCliqueSum_iff.mp hG
+    have hc₁_adj : ∀ i j : Fin (2 * n + 1),
         (SimpleGraph.cycleGraph (2 * n + 1)).Adj i j → G.Adj (c₁ i) (c₁ j) :=
-      fun i j hij ↦ (hG.2.2.2.2 _ _).mpr (Or.inl ⟨i, j, hij, rfl, rfl⟩)
-    obtain ⟨i₀, hi₀_not, hi₀1_not⟩ := exists_non_nonTrivial_adj_cycle hDG hsink hG.1 c₁ hc₁_adj
+      fun i j hij ↦ (hG'.2.2.2.2 _ _).mpr (Or.inl ⟨i, j, hij, rfl, rfl⟩)
+    obtain ⟨i₀, hi₀_not, hi₀1_not⟩ := exists_non_nonTrivial_adj_cycle hDG hsink hG'.1 c₁ hc₁_adj
     have hedge_mem := mem_weightedEdgeIdeal_of_adj_notMem (R := K) hDG
-      (hc₁_adj i₀ (i₀ + 1) (cycleGraph_adj_add_one hG.1 i₀)) hi₀_not hi₀1_not
+      (hc₁_adj i₀ (i₀ + 1) (cycleGraph_adj_add_one hG'.1 i₀)) hi₀_not hi₀1_not
     obtain ⟨β, hβ_eq, hβ_deg⟩ := degree_edge_pow_witness (K := K) (c₁ i₀) (c₁ (i₀ + 1)) s
     exact ⟨β, MvPolynomial.mem_monomialUpperSet_iff.mpr
       (pow_le_symbolicPower I s (hβ_eq ▸ Ideal.pow_mem_pow hedge_mem s)), hβ_deg⟩
@@ -641,7 +657,8 @@ theorem initialDegree_symbolicPower_weightedEdgeIdeal_of_oddCycleCliqueSum_both_
     rwa [add_assoc, ← Nat.add_mul p q (2 * (n + 1)),
       sub_mul_add_mul_even ((Nat.le_div_iff_mul_le (Nat.succ_pos n)).mp hpq_le)] at hdeg_le
 
-/-- **Waldschmidt constant of a weighted oriented 1-clique sum when both odd cycles meet `V^+`**:
+/-- **Proposition 3.12(4)** (`main.tex:544-564`): Waldschmidt constant of a
+weighted oriented 1-clique sum when both odd cycles meet `V^+`:
 $\widehat{\alpha}(I(D)) = 2$. -/
 theorem waldschmidtConstant_weightedEdgeIdeal_of_oddCycleCliqueSum_both_inter {V K : Type*}
     [Field K] [Finite V] {D : Digraph V} {G : SimpleGraph V} (hDG : D.IsOrientationOf G)
@@ -686,7 +703,7 @@ def witnessCliqueSumDigraph : Digraph (Fin 5) where
 lemma witnessCliqueSumDigraph_def :
     witnessCliqueSumDigraph = ⟨fun u v : Fin 5 ↦
       (u = 0 ∧ v = 1) ∨ (u = 0 ∧ v = 2) ∨ (u = 1 ∧ v = 2) ∨
-      (u = 0 ∧ v = 3) ∨ (u = 0 ∧ v = 4) ∨ (u = 3 ∧ v = 4)⟩ := rfl
+      (u = 0 ∧ v = 3) ∨ (u = 0 ∧ v = 4) ∨ (u = 3 ∧ v = 4)⟩ := by rfl
 
 /-- Adjacency characterization of `witnessCliqueSumDigraph`. -/
 @[simp, grind =]
@@ -709,6 +726,7 @@ private lemma witnessCliqueSum_isOrientation :
 private lemma witnessCliqueSum_isOddCycleCliqueSum :
     IsOddCycleCliqueSum witnessCliqueSumDigraph.toSimpleGraphInclusive 1
       witnessCliqueSumC₁ witnessCliqueSumC₂ := by
+  rw [isOddCycleCliqueSum_iff]
   refine ⟨le_rfl, rfl, fun i j h ↦ ?_, ?_, fun u v ↦ ?_⟩
   · change ![0, 1, 2] i = ![0, 3, 4] j at h; fin_cases i <;> fin_cases j <;> simp_all
   · ext x; simp only [Set.mem_union, Set.mem_range, Set.mem_univ, iff_true]
@@ -727,13 +745,13 @@ private lemma witnessCliqueSum_sink {w : Fin 5 → ℕ}
 def witnessCliqueSumWeight1 : Fin 5 → ℕ := ![1, 1, 1, 1, 2]
 
 /-- Definitional unfolding of `witnessCliqueSumWeight1`. -/
-lemma witnessCliqueSumWeight1_def : witnessCliqueSumWeight1 = ![1, 1, 1, 1, 2] := rfl
+lemma witnessCliqueSumWeight1_def : witnessCliqueSumWeight1 = ![1, 1, 1, 1, 2] := by rfl
 
 /-- Weight profile on `Fin 5` assigning nontrivial weight `2` to both sinks `2` and `4`. -/
 def witnessCliqueSumWeight2 : Fin 5 → ℕ := ![1, 1, 2, 1, 2]
 
 /-- Definitional unfolding of `witnessCliqueSumWeight2`. -/
-lemma witnessCliqueSumWeight2_def : witnessCliqueSumWeight2 = ![1, 1, 2, 1, 2] := rfl
+lemma witnessCliqueSumWeight2_def : witnessCliqueSumWeight2 = ![1, 1, 2, 1, 2] := by rfl
 
 /-- Joint non-vacuity benchmark over `ℚ` on a 5-vertex 1-clique sum of two triangles where only
 the second triangle meets `V^+ = {4}`. -/

@@ -7,7 +7,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Swapnil Yadav, Kazi Alam, K. A. Muttalib,
    Dong Wang, "Nonmonotonic confining potential and eigenvalue density transition for
-   generalized random matrix model", arXiv:2010.08856 (v1), https://arxiv.org/abs/2010.08856v1,
+   generalized random matrix model", arXiv:2010.08856 (v3), https://arxiv.org/abs/2010.08856v3,
    DOI: https://doi.org/10.1103/PhysRevE.103.042137. Original paper copyright (c) 2020 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -30,7 +30,7 @@ import TauCeti.MeasureTheory.Measure.WithDensity
 /-!
 # Laguerre $\beta$-Ensemble Equilibrium Density and Euler--Lagrange Proof
 
-Appendix A.1 (`betaensembles_version3.tex` lines 478--554, `arXiv:2010.08856v1`): Eq. (A2),
+Appendix A.1 (`betaensembles_version3.tex` lines 478--554, `arXiv:2010.08856v3`): Eq. (A2),
 normalization, $0^+$ $x^{-1/2}$ asymptotic, `marchenkoPastur 1`
 pushforward, Chebyshev/hyperbolic logarithmic integrals, and the Euler--Lagrange proof for $V(x)
 = 2x$, $\theta = 1$.

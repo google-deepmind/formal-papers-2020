@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2009.11727v2`
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Evolution of Coordination in Pairwise and Multi-player Interactions via
 Prior Commitments* by Ogbo Ndidi Bianca, Aiman Elgarig, and The Anh Han (`arXiv:2009.11727v2`,
 compiled source `Commitment_in_coordination_games.tex`).

@@ -60,7 +60,7 @@ Sections 1 and 2 of Dadush and Tiwari, *"On the Complexity of Branching Proofs"*
   - Section 2.5, Definition 2.13: Chvátal–Gomory Cut (`cgHalfspace`, `cgCut`, `cgCutList`).
 -/
 
-@[expose] public section
+public section
 
 open scoped Matrix
 
@@ -71,7 +71,7 @@ namespace Papers.arxiv_2006_04124
 section GeometryBasics
 
 /-- Real vector cast of an integer coordinate vector `a : Fin n → ℤ`. -/
-def intToReal {n : ℕ} (a : Fin n → ℤ) : Fin n → ℝ :=
+@[expose] def intToReal {n : ℕ} (a : Fin n → ℤ) : Fin n → ℝ :=
   fun i ↦ (a i : ℝ)
 
 /-- Definitional unfolding of `intToReal`. -/
@@ -113,7 +113,7 @@ lemma intToReal_smul {n : ℕ} (c : ℤ) (a : Fin n → ℤ) :
   simp
 
 /-- The $\ell_1$ norm $\|x\|_1 = \sum_{i=1}^n |x_i|$ on $\mathbb{R}^n$. -/
-def realL1Norm {n : ℕ} (x : Fin n → ℝ) : ℝ :=
+@[expose] def realL1Norm {n : ℕ} (x : Fin n → ℝ) : ℝ :=
   ∑ i : Fin n, |x i|
 
 /-- Definitional unfolding of `realL1Norm`. -/
@@ -127,7 +127,7 @@ lemma realL1Norm_nonneg {n : ℕ} (x : Fin n → ℝ) : 0 ≤ realL1Norm x :=
   Finset.sum_nonneg fun i _ ↦ abs_nonneg (x i)
 
 /-- The scaled $\ell_1$ ball $R \mathbb{B}_1^n = \{x \in \mathbb{R}^n : \|x\|_1 \le R\}$. -/
-def l1Ball (n : ℕ) (R : ℝ) : Set (Fin n → ℝ) :=
+@[expose] def l1Ball (n : ℕ) (R : ℝ) : Set (Fin n → ℝ) :=
   {x | realL1Norm x ≤ R}
 
 /-- Definitional unfolding of `l1Ball`. -/
@@ -142,7 +142,7 @@ lemma mem_l1Ball_iff {n : ℕ} {R : ℝ} {x : Fin n → ℝ} :
   Iff.rfl
 
 /-- Exact integer $\ell_\infty$ norm $\|a\|_\infty = \max_i |a_i|$ on $\mathbb{Z}^n$. -/
-def intLinfNorm {n : ℕ} (a : Fin n → ℤ) : ℕ :=
+@[expose] def intLinfNorm {n : ℕ} (a : Fin n → ℤ) : ℕ :=
   Finset.univ.sup fun i : Fin n ↦ (a i).natAbs
 
 /-- Definitional unfolding of `intLinfNorm`. -/
@@ -207,8 +207,8 @@ lemma abs_intToReal_dotProduct_le {n : ℕ} (a : Fin n → ℤ) (x : Fin n → �
     |intToReal a ⬝ᵥ x| ≤ (intLinfNorm a : ℝ) * realL1Norm x := by
   simpa [norm_intToReal_eq] using abs_dotProduct_le_norm_mul_realL1Norm (intToReal a) x
 
-/-- Halfspace $H_{a, b} = \{x \in \mathbb{R}^n : a \cdot x \le b\}$. -/
-def halfspace {n : ℕ} (a : Fin n → ℝ) (b : ℝ) : Set (Fin n → ℝ) :=
+/-- Definition 2.1: halfspace $H_{a, b} = \{x \in \mathbb{R}^n : a \cdot x \le b\}$. -/
+@[expose] def halfspace {n : ℕ} (a : Fin n → ℝ) (b : ℝ) : Set (Fin n → ℝ) :=
   {x | a ⬝ᵥ x ≤ b}
 
 /-- Definitional unfolding of `halfspace`. -/
@@ -241,8 +241,8 @@ lemma convex_halfspace {n : ℕ} (a : Fin n → ℝ) (b : ℝ) :
     _ = (u + v) * b := by ring
     _ = b := by rw [huv, one_mul]
 
-/-- Hyperplane $H^=_{a, b} = \{x \in \mathbb{R}^n : a \cdot x = b\}$. -/
-def hyperplane {n : ℕ} (a : Fin n → ℝ) (b : ℝ) : Set (Fin n → ℝ) :=
+/-- Definition 2.1: hyperplane $H^=_{a, b} = \{x \in \mathbb{R}^n : a \cdot x = b\}$. -/
+@[expose] def hyperplane {n : ℕ} (a : Fin n → ℝ) (b : ℝ) : Set (Fin n → ℝ) :=
   {x | a ⬝ᵥ x = b}
 
 /-- Definitional unfolding of `hyperplane`. -/
@@ -280,7 +280,7 @@ end GeometryBasics
 section SupportFunctions
 
 /-- Dot-product continuous linear functional on `Fin n → ℝ`. -/
-def dotDual {n : ℕ} (a : Fin n → ℝ) : StrongDual ℝ (Fin n → ℝ) :=
+@[expose] def dotDual {n : ℕ} (a : Fin n → ℝ) : StrongDual ℝ (Fin n → ℝ) :=
   { toFun := fun x ↦ a ⬝ᵥ x
     map_add' := fun x y ↦ dotProduct_add a x y
     map_smul' := fun c x ↦ by simp [dotProduct_smul, smul_eq_mul]
@@ -293,9 +293,10 @@ lemma dotDual_apply {n : ℕ} (a x : Fin n → ℝ) :
     dotDual a x = a ⬝ᵥ x :=
   rfl
 
-/-- Support function $h_K(a) = \sup_{x \in K} a \cdot x$ for $K \subseteq \mathbb{R}^n$.
-For nonempty compact $K$, this coincides with `ConvexBody.supportFun`. -/
-noncomputable def supportFun {n : ℕ} (K : Set (Fin n → ℝ)) (a : Fin n → ℝ) : ℝ :=
+/-- Definition 2.2: support function $h_K(a) = \sup_{x \in K} a \cdot x$ for
+$K \subseteq \mathbb{R}^n$. For nonempty compact $K$, this coincides with
+`ConvexBody.supportFun`. -/
+@[expose] noncomputable def supportFun {n : ℕ} (K : Set (Fin n → ℝ)) (a : Fin n → ℝ) : ℝ :=
   sSup ((fun x ↦ a ⬝ᵥ x) '' K)
 
 /-- Definitional unfolding of `supportFun`. -/
@@ -303,9 +304,10 @@ lemma supportFun_def {n : ℕ} (K : Set (Fin n → ℝ)) (a : Fin n → ℝ) :
     supportFun K a = sSup ((fun x ↦ a ⬝ᵥ x) '' K) :=
   rfl
 
-/-- Supporting hyperplane $H^=_K(a) = \{x \in \mathbb{R}^n : a \cdot x = h_K(a)\}$. -/
-noncomputable def supportingHyperplane {n : ℕ} (K : Set (Fin n → ℝ)) (a : Fin n → ℝ) :
-    Set (Fin n → ℝ) :=
+/-- Definition 2.2: supporting hyperplane
+$H^=_K(a) = \{x \in \mathbb{R}^n : a \cdot x = h_K(a)\}$. -/
+@[expose] noncomputable def supportingHyperplane {n : ℕ} (K : Set (Fin n → ℝ))
+    (a : Fin n → ℝ) : Set (Fin n → ℝ) :=
   hyperplane a (supportFun K a)
 
 /-- Definitional unfolding of `supportingHyperplane`. -/
@@ -319,8 +321,9 @@ lemma mem_supportingHyperplane_iff {n : ℕ} {K : Set (Fin n → ℝ)} {a x : Fi
     x ∈ supportingHyperplane K a ↔ a ⬝ᵥ x = supportFun K a :=
   Iff.rfl
 
-/-- Supporting face $F_K(a) = K \cap H^=_K(a)$ of maximizers of $a \cdot x$ on $K$. -/
-noncomputable def supportFace {n : ℕ} (K : Set (Fin n → ℝ)) (a : Fin n → ℝ) :
+/-- Definition 2.2: supporting face $F_K(a) = K \cap H^=_K(a)$ of maximizers of $a \cdot x$ on
+$K$. -/
+@[expose] noncomputable def supportFace {n : ℕ} (K : Set (Fin n → ℝ)) (a : Fin n → ℝ) :
     Set (Fin n → ℝ) :=
   K ∩ supportingHyperplane K a
 
@@ -407,9 +410,10 @@ end SupportFunctions
 
 section BitSizes
 
-/-- Binary bit-size of a rational number $r = p / q$ in lowest terms ($q > 0$):
+/-- Definition 2.3: binary bit-size of a rational number $r = p / q$ in
+lowest terms ($q > 0$):
 $\langle r \rangle = 1 + \lceil \log_2(|p| + 1) \rceil + \lceil \log_2(q + 1) \rceil$. -/
-def ratBitSize (r : ℚ) : ℕ :=
+@[expose] def ratBitSize (r : ℚ) : ℕ :=
   1 + r.num.natAbs.size + r.den.size
 
 /-- Definitional unfolding of `ratBitSize`. -/
@@ -467,9 +471,9 @@ lemma abs_rat_lt_two_pow_ratBitSize (r : ℚ) :
         · rw [ratBitSize_def]
           omega
 
-/-- Binary bit-size of a rational vector $c \in \mathbb{Q}^n$:
-$\langle c \rangle = n + \sum_{i=1}^n \langle c_i \rangle$. -/
-def vecBitSize {n : ℕ} (c : Fin n → ℚ) : ℕ :=
+/-- Definition 2.3: binary bit-size of a rational vector
+$c \in \mathbb{Q}^n$: $\langle c \rangle = n + \sum_{i=1}^n \langle c_i \rangle$. -/
+@[expose] def vecBitSize {n : ℕ} (c : Fin n → ℚ) : ℕ :=
   n + ∑ i : Fin n, ratBitSize (c i)
 
 /-- Definitional unfolding of `vecBitSize`. -/
@@ -477,9 +481,10 @@ lemma vecBitSize_def {n : ℕ} (c : Fin n → ℚ) :
     vecBitSize c = n + ∑ i : Fin n, ratBitSize (c i) :=
   rfl
 
-/-- Binary bit-size of a rational matrix $A \in \mathbb{Q}^{m \times n}$:
+/-- Definition 2.3: binary bit-size of a rational matrix
+$A \in \mathbb{Q}^{m \times n}$:
 $\langle A \rangle = m n + \sum_{i=1}^m \sum_{j=1}^n \langle A_{ij} \rangle$. -/
-def matBitSize {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℚ) : ℕ :=
+@[expose] def matBitSize {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℚ) : ℕ :=
   m * n + ∑ i : Fin m, ∑ j : Fin n, ratBitSize (A i j)
 
 /-- Definitional unfolding of `matBitSize`. -/
@@ -489,7 +494,7 @@ lemma matBitSize_def {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℚ) :
 
 /-- Binary bit-size of an integer inequality $a \cdot x \le b$ ($a \in \mathbb{Z}^n$,
 $b \in \mathbb{Z}$). -/
-def intIneqBitSize {n : ℕ} (a : Fin n → ℤ) (b : ℤ) : ℕ :=
+@[expose] def intIneqBitSize {n : ℕ} (a : Fin n → ℤ) (b : ℤ) : ℕ :=
   vecBitSize (fun i ↦ (a i : ℚ)) + ratBitSize (b : ℚ)
 
 /-- Definitional unfolding of `intIneqBitSize`. -/
@@ -528,9 +533,9 @@ end BitSizes
 
 section BranchingProofs
 
-/-- A general branching proof tree in $\mathbb{R}^n$: each internal node specifies an integer
-disjunction $a \cdot x \le b$ (left child) or $a \cdot x \ge b + 1$, i.e. $-a \cdot x \le -b - 1$
-(right child), and leaves carry no children. -/
+/-- Definition 2.4: a general branching proof tree in $\mathbb{R}^n$: each internal node specifies
+an integer disjunction $a \cdot x \le b$ (left child) or $a \cdot x \ge b + 1$, i.e.
+$-a \cdot x \le -b - 1$ (right child), and leaves carry no children. -/
 inductive BranchingTree (n : ℕ) : Type
   | leaf : BranchingTree n
   | branch (a : Fin n → ℤ) (b : ℤ) (left right : BranchingTree n) : BranchingTree n
@@ -538,7 +543,7 @@ inductive BranchingTree (n : ℕ) : Type
 namespace BranchingTree
 
 /-- Number of nodes $|\mathcal{T}|$ in a branching tree. -/
-def size {n : ℕ} : BranchingTree n → ℕ
+@[expose] def size {n : ℕ} : BranchingTree n → ℕ
   | leaf => 1
   | branch _ _ l r => 1 + l.size + r.size
 
@@ -551,7 +556,7 @@ lemma one_le_size {n : ℕ} (T : BranchingTree n) : 1 ≤ T.size := by
       omega
 
 /-- List of all edge labels `(a_e, b_e)` in `T`. -/
-def edgeLabels {n : ℕ} : BranchingTree n → List ((Fin n → ℤ) × ℤ)
+@[expose] def edgeLabels {n : ℕ} : BranchingTree n → List ((Fin n → ℤ) × ℤ)
   | leaf => []
   | branch a b l r => (a, b) :: (-a, -b - 1) :: (l.edgeLabels ++ r.edgeLabels)
 
@@ -568,7 +573,7 @@ lemma edgeLabels_length {n : ℕ} (T : BranchingTree n) :
 
 /-- Validity of a branching tree `T` as an infeasibility proof for `K : Set (Fin n → ℝ)`:
 every leaf has empty continuous relaxation $K_v = \emptyset$. -/
-def IsProofFor {n : ℕ} (K : Set (Fin n → ℝ)) : BranchingTree n → Prop
+@[expose] def IsProofFor {n : ℕ} (K : Set (Fin n → ℝ)) : BranchingTree n → Prop
   | leaf => K = ∅
   | branch a b l r =>
       l.IsProofFor (K ∩ halfspace (intToReal a) (b : ℝ)) ∧
@@ -584,9 +589,10 @@ lemma IsProofFor.mono {n : ℕ} {K₁ K₂ : Set (Fin n → ℝ)} (hsub : K₁ �
       exact ⟨ihl (Set.inter_subset_inter_left _ hsub) hT.1,
         ihr (Set.inter_subset_inter_left _ hsub) hT.2⟩
 
-/-- Bit-size $\langle \mathcal{T} \rangle$ of a branching proof tree: number of nodes plus number
-of edges plus sum of edge-label bit-sizes and internal-node disjunction bit-sizes. -/
-def bitSize {n : ℕ} : BranchingTree n → ℕ
+/-- Definition 2.3: bit-size $\langle \mathcal{T} \rangle$ of a branching
+proof tree: number of nodes plus number of edges plus sum of edge-label bit-sizes and
+internal-node disjunction bit-sizes. -/
+@[expose] def bitSize {n : ℕ} : BranchingTree n → ℕ
   | leaf => 1
   | branch a b l r =>
       1 + 2 + intIneqBitSize a b + intIneqBitSize a b + intIneqBitSize (-a) (-b - 1) +
@@ -627,10 +633,11 @@ theorem disjoint_intPoints_of_isProofFor {n : ℕ} {K : Set (Fin n → ℝ)}
 
 end BranchingTree
 
-/-- A certified branching proof tree for a rational polyhedron $K = \{x \in \mathbb{R}^n :
-C x \le d\}$ ($C \in \mathbb{Q}^{r \times n}$, $d \in \mathbb{Q}^r$), parameterized by the
-current path depth `depth : ℕ`: each leaf carries nonnegative rational Farkas multipliers
-$\lambda_1 \in \mathbb{Q}^r_{\ge 0}$ and $\lambda_2 \in \mathbb{Q}^{\mathrm{depth}}_{\ge 0}$. -/
+/-- Definition 2.5: a certified branching proof tree for a rational polyhedron
+$K = \{x \in \mathbb{R}^n : C x \le d\}$ ($C \in \mathbb{Q}^{r \times n}$, $d \in \mathbb{Q}^r$),
+parameterized by the current path depth `depth : ℕ`: each leaf carries nonnegative rational
+Farkas multipliers $\lambda_1 \in \mathbb{Q}^r_{\ge 0}$ and
+$\lambda_2 \in \mathbb{Q}^{\mathrm{depth}}_{\ge 0}$. -/
 inductive CertifiedBranchingTree (n r : ℕ) : ℕ → Type
   | leaf {depth : ℕ} (lam₁ : Fin r → ℚ) (lam₂ : Fin depth → ℚ) :
       CertifiedBranchingTree n r depth
@@ -641,7 +648,7 @@ inductive CertifiedBranchingTree (n r : ℕ) : ℕ → Type
 namespace CertifiedBranchingTree
 
 /-- Number of nodes $|\mathcal{T}|$ in a certified branching tree. -/
-def size {n r depth : ℕ} : CertifiedBranchingTree n r depth → ℕ
+@[expose] def size {n r depth : ℕ} : CertifiedBranchingTree n r depth → ℕ
   | leaf _ _ => 1
   | branch _ _ l r => 1 + l.size + r.size
 
@@ -655,7 +662,7 @@ lemma one_le_size {n r depth : ℕ} (T : CertifiedBranchingTree n r depth) : 1 �
 
 /-- Validity of a certified branching tree for $C x \le d$, tracking the accumulated path
 inequality matrix `A : Matrix (Fin depth) (Fin n) ℤ` and RHS `rhs : Fin depth → ℤ`. -/
-def IsProofForAux {n r : ℕ} (C : Matrix (Fin r) (Fin n) ℚ) (d : Fin r → ℚ) :
+@[expose] def IsProofForAux {n r : ℕ} (C : Matrix (Fin r) (Fin n) ℚ) (d : Fin r → ℚ) :
     ∀ {depth : ℕ}, Matrix (Fin depth) (Fin n) ℤ → (Fin depth → ℤ) →
       CertifiedBranchingTree n r depth → Prop
   | _, A, rhs, leaf lam₁ lam₂ =>
@@ -671,42 +678,43 @@ def IsProofForAux {n r : ℕ} (C : Matrix (Fin r) (Fin n) ℚ) (d : Fin r → �
       IsProofForAux C d A_l rhs_l l ∧ IsProofForAux C d A_r rhs_r r
 
 /-- Validity of a root certified branching tree for $C x \le d$. -/
-def IsProofFor {n r : ℕ} (C : Matrix (Fin r) (Fin n) ℚ) (d : Fin r → ℚ)
+@[expose] def IsProofFor {n r : ℕ} (C : Matrix (Fin r) (Fin n) ℚ) (d : Fin r → ℚ)
     (T : CertifiedBranchingTree n r 0) : Prop :=
   IsProofForAux C d (Matrix.of ![]) ![] T
 
 /-- Every certified branching tree yields an underlying `BranchingTree`. -/
-def toBranchingTree {n r depth : ℕ} : CertifiedBranchingTree n r depth → BranchingTree n
+@[expose] def toBranchingTree {n r depth : ℕ} :
+    CertifiedBranchingTree n r depth → BranchingTree n
   | leaf _ _ => .leaf
   | branch a b l r => .branch a b l.toBranchingTree r.toBranchingTree
 
 /-- Active (sparse) bit-size of a leaf's Farkas certificate, summing `ratBitSize` over the
 nonzero multipliers of $\lambda_1$ and $\lambda_2$. -/
-def activeCertBitSize {r depth : ℕ} (lam₁ : Fin r → ℚ) (lam₂ : Fin depth → ℚ) : ℕ :=
+@[expose] def activeCertBitSize {r depth : ℕ} (lam₁ : Fin r → ℚ) (lam₂ : Fin depth → ℚ) : ℕ :=
   (∑ i : Fin r, if lam₁ i = 0 then 0 else ratBitSize (lam₁ i)) +
     (∑ j : Fin depth, if lam₂ j = 0 then 0 else ratBitSize (lam₂ j))
 
 /-- Full dense bit-size of a leaf's Farkas certificate $\langle \lambda_1 \rangle +
 \langle \lambda_2 \rangle$. -/
-def denseCertBitSize {r depth : ℕ} (lam₁ : Fin r → ℚ) (lam₂ : Fin depth → ℚ) : ℕ :=
+@[expose] def denseCertBitSize {r depth : ℕ} (lam₁ : Fin r → ℚ) (lam₂ : Fin depth → ℚ) : ℕ :=
   vecBitSize lam₁ + vecBitSize lam₂
 
 /-- Bit-size of a certified branching tree counting active (nonzero) Farkas multipliers. -/
-def sparseBitSize {n r depth : ℕ} : CertifiedBranchingTree n r depth → ℕ
+@[expose] def sparseBitSize {n r depth : ℕ} : CertifiedBranchingTree n r depth → ℕ
   | leaf lam₁ lam₂ => 1 + activeCertBitSize lam₁ lam₂
   | branch a b l r =>
       1 + 2 + intIneqBitSize a b + intIneqBitSize a b + intIneqBitSize (-a) (-b - 1) +
         l.sparseBitSize + r.sparseBitSize
 
 /-- Bit-size of a certified branching tree counting full dense Farkas vectors. -/
-def denseBitSize {n r depth : ℕ} : CertifiedBranchingTree n r depth → ℕ
+@[expose] def denseBitSize {n r depth : ℕ} : CertifiedBranchingTree n r depth → ℕ
   | leaf lam₁ lam₂ => 1 + denseCertBitSize lam₁ lam₂
   | branch a b l r =>
       1 + 2 + intIneqBitSize a b + intIneqBitSize a b + intIneqBitSize (-a) (-b - 1) +
         l.denseBitSize + r.denseBitSize
 
 /-- Sum of leaf depths in a certified branching tree. -/
-def leafDepthSum {n r depth : ℕ} : CertifiedBranchingTree n r depth → ℕ
+@[expose] def leafDepthSum {n r depth : ℕ} : CertifiedBranchingTree n r depth → ℕ
   | leaf _ _ => depth
   | branch _ _ l r => l.leafDepthSum + r.leafDepthSum
 
@@ -747,13 +755,48 @@ lemma denseBitSize_le_sparseBitSize_add {n r depth : ℕ}
         ring
       omega
 
+/-- Index-inclusive sparse bit-size of a leaf's Farkas certificate, summing
+`Nat.size (idx + 1) + ratBitSize val` over the nonzero multipliers of $\lambda_1$ and
+$\lambda_2$. -/
+@[expose] def indexedActiveCertBitSize {r depth : ℕ} (lam₁ : Fin r → ℚ)
+    (lam₂ : Fin depth → ℚ) : ℕ :=
+  (∑ i : Fin r, if lam₁ i = 0 then 0 else (i.1 + 1).size + ratBitSize (lam₁ i)) +
+    (∑ j : Fin depth, if lam₂ j = 0 then 0 else (j.1 + 1).size + ratBitSize (lam₂ j))
+
+/-- Bit-size of a certified branching tree counting active (nonzero) Farkas multipliers together
+with their coordinate index bit-lengths. -/
+@[expose] def indexedSparseBitSize {n r depth : ℕ} : CertifiedBranchingTree n r depth → ℕ
+  | leaf lam₁ lam₂ => 1 + indexedActiveCertBitSize lam₁ lam₂
+  | branch a b l r =>
+      1 + 2 + intIneqBitSize a b + intIneqBitSize a b + intIneqBitSize (-a) (-b - 1) +
+        l.indexedSparseBitSize + r.indexedSparseBitSize
+
+/-- `sparseBitSize` is bounded above by `indexedSparseBitSize`. -/
+lemma sparseBitSize_le_indexedSparseBitSize {n r depth : ℕ}
+    (T : CertifiedBranchingTree n r depth) :
+    T.sparseBitSize ≤ T.indexedSparseBitSize := by
+  induction T with
+  | leaf lam₁ lam₂ =>
+      simp only [sparseBitSize, indexedSparseBitSize, activeCertBitSize,
+        indexedActiveCertBitSize]
+      have h1 : ∀ {d : ℕ} (v : Fin d → ℚ),
+          (∑ i : Fin d, if v i = 0 then 0 else ratBitSize (v i)) ≤
+            ∑ i : Fin d, if v i = 0 then 0 else (i.1 + 1).size + ratBitSize (v i) := by
+        intro d v
+        refine Finset.sum_le_sum fun i _ ↦ ?_
+        split_ifs <;> omega
+      exact Nat.add_le_add_left (Nat.add_le_add (h1 lam₁) (h1 lam₂)) 1
+  | branch a b l rt ihl ihr =>
+      simp only [sparseBitSize, indexedSparseBitSize]
+      omega
+
 end CertifiedBranchingTree
 
-/-- An enumerative branching proof tree in $\mathbb{R}^n$: each node $v$ is labeled with
-$(a_v, l_v, u_v) \in \mathbb{Z}^n \times \mathbb{Q} \times \mathbb{Q}$. An `emptyLeaf` terminates
-immediately when $K_v = \emptyset$; an internal/interval `node` branches on every integer
-$b \in \mathbb{Z} \cap [l_v, u_v]$, indexed by `Fin (⌊u⌋ + 1 - ⌈l⌉).toNat` (which is empty,
-making the node a leaf, whenever $\lfloor u_v \rfloor < l_v$). -/
+/-- Definition 2.6: an enumerative branching proof tree in $\mathbb{R}^n$: each node $v$ is
+labeled with $(a_v, l_v, u_v) \in \mathbb{Z}^n \times \mathbb{Q} \times \mathbb{Q}$. An
+`emptyLeaf` terminates immediately when $K_v = \emptyset$; an internal/interval `node` branches on
+every integer $b \in \mathbb{Z} \cap [l_v, u_v]$, indexed by `Fin (⌊u⌋ + 1 - ⌈l⌉).toNat` (which is
+empty, making the node a leaf, whenever $\lfloor u_v \rfloor < l_v$). -/
 inductive EnumBranchingTree (n : ℕ) : Type
   | emptyLeaf (a : Fin n → ℤ) (l u : ℚ) : EnumBranchingTree n
   | node (a : Fin n → ℤ) (l u : ℚ)
@@ -762,7 +805,7 @@ inductive EnumBranchingTree (n : ℕ) : Type
 namespace EnumBranchingTree
 
 /-- Number of nodes $|\mathcal{T}|$ in an enumerative branching tree. -/
-def size {n : ℕ} : EnumBranchingTree n → ℕ
+@[expose] def size {n : ℕ} : EnumBranchingTree n → ℕ
   | emptyLeaf _ _ _ => 1
   | node _ _ _ children => 1 + ∑ i, (children i).size
 
@@ -773,7 +816,7 @@ lemma one_le_size {n : ℕ} (T : EnumBranchingTree n) : 1 ≤ T.size := by
   | node _ _ _ _ => simp [size]
 
 /-- Integer child value associated with index `i : Fin (⌊u⌋ + 1 - ⌈l⌉).toNat`. -/
-def childVal (l : ℚ) (i : ℕ) : ℤ :=
+@[expose] def childVal (l : ℚ) (i : ℕ) : ℤ :=
   ⌈l⌉ + (i : ℤ)
 
 /-- Every integer $b \in \mathbb{Z}$ with $l \le b \le u$ is realized by a unique child index. -/
@@ -788,7 +831,7 @@ lemma exists_childIdx_of_between {l u : ℚ} {b : ℤ} (hl : l ≤ (b : ℚ)) (h
   omega
 
 /-- Validity of an enumerative branching tree `T` for `K : Set (Fin n → ℝ)`. -/
-def IsProofFor {n : ℕ} (K : Set (Fin n → ℝ)) : EnumBranchingTree n → Prop
+@[expose] def IsProofFor {n : ℕ} (K : Set (Fin n → ℝ)) : EnumBranchingTree n → Prop
   | emptyLeaf a l u =>
       K = ∅ ∧ ∀ x ∈ K, (l : ℝ) ≤ intToReal a ⬝ᵥ x ∧ intToReal a ⬝ᵥ x ≤ (u : ℝ)
   | node a l u children =>
@@ -811,7 +854,7 @@ lemma IsProofFor.mono {n : ℕ} {K₁ K₂ : Set (Fin n → ℝ)} (hsub : K₁ �
 /-- Bit-size $\langle \mathcal{T} \rangle$ of an enumerative branching tree: number of nodes plus
 number of edges plus sum of node-label bit-sizes $\langle a_v, l_v, u_v \rangle$ and outgoing
 edge-label bit-sizes $\langle a_v, b \rangle$ for each child value $b$. -/
-def bitSize {n : ℕ} : EnumBranchingTree n → ℕ
+@[expose] def bitSize {n : ℕ} : EnumBranchingTree n → ℕ
   | emptyLeaf a l u => 1 + vecBitSize (fun i ↦ (a i : ℚ)) + ratBitSize l + ratBitSize u
   | node a l u children =>
       1 + (⌊u⌋ + 1 - ⌈l⌉).toNat +
@@ -827,9 +870,9 @@ end BranchingProofs
 
 section CGCuts
 
-/-- The elementary Chvátal–Gomory halfspace $H^{\mathrm{cg}}_K(a) =
+/-- Definition 2.13: the elementary Chvátal–Gomory halfspace $H^{\mathrm{cg}}_K(a) =
 \{x \in \mathbb{R}^n : a \cdot x \le \lfloor h_K(a) \rfloor\}$ induced by $a \in \mathbb{Z}^n$. -/
-noncomputable def cgHalfspace {n : ℕ} (K : Set (Fin n → ℝ)) (a : Fin n → ℤ) :
+@[expose] noncomputable def cgHalfspace {n : ℕ} (K : Set (Fin n → ℝ)) (a : Fin n → ℤ) :
     Set (Fin n → ℝ) :=
   halfspace (intToReal a) (⌊supportFun K (intToReal a)⌋ : ℝ)
 
@@ -844,8 +887,9 @@ lemma mem_cgHalfspace_iff {n : ℕ} {K : Set (Fin n → ℝ)} {a : Fin n → ℤ
     x ∈ cgHalfspace K a ↔ intToReal a ⬝ᵥ x ≤ (⌊supportFun K (intToReal a)⌋ : ℝ) :=
   Iff.rfl
 
-/-- Single Chvátal–Gomory cut $\mathrm{CG}(K, a) = K \cap H^{\mathrm{cg}}_K(a)$. -/
-noncomputable def cgCut {n : ℕ} (K : Set (Fin n → ℝ)) (a : Fin n → ℤ) : Set (Fin n → ℝ) :=
+/-- Definition 2.13: single Chvátal–Gomory cut $\mathrm{CG}(K, a) = K \cap H^{\mathrm{cg}}_K(a)$. -/
+@[expose] noncomputable def cgCut {n : ℕ} (K : Set (Fin n → ℝ)) (a : Fin n → ℤ) :
+    Set (Fin n → ℝ) :=
   K ∩ cgHalfspace K a
 
 /-- Definitional unfolding of `cgCut`. -/
@@ -859,9 +903,9 @@ lemma mem_cgCut_iff {n : ℕ} {K : Set (Fin n → ℝ)} {a : Fin n → ℤ} {x :
     x ∈ cgCut K a ↔ x ∈ K ∧ intToReal a ⬝ᵥ x ≤ (⌊supportFun K (intToReal a)⌋ : ℝ) :=
   Iff.rfl
 
-/-- Sequential application $\mathrm{CG}(K, \mathcal{L})$ of a list $\mathcal{L} = (a_1, \dots, a_k)$
-of integer cut directions from left to right. -/
-noncomputable def cgCutList {n : ℕ} (K : Set (Fin n → ℝ)) :
+/-- Definition 2.13: sequential application $\mathrm{CG}(K, \mathcal{L})$ of a list
+$\mathcal{L} = (a_1, \dots, a_k)$ of integer cut directions from left to right. -/
+@[expose] noncomputable def cgCutList {n : ℕ} (K : Set (Fin n → ℝ)) :
     List (Fin n → ℤ) → Set (Fin n → ℝ)
   | [] => K
   | a :: rest => cgCutList (cgCut K a) rest
@@ -967,12 +1011,12 @@ end CGCuts
 section BenchmarkWitnesses
 
 /-- The integer-free square $[1/4, 3/4]^2 \subseteq \mathbb{R}^2$. -/
-def unitHalfBoxFinTwo : Set (Fin 2 → ℝ) :=
+@[expose] def unitHalfBoxFinTwo : Set (Fin 2 → ℝ) :=
   {x | ∀ i : Fin 2, (1 / 4 : ℝ) ≤ x i ∧ x i ≤ 3 / 4}
 
 /-- A 3-node general branching proof for `unitHalfBoxFinTwo` branching on $x_0 \le 0$ vs
 $x_0 \ge 1$. -/
-def unitHalfBoxBranchingTree : BranchingTree 2 :=
+@[expose] def unitHalfBoxBranchingTree : BranchingTree 2 :=
   .branch ![1, 0] 0 .leaf .leaf
 
 /-- Verification that `unitHalfBoxBranchingTree` is a valid branching proof for
@@ -1006,7 +1050,7 @@ lemma unitHalfBox_childCount_eq_zero :
   rfl
 
 /-- A 1-node enumerative branching proof for `unitHalfBoxFinTwo` with interval $[1/4, 3/4]$. -/
-def unitHalfBoxEnumTree : EnumBranchingTree 2 :=
+@[expose] def unitHalfBoxEnumTree : EnumBranchingTree 2 :=
   .node ![1, 0] (1 / 4) (3 / 4) fun i ↦ Fin.elim0 (i.cast unitHalfBox_childCount_eq_zero)
 
 /-- Verification that `unitHalfBoxEnumTree` is a valid enumerative branching proof for

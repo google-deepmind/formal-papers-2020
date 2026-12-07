@@ -1,6 +1,8 @@
 # Contextual Subspace Variational Quantum Eigensolver (`arXiv:2011.10027`)
 
-Lean 4 (`v4.36.0`) formalization of William M. Kirby, Andrew Tranter, and Peter J. Love, *"Contextual Subspace Variational Quantum Eigensolver"* (*Quantum* 5, 456 (2021), `arXiv:2011.10027v3`, DOI `10.22331/q-2021-05-14-456`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 (`v4.36.0`) formalization of William M. Kirby, Andrew Tranter, and Peter J. Love, *"Contextual Subspace Variational Quantum Eigensolver"* (*Quantum* 5, 456 (2021), `arXiv:2011.10027v2`, DOI `10.22331/q-2021-05-14-456`).
 
 All mathematical definitions, lemmas, theorems, corollaries, structural constructions, and worked-example identities in `main.tex` are formalized unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) in `namespace Papers.arxiv_2011_10027` with zero `sorry`s. The numerical Monte Carlo histograms and molecular-Hamiltonian benchmark plots in Section 2.4 (Fig. 1), Section 3.2 (Figs. 2–4), and Appendix B.2 (Fig. 5) are empirical simulations and are outside the deductive scope of the formalization.
 
@@ -9,7 +11,7 @@ All mathematical definitions, lemmas, theorems, corollaries, structural construc
 - **Title**: *Contextual Subspace Variational Quantum Eigensolver*
 - **Author(s)**: William M. Kirby, Andrew Tranter, Peter J. Love
 - **Copyright**: Copyright © 2021 William M. Kirby, Andrew Tranter, Peter J. Love (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2011.10027 (`arXiv:2011.10027v3`); *Quantum* 5, 456 (2021), DOI: https://doi.org/10.22331/q-2021-05-14-456
+- **Source**: https://arxiv.org/abs/2011.10027 (`arXiv:2011.10027v2`); *Quantum* 5, 456 (2021), DOI: https://doi.org/10.22331/q-2021-05-14-456
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source paper. No endorsement by or affiliation with the original authors or copyright holders is implied.

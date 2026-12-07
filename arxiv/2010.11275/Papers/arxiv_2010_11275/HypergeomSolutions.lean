@@ -27,7 +27,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes Sections 2.4–2.6 and Section 3.1 of Alexander Varchenko,
 *Determinant of $\mathbb{F}_p$-hypergeometric solutions under ample reduction*
-(`main.tex`, `arXiv:2010.11275v1`), under standard Lean axioms:
+(`main.tex`, `arXiv:2010.11275v2`), under standard Lean axioms:
 
 - `Papers.arxiv_2010_11275.hypergeomSol_isKZSolution`: the $\mathbb{F}_p$-hypergeometric
   vectors $I^{[l]}(z)$ solve the KZ system Eq. (2.1) (Theorem 2.1).

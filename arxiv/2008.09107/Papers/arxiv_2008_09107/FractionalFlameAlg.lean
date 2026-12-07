@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Attila Joó, "Greedoids from flames",
-   arXiv:2008.09107 (v1), https://arxiv.org/abs/2008.09107v1. Original paper copyright (c) 2020
+   arXiv:2008.09107 (v3), https://arxiv.org/abs/2008.09107v3. Original paper copyright (c) 2020
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,12 +21,12 @@ import TauCeti.Combinatorics.Network.Distance
 /-!
 # Strongly Polynomial Fractional Flame Algorithm
 
-Formalization of Section 4 of Attila Joó's paper *Greedoids from flames* (`arXiv:2008.09107v1`):
+Formalization of Section 4 of Attila Joó's paper *Greedoids from flames* (`arXiv:2008.09107v3`):
 incoming-arc flow trimming, iterative trimming runs, the strongly polynomial Edmonds–Karp fractional
 flame algorithm, and deletion of unused incoming arcs of a maximal disjoint path family.
 
 ## Source correspondence
-Corresponds to `main.tex` (`arXiv:2008.09107v1`), Section 4:
+Corresponds to `main.tex` (`arXiv:2008.09107v3`), Section 4:
 *  (lines 352–358, 405–408):
   `shortestAugmentation_chain_length_le`, `StronglyPolyFlameTrace`,
   `exists_stronglyPoly_flameTrace`, `large_fractional_flame_alg`,

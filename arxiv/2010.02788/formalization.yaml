@@ -32,7 +32,7 @@ sources:
     url: "https://arxiv.org/abs/2010.02788"
     source_category: "arxiv"
     arxiv: "2010.02788"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2020-10-06"
     updated_date: "2020-10-08"
     venue: "INTEGERS 22 (2022), Article A49"

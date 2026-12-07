@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohammad Motamed, "Hierarchical Low-Rank
-   Approximation of Regularized Wasserstein Distance", arXiv:2004.12511 (v1),
+   Approximation of Regularized Wasserstein Distance", arXiv:2004.12511 (v2),
    https://arxiv.org/abs/2004.12511. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ This module formalizes the all-ones Kronecker sum, the $d$-dimensional Kronecker
 of Gibbs and cost-weighted Gibbs kernels under Assumption A1, the $L^p$ regular-grid realization
 of Assumption A1, and the recursive matrix-vector multiplication algorithm with its exact
 one-dimensional operation counts and Step 1 complexity bounds from Mohammad Motamed,
-*Hierarchical Low-Rank Approximation of Regularized Wasserstein Distance* (`arXiv:2004.12511v1`),
+*Hierarchical Low-Rank Approximation of Regularized Wasserstein Distance* (`arXiv:2004.12511v2`),
 under standard Lean axioms.
 
 ## Main declarations

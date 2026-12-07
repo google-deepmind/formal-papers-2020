@@ -1,5 +1,7 @@
 # Intersection of a Partitional and a General Infinite Matroid (`arXiv:2009.07205`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Attila Joó, *"Intersection of a partitional and a general infinite matroid"*, *Discrete Mathematics* **344** (2021), 112514 (`https://doi.org/10.1016/j.disc.2021.112514`, `main.tex`).
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 formalization of Attila Joó, *"Intersection of a partitional and a gener
 - **Title**: *Intersection of a partitional and a general infinite matroid*
 - **Author(s)**: Attila Joó
 - **Copyright**: Copyright © 2020 Attila Joó (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2009.07205 (`arXiv:2009.07205`, updated 2021-06-10); published version in *Discrete Mathematics* **344** (2021), 112514 (https://doi.org/10.1016/j.disc.2021.112514)
+- **Source**: https://arxiv.org/abs/2009.07205 (`arXiv:2009.07205v3`, updated 2021-06-10); published version in *Discrete Mathematics* **344** (2021), 112514 (https://doi.org/10.1016/j.disc.2021.112514)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -104,7 +104,7 @@ hypothesis.
 None.
 -/
 
-@[expose] public section
+public section
 
 open scoped ArithmeticFunction.sigma
 
@@ -114,7 +114,7 @@ namespace Papers.arxiv_2002_08022
 
 /-- The $m$-th primorial, defined as the product $\prod_{j=0}^{m-1} p_j$ of the first $m$ prime
 numbers. -/
-noncomputable def primorial (m : ℕ) : ℕ :=
+@[expose] noncomputable def primorial (m : ℕ) : ℕ :=
   ∏ j : Fin m, Nat.nth Nat.Prime j.val
 
 /-- Definitional unfolding equality for `primorial`. -/
@@ -775,7 +775,7 @@ theorem robinsInequality_prod_distinct_primes {m : ℕ} {p : Fin m → ℕ}
 $n = \prod_{i=1}^m p_i^{k_i} > 5040$ is a product of positive powers of distinct primes satisfying
 Robin's inequality, incrementing any single prime exponent $k_j \mapsto k_j + 1$ preserves Robin's
 inequality. -/
-def PrimeFactorStepPreservesRobin : Prop :=
+@[expose] def PrimeFactorStepPreservesRobin : Prop :=
   ∀ ⦃m : ℕ⦄ {p k : Fin m → ℕ},
     (∀ i, (p i).Prime) → Function.Injective p → (∀ i, 1 ≤ k i) →
       5040 < ∏ i, p i ^ k i → RobinsInequality (∏ i, p i ^ k i) →
@@ -862,7 +862,7 @@ theorem primeFactorStepPreservesRobin_iff_primeFactors :
 $n = \prod_{i=1}^m p_i^{k_i} > 5040$ of positive powers of distinct primes and every index $j$,
 the incremented product $\prod_{i=1}^m p_i^{k'_i}$ (with $k'_j = k_j + 1$ and $k'_i = k_i$ for
 $i \ne j$) satisfies Robin's inequality. -/
-def PrimeFactorStepValidAbove5040 : Prop :=
+@[expose] def PrimeFactorStepValidAbove5040 : Prop :=
   ∀ ⦃m : ℕ⦄ {p k : Fin m → ℕ},
     (∀ i, (p i).Prime) → Function.Injective p → (∀ i, 1 ≤ k i) →
       5040 < ∏ i, p i ^ k i →

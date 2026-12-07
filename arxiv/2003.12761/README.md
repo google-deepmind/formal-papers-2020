@@ -1,5 +1,7 @@
 # Numerical Investigation of a Neural Field Model Including Dendritic Processing
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Daniele Avitabile, Stephen Coombes, and Pedro M. Lima, *Numerical investigation of a neural field model including dendritic processing* (`arXiv:2003.12761v1`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes

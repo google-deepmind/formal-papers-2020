@@ -17,7 +17,7 @@ public import Papers.arxiv_2011_11211.MixedIntegerMPC
 # Section VI Numerical Case Studies: 2D LTI Risk Sensitivity and 3D Quadcopter
 
 Formalizes Section VI of Anushri Dixit, Mohamadreza Ahmadi, and Joel W. Burdick, *Risk-Sensitive
-Motion Planning using Entropic Value-at-Risk*, ECC 2021 (`arXiv:2011.11211v1`):
+Motion Planning using Entropic Value-at-Risk*, ECC 2021 (`arXiv:2011.11211v2`):
 
 1. **Subsection VI-A (`root.tex:775–826`)**: 2D LTI system `monteCarlo2DSystem`, input/initial
    boxes `monteCarloControlSet` and `monteCarloInitSet`, determinant expansion and open-loop Schur
@@ -54,7 +54,7 @@ Motion Planning using Entropic Value-at-Risk*, ECC 2021 (`arXiv:2011.11211v1`):
 
 ## Formalization Notes
 
-* `root.tex` (`arXiv:2011.11211v1`), lines 771–885 (Table I, Figure 3, Figure 4).
+* `root.tex` (`arXiv:2011.11211v2`), lines 771–885 (Table I, Figure 3, Figure 4).
 * In `root.tex:832`, `\ddot{y} = g\theta` is printed in place of the roll-coupled equation
   `\ddot{y} = g\phi` of Hakobyan et al. 2019; both `quadcopterPaperContRHS` and
   `quadcopterContRHS` around hover thrust `u₁ = -m g` are formalized (see `README.md`).

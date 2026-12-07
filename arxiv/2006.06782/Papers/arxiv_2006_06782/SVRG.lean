@@ -23,12 +23,10 @@ import Mathlib.Probability.ConditionalExpectation
 /-!
 # Loopless Mini-Batch SVRG and Accelerated GGC Rate Conditions
 
-Formalization of Proposition `\label{prop:SVRG}` (`lines 1693–1756`) and the accelerated
-stepsize rate-condition inequalities (`lines 1758–1776`) in Appendix
-`\label{appendix:variance-reduction}` of Chen–Na–Kolar: loopless mini-batch SVRG under
-`SatisfiesGGC`, rate-condition implications from $(1 + r / 2)^{-1} \le \rho$, SAGA constant
-identities, and repaired combined ADA + GGC rate bounds with a counterexample refuting the printed
-algebraic inequalities on lines 1770–1775.
+Loopless mini-batch SVRG under `SatisfiesGGC`, rate-condition implications from
+$(1 + r / 2)^{-1} \le \rho$, SAGA constant identities, and repaired combined DAM+ + GGC rate
+bounds with a counterexample refuting the printed algebraic inequalities (from the
+variance-reduction appendix of earlier pre-v4 versions of Chen–Na–Kolar).
 
 ## Main declarations
 
@@ -39,9 +37,8 @@ algebraic inequalities on lines 1770–1775.
 
 ## Source correspondence
 
-Read against `main.tex`,
-Section `\label{appendix:variance-reduction}`:
-- `\label{prop:SVRG}`, `\eqref{eq:SVRG}`, `\eqref{eq:var-rud-cond}` (`lines 1693–1776`):
+Pre-v4 variance-reduction appendix (omitted from `arXiv:2006.06782v4`):
+- Loopless mini-batch SVRG and rate conditions (pre-v4 variance-reduction appendix):
   `svrgGrad`, `svrgSnapshotUpdate`, `svrgGrad_avg_eq`, `svrgGrad_variance_le`,
   `svrgSnapshotUpdate_avg_eq`, `svrg_satisfiesGGC`, `ggc_rate_cond_of_inv_le`,
   `saga_sum_constants_eq`, `ggc_exists_counterexample_printed_rate_algebra`,
@@ -49,14 +46,14 @@ Section `\label{appendix:variance-reduction}`:
 
 ## Formalization notes
 
-1. **`main.tex` lines 1766–1775 (rate-condition algebra)**: line 1766 writes $x_2$ for $c_2$; line
-   1770 reverses $(1 + x)^{-1} \ge 1 - x$ as $(1 + x)^{-1} \le 1 - x$; and line 1774 embeds
+1. **Pre-v4 variance-reduction appendix (rate-condition algebra)**: wrote $x_2$ for $c_2$,
+   reversed $(1 + x)^{-1} \ge 1 - x$ as $(1 + x)^{-1} \le 1 - x$, and embedded
    $1 + \sqrt{m / L} \cdot b / (b + \kappa)$ inside $1 + \min\{\dots\}$. Refuted by
    `ggc_exists_counterexample_printed_rate_algebra` and repaired in `saga_sum_constants_eq` and
    `ggc_combined_ada_rate_lb`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -67,7 +64,7 @@ namespace Papers.arxiv_2006_06782
 
 section SVRG
 
-/-- Loopless mini-batch SVRG stochastic gradient estimator (`\eqref{eq:SVRG}`). -/
+/-- Loopless mini-batch SVRG stochastic gradient estimator (pre-v4 variance-reduction appendix). -/
 def svrgGrad {E : Type*} [AddCommGroup E] [Module ℝ E] {n b : ℕ}
     (g_comp : Fin n → E → E) (snapshot : E) (batch : Fin b → Fin n) (coin : Bool) (y : E) : E :=
   if coin then TauCeti.finiteSumGrad g_comp y
@@ -79,14 +76,14 @@ theorem svrgGrad_def {E : Type*} [AddCommGroup E] [Module ℝ E] {n b : ℕ}
     svrgGrad g_comp snapshot batch coin y =
       if coin then TauCeti.finiteSumGrad g_comp y
       else (1 / (b : ℝ)) • (∑ j : Fin b, (g_comp (batch j) y - g_comp (batch j) snapshot)) +
-        TauCeti.finiteSumGrad g_comp snapshot := rfl
+        TauCeti.finiteSumGrad g_comp snapshot := by rfl
 
 @[simp, grind =] theorem svrgGrad_apply {E : Type*} [AddCommGroup E] [Module ℝ E] {n b : ℕ}
     (g_comp : Fin n → E → E) (snapshot : E) (batch : Fin b → Fin n) (coin : Bool) (y : E) :
     svrgGrad g_comp snapshot batch coin y =
       if coin then TauCeti.finiteSumGrad g_comp y
       else (1 / (b : ℝ)) • (∑ j : Fin b, (g_comp (batch j) y - g_comp (batch j) snapshot)) +
-        TauCeti.finiteSumGrad g_comp snapshot := rfl
+        TauCeti.finiteSumGrad g_comp snapshot := by rfl
 
 /-- Loopless SVRG snapshot update: refreshes the snapshot to `y` if `coin = true`, else retains
 `snapshot`. -/
@@ -94,11 +91,11 @@ def svrgSnapshotUpdate {E : Type*} (snapshot : E) (coin : Bool) (y : E) : E :=
   if coin then y else snapshot
 
 theorem svrgSnapshotUpdate_def {E : Type*} (snapshot : E) (coin : Bool) (y : E) :
-    svrgSnapshotUpdate snapshot coin y = if coin then y else snapshot := rfl
+    svrgSnapshotUpdate snapshot coin y = if coin then y else snapshot := by rfl
 
 @[simp, grind =] theorem svrgSnapshotUpdate_apply {E : Type*}
     (snapshot : E) (coin : Bool) (y : E) :
-    svrgSnapshotUpdate snapshot coin y = if coin then y else snapshot := rfl
+    svrgSnapshotUpdate snapshot coin y = if coin then y else snapshot := by rfl
 
 /-- Unbiasedness of loopless mini-batch SVRG (`0 < n`, `0 < b`) for any snapshot-refresh
 probability `1 / p`. -/
@@ -146,8 +143,8 @@ theorem svrgSnapshotUpdate_avg_eq {E : Type*} (snapshot y : E) (φ : E → ℝ) 
         (1 - 1 / p) * φ (svrgSnapshotUpdate snapshot false y) =
       (1 / p) * φ y + (1 - 1 / p) * φ snapshot := by simp
 
-/-- Proposition `\label{prop:SVRG}`: loopless mini-batch SVRG satisfies `SatisfiesGGC` with
-`c_1 = 2 * (1 - 1 / p) / b`, `c_2 = (2 / (b * p)) * (1 - 1 / p)`, `r = 1 / p`, and
+/-- Pre-v4 SVRG variance-reduction proposition: loopless mini-batch SVRG satisfies `SatisfiesGGC`
+with `c_1 = 2 * (1 - 1 / p) / b`, `c_2 = (2 / (b * p)) * (1 - 1 / p)`, `r = 1 / p`, and
 `𝒱 k = (2 * (1 - 1 / p) / (b * n)) * ∑ i, ∫ s, ‖g_comp i (yBar k s) - g_comp i x_star‖ ^ 2 ∂μ`
 for all `0 < n`, `0 < b`, and `1 ≤ p`. -/
 theorem svrg_satisfiesGGC {Ω E : Type*} [m0 : MeasurableSpace Ω] {μ : Measure Ω}
@@ -382,7 +379,7 @@ end SVRG
 
 section RateConditions
 
-/-- Line 1758–1762 rate-condition implication (`\eqref{eq:var-rud-cond}`):
+/-- Pre-v4 variance-reduction rate-condition implication:
 for `-2 < r` and `r ≤ 2` (in particular for `0 < r ≤ 1`), if `(1 + r / 2)⁻¹ ≤ ρ` then both
 `1 - r / 2 ≤ ρ` and `1 - r ≤ ρ * (1 - r / 2)`. -/
 theorem ggc_rate_cond_of_inv_le {r ρ : ℝ} (hr0 : -2 < r) (hr2 : r ≤ 2)
@@ -395,9 +392,10 @@ theorem ggc_rate_cond_of_inv_le {r ρ : ℝ} (hr0 : -2 < r) (hr2 : r ≤ 2)
     rw [inv_mul_eq_div, le_div_iff₀ h1r2_pos]; nlinarith [sq_nonneg r]
   exact ⟨h1_le.trans hρ, h2_le.trans (mul_le_mul_of_nonneg_right hρ (by linarith))⟩
 
-/-- Exact SAGA constant combinations (`line 1766` with typo `x_2` repaired to `c_2`):
-for both without-replacement (`c_1 = 2 / b, c_2 = 2 / n, r = b / n`) and with-replacement
-(`c_1 = 2 / b, c_2 = 2 * r / b`), `c_1 + c_2 / r = 4 / b` and `c_1 + 2 * c_2 / r = 6 / b`. -/
+/-- Exact SAGA constant combinations (pre-v4 variance-reduction appendix, with typo `x_2` repaired
+to `c_2`): for both without-replacement (`c_1 = 2 / b, c_2 = 2 / n, r = b / n`) and
+with-replacement (`c_1 = 2 / b, c_2 = 2 * r / b`), `c_1 + c_2 / r = 4 / b` and
+`c_1 + 2 * c_2 / r = 6 / b`. -/
 theorem saga_sum_constants_eq {n b : ℕ} (hn : 0 < n) (hb : 0 < b) {r : ℝ} (hr : r ≠ 0) :
     ((2 / (b : ℝ)) + (2 / (n : ℝ)) / ((b : ℝ) / (n : ℝ)) = 4 / (b : ℝ) ∧
       (2 / (b : ℝ)) + 2 * (2 / (n : ℝ)) / ((b : ℝ) / (n : ℝ)) = 6 / (b : ℝ)) ∧
@@ -407,11 +405,11 @@ theorem saga_sum_constants_eq {n b : ℕ} (hn : 0 < n) (hb : 0 < b) {r : ℝ} (h
   have hb0 : (b : ℝ) ≠ 0 := (Nat.cast_pos.2 hb).ne'
   refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> field_simp [hn0, hb0, hr] <;> ring
 
-/-- Counterexample refuting both printed inequalities in `main.tex` lines 1770–1775:
+/-- Counterexample refuting both printed inequalities in the pre-v4 variance-reduction appendix:
 at `m = 1, L = 4, κ = 4, b = 1, n = 1` (`x = √(m / L) * (b / (b + κ)) = 1 / 10`) and `ρ = 2 / 3`,
-(1) `¬ ((1 + x)⁻¹ ≤ 1 - x)` (`10 / 11 ≤ 9 / 10` is false, refuting line 1770), and
-(2) line 1774's bound `(1 + min (1 + x) (b / (2 * n)))⁻¹ ≤ ρ` holds (`2 / 3 ≤ 2 / 3`), yet ADA's
-required `1 - x ≤ ρ` fails (`9 / 10 ≤ 2 / 3` is false). -/
+(1) `¬ ((1 + x)⁻¹ ≤ 1 - x)` (`10 / 11 ≤ 9 / 10` is false), and
+(2) `(1 + min (1 + x) (b / (2 * n)))⁻¹ ≤ ρ` holds (`2 / 3 ≤ 2 / 3`), yet ADA's required
+`1 - x ≤ ρ` fails (`9 / 10 ≤ 2 / 3` is false). -/
 theorem ggc_exists_counterexample_printed_rate_algebra :
     let x : ℝ := Real.sqrt (1 / 4) * (1 / (1 + 4))
     let ρ : ℝ := 2 / 3
@@ -422,7 +420,7 @@ theorem ggc_exists_counterexample_printed_rate_algebra :
     rw [show (1 / 4 : ℝ) = (1 / 2 : ℝ) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
   rw [hsqrt]; norm_num
 
-/-- Sharp combined ADA + GGC rate lower bounds (`lines 1770–1775` repaired):
+/-- Sharp combined ADA + GGC rate lower bounds (pre-v4 variance-reduction appendix repaired):
 `max (1 - x) (1 + r / 2)⁻¹ ≤ ρ ↔ 1 - x ≤ ρ ∧ (1 + r / 2)⁻¹ ≤ ρ`, and for `-1 < x` and
 `-2 < r ≤ 2`, `(1 + min x (r / 2))⁻¹ ≤ ρ` is equivalent to `(1 + x)⁻¹ ≤ ρ ∧ (1 + r / 2)⁻¹ ≤ ρ`
 and implies `1 - x ≤ ρ`, `1 - r / 2 ≤ ρ`, and `1 - r ≤ ρ * (1 - r / 2)`. -/

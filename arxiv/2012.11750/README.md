@@ -1,5 +1,7 @@
 # Formalization of *A Couple of Transcendental Prime-Representing Constants* (`arXiv:2012.11750v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 All references below are to the compiled manuscript `main.tex` (`arXiv:2012.11750v2`). None of the items below affects the two main theorems (Theorem 1 and Theorem 2); in each case the Lean formalization provides a concrete counterexample to the intermediate statement as written and proves the sharp amended statement.

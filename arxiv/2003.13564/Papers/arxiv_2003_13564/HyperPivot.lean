@@ -27,34 +27,34 @@ import Mathlib.Tactic.Ring
 /-!
 # Fourier Hyper-Pivot, Case Hyper-Pivot, and Helper Lemmas
 
-This module formalizes Section 4.2 (`thm:fhp`), Section 4.3 (`s:case`), Appendix A
-(`lem:fhp-helper`), and Appendix C (`sec:case-rule`, `lem:case-helper`) of Lemonnier,
-van de Wetering, and Kissinger,
+This module formalizes Section 4.2 (Theorem 4.7, `main.tex:881-886`), Section 4.3 (Theorem 4.13,
+`main.tex:1006-1008`), Appendix A (Lemma A.1, `main.tex:1143-1167`), and Appendix C
+(Lemma C.1, `main.tex:1244-1251`) of Lemonnier, van de Wetering, and Kissinger,
 *"Hypergraph Simplification: Linking the Path-sum Approach to the ZH-calculus"*
 (`arXiv:2003.13564`, EPTCS 340.10).
 
 ## Main definitions
 
 * `Papers.arxiv_2003_13564.fhpLHS`, `Papers.arxiv_2003_13564.fhpRHS`:
-  LHS and RHS ZH-diagrams of the Fourier hyper-pivot rule (Theorem 4.7, `thm:fhp`).
+  LHS and RHS ZH-diagrams of the Fourier hyper-pivot rule (Theorem 4.7).
 * `Papers.arxiv_2003_13564.fhpHelperLHS`, `Papers.arxiv_2003_13564.fhpHelperRHS`:
-  LHS and RHS ZH-diagrams of the inductive helper lemma (Lemma A.1, `lem:fhp-helper`).
+  LHS and RHS ZH-diagrams of the inductive helper lemma (Lemma A.1).
 * `Papers.arxiv_2003_13564.caseHelperLHS`, `Papers.arxiv_2003_13564.caseHelperRHS`:
-  LHS and RHS ZH-diagrams of the NOT-cancellation helper lemma (Lemma C.1, `lem:case-helper`).
+  LHS and RHS ZH-diagrams of the NOT-cancellation helper lemma (Lemma C.1).
 * `Papers.arxiv_2003_13564.caseHyperPivotLHS`, `Papers.arxiv_2003_13564.caseHyperPivotRHS`:
-  LHS and RHS ZH-diagrams of the Case hyper-pivot rule (Theorem 4.13, `s:case`).
+  LHS and RHS ZH-diagrams of the Case hyper-pivot rule (Theorem 4.13).
 
 ## Main results
 
 * `Papers.arxiv_2003_13564.fhp_helper_single_bit`, `Papers.arxiv_2003_13564.lem_fhp_helper`:
-  Equation `eq:fhp-helper` and Lemma A.1 (`lem:fhp-helper`), proved by induction on `m`.
+  Eq. (11) (`main.tex:1155-1160`) and Lemma A.1 (`main.tex:1143-1167`), proved by induction on `m`.
 * `Papers.arxiv_2003_13564.thm_fourier_hyper_pivot`,
   `Papers.arxiv_2003_13564.thm_fourier_hyper_pivot_complex`,
   `Papers.arxiv_2003_13564.fhp_corresponds_hh`:
-  Theorem 4.7 (`thm:fhp`, exponential and nonzero complex forms) and correspondence with `[HH]`.
+  Theorem 4.7 (exponential and nonzero complex forms) and correspondence with `[HH]`.
 * `Papers.arxiv_2003_13564.lem_case_helper`,
   `Papers.arxiv_2003_13564.case_step5_not_decompose`:
-  Lemma C.1 (`lem:case-helper`) and the Appendix C final NOT-gate decomposition step.
+  Lemma C.1 (`main.tex:1244-1251`) and the Appendix C final NOT-gate decomposition step.
 * `Papers.arxiv_2003_13564.thm_case_hyper_pivot`,
   `Papers.arxiv_2003_13564.thm_case_hyper_pivot_complex`:
   Theorem 4.13 (Case hyper-pivot, exponential and nonzero complex forms).
@@ -86,11 +86,11 @@ theorem monomialBool_selectedUnion {k n : ℕ} (groups : Fin n → Finset (Fin k
   · rintro hall s ⟨i, hbi, hs⟩
     exact hall i hbi s hs
 
-/-! ### Lemma A.1 (`lem:fhp-helper`, `main.tex:1143-1167`) -/
+/-! ### Lemma A.1 (`main.tex:1143-1167`) -/
 
-/-- Equation `eq:fhp-helper` (`main.tex:1155-1160`): for any Boolean `b`, a Z-spider connected to an
-$a$-labelled H-box by both a direct wire and a `b`-disconnect-box wire equals a single direct wire.
-Proved by checking both `b = false` and `b = true` (using `lem:sv`). -/
+/-- Eq. (11) (`main.tex:1155-1160`): for any Boolean `b`, a Z-spider
+connected to an $a$-labelled H-box by both a direct wire and a `b`-disconnect-box wire equals a
+single direct wire. Proved by checking both `b = false` and `b = true` (using Lemma 2.5). -/
 theorem fhp_helper_single_bit (m : ℕ) (a : ℂ) (b : Bool) (r : Bool) (other : BitString m) :
     (∑ u : Bool,
       disconnectBoxMatrix b (fun _ ↦ u) (fun _ ↦ r) *
@@ -104,7 +104,7 @@ theorem fhp_helper_single_bit (m : ℕ) (a : ℂ) (b : Bool) (r : Bool) (other :
     simp only [disconnectBoxMatrix_true, Fintype.sum_bool]
     cases r <;> simp
 
-/-- Left-hand side ZH-diagram of Lemma A.1 (`lem:fhp-helper`, `main.tex:1146`):
+/-- Left-hand side ZH-diagram of Lemma A.1 (`main.tex:1146`):
 for each $\mathbf{b} \in \mathbb{B}^m_*$, the $\chi(\lambda, \mathbf{b})$ H-box is connected to
 the `n` top spiders via `m` wires passing through disconnect boxes `b_1, ..., b_m` (plus the
 `m` bottom spiders `i` with `b_i = true`). -/
@@ -119,7 +119,7 @@ the `n` top spiders via `m` wires passing through disconnect boxes `b_1, ..., b_
           (List.finRange n).map (Fin.castAdd m)) ++
         ((List.finRange m).filter (fun i ↦ b i)).map (Fin.natAdd n))
 
-/-- Right-hand side ZH-diagram of Lemma A.1 (`lem:fhp-helper`, `main.tex:1146`):
+/-- Right-hand side ZH-diagram of Lemma A.1 (`main.tex:1146`):
 for each $\mathbf{b} \in \mathbb{B}^m_*$, the $\chi(\lambda, \mathbf{b})$ H-box is connected
 directly once to each of the `n` top spiders (without disconnect boxes) and to the bottom spiders
 `i` with `b_i = true`. -/
@@ -163,7 +163,7 @@ private theorem fhp_helper_inductive_step (n : ℕ) :
         exact ih.mp fun i' hi' j ↦ hall i'.castSucc (by simpa [Fin.init] using hi') j
       · intro htop _ _ j; exact htop j
 
-/-- Lemma A.1 (`lem:fhp-helper`, `main.tex:1143-1167`):
+/-- Lemma A.1 (`main.tex:1143-1167`):
 for all `n, m : ℕ` and any complex label `a : ℂ`, redundant `b_i`-disconnected wires from the
 top spiders to each $\chi(a, \mathbf{b})$ H-box collapse to a single direct wire. -/
 theorem lem_fhp_helper (n m : ℕ) (a : ℂ) :
@@ -202,10 +202,10 @@ theorem lem_fhp_helper (n m : ℕ) (a : ℂ) :
       exact h u hu'
   rw [if_congr hiff rfl rfl]
 
-/-! ### Theorem 4.7 (`thm:fhp`, `main.tex:881-886` & Appendix A `main.tex:1100-1141`):
+/-! ### Theorem 4.7 (`main.tex:881-886` & Appendix A `main.tex:1100-1141`):
 Fourier Hyper-Pivot -/
 
-/-- Left-hand side ZH-diagram of the Fourier hyper-pivot rule (Theorem 4.7, `thm:fhp`):
+/-- Left-hand side ZH-diagram of the Fourier hyper-pivot rule (Theorem 4.7, `main.tex:881-886`):
 two internal spiders $y_0, y_1$ joined by an unlabeled H-box $(-1)$, `n` left unlabeled H-boxes
 connecting $y_0$ to `leftGroups i`, and `m` right H-boxes with labels `labels j` connecting $y_1$
 to `rightGroups j`. -/
@@ -221,7 +221,7 @@ to `rightGroups j`. -/
     ((List.finRange m).map fun j ↦
       ZHNode.hBox (labels j) (⟨k + 1, by omega⟩ :: (rightGroups j).toList.map (Fin.castAdd 2)))
 
-/-- Right-hand side ZH-diagram of the Fourier hyper-pivot rule (Theorem 4.7, `thm:fhp`):
+/-- Right-hand side ZH-diagram of the Fourier hyper-pivot rule (Theorem 4.7, `main.tex:881-886`):
 scalar `2`, and for each `j : Fin m` and each non-zero bitstring $\mathbf{b} \in \mathbb{B}^n_*$,
 an H-box with label `chiLabels j b` connected to `rightGroups j ∪ selectedUnion leftGroups b`. -/
 @[expose] noncomputable def fhpRHS (k n m : ℕ) (leftGroups : Fin n → Finset (Fin k))
@@ -396,7 +396,7 @@ private theorem eval_fhpRHS (k n m : ℕ) (leftGroups : Fin n → Finset (Fin k)
           decide (∀ i : Fin n, b i = true → monomialBool (leftGroups i) x = true) <;> simp
   rw [hflat, prod_map_finRange]
 
-/-- Theorem 4.7 (`thm:fhp`, Fourier hyper-pivot, `main.tex:881-886`):
+/-- Theorem 4.7 (Fourier hyper-pivot, `main.tex:881-886`):
 the Fourier hyper-pivot rule holds for any real phases $\alpha_1, \dots, \alpha_m \in \mathbb{R}$
 and any boundary spider groups `leftGroups` and `rightGroups`. -/
 theorem thm_fourier_hyper_pivot (k n m : ℕ) (leftGroups : Fin n → Finset (Fin k))
@@ -522,10 +522,10 @@ theorem fhp_corresponds_hh (k n m : ℕ) (leftGroups : Fin n → Finset (Fin k))
     push_cast
     field_simp [h2pi]
 
-/-! ### Lemma C.1 (`lem:case-helper`, `main.tex:1244-1251`) and Case Hyper-Pivot
+/-! ### Lemma C.1 (`main.tex:1244-1251`) and Case Hyper-Pivot
 (Theorem 4.13, `main.tex:1006-1008`, Appendix C `main.tex:1240-1310`) -/
 
-/-- Left-hand side ZH-diagram of Lemma C.1 (`lem:case-helper`, `main.tex:1244-1247`):
+/-- Left-hand side ZH-diagram of Lemma C.1 (`main.tex:1244-1247`):
 boundary spiders `Fin k` (with control spider `ctrl`), an output spider `w = ¬ctrl` joined to
 `ctrl` via a NOT gate, and a family of `m` H-boxes `labels j` each connected to BOTH `ctrl` and
 `w` (plus arbitrary boundary spiders `groups j`). -/
@@ -540,7 +540,7 @@ boundary spiders `Fin k` (with control spider `ctrl`), an output spider `w = ¬c
       ZHNode.hBox (labels j)
         (Fin.castAdd 1 ctrl :: Fin.last k :: (groups j).toList.map (Fin.castAdd 1)))
 
-/-- Right-hand side ZH-diagram of Lemma C.1 (`lem:case-helper`):
+/-- Right-hand side ZH-diagram of Lemma C.1 (`main.tex:1244-1247`):
 all H-boxes attached to both `ctrl` and `¬ctrl` cancel completely, leaving just the NOT gate. -/
 @[expose] def caseHelperRHS (k : ℕ) (ctrl : Fin k) : ZHDiagram k 1 where
   numWires := k + 1
@@ -556,7 +556,7 @@ theorem case_helper_cancel_identity {a : ℂ} (ha : a ≠ 0) :
     rw [_root_.zpow_neg, show (2 : ℤ) = ((2 : ℕ) : ℤ) from rfl, zpow_natCast, sq]
   rw [h, mul_inv_cancel₀ (mul_ne_zero ha ha)]
 
-/-- Lemma C.1 (`lem:case-helper`, `main.tex:1244-1251`):
+/-- Lemma C.1 (`main.tex:1244-1251`):
 for any complex numbers $\lambda_1, \dots, \lambda_m \in \mathbb{C}$, any family of H-boxes
 connected to both a Z-spider `ctrl` and its NOT-negated wire cancels out completely. -/
 theorem lem_case_helper (k m : ℕ) (ctrl : Fin k) (groups : Fin m → Finset (Fin k))
@@ -590,7 +590,7 @@ theorem lem_case_helper (k m : ℕ) (ctrl : Fin k) (groups : Fin m → Finset (F
     · simp [ZHNode.weight_notGate, hnot]
   · rfl
 
-/-- Appendix C final NOT-gate decomposition step (`eq:c` → `caseHyperPivotStep5`,
+/-- Appendix C final NOT-gate decomposition step (Eq. (15) → `caseHyperPivotStep5`,
 `main.tex:1304-1310`): for any nonzero $\nu \in \mathbb{C}^\times$, a $\nu$-labelled H-box
 connected to $\neg x$ and spider group $S$ equals a $\nu$-labelled H-box on $S$ together with a
 $\nu^{-1}$-labelled H-box on $\{x\} \cup S$. -/
@@ -600,8 +600,8 @@ theorem case_step5_not_decompose {k : ℕ} (ctrl : Fin k) (S : Finset (Fin k))
       powBit ν (monomialBool S x) * powBit ν⁻¹ (x ctrl && monomialBool S x) := by
   cases x ctrl <;> cases monomialBool S x <;> simp [mul_inv_cancel₀ hν]
 
-/-- Left-hand side ZH-diagram of the Case hyper-pivot rule (Theorem 4.13, `s:case`,
-`main.tex:1006-1008`, `eq:a` at `main.tex:1256`):
+/-- Left-hand side ZH-diagram of the Case hyper-pivot rule (Theorem 4.13, `main.tex:1006-1008`,
+Eq. (12) at `main.tex:1255-1256`):
 boundary spiders `Fin k` (including control spider `ctrl`), internal spiders $y_0, y_1$ joined by
 $H(-1)$, internal wire $w = \neg\mathrm{ctrl}$, `n` unlabeled H-boxes on $y_0$ and `qGroups`,
 `n'` unlabeled H-boxes on $y_1$ and `q'Groups`, `m` H-boxes `lLabels` on
@@ -627,8 +627,8 @@ $(y_0, \mathrm{ctrl}, L_t)$, and `m'` H-boxes `rLabels` on $(y_1, w, M_j)$. -/
       ZHNode.hBox (rLabels j)
         (⟨k + 1, by omega⟩ :: ⟨k + 2, by omega⟩ :: (rGroups j).toList.map (Fin.castAdd 3)))
 
-/-- Right-hand side ZH-diagram of the Case hyper-pivot rule (Theorem 4.13, `s:case`,
-`main.tex:1006-1008`, `caseHyperPivotStep5` at `main.tex:1309`):
+/-- Right-hand side ZH-diagram of the Case hyper-pivot rule (Theorem 4.13, `main.tex:1006-1008`,
+`caseHyperPivotStep5` at `main.tex:1309`):
 internal wire $w = \neg\mathrm{ctrl}$, scalar `2`, `n × n'` unlabeled H-boxes on
 `qGroups i ∪ q'Groups i'`, Fourier-transformed `lChi` H-boxes on `ctrl`, `lGroups t`, and
 `q'Groups` selected by `b' ∈ B^{n'}_*`, and Fourier-transformed `rChi` H-boxes on `w = ¬ctrl`,
@@ -1095,7 +1095,7 @@ private theorem eval_caseHyperPivotRHS (k n n' m m' : ℕ) (ctrl : Fin k)
   rw [Finset.sum_ite_eq' Finset.univ (!(x ctrl))]
   simp
 
-/-- Theorem 4.13 (Case hyper-pivot, `s:case`, `main.tex:1006-1008`):
+/-- Theorem 4.13 (Case hyper-pivot, `main.tex:1006-1008`):
 the Case hyper-pivot rewrite rule holds in the ZH-calculus for all real phases
 $\alpha_1, \dots, \alpha_m \in \mathbb{R}$ and $\beta_1, \dots, \beta_{m'} \in \mathbb{R}$. -/
 theorem thm_case_hyper_pivot (k n n' m m' : ℕ) (ctrl : Fin k)

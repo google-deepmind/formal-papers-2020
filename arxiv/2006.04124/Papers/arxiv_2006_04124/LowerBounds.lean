@@ -98,7 +98,7 @@ lemma satClauseVal_apply {n : ℕ} (S : Finset (Fin n)) (x : Fin n → ℝ) :
     satClauseVal S x = (∑ i ∈ S, x i) + (∑ i ∈ Finset.univ \ S, (1 - x i)) := by
   rfl
 
-/-- The $n$-dimensional integer-free SAT polytope
+/-- The $n$-dimensional integer-free SAT polytope (Eq. (SAT-LP))
 $P_n = \{x \in [0, 1]^n : \forall S \subseteq [n],\, \sum_{i \in S} x_i +
 \sum_{i \notin S} (1 - x_i) \ge 1\}$. -/
 def satPolytope (n : ℕ) : Set (Fin n → ℝ) :=
@@ -600,9 +600,9 @@ theorem two_pow_le_mul_numLeaves_of_isProofFor_satPolytope {n : ℕ} (hn : 2 ≤
     rw [hU_eq_univ, Finset.card_univ, Fintype.card_finset, Fintype.card_fin]
   omega
 
-/-- Exponential lower bound for general branching proofs of `satPolytope n`: for every $n \ge 2$
-and every branching proof `T` of `satPolytope n`, both the leaf count and total tree size are at
-least $2^n / n$. -/
+/-- Theorem 1.5: exponential lower bound for general branching proofs of
+`satPolytope n`: for every $n \ge 2$ and every branching proof `T` of `satPolytope n`, both the
+leaf count and total tree size are at least $2^n / n$. -/
 theorem satPolytope_branching_lower_bound {n : ℕ} (hn : 2 ≤ n)
     {T : BranchingTree n} (hT : T.IsProofFor (satPolytope n)) :
     (2 : ℝ) ^ n / (n : ℝ) ≤ (T.numLeaves : ℝ) ∧
@@ -625,12 +625,34 @@ end BranchingLowerBound
 section ExtendedFormulation
 
 /-- Index of the $i$-th primary coordinate $x_i$ inside `Fin (2 * n)`. -/
-def fstCoord {n : ℕ} (i : Fin n) : Fin (2 * n) :=
+@[expose] def fstCoord {n : ℕ} (i : Fin n) : Fin (2 * n) :=
   ⟨i.1, by omega⟩
 
+/-- Definitional unfolding of `fstCoord`. -/
+lemma fstCoord_def {n : ℕ} (i : Fin n) :
+    fstCoord i = ⟨i.1, by omega⟩ := by
+  rfl
+
+/-- Underlying `Nat` index of `fstCoord i`. -/
+@[simp, grind =]
+lemma fstCoord_val {n : ℕ} (i : Fin n) :
+    (fstCoord i).1 = i.1 := by
+  rfl
+
 /-- Index of the $i$-th auxiliary coordinate $y_i$ inside `Fin (2 * n)`. -/
-def sndCoord {n : ℕ} (i : Fin n) : Fin (2 * n) :=
+@[expose] def sndCoord {n : ℕ} (i : Fin n) : Fin (2 * n) :=
   ⟨n + i.1, by omega⟩
+
+/-- Definitional unfolding of `sndCoord`. -/
+lemma sndCoord_def {n : ℕ} (i : Fin n) :
+    sndCoord i = ⟨n + i.1, by omega⟩ := by
+  rfl
+
+/-- Underlying `Nat` index of `sndCoord i`. -/
+@[simp, grind =]
+lemma sndCoord_val {n : ℕ} (i : Fin n) :
+    (sndCoord i).1 = n + i.1 := by
+  rfl
 
 /-- Projection $\mathbb{R}^{2n} \to \mathbb{R}^n$ onto the first $n$ coordinates. -/
 def extProj {n : ℕ} (z : Fin (2 * n) → ℝ) : Fin n → ℝ :=
@@ -948,8 +970,8 @@ theorem extSatPolytope_one_counterexample :
   change ((1 : ℕ) : ℝ) < (2 : ℝ) ^ (1 : ℕ) / ((1 : ℕ) : ℝ)
   norm_num
 
-/-- Exponential lower bound for mixed-integer branching proofs of the extended formulation
-`extSatPolytope n`: for every $n \ge 2$ and every mixed-integer branching proof `T` of
+/-- Corollary 1.6: exponential lower bound for mixed-integer branching proofs of the extended
+formulation `extSatPolytope n`: for every $n \ge 2$ and every mixed-integer branching proof `T` of
 `extSatPolytope n`, both the leaf count and total tree size are at least $2^n / n$. -/
 theorem extSatPolytope_mixedBranching_lower_bound {n : ℕ} (hn : 2 ≤ n)
     {T : BranchingTree (2 * n)} (hM : T.IsMixedInt n)

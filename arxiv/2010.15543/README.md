@@ -1,5 +1,7 @@
 # `arxiv-2010.15543` — *The group structure of elliptic curves over $\mathbb{Z}/N\mathbb{Z}$*
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *The group structure of elliptic curves over $\mathbb{Z}/N\mathbb{Z}$* by
 Massimiliano Sala and Daniele Taufer (`arXiv:2010.15543`).
 
@@ -16,7 +18,7 @@ with formal counterexamples and sharp repairs in [Formalization Notes](#formaliz
 - **Title**: *The group structure of elliptic curves over Z/NZ*
 - **Author(s)**: Massimiliano Sala, Daniele Taufer
 - **Copyright**: Copyright © 2020 Massimiliano Sala, Daniele Taufer (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2010.15543 (`arXiv:2010.15543`); DOI: https://doi.org/10.1515/jmc-2023-0025; J. Math. Cryptol., vol. 18, No. 1, 2024 (Rank #140)
+- **Source**: https://arxiv.org/abs/2010.15543 (`arXiv:2010.15543v4`); DOI: https://doi.org/10.1515/jmc-2023-0025; J. Math. Cryptol., vol. 18, No. 1, 2024 (Rank #140)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

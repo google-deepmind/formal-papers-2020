@@ -26,15 +26,15 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 # Exact and Analytic Cosmological Solutions for Potential `V_D`
 
 This module formalizes Section 4.4 of *New cosmological solutions in hybrid metric-Palatini gravity
-from dynamical symmetries* (`arXiv:2011.05615v1`), under standard Lean axioms.
+from dynamical symmetries* (`arXiv:2011.05615v2`), under standard Lean axioms.
 
 ## Main contents
 
 1. **Parabolic coordinate reduction**: `uvToHybridD` on `uvDomainD`, smoothness, Jacobian
    `uvJacobianD`, and pullback of `hybridGaugeLagrangian` to `lagrangianD`.
-2. **Hamilton–Jacobi separation**: canonical momenta `pU_D`, `pV_D`, repaired Hamiltonian
-   `hamiltonianD` (`24` vs `6`), Legendre identity, separated Hamilton–Jacobi actions `actionU_D`
-   and `actionV_D`, `separatedOdeD` implying `hamiltonianD = 0` and Euler–Lagrange equations of
+2. **Hamilton–Jacobi separation**: canonical momenta `pUD`, `pVD`, repaired Hamiltonian
+   `hamiltonianD` (`24` vs `6`), Legendre identity, separated Hamilton–Jacobi actions `actionUD`
+   and `actionVD`, `separatedOdeD` implying `hamiltonianD = 0` and Euler–Lagrange equations of
    `lagrangianD`, and parametric `u' / v'`.
 3. **Closed-form de Sitter solution**: `h₁ = 0` invariant locus `ratioD`, reduction to
    `u' = -c₀ * u ^ 3`, closed-form `uSolD`, `vSolD`, constant scalar field `φ`, and exact
@@ -265,38 +265,50 @@ theorem hybridGaugeLagrangian_uvToHybridD_deriv (V₀ V₁ : ℝ) {u v : ℝ →
   exact lagrangianD_pullback_aux V₀ V₁ (u t) u' (v t) v' hv_pos hvu
 
 /-- Canonical momentum `p_u = ∂L_D/∂u' = 12 (u^2 + v^2) u'`. -/
-def pU_D (u v u' : ℝ) : ℝ := 12 * (u ^ 2 + v ^ 2) * u'
+def pUD (u v u' : ℝ) : ℝ := 12 * (u ^ 2 + v ^ 2) * u'
 
-/-- Definitional formula for `pU_D`. -/
-theorem pU_D_def : pU_D = fun u v u' ↦ 12 * (u ^ 2 + v ^ 2) * u' := by rfl
+/-- Definitional formula for `pUD`. -/
+theorem pUD_def : pUD = fun u v u' ↦ 12 * (u ^ 2 + v ^ 2) * u' := by rfl
+
+/-- Compatibility alias for `pUD_def`. -/
+theorem pU_D_def : pUD = fun u v u' ↦ 12 * (u ^ 2 + v ^ 2) * u' := by rfl
 
 @[simp]
-theorem pU_D_apply (u v u' : ℝ) : pU_D u v u' = 12 * (u ^ 2 + v ^ 2) * u' := by rfl
+theorem pUD_apply (u v u' : ℝ) : pUD u v u' = 12 * (u ^ 2 + v ^ 2) * u' := by rfl
+
+/-- Compatibility alias for `pUD_apply`. -/
+theorem pU_D_apply (u v u' : ℝ) : pUD u v u' = 12 * (u ^ 2 + v ^ 2) * u' := by rfl
 
 /-- Canonical momentum `p_v = ∂L_D/∂v' = 12 (u^2 + v^2) v'`. -/
-def pV_D (u v v' : ℝ) : ℝ := 12 * (u ^ 2 + v ^ 2) * v'
+def pVD (u v v' : ℝ) : ℝ := 12 * (u ^ 2 + v ^ 2) * v'
 
-/-- Definitional formula for `pV_D`. -/
-theorem pV_D_def : pV_D = fun u v v' ↦ 12 * (u ^ 2 + v ^ 2) * v' := by rfl
+/-- Definitional formula for `pVD`. -/
+theorem pVD_def : pVD = fun u v v' ↦ 12 * (u ^ 2 + v ^ 2) * v' := by rfl
+
+/-- Compatibility alias for `pVD_def`. -/
+theorem pV_D_def : pVD = fun u v v' ↦ 12 * (u ^ 2 + v ^ 2) * v' := by rfl
 
 @[simp]
-theorem pV_D_apply (u v v' : ℝ) : pV_D u v v' = 12 * (u ^ 2 + v ^ 2) * v' := by rfl
+theorem pVD_apply (u v v' : ℝ) : pVD u v v' = 12 * (u ^ 2 + v ^ 2) * v' := by rfl
 
-/-- Verification `∂L_D/∂u' = pU_D`. -/
+/-- Compatibility alias for `pVD_apply`. -/
+theorem pV_D_apply (u v v' : ℝ) : pVD u v v' = 12 * (u ^ 2 + v ^ 2) * v' := by rfl
+
+/-- Verification `∂L_D/∂u' = pUD`. -/
 theorem deriv_lagrangianD_u' (V₀ V₁ u u' v v' : ℝ) :
-    deriv (fun w ↦ lagrangianD V₀ V₁ u w v v') u' = pU_D u v u' := by
+    deriv (fun w ↦ lagrangianD V₀ V₁ u w v v') u' = pUD u v u' := by
   rw [show (fun w ↦ lagrangianD V₀ V₁ u w v v') =
       fun w ↦ 6 * (u ^ 2 + v ^ 2) * w ^ 2 + (6 * (u ^ 2 + v ^ 2) * v' ^ 2 +
         ((V₀ + V₁) * u ^ 10 + (V₀ - V₁) * v ^ 10) / (u ^ 2 + v ^ 2))
-    from funext fun w ↦ by simp only [lagrangianD_apply]; ring, deriv_sq_add, pU_D_apply]; ring
+    from funext fun w ↦ by simp only [lagrangianD_apply]; ring, deriv_sq_add, pUD_apply]; ring
 
-/-- Verification `∂L_D/∂v' = pV_D`. -/
+/-- Verification `∂L_D/∂v' = pVD`. -/
 theorem deriv_lagrangianD_v' (V₀ V₁ u u' v v' : ℝ) :
-    deriv (fun w ↦ lagrangianD V₀ V₁ u u' v w) v' = pV_D u v v' := by
+    deriv (fun w ↦ lagrangianD V₀ V₁ u u' v w) v' = pVD u v v' := by
   rw [show (fun w ↦ lagrangianD V₀ V₁ u u' v w) =
       fun w ↦ 6 * (u ^ 2 + v ^ 2) * w ^ 2 + (6 * (u ^ 2 + v ^ 2) * u' ^ 2 +
         ((V₀ + V₁) * u ^ 10 + (V₀ - V₁) * v ^ 10) / (u ^ 2 + v ^ 2))
-    from funext fun w ↦ by simp only [lagrangianD_apply]; ring, deriv_sq_add, pV_D_apply]; ring
+    from funext fun w ↦ by simp only [lagrangianD_apply]; ring, deriv_sq_add, pVD_apply]; ring
 
 /-- Explicit coordinate derivative `∂L_D/∂u`. -/
 theorem deriv_lagrangianD_u (V₀ V₁ u u' v v' : ℝ) (huv : u ^ 2 + v ^ 2 ≠ 0) :
@@ -348,9 +360,9 @@ theorem hamiltonianD_apply (V₀ V₁ u v pu pv : ℝ) :
 
 /-- `hamiltonianD` equals the Legendre energy `p_u u' + p_v v' - L_D` whenever `u^2 + v^2 ≠ 0`. -/
 theorem hamiltonianD_eq_legendre (V₀ V₁ u u' v v' : ℝ) (huv : u ^ 2 + v ^ 2 ≠ 0) :
-    hamiltonianD V₀ V₁ u v (pU_D u v u') (pV_D u v v') =
-      pU_D u v u' * u' + pV_D u v v' * v' - lagrangianD V₀ V₁ u u' v v' := by
-  simp only [hamiltonianD_apply, pU_D_apply, pV_D_apply, lagrangianD_apply]
+    hamiltonianD V₀ V₁ u v (pUD u v u') (pVD u v v') =
+      pUD u v u' * u' + pVD u v v' * v' - lagrangianD V₀ V₁ u u' v v' := by
+  simp only [hamiltonianD_apply, pUD_apply, pVD_apply, lagrangianD_apply]
   field_simp [huv]; ring
 
 /-- On `uvDomainD`, `hybridHamiltonian` for `V_D` pulled back along `uvToHybridD` equals
@@ -362,7 +374,7 @@ theorem hybridHamiltonian_uvToHybridD (V₀ V₁ u u' v v' : ℝ) (hv : 0 < v) (
     let q' := ![v * u' + u * v',
       (u ^ 2 - v ^ 2) * (u ^ 2 + v ^ 2) * (v * u' - u * v') / (2 * u ^ 3 * v ^ 3)]
     hybridHamiltonian potD (TauCeti.linearLegendreMap (hybridGaugeLagrangian potD) (q, q')) =
-      hamiltonianD V₀ V₁ u v (pU_D u v u') (pV_D u v v') := by
+      hamiltonianD V₀ V₁ u v (pUD u v u') (pVD u v v') := by
   intro potD q q'
   have hu : 0 < u := hv.trans hvu
   have hdiff : 0 < u ^ 2 - v ^ 2 := sub_pos.mpr (sq_lt_sq' (by linarith) hvu)
@@ -374,39 +386,49 @@ theorem hybridHamiltonian_uvToHybridD (V₀ V₁ u u' v v' : ℝ) (hv : 0 < v) (
     Pi.single_eq_of_ne (by decide : (1 : Fin 2) ≠ 0),
     Pi.single_eq_of_ne (by decide : (0 : Fin 2) ≠ 1),
     q, q', potD, uvToHybridD_zero, uvToHybridD_one, Matrix.cons_val_zero, Matrix.cons_val_one,
-    hamiltonianD_apply, pU_D_apply, pV_D_apply]
+    hamiltonianD_apply, pUD_apply, pVD_apply]
   rw [sqrt_phi_div_one_add_phi_uvToHybridD hv hvu]
   field_simp [hu.ne', hv.ne', hdiff.ne', hsum.ne']; ring
 
 /-- The `u`-component of the separated Hamilton–Jacobi action (`Eq. (53)`, repaired `24`). -/
-noncomputable def actionU_D (V₀ V₁ h₁ u₀ u : ℝ) : ℝ :=
+noncomputable def actionUD (V₀ V₁ h₁ u₀ u : ℝ) : ℝ :=
   -∫ x in u₀..u, Real.sqrt (h₁ + 24 * (V₀ + V₁) * x ^ 10)
 
-/-- Definitional formula for `actionU_D`. -/
+/-- Definitional formula for `actionUD`. -/
+theorem actionUD_def :
+    actionUD = fun V₀ V₁ h₁ u₀ u ↦ -∫ x in u₀..u, Real.sqrt (h₁ + 24 * (V₀ + V₁) * x ^ 10) := by
+  rfl
+
+/-- Compatibility alias for `actionUD_def`. -/
 theorem actionU_D_def :
-    actionU_D = fun V₀ V₁ h₁ u₀ u ↦ -∫ x in u₀..u, Real.sqrt (h₁ + 24 * (V₀ + V₁) * x ^ 10) := by
+    actionUD = fun V₀ V₁ h₁ u₀ u ↦ -∫ x in u₀..u, Real.sqrt (h₁ + 24 * (V₀ + V₁) * x ^ 10) := by
   rfl
 
 /-- The `v`-component of the separated Hamilton–Jacobi action (`Eq. (53)`, repaired `24`). -/
-noncomputable def actionV_D (V₀ V₁ h₁ v₀ v : ℝ) : ℝ :=
+noncomputable def actionVD (V₀ V₁ h₁ v₀ v : ℝ) : ℝ :=
   -∫ y in v₀..v, Real.sqrt (-h₁ + 24 * (V₀ - V₁) * y ^ 10)
 
-/-- Definitional formula for `actionV_D`. -/
-theorem actionV_D_def :
-    actionV_D = fun V₀ V₁ h₁ v₀ v ↦ -∫ y in v₀..v, Real.sqrt (-h₁ + 24 * (V₀ - V₁) * y ^ 10) := by
+/-- Definitional formula for `actionVD`. -/
+theorem actionVD_def :
+    actionVD = fun V₀ V₁ h₁ v₀ v ↦ -∫ y in v₀..v, Real.sqrt (-h₁ + 24 * (V₀ - V₁) * y ^ 10) := by
   rfl
 
-/-- Derivative of `actionU_D`. -/
+/-- Compatibility alias for `actionVD_def`. -/
+theorem actionV_D_def :
+    actionVD = fun V₀ V₁ h₁ v₀ v ↦ -∫ y in v₀..v, Real.sqrt (-h₁ + 24 * (V₀ - V₁) * y ^ 10) := by
+  rfl
+
+/-- Derivative of `actionUD`. -/
 theorem hasDerivAt_actionU_D (V₀ V₁ h₁ u₀ u : ℝ) :
-    HasDerivAt (actionU_D V₀ V₁ h₁ u₀) (-Real.sqrt (h₁ + 24 * (V₀ + V₁) * u ^ 10)) u := by
+    HasDerivAt (actionUD V₀ V₁ h₁ u₀) (-Real.sqrt (h₁ + 24 * (V₀ + V₁) * u ^ 10)) u := by
   have hcont : Continuous (fun x : ℝ ↦ Real.sqrt (h₁ + 24 * (V₀ + V₁) * x ^ 10)) :=
     (continuous_const.add (continuous_const.mul (continuous_pow 10))).sqrt
   exact (intervalIntegral.integral_hasDerivAt_right (hcont.intervalIntegrable u₀ u)
     (hcont.stronglyMeasurableAtFilter _ _) hcont.continuousAt).neg
 
-/-- Derivative of `actionV_D`. -/
+/-- Derivative of `actionVD`. -/
 theorem hasDerivAt_actionV_D (V₀ V₁ h₁ v₀ v : ℝ) :
-    HasDerivAt (actionV_D V₀ V₁ h₁ v₀) (-Real.sqrt (-h₁ + 24 * (V₀ - V₁) * v ^ 10)) v := by
+    HasDerivAt (actionVD V₀ V₁ h₁ v₀) (-Real.sqrt (-h₁ + 24 * (V₀ - V₁) * v ^ 10)) v := by
   have hcont : Continuous (fun y : ℝ ↦ Real.sqrt (-h₁ + 24 * (V₀ - V₁) * y ^ 10)) :=
     (continuous_const.add (continuous_const.mul (continuous_pow 10))).sqrt
   exact (intervalIntegral.integral_hasDerivAt_right (hcont.intervalIntegrable v₀ v)
@@ -463,8 +485,8 @@ theorem separatedOdeD_def (V₀ V₁ h₁ u u' v v' : ℝ) :
 theorem hamiltonianD_eq_zero_of_separatedOdeD (V₀ V₁ h₁ u u' v v' : ℝ)
     (hode : separatedOdeD V₀ V₁ h₁ u u' v v')
     (hu_nn : 0 ≤ h₁ + 24 * (V₀ + V₁) * u ^ 10) (hv_nn : 0 ≤ -h₁ + 24 * (V₀ - V₁) * v ^ 10) :
-    hamiltonianD V₀ V₁ u v (pU_D u v u') (pV_D u v v') = 0 := by
-  rw [hamiltonianD_apply, pU_D_apply, pV_D_apply, hode.1, hode.2, neg_sq, neg_sq,
+    hamiltonianD V₀ V₁ u v (pUD u v u') (pVD u v v') = 0 := by
+  rw [hamiltonianD_apply, pUD_apply, pVD_apply, hode.1, hode.2, neg_sq, neg_sq,
     Real.sq_sqrt hu_nn, Real.sq_sqrt hv_nn]; ring_nf
 
 /-- Any curve solving `separatedOdeD` on an open set `s` satisfies the Euler–Lagrange equations of
@@ -485,7 +507,7 @@ theorem eulerLagrange_lagrangianD_of_separatedOdeD (V₀ V₁ h₁ : ℝ) {s : S
     deriv_lagrangianD_v V₀ V₁ (u t) (u' t) (v t) (v' t) huv]
   have hH := hamiltonianD_eq_zero_of_separatedOdeD V₀ V₁ h₁ (u t) (u' t) (v t) (v' t)
     (hsol t ht).2.2 hu_pos.le hv_pos.le
-  rw [hamiltonianD_apply, pU_D_apply, pV_D_apply, one_div_mul_eq_div, div_eq_zero_iff] at hH
+  rw [hamiltonianD_apply, pUD_apply, pVD_apply, one_div_mul_eq_div, div_eq_zero_iff] at hH
   have hH_num := hH.resolve_right (mul_ne_zero (by norm_num) huv)
   have hH_kin : 6 * (u t ^ 2 + v t ^ 2) ^ 2 * (u' t ^ 2 + v' t ^ 2) =
       (V₀ + V₁) * u t ^ 10 + (V₀ - V₁) * v t ^ 10 := by linarith
@@ -507,9 +529,9 @@ theorem eulerLagrange_lagrangianD_of_separatedOdeD (V₀ V₁ h₁ : ℝ) {s : S
         (240 * (V₀ + V₁) * u t ^ 9 * u' t) t :=
       (((hu.fun_pow 10).const_mul (24 * (V₀ + V₁))).const_add h₁).congr_deriv (by simp; ring)
     have hsq := (hrad.sqrt hu_pos.ne').neg
-    have hev : (fun r ↦ pU_D (u r) (v r) (u' r)) =ᶠ[𝓝 t]
+    have hev : (fun r ↦ pUD (u r) (v r) (u' r)) =ᶠ[𝓝 t]
         fun r ↦ -Real.sqrt (h₁ + 24 * (V₀ + V₁) * u r ^ 10) :=
-      eventually_of_mem (hs.mem_nhds ht) fun r hr ↦ by dsimp; rw [pU_D_apply, (hsol r hr).2.2.1]
+      eventually_of_mem (hs.mem_nhds ht) fun r hr ↦ by dsimp; rw [pUD_apply, (hsol r hr).2.2.1]
     refine (hsq.congr_of_eventuallyEq hev).congr_deriv ?_
     rw [show Real.sqrt (h₁ + 24 * (V₀ + V₁) * u t ^ 10) =
       -(12 * (u t ^ 2 + v t ^ 2) * u' t) by linarith [hode.1]]
@@ -518,9 +540,9 @@ theorem eulerLagrange_lagrangianD_of_separatedOdeD (V₀ V₁ h₁ : ℝ) {s : S
         (240 * (V₀ - V₁) * v t ^ 9 * v' t) t :=
       (((hv.fun_pow 10).const_mul (24 * (V₀ - V₁))).const_add (-h₁)).congr_deriv (by simp; ring)
     have hsq := (hrad.sqrt hv_pos.ne').neg
-    have hev : (fun r ↦ pV_D (u r) (v r) (v' r)) =ᶠ[𝓝 t]
+    have hev : (fun r ↦ pVD (u r) (v r) (v' r)) =ᶠ[𝓝 t]
         fun r ↦ -Real.sqrt (-h₁ + 24 * (V₀ - V₁) * v r ^ 10) :=
-      eventually_of_mem (hs.mem_nhds ht) fun r hr ↦ by dsimp; rw [pV_D_apply, (hsol r hr).2.2.2]
+      eventually_of_mem (hs.mem_nhds ht) fun r hr ↦ by dsimp; rw [pVD_apply, (hsol r hr).2.2.2]
     refine (hsq.congr_of_eventuallyEq hev).congr_deriv ?_
     rw [show Real.sqrt (-h₁ + 24 * (V₀ - V₁) * v t ^ 10) =
       -(12 * (u t ^ 2 + v t ^ 2) * v' t) by linarith [hode.2]]
@@ -697,8 +719,8 @@ theorem uSolD_vSolD_solves_all {V₀ V₁ t₀ t : ℝ} (hp : 0 < V₀ + V₁) (
     let v := vSolD V₀ V₁ t₀
     (u t)⁻¹ ^ 4 / Real.sqrt (V₀ + V₁) = (v t)⁻¹ ^ 4 / Real.sqrt (V₀ - V₁) ∧
       separatedOdeD V₀ V₁ 0 (u t) (deriv u t) (v t) (deriv v t) ∧
-      hamiltonianD V₀ V₁ (u t) (v t) (pU_D (u t) (v t) (deriv u t))
-        (pV_D (u t) (v t) (deriv v t)) = 0 ∧
+      hamiltonianD V₀ V₁ (u t) (v t) (pUD (u t) (v t) (deriv u t))
+        (pVD (u t) (v t) (deriv v t)) = 0 ∧
       HasDerivAt (fun r ↦ deriv (fun w ↦ lagrangianD V₀ V₁ (u r) w (v r) (deriv v r)) (deriv u r))
         (deriv (fun w ↦ lagrangianD V₀ V₁ w (deriv u t) (v t) (deriv v t)) (u t)) t ∧
       HasDerivAt (fun r ↦ deriv (fun w ↦ lagrangianD V₀ V₁ (u r) (deriv u r) (v r) w) (deriv v r))

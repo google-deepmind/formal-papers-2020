@@ -1,8 +1,10 @@
-# Eigen Value Analysis in Lower Bounding Uncertainty of Kalman Filter Estimates (`arXiv:2003.06029v1`)
+# Eigen Value Analysis in Lower Bounding Uncertainty of Kalman Filter Estimates (`arXiv:2003.06029v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-Source: `ifacconf_EALB.tex` (*Eigen Value Analysis in Lower Bounding Uncertainty of Kalman Filter Estimates*, Niladri Das and Raktim Bhattacharya, `arXiv:2003.06029v1`).
+Source: `ifacconf_EALB.tex` (*Eigen Value Analysis in Lower Bounding Uncertainty of Kalman Filter Estimates*, Niladri Das and Raktim Bhattacharya, `arXiv:2003.06029v2`).
 
 - **Theorem 1 (Section 5.2, Eqs. (5)–(8); `uarer_phi_le_minEigenvalue`, `uarer_lowerBound₀_le`, `uarer_lowerBound₁_le`, `dare_lowerBound₁_le`)**: The Lean formalization makes explicit the boundary, positivity, and invertibility hypotheses used in the proof (Eqs. (9)–(21)):
   - `0 < Δ` (strictly positive sampling period, used when scaling `UARE-R` by `Δ` in Eqs. (9)–(12) and dividing by `Δ` after Eq. (17));
@@ -25,14 +27,14 @@ Source: `ifacconf_EALB.tex` (*Eigen Value Analysis in Lower Bounding Uncertainty
 - **Title**: *Eigen Value Analysis in Lower Bounding Uncertainty of Kalman Filter Estimates*
 - **Author(s)**: Niladri Das, Raktim Bhattacharya
 - **Copyright**: Copyright © 2020 Niladri Das, Raktim Bhattacharya (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2003.06029 (`arXiv:2003.06029v1`); arXiv eess.SP (2020)
+- **Source**: https://arxiv.org/abs/2003.06029 (`arXiv:2003.06029v2`); arXiv eess.SP (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview
 
-This package contains a complete Lean 4 formalization of the mathematical definitions, lemmas, and theorems in Niladri Das and Raktim Bhattacharya, *Eigen Value Analysis in Lower Bounding Uncertainty of Kalman Filter Estimates* (`arXiv:2003.06029v1`, compiled source `ifacconf_EALB.tex`). All declarations live inside `namespace Papers.arxiv_2003_06029` and are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+This package contains a complete Lean 4 formalization of the mathematical definitions, lemmas, and theorems in Niladri Das and Raktim Bhattacharya, *Eigen Value Analysis in Lower Bounding Uncertainty of Kalman Filter Estimates* (`arXiv:2003.06029v2`, compiled source `ifacconf_EALB.tex`). All declarations live inside `namespace Papers.arxiv_2003_06029` and are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Module Map
 

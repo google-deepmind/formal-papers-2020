@@ -26,7 +26,7 @@ Classical graph-theoretic definitions and finite probability helpers for `arXiv:
 (Bravyi, Kliesch, Koenig, and Tang, *Hybrid quantum-classical algorithms for approximate graph
 coloring*):
 
-- MAX-$k$-CUT objective `kCutCost` (`eq:figureofmeritmaxkcut`) and maximum `maxKCut`
+- MAX-$k$-CUT objective `kCutCost` (`main.tex:400`) and maximum `maxKCut`
   (`\mathrm{MC}_k(G)`), exact value `nd/2` on $d$-regular bipartite graphs, and the
   random-coloring lower bound `(1 - 1/k) * |E(G)|`.
 - Finite graph ensembles `RegularGraph` ($\mathcal{G}_{n,d}$) and `BipartiteRegularGraph`
@@ -50,7 +50,7 @@ open scoped BigOperators
 section ClassicalMaxKCut
 
 /-- The MAX-$k$-CUT objective `C(x) = ∑_{(i,j) ∈ E} (1 - δ_{x_i, x_j})` for a vertex
-$k$-coloring `x : V → ZMod k` (`eq:figureofmeritmaxkcut`, `main.tex:400`). -/
+$k$-coloring `x : V → ZMod k` (`main.tex:400`). -/
 noncomputable def kCutCost {V : Type*} [Fintype V] (G : SimpleGraph V) (k : ℕ)
     (x : V → ZMod k) : ℕ := by
   classical

@@ -26,8 +26,9 @@ sources:
     url: "https://arxiv.org/abs/2001.06272"
     source_category: "arxiv"
     arxiv: "2001.06272"
+    arxiv_version: "v4"
     submitted_date: "2020-01-01"
-    updated_date: "2020-01-01"
+    updated_date: "2021-07-20"
     venue: "arXiv:2001.06272"
     language: "en"
 

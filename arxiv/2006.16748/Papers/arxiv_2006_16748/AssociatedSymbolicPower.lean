@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mousumi Mandal, Dipak Kumar Pradhan,
-   "Symbolic powers in weighted oriented graphs", arXiv:2006.16748v1,
+   "Symbolic powers in weighted oriented graphs", arXiv:2006.16748v2,
    https://arxiv.org/abs/2006.16748. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -22,7 +22,7 @@ public import Mathlib.Order.Irreducible
 This module develops the commutative-algebraic and combinatorial foundations on symbolic powers of
 ideals via associated primes, primary decompositions and saturations of pure variable-power ideals,
 symbolic powers of simple-graph edge ideals and squarefree monomial ideals, and meet-irreducible
-ideals used throughout the formalization of `arXiv:2006.16748v1` under standard Lean axioms.
+ideals used throughout the formalization of `arXiv:2006.16748v2` under standard Lean axioms.
 
 ## Main declarations
 
@@ -59,7 +59,7 @@ ideals used throughout the formalization of `arXiv:2006.16748v1` under standard 
 ## Source correspondence
 
 Corresponds to Section 1 and Section 2 of `main.tex`
-(`arXiv:2006.16748v1`):
+(`arXiv:2006.16748v2`):
 
 - `main.tex` line 207 (symbolic power definition) and Cooper–Embree–Hà–Hoefel Lemmas 3.3 and 3.7:
   `symbolicPower`, `symbolicPower_eq_iInf_saturationBy`, `mem_symbolicPower_iff`,
@@ -69,17 +69,17 @@ Corresponds to Section 1 and Section 2 of `main.tex`
   `isMinimalPrimaryDecomposition_finset_inf_purePowerIdeal`,
   `associatedPrimes_finset_inf_purePowerIdeal`,
   `symbolicPower_eq_finset_inf_purePowerIdeal_pow`.
-- `\label{o.s.1}` (`main.tex` line 230): `edgeIdeal_eq_iInf_minimalVertexCover`,
+- **Lemma 2.1** (`main.tex:230-232`): `edgeIdeal_eq_iInf_minimalVertexCover`,
   `edgeIdeal_eq_finset_inf_minimalVertexCover`,
   `symbolicPower_edgeIdeal_eq_iInf_minimalVertexCover_pow`.
-- `\label{o.s.2}` (`main.tex` line 234): `monomial_mem_coordVarIdeal_pow_iff`,
+- **Lemma 2.2** (`main.tex:234-237`): `monomial_mem_coordVarIdeal_pow_iff`,
   `monomial_mem_symbolicPower_squarefree_iff`,
   `monomial_mem_symbolicPower_edgeIdeal_iff`.
-- Pure variable-power irreducibility (supporting `\label{s.v.2}` and `\label{sym.lemma.2}`):
+- Pure variable-power irreducibility (supporting **Lemma 2.11** and **Theorem 3.4**):
   `infIrred_purePowerIdeal`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2006_16748
 
@@ -87,10 +87,10 @@ namespace Papers.arxiv_2006_16748
 
 section SymbolicPower
 
-/-- The `m`-th symbolic power $I^{(m)} = \bigcap_{\mathfrak{p} \in \mathrm{Ass}(I)}
-(I^m R_{\mathfrak{p}} \cap R)$ of an ideal `I` in a commutative ring `R`, defined as the
-intersection over all associated primes `p ∈ I.associatedPrimes` of the contraction of the
-localized power `(I ^ m) R_p` back to `R`. -/
+/-- Section 1 (`main.tex:207`): the `m`-th symbolic power
+$I^{(m)} = \bigcap_{\mathfrak{p} \in \mathrm{Ass}(I)} (I^m R_{\mathfrak{p}} \cap R)$ of an ideal
+`I` in a commutative ring `R`, defined as the intersection over all associated primes
+`p ∈ I.associatedPrimes` of the contraction of the localized power `(I ^ m) R_p` back to `R`. -/
 noncomputable def symbolicPower {R : Type*} [CommRing R] (I : Ideal R) (m : ℕ) : Ideal R :=
   ⨅ p : I.associatedPrimes,
     ((I ^ m).map (algebraMap R (Localization.AtPrime p.1))).comap
@@ -102,7 +102,7 @@ theorem symbolicPower_def {R : Type*} [CommRing R] (I : Ideal R) (m : ℕ) :
     symbolicPower I m =
       ⨅ p : I.associatedPrimes,
         ((I ^ m).map (algebraMap R (Localization.AtPrime p.1))).comap
-          (algebraMap R (Localization.AtPrime p.1)) :=
+          (algebraMap R (Localization.AtPrime p.1)) := by
   rfl
 
 /-- Characterization of `symbolicPower I m` as the intersection over `p ∈ I.associatedPrimes` of
@@ -768,8 +768,9 @@ private lemma exists_subset_isMinimalVertexCover_of_finite {V : Type*} [Finite V
   have hsub : (T : Set V) ⊆ (C.toFinite.toFinset : Set V) := Finset.coe_subset.mpr hTC
   rwa [Set.Finite.coe_toFinset] at hsub
 
-/-- Over `[Finite V]`, the edge ideal `G.edgeIdeal R` equals the intersection of the coordinate
-variable ideals `coordVarIdeal R C` over all minimal vertex covers `C` of `G`. -/
+/-- **Lemma 2.1** (`main.tex:230-232`): over `[Finite V]`, the edge ideal
+`G.edgeIdeal R` equals the intersection of the coordinate variable ideals `coordVarIdeal R C` over
+all minimal vertex covers `C` of `G`. -/
 theorem edgeIdeal_eq_iInf_minimalVertexCover {V R : Type*} [CommSemiring R] [Finite V]
     (G : SimpleGraph V) :
     G.edgeIdeal R =
@@ -781,8 +782,9 @@ theorem edgeIdeal_eq_iInf_minimalVertexCover {V R : Type*} [CommSemiring R] [Fin
     exact (iInf₂_le D hDmin).trans ((MvPolynomial.coordVarIdeal_mono R hDC).trans_eq
       (MvPolynomial.coordVarIdeal_def R C))
 
-/-- Over `[Fintype V]`, `G.edgeIdeal R` equals the finite intersection of
-`coordVarIdeal R (C : Set V)` over the `Finset` of finite minimal vertex covers of `G`. -/
+/-- **Lemma 2.1** (`main.tex:230-232`): over `[Fintype V]`, `G.edgeIdeal R` equals
+the finite intersection of `coordVarIdeal R (C : Set V)` over the `Finset` of finite minimal vertex
+covers of `G`. -/
 theorem edgeIdeal_eq_finset_inf_minimalVertexCover {V R : Type*} [CommSemiring R] [Fintype V]
     (G : SimpleGraph V)
     [DecidablePred fun C : Finset V ↦ G.IsMinimalVertexCover (C : Set V)] :
@@ -798,9 +800,10 @@ theorem edgeIdeal_eq_finset_inf_minimalVertexCover {V R : Type*} [CommSemiring R
       Finset.mem_filter.mpr ⟨Finset.mem_univ _, by simpa using hC⟩
     exact (iInf_le _ C.toFinset).trans ((iInf_le _ hmem).trans_eq (by rw [Set.coe_toFinset]))
 
-/-- **Symbolic powers of simple-graph edge ideals via minimal vertex covers.** Over a field `K` and
-a finite vertex set `V`, the `m`-th symbolic power of `G.edgeIdeal K` equals the intersection over
-all minimal vertex covers `C` of `G` of `(coordVarIdeal K C) ^ m`. -/
+/-- **Lemma 2.1** (`main.tex:230-232`): **Symbolic powers of simple-graph edge
+ideals via minimal vertex covers.** Over a field `K` and a finite vertex set `V`, the `m`-th
+symbolic power of `G.edgeIdeal K` equals the intersection over all minimal vertex covers `C` of `G`
+of `(coordVarIdeal K C) ^ m`. -/
 theorem symbolicPower_edgeIdeal_eq_iInf_minimalVertexCover_pow {V K : Type*} [Field K] [Finite V]
     (G : SimpleGraph V) (m : ℕ) :
     symbolicPower (G.edgeIdeal K) m =
@@ -911,11 +914,11 @@ theorem monomial_mem_coordVarIdeal_pow_iff {V R : Type*} [CommSemiring R] [Nontr
       · rw [Finsupp.filter_apply_neg _ d hv]; exact Nat.zero_le _)
     exact MvPolynomial.monomial_one_mem_of_le hu_le_d hmem_pow
 
-/-- **Exponent-sum membership criterion for symbolic powers of squarefree monomial ideals.** Over a
-field `K` and a finite variable set `V`, for any squarefree monomial ideal `I` in
-`MvPolynomial V K`, a monic monomial `monomial d 1` lies in `symbolicPower I m` if and only if for
-every associated prime `P` of `I`, the sum of exponents of `d` on `{v | X v ∈ P}` is at least
-`m`. -/
+/-- **Lemma 2.2** (`main.tex:234-237`): **Exponent-sum membership criterion for
+symbolic powers of squarefree monomial ideals.** Over a field `K` and a finite variable set `V`, for
+any squarefree monomial ideal `I` in `MvPolynomial V K`, a monic monomial `monomial d 1` lies in
+`symbolicPower I m` if and only if for every associated prime `P` of `I`, the sum of exponents of
+`d` on `{v | X v ∈ P}` is at least `m`. -/
 theorem monomial_mem_symbolicPower_squarefree_iff {V K : Type*} [Field K] [Fintype V]
     {I : Ideal (MvPolynomial V K)} (hI : MvPolynomial.IsSquarefreeMonomialIdeal I)
     {m : ℕ} {d : V →₀ ℕ} :
@@ -990,10 +993,10 @@ theorem monomial_mem_symbolicPower_squarefree_iff {V K : Type*} [Field K] [Finty
     convert hd _ hP_mem using 1
     exact hsum_eq (F : Set V)ᶜ
 
-/-- **Exponent-sum membership criterion for symbolic powers of graph edge ideals.** Over a field `K`
-and a finite vertex set `V`, a monic monomial `monomial d 1` lies in `symbolicPower (G.edgeIdeal K)
-m` if and only if for every minimal vertex cover `C` of `G`, the sum of exponents of `d` on `C` is
-at least `m`. -/
+/-- **Lemma 2.2** (`main.tex:234-237`): **Exponent-sum membership criterion for
+symbolic powers of graph edge ideals.** Over a field `K` and a finite vertex set `V`, a monic
+monomial `monomial d 1` lies in `symbolicPower (G.edgeIdeal K) m` if and only if for every minimal
+vertex cover `C` of `G`, the sum of exponents of `d` on `C` is at least `m`. -/
 theorem monomial_mem_symbolicPower_edgeIdeal_iff {V K : Type*} [Field K] [Fintype V]
     {G : SimpleGraph V} {m : ℕ} {d : V →₀ ℕ} :
     MvPolynomial.monomial d (1 : K) ∈ symbolicPower (G.edgeIdeal K) m ↔

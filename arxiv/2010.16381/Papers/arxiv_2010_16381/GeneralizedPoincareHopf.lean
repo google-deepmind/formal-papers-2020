@@ -34,7 +34,7 @@ axioms.
   `Papers.arxiv_2010_16381.generalizedPoincareHopf_disk`,
   `Papers.arxiv_2010_16381.exists_smoothedBoundaryMap_and_lift`,
   `Papers.arxiv_2010_16381.generalizedPoincareHopf_perforated`: boundary valence
-  $V(X, \partial G)$, the generalized Poincaré–Hopf identity (`\eqref{eq:PoinHopfGen}`) on simply
+  $V(X, \partial G)$, the generalized Poincaré–Hopf identity (Eq. (18)) on simply
   connected and perforated planar domains, and explicit non-vacuity witnesses for arbitrary
   piecewise-$C^1$ turning data.
 - `Papers.arxiv_2010_16381.threshold_three_pi_div_four_flat`,
@@ -224,7 +224,7 @@ theorem mk_circleExp_minimalTurnMod {M : ℕ} (hM : 0 < M) (δ : ℝ) :
 
 /-- Boundary valence `V(X, ∂G) = (1 / (2π)) ∑_j minimalTurnMod M (δ_j)` of an `M`-directional
 field along a piecewise smooth boundary with corner exterior turning angles `δ_j`, normalized
-in full turns to match `\eqref{eq:PoinHopfGen}` and Figs. 16–17. -/
+in full turns to match Eq. (18) and Figs. 16–17. -/
 def boundaryValence (M : ℕ) {N : ℕ} (δ : Fin N → ℝ) : ℝ :=
   (1 / (2 * Real.pi)) * ∑ j : Fin N, minimalTurnMod M (δ j)
 

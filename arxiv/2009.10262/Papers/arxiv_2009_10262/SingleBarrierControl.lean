@@ -12,7 +12,6 @@ module
 -/
 
 public import Papers.arxiv_2009_10262.CompartmentalModel
-public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Basic.Real.Sign
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -50,7 +49,7 @@ compartments (Eqs. (23) and (24)).
   controllers (Eqs. (23) and (24)).
 -/
 
-@[expose] public section
+public section
 
 open Filter Set
 
@@ -59,7 +58,7 @@ namespace Papers.arxiv_2009_10262
 /-! ## 1. Rectified Linear Unit and Scalar Min-Norm QP Barrier Controller -/
 
 /-- Rectified linear unit $\mathrm{ReLU}(y) = \max\{0, y\}$ (Eq. (8)). -/
-def relu (y : ℝ) : ℝ :=
+@[expose] def relu (y : ℝ) : ℝ :=
   max 0 y
 
 /-- Defining identity for `relu`. -/
@@ -81,7 +80,7 @@ theorem le_relu_self (y : ℝ) : y ≤ relu y :=
 
 /-- Closed-form scalar min-norm QP barrier controller
 `-\mathrm{sign}(\gamma)\,\mathrm{ReLU}(\varphi / |\gamma|)` (Eqs. (8) and (16)). -/
-noncomputable def minNormBarrierController (phi gamma : ℝ) : ℝ :=
+@[expose] noncomputable def minNormBarrierController (phi gamma : ℝ) : ℝ :=
   -Real.sign gamma * relu (phi / |gamma|)
 
 /-- Defining identity for `minNormBarrierController`. -/
@@ -158,7 +157,7 @@ variable {n m : ℕ}
 
 /-- Drift term $\varphi_i(w) = f_i(w) - \alpha (C_i - w_i)$ for the `i`-th multiplicative
 compartment (Eq. (9)). -/
-def phiMulti (sys : CompartmentalSystem n m) (i : Fin n) (C α : ℝ) (w : Fin n → ℝ) : ℝ :=
+@[expose] def phiMulti (sys : CompartmentalSystem n m) (i : Fin n) (C α : ℝ) (w : Fin n → ℝ) : ℝ :=
   sys.f w i - α * (C - w i)
 
 theorem phiMulti_def (sys : CompartmentalSystem n m) (i : Fin n) (C α : ℝ) (w : Fin n → ℝ) :
@@ -170,7 +169,7 @@ theorem phiMulti_apply (sys : CompartmentalSystem n m) (i : Fin n) (C α : ℝ) 
 
 /-- Safety-critical active intervention controller $A_i(x)$ keeping the `i`-th multiplicative
 compartment below `C` (Eq. (8)). -/
-noncomputable def controllerMulti (sys : CompartmentalSystem n m) (i : Fin n) (C α : ℝ)
+@[expose] noncomputable def controllerMulti (sys : CompartmentalSystem n m) (i : Fin n) (C α : ℝ)
     (x : (Fin n → ℝ) × (Fin m → ℝ)) : ℝ :=
   minNormBarrierController (phiMulti sys i C α x.1) (sys.g x.1 i)
 
@@ -258,7 +257,7 @@ end Multiplicative
 section Outlet
 
 /-- Directional (Lie) derivative $L_v \varphi(x) = D\varphi(x)\,v(x)$ on a real normed space. -/
-noncomputable def lieDeriv {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+@[expose] noncomputable def lieDeriv {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (φ : E → ℝ) (v : E → E) (x : E) : ℝ :=
   fderiv ℝ φ x (v x)
 
@@ -275,7 +274,7 @@ variable {n m : ℕ}
 
 /-- Extended control barrier function $h^{\rm e}(x) = -(q_j(w) + r_j(z)) + \alpha(C_j - z_j)$
 for the `j`-th outlet compartment (Eq. (18)). -/
-def extendedBarrier (sys : CompartmentalSystem n m) (j : Fin m) (C α : ℝ)
+@[expose] def extendedBarrier (sys : CompartmentalSystem n m) (j : Fin m) (C α : ℝ)
     (x : (Fin n → ℝ) × (Fin m → ℝ)) : ℝ :=
   -(sys.q x.1 j + sys.r x.2 j) + α * (C - x.2 j)
 
@@ -289,7 +288,7 @@ theorem extendedBarrier_apply (sys : CompartmentalSystem n m) (j : Fin m) (C α 
     extendedBarrier sys j C α x = -(sys.q x.1 j + sys.r x.2 j) + α * (C - x.2 j) := rfl
 
 /-- Extended drift term $\varphi_j^{\rm e}(x)$ (Eq. (17)) for the `j`-th outlet compartment. -/
-noncomputable def phiOutlet (sys : CompartmentalSystem n m) (j : Fin m) (C α αe : ℝ)
+@[expose] noncomputable def phiOutlet (sys : CompartmentalSystem n m) (j : Fin m) (C α αe : ℝ)
     (x : (Fin n → ℝ) × (Fin m → ℝ)) : ℝ :=
   lieDeriv (fun w ↦ sys.q w j) sys.f x.1 +
     lieDeriv (fun z ↦ sys.r z j) (fun z ↦ sys.q x.1 + sys.r z) x.2 +
@@ -312,8 +311,8 @@ theorem phiOutlet_apply (sys : CompartmentalSystem n m) (j : Fin m) (C α αe : 
 
 /-- Safety-critical active intervention controller $A_j(x)$ keeping the `j`-th outlet
 compartment below `C` (Eq. (16)). -/
-noncomputable def controllerOutlet (sys : CompartmentalSystem n m) (j : Fin m) (C α αe : ℝ)
-    (x : (Fin n → ℝ) × (Fin m → ℝ)) : ℝ :=
+@[expose] noncomputable def controllerOutlet (sys : CompartmentalSystem n m)
+    (j : Fin m) (C α αe : ℝ) (x : (Fin n → ℝ) × (Fin m → ℝ)) : ℝ :=
   minNormBarrierController (phiOutlet sys j C α αe x)
     (lieDeriv (fun w ↦ sys.q w j) sys.g x.1)
 
@@ -506,7 +505,7 @@ private lemma fderiv_const_mul_proj {k : ℕ} (c : ℝ) (idx : Fin k) (w : Fin k
 
 /-- Explicit safety-critical controller $A_I(x)$ keeping the SIR infected compartment $I$ below
 $I_{\max}$ (Eq. (14)). -/
-noncomputable def sirControllerI (p : SIRParams) (Imax αI : ℝ)
+@[expose] noncomputable def sirControllerI (p : SIRParams) (Imax αI : ℝ)
     (x : (Fin 2 → ℝ) × (Fin 1 → ℝ)) : ℝ :=
   relu (1 - (αI * (Imax - x.1 1) + p.γ * x.1 1) / (p.β₀ * x.1 0 * x.1 1 / p.N))
 
@@ -538,7 +537,7 @@ theorem controllerMulti_sirSystem_eq_sirControllerI (p : SIRParams) (Imax αI : 
 
 /-- Explicit safety-critical controller $A_H(x)$ keeping the SIHRD hospitalized compartment $H$
 below $H_{\max}$ (Eq. (23)). -/
-noncomputable def sihrdControllerH (p : SIHRDParams) (Hmax αH αHe : ℝ)
+@[expose] noncomputable def sihrdControllerH (p : SIHRDParams) (Hmax αH αHe : ℝ)
     (x : (Fin 2 → ℝ) × (Fin 3 → ℝ)) : ℝ :=
   relu (1 - αHe * αH * (Hmax - x.2 0) / (p.lam * p.β₀ * x.1 0 * x.1 1 / p.N) -
     ((p.ν - αH - αHe) * (p.lam * x.1 1 - p.ν * x.2 0) + (p.γ + p.lam + p.μ) * p.lam * x.1 1) /
@@ -546,7 +545,7 @@ noncomputable def sihrdControllerH (p : SIHRDParams) (Hmax αH αHe : ℝ)
 
 /-- Explicit safety-critical controller $A_D(x)$ keeping the SIHRD deceased compartment $D$
 below $D_{\max}$ (Eq. (24)). -/
-noncomputable def sihrdControllerD (p : SIHRDParams) (Dmax αD αDe : ℝ)
+@[expose] noncomputable def sihrdControllerD (p : SIHRDParams) (Dmax αD αDe : ℝ)
     (x : (Fin 2 → ℝ) × (Fin 3 → ℝ)) : ℝ :=
   relu (1 - αDe * αD * (Dmax - x.2 2) / (p.μ * p.β₀ * x.1 0 * x.1 1 / p.N) -
     ((p.γ + p.lam + p.μ - αD - αDe) * p.μ * x.1 1) /

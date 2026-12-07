@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Matthieu Rosenfeld, "Lower-bounds on the
-   growth of power-free languages over large alphabets", arXiv:2008.05192 (v1),
+   growth of power-free languages over large alphabets", arXiv:2008.05192 (v2),
    https://arxiv.org/abs/2008.05192. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Analysis.SpecificLimits.Basic
 
 This module formalizes the quadratic radical bounds, Taylor-profile expansion, large-alphabet
 asymptotics, and a counterexample to an un-strictified growth-rate lemma from Matthieu Rosenfeld,
-*"Lower-bounds on the growth of power-free languages over large alphabets"* (`arXiv:2008.05192v1`),
+*"Lower-bounds on the growth of power-free languages over large alphabets"* (`arXiv:2008.05192v2`),
 under standard Lean axioms:
 
 1. **Quadratic radical roots and Taylor profile**:
@@ -69,12 +69,12 @@ under standard Lean axioms:
 ## Source correspondence
 
 Corresponds to the quadratic root analysis, Taylor asymptotic expansion, and large-alphabet
-conclusions in `main.tex` (`arXiv:2008.05192v1`, Section 2 "The lower bounds" — eq. `(8)`, Lemma 2,
+conclusions in `main.tex` (`arXiv:2008.05192v2`, Section 2 "The lower bounds" — eq. `(8)`, Lemma 2,
 and Lemma 4 — and Section 3 "Conclusion").
 
 ## Formalization notes
 
-In Subsection 2.2 ("The second lower bound") of `main.tex` (`arXiv:2008.05192v1`, lines 220–223),
+In Subsection 2.2 ("The second lower bound") of `main.tex` (`arXiv:2008.05192v2`, lines 220–223),
 Lemma 4 (unlabelled in TeX) omits both the superscript `^+` on `n / (n - 1)` and the standing
 hypothesis `2 ≤ n` from Theorem 1, stating `α(k, n / (n - 1)) ≥ k + 2 - n - (n - 1) / k +
 O(1 / k^2)` instead of `α(k, (n / (n - 1))^+)`. Theorems `not_powerFreeGrowthRate_ge_add_two` and

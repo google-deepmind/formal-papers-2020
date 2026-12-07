@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Nasser Aldaghri, Hessam Mahdavifar, Ahmad
-   Beirami, "Coded Machine Unlearning", arXiv:2012.15721 (v1), https://arxiv.org/abs/2012.15721,
+   Beirami, "Coded Machine Unlearning", arXiv:2012.15721 (v2), https://arxiv.org/abs/2012.15721,
    DOI: https://doi.org/10.1109/ACCESS.2021.3090019. Original paper copyright (c) 2020 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -16,7 +16,7 @@ import Mathlib.MeasureTheory.Measure.Dirac.Basic
 /-!
 # Unlearning Efficiency, Row-Deletion Equivalence, Warm-Start Analysis, and Witnesses
 
-This module formalizes the remaining theoretical analyses of Section 2.2.2 of `arXiv:2012.15721v1`
+This module formalizes the remaining theoretical analyses of Section 2.2.2 of `arXiv:2012.15721v2`
 and provides non-degenerate intended-domain witnesses instantiating
 `lemma1_perfect_machine_unlearning` in both the ridge ($\alpha > 0$) and full-column-rank ordinary
 least-squares ($\alpha = 0$) regimes under standard Lean axioms.

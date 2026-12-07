@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mousumi Mandal, Dipak Kumar Pradhan,
-   "Symbolic powers in weighted oriented graphs", arXiv:2006.16748v1,
+   "Symbolic powers in weighted oriented graphs", arXiv:2006.16748v2,
    https://arxiv.org/abs/2006.16748. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -23,7 +23,7 @@ import Mathlib.Tactic.Ring
 # Strong Vertex Covers, Primary Decomposition, and Naturally Oriented Unicyclic Graphs
 
 This module formalizes the combinatorial and commutative-algebraic foundations of strong vertex
-covers of vertex-weighted digraphs for `arXiv:2006.16748v1` under standard Lean axioms, developing
+covers of vertex-weighted digraphs for `arXiv:2006.16748v2` under standard Lean axioms, developing
 the partition of any vertex cover into three directed neighborhood layers, the minimal-strong
 property when vertices of nontrivial weight are sinks, the irredundant primary decomposition and
 associated primes of `MvPolynomial.weightedEdgeIdeal`, and Pitones et al.'s criterion for the full
@@ -75,26 +75,29 @@ subdigraphs.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2006.16748v1`), Section 1 (line 196) and
+- `main.tex` (`arXiv:2006.16748v2`), Section 1 (line 196) and
   Section 2 (lines 239–288):
-  - `\label{s.v.00}`: `isVertexCoverD_iff_isVertexCover`,
+  - **Remark 2.4** (`main.tex:244-246`): `isVertexCoverD_iff_isVertexCover`,
     `isMinimalVertexCoverD_iff_isMinimalVertexCover`.
-  - Lines 247–257: `neighborSetD`, `degreeD`, `isSource_iff_neighborSetD_eq_outNeighborSet`,
-    `isSink_iff_neighborSetD_eq_inNeighborSet`, `coverLayer1`, `coverLayer2`, `coverLayer3`.
-  - `\label{s.v.0}`: `coverLayer3_eq_empty_iff_isMinimalVertexCoverD`.
-  - Lines 263–277, `\label{s.v.4}`: `IsStrongVertexCover`, `HasMinimalStrongProperty`,
-    `hasMinimalStrongProperty_of_sinks`, `strongCoverIdeal_eq_of_sinks`.
-  - `\label{s.v.2}`: `strongCoverIdeal`, `weightedEdgeIdeal_eq_iInf_strongCoverIdeal`,
+  - **Definition 2.5**, **Definition 2.6** (`main.tex:247-257`): `neighborSetD`, `degreeD`,
+    `isSource_iff_neighborSetD_eq_outNeighborSet`, `isSink_iff_neighborSetD_eq_inNeighborSet`,
+    `coverLayer1`, `coverLayer2`, `coverLayer3`.
+  - **Lemma 2.7** (`main.tex:258-261`): `coverLayer3_eq_empty_iff_isMinimalVertexCoverD`.
+  - **Definition 2.8**, **Definition 2.9**, **Lemma 2.10** (`main.tex:263-277`):
+    `IsStrongVertexCover`, `HasMinimalStrongProperty`, `hasMinimalStrongProperty_of_sinks`,
+    `strongCoverIdeal_eq_of_sinks`.
+  - **Lemma 2.11** (`main.tex:280-284`): `strongCoverIdeal`,
+    `weightedEdgeIdeal_eq_iInf_strongCoverIdeal`,
     `not_iInf_ne_le_strongCoverIdeal`, `isMinimalPrimaryDecomposition_weightedEdgeIdeal`.
-  - `\label{s.v.3}`: `mem_associatedPrimes_weightedEdgeIdeal_iff`.
+  - **Corollary 2.12** (`main.tex:285-288`): `mem_associatedPrimes_weightedEdgeIdeal_iff`.
 - `main.tex`, Section 3 (line 317 and Pitones et al. Proposition 15
-  cited in `\label{unicycle}`):
+  cited in **Corollary 3.2**):
   - `IsNaturallyOrientedUnicyclic`, `IsNaturallyOrientedUnicyclic.isUnicyclic`,
     `isNaturallyOrientedUnicyclic_of_directedCycle`,
     `isStrongVertexCover_univ_of_naturallyOrientedUnicyclic_partition`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2006_16748
 
@@ -104,20 +107,21 @@ section CoversAndLayers
 
 variable {V : Type*}
 
-/-- The set $V^+(D) = \{x \in V \mid w(x) \neq 1\}$ of vertices carrying a nontrivial weight. -/
+/-- Section 1 (`main.tex:196`): the set $V^+(D) = \{x \in V \mid w(x) \neq 1\}$ of vertices
+carrying a nontrivial weight. -/
 def nonTrivialVertices (w : V → ℕ) : Set V := {x : V | w x ≠ 1}
 /-- Definitional unfolding of `nonTrivialVertices`. -/
-lemma nonTrivialVertices_def (w : V → ℕ) : nonTrivialVertices w = {x : V | w x ≠ 1} := rfl
+lemma nonTrivialVertices_def (w : V → ℕ) : nonTrivialVertices w = {x : V | w x ≠ 1} := by rfl
 /-- A vertex belongs to `nonTrivialVertices w` if and only if its weight is different from `1`. -/
 @[simp, grind =] theorem mem_nonTrivialVertices_iff {w : V → ℕ} {x : V} :
     x ∈ nonTrivialVertices w ↔ w x ≠ 1 := Iff.rfl
 
-/-- A subset `C : Set V` is a vertex cover of a digraph `D` if every directed arc `(x, y)` of `D`
-has at least one endpoint in `C`. -/
+/-- **Definition 2.3** (`main.tex:239-243`): a subset `C : Set V` is a vertex cover of a digraph `D`
+if every directed arc `(x, y)` of `D` has at least one endpoint in `C`. -/
 def IsVertexCoverD (D : Digraph V) (C : Set V) : Prop := ∀ ⦃x y : V⦄, D.Adj x y → x ∈ C ∨ y ∈ C
 /-- Definitional unfolding of `IsVertexCoverD`. -/
 lemma isVertexCoverD_def (D : Digraph V) (C : Set V) :
-    IsVertexCoverD D C = ∀ ⦃x y : V⦄, D.Adj x y → x ∈ C ∨ y ∈ C := rfl
+    IsVertexCoverD D C = ∀ ⦃x y : V⦄, D.Adj x y → x ∈ C ∨ y ∈ C := by rfl
 /-- Characterization of `IsVertexCoverD`: every arc of `D` meets `C`. -/
 @[simp, grind =] theorem isVertexCoverD_iff {D : Digraph V} {C : Set V} :
     IsVertexCoverD D C ↔ ∀ ⦃x y : V⦄, D.Adj x y → x ∈ C ∨ y ∈ C := Iff.rfl
@@ -125,12 +129,12 @@ lemma isVertexCoverD_def (D : Digraph V) (C : Set V) :
 theorem isVertexCoverD_univ (D : Digraph V) : IsVertexCoverD D Set.univ :=
   fun _ _ _ ↦ Or.inl (Set.mem_univ _)
 
-/-- A subset `C : Set V` is a minimal vertex cover of a digraph `D` if it is inclusion-minimal
-among vertex covers of `D`. -/
+/-- **Definition 2.3** (`main.tex:239-243`): a subset `C : Set V` is a minimal vertex cover of a
+digraph `D` if it is inclusion-minimal among vertex covers of `D`. -/
 def IsMinimalVertexCoverD (D : Digraph V) (C : Set V) : Prop := Minimal (IsVertexCoverD D) C
 /-- Definitional unfolding of `IsMinimalVertexCoverD`. -/
 lemma isMinimalVertexCoverD_def (D : Digraph V) (C : Set V) :
-    IsMinimalVertexCoverD D C = Minimal (IsVertexCoverD D) C := rfl
+    IsMinimalVertexCoverD D C = Minimal (IsVertexCoverD D) C := by rfl
 /-- Characterization of `IsMinimalVertexCoverD` via `IsVertexCoverD` and minimality under subset
 inclusion. -/
 @[simp, grind =] theorem isMinimalVertexCoverD_iff {D : Digraph V} {C : Set V} :
@@ -147,15 +151,16 @@ theorem IsVertexCoverD.isVertexCover_toSimpleGraphInclusive {D : Digraph V} {C :
   intro x y hxy
   exact hxy.2.elim (fun h ↦ hC h) fun h ↦ (hC h).symm
 
-/-- On a loopless digraph `D`, vertex covers of `D` coincide with vertex covers of the inclusive
-underlying simple graph `D.toSimpleGraphInclusive`. -/
+/-- **Remark 2.4** (`main.tex:244-246`): on a loopless digraph `D`, vertex covers
+of `D` coincide with vertex covers of the inclusive underlying simple graph
+`D.toSimpleGraphInclusive`. -/
 theorem isVertexCoverD_iff_isVertexCover {D : Digraph V} (hD : D.IsLoopless) {C : Set V} :
     IsVertexCoverD D C ↔ D.toSimpleGraphInclusive.IsVertexCover C :=
   ⟨IsVertexCoverD.isVertexCover_toSimpleGraphInclusive,
     fun hC _ _ hxy ↦ hC ⟨hD.ne_of_adj hxy, Or.inl hxy⟩⟩
 
-/-- On a loopless digraph `D`, minimal vertex covers of `D` coincide with minimal vertex covers of
-`D.toSimpleGraphInclusive`. -/
+/-- **Remark 2.4** (`main.tex:244-246`): on a loopless digraph `D`, minimal
+vertex covers of `D` coincide with minimal vertex covers of `D.toSimpleGraphInclusive`. -/
 theorem isMinimalVertexCoverD_iff_isMinimalVertexCover {D : Digraph V} (hD : D.IsLoopless)
     {C : Set V} :
     IsMinimalVertexCoverD D C ↔ D.toSimpleGraphInclusive.IsMinimalVertexCover C := by
@@ -163,11 +168,12 @@ theorem isMinimalVertexCoverD_iff_isMinimalVertexCover {D : Digraph V} (hD : D.I
     funext fun _ ↦ propext (isVertexCoverD_iff_isVertexCover hD)
   rw [isMinimalVertexCoverD_def, SimpleGraph.isMinimalVertexCover_def, heq]
 
-/-- The total neighborhood $N_D(x) = N_D^+(x) \cup N_D^-(x)$ of a vertex `x` in a digraph `D`. -/
+/-- **Definition 2.5** (`main.tex:247-250`): the total neighborhood
+$N_D(x) = N_D^+(x) \cup N_D^-(x)$ of a vertex `x` in a digraph `D`. -/
 def neighborSetD (D : Digraph V) (x : V) : Set V := D.outNeighborSet x ∪ D.inNeighborSet x
 /-- Definitional unfolding of `neighborSetD`. -/
 lemma neighborSetD_def (D : Digraph V) (x : V) :
-    neighborSetD D x = D.outNeighborSet x ∪ D.inNeighborSet x := rfl
+    neighborSetD D x = D.outNeighborSet x ∪ D.inNeighborSet x := by rfl
 /-- A vertex `y` lies in `neighborSetD D x` iff `D.Adj x y` or `D.Adj y x`. -/
 @[simp, grind =] theorem mem_neighborSetD_iff {D : Digraph V} {x y : V} :
     y ∈ neighborSetD D x ↔ D.Adj x y ∨ D.Adj y x := Iff.rfl
@@ -181,12 +187,13 @@ theorem neighborSetD_eq_neighborSet_toSimpleGraphInclusive {D : Digraph V} (hD :
     SimpleGraph.fromRel_adj]
   exact ⟨fun h ↦ ⟨h.elim hD.ne_of_adj fun hyx ↦ (hD.ne_of_adj hyx).symm, h⟩, fun h ↦ h.2⟩
 
-/-- The total degree $\deg_D(x) = |N_D(x)|$ of a vertex `x` in a finite digraph `D`. -/
+/-- **Definition 2.5** (`main.tex:247-250`): the total degree $\deg_D(x) = |N_D(x)|$ of a vertex
+`x` in a finite digraph `D`. -/
 noncomputable def degreeD [Fintype V] (D : Digraph V) (x : V) : ℕ :=
   (neighborSetD D x).toFinite.toFinset.card
 /-- Definitional unfolding of `degreeD`. -/
 lemma degreeD_def [Fintype V] (D : Digraph V) (x : V) :
-    degreeD D x = (neighborSetD D x).toFinite.toFinset.card := rfl
+    degreeD D x = (neighborSetD D x).toFinite.toFinset.card := by rfl
 /-- `degreeD D x` equals `(neighborSetD D x).ncard`. -/
 theorem degreeD_eq_ncard [Fintype V] (D : Digraph V) (x : V) :
     degreeD D x = (neighborSetD D x).ncard := by
@@ -207,8 +214,8 @@ theorem degreeD_eq_outDegree_add_inDegree [Fintype V] {D : Digraph V} (hD : D.Is
   exact Set.ncard_union_eq (Set.disjoint_left.mpr fun _ hxy hyx ↦ hD hxy hyx)
     (Set.toFinite _) (Set.toFinite _)
 
-/-- In an oriented digraph `D`, `x` is a source vertex iff `neighborSetD D x = D.outNeighborSet x`.
--/
+/-- **Definition 2.5** (`main.tex:247-250`): in an oriented digraph `D`, `x` is a source vertex
+iff `neighborSetD D x = D.outNeighborSet x`. -/
 theorem isSource_iff_neighborSetD_eq_outNeighborSet {D : Digraph V} (hD : D.IsOriented) {x : V} :
     D.IsSource x ↔ neighborSetD D x = D.outNeighborSet x := by
   rw [Digraph.isSource_iff_inNeighborSet_eq_empty, neighborSetD_def]
@@ -216,7 +223,8 @@ theorem isSource_iff_neighborSetD_eq_outNeighborSet {D : Digraph V} (hD : D.IsOr
     fun h ↦ Set.eq_empty_iff_forall_notMem.mpr fun y hyx ↦
       hD (h ▸ Or.inr hyx : y ∈ D.outNeighborSet x) hyx⟩
 
-/-- In an oriented digraph `D`, `x` is a sink vertex iff `neighborSetD D x = D.inNeighborSet x`. -/
+/-- **Definition 2.5** (`main.tex:247-250`): in an oriented digraph `D`, `x` is a sink vertex
+iff `neighborSetD D x = D.inNeighborSet x`. -/
 theorem isSink_iff_neighborSetD_eq_inNeighborSet {D : Digraph V} (hD : D.IsOriented) {x : V} :
     D.IsSink x ↔ neighborSetD D x = D.inNeighborSet x := by
   rw [Digraph.isSink_iff_outNeighborSet_eq_empty, neighborSetD_def]
@@ -224,26 +232,28 @@ theorem isSink_iff_neighborSetD_eq_inNeighborSet {D : Digraph V} (hD : D.IsOrien
     fun h ↦ Set.eq_empty_iff_forall_notMem.mpr fun y hxy ↦
       hD hxy (h ▸ Or.inl hxy : y ∈ D.inNeighborSet x)⟩
 
-/-- First layer $L_1(C) = \{x \in C \mid N_D^+(x) \cap C^c \neq \varnothing\}$ of a vertex subset
-`C` in `D`. -/
+/-- **Definition 2.6** (`main.tex:251-257`): first layer
+$L_1(C) = \{x \in C \mid N_D^+(x) \cap C^c \neq \varnothing\}$ of a vertex subset `C` in `D`. -/
 def coverLayer1 (D : Digraph V) (C : Set V) : Set V :=
   {x ∈ C | (D.outNeighborSet x ∩ Cᶜ).Nonempty}
-/-- Second layer $L_2(C) = \{x \in C \mid x \notin L_1(C) \text{ and }
-N_D^-(x) \cap C^c \neq \varnothing\}$ of a vertex subset `C` in `D`. -/
+/-- **Definition 2.6** (`main.tex:251-257`): second layer
+$L_2(C) = \{x \in C \mid x \notin L_1(C) \text{ and } N_D^-(x) \cap C^c \neq \varnothing\}$
+of a vertex subset `C` in `D`. -/
 def coverLayer2 (D : Digraph V) (C : Set V) : Set V :=
   {x ∈ C | x ∉ coverLayer1 D C ∧ (D.inNeighborSet x ∩ Cᶜ).Nonempty}
-/-- Third layer $L_3(C) = C \setminus (L_1(C) \cup L_2(C))$ of a vertex subset `C` in `D`. -/
+/-- **Definition 2.6** (`main.tex:251-257`): third layer
+$L_3(C) = C \setminus (L_1(C) \cup L_2(C))$ of a vertex subset `C` in `D`. -/
 def coverLayer3 (D : Digraph V) (C : Set V) : Set V :=
   C \ (coverLayer1 D C ∪ coverLayer2 D C)
 /-- Definitional unfolding of `coverLayer1`. -/
 lemma coverLayer1_def (D : Digraph V) (C : Set V) :
-    coverLayer1 D C = {x ∈ C | (D.outNeighborSet x ∩ Cᶜ).Nonempty} := rfl
+    coverLayer1 D C = {x ∈ C | (D.outNeighborSet x ∩ Cᶜ).Nonempty} := by rfl
 /-- Definitional unfolding of `coverLayer2`. -/
 lemma coverLayer2_def (D : Digraph V) (C : Set V) :
-    coverLayer2 D C = {x ∈ C | x ∉ coverLayer1 D C ∧ (D.inNeighborSet x ∩ Cᶜ).Nonempty} := rfl
+    coverLayer2 D C = {x ∈ C | x ∉ coverLayer1 D C ∧ (D.inNeighborSet x ∩ Cᶜ).Nonempty} := by rfl
 /-- Definitional unfolding of `coverLayer3`. -/
 lemma coverLayer3_def (D : Digraph V) (C : Set V) :
-    coverLayer3 D C = C \ (coverLayer1 D C ∪ coverLayer2 D C) := rfl
+    coverLayer3 D C = C \ (coverLayer1 D C ∪ coverLayer2 D C) := by rfl
 
 /-- Membership characterization for `coverLayer1 D C`. -/
 @[simp, grind =] theorem mem_coverLayer1_iff {D : Digraph V} {C : Set V} {x : V} :
@@ -322,8 +332,9 @@ private lemma isVertexCoverD_sdiff_singleton_of_mem_coverLayer3 {D : Digraph V} 
     · subst hvx; exact Or.inl ⟨hin u huv, hD.ne_of_adj huv⟩
     · exact (hC huv).imp (fun hu ↦ ⟨hu, hux⟩) (fun hv ↦ ⟨hv, hvx⟩)
 
-/-- For a vertex cover `C` of a loopless digraph `D`, the third layer `coverLayer3 D C` is empty
-if and only if `C` is a minimal vertex cover of `D`. -/
+/-- **Lemma 2.7** (`main.tex:258-261`): for a vertex cover `C` of a loopless
+digraph `D`, the third layer `coverLayer3 D C` is empty if and only if `C` is a minimal vertex
+cover of `D`. -/
 theorem coverLayer3_eq_empty_iff_isMinimalVertexCoverD {D : Digraph V} (hD : D.IsLoopless)
     {C : Set V} (hC : IsVertexCoverD D C) :
     coverLayer3 D C = ∅ ↔ IsMinimalVertexCoverD D C := by
@@ -338,9 +349,9 @@ theorem coverLayer3_eq_empty_iff_isMinimalVertexCoverD {D : Digraph V} (hD : D.I
     have hC' := isVertexCoverD_sdiff_singleton_of_mem_coverLayer3 hD hC hx3
     exact (hmin.2 hC' Set.sdiff_subset hx3.1).2 rfl
 
-/-- A subset `C : Set V` is a strong vertex cover of `(D, w)` if `C` is a vertex cover of `D` and
-every `x ∈ coverLayer3 D C` has an incoming arc from some `y ∈ coverLayer2 D C ∪ coverLayer3 D C`
-with nontrivial weight `w y ≠ 1`. -/
+/-- **Definition 2.8** (`main.tex:263-266`): a subset `C : Set V` is a strong vertex cover of
+`(D, w)` if `C` is a vertex cover of `D` and every `x ∈ coverLayer3 D C` has an incoming arc from
+some `y ∈ coverLayer2 D C ∪ coverLayer3 D C` with nontrivial weight `w y ≠ 1`. -/
 def IsStrongVertexCover (D : Digraph V) (w : V → ℕ) (C : Set V) : Prop :=
   IsVertexCoverD D C ∧
     ∀ x ∈ coverLayer3 D C,
@@ -350,7 +361,7 @@ lemma isStrongVertexCover_def (D : Digraph V) (w : V → ℕ) (C : Set V) :
     IsStrongVertexCover D w C =
       (IsVertexCoverD D C ∧
         ∀ x ∈ coverLayer3 D C,
-          ∃ y ∈ coverLayer2 D C ∪ coverLayer3 D C, D.Adj y x ∧ y ∈ nonTrivialVertices w) := rfl
+          ∃ y ∈ coverLayer2 D C ∪ coverLayer3 D C, D.Adj y x ∧ y ∈ nonTrivialVertices w) := by rfl
 /-- Characterization of `IsStrongVertexCover`. -/
 @[simp, grind =] theorem isStrongVertexCover_iff {D : Digraph V} {w : V → ℕ} {C : Set V} :
     IsStrongVertexCover D w C ↔
@@ -371,14 +382,14 @@ theorem IsMinimalVertexCoverD.isStrongVertexCover {D : Digraph V} {w : V → ℕ
   rw [(coverLayer3_eq_empty_iff_isMinimalVertexCoverD hD hC.1).mpr hC]
   exact fun _ hx ↦ False.elim hx
 
-/-- A weighted digraph `(D, w)` has the minimal-strong property if every strong vertex cover of
-`(D, w)` is a minimal vertex cover of `D`. -/
+/-- **Definition 2.9** (`main.tex:268-273`): a weighted digraph `(D, w)` has the minimal-strong
+property if every strong vertex cover of `(D, w)` is a minimal vertex cover of `D`. -/
 def HasMinimalStrongProperty (D : Digraph V) (w : V → ℕ) : Prop :=
   ∀ ⦃C : Set V⦄, IsStrongVertexCover D w C → IsMinimalVertexCoverD D C
 /-- Definitional unfolding of `HasMinimalStrongProperty`. -/
 lemma hasMinimalStrongProperty_def (D : Digraph V) (w : V → ℕ) :
     HasMinimalStrongProperty D w =
-      ∀ ⦃C : Set V⦄, IsStrongVertexCover D w C → IsMinimalVertexCoverD D C := rfl
+      ∀ ⦃C : Set V⦄, IsStrongVertexCover D w C → IsMinimalVertexCoverD D C := by rfl
 /-- Characterization of `HasMinimalStrongProperty`. -/
 @[simp, grind =] theorem hasMinimalStrongProperty_iff {D : Digraph V} {w : V → ℕ} :
     HasMinimalStrongProperty D w ↔
@@ -392,8 +403,8 @@ theorem coverLayer3_eq_empty_of_sinks {D : Digraph V} {w : V → ℕ}
   Set.eq_empty_iff_forall_notMem.mpr fun x hx ↦ by
     obtain ⟨y, _, hyx, hyw⟩ := hC.2 x hx; exact hsink y hyw x hyx
 
-/-- On a loopless digraph `D`, if every vertex in `nonTrivialVertices w` is a sink, then `(D, w)`
-has the minimal-strong property. -/
+/-- **Lemma 2.10** (`main.tex:275-277`): on a loopless digraph `D`, if every
+vertex in `nonTrivialVertices w` is a sink, then `(D, w)` has the minimal-strong property. -/
 theorem hasMinimalStrongProperty_of_sinks {D : Digraph V} (hD : D.IsLoopless) {w : V → ℕ}
     (hsink : ∀ x ∈ nonTrivialVertices w, D.IsSink x) : HasMinimalStrongProperty D w :=
   fun _ hC ↦ (coverLayer3_eq_empty_iff_isMinimalVertexCoverD hD hC.1).mp
@@ -429,7 +440,7 @@ section PrimaryDecomposition
 
 variable {V : Type*}
 
-/-- The pure variable-power monomial ideal
+/-- **Lemma 2.11** (`main.tex:280-284`): the pure variable-power monomial ideal
 $I_C = (\{x \mid x \in L_1(C)\} \cup \{x^{w(x)} \mid x \in L_2(C) \cup L_3(C)\})$
 associated to a vertex subset `C` of `(D, w)`. -/
 noncomputable def strongCoverIdeal (R : Type*) [CommSemiring R] (D : Digraph V) (w : V → ℕ)
@@ -443,7 +454,7 @@ lemma strongCoverIdeal_def (R : Type*) [CommSemiring R] (D : Digraph V) (w : V �
     strongCoverIdeal R D w C =
       Ideal.span ((MvPolynomial.X '' coverLayer1 D C) ∪
         {p : MvPolynomial V R |
-          ∃ x ∈ coverLayer2 D C ∪ coverLayer3 D C, p = MvPolynomial.X x ^ w x}) := rfl
+          ∃ x ∈ coverLayer2 D C ∪ coverLayer3 D C, p = MvPolynomial.X x ^ w x}) := by rfl
 
 /-- Every `strongCoverIdeal R D w C` is a monomial ideal. -/
 theorem isMonomialIdeal_strongCoverIdeal (R : Type*) [CommSemiring R] (D : Digraph V) (w : V → ℕ)
@@ -530,7 +541,7 @@ lemma strongCoverExponent_def [Fintype V] (D : Digraph V) (w : V → ℕ) (C : S
     strongCoverExponent D w C =
       Finsupp.equivFunOnFinite.symm fun x ↦
         @ite ℕ (x ∈ coverLayer1 D C) (Classical.propDecidable _) 1
-          (@ite ℕ (x ∈ coverLayer2 D C ∪ coverLayer3 D C) (Classical.propDecidable _) (w x) 0) :=
+          (@ite ℕ (x ∈ coverLayer2 D C ∪ coverLayer3 D C) (Classical.propDecidable _) (w x) 0) := by
   rfl
 /-- Evaluation of `strongCoverExponent D w C` on `coverLayer1 D C` yields `1`. -/
 @[simp, grind =] theorem strongCoverExponent_apply_of_mem_coverLayer1 [Fintype V] {D : Digraph V}
@@ -644,7 +655,7 @@ noncomputable def strongVertexCoversFinset [Fintype V] (D : Digraph V) (w : V �
 lemma strongVertexCoversFinset_def [Fintype V] (D : Digraph V) (w : V → ℕ) :
     strongVertexCoversFinset D w =
       @Finset.filter (Finset V) (fun C ↦ IsStrongVertexCover D w (C : Set V))
-        (Classical.decPred _) Finset.univ := rfl
+        (Classical.decPred _) Finset.univ := by rfl
 /-- Membership characterization for `strongVertexCoversFinset D w`. -/
 @[simp, grind =] theorem mem_strongVertexCoversFinset_iff [Fintype V] {D : Digraph V} {w : V → ℕ}
     {C : Finset V} : C ∈ strongVertexCoversFinset D w ↔ IsStrongVertexCover D w (C : Set V) := by
@@ -664,8 +675,9 @@ private lemma weightedEdgeMonomial_mem_of_exponent_le {R : Type*} [CommSemiring 
   rw [← MvPolynomial.weightedEdgeMonomial_eq_monomial]
   exact MvPolynomial.weightedEdgeMonomial_mem_weightedEdgeIdeal R w huv
 
-/-- Intersection decomposition of `weightedEdgeIdeal R D w` over all strong vertex covers of
-`(D, w)` on a finite loopless digraph with positive weights `1 ≤ w x`. -/
+/-- **Lemma 2.11** (`main.tex:280-284`): intersection decomposition of
+`weightedEdgeIdeal R D w` over all strong vertex covers of `(D, w)` on a finite loopless digraph
+with positive weights `1 ≤ w x`. -/
 theorem weightedEdgeIdeal_eq_iInf_strongCoverIdeal (R : Type*) [CommSemiring R] [Finite V]
     {D : Digraph V} (hD : D.IsLoopless) {w : V → ℕ} (hw : ∀ x, 1 ≤ w x) :
     MvPolynomial.weightedEdgeIdeal R D w =
@@ -756,8 +768,8 @@ theorem weightedEdgeIdeal_eq_iInf_strongCoverIdeal (R : Type*) [CommSemiring R] 
       exact False.elim (not_le_of_gt (hnot_C.2 y hy23) hay)
   exact hS_notMem (Ideal.mem_iInf.mp (Ideal.mem_iInf.mp ha_inf C) hC_strong)
 
-/-- `Finset.inf` formulation of `weightedEdgeIdeal_eq_iInf_strongCoverIdeal` over
-`strongVertexCoversFinset D w`. -/
+/-- **Lemma 2.11** (`main.tex:280-284`): `Finset.inf` formulation of
+`weightedEdgeIdeal_eq_iInf_strongCoverIdeal` over `strongVertexCoversFinset D w`. -/
 theorem weightedEdgeIdeal_eq_finsetInf_strongCoverIdeal (R : Type*) [CommSemiring R] [Fintype V]
     {D : Digraph V} (hD : D.IsLoopless) {w : V → ℕ} (hw : ∀ x, 1 ≤ w x) :
     MvPolynomial.weightedEdgeIdeal R D w =
@@ -770,9 +782,10 @@ theorem weightedEdgeIdeal_eq_finsetInf_strongCoverIdeal (R : Type*) [CommSemirin
     rw [mem_strongVertexCoversFinset_iff, Set.Finite.coe_toFinset]; exact hC
   exact (iInf₂_le C.toFinite.toFinset hmem).trans_eq (by rw [Set.Finite.coe_toFinset])
 
-/-- Irredundancy of the strong vertex cover decomposition: over `[Nontrivial R]` with positive
-weights `1 ≤ w x`, no `strongCoverIdeal R D w C` (`IsStrongVertexCover D w C`) contains the
-intersection of the remaining strong cover ideals. -/
+/-- **Lemma 2.11** (`main.tex:280-284`): irredundancy of the strong vertex
+cover decomposition: over `[Nontrivial R]` with positive weights `1 ≤ w x`, no
+`strongCoverIdeal R D w C` (`IsStrongVertexCover D w C`) contains the intersection of the
+remaining strong cover ideals. -/
 theorem not_iInf_ne_le_strongCoverIdeal (R : Type*) [CommSemiring R] [Nontrivial R] [Finite V]
     {D : Digraph V} {w : V → ℕ} (hw : ∀ x, 1 ≤ w x) {C : Set V}
     (hC : IsStrongVertexCover D w C) :
@@ -853,11 +866,12 @@ lemma strongCoverDecompositionFinset_def (R : Type*) [CommSemiring R] [Fintype V
     (D : Digraph V) (w : V → ℕ) :
     strongCoverDecompositionFinset R D w =
       @Finset.image (Finset V) (Ideal (MvPolynomial V R)) (Classical.decEq _)
-        (fun C ↦ strongCoverIdeal R D w (C : Set V)) (strongVertexCoversFinset D w) := rfl
+        (fun C ↦ strongCoverIdeal R D w (C : Set V)) (strongVertexCoversFinset D w) := by rfl
 
-/-- Over an integral domain `R`, `strongCoverDecompositionFinset R D w` is a minimal primary
-decomposition of `MvPolynomial.weightedEdgeIdeal R D w` for any finite loopless digraph `D` with
-positive weights `1 ≤ w x`. -/
+/-- **Lemma 2.11** (`main.tex:280-284`): over an integral domain `R`,
+`strongCoverDecompositionFinset R D w` is a minimal primary decomposition of
+`MvPolynomial.weightedEdgeIdeal R D w` for any finite loopless digraph `D` with positive weights
+`1 ≤ w x`. -/
 theorem isMinimalPrimaryDecomposition_weightedEdgeIdeal (R : Type*) [CommRing R] [IsDomain R]
     [Fintype V] {D : Digraph V} (hD : D.IsLoopless) {w : V → ℕ} (hw : ∀ x, 1 ≤ w x) :
     (MvPolynomial.weightedEdgeIdeal R D w).IsMinimalPrimaryDecomposition
@@ -893,9 +907,10 @@ theorem isMinimalPrimaryDecomposition_weightedEdgeIdeal (R : Type*) [CommRing R]
     refine iInf₂_le (C' : Set V)
       ⟨mem_strongVertexCoversFinset_iff.mp hC'_strong, fun heq ↦ hC'_ne (Finset.coe_injective heq)⟩
 
-/-- Over an integral domain `R`, the associated primes of `MvPolynomial.weightedEdgeIdeal R D w`
-on a finite loopless digraph `D` with positive weights `1 ≤ w x` are precisely the coordinate
-prime ideals `MvPolynomial.coordVarIdeal R C` of strong vertex covers `C` of `(D, w)`. -/
+/-- **Corollary 2.12** (`main.tex:285-288`): over an integral domain `R`, the
+associated primes of `MvPolynomial.weightedEdgeIdeal R D w` on a finite loopless digraph `D` with
+positive weights `1 ≤ w x` are precisely the coordinate prime ideals
+`MvPolynomial.coordVarIdeal R C` of strong vertex covers `C` of `(D, w)`. -/
 theorem mem_associatedPrimes_weightedEdgeIdeal_iff (R : Type*) [CommRing R] [IsDomain R]
     [Finite V] {D : Digraph V} (hD : D.IsLoopless) {w : V → ℕ} (hw : ∀ x, 1 ≤ w x)
     {P : Ideal (MvPolynomial V R)} :
@@ -921,10 +936,10 @@ end PrimaryDecomposition
 
 section NaturallyOrientedUnicyclic
 
-/-- A digraph `D` on `U` is naturally oriented unicyclic if `D` is oriented, possesses a directed
-cycle `c : ZMod m ↪ U` (`3 ≤ m`) whose edge `{c 0, c 1}` cuts `D.toSimpleGraphInclusive` into a
-tree, and every simple path in `D.toSimpleGraphInclusive \ E(c)` starting at a cycle vertex is
-oriented away from the cycle. -/
+/-- Section 3 (`main.tex:317`): a digraph `D` on `U` is naturally oriented unicyclic if `D` is
+oriented, possesses a directed cycle `c : ZMod m ↪ U` (`3 ≤ m`) whose edge `{c 0, c 1}` cuts
+`D.toSimpleGraphInclusive` into a tree, and every simple path in
+`D.toSimpleGraphInclusive \ E(c)` starting at a cycle vertex is oriented away from the cycle. -/
 def IsNaturallyOrientedUnicyclic {U : Type*} (D : Digraph U) : Prop :=
   D.IsOriented ∧
     ∃ m : ℕ, 3 ≤ m ∧ ∃ c : ZMod m ↪ U,
@@ -944,7 +959,7 @@ lemma isNaturallyOrientedUnicyclic_def {U : Type*} (D : Digraph U) :
           ∀ r ∈ Set.range c, ∀ (z : U)
             (p : (D.toSimpleGraphInclusive.deleteEdges
               {e | ∃ i : ZMod m, e = s(c i, c (i + 1))}).Walk r z),
-            p.IsPath → ∀ d ∈ p.darts, D.Adj d.fst d.snd) := rfl
+            p.IsPath → ∀ d ∈ p.darts, D.Adj d.fst d.snd) := by rfl
 /-- Characterization of `IsNaturallyOrientedUnicyclic`. -/
 @[simp, grind =] theorem isNaturallyOrientedUnicyclic_iff {U : Type*} {D : Digraph U} :
     IsNaturallyOrientedUnicyclic D ↔

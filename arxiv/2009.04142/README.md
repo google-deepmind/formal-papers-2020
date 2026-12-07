@@ -1,8 +1,10 @@
-# Formalization of `arXiv:2009.04142v1`
+# Formalization of `arXiv:2009.04142v3`
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-All line numbers and labels below refer to the compiled LaTeX source `main.tex` for `arXiv:2009.04142v1` (Lindenbaum, Sagiv, Mishne, and Talmon, 2020). All repairs and counterexamples are proved under standard Lean axioms.
+All line numbers and labels below refer to the compiled LaTeX source `main.tex` for `arXiv:2009.04142v3` (Lindenbaum, Sagiv, Mishne, and Talmon, 2020). All repairs and counterexamples are proved under standard Lean axioms.
 
 ### 1. Matrix dimension label in linear MLE (`eq:ml_preO`, `main.tex:248`)
 
@@ -45,14 +47,14 @@ All line numbers and labels below refer to the compiled LaTeX source `main.tex` 
 - **Title**: *Kernel-based parameter estimation of dynamical systems with unknown observation functions*
 - **Author(s)**: Ofir Lindenbaum, Amir Sagiv, Gal Mishne, Ronen Talmon
 - **Copyright**: Copyright © 2020 Ofir Lindenbaum, Amir Sagiv, Gal Mishne, Ronen Talmon (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2009.04142 (`arXiv:2009.04142v1`); DOI: https://doi.org/10.1063/5.0044529; arXiv stat.ML (2020)
+- **Source**: https://arxiv.org/abs/2009.04142 (`arXiv:2009.04142v3`); DOI: https://doi.org/10.1063/5.0044529; arXiv stat.ML (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-This formalization covers all analytical definitions, identities, optimization reductions, identifiability/degeneracy results, and concrete ODE/embedding models in `main.tex` (`arXiv:2009.04142v1`), isolated inside `namespace Papers.arxiv_2009_04142`. All theorems are verified **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with no `sorry`s, no custom axioms, and no imported megatheorems.
+This formalization covers all analytical definitions, identities, optimization reductions, identifiability/degeneracy results, and concrete ODE/embedding models in `main.tex` (`arXiv:2009.04142v3`), isolated inside `namespace Papers.arxiv_2009_04142`. All theorems are verified **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with no `sorry`s, no custom axioms, and no imported megatheorems.
 
 Scope note: Numerical experiments (Runge–Kutta ODE integrations, Monte Carlo trials, interior-point optimizer trajectories, and empirical box plots in Section 5) are outside the scope of deductive formalization; all mathematical definitions, error metrics, baseline scores, dynamical equations, and Legendre embeddings supporting those experiments are formalized.
 

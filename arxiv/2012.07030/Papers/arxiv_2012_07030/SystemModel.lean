@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Kangda Zhi, Cunhua Pan, Hong Ren, Kezhi
    Wang, "Statistical CSI-based Design for Reconfigurable Intelligent Surface-aided Massive MIMO
-   Systems with Direct Links", arXiv:2012.07030 (v1), https://arxiv.org/abs/2012.07030. Original
+   Systems with Direct Links", arXiv:2012.07030 (v3), https://arxiv.org/abs/2012.07030. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ This module formalizes the Rician/Rayleigh channel model, received signal, maxim
 (MRC) decomposition, stochastic SINR derivation, and product proper complex Gaussian channel
 measure of Section II (System Model) of Kangda Zhi, Cunhua Pan, Hong Ren, and Kezhi
 Wang, *"Statistical CSI-based Design for Reconfigurable Intelligent Surface-aided Massive MIMO
-Systems with Direct Links"* (`arXiv:2012.07030v1`):
+Systems with Direct Links"* (`arXiv:2012.07030v3`):
 
 1. **Rician and Rayleigh fading channels (Eqs. (1)–(2))**: `userRisChannel` ($\mathbf{h}_k$),
    `userRisMatrix` ($\mathbf{H}_1$), `risBsChannel` ($\mathbf{H}_2$), `cascadedChannelMatrix`

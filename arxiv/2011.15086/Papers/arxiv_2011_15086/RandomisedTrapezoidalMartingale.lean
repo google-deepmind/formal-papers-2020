@@ -31,7 +31,7 @@ import Mathlib.Probability.ConditionalExpectation
 This module formalizes the probabilistic foundations, unbiasedness, discrete-time martingale
 decomposition, Burkholder–Davis–Gundy reduction, and $\sigma = 1$ quadratic-sum estimate in
 Section 3.2 (`\label{sec:rtr}`, Theorem `\label{thm:random_trap}`) of Yue Wu, *A randomised
-trapezoidal quadrature* (`arXiv:2011.15086v3`), under standard Lean axioms.
+trapezoidal quadrature* (`arXiv:2011.15086v2`), under standard Lean axioms.
 
 ## Main declarations
 

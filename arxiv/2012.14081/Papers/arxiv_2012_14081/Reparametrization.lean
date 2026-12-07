@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted from Eduardo Ramos, Osafu A. Egbon, Pedro L. Ramos, Francisco A. Rodrigues, and
    Francisco Louzada, "Objective Bayesian analysis for the differential entropy of the Gamma
-   distribution", arXiv:2012.14081 (v1), https://arxiv.org/abs/2012.14081. Copyright © 2020 the
+   distribution", arXiv:2012.14081 (v2), https://arxiv.org/abs/2012.14081. Copyright © 2020 the
    authors, licensed under Creative Commons Attribution 4.0 International (CC BY 4.0,
    https://creativecommons.org/licenses/by/4.0/,
    https://creativecommons.org/licenses/by/4.0/legalcode), provided without warranties (CC BY 4.0
@@ -22,7 +22,7 @@ This module formalizes the frequentist and differential-geometric foundations of
 inference for the differential entropy of the two-parameter Gamma distribution from Sections 1–4 of
 Eduardo Ramos, Osafu A. Egbon, Pedro L. Ramos, Francisco A. Rodrigues, and Francisco Louzada,
 *Objective Bayesian analysis for the differential entropy of the Gamma distribution*
-(`arXiv:2012.14081v1`).
+(`arXiv:2012.14081v2`).
 
 ## Main declarations
 
@@ -51,16 +51,16 @@ Eduardo Ramos, Osafu A. Egbon, Pedro L. Ramos, Francisco A. Rodrigues, and Franc
 
 ## Source correspondence
 
-- `arXiv:2012.14081v1`, Section 1 & Section 2:
+- `arXiv:2012.14081v2`, Section 1 & Section 2:
   `gammaBaseRate`, `gammaEntropyReparamHomeomorph`.
-- `arXiv:2012.14081v1`, Section 2:
+- `arXiv:2012.14081v2`, Section 2:
   `gammaEntropyLikelihood`,
   `prod_gammaPDFReal_eq_mul_gammaEntropyLikelihood`,
   `gammaReparamSigma`, `gammaEntropyLogLikelihood`,
   `gammaEntropyLogLikelihood_eq_log`,
   `hasDerivAt_gammaEntropyLogLikelihood_right`,
   `hasDerivAt_gammaEntropyLogLikelihood_left`.
-- `arXiv:2012.14081v1`, Section 2 & Section 3:
+- `arXiv:2012.14081v2`, Section 2 & Section 3:
   `gammaReparamJacobian`, `gammaReparamJacobian_det`,
   `gammaRateFisherMatrix`, `posDef_gammaRateFisherMatrix`,
   `gammaEntropyFisherMatrix`,
@@ -68,7 +68,7 @@ Eduardo Ramos, Osafu A. Egbon, Pedro L. Ramos, Francisco A. Rodrigues, and Franc
   `posDef_gammaEntropyFisherMatrix`,
   `gammaEntropyFisherMatrix_inv_one_one`,
   `gammaEntropyConfInterval`.
-- `arXiv:2012.14081v1`, Section 4:
+- `arXiv:2012.14081v2`, Section 4:
   `mcBias`, `mcMSE`, `mcBias_sq_le_mcMSE`,
   `louzadaRamosLogCov`, `louzadaRamosLogCov_eq_half_sum`,
   `louzadaRamosLogCov_pos`, `louzadaRamosAlpha`,

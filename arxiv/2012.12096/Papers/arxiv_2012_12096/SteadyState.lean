@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Baruch Meerson, Pavel Sasorov, "Persistent
-   fluctuations of the swarm size of Brownian bees", arXiv:2012.12096 (v1),
-   https://arxiv.org/abs/2012.12096v1, DOI: https://doi.org/10.1103/PhysRevE.103.032140. Original
+   fluctuations of the swarm size of Brownian bees", arXiv:2012.12096 (v3),
+   https://arxiv.org/abs/2012.12096v3, DOI: https://doi.org/10.1103/PhysRevE.103.032140. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,10 +19,10 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 /-!
 # Deterministic Steady-State Swarm Profile in $d$ Dimensions
 
-Formalization of Section I (, Eqs. (`\ref{deterministicd}`)--(`\ref{outsidex}`)) of
+Formalization of Section I (Eqs. (1)--(7)) of
 Baruch Meerson and Pavel Sasorov, *Persistent fluctuations of the swarm size of Brownian bees*
-(`arXiv:2012.12096v1`, Phys. Rev. E 103, 032140, 2021), together with the explicit $d = 1, 2, 3$
-mode formulas of Eq. (`\ref{d123}`).
+(`arXiv:2012.12096v3`, Phys. Rev. E 103, 032140, 2021), together with the explicit $d = 1, 2, 3$
+mode formulas of Eq. (48).
 
 ## Main declarations
 
@@ -38,24 +38,24 @@ mode formulas of Eq. (`\ref{d123}`).
   derivative formula $F'(r) = -J_{d/2}(r)/r^{d/2-1}$, and strict positivity of $J_{d/2}(r)$ on
   $(0, \ell_0]$.
 * `radialLaplacian_besselProfile_add_self`: Verification that $F(r)$ solves the radial Helmholtz
-  equation $\nabla_r^2 F(r) + F(r) = 0$ for $r > 0$ (Eq. `\ref{Helmholtz}`).
+  equation $\nabla_r^2 F(r) + F(r) = 0$ for $r > 0$ (Eq. (2)).
 * `integral_rpow_mul_besselProfile`, `sphereSurfaceArea_mul_integral_besselProfile_eq`,
   `integral_steadyStateDensity_eq_one`, `steadyStateDensity_eq_zero_of_le`: Radial integration of
-  $r^{d-1} F(r)$ and unit total mass normalization of $U(r)$ (Eqs. `\ref{deterministicd}`,
-  `\ref{outside}`).
+  $r^{d-1} F(r)$ and unit total mass normalization of $U(r)$ (Eqs. (1),
+  (4)).
 * `besselProfile_one_eq_cos`, `besselSecondProfile_one_eq_sin`, `besselSteadyRadius_one`,
   `steadyStateDensity_one_eq_half_cos`, `integral_steadyStateDensity_one`,
   `besselProfile_two_eq_besselJ0`, `besselSecondProfile_two_eq_besselY0`,
   `besselProfile_three_eq_sin_div`, `besselSecondProfile_three_eq_neg_cos_div`,
   `besselSteadyRadius_three`: Explicit trigonometric and Bessel specializations for $d = 1, 2, 3$
-  (Eqs. `\ref{Ux}`, `\ref{outsidex}`, `\ref{d123}`).
+  (Eqs. (6), (7), (48)).
 
 ## Source correspondence
 
 * `BrownianBees_revision_3.tex`, Sec. I,
-  Eqs. (`\ref{deterministicd}`)--(`\ref{outsidex}`).
-* `BrownianBees_revision_3.tex`, Sec. II, Eq. (`\ref{conservQr}`).
-* `BrownianBees_revision_3.tex`, Sec. III.A, Eq. (`\ref{d123}`).
+  Eqs. (1)--(7).
+* `BrownianBees_revision_3.tex`, Sec. II, Eq. (34).
+* `BrownianBees_revision_3.tex`, Sec. III.A, Eq. (48).
 -/
 
 public section
@@ -107,13 +107,15 @@ private lemma neg_one_lt_half_dim_sub_one {d : ℕ} (hd : 1 ≤ d) :
 
 /-- The deterministic steady-state swarm radius $\ell_0(d)$ is strictly positive for all
 $d \ge 1$. -/
-theorem besselSteadyRadius_pos {d : ℕ} (hd : 1 ≤ d) : 0 < besselSteadyRadius d :=
-  besselJOrderZero_pos (neg_one_lt_half_dim_sub_one hd) le_rfl
+theorem besselSteadyRadius_pos {d : ℕ} (hd : 1 ≤ d) : 0 < besselSteadyRadius d := by
+  rw [besselSteadyRadius_def]
+  exact besselJOrderZero_pos (neg_one_lt_half_dim_sub_one hd) le_rfl
 
 /-- By definition, $\ell_0(d)$ is a root of $J_{d/2 - 1}$ for all $d \ge 1$. -/
 theorem besselJ_besselSteadyRadius {d : ℕ} (hd : 1 ≤ d) :
-    Real.besselJ ((d : ℝ) / 2 - 1) (besselSteadyRadius d) = 0 :=
-  besselJ_besselJOrderZero (neg_one_lt_half_dim_sub_one hd) le_rfl
+    Real.besselJ ((d : ℝ) / 2 - 1) (besselSteadyRadius d) = 0 := by
+  rw [besselSteadyRadius_def]
+  exact besselJ_besselJOrderZero (neg_one_lt_half_dim_sub_one hd) le_rfl
 
 /-- The radial Helmholtz mode $F(r)$ vanishes at the steady-state boundary $r = \ell_0(d)$ for all
 $d \ge 1$. -/
@@ -284,7 +286,7 @@ theorem besselJ_half_dim_besselSteadyRadius_ne_zero {d : ℕ} (hd : 1 ≤ d) :
     Real.besselJ ((d : ℝ) / 2) (besselSteadyRadius d) ≠ 0 :=
   (besselJ_half_dim_besselSteadyRadius_pos hd).ne'
 
-/-! ### Radial Helmholtz equation (Eq. `\ref{Helmholtz}`) -/
+/-! ### Radial Helmholtz equation (Eq. (2)) -/
 
 private lemma hasDerivAt_besselProfile_explicit {d : ℕ} {r : ℝ} (hr : 0 < r) :
     HasDerivAt (besselProfile d)
@@ -316,7 +318,7 @@ private lemma differentiableAt_deriv_besselJ {ν r : ℝ} (hr : 0 < r) :
   exact hd.congr_of_eventuallyEq heq
 
 /-- The fundamental radial Bessel mode $F(r) = J_{d/2-1}(r)/r^{d/2-1}$ satisfies the radial
-Helmholtz equation $\nabla_r^2 F(r) + F(r) = 0$ on $r > 0$ (Eq. `\ref{Helmholtz}`). -/
+Helmholtz equation $\nabla_r^2 F(r) + F(r) = 0$ on $r > 0$ (Eq. (2)). -/
 theorem radialLaplacian_besselProfile_add_self {d : ℕ} (_hd : 1 ≤ d) {r : ℝ} (hr : 0 < r) :
     radialLaplacian d (besselProfile d) r + besselProfile d r = 0 := by
   set ν : ℝ := (d : ℝ) / 2 - 1
@@ -372,7 +374,7 @@ theorem radialLaplacian_besselProfile_add_self {d : ℕ} (_hd : 1 ≤ d) {r : �
     _ = 0 := by rw [hbessel, mul_zero]
 
 /-! ### Radial integration and unit-mass normalization
-(Eqs. `\ref{deterministicd}`, `\ref{outside}`) -/
+(Eqs. (1), (4)) -/
 
 private lemma intervalIntegral_congr_Ioo {a b : ℝ} (hab : a ≤ b) {f g : ℝ → ℝ}
     (h : ∀ x ∈ Ioo a b, f x = g x) :
@@ -446,7 +448,7 @@ theorem sphereSurfaceArea_mul_integral_besselProfile_eq {d : ℕ} (hd : 1 ≤ d)
   rw [integral_rpow_mul_besselProfile hd (besselSteadyRadius_pos hd).le, mul_assoc]
 
 /-- The radial steady-state density $U(r)$ has exact unit total mass over the $d$-dimensional ball
-of radius $\ell_0(d)$ for every $d \ge 1$ (Eq. `\ref{deterministicd}`). -/
+of radius $\ell_0(d)$ for every $d \ge 1$ (Eq. (1)). -/
 theorem integral_steadyStateDensity_eq_one {d : ℕ} (hd : 1 ≤ d) :
     sphereSurfaceArea d *
       ∫ r in (0 : ℝ)..(besselSteadyRadius d), r ^ (d - 1) * steadyStateDensity d r = 1 := by
@@ -471,16 +473,16 @@ theorem integral_steadyStateDensity_eq_one {d : ℕ} (hd : 1 ≤ d) :
   exact inv_mul_cancel₀ hC_pos.ne'
 
 /-- Outside the steady-state ball ($r \ge \ell_0(d)$), the steady-state density vanishes
-identically (Eq. `\ref{outside}`). -/
+identically (Eq. (4)). -/
 theorem steadyStateDensity_eq_zero_of_le {d : ℕ} {r : ℝ} (hr : besselSteadyRadius d ≤ r) :
     steadyStateDensity d r = 0 := by
   rw [steadyStateDensity_def]
   simp [not_lt.mpr hr]
 
 /-! ### Explicit specializations for $d = 1, 2, 3$
-(Eqs. `\ref{Ux}`, `\ref{outsidex}`, `\ref{d123}`) -/
+(Eqs. (6), (7), (48)) -/
 
-/-- For $d = 1$ and $r > 0$, $F(r) = \sqrt{2/\pi}\cos r$ (Eq. `\ref{d123}`). -/
+/-- For $d = 1$ and $r > 0$, $F(r) = \sqrt{2/\pi}\cos r$ (Eq. (48)). -/
 theorem besselProfile_one_eq_cos {r : ℝ} (hr : 0 < r) :
     besselProfile 1 r = Real.sqrt (2 / Real.pi) * Real.cos r := by
   rw [besselProfile_def]
@@ -554,7 +556,7 @@ private lemma half_pi_rpow_half_mul_besselJ_one_half :
   field_simp [hpi]
 
 /-- In $d = 1$, the steady-state density on $|x| < \pi/2$ is $U(x) = \frac{1}{2}\cos x$
-(Eq. `\ref{Ux}`). -/
+(Eq. (6)). -/
 theorem steadyStateDensity_one_eq_half_cos {x : ℝ} (hx : |x| < Real.pi / 2) :
     steadyStateDensity 1 |x| = (1 / 2 : ℝ) * Real.cos x := by
   rw [steadyStateDensity_def, besselSteadyRadius_one]
@@ -571,7 +573,7 @@ theorem steadyStateDensity_one_eq_half_cos {x : ℝ} (hx : |x| < Real.pi / 2) :
   field_simp [hsq]
 
 /-- In $d = 1$, integrating $U(x) = \frac{1}{2}\cos x$ across $(-\pi/2, \pi/2)$ gives unit total
-mass (Eqs. `\ref{Ux}`, `\ref{outsidex}`). -/
+mass (Eqs. (6), (7)). -/
 theorem integral_steadyStateDensity_one :
     ∫ x in (-Real.pi / 2)..(Real.pi / 2), steadyStateDensity 1 |x| = 1 := by
   have hle : -Real.pi / 2 ≤ Real.pi / 2 := by linarith [pi_pos]
@@ -582,7 +584,7 @@ theorem integral_steadyStateDensity_one :
   rw [hneg, sin_neg, sin_pi_div_two]
   norm_num
 
-/-- For $d = 2$, $F(r) = J_0(r)$ for all $r \in \mathbb{R}$ (Eq. `\ref{d123}`). -/
+/-- For $d = 2$, $F(r) = J_0(r)$ for all $r \in \mathbb{R}$ (Eq. (48)). -/
 theorem besselProfile_two_eq_besselJ0 (r : ℝ) :
     besselProfile 2 r = Real.besselJ 0 r := by
   rw [besselProfile_def]
@@ -600,7 +602,7 @@ theorem besselSecondProfile_two_eq_besselY0 (r : ℝ) :
   have h22 : ((2 : ℕ) : ℝ) / 2 - 1 = 0 := by norm_num
   rw [h22, rpow_zero, div_one]
 
-/-- For $d = 3$ and $r > 0$, $F(r) = \sqrt{2/\pi}\,(\sin r / r)$ (Eq. `\ref{d123}`). -/
+/-- For $d = 3$ and $r > 0$, $F(r) = \sqrt{2/\pi}\,(\sin r / r)$ (Eq. (48)). -/
 theorem besselProfile_three_eq_sin_div {r : ℝ} (hr : 0 < r) :
     besselProfile 3 r = Real.sqrt (2 / Real.pi) * (Real.sin r / r) := by
   rw [besselProfile_def]

@@ -1,5 +1,7 @@
 # Correlation Decay and the Absence of Zeros Property of Partition Functions (`arXiv:2011.04915`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of David Gamarnik, *"Correlation decay and the absence of zeros property of partition functions"* (`arXiv:2011.04915`, *Random Structures & Algorithms*, 2022). All definitions, lemmas, theorems, corollaries, concrete model realizations, non-vacuity witnesses, and formalization notes disproofs/repairs are proved under **standard Lean axioms** (`[propext, Classical.choice, Quot.sound]`).
 
 ## Formalization Notes
@@ -70,7 +72,7 @@ The items below document mathematical statement and algebraic discrepancies obse
 - **Title**: *Correlation decay and the absence of zeros property of partition functions*
 - **Author(s)**: David Gamarnik
 - **Copyright**: Copyright © 2022 David Gamarnik (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2011.04915 (`arXiv:2011.04915`); DOI: https://doi.org/10.1002/rsa.21083; Random Structures & Algorithms
+- **Source**: https://arxiv.org/abs/2011.04915 (`arXiv:2011.04915v2`); DOI: https://doi.org/10.1002/rsa.21083; Random Structures & Algorithms
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -1,18 +1,20 @@
 # Throughput Maximization for Wireless Communication systems with Backscatter- and Cache-assisted UAV Technology
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *Throughput Maximization for Wireless Communication systems with Backscatter- and Cache-assisted UAV Technology*
 - **Author(s)**: Hieu Tran-Dinh, Sumit Gautam, Symeon Chatzinotas, Björn Ottersten
 - **Copyright**: Copyright © 2020 Hieu Tran-Dinh, Sumit Gautam, Symeon Chatzinotas, Björn Ottersten (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2011.07955 (`arXiv:2011.07955v1`); arXiv cs.IT (2020)
+- **Source**: https://arxiv.org/abs/2011.07955 (`arXiv:2011.07955v2`); arXiv cs.IT (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview
 
-Lean 4 formalization of Dinh-Hieu Tran, Sumit Gautam, Symeon Chatzinotas, and Björn Ottersten, *Throughput Maximization for Wireless Communication systems with Backscatter- and Cache-assisted UAV Technology* (`arXiv:2011.07955v1`, `Main_Arxiv.tex`), inside namespace `Papers.arxiv_2011_07955`. All definitions, theorems, lemmas, propositions, and counterexamples are proved strictly under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`).
+Lean 4 formalization of Dinh-Hieu Tran, Sumit Gautam, Symeon Chatzinotas, and Björn Ottersten, *Throughput Maximization for Wireless Communication systems with Backscatter- and Cache-assisted UAV Technology* (`arXiv:2011.07955v2`, `Main_Arxiv.tex`), inside namespace `Papers.arxiv_2011_07955`. All definitions, theorems, lemmas, propositions, and counterexamples are proved strictly under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Module Map
 
@@ -38,7 +40,7 @@ Lean 4 formalization of Dinh-Hieu Tran, Sumit Gautam, Symeon Chatzinotas, and Bj
 
 ## Formalization Notes
 
-All references below are anchored to `Main_Arxiv.tex` (`arXiv:2011.07955v1`), *Throughput Maximization for Wireless Communication systems with Backscatter- and Cache-assisted UAV Technology*, by Dinh-Hieu Tran, Sumit Gautam, Symeon Chatzinotas, and Björn Ottersten, using compiled TeX equation numbers. Each discrepancy is backed by compiling Lean 4 counterexamples under standard Lean axioms.
+All references below are anchored to `Main_Arxiv.tex` (`arXiv:2011.07955v2`), *Throughput Maximization for Wireless Communication systems with Backscatter- and Cache-assisted UAV Technology*, by Dinh-Hieu Tran, Sumit Gautam, Symeon Chatzinotas, and Björn Ottersten, using compiled TeX equation numbers. Each discrepancy is backed by compiling Lean 4 counterexamples under standard Lean axioms.
 
 ### 1. Candidate Selection in Theorem 1 and Proposition 2 (`min` vs. `max`)
 

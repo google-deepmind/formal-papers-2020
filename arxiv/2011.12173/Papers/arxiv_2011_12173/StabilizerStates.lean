@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Stilck França, Raul Garcia-Patron,
-   "A game of quantum advantage: linking verification and simulation", arXiv:2011.12173,
+   "A game of quantum advantage: linking verification and simulation", arXiv:2011.12173v1,
    https://arxiv.org/abs/2011.12173, DOI: https://doi.org/10.22331/q-2022-06-30-753. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -15,8 +15,6 @@ public import CslibFrontier.Foundations.Quantum.DensityMatrix
 public import CslibFrontier.Foundations.Quantum.PauliTwirl
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.LinearAlgebra.Span.Basic
-public import Papers.arxiv_2011_12173.DepolarizingChannel
-public import Papers.arxiv_2011_12173.DistinguishingUniform
 public import Papers.arxiv_2011_12173.NoisyDevices
 public import Papers.arxiv_2011_12173.Preliminaries
 public import Papers.arxiv_2011_12173.UnitaryDesigns
@@ -26,14 +24,16 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Papers.arxiv_2011_12173.DepolarizingChannel
+import Papers.arxiv_2011_12173.DistinguishingUniform
 import Papers.arxiv_2011_12173.MatrixLogResolvent
 
 /-!
 # Distinguishing Stabilizer States from Uniform (Appendix C) and Non-Vacuity Witnesses
 
-This module formalizes Appendix C (`app:stabilizerstates`, `main.tex` L1095–1140) of
-Daniel Stilck França and Raul Garcia-Patron, *A game of quantum advantage: linking verification
-and simulation* (`arXiv:2011.12173`), together with unconditional non-degenerate joint-hypothesis
+This module formalizes Appendix C (`main.tex` L1095–1140) of Daniel Stilck França and
+Raul Garcia-Patron, *A game of quantum advantage: linking verification and simulation*
+(`arXiv:2011.12173v1`), together with unconditional non-degenerate joint-hypothesis
 witnesses for the paper's headline theorems.
 
 ## Main definitions
@@ -58,8 +58,8 @@ witnesses for the paper's headline theorems.
   (`main.tex` L1110).
 * `pauli_expect_pm_one_iff_mem_stabilizer`: `tr(P |ψ⟩⟨ψ|) ∈ {-1, 1}` iff `P` or `-P` stabilizes
   `|ψ⟩` (`main.tex` L1115–1117).
-* `exists_nonidentity_zString_stabilizer_iff`: Proposition C.1 (`equ:intersectionstab`,
-  `main.tex` L1122–1135) over `𝔽_2^{2n}` (`ZMod 2`).
+* `exists_nonidentity_zString_stabilizer_iff`: Proposition C.1 (Eq. (26), `main.tex` L1122–1135)
+  over `𝔽_2^{2n}` (`ZMod 2`).
 * `not_prop_stabilizer_literal_int_span`: counterexample on `n = 3` qubits refuting the literal
   `ℤ^{2n}` / `ℤ^n` span typo in `main.tex` L1123, L1125.
 * `witness_distinguishing_simulation`, `witness_distinguishing_uniform_xhog`,
@@ -565,7 +565,7 @@ theorem hadamardTensor_no_nonidentity_zString (n : ℕ) {b : BitString n} (hb : 
         simp [hcnt, pauliString, pauliZPow_zero]
     _ = 0 := by rw [trace_hermitianPauliString_mul_zeroState, ite_eq_right hb]
 
-/-! ### Stabilizer group characterization and Proposition C.1 (`equ:intersectionstab`) -/
+/-! ### Stabilizer group characterization and Proposition C.1 (Eq. (26)) -/
 
 /-- For a Hermitian involution `P` (`Pᴴ = P`, `P² = I`) and unit vector `ψ`, `tr(P |ψ⟩⟨ψ|) = 1`
 if and only if `P |ψ⟩ = |ψ⟩`. -/
@@ -755,9 +755,9 @@ private theorem finset_prod_stabilizes {n : ℕ} {ψ : EuclideanSpace ℂ (BitSt
                 hermitianPauliString (∑ k ∈ S, G.xGen k) (∑ k ∈ S, G.zGen k)) := by
             simp only [Matrix.mul_assoc]
 
-/-- **Proposition C.1** (`equ:intersectionstab`, `main.tex` L1122–1135, stated over `𝔽_2^{2n}` =
-`ZMod 2`): a stabilizer state `|ψ⟩` with generators `G` admits a non-identity `Z`-string
-`± Z^b` (`b ≠ 0`) in its stabilizer group if and only if
+/-- **Proposition C.1** (Eq. (26), `main.tex` L1122–1135, stated over `𝔽_2^{2n}` = `ZMod 2`):
+a stabilizer state `|ψ⟩` with generators `G` admits a non-identity `Z`-string `± Z^b` (`b ≠ 0`)
+in its stabilizer group if and only if
 `span_{𝔽_2}{(x_1, z_1), …, (x_n, z_n)} ∩ ({0} × 𝔽_2^n) ≠ {0}`. -/
 theorem exists_nonidentity_zString_stabilizer_iff {n : ℕ} {ψ : EuclideanSpace ℂ (BitString n)}
     (G : StabilizerGenerators n ψ) :
@@ -811,24 +811,38 @@ theorem exists_nonidentity_zString_stabilizer_iff {n : ℕ} {ψ : EuclideanSpace
     rw [hx0, hermitianPauliString_zero_left] at hstab
     exact ⟨s, ∑ i ∈ S, G.zGen i, hb_ne, hstab⟩
 
+private theorem hermitianPauliString_commute_of_dotProduct_eq {n : ℕ}
+    {a₁ b₁ a₂ b₂ : BitString n} (hdot : a₂ ⬝ᵥ b₁ = a₁ ⬝ᵥ b₂) :
+    hermitianPauliString a₁ b₁ * hermitianPauliString a₂ b₂ =
+      hermitianPauliString a₂ b₂ * hermitianPauliString a₁ b₁ := by
+  rw [hermitianPauliString, hermitianPauliString, Matrix.smul_mul, Matrix.mul_smul,
+    Matrix.smul_mul, Matrix.mul_smul, smul_smul, smul_smul, mul_comm (Complex.I ^ _),
+    pauliString, pauliString,
+    Matrix.mul_assoc, ← Matrix.mul_assoc (pauliZPow b₁) (pauliXPow a₂), pauliZPow_mul_pauliXPow,
+    Matrix.mul_assoc, ← Matrix.mul_assoc (pauliZPow b₂) (pauliXPow a₁), pauliZPow_mul_pauliXPow,
+    Matrix.smul_mul, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_smul, hdot,
+    ← Matrix.mul_assoc (pauliXPow a₁), ← Matrix.mul_assoc (pauliXPow a₁) (pauliXPow a₂),
+    pauliXPow_mul, Matrix.mul_assoc, pauliZPow_mul,
+    ← Matrix.mul_assoc (pauliXPow a₂), ← Matrix.mul_assoc (pauliXPow a₂) (pauliXPow a₁),
+    pauliXPow_mul, Matrix.mul_assoc, pauliZPow_mul,
+    add_comm a₂ a₁, add_comm b₂ b₁]
+
 /-- Counterexample to the literal `ℤ^{2n}` / `ℤ^n` span typo in Proposition C.1 (`main.tex`
 L1123, L1125): on `n = 3` qubits, the 3 commuting generators
 `g_0 = -Y_0 Y_1 Z_2 = X_0 X_1 Z_0 Z_1 Z_2`, `g_1 = X_1 X_2 Z_0 Z_1 Z_2`,
-`g_2 = X_0 X_2 Z_0 Z_1 Z_2` stabilize the genuine unit stabilizer state
-`|ψ⟩ = (1/2)(|000⟩ + |110⟩ + |011⟩ + |101⟩)` whose stabilizer group contains the non-identity
-`Z`-string `Z_0 Z_1 Z_2 = g_0 g_1 g_2`, and whose `𝔽_2`-span meets `{0} × 𝔽_2^3` nontrivially,
-yet the `ℤ`-span of the `{0, 1}` integer lifts `(x_i, z_i) ∈ ℤ^3 × ℤ^3` meets `{0} × ℤ^3` only
-at `0` (because `det([x_0; x_1; x_2]) = 2 ≠ 0` over `ℤ`). -/
+`g_2 = X_0 X_2 Z_0 Z_1 Z_2` form a complete generating set `G : StabilizerGenerators 3 ψ` for the
+genuine unit stabilizer state `|ψ⟩ = (1/2)(|000⟩ + |110⟩ + |011⟩ + |101⟩)` whose stabilizer group
+contains the non-identity `Z`-string `Z_0 Z_1 Z_2 = g_0 g_1 g_2`, and whose `𝔽_2`-span meets
+`{0} × 𝔽_2^3` nontrivially, yet the `ℤ`-span of the `{0, 1}` integer lifts
+`(x_i, z_i) ∈ ℤ^3 × ℤ^3` meets `{0} × ℤ^3` only at `0` (because `det([x_0; x_1; x_2]) = 2 ≠ 0`
+over `ℤ`). -/
 theorem not_prop_stabilizer_literal_int_span :
-    ∃ (ψ : EuclideanSpace ℂ (BitString 3)) (xGen zGen : Fin 3 → BitString 3)
-      (signGen : Fin 3 → Bool),
+    ∃ (ψ : EuclideanSpace ℂ (BitString 3)) (G : StabilizerGenerators 3 ψ),
       ‖ψ‖ = 1 ∧
-      (∀ i : Fin 3,
-        ((signVal (signGen i) : ℂ) • hermitianPauliString (xGen i) (zGen i)) *ᵥ ψ.ofLp = ψ.ofLp) ∧
       (∃ b : BitString 3, b ≠ 0 ∧ pauliZPow b *ᵥ ψ.ofLp = ψ.ofLp) ∧
       (∀ c : Fin 3 → ℤ,
-        (∑ i : Fin 3, c i • (fun j : Fin 3 ↦ if xGen i j then (1 : ℤ) else 0)) = 0 →
-        (∑ i : Fin 3, c i • (fun j : Fin 3 ↦ if zGen i j then (1 : ℤ) else 0)) = 0) := by
+        (∑ i : Fin 3, c i • (fun j : Fin 3 ↦ if G.xGen i j then (1 : ℤ) else 0)) = 0 →
+        (∑ i : Fin 3, c i • (fun j : Fin 3 ↦ if G.zGen i j then (1 : ℤ) else 0)) = 0) := by
   let xGen : Fin 3 → BitString 3
     | 0 => ![true, true, false]
     | 1 => ![false, true, true]
@@ -887,20 +901,149 @@ theorem not_prop_stabilizer_literal_int_span :
       simp [ψ, hpar]
     · intro k _ hk; rw [ite_eq_right hk, zero_mul]
     · intro h; exact absurd (Finset.mem_univ _) h
-  refine ⟨ψ, xGen, zGen, signGen, hnorm, hgen_stab,
-    ⟨![true, true, true], by decide, hZ_stab⟩, ?_⟩
+  let G : StabilizerGenerators 3 ψ := {
+    xGen := xGen
+    zGen := zGen
+    signGen := signGen
+    stabilizes := hgen_stab
+    commute := fun i j ↦ hermitianPauliString_commute_of_dotProduct_eq (by
+      fin_cases i <;> fin_cases j <;> decide)
+    complete := fun s a b hstab ↦ by
+      have hmulVec (x : BitString 3) :
+          (((signVal s : ℂ) • hermitianPauliString a b) *ᵥ ψ.ofLp) x =
+            (signVal s : ℂ) * Complex.I ^ pauliOverlapCount a b *
+              (signVal (b ⬝ᵥ (x + a)) : ℂ) * ψ.ofLp (x + a) := by
+        rw [Matrix.smul_mulVec, Pi.smul_apply, smul_eq_mul, hermitianPauliString,
+          Matrix.smul_mulVec, Pi.smul_apply, smul_eq_mul, pauliString, ← Matrix.mulVec_mulVec]
+        have hX : ∀ v : BitString 3 → ℂ, (pauliXPow a *ᵥ v) x = v (x + a) := by
+          intro v
+          simp only [Matrix.mulVec, dotProduct, pauliXPow_apply]
+          rw [Finset.sum_eq_single (x + a)]
+          · simp
+          · intro k _ hk; rw [ite_eq_right hk, zero_mul]
+          · intro h; exact absurd (Finset.mem_univ _) h
+        have hZ : (pauliZPow b *ᵥ ψ.ofLp) (x + a) =
+            (signVal (b ⬝ᵥ (x + a)) : ℂ) * ψ.ofLp (x + a) := by
+          simp only [Matrix.mulVec, dotProduct]
+          rw [Finset.sum_eq_single (x + a)]
+          · rw [pauliZPow_apply, ite_eq_left rfl]; rfl
+          · intro k _ hk; rw [pauliZPow_apply, ite_eq_right (Ne.symm hk), zero_mul]
+          · intro h; exact absurd (Finset.mem_univ _) h
+        rw [hX, hZ]
+        ring
+      have hpt (x : BitString 3) :
+          (signVal s : ℂ) * Complex.I ^ pauliOverlapCount a b *
+            (signVal (b ⬝ᵥ (x + a)) : ℂ) * ψ.ofLp (x + a) = ψ.ofLp x := by
+        rw [← hmulVec x, hstab]
+      have ha_even : evenParity a = true := by
+        have h0 := hpt 0
+        have hev0 : evenParity (0 : BitString 3) = true := by decide
+        have h0a : (0 : BitString 3) + a = a := zero_add a
+        rw [h0a] at h0
+        by_contra hfalse
+        have hfa : evenParity a = false := Bool.eq_false_iff.mpr hfalse
+        simp only [ψ, hfa, hev0, Bool.false_eq_true, ↓reduceIte, mul_zero] at h0
+        norm_num at h0
+      have hphase_eq (x : BitString 3) (hx : evenParity x = true) :
+          (signVal s : ℂ) * Complex.I ^ pauliOverlapCount a b *
+            (signVal (b ⬝ᵥ (x + a)) : ℂ) = 1 := by
+        have hx' := hpt x
+        have hxa : evenParity (x + a) = true :=
+          (by decide : ∀ u v : BitString 3, !(u 0 + u 1 + u 2) = true →
+            !(v 0 + v 1 + v 2) = true → !((u + v) 0 + (u + v) 1 + (u + v) 2) = true)
+            x a hx ha_even
+        have hψx : ψ.ofLp x = (1 / 2 : ℂ) := by simp [ψ, hx]
+        have hψxa : ψ.ofLp (x + a) = (1 / 2 : ℂ) := by simp [ψ, hxa]
+        rw [hψx, hψxa] at hx'
+        have hne : (1 / 2 : ℂ) ≠ 0 := by norm_num
+        exact mul_right_cancel₀ hne (by simpa using hx')
+      have hc_ne : (signVal s : ℂ) * Complex.I ^ pauliOverlapCount a b ≠ 0 := by
+        refine mul_ne_zero ?_ (pow_ne_zero _ Complex.I_ne_zero)
+        cases s <;> norm_num [signVal]
+      have hdot_eq (x : BitString 3) (hx : evenParity x = true) :
+          b ⬝ᵥ x = false := by
+        have h0 := hphase_eq 0 (by decide)
+        have hx1 := hphase_eq x hx
+        have hsign : (signVal (b ⬝ᵥ (x + a)) : ℂ) =
+            (signVal (b ⬝ᵥ ((0 : BitString 3) + a)) : ℂ) :=
+          mul_left_cancel₀ hc_ne (hx1.trans h0.symm)
+        have hbool : b ⬝ᵥ (x + a) = b ⬝ᵥ ((0 : BitString 3) + a) := by
+          cases h1 : b ⬝ᵥ (x + a) <;> cases h2 : b ⬝ᵥ ((0 : BitString 3) + a) <;>
+            simp only [h1, h2, signVal] at hsign ⊢ <;> norm_num at hsign
+        exact (by decide : ∀ (u v w : BitString 3),
+          v ⬝ᵥ (u + w) = v ⬝ᵥ ((0 : BitString 3) + w) → v ⬝ᵥ u = false) x b a hbool
+      have hb0 : b ⬝ᵥ xGen 0 = false := hdot_eq (xGen 0) (by decide)
+      have hb1 : b ⬝ᵥ xGen 1 = false := hdot_eq (xGen 1) (by decide)
+      have hb2 : b ⬝ᵥ xGen 2 = false := hdot_eq (xGen 2) (by decide)
+      have ha_cases : a = 0 ∨ a = xGen 0 ∨ a = xGen 1 ∨ a = xGen 2 := by
+        have h012 : !(a 0 + a 1 + a 2) = true := ha_even
+        cases h0 : a 0 <;> cases h1 : a 1 <;> cases h2 : a 2 <;>
+          simp only [h0, h1, h2] at h012
+        · left; ext i; fin_cases i <;> simp [h0, h1, h2] <;> rfl
+        · exact absurd h012 (by decide)
+        · exact absurd h012 (by decide)
+        · right; right; left; ext i; fin_cases i <;> simp [h0, h1, h2, xGen]
+        · exact absurd h012 (by decide)
+        · right; right; right; ext i; fin_cases i <;> simp [h0, h1, h2, xGen]
+        · right; left; ext i; fin_cases i <;> simp [h0, h1, h2, xGen]
+        · exact absurd h012 (by decide)
+      have hb_cases : b = 0 ∨ b = ![true, true, true] := by
+        simp only [dotProduct, Fin.sum_univ_three, xGen, Matrix.cons_val_zero,
+          Matrix.cons_val_one, Matrix.cons_val] at hb0 hb1 hb2
+        cases h0 : b 0 <;> cases h1 : b 1 <;> cases h2 : b 2 <;>
+          simp only [h0, h1, h2] at hb0 hb1 hb2
+        · left; ext i; fin_cases i <;> simp [h0, h1, h2] <;> rfl
+        · exact absurd hb1 (by decide)
+        · exact absurd hb0 (by decide)
+        · exact absurd hb0 (by decide)
+        · exact absurd hb0 (by decide)
+        · exact absurd hb0 (by decide)
+        · exact absurd hb1 (by decide)
+        · right; ext i; fin_cases i <;> simp [h0, h1, h2]
+      have hab : (a = 0 ∨ a = xGen 0 ∨ a = xGen 1 ∨ a = xGen 2) ∧
+          (b = 0 ∨ b = ![true, true, true]) :=
+        ⟨ha_cases, hb_cases⟩
+      let S := Submodule.span (ZMod 2)
+        (Set.range fun i : Fin 3 ↦ pauliVec (xGen i) (zGen i))
+      have hv0 : pauliVec (xGen 0) (zGen 0) ∈ S := Submodule.subset_span ⟨0, rfl⟩
+      have hv1 : pauliVec (xGen 1) (zGen 1) ∈ S := Submodule.subset_span ⟨1, rfl⟩
+      have hv2 : pauliVec (xGen 2) (zGen 2) ∈ S := Submodule.subset_span ⟨2, rfl⟩
+      rcases hab with ⟨ha | ha | ha | ha, hb | hb⟩ <;> subst ha <;> subst hb
+      · rw [pauliVec_zero]; exact S.zero_mem
+      · have heq : pauliVec 0 ![true, true, true] =
+            pauliVec (xGen 0) (zGen 0) + pauliVec (xGen 1) (zGen 1) +
+              pauliVec (xGen 2) (zGen 2) := by
+          ext j <;> fin_cases j <;> decide
+        rw [heq]; exact S.add_mem (S.add_mem hv0 hv1) hv2
+      · have heq : pauliVec (xGen 0) 0 =
+            pauliVec (xGen 1) (zGen 1) + pauliVec (xGen 2) (zGen 2) := by
+          ext j <;> fin_cases j <;> decide
+        rw [heq]; exact S.add_mem hv1 hv2
+      · exact hv0
+      · have heq : pauliVec (xGen 1) 0 =
+            pauliVec (xGen 0) (zGen 0) + pauliVec (xGen 2) (zGen 2) := by
+          ext j <;> fin_cases j <;> decide
+        rw [heq]; exact S.add_mem hv0 hv2
+      · exact hv1
+      · have heq : pauliVec (xGen 2) 0 =
+            pauliVec (xGen 0) (zGen 0) + pauliVec (xGen 1) (zGen 1) := by
+          ext j <;> fin_cases j <;> decide
+        rw [heq]; exact S.add_mem hv0 hv1
+      · exact hv2
+  }
+  refine ⟨ψ, G, hnorm, ⟨![true, true, true], by decide, hZ_stab⟩, ?_⟩
   intro c hcx
   have h0 := congrFun hcx 0
   have h1 := congrFun hcx 1
   have h2 := congrFun hcx 2
   simp only [Fin.sum_univ_three, Pi.add_apply, Pi.smul_apply, Pi.zero_apply, smul_eq_mul,
-    xGen] at h0 h1 h2
+    G, xGen] at h0 h1 h2
   norm_num at h0 h1 h2
   have hc0 : c 0 = 0 := by omega
   have hc1 : c 1 = 0 := by omega
   have hc2 : c 2 = 0 := by omega
   ext j
-  simp [Fin.sum_univ_three, hc0, hc1, hc2]
+  simp [Fin.sum_univ_three, G, hc0, hc1, hc2]
 
 /-! ### Unconditional non-degenerate joint-hypothesis non-vacuity witnesses -/
 

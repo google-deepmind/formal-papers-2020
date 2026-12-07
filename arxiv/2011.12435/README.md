@@ -1,12 +1,14 @@
-# Wedge-Lifted Codes (`arXiv:2011.12435v1`)
+# Wedge-Lifted Codes (`arXiv:2011.12435v2`)
 
-Lean 4 formalization of *Wedge-Lifted Codes* by Jabari Hastings, Amy Kanne, Ray Li, and Mary Wootters (`arXiv:2011.12435v1`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of *Wedge-Lifted Codes* by Jabari Hastings, Amy Kanne, Ray Li, and Mary Wootters (`arXiv:2011.12435v2`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
 ### 1. Off-by-One Redundancy Bound in Corollary 3.12
 
-- **Compiled source location (`arXiv:2011.12435v1`)**:
+- **Compiled source location (`arXiv:2011.12435v2`)**:
   - `cosets.tex`, lines 62–73 (`Corollary 3.12`, ).
 - **Note**:
   Corollary 3.12 states that for any subgroup $H \le \mathbb{F}_q^\times$ (with $q = 2^\ell$), coset collection $\mathcal{H} = \{gH : g \in \mathbb{F}_q^\times\}$, and $t = (q - 1)/|H|$, the $(\mathcal{H}, q)$ wedge-lifted code $\mathcal{C} \subseteq \mathbb{F}_q^{q^2}$ of length $N = q^2$ has redundancy at most $t\sqrt{N}$. In the proof (`cosets.tex`, line 70), the number of multiples of $|H|$ in $\{0, 1, \dots, q - 1\}$ is counted as $(q - 1)/|H| = t$. Because both endpoints $0$ and $q - 1$ are divisible by $|H|$ (as $|H|$ divides $|\mathbb{F}_q^\times| = q - 1$), there are $(q - 1)/|H| + 1 = t + 1$ such multiples ($0, |H|, 2|H|, \dots, q - 1$). Each multiple contributes $q = \sqrt{N}$ pairs $(a, b)$, yielding at most $(t + 1)\sqrt{N}$ bad monomials and redundancy at most $(t + 1)\sqrt{N}$ rather than $t\sqrt{N}$.
@@ -20,14 +22,14 @@ Lean 4 formalization of *Wedge-Lifted Codes* by Jabari Hastings, Amy Kanne, Ray 
 - **Title**: *Wedge-Lifted Codes*
 - **Author(s)**: Jabari Hastings, Amy Kanne, Ray Li, Mary Wootters
 - **Copyright**: Copyright © 2020 Jabari Hastings, Amy Kanne, Ray Li, Mary Wootters (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2011.12435 (`arXiv:2011.12435v1`); arXiv cs.IT (2020)
+- **Source**: https://arxiv.org/abs/2011.12435 (`arXiv:2011.12435v2`); arXiv cs.IT (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope & Summary
 
-Every definition, observation, lemma, proposition, theorem, and corollary in the compiled source of `arXiv:2011.12435v1` (`intro.tex`, `prelim.tex`, `resultintro.tex`, `wedge.tex`, `cosets.tex`, `instantiations.tex`, and `trace.tex`) is formalized inside `namespace Papers.arxiv_2011_12435` under standard Lean axioms:
+Every definition, observation, lemma, proposition, theorem, and corollary in the compiled source of `arXiv:2011.12435v2` (`intro.tex`, `prelim.tex`, `resultintro.tex`, `wedge.tex`, `cosets.tex`, `instantiations.tex`, and `trace.tex`) is formalized inside `namespace Papers.arxiv_2011_12435` under standard Lean axioms:
 
 - **Main Theorem (`Theorem 1.2` / , )**: Formalized in `exists_binary_wedgeTraceCode_main_le` (for the direct coordinatewise trace code $\mathrm{tr}_2(\mathcal{C})$) and `exists_binary_wedgeTraceCode_main` (for an explicit binary linear subcode achieving exact redundancy). For every positive integer $d \ge 1$ and arbitrarily large $N = t^{2d}$ ($t = 2^{\ell'} = N^{1/(2d)}$), there exist binary linear codes of length $N$ having the $(t - 1)$-disjoint repair group property ($t$-DRGP) and redundancy $K^\perp = t^{\log_2(2 - 2^{-d})}\sqrt{N}$.
 - **Subfield-Index $q$-ary Construction (`Theorem 3.18` / )**: Formalized in `qary_wedgeLiftedCode_properties` and `exists_qary_wedgeLiftedCode_subfieldIndex`, establishing block length $q^2$, alphabet size $q = 2^{\ell' d}$, redundancy at most $(2^{d + 1} - 1)^{\ell'}$, and the $(2^{\ell'} - 1)$-DRGP.

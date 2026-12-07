@@ -17,7 +17,7 @@ public import PaperLib.Optimization.Control.DiscreteLyapunov.Stein
 # Sensor Noise Covariance Design, Feasible Covariance Bounds, and Diagonal Specialization
 
 This module formalizes Sections 6 and 7 of Niladri Das and Raktim Bhattacharya, *Eigen Value
-Analysis in Lower Bounding Uncertainty of Kalman Filter Estimates* (`arXiv:2003.06029v1`).
+Analysis in Lower Bounding Uncertainty of Kalman Filter Estimates* (`arXiv:2003.06029v2`).
 
 ## Main declarations
 

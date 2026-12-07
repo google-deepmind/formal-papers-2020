@@ -1,5 +1,7 @@
 # Exact Method for Generating Strategy-Solvable Sudoku Clues (`arXiv:2005.14098`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Kohei Nishikawa and Takahisa Toda, *Exact Method for Generating Strategy-Solvable Sudoku Clues* (`arXiv:2005.14098`, DOI `10.3390/a13070171`).
 
 Every mathematical definition, proposition, corollary, strategy specification, CSP encoding equivalence, constraint-size reduction, incremental algorithm correctness theorem, and minimum-clue application in Sections 1–6 is formalized in `namespace Papers.arxiv_2005_14098` and proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and zero custom axioms. Section 7 presents empirical solver timing benchmarks (`Sugar 2.3.3` and `MiniSat 2.0`), which are outside the scope of formal mathematical theorems.
@@ -9,7 +11,7 @@ Every mathematical definition, proposition, corollary, strategy specification, C
 - **Title**: *Exact Method for Generating Strategy-Solvable Sudoku Clues*
 - **Author(s)**: Kohei Nishikawa, Takahisa Toda
 - **Copyright**: Copyright © 2020 Kohei Nishikawa, Takahisa Toda (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2005.14098 (`arXiv:2005.14098`); DOI: https://doi.org/10.3390/a13070171
+- **Source**: https://arxiv.org/abs/2005.14098 (`arXiv:2005.14098v1`); DOI: https://doi.org/10.3390/a13070171
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

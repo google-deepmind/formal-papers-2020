@@ -1,6 +1,6 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Rui Xiong, "A bijection proof of the Capelli's identity", arXiv:2006.10047 (v1),
+Rui Xiong, "A bijection proof of the Capelli's identity", arXiv:2006.10047 (v2),
 https://arxiv.org/abs/2006.10047. Original paper copyright (c) 2020 Rui Xiong, licensed under
 CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -12,7 +12,7 @@ public import Papers.arxiv_2006_10047.CapelliIdentity
 /-! # Dual Capelli Operator Identity and the Cayley Identity (Section 6)
 
 This module formalizes Section 6 (`\section{The Cayley identity}`, lines 455--525) of Rui Xiong,
-*A bijection proof of the Capelli's identity* (`arXiv:2006.10047v1`):
+*A bijection proof of the Capelli's identity* (`arXiv:2006.10047v2`):
 
 1. **Dual polarization operators** $d_{ij} = \sum_{k=1}^n \frac{\partial}{\partial x_{ik}} x_{jk}$
    and their Weyl relation $d_{ij} = D_{ji} + n \delta_{ij}$ (`dualD`, `dualD_eq_polarD_add`,
@@ -439,7 +439,7 @@ theorem dualD_mul_rightPoly {m n : ℕ} {R : Type*} [CommRing R]
       simp only [hcj_ne, ↓reduceIte, zero_mul]
     simp_rw [hzero, mul_zero, Finset.sum_const_zero, map_zero]
 
-/-- **Dual Fiberwise Step Identity** (`arXiv:2006.10047v1`, Section 6, line 504):
+/-- **Dual Fiberwise Step Identity** (`arXiv:2006.10047v2`, Section 6, line 504):
 For every configuration $c = (\sigma, \varphi) \in \mathcal{C}^{r+1}$,
 $(-1)^\sigma \Delta^{\mathrm{dual}}(\sigma, \varphi, r + 1) =
 \sum_{\Lambda^r(\sigma', \varphi') = (\sigma, \varphi)}
@@ -647,7 +647,7 @@ private theorem conjRowRev_dualD_rev {m n : ℕ} {R : Type*} [CommRing R] (i j :
     rw [MvPolynomial.rename_X, rowRevEquiv_apply, Fin.rev_rev]
   rw [hx, rowRevEquiv_apply, Fin.rev_rev]
 
-/-- **Dual Capelli Operator Identity** (`arXiv:2006.10047v1`, Section 6, lines 479--494):
+/-- **Dual Capelli Operator Identity** (`arXiv:2006.10047v2`, Section 6, lines 479--494):
 In the ring of polynomial differential operators on $R[x_{ij} : 0 \le i, j < n]$,
 $$\mathrm{colDet}\bigl(d_{ij} - \delta_{ij}(n - 1 - i)\bigr) =
 \det\left(\frac{\partial}{\partial x_{ij}}\right) \cdot \det(x_{ij}).$$ -/
@@ -973,7 +973,7 @@ theorem colDet_apply_eigen {R P : Type*} [CommRing R] [AddCommGroup P] [Module R
   · intro h1_not
     exact False.elim (h1_not (Finset.mem_univ 1))
 
-/-- **Cayley Identity** in shifted exponent form $s = r + 1$ (`arXiv:2006.10047v1`, Section 6,
+/-- **Cayley Identity** in shifted exponent form $s = r + 1$ (`arXiv:2006.10047v2`, Section 6,
 lines 509--522): for every $r \in \mathbb{N}$,
 $$\det\left(\frac{\partial}{\partial x_{ij}}\right)\bigl(\det(x_{ij})^{r + 1}\bigr) =
 \Bigl(\prod_{i=0}^{n-1} (r + 1 + i)\Bigr)\,\det(x_{ij})^r.$$ -/
@@ -1010,7 +1010,7 @@ theorem cayley_identity_succ (n : ℕ) (R : Type*) [CommRing R] (r : ℕ) :
     rw [hshift_apply, ← sub_smul, hnat, Nat.cast_add, add_sub_cancel_right]
   · simp only [hij, ↓reduceIte, LinearMap.zero_apply, sub_zero]
 
-/-- **Cayley Identity** (`arXiv:2006.10047v1`, Section 6, lines 509--522):
+/-- **Cayley Identity** (`arXiv:2006.10047v2`, Section 6, lines 509--522):
 for every integer exponent $s \ge 1$,
 $$\det\left(\frac{\partial}{\partial x_{ij}}\right)\bigl(\det(x_{ij})^s\bigr) =
 s(s + 1)\cdots(s + n - 1)\,\det(x_{ij})^{s - 1}.$$ -/

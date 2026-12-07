@@ -25,7 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2010.08856"
     source_category: "arxiv"
     arxiv: "2010.08856"
-    arxiv_version: "v1"
+    arxiv_version: "v3"
     submitted_date: "2020-10-17"
     updated_date: "2021-04-27"
     doi: "10.1103/PhysRevE.103.042137"

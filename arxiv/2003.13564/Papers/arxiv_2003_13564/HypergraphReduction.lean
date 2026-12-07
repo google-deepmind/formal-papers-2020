@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Efficient Reduction to Hypergraph-Like Form (Lemma 2.6)
 
-This module formalizes Lemma 2.6 (`lem:ZH-to-hypergraph`, `main.tex:421-426`) of Lemonnier,
+This module formalizes Lemma 2.6 (`main.tex:421-426`) of Lemonnier,
 van de Wetering, and Kissinger, *"Hypergraph Simplification: Linking the Path-sum Approach to the
 ZH-calculus"* (`arXiv:2003.13564`, EPTCS 340.10).
 
@@ -374,7 +374,7 @@ private noncomputable local instance instFintypeWireQuot {m n : ℕ} (E : ZHDiag
   exact Fintype.ofSurjective (Quot.mk (wireEqv E)) Quot.exists_rep
 
 /-- Steps 2–5 of Lemma 2.6: given a pure Z-spider / H-box diagram `E`, fuse Z-spiders via
-wire equivalence classes `(ZS1)`/`(ZS2)`, collapse parallel edges via `lem:sv`, and multiply
+wire equivalence classes `(ZS1)`/`(ZS2)`, collapse parallel edges via Lemma 2.5, and multiply
 H-boxes sharing the same spider set via `(M)`. -/
 private noncomputable def compressPureZH {m n : ℕ} (E : ZHDiagram m n) :
     ComplexHypergraphZHData m n :=
@@ -718,20 +718,20 @@ private theorem compressPureZH_eval {m n : ℕ} (E : ZHDiagram m n)
     exact ⟨Finset.mem_univ _, hassign.2.1⟩
   · intro _ _; rfl
 
-/-! ### Lemma 2.6 (`lem:ZH-to-hypergraph`, `main.tex:421-426`) -/
+/-! ### Lemma 2.6 (`main.tex:421-426`) -/
 
-/-- Constructive algorithm of Lemma 2.6 (`lem:ZH-to-hypergraph`, `main.tex:421-426`) producing
+/-- Constructive algorithm of Lemma 2.6 (`main.tex:421-426`) producing
 combinatorial hypergraph-like ZH data from any open `ZHDiagram`. -/
 noncomputable def toHypergraphData {m n : ℕ} (D : ZHDiagram m n) :
     ComplexHypergraphZHData m n :=
   compressPureZH (expandAllDerived D)
 
-/-- Constructive algorithm of Lemma 2.6 (`lem:ZH-to-hypergraph`) producing an open `ZHDiagram`
+/-- Constructive algorithm of Lemma 2.6 producing an open `ZHDiagram`
 in hypergraph-like normal form. -/
 noncomputable def toHypergraphLike {m n : ℕ} (D : ZHDiagram m n) : ZHDiagram m n :=
   (toHypergraphData D).toZHDiagram
 
-/-- Lemma 2.6 (`lem:ZH-to-hypergraph`, `main.tex:421-426`):
+/-- Lemma 2.6 (`main.tex:421-426`):
 every ZH-diagram can be efficiently transformed into an equivalent hypergraph-like ZH-diagram
 (preserving exact linear-map semantics, satisfying all 5 conditions of Definition 2.3, with
 number of spiders and H-boxes bounded linearly in the input wires and node arities). -/

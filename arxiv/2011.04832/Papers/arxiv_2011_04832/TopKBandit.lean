@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Govinda M. Kamath, Tavor Z. Baharav, Ilan
    Shomorony, "Adaptive Learning of Rank-One Models for Efficient Pairwise Sequence Alignment",
-   arXiv:2011.04832 (v1), https://arxiv.org/abs/2011.04832. Original paper copyright (c) 2020
+   arXiv:2011.04832 (v2), https://arxiv.org/abs/2011.04832. Original paper copyright (c) 2020
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -19,7 +19,7 @@ import Mathlib.Analysis.Matrix.MeasurableSpace
 import Mathlib.Probability.Independence.Basic
 
 /-!
-# Adaptive Top-k Spectral Bandit Theorem (`arXiv:2011.04832v1`)
+# Adaptive Top-k Spectral Bandit Theorem (`arXiv:2011.04832v2`)
 
 Formalization of the Appendix E round-elimination, total-elimination, and clean-up probability
 lemmas (Lemmas 6–8), Theorem 2 (Eq. (15)), and the adaptive sample complexity bound (Eq. (16))

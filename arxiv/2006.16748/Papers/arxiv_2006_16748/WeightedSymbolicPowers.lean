@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mousumi Mandal, Dipak Kumar Pradhan,
-   "Symbolic powers in weighted oriented graphs", arXiv:2006.16748v1,
+   "Symbolic powers in weighted oriented graphs", arXiv:2006.16748v2,
    https://arxiv.org/abs/2006.16748. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -16,7 +16,7 @@ public import Papers.arxiv_2006_16748.StrongVertexCover
 # Weighted Symbolic Powers, Strong Cover Intersections, and the Weight-Substitution Homomorphism
 
 This module formalizes the core structural theorems on symbolic and ordinary powers of weighted edge
-ideals of oriented graphs from Section 3 of `arXiv:2006.16748v1` under standard Lean axioms.
+ideals of oriented graphs from Section 3 of `arXiv:2006.16748v2` under standard Lean axioms.
 
 First, we establish equality between symbolic and ordinary powers $I(D)^{(k)} = I(D)^k$ whenever
 the full vertex set forms a strong vertex cover, and deduce the sufficient conditions for partitions
@@ -75,33 +75,33 @@ $\Phi(I(G)^k) = I(D)^k$ and $\Phi(I(G)^{(k)}) = I(D)^{(k)}$.
 ## Source correspondence
 
 Corresponds to Section 3 (lines 308–379) of `main.tex`
-(`arXiv:2006.16748v1`):
+(`arXiv:2006.16748v2`):
 
-- `\label{sym.lemma.1}` (`main.tex` line 311):
+- **Lemma 3.1** (`main.tex:311-313`):
   `symbolicPower_weightedEdgeIdeal_eq_pow_of_isStrongVertexCover_univ`.
-- `\label{unicycle}` (`main.tex` line 318):
+- **Corollary 3.2** (`main.tex:318-321`):
   `symbolicPower_weightedEdgeIdeal_eq_pow_of_naturallyOrientedUnicyclic_partition`.
-- `\label{tournament}` (`main.tex` line 326):
+- **Corollary 3.3** (`main.tex:326-328`):
   `symbolicPower_weightedEdgeIdeal_eq_pow_of_complete_directedCycle`,
   `symbolicPower_weightedEdgeIdeal_eq_pow_of_complete_fin_directedCycle`.
-- `\label{sym.lemma.2}` (`main.tex` line 335):
+- **Theorem 3.4** (`main.tex:335-339`):
   `infIrred_strongCoverIdeal`,
   `coordVarIdeal_mem_minimalPrimes_weightedEdgeIdeal_of_sinks`,
   `symbolicPower_weightedEdgeIdeal_eq_finsetInf_strongCoverIdeal_pow_of_sinks`,
   `symbolicPower_weightedEdgeIdeal_eq_iInf_strongCoverIdeal_pow_of_sinks`,
   `symbolicPower_weightedEdgeIdeal_eq_iInf_span_pow_of_sinks`.
-- `\label{sym.cor.1}` (`main.tex` line 345):
+- **Proposition 3.5** (`main.tex:345-350`):
   `sinkWeightedExponent`, `monomial_sinkWeightedExponent_eq_prod`,
   `monomial_mem_strongCoverIdeal_pow_iff_of_sinks`,
   `monomial_mem_symbolicPower_weightedEdgeIdeal_iff_of_sinks`,
   `mem_minimalMonomialExponents_symbolicPower_weightedEdgeIdeal_iff_of_sinks`,
   `exists_eq_sinkWeightedExponent_of_mem_minimalMonomialExponents_symbolicPower_of_sinks`.
-- `\label{phi}` (`main.tex` line 358):
+- **Notation 3.6** (`main.tex:358-363`):
   `weightSubstitutionAlgHom`, `weightSubstitutionAlgHom_def`,
   `weightSubstitutionAlgHom_X_of_notMem`, `weightSubstitutionAlgHom_X_of_mem`,
   `weightSubstitutionAlgHom_X`, `weightSubstitutionAlgHom_monomial`,
   `weightSubstitutionAlgHom_injective`.
-- `\label{sym.theorem.1}` (`main.tex` line 366):
+- **Theorem 3.7** (`main.tex:366-368`):
   `map_weightSubstitutionAlgHom_coordVarIdeal_of_sinks`,
   `map_weightSubstitutionAlgHom_edgeIdeal_toSimpleGraphInclusive`,
   `map_weightSubstitutionAlgHom_edgeIdeal`,
@@ -111,7 +111,7 @@ Corresponds to Section 3 (lines 308–379) of `main.tex`
   `map_weightSubstitutionAlgHom_symbolicPower_edgeIdeal`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2006_16748
 
@@ -119,9 +119,10 @@ namespace Papers.arxiv_2006_16748
 
 section FullStrongCover
 
-/-- Over a field `K` and a finite loopless digraph `D` with positive vertex weights `1 ≤ w x`, if
-the full vertex set `Set.univ` is a strong vertex cover of `(D, w)`, then every symbolic power of
-`weightedEdgeIdeal K D w` coincides with its ordinary power. -/
+/-- **Lemma 3.1** (`main.tex:311-313`): over a field `K` and a finite
+loopless digraph `D` with positive vertex weights `1 ≤ w x`, if the full vertex set `Set.univ`
+is a strong vertex cover of `(D, w)`, then every symbolic power of `weightedEdgeIdeal K D w`
+coincides with its ordinary power. -/
 theorem symbolicPower_weightedEdgeIdeal_eq_pow_of_isStrongVertexCover_univ {V K : Type*}
     [Field K] [Finite V] {D : Digraph V} (hD : D.IsLoopless) {w : V → ℕ}
     (hw : ∀ x, 1 ≤ w x) (huniv : IsStrongVertexCover D w Set.univ) (k : ℕ) :
@@ -135,11 +136,11 @@ theorem symbolicPower_weightedEdgeIdeal_eq_pow_of_isStrongVertexCover_univ {V K 
   exact symbolicPower_eq_pow_of_idealOfVars_mem_associatedPrimes
     (MvPolynomial.isMonomialIdeal_weightedEdgeIdeal K D w) hass k
 
-/-- If the vertex set `V` of a finite loopless digraph `D` with positive weights `1 ≤ w x` is
-partitioned into finite subsets `V_part i` (`i ∈ t`) equipped with naturally oriented unicyclic
-subdigraphs `D_part i ≤ D.induce (V_part i)` such that every vertex of degree strictly greater than
-`1` in `D_part i` has weight different from `1`, then all symbolic and ordinary powers of
-`weightedEdgeIdeal K D w` coincide. -/
+/-- **Corollary 3.2** (`main.tex:318-321`): if the vertex set `V` of a finite
+loopless digraph `D` with positive weights `1 ≤ w x` is partitioned into finite subsets `V_part i`
+(`i ∈ t`) equipped with naturally oriented unicyclic subdigraphs `D_part i ≤ D.induce (V_part i)`
+such that every vertex of degree strictly greater than `1` in `D_part i` has weight different from
+`1`, then all symbolic and ordinary powers of `weightedEdgeIdeal K D w` coincide. -/
 theorem symbolicPower_weightedEdgeIdeal_eq_pow_of_naturallyOrientedUnicyclic_partition
     {V K ι : Type*} [Field K] [Finite V] {D : Digraph V} (hD : D.IsLoopless) {w : V → ℕ}
     (hw : ∀ x, 1 ≤ w x) {t : Finset ι} {V_part : ι → Set V} [∀ i, Fintype (V_part i)]
@@ -157,10 +158,11 @@ private lemma zmod_two_ne_zero_of_three_le {m : ℕ} (hm : 3 ≤ m) : (2 : ZMod 
   have hle := Nat.le_of_dvd (by decide) ((ZMod.natCast_eq_zero_iff 2 m).mp (by exact_mod_cast h2))
   omega
 
-/-- If `D` is an orientation of the complete graph `⊤ : SimpleGraph V` admitting a directed
-Hamiltonian cycle `c : ZMod m ≃ V` (`3 ≤ m`) and every vertex has positive weight different from
-`1`, then `symbolicPower (weightedEdgeIdeal K D w) k = (weightedEdgeIdeal K D w) ^ k` for every
-`k : ℕ`. -/
+/-- **Corollary 3.3** (`main.tex:326-328`): if `D` is an orientation of the
+complete graph `⊤ : SimpleGraph V` admitting a directed Hamiltonian cycle `c : ZMod m ≃ V`
+(`3 ≤ m`) and every vertex has positive weight different from `1`, then
+`symbolicPower (weightedEdgeIdeal K D w) k = (weightedEdgeIdeal K D w) ^ k` for every `k : ℕ`.
+-/
 theorem symbolicPower_weightedEdgeIdeal_eq_pow_of_complete_directedCycle {V K : Type*} [Field K]
     {D : Digraph V} (hD : D.IsOrientationOf (⊤ : SimpleGraph V)) {w : V → ℕ}
     (hw : ∀ x, 1 ≤ w x) (hw_ne : ∀ x, w x ≠ 1) {m : ℕ} (hm : 3 ≤ m) (c : ZMod m ≃ V)
@@ -211,8 +213,9 @@ theorem symbolicPower_weightedEdgeIdeal_eq_pow_of_complete_directedCycle {V K : 
     hD.isLoopless hw hpart (D_part := fun _ ↦ D₁) (by simp [hD₁_le])
     (fun i hi ↦ Finset.mem_singleton.mp hi ▸ hD₁_uni) (by simp [hw_ne]) k
 
-/-- Specialization of `symbolicPower_weightedEdgeIdeal_eq_pow_of_complete_directedCycle` to
-`Fin n` (`3 ≤ n`) with the standard cyclic Hamiltonian cycle `0 → 1 → ⋯ → n - 1 → 0`. -/
+/-- **Corollary 3.3** (`main.tex:326-328`): specialization of
+`symbolicPower_weightedEdgeIdeal_eq_pow_of_complete_directedCycle` to `Fin n` (`3 ≤ n`) with the
+standard cyclic Hamiltonian cycle `0 → 1 → ⋯ → n - 1 → 0`. -/
 theorem symbolicPower_weightedEdgeIdeal_eq_pow_of_complete_fin_directedCycle {K : Type*}
     [Field K] {n : ℕ} (hn : 3 ≤ n) {D : Digraph (Fin n)}
     (hD : D.IsOrientationOf (⊤ : SimpleGraph (Fin n))) {w : Fin n → ℕ}
@@ -244,9 +247,10 @@ end FullStrongCover
 
 section SinksSymbolicDecomposition
 
-/-- Over an integral domain `R` and a finite vertex set `V` with positive weights `1 ≤ w x`, every
-strong cover ideal `strongCoverIdeal R D w C` is meet-irreducible (`InfIrred`) in the lattice of
-ideals of `MvPolynomial V R`. -/
+/-- **Theorem 3.4** (`main.tex:335-339`): over an integral domain `R` and a
+finite vertex set `V` with positive weights `1 ≤ w x`, every strong cover ideal
+`strongCoverIdeal R D w C` is meet-irreducible (`InfIrred`) in the lattice of ideals of
+`MvPolynomial V R`. -/
 theorem infIrred_strongCoverIdeal (R : Type*) [CommRing R] [IsDomain R] {V : Type*}
     [Finite V] (D : Digraph V) {w : V → ℕ} (hw : ∀ x, 1 ≤ w x) (C : Set V) :
     InfIrred (strongCoverIdeal R D w C) := by
@@ -301,9 +305,10 @@ private lemma strongCoverExponent_incomparable_of_sinks {V : Type*} [Fintype V] 
     Set.Subset.antisymm hsub ((isMinimalVertexCoverD_iff.mp hmin₂).2 hmin₁.isVertexCoverD hsub)
   exact hne (Finset.coe_inj.mp heq)
 
-/-- Over a field `K` on a finite loopless digraph `D` with positive weights `1 ≤ w x` whose
-nontrivial-weight vertices are sinks, the coordinate prime ideal `coordVarIdeal K C` of every
-strong vertex cover `C` is a minimal prime of `weightedEdgeIdeal K D w`. -/
+/-- **Theorem 3.4** (`main.tex:335-339`): over a field `K` on a finite
+loopless digraph `D` with positive weights `1 ≤ w x` whose nontrivial-weight vertices are sinks,
+the coordinate prime ideal `coordVarIdeal K C` of every strong vertex cover `C` is a minimal prime
+of `weightedEdgeIdeal K D w`. -/
 theorem coordVarIdeal_mem_minimalPrimes_weightedEdgeIdeal_of_sinks {V K : Type*} [Field K]
     [Finite V] {D : Digraph V} (hD : D.IsLoopless) {w : V → ℕ} (hw : ∀ x, 1 ≤ w x)
     (hsink : ∀ x ∈ nonTrivialVertices w, D.IsSink x) {C : Set V}
@@ -323,10 +328,10 @@ theorem coordVarIdeal_mem_minimalPrimes_weightedEdgeIdeal_of_sinks {V K : Type*}
     exact Finset.inf_congr rfl fun S _ ↦ strongCoverIdeal_eq_purePowerIdeal K D hw (S : Set V)
   rwa [support_strongCoverExponent D hw (C₀ : Set V), hC₀_coe, ← hedge] at hmin
 
-/-- Finite-intersection (`Finset.inf`) symbolic power decomposition of `weightedEdgeIdeal K D w`
-when all nontrivial-weight vertices are sinks: for every `m : ℕ`,
-`symbolicPower (weightedEdgeIdeal K D w) m` is the intersection over `strongVertexCoversFinset D w`
-of `(strongCoverIdeal K D w C) ^ m`. -/
+/-- **Theorem 3.4** (`main.tex:335-339`): finite-intersection (`Finset.inf`)
+symbolic power decomposition of `weightedEdgeIdeal K D w` when all nontrivial-weight vertices are
+sinks: for every `m : ℕ`, `symbolicPower (weightedEdgeIdeal K D w) m` is the intersection over
+`strongVertexCoversFinset D w` of `(strongCoverIdeal K D w C) ^ m`. -/
 theorem symbolicPower_weightedEdgeIdeal_eq_finsetInf_strongCoverIdeal_pow_of_sinks {V K : Type*}
     [Field K] [Fintype V] {D : Digraph V} (hD : D.IsLoopless) {w : V → ℕ} (hw : ∀ x, 1 ≤ w x)
     (hsink : ∀ x ∈ nonTrivialVertices w, D.IsSink x) (m : ℕ) :
@@ -343,8 +348,9 @@ theorem symbolicPower_weightedEdgeIdeal_eq_finsetInf_strongCoverIdeal_pow_of_sin
   exact Finset.inf_congr rfl fun C _ ↦
     congrArg (· ^ m) (strongCoverIdeal_eq_purePowerIdeal K D hw (C : Set V)).symm
 
-/-- Indexed-infimum (`⨅`) symbolic power decomposition of `weightedEdgeIdeal K D w` over all strong
-vertex covers when every nontrivial-weight vertex is a sink of `D`. -/
+/-- **Theorem 3.4** (`main.tex:335-339`): indexed-infimum (`⨅`) symbolic
+power decomposition of `weightedEdgeIdeal K D w` over all strong vertex covers when every
+nontrivial-weight vertex is a sink of `D`. -/
 theorem symbolicPower_weightedEdgeIdeal_eq_iInf_strongCoverIdeal_pow_of_sinks {V K : Type*}
     [Field K] [Finite V] {D : Digraph V} (hD : D.IsLoopless) {w : V → ℕ} (hw : ∀ x, 1 ≤ w x)
     (hsink : ∀ x ∈ nonTrivialVertices w, D.IsSink x) (m : ℕ) :
@@ -360,7 +366,7 @@ theorem symbolicPower_weightedEdgeIdeal_eq_iInf_strongCoverIdeal_pow_of_sinks {V
       exact (iInf₂_le C.toFinite.toFinset hmem).trans_eq (by rw [Set.Finite.coe_toFinset]))
     (le_iInf₂ fun C hC ↦ iInf₂_le (C : Set V) (mem_strongVertexCoversFinset_iff.mp hC))
 
-/-- Explicit generator-span form of
+/-- **Theorem 3.4** (`main.tex:335-339`): explicit generator-span form of
 `symbolicPower_weightedEdgeIdeal_eq_iInf_strongCoverIdeal_pow_of_sinks`, expressing each component
 `strongCoverIdeal K D w C` directly via `C \ nonTrivialVertices w` and `C ∩ nonTrivialVertices w`.
 -/
@@ -396,14 +402,14 @@ lemma sinkWeightedExponent_def {V : Type*} (w : V → ℕ) (a : V →₀ ℕ) :
       Finsupp.onFinset a.support
         (fun x ↦ @ite ℕ (x ∈ nonTrivialVertices w) (Classical.propDecidable _) (a x * w x) (a x))
         (fun x hx ↦ Finsupp.mem_support_iff.mpr fun ha0 ↦ hx (by
-          split_ifs <;> simp [ha0])) :=
+          split_ifs <;> simp [ha0])) := by
   rfl
 
 /-- Coordinatewise evaluation of `sinkWeightedExponent w a` at `x : V`. -/
 @[simp, grind =]
 theorem sinkWeightedExponent_apply {V : Type*} (w : V → ℕ) (a : V →₀ ℕ) (x : V) :
     sinkWeightedExponent w a x =
-      @ite ℕ (x ∈ nonTrivialVertices w) (Classical.propDecidable _) (a x * w x) (a x) :=
+      @ite ℕ (x ∈ nonTrivialVertices w) (Classical.propDecidable _) (a x * w x) (a x) := by
   rfl
 
 /-- On `x ∈ nonTrivialVertices w`, `sinkWeightedExponent w a x = a x * w x`. -/
@@ -610,9 +616,9 @@ private lemma monomial_mem_purePowerIdeal_pow_iff {V R : Type*} [CommSemiring R]
         exact Nat.zero_le _
     exact MvPolynomial.monomial_one_mem_of_le hscale_le (hc_deg ▸ hmem_scale c hc_supp)
 
-/-- Quotient-sum membership criterion for powers of `strongCoverIdeal` when all nontrivial-weight
-vertices are sinks: `monomial β 1 ∈ (strongCoverIdeal R D w C) ^ m` if and only if
-`m ≤ ∑ x ∈ C, β x / w x`. -/
+/-- **Proposition 3.5** (`main.tex:345-350`): quotient-sum membership criterion
+for powers of `strongCoverIdeal` when all nontrivial-weight vertices are sinks:
+`monomial β 1 ∈ (strongCoverIdeal R D w C) ^ m` if and only if `m ≤ ∑ x ∈ C, β x / w x`. -/
 theorem monomial_mem_strongCoverIdeal_pow_iff_of_sinks {V R : Type*} [CommSemiring R]
     [Nontrivial R] [Finite V] {D : Digraph V} {w : V → ℕ} (hw : ∀ x, 1 ≤ w x)
     (hsink : ∀ x ∈ nonTrivialVertices w, D.IsSink x) {C : Finset V} {m : ℕ} {β : V →₀ ℕ} :
@@ -626,9 +632,10 @@ theorem monomial_mem_strongCoverIdeal_pow_iff_of_sinks {V R : Type*} [CommSemiri
   refine iff_of_eq (congrArg (m ≤ ·) (Finset.sum_congr rfl fun x hx ↦ ?_))
   rw [strongCoverExponent_apply_of_sinks hsink (Finset.mem_coe.mpr hx)]
 
-/-- Monomial membership criterion for `symbolicPower (weightedEdgeIdeal K D w) m` when all
-nontrivial-weight vertices are sinks: `monomial β 1 ∈ symbolicPower (weightedEdgeIdeal K D w) m`
-if and only if `m ≤ ∑ x ∈ C, β x / w x` for every strong vertex cover `C`. -/
+/-- **Proposition 3.5** (`main.tex:345-350`): monomial membership criterion
+for `symbolicPower (weightedEdgeIdeal K D w) m` when all nontrivial-weight vertices are sinks:
+`monomial β 1 ∈ symbolicPower (weightedEdgeIdeal K D w) m` if and only if
+`m ≤ ∑ x ∈ C, β x / w x` for every strong vertex cover `C`. -/
 theorem monomial_mem_symbolicPower_weightedEdgeIdeal_iff_of_sinks {V K : Type*} [Field K]
     [Finite V] {D : Digraph V} (hD : D.IsLoopless) {w : V → ℕ} (hw : ∀ x, 1 ≤ w x)
     (hsink : ∀ x ∈ nonTrivialVertices w, D.IsSink x) {m : ℕ} {β : V →₀ ℕ} :
@@ -646,13 +653,14 @@ private noncomputable def divWeightExponent {V : Type*} (w : V → ℕ) (β : V 
     (fun x hx ↦ Finsupp.mem_support_iff.mpr fun hβ0 ↦ hx (by rw [hβ0, Nat.zero_div]))
 
 private lemma divWeightExponent_apply {V : Type*} (w : V → ℕ) (β : V →₀ ℕ) (x : V) :
-    divWeightExponent w β x = β x / w x :=
+    divWeightExponent w β x = β x / w x := by
   rfl
 
-/-- Exact characterization of the minimal monomial exponents of
-`symbolicPower (weightedEdgeIdeal K D w) m` when all nontrivial-weight vertices are sinks: an
-exponent `β` is a minimal monomial generator of `symbolicPower (weightedEdgeIdeal K D w) m` if and
-only if `β = sinkWeightedExponent w a` for an exponent `a` that is minimal among tuples satisfying
+/-- **Proposition 3.5** (`main.tex:345-350`): exact characterization of the
+minimal monomial exponents of `symbolicPower (weightedEdgeIdeal K D w) m` when all
+nontrivial-weight vertices are sinks: an exponent `β` is a minimal monomial generator of
+`symbolicPower (weightedEdgeIdeal K D w) m` if and only if `β = sinkWeightedExponent w a` for an
+exponent `a` that is minimal among tuples satisfying
 `∀ C, IsStrongVertexCover D w C → m ≤ ∑ x ∈ C, a x`. -/
 theorem mem_minimalMonomialExponents_symbolicPower_weightedEdgeIdeal_iff_of_sinks {V K : Type*}
     [Field K] [Finite V] {D : Digraph V} (hD : D.IsLoopless) {w : V → ℕ} (hw : ∀ x, 1 ≤ w x)
@@ -719,9 +727,10 @@ theorem mem_minimalMonomialExponents_symbolicPower_weightedEdgeIdeal_iff_of_sink
       _ = (γ x / w x) * w x := rfl
       _ ≤ γ x := Nat.div_mul_le_self (γ x) (w x)
 
-/-- Every minimal monomial generator `monomial β 1` of
-`symbolicPower (weightedEdgeIdeal K D w) m` when `nonTrivialVertices w` consists of sinks has the
-product form `(∏_{x ∉ V^+} X x ^ a x) * (∏_{x ∈ V^+} (X x ^ w x) ^ a x)` for an exponent tuple
+/-- **Proposition 3.5** (`main.tex:345-350`): every minimal monomial generator
+`monomial β 1` of `symbolicPower (weightedEdgeIdeal K D w) m` when `nonTrivialVertices w` consists
+of sinks has the product form
+`(∏_{x ∉ V^+} X x ^ a x) * (∏_{x ∈ V^+} (X x ^ w x) ^ a x)` for an exponent tuple
 `a : V →₀ ℕ` satisfying `m ≤ ∑ x ∈ C, a x` on every strong vertex cover `C`. -/
 theorem exists_eq_sinkWeightedExponent_of_mem_minimalMonomialExponents_symbolicPower_of_sinks
     {V K : Type*} [Field K] [Fintype V] {D : Digraph V} (hD : D.IsLoopless) {w : V → ℕ}
@@ -746,9 +755,9 @@ end SinkWeightedExponents
 
 section WeightSubstitution
 
-/-- The weight-substitution `R`-algebra endomorphism `Φ : MvPolynomial V R →ₐ[R] MvPolynomial V R`
-sending `X j ↦ X j ^ w j` for `j ∈ nonTrivialVertices w` and `X j ↦ X j` for
-`j ∉ nonTrivialVertices w`. -/
+/-- **Notation 3.6** (`main.tex:358-363`): the weight-substitution `R`-algebra
+endomorphism `Φ : MvPolynomial V R →ₐ[R] MvPolynomial V R` sending `X j ↦ X j ^ w j` for
+`j ∈ nonTrivialVertices w` and `X j ↦ X j` for `j ∉ nonTrivialVertices w`. -/
 noncomputable def weightSubstitutionAlgHom (R : Type*) [CommSemiring R] {V : Type*}
     (w : V → ℕ) : MvPolynomial V R →ₐ[R] MvPolynomial V R :=
   MvPolynomial.aeval fun j : V ↦
@@ -760,7 +769,7 @@ lemma weightSubstitutionAlgHom_def (R : Type*) [CommSemiring R] {V : Type*} (w :
     weightSubstitutionAlgHom R w =
       MvPolynomial.aeval (fun j : V ↦
         @ite (MvPolynomial V R) (j ∈ nonTrivialVertices w) (Classical.propDecidable _)
-          (MvPolynomial.X j ^ w j) (MvPolynomial.X j)) :=
+          (MvPolynomial.X j ^ w j) (MvPolynomial.X j)) := by
   rfl
 
 /-- Outside `nonTrivialVertices w`, `weightSubstitutionAlgHom R w` fixes `X j`. -/
@@ -830,8 +839,8 @@ theorem coeff_sinkWeightedExponent_weightSubstitutionAlgHom (R : Type*) [CommSem
     have hba : b = a := sinkWeightedExponent_injective hw heq
     exact ha (hba ▸ hb)
 
-/-- Under positive vertex weights `1 ≤ w j`, the weight-substitution endomorphism
-`weightSubstitutionAlgHom R w` is injective. -/
+/-- **Notation 3.6** (`main.tex:358-363`): under positive vertex weights `1 ≤ w j`,
+the weight-substitution endomorphism `weightSubstitutionAlgHom R w` is injective. -/
 theorem weightSubstitutionAlgHom_injective (R : Type*) [CommSemiring R] {V : Type*} {w : V → ℕ}
     (hw : ∀ j, 1 ≤ w j) :
     Function.Injective (weightSubstitutionAlgHom R w) := by
@@ -863,9 +872,9 @@ theorem map_weightSubstitutionAlgHom_coordVarIdeal_of_sinks (R : Type*) [CommSem
     · exact ⟨x, hxC, weightSubstitutionAlgHom_X_of_notMem R hxw⟩
     · exact ⟨x, hxC, weightSubstitutionAlgHom_X_of_mem R hxw⟩
 
-/-- Mapping the edge ideal of `D.toSimpleGraphInclusive` along `weightSubstitutionAlgHom R w`
-yields `weightedEdgeIdeal R D w` whenever `D` is loopless and all nontrivial-weight vertices are
-sinks of `D`. -/
+/-- **Theorem 3.7** (`main.tex:366-368`): mapping the edge ideal of
+`D.toSimpleGraphInclusive` along `weightSubstitutionAlgHom R w` yields `weightedEdgeIdeal R D w`
+whenever `D` is loopless and all nontrivial-weight vertices are sinks of `D`. -/
 theorem map_weightSubstitutionAlgHom_edgeIdeal_toSimpleGraphInclusive (R : Type*) [CommSemiring R]
     {V : Type*} {D : Digraph V} (hD : D.IsLoopless) {w : V → ℕ}
     (hsink : ∀ x ∈ nonTrivialVertices w, D.IsSink x) :
@@ -895,8 +904,9 @@ theorem map_weightSubstitutionAlgHom_edgeIdeal_toSimpleGraphInclusive (R : Type*
     rw [map_mul, weightSubstitutionAlgHom_X_of_notMem R hu_not,
       weightSubstitutionAlgHom_X R w v, MvPolynomial.weightedEdgeMonomial_def]
 
-/-- When `D` is an orientation of `G` and all nontrivial-weight vertices are sinks of `D`, mapping
-`G.edgeIdeal R` along `weightSubstitutionAlgHom R w` yields `weightedEdgeIdeal R D w`. -/
+/-- **Theorem 3.7** (`main.tex:366-368`): when `D` is an orientation of
+`G` and all nontrivial-weight vertices are sinks of `D`, mapping `G.edgeIdeal R` along
+`weightSubstitutionAlgHom R w` yields `weightedEdgeIdeal R D w`. -/
 theorem map_weightSubstitutionAlgHom_edgeIdeal (R : Type*) [CommSemiring R] {V : Type*}
     {D : Digraph V} {G : SimpleGraph V} (hDG : D.IsOrientationOf G) {w : V → ℕ}
     (hsink : ∀ x ∈ nonTrivialVertices w, D.IsSink x) :
@@ -905,9 +915,10 @@ theorem map_weightSubstitutionAlgHom_edgeIdeal (R : Type*) [CommSemiring R] {V :
   rw [← hDG.toSimpleGraphInclusive_eq]
   exact map_weightSubstitutionAlgHom_edgeIdeal_toSimpleGraphInclusive R hDG.isLoopless hsink
 
-/-- Mapping ordinary powers `(D.toSimpleGraphInclusive.edgeIdeal R) ^ k` along
-`weightSubstitutionAlgHom R w` yields `(weightedEdgeIdeal R D w) ^ k` when `D` is loopless and all
-nontrivial-weight vertices are sinks of `D`. -/
+/-- **Theorem 3.7** (`main.tex:366-368`): mapping ordinary powers
+`(D.toSimpleGraphInclusive.edgeIdeal R) ^ k` along `weightSubstitutionAlgHom R w` yields
+`(weightedEdgeIdeal R D w) ^ k` when `D` is loopless and all nontrivial-weight vertices are sinks
+of `D`. -/
 theorem map_weightSubstitutionAlgHom_edgeIdeal_pow_toSimpleGraphInclusive (R : Type*)
     [CommSemiring R] {V : Type*} {D : Digraph V} (hD : D.IsLoopless) {w : V → ℕ}
     (hsink : ∀ x ∈ nonTrivialVertices w, D.IsSink x) (k : ℕ) :
@@ -916,8 +927,9 @@ theorem map_weightSubstitutionAlgHom_edgeIdeal_pow_toSimpleGraphInclusive (R : T
       (MvPolynomial.weightedEdgeIdeal R D w) ^ k := by
   rw [Ideal.map_pow, map_weightSubstitutionAlgHom_edgeIdeal_toSimpleGraphInclusive R hD hsink]
 
-/-- When `D` is an orientation of `G` and all nontrivial-weight vertices are sinks of `D`, mapping
-ordinary powers `(G.edgeIdeal R) ^ k` along `weightSubstitutionAlgHom R w` yields
+/-- **Theorem 3.7** (`main.tex:366-368`): when `D` is an orientation of
+`G` and all nontrivial-weight vertices are sinks of `D`, mapping ordinary powers
+`(G.edgeIdeal R) ^ k` along `weightSubstitutionAlgHom R w` yields
 `(weightedEdgeIdeal R D w) ^ k`. -/
 theorem map_weightSubstitutionAlgHom_edgeIdeal_pow (R : Type*) [CommSemiring R] {V : Type*}
     {D : Digraph V} {G : SimpleGraph V} (hDG : D.IsOrientationOf G) {w : V → ℕ}
@@ -926,10 +938,11 @@ theorem map_weightSubstitutionAlgHom_edgeIdeal_pow (R : Type*) [CommSemiring R] 
       (MvPolynomial.weightedEdgeIdeal R D w) ^ k := by
   rw [Ideal.map_pow, map_weightSubstitutionAlgHom_edgeIdeal R hDG hsink]
 
-/-- Over a field `K` on a finite loopless digraph `D` with positive weights `1 ≤ w x` whose
-nontrivial-weight vertices are sinks, mapping `symbolicPower (D.toSimpleGraphInclusive.edgeIdeal K)
-k` along `weightSubstitutionAlgHom K w` yields `symbolicPower (weightedEdgeIdeal K D w) k` for
-every `k : ℕ`. -/
+/-- **Theorem 3.7** (`main.tex:366-368`): over a field `K` on a finite
+loopless digraph `D` with positive weights `1 ≤ w x` whose nontrivial-weight vertices are sinks,
+mapping `symbolicPower (D.toSimpleGraphInclusive.edgeIdeal K) k` along
+`weightSubstitutionAlgHom K w` yields `symbolicPower (weightedEdgeIdeal K D w) k` for every `k : ℕ`.
+-/
 theorem map_weightSubstitutionAlgHom_symbolicPower_edgeIdeal_toSimpleGraphInclusive {V K : Type*}
     [Field K] [Finite V] {D : Digraph V} (hD : D.IsLoopless) {w : V → ℕ} (hw : ∀ x, 1 ≤ w x)
     (hsink : ∀ x ∈ nonTrivialVertices w, D.IsSink x) (k : ℕ) :
@@ -985,11 +998,11 @@ theorem map_weightSubstitutionAlgHom_symbolicPower_edgeIdeal_toSimpleGraphInclus
         hD hsink).mpr (hS_coe.symm ▸ hC_min)
     convert ha.prop S hS_strong
 
-/-- **Weight-substitution theorem for symbolic powers**: when `D` is an orientation of `G` on a
-finite vertex set `V` over a field `K` with positive weights `1 ≤ w x` and every vertex in
-`nonTrivialVertices w` is a sink of `D`, mapping `symbolicPower (G.edgeIdeal K) k` along
-`weightSubstitutionAlgHom K w` yields `symbolicPower (weightedEdgeIdeal K D w) k` for every
-`k : ℕ`. -/
+/-- **Theorem 3.7** (`main.tex:366-368`): weight-substitution theorem
+for symbolic powers: when `D` is an orientation of `G` on a finite vertex set `V` over a field `K`
+with positive weights `1 ≤ w x` and every vertex in `nonTrivialVertices w` is a sink of `D`,
+mapping `symbolicPower (G.edgeIdeal K) k` along `weightSubstitutionAlgHom K w` yields
+`symbolicPower (weightedEdgeIdeal K D w) k` for every `k : ℕ`. -/
 theorem map_weightSubstitutionAlgHom_symbolicPower_edgeIdeal {V K : Type*} [Field K] [Finite V]
     {D : Digraph V} {G : SimpleGraph V} (hDG : D.IsOrientationOf G) {w : V → ℕ}
     (hw : ∀ x, 1 ≤ w x) (hsink : ∀ x ∈ nonTrivialVertices w, D.IsSink x) (k : ℕ) :

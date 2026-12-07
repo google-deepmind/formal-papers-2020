@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Themis Matsoukas, "The Smoluchowski
-   Ensemble: Statistical Mechanics of Aggregation", arXiv:2009.07017 (v1),
+   Ensemble: Statistical Mechanics of Aggregation", arXiv:2009.07017 (v2),
    https://arxiv.org/abs/2009.07017, DOI: https://doi.org/10.3390/e22101181. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -26,7 +26,7 @@ This module formalizes the recursive selection functional $W(\mathbf{n})$, micro
 function $\Omega_{M,N}$, exact equivalence with master-equation ensemble probabilities, the
 unbiased constant-kernel identity, partition propagation recursion, and the closed-form product
 representation of $\Omega_{M,N}$ for Themis Matsoukas, *The Smoluchowski Ensemble: Statistical
-Mechanics of Aggregation* (`arXiv:2009.07017v1`, *Entropy* 2020, 22(10), 1181) under standard Lean
+Mechanics of Aggregation* (`arXiv:2009.07017v2`, *Entropy* 2020, 22(10), 1181) under standard Lean
 axioms.
 
 ## Main declarations
@@ -40,7 +40,7 @@ axioms.
 
 ## Source correspondence
 
-All references are to `arXiv:2009.07017v1` (`arxiv.tex`):
+All references are to `arXiv:2009.07017v2` (`arxiv.tex`):
 - Chapter 3, §3.1 (Eq. (18), line 428; Eq. (20), line 448): `thermoProb`, `partitionFn`,
   `thermoProb_eq_ensembleProb`.
 - Chapter 3, §3.3 (Eq. (28), lines 536–541): `thermoProb_const_eq_unbiased`,

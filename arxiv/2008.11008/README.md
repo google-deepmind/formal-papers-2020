@@ -1,17 +1,19 @@
 # Theory of Constructive Semigroups with Apartness -- Foundations, Development and Practice
 
-Formalization in Lean 4 of `arXiv:2008.11008v1` under standard Lean axioms (with all constructive
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Formalization in Lean 4 of `arXiv:2008.11008v4` under standard Lean axioms (with all constructive
 theorems, universal Brouwerian reversals, and examples in Section 3 certified choice-free via
 `@[constructive_zf]`, using only `propext` and `Quot.sound`).
 
 ## Formalization Notes
 
 The following notes record two statement discrepancies observed in the classical semigroup
-preliminaries (Section 2.1.1) of `arXiv:2008.11008v1` (`8941-final.tex`), together with compiling
+preliminaries (Section 2.1.1) of `arXiv:2008.11008v4` (`8941-final.tex`), together with compiling
 Lean counterexamples on genuine semigroups and the corresponding amended statements. All main
 constructive results in Section 3 are formalized faithfully without discrepancy.
 
-### 1. Section 2.1.1, Lemma (ii) (`8941-final.tex`, lines 633--635, `arXiv:2008.11008v1`)
+### 1. Section 2.1.1, Lemma (ii) (`8941-final.tex`, lines 633--635, `arXiv:2008.11008v4`)
 
 - **Compiled statement**: *"An nonempty subset $F$ of $S$ is convex if and only if
   $\neg F = S \setminus F$ is either a completely isolated ideal or is empty."*
@@ -36,7 +38,7 @@ constructive results in Section 3 are formalized faithfully without discrepancy.
      empty or a nonempty completely isolated two-sided ideal of $S$
      (`isConvexSubsemigroup_iff_compl_empty_or_completelyIsolated_ideal`).
 
-### 2. Section 2.1.1, Theorem  (`8941-final.tex`, lines 780--787, `arXiv:2008.11008v1`)
+### 2. Section 2.1.1, Theorem  (`8941-final.tex`, lines 780--787, `arXiv:2008.11008v4`)
 
 - **Compiled statement**: *"Let $\rho$ be a congruence on a semigroup $S$, and let
   $f : S \to T$ be a homomorphism between semigroups $S$ and $T$ such that
@@ -66,14 +68,14 @@ constructive results in Section 3 are formalized faithfully without discrepancy.
 - **Title**: *Theory of constructive semigroups with apartness -- foundations, development and practice*
 - **Author(s)**: Melanija Mitrovic, Mahouton Norbert Hounkonnou, Marian Alexandru Baroni
 - **Copyright**: Copyright © 2020 Melanija Mitrovic, Mahouton Norbert Hounkonnou, Marian Alexandru Baroni (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2008.11008 (`arXiv:2008.11008v1`); Fundamenta Informaticae, Volume 184, Issue 3 (February 2, 2022) fi:7301
+- **Source**: https://arxiv.org/abs/2008.11008 (`arXiv:2008.11008v4`); Fundamenta Informaticae, Volume 184, Issue 3 (February 2, 2022) fi:7301
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-- **Formalized version**: `arXiv:2008.11008v1` (`8941-final.tex`).
+- **Formalized version**: `arXiv:2008.11008v4` (`8941-final.tex`).
 - **Axioms**: Every declaration in this formalization is proved under standard Lean axioms
   (`propext`, `Classical.choice`, `Quot.sound`), with zero extra axioms and zero `sorry`s.
   Moreover, every constructive result in Section 3—including all universal Cantor-space and
@@ -83,12 +85,12 @@ constructive results in Section 3 are formalized faithfully without discrepancy.
   (`@[constructive_zf]`, using only `propext` and `Quot.sound`). The classical Section 2.1.1
   complement equivalences (`ccic`) are proved under standard Lean axioms.
 - **Statement discrepancies**: Two preliminary statements in Section 2.1.1 (`Lemma ccic`(ii) and
-  `Theorem sth4` of `arXiv:2008.11008v1`) require minor repairs; both are documented with compiling
+  `Theorem sth4` of `arXiv:2008.11008v4`) require minor repairs; both are documented with compiling
   counterexamples and sharp amended statements in `## Formalization Notes`.
 
 ## Section-to-Module Mapping
 
-| Paper section / items (`arXiv:2008.11008v1`) | Lean module (`namespace Papers.arxiv_2008_11008`) |
+| Paper section / items (`arXiv:2008.11008v4`) | Lean module (`namespace Papers.arxiv_2008_11008`) |
 |:--- |:--- |
 | Sections 2.1.1, 3.1, 3.2 definitions | `Papers/arxiv_2008_11008/Defs.lean` |
 | Section 2.1.1: `ccic` (i)–(ii), division relation, `bsc1`, `bsc2`, `sth21`, `sth2`, `sth4` | `Papers/arxiv_2008_11008/ClassicalPrelims.lean` |

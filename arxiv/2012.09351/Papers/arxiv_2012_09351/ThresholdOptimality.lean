@@ -29,7 +29,7 @@ import Mathlib.Tactic.Ring
 This module proves Theorem 1 (`THRE_PROP` (i)–(ii), in both extended-threshold and sharp
 finite-threshold forms for `optAvgCost` and `optAvgAge`) and Theorem 2(ii) (`CONVEXITY` (ii)) of
 Guidan Yao, Ahmed M. Bedewy, and Ness B. Shroff, *"Battle between Rate and Error in Minimizing Age
-of Information"* (`arXiv:2012.09351v1`).
+of Information"* (`arXiv:2012.09351v2`).
 
 ## Main declarations
 

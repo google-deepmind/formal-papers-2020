@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ram S. Dubey, Giorgio Laguzzi, "Equitable
-   preference relations on infinite utility streams", arXiv:2012.06481 (v1),
+   preference relations on infinite utility streams", arXiv:2012.06481 (v2),
    https://arxiv.org/abs/2012.06481. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -34,7 +34,7 @@ import Mathlib.Tactic.TFAE
 
 Formalization of Section 4.3 (`\label{T4}` and `\label{T5}`, together with Footnote 8 and
 Remark `\label{R3}`) of Ram S. Dubey and Giorgio Laguzzi, *"Equitable preference relations on
-infinite utility streams"* (`arXiv:2012.06481v1`).
+infinite utility streams"* (`arXiv:2012.06481v2`).
 
 ## Main declarations
 
@@ -62,26 +62,26 @@ infinite utility streams"* (`arXiv:2012.06481v1`).
 
 ## Source correspondence
 
-- `GSE-2021-02-02-2021.tex` (`arXiv:2012.06481v1`):
+- `GSE-2021-02-02-2021.tex` (`arXiv:2012.06481v2`):
   - Section 4.3 (lines 894–908) & Appendix (lines 1336–1361, Footnote 8 at line 1346):
     Theorem `\label{T4}` and Remark `\label{R3}`.
   - Section 4.3 (lines 918–927) & Appendix (lines 1364–1435): Theorem `\label{T5}`.
 
 ## Formalization notes
 
-- **Theorem `\label{T5}` (`arXiv:2012.06481v1`, lines 918–925)**: clause `(iii)` places
+- **Theorem `\label{T5}` (`arXiv:2012.06481v2`, lines 918–925)**: clause `(iii)` places
   `Y ⊂ [0, 1]` inside the third equivalence condition (*"`Y ⊂ [0, 1]` does not contain a subset
   order isomorphic to `ℤ`"*) rather than assuming `Y ⊆ [0, 1]` as a standing hypothesis on `Y`.
   On `Y = {1, 2}`, clauses `(i)` and `(ii)` hold while `(iii)` fails because `Y ⊈ [0, 1]`
   (`theorem5_literal_counterexample`). Restricting to `Y ⊆ [0, 1]` restores the equivalence
   (`theorem5_tfae`), and pulling back along `Order.realToIooOrderEmbedding` extends the
   equivalence to every `Y ⊆ ℝ` (`theorem5_unrestricted_tfae`).
-- **Proof of Theorem `\label{T5}`, Case `(ii)(a)` (`arXiv:2012.06481v1`, line 1409)**: the
+- **Proof of Theorem `\label{T5}`, Case `(ii)(a)` (`arXiv:2012.06481v2`, line 1409)**: the
   inequality `|\overline{Y} - z_s| ≤ \inf_n |\overline{Y} - z_n|` is written in the reverse
   direction. In `prop5SWF_isWESWF`, the contradiction is obtained directly by showing that
   equality of `prop5SWF` values forces the inner stream to attain neither its infimum nor its
   supremum, directly producing a subset of `Y` order-isomorphic to `ℤ`.
-- **Proof of Theorem `\label{T4}` (`arXiv:2012.06481v1`, line 1349)**: the roles of `x` and `y` in
+- **Proof of Theorem `\label{T4}` (`arXiv:2012.06481v2`, line 1349)**: the roles of `x` and `y` in
   the WE inequality are swapped relative to the definition of WE; `prop4SWF_isWESWF` proves the
   exact WE implication, and `theorem4_not_wpd` shows that the equivalence with well-orderedness
   is specific to WE and fails for WPD.

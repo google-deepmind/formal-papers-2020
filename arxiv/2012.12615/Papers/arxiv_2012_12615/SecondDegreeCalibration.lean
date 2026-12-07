@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jon Cockayne, Ilse C. F. Ipsen, Chris J.
    Oates, Tim W. Reid, "Probabilistic Iterative Methods for Linear Systems", arXiv:2012.12615
-   (v1), https://arxiv.org/abs/2012.12615v1. Original paper copyright (c) 2020 the author(s),
+   (v1), https://arxiv.org/abs/2012.12615v2. Original paper copyright (c) 2020 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
    mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
@@ -18,7 +18,7 @@ import Mathlib.Tactic.FinCases
 # Strong Calibration Analysis for Second-Degree Linear Methods
 
 Formalizes the calibration behavior of second-degree linear methods (`main_text.tex:540–578,
-820–824, 898`) under `arXiv:2012.12615v1`, proved under standard Lean axioms:
+820–824, 898`) under `arXiv:2012.12615v2`, proved under standard Lean axioms:
 
 * Reindexed `Fin (d + d)` companion formulation (`secondDegreeAugGFin`, `augFin`, `augDiagMat`,
   `corrAugCov`, `augBlockDiag`, `kAug`) with `stationaryIterate_secondDegreeAugFin`,

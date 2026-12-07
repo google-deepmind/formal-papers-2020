@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Myna Vajha, Vinayak Ramkumar, Mayank
    Jhamtani, P. Vijay Kumar, "On the Performance Analysis of Streaming Codes over the
-   Gilbert-Elliott Channel", arXiv:2005.06921 (v1), https://arxiv.org/abs/2005.06921v1. Original
+   Gilbert-Elliott Channel", arXiv:2005.06921 (v2), https://arxiv.org/abs/2005.06921v2. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,12 +19,12 @@ import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Tactic.Ring
 
 /-!
-# Generating Functions and Closed-Form State-Count Coefficients (`arXiv:2005.06921v1`)
+# Generating Functions and Closed-Form State-Count Coefficients (`arXiv:2005.06921v2`)
 
 Formalization of the bivariate generating-function derivation in Section 3.1 (`sec:comp_prob`,
 lines 312–363 and Fig. 4) of Myna Vajha, Vinayak Ramkumar, Mayank Jhamtani, and P. Vijay Kumar,
 *On the Performance Analysis of Streaming Codes over the Gilbert-Elliott Channel*
-(`arXiv:2005.06921v1`, `GE_rev_v11_full.tex`):
+(`arXiv:2005.06921v2`, `GE_rev_v11_full.tex`):
 
 - **Bivariate generating functions (`\eqref{eq:genfn}`)**: `goodBadGenFun` ($G_B(L, Z)$),
   `badBadGenFun` ($B_B(L, Z)$), `genFunDenom` ($D(L, Z)$), `constantCoeff_genFunDenom`,

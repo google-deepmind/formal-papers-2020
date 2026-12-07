@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Themis Matsoukas, "The Smoluchowski
-   Ensemble: Statistical Mechanics of Aggregation", arXiv:2009.07017 (v1),
+   Ensemble: Statistical Mechanics of Aggregation", arXiv:2009.07017 (v2),
    https://arxiv.org/abs/2009.07017, DOI: https://doi.org/10.3390/e22101181. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -27,7 +27,7 @@ This module formalizes binary transition rates, total parent rates, the master e
 microcanonical distribution probabilities, strict positivity and normalization, exact
 generation-to-generation evolution of mean cluster counts, and the discrete mean-field Smoluchowski
 equation for Themis Matsoukas, *The Smoluchowski Ensemble: Statistical Mechanics of Aggregation*
-(`arXiv:2009.07017v1`, *Entropy* 2020, 22(10), 1181) under standard Lean axioms.
+(`arXiv:2009.07017v2`, *Entropy* 2020, 22(10), 1181) under standard Lean axioms.
 
 ## Main declarations
 
@@ -41,7 +41,7 @@ equation for Themis Matsoukas, *The Smoluchowski Ensemble: Statistical Mechanics
 
 ## Source correspondence
 
-All references are to `arXiv:2009.07017v1` (`arxiv.tex`):
+All references are to `arXiv:2009.07017v2` (`arxiv.tex`):
 - Chapter 2, §2.1 (Eq. (5), line 204; Eqs. (6)–(7), lines 214, 223): `transitionRate`,
   `parentRate`, `meanKernel`.
 - Chapter 2, §2.2 (line 288; Eq. (8), line 294; Eq. (9), line 304; Eq. (11), line 328):

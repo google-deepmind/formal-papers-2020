@@ -1,18 +1,20 @@
-# Kingman's model with random mutation probabilities: convergence and condensation I (`arXiv:2001.07033v1`)
+# Kingman's model with random mutation probabilities: convergence and condensation I (`arXiv:2001.07033v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *Kingman's model with random mutation probabilities: convergence and condensation I*
 - **Author(s)**: Linglong Yuan
 - **Copyright**: Copyright © 2020 Linglong Yuan (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2001.07033 (`arXiv:2001.07033v1`); arXiv math.PR (2020)
+- **Source**: https://arxiv.org/abs/2001.07033 (`arXiv:2001.07033v2`); arXiv math.PR (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion documentation files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview
 
-This formalization covers all definitions, constructions, intermediate lemmas, propositions, theorems, corollaries, remarks, and examples in Linglong Yuan, *Kingman's model with random mutation probabilities: convergence and condensation I* (`arXiv:2001.07033v1`, 2020-01-20), inside `namespace Papers.arxiv_2001_07033`, proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+This formalization covers all definitions, constructions, intermediate lemmas, propositions, theorems, corollaries, remarks, and examples in Linglong Yuan, *Kingman's model with random mutation probabilities: convergence and condensation I* (`arXiv:2001.07033v2`, 2020-01-20), inside `namespace Papers.arxiv_2001_07033`, proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Module Map
 
@@ -42,7 +44,7 @@ This formalization covers all definitions, constructions, intermediate lemmas, p
 
 ## Formalization Notes
 
-This section documents mathematical boundary refinements made during formalization of Linglong Yuan, *Kingman's model with random mutation probabilities: convergence and condensation I* (`arXiv:2001.07033v1`, 2020-01-20), together with formalized counterexamples in [`Errata.lean`](Papers/arxiv_2001_07033/Errata.lean) and sharp repaired statements in [`Basic.lean`](Papers/arxiv_2001_07033/Basic.lean), [`QuenchedComparison.lean`](Papers/arxiv_2001_07033/QuenchedComparison.lean), [`SupSupportLogRatio.lean`](Papers/arxiv_2001_07033/SupSupportLogRatio.lean), [`CriticalAndInvariant.lean`](Papers/arxiv_2001_07033/CriticalAndInvariant.lean), [`ForwardDecomposition.lean`](Papers/arxiv_2001_07033/ForwardDecomposition.lean), [`InvariantUniqueness.lean`](Papers/arxiv_2001_07033/InvariantUniqueness.lean), and [`CompoundInvariant.lean`](Papers/arxiv_2001_07033/CompoundInvariant.lean).
+This section documents mathematical boundary refinements made during formalization of Linglong Yuan, *Kingman's model with random mutation probabilities: convergence and condensation I* (`arXiv:2001.07033v2`, 2020-01-20), together with formalized counterexamples in [`Errata.lean`](Papers/arxiv_2001_07033/Errata.lean) and sharp repaired statements in [`Basic.lean`](Papers/arxiv_2001_07033/Basic.lean), [`QuenchedComparison.lean`](Papers/arxiv_2001_07033/QuenchedComparison.lean), [`SupSupportLogRatio.lean`](Papers/arxiv_2001_07033/SupSupportLogRatio.lean), [`CriticalAndInvariant.lean`](Papers/arxiv_2001_07033/CriticalAndInvariant.lean), [`ForwardDecomposition.lean`](Papers/arxiv_2001_07033/ForwardDecomposition.lean), [`InvariantUniqueness.lean`](Papers/arxiv_2001_07033/InvariantUniqueness.lean), and [`CompoundInvariant.lean`](Papers/arxiv_2001_07033/CompoundInvariant.lean).
 
 ### 1. Section 4.8, Lemma 5 (Weak continuity of `S_{(\cdot)}`) (`main.tex:986`)
 

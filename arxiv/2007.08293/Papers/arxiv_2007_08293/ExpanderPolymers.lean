@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tobias Friedrich, Andreas Göbel, Martin S.
    Krejca, Marcus Pappik, "Polymer Dynamics via Cliques: New Conditions for Approximations",
-   arXiv:2007.08293, https://arxiv.org/abs/2007.08293, DOI:
+   arXiv:2007.08293v4, https://arxiv.org/abs/2007.08293, DOI:
    https://doi.org/10.1016/j.tcs.2022.11.035. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -16,7 +16,6 @@ public import PaperLib.Probability.Independence.DependencyGraph
 public import Mathlib.Basic.Real.Basic
 public import Papers.arxiv_2007_08293.Defs
 
-import all Papers.arxiv_2007_08293.Defs
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -26,19 +25,20 @@ import Mathlib.Data.Nat.Choose.Bounds
 # Bipartite Expander Polymer Approximation and Subgraph Enumeration
 
 Formalization of the polymer reduction and subgraph-counting/enumeration lemmas in Appendix E
-(`appendix.tex:727-788`) of *Polymer Dynamics via Cliques: New Conditions for Approximations*
-(`arXiv:2007.08293`), used in `Papers.arxiv_2007_08293.BipartiteExpanders` for `thm:hc_appx`:
+(`content/appendix.tex:727-788`) of *Polymer Dynamics via Cliques: New Conditions for
+Approximations* (`arXiv:2007.08293v4`), used in `Papers.arxiv_2007_08293.BipartiteExpanders` for
+Proposition 27:
 
-1. **Polymer-model approximation (`hc_alpha`, `lemma:hc_alpha`)**: for every bipartite
+1. **Polymer-model approximation (`hc_alpha`, Lemma 24)**: for every bipartite
    `α`-expander `G` with `G.edgeSet.Nonempty` (excluding edgeless graphs such as `K₂ᶜ`) and
    `λ ≥ exp (11 / α)`, the side polymer models `hcSidePartition G V_L λ` and
    `hcSidePartition G V_R λ` satisfy
    `(1 - exp(-n)) Z(G, λ) ≤ (1 + λ)^|V_R| Z^(L) + (1 + λ)^|V_L| Z^(R) ≤ (1 + exp(-n)) Z(G, λ)`.
-2. **Rooted connected induced subgraph count (`count_vertex`, `lemma:count_vertex`)**: exact-size
+2. **Rooted connected induced subgraph count (`count_vertex`, Lemma 25)**: exact-size
    Borgs–Chayes–Kahn–Lovász Lemma 2.1 wrapper via `RootedConnectedRaney`, plus `G^2` degree bound
    `degree_graphPower_two_le`.
 3. **Rooted connected induced subgraph enumeration (`enumRootedConnected`, `enum_vertex`,
-   `lemma:enum_vertex`)**: explicit BFS step-code enumerator with membership characterization
+   Lemma 26)**: explicit BFS step-code enumerator with membership characterization
    and step-count bounds `≤ k * (e d)^k` and `≤ exp (C k log d)` (`2 ≤ d`).
 
 ## Main declarations
@@ -58,15 +58,14 @@ Formalization of the polymer reduction and subgraph-counting/enumeration lemmas 
 
 ## Source correspondence
 
-- `content/appendix.tex`: lines 727–788 (`lemma:hc_alpha`,
-  `lemma:count_vertex`, `lemma:enum_vertex`).
+- `content/appendix.tex`: lines 727–788 (Lemma 24, Lemma 25, Lemma 26).
 
 ## Formalization Notes
 
-- `lemma:hc_alpha` requires `G.edgeSet.Nonempty` (to exclude edgeless bipartite `α`-expanders such
+- Lemma 24 requires `G.edgeSet.Nonempty` (to exclude edgeless bipartite `α`-expanders such
   as `K₂ᶜ` on two isolated vertices).
-- `lemma:count_vertex` holds for exact subset size `k` (`W.ncard = k`), as used in `thm:hc_appx`.
-- `lemma:enum_vertex` requires `2 ≤ d` for `exp (O(k log d))` (`d = 1` gives `log 1 = 0`);
+- Lemma 25 holds for exact subset size `k` (`W.ncard = k`), as used in Proposition 27.
+- Lemma 26 requires `2 ≤ d` for `exp (O(k log d))` (`d = 1` gives `log 1 = 0`);
   `enumRootedConnectedRuntime_le_exp_one_add_log` holds for all `1 ≤ d`.
 -/
 
@@ -76,7 +75,7 @@ open scoped BigOperators Finset
 
 namespace Papers.arxiv_2007_08293
 
-/-! ### 1. Hard-Core Polymer Approximation on Bipartite Expanders (`lemma:hc_alpha`) -/
+/-! ### 1. Hard-Core Polymer Approximation on Bipartite Expanders (Lemma 24) -/
 
 section BipartiteExpanderAlpha
 
@@ -266,7 +265,8 @@ private lemma unionPoly_subset {V : Type*} [Fintype V] [DecidableEq V]
 private lemma hcPolymer_disjoint_of_not_incompat {V : Type*} [Fintype V]
     {G : SimpleGraph V} {side : Finset V} {γ₁ γ₂ : hcPolymer G side}
     (h : ¬ hcIncompat G γ₁ γ₂) : Disjoint γ₁.val γ₂.val :=
-  Finset.disjoint_left.mpr fun v hv₁ hv₂ ↦ h ⟨v, hv₁, v, hv₂, by simp⟩
+  Finset.disjoint_left.mpr fun v hv₁ hv₂ ↦
+    h ((hcIncompat_iff G γ₁ γ₂).mpr ⟨v, hv₁, v, hv₂, by simp⟩)
 
 private lemma hcPolymer_neighbors_disjoint_of_not_incompat {V : Type*} [Fintype V] [DecidableEq V]
     {G : SimpleGraph V} [DecidableRel G.Adj] {side : Finset V} {γ₁ γ₂ : hcPolymer G side}
@@ -276,7 +276,7 @@ private lemma hcPolymer_neighbors_disjoint_of_not_incompat {V : Type*} [Fintype 
   intro x hx₁ hx₂
   rcases mem_graphNeighbors.mp hx₁ with ⟨v, hv, hadj₁⟩
   rcases mem_graphNeighbors.mp hx₂ with ⟨w, hw, hadj₂⟩
-  refine h ⟨v, hv, w, hw, ?_⟩
+  refine h ((hcIncompat_iff G γ₁ γ₂).mpr ⟨v, hv, w, hw, ?_⟩)
   by_cases hvw : v = w
   · subst hvw; simp
   · have hed : G.edist v w ≤ 2 := by
@@ -328,9 +328,9 @@ private lemma unionPoly_injOn {V : Type*} [Fintype V] [DecidableEq V]
           rcases Finset.mem_biUnion.mp (hU y.2) with ⟨γ', hγ', hyγ'⟩
           by_cases hsame : γ' = γ₂
           · subst hsame; exact hyγ'
-          · exact False.elim (hB γ' hγ' γ₂ hγ₂ hsame ⟨y.1, hyγ', x.1, ha2,
-              (SimpleGraph.edist_eq_one_iff_adj.mpr
-                (show (G.graphPower 2).Adj y.1 x.1 from hadj.symm)).le⟩)
+          · exact False.elim (hB γ' hγ' γ₂ hγ₂ hsame ((hcIncompat_iff G γ' γ₂).mpr ⟨y.1, hyγ', x.1,
+              ha2, (SimpleGraph.edist_eq_one_iff_adj.mpr
+                (show (G.graphPower 2).Adj y.1 x.1 from hadj.symm)).le⟩))
       exact hwalk p hv₀_2
     intro A B hA hB hAB γ₁ hγ₁
     obtain ⟨v₀, hv₀⟩ := γ₁.nonempty
@@ -389,6 +389,7 @@ private lemma exists_hcPolymerFamily_of_small {V : Type*} [Fintype V] [Decidable
     rcases Finset.mem_image.mp h₁ with ⟨c₁, _, rfl⟩
     rcases Finset.mem_image.mp h₂ with ⟨c₂, _, rfl⟩
     have hc_ne : c₁ ≠ c₂ := fun heq ↦ hne (congrArg γOf heq)
+    rw [hcIncompat_iff]
     rintro ⟨v, hv₁, w, hw₂, hed⟩
     obtain ⟨hvS, hvEq⟩ := (Finset.mem_filter.mp hv₁).2
     obtain ⟨hwS, hwEq⟩ := (Finset.mem_filter.mp hw₂).2
@@ -436,10 +437,7 @@ private lemma hcSidePartition_mul_eq_sum_filter {V : Type*} [Fintype V] [Decidab
       I.1 ∩ side = unionPoly Γ.1) :
     (1 + lam) ^ other.card * hcSidePartition G side lam = ∑ I ∈ F, lam ^ I.1.card := by
   classical
-  change (1 + lam) ^ other.card *
-      (∑' Γ : {Γ : Finset (hcPolymer G side) //
-        ∀ γ ∈ Γ, ∀ γ' ∈ Γ, γ ≠ γ' → ¬ hcIncompat G γ γ'},
-        ∏ γ ∈ Γ.1, hcWeight G lam γ) = ∑ I ∈ F, lam ^ I.1.card
+  rw [hcSidePartition_def]
   rw [tsum_fintype, Finset.mul_sum]
   let T : {Γ : Finset (hcPolymer G side) // ∀ γ ∈ Γ, ∀ γ' ∈ Γ, γ ≠ γ' → ¬ hcIncompat G γ γ'} →
       Finset (Finset V) := fun Γ ↦ (other \ graphNeighbors G (unionPoly Γ.1)).powerset
@@ -539,7 +537,7 @@ private lemma one_add_pow_le_hcPartitionFunction {V : Type*} [Fintype V]
   rw [hsum_img]
   exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun _ _ _ ↦ by positivity
 
-/-- **Theorem `lemma:hc_alpha`** (`appendix.tex:756-766`, repaired with `G.edgeSet.Nonempty`):
+/-- **Lemma 24** (`content/appendix.tex:756-766`, repaired with `G.edgeSet.Nonempty`):
 for every bipartite `α`-expander `G` with `G.edgeSet.Nonempty` and `λ ≥ exp (11 / α)`,
 `(1 - exp(-n)) Z(G, λ) ≤ (1 + λ)^|V_R| Z^(L) + (1 + λ)^|V_L| Z^(R) ≤ (1 + exp(-n)) Z(G, λ)`. -/
 theorem hc_alpha {V : Type*} [Fintype V] [DecidableEq V]
@@ -731,7 +729,7 @@ theorem hc_alpha {V : Type*} [Fintype V] [DecidableEq V]
 
 end BipartiteExpanderAlpha
 
-/-! ### 2. Rooted Connected Subgraph Counting and `G^2` Degree Bound (`lemma:count_vertex`) -/
+/-! ### 2. Rooted Connected Subgraph Counting and `G^2` Degree Bound (Lemma 25) -/
 
 section CountVertex
 
@@ -800,7 +798,7 @@ theorem degree_graphPower_two_le {V : Type*} [Fintype V]
     rw [← SimpleGraph.card_neighborFinset_eq_degree]
     exact (Finset.card_le_card hsub).trans hcardB
 
-/-- **Lemma `lemma:count_vertex`** (`appendix.tex:771-774`, exact-size BCKL13 Lemma 2.1):
+/-- **Lemma 25** (`content/appendix.tex:771-774`, exact-size BCKL13 Lemma 2.1):
 for any finite graph `G` with maximum degree at most `Δ`, `u : V`, and `1 ≤ k`, the number of
 connected induced `k`-vertex subsets containing `u` is at most
 `exp k * Δ ^ (k - 1) / (k ^ (3 / 2) * √(2π))`. -/
@@ -821,7 +819,7 @@ theorem count_vertex_finset {V : Type*} [Fintype V] [DecidableEq V]
 
 end CountVertex
 
-/-! ### 3. Rooted Connected Subgraph Enumeration (`lemma:enum_vertex`) -/
+/-! ### 3. Rooted Connected Subgraph Enumeration (Lemma 26, `content/appendix.tex:784-788`) -/
 
 section EnumVertex
 
@@ -1036,7 +1034,8 @@ private noncomputable def bfsDecodeCode {V : Type*} [Fintype V] [DecidableEq V]
 
 /-- Explicit BFS-based enumerator of all connected induced vertex subsets `W : Finset V` containing
 `u` of size `1 ≤ #W ≤ k`, decoding candidate BFS step codes in
-`(Fin j × Fin d).powersetCard (j - 1)` for `1 ≤ j ≤ k` (`lemma:enum_vertex`). -/
+`(Fin j × Fin d).powersetCard (j - 1)` for `1 ≤ j ≤ k`
+(Lemma 26, `content/appendix.tex:784-788`). -/
 noncomputable def enumRootedConnected {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (u : V) (d k : ℕ) : Finset (Finset V) := by
   classical
@@ -1253,7 +1252,7 @@ theorem enumRootedConnectedRuntime_le_exp_one_add_log {d k : ℕ} (hd : 1 ≤ d)
             (6 * (k : ℝ) + (k : ℝ) * Real.log (d : ℝ))) := (Real.exp_add _ _).symm
       _ ≤ Real.exp (9 * (k : ℝ) * (1 + Real.log (d : ℝ))) := Real.exp_le_exp.mpr (by nlinarith)
 
-/-- **Lemma `lemma:enum_vertex`** (`appendix.tex:784-788`, Patel–Regts 2017 Lemma 3.7):
+/-- **Lemma 26** (`content/appendix.tex:784-788`, Patel–Regts 2017 Lemma 3.7):
 there is a uniform constant `C > 0` (`C = 27`) such that for any finite graph `G` of maximum
 degree at most `d ≥ 2`, root `u : V`, and `k : ℕ`, `enumRootedConnected G u d k` enumerates
 exactly `{W : Finset V | u ∈ W ∧ 1 ≤ #W ∧ #W ≤ k ∧ (G.induce (W : Set V)).Connected}` in

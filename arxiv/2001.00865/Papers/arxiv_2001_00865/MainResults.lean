@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohamed Mahmoud Chems-Eddin, "The rank of
-   the 2-class group of some fields with large degree", arXiv:2001.00865 (v1),
+   the 2-class group of some fields with large degree", arXiv:2001.00865 (v3),
    https://arxiv.org/abs/2001.00865, DOI: https://doi.org/10.1142/S1005386722000141. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -23,10 +23,10 @@ import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 import TauCeti.NumberTheory.QuadraticForm.Global.HilbertSymbol
 
 /-!
-# Main Theorems for `arXiv:2001.00865v1`
+# Main Theorems for `arXiv:2001.00865v3`
 
 Formalizes Theorem 1 (`thm_main`) and Theorem 2 (`thm_3`) of Chems-Eddin, *"The rank of the
-2-class group of some fields with large degree"* (`arXiv:2001.00865v1`), under standard Lean
+2-class group of some fields with large degree"* (`arXiv:2001.00865v3`), under standard Lean
 axioms.
 
 - Main declarations: `thm_main`, `thm_3`.

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Chrysafis Hartonas, "A Characterization
-   Result for Non-Distributive Logics", arXiv:2001.00232v1, https://arxiv.org/abs/2001.00232.
+   Result for Non-Distributive Logics", arXiv:2001.00232v2, https://arxiv.org/abs/2001.00232.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.Basic.Countable.Basic
 # Sorted First-Order Language, Compactness, and Standard Translation
 
 Formalizes Section 4.1–4.2 of Chrysafis Hartonas, *A Characterization Result for Non-Distributive
-Logics* (`arXiv:2001.00232v1`): the two-sorted relational language `sortedLang τ` on
+Logics* (`arXiv:2001.00232v2`): the two-sorted relational language `sortedLang τ` on
 `FirstOrder.MSLanguage Sort2`, the bijection between `SortedModel.{u} τ` and
 `(sortedLang τ).MSStructure M`, sort-reduction and compactness (Theorem 4.1), Downward
 Löwenheim–Skolem universe invariance, and the standard translation `stdTrans` (Table 4) with
@@ -430,7 +430,7 @@ lemma FormulaEquiv.trans.{u} {s : Sort2} {Φ Ψ Χ : (sortedLang τ).MSFormula (
 
 /-! ### Theorem 4.1 (Sort-Reduction and Compactness) and Universe Invariance -/
 
-/-- Sort-reduction for two-sorted first-order logic over `Sort2` (`arXiv:2001.00232v1`, Theorem 4.1
+/-- Sort-reduction for two-sorted first-order logic over `Sort2` (`arXiv:2001.00232v2`, Theorem 4.1
 part 1). -/
 theorem sorted_sort_reduction.{u, v, w, z} {L : MSLanguage.{u, v, 0} Sort2} {M : Sort2 → Type w}
     [L.MSStructure M] {α : Sort2 → Type z} {Γ : List Sort2} (φ : L.MSBoundedFormula α Γ)
@@ -467,7 +467,7 @@ theorem sortedModel_sort_reduction.{u} (M : SortedModel.{u} τ) {s : Sort2}
   let _ := M.toMSStructure; exact realize_unifySorts_single Φ x
 
 /-- Multi-sorted compactness theorem for any two-sorted first-order language over `Sort2`
-(`arXiv:2001.00232v1`, Theorem 4.1 part 2). -/
+(`arXiv:2001.00232v2`, Theorem 4.1 part 2). -/
 theorem sorted_compactness.{u, v} {L : MSLanguage.{u, v, 0} Sort2} {T : L.MSTheory} :
     T.IsSatisfiable ↔ T.IsFinitelySatisfiable :=
   MSLanguage.MSTheory.isSatisfiable_iff_isFinitelySatisfiable
@@ -743,7 +743,7 @@ theorem realize_stdTransAux_iff.{u} (M : SortedModel.{u} τ) {α : Sort2 → Typ
         simpa only [MSLanguage.MSTerm.realize_var, Sum.elim_inr, consMany_argBVar] using
           ih j (.var (.inr (argBVar j))) (consMany ws xs))
 
-/-- Semantic preservation of the standard translation (`arXiv:2001.00232v1`, Proposition 4.2):
+/-- Semantic preservation of the standard translation (`arXiv:2001.00232v2`, Proposition 4.2):
 a pointed sorted model satisfies `φ` iff it realizes `stdTrans τ φ` at `x`. -/
 theorem realize_stdTrans_iff.{u} (M : SortedModel.{u} τ) {s : Sort2} (φ : ModalFormula τ s)
     (x : M.frame.toPolarity.carrier s) : RealizeSingle M (stdTrans τ φ) x ↔ M.Sat x φ := by

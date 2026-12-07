@@ -1,5 +1,7 @@
 # Stabilization of Cycles for Difference Equations with a Noisy PF Control
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of E. Braverman, J. Diblík, A. Rodkina, and Z. Šmarda, *Stabilization of cycles for difference equations with a noisy PF control* (`arXiv:2012.11071v1`).
 
 ## Formalization Notes

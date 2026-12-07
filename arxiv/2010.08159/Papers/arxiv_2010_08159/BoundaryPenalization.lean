@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Quanling Deng, Victor M. Calo, "A boundary
    penalization technique to remove outliers from isogeometric analysis on tensor-product
-   meshes", arXiv:2010.08159 (v1), https://arxiv.org/abs/2010.08159v1, DOI:
+   meshes", arXiv:2010.08159 (v2), https://arxiv.org/abs/2010.08159v2, DOI:
    https://doi.org/10.1016/j.cma.2021.113907. Original paper copyright (c) 2020 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -39,7 +39,7 @@ consistency and positive-definiteness, 2D/3D Kronecker assembly, and condition-n
 
 ## Source correspondence
 
-* `or4IGArev.tex` (`arXiv:2010.08159v1`): Sections 2, 3, 4, 6.
+* `or4IGArev.tex` (`arXiv:2010.08159v2`): Sections 2, 3, 4, 6.
 
 ## Formalization notes
 

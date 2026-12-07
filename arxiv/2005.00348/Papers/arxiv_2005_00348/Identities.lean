@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Claude-Alexandre Simonetti, "A new
-   mathematical symbol : the termirial", arXiv:2005.00348 (v1),
+   mathematical symbol : the termirial", arXiv:2005.00348 (v6),
    https://arxiv.org/abs/2005.00348, DOI: https://doi.org/10.13140/RG.2.2.11756.31363. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -30,7 +30,7 @@ import Mathlib.Tactic.Ring
 # General Identities for the Iterated Termirial
 
 This module formalizes Section II of Claude-Alexandre Simonetti's paper *A new mathematical
-symbol : the termirial* (`arXiv:2005.00348v1`), establishing binomial, multichoose, and
+symbol : the termirial* (`arXiv:2005.00348v6`), establishing binomial, multichoose, and
 rising-factorial closed forms for the $p$-th iterated termirial, Pascal's rule for iterated
 termirials, and Newton's binomial theorem for iterated termirials under standard Lean axioms.
 

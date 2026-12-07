@@ -571,6 +571,8 @@ noncomputable def RigidTable.tiltCoeffPlus (T : RigidTable) (j : ℕ) : ℂ :=
     (2 * Complex.I *
       ((star (T.unitFoot .A - T.unitFoot .C) * (T.unitFoot .B - T.unitFoot .D)).im : ℂ))
 
+/-- Idealised conjugate-mode tilt coefficient `ξ_-^{(j)}` for `z ↦ Re(a z^j)` (`wobbly28.tex`,
+line 958). -/
 @[expose]
 noncomputable def RigidTable.tiltCoeffMinus (T : RigidTable) (j : ℕ) : ℂ :=
   ((T.unitFoot .B - T.unitFoot .D) * star (T.unitFoot .A ^ j - T.unitFoot .C ^ j) -
@@ -731,6 +733,7 @@ theorem RigidTable.idealWobble_re_mul_pow (T : RigidTable) (hr : T.radius = 1) (
 noncomputable def RigidTable.xiPlus (T : RigidTable) (k : ℕ) : ℂ :=
   T.modeMultiplier ((k : ℤ) - 1) / star (T.modeMultiplier 2)
 
+/-- Conjugate-mode tilt coefficient `ξ_-` of Proposition 5.6 (`wobbly28.tex`, line 899). -/
 @[expose]
 noncomputable def RigidTable.xiMinus (T : RigidTable) (k : ℕ) : ℂ :=
   star (T.modeMultiplier ((k : ℤ) + 1)) / star (T.modeMultiplier 2)
@@ -1116,9 +1119,9 @@ theorem RigidTable.thirdOrderWobble_cexBaseTerrain (T : RigidTable) (hr : T.radi
   rw [hPartA, hPartB]
   ring
 
-/-- **Proposition 5.6 (Part 4, exact and rounded cancellation)** (`wobbly28.tex`, lines 917–920 and
-952–954): adding `g₃(z) = Re(a₂ z^{2k} + a₃ z^{3k} + a₄ z^{4k})` gives
-`W₃(θ) = w₃(θ) + F_0^{(3)}(θ) ≥ κ(b) - ‖A_k‖ - ∑_j ‖W_j - m(j) a_j‖`.
+/-- **Proposition 5.6 (Part 4, exact and rounded cancellation)**
+(`wobbly28.tex`, lines 917–920 and 952–954): adding `g₃(z) = Re(a₂ z^{2k} + a₃ z^{3k} + a₄ z^{4k})`
+gives `W₃(θ) = w₃(θ) + F_0^{(3)}(θ) ≥ κ(b) - ‖A_k‖ - ∑_j ‖W_j - m(j) a_j‖`.
 In particular, when `a_j = W_j / m(j)` (`m(j) ≠ 0`),
 `W₃(θ) = κ(b) + Re(A_k e^{ikθ}) ≥ κ(b) - ‖A_k‖`. -/
 theorem RigidTable.thirdOrderWobble_plus_cancel_eq (T : RigidTable) (hr : T.radius = 1)

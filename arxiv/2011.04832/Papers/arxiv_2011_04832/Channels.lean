@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Govinda M. Kamath, Tavor Z. Baharav, Ilan
    Shomorony, "Adaptive Learning of Rank-One Models for Efficient Pairwise Sequence Alignment",
-   arXiv:2011.04832 (v1), https://arxiv.org/abs/2011.04832. Original paper copyright (c) 2020
+   arXiv:2011.04832 (v2), https://arxiv.org/abs/2011.04832. Original paper copyright (c) 2020
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -20,14 +20,14 @@ import Mathlib.Probability.Moments.SubGaussian
 import TauCeti.LinearAlgebra.Matrix.Rank
 
 /-!
-# Min-Hash, Binary Channel Models, Identifiability, and Matched Filter (`arXiv:2011.04832v1`)
+# Min-Hash, Binary Channel Models, Identifiability, and Matched Filter (`arXiv:2011.04832v2`)
 
 Formalizes the sequence-alignment min-hash derivation (Eqs. (2)–(3) in `intro.tex`),
 Z-channel (Eq. (4)) and binary symmetric channel (Eq. (8)) models (`model.tex`),
 model identifiability (`model.tex`), general binary channel rank-2 mean (Appendix A in
 `app_spectral.tex`), statement-discrepancy counterexamples (`README.md ## Formalization Notes`),
 and matched-filter unbiasedness and Hoeffding concentration (Eq. (9), `analysis.tex`) from
-`arXiv:2011.04832v1`, under standard Lean axioms.
+`arXiv:2011.04832v2`, under standard Lean axioms.
 -/
 
 public section

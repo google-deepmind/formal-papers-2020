@@ -22,7 +22,7 @@ Grid scaling `sgGridSize d n = ⌊log n / (8 * d * log 5)⌋`, threshold `sgThre
 squared Hellinger separation and neighboring $\chi^2$-divergence bounds from the two-sided
 `f₀ = mvGaussianDensityVar d 2` envelope (`\eqref{hell_chi}`), and Theorem 2.2
 (`hellingerMinimaxRisk_subGaussian_ge_rate`), following Kim and Guntuboyina (*Minimax bounds
-for estimating multivariate Gaussian location mixtures*, `arXiv:2012.00444v1`).
+for estimating multivariate Gaussian location mixtures*, `arXiv:2012.00444v2`).
 
 ## Main declarations
 
@@ -34,7 +34,7 @@ for estimating multivariate Gaussian location mixtures*, `arXiv:2012.00444v1`).
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2012.00444v1`):
+Corresponds to `main.tex` (`arXiv:2012.00444v2`):
 - Section 2, Theorem 2.2 (`\label{lb_subgaussian}`, lines 426–433) & Section 3.3 (lines 1024–1086):
   `hellingerMinimaxRisk_subGaussian_ge_rate`.
 

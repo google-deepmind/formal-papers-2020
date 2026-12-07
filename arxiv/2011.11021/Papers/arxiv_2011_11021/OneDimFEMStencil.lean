@@ -31,7 +31,7 @@ This module formalizes the one-dimensional linear finite element finite-differen
 genuine two-element and global uniform-mesh interior assembly, $C^8$ Taylor truncation error
 expansion, explicit uniform plane-wave remainder bounds, pollution divergence at fixed $c h$, and
 pollution control under bounded $c^2 h$ from Section 3.3 of Adem Kaya, *Application of
-adapted-bubbles to the Helmholtz equation with large wave numbers in 2d* (`arXiv:2011.11021v2`),
+adapted-bubbles to the Helmholtz equation with large wave numbers in 2d* (`arXiv:2011.11021v3`),
 under standard Lean axioms.
 
 ## Main declarations

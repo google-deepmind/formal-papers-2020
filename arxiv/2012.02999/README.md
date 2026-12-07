@@ -1,5 +1,7 @@
 # Formalization of arXiv:2012.02999v1 — *A Theory for Backtrack-Downweighted Walks*
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Paper**: Francesca Arrigo, Desmond J. Higham, and Vanni Noferini, *A Theory for Backtrack-Downweighted Walks*, SIAM Journal on Matrix Analysis and Applications ([arXiv:2012.02999v1](https://arxiv.org/abs/2012.02999v1))
 - **Source**: `btdws_arxiv.tex` (`arXiv:2012.02999v1`, submitted 2020-12-05)
 - **Root umbrella**: `Papers/arxiv_2012_02999.lean` (`Papers.arxiv_2012_02999`)

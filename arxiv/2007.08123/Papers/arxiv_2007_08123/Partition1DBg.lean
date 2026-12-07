@@ -17,7 +17,7 @@ import Mathlib.Tactic.Linarith
 
 This module combines the `O(log n)` B-tree partition primitives (`rawInsertElemM`,
 `rawDeleteElemM`, `rawMergeBlocksM`, `rawSplitBlockM`) with the concave-function potential analysis
-(`BlockSizeInv` in `ConcaveBlock.lean`) to prove **Lemma 8 (`lem:1d`, `main.tex:201-205`)** of
+(`BlockSizeInv` in `ConcaveBlock.lean`) to prove **Lemma 8 (`main.tex:201-205`)** of
 David Eppstein's *Dynamic Products of Ranks* (`arXiv:2007.08123`).
 
 ## Main definitions
@@ -32,7 +32,7 @@ David Eppstein's *Dynamic Products of Ranks* (`arXiv:2007.08123`).
 ## Main results
 
 * `DynPartition1D.valid_empty`, `DynPartition1D.insertM_spec`, `DynPartition1D.deleteM_spec`
-* `lem_1d`: **Lemma 8 (`lem:1d`, `main.tex:201-205`)**.
+* `lem_1d`: **Lemma 8 (`main.tex:201-205`)**.
 -/
 
 public section
@@ -45,7 +45,7 @@ section Dyn1D
 
 variable {α : Type} [LinearOrder α]
 
-/-- Full invariant for Lemma 8 (`lem:1d`): five-BTree structural validity plus the growing/shrinking
+/-- Full invariant for Lemma 8: five-BTree structural validity plus the growing/shrinking
 block-size invariant for `f`. -/
 @[expose] def DynPartition1D.Valid (f : ℝ → ℝ) (st : DynPartition1D α) : Prop :=
   st.StructValid ∧ BlockSizeInv f st.blockSizes st.growing st.lastChangeN

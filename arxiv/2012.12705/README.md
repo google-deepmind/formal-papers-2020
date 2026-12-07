@@ -1,5 +1,7 @@
 # On Distance Matrices of Helm Graphs Obtained from Wheel Graphs with an Even Number of Vertices (`arxiv-2012.12705`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *On distance matrices of helm graphs obtained from wheel graphs with an even number of vertices*
@@ -10,7 +12,7 @@
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source work. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 Complete Lean 4 formalization of Shivani Goel (2020), *"On distance matrices of helm graphs
-obtained from wheel graphs with an even number of vertices"* (`arXiv:2012.12705`, staged at
+obtained from wheel graphs with an even number of vertices"* (`arXiv:2012.12705v1`, staged at
 `main.tex`).
 
 ## Module Structure

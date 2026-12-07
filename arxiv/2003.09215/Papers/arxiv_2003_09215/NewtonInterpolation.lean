@@ -1,8 +1,8 @@
 module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Rui Xiong, "Schur Polynomials through Lindström Gessel Viennot Lemma", arXiv:2003.09215 (v1),
-https://arxiv.org/abs/2003.09215v1. Original paper copyright (c) 2020 Rui Xiong, licensed under
+Rui Xiong, "Schur Polynomials through Lindström Gessel Viennot Lemma", arXiv:2003.09215 (v2),
+https://arxiv.org/abs/2003.09215v2. Original paper copyright (c) 2020 Rui Xiong, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
 and proofs translated and formalized in Lean 4; no endorsement by the original author is
@@ -15,7 +15,7 @@ public import PaperLib.LinearAlgebra.Determinant.VandermondeDividedDiff
 # Newton Interpolation Formula via the Lattice Graph (`arXiv:2003.09215`)
 
 Formalization of Section 5 (Remarks, *Newton interpolation formula*, lines 306–335) of Rui Xiong,
-*Schur Polynomials through Lindström Gessel Viennot Lemma* (`arXiv:2003.09215v1`,
+*Schur Polynomials through Lindström Gessel Viennot Lemma* (`arXiv:2003.09215v2`,
 `SchurPolynomialsThroughLGVLemma.tex`).
 
 ## Main declarations
@@ -57,7 +57,7 @@ Formalization of Section 5 (Remarks, *Newton interpolation formula*, lines 306�
 
 ## Formalization Notes
 
-* In `SchurPolynomialsThroughLGVLemma.tex` (`arXiv:2003.09215v1`),
+* In `SchurPolynomialsThroughLGVLemma.tex` (`arXiv:2003.09215v2`),
   lines 309 and 317 write target `(n, n)` and `a_i = (i, 1)` instead of `(n + 1, n)` and
   `a_k = (k + 1, 1)`, and line 334 writes `x_2^2` instead of `x_2^n` in
   `\diamondsuit = (x_2^n - x_3^n) / (x_2 - x_3)`.
@@ -420,7 +420,7 @@ theorem newton_dividedDiff_expansion {K : Type*} [Field K] (x : ℤ → K) {n : 
     rw [hlast, one_mul]
 
 /-- Concrete verification of the `♥`, `♦`, and `□` divided-difference equations on lines 333–334
-of `arXiv:2003.09215v1` (with the corrected `x_2^n` numerator in `♦`):
+of `arXiv:2003.09215v2` (with the corrected `x_2^n` numerator in `♦`):
 `♥ * (x_1 - x_2) + x_2^n = x_1^n`, `♦ * (x_2 - x_3) + x_3^n = x_2^n`, and
 `□ * (x_1 - x_3) + ♦ = ♥`. -/
 theorem newton_diamond_heart_square_witnesses {K : Type*} [Field K] (x₁ x₂ x₃ : K) (n : ℕ)

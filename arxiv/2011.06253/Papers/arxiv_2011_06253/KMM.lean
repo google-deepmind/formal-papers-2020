@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: A. N. Trahtman, "Precise estimation on the
-   order of local testability of deterministic finite automaton", arXiv:2011.06253,
+   order of local testability of deterministic finite automaton", arXiv:2011.06253v1,
    https://arxiv.org/abs/2011.06253. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -14,19 +14,19 @@ public import Papers.arxiv_2011_06253.Identities
 import Mathlib.Data.Fintype.Pigeonhole
 
 /-!
-# Finite Semigroup Idempotents and KMM Necessity Lemmas (Lemmas 3.1 and 3.1a)
+# Finite Semigroup Idempotents and KMM Necessity Lemmas (Compiled Lemmas 3.1 and 3.2)
 
 This module proves the local semilattice characterization of locally testable semigroups and the
 two foundational necessity lemmas of Kim, McNaughton, and McCloskey cited at the beginning of
-Section 3 of `arXiv:2011.06253`:
+Section 3 of `arXiv:2011.06253v1`:
 
 * `exists_idempotent_pow`: every element of a finite semigroup has an idempotent positive power.
 * `localSubsemigroup_idempotent` and `localSubsemigroup_comm`: in a locally testable semigroup,
   every local subsemigroup `e S e` (for idempotent `e`) is a semilattice.
-* `lemma_3_1` (`main.tex:265-273`, KMM 1989): nodes in the same `SCC` of `Γ` cannot form a node in
-  a nontrivial `SCC` of `ΓΓ`.
-* `lemma_3_1a` (`main.tex:275-282`, KMM 1991, Lemma 4): if `(p, q)` lies in a nontrivial `SCC` of
-  `ΓΓ`, then `p s ⪰ q ↔ q s ⪰ q` for all `s ∈ S(A)`.
+* `lemma_3_1` (**Lemma 3.1**, `main.tex:265-273`, KMM 1989): nodes in the same `SCC` of `Γ` cannot
+  form a node in a nontrivial `SCC` of `ΓΓ`.
+* `lemma_3_1a` (compiled **Lemma 3.2**, source label `3.1a`, `main.tex:275-282`, KMM 1991 Lemma 4):
+  if `(p, q)` lies in a nontrivial `SCC` of `ΓΓ`, then `p s ⪰ q ↔ q s ⪰ q` for all `s ∈ S(A)`.
 -/
 
 public section
@@ -177,9 +177,10 @@ theorem lemma_3_1 {α : Type u} {Q : Type v} [Finite Q] {A : PartialDFA α Q}
   rw [hL] at hR
   exact hsr'.2 (Option.some.inj hR).symm
 
-/-- **Lemma 3.1a** (`main.tex:275-282`, Kim–McNaughton–McCloskey 1991, Lemma 4): if `(p, q)`
-belongs to a nontrivial `SCC` of `ΓΓ` of a locally testable deterministic finite automaton and `s`
-is an arbitrary element of the transition semigroup, then `p s ⪰ q` iff `q s ⪰ q`. -/
+/-- **Lemma 3.2** (source label `3.1a`, `main.tex:275-282`, Kim–McNaughton–McCloskey 1991, Lemma 4):
+if `(p, q)` belongs to a nontrivial `SCC` of `ΓΓ` of a locally testable deterministic finite
+automaton and `s` is an arbitrary element of the transition semigroup, then `p s ⪰ q` iff
+`q s ⪰ q`. -/
 theorem lemma_3_1a {α : Type u} {Q : Type v} [Finite Q] {A : PartialDFA α Q}
     (hlt : IsLocallyTestableSemigroup (PartialDFA.TransitionSemigroup A))
     {v : PartialDFA.TwoTupleNode A} (hscc : A.InTwoTupleSCC v)
@@ -289,7 +290,8 @@ theorem lemma_3_1a {α : Type u} {Q : Type v} [Finite Q] {A : PartialDFA α Q}
           simpa [PartialDFA.TransitionSemigroup.mul_toFun, hsp] using hp_assoc
         exact ⟨r', v.snd, rfl, rfl, A.reaches_of_action hp'⟩
 
-/-- Predicate packaging the two KMM conditions (Lemmas 3.1 and 3.1a) on an automaton `A`. -/
+/-- Predicate packaging the two KMM conditions (compiled Lemmas 3.1 and 3.2 / source label `3.1a`)
+on an automaton `A`. -/
 def SatisfiesKMM {α : Type u} {Q : Type v} (A : PartialDFA α Q) : Prop :=
   (∀ {p q : Q}, A.SameSCC p q → ∀ hsr : A.StrictlyReaches p q, ¬ A.InTwoTupleSCC ⟨p, q, hsr⟩) ∧
   (∀ {v : PartialDFA.TwoTupleNode A}, A.InTwoTupleSCC v →
@@ -306,7 +308,7 @@ theorem satisfiesKMM_iff {α : Type u} {Q : Type v} {A : PartialDFA α Q} :
   rfl
 
 /-- Necessity direction of KMM (`[K89]`, `[K91]`): every finite locally testable automaton
-satisfies both Lemma 3.1 and Lemma 3.1a. -/
+satisfies both Lemma 3.1 and compiled Lemma 3.2 (source label `3.1a`). -/
 theorem satisfiesKMM_of_isLocallyTestable {α : Type u} {Q : Type v} [Finite Q]
     {A : PartialDFA α Q} (hlt : IsLocallyTestableSemigroup (PartialDFA.TransitionSemigroup A)) :
     SatisfiesKMM A :=

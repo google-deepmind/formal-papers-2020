@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Davod Khojasteh Salkuyeh, "A new iterative
-   method for solving a class of two-by-two block complex linear systems", arXiv:2011.06818v2,
+   method for solving a class of two-by-two block complex linear systems", arXiv:2011.06818v3,
    https://arxiv.org/abs/2011.06818. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ public import TauCeti.Analysis.Matrix.Eigenvalues.OperatorNorm
 Formalization of the residual-update and multi-right-hand-side analysis of the inexact ASSS
 (`IASSS`) method and the diagonal-shift condition number improvement from Section 3 of Davod
 Khojasteh Salkuyeh, *"A new iterative method for solving a class of two-by-two block complex
-linear systems"* (`arXiv:2011.06818v2`, Calcolo 2021), proved under standard Lean axioms:
+linear systems"* (`arXiv:2011.06818v3`, Calcolo 2021), proved under standard Lean axioms:
 
 1. **Inexact ASSS (`IASSS`) and multi-RHS block reduction**: residual-update equivalences,
    reduction of `(α I + ℳ) δ = r` and `(α I + 𝒦) δ = s` to `m × 4` multi-RHS systems,
@@ -46,7 +46,7 @@ linear systems"* (`arXiv:2011.06818v2`, Calcolo 2021), proved under standard Lea
 
 ## Source correspondence
 
-- `ASSS-Rev.tex` (`arXiv:2011.06818v2`), Section 3 (`ASSS-Rev.tex:518-568`, `598-599`):
+- `ASSS-Rev.tex` (`arXiv:2011.06818v3`), Section 3 (`ASSS-Rev.tex:518-568`, `598-599`):
   residual-update reformulation, Algorithm 1 (`IASSS`), multi-RHS Kronecker equivalence, and
   diagonal-shift conditioning improvement.
 -/

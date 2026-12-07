@@ -1,5 +1,7 @@
 # Query Complexity of Unitary Operation Discrimination (`arXiv:2012.02944`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Xiaowei Huang and Lvzhou Li, *Query complexity of unitary operation
 discrimination* (`arXiv:2012.02944`), establishing unified query complexity lower bounds for
 bounded-error (minimum-error) and one-sided error (unambiguous) discrimination between two

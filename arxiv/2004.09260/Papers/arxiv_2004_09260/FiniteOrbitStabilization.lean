@@ -66,7 +66,7 @@ private noncomputable def zmodRoot (n : ℕ) (k : ZMod n) : ℂ :=
 private theorem norm_zmodRoot (n : ℕ) (k : ZMod n) : ‖zmodRoot n k‖ = 1 :=
   norm_rot _
 
-private theorem zmodRoot_zero (n : ℕ) [NeZero n] : zmodRoot n 0 = 1 := by
+private theorem zmodRoot_zero (n : ℕ) : zmodRoot n 0 = 1 := by
   simp [zmodRoot]
 
 private theorem zmodRoot_eq_rot_int {n : ℕ} [NeZero n] (m : ℤ) :

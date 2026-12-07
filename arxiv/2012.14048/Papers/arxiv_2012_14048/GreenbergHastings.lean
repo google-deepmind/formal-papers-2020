@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hardeep Bassi, Richard Yim, Rohith
    Kodukula, Joshua Vendrow, Cherlin Zhu, Hanbaek Lyu, "Learning to predict synchronization of
-   coupled oscillators on randomly generated graphs", arXiv:2012.14048 (arXiv:2012.14048v1),
+   coupled oscillators on randomly generated graphs", arXiv:2012.14048 (arXiv:2012.14048v3),
    https://arxiv.org/abs/2012.14048. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ Formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.s
 $\kappa$-color Greenberg–Hastings model (GHM), absorbing quiescence and synchronized extinction,
 counterexamples to the synchronization-characterization converse, and failure of discrete open
 half-circle concentration on cycles, from Bassi–Yim–Kodukula–Vendrow–Zhu–Lyu, *Learning to predict
-synchronization of coupled oscillators on randomly generated graphs* (`arXiv:2012.14048v1`).
+synchronization of coupled oscillators on randomly generated graphs* (`arXiv:2012.14048v3`).
 Finite-time extinction on paths/acyclic graphs and periodic waves on $K_n$ and $C_n$ are proved in
 `GreenbergHastingsExtinction`.
 
@@ -43,7 +43,7 @@ Finite-time extinction on paths/acyclic graphs and periodic waves on $K_n$ and $
   `Papers.arxiv_2012_14048.not_isEventuallySynchronized_ghmTrajectory_halfCircleWave`,
   `Papers.arxiv_2012_14048.ghm_halfCircle_failure_five`
 
-## Source correspondence (`arXiv:2012.14048v1`)
+## Source correspondence (`arXiv:2012.14048v3`)
 
 - SI eq. (4) (`arxiv.tex`, lines 724–730): `ghmIsExcited`, `ghmStep`, `ghmTrajectory`.
 - SI synchronization remark (`arxiv.tex`, line 731): forward direction

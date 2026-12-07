@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yekaterina Epshteyn, Thuong Nguyen,
    "Adaptive Central-Upwind Scheme on Triangular Grids for the Saint-Venant System",
-   arXiv:2011.06143 (v1), https://arxiv.org/abs/2011.06143v1. Original paper copyright (c) 2020 the
+   arXiv:2011.06143 (v2), https://arxiv.org/abs/2011.06143v2. Original paper copyright (c) 2020 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -23,7 +23,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 Weak Local Residual (WLR) a posteriori error estimator for the adaptive central-upwind scheme on
 unstructured triangular grids, formalized from Sections 3.4 and 4.2 of Epshteyn and Nguyen
-(`arXiv:2011.06143v1`) under standard Lean axioms. We construct the localized temporal and spatial
+(`arXiv:2011.06143v2`) under standard Lean axioms. We construct the localized temporal and spatial
 hat basis functions, prove the exact Bochner space-time integral identity reducing the weak
 mass-balance truncation error to the closed-form nodal estimator, connect cell indicators and
 tolerances to `FiniteElement.AdaptiveMarking`, prove exact vanishing on lake-at-rest states and on

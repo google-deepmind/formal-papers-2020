@@ -1,5 +1,7 @@
 # On Some Fejér-Type Trigonometric Sums (`arXiv:2012.01423v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of R. B. Paris, *On some F\'ejer-type trigonometric sums* (`arXiv:2012.01423v1`, 2020-12-02; `FejerSums.tex`).
 
 All declarations live strictly in `namespace Papers.arxiv_2012_01423` and are proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and zero external megatheorems. In particular, Alzer's conjecture $S_n^{(4)}(x) > 0$ for all $n \ge 1$ and $x \in (0, \pi)$ (`fejerSinSinSum_pos`, eq. (1.4)), together with sharpness of the lower bound $0$ (`fejerSinSinSum_pos_sharp`), is proved unconditionally by completing the $m$-step Archimedean overlap induction of Section 4.

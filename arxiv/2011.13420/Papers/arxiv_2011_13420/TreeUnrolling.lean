@@ -18,7 +18,7 @@ import Mathlib.Tactic.Positivity
 /-!
 # Deterministic Tree-Unrolling and Minimal-Cycle Extraction
 
-Deterministic graph-theoretic core for Lemma 3.2 (`lem:tree`, `main.tex:550-567`):
+Deterministic graph-theoretic core for tree-neighborhood counting (`main.tex:550-567`):
 
 - Cyclic indexing (`cycNext`, `cycPrev`, `cycShift`), rooted simple cycles (`IsRootedCycle`,
   `rootedCycleCount`), and isomorphism invariance of `nonTreeEdgeCount` (`nonTreeEdgeCount_congr`).

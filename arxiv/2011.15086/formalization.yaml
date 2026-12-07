@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2011.15086"
-  description: "Lean 4 formalization of \"A randomised trapezoidal quadrature\" (arXiv:2011.15086v3)."
+  description: "Lean 4 formalization of \"A randomised trapezoidal quadrature\" (arXiv:2011.15086v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -20,10 +20,10 @@ sources:
     license_url: "https://creativecommons.org/licenses/by/4.0/"
     author_endorsement: "not-contacted"
     year: 2020
-    url: "https://arxiv.org/abs/2011.15086v3"
+    url: "https://arxiv.org/abs/2011.15086v2"
     source_category: "arxiv"
     arxiv: "2011.15086"
-    arxiv_version: "v3"
+    arxiv_version: "v2"
     submitted_date: "2020-11-30"
     updated_date: "2020-12-02"
 

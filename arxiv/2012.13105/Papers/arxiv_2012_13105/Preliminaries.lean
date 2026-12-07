@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Dong An, Di Fang, Lin Lin, "Time-dependent unbounded Hamiltonian simulation with vector norm
-scaling", arXiv:2012.13105 (v1), https://arxiv.org/abs/2012.13105v1 (DOI:
+scaling", arXiv:2012.13105 (v3), https://arxiv.org/abs/2012.13105v3 (DOI:
 10.22331/q-2021-05-26-459; Quantum 5, 459 (2021)). Original paper copyright (c) 2020-2021 the
 author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -18,7 +18,7 @@ import Mathlib.Analysis.Calculus.Taylor
 # Preliminaries for Time-Dependent Hamiltonian Simulation
 
 Formalization of Section 2 (`Preliminaries`) of Dong An, Di Fang, and Lin Lin, *Time-dependent
-unbounded Hamiltonian simulation with vector norm scaling* (`arXiv:2012.13105v1`).
+unbounded Hamiltonian simulation with vector norm scaling* (`arXiv:2012.13105v3`).
 
 ## Main declarations
 
@@ -52,7 +52,7 @@ unbounded Hamiltonian simulation with vector norm scaling* (`arXiv:2012.13105v1`
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2012.13105v1`), Section 2:
+- `main.tex` (`arXiv:2012.13105v3`), Section 2:
   - Rescaled 2-norm (`main.tex:225-241`): `rescaledNorm` and accompanying API.
   - Adjoint mapping and exponential conjugation (`main.tex:243-254`): `ad`,
     `adCLM`, `exp_adCLM_apply`,

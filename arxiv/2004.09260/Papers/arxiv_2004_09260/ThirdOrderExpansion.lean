@@ -741,8 +741,8 @@ theorem RigidTable.abs_wobbleAC_sub_thirdOrder_le (T : RigidTable) (hr : T.radiu
     (ε * ∑ E : TableLeg, T.cWeight E * ρ E)
   linarith
 
-/-- **Proposition 5.2 (monotonicity and `ε → 0⁺` limit)**: `R(ε) / ε⁵` is non-decreasing on the
-domain `{ε > 0 | (ε L₁ + ε³ L₃) K ≤ 1/2}` and tends to a finite limit as `ε → 0⁺`. -/
+/-- **Proposition 5.2 (monotonicity and `ε → 0⁺` limit)**: `R(ε) / ε⁵` is non-decreasing on
+the domain `{ε > 0 | (ε L₁ + ε³ L₃) K ≤ 1/2}` and tends to a finite limit as `ε → 0⁺`. -/
 theorem RigidTable.thirdOrderRem_div_pow_five_monotone_and_tendsto (T : RigidTable)
     {L₁ M₁ L₃ P P₃ : ℝ} (hL₁ : 0 ≤ L₁) (hM₁ : 0 ≤ M₁) (hL₃ : 0 ≤ L₃) (hP : 0 ≤ P)
     (hP₃ : 0 ≤ P₃) :

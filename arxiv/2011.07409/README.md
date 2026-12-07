@@ -1,6 +1,8 @@
-# Class groups of real cyclotomic fields (`arXiv:2011.07409v1`)
+# Class groups of real cyclotomic fields (`arXiv:2011.07409v3`)
 
-Lean 4 formalization of *Class groups of real cyclotomic fields* by Mohit Mishra, Rene Schoof, and Lawrence C. Washington (`arXiv:2011.07409v1`; *Monatshefte für Mathematik*, 2021, DOI `10.1007/s00605-020-01499-0`).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of *Class groups of real cyclotomic fields* by Mohit Mishra, Rene Schoof, and Lawrence C. Washington (`arXiv:2011.07409v3`; *Monatshefte für Mathematik*, 2021, DOI `10.1007/s00605-020-01499-0`).
 
 ## Scope
 
@@ -46,13 +48,13 @@ In Section 4 (*Remarks*), the field embeddings $\mathbb{Q}(\sqrt{105}) \hookrigh
 - **Title**: *Class groups of real cyclotomic fields*
 - **Author(s)**: Mohit Mishra, Rene Schoof, Lawrence C. Washington
 - **Copyright**: Copyright © 2021 Mohit Mishra, Rene Schoof, Lawrence C. Washington (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2011.07409 (`arXiv:2011.07409v1`); DOI: https://doi.org/10.1007/s00605-020-01499-0; *Monatshefte für Mathematik* (2021)
+- **Source**: https://arxiv.org/abs/2011.07409 (`arXiv:2011.07409v3`); DOI: https://doi.org/10.1007/s00605-020-01499-0; *Monatshefte für Mathematik* (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and accompanying [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Formalization Notes
 
-Source: Mohit Mishra, Rene Schoof, Lawrence C. Washington, *Class groups of real cyclotomic fields*, `arXiv:2011.07409v1` (*Monatshefte für Mathematik*, 2021, DOI `10.1007/s00605-020-01499-0`).
+Source: Mohit Mishra, Rene Schoof, Lawrence C. Washington, *Class groups of real cyclotomic fields*, `arXiv:2011.07409v3` (*Monatshefte für Mathematik*, 2021, DOI `10.1007/s00605-020-01499-0`).
 
 - **Corollary 9 (distinctness of the primes $p_1, \dots, p_t$)**: In `main.tex` (Section 6, line 333), the statement of Corollary 9 writes that $f$ is "the product of $t$ primes that are congruent to $1$ modulo $2M$", without repeating the word "distinct" that appears in Corollary 8 (`main.tex`, line 314) and is used in the proof's Chinese remainder theorem decomposition of $(\mathbb{Z}/f\mathbb{Z})^\times / \{\pm 1\}$ (`main.tex`, lines 337–339). Without pairwise distinctness the conclusion does not hold in general (for instance, taking $p_1 = \dots = p_t = 5$ gives a cyclic Galois group $(\mathbb{Z}/5^t\mathbb{Z})^\times / \{\pm 1\}$). Accordingly, `cor9_classGroup_realCyclotomicField_subgroup` includes the hypothesis `(hp_inj : Function.Injective p)`.

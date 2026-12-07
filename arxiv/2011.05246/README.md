@@ -1,5 +1,7 @@
 # Regularity and Energy Transfer for a Nonlinear Beam Equation
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Authors**: Giuseppe Maria Coclite, Giuseppe Fanizza, Francesco Maddalena
 - **Source**: `arXiv:2011.05246v1` (*Applied Mathematics Letters* 115 (2021), 106959; DOI: `10.1016/j.aml.2020.106959`)
 - **Compiled TeX**: `Scale_coupling-fin.tex`

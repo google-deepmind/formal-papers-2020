@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: J. A. Grzesik, "How $Not$ to Compute a
-   Fourier Transform", arXiv:2001.11987 (v1), https://arxiv.org/abs/2001.11987. Original paper
+   Fourier Transform", arXiv:2001.11987 (v4), https://arxiv.org/abs/2001.11987. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 # Section 2: Differential Equation Reduction and General Solution
 
 Formalization of Section 2 (Equations (2)–(7)) of *How Not to Compute a Fourier Transform*
-(`arXiv:2001.11987v1`), establishing:
+(`arXiv:2001.11987v4`), establishing:
 
 1. **Holomorphicity of `L(k, w)` and `F(ζ)`**: `hankelCosTransform k` is analytic on
    `{w | StripDomain k w}`, `k ↦ hankelCosTransform k w` is analytic on `{k | k.im < 0 ∧
@@ -47,7 +47,7 @@ Formalization of Section 2 (Equations (2)–(7)) of *How Not to Compute a Fourie
 
 ## Source correspondence
 
-* `arXiv:2001.11987v1`, Section 2, Equations (2)–(7).
+* `arXiv:2001.11987v4`, Section 2, Equations (2)–(7).
 -/
 
 public section
@@ -662,7 +662,7 @@ theorem hasDerivAt_scaledTransform {ζ : ℂ} (hζ : ζ.im < 0) :
 
 /-! ### Equations (3)–(4): Bessel's ODE in `k` and the PDE for `L(k, w)` -/
 
-/-- **Equation (3)** (`arXiv:2001.11987v1`): Bessel's ODE in wave number `k` for `H_0^{(2)}(k x)`:
+/-- **Equation (3)** (`arXiv:2001.11987v4`): Bessel's ODE in wave number `k` for `H_0^{(2)}(k x)`:
 `(k ∂_k^2 + ∂_k + x^2 k) H_0^{(2)}(k x) = 0` for `k.im < 0` and `0 < x`. -/
 theorem besselODE_hankelH2_zero_mul {k : ℂ} (hk : k.im < 0) {x : ℝ} (hx : 0 < x) :
     k * deriv (deriv (fun s : ℂ ↦ hankelH2 0 (s * (x : ℂ)))) k +
@@ -703,7 +703,7 @@ theorem besselODE_hankelH2_zero_mul {k : ℂ} (hk : k.im < 0) {x : ℝ} (hx : 0 
   rw [mul_zero]
   linear_combination hode
 
-/-- **Equation (4)** (`arXiv:2001.11987v1`): PDE `(k ∂_k^2 + ∂_k - k ∂_w^2) L(k, w) = 0` on
+/-- **Equation (4)** (`arXiv:2001.11987v4`): PDE `(k ∂_k^2 + ∂_k - k ∂_w^2) L(k, w) = 0` on
 `{k.im < 0 ∧ StripDomain k w}`. -/
 theorem pde_hankelCosTransform {k w : ℂ} (hk : k.im < 0) (hw : StripDomain k w) :
     k * deriv (deriv (fun s : ℂ ↦ hankelCosTransform s w)) k +
@@ -790,7 +790,7 @@ private lemma deriv_eq_of_differentiableAt_of_eq_ofReal {f g : ℂ → ℂ} {r�
   ((hf.hasDerivAt.comp_ofReal).congr_of_eventuallyEq heq.symm).unique
     (hg.hasDerivAt.comp_ofReal)
 
-/-- **Equation (5)** (`arXiv:2001.11987v1`): Homogeneous second-order ODE for `F(ζ)` on
+/-- **Equation (5)** (`arXiv:2001.11987v4`): Homogeneous second-order ODE for `F(ζ)` on
 `{ζ : ℂ | ζ.im < 0}`: `(ζ - ζ^3) F''(ζ) + (1 - 4 ζ^2) F'(ζ) - 2 ζ F(ζ) = 0`. -/
 theorem ode_scaledTransform {ζ : ℂ} (hζ : ζ.im < 0) :
     (ζ - ζ ^ 3) * deriv (deriv scaledTransform) ζ +
@@ -885,7 +885,7 @@ theorem ode_scaledTransform {ζ : ℂ} (hζ : ζ.im < 0) :
   rw [hderiv2_eq, hΦ''] at hpde
   linear_combination hpde
 
-/-- **Equation (6)** (`arXiv:2001.11987v1`): Exact-derivative condensation of Eq. (5) on
+/-- **Equation (6)** (`arXiv:2001.11987v4`): Exact-derivative condensation of Eq. (5) on
 `{ζ : ℂ | ζ.im < 0}`: `((ζ - ζ^3) F(ζ))'' + ((2 ζ^2 - 1) F(ζ))' = 0`. -/
 theorem ode_scaledTransform_condensed {ζ : ℂ} (hζ : ζ.im < 0) :
     deriv (fun z : ℂ ↦
@@ -1125,7 +1125,7 @@ theorem ode_scaledGeneralSolution (A B : ℂ) {ζ : ℂ} (hζ : ζ.im < 0) :
   have hdiff := ((hpoly1.fun_mul hG').fun_sub (hpoly2.fun_mul hG)).congr_of_eventuallyEq hev.symm
   linear_combination hdiff.unique (hasDerivAt_const ζ B)
 
-/-- **Equation (7)** (`arXiv:2001.11987v1`): General solution for `F(ζ)` on `{ζ : ℂ | ζ.im < 0}`:
+/-- **Equation (7)** (`arXiv:2001.11987v4`): General solution for `F(ζ)` on `{ζ : ℂ | ζ.im < 0}`:
 there exist constants `A, B : ℂ` such that
 `F(ζ) = A / √(1 - ζ^2) + (B / √(1 - ζ^2)) log (ζ / (1 + √(1 - ζ^2)))`. -/
 theorem exists_scaledTransform_eq_generalSolution :

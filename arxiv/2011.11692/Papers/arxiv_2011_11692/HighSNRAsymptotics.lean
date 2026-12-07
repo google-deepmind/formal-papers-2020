@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Vaibhav Kumar, Barry Cardiff, Mark F.
    Flanagan, "NOMA-Based Cooperative Relaying with Receive Diversity in Nakagami-m Fading
-   Channels", arXiv:2011.11692 (v1), https://arxiv.org/abs/2011.11692. Original paper copyright
+   Channels", arXiv:2011.11692 (v2), https://arxiv.org/abs/2011.11692. Original paper copyright
    (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -29,7 +29,7 @@ import TauCeti.Probability.Distributions.Relations
 
 Formalization of Sections III-B, IV-B, and the high-SNR rate-gap saturation analysis in
 Section V of *NOMA-Based Cooperative Relaying with Receive Diversity in Nakagami-$m$ Fading
-Channels* (`arXiv:2011.11692v1`):
+Channels* (`arXiv:2011.11692v2`):
 
 1. High-SNR ergodic rate limits
    $\lim_{\rho \to \infty} \bar{C}_{s_1} = \frac{1}{2}\log_2(1 + a_1/a_2)$

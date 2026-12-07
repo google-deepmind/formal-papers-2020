@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Nasser Aldaghri, Hessam Mahdavifar, Ahmad
-   Beirami, "Coded Machine Unlearning", arXiv:2012.15721 (v1), https://arxiv.org/abs/2012.15721,
+   Beirami, "Coded Machine Unlearning", arXiv:2012.15721 (v2), https://arxiv.org/abs/2012.15721,
    DOI: https://doi.org/10.1109/ACCESS.2021.3090019. Original paper copyright (c) 2020 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -18,7 +18,7 @@ import Mathlib.LinearAlgebra.Dimension.Finrank
 
 This module formalizes Section 2.2.1 (Eqs. (9)–(12), Definition 2, Algorithms 1 and 2) and the
 generator matrix minimum-density characterization $\rho = 1/r$ (Section 2.2.2, line 609) of
-`arXiv:2012.15721v1` on canonical `PaperLib.Statistics.RidgeRegression.Basic` estimators under
+`arXiv:2012.15721v2` on canonical `PaperLib.Statistics.RidgeRegression.Basic` estimators under
 standard Lean axioms.
 
 ## Main declarations

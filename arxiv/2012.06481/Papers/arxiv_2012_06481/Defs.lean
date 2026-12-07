@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ram S. Dubey, Giorgio Laguzzi, "Equitable
-   preference relations on infinite utility streams", arXiv:2012.06481 (v1),
+   preference relations on infinite utility streams", arXiv:2012.06481 (v2),
    https://arxiv.org/abs/2012.06481. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -29,7 +29,7 @@ import Mathlib.Tactic.NormNum
 # Preliminaries, Equity Axioms, and Order-Type Results for Infinite Utility Streams
 
 Formalization of Sections 2 and 3.0 of Ram S. Dubey and Giorgio Laguzzi, *"Equitable preference
-relations on infinite utility streams"* (`arXiv:2012.06481v1`), together with the motivating
+relations on infinite utility streams"* (`arXiv:2012.06481v2`), together with the motivating
 three-stream example of Section 1.2 and Footnotes 8–9.
 
 ## Main declarations
@@ -51,7 +51,7 @@ three-stream example of Section 1.2 and Footnotes 8–9.
 
 ## Source correspondence
 
-- `GSE-2021-02-02-2021.tex` (`arXiv:2012.06481v1`):
+- `GSE-2021-02-02-2021.tex` (`arXiv:2012.06481v2`):
   - Section 1.2 (lines 323–339): motivating utility streams `x`, `z`, `z'`.
   - Section 2.2.1 (lines 405–414): pairing functions `Π`.
   - Section 2.2.3 (lines 426–457): `\label{RE1}` and `\label{RE2}`.

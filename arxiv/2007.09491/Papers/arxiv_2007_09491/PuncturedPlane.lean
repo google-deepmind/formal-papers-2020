@@ -30,7 +30,7 @@ import TauCeti.Analysis.Complex.Wirtinger.Basic
 # The Grauert Metric on the Punctured Plane `ℂ*` (Section 4, Remark (i))
 
 This module formalizes Section 4, Remark (i) (`main.tex:427–495`) of Gehlawat–Verma
-(arXiv:2007.09491v2), showing that in complex dimension `n = 1` the Grauert metric behaves
+(arXiv:2007.09491v1), showing that in complex dimension `n = 1` the Grauert metric behaves
 qualitatively differently from `n ≥ 2`:
 - Conformal density `h(z) = 1 + |z|² u(|z|²)²` on `ℂ*` (`tendsto_puncturedPlaneDensity_zero`:
   `h(z) → +∞` as `z → 0`).

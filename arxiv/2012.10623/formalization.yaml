@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2012.10623"
     source_category: "arxiv"
     arxiv: "2012.10623"
+    arxiv_version: "v2"
     submitted_date: "2020-12-19"
     updated_date: "2021-03-09"
 

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Maxwell Cairns, Luke Prendergast, "On ratio
-   measures of population heterogeneity for meta-analyses", arXiv:2009.10332 (v1),
+   measures of population heterogeneity for meta-analyses", arXiv:2009.10332 (v3),
    https://arxiv.org/abs/2009.10332. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import Mathlib.Data.Fin.VecNotation
 /-!
 # Published Meta-Analysis Dataset Checks and Source Discrepancy Counterexamples
 
-Formalizes Section 6 (Tables 3 and 5) of Cairns and Prendergast (`arXiv:2009.10332v1`) under
+Formalizes Section 6 (Tables 3 and 5) of Cairns and Prendergast (`arXiv:2009.10332v3`) under
 standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), verifying monotone interval
 conversion between $\mathrm{CV}_B$, $M_1$, and $M_2$, algebraic consistency of the reported
 estimates and confidence intervals across the three meta-analysis datasets (Normand 1999,
@@ -55,7 +55,7 @@ algebraic discrepancies in the compiled LaTeX source.
 ## Formalization notes
 
 * Verifies explicit counterexamples for three compiled formula discrepancies in `main.tex`
-  (`arXiv:2009.10332v1`): the printed Cochran's $Q$ expansion on line 64, the omitted
+  (`arXiv:2009.10332v3`): the printed Cochran's $Q$ expansion on line 64, the omitted
   $(S_1 - S_2 / S_1)^2$ denominator in Equations (11)-(12) (lines 272 and 287), and the printed
   inverse-logit identity $\exp(\rho_i) / [1 + \exp(\rho_i)] = \rho_i$ on line 303.
 -/

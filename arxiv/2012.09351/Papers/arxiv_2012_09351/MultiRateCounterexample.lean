@@ -20,7 +20,7 @@ This module proves that for $N = 3$ transmission rates with strictly decreasing 
 $d = (3, 2, 1)$, strictly increasing error probabilities $p = (1/10, 2/3, 7/8)$, and strictly
 increasing mean delays $(10/3, 6, 8)$, the multi-rate monotonicity and $Q^\alpha$ supermodularity
 claims in Section 5 of Guidan Yao, Ahmed M. Bedewy, and Ness B. Shroff, *"Battle
-between Rate and Error in Minimizing Age of Information"* (`arXiv:2012.09351v1`), do not hold.
+between Rate and Error in Minimizing Age of Information"* (`arXiv:2012.09351v2`), do not hold.
 
 ## Main declarations
 

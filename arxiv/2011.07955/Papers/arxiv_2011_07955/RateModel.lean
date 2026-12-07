@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hieu Tran-Dinh, Sumit Gautam, Symeon
    Chatzinotas, Bjorn Ottersten, "Throughput Maximization for Wireless Communication systems
-   with Backscatter- and Cache-assisted UAV Technology", arXiv:2011.07955 (v1),
+   with Backscatter- and Cache-assisted UAV Technology", arXiv:2011.07955 (v2),
    https://arxiv.org/abs/2011.07955. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -29,7 +29,7 @@ import Mathlib.NumberTheory.Harmonic.GammaDeriv
 
 Backscatter baseband signal model, SNR definitions, Jensen-type rate approximations,
 Euler-Mascheroni exponential-logarithmic integral identity, and Lemma 1 / Appendix A derivations
-for `arXiv:2011.07955v1` (`Main_Arxiv.tex`).
+for `arXiv:2011.07955v2` (`Main_Arxiv.tex`).
 
 ## Main declarations
 
@@ -43,7 +43,7 @@ for `arXiv:2011.07955v1` (`Main_Arxiv.tex`).
 
 ## Source correspondence
 
-Anchored to `Main_Arxiv.tex` (`arXiv:2011.07955v1`):
+Anchored to `Main_Arxiv.tex` (`arXiv:2011.07955v2`):
 - Section II-C & II-D, backscatter signal model & SNR (Eqs. (10)–(18)):
   `receivedSignalUB` through `instRate`.
 - Lemma 1 (Eqs. (19)–(20)) and Appendix A

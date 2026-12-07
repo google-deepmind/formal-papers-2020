@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Takashi Komatsu, Norio Konno, Iwao Sato, "A
    Characteristic Polynomial for The Transition Probability Matrix of A Correlated Random Walk
-   on A Graph", arXiv:2012.09619, https://arxiv.org/abs/2012.09619v1. Public domain dedication
+   on A Graph", arXiv:2012.09619, https://arxiv.org/abs/2012.09619v2. Public domain dedication
    under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided without
    warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications:
    formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -25,7 +25,7 @@ Formalizes three companion components for `arXiv:2012.09619`:
 1. **Stochasticity of Section 7 transition matrices**: entrywise nonnegativity and column sums of
    `cycleSecondCRWMatrix`, and entrywise nonnegativity and row/column sums (doubly stochastic) of
    `regularUniformCRWMatrix`.
-2. **Concrete counterexamples for minor source discrepancies (`arXiv:2012.09619v1`)**:
+2. **Concrete counterexamples for minor source discrepancies (`arXiv:2012.09619v2`)**:
    - Section 4 (`main.tex:375`): `P = J₀ R` fails on `K₃` and `P₃`, while `P = R J₀` holds.
    - Section 6 (`main.tex:614–617`): Theorem 6 with printed `-` signs evaluates on `C₄` at
      `u = 1/2` to `-63 / 256 ≠ 225 / 256 = det (I₈ - (1/2) P)`.
@@ -183,7 +183,7 @@ theorem sum_regularUniformCRWMatrix_col {V : Type*} (G : SimpleGraph V) [Fintype
 
 end Section7Stochasticity
 
-/-! ### 2. Case-1 Counterexamples for Source Discrepancies (`arXiv:2012.09619v1`) -/
+/-! ### 2. Case-1 Counterexamples for Source Discrepancies (`arXiv:2012.09619v2`) -/
 
 section Counterexamples
 

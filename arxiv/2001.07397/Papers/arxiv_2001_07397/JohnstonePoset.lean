@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Chong Shen, Xiaoyong Xi, Xiaoquan Xu,
-   Dongsheng Zhao, "On open well-filtered spaces", arXiv:2001.07397v3,
-   https://arxiv.org/abs/2001.07397v3, DOI: https://doi.org/10.23638/LMCS-16(4:18)2020. Original
+   Dongsheng Zhao, "On open well-filtered spaces", arXiv:2001.07397v4,
+   https://arxiv.org/abs/2001.07397v4, DOI: https://doi.org/10.23638/LMCS-16(4:18)2020. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical

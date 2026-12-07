@@ -20,19 +20,19 @@ import Mathlib.Tactic.Ring
 /-!
 # Procrastination under Minimization Problems: Worst-Case and Consistency Bounds
 
-This module formalizes Lemma 1, Theorem 1, and Theorem 3 from Section 2 (`\label{sec:min1}`) of
+This module formalizes Lemma 1, Theorem 1, and Theorem 3 from Section 2 of
 Fomin, Fraigniaud, and Golovach (`arXiv:2012.14736`); see `StaircaseMinor.lean` for
-`I_{SC}^{(n)}` and Theorem 2 (`\label{theo:minor}`).
+`I_{SC}^{(n)}` and Theorem 2.
 
-- **Lemma 1 (`\label{lem:biased}`)**: `biased_step_weight_le` (`w(x*) ≤ α * opt(I)`) and
+- **Lemma 1**: `biased_step_weight_le` (`w(x*) ≤ α * opt(I)`) and
   `biased_step_cost_le` (`c(S*) ≤ (α / β) * opt(I)`), together with their minimal-solution variants
   `biased_step_weight_le_of_minimal` and `biased_step_cost_le_of_minimal`, for any `α`-approximate
   `c_β`-minimal feasible solution `S*` and minimum-weight element `x* ∈ S*` when `0 < β < 1` and
   `α ≥ 1`.
-- **Theorem 1 (`\label{theo:linearbound}`)**: `minPlan_cost_le_mul_steps` and
+- **Theorem 1**: `minPlan_cost_le_mul_steps` and
   `minPlan_cost_ratio_le_mul_steps`, bounding the `α`-approximative cost ratio `ϱ_α` by `α * k`
   for inconsistent planning (`consistent = false`) where `k` is the number of planning steps.
-- **Theorem 3 (`\label{theo:consistent-is-almost-opt}`)**: `consistent_minPlan_cost_le` and
+- **Theorem 3**: `consistent_minPlan_cost_le` and
   `consistent_minPlan_cost_ratio_le`, showing that bounding the agent to avoid inconsistent
   choices yields an `(α / β)`-approximation independently of superfluous choices.
 
@@ -47,13 +47,13 @@ Fomin, Fraigniaud, and Golovach (`arXiv:2012.14736`); see `StaircaseMinor.lean` 
 
 From `Procrastination-arxiv.tex`:
 
-- Section 2.2 (`\label{subsec:worst_case}`):
-  - Lemma 1 (`\label{lem:biased}`): `biased_step_weight_le`, `biased_step_cost_le`,
+- Section 2.2:
+  - Lemma 1: `biased_step_weight_le`, `biased_step_cost_le`,
     `biased_step_weight_le_of_minimal`, `biased_step_cost_le_of_minimal`.
-  - Theorem 1 (`\label{theo:linearbound}`): `minPlan_cost_le_mul_steps`,
+  - Theorem 1: `minPlan_cost_le_mul_steps`,
     `minPlan_cost_ratio_le_mul_steps`.
 - Section 2.3:
-  - Theorem 3 (`\label{theo:consistent-is-almost-opt}`): `consistent_minPlan_cost_le`,
+  - Theorem 3: `consistent_minPlan_cost_le`,
     `consistent_minPlan_cost_ratio_le`.
 
 ## Formalization notes
@@ -70,7 +70,7 @@ section Lemma1AndTheorem1
 variable {α : Type*} [DecidableEq α]
 
 omit [DecidableEq α] in
-/-- **Lemma 1(i)** (`\label{lem:biased}`): if `0 < β < 1`, `1 ≤ approx`, and `S* ∈ I.feasible`
+/-- **Lemma 1(i)**: if `0 < β < 1`, `1 ≤ approx`, and `S* ∈ I.feasible`
 satisfies `c_β(S*) ≤ approx * c_β(S)` for all `S ∈ I.feasible`, then any minimum-weight element
 `x ∈ S*` satisfies `w(x) ≤ approx * opt(I)`. -/
 theorem biased_step_weight_le (I : OptInstance α) {β approx : ℝ}
@@ -93,7 +93,7 @@ theorem biased_step_weight_le (I : OptInstance α) {β approx : ℝ}
     _ = approx * optMin I := by rw [hopt_eq]
 
 omit [DecidableEq α] in
-/-- **Lemma 1(ii)** (`\label{lem:biased}`): under the hypotheses of Lemma 1(i), the true cost of
+/-- **Lemma 1(ii)**: under the hypotheses of Lemma 1(i), the true cost of
 `S*` satisfies `c(S*) ≤ (approx / β) * opt(I)`. -/
 theorem biased_step_cost_le (I : OptInstance α) {β approx : ℝ}
     (hβ0 : 0 < β) (hβ1 : β < 1) (hα : 1 ≤ approx)
@@ -116,7 +116,7 @@ theorem biased_step_cost_le (I : OptInstance α) {β approx : ℝ}
   rw [div_mul_eq_mul_div, le_div_iff₀ hβ0]
   linarith [mul_comm (cost I S_star) β]
 
-/-- **Lemma 1(i)** (`\label{lem:biased}`, minimal-solution variant): if `0 < β < 1`, `1 ≤ approx`,
+/-- **Lemma 1(i)** (minimal-solution variant): if `0 < β < 1`, `1 ≤ approx`,
 and `S* ∈ I.feasible` satisfies `c_β(S*) ≤ approx * c_β(S)` for all minimal feasible `S`, then any
 minimum-weight element `x ∈ S*` satisfies `w(x) ≤ approx * opt(I)`. -/
 theorem biased_step_weight_le_of_minimal (I : OptInstance α) {β approx : ℝ}
@@ -139,7 +139,7 @@ theorem biased_step_weight_le_of_minimal (I : OptInstance α) {β approx : ℝ}
     _ ≤ approx * cost I S_opt := mul_le_mul_of_nonneg_left hb_le hα0
     _ = approx * optMin I := by rw [hopt_eq]
 
-/-- **Lemma 1(ii)** (`\label{lem:biased}`, minimal-solution variant): under the hypotheses of
+/-- **Lemma 1(ii)** (minimal-solution variant): under the hypotheses of
 `biased_step_weight_le_of_minimal`, the true cost of `S*` satisfies
 `c(S*) ≤ (approx / β) * opt(I)`. -/
 theorem biased_step_cost_le_of_minimal (I : OptInstance α) {β approx : ℝ}
@@ -164,7 +164,7 @@ theorem biased_step_cost_le_of_minimal (I : OptInstance α) {β approx : ℝ}
   rw [div_mul_eq_mul_div, le_div_iff₀ hβ0]
   linarith [mul_comm (cost I S_star) β]
 
-/-- **Theorem 1** (`\label{theo:linearbound}`, cost form): for `0 < β < 1` and `approx ≥ 1`,
+/-- **Theorem 1** (cost form): for `0 < β < 1` and `approx ≥ 1`,
 the solution constructed in `k = tr.steps` steps of inconsistent planning (`consistent = false`)
 satisfies `c(S) ≤ approx * k * opt(I)`. -/
 theorem minPlan_cost_le_mul_steps (I : OptInstance α) {β approx : ℝ}
@@ -192,7 +192,7 @@ theorem minPlan_cost_le_mul_steps (I : OptInstance α) {β approx : ℝ}
     _ = (tr.steps : ℝ) * (approx * optMin I) := by simp
     _ = approx * (tr.steps : ℝ) * optMin I := by ring
 
-/-- **Theorem 1** (`\label{theo:linearbound}`, ratio form): when `0 < opt(I)`, the
+/-- **Theorem 1** (ratio form): when `0 < opt(I)`, the
 `approx`-approximative cost ratio of inconsistent planning (`consistent = false`) satisfies
 `ϱ_approx = c(S) / opt(I) ≤ approx * k`. -/
 theorem minPlan_cost_ratio_le_mul_steps (I : OptInstance α) {β approx : ℝ}
@@ -208,7 +208,7 @@ section Consistency
 
 variable {α : Type*} [DecidableEq α]
 
-/-- **Theorem 3** (`\label{theo:consistent-is-almost-opt}`, cost form): an agent bounded to avoid
+/-- **Theorem 3** (cost form): an agent bounded to avoid
 inconsistent choices (`consistent = true`) returns a solution `S` with `c(S) ≤ (approx / β) *
 opt(I)`, independently of whether superfluous choices are avoided. -/
 theorem consistent_minPlan_cost_le (I : OptInstance α) {β approx : ℝ}
@@ -255,7 +255,7 @@ theorem consistent_minPlan_cost_le (I : OptInstance α) {β approx : ℝ}
       _ ≤ (approx / β) * optMin I :=
         biased_step_cost_le_of_minimal I hβ0 hβ1 hα hcand0_mem hcand0_approx
 
-/-- **Theorem 3** (`\label{theo:consistent-is-almost-opt}`, ratio form): when `0 < opt(I)`, the
+/-- **Theorem 3** (ratio form): when `0 < opt(I)`, the
 `approx`-approximative cost ratio of a consistent agent is at most `approx / β`. -/
 theorem consistent_minPlan_cost_ratio_le (I : OptInstance α) {β approx : ℝ}
     (hβ0 : 0 < β) (hβ1 : β < 1) (hα : 1 ≤ approx) {av : Bool}

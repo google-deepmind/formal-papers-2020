@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Toufik Mansour, Reza Rastegar, "Fixed
-   points of a random restricted growth sequence", arXiv:2012.06891v1,
+   points of a random restricted growth sequence", arXiv:2012.06891v2,
    https://arxiv.org/abs/2012.06891. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ This module formalizes Stam's randomized urn-and-box generator for uniformly ran
 and restricted growth sequences, together with conditional transition probabilities, occupied-box
 recurrences, closed-form Stirling distributions, and stepwise box-label laws from Section 3 of
 Toufik Mansour and Reza Rastegar, *Fixed points of a random restricted growth
-sequence* (`arXiv:2012.06891v1`), proved under standard Lean axioms.
+sequence* (`arXiv:2012.06891v2`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -52,7 +52,7 @@ sequence* (`arXiv:2012.06891v1`), proved under standard Lean axioms.
 
 ## Source correspondence & errata
 
-Source file: `main.tex` (`arXiv:2012.06891v1`), lines 381–485.
+Source file: `main.tex` (`arXiv:2012.06891v2`), lines 381–485.
 Source discrepancies: None in this section.
 -/
 

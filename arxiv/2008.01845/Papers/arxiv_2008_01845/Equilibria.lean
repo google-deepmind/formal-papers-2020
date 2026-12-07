@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Isam Al-Darabsah, Sue Ann Campbell,
    "M-current Induced Bogdanov-Takens Bifurcation and Switching of Neuron Excitability Class",
-   arXiv:2008.01845 (v1), https://arxiv.org/abs/2008.01845. Original paper copyright (c) 2020
+   arXiv:2008.01845 (v3), https://arxiv.org/abs/2008.01845. Original paper copyright (c) 2020
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -27,7 +27,7 @@ import Mathlib.Topology.Order.IntermediateValue
 
 Formalization of Section 2.1 (equilibrium existence), Section 4 (parameterizations `X_1`–`Z_2`,
 BT/CP/BTC parameter existence, Remark 4.1), and leak-conductance monotonicity (Sections 5 and 7)
-of `arXiv:2008.01845v1` (`AC_II__R1.tex`).
+of `arXiv:2008.01845v3` (`AC_II__R1.tex`).
 
 ## Main declarations
 
@@ -48,7 +48,7 @@ of `arXiv:2008.01845v1` (`AC_II__R1.tex`).
 
 ## Source correspondence
 
-`AC_II__R1.tex` (`arXiv:2008.01845v1`): Section 2.1, Section 3 (Eqs. (5)–(8)), Section 4,
+`AC_II__R1.tex` (`arXiv:2008.01845v3`): Section 2.1, Section 3 (Eqs. (5)–(8)), Section 4,
 Section 5, and Section 7.
 
 ## Formalization notes

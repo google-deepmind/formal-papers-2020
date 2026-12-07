@@ -26,8 +26,8 @@ import Mathlib.Tactic.Ring
 /-!
 # Hypergraph-Like ZH-Diagrams and Underlying Hypergraphs (Definitions 2.3–2.4)
 
-This module formalizes Definitions 2.3 and 2.4 (`main.tex:393-408`) and Equation (4)
-(`eq:path-sum-eval`, `main.tex:680`) of Lemonnier, van de Wetering, and Kissinger,
+This module formalizes Definitions 2.3 and 2.4 (`main.tex:393-408`) and Equation (6)
+(`main.tex:679`) of Lemonnier, van de Wetering, and Kissinger,
 *"Hypergraph Simplification: Linking the Path-sum Approach to the ZH-calculus"*
 (`arXiv:2003.13564`, EPTCS 340.10).
 
@@ -48,7 +48,7 @@ This module formalizes Definitions 2.3 and 2.4 (`main.tex:393-408`) and Equation
 * `Papers.arxiv_2003_13564.ComplexHypergraphZHData.toZHDiagram_isHypergraphLike`,
   `Papers.arxiv_2003_13564.ComplexHypergraphZHData.eval_toZHDiagram`:
   every `ComplexHypergraphZHData` yields a hypergraph-like `ZHDiagram` whose evaluation satisfies
-  Eq. (4) (`eq:path-sum-eval`).
+  Eq. (6) (`main.tex:679`).
 * `Papers.arxiv_2003_13564.ComplexHypergraphZHData.isSimpleHypergraph_underlyingHypergraph_iff`:
   the underlying hypergraph of a hypergraph-like ZH-diagram is a simple graph iff every
   non-scalar H-box has arity 2 (`main.tex:408`).
@@ -155,8 +155,8 @@ end ZHDiagram
 /-! ### Combinatorial Hypergraph-Like ZH Data & Definition 2.4 -/
 
 /-- Combinatorial hypergraph data for a general complex-labelled hypergraph-like ZH-diagram
-(generalizing Definition 4.1 `def:zh-data` from unit-circle phases to arbitrary complex H-box
-labels, as needed for Lemma 2.6 `lem:ZH-to-hypergraph` and Appendix A/C). -/
+(generalizing Definition 4.1 from unit-circle phases to arbitrary complex H-box
+labels, as needed for Lemma 2.6 and Appendix A/C). -/
 @[ext] structure ComplexHypergraphZHData (m n : ℕ) : Type where
   /-- Number of Z-spiders $k$. -/
   spiders : ℕ
@@ -175,7 +175,7 @@ labels, as needed for Lemma 2.6 `lem:ZH-to-hypergraph` and Appendix A/C). -/
 
 namespace ComplexHypergraphZHData
 
-/-- Direct path-sum style evaluation of `ComplexHypergraphZHData` (Eq. `eq:path-sum-eval`). -/
+/-- Direct path-sum style evaluation of `ComplexHypergraphZHData` (Eq. (6), `main.tex:679`). -/
 @[expose] def eval {m n : ℕ} (D : ComplexHypergraphZHData m n) :
     Matrix (BitString n) (BitString m) ℂ :=
   fun y x ↦
@@ -626,8 +626,8 @@ theorem toZHDiagram_isHypergraphLike {m n : ℕ} (D : ComplexHypergraphZHData m 
   · exact toZHDiagram_noParallelEdges D
   · exact toZHDiagram_distinctHBoxNeighbors D
 
-/-- Equation (4) (`eq:path-sum-eval`, `main.tex:680`): evaluating the open `ZHDiagram` realization
-of `ComplexHypergraphZHData` yields its exact path-sum evaluation formula. -/
+/-- Equation (6) (`main.tex:679`): evaluating the open `ZHDiagram`
+realization of `ComplexHypergraphZHData` yields its exact path-sum evaluation formula. -/
 theorem eval_toZHDiagram {m n : ℕ} (D : ComplexHypergraphZHData m n) :
     D.toZHDiagram.eval = D.eval := by
   classical

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: J. A. Grzesik, "How $Not$ to Compute a
-   Fourier Transform", arXiv:2001.11987 (v1), https://arxiv.org/abs/2001.11987. Original paper
+   Fourier Transform", arXiv:2001.11987 (v4), https://arxiv.org/abs/2001.11987. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 Elementary Laplace–trigonometric integrals, logarithmic integration by parts, harmonicity and
 scaling reduction of the auxiliary Laplace integral `M(β, ξ)`, the inhomogeneous second-order
 ODE for the slice `N(η) = M(η, 1)`, and the Abel-regularized sine integral evaluation for the
-paper *How Not to Compute a Fourier Transform* (`arXiv:2001.11987v1`).
+paper *How Not to Compute a Fourier Transform* (`arXiv:2001.11987v4`).
 
 ## Main declarations
 
@@ -52,7 +52,7 @@ paper *How Not to Compute a Fourier Transform* (`arXiv:2001.11987v1`).
 
 ## Source correspondence
 
-* `arXiv:2001.11987v1`, Section 3, Equations (10)–(18) and Footnotes 6–7.
+* `arXiv:2001.11987v4`, Section 3, Equations (10)–(18) and Footnotes 6–7.
 -/
 
 public section

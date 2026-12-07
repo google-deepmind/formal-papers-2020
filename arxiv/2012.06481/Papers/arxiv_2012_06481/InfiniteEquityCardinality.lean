@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ram S. Dubey, Giorgio Laguzzi, "Equitable
-   preference relations on infinite utility streams", arXiv:2012.06481 (v1),
+   preference relations on infinite utility streams", arXiv:2012.06481 (v2),
    https://arxiv.org/abs/2012.06481. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Tactic.TFAE
 
 Formalization of Theorems 2 and 3 (`\label{T2}` and `\label{T3}`) and Question 2 (`\label{Q2}`)
 of Ram S. Dubey and Giorgio Laguzzi, *"Equitable preference relations on infinite utility streams"*
-(`arXiv:2012.06481v1`).
+(`arXiv:2012.06481v2`).
 
 ## Main declarations
 
@@ -39,7 +39,7 @@ of Ram S. Dubey and Giorgio Laguzzi, *"Equitable preference relations on infinit
 
 ## Source correspondence
 
-- `GSE-2021-02-02-2021.tex` (`arXiv:2012.06481v1`):
+- `GSE-2021-02-02-2021.tex` (`arXiv:2012.06481v2`):
   - Section 4 (lines 703–706): Question `\label{Q2}`.
   - Section 4.2 (lines 845–866) & Appendix (lines 1185–1333): Theorems `\label{T2}` and
     `\label{T3}`.

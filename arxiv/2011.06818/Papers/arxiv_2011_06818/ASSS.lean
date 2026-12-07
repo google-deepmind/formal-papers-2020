@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Davod Khojasteh Salkuyeh, "A new iterative
-   method for solving a class of two-by-two block complex linear systems", arXiv:2011.06818v2,
+   method for solving a class of two-by-two block complex linear systems", arXiv:2011.06818v3,
    https://arxiv.org/abs/2011.06818. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import TauCeti.Analysis.Matrix.Spectrum
 Formalization of the spectral radius convergence theorem, optimal parameter `α*`, and
 positive-semidefinite stiffness extension for the ASSS iterative method from Section 2 of Davod
 Khojasteh Salkuyeh, *"A new iterative method for solving a class of two-by-two block complex
-linear systems"* (`arXiv:2011.06818v2`, Calcolo 2021), proved under standard Lean axioms (and
+linear systems"* (`arXiv:2011.06818v3`, Calcolo 2021), proved under standard Lean axioms (and
 re-exporting the block splitting and iteration definitions from `BlockSplitting.lean`):
 
 1. **Similarity factorization and `ℓ²` operator norms**: defines the factors `asssR`, `asssS`,
@@ -56,7 +56,7 @@ re-exporting the block splitting and iteration definitions from `BlockSplitting.
 
 ## Source correspondence
 
-- `ASSS-Rev.tex` (`arXiv:2011.06818v2`), Section 2:
+- `ASSS-Rev.tex` (`arXiv:2011.06818v3`), Section 2:
   - Theorem 1, Eqs. (16)–(17): `asssR`, `asssS`, `asssSpecFactor`, `asssZeta`,
     `asssGamma`, `asssIterMatrix_conj`, `l2_opNorm_asssR_eq`, `l2_opNorm_asssS_eq`,
     `spectralRadius_asssIterMatrix_le_gamma`, `asssGamma_lt_one`, `tendsto_asssStep_iterate`.

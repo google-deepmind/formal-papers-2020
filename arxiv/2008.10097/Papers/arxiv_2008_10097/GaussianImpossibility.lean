@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yihong Wu, Jiaming Xu, Sophie H. Yu,
-   "Testing correlation of unlabeled random graphs", arXiv:2008.10097 (v4),
-   https://arxiv.org/abs/2008.10097v4, DOI: https://doi.org/10.1214/22-aap1786. Original paper
+   "Testing correlation of unlabeled random graphs", arXiv:2008.10097 (v2),
+   https://arxiv.org/abs/2008.10097v2, DOI: https://doi.org/10.1214/22-aap1786. Original paper
    copyright (c) 2023 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Papers.arxiv_2008_10097.UnconditionalSecondMoment
 
 This module completes the proof of the impossibility half of
 Theorem 1 in *Testing Correlation of Unlabeled Random Graphs* (Wu, Xu, Yu,
-`arXiv:2008.10097v4`, Section 4.1 ):
+`arXiv:2008.10097v2`, Section 4.1 ):
 
 For any constant `ε > 0` and any sequence `ρ : ℕ → ℝ` satisfying
 `(ρ n)^2 ≤ (4 - ε) * log n / n` eventually:

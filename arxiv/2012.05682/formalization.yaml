@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2012.05682"
     source_category: "arxiv"
     arxiv: "2012.05682"
+    arxiv_version: "v6"
     submitted_date: "2022-05-25"
     doi: "10.46298/lmcs-18(2:11)2022"
     venue: "Logical Methods in Computer Science, Volume 18, Issue 2 (May 25, 2022) lmcs:7013"
@@ -50,9 +51,9 @@ automation:
 
 status:
   axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
+    - propext
+    - Classical.choice
+    - Quot.sound
   sorry_count: 0
   sorry_in_definitions: 0
 

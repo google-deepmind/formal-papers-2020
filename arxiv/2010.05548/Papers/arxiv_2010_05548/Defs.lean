@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Punam Gupta, Sanjay Kumar Singh, "Second
    Order parallel tensor on generalized f.pk-space form and hypersurfaces of generalized
-   f.pk-space form", arXiv:2010.05548 (v1), https://arxiv.org/abs/2010.05548. Original paper
+   f.pk-space form", arXiv:2010.05548 (v2), https://arxiv.org/abs/2010.05548. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -30,11 +30,11 @@ import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
 
 /-!
-# Definitions, K/S/C-Manifolds, Remarks, and Model Witnesses for `arXiv:2010.05548v1`
+# Definitions, K/S/C-Manifolds, Remarks, and Model Witnesses for `arXiv:2010.05548v2`
 
 Formalizes Sections 2 and 3.1 of Punam Gupta and Sanjay Kumar Singh, *"Second Order parallel tensor
 on generalized f.pk-space form and hypersurfaces of generalized f.pk-space form"*
-(`arXiv:2010.05548v1`):
+(`arXiv:2010.05548v2`):
 
 - Normality tensor `N = [φ, φ] + 2 ∑ dηⁱ ⊗ ξᵢ`, exterior derivative `3 dΦ` of the fundamental
   `2`-form `Φ(X, Y) = g(X, φ Y)`, and `K`-structures, `S`-structures, and `C`-structures

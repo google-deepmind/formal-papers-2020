@@ -6,7 +6,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jie Peng, Weiyu Li, Qing Ling,
    "Byzantine-Robust Decentralized Stochastic Optimization over Static and Time-Varying
-   Networks", arXiv:2005.06276, https://arxiv.org/abs/2005.06276. Original paper copyright
+   Networks", arXiv:2005.06276v2, https://arxiv.org/abs/2005.06276. Original paper copyright
    (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -29,7 +29,7 @@ import Mathlib.Data.Matrix.Basic
 # Core Definitions for Byzantine-Robust Decentralized Stochastic Optimization
 
 Shared definitions and basic API for the static and time-varying Byzantine-robust decentralized
-stochastic optimization problems of Peng, Li, and Ling (`arXiv:2005.06276`).
+stochastic optimization problems of Peng, Li, and Ling (`arXiv:2005.06276v2`).
 
 ## Main declarations
 
@@ -52,7 +52,7 @@ stochastic optimization problems of Peng, Li, and Ling (`arXiv:2005.06276`).
 
 ## Source correspondence
 
-From `desto-journal-submitted-revised-1013-black.tex` (`arXiv:2005.06276`, updated 2020-12-17):
+From `desto-journal-submitted-revised-1013-black.tex` (`arXiv:2005.06276v2`, updated 2020-12-17):
 
 * Section 2.1: Eq. (1), Eq. (3), `sign`, Algorithms 1–2.
 * Section 2.2: `empEdgeFreq`, `liminfEdgeFreq`, `avgGraph`, `IsEmpiricalGraphLimit`
@@ -494,7 +494,8 @@ theorem localObj_def {p : ℕ} (F : EuclideanSpace ℝ (Fin p) → Ξ → ℝ) (
     (f₀ : EuclideanSpace ℝ (Fin p) → ℝ) (x : EuclideanSpace ℝ (Fin p)) :
     localObj F D f₀ x = localExpectedLoss F D x + f₀ x := by rfl
 
-/-- Byzantine-free decentralized optimization objective (Eq. (1)). -/
+/-- Byzantine-free decentralized optimization objective (Section 2.1, Eq. (1), label: `eq4`,
+`desto-journal-submitted-revised-1013-black.tex:302-304`). -/
 def globalObj {p : ℕ} (R : Finset V) (F : EuclideanSpace ℝ (Fin p) → Ξ → ℝ)
     (D : {v : V // v ∈ R} → Measure Ξ) (f₀ : EuclideanSpace ℝ (Fin p) → ℝ)
     (x : EuclideanSpace ℝ (Fin p)) : ℝ :=
@@ -506,7 +507,8 @@ theorem globalObj_def {p : ℕ} (R : Finset V) (F : EuclideanSpace ℝ (Fin p) �
     (x : EuclideanSpace ℝ (Fin p)) :
     globalObj R F D f₀ x = ∑ i : {v : V // v ∈ R}, localObj F (D i) f₀ x := by rfl
 
-/-- Static TV-norm penalized objective (Eq. (3)). -/
+/-- Static TV-norm penalized objective (Section 2.1, Eq. (3), label: `eq6`,
+`desto-journal-submitted-revised-1013-black.tex:326-328`). -/
 def staticPenalizedObj {p : ℕ} (G : SimpleGraph V) [DecidableRel G.Adj]
     (R : Finset V) (F : EuclideanSpace ℝ (Fin p) → Ξ → ℝ)
     (D : {v : V // v ∈ R} → Measure Ξ) (f₀ : EuclideanSpace ℝ (Fin p) → ℝ) (lam : ℝ)
@@ -524,8 +526,9 @@ theorem staticPenalizedObj_def {p : ℕ} (G : SimpleGraph V) [DecidableRel G.Adj
         (localObj F (D i) f₀ (x i) +
           (lam / 2) * ∑ j ∈ regNeighbors G R i, l1Norm (x i - x j)) := by rfl
 
-/-- Weighted TV-norm penalized objective (Eq. (7)) over the average network `(ℛ, Ē_R)` with edge
-weights `a`. -/
+/-- Weighted TV-norm penalized objective (Section 2.2, Eq. (7), label: `tvn-eq2`,
+`desto-journal-submitted-revised-1013-black.tex:433-437`) over the average network `(ℛ, Ē_R)` with
+edge weights `a`. -/
 def weightedPenalizedObj [LinearOrder V] {p : ℕ}
     (R : Finset V) (a : {v : V // v ∈ R} → {v : V // v ∈ R} → ℝ)
     [DecidableRel (avgGraph a).Adj]
@@ -830,7 +833,8 @@ theorem liminfEdgeFreq_symm (Gseq : ℕ → SimpleGraph V) [∀ k, DecidableRel 
   exact empEdgeFreq_symm Gseq i j K
 
 /-- Empirical distribution convergence of a random graph sequence `Gseq` to a limiting random graph
-`Gbar` (Assumption 2). -/
+`Gbar` (Section 2.2, Assumption 2, label: `assumption-timevary`,
+`desto-journal-submitted-revised-1013-black.tex:396-398`). -/
 def IsEmpiricalGraphLimit {ΩG ΩG' : Type*} [MeasurableSpace ΩG] [MeasurableSpace ΩG']
     (μG : Measure ΩG) (μG' : Measure ΩG')
     (Gseq : ℕ → ΩG → SimpleGraph V) (Gbar : ΩG' → SimpleGraph V) : Prop :=

@@ -16,10 +16,10 @@ module
 -/
 
 public import Papers.arxiv_2006_06782.LeastSquares
-public import Papers.arxiv_2006_06782.Recurrence
 public import Papers.arxiv_2006_06782.Robustness
 
 import Papers.arxiv_2006_06782.ConvexConjugate
+import Papers.arxiv_2006_06782.Recurrence
 import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
@@ -57,7 +57,7 @@ contraction, and weighted iterate averaging (`weightedIterateAvg`):
 ## Source correspondence
 
 Read against `main.tex` (arXiv:2006.06782v4):
-- Section 1 (`Definition 1.1`, eq. (1.3)) and Section 2–4 stochastic growth contraction:
+- Section 1 (`Definition 1.1`, Eq. (1.7)) and Sections 2–4 stochastic growth contraction:
   `SatisfiesAdaptedGrowthCondition`, `satisfiesAdaptedGrowthCondition_of_indep`,
   `HasRobustConvergence.energy_step_le_of_adaptedGrowth`,
   `HasRobustConvergence.energy_contraction_of_adaptedGrowth`.
@@ -183,7 +183,8 @@ theorem HasRobustConvergence.energy_step_le_of_adaptedGrowth
       (m_margin k - δ * n_noise k) * ∫ s, ‖g (ζ k s)‖ ^ 2 ∂μ + n_noise k * σ_sq :=
   hrob.energy_step_le_of_growth k (hgc k).2
 
-/-- **Section 3 convergence theorem under the growth condition (`main.tex` lines 512–520):**
+/-- **Section 2–4 convergence contraction under the growth condition (`Eq. (2.4)`,
+`main.tex` lines 348–351):**
 if an algorithm satisfies `HasRobustConvergence` with `(r, m_margin, n_noise)`, the oracle error
 satisfies `SatisfiesAdaptedGrowthCondition` with `(δ, σ_sq)`, and `δ * n_noise k - m_margin k ≤ 0`,
 then `∫ s, ℰ (k + 1) s ∂μ ≤ (1 - r k) * ∫ s, ℰ k s ∂μ + n_noise k * σ_sq`. -/
@@ -200,8 +201,8 @@ theorem HasRobustConvergence.energy_contraction_of_adaptedGrowth
     mul_nonneg (by linarith) hg_nn
   linarith
 
-/-- Constant-rate multi-step geometric and exponential neighborhood bounds (`main.tex` lines
-596–609): under `HasRobustConvergence` with constant `(r, m_margin, n_noise)`,
+/-- Constant-rate multi-step geometric and exponential neighborhood bounds (`Eq. (2.9)`,
+`main.tex` lines 390–393): under `HasRobustConvergence` with constant `(r, m_margin, n_noise)`,
 `SatisfiesAdaptedGrowthCondition` with `0 ≤ σ_sq`, and `δ * n_noise - m_margin ≤ 0`, every horizon
 `k : ℕ` satisfies both power-rate and exponential-rate neighborhood contraction. -/
 theorem HasRobustConvergence.energy_le_neighborhood_of_const_rate

@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2005.12115v5`
 
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Joshua Zelinsky's paper *Must a Primitive Non-Deficient Number Always Have a
 Small Component?* (`arXiv:2005.12115v5`). All mathematical theorems are proved unconditionally
 under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s

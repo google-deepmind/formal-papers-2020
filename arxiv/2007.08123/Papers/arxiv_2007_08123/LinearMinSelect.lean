@@ -56,7 +56,7 @@ private noncomputable def classifyGapsM (H : Array Point2D) (sp : BlueRedSplit) 
         | none => true
         | some bid =>
             let nd := tbl.nodes[bid]!
-            lexPosBool (orient3D sp.H_B[nd.l]! sp.H_B[nd.m]! sp.H_B[nd.r]! p)
+            lexPosBool (orient3D sp.ptsB[nd.l]! sp.ptsB[nd.m]! sp.ptsB[nd.r]! p)
       if isEmpty then classifyGapsM H sp tbl gs (g :: empAcc) neAcc
       else classifyGapsM H sp tbl gs empAcc (g :: neAcc)
 
@@ -81,11 +81,11 @@ private noncomputable def extractCandsM (H : Array Point2D) (sp : BlueRedSplit) 
       match tbl.bndTri[g]! with
       | none => extractCandsM H sp tbl gs buckets
       | some bid =>
-          let hId? ← walkUpCavM tbl.nodes sp.H_B p 480 bid
+          let hId? ← walkUpCavM tbl.nodes sp.ptsB p 480 bid
           match hId? with
           | none => extractCandsM H sp tbl gs buckets
           | some hid =>
-              let cav? ← collectDownCavM tbl.nodes sp.H_B p 480 [hid] []
+              let cav? ← collectDownCavM tbl.nodes sp.ptsB p 480 [hid] []
               match cav? with
               | none => extractCandsM H sp tbl gs buckets
               | some cav =>
@@ -187,10 +187,10 @@ private theorem allUnmarkedM_spec (marked : Array Bool) :
 
 private theorem classifyGapsM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.toList)
     {sp : BlueRedSplit} (hsp : sp.Valid H)
-    {T_B : ArcTri} (hvt : T_B.Valid sp.H_B.size 0 (sp.H_B.size - 1))
-    (hlc : T_B.LocallyConvex sp.H_B) (hpos : T_B.numTris > 0) :
-    let tbl := (indexArcTriM sp.H_B.size T_B).ret
-    let isNE : ℕ → Bool := fun g ↦ (T_B.cavRoot sp.H_B (sp.gapPt H g) g).isSome
+    {T_B : ArcTri} (hvt : T_B.Valid sp.ptsB.size 0 (sp.ptsB.size - 1))
+    (hlc : T_B.LocallyConvex sp.ptsB) (hpos : T_B.numTris > 0) :
+    let tbl := (indexArcTriM sp.ptsB.size T_B).ret
+    let isNE : ℕ → Bool := fun g ↦ (T_B.cavRoot sp.ptsB (sp.gapPt H g) g).isSome
     ∀ (gs empAcc neAcc : List ℕ), (∀ g ∈ gs, g ∈ sp.redGaps) →
       (classifyGapsM H sp tbl gs empAcc neAcc).time = gs.length ∧
       (classifyGapsM H sp tbl gs empAcc neAcc).ret.1 =
@@ -200,7 +200,7 @@ private theorem classifyGapsM_spec {H : Array Point2D} (hH : IsLowerLeftConvexCh
   dsimp only
   have htbl := indexArcTriM_spec hvt
   dsimp only at htbl
-  set tbl := (indexArcTriM sp.H_B.size T_B).ret
+  set tbl := (indexArcTriM sp.ptsB.size T_B).ret
   have hszB := hsp.1
   intro gs
   induction gs with
@@ -211,30 +211,30 @@ private theorem classifyGapsM_spec {H : Array Point2D} (hH : IsLowerLeftConvexCh
     have hgs := BlueRedSplit.gap_mem_spec hsp hg
     have hch := BlueRedSplit.insertGap_chain hH hsp hg
     obtain ⟨bid, hbid, hblt, hbt⟩ := htbl.2.2.2.2.2.2.2.2.2 g (by omega) hpos
-    have hb_iff := (ArcTri.bndTriOf_inCavity_iff (by omega) hch T_B 0 (sp.H_B.size - 1) hvt hlc
+    have hb_iff := (ArcTri.bndTriOf_inCavity_iff (by omega) hch T_B 0 (sp.ptsB.size - 1) hvt hlc
       (Nat.zero_le _) (by omega)).2 _ _ _ hbt
-    have hcr := ArcTri.cavRoot_spec (by omega) hch T_B 0 (sp.H_B.size - 1) hvt hlc
+    have hcr := ArcTri.cavRoot_spec (by omega) hch T_B 0 (sp.ptsB.size - 1) hvt hlc
       (Nat.zero_le _) (by omega)
-    have hisEmp_eq : lexPosBool (orient3D sp.H_B[tbl.nodes[bid]!.l]! sp.H_B[tbl.nodes[bid]!.m]!
-        sp.H_B[tbl.nodes[bid]!.r]! (sp.gapPt H g)) =
-        !(T_B.cavRoot sp.H_B (sp.gapPt H g) g).isSome := by
-      cases hroot : T_B.cavRoot sp.H_B (sp.gapPt H g) g with
+    have hisEmp_eq : lexPosBool (orient3D sp.ptsB[tbl.nodes[bid]!.l]! sp.ptsB[tbl.nodes[bid]!.m]!
+        sp.ptsB[tbl.nodes[bid]!.r]! (sp.gapPt H g)) =
+        !(T_B.cavRoot sp.ptsB (sp.gapPt H g) g).isSome := by
+      cases hroot : T_B.cavRoot sp.ptsB (sp.gapPt H g) g with
       | none =>
-        have hno : ¬ inCavity sp.H_B[tbl.nodes[bid]!.l]! sp.H_B[tbl.nodes[bid]!.m]!
-            sp.H_B[tbl.nodes[bid]!.r]! (sp.gapPt H g) :=
+        have hno : ¬ inCavity sp.ptsB[tbl.nodes[bid]!.l]! sp.ptsB[tbl.nodes[bid]!.m]!
+            sp.ptsB[tbl.nodes[bid]!.r]! (sp.gapPt H g) :=
           hcr.1 hroot _ _ _ hb_iff.1
-        simp [lexPosBool_eq_true, show lexPos (orient3D sp.H_B[tbl.nodes[bid]!.l]!
-          sp.H_B[tbl.nodes[bid]!.m]! sp.H_B[tbl.nodes[bid]!.r]! (sp.gapPt H g)) by
+        simp [lexPosBool_eq_true, show lexPos (orient3D sp.ptsB[tbl.nodes[bid]!.l]!
+          sp.ptsB[tbl.nodes[bid]!.m]! sp.ptsB[tbl.nodes[bid]!.r]! (sp.gapPt H g)) by
           simpa [inCavity_iff] using hno]
       | some u =>
         have hspec := hcr.2 u.1 u.2.1 u.2.2 hroot
-        have hc : inCavity sp.H_B[tbl.nodes[bid]!.l]! sp.H_B[tbl.nodes[bid]!.m]!
-            sp.H_B[tbl.nodes[bid]!.r]! (sp.gapPt H g) :=
+        have hc : inCavity sp.ptsB[tbl.nodes[bid]!.l]! sp.ptsB[tbl.nodes[bid]!.m]!
+            sp.ptsB[tbl.nodes[bid]!.r]! (sp.gapPt H g) :=
           hb_iff.2.mpr ⟨u.1, u.2.1, u.2.2, hspec.1, hspec.2.1⟩
         simp only [Option.isSome_some, Bool.not_true, Bool.eq_false_iff, ne_eq, lexPosBool_eq_true]
         exact hc
     simp only [classifyGapsM, TimeM.time_bind, TimeM.time_tick, TimeM.ret_bind, hbid, hisEmp_eq]
-    cases hne : (T_B.cavRoot sp.H_B (sp.gapPt H g) g).isSome <;>
+    cases hne : (T_B.cavRoot sp.ptsB (sp.gapPt H g) g).isSome <;>
       simp only [hne, Bool.not_false, Bool.not_true, ↓reduceIte, Bool.false_eq_true,
         List.filter_cons, List.length_cons]
     · have := ih (g :: empAcc) neAcc (fun x hx ↦ hmem x (List.mem_cons_of_mem _ hx))
@@ -254,7 +254,7 @@ private theorem allIds_mono_sel {P Q : ℕ → Prop} (h : ∀ i, P i → Q i) :
 /-- Extended cavity root depth: `depth(parent(h(g)))` if `h(g)` has a parent, else `0`. -/
 @[expose] noncomputable def extRootDepth (H : Array Point2D) (sp : BlueRedSplit) (T_B : ArcTri)
     (g : ℕ) : ℕ :=
-  match T_B.cavRoot sp.H_B (sp.gapPt H g) g with
+  match T_B.cavRoot sp.ptsB (sp.gapPt H g) g with
   | none => 0
   | some (ra, rb, rc) =>
       match T_B.triParent ra rb rc with
@@ -265,26 +265,26 @@ private theorem allIds_mono_sel {P Q : ℕ → Prop} (h : ∀ i, P i → Q i) :
 `extRootDepth g₁ ≥ extRootDepth g₂`, then the extended root `h_M(g₁)` lies in `M(g₂)`! -/
 private theorem extCav_root_mem_other {H : Array Point2D}
     (hH : IsLowerLeftConvexChain H.toList) {sp : BlueRedSplit} (hsp : sp.Valid H)
-    {T_B : ArcTri} (hvt : T_B.Valid sp.H_B.size 0 (sp.H_B.size - 1))
-    (hlc : T_B.LocallyConvex sp.H_B)
+    {T_B : ArcTri} (hvt : T_B.Valid sp.ptsB.size 0 (sp.ptsB.size - 1))
+    (hlc : T_B.LocallyConvex sp.ptsB)
     {g₁ g₂ : ℕ} (hg1 : g₁ ∈ sp.redGaps) (hg2 : g₂ ∈ sp.redGaps)
     {r1 r2 u : ℕ × ℕ × ℕ}
-    (hr1 : T_B.cavRoot sp.H_B (sp.gapPt H g₁) g₁ = some r1)
-    (hr2 : T_B.cavRoot sp.H_B (sp.gapPt H g₂) g₂ = some r2)
+    (hr1 : T_B.cavRoot sp.ptsB (sp.gapPt H g₁) g₁ = some r1)
+    (hr2 : T_B.cavRoot sp.ptsB (sp.gapPt H g₂) g₂ = some r2)
     (hdep : extRootDepth H sp T_B g₂ ≤ extRootDepth H sp T_B g₁)
-    (hu1 : T_B.extCavMem sp.H_B (sp.gapPt H g₁) g₁ u)
-    (hu2 : T_B.extCavMem sp.H_B (sp.gapPt H g₂) g₂ u) :
+    (hu1 : T_B.extCavMem sp.ptsB (sp.gapPt H g₁) g₁ u)
+    (hu2 : T_B.extCavMem sp.ptsB (sp.gapPt H g₂) g₂ u) :
     let hm1 : ℕ × ℕ × ℕ := (T_B.triParent r1.1 r1.2.1 r1.2.2).getD r1
-    T_B.extCavMem sp.H_B (sp.gapPt H g₂) g₂ hm1 := by
+    T_B.extCavMem sp.ptsB (sp.gapPt H g₂) g₂ hm1 := by
   dsimp only
   have hszB := hsp.1
   have hgs1 := BlueRedSplit.gap_mem_spec hsp hg1
   have hgs2 := BlueRedSplit.gap_mem_spec hsp hg2
   have hch1 := BlueRedSplit.insertGap_chain hH hsp hg1
   have hch2 := BlueRedSplit.insertGap_chain hH hsp hg2
-  have hsp1 := (ArcTri.cavRoot_spec (by omega) hch1 T_B 0 (sp.H_B.size - 1) hvt hlc
+  have hsp1 := (ArcTri.cavRoot_spec (by omega) hch1 T_B 0 (sp.ptsB.size - 1) hvt hlc
     (Nat.zero_le _) (by omega)).2 r1.1 r1.2.1 r1.2.2 hr1
-  have hsp2 := (ArcTri.cavRoot_spec (by omega) hch2 T_B 0 (sp.H_B.size - 1) hvt hlc
+  have hsp2 := (ArcTri.cavRoot_spec (by omega) hch2 T_B 0 (sp.ptsB.size - 1) hvt hlc
     (Nat.zero_le _) (by omega)).2 r2.1 r2.2.1 r2.2.2 hr2
   -- Helper: walking upward via `triParent` stays inside `extCavMem g` until reaching `hm(g)`:
   have hpar_dep : ∀ {a b c pa pb pc : ℕ}, T_B.HasTri a b c →
@@ -296,7 +296,7 @@ private theorem extCav_root_mem_other {H : Array Point2D}
     obtain ⟨id, hlt, ha, hb, hc⟩ := htbl.2.2.2.2.2.2.2.1 a b c ht
     have hnd := htbl.2.2.2.2.2.1 id hlt
     rw [ha, hb, hc] at hnd
-    cases hnp : (indexArcTriM sp.H_B.size T_B).ret.nodes[id]!.parent with
+    cases hnp : (indexArcTriM sp.ptsB.size T_B).ret.nodes[id]!.parent with
     | none => rw [hnp] at hnd; simp [hp] at hnd
     | some pid =>
       rw [hnp] at hnd
@@ -304,16 +304,16 @@ private theorem extCav_root_mem_other {H : Array Point2D}
       simp only [Prod.mk.injEq] at hpeq
       have hpnd := htbl.2.2.2.2.2.1 pid hnd.2.2.1
       -- Depth drops by 1 directly from `MatchesTable`:
-      have hstep : (indexArcTriM sp.H_B.size T_B).ret.nodes[pid]!.depth + 1 =
-          (indexArcTriM sp.H_B.size T_B).ret.nodes[id]!.depth := by
+      have hstep : (indexArcTriM sp.ptsB.size T_B).ret.nodes[pid]!.depth + 1 =
+          (indexArcTriM sp.ptsB.size T_B).ret.nodes[id]!.depth := by
         have hds : ∀ (t : TagArcTri) (p : Option ℕ) (d : ℕ),
-            t.MatchesTable (indexArcTriM sp.H_B.size T_B).ret.nodes p d →
+            t.MatchesTable (indexArcTriM sp.ptsB.size T_B).ret.nodes p d →
             (match p with
               | none => True
-              | some q => (indexArcTriM sp.H_B.size T_B).ret.nodes[q]!.depth + 1 = d) →
-            t.AllIds (fun x ↦ match (indexArcTriM sp.H_B.size T_B).ret.nodes[x]!.parent with
-              | none => True | some q => (indexArcTriM sp.H_B.size T_B).ret.nodes[q]!.depth + 1 =
-                (indexArcTriM sp.H_B.size T_B).ret.nodes[x]!.depth) := by
+              | some q => (indexArcTriM sp.ptsB.size T_B).ret.nodes[q]!.depth + 1 = d) →
+            t.AllIds (fun x ↦ match (indexArcTriM sp.ptsB.size T_B).ret.nodes[x]!.parent with
+              | none => True | some q => (indexArcTriM sp.ptsB.size T_B).ret.nodes[q]!.depth + 1 =
+                (indexArcTriM sp.ptsB.size T_B).ret.nodes[x]!.depth) := by
           intro t
           induction t with
           | edge _ _ => intro _ _ _ _; trivial
@@ -332,20 +332,20 @@ private theorem extCav_root_mem_other {H : Array Point2D}
   let iterP : ℕ → ℕ × ℕ × ℕ → Option (ℕ × ℕ × ℕ) :=
     Nat.rec (fun x ↦ some x) (fun _ ih x ↦ (ih x).bind (fun v ↦ T_B.triParent v.1 v.2.1 v.2.2))
   have hiter_ext : ∀ (g : ℕ) (hg : g ∈ sp.redGaps) (rg : ℕ × ℕ × ℕ)
-      (hrg : T_B.cavRoot sp.H_B (sp.gapPt H g) g = some rg)
-      (x : ℕ × ℕ × ℕ) (hx : T_B.extCavMem sp.H_B (sp.gapPt H g) g x),
+      (hrg : T_B.cavRoot sp.ptsB (sp.gapPt H g) g = some rg)
+      (x : ℕ × ℕ × ℕ) (hx : T_B.extCavMem sp.ptsB (sp.gapPt H g) g x),
       let hmg := (T_B.triParent rg.1 rg.2.1 rg.2.2).getD rg
       let dg := extRootDepth H sp T_B g
       dg ≤ T_B.triDepth x.1 x.2.1 x.2.2 ∧
       ∀ k ≤ T_B.triDepth x.1 x.2.1 x.2.2 - dg,
-        ∃ v, iterP k x = some v ∧ T_B.extCavMem sp.H_B (sp.gapPt H g) g v ∧
+        ∃ v, iterP k x = some v ∧ T_B.extCavMem sp.ptsB (sp.gapPt H g) g v ∧
           T_B.triDepth v.1 v.2.1 v.2.2 + k = T_B.triDepth x.1 x.2.1 x.2.2 ∧
           (k = T_B.triDepth x.1 x.2.1 x.2.2 - dg → v = hmg) := by
     intro g hg rg hrg x hx
     dsimp only
     have hgs := BlueRedSplit.gap_mem_spec hsp hg
     have hch := BlueRedSplit.insertGap_chain hH hsp hg
-    have hspg := (ArcTri.cavRoot_spec (by omega) hch T_B 0 (sp.H_B.size - 1) hvt hlc
+    have hspg := (ArcTri.cavRoot_spec (by omega) hch T_B 0 (sp.ptsB.size - 1) hvt hlc
       (Nat.zero_le _) (by omega)).2 rg.1 rg.2.1 rg.2.2 hrg
     have hdg_eq : extRootDepth H sp T_B g =
         T_B.triDepth ((T_B.triParent rg.1 rg.2.1 rg.2.2).getD rg).1
@@ -353,13 +353,13 @@ private theorem extCav_root_mem_other {H : Array Point2D}
           ((T_B.triParent rg.1 rg.2.1 rg.2.2).getD rg).2.2 := by
       simp only [extRootDepth, hrg]
       cases T_B.triParent rg.1 rg.2.1 rg.2.2 <;> rfl
-    have hstep_up : ∀ v, T_B.extCavMem sp.H_B (sp.gapPt H g) g v →
+    have hstep_up : ∀ v, T_B.extCavMem sp.ptsB (sp.gapPt H g) g v →
         extRootDepth H sp T_B g ≤ T_B.triDepth v.1 v.2.1 v.2.2 ∧
         (T_B.triDepth v.1 v.2.1 v.2.2 = extRootDepth H sp T_B g →
           v = (T_B.triParent rg.1 rg.2.1 rg.2.2).getD rg) ∧
         (extRootDepth H sp T_B g < T_B.triDepth v.1 v.2.1 v.2.2 →
           ∃ p, T_B.triParent v.1 v.2.1 v.2.2 = some p ∧
-            T_B.extCavMem sp.H_B (sp.gapPt H g) g p ∧
+            T_B.extCavMem sp.ptsB (sp.gapPt H g) g p ∧
             T_B.triDepth p.1 p.2.1 p.2.2 + 1 = T_B.triDepth v.1 v.2.1 v.2.2) := by
       intro v hv
       rcases hv with ⟨htv, hcv⟩ | ⟨ra, rb, rc, hrg', hvp⟩
@@ -426,10 +426,10 @@ Runs in `≤ 1500 * H.size` ticks, selects a `Nodup` subset `selected ⊆ sp.red
   iff `g ∈ selected` and `id` is `cavRoot(g)`. -/
 theorem selectCrimsonM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.toList)
     (hn : 40 ≤ H.size) {T_B : ArcTri}
-    (hvt : T_B.Valid (splitBlueRedM H).ret.H_B.size 0 ((splitBlueRedM H).ret.H_B.size - 1))
-    (hlc : T_B.LocallyConvex (splitBlueRedM H).ret.H_B) :
+    (hvt : T_B.Valid (splitBlueRedM H).ret.ptsB.size 0 ((splitBlueRedM H).ret.ptsB.size - 1))
+    (hlc : T_B.LocallyConvex (splitBlueRedM H).ret.ptsB) :
     let sp := (splitBlueRedM H).ret
-    let tbl := (indexArcTriM sp.H_B.size T_B).ret
+    let tbl := (indexArcTriM sp.ptsB.size T_B).ret
     let ch := (selectCrimsonM H sp tbl).ret
     (selectCrimsonM H sp tbl).time ≤ 1500 * H.size ∧
     ch.selected.Nodup ∧
@@ -440,15 +440,15 @@ theorem selectCrimsonM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.t
     ch.rootMap.size = tbl.nodes.size ∧
     (ch.isFastPath = true →
       ∀ g ∈ ch.selected, ∀ a b c, T_B.HasTri a b c →
-        ¬ inCavity sp.H_B[a]! sp.H_B[b]! sp.H_B[c]! (sp.gapPt H g)) ∧
+        ¬ inCavity sp.ptsB[a]! sp.ptsB[b]! sp.ptsB[c]! (sp.gapPt H g)) ∧
     (ch.isFastPath = false →
-      (∀ g ∈ ch.selected, (T_B.cavRoot sp.H_B (sp.gapPt H g) g).isSome) ∧
+      (∀ g ∈ ch.selected, (T_B.cavRoot sp.ptsB (sp.gapPt H g) g).isSome) ∧
       (∀ g₁ ∈ ch.selected, ∀ g₂ ∈ ch.selected, g₁ ≠ g₂ →
-        ∀ u, ¬(T_B.extCavMem sp.H_B (sp.gapPt H g₁) g₁ u ∧
-               T_B.extCavMem sp.H_B (sp.gapPt H g₂) g₂ u)) ∧
+        ∀ u, ¬(T_B.extCavMem sp.ptsB (sp.gapPt H g₁) g₁ u ∧
+               T_B.extCavMem sp.ptsB (sp.gapPt H g₂) g₂ u)) ∧
       (∀ id < tbl.nodes.size, ∀ g, ch.rootMap[id]! = some g ↔
         g ∈ ch.selected ∧
-        T_B.cavRoot sp.H_B (sp.gapPt H g) g =
+        T_B.cavRoot sp.ptsB (sp.gapPt H g) g =
           some (tbl.nodes[id]!.l, tbl.nodes[id]!.m, tbl.nodes[id]!.r))) := by
   dsimp only
   have hsp : (splitBlueRedM H).ret.Valid H := BlueRedSplit.valid_of_splitBlueRedM hH hn
@@ -461,8 +461,8 @@ theorem selectCrimsonM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.t
   have hgap_sz := hsp.2.2.2.2.2.2.1
   have htbl := indexArcTriM_spec hvt
   dsimp only at htbl
-  set tbl := (indexArcTriM sp.H_B.size T_B).ret
-  have hB_lb : 3 ≤ sp.H_B.size := by
+  set tbl := (indexArcTriM sp.ptsB.size T_B).ret
+  have hB_lb : 3 ≤ sp.ptsB.size := by
     have hstep_le : ∀ k (hk : k < sp.origB.size), sp.origB[k] ≤ 2 * k := by
       intro k
       induction k with
@@ -487,7 +487,7 @@ theorem selectCrimsonM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.t
   have hcls := classifyGapsM_spec hH hsp hvt hlc hT_pos sp.redGaps [] [] (fun _ h ↦ h)
   dsimp only at hcls
   have hcls_t : (classifyGapsM H sp tbl sp.redGaps [] []).time = sp.redGaps.length := hcls.1
-  set isNE : ℕ → Bool := fun g ↦ (T_B.cavRoot sp.H_B (sp.gapPt H g) g).isSome
+  set isNE : ℕ → Bool := fun g ↦ (T_B.cavRoot sp.ptsB (sp.gapPt H g) g).isSome
   set emptyList := sp.redGaps.filter (fun g ↦ !isNE g)
   set neList := sp.redGaps.filter isNE
   have hemp_eq : (classifyGapsM H sp tbl sp.redGaps [] []).ret.1 = emptyList := by
@@ -495,10 +495,10 @@ theorem selectCrimsonM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.t
   have hne_eq : (classifyGapsM H sp tbl sp.redGaps [] []).ret.2 = neList := by
     simpa using hcls.2.2
   have hred_nd : sp.redGaps.Nodup := hsp.2.2.2.2.2.2.2.2.2.2.2.2.imp (fun h ↦ h.ne)
-  have hB_le : 2 * sp.H_B.size ≤ H.size + 4 := hsp.2.2.1
-  have hN_le : tbl.nodes.size = sp.H_B.size - 2 := by
+  have hB_le : 2 * sp.ptsB.size ≤ H.size + 4 := hsp.2.2.1
+  have hN_le : tbl.nodes.size = sp.ptsB.size - 2 := by
     have := ArcTri.numTris_eq hvt; omega
-  have hgap_le : sp.gapRed.size = sp.H_B.size - 1 :=
+  have hgap_le : sp.gapRed.size = sp.ptsB.size - 1 :=
     Nat.eq_sub_of_add_eq (hgap_sz.trans hszB.symm)
   simp only [selectCrimsonM, TimeM.ret_bind, TimeM.time_bind, hemp_eq, hne_eq]
   split_ifs with hfast
@@ -514,13 +514,13 @@ theorem selectCrimsonM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.t
       simp [hg]
     · intro _ g hg a b c ht
       have hg_red := (List.mem_filter.mp hg).1
-      have hne_f : (T_B.cavRoot sp.H_B (sp.gapPt H g) g).isSome = false := by
+      have hne_f : (T_B.cavRoot sp.ptsB (sp.gapPt H g) g).isSome = false := by
         simpa [isNE] using (List.mem_filter.mp hg).2
-      have hnone : T_B.cavRoot sp.H_B (sp.gapPt H g) g = none :=
+      have hnone : T_B.cavRoot sp.ptsB (sp.gapPt H g) g = none :=
         Option.isNone_iff_eq_none.mp (Option.isSome_eq_false_iff.mp hne_f)
       have hgs := BlueRedSplit.gap_mem_spec hsp hg_red
       have hch := BlueRedSplit.insertGap_chain hH hsp hg_red
-      exact (ArcTri.cavRoot_spec (by omega) hch T_B 0 (sp.H_B.size - 1) hvt hlc
+      exact (ArcTri.cavRoot_spec (by omega) hch T_B 0 (sp.ptsB.size - 1) hvt hlc
         (Nat.zero_le _) (by omega)).1 hnone a b c ht
   · -- Path B: `¬ (H.size ≤ 20 * emptyList.length)`
     -- Obtain `I_small` from `exists_small_isolated_cavities` (`LinearMinPack.lean`):
@@ -529,13 +529,13 @@ theorem selectCrimsonM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.t
     set numN := tbl.nodes.size
     let validCand : ℕ × ℕ × List ℕ → ℕ → Prop := fun c dep ↦
       c.1 ∈ neList ∧ c.2.1 < numN ∧
-      T_B.cavRoot sp.H_B (sp.gapPt H c.1) c.1 =
+      T_B.cavRoot sp.ptsB (sp.gapPt H c.1) c.1 =
         some (tbl.nodes[c.2.1]!.l, tbl.nodes[c.2.1]!.m, tbl.nodes[c.2.1]!.r) ∧
       extRootDepth H sp T_B c.1 = dep ∧
       c.2.2.length ≤ 481 ∧
       (∀ id ∈ c.2.2, id < numN) ∧
       (∀ id, id ∈ c.2.2 ↔ id < numN ∧
-        T_B.extCavMem sp.H_B (sp.gapPt H c.1) c.1
+        T_B.extCavMem sp.ptsB (sp.gapPt H c.1) c.1
           (tbl.nodes[id]!.l, tbl.nodes[id]!.m, tbl.nodes[id]!.r))
     have hextr : ∀ (gs : List ℕ) (b : Array (List (ℕ × ℕ × List ℕ))),
         (∀ g ∈ gs, g ∈ neList) → b.size = numN + 1 →
@@ -545,7 +545,7 @@ theorem selectCrimsonM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.t
         b'.size = numN + 1 ∧
         (∀ d < b'.size, ∀ c ∈ b'[d]!, validCand c d) ∧
         (∀ d < b.size, ∀ c ∈ b[d]!, c ∈ b'[d]!) ∧
-        (∀ g ∈ gs, (T_B.cavList sp.H_B (sp.gapPt H g)).length ≤ 480 →
+        (∀ g ∈ gs, (T_B.cavList sp.ptsB (sp.gapPt H g)).length ≤ 480 →
           ∃ d < b'.size, ∃ hid extIds, (g, hid, extIds) ∈ b'[d]!) := by
       intro gs
       induction gs with
@@ -559,24 +559,24 @@ theorem selectCrimsonM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.t
         have hgs := BlueRedSplit.gap_mem_spec hsp hg_red
         have hch := BlueRedSplit.insertGap_chain hH hsp hg_red
         obtain ⟨bid, hbid, hblt, hbt⟩ := htbl.2.2.2.2.2.2.2.2.2 g (by omega) hT_pos
-        have hne_s : (T_B.cavRoot sp.H_B (sp.gapPt H g) g).isSome = true :=
+        have hne_s : (T_B.cavRoot sp.ptsB (sp.gapPt H g) g).isSome = true :=
           (List.mem_filter.mp hg_ne).2
-        cases hcr_g : T_B.cavRoot sp.H_B (sp.gapPt H g) g with
+        cases hcr_g : T_B.cavRoot sp.ptsB (sp.gapPt H g) g with
         | none => simp [hcr_g] at hne_s
         | some rg =>
           rcases rg with ⟨ra, rb, rc⟩
-          have hb_iff := (ArcTri.bndTriOf_inCavity_iff (by omega) hch T_B 0 (sp.H_B.size - 1)
+          have hb_iff := (ArcTri.bndTriOf_inCavity_iff (by omega) hch T_B 0 (sp.ptsB.size - 1)
             hvt hlc (Nat.zero_le _) (by omega)).2 _ _ _ hbt
-          have hcr_sp := (ArcTri.cavRoot_spec (by omega) hch T_B 0 (sp.H_B.size - 1) hvt hlc
+          have hcr_sp := (ArcTri.cavRoot_spec (by omega) hch T_B 0 (sp.ptsB.size - 1) hvt hlc
             (Nat.zero_le _) (by omega)).2 ra rb rc hcr_g
-          have hbid_cav : inCavity sp.H_B[tbl.nodes[bid]!.l]! sp.H_B[tbl.nodes[bid]!.m]!
-              sp.H_B[tbl.nodes[bid]!.r]! (sp.gapPt H g) :=
+          have hbid_cav : inCavity sp.ptsB[tbl.nodes[bid]!.l]! sp.ptsB[tbl.nodes[bid]!.m]!
+              sp.ptsB[tbl.nodes[bid]!.r]! (sp.gapPt H g) :=
             hb_iff.2.mpr ⟨ra, rb, rc, hcr_sp.1, hcr_sp.2.1⟩
           have hwup := walkUpCavM_spec hH hsp hvt hlc hg_red hcr_g 480 bid hblt hbid_cav
-          have hwup_t := walkUpCavM_time tbl.nodes sp.H_B (sp.gapPt H g) 480 bid
+          have hwup_t := walkUpCavM_time tbl.nodes sp.ptsB (sp.gapPt H g) 480 bid
           simp only [extractCandsM, TimeM.ret_bind, TimeM.time_bind, TimeM.time_tick, hbid,
             List.length_cons]
-          cases hw : (walkUpCavM tbl.nodes sp.H_B (sp.gapPt H g) 480 bid).ret with
+          cases hw : (walkUpCavM tbl.nodes sp.ptsB (sp.gapPt H g) 480 bid).ret with
           | none =>
             dsimp only
             have hrec := ih b (fun x hx ↦ hmem x (List.mem_cons_of_mem _ hx)) hb hvb
@@ -598,7 +598,7 @@ theorem selectCrimsonM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.t
                 have hpath : ∀ m ≤ d, ∃ v, iterP m (tbl.nodes[bid]!.l, tbl.nodes[bid]!.m,
                     tbl.nodes[bid]!.r) = some v ∧
                     T_B.HasTri v.1 v.2.1 v.2.2 ∧
-                    inCavity sp.H_B[v.1]! sp.H_B[v.2.1]! sp.H_B[v.2.2]! (sp.gapPt H g) ∧
+                    inCavity sp.ptsB[v.1]! sp.ptsB[v.2.1]! sp.ptsB[v.2.2]! (sp.gapPt H g) ∧
                     T_B.triDepth v.1 v.2.1 v.2.2 + m =
                       T_B.triDepth tbl.nodes[bid]!.l tbl.nodes[bid]!.m tbl.nodes[bid]!.r := by
                   intro m
@@ -660,7 +660,7 @@ theorem selectCrimsonM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.t
                   obtain ⟨v2, hv2, _, _, hd2⟩ := hpath m2 (by have := List.mem_range.mp hm2; omega)
                   simp only [hv1, hv2, Option.getD_some] at heq
                   rw [heq] at hd1; omega
-                have hch_sub : chain ⊆ T_B.cavList sp.H_B (sp.gapPt H g) := by
+                have hch_sub : chain ⊆ T_B.cavList sp.ptsB (sp.gapPt H g) := by
                   intro x hx
                   obtain ⟨m, hm, rfl⟩ := List.mem_map.mp hx
                   have hm' := List.mem_range.mp hm
@@ -677,14 +677,14 @@ theorem selectCrimsonM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.t
             dsimp only
             simp only [TimeM.ret_bind, TimeM.time_bind]
             obtain ⟨hhid_lt, hla, hmb, hrc⟩ := hwup.1 hid hw
-            have hdn_t := collectDownCavM_time tbl.nodes sp.H_B (sp.gapPt H g) 480 [hid] []
+            have hdn_t := collectDownCavM_time tbl.nodes sp.ptsB (sp.gapPt H g) 480 [hid] []
             obtain ⟨sub, hrsub, hmsub, hst, _⟩ := TagArcTri.exists_subtree_of_id
               (by rw [htbl.2.1]; exact hvt) htbl.2.2.2.2.1 hid
               (htbl.2.2.2.2.2.2.2.2.1 hid hhid_lt)
             have hsub_cav := subCavIds_exact hH hsp hvt hlc hg_red hcr_g hhid_lt ⟨hla, hmb, hrc⟩
               hrsub hmsub (by rw [← htbl.2.1]; exact hst)
             dsimp only at hsub_cav
-            have hcd := collectDownCavM_spec tbl.nodes sp.H_B (sp.gapPt H g) 480 [sub] []
+            have hcd := collectDownCavM_spec tbl.nodes sp.ptsB (sp.gapPt H g) 480 [sub] []
               (fun s hs ↦ by
                 simp only [List.mem_singleton] at hs; subst s
                 exact ⟨_, _, hmsub⟩)
@@ -701,7 +701,7 @@ theorem selectCrimsonM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.t
                   exact ⟨hid, a, b, c, L, R, rfl, by rw [ha, hb', hc']; exact hcr_sp.2.1⟩)
             simp only [List.flatMap_cons, List.flatMap_nil, List.append_nil, List.filterMap_cons,
               List.filterMap_nil, hrsub] at hcd
-            cases hcav : (collectDownCavM tbl.nodes sp.H_B (sp.gapPt H g) 480 [hid] []).ret with
+            cases hcav : (collectDownCavM tbl.nodes sp.ptsB (sp.gapPt H g) 480 [hid] []).ret with
             | none =>
               dsimp only
               have hrec := ih b (fun x hx ↦ hmem x (List.mem_cons_of_mem _ hx)) hb hvb
@@ -714,10 +714,10 @@ theorem selectCrimsonM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.t
               · exact hrec.2.2.2.2 g0 hg0' hsmall
             | some cav =>
               dsimp only
-              have hlen_le : (subCavIds sp.H_B (sp.gapPt H g) sub).length ≤ 480 := by
+              have hlen_le : (subCavIds sp.ptsB (sp.gapPt H g) sub).length ≤ 480 := by
                 by_contra hgt; push Not at hgt
                 have := hcd.2 hgt; rw [hcav] at this; simp at this
-              have hcav_eq : cav = (subCavIds sp.H_B (sp.gapPt H g) sub).reverse := by
+              have hcav_eq : cav = (subCavIds sp.ptsB (sp.gapPt H g) sub).reverse := by
                 have := hcd.1 hlen_le; rw [hcav] at this
                 simpa using Option.some.inj this
               let extPair := match tbl.nodes[hid]!.parent with
@@ -959,11 +959,11 @@ theorem selectCrimsonM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.t
           | none => dsimp only; have := ih b hb; omega
           | some bid =>
             dsimp only; simp only [TimeM.ret_bind]
-            cases (walkUpCavM tbl.nodes sp.H_B (sp.gapPt H g) 480 bid).ret with
+            cases (walkUpCavM tbl.nodes sp.ptsB (sp.gapPt H g) 480 bid).ret with
             | none => dsimp only; have := ih b hb; omega
             | some hid =>
               dsimp only; simp only [TimeM.ret_bind]
-              cases (collectDownCavM tbl.nodes sp.H_B (sp.gapPt H g) 480 [hid] []).ret with
+              cases (collectDownCavM tbl.nodes sp.ptsB (sp.gapPt H g) 480 [hid] []).ret with
               | none => dsimp only; have := ih b hb; omega
               | some cav =>
                 dsimp only
@@ -1028,15 +1028,15 @@ theorem selectCrimsonM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.t
         (∀ g ∈ sel, g ∈ neList) →
         (∀ g ∈ sel, ∀ c ∈ cs, extRootDepth H sp T_B c.1 ≤ extRootDepth H sp T_B g) →
         (∀ id < numN, marked[id]! = true ↔
-          ∃ g ∈ sel, T_B.extCavMem sp.H_B (sp.gapPt H g) g
+          ∃ g ∈ sel, T_B.extCavMem sp.ptsB (sp.gapPt H g) g
             (tbl.nodes[id]!.l, tbl.nodes[id]!.m, tbl.nodes[id]!.r)) →
         (∀ g < sp.gapRed.size, isCrim[g]! = true ↔ g ∈ sel) →
         (∀ id < numN, ∀ g, rootMap[id]! = some g ↔
-          g ∈ sel ∧ T_B.cavRoot sp.H_B (sp.gapPt H g) g =
+          g ∈ sel ∧ T_B.cavRoot sp.ptsB (sp.gapPt H g) g =
             some (tbl.nodes[id]!.l, tbl.nodes[id]!.m, tbl.nodes[id]!.r)) →
         (∀ g₁ ∈ sel, ∀ g₂ ∈ sel, g₁ ≠ g₂ →
-          ∀ u, ¬(T_B.extCavMem sp.H_B (sp.gapPt H g₁) g₁ u ∧
-                 T_B.extCavMem sp.H_B (sp.gapPt H g₂) g₂ u)) →
+          ∀ u, ¬(T_B.extCavMem sp.ptsB (sp.gapPt H g₁) g₁ u ∧
+                 T_B.extCavMem sp.ptsB (sp.gapPt H g₂) g₂ u)) →
         let res := (greedyMarkM cs marked isCrim rootMap sel).ret
         (greedyMarkM cs marked isCrim rootMap sel).time ≤ 963 * cs.length ∧
         res.1.Nodup ∧ (∀ g ∈ res.1, g ∈ neList) ∧
@@ -1044,16 +1044,16 @@ theorem selectCrimsonM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.t
         (∀ g < sp.gapRed.size, res.2.1[g]! = true ↔ g ∈ res.1) ∧
         res.2.2.size = numN ∧
         (∀ id < numN, ∀ g, res.2.2[id]! = some g ↔
-          g ∈ res.1 ∧ T_B.cavRoot sp.H_B (sp.gapPt H g) g =
+          g ∈ res.1 ∧ T_B.cavRoot sp.ptsB (sp.gapPt H g) g =
             some (tbl.nodes[id]!.l, tbl.nodes[id]!.m, tbl.nodes[id]!.r)) ∧
         (∀ g₁ ∈ res.1, ∀ g₂ ∈ res.1, g₁ ≠ g₂ →
-          ∀ u, ¬(T_B.extCavMem sp.H_B (sp.gapPt H g₁) g₁ u ∧
-                 T_B.extCavMem sp.H_B (sp.gapPt H g₂) g₂ u)) ∧
+          ∀ u, ¬(T_B.extCavMem sp.ptsB (sp.gapPt H g₁) g₁ u ∧
+                 T_B.extCavMem sp.ptsB (sp.gapPt H g₂) g₂ u)) ∧
         (∀ g ∈ sel, g ∈ res.1) ∧
         (∀ c ∈ cs, c.1 ∈ res.1 ∨
           ∃ g' ∈ res.1, extRootDepth H sp T_B c.1 ≤ extRootDepth H sp T_B g' ∧
-            ∃ u, T_B.extCavMem sp.H_B (sp.gapPt H g') g' u ∧
-                 T_B.extCavMem sp.H_B (sp.gapPt H c.1) c.1 u) := by
+            ∃ u, T_B.extCavMem sp.ptsB (sp.gapPt H g') g' u ∧
+                 T_B.extCavMem sp.ptsB (sp.gapPt H c.1) c.1 u) := by
       intro cs
       induction cs with
       | nil =>
@@ -1106,8 +1106,8 @@ theorem selectCrimsonM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.t
           have hsb := setBoolsM_spec extIds marked
           -- `g` is disjoint from every `g' ∈ sel` on `extCavMem` (and `g ∉ sel`!):
           have hdisj_g : ∀ g' ∈ sel, ∀ u,
-              ¬(T_B.extCavMem sp.H_B (sp.gapPt H g) g u ∧
-                T_B.extCavMem sp.H_B (sp.gapPt H g') g' u) := by
+              ¬(T_B.extCavMem sp.ptsB (sp.gapPt H g) g u ∧
+                T_B.extCavMem sp.ptsB (sp.gapPt H g') g' u) := by
             intro g' hg' u ⟨h1, h2⟩
             have hut : T_B.HasTri u.1 u.2.1 u.2.2 := by
               rcases h1 with ⟨ht, _⟩ | ⟨ra, rb, rc, hrg, hp⟩
@@ -1133,7 +1133,7 @@ theorem selectCrimsonM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.t
             intro hg_s
             have hgs' := BlueRedSplit.gap_mem_spec hsp (List.mem_filter.mp hg_ne).1
             have hch' := BlueRedSplit.insertGap_chain hH hsp (List.mem_filter.mp hg_ne).1
-            have hsp_g := (ArcTri.cavRoot_spec (by omega) hch' T_B 0 (sp.H_B.size - 1) hvt hlc
+            have hsp_g := (ArcTri.cavRoot_spec (by omega) hch' T_B 0 (sp.ptsB.size - 1) hvt hlc
               (Nat.zero_le _) (by omega)).2 _ _ _ hcr_g
             exact hdisj_g g hg_s (tbl.nodes[hid]!.l, tbl.nodes[hid]!.m, tbl.nodes[hid]!.r)
               ⟨Or.inl ⟨hsp_g.1, hsp_g.2.1⟩, Or.inl ⟨hsp_g.1, hsp_g.2.1⟩⟩
@@ -1190,11 +1190,11 @@ theorem selectCrimsonM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.t
                     have hgs0 := BlueRedSplit.gap_mem_spec hsp (List.mem_filter.mp (hne g0 hg0')).1
                     have hch0 := BlueRedSplit.insertGap_chain hH hsp
                       (List.mem_filter.mp (hne g0 hg0')).1
-                    have hsp0 := (ArcTri.cavRoot_spec (by omega) hch0 T_B 0 (sp.H_B.size - 1)
+                    have hsp0 := (ArcTri.cavRoot_spec (by omega) hch0 T_B 0 (sp.ptsB.size - 1)
                       hvt hlc (Nat.zero_le _) (by omega)).2 _ _ _ hcr0
                     have hgs' := BlueRedSplit.gap_mem_spec hsp (List.mem_filter.mp hg_ne).1
                     have hch' := BlueRedSplit.insertGap_chain hH hsp (List.mem_filter.mp hg_ne).1
-                    have hsp_g := (ArcTri.cavRoot_spec (by omega) hch' T_B 0 (sp.H_B.size - 1)
+                    have hsp_g := (ArcTri.cavRoot_spec (by omega) hch' T_B 0 (sp.ptsB.size - 1)
                       hvt hlc (Nat.zero_le _) (by omega)).2 _ _ _ hcr_g
                     exact hdisj_g g0 hg0' (tbl.nodes[id]!.l, tbl.nodes[id]!.m, tbl.nodes[id]!.r)
                       ⟨Or.inl ⟨hsp_g.1, hsp_g.2.1⟩, Or.inl ⟨hsp0.1, hsp0.2.1⟩⟩
@@ -1241,17 +1241,18 @@ theorem selectCrimsonM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.t
     have hcharge : I_small.length ≤ res.1.length := by
       classical
       have hmap_ex : ∀ g ∈ I_small, ∃ c ∈ res.1,
-          ∃ rc, T_B.cavRoot sp.H_B (sp.gapPt H c) c = some rc ∧
-            T_B.extCavMem sp.H_B (sp.gapPt H g) g ((T_B.triParent rc.1 rc.2.1 rc.2.2).getD rc) := by
+          ∃ rc, T_B.cavRoot sp.ptsB (sp.gapPt H c) c = some rc ∧
+            T_B.extCavMem sp.ptsB (sp.gapPt H g) g
+              ((T_B.triParent rc.1 rc.2.1 rc.2.2).getD rc) := by
         intro g hg
         have hg_ne := hIs_ne g hg
         obtain ⟨dp, hdp, hid, extIds, hmem_b⟩ := he.2.2.2.2 g hg_ne (hIs_cav g hg)
         have hmem_c : (g, hid, extIds) ∈ cands :=
           (hfl.2.2.2 _).mpr (Or.inr ⟨dp, by rw [← he.2.1]; exact hdp, hmem_b⟩)
         rcases hgre.2.2.2.2.2.2.2.2.2 _ hmem_c with hg_sel | ⟨c, hc_sel, hdep, u, hu_c, hu_g⟩
-        · have hne_g : (T_B.cavRoot sp.H_B (sp.gapPt H g) g).isSome = true :=
+        · have hne_g : (T_B.cavRoot sp.ptsB (sp.gapPt H g) g).isSome = true :=
             (List.mem_filter.mp hg_ne).2
-          cases hcr : T_B.cavRoot sp.H_B (sp.gapPt H g) g with
+          cases hcr : T_B.cavRoot sp.ptsB (sp.gapPt H g) g with
           | none => simp [hcr] at hne_g
           | some rg =>
             refine ⟨g, hg_sel, rg, hcr, ?_⟩
@@ -1259,19 +1260,19 @@ theorem selectCrimsonM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.t
             | none =>
               have hgs := BlueRedSplit.gap_mem_spec hsp (List.mem_filter.mp hg_ne).1
               have hch := BlueRedSplit.insertGap_chain hH hsp (List.mem_filter.mp hg_ne).1
-              have hsp_g := (ArcTri.cavRoot_spec (by omega) hch T_B 0 (sp.H_B.size - 1) hvt hlc
+              have hsp_g := (ArcTri.cavRoot_spec (by omega) hch T_B 0 (sp.ptsB.size - 1) hvt hlc
                 (Nat.zero_le _) (by omega)).2 rg.1 rg.2.1 rg.2.2 hcr
               exact Or.inl ⟨hsp_g.1, hsp_g.2.1⟩
             | some pr => exact Or.inr ⟨rg.1, rg.2.1, rg.2.2, hcr, hpr⟩
         · have hc_ne := hgre.2.2.1 c hc_sel
-          have hne_c : (T_B.cavRoot sp.H_B (sp.gapPt H c) c).isSome = true :=
+          have hne_c : (T_B.cavRoot sp.ptsB (sp.gapPt H c) c).isSome = true :=
             (List.mem_filter.mp hc_ne).2
-          have hne_g : (T_B.cavRoot sp.H_B (sp.gapPt H g) g).isSome = true :=
+          have hne_g : (T_B.cavRoot sp.ptsB (sp.gapPt H g) g).isSome = true :=
             (List.mem_filter.mp hg_ne).2
-          cases hcrc : T_B.cavRoot sp.H_B (sp.gapPt H c) c with
+          cases hcrc : T_B.cavRoot sp.ptsB (sp.gapPt H c) c with
           | none => simp [hcrc] at hne_c
           | some rc =>
-            cases hcrg : T_B.cavRoot sp.H_B (sp.gapPt H g) g with
+            cases hcrg : T_B.cavRoot sp.ptsB (sp.gapPt H g) g with
             | none => simp [hcrg] at hne_g
             | some rg =>
               exact ⟨c, hc_sel, rc, hcrc,

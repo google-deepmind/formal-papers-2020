@@ -1,5 +1,7 @@
 # Any multi-index sequence has an interpolating measure (`arXiv:2012.07258`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 (`v4.36.0`) of the preprint *Any multi-index sequence has an interpolating measure* by Hayoung Choi and Seonguk Yoo (`arXiv:2012.07258`, `math.FA`, 2020-12-14). All definitions, theorems, propositions, lemmas, and concrete numerical and parametric examples in the compiled source (`main.tex`, lines 141–745) are formalized unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and no additional axioms.
 
 ## Formalization Notes
@@ -44,7 +46,7 @@ All references below are to the compiled text of Hayoung Choi and Seonguk Yoo, *
 - **Title**: *Any multi-index sequence has an interpolating measure*
 - **Author(s)**: Hayoung Choi, Seonguk Yoo
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2012.07258 (`arXiv:2012.07258`); arXiv math.FA (2020)
+- **Source**: https://arxiv.org/abs/2012.07258 (`arXiv:2012.07258v1`); arXiv math.FA (2020)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

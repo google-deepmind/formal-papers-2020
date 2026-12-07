@@ -1,5 +1,7 @@
 # Optimal Distributed Control for Leader-Follower Networks (`arXiv:2012.00239v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record statement discrepancies and formalization conventions identified while formalizing Jalal Arabneydi, Mohammad M. Baharloo, and Amir G. Aghdam, *"Optimal Distributed Control for Leader-Follower Networks: A Scalable Design"* (`arXiv:2012.00239v1`, 2020-11-30; source file `final1.tex`). Each substantive note below is accompanied by a machine-checked Lean counterexample in [Examples.lean](Papers/arxiv_2012_00239/Examples.lean).

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: S. Ashwin Renganathan, Jeffrey Larson,
    Stefan Wild, "Recursive Two-Step Lookahead Expected Payoff for Time-Dependent Bayesian
-   Optimization", arXiv:2006.08037 (v1), https://arxiv.org/abs/2006.08037. Original paper
+   Optimization", arXiv:2006.08037 (v2), https://arxiv.org/abs/2006.08037. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -32,7 +32,7 @@ maximizer existence of the two-step lookahead expected payoff `twoStepLookaheadP
 recursive `r2LEY` step selection rule and trajectory invariants, and the time-dependent baseline
 acquisition selectors (`EImumax`, `PImumax`, `UCB`, `R-EI`) from Renganathan, Larson, and Wild
 (*Recursive Two-Step Lookahead Expected Payoff for Time-Dependent Bayesian Optimization*,
-`arXiv:2006.08037v1`, Sections 2 and 4):
+`arXiv:2006.08037v2`, Sections 2 and 4):
 
 1. **Continuity and maximizer existence for `twoStepLookaheadPayoff`**:
    * `Papers.arxiv_2006_08037.continuousAt_twoStepLookaheadPayoff` and

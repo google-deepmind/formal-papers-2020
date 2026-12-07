@@ -75,7 +75,7 @@ Read against `main.tex` (arXiv:2006.06782v4):
   `mul_adaLowerBound_sub_pred`, `adaUpperBound_step_le`, `adaGap_one_le`, `adaGap_step_le`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -92,7 +92,7 @@ section AdaRegularizer
 def adaWeightSum (a : ℕ → ℝ) (k : ℕ) : ℝ := ∑ i ∈ Finset.Icc 1 k, a i
 
 theorem adaWeightSum_def (a : ℕ → ℝ) (k : ℕ) :
-    adaWeightSum a k = ∑ i ∈ Finset.Icc 1 k, a i := rfl
+    adaWeightSum a k = ∑ i ∈ Finset.Icc 1 k, a i := by rfl
 
 @[simp, grind =]
 theorem adaWeightSum_zero (a : ℕ → ℝ) : adaWeightSum a 0 = 0 := by simp [adaWeightSum_def]
@@ -126,17 +126,17 @@ theorem adaScheduleWeight_def (r : ℕ → ℝ) :
     adaScheduleWeight r = fun k ↦ match k with
       | 0 => 0
       | 1 => 1
-      | n + 2 => r (n + 2) * ∏ i ∈ Finset.Icc 2 (n + 2), (1 - r i)⁻¹ := rfl
+      | n + 2 => r (n + 2) * ∏ i ∈ Finset.Icc 2 (n + 2), (1 - r i)⁻¹ := by rfl
 
 @[simp, grind =]
-theorem adaScheduleWeight_zero (r : ℕ → ℝ) : adaScheduleWeight r 0 = 0 := rfl
+theorem adaScheduleWeight_zero (r : ℕ → ℝ) : adaScheduleWeight r 0 = 0 := by rfl
 
 @[simp, grind =]
-theorem adaScheduleWeight_one (r : ℕ → ℝ) : adaScheduleWeight r 1 = 1 := rfl
+theorem adaScheduleWeight_one (r : ℕ → ℝ) : adaScheduleWeight r 1 = 1 := by rfl
 
 @[simp, grind =]
 theorem adaScheduleWeight_add_two (r : ℕ → ℝ) (n : ℕ) :
-    adaScheduleWeight r (n + 2) = r (n + 2) * ∏ i ∈ Finset.Icc 2 (n + 2), (1 - r i)⁻¹ := rfl
+    adaScheduleWeight r (n + 2) = r (n + 2) * ∏ i ∈ Finset.Icc 2 (n + 2), (1 - r i)⁻¹ := by rfl
 
 /-- Closed-form cumulative sum `adaWeightSum (adaScheduleWeight r) (n + 1)` equals
 `∏ i ∈ Finset.Icc 2 (n + 1), (1 - r i)⁻¹` whenever `r i ≠ 1` on `2 ≤ i ≤ n + 1`. -/
@@ -181,11 +181,11 @@ theorem adaScheduleWeight_pos {r : ℕ → ℝ} {n : ℕ}
 def adaModulus (m m0 : ℝ) (a : ℕ → ℝ) (k : ℕ) : ℝ := adaWeightSum a k * m + m0
 
 theorem adaModulus_def (m m0 : ℝ) (a : ℕ → ℝ) (k : ℕ) :
-    adaModulus m m0 a k = adaWeightSum a k * m + m0 := rfl
+    adaModulus m m0 a k = adaWeightSum a k * m + m0 := by rfl
 
 @[simp, grind =]
 theorem adaModulus_apply (m m0 : ℝ) (a : ℕ → ℝ) (k : ℕ) :
-    adaModulus m m0 a k = adaWeightSum a k * m + m0 := rfl
+    adaModulus m m0 a k = adaWeightSum a k * m + m0 := by rfl
 
 @[grind =]
 theorem adaModulus_zero (m m0 : ℝ) (a : ℕ → ℝ) : adaModulus m m0 a 0 = m0 := by simp
@@ -199,13 +199,13 @@ def adaReg {E : Type*} [NormedAddCommGroup E] (m m0 : ℝ) (a : ℕ → ℝ) (x0
 theorem adaReg_def {E : Type*} [NormedAddCommGroup E] (m m0 : ℝ) (a : ℕ → ℝ) (x0 : E) (x : ℕ → E)
     (k : ℕ) :
     adaReg m m0 a x0 x k =
-      fun u ↦ ∑ i ∈ Finset.Icc 1 k, adaQuadReg (a i * m) (x i) u + adaQuadReg m0 x0 u := rfl
+      fun u ↦ ∑ i ∈ Finset.Icc 1 k, adaQuadReg (a i * m) (x i) u + adaQuadReg m0 x0 u := by rfl
 
 @[simp, grind =]
 theorem adaReg_apply {E : Type*} [NormedAddCommGroup E] (m m0 : ℝ) (a : ℕ → ℝ) (x0 : E)
     (x : ℕ → E) (k : ℕ) (u : E) :
     adaReg m m0 a x0 x k u =
-      ∑ i ∈ Finset.Icc 1 k, adaQuadReg (a i * m) (x i) u + adaQuadReg m0 x0 u := rfl
+      ∑ i ∈ Finset.Icc 1 k, adaQuadReg (a i * m) (x i) u + adaQuadReg m0 x0 u := by rfl
 
 /-- Weighted barycenter `(A_k m + m_0)⁻¹ • (∑_{i=1}^k (a_i m) • x_i + m_0 • x_0)` of `adaReg`. -/
 def adaBarycenter {E : Type*} [AddCommGroup E] [Module ℝ E] (m m0 : ℝ) (a : ℕ → ℝ) (x0 : E)
@@ -215,7 +215,7 @@ def adaBarycenter {E : Type*} [AddCommGroup E] [Module ℝ E] (m m0 : ℝ) (a : 
 theorem adaBarycenter_def {E : Type*} [AddCommGroup E] [Module ℝ E] (m m0 : ℝ) (a : ℕ → ℝ)
     (x0 : E) (x : ℕ → E) (k : ℕ) :
     adaBarycenter m m0 a x0 x k =
-      (adaModulus m m0 a k)⁻¹ • (∑ i ∈ Finset.Icc 1 k, (a i * m) • x i + m0 • x0) := rfl
+      (adaModulus m m0 a k)⁻¹ • (∑ i ∈ Finset.Icc 1 k, (a i * m) • x i + m0 • x0) := by rfl
 
 /-- Closed-form conjugate gradient
 `∇φ_k^\star(z) = (A_k m + m_0)⁻¹ • (z + ∑_{i=1}^k (a_i m) • x_i + m_0 • x_0)`. -/
@@ -226,13 +226,15 @@ def adaConjGrad {E : Type*} [AddCommGroup E] [Module ℝ E] (m m0 : ℝ) (a : �
 theorem adaConjGrad_def {E : Type*} [AddCommGroup E] [Module ℝ E] (m m0 : ℝ) (a : ℕ → ℝ) (x0 : E)
     (x : ℕ → E) (k : ℕ) :
     adaConjGrad m m0 a x0 x k = fun z ↦
-      (adaWeightSum a k * m + m0)⁻¹ • (z + ∑ i ∈ Finset.Icc 1 k, (a i * m) • x i + m0 • x0) := rfl
+      (adaWeightSum a k * m + m0)⁻¹ • (z + ∑ i ∈ Finset.Icc 1 k, (a i * m) • x i + m0 • x0) := by
+  rfl
 
 @[simp, grind =]
 theorem adaConjGrad_apply {E : Type*} [AddCommGroup E] [Module ℝ E] (m m0 : ℝ) (a : ℕ → ℝ)
     (x0 : E) (x : ℕ → E) (k : ℕ) (z : E) :
     adaConjGrad m m0 a x0 x k z =
-      (adaWeightSum a k * m + m0)⁻¹ • (z + ∑ i ∈ Finset.Icc 1 k, (a i * m) • x i + m0 • x0) := rfl
+      (adaWeightSum a k * m + m0)⁻¹ • (z + ∑ i ∈ Finset.Icc 1 k, (a i * m) • x i + m0 • x0) := by
+  rfl
 
 private lemma adaQuadConjGrad_barycenter_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (m m0 : ℝ) (a : ℕ → ℝ) (x0 : E) (x : ℕ → E) (k : ℕ) (z : E) :
@@ -399,7 +401,7 @@ theorem adaExplicitStep_def {E : Type*} [AddCommGroup E] [Module ℝ E] (m m0 : 
     adaExplicitStep m m0 a x0 x y z k =
       (adaWeightSum a k * adaModulus m m0 a k - (a k) ^ 2 * m)⁻¹ •
         ((adaWeightSum a (k - 1) * adaModulus m m0 a k) • y (k - 1) +
-          a k • (z (k - 1) + ∑ i ∈ Finset.Icc 1 (k - 1), (a i * m) • x i + m0 • x0)) := rfl
+          a k • (z (k - 1) + ∑ i ∈ Finset.Icc 1 (k - 1), (a i * m) • x i + m0 • x0)) := by rfl
 
 /-- `adaExplicitStep` at index `k` depends on `x` solely through `x 1, ..., x (k - 1)`. -/
 theorem adaExplicitStep_congr {E : Type*} [AddCommGroup E] [Module ℝ E] (m m0 : ℝ) (a : ℕ → ℝ)
@@ -499,7 +501,7 @@ def adaDualPoint {E : Type*} [AddCommGroup E] [Module ℝ E] (a : ℕ → ℝ) (
 
 theorem adaDualPoint_def {E : Type*} [AddCommGroup E] [Module ℝ E] (a : ℕ → ℝ) (g : E → E)
     (x ξ : ℕ → E) (k : ℕ) :
-    adaDualPoint a g x ξ k = -∑ i ∈ Finset.Icc 1 k, a i • (g (x i) + ξ i) := rfl
+    adaDualPoint a g x ξ k = -∑ i ∈ Finset.Icc 1 k, a i • (g (x i) + ξ i) := by rfl
 
 @[simp, grind =]
 theorem adaDualPoint_zero {E : Type*} [AddCommGroup E] [Module ℝ E] (a : ℕ → ℝ) (g : E → E)
@@ -517,11 +519,11 @@ theorem adaDualPoint_eq_sub_of_one_le {E : Type*} [AddCommGroup E] [Module ℝ E
 def adaUpperBound {E : Type*} (f : E → ℝ) (y : ℕ → E) (k : ℕ) : ℝ := f (y k)
 
 theorem adaUpperBound_def {E : Type*} (f : E → ℝ) (y : ℕ → E) (k : ℕ) :
-    adaUpperBound f y k = f (y k) := rfl
+    adaUpperBound f y k = f (y k) := by rfl
 
 @[simp, grind =]
 theorem adaUpperBound_apply {E : Type*} (f : E → ℝ) (y : ℕ → E) (k : ℕ) :
-    adaUpperBound f y k = f (y k) := rfl
+    adaUpperBound f y k = f (y k) := by rfl
 
 section InnerProductBounds
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -541,7 +543,7 @@ theorem adaLowerBound_def (m m0 : ℝ) (f : E → ℝ) (g : E → E) (a : ℕ �
       (adaWeightSum a k)⁻¹ *
         (∑ i ∈ Finset.Icc 1 k, a i * (f (x i) - ⟪ξ i, x_star⟫_ℝ - ⟪g (x i), x i⟫_ℝ) -
           (m0 / 2) * ‖x_star - x0‖ ^ 2 -
-          convexConj (adaReg m m0 a x0 x k) (adaDualPoint a g x ξ k)) := rfl
+          convexConj (adaReg m m0 a x0 x k) (adaDualPoint a g x ξ k)) := by rfl
 
 @[simp, grind =]
 theorem adaLowerBound_apply (m m0 : ℝ) (f : E → ℝ) (g : E → E) (a : ℕ → ℝ) (x_star x0 : E)
@@ -550,7 +552,7 @@ theorem adaLowerBound_apply (m m0 : ℝ) (f : E → ℝ) (g : E → E) (a : ℕ 
       (adaWeightSum a k)⁻¹ *
         (∑ i ∈ Finset.Icc 1 k, a i * (f (x i) - ⟪ξ i, x_star⟫_ℝ - ⟪g (x i), x i⟫_ℝ) -
           (m0 / 2) * ‖x_star - x0‖ ^ 2 -
-          convexConj (adaReg m m0 a x0 x k) (adaDualPoint a g x ξ k)) := rfl
+          convexConj (adaReg m m0 a x0 x k) (adaDualPoint a g x ξ k)) := by rfl
 
 /-- Primal–dual optimality gap `G_k = U_k - L_k`. -/
 def adaGap (m m0 : ℝ) (f : E → ℝ) (g : E → E) (a : ℕ → ℝ) (x_star x0 : E)
@@ -560,13 +562,13 @@ def adaGap (m m0 : ℝ) (f : E → ℝ) (g : E → E) (a : ℕ → ℝ) (x_star 
 theorem adaGap_def (m m0 : ℝ) (f : E → ℝ) (g : E → E) (a : ℕ → ℝ) (x_star x0 : E)
     (x y ξ : ℕ → E) (k : ℕ) :
     adaGap m m0 f g a x_star x0 x y ξ k =
-      adaUpperBound f y k - adaLowerBound m m0 f g a x_star x0 x ξ k := rfl
+      adaUpperBound f y k - adaLowerBound m m0 f g a x_star x0 x ξ k := by rfl
 
 @[simp, grind =]
 theorem adaGap_apply (m m0 : ℝ) (f : E → ℝ) (g : E → E) (a : ℕ → ℝ) (x_star x0 : E)
     (x y ξ : ℕ → E) (k : ℕ) :
     adaGap m m0 f g a x_star x0 x y ξ k =
-      adaUpperBound f y k - adaLowerBound m m0 f g a x_star x0 x ξ k := rfl
+      adaUpperBound f y k - adaLowerBound m m0 f g a x_star x0 x ξ k := by rfl
 
 private lemma ada_primal_obj_eq {m m0 : ℝ} (g : E → E) (a : ℕ → ℝ) (x0 : E) (x ξ : ℕ → E)
     (k : ℕ) (u : E) :
@@ -613,8 +615,9 @@ theorem adaLowerBound_eq_primal_ciInf {m m0 : ℝ} (f : E → ℝ) (g : E → E)
     rw [inner_sub_right, inner_add_left]; ring
   linarith
 
-/-- Pointwise dual-averaging lower bound `adaLowerBound ... k ≤ f x_star` for any `x_star : E`
-under `m`-strong convexity, `a_i ≥ 0` on `1 ≤ i ≤ k`, `0 < A_k`, and `0 < M_k`. -/
+/-- **Lemma 4.1(c) (`Eq. (4.3)`, `main.tex` lines 810–825)**: pointwise dual-averaging lower bound
+`adaLowerBound ... k ≤ f x_star` for any `x_star : E` under `m`-strong convexity, `a_i ≥ 0` on
+`1 ≤ i ≤ k`, `0 < A_k`, and `0 < M_k`. -/
 theorem adaLowerBound_le {m m0 : ℝ} {f : E → ℝ} {g : E → E} {a : ℕ → ℝ} (x_star x0 : E)
     (x ξ : ℕ → E) {k : ℕ} (hf : StrongConvexOn Set.univ m f)
     (hd : ∀ u : E, HasFDerivAt f (innerSL ℝ (g u)) u) (ha : ∀ i ∈ Finset.Icc 1 k, 0 ≤ a i)
@@ -670,8 +673,9 @@ theorem mul_adaLowerBound_one {m m0 : ℝ} (f : E → ℝ) (g : E → E) {a : �
     Finset.sum_singleton]
   ring
 
-/-- Exact telescoping identity for `A_k * L_k - A_{k - 1} * L_{k - 1}` when `2 ≤ k`,
-`adaWeightSum a k ≠ 0`, and `adaWeightSum a (k - 1) ≠ 0`. -/
+/-- **Lemma 4.2(b) (`main.tex` lines 962–969)**: exact telescoping identity
+for `A_k * L_k - A_{k - 1} * L_{k - 1}` when `2 ≤ k`, `adaWeightSum a k ≠ 0`, and
+`adaWeightSum a (k - 1) ≠ 0`. -/
 theorem mul_adaLowerBound_sub_pred {m m0 : ℝ} (f : E → ℝ) (g : E → E) {a : ℕ → ℝ}
     (x_star x0 : E) (x ξ : ℕ → E) {k : ℕ} (hk : 2 ≤ k) (hAk : adaWeightSum a k ≠ 0)
     (hAk1 : adaWeightSum a (k - 1) ≠ 0) :
@@ -688,8 +692,8 @@ theorem mul_adaLowerBound_sub_pred {m m0 : ℝ} (f : E → ℝ) (g : E → E) {a
   rw [Finset.sum_Icc_succ_top (by omega), show k - 1 + 1 = k by omega]
   ring
 
-/-- Upper-bound step inequality for `A_k * U_k - A_{k - 1} * U_{k - 1}` (`1 ≤ k`) along the ADA
-coupling step. -/
+/-- **Lemma 4.2(a) (`main.tex` lines 962–969)**: upper-bound step inequality
+for `A_k * U_k - A_{k - 1} * U_{k - 1}` (`1 ≤ k`) along the DAM+ coupling step. -/
 theorem adaUpperBound_step_le {m m0 : ℝ} {f : E → ℝ} {g : E → E} {a : ℕ → ℝ} {x0 : E}
     {x y ξ : ℕ → E} {k : ℕ} (hk : 1 ≤ k) (hf_conv : ConvexOn ℝ Set.univ f)
     (hd : ∀ u : E, HasFDerivAt f (innerSL ℝ (g u)) u) (hAk1_nn : 0 ≤ adaWeightSum a (k - 1))
@@ -846,11 +850,11 @@ def adaShiftFiltration {Ω : Type*} {mΩ : MeasurableSpace Ω} (𝒢 : Filtratio
   le' n := 𝒢.le (n + d)
 
 theorem adaShiftFiltration_def {Ω : Type*} {mΩ : MeasurableSpace Ω} (𝒢 : Filtration ℕ mΩ)
-    (d : ℕ) : (adaShiftFiltration 𝒢 d : ℕ → MeasurableSpace Ω) = fun n ↦ 𝒢 (n + d) := rfl
+    (d : ℕ) : (adaShiftFiltration 𝒢 d : ℕ → MeasurableSpace Ω) = fun n ↦ 𝒢 (n + d) := by rfl
 
 @[simp, grind =]
 theorem adaShiftFiltration_apply {Ω : Type*} {mΩ : MeasurableSpace Ω} (𝒢 : Filtration ℕ mΩ)
-    (d n : ℕ) : adaShiftFiltration 𝒢 d n = 𝒢 (n + d) := rfl
+    (d n : ℕ) : adaShiftFiltration 𝒢 d n = 𝒢 (n + d) := by rfl
 
 /-- Samplewise primal–dual gap `G_k(s)` along a stochastic trajectory `(x, y)` with oracle noise
 `ε`. -/
@@ -863,14 +867,16 @@ theorem adaStochGap_def {Ω E : Type*} [NormedAddCommGroup E] [InnerProductSpace
     (f : E → ℝ) (g : E → E) (a : ℕ → ℝ) (x_star x0 : E) (x y : ℕ → Ω → E)
     (ε : ℕ → E → Ω → E) (k : ℕ) :
     adaStochGap m m0 f g a x_star x0 x y ε k = fun s ↦
-      adaGap m m0 f g a x_star x0 (fun i ↦ x i s) (fun i ↦ y i s) (fun i ↦ ε i (x i s) s) k := rfl
+      adaGap m m0 f g a x_star x0 (fun i ↦ x i s) (fun i ↦ y i s) (fun i ↦ ε i (x i s) s) k := by
+  rfl
 
 @[simp, grind =]
 theorem adaStochGap_apply {Ω E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (m m0 : ℝ)
     (f : E → ℝ) (g : E → E) (a : ℕ → ℝ) (x_star x0 : E) (x y : ℕ → Ω → E)
     (ε : ℕ → E → Ω → E) (k : ℕ) (s : Ω) :
     adaStochGap m m0 f g a x_star x0 x y ε k s =
-      adaGap m m0 f g a x_star x0 (fun i ↦ x i s) (fun i ↦ y i s) (fun i ↦ ε i (x i s) s) k := rfl
+      adaGap m m0 f g a x_star x0 (fun i ↦ x i s) (fun i ↦ y i s) (fun i ↦ ε i (x i s) s) k := by
+  rfl
 
 section StochasticHelpers
 variable {Ω E : Type*} [mΩ : MeasurableSpace Ω] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -1144,7 +1150,7 @@ section PropAdamOther
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 
-/-- **Proposition 4.1 (`\label{prop:ADAM-other}`, eqs. (4.5)–(4.6))**:
+/-- **Proposition 4.1 (`main.tex` lines 899–921, Eqs. (4.8)–(4.9))**:
 With `m_k = A_k * m` (`m_0 = A_0 = 0`, `m ≠ 0`, `∀ k ≥ 1, A_k ≠ 0`) and initial conditions
 `z 1 = 0`, `z' 1 = 0`, the past-conjugate dual-averaging scheme (4.5)
 - `x k = (A_{k-1} / A_k) • y k + (a_k / A_k) • ∇φ_{k-1}^*(z k)`,

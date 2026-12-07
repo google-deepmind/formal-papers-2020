@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mousumi Mandal, Dipak Kumar Pradhan,
-   "Symbolic powers in weighted oriented graphs", arXiv:2006.16748v1,
+   "Symbolic powers in weighted oriented graphs", arXiv:2006.16748v2,
    https://arxiv.org/abs/2006.16748. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -24,7 +24,7 @@ import Mathlib.Tactic.Abel
 # Undirected Symbolic Power Decompositions for Bipartite and Unicyclic Edge Ideals
 
 This module proves under standard Lean axioms the symbolic power decompositions of undirected edge
-ideals invoked in Section 3 of `main.tex` (`arXiv:2006.16748v1`) for
+ideals invoked in Section 3 of `main.tex` (`arXiv:2006.16748v2`) for
 bipartite graphs, odd cycles, and unicyclic graphs containing an odd cycle.
 
 ## Main declarations
@@ -38,11 +38,11 @@ bipartite graphs, odd cycles, and unicyclic graphs containing an odd cycle.
 
 ## Source correspondence
 
-Section 3 of `main.tex` (`arXiv:2006.16748v1`): lines 381–390 and
-`\label{uni-sym}` (lines 412–415).
+Section 3 of `main.tex` (`arXiv:2006.16748v2`): lines 381–390 and
+**Proposition 3.9** (lines 412–415).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2006_16748
 
@@ -365,7 +365,7 @@ def IsUnicyclicWithOddCycle {V : Type*} (G : SimpleGraph V) (n : ℕ) (c : Fin (
 lemma isUnicyclicWithOddCycle_def {V : Type*} (G : SimpleGraph V) (n : ℕ)
     (c : Fin (2 * n + 1) ↪ V) : IsUnicyclicWithOddCycle G n c =
       (1 ≤ n ∧ (∀ i j, (cycleGraph (2 * n + 1)).Adj i j → G.Adj (c i) (c j)) ∧
-        (G.deleteEdges {s(c 0, c 1)}).IsTree) := rfl
+        (G.deleteEdges {s(c 0, c 1)}).IsTree) := by rfl
 /-- Characterization of `IsUnicyclicWithOddCycle`. -/
 @[simp, grind =]
 theorem isUnicyclicWithOddCycle_iff {V : Type*} {G : SimpleGraph V} {n : ℕ}

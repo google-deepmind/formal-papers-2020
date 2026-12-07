@@ -1,8 +1,8 @@
 module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Pedro Felzenszwalb, Caroline Klivans, and
-Alice Paul, "Iterated Linear Optimization", arXiv:2012.02213 (v1),
-https://arxiv.org/abs/2012.02213v1. Original paper copyright (c) 2020 the author(s), licensed
+Alice Paul, "Iterated Linear Optimization", arXiv:2012.02213 (v2),
+https://arxiv.org/abs/2012.02213v2. Original paper copyright (c) 2020 the author(s), licensed
 under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
 statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -61,7 +61,7 @@ sign-pattern single-step stability:
 
 ## Source correspondence
 
-Corresponds to `iteration.tex` (`arXiv:2012.02213v1`),
+Corresponds to `iteration.tex` (`arXiv:2012.02213v2`),
 Subsection 4.3 (, lines 813–936):
 * Closest-vertex identity and relaxation (lines 835–847):
   `Papers.arxiv_2012_02213.norm_sub_sq_eq_inner`,

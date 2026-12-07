@@ -113,7 +113,6 @@ theorem complex_norm_sq_eq (z : ℂ) : ‖z‖ ^ 2 = z.re ^ 2 + z.im ^ 2 := by
   ring
 
 /-- Rotation preserves Euclidean norm. -/
-@[simp]
 theorem norm_rot_mul (θ : ℝ) (z : ℂ) : ‖rot θ * z‖ = ‖z‖ := by
   rw [norm_mul, norm_rot, one_mul]
 
@@ -203,10 +202,14 @@ def RigidTable.cWeight (T : RigidTable) : TableLeg → ℝ
 
 /-- Sum of weights `∑ c_E = 0`. -/
 theorem RigidTable.sum_cWeight (T : RigidTable) : ∑ E : TableLeg, T.cWeight E = 0 := by
-  have huniv : (Finset.univ : Finset TableLeg) = {.A, .B, .C, .D} := rfl
-  rw [huniv]
-  simp only [Finset.sum_insert, Finset.mem_insert, Finset.mem_singleton, reduceCtorEq, or_self,
-    not_false_eq_true, Finset.sum_singleton, RigidTable.cWeight]
+  have hsum : ∑ E : TableLeg, T.cWeight E =
+      T.cWeight .A + T.cWeight .B + T.cWeight .C + T.cWeight .D := by
+    have huniv : (Finset.univ : Finset TableLeg) = {.A, .B, .C, .D} := rfl
+    rw [huniv]
+    simp only [Finset.sum_insert, Finset.mem_insert, Finset.mem_singleton, reduceCtorEq, or_self,
+      not_false_eq_true, Finset.sum_singleton]
+    ring
+  rw [hsum, RigidTable.cWeight, RigidTable.cWeight, RigidTable.cWeight, RigidTable.cWeight]
   ring
 
 /-- Sum of absolute weights `∑ |c_E| = 2`. -/
@@ -837,8 +840,8 @@ theorem existsUnique_SO3_decomp {T : Matrix (Fin 3) (Fin 3) ℝ}
     have hθ_eq : θ = θ0 := AddCircle.injective_toCircle (by positivity) hc_eq
     exact Prod.ext rfl hθ_eq
 
-/-- Equation (4.1) (Lemma 4.1): in any tilted position `(θ, q, c)`, the foot heights satisfy
-`τ z_A + (1 - τ) z_C = μ z_B + (1 - μ) z_D`. -/
+/-- Equation (4.1) (Lemma 4.1): in any tilted position
+`(θ, q, c)`, the foot heights satisfy `τ z_A + (1 - τ) z_C = μ z_B + (1 - μ) z_D`. -/
 theorem RigidTable.coplanar_heights_eq (T : RigidTable) (θ : ℝ) (q : ℂ) (c : ℝ) :
     T.τ * footHeight (rot θ * T.foot .A) q c +
       (1 - T.τ) * footHeight (rot θ * T.foot .C) q c =
@@ -856,8 +859,8 @@ theorem RigidTable.coplanar_heights_eq (T : RigidTable) (θ : ℝ) (q : ℂ) (c 
 
 /-! ### 4. Quadratic and Lipschitz Bounds on `Φ_u(q)` (Lemma 4.2) -/
 
-/-- Lemma 4.2 (first bound): `|Φ_u(q)| ≤ r t² / (1 + √(1 - t²)) ≤ 2(2 - √3) r t²` for `|u| = r`
-and `|q| ≤ t ≤ 1/2`. -/
+/-- Lemma 4.2 (first bound):
+`|Φ_u(q)| ≤ r t² / (1 + √(1 - t²)) ≤ 2(2 - √3) r t²` for `|u| = r` and `|q| ≤ t ≤ 1/2`. -/
 theorem norm_tiltShift_le {u q : ℂ} {r t : ℝ} (hu : ‖u‖ = r) (ht1 : t ≤ 1 / 2) (hq : ‖q‖ ≤ t) :
     ‖tiltShift u q‖ ≤ r * t ^ 2 / (1 + Real.sqrt (1 - t ^ 2)) ∧
       r * t ^ 2 / (1 + Real.sqrt (1 - t ^ 2)) ≤ 2 * (2 - Real.sqrt 3) * r * t ^ 2 := by
@@ -891,8 +894,8 @@ theorem norm_tiltShift_le {u q : ℂ} {r t : ℝ} (hu : ‖u‖ = r) (ht1 : t �
       _ = 2 * (2 - Real.sqrt 3) * r * t ^ 2 := by ring
   exact ⟨h1, h2⟩
 
-/-- Lemma 4.2 (Lipschitz bound): `|Φ_u(q) - Φ_u(q')| ≤ (2 / √3) r t |q - q'|` for `|u| = r`
-and `|q|, |q'| ≤ t ≤ 1/2`. -/
+/-- Lemma 4.2 (Lipschitz bound): `|Φ_u(q) - Φ_u(q')| ≤ (2 / √3) r t |q - q'|`
+for `|u| = r` and `|q|, |q'| ≤ t ≤ 1/2`. -/
 theorem norm_tiltShift_sub_le {u q q' : ℂ} {r t : ℝ} (hu : ‖u‖ = r) (ht1 : t ≤ 1 / 2)
     (hq : ‖q‖ ≤ t) (hq' : ‖q'‖ ≤ t) :
     ‖tiltShift u q - tiltShift u q'‖ ≤ (2 / Real.sqrt 3) * r * t * ‖q - q'‖ := by
@@ -1101,9 +1104,9 @@ theorem solve2_rot_mul (θ : ℝ) (w₁ w₂ : ℂ) (s₁ s₂ : ℝ) :
   simp only [solve2, im_star_rot_mul, Complex.real_smul]
   ring
 
-/-- Lemma 4.3 (Gram-matrix norm bound): for unit vectors `w₁, w₂ ∈ ℂ` making non-obtuse angle
-`φ = arccos |⟨w₁, w₂⟩| > 0`, if `|⟨w₁, q⟩| ≤ s` and `|⟨w₂, q⟩| ≤ s`, then `‖q‖ ≤ K s` where
-`K = 1 / sin(φ / 2)`. -/
+/-- Lemma 4.3 (Gram-matrix norm bound): for unit vectors `w₁, w₂ ∈ ℂ` making
+non-obtuse angle `φ = arccos |⟨w₁, w₂⟩| > 0`, if `|⟨w₁, q⟩| ≤ s` and `|⟨w₂, q⟩| ≤ s`, then
+`‖q‖ ≤ K s` where `K = 1 / sin(φ / 2)`. -/
 theorem norm_le_K_mul_of_abs_inner_le {w₁ w₂ q : ℂ} {s : ℝ}
     (hw₁ : ‖w₁‖ = 1) (hw₂ : ‖w₂‖ = 1) (hcross : (star w₁ * w₂).im ≠ 0)
     (hs : 0 ≤ s) (h1 : |inner ℝ w₁ q| ≤ s) (h2 : |inner ℝ w₂ q| ≤ s) :
@@ -1177,7 +1180,8 @@ theorem norm_le_K_mul_of_abs_inner_le {w₁ w₂ q : ℂ} {s : ℝ}
   have hrhs_nonneg : 0 ≤ (1 / Real.sin (φ / 2)) * s := by positivity
   nlinarith [norm_nonneg q]
 
-/-- Specialization of Lemma 4.3 to the rotated diagonal directions of a `RigidTable`. -/
+/-- Specialization of Lemma 4.3 to the rotated diagonal directions of a
+`RigidTable`. -/
 theorem RigidTable.norm_le_K_mul_of_abs_inner_le (T : RigidTable) (θ : ℝ) {q : ℂ} {s : ℝ}
     (hs : 0 ≤ s)
     (h1 : |inner ℝ (rot θ * T.diagDir1) q| ≤ s)
@@ -1189,7 +1193,8 @@ theorem RigidTable.norm_le_K_mul_of_abs_inner_le (T : RigidTable) (θ : ℝ) {q 
   rw [inner_rot_mul] at h
   exact h
 
-/-- Specialization of Lemma 4.3 directly to `solve2` along the rotated diagonals of `T`. -/
+/-- Specialization of Lemma 4.3 directly to `solve2` along the rotated
+diagonals of `T`. -/
 theorem RigidTable.norm_solve2_le (T : RigidTable) (θ : ℝ) {s₁ s₂ s : ℝ}
     (hs : 0 ≤ s) (h1 : |s₁| ≤ s) (h2 : |s₂| ≤ s) :
     ‖solve2 (rot θ * T.diagDir1) (rot θ * T.diagDir2) s₁ s₂‖ ≤ T.K * s := by

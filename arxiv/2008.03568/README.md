@@ -1,6 +1,8 @@
 # Chordality of Locally Semicomplete and Weakly Quasi-Transitive Digraphs (`arxiv-2008.03568`)
 
-Lean 4 formalization of Jing Huang and Ying Ying Ye, *"Chordality of locally semicomplete and weakly quasi-transitive digraphs"*, Discrete Mathematics 344 (2021), 112362 (`arXiv:2008.03568`, DOI: https://doi.org/10.1016/j.disc.2021.112362), covering all compiled definitions, figures, lemmas, propositions, theorems, and corollaries in `main.tex` (lines 1–1049, excluding `%`-commented lines 400–408).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Jing Huang and Ying Ying Ye, *"Chordality of locally semicomplete and weakly quasi-transitive digraphs"*, Discrete Mathematics 344 (2021), 112362 (`arXiv:2008.03568v2`, DOI: https://doi.org/10.1016/j.disc.2021.112362), covering all compiled definitions, figures, lemmas, propositions, theorems, and corollaries in `main.tex` (lines 1–1049, excluding `%`-commented lines 400–408).
 
 ## Source & Attribution
 

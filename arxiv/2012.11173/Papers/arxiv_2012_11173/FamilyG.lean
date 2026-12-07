@@ -17,7 +17,7 @@ public import Papers.arxiv_2012_11173.Preliminaries
 # Family `{_nG_n}(t)` for `arXiv:2012.11173`
 
 Formalizes Sections 2 and 5 (`{_nG_n}(t)` and `B_n(t)`) of Neelam Saikia, *Zeros of hypergeometric
-functions in the $p$-adic setting* (`arXiv:2012.11173v1`) under standard Lean axioms:
+functions in the $p$-adic setting* (`arXiv:2012.11173v2`) under standard Lean axioms:
 Prop 5.1 (`\label{proposition-1}`, `charSumB_eq_*`), Prop 5.2 (`\label{proposition-2}`,
 `charSumB_eq_mul_padicG`), Thm 2.1 (`\label{special-value-1}`, `padicG_eq_*`), Cor 2.2
 (`\label{cor-8}`, `padicG_mem_Icc`), Thm 2.3 (`\label{analogue-1}`, `padicG_three_*`),

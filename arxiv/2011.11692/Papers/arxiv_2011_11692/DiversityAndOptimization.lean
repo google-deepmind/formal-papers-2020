@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Vaibhav Kumar, Barry Cardiff, Mark F.
    Flanagan, "NOMA-Based Cooperative Relaying with Receive Diversity in Nakagami-m Fading
-   Channels", arXiv:2011.11692 (v1), https://arxiv.org/abs/2011.11692. Original paper copyright
+   Channels", arXiv:2011.11692 (v2), https://arxiv.org/abs/2011.11692. Original paper copyright
    (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import TauCeti.Probability.Distributions.Gamma.Cdf
 # Diversity Order, Optimal Power Allocation Structure, and MRC Dominance
 
 Formalization of Sections III-D, IV-D, and V of *NOMA-Based Cooperative Relaying with Receive
-Diversity in Nakagami-$m$ Fading Channels* (`arXiv:2011.11692v1`):
+Diversity in Nakagami-$m$ Fading Channels* (`arXiv:2011.11692v2`):
 
 1. Small-argument regularized incomplete Gamma expansion at $0^+$ and full diversity order
    $\min\{m_{sd}N_d, m_{sr}N_r, m_{rd}N_d\}$ for both SC and MRC

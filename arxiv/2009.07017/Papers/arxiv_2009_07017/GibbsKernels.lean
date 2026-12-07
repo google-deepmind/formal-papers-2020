@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Themis Matsoukas, "The Smoluchowski
-   Ensemble: Statistical Mechanics of Aggregation", arXiv:2009.07017 (v1),
+   Ensemble: Statistical Mechanics of Aggregation", arXiv:2009.07017 (v2),
    https://arxiv.org/abs/2009.07017, DOI: https://doi.org/10.3390/e22101181. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -28,7 +28,7 @@ import TauCeti.MeasureTheory.Integral.RpowLaplace
 This module formalizes product-form Gibbs selection functionals, the cluster-weight recursion, the
 exact finite-size mean distribution identity, and the closed-form solution for the constant
 aggregation kernel ($K_{i,j} = 1$) of Themis Matsoukas, *The Smoluchowski Ensemble: Statistical
-Mechanics of Aggregation* (`arXiv:2009.07017v1`, *Entropy* 2020, 22(10), 1181) under standard Lean
+Mechanics of Aggregation* (`arXiv:2009.07017v2`, *Entropy* 2020, 22(10), 1181) under standard Lean
 axioms.
 
 ## Main declarations
@@ -52,7 +52,7 @@ axioms.
 
 ## Source correspondence
 
-All references are to `arXiv:2009.07017v1` (`arxiv.tex`):
+All references are to `arXiv:2009.07017v2` (`arxiv.tex`):
 - Chapter 5 (line 841): Eq. (49) (line 847), Eq. (51) (line 868), Eq. (52) (line 877), Eq. (54)
   (line 898), Eq. (55) (line 911).
 - Chapter 5, §5.1 (line 943) & Table 3 (line 1132): Eq. (58) (line 949), Eq. (59) (line 960),

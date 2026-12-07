@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: J. A. Grzesik, "How $Not$ to Compute a
-   Fourier Transform", arXiv:2001.11987 (v1), https://arxiv.org/abs/2001.11987. Original paper
+   Fourier Transform", arXiv:2001.11987 (v4), https://arxiv.org/abs/2001.11987. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.FourierMultiplier
 # Section 4 (Parts 3–4): 1D Uniqueness, Explicit Green's Transform, and Recovery of Eq. (1)
 
 Formalization of Parts 3–4 of Section 4 (Equations (23)–(24)) of *How Not to Compute a Fourier
-Transform* (`arXiv:2001.11987v1`), establishing:
+Transform* (`arXiv:2001.11987v4`), establishing:
 
 1. **1D Distributional Uniqueness and Explicit Formula (Eq. (23))**:
    for `Im s < 0`, `eq_zero_of_laplacian_add_sq_eq_zero` proves uniqueness in `𝓢'(ℝ, ℂ)` via
@@ -38,7 +38,7 @@ Transform* (`arXiv:2001.11987v1`), establishing:
 
 ## Source correspondence
 
-* `arXiv:2001.11987v1`, Section 4, Equations (23)–(24).
+* `arXiv:2001.11987v4`, Section 4, Equations (23)–(24).
 -/
 
 public section
@@ -534,7 +534,7 @@ theorem helmholtzGreen1DFourierTempered_eq_explicit {k w : ℂ} (hk : k.im < 0)
   exact sub_eq_zero.mp (eq_zero_of_laplacian_add_sq_eq_zero
     (branchSqrtSubSq_im_neg_of_stripDomain hk hw) _ hdiff_pde)
 
-/-- **Equation (23)** (`arXiv:2001.11987v1`): for `Im k < 0`, `StripDomain k w`, and all `y : ℝ`,
+/-- **Equation (23)** (`arXiv:2001.11987v4`): for `Im k < 0`, `StripDomain k w`, and all `y : ℝ`,
 `G̃(w, y) = (i / (2 √(k^2 - w^2))) exp (-i √(k^2 - w^2) |y|)`. -/
 theorem helmholtzGreen1DFourier_eq {k w : ℂ} (hk : k.im < 0) (hw : StripDomain k w) (y : ℝ) :
     helmholtzGreen1DFourier k w y =
@@ -632,7 +632,7 @@ theorem helmholtzGreen1DFourier_zero_eq {k w : ℂ} (hk : k.im < 0) (hw : StripD
           show -Complex.I * w * (x : ℂ) = -(w * (x : ℂ)) * Complex.I by ring]
         ring
 
-/-- **Equation (24)** (`arXiv:2001.11987v1`): evaluating `G̃(w, 0)` from Eq. (23) recovers
+/-- **Equation (24)** (`arXiv:2001.11987v4`): evaluating `G̃(w, 0)` from Eq. (23) recovers
 `L(k, w) = -2 i G̃(w, 0) = (branchSqrtSubSq k w)⁻¹` for `Im k < 0` and `StripDomain k w`. -/
 theorem hankelCosTransform_eq_of_greensFunction {k w : ℂ} (hk : k.im < 0)
     (hw : StripDomain k w) :

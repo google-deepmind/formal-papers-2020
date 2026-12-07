@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2005.09152"
-  description: "Lean 4 formalization of \"Lasso formulation of the shortest path problem\" (arXiv:2005.09152v1)."
+  description: "Lean 4 formalization of \"Lasso formulation of the shortest path problem\" (arXiv:2005.09152v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2005.09152"
     source_category: "arxiv"
     arxiv: "2005.09152"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2020-05-18"
     venue: "arXiv math.OC"
 

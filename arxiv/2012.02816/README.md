@@ -1,5 +1,7 @@
 # MCMC Confidence Intervals and Biases (`arXiv:2012.02816v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *MCMC Confidence Intervals and Biases* by Yu Hang Jiang, Tong Liu, Zhiya
 Lou, Jeffrey S. Rosenthal, Shanshan Shangguan, Fei Wang, and Zixuan Wu (`arXiv:2012.02816v2`).
 

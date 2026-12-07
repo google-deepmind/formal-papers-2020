@@ -1,9 +1,11 @@
-# Data-Driven Stabilization of Nonlinear Polynomial Systems with Noisy Data (`arXiv:2011.07833v6`)
+# Data-Driven Stabilization of Nonlinear Polynomial Systems with Noisy Data (`arXiv:2011.07833v1`)
+
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
 All section, equation, and line numbers below refer to the compiled LaTeX source
-`Bx_stabilization_v6.tex` (`arXiv:2011.07833v6`).
+`Bx_stabilization_v6.tex` (`arXiv:2011.07833v1`).
 
 ### 1. Section IV Factorization Matrix `H(x)` Entry `(9, 2)` (Lines 838–844)
 
@@ -33,14 +35,14 @@ All section, equation, and line numbers below refer to the compiled LaTeX source
 - **Title**: Data-driven stabilization of nonlinear polynomial systems with noisy data
 - **Authors**: Meichen Guo, Claudio De Persis, and Pietro Tesi
 - **Copyright**: Copyright © 2020 Meichen Guo, Claudio De Persis, and Pietro Tesi (retained under CC BY 4.0)
-- **Source**: <https://arxiv.org/abs/2011.07833> (`arXiv:2011.07833v6`, compiled source `Bx_stabilization_v6.tex`)
+- **Source**: <https://arxiv.org/abs/2011.07833> (`arXiv:2011.07833v1`, compiled source `Bx_stabilization_v6.tex`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) — <https://creativecommons.org/licenses/by/4.0/> (legal code: <https://creativecommons.org/licenses/by/4.0/legalcode>)
 - **Disclaimer of Warranties**: Provided without warranties of any kind in accordance with Section 5 of the CC BY 4.0 license.
-- **Modifications / Adaptation Notice**: This Lean 4 formalization (`Papers/arxiv_2011_07833/*.lean` and `README.md`) is an AI-generated mathematical translation and formalization adapted from `arXiv:2011.07833v6`. No endorsement by or affiliation with the original authors or copyright holders is implied.
+- **Modifications / Adaptation Notice**: This Lean 4 formalization (`Papers/arxiv_2011_07833/*.lean` and `README.md`) is an AI-generated mathematical translation and formalization adapted from `arXiv:2011.07833v1`. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Mathematical Scope
 
-This directory contains a Lean 4 formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) of the theoretical stabilization results in Meichen Guo, Claudio De Persis, and Pietro Tesi, *Data-driven stabilization of nonlinear polynomial systems with noisy data* (`arXiv:2011.07833v6`):
+This directory contains a Lean 4 formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) of the theoretical stabilization results in Meichen Guo, Claudio De Persis, and Pietro Tesi, *Data-driven stabilization of nonlinear polynomial systems with noisy data* (`arXiv:2011.07833v1`):
 
 1. **Section II (`Papers.arxiv_2011_07833.SystemModel`)**:
    - Polynomial control systems `\dot{x} = A Z(x) + B(x) u` (Eqs. (1)–(2)) on `EuclideanSpace ℝ (Fin n)` with polynomial basis `Z(x) = H(x) \hat{Z}(x)` (Eq. (3)), state-feedback controllers `u = F(x) \hat{Z}(x)` (Eq. (5)), sampled trajectory matrices `U₀, X₀, X₁, Z₀, \overline{U}₀`, and the noisy data equation `X₁ = A Z₀ + B \overline{U}₀ + D₀` (Eq. (4)).
@@ -70,4 +72,4 @@ This directory contains a Lean 4 formalization under standard Lean axioms (`prop
 - `Papers/arxiv_2011_07833/NoisyStabilizationI.lean`: Section III-A closed-loop parametrization, Theorem 1, Remark 1, and Remark 2.
 - `Papers/arxiv_2011_07833/NoisyStabilizationII.lean`: Section III-B key data identity, Theorem 2, Remark 3, Section III-C Corollary 1, and Remark 4.
 - `Papers/arxiv_2011_07833/VanDerPolExample.lean`: Section IV Van der Pol oscillator model, `H(x)` formalization note counterexample, and joint non-vacuity witnesses for Theorems 1–2 and Corollary 1.
-- `README.md`: Source attribution, overview, and `## Formalization Notes` documented against `arXiv:2011.07833v6`.
+- `README.md`: Source attribution, overview, and `## Formalization Notes` documented against `arXiv:2011.07833v1`.

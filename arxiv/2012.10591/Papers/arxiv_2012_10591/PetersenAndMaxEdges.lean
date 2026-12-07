@@ -1,8 +1,8 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Manuel Santana, Jonathan Mousley, David
-   Brown, Leroy Beasley, "(2,3) Cordial Trees and Paths", arXiv:2012.10591v1,
-   https://arxiv.org/abs/2012.10591v1. Original paper copyright (c) 2020 the author(s), licensed
+   Brown, Leroy Beasley, "(2,3) Cordial Trees and Paths", arXiv:2012.10591v2,
+   https://arxiv.org/abs/2012.10591v2. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -99,7 +99,7 @@ extremal edge counts on $n$-vertex graphs:
 
 ## Formalization Notes
 
-- **Off-by-one discrepancy in Equation (1) when $n \not\equiv 2 \pmod{4}$** (`arXiv:2012.10591v1`,
+- **Off-by-one discrepancy in Equation (1) when $n \not\equiv 2 \pmod{4}$** (`arXiv:2012.10591v2`,
   Section 4, Theorem 4.2, lines 502–507 and 544):
   Let $B = \binom{n}{2} - Z = \lceil n/2 \rceil \lfloor n/2 \rfloor$ denote the maximum number of
   bichromatic edges under a friendly vertex labeling on $n \ge 6$ vertices. In Equation (1), the

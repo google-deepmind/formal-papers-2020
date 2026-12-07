@@ -1,5 +1,7 @@
 # Cartesian Difference Categories (`arXiv:2011.12600`)
 
+> This formalization is of v6 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Mario Alvarez-Picallo and Jean-Simon Pacaud Lemay, *Cartesian Difference Categories* (`arXiv:2011.12600`, Logical Methods in Computer Science Vol. 17(3:23), 2021).
 
 All definitions, propositions, lemmas, theorems, corollaries, and examples are formalized inside `namespace Papers.arxiv_2011_12600` on canonical `Mathlib` and `PaperLib` carriers (`CategoryTheory.CartesianMonoidalCategory`, `CategoryTheory.CartesianLeftAdditiveCategory`, `CategoryTheory.CartesianDifferentialCategory`, `CategoryTheory.EuclideanCat`, `SemimoduleCat`, `CategoryTheory.Monad`, `CategoryTheory.Monad.Algebra`, `CategoryTheory.Kleisli`, `CategoryTheory.MonoidalClosed`), proved completely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero external axioms.
@@ -9,7 +11,7 @@ All definitions, propositions, lemmas, theorems, corollaries, and examples are f
 - **Title**: *Cartesian Difference Categories*
 - **Author(s)**: Mario Alvarez-Picallo, Jean-Simon Pacaud Lemay
 - **Copyright**: Copyright © 2021 Mario Alvarez-Picallo, Jean-Simon Pacaud Lemay (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2011.12600 (`arXiv:2011.12600`); DOI: https://doi.org/10.46298/lmcs-17(3:23)2021; Logical Methods in Computer Science, Vol. 17(3:23), 2021 (published 2021-09-07)
+- **Source**: https://arxiv.org/abs/2011.12600 (`arXiv:2011.12600v6`); DOI: https://doi.org/10.46298/lmcs-17(3:23)2021; Logical Methods in Computer Science, Vol. 17(3:23), 2021 (published 2021-09-07)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint/article. No endorsement by or affiliation with the original authors or copyright holders is implied.

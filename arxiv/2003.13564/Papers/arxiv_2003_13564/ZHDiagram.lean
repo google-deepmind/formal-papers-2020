@@ -27,8 +27,9 @@ import Mathlib.Tactic.Ring
 /-!
 # ZH-Calculus Diagrams, Rewrite Rules, Graphical Fourier Transform, and Parallel Edges
 
-This module formalizes Section 2 (`s:ZH-dfn`), Appendix A (`fig:ZH-rules`), Proposition 2.1
-(`prop:fourier-transform`), and Lemma 2.5 (`lem:sv`) of Lemonnier, van de Wetering, and Kissinger,
+This module formalizes Section 2 (`main.tex:295-419`), Appendix A (`Figure 2`,
+`main.tex:1046-1061`), Proposition 2.1 (`main.tex:379-382`), and Lemma 2.5 (`main.tex:411-419`)
+of Lemonnier, van de Wetering, and Kissinger,
 *"Hypergraph Simplification: Linking the Path-sum Approach to the ZH-calculus"*
 (`arXiv:2003.13564`, EPTCS 340.10).
 
@@ -46,15 +47,15 @@ This module formalizes Section 2 (`s:ZH-dfn`), Appendix A (`fig:ZH-rules`), Prop
 
 ## Main results
 
-* Soundness of all 11 standard ZH-calculus rules of Figure 2 (`fig:ZH-rules`):
+* Soundness of all 11 standard ZH-calculus rules of Figure 2 (`main.tex:1046-1061`):
   `(ZS1)`, `(ZS2)`, `(HS1)`, `(HS2)`, `(BA1)`, `(BA2)`, `(M)`, `(U)`, `(I)`, `(A)`, `(O)`,
   plus the derived definitions `(XS)` and `(N)`.
-* `Papers.arxiv_2003_13564.prop_fourier_transform_exp`,
-  `Papers.arxiv_2003_13564.prop_fourier_transform_complex`:
-  the graphical Fourier-transform rule (Proposition 2.1, `prop:fourier-transform`, [KWK19])
+* `Papers.arxiv_2003_13564.ZHDiagram.prop_fourier_transform_exp`,
+  `Papers.arxiv_2003_13564.ZHDiagram.prop_fourier_transform_complex`:
+  the graphical Fourier-transform rule (Proposition 2.1, [KWK19])
   together with the explicit `n = 2` and `n = 3` specializations.
-* `Papers.arxiv_2003_13564.lem_sv`:
-  reduction of multiple parallel edges between a Z-spider and an H-box (Lemma 2.5, `lem:sv`).
+* `Papers.arxiv_2003_13564.ZHDiagram.lem_sv`:
+  reduction of multiple parallel edges between a Z-spider and an H-box (Lemma 2.5).
 -/
 
 public section
@@ -178,7 +179,7 @@ noncomputable abbrev notMatrix : Matrix (BitString 1) (BitString 1) ℂ :=
   hBoxMatrix m n (Complex.exp (Complex.I * α))
 
 /-- Phase Z-spider $Z_m^n(\alpha) = \ket{0^n}\bra{0^m} + e^{i\alpha}\ket{1^n}\bra{1^m}$
-(`main.tex:372`, `eq:phase-spider-dfn`). -/
+(Eq. (1), `main.tex:371-372`). -/
 @[expose] noncomputable def phaseZSpiderMatrix (m n : ℕ) (α : ℝ) :
     Matrix (BitString n) (BitString m) ℂ :=
   fun y x ↦
@@ -186,7 +187,7 @@ noncomputable abbrev notMatrix : Matrix (BitString 1) (BitString 1) ℂ :=
       (if (∀ i : Fin m, x i = true) ∧ (∀ j : Fin n, y j = true) then
         Complex.exp (Complex.I * α) else 0)
 
-/-- Phase X-spider $X_m^n(\alpha)$ (`main.tex:372`, `eq:phase-spider-dfn`). -/
+/-- Phase X-spider $X_m^n(\alpha)$ (Eq. (1), `main.tex:371-372`). -/
 @[expose] noncomputable def phaseXSpiderMatrix (m n : ℕ) (α : ℝ) :
     Matrix (BitString n) (BitString m) ℂ :=
   fun y x ↦
@@ -194,7 +195,7 @@ noncomputable abbrev notMatrix : Matrix (BitString 1) (BitString 1) ℂ :=
       powBit (Complex.exp (Complex.I * α)) b *
         (∏ i : Fin m, negOneBit (x i && b)) * (∏ j : Fin n, negOneBit (y j && b))
 
-/-- Disconnect box from [KWK19] (`main.tex:376`, `eq:disconnect-box`):
+/-- Disconnect box from [KWK19] (Eq. (2), `main.tex:375-376`):
 identity wire when `b = true`, and $\ket{1}(\bra{0}+\bra{1})$ (disconnecting a Z-spider from an
 H-box leg) when `b = false`. -/
 @[expose] def disconnectBoxMatrix (b : Bool) : Matrix (BitString 1) (BitString 1) ℂ :=
@@ -750,7 +751,7 @@ theorem eval_idWireDiag : idWireDiag.eval = (1 : Matrix (BitString 1) (BitString
   rw [hsum]
   cases x 0 <;> cases y 0 <;> simp
 
-/-! ### Figure 2 (`fig:ZH-rules`): Soundness of All 11 Standard ZH-Calculus Rules -/
+/-! ### Figure 2 (`main.tex:1046-1061`): Soundness of All 11 Standard ZH-Calculus Rules -/
 
 private theorem zSpider_fuse_arith {P0 P1 Q0 Q1 : Prop} [Decidable P0] [Decidable P1]
     [Decidable Q0] [Decidable Q1] (h01 : P0 → ¬P1) (h02 : P0 → ¬Q1) (h12 : P1 → ¬Q0) :
@@ -759,7 +760,7 @@ private theorem zSpider_fuse_arith {P0 P1 Q0 Q1 : Prop} [Decidable P0] [Decidabl
     (if P0 ∧ Q0 then 1 else 0) + (if P1 ∧ Q1 then 1 else 0) := by
   by_cases p0 : P0 <;> by_cases p1 : P1 <;> by_cases q0 : Q0 <;> by_cases q1 : Q1 <;> simp_all
 
-/-- Rule `(ZS1)` (Z-spider fusion, `fig:ZH-rules`): two Z-spiders connected by `k ≥ 1` parallel
+/-- Rule `(ZS1)` (Z-spider fusion, Figure 2): two Z-spiders connected by `k ≥ 1` parallel
 wires fuse into a single Z-spider. -/
 theorem zh_rule_ZS1 {m₁ n₁ m₂ n₂ k : ℕ} (hk : 1 ≤ k) :
     ({ numWires := m₁ + n₁ + m₂ + n₂ + k
@@ -948,11 +949,11 @@ theorem zh_rule_ZS1 {m₁ n₁ m₂ n₂ k : ℕ} (hk : 1 ≤ k) :
   · exact hsum_single false _
   · exact hsum_single true _
 
-/-- Rule `(ZS2)` (`fig:ZH-rules`): a 1-to-1 Z-spider equals an identity wire. -/
+/-- Rule `(ZS2)` (Figure 2): a 1-to-1 Z-spider equals an identity wire. -/
 theorem zh_rule_ZS2 : (zSpiderDiag 1 1).eval = idWireDiag.eval := by
   rw [eval_zSpiderDiag, eval_idWireDiag, zSpiderMatrix_one_one]
 
-/-- Rule `(HS1)` (H-box fusion, `fig:ZH-rules`): an unlabeled H-box connected via a 2-legged
+/-- Rule `(HS1)` (H-box fusion, Figure 2): an unlabeled H-box connected via a 2-legged
 unlabeled H-box to an $a$-labelled H-box equals `2` times a single $a$-labelled H-box. -/
 theorem zh_rule_HS1 (m n : ℕ) (a : ℂ) :
     ((hBoxDiag m 1 (-1)).comp ((hBoxDiag 1 1 (-1)).comp (hBoxDiag 1 n a))).eval =
@@ -982,12 +983,12 @@ theorem zh_rule_HS1 (m n : ℕ) (a : ℂ) :
   by_cases hx : ∀ i : Fin m, x i = true <;> by_cases hy : ∀ j : Fin n, y j = true <;>
     simp [hx, hy] <;> ring
 
-/-- Rule `(HS2)` (`fig:ZH-rules`): two unlabeled H-boxes in series cancel up to scalar `2`. -/
+/-- Rule `(HS2)` (Figure 2): two unlabeled H-boxes in series cancel up to scalar `2`. -/
 theorem zh_rule_HS2 :
     ((hBoxDiag 1 1 (-1)).comp (hBoxDiag 1 1 (-1))).eval = (2 : ℂ) • idWireDiag.eval := by
   rw [eval_comp, eval_hBoxDiag, eval_idWireDiag, hBoxMatrix_neg_one_mul_self]
 
-/-- Rule `(BA1)` (ZX-bialgebra, `fig:ZH-rules`): $Z_1^n \circ X_m^1$ equals the complete
+/-- Rule `(BA1)` (ZX-bialgebra, Figure 2): $Z_1^n \circ X_m^1$ equals the complete
 bipartite diagram of $m$ Z-spiders and $n$ X-spiders. -/
 theorem zh_rule_BA1 (m n : ℕ) :
     (zSpiderMatrix 1 n * xSpiderMatrix m 1) =
@@ -1026,7 +1027,7 @@ theorem zh_rule_BA1 (m n : ℕ) :
       symm
       exact Finset.prod_eq_zero (Finset.mem_univ j) (by simp [hj])
 
-/-- Rule `(BA2)` (ZH-bialgebra, `fig:ZH-rules`): $H_1^n(-1) \circ X_m^1$ equals the complete
+/-- Rule `(BA2)` (ZH-bialgebra, Figure 2): $H_1^n(-1) \circ X_m^1$ equals the complete
 bipartite diagram of $m$ unlabeled H-boxes and $n$ Z-spiders. -/
 theorem zh_rule_BA2 (m n : ℕ) :
     (hBoxMatrix 1 n (-1) * xSpiderMatrix m 1) =
@@ -1051,7 +1052,7 @@ theorem zh_rule_BA2 (m n : ℕ) :
   · simp only [hy, and_false, ↓reduceIte, Finset.prod_const_one]
     cases BoolPoly.boolXorFin x <;> simp
 
-/-- Rule `(M)` (Multiply rule, `fig:ZH-rules`): two H-boxes on the exact same set of wires fuse
+/-- Rule `(M)` (Multiply rule, Figure 2): two H-boxes on the exact same set of wires fuse
 by multiplying their labels `a` and `b`. -/
 theorem zh_rule_M (w : ℕ) (legs : List (Fin w)) (a b : ℂ) (assign : BitString w) :
     (ZHNode.hBox a legs).weight assign * (ZHNode.hBox b legs).weight assign =
@@ -1059,14 +1060,14 @@ theorem zh_rule_M (w : ℕ) (legs : List (Fin w)) (a b : ℂ) (assign : BitStrin
   simp only [ZHNode.weight]
   split_ifs <;> simp
 
-/-- Rule `(U)` (Unit rule, `fig:ZH-rules`): an H-box with label `1` disconnects into arity-1
+/-- Rule `(U)` (Unit rule, Figure 2): an H-box with label `1` disconnects into arity-1
 Z-spiders. -/
 theorem zh_rule_U (m n : ℕ) :
     hBoxMatrix m n 1 = fun _ _ ↦ (1 : ℂ) := by
   ext y x
   simp [hBoxMatrix]
 
-/-- Rule `(I)` (Intro rule, `fig:ZH-rules`): plugging $\ket{1}$ into a leg of an $a$-labelled
+/-- Rule `(I)` (Intro rule, Figure 2): plugging $\ket{1}$ into a leg of an $a$-labelled
 H-box yields an $a$-labelled H-box on the remaining legs. -/
 theorem zh_rule_I_one (m n : ℕ) (a : ℂ) (y : BitString n) (x : BitString m) :
     hBoxMatrix (m + 1) n a y (Fin.snoc (α := fun _ ↦ Bool) x true) = hBoxMatrix m n a y x := by
@@ -1087,7 +1088,7 @@ theorem zh_rule_I_zero (m n : ℕ) (a : ℂ) (y : BitString n) (x : BitString m)
     simp [Fin.snoc_last] at this
   simp [hne]
 
-/-- Rule `(A)` (Average rule, `fig:ZH-rules`): averaging an $a$-box and a $b$-box over an
+/-- Rule `(A)` (Average rule, Figure 2): averaging an $a$-box and a $b$-box over an
 internal Boolean control wire yields `2` times an $((a + b) / 2)$-box. -/
 theorem zh_rule_A (a b : ℂ) (y : BitString 1) (x : BitString 0) :
     (∑ z : Bool,
@@ -1096,7 +1097,7 @@ theorem zh_rule_A (a b : ℂ) (y : BitString 1) (x : BitString 0) :
   simp only [Fintype.sum_bool, hBoxMatrix, Fin.forall_fin_one]
   cases y 0 <;> simp <;> ring
 
-/-- Rule `(O)` (Ortho rule, `fig:ZH-rules`): connecting an $a$-box and a $b$-box through a
+/-- Rule `(O)` (Ortho rule, Figure 2): connecting an $a$-box and a $b$-box through a
 2-legged `0`-box (killing $\ket{11}$) and an XOR spider $X_2^1$ yields an $(a + b)$-box. -/
 theorem zh_rule_O (a b : ℂ) (y : BitString 1) (x : BitString 0) :
     (∑ u : Bool, ∑ v : Bool,
@@ -1106,7 +1107,7 @@ theorem zh_rule_O (a b : ℂ) (y : BitString 1) (x : BitString 0) :
   simp only [Fintype.sum_bool, hBoxMatrix, Fin.forall_fin_one]
   cases y 0 <;> simp [powBit]
 
-/-! ### Proposition 2.1 (`prop:fourier-transform`): Graphical Fourier Transform ([KWK19]) -/
+/-! ### Proposition 2.1 (`main.tex:379-389`): Graphical Fourier Transform ([KWK19]) -/
 
 /-- The Fourier-transform exponent multiplier
 $\chi(\lambda, \mathbf{b}) = \lambda^{(-2)^{\lvert\mathbf{b}\rvert - 1}}$
@@ -1131,7 +1132,7 @@ theorem chiComplex_exp (α : ℝ) {n : ℕ} (b : BitString n) :
   congr 1
   ring
 
-/-- Left-hand side ZH-diagram of Proposition 2.1 (`prop:fourier-transform`):
+/-- Left-hand side ZH-diagram of Proposition 2.1 (`main.tex:379-382`):
 `n` input wires connected to a grey spider $X_n^1$ plugged into a 1-legged H-box of label `a`. -/
 @[expose] def fourierLHS (n : ℕ) (a : ℂ) : ZHDiagram n 0 where
   numWires := n + 1
@@ -1142,7 +1143,7 @@ theorem chiComplex_exp (α : ℝ) {n : ℕ} (b : BitString n) :
     .hBox a [Fin.last n]
   ]
 
-/-- Right-hand side ZH-diagram of Proposition 2.1 (`prop:fourier-transform`):
+/-- Right-hand side ZH-diagram of Proposition 2.1 (`main.tex:379-382`):
 for every non-zero bitstring $\mathbf{b} \in \mathbb{B}^n_*$, an H-box with label `label b`
 connected to the input wires `i` where `b i = true` (representing the disconnect boxes $b_i$). -/
 @[expose] noncomputable def fourierRHS (n : ℕ) (label : BitString n → ℂ) : ZHDiagram n 0 where
@@ -1234,7 +1235,7 @@ private theorem eval_fourierRHS (n : ℕ) (label : BitString n → ℂ) (y : Bit
   simp only [Function.comp_apply, ZHNode.weight, powBit, List.mem_filter, List.mem_finRange,
     true_and, decide_eq_true_eq]
 
-/-- Proposition 2.1 (`prop:fourier-transform`, `main.tex:379-382`, [KWK19]):
+/-- Proposition 2.1 (`main.tex:379-382`, [KWK19]):
 the graphical Fourier-transform rule holds for exponentiated H-boxes with arbitrary real phase
 $\alpha \in \mathbb{R}$. -/
 theorem prop_fourier_transform_exp (n : ℕ) (α : ℝ) :
@@ -1269,7 +1270,7 @@ theorem prop_fourier_transform_exp (n : ℕ) (α : ℝ) :
     rw [hd, powBit_false]
     simp
 
-/-- Remark after Proposition 2.1 (`main.tex:386-389`):
+/-- Remark 2.2 after Proposition 2.1 (`main.tex:386-389`):
 the graphical Fourier-transform rule holds for regular H-boxes with any nonzero complex label
 $a \in \mathbb{C}^\times$. -/
 theorem prop_fourier_transform_complex (n : ℕ) {a : ℂ} (ha : a ≠ 0) :
@@ -1336,10 +1337,11 @@ theorem fourier_transform_three_eval (α : ℝ) (y : BitString 0) (x : BitString
       -(Complex.I * (2 * (α : ℂ))) + Complex.I * (4 * (α : ℂ)) = Complex.I * (α : ℂ) := by ring
   cases x 0 <;> cases x 1 <;> cases x 2 <;> simp [powBit, ← Complex.exp_add, h0, h1]
 
-/-! ### Lemma 2.5 (`lem:sv`): Reduction of Parallel Edges Between an H-Box and a Z-Spider -/
+/-! ### Lemma 2.5 (`main.tex:411-419`): Reduction of Parallel Edges Between an H-Box and a
+Z-Spider -/
 
 /-- Diagram with a Z-spider (`m` external legs) connected to an $a$-labelled H-box (`n` external
-legs) by `k` parallel internal wires (`main.tex:411-416`, Eq. `eq:sv`). -/
+legs) by `k` parallel internal wires (Lemma 2.5, `main.tex:411-416`). -/
 @[expose] def parallelEdgesDiag (m n k : ℕ) (a : ℂ) : ZHDiagram m n where
   numWires := m + n + k
   inWire := fun i ↦ ⟨i.val, by omega⟩
@@ -1357,7 +1359,7 @@ private theorem sv_arith {P0 P1 H : Prop} [Decidable P0] [Decidable P1] [Decidab
     (if P0 then 1 else 0) + (if P1 then if H then a else 1 else 0) := by
   by_cases p0 : P0 <;> by_cases p1 : P1 <;> by_cases h : H <;> simp_all
 
-/-- Lemma 2.5 (`lem:sv`, `eq:sv`, `main.tex:411-419`):
+/-- Lemma 2.5 (`main.tex:411-419`):
 multiple parallel edges (`k ≥ 1`) between an H-box and a Z-spider reduce to a single edge. -/
 theorem lem_sv (m n k : ℕ) (hk : 1 ≤ k) (a : ℂ) :
     (parallelEdgesDiag m n k a).eval = (parallelEdgesDiag m n 1 a).eval := by

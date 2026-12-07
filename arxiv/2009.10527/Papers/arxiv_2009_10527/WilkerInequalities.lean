@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yogesh J. Bagul, Ramkrishna M. Dhaigude,
    Barkat A. Bhayo, Vinay M. Raut, "Wilker and Huygens type inequalities for mixed
-   trigonometric-hyperbolic functions", arXiv:2009.10527 (v1), https://arxiv.org/abs/2009.10527v1,
+   trigonometric-hyperbolic functions", arXiv:2009.10527 (v2), https://arxiv.org/abs/2009.10527v2,
    DOI: https://doi.org/10.32513/tmj/19322008134. Original paper copyright (c) 2020 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -22,7 +22,7 @@ import PaperLib.Analysis.Calculus.MonotoneRatio.BernoulliSeries
 This module formalizes Theorems 1 and 2, the remark after Theorem 2, and Corollaries 1 and 2 from
 Yogesh J. Bagul, Ramkrishna M. Dhaigude, Barkat A. Bhayo, and Vinay M. Raut,
 *Wilker and Huygens type inequalities for mixed trigonometric-hyperbolic functions*
-(`arXiv:2009.10527v1`, Section 3):
+(`arXiv:2009.10527v2`, Section 3):
 
 * `wilker_mixed_thm1_left`, `wilker_mixed_thm1_right`, and `wilker_mixed_thm1`: Theorem 1
   (`2 - x^2 / 2 < x / sin x + (tanh x / x)^2 < 2 < 2 + x^4 / 180 < (sin x / x)^2 + x / tanh x`);

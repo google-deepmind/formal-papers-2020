@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2009.06955"
     source_category: "arxiv"
     arxiv: "2009.06955"
+    arxiv_version: "v1"
     submitted_date: "2020-09-15"
 
 classification:

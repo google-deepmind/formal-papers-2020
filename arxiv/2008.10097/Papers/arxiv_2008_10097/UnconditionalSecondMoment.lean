@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yihong Wu, Jiaming Xu, Sophie H. Yu,
-   "Testing correlation of unlabeled random graphs", arXiv:2008.10097 (v4),
-   https://arxiv.org/abs/2008.10097v4, DOI: https://doi.org/10.1214/22-aap1786. Original paper
+   "Testing correlation of unlabeled random graphs", arXiv:2008.10097 (v2),
+   https://arxiv.org/abs/2008.10097v2, DOI: https://doi.org/10.1214/22-aap1786. Original paper
    copyright (c) 2023 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ import TauCeti.Probability.Distributions.Poisson.Basic
 
 This module formalizes Section 3 and Appendix A.2 of *Testing Correlation of Unlabeled Random
 Graphs* (Wu, Xu,
-Yu, `arXiv:2008.10097v4`):
+Yu, `arXiv:2008.10097v2`):
 
 1. Cycle-count bridge & relabeling (`nodeOrbitCount_eq_cycleCount`, `prodRelabelGraphEquiv`).
 2. Orbit second-moment formulas (`eq:secondwm`, `eq:seconder`, `eq:1lower2`, `eq:2lower2`,

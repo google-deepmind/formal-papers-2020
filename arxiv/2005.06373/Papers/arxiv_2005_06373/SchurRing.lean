@@ -2,11 +2,10 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joseph Keller, Andrew Misseldine, Max
-   Sullivan, "Counting Schur Rings over Cyclic Groups of Semi-prime Order", arXiv:2005.06373,
-   https://arxiv.org/abs/2005.06373, DOI: https://doi.org/10.65908/gja.2026.8416.1028. Original
-   paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
-   (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
-   https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
+   Sullivan, "Counting Schur Rings over Cyclic Groups of Semiprime Order", arXiv:2005.06373v2,
+   https://arxiv.org/abs/2005.06373. Original paper copyright (c) 2020 the author(s), licensed
+   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
+   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
@@ -19,7 +18,7 @@ public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
 This module formalizes the foundational definitions and basic constructions for Schur rings over
 finite groups from Sections 1 and 2 of Keller, Misseldine, and Sullivan,
-*Counting Schur Rings over Cyclic Groups of Semi-prime Order* (`arXiv:2005.06373`):
+*Counting Schur Rings over Cyclic Groups of Semiprime Order* (`arXiv:2005.06373v2`):
 
 1. **Pointwise inversion and Schur rings**: `invSet` defines $C^* = \{x^{-1} \mid x \in C\}$, and
    `SchurRing G` models a Schur ring $\mathfrak{S}$ over a finite group `G` via its partition
@@ -59,7 +58,7 @@ finite groups from Sections 1 and 2 of Keller, Misseldine, and Sullivan,
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2005.06373`):
+* `main.tex` (`arXiv:2005.06373v2`):
   - Section 1: `invSet`, `SchurRing`, `schurRingCount`.
   - Section 2: `SchurRing.IsSubgroup`, `SchurRing.subring`,
     `SchurRing.IsPrimitive`, `SchurRing.automorphic`, `SchurRing.discrete`,

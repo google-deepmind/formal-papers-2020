@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tobias Friedrich, Andreas Göbel, Martin S.
    Krejca, Marcus Pappik, "Polymer Dynamics via Cliques: New Conditions for Approximations",
-   arXiv:2007.08293, https://arxiv.org/abs/2007.08293, DOI:
+   arXiv:2007.08293v4, https://arxiv.org/abs/2007.08293, DOI:
    https://doi.org/10.1016/j.tcs.2022.11.035. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -16,7 +16,6 @@ public import Mathlib.Basic.Real.Basic
 public import Papers.arxiv_2007_08293.Defs
 public import Papers.arxiv_2007_08293.ExpanderPolymers
 
-import all Papers.arxiv_2007_08293.Defs
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -27,8 +26,8 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 Verification of the polymer-dynamics clique cover, size function, strong polymer mixing condition
 (`SatisfiesSPMC`), and clique truncation condition (`SatisfiesCTC`) for `hcPolymerModel` in the
-proof of `thm:hc_appx` (`appendix.tex:815-860`) of *Polymer Dynamics via Cliques: New Conditions
-for Approximations* (`arXiv:2007.08293`), proved under standard Lean axioms.
+proof of Proposition 27 (`content/appendix.tex:815-860`) of *Polymer Dynamics via Cliques: New
+Conditions for Approximations* (`arXiv:2007.08293v4`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -39,7 +38,7 @@ for Approximations* (`arXiv:2007.08293`), proved under standard Lean axioms.
 
 ## Source correspondence
 
-- `content/appendix.tex`: lines 815–860 (`thm:hc_appx`).
+- `content/appendix.tex`: lines 815–860 (Proposition 27).
 
 ## Formalization Notes
 
@@ -67,7 +66,8 @@ noncomputable def hcCliqueCover {V : Type*} [Fintype V] [DecidableEq V]
     rw [isPolymerClique_iff]
     intro γ hγ γ' hγ'
     rw [hcPolymerModel_incompat]
-    exact ⟨(side.equivFin.symm i).1, hγ, (side.equivFin.symm i).1, hγ', by simp⟩
+    exact (hcIncompat_iff G γ γ').mpr
+      ⟨(side.equivFin.symm i).1, hγ, (side.equivFin.symm i).1, hγ', by simp⟩
   cover γ := by
     obtain ⟨u, hu⟩ := γ.nonempty
     refine ⟨side.equivFin ⟨u, γ.subset hu⟩, ?_⟩
@@ -380,6 +380,7 @@ theorem hcPolymerModel_satisfiesSPMC {V : Type*} [Fintype V] [DecidableEq V]
     let e : {γ' : hcPolymer G side // (hcPolymerModel G side hs hlam_pos).incompat γ' γ} ≃
         {γ' : hcPolymer G side // hcIncompat G γ' γ} :=
       Equiv.subtypeEquivRight fun γ' ↦ hcPolymerModel_incompat G side hs hlam_pos γ' γ
+    simp only [hcSizeFunction_apply, hcPolymerModel_weight]
     exact e.tsum_eq (fun γ' ↦ (γ'.1.val.card : ℝ) * hcWeight G lam γ'.1)
   rw [htsum_inc]
   rw [tsum_fintype]
@@ -397,7 +398,7 @@ theorem hcPolymerModel_satisfiesSPMC {V : Type*} [Fintype V] [DecidableEq V]
   have hsub_inc : Finset.univ.filter (fun γ' : hcPolymer G side ↦ hcIncompat G γ' γ) ⊆
       U.biUnion fun u ↦ Finset.univ.filter (fun γ' : hcPolymer G side ↦ u ∈ γ'.val) := by
     intro γ' hγ'
-    obtain ⟨w, hw', v, hv, hed⟩ := (Finset.mem_filter.mp hγ').2
+    obtain ⟨w, hw', v, hv, hed⟩ := (hcIncompat_iff G γ' γ).mp (Finset.mem_filter.mp hγ').2
     refine Finset.mem_biUnion.mpr ⟨w, Finset.mem_biUnion.mpr ⟨v, hv, ?_⟩,
       Finset.mem_filter.mpr ⟨Finset.mem_univ _, hw'⟩⟩
     have hed' : (G.graphPower 2).edist v w ≤ 1 := by rwa [SimpleGraph.edist_comm]
@@ -647,8 +648,24 @@ theorem hcPolymerModel_satisfiesCTC {V : Type*} [Fintype V] [DecidableEq V]
       rw [show (0.2 : ℝ) * (5 * Real.log y) = Real.log y by ring, Real.exp_log hy],
     fun x ↦ by rw [Real.log_exp]; ring, one_pos, Summable.of_finite, ?_⟩
   let u : V := (side.equivFin.symm i).1
-  change ∑' γ : {γ : hcPolymer G side // u ∈ γ.val},
-      Real.exp (0.2 * (γ.1.val.card : ℝ)) * hcWeight G lam γ.1 ≤ 1
+  let e : ((hcCliqueCover G side hs hlam_pos).clique i) ≃ {γ : hcPolymer G side // u ∈ γ.val} :=
+    Equiv.subtypeEquivRight fun γ ↦ mem_hcCliqueCover_clique G side hs hlam_pos i γ
+  have htsum_eq' :
+      (∑' γ : ((hcCliqueCover G side hs hlam_pos).clique i),
+          Real.exp (0.2 * (hcSizeFunction G side).toFun γ.1) *
+            (hcPolymerModel G side hs hlam_pos).weight γ.1) =
+        ∑' γ : {γ : hcPolymer G side // u ∈ γ.val},
+          Real.exp (0.2 * (γ.1.val.card : ℝ)) * hcWeight G lam γ.1 := by
+    have hcoeff :
+        (fun γ : ((hcCliqueCover G side hs hlam_pos).clique i) ↦
+            Real.exp (0.2 * (hcSizeFunction G side).toFun γ.1) *
+              (hcPolymerModel G side hs hlam_pos).weight γ.1) =
+          fun γ ↦ Real.exp (0.2 * (γ.1.val.card : ℝ)) * hcWeight G lam γ.1 := by
+      funext γ
+      simp [hcSizeFunction_apply, hcPolymerModel_weight]
+    rw [hcoeff]
+    exact e.tsum_eq (fun γ ↦ Real.exp (0.2 * (γ.1.val.card : ℝ)) * hcWeight G lam γ.1)
+  rw [htsum_eq']
   rw [tsum_fintype]
   have htsum_eq :
       ∑ γ : {γ : hcPolymer G side // u ∈ γ.val},

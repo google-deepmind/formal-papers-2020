@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Walter D. van Suijlekom, "Gromov-Hausdorff
-   convergence of state spaces for spectral truncations", arXiv:2005.08544v1,
-   https://arxiv.org/abs/2005.08544v1, DOI: https://doi.org/10.1016/j.geomphys.2020.104075.
+   convergence of state spaces for spectral truncations", arXiv:2005.08544v2,
+   https://arxiv.org/abs/2005.08544v2, DOI: https://doi.org/10.1016/j.geomphys.2020.104075.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -30,7 +30,7 @@ import TauCeti.RepresentationTheory.SU2.ConjugacyClasses
 
 This module develops the `SU(2)` harmonic-analysis estimates needed for Lemma 23
 (`lma:est-T`, based on Rieffel's theorem on `SU(2)`) in Section 3.3 of Walter D. van Suijlekom,
-*Gromov--Hausdorff convergence of state spaces for spectral truncations* (`arXiv:2005.08544v1`):
+*Gromov--Hausdorff convergence of state spaces for spectral truncations* (`arXiv:2005.08544v2`):
 
 - Block-matrix commutator bounds `‖[L_{jk}, T]‖ ≤ ‖[D_{d+1}, T]‖` and the conjugation Lipschitz
   bound `‖α_g(T) - T‖ ≤ 2√3 · θ(g) · L_d(T)` in terms of the `SO(3)` rotation half-angle `so3Angle`;

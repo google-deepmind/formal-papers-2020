@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hardeep Bassi, Richard Yim, Rohith
    Kodukula, Joshua Vendrow, Cherlin Zhu, Hanbaek Lyu, "Learning to predict synchronization of
-   coupled oscillators on randomly generated graphs", arXiv:2012.14048 (arXiv:2012.14048v1),
+   coupled oscillators on randomly generated graphs", arXiv:2012.14048 (arXiv:2012.14048v3),
    https://arxiv.org/abs/2012.14048. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -43,7 +43,7 @@ the shared coupled-oscillator theories (`Kuramoto`, `Firefly`, `PhaseConfig`), t
 Greenberg–Hastings model (`GreenbergHastings`, `GreenbergHastingsExtinction`), and the
 baseline/ensemble predictors (`PredictionAndRandomGraphs`) to the concentration-principle and
 illustrative-topology results in Bassi, Yim, Kodukula, Vendrow, Zhu, and Lyu, *Learning to predict
-synchronization of coupled oscillators on randomly generated graphs* (`arXiv:2012.14048v1`):
+synchronization of coupled oscillators on randomly generated graphs* (`arXiv:2012.14048v3`):
 
 1. **Concentration Principles & Concrete Baseline Instantiations (`arxiv.tex`, lines 232–244)**:
    - Continuous-time Kuramoto ($K > 0$, `concentrationPrinciple_kuramotoFlow`), discrete

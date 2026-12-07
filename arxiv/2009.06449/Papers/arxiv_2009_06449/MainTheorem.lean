@@ -686,7 +686,8 @@ theorem theorem_3_1_uniqueness {Ω : Type*} {mΩ : MeasurableSpace Ω} {n : ℕ}
     (integral_eq_zero_iff_of_nonneg (fun _ ↦ sq_nonneg _) hsub_lp.norm.integrable_sq).mp hut
   exact hae_norm_sq.mono fun ω hω ↦ sub_eq_zero.mp (norm_eq_zero.mp (sq_eq_zero_iff.mp hω))
 
-/-- **Theorem 3.1 — Sample-path indistinguishability on `[0, T]`** for right-continuous solutions:
+/-- **Theorem 3.1 — Sample-path indistinguishability on `[0, T]`** (`main.tex` lines 297–298,
+531–536) for right-continuous solutions:
 if two strong solutions `x, y` of Eq. (1) on `[0, T]` have `P`-almost surely right-continuous sample
 paths on `[0, T)`, then `P`-almost surely `∀ t ≤ T, x t ω = y t ω`. -/
 theorem theorem_3_1_uniqueness_indist_of_rightContinuous

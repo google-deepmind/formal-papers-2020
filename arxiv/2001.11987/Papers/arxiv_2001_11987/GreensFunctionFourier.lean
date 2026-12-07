@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: J. A. Grzesik, "How $Not$ to Compute a
-   Fourier Transform", arXiv:2001.11987 (v1), https://arxiv.org/abs/2001.11987. Original paper
+   Fourier Transform", arXiv:2001.11987 (v4), https://arxiv.org/abs/2001.11987. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -32,7 +32,7 @@ import TauCeti.Analysis.SpecialFunctions.Gaussian.Basic
 # Section 4 (Part 2): 1D Fourier Transform `G̃(w, y)` and Reduced 1D PDE (Eqs. (21)–(22))
 
 Formalization of Part 2 of Section 4 (Equations (21)–(22)) of *How Not to Compute a Fourier
-Transform* (`arXiv:2001.11987v1`), establishing:
+Transform* (`arXiv:2001.11987v4`), establishing:
 
 1. **Integrability, Uniform Boundedness, and Continuity (Eq. (21))**:
    for `Im k < 0` and `StripDomain k w`, `helmholtzGreen1DFourier k w` admits a uniform
@@ -47,7 +47,7 @@ Parts 3–4 of Section 4 (Equations (23)–(24)) are proved in
 
 ## Source correspondence
 
-* `arXiv:2001.11987v1`, Section 4, Equations (21)–(22).
+* `arXiv:2001.11987v4`, Section 4, Equations (21)–(22).
 -/
 
 public section

@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2011.04832"
     source_category: "arxiv"
     arxiv: "2011.04832"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2020-11-09"
     updated_date: "2021-02-12"
     venue: "arXiv cs.LG (2020)"

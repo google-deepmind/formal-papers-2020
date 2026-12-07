@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 David Conlon, Cosmin Pohoata, and Dmitriy Zakharov, "Random multilinear maps and the Erdős box
-problem", arXiv:2011.09024 (v3), https://arxiv.org/abs/2011.09024. Original paper copyright (c)
+problem", arXiv:2011.09024 (v2), https://arxiv.org/abs/2011.09024. Original paper copyright (c)
 2020 D. Conlon, C. Pohoata, and D. Zakharov, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,12 +17,12 @@ public import Papers.arxiv_2011_09024.MainTheorem
 import Mathlib.Data.ZMod.Basic
 
 /-!
-# Comparisons, Deletion Bound, and Gunderson–Rödl–Sidorenko Bound (`arXiv:2011.09024v3`)
+# Comparisons, Deletion Bound, and Gunderson–Rödl–Sidorenko Bound (`arXiv:2011.09024v2`)
 
 Formalization of the background extremal bounds, probabilistic deletion lower bound, and
 Gunderson–Rödl–Sidorenko comparison from Section 1 of David Conlon, Cosmin Pohoata, and Dmitriy
 Zakharov, *Random multilinear maps and the Erdős box problem*
-(`pohoata2021_v3.tex`, `arXiv:2011.09024v3`):
+(`pohoata2021_v3.tex`, `arXiv:2011.09024v2`):
 
 1. **Erdős upper bounds (Eqs. (1)–(2)), `d = 2` tight order, and deletion bound (Eq. (3))**:
    - `rpow_singleTuranNumber_completeMultipartite_isBigO`:
@@ -63,7 +63,7 @@ Zakharov, *Random multilinear maps and the Erdős box problem*
 
 ## Source correspondence
 
-- `pohoata2021_v3.tex` (`arXiv:2011.09024v3`):
+- `pohoata2021_v3.tex` (`arXiv:2011.09024v2`):
   - Section 1 (`lines 115–127, 162`, Eqs. (1)–(3)):
     `rpow_singleTuranNumber_completeMultipartite_isBigO`,
     `rpow_singleTuranNumber_boxHypergraph_isBigO`, `singleTuranNumber_boxHypergraph_two_isTheta`,

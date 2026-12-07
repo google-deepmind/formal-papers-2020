@@ -30,15 +30,18 @@ import TauCeti.Geometry.Symplectic.Manifold.Opens
 # Integrable Potentials, Clairaut Duals, and Quadratic Killing Symmetries
 
 Section 3.1 of *New cosmological solutions in hybrid metric-Palatini gravity from dynamical
-symmetries* (`arXiv:2011.05615v1`, `Eqs. (22)`–`(29)`), under standard Lean axioms:
+symmetries* (`arXiv:2011.05615v2`, `Eqs. (15)`–`(29)`, `fl.03`, `fl.04`, `LB.06`–`LB.19`), under
+standard Lean axioms:
 
-1. **Potentials (`Eqs. (22)`–`(25)`)**: `potentialA`–`potentialD`, `C^∞` smoothness on `(0, ∞)`,
-   and derivatives.
-2. **Clairaut duals**: `clairautFA`, `clairautFB`, `clairautFC_V1Zero` (repaired `2 / (27 V₀^2)`
-   and exponent `3 / 2`), `clairautFC_V0Zero`, `clairautFD_V1Zero`.
-3. **Quadratic Killing tensors (`Eqs. (26)`–`(29)`)**: `killingTensorA`–`D`,
+1. **Potentials (`Eqs. (22)`–`(25)`, `LB.11`–`LB.14`)**: `potentialA`–`potentialD`, `C^∞`
+   smoothness on `(0, ∞)`, and derivatives.
+2. **Clairaut duals**: `clairautFA`, `clairautFB`, `clairautFCV1Zero` (repaired `2 / (27 V₀^2)`
+   and exponent `3 / 2`), `clairautFCV0Zero`, `clairautFDV1Zero`.
+3. **Quadratic Killing tensors (`Eqs. (15)`–`(21)`, `(26)`–`(29)`, `fl.03`, `fl.04`,
+   `LB.06`, `LB.07`, `LB.08`, `LB.09`, `LB.10`, `LB.16`–`LB.19`)**: `killingTensorA`–`D`,
    `killingPotentialA`–`D` (`a^5` restored in `Φ_D`), `conservedPhiA`–`D`,
-   `IsQuadraticKillingTensorOn`, `IsKillingPotentialPairOn`, and Euler–Lagrange conservation.
+   `IsQuadraticKillingTensorOn`, `IsKillingPotentialPairOn`, and Euler–Lagrange conservation via
+   `PaperLib.Analysis.Variational.DynamicalNoether`.
 4. **Liouville integrability**: `phasePhiA`–`D`, vanishing Poisson brackets, and
    `TauCeti.SmoothTwoForm.IsIntegrableSystem` on `hybridPhaseDomain` for all four potentials.
 -/
@@ -52,17 +55,17 @@ open scoped ContDiff Manifold
 
 /-! ### 1. Four Integrable Potentials (`Eqs. (22)`–`(25)`) -/
 
-/-- Potential `V_A(φ) = V₀ (1 + φ)^2` (`Eq. (22)`). -/
+/-- Potential `V_A(φ) = V₀ (1 + φ)^2` (`Eq. (22)`, `LB.11`). -/
 def potentialA (V₀ φ : ℝ) : ℝ := V₀ * (1 + φ) ^ 2
 theorem potentialA_def (V₀ : ℝ) : potentialA V₀ = fun φ ↦ V₀ * (1 + φ) ^ 2 := by rfl
 @[simp] theorem potentialA_apply (V₀ φ : ℝ) : potentialA V₀ φ = V₀ * (1 + φ) ^ 2 := by rfl
 
-/-- Potential `V_B(φ) = V₀ + V₁ φ^2` (`Eq. (23)`). -/
+/-- Potential `V_B(φ) = V₀ + V₁ φ^2` (`Eq. (23)`, `LB.12`). -/
 def potentialB (V₀ V₁ φ : ℝ) : ℝ := V₀ + V₁ * φ ^ 2
 theorem potentialB_def (V₀ V₁ : ℝ) : potentialB V₀ V₁ = fun φ ↦ V₀ + V₁ * φ ^ 2 := by rfl
 @[simp] theorem potentialB_apply (V₀ V₁ φ : ℝ) : potentialB V₀ V₁ φ = V₀ + V₁ * φ ^ 2 := by rfl
 
-/-- Potential `V_C(φ) = V₀ √φ (1 + φ) + V₁ (1 + 6 φ + φ^2)` (`Eq. (24)`). -/
+/-- Potential `V_C(φ) = V₀ √φ (1 + φ) + V₁ (1 + 6 φ + φ^2)` (`Eq. (24)`, `LB.13`). -/
 noncomputable def potentialC (V₀ V₁ φ : ℝ) : ℝ :=
   V₀ * Real.sqrt φ * (1 + φ) + V₁ * (1 + 6 * φ + φ ^ 2)
 theorem potentialC_def (V₀ V₁ : ℝ) :
@@ -71,7 +74,7 @@ theorem potentialC_def (V₀ V₁ : ℝ) :
     potentialC V₀ V₁ φ = V₀ * Real.sqrt φ * (1 + φ) + V₁ * (1 + 6 * φ + φ ^ 2) := by rfl
 
 /-- Potential `V_D(φ) = V₀ (1 + 12 φ + 16 φ^2) + V₁ (5 + 20 φ + 16 φ^2) √(φ / (1 + φ))`
-(`Eq. (25)`). -/
+(`Eq. (25)`, `LB.14`). -/
 noncomputable def potentialD (V₀ V₁ φ : ℝ) : ℝ :=
   V₀ * (1 + 12 * φ + 16 * φ ^ 2) + V₁ * (5 + 20 * φ + 16 * φ ^ 2) * Real.sqrt (φ / (1 + φ))
 theorem potentialD_def (V₀ V₁ : ℝ) :
@@ -175,30 +178,40 @@ theorem clairautFB_def (V₀ V₁ : ℝ) : clairautFB V₀ V₁ = fun R ↦ R ^ 
 
 /-- Clairaut dual `f_C(R)` for `potentialC V₀ 0` (`V₁ = 0`), repairing the Sec. 3.1 inline display
 by restoring `2 / (27 V₀^2)` and exponent `3 / 2` in place of `2 / 2`. -/
-noncomputable def clairautFC_V1Zero (V₀ R : ℝ) : ℝ :=
+noncomputable def clairautFCV1Zero (V₀ R : ℝ) : ℝ :=
   -(1 / 3 : ℝ) * R + 2 / (27 * V₀ ^ 2) * R ^ 3 +
     2 / (27 * V₀ ^ 2) * (R ^ 2 - 3 * V₀ ^ 2) ^ ((3 : ℝ) / 2)
-theorem clairautFC_V1Zero_def (V₀ : ℝ) :
-    clairautFC_V1Zero V₀ = fun R ↦ -(1 / 3 : ℝ) * R + 2 / (27 * V₀ ^ 2) * R ^ 3 +
-      2 / (27 * V₀ ^ 2) * (R ^ 2 - 3 * V₀ ^ 2) ^ ((3 : ℝ) / 2) := by rfl
-@[simp] theorem clairautFC_V1Zero_apply (V₀ R : ℝ) :
-    clairautFC_V1Zero V₀ R = -(1 / 3 : ℝ) * R + 2 / (27 * V₀ ^ 2) * R ^ 3 +
-      2 / (27 * V₀ ^ 2) * (R ^ 2 - 3 * V₀ ^ 2) ^ ((3 : ℝ) / 2) := by rfl
+theorem clairautFCV1Zero_def (V₀ : ℝ) : clairautFCV1Zero V₀ = fun R ↦ -(1 / 3 : ℝ) * R +
+    2 / (27 * V₀ ^ 2) * R ^ 3 + 2 / (27 * V₀ ^ 2) * (R ^ 2 - 3 * V₀ ^ 2) ^ ((3 : ℝ) / 2) := by rfl
+theorem clairautFC_V1Zero_def (V₀ : ℝ) : clairautFCV1Zero V₀ = fun R ↦ -(1 / 3 : ℝ) * R +
+    2 / (27 * V₀ ^ 2) * R ^ 3 + 2 / (27 * V₀ ^ 2) * (R ^ 2 - 3 * V₀ ^ 2) ^ ((3 : ℝ) / 2) := by rfl
+@[simp] theorem clairautFCV1Zero_apply (V₀ R : ℝ) : clairautFCV1Zero V₀ R = -(1 / 3 : ℝ) * R +
+    2 / (27 * V₀ ^ 2) * R ^ 3 + 2 / (27 * V₀ ^ 2) * (R ^ 2 - 3 * V₀ ^ 2) ^ ((3 : ℝ) / 2) := by rfl
+theorem clairautFC_V1Zero_apply (V₀ R : ℝ) : clairautFCV1Zero V₀ R = -(1 / 3 : ℝ) * R +
+    2 / (27 * V₀ ^ 2) * R ^ 3 + 2 / (27 * V₀ ^ 2) * (R ^ 2 - 3 * V₀ ^ 2) ^ ((3 : ℝ) / 2) := by rfl
 
 /-- Clairaut dual `f_C(R) = -3 R + R^2 / (4 V₁) + 8 V₁` for `potentialC 0 V₁` (`V₀ = 0`). -/
-noncomputable def clairautFC_V0Zero (V₁ R : ℝ) : ℝ := -3 * R + R ^ 2 / (4 * V₁) + 8 * V₁
+noncomputable def clairautFCV0Zero (V₁ R : ℝ) : ℝ := -3 * R + R ^ 2 / (4 * V₁) + 8 * V₁
+theorem clairautFCV0Zero_def (V₁ : ℝ) :
+    clairautFCV0Zero V₁ = fun R ↦ -3 * R + R ^ 2 / (4 * V₁) + 8 * V₁ := by rfl
 theorem clairautFC_V0Zero_def (V₁ : ℝ) :
-    clairautFC_V0Zero V₁ = fun R ↦ -3 * R + R ^ 2 / (4 * V₁) + 8 * V₁ := by rfl
-@[simp] theorem clairautFC_V0Zero_apply (V₁ R : ℝ) :
-    clairautFC_V0Zero V₁ R = -3 * R + R ^ 2 / (4 * V₁) + 8 * V₁ := by rfl
+    clairautFCV0Zero V₁ = fun R ↦ -3 * R + R ^ 2 / (4 * V₁) + 8 * V₁ := by rfl
+@[simp] theorem clairautFCV0Zero_apply (V₁ R : ℝ) :
+    clairautFCV0Zero V₁ R = -3 * R + R ^ 2 / (4 * V₁) + 8 * V₁ := by rfl
+theorem clairautFC_V0Zero_apply (V₁ R : ℝ) :
+    clairautFCV0Zero V₁ R = -3 * R + R ^ 2 / (4 * V₁) + 8 * V₁ := by rfl
 
 /-- Clairaut dual `f_D(R) = -(3 / 8) R + R^2 / (64 V₀) + (5 / 4) V₀` for `potentialD V₀ 0`. -/
-noncomputable def clairautFD_V1Zero (V₀ R : ℝ) : ℝ :=
+noncomputable def clairautFDV1Zero (V₀ R : ℝ) : ℝ :=
   -(3 / 8 : ℝ) * R + R ^ 2 / (64 * V₀) + (5 / 4 : ℝ) * V₀
-theorem clairautFD_V1Zero_def (V₀ : ℝ) : clairautFD_V1Zero V₀ =
+theorem clairautFDV1Zero_def (V₀ : ℝ) : clairautFDV1Zero V₀ =
     fun R ↦ -(3 / 8 : ℝ) * R + R ^ 2 / (64 * V₀) + (5 / 4 : ℝ) * V₀ := by rfl
-@[simp] theorem clairautFD_V1Zero_apply (V₀ R : ℝ) :
-    clairautFD_V1Zero V₀ R = -(3 / 8 : ℝ) * R + R ^ 2 / (64 * V₀) + (5 / 4 : ℝ) * V₀ := by rfl
+theorem clairautFD_V1Zero_def (V₀ : ℝ) : clairautFDV1Zero V₀ =
+    fun R ↦ -(3 / 8 : ℝ) * R + R ^ 2 / (64 * V₀) + (5 / 4 : ℝ) * V₀ := by rfl
+@[simp] theorem clairautFDV1Zero_apply (V₀ R : ℝ) :
+    clairautFDV1Zero V₀ R = -(3 / 8 : ℝ) * R + R ^ 2 / (64 * V₀) + (5 / 4 : ℝ) * V₀ := by rfl
+theorem clairautFD_V1Zero_apply (V₀ R : ℝ) :
+    clairautFDV1Zero V₀ R = -(3 / 8 : ℝ) * R + R ^ 2 / (64 * V₀) + (5 / 4 : ℝ) * V₀ := by rfl
 
 /-- Derivative and Clairaut ODE solution verification for `clairautFA`. -/
 theorem hasDerivAt_clairautFA {V₀ : ℝ} (hV₀ : V₀ ≠ 0) (R : ℝ) :
@@ -223,13 +236,13 @@ theorem hasDerivAt_clairautFB (V₀ : ℝ) {V₁ : ℝ} (hV₁ : V₁ ≠ 0) (R 
       (by simp only [Nat.add_one_sub_one, pow_one, id_eq]; field_simp [hV₁]; ring)
   exact ⟨hd, by rw [hd.deriv, potentialB_apply, clairautFB_apply]; field_simp [hV₁]; ring⟩
 
-/-- Derivative and Clairaut ODE solution verification for `clairautFC_V1Zero` using
+/-- Derivative and Clairaut ODE solution verification for `clairautFCV1Zero` using
 `Variational.clairaut_legendre_solve_eq` for `0 < V₀` and `√3 V₀ < R`. -/
 theorem hasDerivAt_clairautFC_V1Zero {V₀ R : ℝ} (hV₀ : 0 < V₀) (hR : Real.sqrt 3 * V₀ < R) :
-    HasDerivAt (clairautFC_V1Zero V₀)
+    HasDerivAt (clairautFCV1Zero V₀)
         (((R + Real.sqrt (R ^ 2 - 3 * V₀ ^ 2)) / (3 * V₀)) ^ 2) R ∧
-      potentialC V₀ 0 (deriv (clairautFC_V1Zero V₀) R) =
-        R * deriv (clairautFC_V1Zero V₀) R - clairautFC_V1Zero V₀ R := by
+      potentialC V₀ 0 (deriv (clairautFCV1Zero V₀) R) =
+        R * deriv (clairautFCV1Zero V₀) R - clairautFCV1Zero V₀ R := by
   let ψ : ℝ → ℝ := fun r ↦ ((r + Real.sqrt (r ^ 2 - 3 * V₀ ^ 2)) / (3 * V₀)) ^ 2
   have hdisc : ∀ r, Real.sqrt 3 * V₀ < r → 0 < r ^ 2 - 3 * V₀ ^ 2 := fun r hr ↦ by
     have hsq := pow_lt_pow_left₀ hr (by positivity) two_ne_zero
@@ -255,7 +268,7 @@ theorem hasDerivAt_clairautFC_V1Zero {V₀ R : ℝ} (hV₀ : 0 < V₀) (hR : Rea
     rw [Real.sqrt_sq (hψ_pos R hR).le, hpoly]; simp only [mul_zero, zero_mul, add_zero]
     rw [mul_assoc 2 R x, mul_div_mul_left _ _ two_ne_zero, mul_div_cancel_right₀ _ hx0]
   have hsol := Variational.clairaut_legendre_solve_eq hV_deriv hψ_diff.hasDerivAt
-  have hev : (fun r ↦ r * ψ r - potentialC V₀ 0 (ψ r)) =ᶠ[𝓝 R] clairautFC_V1Zero V₀ := by
+  have hev : (fun r ↦ r * ψ r - potentialC V₀ 0 (ψ r)) =ᶠ[𝓝 R] clairautFCV1Zero V₀ := by
     filter_upwards [isOpen_Ioi.mem_nhds hR] with r hr
     set s := Real.sqrt (r ^ 2 - 3 * V₀ ^ 2); set x := (r + s) / (3 * V₀)
     have hrpow : (r ^ 2 - 3 * V₀ ^ 2) ^ ((3 : ℝ) / 2) = (r ^ 2 - 3 * V₀ ^ 2) * s := by
@@ -263,7 +276,7 @@ theorem hasDerivAt_clairautFC_V1Zero {V₀ R : ℝ} (hV₀ : 0 < V₀) (hR : Rea
         ← Real.sqrt_eq_rpow]
     have hs_sq : s ^ 2 = r ^ 2 - 3 * V₀ ^ 2 := Real.sq_sqrt (hdisc r hr).le
     have hx3 : 3 * V₀ * x = r + s := by dsimp only [x]; field_simp [hV₀.ne']
-    rw [potentialC_apply, Real.sqrt_sq (hψ_pos r hr).le, clairautFC_V1Zero_apply, hrpow]
+    rw [potentialC_apply, Real.sqrt_sq (hψ_pos r hr).le, clairautFCV1Zero_apply, hrpow]
     dsimp only [ψ]; simp only [zero_mul, add_zero]
     change r * x ^ 2 - V₀ * x * (1 + x ^ 2) =
       -(1 / 3 : ℝ) * r + 2 / (27 * V₀ ^ 2) * r ^ 3 + 2 / (27 * V₀ ^ 2) * ((r ^ 2 - 3 * V₀ ^ 2) * s)
@@ -282,30 +295,30 @@ theorem hasDerivAt_clairautFC_V1Zero {V₀ R : ℝ} (hV₀ : 0 < V₀) (hR : Rea
   refine ⟨hsol.1.congr_of_eventuallyEq hev.symm, ?_⟩
   rw [← hev.deriv_eq, ← hev.self_of_nhds]; exact hsol.2
 
-/-- Derivative and Clairaut ODE solution verification for `clairautFC_V0Zero`. -/
+/-- Derivative and Clairaut ODE solution verification for `clairautFCV0Zero`. -/
 theorem hasDerivAt_clairautFC_V0Zero {V₁ : ℝ} (hV₁ : V₁ ≠ 0) (R : ℝ) :
-    HasDerivAt (clairautFC_V0Zero V₁) (-3 + R / (2 * V₁)) R ∧
-      potentialC 0 V₁ (deriv (clairautFC_V0Zero V₁) R) =
-        R * deriv (clairautFC_V0Zero V₁) R - clairautFC_V0Zero V₁ R := by
-  have hd : HasDerivAt (clairautFC_V0Zero V₁) (-3 + R / (2 * V₁)) R := by
-    rw [clairautFC_V0Zero_def]
+    HasDerivAt (clairautFCV0Zero V₁) (-3 + R / (2 * V₁)) R ∧
+      potentialC 0 V₁ (deriv (clairautFCV0Zero V₁) R) =
+        R * deriv (clairautFCV0Zero V₁) R - clairautFCV0Zero V₁ R := by
+  have hd : HasDerivAt (clairautFCV0Zero V₁) (-3 + R / (2 * V₁)) R := by
+    rw [clairautFCV0Zero_def]
     refine ((((hasDerivAt_id R).const_mul (-3 : ℝ)).fun_add
       (((hasDerivAt_id R).fun_pow 2).div_const (4 * V₁))).add_const (8 * V₁)).congr_deriv
       (by simp only [Nat.add_one_sub_one, pow_one, id_eq]; field_simp [hV₁]; ring)
-  exact ⟨hd, by rw [hd.deriv, potentialC_apply, clairautFC_V0Zero_apply]; field_simp [hV₁]; ring⟩
+  exact ⟨hd, by rw [hd.deriv, potentialC_apply, clairautFCV0Zero_apply]; field_simp [hV₁]; ring⟩
 
-/-- Derivative and Clairaut ODE solution verification for `clairautFD_V1Zero`. -/
+/-- Derivative and Clairaut ODE solution verification for `clairautFDV1Zero`. -/
 theorem hasDerivAt_clairautFD_V1Zero {V₀ : ℝ} (hV₀ : V₀ ≠ 0) (R : ℝ) :
-    HasDerivAt (clairautFD_V1Zero V₀) (-(3 / 8 : ℝ) + R / (32 * V₀)) R ∧
-      potentialD V₀ 0 (deriv (clairautFD_V1Zero V₀) R) =
-        R * deriv (clairautFD_V1Zero V₀) R - clairautFD_V1Zero V₀ R := by
-  have hd : HasDerivAt (clairautFD_V1Zero V₀) (-(3 / 8 : ℝ) + R / (32 * V₀)) R := by
-    rw [clairautFD_V1Zero_def]
+    HasDerivAt (clairautFDV1Zero V₀) (-(3 / 8 : ℝ) + R / (32 * V₀)) R ∧
+      potentialD V₀ 0 (deriv (clairautFDV1Zero V₀) R) =
+        R * deriv (clairautFDV1Zero V₀) R - clairautFDV1Zero V₀ R := by
+  have hd : HasDerivAt (clairautFDV1Zero V₀) (-(3 / 8 : ℝ) + R / (32 * V₀)) R := by
+    rw [clairautFDV1Zero_def]
     refine ((((hasDerivAt_id R).const_mul (-(3 / 8 : ℝ))).fun_add
       (((hasDerivAt_id R).fun_pow 2).div_const (64 * V₀))).add_const
       ((5 / 4 : ℝ) * V₀)).congr_deriv
       (by simp only [Nat.add_one_sub_one, pow_one, id_eq]; field_simp [hV₀]; ring)
-  exact ⟨hd, by rw [hd.deriv, potentialD_apply, clairautFD_V1Zero_apply]; field_simp [hV₀]; ring⟩
+  exact ⟨hd, by rw [hd.deriv, potentialD_apply, clairautFDV1Zero_apply]; field_simp [hV₀]; ring⟩
 
 /-! ### 3. Quadratic Killing Tensors, Potential Pairs, and Conservation Laws -/
 
@@ -410,7 +423,7 @@ def killingPotentialA (_q : Fin 2 → ℝ) : ℝ := 0
 theorem killingPotentialA_def : killingPotentialA = fun _ ↦ (0 : ℝ) := by rfl
 @[simp] theorem killingPotentialA_apply (q : Fin 2 → ℝ) : killingPotentialA q = 0 := by rfl
 
-/-- Conserved quantity `Φ_A = a^4 / φ * φ'^2` (`Eq. (26)`). -/
+/-- Conserved quantity `Φ_A = a^4 / φ * φ'^2` (`Eq. (26)`, `LB.16`). -/
 noncomputable def conservedPhiA (q v : Fin 2 → ℝ) : ℝ := (q 0) ^ 4 / q 1 * (v 1) ^ 2
 theorem conservedPhiA_def : conservedPhiA = fun q v ↦ (q 0) ^ 4 / q 1 * (v 1) ^ 2 := by rfl
 @[simp] theorem conservedPhiA_apply (q v : Fin 2 → ℝ) :
@@ -437,7 +450,7 @@ theorem killingPotentialB_def (V₀ : ℝ) : killingPotentialB V₀ = fun q ↦ 
 @[simp] theorem killingPotentialB_apply (V₀ : ℝ) (q : Fin 2 → ℝ) :
     killingPotentialB V₀ q = V₀ * (q 0) ^ 4 := by rfl
 
-/-- Conserved quantity `Φ_B = 6 a'^2 - V₀ a^4` (`Eq. (27)`). -/
+/-- Conserved quantity `Φ_B = 6 a'^2 - V₀ a^4` (`Eq. (27)`, `LB.17`). -/
 def conservedPhiB (V₀ : ℝ) (q v : Fin 2 → ℝ) : ℝ := 6 * (v 0) ^ 2 - V₀ * (q 0) ^ 4
 theorem conservedPhiB_def (V₀ : ℝ) :
     conservedPhiB V₀ = fun q v ↦ 6 * (v 0) ^ 2 - V₀ * (q 0) ^ 4 := by rfl
@@ -474,7 +487,7 @@ theorem killingPotentialC_def (V₀ V₁ : ℝ) : killingPotentialC V₀ V₁ = 
     killingPotentialC V₀ V₁ q = -(3 / 4 : ℝ) * (q 0) ^ 4 *
       (V₀ * (1 + 6 * q 1 + (q 1) ^ 2) + 16 * V₁ * Real.sqrt (q 1) * (1 + q 1)) := by rfl
 
-/-- Conserved quantity `Φ_C` (`Eq. (28)`). -/
+/-- Conserved quantity `Φ_C` (`Eq. (28)`, `LB.18`). -/
 noncomputable def conservedPhiC (V₀ V₁ : ℝ) (q v : Fin 2 → ℝ) : ℝ :=
   -(18 / Real.sqrt (q 1)) * (2 * q 1 * (v 0) ^ 2 + q 0 * v 0 * v 1) +
     (3 / 4 : ℝ) * (q 0) ^ 4 *
@@ -522,7 +535,7 @@ theorem killingPotentialD_def (V₀ V₁ : ℝ) : killingPotentialD V₀ V₁ = 
     killingPotentialD V₀ V₁ q = (2 / 3 : ℝ) * V₀ * (q 0) ^ 5 * Real.sqrt (q 1) * (1 + 2 * q 1) +
       V₁ / 6 * (q 0) ^ 5 * (1 + 8 * q 1 * (1 + q 1)) / Real.sqrt (1 + q 1) := by rfl
 
-/-- Conserved quantity `Φ_D` (`Eq. (29)` with `a^5` restored in the `V₀` term). -/
+/-- Conserved quantity `Φ_D` (`Eq. (29)`, `LB.19`, with `a^5` restored in the `V₀` term). -/
 noncomputable def conservedPhiD (V₀ V₁ : ℝ) (q v : Fin 2 → ℝ) : ℝ :=
   (q 0) ^ 2 / Real.sqrt (q 1) * (v 0 * v 1) -
     ((2 / 3 : ℝ) * V₀ * (q 0) ^ 5 * Real.sqrt (q 1) * (1 + 2 * q 1) +

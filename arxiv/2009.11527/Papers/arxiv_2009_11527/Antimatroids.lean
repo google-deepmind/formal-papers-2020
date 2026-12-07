@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Darij Grinberg, "The Elser nuclei sum
-   revisited", arXiv:2009.11527 (v9), https://arxiv.org/abs/2009.11527v9, DOI:
+   revisited", arXiv:2009.11527 (v10), https://arxiv.org/abs/2009.11527v10, DOI:
    https://doi.org/10.46298/dmtcs.7012. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -21,10 +21,10 @@ import TauCeti.Combinatorics.Graph.Connectivity.Walk.Basic
 import TauCeti.Combinatorics.Graph.Connectivity.Walk.Decomposition
 
 /-!
-# Antimatroids and Inclusion-Reversing Shade Maps (`arXiv:2009.11527v9`)
+# Antimatroids and Inclusion-Reversing Shade Maps (`arXiv:2009.11527v10`)
 
 This module formalizes Subsection 4.3 ("Antimatroids and inclusion-reversing shade maps") of
-Darij Grinberg, *The Elser nuclei sum revisited* (`arXiv:2009.11527v9`), bridging the canonical
+Darij Grinberg, *The Elser nuclei sum revisited* (`arXiv:2009.11527v10`), bridging the canonical
 antimatroidal quasi-closure framework in `PaperLib.Combinatorics.GraphConvexity.Antimatroid`
 with inclusion-reversing shade maps under standard Lean axioms.
 

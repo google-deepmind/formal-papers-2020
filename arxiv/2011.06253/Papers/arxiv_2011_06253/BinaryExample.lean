@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: A. N. Trahtman, "Precise estimation on the
-   order of local testability of deterministic finite automaton", arXiv:2011.06253,
+   order of local testability of deterministic finite automaton", arXiv:2011.06253v1,
    https://arxiv.org/abs/2011.06253. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Positivity
 # Quadratic Lower Bound over a Binary Alphabet (Section 7)
 
 This module formalizes Section 7 of A. N. Trahtman, *"Precise estimation on the order of local
-testability of deterministic finite automaton"* (`arXiv:2011.06253`, LNCS 1436, 1998):
+testability of deterministic finite automaton"* (`arXiv:2011.06253v1`, LNCS 1436, 1998):
 
 * `BinaryState n` (`Fintype.card = 5 * n + 8`) and `binaryAutomaton n` over `Bool` (`false = a`,
   `true = b`, `Fintype.card Bool = 2`) (`main.tex:931-986`).

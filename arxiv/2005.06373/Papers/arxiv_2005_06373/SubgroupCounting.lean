@@ -2,11 +2,10 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joseph Keller, Andrew Misseldine, Max
-   Sullivan, "Counting Schur Rings over Cyclic Groups of Semi-prime Order", arXiv:2005.06373,
-   https://arxiv.org/abs/2005.06373, DOI: https://doi.org/10.65908/gja.2026.8416.1028. Original
-   paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
-   (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
-   https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
+   Sullivan, "Counting Schur Rings over Cyclic Groups of Semiprime Order", arXiv:2005.06373v2,
+   https://arxiv.org/abs/2005.06373. Original paper copyright (c) 2020 the author(s), licensed
+   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
+   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
@@ -31,7 +30,7 @@ import TauCeti.GroupTheory.SpecificGroups.Cyclic.Subgroups
 # Subgroup Lattice Enumeration for Prime-Power Products and Cyclic Automorphism Groups
 
 This module formalizes the subgroup-lattice counting lemmas used to enumerate automorphic Schur
-rings over cyclic groups of semiprime order $pq$ and order $4p$ in `arXiv:2005.06373`.
+rings over cyclic groups of semiprime order $pq$ and order $4p$ in `arXiv:2005.06373v2`.
 
 ## Main declarations
 
@@ -46,15 +45,15 @@ rings over cyclic groups of semiprime order $pq$ and order $4p$ in `arXiv:2005.0
 
 ## Source correspondence
 
-Citing `main.tex` (`arXiv:2005.06373`):
+Citing `main.tex` (`arXiv:2005.06373v2`):
 
-- `\label{lem:latticeabelian}` (Section 2, Călugăreanu's Lemma):
+- Lemma 2.1 (Section 2, Călugăreanu's Lemma):
   `card_subgroup_prod_zmod_prime_pow` (via Goursat's lemma and `zmodPrimePowSubgroup`,
   `existsUnique_zmodPrimePowSubgroup`, `zmodPrimePowQuotMulEquiv`,
   `natCard_subgroup_zmod_prime_pow`).
 - Section 2 (`\Omega(p)` / `|\mathcal{L}(\mathrm{Aut}(\mathcal{Z}_p))|`):
   `natCard_subgroup_mulAut_prime`.
-- `\eqref{eq:mainmissinglink}` (Section 3, `|\mathcal{L}(\mathrm{Aut}(\mathcal{Z}_{pq}))|`):
+- Eq. (3.2) (Section 3, `|\mathcal{L}(\mathrm{Aut}(\mathcal{Z}_{pq}))|`):
   `natCard_subgroup_mulAut_semiprime`.
 - Section 4 (`|\mathcal{L}(\mathrm{Aut}(\mathcal{Z}_{4p}))|`):
   `natCard_subgroup_mulAut_four_mul_prime`, `natCard_subgroup_mulAut_four_mul_prime_rat`.

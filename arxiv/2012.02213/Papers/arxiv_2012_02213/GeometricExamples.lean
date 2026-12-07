@@ -1,8 +1,8 @@
 module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Pedro Felzenszwalb, Caroline Klivans, and
-Alice Paul, "Iterated Linear Optimization", arXiv:2012.02213 (v1),
-https://arxiv.org/abs/2012.02213v1. Original paper copyright (c) 2020 the author(s), licensed
+Alice Paul, "Iterated Linear Optimization", arXiv:2012.02213 (v2),
+https://arxiv.org/abs/2012.02213v2. Original paper copyright (c) 2020 the author(s), licensed
 under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
 statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -76,7 +76,7 @@ This module formalizes the convex geometric examples of iterated linear optimiza
 
 ## Source correspondence
 
-Corresponds to `iteration.tex` (`arXiv:2012.02213v1`), Section 3:
+Corresponds to `iteration.tex` (`arXiv:2012.02213v2`), Section 3:
 *  (lines 252–268): closed-ball support maximizers, `diskFarFixedPt`,
   `diskNearFixedPt`, global off-ray convergence, planar witnesses, and origin-centered spheres.
 *  (lines 270–277): `planarEllipse`, fixed-point classification, open
@@ -89,7 +89,7 @@ Corresponds to `iteration.tex` (`arXiv:2012.02213v1`), Section 3:
 
 * Statement discrepancies in  and
   (`iteration.tex`, lines 256–265 and 272–276,
-  `arXiv:2012.02213v1`): when `0 ∈ Δ`, `0` is an additional fixed point since `linOptSet Δ 0 = Δ`
+  `arXiv:2012.02213v2`): when `0 ∈ Δ`, `0` is an additional fixed point since `linOptSet Δ 0 = Δ`
   (`isLinOptFixedPt_closedBall_iff`, `isLinOptFixedPt_planarEllipse_iff`), and on an off-centered
   disk `Metric.closedBall c r` (`0 < ‖c‖ < r`), initial points `-(t • c)` (`t ≥ 0`) along the
   radial segment to `R = diskNearFixedPt c r` can remain at `0` (`t = 0`) or step to `R` (`t > 0`)
@@ -99,7 +99,7 @@ Corresponds to `iteration.tex` (`arXiv:2012.02213v1`), Section 3:
   `Papers.arxiv_2012_02213.IsRayRepellingLinOptFixedPt` rather than
   `Papers.arxiv_2012_02213.IsRepellingLinOptFixedPt`.
 * Statement discrepancy in the circular cone example
-  (`iteration.tex`, lines 336–340, `arXiv:2012.02213v1`): because
+  (`iteration.tex`, lines 336–340, `arXiv:2012.02213v2`): because
   `coneMidCircle` is a continuum circle of fixed points, constant trajectories at nearby fixed
   points `q ∈ coneMidCircle \ {p}` prevent any `p ∈ coneMidCircle` from satisfying
   `Papers.arxiv_2012_02213.IsRepellingLinOptFixedPt` or

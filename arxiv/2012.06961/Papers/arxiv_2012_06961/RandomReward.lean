@@ -32,10 +32,8 @@ building on `RandomRewardBase` and `RandomRewardBounds`.
 
 ## Source correspondence
 
-Formalizes Section 6.4 (, `\eqref{eqn:Lrandom}`, `\eqref{eqn:randomgamma}`,
-`\eqref{eqn:randomtildex}`, Theorem `\ref{thm:random}`, `\eqref{eqn:distancerandom}`, Corollary
-`\ref{coro:random}`, and the uninformative remark) and Appendix proof
-of `arXiv:2012.06961`.
+Formalizes Section 6.4 (Eqs. (17)–(19), Theorem 7, Eq. (20), Corollary 1, and the uninformative
+remark) and Appendix D.3 proof of `arXiv:2012.06961`.
 
 ## Formalization Notes
 
@@ -410,7 +408,7 @@ theorem randIgd_expected_sub_dualLt_le [IsProbabilityMeasure ν]
     simpa using hle
   linarith
 
-/-! ### Theorem `thm:random`, Corollary `coro:random`, and Uninformative Remark -/
+/-! ### Theorem 7, Corollary 1, and Uninformative Remark -/
 
 omit [BorelSpace Θ] in
 private lemma pubVal_eq_zero_of_T_eq_zero {f : (Fin k → ℝ) → Θ → ℝ}
@@ -429,11 +427,10 @@ private lemma pubVal_eq_zero_of_T_eq_zero {f : (Fin k → ℝ) → Θ → ℝ}
     · rintro rfl; obtain ⟨x, hx⟩ := hne; exact ⟨x, hx, by simp [pubObj_def]⟩
   rw [himg, csSup_singleton]
 
-/-- **Theorem `thm:random`** (Section 6.4, Appendix ): under known
-non-stationary distributions `P = (P_1, ..., P_T)` with random reward and consumption, there exist
-`p* ∈ [0, q]^m` and an optimal allocation `γ` for `(f̂, ĝ)` such that `IGD(γ)` achieves regret
-against the expected-function benchmark `pubVal X f̂ ĝ c P` at most
-`(m / 2 + m q (q + 1)) √T + q m`. -/
+/-- **Theorem 7** (label: `thm:random`, Section 6.4, Appendix D.3): under known non-stationary
+distributions `P = (P_1, ..., P_T)` with random reward and consumption, there exist `p* ∈ [0, q]^m`
+and an optimal allocation `γ` for `(f̂, ĝ)` such that `IGD(γ)` achieves regret against the
+expected-function benchmark `pubVal X f̂ ĝ c P` at most `(m / 2 + m q (q + 1)) √T + q m`. -/
 theorem thm_random [IsProbabilityMeasure ν]
     (h : RandomRewardAssumption ν X fRand gRand q) (c : Fin m → ℝ) (hc : ∀ i, 0 ≤ c i)
     (P : Fin T → Measure Θ) [∀ t, IsProbabilityMeasure (P t)] :
@@ -487,9 +484,9 @@ theorem thm_random [IsProbabilityMeasure ν]
       (canonicalArgmaxSel_opt h.assumptionOne_hat)
     linarith
 
-/-- Asymptotic `O(√T)` form of **Theorem `thm:random`**: there exists `C > 0` depending only on
-`(m, q)` such that for all `T ≥ 1`, `c ≥ 0`, and `P`, random-outcome `IGD(γ)` achieves regret at
-most `C √T`. -/
+/-- Asymptotic `O(√T)` form of **Theorem 7** (label: `thm:random`): there exists `C > 0`
+depending only on `(m, q)` such that for all `T ≥ 1`, `c ≥ 0`, and `P`, random-outcome `IGD(γ)`
+achieves regret at most `C √T`. -/
 theorem thm_random_O_sqrt [IsProbabilityMeasure ν]
     (h : RandomRewardAssumption ν X fRand gRand q) :
     ∃ C : ℝ, 0 < C ∧
@@ -514,10 +511,10 @@ theorem thm_random_O_sqrt [IsProbabilityMeasure ν]
   refine ⟨pStar, γ, hγ, hreg.trans ?_⟩
   dsimp only [C]; nlinarith
 
-/-- **Corollary `coro:random`** (Section 6.4): given a prior estimate `Phat`, let `γHat` be an
-optimal budget allocation for `(f̂, ĝ)` under `Phat`. For every `W_T ≥ 0` and every distribution
-profile `P ∈ ambiguitySetPrior Phat W_T` (under the expected-function metric of
-`\eqref{eqn:distancerandom}`), `IGD(γHat)` achieves regret against `pubVal X f̂ ĝ c P` at most
+/-- **Corollary 1** (label: `coro:random`, Section 6.4): given a prior estimate `Phat`, let
+`γHat` be an optimal budget allocation for `(f̂, ĝ)` under `Phat`. For every `W_T ≥ 0` and every
+distribution profile `P ∈ ambiguitySetPrior Phat W_T` (under the expected-function metric of
+Eq. (20)), `IGD(γHat)` achieves regret against `pubVal X f̂ ĝ c P` at most
 `(m / 2 + m q (q + 1)) √T + q m + 2 (q + 1) (m + 1) W_T`. -/
 theorem coro_random [IsProbabilityMeasure ν]
     (h : RandomRewardAssumption ν X fRand gRand q) (c : Fin m → ℝ) (hc : ∀ i, 0 ≤ c i)
@@ -641,7 +638,7 @@ theorem coro_random [IsProbabilityMeasure ν]
       mul_le_mul_of_nonneg_left hP_wbdb hcoef
     linarith
 
-/-- Asymptotic `O(max(√T, W_T))` form of **Corollary `coro:random`**. -/
+/-- Asymptotic `O(max(√T, W_T))` form of **Corollary 1** (label: `coro:random`). -/
 theorem coro_random_O_max [IsProbabilityMeasure ν]
     (h : RandomRewardAssumption ν X fRand gRand q) :
     ∃ C : ℝ, 0 < C ∧

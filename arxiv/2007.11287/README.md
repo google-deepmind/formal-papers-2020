@@ -1,5 +1,7 @@
 # Mixing Time and Simulated Annealing for the Stochastic Cellular Automata (`arXiv:2007.11287v5`)
 
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Bruno Hideki Fukushima-Kimura, Satoshi Handa, Katsuhiro Kamakura, Yoshinori Kamijima, Kazushi Kawamura, and Akira Sakai, *Mixing time and simulated annealing for the stochastic cellular automata* (`arXiv:2007.11287v5`, `sca.tex`), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution

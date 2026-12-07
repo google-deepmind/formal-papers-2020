@@ -263,24 +263,24 @@ private theorem iterParent_mem_cav {H : Array Point2D} {j : ℕ} {p : Point2D}
 `h(g₁) ∈ K(g₂)`. -/
 private theorem cavRoot_mem_other_of_intersect {H : Array Point2D}
     (hH : IsLowerLeftConvexChain H.toList) {sp : BlueRedSplit} (hsp : sp.Valid H)
-    {T_B : ArcTri} (hvt : T_B.Valid sp.H_B.size 0 (sp.H_B.size - 1))
-    (hlc : T_B.LocallyConvex sp.H_B)
+    {T_B : ArcTri} (hvt : T_B.Valid sp.ptsB.size 0 (sp.ptsB.size - 1))
+    (hlc : T_B.LocallyConvex sp.ptsB)
     {g₁ g₂ : ℕ} (hg1 : g₁ ∈ sp.redGaps) (hg2 : g₂ ∈ sp.redGaps)
     {r1 r2 u : ℕ × ℕ × ℕ}
-    (hr1 : T_B.cavRoot sp.H_B (sp.gapPt H g₁) g₁ = some r1)
-    (hr2 : T_B.cavRoot sp.H_B (sp.gapPt H g₂) g₂ = some r2)
+    (hr1 : T_B.cavRoot sp.ptsB (sp.gapPt H g₁) g₁ = some r1)
+    (hr2 : T_B.cavRoot sp.ptsB (sp.gapPt H g₂) g₂ = some r2)
     (hdep : T_B.triDepth r2.1 r2.2.1 r2.2.2 ≤ T_B.triDepth r1.1 r1.2.1 r1.2.2)
     (htu : T_B.HasTri u.1 u.2.1 u.2.2)
-    (hc1 : inCavity sp.H_B[u.1]! sp.H_B[u.2.1]! sp.H_B[u.2.2]! (sp.gapPt H g₁))
-    (hc2 : inCavity sp.H_B[u.1]! sp.H_B[u.2.1]! sp.H_B[u.2.2]! (sp.gapPt H g₂)) :
+    (hc1 : inCavity sp.ptsB[u.1]! sp.ptsB[u.2.1]! sp.ptsB[u.2.2]! (sp.gapPt H g₁))
+    (hc2 : inCavity sp.ptsB[u.1]! sp.ptsB[u.2.1]! sp.ptsB[u.2.2]! (sp.gapPt H g₂)) :
     T_B.HasTri r1.1 r1.2.1 r1.2.2 ∧
-      inCavity sp.H_B[r1.1]! sp.H_B[r1.2.1]! sp.H_B[r1.2.2]! (sp.gapPt H g₂) := by
-  have hsz_eq : sp.H_B.size = sp.origB.size := hsp.1
+      inCavity sp.ptsB[r1.1]! sp.ptsB[r1.2.1]! sp.ptsB[r1.2.2]! (sp.gapPt H g₂) := by
+  have hsz_eq : sp.ptsB.size = sp.origB.size := hsp.1
   have hs1 := BlueRedSplit.gap_mem_spec hsp hg1
   have hs2 := BlueRedSplit.gap_mem_spec hsp hg2
   have hch1 := BlueRedSplit.insertGap_chain hH hsp hg1
   have hch2 := BlueRedSplit.insertGap_chain hH hsp hg2
-  have hsp1 := (ArcTri.cavRoot_spec (by omega) hch1 T_B 0 (sp.H_B.size - 1) hvt hlc
+  have hsp1 := (ArcTri.cavRoot_spec (by omega) hch1 T_B 0 (sp.ptsB.size - 1) hvt hlc
     (Nat.zero_le _) (by omega)).2 r1.1 r1.2.1 r1.2.2 hr1
   have hdu1 : T_B.triDepth r1.1 r1.2.1 r1.2.2 ≤ T_B.triDepth u.1 u.2.1 u.2.2 :=
     (hsp1.2.2.1 u.1 u.2.1 u.2.2 htu hc1).2.2.2
@@ -593,7 +593,7 @@ private theorem sum_disjoint_sublists_le {α : Type*} (U : List α)
 
 /-- **AGSS Packing Theorem (`exists_small_isolated_cavities`)**:
 For any lower-left convex chain `H` of size `n ≥ 40`, its Blue-Red split
-`sp = (splitBlueRedM H).ret`, and a valid locally-convex triangulation `T_B` of `sp.H_B`, either:
+`sp = (splitBlueRedM H).ret`, and a valid locally-convex triangulation `T_B` of `sp.ptsB`, either:
 - (Fast Path A) at least `n / 20` Red gaps have empty cavity in `T_B`, or
 - (Path B) there exists a `Nodup` subset `I_small` of non-empty-cavity Red gaps with
   `H.size ≤ 960 * I_small.length`, every `g ∈ I_small` having `|K(g)| ≤ 480`, and pairwise
@@ -601,10 +601,10 @@ For any lower-left convex chain `H` of size `n ≥ 40`, its Blue-Red split
 theorem exists_small_isolated_cavities {H : Array Point2D}
     (hH : IsLowerLeftConvexChain H.toList) (hn : 40 ≤ H.size)
     {T_B : ArcTri}
-    (hvt : T_B.Valid (splitBlueRedM H).ret.H_B.size 0 ((splitBlueRedM H).ret.H_B.size - 1))
-    (hlc : T_B.LocallyConvex (splitBlueRedM H).ret.H_B) :
+    (hvt : T_B.Valid (splitBlueRedM H).ret.ptsB.size 0 ((splitBlueRedM H).ret.ptsB.size - 1))
+    (hlc : T_B.LocallyConvex (splitBlueRedM H).ret.ptsB) :
     let sp := (splitBlueRedM H).ret
-    let isNE : ℕ → Bool := fun g ↦ (T_B.cavRoot sp.H_B (sp.gapPt H g) g).isSome
+    let isNE : ℕ → Bool := fun g ↦ (T_B.cavRoot sp.ptsB (sp.gapPt H g) g).isSome
     let emptyList := sp.redGaps.filter (fun g ↦ !isNE g)
     let neList := sp.redGaps.filter isNE
     H.size ≤ 20 * emptyList.length ∨
@@ -612,10 +612,10 @@ theorem exists_small_isolated_cavities {H : Array Point2D}
       I_small.Nodup ∧
       (∀ g ∈ I_small, g ∈ neList) ∧
       H.size ≤ 960 * I_small.length ∧
-      (∀ g ∈ I_small, (T_B.cavList sp.H_B (sp.gapPt H g)).length ≤ 480) ∧
+      (∀ g ∈ I_small, (T_B.cavList sp.ptsB (sp.gapPt H g)).length ≤ 480) ∧
       (∀ g₁ ∈ I_small, ∀ g₂ ∈ I_small, g₁ ≠ g₂ →
-        ∀ u, ¬(T_B.extCavMem sp.H_B (sp.gapPt H g₁) g₁ u ∧
-               T_B.extCavMem sp.H_B (sp.gapPt H g₂) g₂ u)) := by
+        ∀ u, ¬(T_B.extCavMem sp.ptsB (sp.gapPt H g₁) g₁ u ∧
+               T_B.extCavMem sp.ptsB (sp.gapPt H g₂) g₂ u)) := by
   dsimp only
   have hsp0 : (splitBlueRedM H).ret.Valid H := BlueRedSplit.valid_of_splitBlueRedM hH hn
   have hsplit_spec := splitBlueRedM_spec hH hn
@@ -624,28 +624,28 @@ theorem exists_small_isolated_cavities {H : Array Point2D}
   generalize hsp_eq : (splitBlueRedM H).ret = sp at hvt hlc hsp0 hgood0 ⊢
   clear hsp_eq hsplit_spec
   have hsp : sp.Valid H := hsp0
-  have hsz_HB : sp.H_B.size = sp.origB.size := hsp.1
-  have hgood_bound : H.size - 4 + 4 * badCavPairs sp.H_B T_B (sp.gapPt H) sp.redGaps ≤
+  have hsz_HB : sp.ptsB.size = sp.origB.size := hsp.1
+  have hgood_bound : H.size - 4 + 4 * badCavPairs sp.ptsB T_B (sp.gapPt H) sp.redGaps ≤
       4 * sp.redGaps.length := hgood0
-  set isNE : ℕ → Bool := fun g ↦ (T_B.cavRoot sp.H_B (sp.gapPt H g) g).isSome
+  set isNE : ℕ → Bool := fun g ↦ (T_B.cavRoot sp.ptsB (sp.gapPt H g) g).isSome
   set emptyList := sp.redGaps.filter (fun g ↦ !isNE g)
   set neList := sp.redGaps.filter isNE
   by_cases hfast : H.size ≤ 20 * emptyList.length
   · exact Or.inl hfast
   · right
     -- Step 1: `H.size + 10 * badCavPairs neList ≤ 10 * neList.length`
-    have hfil := badCavPairs_filter_bound sp.H_B T_B (sp.gapPt H) isNE sp.redGaps
-    have hne_good : H.size + 10 * badCavPairs sp.H_B T_B (sp.gapPt H) neList ≤
+    have hfil := badCavPairs_filter_bound sp.ptsB T_B (sp.gapPt H) isNE sp.redGaps
+    have hne_good : H.size + 10 * badCavPairs sp.ptsB T_B (sp.gapPt H) neList ≤
         10 * neList.length := by
-      have h1 : H.size - 4 + 4 * badCavPairs sp.H_B T_B (sp.gapPt H) sp.redGaps ≤
+      have h1 : H.size - 4 + 4 * badCavPairs sp.ptsB T_B (sp.gapPt H) sp.redGaps ≤
           4 * sp.redGaps.length := hgood_bound
-      change neList.length + badCavPairs sp.H_B T_B (sp.gapPt H) sp.redGaps +
+      change neList.length + badCavPairs sp.ptsB T_B (sp.gapPt H) sp.redGaps +
           2 * emptyList.length ≥ sp.redGaps.length +
-          badCavPairs sp.H_B T_B (sp.gapPt H) neList at hfil
+          badCavPairs sp.ptsB T_B (sp.gapPt H) neList at hfil
       omega
     -- Step 2: Greedy disjoint-cavity subset `I ⊆ neList` in decreasing `cavRoot`-depth order
     let rDepth : ℕ → ℕ := fun g ↦
-      match T_B.cavRoot sp.H_B (sp.gapPt H g) g with
+      match T_B.cavRoot sp.ptsB (sp.gapPt H g) g with
       | none => 0
       | some (a, b, c) => T_B.triDepth a b c
     let neSorted := sortByDesc rDepth neList
@@ -654,33 +654,33 @@ theorem exists_small_isolated_cavities {H : Array Point2D}
     have hperm := sortByDesc_perm rDepth neList
     have hns_nd : neSorted.Nodup := hperm.nodup_iff.mpr hne_nd
     have hns_pw := sortByDesc_pairwise rDepth neList
-    let I := greedyDisjoint sp.H_B T_B (sp.gapPt H) neSorted []
-    have hI := greedyDisjoint_spec sp.H_B T_B (sp.gapPt H) rDepth neSorted [] hns_pw
+    let I := greedyDisjoint sp.ptsB T_B (sp.gapPt H) neSorted []
+    have hI := greedyDisjoint_spec sp.ptsB T_B (sp.gapPt H) rDepth neSorted [] hns_pw
       (fun _ h ↦ by simp at h) List.nodup_nil (fun _ h ↦ by simp at h) hns_nd
       (fun _ h ↦ by simp at h)
     dsimp only at hI
     have hI_mem_ne : ∀ g ∈ I, g ∈ neList := fun g hg ↦
       (hperm.subset ((hI.2.1 g hg).resolve_right (by simp)))
     have hne_mem_red : ∀ g ∈ neList, g ∈ sp.redGaps := fun g hg ↦ (List.mem_filter.mp hg).1
-    have hne_some : ∀ g ∈ neList, ∃ r, T_B.cavRoot sp.H_B (sp.gapPt H g) g = some r := by
+    have hne_some : ∀ g ∈ neList, ∃ r, T_B.cavRoot sp.ptsB (sp.gapPt H g) g = some r := by
       intro g hg
       have hs : isNE g = true := (List.mem_filter.mp hg).2
-      cases hcr : T_B.cavRoot sp.H_B (sp.gapPt H g) g with
+      cases hcr : T_B.cavRoot sp.ptsB (sp.gapPt H g) g with
       | none => simp [isNE, hcr] at hs
       | some r => exact ⟨r, rfl⟩
     -- Step 3: `W := I.map (root of g)` hits EVERY cavity of `neList` -> `H.size ≤ 160 * I.length`
     let getRoot : ℕ → ℕ × ℕ × ℕ := fun g ↦
-      (T_B.cavRoot sp.H_B (sp.gapPt H g) g).getD (0, 0, 0)
+      (T_B.cavRoot sp.ptsB (sp.gapPt H g) g).getD (0, 0, 0)
     let W := I.map getRoot
     have hW_hit : ∀ g ∈ neList, ∃ w ∈ W, T_B.HasTri w.1 w.2.1 w.2.2 ∧
-        inCavity sp.H_B[w.1]! sp.H_B[w.2.1]! sp.H_B[w.2.2]! (sp.gapPt H g) := by
+        inCavity sp.ptsB[w.1]! sp.ptsB[w.2.1]! sp.ptsB[w.2.2]! (sp.gapPt H g) := by
       intro g hg
       have hg_ns : g ∈ neSorted := hperm.symm.subset hg
       rcases hI.2.2.2.1 g hg_ns with hgI | ⟨g', hg'I, hdep_le, a, b, c, ht, hc1, hc2⟩
       · obtain ⟨r, hr⟩ := hne_some g hg
         have hgs := BlueRedSplit.gap_mem_spec hsp (hne_mem_red g hg)
         have hch := BlueRedSplit.insertGap_chain hH hsp (hne_mem_red g hg)
-        have hsp_r := (ArcTri.cavRoot_spec (by omega) hch T_B 0 (sp.H_B.size - 1) hvt hlc
+        have hsp_r := (ArcTri.cavRoot_spec (by omega) hch T_B 0 (sp.ptsB.size - 1) hvt hlc
           (Nat.zero_le _) (by omega)).2 r.1 r.2.1 r.2.2 hr
         exact ⟨getRoot g, List.mem_map.mpr ⟨g, hgI, rfl⟩,
           by simpa [getRoot, hr] using hsp_r.1, by simpa [getRoot, hr] using hsp_r.2.1⟩
@@ -695,7 +695,7 @@ theorem exists_small_isolated_cavities {H : Array Point2D}
           by simpa [getRoot, hr'] using hhit_r'.1, by simpa [getRoot, hr'] using hhit_r'.2⟩
     have hhit_bnd := hitting_set_card_bound hH hsp hvt hlc
       (hsp.2.2.2.2.2.2.2.2.2.2.2.2.filter _) hne_mem_red hW_hit
-    change neList.length ≤ 16 * W.length + badCavPairs sp.H_B T_B (sp.gapPt H) neList at hhit_bnd
+    change neList.length ≤ 16 * W.length + badCavPairs sp.ptsB T_B (sp.gapPt H) neList at hhit_bnd
     have hW_len : W.length = I.length := List.length_map _
     have hI_size : H.size ≤ 160 * I.length := by omega
     -- Step 4: Top-down 3-coloring of `I` in increasing `rDepth` order -> `I₂` with `480 * |I₂| ≥ n`
@@ -707,8 +707,8 @@ theorem exists_small_isolated_cavities {H : Array Point2D}
       rw [List.pairwise_reverse]
       exact sortByDesc_pairwise rDepth I
     let extConf : ℕ → ℕ → Prop := fun g₁ g₂ ↦
-      ∃ u, T_B.extCavMem sp.H_B (sp.gapPt H g₁) g₁ u ∧
-           T_B.extCavMem sp.H_B (sp.gapPt H g₂) g₂ u
+      ∃ u, T_B.extCavMem sp.ptsB (sp.gapPt H g₁) g₁ u ∧
+           T_B.extCavMem sp.ptsB (sp.gapPt H g₂) g₂ u
     have hdeg2 : ∀ i (hi : i < I_inc.length),
         ∃ a b : ℕ, ∀ j (hj : j < i), extConf I_inc[j] I_inc[i] →
           I_inc[j] = a ∨ I_inc[j] = b := by
@@ -726,13 +726,13 @@ theorem exists_small_isolated_cavities {H : Array Point2D}
         | none => 0
         | some pi =>
             (I.find? (fun g ↦ decide (T_B.HasTri pi.1 pi.2.1 pi.2.2 ∧
-              inCavity sp.H_B[pi.1]! sp.H_B[pi.2.1]! sp.H_B[pi.2.2]! (sp.gapPt H g)))).getD 0
+              inCavity sp.ptsB[pi.1]! sp.ptsB[pi.2.1]! sp.ptsB[pi.2.2]! (sp.gapPt H g)))).getD 0
       let c2 : ℕ :=
         match T_B.triParent ri.1 ri.2.1 ri.2.2 with
         | none => 0
         | some pi =>
             (I.find? (fun g ↦ decide (g ≠ gi ∧
-              ∃ r, T_B.cavRoot sp.H_B (sp.gapPt H g) g = some r ∧
+              ∃ r, T_B.cavRoot sp.ptsB (sp.gapPt H g) g = some r ∧
                 T_B.triParent r.1 r.2.1 r.2.2 = some pi))).getD 0
       refine ⟨c1, c2, ?_⟩
       intro j hj hconf
@@ -746,11 +746,11 @@ theorem exists_small_isolated_cavities {H : Array Point2D}
       obtain ⟨rj, hrj⟩ := hne_some gj hgj_ne
       have hgs_i := BlueRedSplit.gap_mem_spec hsp (hne_mem_red gi hgi_ne)
       have hch_i := BlueRedSplit.insertGap_chain hH hsp (hne_mem_red gi hgi_ne)
-      have hsp_i := (ArcTri.cavRoot_spec (by omega) hch_i T_B 0 (sp.H_B.size - 1) hvt hlc
+      have hsp_i := (ArcTri.cavRoot_spec (by omega) hch_i T_B 0 (sp.ptsB.size - 1) hvt hlc
         (Nat.zero_le _) (by omega)).2 ri.1 ri.2.1 ri.2.2 hri
       have hgs_j := BlueRedSplit.gap_mem_spec hsp (hne_mem_red gj hgj_ne)
       have hch_j := BlueRedSplit.insertGap_chain hH hsp (hne_mem_red gj hgj_ne)
-      have hsp_j := (ArcTri.cavRoot_spec (by omega) hch_j T_B 0 (sp.H_B.size - 1) hvt hlc
+      have hsp_j := (ArcTri.cavRoot_spec (by omega) hch_j T_B 0 (sp.ptsB.size - 1) hvt hlc
         (Nat.zero_le _) (by omega)).2 rj.1 rj.2.1 rj.2.2 hrj
       obtain ⟨u, hu_j, hu_i⟩ := hconf
       rcases hu_j with ⟨htuj, hcuj⟩ | ⟨rja, rjb, rjc, hrj', hpj⟩
@@ -765,17 +765,17 @@ theorem exists_small_isolated_cavities {H : Array Point2D}
           left
           have hpi_ht := (triParent_depth_spec hvt hsp_i.1 hpi).1
           have hpred_gj : decide (T_B.HasTri u.1 u.2.1 u.2.2 ∧
-              inCavity sp.H_B[u.1]! sp.H_B[u.2.1]! sp.H_B[u.2.2]! (sp.gapPt H gj)) = true :=
+              inCavity sp.ptsB[u.1]! sp.ptsB[u.2.1]! sp.ptsB[u.2.2]! (sp.gapPt H gj)) = true :=
             decide_eq_true ⟨htuj, hcuj⟩
           cases hfind : I.find? (fun g ↦ decide (T_B.HasTri u.1 u.2.1 u.2.2 ∧
-              inCavity sp.H_B[u.1]! sp.H_B[u.2.1]! sp.H_B[u.2.2]! (sp.gapPt H g))) with
+              inCavity sp.ptsB[u.1]! sp.ptsB[u.2.1]! sp.ptsB[u.2.2]! (sp.gapPt H g))) with
           | none =>
             have := List.find?_eq_none.mp hfind gj hgj_I
             rw [hpred_gj] at this; simp at this
           | some g0 =>
             have hg0_I := List.mem_of_find?_eq_some hfind
             have hg0_p : T_B.HasTri u.1 u.2.1 u.2.2 ∧
-                inCavity sp.H_B[u.1]! sp.H_B[u.2.1]! sp.H_B[u.2.2]! (sp.gapPt H g0) :=
+                inCavity sp.ptsB[u.1]! sp.ptsB[u.2.1]! sp.ptsB[u.2.2]! (sp.gapPt H g0) :=
               of_decide_eq_true (by simpa using List.find?_some hfind)
             have heq : gj = g0 := by
               by_contra hne0
@@ -808,11 +808,11 @@ theorem exists_small_isolated_cavities {H : Array Point2D}
           rw [hrj1, hrj2, hrj3] at hpj; rw [hri1, hri2, hri3] at hpi
           right
           have hpred_gj : decide (gj ≠ gi ∧
-              ∃ r, T_B.cavRoot sp.H_B (sp.gapPt H gj) gj = some r ∧
+              ∃ r, T_B.cavRoot sp.ptsB (sp.gapPt H gj) gj = some r ∧
                 T_B.triParent r.1 r.2.1 r.2.2 = some u) = true :=
             decide_eq_true ⟨hne_ij, rj, hrj, hpj⟩
           cases hfind : I.find? (fun g ↦ decide (g ≠ gi ∧
-              ∃ r, T_B.cavRoot sp.H_B (sp.gapPt H g) g = some r ∧
+              ∃ r, T_B.cavRoot sp.ptsB (sp.gapPt H g) g = some r ∧
                 T_B.triParent r.1 r.2.1 r.2.2 = some u)) with
           | none =>
             have := List.find?_eq_none.mp hfind gj hgj_I
@@ -820,12 +820,12 @@ theorem exists_small_isolated_cavities {H : Array Point2D}
           | some g0 =>
             have hg0_I := List.mem_of_find?_eq_some hfind
             obtain ⟨hg0_ne, r0, hr0, hp0⟩ : g0 ≠ gi ∧
-                ∃ r, T_B.cavRoot sp.H_B (sp.gapPt H g0) g0 = some r ∧
+                ∃ r, T_B.cavRoot sp.ptsB (sp.gapPt H g0) g0 = some r ∧
                   T_B.triParent r.1 r.2.1 r.2.2 = some u :=
               of_decide_eq_true (by simpa using List.find?_some hfind)
             have hgs_0 := BlueRedSplit.gap_mem_spec hsp (hne_mem_red g0 (hI_mem_ne g0 hg0_I))
             have hch_0 := BlueRedSplit.insertGap_chain hH hsp (hne_mem_red g0 (hI_mem_ne g0 hg0_I))
-            have hsp_0 := (ArcTri.cavRoot_spec (by omega) hch_0 T_B 0 (sp.H_B.size - 1) hvt hlc
+            have hsp_0 := (ArcTri.cavRoot_spec (by omega) hch_0 T_B 0 (sp.ptsB.size - 1) hvt hlc
               (Nat.zero_le _) (by omega)).2 r0.1 r0.2.1 r0.2.2 hr0
             have hne_ri_rj : ri ≠ rj := fun heq ↦
               hI.2.2.1 gj hgj_I gi hgi_I hne_ij ri.1 ri.2.1 ri.2.2 hsp_i.1
@@ -853,8 +853,8 @@ theorem exists_small_isolated_cavities {H : Array Point2D}
       have hlen_eq : I_inc.length = I.length := hI_inc_perm.length_eq
       omega
     -- Step 5: Markov bound `|K(g)| ≤ 480` on `I₂` -> `960 * I_small.length ≥ H.size`
-    let I_small := I₂.filter (fun g ↦ decide ((T_B.cavList sp.H_B (sp.gapPt H g)).length ≤ 480))
-    let I_big := I₂.filter (fun g ↦ !decide ((T_B.cavList sp.H_B (sp.gapPt H g)).length ≤ 480))
+    let I_small := I₂.filter (fun g ↦ decide ((T_B.cavList sp.ptsB (sp.gapPt H g)).length ≤ 480))
+    let I_big := I₂.filter (fun g ↦ !decide ((T_B.cavList sp.ptsB (sp.gapPt H g)).length ≤ 480))
     have hpart_len : I_small.length + I_big.length = I₂.length := by
       have haux : ∀ (p : ℕ → Bool) (L : List ℕ),
           (L.filter p).length + (L.filter (fun g ↦ !p g)).length = L.length := by
@@ -863,9 +863,9 @@ theorem exists_small_isolated_cavities {H : Array Point2D}
         | nil => simp
         | cons x xs ih => cases hpx : p x <;> simp [hpx] <;> omega
       exact haux _ I₂
-    have hsum_le : (I_big.map (fun g ↦ (T_B.cavList sp.H_B (sp.gapPt H g)).length)).sum ≤
+    have hsum_le : (I_big.map (fun g ↦ (T_B.cavList sp.ptsB (sp.gapPt H g)).length)).sum ≤
         T_B.triList.length := by
-      apply sum_disjoint_sublists_le T_B.triList (fun g ↦ T_B.cavList sp.H_B (sp.gapPt H g))
+      apply sum_disjoint_sublists_le T_B.triList (fun g ↦ T_B.cavList sp.ptsB (sp.gapPt H g))
         I_big (hI2_nd.filter _)
       · intro g _; exact (ArcTri.triList_nodup hvt).filter _
       · intro g _ x hx; exact (List.mem_filter.mp hx).1
@@ -874,14 +874,14 @@ theorem exists_small_isolated_cavities {H : Array Point2D}
         exact hI.2.2.1 g₁ (hI2_mem_I g₁ (List.mem_filter.mp hg₁).1)
           g₂ (hI2_mem_I g₂ (List.mem_filter.mp hg₂).1) hne x.1 x.2.1 x.2.2 hx1.1 ⟨hx1.2, hx2.2⟩
     have hbig_lb : 481 * I_big.length ≤
-        (I_big.map (fun g ↦ (T_B.cavList sp.H_B (sp.gapPt H g)).length)).sum := by
-      have hge : ∀ g ∈ I_big, 481 ≤ (T_B.cavList sp.H_B (sp.gapPt H g)).length := by
+        (I_big.map (fun g ↦ (T_B.cavList sp.ptsB (sp.gapPt H g)).length)).sum := by
+      have hge : ∀ g ∈ I_big, 481 ≤ (T_B.cavList sp.ptsB (sp.gapPt H g)).length := by
         intro g hg
         have hnot := (List.mem_filter.mp hg).2
         simp only [Bool.not_eq_true', decide_eq_false_iff_not, not_le] at hnot
         omega
-      have haux : ∀ (L : List ℕ), (∀ g ∈ L, 481 ≤ (T_B.cavList sp.H_B (sp.gapPt H g)).length) →
-          481 * L.length ≤ (L.map (fun g ↦ (T_B.cavList sp.H_B (sp.gapPt H g)).length)).sum := by
+      have haux : ∀ (L : List ℕ), (∀ g ∈ L, 481 ≤ (T_B.cavList sp.ptsB (sp.gapPt H g)).length) →
+          481 * L.length ≤ (L.map (fun g ↦ (T_B.cavList sp.ptsB (sp.gapPt H g)).length)).sum := by
         intro L
         induction L with
         | nil => intro _; simp
@@ -892,7 +892,7 @@ theorem exists_small_isolated_cavities {H : Array Point2D}
           simp only [List.map_cons, List.sum_cons, List.length_cons] at h2 ⊢
           omega
       exact haux I_big hge
-    have hnumTris : T_B.triList.length = sp.H_B.size - 2 := by
+    have hnumTris : T_B.triList.length = sp.ptsB.size - 2 := by
       rw [ArcTri.triList_length, ArcTri.numTris_eq hvt]; omega
     have hsmall_size : H.size ≤ 960 * I_small.length := by
       have hB2 := hsp.2.2.1

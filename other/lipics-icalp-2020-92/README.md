@@ -1,5 +1,7 @@
 # Nondeterministic and Randomized Boolean Hierarchies in Communication Complexity
 
+> This formalization is of the published version of the paper (DOI `10.4230/LIPIcs.ICALP.2020.92`) — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then, e.g. in a subsequent revision or extended publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Nondeterministic and Randomized Boolean Hierarchies in Communication
 Complexity* (Toniann Pitassi, Morgan Shirley, and Thomas Watson, LIPIcs ICALP 2020, Article 92).
 Every definition, lemma, theorem, and corollary of the paper is proved unconditionally under

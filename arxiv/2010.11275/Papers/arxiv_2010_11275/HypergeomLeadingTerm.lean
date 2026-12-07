@@ -28,7 +28,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes Section 6 and Theorem 2.2 of Alexander Varchenko,
 *Determinant of $\mathbb{F}_p$-hypergeometric solutions under ample reduction*
-(`main.tex`, `arXiv:2010.11275v1`), under standard Lean axioms.
+(`main.tex`, `arXiv:2010.11275v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -96,11 +96,11 @@ This module formalizes Section 6 and Theorem 2.2 of Alexander Varchenko,
 
 ## Formalization notes
 
-- In Theorem 6.1 (Eq. (6.2), `arXiv:2010.11275v1`, Section 6.1, line 1703),
+- In Theorem 6.1 (Eq. (6.2), `arXiv:2010.11275v2`, Section 6.1, line 1703),
   propagating the repaired sign from Lemma 4.2 (`lem_ga_repaired`) replaces the prefactor
   $(-1)^{\sum_{j=1}^i M_j}$ by $(-1)^{1 + \sum_{j=1}^i M_j}$ (counterexample at $n = 6, p = 13,
   q = 3, m = (2, 2, 2, 1, 1, 1), l = 1$ in `thm_tle_paper_sign_counterexample`).
-- In the Section 6.4 Example (`arXiv:2010.11275v1`, lines 1795–1800), for $s_{3,4} = (1, 2, 4, 3,
+- In the Section 6.4 Example (`arXiv:2010.11275v2`, lines 1795–1800), for $s_{3,4} = (1, 2, 4, 3,
   5, 6)$ and $l = 1$, the 4th reordered variable is $z_3$ with exponent parameter $M_3 = 8$ rather
   than $M_4 = 4$, so the leading coefficient of $I^{[1]}_{s_{3,4}}(z)$ is
   $-\binom{8}{3}\bigl((1 - \frac{3}{8}) f^{(3)}v + f^{(5)}v + f^{(6)}v\bigr)$ (`![0, 0, 4, 0, 9, 9]`

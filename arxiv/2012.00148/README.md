@@ -1,5 +1,7 @@
 # Contact Join-Semilattices (`arXiv:2012.00148`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Tatyana Ivanova, *Contact join-semilattices* (*Studia Logica*, 2022,
 DOI `10.1007/s11225-022-09994-1`, `arXiv:2012.00148`), built directly from
 `main.tex` under standard Lean axioms
@@ -71,7 +73,7 @@ is itself a one-element space isomorphic to `PUnit`.)*
 - **Title**: *Contact join-semilattices*
 - **Author(s)**: Tatyana Ivanova
 - **Copyright**: Copyright © 2020 Tatyana Ivanova (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.00148 (`arXiv:2012.00148`, submitted 2020-11-30, updated 2021-03-09); DOI: https://doi.org/10.1007/s11225-022-09994-1; Studia Logica, 2022
+- **Source**: https://arxiv.org/abs/2012.00148 (`arXiv:2012.00148v2`, submitted 2020-11-30, updated 2021-03-09); DOI: https://doi.org/10.1007/s11225-022-09994-1; Studia Logica, 2022
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

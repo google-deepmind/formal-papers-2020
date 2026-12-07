@@ -95,6 +95,7 @@ $\mathrm{tr}, p_r, e_r, s_r$ (with Section 2 Remark and Section 1 specialization
   `Papers.arxiv_2003_05230.secondPartialFun_three_ineq_det`,
   `Papers.arxiv_2003_05230.firstPartialFun_three_ineq_permanent`,
   `Papers.arxiv_2003_05230.secondPartialFun_three_ineq_permanent`,
+  `Papers.arxiv_2003_05230.coro25_printed_det2_typo_counterexample`,
   `Papers.arxiv_2003_05230.firstPartialFun_three_ineq_trace`,
   `Papers.arxiv_2003_05230.secondPartialFun_three_ineq_trace`,
   `Papers.arxiv_2003_05230.firstPartialFun_three_ineq_powerSumTrace`,
@@ -106,30 +107,32 @@ $\mathrm{tr}, p_r, e_r, s_r$ (with Section 2 Remark and Section 1 specialization
 
 ## Source correspondence
 
-* `arXiv:2003.05230v2` (`main.tex`), Section 2 (lines 201–464):
+* `arXiv:2003.05230v2` (`main.tex`), Section 2 (label `sec2`, lines 201–464):
   - Partial matrix functions & block transpose (lines 226–247) -> `blockEntry`, `crossBlockEntry`,
     `blockTranspose`, `firstPartialFun`, `secondPartialFun`, `firstPartialMatrixFun`,
     `secondPartialMatrixFun`
   - Positivity of partial matrix functions (lines 250–262) -> `posSemidef_firstPartialFun_*`,
     `posSemidef_secondPartialFun_*`
-  - Lemma 2.1 (Eq. (9), lines 283–291) -> `tensorPower_three_ineq` (plus supporting
-    `antisymmPower_three_ineq`, `symmPower_three_ineq`)
-  - Lemma 2.2 (lines 336–341) -> `blockTensorPowerEmbed`,
+  - Lemma 2.1 (label `lem32`, Eq. (9), label `eq13`, lines 283–291) ->
+    `tensorPower_three_ineq` (plus supporting `antisymmPower_three_ineq`, `symmPower_three_ineq`)
+  - Lemma 2.2 (label `lem10`, lines 336–341) -> `blockTensorPowerEmbed`,
     `secondPartialMatrixFun_tensorPower_eq_submatrix`,
     `posSemidef_secondPartialMatrixFun_tensorPower`
-  - Theorem 2.3 (Eqs. (10)–(11), lines 346–369) -> `firstPartialFun_three_ineq_genMatrixFun`,
-    `secondPartialFun_three_ineq_genMatrixFun`
-  - Corollary 2.4 (lines 400–417) -> `firstPartialFun_three_ineq_det`,
+  - Theorem 2.3 (label `thm23`, Eqs. (10)–(11), label `eq17`, label `eq18`, lines 346–369) ->
+    `firstPartialFun_three_ineq_genMatrixFun`, `secondPartialFun_three_ineq_genMatrixFun`
+  - Corollary 2.4 (label `coro24`, lines 400–417) -> `firstPartialFun_three_ineq_det`,
     `secondPartialFun_three_ineq_det`
-  - Corollary 2.5 (lines 446–463) -> `firstPartialFun_three_ineq_permanent`,
-    `secondPartialFun_three_ineq_permanent`
+  - Corollary 2.5 (label `coro25`, lines 446–463) -> `firstPartialFun_three_ineq_permanent`,
+    `secondPartialFun_three_ineq_permanent`, `coro25_printed_det2_typo_counterexample`
 
 ## Formalization notes
 
 * **Corollary 2.5 (Section 2, `main.tex:454`)**: The printed second inequality contains a
   copy-paste typographical slip writing $\mathrm{det}_2 B$ in place of $\mathrm{per}_2 B$; the
   proof (`main.tex:459-463`) sets $G = S_n$ and $\chi \equiv 1$ in Theorem 2.3, giving the
-  permanent inequality proved in `secondPartialFun_three_ineq_permanent`. See `README.md`.
+  permanent inequality proved in `secondPartialFun_three_ineq_permanent` (while
+  `coro25_printed_det2_typo_counterexample` refutes the literal printed $\mathrm{det}_2 B$ typo
+  at $m = 1, n = 2$). See `README.md`.
 -/
 
 public section
@@ -141,7 +144,7 @@ open scoped BigOperators Kronecker MatrixOrder ComplexOrder
 
 namespace Papers.arxiv_2003_05230
 
-/-! ### Block extraction, block transpose, and partial matrix functions (Definition 3.1) -/
+/-! ### Block extraction, block transpose, and partial matrix functions (`main.tex:226-247`) -/
 
 section PartialMatrixDefs
 
@@ -356,8 +359,8 @@ end PartialMatrixDefs
 
 section Lemma33
 
-/-- **Lemma 2.1 (Eq. (9))**: For positive semidefinite matrices `A, B, C` of the same size and
-every integer `1 ≤ r`,
+/-- **Lemma 2.1 (label `lem32`, Eq. (9), label `eq13`, `main.tex:283-291`)**:
+For positive semidefinite matrices `A, B, C` of the same size and every integer `1 ≤ r`,
 $$\otimes^r(A+B+C) + \otimes^r A + \otimes^r B + \otimes^r C \ge
 \otimes^r(A+B) + \otimes^r(A+C) + \otimes^r(B+C).$$ -/
 theorem tensorPower_three_ineq {n : ℕ} {A B C : Matrix (Fin n) (Fin n) ℂ}
@@ -501,8 +504,9 @@ theorem blockTensorPowerEmbed_apply {m n r : ℕ} (hr : 1 ≤ r)
     blockTensorPowerEmbed hr p k = (p.1, p.2 k) := by
   unfold blockTensorPowerEmbed; rfl
 
-/-- **Lemma 2.2**: For any block matrix $A \in \mathbb{M}_m(\mathbb{M}_n)$ and `1 ≤ r`,
-$[\otimes^r A_{ij}]_{i,j=1}^m$ is a principal submatrix of $\otimes^r A$. -/
+/-- **Lemma 2.2 (label `lem10`, `main.tex:336-341`)**: For any block matrix
+$A \in \mathbb{M}_m(\mathbb{M}_n)$ and `1 ≤ r`, $[\otimes^r A_{ij}]_{i,j=1}^m$ is a principal
+submatrix of $\otimes^r A$. -/
 theorem secondPartialMatrixFun_tensorPower_eq_submatrix {m n r : ℕ} {R : Type*} [CommMonoid R]
     (hr : 1 ≤ r) (A : Matrix (Fin m × Fin n) (Fin m × Fin n) R) :
     secondPartialMatrixFun (tensorPower r) A =
@@ -511,7 +515,7 @@ theorem secondPartialMatrixFun_tensorPower_eq_submatrix {m n r : ℕ} {R : Type*
   simp [secondPartialMatrixFun_apply, tensorPower_apply, blockEntry_apply]
 
 /-- If `M : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ` is positive semidefinite and `1 ≤ r`, then
-`secondPartialMatrixFun (tensorPower r) M` is positive semidefinite. -/
+`secondPartialMatrixFun (tensorPower r) M` is positive semidefinite (label `lem10`). -/
 theorem posSemidef_secondPartialMatrixFun_tensorPower {m n r : ℕ}
     {M : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ} (hM : M.PosSemidef) (hr : 1 ≤ r) :
     (secondPartialMatrixFun (tensorPower r) M).PosSemidef := by
@@ -1088,8 +1092,8 @@ theorem firstPartialFun_three_ineq_elemSymmTrace {m n r : ℕ} (hr : 1 ≤ r)
     (posSemidef_blockTranspose_iff.mpr hA) (posSemidef_blockTranspose_iff.mpr hB)
     (posSemidef_blockTranspose_iff.mpr hC)
 
-/-- **Corollary 2.4 ($\Gamma = \det$, second partial function)**: four-term Loewner inequality
-for $\det_2$. -/
+/-- **Corollary 2.4 (label `coro24`, `main.tex:400-417`, $\Gamma = \det$, second partial
+function)**: four-term Loewner inequality for $\det_2$. -/
 theorem secondPartialFun_three_ineq_det {m n : ℕ}
     {A B C : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ}
     (hA : A.PosSemidef) (hB : B.PosSemidef) (hC : C.PosSemidef) :
@@ -1114,8 +1118,8 @@ theorem secondPartialFun_three_ineq_det {m n : ℕ}
     simp_rw [heq]
     exact secondPartialFun_three_ineq_elemSymmTrace hn hA hB hC
 
-/-- **Corollary 2.4 ($\Gamma = \det$, first partial function)**: four-term Loewner inequality
-for $\det_1$. -/
+/-- **Corollary 2.4 (label `coro24`, `main.tex:400-417`, $\Gamma = \det$, first partial
+function)**: four-term Loewner inequality for $\det_1$. -/
 theorem firstPartialFun_three_ineq_det {m n : ℕ}
     {A B C : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ}
     (hA : A.PosSemidef) (hB : B.PosSemidef) (hC : C.PosSemidef) :
@@ -1162,8 +1166,9 @@ theorem firstPartialFun_three_ineq_completeSymmTrace {m n r : ℕ} (hr : 1 ≤ r
     (posSemidef_blockTranspose_iff.mpr hA) (posSemidef_blockTranspose_iff.mpr hB)
     (posSemidef_blockTranspose_iff.mpr hC)
 
-/-- **Theorem 2.3 (Eq. (11), $\Gamma = \mathrm{d}_\chi^G$, second partial function)**:
-unified block inequality for $(\mathrm{d}_\chi^G)_2$. -/
+/-- **Theorem 2.3 (label `thm23`, Eq. (11), label `eq18`, `main.tex:346-369`,
+$\Gamma = \mathrm{d}_\chi^G$, second partial function)**: unified block inequality for
+$(\mathrm{d}_\chi^G)_2$. -/
 theorem secondPartialFun_three_ineq_genMatrixFun {m n : ℕ}
     (G : Subgroup (Equiv.Perm (Fin n))) [Fintype G]
     {W : Type*} [AddCommGroup W] [Module ℂ W]
@@ -1237,8 +1242,9 @@ theorem secondPartialFun_three_ineq_genMatrixFun {m n : ℕ}
     rw [hid]
     exact hq.transpose.smul hc
 
-/-- **Theorem 2.3 (Eq. (10), $\Gamma = \mathrm{d}_\chi^G$, first partial function)**:
-unified block inequality for $(\mathrm{d}_\chi^G)_1$. -/
+/-- **Theorem 2.3 (label `thm23`, Eq. (10), label `eq17`, `main.tex:346-357`,
+$\Gamma = \mathrm{d}_\chi^G$, first partial function)**: unified block inequality for
+$(\mathrm{d}_\chi^G)_1$. -/
 theorem firstPartialFun_three_ineq_genMatrixFun {m n : ℕ}
     (G : Subgroup (Equiv.Perm (Fin m))) [Fintype G]
     {W : Type*} [AddCommGroup W] [Module ℂ W]
@@ -1257,9 +1263,9 @@ theorem firstPartialFun_three_ineq_genMatrixFun {m n : ℕ}
     (posSemidef_blockTranspose_iff.mpr hA) (posSemidef_blockTranspose_iff.mpr hB)
     (posSemidef_blockTranspose_iff.mpr hC)
 
-/-- **Corollary 2.5 ($\Gamma = \mathrm{per}$, second partial function)**: four-term Loewner
-inequality for $\mathrm{per}_2$ (repairing the printed $\mathrm{det}_2 B$ typo at
-`main.tex:454`). -/
+/-- **Corollary 2.5 (label `coro25`, `main.tex:446-463`, $\Gamma = \mathrm{per}$, second partial
+function)**: four-term Loewner inequality for $\mathrm{per}_2$ (repairing the printed
+$\mathrm{det}_2 B$ typo at `main.tex:454`). -/
 theorem secondPartialFun_three_ineq_permanent {m n : ℕ}
     {A B C : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ}
     (hA : A.PosSemidef) (hB : B.PosSemidef) (hC : C.PosSemidef) :
@@ -1284,8 +1290,8 @@ theorem secondPartialFun_three_ineq_permanent {m n : ℕ}
   simp_rw [heq]
   exact secondPartialFun_three_ineq_genMatrixFun G ρ hA hB hC
 
-/-- **Corollary 2.5 ($\Gamma = \mathrm{per}$, first partial function)**: four-term Loewner
-inequality for $\mathrm{per}_1$. -/
+/-- **Corollary 2.5 (label `coro25`, `main.tex:446-463`, $\Gamma = \mathrm{per}$, first partial
+function)**: four-term Loewner inequality for $\mathrm{per}_1$. -/
 theorem firstPartialFun_three_ineq_permanent {m n : ℕ}
     {A B C : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ}
     (hA : A.PosSemidef) (hB : B.PosSemidef) (hC : C.PosSemidef) :
@@ -1297,6 +1303,37 @@ theorem firstPartialFun_three_ineq_permanent {m n : ℕ}
   exact secondPartialFun_three_ineq_permanent
     (posSemidef_blockTranspose_iff.mpr hA) (posSemidef_blockTranspose_iff.mpr hB)
     (posSemidef_blockTranspose_iff.mpr hC)
+
+/-- Counterexample refuting the literal printed $\mathrm{det}_2 B$ typo in Corollary 2.5
+(label `coro25`, `main.tex:454`): for $m = 1, n = 2$, $A = C = 0$, and $B = J_2$, all three
+matrices are positive semidefinite while $\mathrm{per}_2(B) = 2$ and $\det_2(B) = 0$. -/
+theorem coro25_printed_det2_typo_counterexample :
+    let A : Matrix (Fin 1 × Fin 2) (Fin 1 × Fin 2) ℂ := 0
+    let B : Matrix (Fin 1 × Fin 2) (Fin 1 × Fin 2) ℂ := Matrix.of fun _ _ ↦ 1
+    let C : Matrix (Fin 1 × Fin 2) (Fin 1 × Fin 2) ℂ := 0
+    A.PosSemidef ∧ B.PosSemidef ∧ C.PosSemidef ∧
+      ¬ (secondPartialFun Matrix.permanent (A + B) + secondPartialFun Matrix.permanent (A + C) +
+            secondPartialFun Matrix.permanent (B + C) ≤
+          secondPartialFun Matrix.permanent (A + B + C) + secondPartialFun Matrix.permanent A +
+            secondPartialFun Matrix.det B + secondPartialFun Matrix.permanent C) := by
+  intro A B C
+  refine ⟨Matrix.PosSemidef.zero, TauCeti.posSemidef_const_one, Matrix.PosSemidef.zero, ?_⟩
+  intro hle
+  rw [Matrix.le_iff] at hle
+  have h00 := hle.diag_nonneg (i := (0 : Fin 1))
+  have hperB : (blockEntry B 0 0).permanent = (2 : ℂ) := by
+    rw [Matrix.permanent]
+    simp [B, blockEntry_apply, Fintype.card_perm]
+  have hper0 : (blockEntry (0 : Matrix (Fin 1 × Fin 2) (Fin 1 × Fin 2) ℂ) 0 0).permanent = 0 := by
+    have h0 : blockEntry (0 : Matrix (Fin 1 × Fin 2) (Fin 1 × Fin 2) ℂ) 0 0 = 0 := by
+      ext r s; simp [blockEntry_apply]
+    rw [h0, Matrix.permanent_zero]
+  have hdetB : (blockEntry B 0 0).det = 0 := by
+    simp [B, Matrix.det_fin_two]
+  simp only [A, C, add_zero, zero_add, Matrix.sub_apply, Matrix.add_apply, secondPartialFun_apply,
+    hperB, hper0, hdetB] at h00
+  rw [Complex.nonneg_iff] at h00
+  norm_num at h00
 
 end Theorem35
 

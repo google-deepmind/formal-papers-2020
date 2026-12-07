@@ -67,8 +67,8 @@ structure BlueRedSplit where
   /-- Strictly increasing original indices of Blue vertices (`origB[0] = 0`, `origB[last] = n-1`).
   -/
   origB : Array ℕ
-  /-- Sub-array of Blue points `H_B[j] = H[origB[j]]`. -/
-  H_B : Array Point2D
+  /-- Sub-array of Blue points `ptsB[j] = H[origB[j]]`. -/
+  ptsB : Array Point2D
   /-- For each Blue gap `j ∈ [0, |B| - 2]`, `some r` if original vertex `r = origB[j] + 1` is Red
   and `origB[j + 1] = r + 1`; `none` if `origB[j + 1] = origB[j] + 1`. -/
   gapRed : Array (Option ℕ)
@@ -109,7 +109,7 @@ private def buildSplitLoop (H : Array Point2D) (useOdd : Bool) (i n : ℕ)
       -- `i` is Blue: if previous index was also Blue (and `i > 0`), push `none` gap.
       let gapRed' := if origB.size > 0 && gapRed.size < origB.size then gapRed.push none else gapRed
       buildSplitLoop H useOdd (i + 1) n (origB.push i) (H_B.push H[i]!) gapRed' redGapsRev
-  else pure { origB, H_B, gapRed, redGaps := redGapsRev.reverse }
+  else pure { origB, ptsB := H_B, gapRed, redGaps := redGapsRev.reverse }
 termination_by n - i
 
 /-- Deterministic `O(n)` Blue-Red split choosing whichever of `R_odd` or `R_even` maximizes
@@ -419,7 +419,7 @@ private def isRedIdx (n : ℕ) (useOdd : Bool) (i : ℕ) : Bool :=
 private theorem buildSplitLoop_end (H : Array Point2D) (useOdd : Bool) (n : ℕ)
     (origB : Array ℕ) (H_B : Array Point2D) (gapRed : Array (Option ℕ)) (redGapsRev : List ℕ) :
     buildSplitLoop H useOdd n n origB H_B gapRed redGapsRev =
-      pure { origB, H_B, gapRed, redGaps := redGapsRev.reverse } := by
+      pure { origB, ptsB := H_B, gapRed, redGaps := redGapsRev.reverse } := by
   rw [buildSplitLoop]; simp
 
 private theorem buildSplitLoop_step (H : Array Point2D) (useOdd : Bool) (i n : ℕ) (hlt : i < n)
@@ -460,12 +460,12 @@ private theorem buildSplitLoop_spec (H : Array Point2D) (hn : 4 ≤ H.size) (use
       (redGapsRev.length = ((List.range i).countP (isRedIdx H.size useOdd))) →
       let sp := (buildSplitLoop H useOdd i H.size origB H_B gapRed redGapsRev).ret
       (buildSplitLoop H useOdd i H.size origB H_B gapRed redGapsRev).time = H.size - i ∧
-      sp.H_B.size = sp.origB.size ∧
+      sp.ptsB.size = sp.origB.size ∧
       2 ≤ sp.origB.size ∧
       sp.origB[0]! = 0 ∧
       sp.origB[sp.origB.size - 1]! = H.size - 1 ∧
       sp.gapRed.size + 1 = sp.origB.size ∧
-      (∀ k (hk : k < sp.origB.size), sp.H_B[k]! = H[sp.origB[k]]!) ∧
+      (∀ k (hk : k < sp.origB.size), sp.ptsB[k]! = H[sp.origB[k]]!) ∧
       (∀ k (hk : k < sp.origB.size), sp.origB[k] < H.size) ∧
       (∀ a b (ha : a < sp.origB.size) (hb : b < sp.origB.size), a < b → sp.origB[a] < sp.origB[b]) ∧
       (∀ g (hg : g + 1 < sp.origB.size),
@@ -765,14 +765,14 @@ theorem splitBlueRedM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.to
     (hn : 40 ≤ H.size) :
     let sp := (splitBlueRedM H).ret
     (splitBlueRedM H).time ≤ 3 * H.size ∧
-    sp.H_B.size = sp.origB.size ∧
-    2 ≤ sp.H_B.size ∧
-    2 * sp.H_B.size ≤ H.size + 4 ∧
-    IsLowerLeftConvexChain sp.H_B.toList ∧
+    sp.ptsB.size = sp.origB.size ∧
+    2 ≤ sp.ptsB.size ∧
+    2 * sp.ptsB.size ≤ H.size + 4 ∧
+    IsLowerLeftConvexChain sp.ptsB.toList ∧
     sp.origB[0]! = 0 ∧
     sp.origB[sp.origB.size - 1]! = H.size - 1 ∧
     sp.gapRed.size + 1 = sp.origB.size ∧
-    (∀ k (hk : k < sp.origB.size), sp.H_B[k]! = H[sp.origB[k]]!) ∧
+    (∀ k (hk : k < sp.origB.size), sp.ptsB[k]! = H[sp.origB[k]]!) ∧
     (∀ k (hk : k < sp.origB.size), sp.origB[k] < H.size) ∧
     (∀ a b (ha : a < sp.origB.size) (hb : b < sp.origB.size), a < b → sp.origB[a] < sp.origB[b]) ∧
     (∀ g (hg : g + 1 < sp.origB.size),
@@ -781,9 +781,9 @@ theorem splitBlueRedM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.to
       | some r => r = sp.origB[g] + 1 ∧ sp.origB[g + 1] = sp.origB[g] + 2) ∧
     (∀ g, g ∈ sp.redGaps ↔ g < sp.gapRed.size ∧ (sp.gapRed[g]!).isSome) ∧
     sp.redGaps.Pairwise (· < ·) ∧
-    (∀ (T_B : ArcTri), T_B.Valid sp.H_B.size 0 (sp.H_B.size - 1) → T_B.LocallyConvex sp.H_B →
+    (∀ (T_B : ArcTri), T_B.Valid sp.ptsB.size 0 (sp.ptsB.size - 1) → T_B.LocallyConvex sp.ptsB →
       let gapPt : ℕ → Point2D := fun g ↦ H[(sp.gapRed[g]!).getD 0]!
-      H.size - 4 + 4 * badCavPairs sp.H_B T_B gapPt sp.redGaps ≤ 4 * sp.redGaps.length) := by
+      H.size - 4 + 4 * badCavPairs sp.ptsB T_B gapPt sp.redGaps ≤ 4 * sp.redGaps.length) := by
   have hsig := computeSigmaLoop_spec H (H.size - 3) 0 (Nat.zero_le _) #[] rfl (fun _ h ↦ by omega)
   dsimp only at hsig
   set σ := (computeSigmaLoop H 0 (H.size - 3) #[]).ret
@@ -800,12 +800,12 @@ theorem splitBlueRedM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.to
     (fun _ ↦ rfl) (fun h ↦ by omega) (fun h ↦ by omega) (fun _ h ↦ by simp at h)
     (fun _ ↦ by simp) List.Pairwise.nil (fun _ h ↦ by simp at h) (by simp)
   have hsp : (buildSplitLoop H useOdd 0 H.size #[] #[] #[] []).time = H.size - 0 ∧
-      sp.H_B.size = sp.origB.size ∧
+      sp.ptsB.size = sp.origB.size ∧
       2 ≤ sp.origB.size ∧
       sp.origB[0]! = 0 ∧
       sp.origB[sp.origB.size - 1]! = H.size - 1 ∧
       sp.gapRed.size + 1 = sp.origB.size ∧
-      (∀ k (hk : k < sp.origB.size), sp.H_B[k]! = H[sp.origB[k]]!) ∧
+      (∀ k (hk : k < sp.origB.size), sp.ptsB[k]! = H[sp.origB[k]]!) ∧
       (∀ k (hk : k < sp.origB.size), sp.origB[k] < H.size) ∧
       (∀ a b (ha : a < sp.origB.size) (hb : b < sp.origB.size), a < b → sp.origB[a] < sp.origB[b]) ∧
       (∀ g (hg : g + 1 < sp.origB.size),
@@ -827,9 +827,9 @@ theorem splitBlueRedM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.to
     omega
   dsimp only
   simp only [hret_eq, htime_eq]
-  have hHB_ch : IsLowerLeftConvexChain sp.H_B.toList := by
+  have hHB_ch : IsLowerLeftConvexChain sp.ptsB.toList := by
     have hsub := isLowerLeftConvexChain_of_strictMono hH hsp.2.2.2.2.2.2.2.2.1 hsp.2.2.2.2.2.2.2.1
-    have heq : (sp.origB.map (fun k ↦ H[k]!)).toList = sp.H_B.toList := by
+    have heq : (sp.origB.map (fun k ↦ H[k]!)).toList = sp.ptsB.toList := by
       apply List.ext_getElem (by simp [hsp.2.1])
       intro i hi1 hi2
       have hi : i < sp.origB.size := by simpa using hi1
@@ -840,7 +840,7 @@ theorem splitBlueRedM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.to
   have hred_len : sp.redGaps.length = if useOdd then cOdd else cEven := by
     rw [hsp.2.2.2.2.2.2.2.2.2.2.2.2]
     cases useOdd <;> simp [hcnt.1, hcnt.2, cOdd, cEven]
-  have hB_sz_bound : 2 * sp.H_B.size ≤ H.size + 4 := by
+  have hB_sz_bound : 2 * sp.ptsB.size ≤ H.size + 4 := by
     -- Every `g ∈ sp.redGaps` gives a step of `+2` in `origB`, and all other gaps give `+1`,
     -- so `origB[last] - origB[0] = (origB.size - 1) + sp.redGaps.length`!
     have hsum_step : ∀ k (hk : k < sp.origB.size),
@@ -932,7 +932,7 @@ theorem splitBlueRedM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.to
       omega
     -- Every bad consecutive pair `(g₁, g₂)` in `sp.redGaps` maps injectively to
     -- `k = origB[g₁] < H.size - 4` satisfying `isFT k = true ∧ (k % 2 == if useOdd then 0 else 1)`:
-    have hbad_le : badCavPairs sp.H_B T_B gapPt sp.redGaps ≤
+    have hbad_le : badCavPairs sp.ptsB T_B gapPt sp.redGaps ≤
         if useOdd then bOdd else bEven := by
       let targetPar : ℕ := if useOdd then 0 else 1
       -- First show consecutive entries in `sp.redGaps` differ by `1`:
@@ -997,7 +997,7 @@ theorem splitBlueRedM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.to
           xs.Pairwise (· < ·) →
           (∀ g ∈ xs, g ∈ sp.redGaps) →
           (∀ i (hi : i + 1 < xs.length), xs[i + 1] = xs[i] + 1) →
-          ∃ ks : List ℕ, ks.Nodup ∧ ks.length = badCavPairs sp.H_B T_B gapPt xs ∧
+          ∃ ks : List ℕ, ks.Nodup ∧ ks.length = badCavPairs sp.ptsB T_B gapPt xs ∧
             (∀ k ∈ ks, k < H.size - 4 ∧ isFT k = true ∧ k % 2 = targetPar) ∧
             (∀ k ∈ ks, match xs with | [] => True | g₀ :: _ => sp.origB[g₀]! ≤ k) := by
         intro xs

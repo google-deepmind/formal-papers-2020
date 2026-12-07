@@ -32,7 +32,7 @@ import Papers.arxiv_2010_11275.HypergeomSolutions
 
 This module formalizes Sections 3.2 and 3.3 of Alexander Varchenko, *Determinant of
 $\mathbb{F}_p$-hypergeometric solutions under ample reduction*
-(`main.tex`, `arXiv:2010.11275v1`), under standard Lean axioms,
+(`main.tex`, `arXiv:2010.11275v2`), under standard Lean axioms,
 directly on top of the canonical highest-weight module `TauCeti.Sl2Std`.
 
 ## Main declarations

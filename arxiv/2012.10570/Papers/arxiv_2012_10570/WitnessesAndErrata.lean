@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Julio César Hernández Arzusa,
-   "Pseudocompact and precompact subsemigroups of topological groups", arXiv:2012.10570v1,
+   "Pseudocompact and precompact subsemigroups of topological groups", arXiv:2012.10570v2,
    https://arxiv.org/abs/2012.10570 (2020-12-18).
    Original paper copyright (c) 2020 Julio César Hernández Arzusa, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -23,11 +23,11 @@ import Mathlib.Topology.Instances.ZMod
 
 This module provides:
 1. Joint non-vacuity witnesses showing that the hypotheses of the main theorems of
-   `arXiv:2012.10570v1` are jointly satisfiable on genuine, non-degenerate topological groups and
+   `arXiv:2012.10570v2` are jointly satisfiable on genuine, non-degenerate topological groups and
    subsemigroups (infinite, non-abelian, non-metrizable, and non-compact examples, as well as
    non-group open-shift continuous-division semigroups).
 2. Compiling counterexamples on genuine $T_2$ topological groups for the two proof-step notes in
-   `main.tex` (`arXiv:2012.10570v1`, lines 112 and 154).
+   `main.tex` (`arXiv:2012.10570v2`, lines 112 and 154).
 
 ## Main declarations
 
@@ -51,13 +51,13 @@ This module provides:
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2012.10570v1`), lines 112 and
+Corresponds to `main.tex` (`arXiv:2012.10570v2`), lines 112 and
 154, and `README.md#formalization-notes`.
 
 ## Formalization notes
 
 Documents and disproves the two non-fatal proof-step claims on lines 112 and 154 of
-`main.tex` (`arXiv:2012.10570v1`).
+`main.tex` (`arXiv:2012.10570v2`).
 -/
 
 @[expose] public section

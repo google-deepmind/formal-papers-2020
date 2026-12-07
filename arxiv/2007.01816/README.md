@@ -1,5 +1,7 @@
 # Sherman–Morrison–Woodbury Identity for Tensors (`arXiv:2007.01816v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Shih Yu Chang, *Sherman-Morrison-Woodbury Identity for Tensors*
 (`arXiv:2007.01816v1`), proved under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`) with no external axioms or unproven conjecture assumptions. All declarations reside
@@ -151,10 +153,10 @@ computation in `arXiv:2007.01816v1` (Sections 2–5) is formalized under standar
 | File | Paper section(s) | Summary |
 |:--- |:--- |:--- |
 | `Papers/arxiv-2007.01816.lean` | Umbrella | Re-exports all seven formalization modules |
-| `Papers/arxiv-2007.01816/Preliminaries.lean` | Section 2; Lemmas 5.1–5.2 | `EinsteinTensor`, `einsteinProd`, unfolding isomorphism, rank, Lemma 2.7, `mpInv`, `frobeniusNorm` |
-| `Papers/arxiv-2007.01816/InvertibleAndSystems.lean` | Section 3; Theorem 5.3 | Theorem 3.1 invertible Woodbury identity, multi-factor norm bounds, Theorem 5.3 multilinear systems |
-| `Papers/arxiv-2007.01816/MoorePenroseWoodbury.lean` | Section 4.1 | Fundamental subspaces, `auxTensorE`, Theorem 4.1, Corollaries 4.2–4.4 |
-| `Papers/arxiv-2007.01816/Examples.lean` | Section 4.2 | Tensor Kronecker contraction identity, `blockDisplay4x4`, Examples 1 and 2 |
-| `Papers/arxiv-2007.01816/Sensitivity.lean` | Sections 5.1–5.2 | Theorem 5.4 sensitivity bounds, Section 5.2 benchmark tensors, scaling invariance, monotonicity |
-| `Papers/arxiv-2007.01816/SensitivityCounterexamples.lean` | Section 5.1 | Four hypothesis-sharpness counterexamples for Theorem 5.4 on order-4 complex tensors |
-| `Papers/arxiv-2007.01816/SensitivityWitnesses.lean` | Section 5.1 | `‖B†‖`-bound counterexample and joint non-vacuity witness on order-4 complex tensors |
+| `Papers/arxiv_2007_01816/Preliminaries.lean` | Section 2; Lemmas 5.1–5.2 | `EinsteinTensor`, `einsteinProd`, unfolding isomorphism, rank, Lemma 2.7, `mpInv`, `frobeniusNorm` |
+| `Papers/arxiv_2007_01816/InvertibleAndSystems.lean` | Section 3; Theorem 5.3 | Theorem 3.1 invertible Woodbury identity, multi-factor norm bounds, Theorem 5.3 multilinear systems |
+| `Papers/arxiv_2007_01816/MoorePenroseWoodbury.lean` | Section 4.1 | Fundamental subspaces, `auxTensorE`, Theorem 4.1, Corollaries 4.2–4.4 |
+| `Papers/arxiv_2007_01816/Examples.lean` | Section 4.2 | Tensor Kronecker contraction identity, `blockDisplay4x4`, Examples 1 and 2 |
+| `Papers/arxiv_2007_01816/Sensitivity.lean` | Sections 5.1–5.2 | Theorem 5.4 sensitivity bounds, Section 5.2 benchmark tensors, scaling invariance, monotonicity |
+| `Papers/arxiv_2007_01816/SensitivityCounterexamples.lean` | Section 5.1 | Four hypothesis-sharpness counterexamples for Theorem 5.4 on order-4 complex tensors |
+| `Papers/arxiv_2007_01816/SensitivityWitnesses.lean` | Section 5.1 | `‖B†‖`-bound counterexample and joint non-vacuity witness on order-4 complex tensors |

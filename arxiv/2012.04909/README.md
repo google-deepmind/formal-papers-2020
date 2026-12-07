@@ -1,5 +1,7 @@
 # Formalization of arXiv:2012.04909v1 (*3-D Dynamic UAV Base Station Location Problem*)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 Six mathematical statement discrepancies in `arXiv:2012.04909v1` are documented with compiling Lean counterexamples on physical suburban carriers and amended theorems in [Formalization Notes](#formalization-notes).

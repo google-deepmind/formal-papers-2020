@@ -1,5 +1,7 @@
 # A Sequential View of Self-Similar Measures (`arXiv:2011.10722v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Michael Coons and James Evans, *"A sequential view of self--similar
 measures, or, What the ghosts of Mahler and Cantor can teach us about dimension"*
 (`arXiv:2011.10722v1`, `CoonsEvansIFSghostarXiv.tex`).

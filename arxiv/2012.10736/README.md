@@ -1,5 +1,7 @@
 # Formalization of *Reconfigurable Intelligent Surface assisted Multi-user Communications: How Many Reflective Elements Do We Need?* (`arXiv:2012.10736v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record three statement discrepancies identified while formalizing Hongliang Zhang, Boya Di, Zhu Han, H. Vincent Poor, and Lingyang Song, *Reconfigurable Intelligent Surface assisted Multi-user Communications: How Many Reflective Elements Do We Need?* (`arXiv:2012.10736v1`, `RIS_Letter_r1.tex`). All counterexamples referenced below are formalized on canonical real, complex, and matrix carriers under all standing positivity assumptions in [`Papers/arxiv_2012_10736/Errata.lean`](Papers/arxiv_2012_10736/Errata.lean).

@@ -32,8 +32,7 @@ Gradient Descent transition, state, causality, measurability, and `CausalPolicy`
 
 ## Source correspondence
 
-Supports Section 6.5 (Algorithm `\ref{alg:BatchSOA}`, `\eqref{batch003}`) of
-`arXiv:2012.06961`.
+Supports Section 6.5 (Algorithm 4, Eq. (21)) of `arXiv:2012.06961`.
 -/
 
 public section
@@ -127,7 +126,7 @@ theorem sum_card_batchFinset_sq_le {T K : ℕ} (hK : 1 ≤ K) :
 /-! ### 2. Algorithm 4 (`B-IGD(γ, K, α)`): State, Policy, Causality, and Measurability -/
 
 /-- Dual price `p_l` maintained by `B-IGD(γ, K, α)` (Algorithm 4) during 0-indexed batch `l`
-(updated only once every `K` periods via `\eqref{batch003}`). -/
+(updated only once every `K` periods via Eq. (21)). -/
 noncomputable def bigdPrice {k m T : ℕ} {Θ : Type*}
     (g : (Fin k → ℝ) → Θ → Fin m → ℝ) (γ : Fin T → Fin m → ℝ)
     (xSel : (Fin m → ℝ) → Θ → Fin k → ℝ) (K : ℕ) (α : ℝ) :
@@ -501,7 +500,7 @@ lemma bigdPolicyWithSel_act (h : AssumptionOne X f g q) (hc : ∀ i, 0 ≤ c i)
     (bigdPolicyWithSel h hc γ xSel hxSel_meas hxSel_mem K hK α).act =
       bigdAction g c γ xSel K α := by rfl
 
-/-- Canonical `B-IGD(γ, K, α)` causal policy (Algorithm 4, `alg:BatchSOA`) using
+/-- Canonical `B-IGD(γ, K, α)` causal policy (**Algorithm 4**, label: `alg:BatchSOA`) using
 `canonicalArgmaxSel h`. -/
 noncomputable def bigdPolicy (h : AssumptionOne X f g q) (hc : ∀ i, 0 ≤ c i)
     (γ : Fin T → Fin m → ℝ) (K : ℕ) (hK : 1 ≤ K) (α : ℝ) : CausalPolicy X g c (T := T) :=

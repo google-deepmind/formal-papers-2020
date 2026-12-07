@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Vaibhav Kumar, Barry Cardiff, Mark F.
    Flanagan, "NOMA-Based Cooperative Relaying with Receive Diversity in Nakagami-m Fading
-   Channels", arXiv:2011.11692 (v1), https://arxiv.org/abs/2011.11692. Original paper copyright
+   Channels", arXiv:2011.11692 (v2), https://arxiv.org/abs/2011.11692. Original paper copyright
    (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import TauCeti.Probability.Distributions.Relations
 
 Formalization of the selection combining (SC) performance analysis from Section III-A,
 Section III-C, and Appendix A of *NOMA-Based Cooperative Relaying with Receive Diversity in
-Nakagami-$m$ Fading Channels* (`arXiv:2011.11692v1`):
+Nakagami-$m$ Fading Channels* (`arXiv:2011.11692v2`):
 
 * Exact CDF of SC effective channel gains and multinomial expansion for integer Nakagami shape
   parameters $m \in \mathbb{Z}_+$ (`cdf_scGain_eq_regularizedGamma_pow`,

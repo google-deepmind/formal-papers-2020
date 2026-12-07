@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Darij Grinberg, "The Elser nuclei sum
-   revisited", arXiv:2009.11527 (v9), https://arxiv.org/abs/2009.11527v9, DOI:
+   revisited", arXiv:2009.11527 (v10), https://arxiv.org/abs/2009.11527v10, DOI:
    https://doi.org/10.46298/dmtcs.7012. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -15,12 +15,12 @@ import Mathlib.Algebra.Ring.Parity
 import Mathlib.Order.WellFoundedSet
 
 /-!
-# Elser's Nuclei Sum, Edge-Shade Cancellation, and Multigraph Examples (`arXiv:2009.11527v9`)
+# Elser's Nuclei Sum, Edge-Shade Cancellation, and Multigraph Examples (`arXiv:2009.11527v10`)
 
 This module proves the multigraph edge-shade alternating-sum theorems, pandemicity cancellation,
 parity corollaries, Elser's connected-nuclei bijection and alternating sum, and the concrete
 multigraph and 4-cycle examples (including the naive vertex-reachability counterexample) from
-Darij Grinberg, *The Elser nuclei sum revisited* (`arXiv:2009.11527v9`), under standard Lean
+Darij Grinberg, *The Elser nuclei sum revisited* (`arXiv:2009.11527v10`), under standard Lean
 axioms.
 
 ## Main declarations

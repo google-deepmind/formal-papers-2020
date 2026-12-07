@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Davod Khojasteh Salkuyeh, "A new iterative
-   method for solving a class of two-by-two block complex linear systems", arXiv:2011.06818v2,
+   method for solving a class of two-by-two block complex linear systems", arXiv:2011.06818v3,
    https://arxiv.org/abs/2011.06818. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2011_06818.UniformQ1
 
 Formalization of two statement discrepancies in the compiled source of Davod Khojasteh Salkuyeh,
 *"A new iterative method for solving a class of two-by-two block complex linear systems"*
-(`arXiv:2011.06818v2`), together with non-diagonal positive definite counterexamples and sharp
+(`arXiv:2011.06818v3`), together with non-diagonal positive definite counterexamples and sharp
 repairs proved under standard Lean axioms:
 
 1. **Intermediate `‖ℛ_α‖₂²` spectral radius display (`ASSS-Rev.tex:472`)**:
@@ -57,7 +57,7 @@ repairs proved under standard Lean axioms:
 
 ## Source correspondence
 
-- `ASSS-Rev.tex` (`arXiv:2011.06818v2`):
+- `ASSS-Rev.tex` (`arXiv:2011.06818v3`):
   - `ASSS-Rev.tex:472` (Section 2, proof of Theorem 1):
     `l2_opNorm_asssR_sq_eq_spectralRadius_repair`, `l2_opNorm_asssR_sq_ne_cubed_inv_fin_two`,
     `l2_opNorm_asssR_sq_ne_cubed_inv_fin_one`.

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hardeep Bassi, Richard Yim, Rohith
    Kodukula, Joshua Vendrow, Cherlin Zhu, Hanbaek Lyu, "Learning to predict synchronization of
-   coupled oscillators on randomly generated graphs", arXiv:2012.14048 (arXiv:2012.14048v1),
+   coupled oscillators on randomly generated graphs", arXiv:2012.14048 (arXiv:2012.14048v3),
    https://arxiv.org/abs/2012.14048. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ Formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.s
 partial-observation subgraph non-sufficiency phenomena for Question Q3 and the GraphLRCN color
 displacement matrix encoding $\Delta(X)$ (Supplementary Information eq. (5)) in Bassi, Yim,
 Kodukula, Vendrow, Zhu, and Lyu, *Learning to predict synchronization of coupled oscillators on
-randomly generated graphs* (`arXiv:2012.14048v1`):
+randomly generated graphs* (`arXiv:2012.14048v3`):
 
 1. **Local Subgraph Concentration vs. Global Synchronization — Question Q3 (`arxiv.tex`,
    lines 455, 518, 532)**:

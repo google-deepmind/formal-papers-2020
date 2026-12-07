@@ -22,7 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2001.00865"
     source_category: "arxiv"
     arxiv: "2001.00865"
-    arxiv_version: "v1"
+    arxiv_version: "v3"
     doi: "10.1142/S1005386722000141"
     venue: "Algebra Colloquium 29(2):181-188 (2022)"
 

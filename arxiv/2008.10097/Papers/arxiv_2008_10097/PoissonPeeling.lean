@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yihong Wu, Jiaming Xu, Sophie H. Yu,
-   "Testing correlation of unlabeled random graphs", arXiv:2008.10097 (v4),
-   https://arxiv.org/abs/2008.10097v4, DOI: https://doi.org/10.1214/22-aap1786. Original paper
+   "Testing correlation of unlabeled random graphs", arXiv:2008.10097 (v2),
+   https://arxiv.org/abs/2008.10097v2, DOI: https://doi.org/10.1214/22-aap1786. Original paper
    copyright (c) 2023 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import TauCeti.Probability.Distributions.Poisson.Sum
 
 Formalization of the recursive backward peeling expectation bounds (`lmm:poisson_approximation`,
 `eq:s_constant`, `eq:s_little_o_1`) from Yihong Wu, Jiaming Xu, and Sophie H. Yu,
-*Testing correlation of unlabeled random graphs* (`arXiv:2008.10097v4`,
+*Testing correlation of unlabeled random graphs* (`arXiv:2008.10097v2`,
 `main.tex`), building on `PoissonMoments` (`lmm:exp_poisson`,
 `lmm:fact`) and `PoissonTower` (the recursive tower `peelingM` and Claims `(C1)`–`(C5)`).
 

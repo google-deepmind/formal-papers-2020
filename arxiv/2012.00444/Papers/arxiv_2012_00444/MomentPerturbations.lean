@@ -23,7 +23,7 @@ Normalized weights `momentLBWeight`, perturbation shifts `momentLBDelta`, pertur
 (`momentLBMeasure_mem_momentMixingMeasures`), and induced Gaussian location mixture densities
 `momentLBPDF ∈ gaussianLocationMixturesOf d (momentMixingMeasures d p K)` for Theorem 2.3,
 following Kim and Guntuboyina (*Minimax bounds for estimating multivariate Gaussian location
-mixtures*, `arXiv:2012.00444v1`).
+mixtures*, `arXiv:2012.00444v2`).
 
 ## Main declarations
 
@@ -36,7 +36,7 @@ mixtures*, `arXiv:2012.00444v1`).
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2012.00444v1`):
+Corresponds to `main.tex` (`arXiv:2012.00444v2`):
 - Section 3.4 (lines 1148–1248): perturbed lattice weights, moment verification, and mixture
   construction.
 

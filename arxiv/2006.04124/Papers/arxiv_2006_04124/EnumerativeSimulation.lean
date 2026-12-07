@@ -410,8 +410,8 @@ private noncomputable def enumToCPAux {n : ℕ} :
         (a :: enumToCPLoop a l u (fun i F ↦ enumToCPAux (children i) F)
           (⌊u⌋ + 1 - ⌈l⌉).toNat (cgCut K a))
 
-/-- Convert an enumerative branching proof `T` for a compact convex set `K` into a list of
-Chvátal–Gomory cut directions refuting `K`. -/
+/-- Algorithm 3: convert an enumerative branching proof `T` for a
+compact convex set `K` into a list of Chvátal–Gomory cut directions refuting `K`. -/
 noncomputable def enumToCP {n : ℕ} (K : Set (Fin n → ℝ)) (T : EnumBranchingTree n) :
     List (Fin n → ℤ) :=
   enumToCPAux T K
@@ -607,9 +607,9 @@ private lemma enumToCPLoop_spec {n : ℕ} {K : Set (Fin n → ℝ)}
                   Nat.add_le_add hstep_len hrest_len
             _ ≤ ∑ j ∈ S_big, 2 * (children j).size := hsum_le
 
-/-- Correctness and cut-count bound for `enumToCP`: for any compact convex set $K \subseteq
-\mathbb{R}^n$ and valid enumerative branching proof `T` for `K`, `enumToCP K T` refutes `K` in at
-most $2|\mathcal{T}| - 1$ Chvátal–Gomory cuts. -/
+/-- Claim 4.2: correctness and cut-count bound for `enumToCP`: for any compact convex set
+$K \subseteq \mathbb{R}^n$ and valid enumerative branching proof `T` for `K`, `enumToCP K T`
+refutes `K` in at most $2|\mathcal{T}| - 1$ Chvátal–Gomory cuts. -/
 theorem enumToCP_spec {n : ℕ} {K : Set (Fin n → ℝ)} (hK_cpt : IsCompact K)
     (hK_conv : Convex ℝ K) {T : EnumBranchingTree n} (hT : T.IsProofFor K) :
     cgCutList K (enumToCP K T) = ∅ ∧ (enumToCP K T).length ≤ 2 * T.size - 1 := by
@@ -675,10 +675,10 @@ theorem enumToCP_spec {n : ℕ} {K : Set (Fin n → ℝ)} (hK_cpt : IsCompact K)
           rw [EnumBranchingTree.size_node]
           omega
 
-/-- Simulation of enumerative branching proofs by Chvátal–Gomory cutting planes: if
-$K \subseteq \mathbb{R}^n$ is compact and convex and admits an enumerative branching proof `T`,
-then there exists a list `L` of at most $2|\mathcal{T}| - 1$ integer cut directions such that
-$\mathrm{CG}(K, L) = \emptyset$. -/
+/-- Theorem 1.4: simulation of enumerative branching proofs by
+Chvátal–Gomory cutting planes: if $K \subseteq \mathbb{R}^n$ is compact and convex and admits an
+enumerative branching proof `T`, then there exists a list `L` of at most $2|\mathcal{T}| - 1$
+integer cut directions such that $\mathrm{CG}(K, L) = \emptyset$. -/
 theorem exists_cgCutList_of_enumBranchingTree {n : ℕ} {K : Set (Fin n → ℝ)}
     (hK_cpt : IsCompact K) (hK_conv : Convex ℝ K)
     {T : EnumBranchingTree n} (hT : T.IsProofFor K) :

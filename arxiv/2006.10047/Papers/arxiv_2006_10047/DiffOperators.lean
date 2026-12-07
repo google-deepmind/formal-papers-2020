@@ -1,6 +1,6 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Rui Xiong, "A bijection proof of the Capelli's identity", arXiv:2006.10047 (v1),
+Rui Xiong, "A bijection proof of the Capelli's identity", arXiv:2006.10047 (v2),
 https://arxiv.org/abs/2006.10047. Original paper copyright (c) 2020 Rui Xiong, licensed under
 CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -15,7 +15,7 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-! # Polynomial Differential Operators, Noncommutative Column Determinants, and Normal Ordering
 
-This module provides the shared algebraic infrastructure for `arXiv:2006.10047v1`:
+This module provides the shared algebraic infrastructure for `arXiv:2006.10047v2`:
 
 1. Left-to-right noncommutative column determinants (`colDet` and `revColDet`), matching Section 1
    (lines 53--55), together with their agreement with `Matrix.det` on commuting families and their

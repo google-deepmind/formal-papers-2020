@@ -1,5 +1,7 @@
 # Tree Automata for Extracting Consensus from Partial Replicas of a Structured Document
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Maurice Tchoupé Tchendji and Milliam Maxime Zekeng Ndadji,
 *Tree Automata for Extracting Consensus from Partial Replicas of a Structured Document*
 (`arXiv:2009.00867v1`, originally published in *Journal of Software Engineering and Applications*

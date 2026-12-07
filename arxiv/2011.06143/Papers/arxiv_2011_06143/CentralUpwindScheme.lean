@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yekaterina Epshteyn, Thuong Nguyen,
    "Adaptive Central-Upwind Scheme on Triangular Grids for the Saint-Venant System",
-   arXiv:2011.06143 (v1), https://arxiv.org/abs/2011.06143v1. Original paper copyright (c) 2020 the
+   arXiv:2011.06143 (v2), https://arxiv.org/abs/2011.06143v2. Original paper copyright (c) 2020 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -19,7 +19,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 Spatial and explicit draining-step discretization of the two-dimensional Saint-Venant shallow-water
 system on unstructured triangular grids, formalized from Section 2 of Epshteyn and Nguyen
-(`arXiv:2011.06143v1`, lines 560–736) under standard Lean axioms.
+(`arXiv:2011.06143v2`, lines 560–736) under standard Lean axioms.
 
 ## Main declarations
 * `pwLinearRecon`, `pwLinearRecon_at_center`, `pwLinearRecon_avg_midpoints`,
@@ -45,25 +45,25 @@ system on unstructured triangular grids, formalized from Section 2 of Epshteyn a
 
 ## Source correspondence
 * Section 2, semi-discrete ODE  `(2.2)` and central-upwind flux
-   `(2.3)` with Remark 2.1 fallback (`arXiv:2011.06143v1`, lines 568–585, 655–665):
+   `(2.3)` with Remark 2.1 fallback (`arXiv:2011.06143v2`, lines 568–585, 655–665):
   `semidiscreteRHS`, `centralUpwindFlux`, `centralAvgFlux`, `centralUpwindFluxSafe`,
   `centralUpwindFlux_consistent`, `centralUpwindFlux_skewSymm`, `sum_skewSymm_edge_flux_eq_zero`,
   `centralUpwindFlux_mass_le`.
 * Section 2, piecewise linear reconstruction  `(2.4)` and
-  wet/dry water-surface reconstruction  `(2.5)`–`(2.6)` (`arXiv:2011.06143v1`,
+  wet/dry water-surface reconstruction  `(2.5)`–`(2.6)` (`arXiv:2011.06143v2`,
   lines 587–637): `pwLinearRecon`, `midpointConservativeState`, `FloodState`,
   `classifyFloodState`, `wetDryWaterSurface`, `piecewiseLinearBed_le_wetDryWaterSurface`.
 * Section 2, one-sided local speeds  `(2.7)`, CFL
-  `(2.8)`, and local draining time steps `(2.9)` (`arXiv:2011.06143v1`, lines 638–702):
+  `(2.8)`, and local draining time steps `(2.9)` (`arXiv:2011.06143v2`, lines 638–702):
   `oneSidedSpeedIn`, `oneSidedSpeedOut`, `SatisfiesCellCFL`, `cellOutflow`, `drainingStepRatio`,
   `drainingStep`, `edgeDrainingStep`, `drainingEuler_depth_nonneg`.
 * Section 2, well-balanced quadrature –
-  `(2.10)`–`(2.11)` (`arXiv:2011.06143v1`, lines 704–728): `wellBalancedSourceX`,
+  `(2.10)`–`(2.11)` (`arXiv:2011.06143v2`, lines 704–728): `wellBalancedSourceX`,
   `wellBalancedSourceY`, `wellBalancedSource`, `wellBalanced_drainingEuler_lakeAtRest`,
   `wellBalanced_semidiscrete_lakeAtRest`.
 
 ## Formalization Notes
-* **Erratum 1 (Section 2, line 686, `arXiv:2011.06143v1`)**: After defining the draining time-step
+* **Erratum 1 (Section 2, line 686, `arXiv:2011.06143v2`)**: After defining the draining time-step
   quotient $\Delta t_j^{\mathrm{drain}} := |T_j|\,\bar{h}_j^n / \sum_{k=1}^3 \max(0, H^{(1)}_{jk})$
   (`drainingStepRatio`), line 686 states that "for fully flooded cells
   $\Delta t_j^{\mathrm{drain}} = \Delta t$". Taken literally for the unclipped quotient, this

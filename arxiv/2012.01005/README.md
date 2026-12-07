@@ -1,5 +1,7 @@
 # The Takagi Curve and the $\beta$-Cantor Function from Mechanical Laws
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Javier Rodríguez-Cuadrado and Jesús San Martín, *The Takagi Curve and the $\beta$-Cantor Function from Mechanical Laws* (`arXiv:2012.01005v1`, 2020-12-02), proved completely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero custom axioms or `sorry`s.
 
 ## Formalization Notes

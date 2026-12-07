@@ -1,5 +1,7 @@
 # More Fibonacci–Bernoulli Relations With and Without Balancing Polynomials (`arXiv:2007.14618v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 - **Denominator guards**: In Eq. (1) (`main.tex`, line 94), $B_n^*(L_{2m}/6) = F_{2mn}/F_{2m}$ requires $m \ge 1$ so that $F_{2m} \ne 0$ (at $m = 0, n = 2$, $B_2^*(L_0/6) = 2$ while $F_0 = 0$); `aeval_lucas_two_mul_div_six_balancingPolyZ` makes `(hm : 1 ≤ m)` explicit, while `aeval_lucas_two_mul_div_six_lucasBalancingPolyZ` holds for all $m \in \mathbb{N}$. Similarly, in Lemma 1 (`main.tex`, lines 127–147) and Theorem 11's proof (`main.tex`, lines 324–333), divided generating-function identities for $b_1, b_2, b$ assume `9 * x ^ 2 ≠ 1`, while cleared-denominator identities hold for all $x \in \mathbb{C}$.

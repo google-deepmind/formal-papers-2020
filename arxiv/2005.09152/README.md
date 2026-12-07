@@ -1,7 +1,9 @@
-# Formalization of *Lasso formulation of the shortest path problem* (`arXiv:2005.09152v1`)
+# Formalization of *Lasso formulation of the shortest path problem* (`arXiv:2005.09152v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 This directory contains a Lean 4 formalization of Anqi Dong, Amirhossein Taghvaei, and
-Tryphon T. Georgiou, *"Lasso formulation of the shortest path problem"* (`arXiv:2005.09152v1`,
+Tryphon T. Georgiou, *"Lasso formulation of the shortest path problem"* (`arXiv:2005.09152v2`,
 arXiv math.OC, 2020-05-18).
 
 All declarations live inside `namespace Papers.arxiv_2005_09152` and are proved under
@@ -13,7 +15,7 @@ custom axioms.
 - **Title**: *Lasso formulation of the shortest path problem*
 - **Author(s)**: Anqi Dong, Amirhossein Taghvaei, Tryphon T. Georgiou
 - **Copyright**: Copyright © 2020 Anqi Dong, Amirhossein Taghvaei, Tryphon T. Georgiou (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2005.09152 (`arXiv:2005.09152v1`, submitted 2020-05-18); arXiv math.OC
+- **Source**: https://arxiv.org/abs/2005.09152 (`arXiv:2005.09152v2`, submitted 2020-05-18); arXiv math.OC
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -22,7 +24,7 @@ custom axioms.
 
 This section records six localized typographical or algebraic discrepancies observed while
 formalizing Anqi Dong, Amirhossein Taghvaei, and Tryphon T. Georgiou, *"Lasso formulation of
-the shortest path problem"* (`arXiv:2005.09152v1`, `main-ArXiv.tex`).
+the shortest path problem"* (`arXiv:2005.09152v2`, `main-ArXiv.tex`).
 In each case, the paper's headline mathematical claims hold after substituting the exact
 intermediate expression, and the literal printed expression is shown not to hold as stated by an
 explicit theorem in `namespace Papers.arxiv_2005_09152` proved under standard Lean axioms

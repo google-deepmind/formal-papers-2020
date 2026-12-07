@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hieu Tran-Dinh, Sumit Gautam, Symeon
    Chatzinotas, Bjorn Ottersten, "Throughput Maximization for Wireless Communication systems
-   with Backscatter- and Cache-assisted UAV Technology", arXiv:2011.07955 (v1),
+   with Backscatter- and Cache-assisted UAV Technology", arXiv:2011.07955 (v2),
    https://arxiv.org/abs/2011.07955. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Topology.Order.MonotoneConvergence
 # Trajectory Optimization, SCA Subproblem, Algorithm 1, and Proposition 1 (LEH)
 
 Formalization of Sections III-C and III-D (Eqs. (46)–(56), lines 491–567, 569–583, 589–614)
-of `arXiv:2011.07955v1` (`Main_Arxiv.tex`), proved under standard Lean axioms.
+of `arXiv:2011.07955v2` (`Main_Arxiv.tex`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -50,7 +50,7 @@ of `arXiv:2011.07955v1` (`Main_Arxiv.tex`), proved under standard Lean axioms.
 
 ## Source correspondence
 
-Anchored to `Main_Arxiv.tex` (`arXiv:2011.07955v1`), lines 491–567, 569–583, and 589–614:
+Anchored to `Main_Arxiv.tex` (`arXiv:2011.07955v2`), lines 491–567, 569–583, and 589–614:
 - Section III-C (Eqs. (46)–(47)): `IsP1QFeasible` through
   `slackThroughput_le_totalThroughput`.
 - Lemmas 2 & 3 (Eqs. (48)–(49), Eq. (52)): `theta1` through `lemma3_z1Tilde_le`.

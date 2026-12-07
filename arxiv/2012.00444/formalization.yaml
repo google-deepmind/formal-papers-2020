@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2012.00444"
     source_category: "arxiv"
     arxiv: "2012.00444"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2020-12-01"
 
 classification:

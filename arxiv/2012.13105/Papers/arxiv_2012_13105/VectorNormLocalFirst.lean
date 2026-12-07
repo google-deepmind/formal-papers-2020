@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Dong An, Di Fang, Lin Lin, "Time-dependent unbounded Hamiltonian simulation with vector norm
-scaling", arXiv:2012.13105 (v1), https://arxiv.org/abs/2012.13105v1 (DOI:
+scaling", arXiv:2012.13105 (v3), https://arxiv.org/abs/2012.13105v3 (DOI:
 10.22331/q-2021-05-26-459; Quantum 5, 459 (2021)). Original paper copyright (c) 2020-2021 the
 author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -18,7 +18,7 @@ public import Papers.arxiv_2012_13105.VectorNormBounds
 Formalization of the first-order parts of Section 5.2
 (, `main.tex:813-833`) of Dong An, Di Fang,
 and Lin Lin, *Time-dependent unbounded Hamiltonian simulation with vector norm scaling*
-(`arXiv:2012.13105v1`), together with the shared unitary-integral and exponential-product exchange
+(`arXiv:2012.13105v3`), together with the shared unitary-integral and exponential-product exchange
 estimates reused for the second-order local vector-norm bounds in `VectorNormLocalSecond`.
 
 ## Main declarations
@@ -38,7 +38,7 @@ estimates reused for the second-order local vector-norm bounds in `VectorNormLoc
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2012.13105v1`), Section 5.2
+- `main.tex` (`arXiv:2012.13105v3`), Section 5.2
   (, `main.tex:813-833`):
   - First-order standard Trotter local bound: `vector_norm_local_error_uniform_std1`.
   - First-order generalized Trotter local bound (with sharper square-root factor):

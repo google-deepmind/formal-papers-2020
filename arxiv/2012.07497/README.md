@@ -1,26 +1,28 @@
-# Is FFT Fast Enough for Beyond-5G Communications? (`arXiv:2012.07497v1`)
+# Is FFT Fast Enough for Beyond-5G Communications? (`arXiv:2012.07497v4`)
+
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) of:
 
 > Saulo Queiroz, João P. Vilela, and Edmundo Monteiro, *Is FFT Fast Enough for Beyond-5G
 > Communications?* (compiled TeX title: *Is FFT Fast Enough for Beyond 5G Communications? A
-> Throughput-Complexity Analysis for OFDM Signals*), `arXiv:2012.07497v1`, DOI
+> Throughput-Complexity Analysis for OFDM Signals*), `arXiv:2012.07497v4`, DOI
 > [10.1109/ACCESS.2022.3210519](https://doi.org/10.1109/ACCESS.2022.3210519).
 
 ## Formalization Notes
 
 The mathematical results of Saulo Queiroz, João P. Vilela, and Edmundo Monteiro, *Is FFT Fast
 Enough for Beyond-5G Communications?* (compiled TeX title: *Is FFT Fast Enough for Beyond 5G
-Communications? A Throughput-Complexity Analysis for OFDM Signals*, `arXiv:2012.07497v1`,
+Communications? A Throughput-Complexity Analysis for OFDM Signals*, `arXiv:2012.07497v4`,
 `pdft.tex`) hold as stated. Below we record two minor display-equation
-typos in intermediate background formulas of `arXiv:2012.07497v1`, together with their compiling
+typos in intermediate background formulas of `arXiv:2012.07497v4`, together with their compiling
 counterexamples and amended identities in `namespace Papers.arxiv_2012_07497`.
 
 ### 1. Repeated Twiddle Factor in Display Definition of $O_k$ (`pdft.tex`, lines 409 and 416–417)
 
 - **Compiled location**: Subsection II-B, Eq.  (`pdft.tex`, line 409) paired with
   Eqs. – (`pdft.tex`, lines 416–417).
-- **Statement in `arXiv:2012.07497v1`**: Line 409 writes
+- **Statement in `arXiv:2012.07497v4`**: Line 409 writes
   $$O_k = e^{-j\frac{2\pi}{N}k} \sum_{t=0}^{N/2 - 1} Y_{2t+1} e^{-j\frac{2\pi}{N/2} t k},$$
   whereas line 411 states in prose that $O_k$ denotes the $(N/2)$-point DFT of the odd-indexed
   samples, and lines 416–417 write $X_k = E_k + e^{-j\frac{2\pi}{N}k} O_k$ and
@@ -39,7 +41,7 @@ counterexamples and amended identities in `namespace Papers.arxiv_2012_07497`.
 
 - **Compiled location**: Subsection III-B (`pdft.tex`, lines 745–746, unnumbered display equations
   preceding Algorithm 1).
-- **Statement in `arXiv:2012.07497v1`**: Lines 745–746 write both the inverse vector-block transform
+- **Statement in `arXiv:2012.07497v4`**: Lines 745–746 write both the inverse vector-block transform
   and the forward vector-block transform with a prefactor of $\frac{1}{L}$, and write the index
   ranges as $q = 0, 1, \dots, L$ and $l = 0, 1, \dots, L$ (whereas Eq.  on
   lines 736–738 and Algorithm 1 on lines 763–781 use $0, 1, \dots, L - 1$ without the extra
@@ -62,7 +64,7 @@ counterexamples and amended identities in `namespace Papers.arxiv_2012_07497`.
 - **Author(s)**: Saulo Queiroz, João P. Vilela, Edmundo Monteiro
 - **Copyright**: Copyright © 2020 Saulo Queiroz, João P. Vilela, Edmundo Monteiro (retained under
   CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.07497 (`arXiv:2012.07497v1`); DOI:
+- **Source**: https://arxiv.org/abs/2012.07497 (`arXiv:2012.07497v4`); DOI:
   https://doi.org/10.1109/ACCESS.2022.3210519; arXiv eess.SP (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0)
   (https://creativecommons.org/licenses/by/4.0/, legal code:
@@ -76,7 +78,7 @@ counterexamples and amended identities in `namespace Papers.arxiv_2012_07497`.
 ## Scope
 
 All definitions, straight-line algebraic circuits, algorithms, lemmas, corollaries, and analytical
-setup counts in `arXiv:2012.07497v1` are formalized inside `namespace Papers.arxiv_2012_07497`
+setup counts in `arXiv:2012.07497v4` are formalized inside `namespace Papers.arxiv_2012_07497`
 under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero custom
 axioms, zero external megatheorems, and zero open-conjecture hypotheses:
 

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohit Mishra, Rene Schoof, Lawrence C.
-   Washington, "Class groups of real cyclotomic fields", arXiv:2011.07409v1,
+   Washington, "Class groups of real cyclotomic fields", arXiv:2011.07409v3,
    https://arxiv.org/abs/2011.07409, DOI: https://doi.org/10.1007/s00605-020-01499-0. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -25,7 +25,7 @@ import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 This module formalizes the finite abelian subquotient-to-subgroup embedding principle, the
 class-group compositum embedding lemma for disjoint Galois extensions of $\mathbb{Q}$, and its
 inductive generalization to finite families of linearly disjoint Galois extensions from
-Mishra–Schoof–Washington (*Class groups of real cyclotomic fields*, `arXiv:2011.07409v1`).
+Mishra–Schoof–Washington (*Class groups of real cyclotomic fields*, `arXiv:2011.07409v3`).
 
 ## Main declarations
 

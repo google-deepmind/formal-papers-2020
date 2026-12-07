@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Mümün Can, Levent Kargın, Ayhan Dil, Gültekin Soylu, "Euler sums of generalized harmonic numbers
-and connected extensions", arXiv:2006.00620v2 (revised March 17, 2021),
+and connected extensions", arXiv:2006.00620v3 (revised March 17, 2021),
 https://arxiv.org/abs/2006.00620. Original paper copyright (c) 2020-2021 the author(s), licensed
 under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ This module formalizes the even Riemann zeta evaluations $\mathrm{Re}\,\zeta(10)
 $\mathrm{Re}\,\zeta(12)$, the weight-$6$ exceptional pair $S_{4,2}$ and $S_{2,4}$, and all $22$
 explicit evaluations tabulated in Section 2 (Remark 5) of Mümün Can, Levent Kargın, Ayhan Dil, and
 Gültekin Soylu, *Euler sums of generalized harmonic numbers and connected extensions*
-(`arXiv:2006.00620v2`).
+(`arXiv:2006.00620v3`).
 
 ## Main declarations
 
@@ -36,7 +36,7 @@ Gültekin Soylu, *Euler sums of generalized harmonic numbers and connected exten
 
 ## Source correspondence
 
-- `arXiv:2006.00620v2`, Section 2, Remark 5 (`main.tex` lines 689–753): `riemannZeta_ten_re`,
+- `arXiv:2006.00620v3`, Section 2, Remark 5 (`main.tex` lines 689–753): `riemannZeta_ten_re`,
   `riemannZeta_twelve_re`, `linearEulerSum_four_two`, `linearEulerSum_two_four`,
   `intLinearEulerSum_one_two`, `intLinearEulerSum_one_three`, `intLinearEulerSum_one_four`,
   `intLinearEulerSum_one_five`, `intLinearEulerSum_two_two`, `intLinearEulerSum_two_three`,

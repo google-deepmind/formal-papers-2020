@@ -14,13 +14,16 @@ public import Papers.arxiv_2012_13432.QuasiStaticSpheres
 
 import PaperLib.Analysis.LipschitzMaxwellRegularity.DomainGeometry.GaussGreen
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.FDeriv.Prod
+import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
@@ -52,21 +55,24 @@ Laplacian divergence identity of Dimitra C. Antonopoulou, Marina Bitsaki, and Ge
   `mixed_deriv_*` on `Set.Ioi 0 ×ˢ Set.univ`.
 * `Papers.arxiv_2012_13432.hasDerivAt_moving_ball_integral`,
   `Papers.arxiv_2012_13432.hasDerivAt_moving_exterior_integral`: deterministic Reynolds
-  transport formulas for `t ↦ ∫_{B(c, R(t))} u(x, t) dx` and `t ↦ ∫_{ℝ³ \ B(c, R(t))} u(x, t) dx`.
+  transport formulas for `t ↦ ∫_{B(c, R(t))} u(x, t) dx` and `t ↦ ∫_{ℝ³ \ B(c, R(t))} u(x, t) dx`
+  under general integrability and local dominated-convergence assumptions.
 * `Papers.arxiv_2012_13432.integral_laplacian_compl_solidPhase`,
   `Papers.arxiv_2012_13432.integral_const_mul_laplacian_compl_solidPhase_of_stefan`,
   `Papers.arxiv_2012_13432.exists_cutoff_quasiStaticExterior_laplacian_flux`: multi-sphere
-  exterior Green/divergence identity on `(solidPhase xc R)ᶜ`, Stefan-law reduction to
-  `-4π α ∑_i R_i² Ṙ_i`, and singular-center non-vacuity benchmark on `quasiStaticExterior`.
+  exterior Green/divergence identity on `(solidPhase xc R)ᶜ` under integrable Laplacian and
+  vanishing far-field spherical flux, Stefan-law reduction to `-4π α ∑_i R_i² Ṙ_i`, and
+  singular-center non-vacuity benchmark on `quasiStaticExterior`.
 
 ## Source correspondence
 
-* Appendix (, lines 2147–2201): radial derivatives `g_y` and `g_{yy}`, time and
-  mixed derivatives `g_t` and `g_{yt}`, and joint `C²` regularity on `(0, ∞) × ℝ`.
-* Section 4.3 (, , lines 1725–1746): deterministic
-  moving-ball and moving-exterior Reynolds transport formulas.
-* Section 4.3 (, lines 1840–1846): multi-sphere exterior Laplacian divergence
-  theorem and Stefan normal-flux identity `-α 4π ∑_i R_i² Ṙ_i`.
+* Appendix Lemma 5.1 (`stefan_abk_forarxiv.tex`, lines 2147–2201): radial derivatives `g_y` and
+  `g_{yy}`, time and mixed derivatives `g_t` and `g_{yt}`, and joint `C²` regularity on
+  `(0, ∞) × ℝ`.
+* Section 4.3 (Remark 4.2, Eqs. (4.10)–(4.11), `stefan_abk_forarxiv.tex`, lines 1725–1746):
+  deterministic moving-ball and moving-exterior Reynolds transport formulas.
+* Section 4.3 (Eq. (4.17), `stefan_abk_forarxiv.tex`, lines 1840–1846): multi-sphere exterior
+  Laplacian divergence theorem and Stefan normal-flux identity `-α 4π ∑_i R_i² Ṙ_i`.
 
 ## Formalization Notes
 
@@ -249,18 +255,95 @@ private lemma integrable_of_bounded_support (c : EuclideanSpace ℝ (Fin 3))
   intro x hx; rw [mem_closedBall, dist_eq_norm]; by_contra hnot
   exact hx (hM x (by linarith [le_max_left M 0]))
 
-private lemma contDiff_fullSpaceIntegral_of_bounded_support {n : ℕ∞}
-    (c : EuclideanSpace ℝ (Fin 3)) {u : EuclideanSpace ℝ (Fin 3) → ℝ → ℝ}
-    (hu : ContDiff ℝ n (Function.uncurry u)) (hsupp : ∃ M, ∀ x t, M ≤ ‖x - c‖ → u x t = 0) :
-    ContDiff ℝ n (fun t : ℝ ↦ ∫ x, u x t) := by
-  obtain ⟨M, hM⟩ := hsupp
-  let R₀ : ℝ := max M 0 + 1
-  have heq : (fun t : ℝ ↦ ∫ x, u x t) = fun t : ℝ ↦ ∫ x in Metric.closedBall c R₀, u x t := by
-    ext t; symm; refine setIntegral_eq_integral_of_forall_compl_eq_zero fun x hx ↦ hM x t ?_
-    rw [mem_closedBall, dist_eq_norm, not_le] at hx; linarith [le_max_left M 0]
-  rw [heq]
-  exact (contDiff_swap_uncurry hu).parametric_integral (isCompact_closedBall c R₀) subset_rfl
-    measure_closedBall_lt_top.ne
+private lemma differentiable_time_slice {u : EuclideanSpace ℝ (Fin 3) → ℝ → ℝ}
+    (hu : ContDiff ℝ 1 (Function.uncurry u)) (x : EuclideanSpace ℝ (Fin 3)) :
+    Differentiable ℝ (u x) := fun t ↦
+  ((hu.differentiable one_ne_zero (x, t)).hasFDerivAt.comp_hasDerivAt t
+    (HasDerivAt.prodMk (hasDerivAt_const t x) (hasDerivAt_id' t))).differentiableAt
+
+/-- Local dominated-convergence integrability and time-derivative identity for the full-space
+integral `t ↦ ∫ x, u x t`. -/
+theorem hasDerivAt_fullSpaceIntegral_of_dominated
+    {u : EuclideanSpace ℝ (Fin 3) → ℝ → ℝ} (hu : ContDiff ℝ 1 (Function.uncurry u)) {t : ℝ}
+    (hint : Integrable (fun x ↦ u x t) volume)
+    (hbound : ∃ F : EuclideanSpace ℝ (Fin 3) → ℝ, Integrable F volume ∧
+      ∃ ε > 0, ∀ τ ∈ Metric.ball t ε, ∀ x, ‖deriv (u x) τ‖ ≤ F x) :
+    Integrable (fun x ↦ deriv (u x) t) volume ∧
+      HasDerivAt (fun τ ↦ ∫ x, u x τ) (∫ x, deriv (u x) t) t ∧
+      ∃ ε > 0, ∀ τ ∈ Metric.ball t ε, Integrable (fun x ↦ u x τ) volume := by
+  obtain ⟨F, hF_int, ε, hε, hF⟩ := hbound
+  have hdu_meas : AEStronglyMeasurable (fun x ↦ deriv (u x) t) volume :=
+    ((continuous_deriv_time hu).comp (continuous_id.prodMk continuous_const)).aestronglyMeasurable
+  have hd := hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := volume)
+    (F := fun τ x ↦ u x τ) (F' := fun τ x ↦ deriv (u x) τ) (bound := F)
+    (ball_mem_nhds t hε)
+    (Eventually.of_forall fun τ ↦ (continuous_space_slice hu τ).aestronglyMeasurable)
+    hint hdu_meas (Eventually.of_forall fun x τ hτ ↦ hF τ hτ x) hF_int
+    (Eventually.of_forall fun x τ _ ↦ (differentiable_time_slice hu x τ).hasDerivAt)
+  refine ⟨hd.1, hd.2, ε, hε, fun τ hτ ↦ ?_⟩
+  refine ((hF_int.mul_const ε).add hint.norm).mono'
+    (continuous_space_slice hu τ).aestronglyMeasurable (Eventually.of_forall fun x ↦ ?_)
+  have hdiff : ‖u x τ - u x t‖ ≤ F x * ‖τ - t‖ :=
+    (convex_ball t ε).norm_image_sub_le_of_norm_deriv_le
+      (fun s _ ↦ differentiable_time_slice hu x s) (fun s hs ↦ hF s hs x)
+      (mem_ball_self hε) hτ
+  have hF0 : 0 ≤ F x := (norm_nonneg _).trans (hF t (mem_ball_self hε) x)
+  have hmul : F x * ‖τ - t‖ ≤ F x * ε := mul_le_mul_of_nonneg_left (mem_ball.mp hτ).le hF0
+  calc ‖u x τ‖ = ‖(u x τ - u x t) + u x t‖ := by rw [sub_add_cancel]
+    _ ≤ ‖u x τ - u x t‖ + ‖u x t‖ := norm_add_le _ _
+    _ ≤ F x * ε + ‖u x t‖ := by linarith
+
+/-- Continuity of `t ↦ ∫ x, deriv (u x) t` under local integrable domination. -/
+theorem continuousAt_fullSpaceIntegral_deriv_of_dominated
+    {u : EuclideanSpace ℝ (Fin 3) → ℝ → ℝ} (hu : ContDiff ℝ 1 (Function.uncurry u)) {t : ℝ}
+    (hbound : ∃ F : EuclideanSpace ℝ (Fin 3) → ℝ, Integrable F volume ∧
+      ∃ ε > 0, ∀ τ ∈ Metric.ball t ε, ∀ x, ‖deriv (u x) τ‖ ≤ F x) :
+    ContinuousAt (fun τ ↦ ∫ x, deriv (u x) τ) t := by
+  obtain ⟨F, hF_int, ε, hε, hF⟩ := hbound
+  refine continuousAt_of_dominated (μ := volume)
+    (Eventually.of_forall fun τ ↦
+      ((continuous_deriv_time hu).comp
+        (continuous_id.prodMk continuous_const)).aestronglyMeasurable)
+    (eventually_of_mem (ball_mem_nhds t hε) fun τ hτ ↦ Eventually.of_forall fun x ↦ hF τ hτ x)
+    hF_int (Eventually.of_forall fun x ↦
+      ((continuous_deriv_time hu).comp (continuous_const.prodMk continuous_id)).continuousAt)
+
+/-- `C¹` regularity of `t ↦ ∫ x, u x t` under integrability and local integrable domination of
+`∂_t u`. -/
+theorem contDiff_one_fullSpaceIntegral_of_dominated
+    {u : EuclideanSpace ℝ (Fin 3) → ℝ → ℝ} (hu : ContDiff ℝ 1 (Function.uncurry u))
+    (hint : ∀ t, Integrable (fun x ↦ u x t) volume)
+    (hbound : ∀ t₀, ∃ F : EuclideanSpace ℝ (Fin 3) → ℝ, Integrable F volume ∧
+      ∃ ε > 0, ∀ t ∈ Metric.ball t₀ ε, ∀ x, ‖deriv (u x) t‖ ≤ F x) :
+    ContDiff ℝ 1 (fun t : ℝ ↦ ∫ x, u x t) := by
+  have hd : ∀ t, HasDerivAt (fun τ ↦ ∫ x, u x τ) (∫ x, deriv (u x) t) t := fun t ↦
+    (hasDerivAt_fullSpaceIntegral_of_dominated hu (hint t) (hbound t)).2.1
+  refine (contDiff_succ_iff_deriv (𝕜 := ℝ) (n := (0 : ℕ∞ω))
+    (f := fun t : ℝ ↦ ∫ x, u x t)).mpr ⟨fun t ↦ (hd t).differentiableAt, fun h ↦ by simp at h, ?_⟩
+  rw [contDiff_zero, show deriv (fun τ ↦ ∫ x, u x τ) = fun t ↦ ∫ x, deriv (u x) t from
+    funext fun t ↦ (hd t).deriv]
+  exact continuous_iff_continuousAt.mpr fun t ↦
+    continuousAt_fullSpaceIntegral_deriv_of_dominated hu (hbound t)
+
+/-- `C²` regularity of `t ↦ ∫ x, u x t` under integrability and local integrable domination of
+`∂_t u` and `∂_{tt} u`. -/
+theorem contDiff_two_fullSpaceIntegral_of_dominated
+    {u : EuclideanSpace ℝ (Fin 3) → ℝ → ℝ} (hu : ContDiff ℝ 2 (Function.uncurry u))
+    (hint : ∀ t, Integrable (fun x ↦ u x t) volume)
+    (hbound₁ : ∀ t₀, ∃ F : EuclideanSpace ℝ (Fin 3) → ℝ, Integrable F volume ∧
+      ∃ ε > 0, ∀ t ∈ Metric.ball t₀ ε, ∀ x, ‖deriv (u x) t‖ ≤ F x)
+    (hbound₂ : ∀ t₀, ∃ F : EuclideanSpace ℝ (Fin 3) → ℝ, Integrable F volume ∧
+      ∃ ε > 0, ∀ t ∈ Metric.ball t₀ ε, ∀ x, ‖deriv (deriv (u x)) t‖ ≤ F x) :
+    ContDiff ℝ 2 (fun t : ℝ ↦ ∫ x, u x t) := by
+  have hd : ∀ t, HasDerivAt (fun τ ↦ ∫ x, u x τ) (∫ x, deriv (u x) t) t := fun t ↦
+    (hasDerivAt_fullSpaceIntegral_of_dominated (hu.of_le one_le_two) (hint t) (hbound₁ t)).2.1
+  refine (contDiff_succ_iff_deriv (𝕜 := ℝ) (n := (1 : ℕ∞ω))
+    (f := fun t : ℝ ↦ ∫ x, u x t)).mpr ⟨fun t ↦ (hd t).differentiableAt, fun h ↦ by simp at h, ?_⟩
+  rw [show deriv (fun τ ↦ ∫ x, u x τ) = fun t ↦ ∫ x, deriv (u x) t from
+    funext fun t ↦ (hd t).deriv]
+  exact contDiff_one_fullSpaceIntegral_of_dominated (contDiff_uncurry_deriv_time hu)
+    (fun t ↦ (hasDerivAt_fullSpaceIntegral_of_dominated (hu.of_le one_le_two)
+      (hint t) (hbound₁ t)).1) hbound₂
 
 /-! ### Radial and Time Derivatives of Spherical and Ball Integrals -/
 
@@ -445,95 +528,97 @@ theorem exteriorSpaceTimeIntegral_eq_sub_of_bounded_support
     (integrable_of_bounded_support c hu fun x hx ↦ hM x t hx)
 
 /-- **Joint `C^n` regularity of `exteriorSpaceTimeIntegral` on `(0, ∞) × ℝ`**: whenever
-`Function.uncurry u` is `C^n` and vanishes uniformly outside a bounded ball around `c`,
-`exteriorSpaceTimeIntegral c u` is `C^n` on `Set.Ioi 0 ×ˢ Set.univ`. -/
+`Function.uncurry u` is `C^n`, each spatial slice `u(·, t)` is integrable, and
+`t ↦ ∫ x, u x t dx` is `C^n`, `exteriorSpaceTimeIntegral c u` is `C^n` on
+`Set.Ioi 0 ×ˢ Set.univ`. -/
 theorem contDiffOn_exteriorSpaceTimeIntegral {n : ℕ∞} (c : EuclideanSpace ℝ (Fin 3))
     {u : EuclideanSpace ℝ (Fin 3) → ℝ → ℝ} (hu : ContDiff ℝ n (Function.uncurry u))
-    (hsupp : ∃ M, ∀ x t, M ≤ ‖x - c‖ → u x t = 0) :
+    (hint : ∀ t, Integrable (fun x ↦ u x t) volume)
+    (htot : ContDiff ℝ n (fun t : ℝ ↦ ∫ x, u x t)) :
     ContDiffOn ℝ n (exteriorSpaceTimeIntegral c u) (Set.Ioi 0 ×ˢ Set.univ) := by
-  have htot : ContDiff ℝ n (fun p : ℝ × ℝ ↦ ∫ x, u x p.2) :=
-    (contDiff_fullSpaceIntegral_of_bounded_support c hu hsupp).comp contDiff_snd
-  refine (htot.contDiffOn.sub (contDiffOn_ballSpaceTimeIntegral c hu)).congr fun ⟨y, t⟩ _ ↦ ?_
-  exact exteriorSpaceTimeIntegral_eq_sub_of_bounded_support c y t
-    (continuous_space_slice hu t) hsupp
+  have htot' : ContDiff ℝ n (fun p : ℝ × ℝ ↦ ∫ x, u x p.2) := htot.comp contDiff_snd
+  refine (htot'.contDiffOn.sub (contDiffOn_ballSpaceTimeIntegral c hu)).congr fun ⟨y, t⟩ _ ↦ ?_
+  exact exteriorSpaceTimeIntegral_eq_sub_ballSpaceTimeIntegral c y t (hint t)
 
 /-- First partial derivative `∂_y g_ext(y, t)` of `exteriorSpaceTimeIntegral` for `y > 0`. -/
 theorem deriv_fst_exteriorSpaceTimeIntegral (c : EuclideanSpace ℝ (Fin 3))
     {u : EuclideanSpace ℝ (Fin 3) → ℝ → ℝ} (t : ℝ) (hu : Continuous (fun x ↦ u x t))
-    (hsupp : ∃ M, ∀ x t, M ≤ ‖x - c‖ → u x t = 0) {y : ℝ} (hy : 0 < y) :
+    (hint : Integrable (fun x ↦ u x t) volume) {y : ℝ} (hy : 0 < y) :
     deriv (fun ρ ↦ exteriorSpaceTimeIntegral c u (ρ, t)) y =
       -∫ s in Metric.sphere c y, u s t ∂μHE[2] := by
   have heq : (fun ρ ↦ exteriorSpaceTimeIntegral c u (ρ, t)) =
       (fun _ ↦ ∫ x, u x t) - fun ρ ↦ ∫ x in Metric.ball c ρ, u x t := by
-    ext ρ; exact exteriorSpaceTimeIntegral_eq_sub_of_bounded_support c ρ t hu hsupp
+    ext ρ; exact exteriorSpaceTimeIntegral_eq_sub_ballSpaceTimeIntegral c ρ t hint
   rw [heq, ((hasDerivAt_const y (∫ x, u x t)).sub (hasDerivAt_setIntegral_ball c hu hy)).deriv,
     zero_sub]
 
-/-- Second partial derivative `∂_t g_ext(y, t)` of `exteriorSpaceTimeIntegral`. -/
+/-- Second partial derivative `∂_t g_ext(y, t)` of `exteriorSpaceTimeIntegral` under integrability
+and local integrable domination of `∂_t u`. -/
 theorem deriv_snd_exteriorSpaceTimeIntegral (c : EuclideanSpace ℝ (Fin 3))
-    {u : EuclideanSpace ℝ (Fin 3) → ℝ → ℝ} (hu : ContDiff ℝ 1 (Function.uncurry u))
-    (hsupp : ∃ M, ∀ x t, M ≤ ‖x - c‖ → u x t = 0) (y t : ℝ) :
+    {u : EuclideanSpace ℝ (Fin 3) → ℝ → ℝ} (hu : ContDiff ℝ 1 (Function.uncurry u)) (y t : ℝ)
+    (hint : Integrable (fun x ↦ u x t) volume)
+    (hbound : ∃ F : EuclideanSpace ℝ (Fin 3) → ℝ, Integrable F volume ∧
+      ∃ ε > 0, ∀ τ ∈ Metric.ball t ε, ∀ x, ‖deriv (u x) τ‖ ≤ F x) :
     deriv (fun τ ↦ exteriorSpaceTimeIntegral c u (y, τ)) t =
       ∫ x in (Metric.ball c y)ᶜ, deriv (u x) t := by
-  obtain ⟨M, hM⟩ := hsupp
-  let R₀ : ℝ := max M 0 + 1
-  have hM_du : ∀ x, M + 1 ≤ ‖x - c‖ → deriv (u x) t = 0 := fun x hx ↦ by
-    simp [show u x = 0 by ext s; exact hM x s (by linarith)]
-  have htot_deriv : HasDerivAt (fun τ ↦ ∫ x, u x τ) (∫ x, deriv (u x) t) t := by
-    have htot_eq : (fun τ ↦ ∫ x, u x τ) = fun τ ↦ ∫ x in Metric.ball c R₀, u x τ := by
-      ext τ; refine (setIntegral_eq_integral_of_forall_compl_eq_zero fun x hx ↦ hM x τ ?_).symm
-      rw [mem_ball, dist_eq_norm, not_lt] at hx; linarith [le_max_left M 0]
-    have hint_eq : ∫ x in Metric.ball c R₀, deriv (u x) t = ∫ x, deriv (u x) t := by
-      refine setIntegral_eq_integral_of_forall_compl_eq_zero fun x hx ↦ hM_du x ?_
-      rw [mem_ball, dist_eq_norm, not_lt] at hx; linarith [le_max_left M 0]
-    rw [htot_eq, ← hint_eq]; exact hasDerivAt_time_setIntegral_ball c hu R₀ t
-  have heq : (fun τ ↦ exteriorSpaceTimeIntegral c u (y, τ)) =
-      (fun τ ↦ ∫ x, u x τ) - fun τ ↦ ∫ x in Metric.ball c y, u x τ := by
-    ext τ; exact exteriorSpaceTimeIntegral_eq_sub_of_bounded_support c y τ
-      (continuous_space_slice hu τ) ⟨M, hM⟩
-  have hint_du : Integrable (fun x ↦ deriv (u x) t) volume := integrable_of_bounded_support c
-    ((continuous_deriv_time hu).comp (continuous_id.prodMk continuous_const)) hM_du
-  rw [heq, (htot_deriv.sub (hasDerivAt_time_setIntegral_ball c hu y t)).deriv,
-    ← integral_add_compl measurableSet_ball hint_du, add_sub_cancel_left]
+  obtain ⟨hint_du, htot_deriv, ε, hε, hint_nhds⟩ :=
+    hasDerivAt_fullSpaceIntegral_of_dominated hu hint hbound
+  have hev : (fun τ ↦ exteriorSpaceTimeIntegral c u (y, τ)) =ᶠ[𝓝 t]
+      (fun τ ↦ (∫ x, u x τ) - ∫ x in Metric.ball c y, u x τ) :=
+    eventually_of_mem (ball_mem_nhds t hε) fun τ hτ ↦
+      exteriorSpaceTimeIntegral_eq_sub_ballSpaceTimeIntegral c y τ (hint_nhds τ hτ)
+  rw [((htot_deriv.sub (hasDerivAt_time_setIntegral_ball c hu y t)).congr_of_eventuallyEq
+    hev).deriv, ← integral_add_compl measurableSet_ball hint_du, add_sub_cancel_left]
 
 /-- Iterated radial partial derivative `∂_{yy} g_ext(y, t)` for `y > 0`. -/
 theorem iterated_deriv_fst_exteriorSpaceTimeIntegral (c : EuclideanSpace ℝ (Fin 3))
     {u : EuclideanSpace ℝ (Fin 3) → ℝ → ℝ} (t : ℝ) (hu : ContDiff ℝ 1 (fun x ↦ u x t))
-    (hsupp : ∃ M, ∀ x t, M ≤ ‖x - c‖ → u x t = 0) {y : ℝ} (hy : 0 < y) :
+    (hint : Integrable (fun x ↦ u x t) volume) {y : ℝ} (hy : 0 < y) :
     deriv (fun ρ ↦ deriv (fun ρ' ↦ exteriorSpaceTimeIntegral c u (ρ', t)) ρ) y =
       -((2 / y) * (∫ s in Metric.sphere c y, u s t ∂μHE[2]) +
         ∫ s in Metric.sphere c y, ⟪∇ (fun x ↦ u x t) s, sphereOutwardNormal c s⟫_ℝ ∂μHE[2]) := by
   have hev : (fun ρ ↦ deriv (fun ρ' ↦ exteriorSpaceTimeIntegral c u (ρ', t)) ρ) =ᶠ[𝓝 y]
       fun ρ ↦ -∫ s in Metric.sphere c ρ, u s t ∂μHE[2] :=
     eventually_of_mem (isOpen_Ioi.mem_nhds hy) fun ρ hρ ↦
-      deriv_fst_exteriorSpaceTimeIntegral c t hu.continuous hsupp hρ
+      deriv_fst_exteriorSpaceTimeIntegral c t hu.continuous hint hρ
   exact ((hasDerivAt_setIntegral_sphere c hu hy).neg.congr_of_eventuallyEq hev).deriv
 
-/-- Iterated time partial derivative `∂_{tt} g_ext(y, t)` of `exteriorSpaceTimeIntegral`. -/
+/-- Iterated time partial derivative `∂_{tt} g_ext(y, t)` of `exteriorSpaceTimeIntegral` under
+integrability and local integrable domination of `∂_t u` and `∂_{tt} u`. -/
 theorem iterated_deriv_snd_exteriorSpaceTimeIntegral (c : EuclideanSpace ℝ (Fin 3))
-    {u : EuclideanSpace ℝ (Fin 3) → ℝ → ℝ} (hu : ContDiff ℝ 2 (Function.uncurry u))
-    (hsupp : ∃ M, ∀ x t, M ≤ ‖x - c‖ → u x t = 0) (y t : ℝ) :
+    {u : EuclideanSpace ℝ (Fin 3) → ℝ → ℝ} (hu : ContDiff ℝ 2 (Function.uncurry u)) (y t : ℝ)
+    (hint : Integrable (fun x ↦ u x t) volume)
+    (hbound₁ : ∃ F : EuclideanSpace ℝ (Fin 3) → ℝ, Integrable F volume ∧
+      ∃ ε > 0, ∀ τ ∈ Metric.ball t ε, ∀ x, ‖deriv (u x) τ‖ ≤ F x)
+    (hbound₂ : ∃ F : EuclideanSpace ℝ (Fin 3) → ℝ, Integrable F volume ∧
+      ∃ ε > 0, ∀ τ ∈ Metric.ball t ε, ∀ x, ‖deriv (deriv (u x)) τ‖ ≤ F x) :
     deriv (fun τ ↦ deriv (fun τ' ↦ exteriorSpaceTimeIntegral c u (y, τ')) τ) t =
       ∫ x in (Metric.ball c y)ᶜ, deriv (deriv (u x)) t := by
-  obtain ⟨M, hM⟩ := hsupp
-  have hsupp_du : ∃ M', ∀ x τ, M' ≤ ‖x - c‖ → deriv (u x) τ = 0 := ⟨M + 1, fun x _ hx ↦ by
-    simp [show u x = 0 by ext s; exact hM x s (by linarith)]⟩
-  have heq : (fun τ ↦ deriv (fun τ' ↦ exteriorSpaceTimeIntegral c u (y, τ')) τ) =
+  obtain ⟨F₁, hF₁_int, ε₁, hε₁, hF₁⟩ := hbound₁
+  obtain ⟨hint_du, _, ε₀, hε₀, hint_nhds⟩ :=
+    hasDerivAt_fullSpaceIntegral_of_dominated (hu.of_le one_le_two) hint ⟨F₁, hF₁_int, ε₁, hε₁, hF₁⟩
+  have hev : (fun τ ↦ deriv (fun τ' ↦ exteriorSpaceTimeIntegral c u (y, τ')) τ) =ᶠ[𝓝 t]
       fun τ ↦ exteriorSpaceTimeIntegral c (fun x s ↦ deriv (u x) s) (y, τ) := by
-    ext τ; exact deriv_snd_exteriorSpaceTimeIntegral c (hu.of_le one_le_two) ⟨M, hM⟩ y τ
-  rw [heq]; exact deriv_snd_exteriorSpaceTimeIntegral c
-    (contDiff_uncurry_deriv_time (n := 1) hu) hsupp_du y t
+    refine eventually_of_mem (inter_mem (ball_mem_nhds t hε₀) (ball_mem_nhds t hε₁)) ?_
+    intro τ ⟨hτ₀, hτ₁⟩
+    obtain ⟨δ, hδ, hδ_sub⟩ := Metric.mem_nhds_iff.mp (Metric.isOpen_ball.mem_nhds hτ₁)
+    exact deriv_snd_exteriorSpaceTimeIntegral c (hu.of_le one_le_two) y τ (hint_nhds τ hτ₀)
+      ⟨F₁, hF₁_int, δ, hδ, fun s hs x ↦ hF₁ s (hδ_sub hs) x⟩
+  rw [hev.deriv_eq]
+  exact deriv_snd_exteriorSpaceTimeIntegral c (contDiff_uncurry_deriv_time (n := 1) hu) y t
+    hint_du hbound₂
 
 /-- Mixed partial derivative `∂_t ∂_y g_ext(y, t)` of `exteriorSpaceTimeIntegral` for `y > 0`. -/
 theorem mixed_deriv_exteriorSpaceTimeIntegral (c : EuclideanSpace ℝ (Fin 3))
     {u : EuclideanSpace ℝ (Fin 3) → ℝ → ℝ} (hu : ContDiff ℝ 1 (Function.uncurry u))
-    (hsupp : ∃ M, ∀ x t, M ≤ ‖x - c‖ → u x t = 0) {y : ℝ} (hy : 0 < y) (t : ℝ) :
+    {y : ℝ} (hy : 0 < y) (t : ℝ) (hint : ∀ᶠ τ in 𝓝 t, Integrable (fun x ↦ u x τ) volume) :
     deriv (fun τ ↦ deriv (fun ρ ↦ exteriorSpaceTimeIntegral c u (ρ, τ)) y) t =
       -∫ s in Metric.sphere c y, deriv (u s) t ∂μHE[2] := by
-  have heq : (fun τ ↦ deriv (fun ρ ↦ exteriorSpaceTimeIntegral c u (ρ, τ)) y) =
-      fun τ ↦ -∫ s in Metric.sphere c y, u s τ ∂μHE[2] := by
-    ext τ; exact deriv_fst_exteriorSpaceTimeIntegral c τ (continuous_space_slice hu τ) hsupp hy
-  rw [heq]; exact (hasDerivAt_time_setIntegral_sphere c hu hy t).neg.deriv
+  have hev : (fun τ ↦ deriv (fun ρ ↦ exteriorSpaceTimeIntegral c u (ρ, τ)) y) =ᶠ[𝓝 t]
+      fun τ ↦ -∫ s in Metric.sphere c y, u s τ ∂μHE[2] :=
+    hint.mono fun τ hτ ↦
+      deriv_fst_exteriorSpaceTimeIntegral c τ (continuous_space_slice hu τ) hτ hy
+  exact ((hasDerivAt_time_setIntegral_sphere c hu hy t).neg.congr_of_eventuallyEq hev).deriv
 
 /-! ### Deterministic Moving-Ball and Moving-Exterior Reynolds Transport -/
 
@@ -573,21 +658,33 @@ theorem hasDerivAt_moving_ball_integral (c : EuclideanSpace ℝ (Fin 3))
   simpa only [ballSpaceTimeIntegral_apply] using hcomp
 
 /-- **Deterministic moving-exterior Reynolds transport theorem**: for `R(t) > 0`, `R'(t) = Rdot`,
-and `u ∈ C¹(ℝ³ × ℝ)` vanishing uniformly outside a bounded ball around `c`, differentiating
-`τ ↦ ∫_{ℝ³ \ B(c, R(τ))} u(x, τ) dx` at `t` yields
+`u ∈ C¹(ℝ³ × ℝ)`, `u(·, t) ∈ L¹(ℝ³)`, and locally integrable domination of `∂_t u` near `t`,
+differentiating `τ ↦ ∫_{ℝ³ \ B(c, R(τ))} u(x, τ) dx` at `t` yields
 `(∫_{ℝ³ \ B(c, R(t))} ∂_t u(x, t) dx) - Rdot * ∫_{∂B(c, R(t))} u(s, t) dμHE[2](s)`. -/
 theorem hasDerivAt_moving_exterior_integral (c : EuclideanSpace ℝ (Fin 3))
     {u : EuclideanSpace ℝ (Fin 3) → ℝ → ℝ} (hu : ContDiff ℝ 1 (Function.uncurry u))
-    (hsupp : ∃ M, ∀ x τ, M ≤ ‖x - c‖ → u x τ = 0)
-    {R : ℝ → ℝ} {Rdot t : ℝ} (hRt : 0 < R t) (hR : HasDerivAt R Rdot t) :
+    {R : ℝ → ℝ} {Rdot t : ℝ} (hRt : 0 < R t) (hR : HasDerivAt R Rdot t)
+    (hint : Integrable (fun x ↦ u x t) volume)
+    (hbound : ∃ F : EuclideanSpace ℝ (Fin 3) → ℝ, Integrable F volume ∧
+      ∃ ε > 0, ∀ τ ∈ Metric.ball t ε, ∀ x, ‖deriv (u x) τ‖ ≤ F x) :
     HasDerivAt (fun τ ↦ ∫ x in (Metric.ball c (R τ))ᶜ, u x τ)
       ((∫ x in (Metric.ball c (R t))ᶜ, deriv (u x) t) -
         Rdot * ∫ s in Metric.sphere c (R t), u s t ∂μHE[2]) t := by
-  have hcomp := hasDerivAt_bivariate_comp (contDiffOn_exteriorSpaceTimeIntegral c hu hsupp) hRt hR
-  rw [deriv_snd_exteriorSpaceTimeIntegral c hu hsupp (R t) t,
-    deriv_fst_exteriorSpaceTimeIntegral c t (continuous_space_slice hu t) hsupp hRt,
-    mul_neg, ← sub_eq_add_neg] at hcomp
-  simpa only [exteriorSpaceTimeIntegral_apply] using hcomp
+  obtain ⟨hint_du, htot_deriv, ε, hε, hint_nhds⟩ :=
+    hasDerivAt_fullSpaceIntegral_of_dominated hu hint hbound
+  have hball := hasDerivAt_moving_ball_integral c hu hRt hR
+  have hsub := htot_deriv.sub hball
+  have hev : (fun τ ↦ (∫ x, u x τ) - ∫ x in Metric.ball c (R τ), u x τ) =ᶠ[𝓝 t]
+      fun τ ↦ ∫ x in (Metric.ball c (R τ))ᶜ, u x τ :=
+    eventually_of_mem (ball_mem_nhds t hε) fun τ hτ ↦
+      (exteriorSpaceTimeIntegral_eq_sub_ballSpaceTimeIntegral c (R τ) τ (hint_nhds τ hτ)).symm
+  have hrhs : (∫ x, deriv (u x) t) -
+      ((∫ x in Metric.ball c (R t), deriv (u x) t) +
+        Rdot * ∫ s in Metric.sphere c (R t), u s t ∂μHE[2]) =
+      (∫ x in (Metric.ball c (R t))ᶜ, deriv (u x) t) -
+        Rdot * ∫ s in Metric.sphere c (R t), u s t ∂μHE[2] := by
+    rw [← integral_add_compl (s := Metric.ball c (R t)) measurableSet_ball hint_du]; ring
+  exact hrhs ▸ hsub.congr_of_eventuallyEq hev.symm
 
 /-! ### Multi-Sphere Exterior Laplacian Divergence Flux and Singular-Center Benchmark -/
 
@@ -621,10 +718,142 @@ private lemma integral_laplacian_ball_eq_sphere {g : EuclideanSpace ℝ (Fin 3) 
     rw [sphereOutwardNormal_def]
 
 /-- **Multi-sphere exterior Laplacian Green/divergence identity**: for pairwise disjoint closed
-balls `B̄(xc_i, R_i)` (`R_i > 0`) in `ℝ³` and a compactly supported field `v` that is `C²` on an
-open neighborhood `W` of `(solidPhase xc R)ᶜ`, the exterior integral of `Δ v` equals minus the sum
-of outward normal gradient fluxes across `∂B(xc_i, R_i)`. -/
+balls `B̄(xc_i, R_i)` (`R_i > 0`) in `ℝ³` and a field `v` that is `C²` on an open neighborhood `W`
+of `(solidPhase xc R)ᶜ` with `Δ v` integrable on `(solidPhase xc R)ᶜ` and vanishing far-field
+spherical flux `∫_{∂B(0, L)} ⟪∇ v, η⟫ ds → 0` as `L → ∞`, the exterior integral of `Δ v` equals
+minus the sum of outward normal gradient fluxes across `∂B(xc_i, R_i)`. -/
 theorem integral_laplacian_compl_solidPhase {I : ℕ}
+    (xc : Fin I → EuclideanSpace ℝ (Fin 3)) (R : Fin I → ℝ) (hR : ∀ i, 0 < R i)
+    (hdisj : Pairwise fun i j ↦
+      Disjoint (Metric.closedBall (xc i) (R i)) (Metric.closedBall (xc j) (R j)))
+    {W : Set (EuclideanSpace ℝ (Fin 3))} (hW : IsOpen W) (hsub : (solidPhase xc R)ᶜ ⊆ W)
+    {v : EuclideanSpace ℝ (Fin 3) → ℝ} (hv : ContDiffOn ℝ 2 v W)
+    (hΔ : IntegrableOn (Δ v) (solidPhase xc R)ᶜ volume)
+    (hfar : Tendsto (fun L : ℝ ↦
+      ∫ s in Metric.sphere 0 L, ⟪∇ v s, sphereOutwardNormal 0 s⟫_ℝ ∂μHE[2]) atTop (𝓝 0)) :
+    ∫ x in (solidPhase xc R)ᶜ, Δ v x = -∑ i : Fin I,
+      ∫ s in Metric.sphere (xc i) (R i), ⟪∇ v s, sphereOutwardNormal (xc i) s⟫_ℝ ∂μHE[2] := by
+  let M₀ : ℝ := 1 + ∑ i : Fin I, (‖xc i‖ + R i)
+  have hM₀_pos : 0 < M₀ := by
+    have : 0 ≤ ∑ i : Fin I, (‖xc i‖ + R i) :=
+      Finset.sum_nonneg fun i _ ↦ by linarith [norm_nonneg (xc i), hR i]
+    linarith
+  have hclosed_sub : ∀ i : Fin I, Metric.closedBall (xc i) (R i) ⊆ Metric.ball 0 M₀ :=
+    fun i x hx ↦ by
+      rw [mem_ball, dist_zero_right]
+      have hxi : ‖x - xc i‖ ≤ R i := by simpa [mem_closedBall, dist_eq_norm] using hx
+      have hle : ‖xc i‖ + R i ≤ ∑ j : Fin I, (‖xc j‖ + R j) :=
+        Finset.single_le_sum (fun j _ ↦ add_nonneg (norm_nonneg _) (hR j).le)
+          (Finset.mem_univ i)
+      calc ‖x‖ = ‖(x - xc i) + xc i‖ := by rw [sub_add_cancel]
+        _ ≤ ‖x - xc i‖ + ‖xc i‖ := norm_add_le _ _
+        _ < M₀ := by linarith
+  have hsolid_sub : solidPhase xc R ⊆ Metric.ball 0 M₀ := by
+    intro x hx; obtain ⟨i, hi⟩ := mem_solidPhase_iff.mp hx
+    exact hclosed_sub i (ball_subset_closedBall hi)
+  have hWc_sub : Wᶜ ⊆ solidPhase xc R := fun x hx ↦ by_contra fun hmem ↦ hx (hsub hmem)
+  have hWc_compact : IsCompact Wᶜ :=
+    (isCompact_closedBall (0 : EuclideanSpace ℝ (Fin 3)) M₀).of_isClosed_subset
+      hW.isClosed_compl (hWc_sub.trans (hsolid_sub.trans ball_subset_closedBall))
+  obtain ⟨η, hη_cd, -, hη_one, -, hη_ts⟩ :=
+    hWc_compact.exists_contDiff_cutoff_eventuallyEq_one (isOpen_solidPhase xc R) hWc_sub
+  let g : EuclideanSpace ℝ (Fin 3) → ℝ := fun y ↦ (1 - η y) * v y
+  have hg_cd : ContDiff ℝ 2 g := contDiff_iff_contDiffAt.mpr fun y ↦ by
+    by_cases hy : y ∈ W
+    · exact ((contDiff_const.sub hη_cd).of_le (by simp)).contDiffAt.mul
+        (hv.contDiffAt (hW.mem_nhds hy))
+    · refine (contDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq ?_
+      filter_upwards [hη_one y hy] with z hz; simp [g, hz]
+  have hev_compl : ∀ x ∈ (solidPhase xc R)ᶜ, g =ᶠ[𝓝 x] v := fun x hx ↦ by
+    have hx_ts : x ∈ (tsupport η)ᶜ := fun hmem ↦ hx (hη_ts hmem)
+    filter_upwards [(isClosed_tsupport η).isOpen_compl.mem_nhds hx_ts] with y hy
+    simp [g, image_eq_zero_of_notMem_tsupport hy]
+  have hΔ_eq : EqOn (Δ g) (Δ v) (solidPhase xc R)ᶜ := fun x hx ↦ by
+    have hf1 : fderiv ℝ g =ᶠ[𝓝 x] fderiv ℝ v :=
+      (hev_compl x hx).eventually_nhds.mono fun _ hy ↦ Filter.EventuallyEq.fderiv_eq hy
+    rw [TauCeti.laplacian_eq_traceL, TauCeti.laplacian_eq_traceL, hf1.fderiv_eq]
+  have hsphere_compl : ∀ (i : Fin I), Metric.sphere (xc i) (R i) ⊆ (solidPhase xc R)ᶜ := by
+    intro i s hs hmem; obtain ⟨j, hj⟩ := mem_solidPhase_iff.mp hmem
+    rcases eq_or_ne i j with rfl | hij
+    · linarith [mem_sphere.mp hs, mem_ball.mp hj]
+    · exact Set.disjoint_left.mp (hdisj hij) (sphere_subset_closedBall hs)
+        (ball_subset_closedBall hj)
+  have hball_eq (L : ℝ) (hL : M₀ ≤ L) :
+      ∫ x in Metric.ball 0 L ∩ (solidPhase xc R)ᶜ, Δ v x =
+        (∫ s in Metric.sphere 0 L, ⟪∇ v s, sphereOutwardNormal 0 s⟫_ℝ ∂μHE[2]) -
+          ∑ i : Fin I,
+            ∫ s in Metric.sphere (xc i) (R i), ⟪∇ v s, sphereOutwardNormal (xc i) s⟫_ℝ ∂μHE[2] := by
+    have hL_pos : 0 < L := lt_of_lt_of_le hM₀_pos hL
+    have hsub_L : solidPhase xc R ⊆ Metric.ball 0 L :=
+      hsolid_sub.trans (Metric.ball_subset_ball hL)
+    have hint_L : IntegrableOn (Δ g) (Metric.ball 0 L) volume :=
+      (hg_cd.continuous_laplacian.continuousOn.integrableOn_compact
+        (isCompact_closedBall 0 L)).mono_set ball_subset_closedBall
+    have hsplit : ∫ x in Metric.ball 0 L, Δ g x =
+        (∫ x in Metric.ball 0 L ∩ (solidPhase xc R)ᶜ, Δ g x) +
+          ∫ x in solidPhase xc R, Δ g x := by
+      have hmeas : MeasurableSet (solidPhase xc R) := (isOpen_solidPhase xc R).measurableSet
+      have hadd := integral_add_compl (μ := volume.restrict (Metric.ball 0 L)) hmeas hint_L
+      rw [Measure.restrict_restrict hmeas, inter_comm, inter_eq_right.mpr hsub_L,
+        Measure.restrict_restrict hmeas.compl, inter_comm] at hadd
+      linarith [hadd]
+    have hunion : ∫ x in solidPhase xc R, Δ g x =
+        ∑ i : Fin I, ∫ x in Metric.ball (xc i) (R i), Δ g x := by
+      rw [solidPhase_def]
+      exact integral_iUnion_fintype (fun _ ↦ measurableSet_ball)
+        (fun _ _ hij ↦ (hdisj hij).mono ball_subset_closedBall ball_subset_closedBall)
+        fun i ↦ hint_L.mono_set ((hclosed_sub i).trans (Metric.ball_subset_ball hL)
+          |>.trans' ball_subset_closedBall)
+    have hLHS : ∫ x in Metric.ball 0 L ∩ (solidPhase xc R)ᶜ, Δ g x =
+        ∫ x in Metric.ball 0 L ∩ (solidPhase xc R)ᶜ, Δ v x :=
+      setIntegral_congr_fun
+        (measurableSet_ball.inter (isOpen_solidPhase xc R).isClosed_compl.measurableSet)
+        fun x hx ↦ hΔ_eq hx.2
+    have hfar_eq : ∫ s in Metric.sphere 0 L, ⟪∇ g s, sphereOutwardNormal 0 s⟫_ℝ ∂μHE[2] =
+        ∫ s in Metric.sphere 0 L, ⟪∇ v s, sphereOutwardNormal 0 s⟫_ℝ ∂μHE[2] := by
+      refine setIntegral_congr_fun isClosed_sphere.measurableSet fun s hs ↦ ?_
+      have hs_compl : s ∈ (solidPhase xc R)ᶜ := fun hmem ↦ by
+        have hlt : ‖s‖ < M₀ := by simpa [mem_ball, dist_zero_right] using hsolid_sub hmem
+        have heq : ‖s‖ = L := by simpa [mem_sphere, dist_zero_right] using hs
+        linarith
+      simp only [gradient, (hev_compl s hs_compl).fderiv_eq]
+    have hinner_eq : ∫ x in solidPhase xc R, Δ g x = ∑ i : Fin I,
+        ∫ s in Metric.sphere (xc i) (R i), ⟪∇ v s, sphereOutwardNormal (xc i) s⟫_ℝ ∂μHE[2] := by
+      rw [hunion]; refine Finset.sum_congr rfl fun i _ ↦ ?_
+      rw [integral_laplacian_ball_eq_sphere hg_cd (xc i) (hR i)]
+      exact setIntegral_congr_fun isClosed_sphere.measurableSet fun s hs ↦ by
+        simp only [gradient, (hev_compl s (hsphere_compl i hs)).fderiv_eq]
+    have hgauss := integral_laplacian_ball_eq_sphere hg_cd 0 hL_pos
+    linarith [hsplit, hLHS, hfar_eq, hinner_eq, hgauss]
+  have hlim_LHS : Tendsto (fun L : ℝ ↦ ∫ x in Metric.ball 0 L ∩ (solidPhase xc R)ᶜ, Δ v x)
+      atTop (𝓝 (∫ x in (solidPhase xc R)ᶜ, Δ v x)) := by
+    have hconv : Tendsto (fun L : ℝ ↦
+        ∫ x in (solidPhase xc R)ᶜ, (Metric.ball 0 L).indicator (Δ v) x)
+        atTop (𝓝 (∫ x in (solidPhase xc R)ᶜ, Δ v x)) := by
+      refine tendsto_integral_filter_of_dominated_convergence (fun x ↦ ‖Δ v x‖)
+        (Eventually.of_forall fun L ↦ hΔ.aestronglyMeasurable.indicator measurableSet_ball)
+        (Eventually.of_forall fun L ↦ Eventually.of_forall fun x ↦ norm_indicator_le_norm_self _ _)
+        hΔ.norm (Eventually.of_forall fun x ↦ tendsto_const_nhds.congr' ?_)
+      filter_upwards [eventually_gt_atTop ‖x‖] with L hL
+      rw [indicator_of_mem (by simpa [mem_ball, dist_zero_right] using hL)]
+    refine hconv.congr fun L ↦ ?_
+    rw [setIntegral_indicator measurableSet_ball, inter_comm]
+  have hlim_RHS : Tendsto (fun L : ℝ ↦
+      ∫ x in Metric.ball 0 L ∩ (solidPhase xc R)ᶜ, Δ v x) atTop
+      (𝓝 (-∑ i : Fin I,
+        ∫ s in Metric.sphere (xc i) (R i), ⟪∇ v s, sphereOutwardNormal (xc i) s⟫_ℝ ∂μHE[2])) := by
+    have hsub_lim : Tendsto (fun L : ℝ ↦
+        (∫ s in Metric.sphere 0 L, ⟪∇ v s, sphereOutwardNormal 0 s⟫_ℝ ∂μHE[2]) - ∑ i : Fin I,
+          ∫ s in Metric.sphere (xc i) (R i), ⟪∇ v s, sphereOutwardNormal (xc i) s⟫_ℝ ∂μHE[2])
+        atTop (𝓝 (0 - ∑ i : Fin I,
+          ∫ s in Metric.sphere (xc i) (R i), ⟪∇ v s, sphereOutwardNormal (xc i) s⟫_ℝ ∂μHE[2])) :=
+      hfar.sub tendsto_const_nhds
+    rw [zero_sub] at hsub_lim
+    exact hsub_lim.congr' (eventually_ge_atTop M₀ |>.mono fun L hL ↦ (hball_eq L hL).symm)
+  exact tendsto_nhds_unique hlim_LHS hlim_RHS
+
+/-- Compactly supported specialization of `integral_laplacian_compl_solidPhase`. -/
+theorem integral_laplacian_compl_solidPhase_of_hasCompactSupport {I : ℕ}
     (xc : Fin I → EuclideanSpace ℝ (Fin 3)) (R : Fin I → ℝ) (hR : ∀ i, 0 < R i)
     (hdisj : Pairwise fun i j ↦
       Disjoint (Metric.closedBall (xc i) (R i)) (Metric.closedBall (xc j) (R j)))
@@ -632,6 +861,20 @@ theorem integral_laplacian_compl_solidPhase {I : ℕ}
     {v : EuclideanSpace ℝ (Fin 3) → ℝ} (hv : ContDiffOn ℝ 2 v W) (hsupp : HasCompactSupport v) :
     ∫ x in (solidPhase xc R)ᶜ, Δ v x = -∑ i : Fin I,
       ∫ s in Metric.sphere (xc i) (R i), ⟪∇ v s, sphereOutwardNormal (xc i) s⟫_ℝ ∂μHE[2] := by
+  obtain ⟨M, hM⟩ := hsupp.isBounded.subset_closedBall 0
+  have hfar : Tendsto (fun L : ℝ ↦
+      ∫ s in Metric.sphere 0 L, ⟪∇ v s, sphereOutwardNormal 0 s⟫_ℝ ∂μHE[2]) atTop (𝓝 0) := by
+    refine tendsto_const_nhds.congr' ?_
+    filter_upwards [eventually_gt_atTop (max M 0)] with L hL
+    symm; refine setIntegral_eq_zero_of_forall_eq_zero fun s hs ↦ ?_
+    have hs_out : s ∉ tsupport v := fun hmem ↦ by
+      have h1 : dist s 0 ≤ M := hM hmem
+      have h2 : dist s 0 = L := mem_sphere.mp hs
+      linarith [le_max_left M 0]
+    have hev : v =ᶠ[𝓝 s] 0 := by
+      filter_upwards [(isClosed_tsupport v).isOpen_compl.mem_nhds hs_out] with y hy
+      exact image_eq_zero_of_notMem_tsupport hy
+    simp [gradient, hev.fderiv_eq]
   have hK : IsCompact (tsupport v ∩ (solidPhase xc R)ᶜ) :=
     hsupp.inter_right (isOpen_solidPhase xc R).isClosed_compl
   obtain ⟨ψ, hψ_cd, -, hψ_one, -, hψ_ts⟩ :=
@@ -652,29 +895,12 @@ theorem integral_laplacian_compl_solidPhase {I : ℕ}
     have hf1 : fderiv ℝ g =ᶠ[𝓝 x] fderiv ℝ v :=
       (hev_compl x hx).eventually_nhds.mono fun _ hy ↦ Filter.EventuallyEq.fderiv_eq hy
     rw [TauCeti.laplacian_eq_traceL, TauCeti.laplacian_eq_traceL, hf1.fderiv_eq]
-  have hsphere_compl : ∀ (i : Fin I), Metric.sphere (xc i) (R i) ⊆ (solidPhase xc R)ᶜ := by
-    intro i s hs hmem; obtain ⟨j, hj⟩ := mem_solidPhase_iff.mp hmem
-    rcases eq_or_ne i j with rfl | hij
-    · linarith [mem_sphere.mp hs, mem_ball.mp hj]
-    · exact Set.disjoint_left.mp (hdisj hij) (sphere_subset_closedBall hs)
-        (ball_subset_closedBall hj)
-  have hint_Δg : Integrable (Δ g) volume :=
-    hg_cd.continuous_laplacian.integrable_of_hasCompactSupport hsupp.mul_left.laplacian
-  have hcompl_eq : ∫ x in (solidPhase xc R)ᶜ, Δ g x = -∫ x in solidPhase xc R, Δ g x := by
-    linarith [TauCeti.integral_laplacian_eq_zero_of_hasCompactSupport (μ := volume) hg_cd
-      hsupp.mul_left, integral_add_compl (isOpen_solidPhase xc R).measurableSet hint_Δg]
-  have hunion : ∫ x in solidPhase xc R, Δ g x =
-      ∑ i : Fin I, ∫ x in Metric.ball (xc i) (R i), Δ g x := by
-    rw [solidPhase_def]
-    exact integral_iUnion_fintype (fun _ ↦ measurableSet_ball)
-      (fun _ _ hij ↦ (hdisj hij).mono ball_subset_closedBall ball_subset_closedBall)
-      fun _ ↦ hint_Δg.integrableOn
-  rw [← setIntegral_congr_fun (isOpen_solidPhase xc R).isClosed_compl.measurableSet hΔ_eq,
-    hcompl_eq, hunion]
-  congr 1; refine Finset.sum_congr rfl fun i _ ↦ ?_
-  rw [integral_laplacian_ball_eq_sphere hg_cd (xc i) (hR i)]
-  exact setIntegral_congr_fun isClosed_sphere.measurableSet fun s hs ↦ by
-    simp only [gradient, (hev_compl s (hsphere_compl i hs)).fderiv_eq]
+  have hint_Δg : IntegrableOn (Δ g) (solidPhase xc R)ᶜ volume :=
+    (hg_cd.continuous_laplacian.integrable_of_hasCompactSupport
+      hsupp.mul_left.laplacian).integrableOn
+  have hΔ : IntegrableOn (Δ v) (solidPhase xc R)ᶜ volume :=
+    hint_Δg.congr_fun hΔ_eq (isOpen_solidPhase xc R).isClosed_compl.measurableSet
+  exact integral_laplacian_compl_solidPhase xc R hR hdisj hW hsub hv hΔ hfar
 
 /-- **Multi-sphere Stefan Laplacian flux identity**: combining `integral_laplacian_compl_solidPhase`
 with `Ṙ_i = (1 / (4π R_i²)) ∫_{∂B(xc_i, R_i)} ⟪∇ v, η_i⟫ ds` yields
@@ -684,12 +910,15 @@ theorem integral_const_mul_laplacian_compl_solidPhase_of_stefan {I : ℕ}
     (hdisj : Pairwise fun i j ↦
       Disjoint (Metric.closedBall (xc i) (R i)) (Metric.closedBall (xc j) (R j)))
     {W : Set (EuclideanSpace ℝ (Fin 3))} (hW : IsOpen W) (hsub : (solidPhase xc R)ᶜ ⊆ W)
-    {v : EuclideanSpace ℝ (Fin 3) → ℝ} (hv : ContDiffOn ℝ 2 v W) (hsupp : HasCompactSupport v)
+    {v : EuclideanSpace ℝ (Fin 3) → ℝ} (hv : ContDiffOn ℝ 2 v W)
+    (hΔ : IntegrableOn (Δ v) (solidPhase xc R)ᶜ volume)
+    (hfar : Tendsto (fun L : ℝ ↦
+      ∫ s in Metric.sphere 0 L, ⟪∇ v s, sphereOutwardNormal 0 s⟫_ℝ ∂μHE[2]) atTop (𝓝 0))
     (hStefan : ∀ i, Rdot i = (1 / (4 * Real.pi * (R i) ^ 2)) *
       ∫ s in Metric.sphere (xc i) (R i), ⟪∇ v s, sphereOutwardNormal (xc i) s⟫_ℝ ∂μHE[2]) :
     ∫ x in (solidPhase xc R)ᶜ, α * Δ v x =
       -α * 4 * Real.pi * ∑ i : Fin I, (R i) ^ 2 * Rdot i := by
-  rw [integral_const_mul, integral_laplacian_compl_solidPhase xc R hR hdisj hW hsub hv hsupp]
+  rw [integral_const_mul, integral_laplacian_compl_solidPhase xc R hR hdisj hW hsub hv hΔ hfar]
   have hflux : ∀ i : Fin I,
       ∫ s in Metric.sphere (xc i) (R i), ⟪∇ v s, sphereOutwardNormal (xc i) s⟫_ℝ ∂μHE[2] =
         4 * Real.pi * ((R i) ^ 2 * Rdot i) := fun i ↦ by
@@ -747,7 +976,8 @@ theorem exists_cutoff_quasiStaticExterior_laplacian_flux
       (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop) 0 hnat0
   have hsolid1 : solidPhase (fun _ : Fin 1 ↦ c) (fun _ : Fin 1 ↦ R) = Metric.ball c R := by
     ext x; simp [solidPhase_def]
-  have hdiv := integral_laplacian_compl_solidPhase (fun _ : Fin 1 ↦ c) (fun _ : Fin 1 ↦ R)
+  have hdiv := integral_laplacian_compl_solidPhase_of_hasCompactSupport
+    (fun _ : Fin 1 ↦ c) (fun _ : Fin 1 ↦ R)
     (fun _ ↦ hR) (fun i j hij ↦ absurd (Subsingleton.elim i j) hij) isOpen_compl_singleton
     (by rw [hsolid1]; exact fun _ hx hxc ↦ hx (hxc ▸ mem_ball_self hR)) hv_cd hv_cs
   rw [hsolid1, Fin.sum_univ_one] at hdiv

@@ -638,7 +638,7 @@ theorem bitSize_recompileTree_le {n R : ℕ} (hn : 1 ≤ n) (hR : 1 ≤ R)
   exact bitSize_recompileTreeAux_le hn hR rfl rfl hK_cpt hK_conv hK_ball
     (Matrix.of ![]) ![] ![] (fun i ↦ Fin.elim0 i) (by rwa [hpoly0, Set.inter_univ])
 
-/-- Theorem 1.1: Every branching proof `T` of integer infeasibility for a
+/-- Theorem 1.1: every branching proof `T` of integer infeasibility for a
 compact convex set $K \subseteq R \mathbb{B}_1^n$ ($n \ge 1, R \ge 1$) can be recompiled into a
 valid branching proof `T'` for `K` satisfying
 - `T'.size ≤ 9 * n * T.size`,

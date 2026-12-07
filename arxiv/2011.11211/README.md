@@ -1,40 +1,42 @@
 # Risk-Sensitive Motion Planning using Entropic Value-at-Risk
 
-Lean 4 formalization of Anushri Dixit, Mohamadreza Ahmadi, and Joel W. Burdick, *Risk-Sensitive Motion Planning using Entropic Value-at-Risk*, European Control Conference (ECC) 2021 (`arXiv:2011.11211v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Anushri Dixit, Mohamadreza Ahmadi, and Joel W. Burdick, *Risk-Sensitive Motion Planning using Entropic Value-at-Risk*, European Control Conference (ECC) 2021 (`arXiv:2011.11211v2`).
 
 ## Formalization Notes
 
-The notes below record statement discrepancies, index omissions, and formalization adjustments observed while formalizing the compiled LaTeX source `root.tex` (`arXiv:2011.11211v1`, Anushri Dixit, Mohamadreza Ahmadi, Joel W. Burdick, *Risk-Sensitive Motion Planning using Entropic Value-at-Risk*, ECC 2021). All counterexamples below are formally verified on canonical shared carriers under the paper's standing assumptions in [Errata.lean](Papers/arxiv_2011_11211/Errata.lean).
+The notes below record statement discrepancies, index omissions, and formalization adjustments observed while formalizing the compiled LaTeX source `root.tex` (`arXiv:2011.11211v2`, Anushri Dixit, Mohamadreza Ahmadi, Joel W. Burdick, *Risk-Sensitive Motion Planning using Entropic Value-at-Risk*, ECC 2021). All counterexamples below are formally verified on canonical shared carriers under the paper's standing assumptions in [Errata.lean](Papers/arxiv_2011_11211/Errata.lean).
 
 ### Summary of Statement Discrepancies
 
 #### 1. KL divergence budget `-\ln \alpha` vs. `-\ln(1 - \alpha)` in discrete EVaR conic duals
-- **Source location (`arXiv:2011.11211v1`, `root.tex`)**: Eq. (4) (`root.tex:193`), Lemma 1 / Eq. (12) (`root.tex:418`), Eq. (15) (`root.tex:453`), Eq. (16) (`root.tex:491`), Theorem 1 / Eq. (17b) (`root.tex:521`), and Eq. (27b) (`root.tex:661`).
+- **Source location (`arXiv:2011.11211v2`, `root.tex`)**: Eq. (4) (`root.tex:193`), Lemma 1 / Eq. (12) (`root.tex:418`), Eq. (15) (`root.tex:453`), Eq. (16) (`root.tex:491`), Theorem 1 / Eq. (17b) (`root.tex:521`), and Eq. (27b) (`root.tex:661`).
 - **Note**: Whereas Eq. (2) (`root.tex:165`) and the continuous risk envelope Eq. (3) (`root.tex:178–180`) define $\mathrm{EVaR}_{1-\alpha}(X)$ using risk budget $-\ln(1 - \alpha)$, the discrete conic formulations substitute $-\ln \alpha$ for $-\ln(1 - \alpha)$.
 - **Counterexample (`Errata.lean`)**: `Papers.arxiv_2011_11211.erratum_literal_ln_alpha_dual_ne_finEVaR` exhibits the 2D box `[-1, 1]²` with uniform positive PMF `(1/2, 1/2)`, translations `(0, 0)` and `(2, 0)`, query output `0`, and `α = 7/8 ∈ (0, 1)`. True `finEVaR` equals `1`, whereas a feasible dual-ray certificate achieves `EvarDualCert.literalLnAlphaObj < 1`.
 - **Formalization**: `klConeEnvelope`, `EvarDualCert.obj`, `EvarPrimalFeasible`, Lemma 1, Theorem 1, and `StageBigMConic` use `-Real.log (1 - α)`.
 
 #### 2. Sign of `\delta(j)` in the Slater strict-feasibility witness
-- **Source location (`arXiv:2011.11211v1`, `root.tex:503`)**: Proof of Lemma 1.
+- **Source location (`arXiv:2011.11211v2`, `root.tex:503`)**: Proof of Lemma 1.
 - **Note**: The strict-feasibility witness for Eq. (15) takes `q(j) = p(j)` and `\delta(j) < 0`. Since `(p, q, r) \in K_exp` encodes `q \ln(q/p) \le -r`, choosing `q(j) = p(j) > 0` and `r = -\delta(j) > 0` yields `-r = \delta(j) < 0 = p(j) \ln(p(j)/p(j))`, placing `(p(j), p(j), -\delta(j))` outside `K_exp`.
 - **Counterexample (`Errata.lean`)**: `Papers.arxiv_2011_11211.erratum_slater_negative_delta_not_mem_paperExpCone` proves that for every finite nonempty scenario set `J`, positive PMF `p`, and `δ < 0`, `(p(j), p(j), -δ(j))` lies outside `paperExpCone` (and its interior), so `(p, δ)` is infeasible for `EvarPrimalFeasible`.
 - **Formalization**: `slater_evarPrimalFeasible_self` and `exists_slater_evarPrimalFeasible` in [ConicReformulation.lean](Papers/arxiv_2011_11211/ConicReformulation.lean) choose `δ(j) = -Real.log (1 - α) / (2 * |J|) > 0`, satisfying `∑ j, δ j = -Real.log (1 - α) / 2 < -Real.log (1 - α)` and `(p(j), p(j), -δ(j)) ∈ interior paperExpCone`.
 
 #### 3. Missing scenario, rotation, and stage indexing in Lemma 1, Theorem 1, and Big-M disjunctions
-- **Source location (`arXiv:2011.11211v1`, `root.tex:418-425, 435-445, 520-537, 600-602`)**:
+- **Source location (`arXiv:2011.11211v2`, `root.tex:418-425, 435-445, 520-537, 600-602`)**:
   - **(3a) Scenario-unindexed `h_{l,k}`** (Eqs. (12), (13)–(14), `root.tex:418-425, 443-445`): A single scalar `h_{l,k}` shared across all scenarios `j ∈ \mathcal{J}` forces `h_{l,k} ≥ \max_j \zeta(\mathcal{S}_l^j)`, yielding the worst-case safe-set distance rather than `\mathrm{EVaR}_{1-\alpha}` (whereas Eq. (15) at `root.tex:451` already uses scenario-dependent `h_{l,k}^*`). Counterexample: `erratum_scalar_h_eq_worstCase_gt_finEVaR` in [Errata.lean](Papers/arxiv_2011_11211/Errata.lean).
   - **(3b) Unrotated face normal `c_{i,l} / ‖c_{i,l}‖`** (Eqs. (12), (13)–(14), (17d), (20), `root.tex:423, 436, 444, 527, 601`): For an obstacle rotated by `R_l^j(t+k)`, the outward normal of face `i` of `\mathcal{S}_l^j(t+k)` is `R_l^j(t+k) c_{i,l} / ‖c_{i,l}‖`. Using the unrotated normal `c_{i,l} / ‖c_{i,l}‖` fails under `180°` rotation `R = -1 ∈ SO(2)` on `[-1, 1]²` at `y = 0`, where every nonnegative `h` moves inward to inner product `-h ≤ 0 < 1`. Counterexample: `erratum_unrotated_normal_disjunction_infeasible` in [Errata.lean](Papers/arxiv_2011_11211/Errata.lean).
   - **(3c) Stage-unindexed dual variables** (Theorem 1 / Eq. (17), `root.tex:521-536`): Theorem 1 writes `(\eta_l, \beta_l, s_l, v_l, z_l)` without horizon stage index `k` (whereas Eq. (27) at `root.tex:661-680` indexes them by `(l, k)`). Requiring a single dual certificate across `k = 0, 1` makes Eq. (17) strictly stronger than Problem 1 / Eq. (11). Counterexample: `erratum_stage_unindexed_mpc2_strictly_stronger` in [Errata.lean](Papers/arxiv_2011_11211/Errata.lean).
 - **Formalization**: [ConicReformulation.lean](Papers/arxiv_2011_11211/ConicReformulation.lean) and [MixedIntegerMPC.lean](Papers/arxiv_2011_11211/MixedIntegerMPC.lean) index `h` by `(k, l, j)`, dual certificates by `(k, l)`, and search rays along `PolytopicObstacle.rotatedUnitNormal`.
 
 #### 4. Right-hand-side sign in the terminal Big-M constraint Eq. (23)
-- **Source location (`arXiv:2011.11211v1`, `root.tex:630-635`)**: Subsection IV-C, Eq. (23).
+- **Source location (`arXiv:2011.11211v2`, `root.tex:630-635`)**: Subsection IV-C, Eq. (23).
 - **Note**: The second inequality prints `-(x_{k+1} - x_des) ≤ -\mathbf{1} M (1 - \mu_k)`. At `\mu_k = 0`, the two inequalities collapse to `x_{k+1} = x_des + \mathbf{1} M`, excluding `x_{k+1} = x_des` whenever `M > 0` and `n_x > 0`.
 - **Counterexample (`Errata.lean`)**: `Papers.arxiv_2011_11211.erratum_literal_terminalState_forces_shifted_point` proves `LiteralTerminalState x_next x_des M 0 ↔ ∀ r, x_next r = x_des r + M` and `0 < nx → 0 < M → ¬ LiteralTerminalState x_des x_des M 0`.
 - **Formalization**: `SatisfiesTerminalBigM` in [MixedIntegerMPC.lean](Papers/arxiv_2011_11211/MixedIntegerMPC.lean) uses `+M * (1 - μ_k)` on both right-hand sides.
 
 #### 5. Fixed finite Big-M non-invariance on unstable dynamics in Proposition 1
-- **Source location (`arXiv:2011.11211v1`, `root.tex:661-689, 695-704`)**: Subsection IV-C, Eq. (27) and Proposition 1.
+- **Source location (`arXiv:2011.11211v2`, `root.tex:661-689, 695-704`)**: Subsection IV-C, Eq. (27) and Proposition 1.
 - **Note**: Proposition 1 claims that feasibility of Eq. (27) at `t = 0` implies feasibility for all future steps using the shifted tail control `u_K = 0` and `(x_K^*, 0) ↦ (A x_K^*, 0)`. Under fixed finite `M` with `M_k = M(1 - \psi_k)`, at stage `k = K - 1` of time `t + 1` (where `\psi_{K-1}' = 0`, `M_{K-1}' = M`), Eq. (23) still enforces `|(A x_K^*)_r - (x_des)_r| ≤ M`, and the obstacle Big-M constraint Eq. (27d) enforces `d_{i,l} - M \gamma ≤ \text{LHS} + M`. For unstable dynamics `A` (including the 2D system in Subsection VI-A, `root.tex:779`), repeated zero-input rollout diverges beyond any fixed finite `M`.
 - **Counterexamples (`Errata.lean`)**:
   - `Papers.arxiv_2011_11211.erratum_fixed_bigM_not_recursively_feasible` constructs a horizon-1 `TaskMPCProblem` satisfying all standing assumptions that is `BigMMPCFeasible` at `t = 0`, yet admits no `BigMMPCFeasible` certificate at a future step `t ≥ 1` under any closed-loop control sequence.
@@ -42,7 +44,7 @@ The notes below record statement discrepancies, index omissions, and formalizati
 - **Formalization**: [MixedIntegerMPC.lean](Papers/arxiv_2011_11211/MixedIntegerMPC.lean) proves unconditional all-future recursive feasibility (`taskRelaxedMPCFeasible_future_of_zero`) under explicit deactivation of relaxed constraints once `\psi_k = 0` (`TaskRelaxedMPCFeasible`), and proves one-step and all-future `BigMMPCFeasible` invariance within the `M`-envelope (`bigMMPCFeasible_shift`, `bigMMPCFeasible_future_of_equilibrium`).
 
 #### 6. Expectation vs. Value-at-Risk inequality in Figure 2
-- **Source location (`arXiv:2011.11211v1`, `root.tex:289`)**: Section III, Figure 2 caption.
+- **Source location (`arXiv:2011.11211v2`, `root.tex:289`)**: Section III, Figure 2 caption.
 - **Note**: The caption writes `\mathbb{E}(\zeta) \le \mathrm{VaR}_{1-\alpha}(\zeta) \le \mathrm{CVaR}_{1-\alpha}(\zeta) \le \mathrm{EVaR}_{1-\alpha}(\zeta)` for `\alpha \in (0, 1)`. The first inequality `\mathbb{E}(\zeta) \le \mathrm{VaR}_{1-\alpha}(\zeta)` fails for right-skewed distributions (unlike `\mathbb{E}(\zeta) \le \mathrm{CVaR}_{1-\alpha}(\zeta)`).
 - **Counterexample (`Errata.lean`)**: `Papers.arxiv_2011_11211.erratum_mean_not_le_finVaR` constructs `p = binaryPrior (3/4)`, `α = 1/2 ∈ (0, 1)` (where `1 - α = 1/2`), and `X = ![0, 2]`, proving `finVaR p α X = 0 < 1/2 = ∑ j, p j * X j ≤ finCVaR p α X`.
 - **Formalization**: `finVaR_le_finCVaR_le_finEVaR` in [RiskPreliminaries.lean](Papers/arxiv_2011_11211/RiskPreliminaries.lean) proves `finVaR p α X ≤ finCVaR p α X`, `(∑ j, p j * X j) ≤ finCVaR p α X`, `finCVaR p α X ≤ finEVaR p α X`, and `finEVaR p α X ≤ max_j X(j)`.
@@ -60,7 +62,7 @@ The notes below record statement discrepancies, index omissions, and formalizati
 - **Title**: *Risk-Sensitive Motion Planning using Entropic Value-at-Risk*
 - **Author(s)**: Anushri Dixit, Mohamadreza Ahmadi, Joel W. Burdick
 - **Copyright**: Copyright © 2020 Anushri Dixit, Mohamadreza Ahmadi, Joel W. Burdick (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2011.11211 (`arXiv:2011.11211v1`); European Control Conference (ECC) 2021
+- **Source**: https://arxiv.org/abs/2011.11211 (`arXiv:2011.11211v2`); European Control Conference (ECC) 2021
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -74,7 +76,7 @@ The notes below record statement discrepancies, index omissions, and formalizati
   - **Subsections IV-B & IV-C** (`MixedIntegerMPC.lean`): Face-matched disjunctive safe sets (`SatisfiesSafeDisjunction`), Big-M relaxation soundness/completeness (`SatisfiesObstacleBigM`, `exists_satisfiesObstacleBigM_iff`, `sub_faceRayLHS_le_of_norm_le`), discrete task-completion rollout (`psiTraj`, `isBinary_psiTraj`), closed-loop EVaR safety (`TaskRelaxedMPCFeasible.state_control_and_evar_le`, `BigMMPCFeasible.state_control_and_evar_le`), and Proposition 1 recursive feasibility (`taskRelaxedMPCFeasible_future_of_zero`, `bigMMPCFeasible_shift`, `bigMMPCFeasible_future_of_equilibrium`).
   - **Section V** (`WaypointAlgorithm.lean`): `K`-step reachability (`IsKStepReachable`), Lyapunov descent (`optCost_next_le_sub_one_of_opt`, `optCost_next_le_sub_half_of_le_add_half`), Algorithm 1 state machine (`waypointAlgStep`, `waypointAlgControl`), finite-time multi-waypoint completion with closed-loop EVaR safety (`waypointAlg_terminates_of_optimalPolicy`, `exists_waypoint_control_sequence`, `exists_waypoint_control_sequence_of_stationary`), and a 2D non-vacuity witness (`planarWaypoint_nonvacuity`).
   - **Section VI** (`CaseStudies.lean`): Exact 2D LTI dynamics, Schur instability (`not_isSchurStable_monteCarlo2D_A`), Kalman controllability (`isControllable_monteCarlo2DSystem`), strict separation `finCVaR < finEVaR` on binary priors (`finCVaR_lt_finEVaR_binaryPrior`, `finCVaR_lt_finEVaR_monteCarlo_half`), joint conic MPC feasibility (`monteCarloMPCProblem_feasible_and_conicFeasible`), 12-state linearized quadcopter continuous and forward-Euler models (`quadcopterContRHS`, `quadcopterEulerSystem`, `quadcopterBenchmarkSystem`), and `π / 2` yaw rotation + safe-set distance for the `2 × 1 × 4` cuboid (`movedObstacle_quadcopterBoxObstacle_eq`, `safeSetDist_quadcopterMovedSafeSet_center`).
-  - **Statement Discrepancies & Repairs** (`Errata.lean`): Counterexamples and amended formulations for compiled-source discrepancies in `arXiv:2011.11211v1` (detailed in `## Formalization Notes`).
+  - **Statement Discrepancies & Repairs** (`Errata.lean`): Counterexamples and amended formulations for compiled-source discrepancies in `arXiv:2011.11211v2` (detailed in `## Formalization Notes`).
 - **Boundary & Scope Notes**:
   - For general (continuous) probability spaces, `RiskPreliminaries.lean` proves weak duality (`integral_le_rvEVaR_of_mem_measureKlEnvelope`), while full minimax duality, the risk-averse limit, and conic MPC reformulations are proved for discrete distributions (`finEVaR`), matching the discrete scenario setting (Assumption 1) of Sections III–VI.
   - Empirical Monte-Carlo collision statistics (Table I, Figure 3) and numerical trajectory plots (Figure 4) are simulation experiments rather than mathematical theorems; the formalization covers the underlying dynamical models, risk separation, rotated polytopic geometry, and MPC feasibility properties.

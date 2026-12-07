@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Davod Khojasteh Salkuyeh, "A new iterative
-   method for solving a class of two-by-two block complex linear systems", arXiv:2011.06818v2,
+   method for solving a class of two-by-two block complex linear systems", arXiv:2011.06818v3,
    https://arxiv.org/abs/2011.06818. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ public import Mathlib.Data.Matrix.Block
 Formalization of the discrete PDE-constrained optimal control formulation, the 3x3 saddle-point
 KKT system, the equivalent 2x2 complex block reduction, and the real block-diagonal and
 alternative indefinite preconditioners from `ASSS-Rev.tex`
-(`arXiv:2011.06818v2`), proved under standard Lean axioms.
+(`arXiv:2011.06818v3`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -40,7 +40,7 @@ alternative indefinite preconditioners from `ASSS-Rev.tex`
 
 ## Source correspondence
 
-- `ASSS-Rev.tex` (`arXiv:2011.06818v2`), Section 1: Eqs. (1)–(5).
+- `ASSS-Rev.tex` (`arXiv:2011.06818v3`), Section 1: Eqs. (1)–(5).
 -/
 
 @[expose] public section

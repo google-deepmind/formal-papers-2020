@@ -1,12 +1,14 @@
-# Formalization of `arXiv:2006.12042v1`
+# Formalization of `arXiv:2006.12042v2`
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Formalization in Lean 4 of Shelly Garion and Andrew W. Cross, *Synthesis of CNOT-Dihedral
-circuits with optimal number of two qubit gates* (`arXiv:2006.12042v1`, Quantum 4, 369 (2020)).
+circuits with optimal number of two qubit gates* (`arXiv:2006.12042v2`, Quantum 4, 369 (2020)).
 
 ## Formalization Notes
 
 Four minor statement discrepancies observed in `CNOT_Dihedral_CS_general_paper_final.tex`
-(`arXiv:2006.12042v1`) are recorded below and formally paired with counterexamples and
+(`arXiv:2006.12042v2`) are recorded below and formally paired with counterexamples and
 adjusted formulations in `Papers/arxiv_2006_12042/Errata.lean` under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`):
 1. Corollary 5 (`lines 265–271`) bounds the exact-$r$ layer `fSet n m r`, not the cumulative set
@@ -23,7 +25,7 @@ adjusted formulations in `Papers/arxiv_2006_12042/Errata.lean` under standard Le
 
 ### 1. Corollary 5: Single-Layer vs. Cumulative Count (`CNOT_Dihedral_CS_general_paper_final.tex:265-271`)
 
-- **Compiled claim (`CNOT_Dihedral_CS_general_paper_final.tex:265-271`, `arXiv:2006.12042v1`)**:
+- **Compiled claim (`CNOT_Dihedral_CS_general_paper_final.tex:265-271`, `arXiv:2006.12042v2`)**:
   > *In order to generate all the elements in the $n$-qubit CNOT-Dihedral group $G=G(m)$ having at most $r$ $CX$ gates, the algorithm generates at most $(2m)^n \cdot (m/d)^r \cdot (n^2 - n)^r$ group elements.*
 - **Note**: The expression $(2m)^n (m/d)^r (n^2 - n)^r$ bounds only the exact-$r$ layer $|F(r)|$ (`Papers.arxiv_2006_12042.card_fSet_le`), not the cumulative union $\bigcup_{k=0}^r F(k)$ (`fLeSet n m r`) of elements with *at most* $r$ $CX$ gates. Because $F(0)$ and $F(1)$ are disjoint (`disjoint_fSet_zero_one`), for $n = 2$, $r = 1$, and every $m \ge 1$ we have
   $$|\mathrm{fLeSet}(2, m, 1)| = (2m)^2 + \frac{8m^3}{d} > \frac{8m^3}{d} = (2m)^2 \cdot \frac{m}{d} \cdot (2^2 - 2)^1.$$
@@ -42,7 +44,7 @@ adjusted formulations in `Papers/arxiv_2006_12042/Errata.lean` under standard Le
 
 ### 2. Remark 4: Missing Cardinality Bars and $m \in \{1, 2, 4\}$ Cases (`CNOT_Dihedral_CS_general_paper_final.tex:256-263`)
 
-- **Compiled claim (`CNOT_Dihedral_CS_general_paper_final.tex:259-262`, `arXiv:2006.12042v1`)**:
+- **Compiled claim (`CNOT_Dihedral_CS_general_paper_final.tex:259-262`, `arXiv:2006.12042v2`)**:
   > *Indeed, assume that $n=2$. If $H(r)$ is the subset of operators implementable by a circuit with $r$ $CS$ gates, then $H(1)=2 \cdot H(0)$ (see Theorem~\ref{thm:CS}). If $F(r)$ is the subset of operators implementable by a circuit with $r$ $CX$ gates, then $F(1)=\frac{2m}{d} \cdot F(0)$ (see Theorem~\ref{thm:CSCX}).*
 - **Note**: Besides omitting cardinality notation $|\cdot|$, the equality $|H(1)| = 2 |H(0)|$ on $n = 2$ qubits does not hold for all $m > 0$. The two-qubit $CS$ gate has order $m / d$, so when $m / d \le 2$ (namely $m \in \{1, 2, 4\}$), $CS_{0,1}^{-1} = CS_{0,1}$, causing the $e = +1$ and $e = -1$ cosets to coincide and giving $|H(1)| = |H(0)|$ instead of $2 |H(0)|$. At $m = 4$ ($d = 2$, $m/d = 2$), $|H(0)| = |H(1)| = 64 \ne 128$.
 - **Lean 4 counterexample and formalization**:
@@ -56,7 +58,7 @@ adjusted formulations in `Papers/arxiv_2006_12042/Errata.lean` under standard Le
 
 ### 3. Theorem 1: Signed Exponent Set Equality and Strict Bound in Proof (`CNOT_Dihedral_CS_general_paper_final.tex:185, 442`)
 
-- **Compiled claims (`CNOT_Dihedral_CS_general_paper_final.tex:185, 442`, `arXiv:2006.12042v1`)**:
+- **Compiled claims (`CNOT_Dihedral_CS_general_paper_final.tex:185, 442`, `arXiv:2006.12042v2`)**:
   1. Line 185 writes the set equality
      $$e \in \{0, 1, \dots, m/d - 1\} = \{0, \pm 1, \pm 2, \dots, \pm \lceil (m - d) / (2d) \rceil\}.$$
   2. Line 442 in the proof of Theorem 1 writes:
@@ -77,7 +79,7 @@ adjusted formulations in `Papers/arxiv_2006_12042/Errata.lean` under standard Le
 
 ### 4. Section 2: Phase Formula Typo for $T(m)$ (`CNOT_Dihedral_CS_general_paper_final.tex:278`)
 
-- **Compiled claim (`CNOT_Dihedral_CS_general_paper_final.tex:278` vs. line `120`, `arXiv:2006.12042v1`)**:
+- **Compiled claim (`CNOT_Dihedral_CS_general_paper_final.tex:278` vs. line `120`, `arXiv:2006.12042v2`)**:
   - Section 1 (`CNOT_Dihedral_CS_general_paper_final.tex:120`) defines $T(m) = \begin{pmatrix} 1 & 0 \\ 0 & e^{2\pi i / m} \end{pmatrix}$.
   - Section 2 (`CNOT_Dihedral_CS_general_paper_final.tex:278`) writes $T|u\rangle := e^{i\pi u/m}|u\rangle$, omitting the factor of $2$ in the exponent.
 - **Note**: For every $m \ge 1$, $e^{i\pi/m} \ne e^{2\pi i / m}$ (the latter being the $(1,1)$ entry `phaseRoot m` of $T(m)$).
@@ -90,7 +92,7 @@ adjusted formulations in `Papers/arxiv_2006_12042/Errata.lean` under standard Le
 - **Title**: *Synthesis of CNOT-Dihedral circuits with optimal number of two qubit gates*
 - **Author(s)**: Shelly Garion, Andrew W. Cross
 - **Copyright**: Copyright © 2020 Shelly Garion, Andrew W. Cross (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2006.12042 (`arXiv:2006.12042v1`); DOI: https://doi.org/10.22331/q-2020-12-07-369; Quantum 4, 369 (2020)
+- **Source**: https://arxiv.org/abs/2006.12042 (`arXiv:2006.12042v2`); DOI: https://doi.org/10.22331/q-2020-12-07-369; Quantum 4, 369 (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

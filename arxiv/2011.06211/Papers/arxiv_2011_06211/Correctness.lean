@@ -170,7 +170,7 @@ theorem decryptNode_leaf_eq_none [DecidableEq Attr]
         (keyGen bp (setup bp sec hashAttr hashVK).1 (setup bp sec hashAttr hashVK).2
           attrs validTimes r rAttr)
         (encryptTree bp (setup bp sec hashAttr hashVK).1 (.leaf attr poly)) = none := by
-  rw [encryptTree_leaf, decryptNode_leaf]
+  rw [encryptTree_leaf bp, decryptNode_leaf bp]
   simp only [keyGen_attrs, hattr, ↓reduceIte]
 
 end EquationFiveAndLeaf

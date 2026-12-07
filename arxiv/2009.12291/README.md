@@ -1,8 +1,10 @@
 # On the Approximability of Robust Network Design (`arXiv:2009.12291`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a Lean 4 (`v4.36.0`, `module` system) formalization of Yacine Al-Najjar,
 Walid Ben-Ameur, and Jérémie Leguay, *On the Approximability of Robust Network Design*
-(`arXiv:2009.12291v2`, *Theoretical Computer Science*, 2021, DOI
+(`arXiv:2009.12291v3`, *Theoretical Computer Science*, 2021, DOI
 `10.1016/j.tcs.2021.01.026`).
 
 All 11 compiled definitions, conjectures, lemmas, theorems, and corollaries in Sections 2–5 of
@@ -19,7 +21,7 @@ the Ben-Ameur–Kerivin dualized static-routing LP, and **Lemma 4.1**.
 - **Title**: *On the Approximability of Robust Network Design*
 - **Author(s)**: Yacine Al-Najjar, Walid Ben-Ameur, Jérémie Leguay
 - **Copyright**: Copyright © 2021 Yacine Al-Najjar, Walid Ben-Ameur, Jérémie Leguay (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2009.12291v2 (`arXiv:2009.12291v2`, submitted 2020-09-25, v2 revised 2021-03-01); DOI: https://doi.org/10.1016/j.tcs.2021.01.026
+- **Source**: https://arxiv.org/abs/2009.12291v3 (`arXiv:2009.12291v3`, submitted 2020-09-25, v2 revised 2021-03-01); DOI: https://doi.org/10.1016/j.tcs.2021.01.026
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

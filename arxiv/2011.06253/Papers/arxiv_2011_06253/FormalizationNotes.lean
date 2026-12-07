@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: A. N. Trahtman, "Precise estimation on the
-   order of local testability of deterministic finite automaton", arXiv:2011.06253,
+   order of local testability of deterministic finite automaton", arXiv:2011.06253v1,
    https://arxiv.org/abs/2011.06253. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,8 +18,8 @@ import Mathlib.Tactic.FinCases
 
 This module provides compiling, zero-`sorry` counterexamples under standard Lean axioms witnessing
 the two boundary edge cases documented in `README.md` (`## Formalization Notes`) for the literal
-strict-reachability definition of an `SCC`-semirestricted path in Section 2 of `arXiv:2011.06253`
-(`main.tex:240-241`):
+strict-reachability definition of an `SCC`-semirestricted path in Section 2 of
+`arXiv:2011.06253v1` (`main.tex:240-241`):
 
 * `refute_literal_lemma_3_5_and_3_6`: a 3-state complete, reduced, 2-testable DFA possessing
   literal `SCC`-semirestricted paths (`IsLiteralSCCSemirestrictedPath`, using `p_k σ ⊁ q_k σ`) of
@@ -34,10 +34,11 @@ public section
 
 namespace Papers.arxiv_2011_06253
 
-/-! ## Counterexample 1: Refuting Literal `p_k σ ⊁ q_k σ` in Lemmas 3.5 & 3.6 -/
+/-! ## Counterexample 1: Refuting Literal `p_k σ ⊁ q_k σ` in Compiled Lemmas 3.6 & 3.7 -/
 
 /-- Counterexample 1: 3-state complete, reduced, 2-testable DFA refuting the literal clause
-`p_k σ ⊁ q_k σ` (`main.tex:240-241`) in Lemmas 3.5 and 3.6. -/
+`p_k σ ⊁ q_k σ` (`main.tex:240-241`) in compiled Lemmas 3.6 and 3.7 (source labels `3.5` and
+`3.6`). -/
 def literalSemirestrictedCounterexampleA : PartialDFA (Fin 3) (Fin 3) where
   step q σ :=
     match σ.val, q.val with
@@ -156,7 +157,8 @@ private theorem mem_iff_exists_wordFactor_two {α : Type*} {w : List α} (hw : 2
 `literalSemirestrictedCounterexampleA` is a complete, reduced, 2-testable finite DFA possessing
 literal `SCC`-semirestricted paths `Φ_L` (`IsLiteralSCCSemirestrictedPath`, using `p_k σ ⊁ q_k σ`)
 of arbitrary length `L` whose vertices all belong to a nontrivial `SCC` of `ΓΓ`. This refutes
-both Lemma 3.5 and Lemma 3.6 under the literal strict-inequality phrasing `p_k σ ⊁ q_k σ`. -/
+both compiled Lemma 3.6 and Lemma 3.7 (source labels `3.5` and `3.6`) under the literal
+strict-inequality phrasing `p_k σ ⊁ q_k σ`. -/
 theorem refute_literal_lemma_3_5_and_3_6 :
     literalSemirestrictedCounterexampleA.IsComplete ∧
     literalSemirestrictedCounterexampleA.IsReduced ∧

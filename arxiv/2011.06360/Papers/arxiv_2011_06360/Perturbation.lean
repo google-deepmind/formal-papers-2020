@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mahbub Alam, Anish Ghosh, Shucheng Yu,
-   "Quantitative Diophantine approximation with congruence conditions", arXiv:2011.06360v2
-   (congruence_dio_v2.tex), https://arxiv.org/abs/2011.06360v2,
+   "Quantitative Diophantine approximation with congruence conditions", arXiv:2011.06360v1
+   (congruence_dio_v2.tex), https://arxiv.org/abs/2011.06360v1,
    DOI: https://doi.org/10.5802/jtnb.1161. Original paper copyright (c) 2020 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -25,7 +25,7 @@ import Mathlib.Topology.Compactness.Compact
 # Parabolic Perturbation Stability and Perturbed Volume Asymptotics
 
 This module establishes the parabolic perturbation stability of the Diophantine target regions
-and the exact volume formulas and asymptotic ratios for the perturbed regions (`arXiv:2011.06360v2`,
+and the exact volume formulas and asymptotic ratios for the perturbed regions (`arXiv:2011.06360v1`,
 Section 3), working under standard Lean axioms.
 
 ## Main declarations
@@ -47,7 +47,7 @@ Section 3), working under standard Lean axioms.
 
 ## Source correspondence
 
-* Source: `congruence_dio_v2.tex` (`arXiv:2011.06360v2`)
+* Source: `congruence_dio_v2.tex` (`arXiv:2011.06360v1`)
   - Section 3, Lemma: `parabolicNbhd`, `lemma_parabolic_perturbation`
   - Section 3, Remark (, `(equ:volume2)`): `volume_lowerPerturbedSet_eq`,
     `volume_upperPerturbedSet_eq`, `tendsto_volume_lowerPerturbedSet_div`,

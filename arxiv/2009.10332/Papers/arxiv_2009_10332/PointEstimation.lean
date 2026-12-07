@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Maxwell Cairns, Luke Prendergast, "On ratio
-   measures of population heterogeneity for meta-analyses", arXiv:2009.10332 (v1),
+   measures of population heterogeneity for meta-analyses", arXiv:2009.10332 (v3),
    https://arxiv.org/abs/2009.10332. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.Topology.Algebra.Order.LiminfLimsup
 /-!
 # Point Estimators: Logit-Scale Taylor Expansion, Variance, and Bias
 
-Formalizes Section 3 and Appendix A of Cairns and Prendergast (`arXiv:2009.10332v1`) under
+Formalizes Section 3 and Appendix A of Cairns and Prendergast (`arXiv:2009.10332v3`) under
 standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), establishing the bivariate
 second-order Taylor expansion of $\mathrm{logit}(\widehat{M}_1)$ around $(\tau^2, \beta)$,
 first-order Delta-method variance and second-order bias approximations for

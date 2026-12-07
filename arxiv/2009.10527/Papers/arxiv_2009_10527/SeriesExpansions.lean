@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yogesh J. Bagul, Ramkrishna M. Dhaigude,
    Barkat A. Bhayo, Vinay M. Raut, "Wilker and Huygens type inequalities for mixed
-   trigonometric-hyperbolic functions", arXiv:2009.10527 (v1), https://arxiv.org/abs/2009.10527v1,
+   trigonometric-hyperbolic functions", arXiv:2009.10527 (v2), https://arxiv.org/abs/2009.10527v2,
    DOI: https://doi.org/10.32513/tmj/19322008134. Original paper copyright (c) 2020 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -27,7 +27,7 @@ import Mathlib.Analysis.Calculus.SmoothSeries
 
 This module formalizes the power series expansions for circular and hyperbolic trigonometric
 functions and their ratios used in Bagul, Dhaigude, Bhayo, and Raut, *Wilker and Huygens type
-inequalities for mixed trigonometric-hyperbolic functions* (`arXiv:2009.10527v1`, Section 2):
+inequalities for mixed trigonometric-hyperbolic functions* (`arXiv:2009.10527v2`, Section 2):
 
 * Maclaurin expansions for `Real.cos x`, `Real.cosh x`, `Real.sin x / x`, and `Real.sinh x / x`;
 * Bernoulli-number power series for `x / Real.sin x - 1` and `1 - x * Real.cot x` on `(0, π)` and

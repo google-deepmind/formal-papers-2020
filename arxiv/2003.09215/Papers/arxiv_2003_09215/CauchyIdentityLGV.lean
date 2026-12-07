@@ -1,8 +1,8 @@
 module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Rui Xiong, "Schur Polynomials through Lindström Gessel Viennot Lemma", arXiv:2003.09215 (v1),
-https://arxiv.org/abs/2003.09215v1. Original paper copyright (c) 2020 Rui Xiong, licensed under
+Rui Xiong, "Schur Polynomials through Lindström Gessel Viennot Lemma", arXiv:2003.09215 (v2),
+https://arxiv.org/abs/2003.09215v2. Original paper copyright (c) 2020 Rui Xiong, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
 and proofs translated and formalized in Lean 4; no endorsement by the original author is
@@ -31,7 +31,7 @@ import TauCeti.RingTheory.PowerSeries.Geometric
 # Cauchy Identity and Cauchy Determinant via the LGV Lemma (`arXiv:2003.09215`)
 
 Formalization of Section 4 (Theorem 7, `CauchyID`, `SchurPolynomialsThroughLGVLemma.tex:221-258`)
-of Rui Xiong, *Schur Polynomials through Lindström Gessel Viennot Lemma* (`arXiv:2003.09215v1`,
+of Rui Xiong, *Schur Polynomials through Lindström Gessel Viennot Lemma* (`arXiv:2003.09215v2`,
 `SchurPolynomialsThroughLGVLemma.tex`), proved under standard Lean axioms via the paper's
 Lindström–Gessel–Viennot cut along `y = n + 1/2` (building on the digraph and cut equivalences
 in `Papers.arxiv_2003_09215.CauchyGraph`).
@@ -53,7 +53,7 @@ in `Papers.arxiv_2003_09215.CauchyGraph`).
 
 ## Formalization Notes
 
-* In `SchurPolynomialsThroughLGVLemma.tex` (`arXiv:2003.09215v1`),
+* In `SchurPolynomialsThroughLGVLemma.tex` (`arXiv:2003.09215v2`),
   line 233 assigns upper horizontal arcs `(i + 1, j) → (i, j)` (`j ≥ n + 1`) weight
   `y_{2n - j} - y_{i + 2n - j}`, which at `j = 2n` reads `y_0 - y_i` instead of `y_1 - y_{i + 1}`
   for `b_1 = (1, 2n)` (documented and repaired in `CauchyGraph.lean` and `Errata.lean`).

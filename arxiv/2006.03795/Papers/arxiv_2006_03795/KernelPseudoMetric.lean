@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Anand Srinivasan, Naoya Takeishi, "An MCMC
-   Method for Uncertainty Set Generation via Operator-Theoretic Metrics", arXiv:2006.03795 (v1),
+   Method for Uncertainty Set Generation via Operator-Theoretic Metrics", arXiv:2006.03795 (v2),
    https://arxiv.org/abs/2006.03795, DOI: https://doi.org/10.1109/CDC42340.2020.9304222.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -19,7 +19,7 @@ import Mathlib.Analysis.MeanInequalities
 /-!
 # Cosine-Similarity Kernel Pseudo-Metrics, Uncertainty Sets, and Rejection Sampling
 
-This module formalizes Section IV.B of Srinivasan and Takeishi (`arXiv:2006.03795v1`):
+This module formalizes Section IV.B of Srinivasan and Takeishi (`arXiv:2006.03795v2`):
 
 1. **Cosine-similarity kernel pseudo-metric and feature-map kernels**:
    `Papers.arxiv_2006_03795.kernelPseudoMetric` and
@@ -67,7 +67,7 @@ This module formalizes Section IV.B of Srinivasan and Takeishi (`arXiv:2006.0379
 
 ## Source correspondence
 
-* `root.tex` (`arXiv:2006.03795v1`, Section IV.B, lines 267–290):
+* `root.tex` (`arXiv:2006.03795v2`, Section IV.B, lines 267–290):
   * Unnumbered display (line 271): `Papers.arxiv_2006_03795.kernelPseudoMetric`,
     `Papers.arxiv_2006_03795.featureKernel`, and the pseudo-metric theorems.
   * Eq. (7) (line 281): `Papers.arxiv_2006_03795.kernelLikelihood`.

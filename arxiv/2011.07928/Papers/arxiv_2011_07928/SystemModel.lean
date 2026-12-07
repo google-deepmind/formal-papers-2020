@@ -3,8 +3,8 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yikun Mei, Zhen Gao, Yongpeng Wu, Wei Chen,
    Jun Zhang, Derrick Wing Kwan Ng, Marco Di Renzo, "Compressive Sensing Based Joint Activity
-   and Data Detection for Grant-Free Massive IoT Access", arXiv:2011.07928 (v1),
-   https://arxiv.org/abs/2011.07928v1. Public domain dedication under CC0 1.0
+   and Data Detection for Grant-Free Massive IoT Access", arXiv:2011.07928 (v3),
+   https://arxiv.org/abs/2011.07928v3. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
    Lean 4; no endorsement by the original authors is implied. See
@@ -27,7 +27,7 @@ import Mathlib.Tactic.FinCases
 Formalization under standard Lean axioms of the uplink grant-free massive machine-type
 communications (mMTC) system model, channel pre-equalization, slotted multiple measurement vector
 (MMV) block-sparsity structure, and partial discrete Fourier transform (DFT) spreading matrices
-from Mei, Gao, Wu, Chen, Zhang, Ng, and Di Renzo (`arXiv:2011.07928v1`).
+from Mei, Gao, Wu, Chen, Zhang, Ng, and Di Renzo (`arXiv:2011.07928v3`).
 
 ## Main declarations
 
@@ -49,7 +49,7 @@ from Mei, Gao, Wu, Chen, Zhang, Ng, and Di Renzo (`arXiv:2011.07928v1`).
 
 ## Source correspondence
 
-- `massive_access_v4.tex` (`arXiv:2011.07928v1`):
+- `massive_access_v4.tex` (`arXiv:2011.07928v3`):
   - Section II: discrete constellation, single-measurement-vector (SMV) signal
     model, and constrained $\ell_0$-minimization.
   - Section III-A (, Fig. 1): channel pre-equalization, MMV

@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Surendra Nepal, Robert Meyer, Nils Hendrik
    Kröger, Toyohiko Aiki, Adrian Muntean, Yosief Wondmagegne, Ulrich Giese, "A moving boundary
    approach of capturing diffusants penetration into rubber: FEM approximation and comparison
-   with laboratory measurements", arXiv:2012.07591, https://arxiv.org/abs/2012.07591. Original
+   with laboratory measurements", arXiv:2012.07591v1, https://arxiv.org/abs/2012.07591. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -50,13 +50,13 @@ from Section 4:
   `solvesGalerkinFEM_iff_explicitODE`
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
 namespace Papers.arxiv_2012_07591
 
-open Set Matrix MeasureTheory intervalIntegral FiniteElement
+open Set Matrix MeasureTheory intervalIntegral FiniteElement PaperLib.FiniteElement
 open scoped BigOperators
 
 /-! ### 1. Uniform Subdivision, Hat Basis `φ_i`, and Conforming Subspace `V_k` -/
@@ -65,10 +65,10 @@ open scoped BigOperators
 def meshStep (n : ℕ) : ℝ := 1 / (n + 1 : ℝ)
 
 /-- Definitional unfolding of `meshStep`. -/
-theorem meshStep_def (n : ℕ) : meshStep n = 1 / (n + 1 : ℝ) := rfl
+theorem meshStep_def (n : ℕ) : meshStep n = 1 / (n + 1 : ℝ) := by rfl
 
 @[simp, grind =]
-theorem meshStep_apply (n : ℕ) : meshStep n = 1 / (n + 1 : ℝ) := rfl
+theorem meshStep_apply (n : ℕ) : meshStep n = 1 / (n + 1 : ℝ) := by rfl
 
 /-- Positivity of `meshStep n`. -/
 theorem meshStep_pos (n : ℕ) : 0 < meshStep n := by
@@ -83,7 +83,7 @@ def unitUniformGrid (n : ℕ) : Fin (n + 2) → ℝ :=
 
 /-- Definitional unfolding of `unitUniformGrid`. -/
 theorem unitUniformGrid_def (n : ℕ) :
-    unitUniformGrid n = FreeKnotSpline.uniformKnots 0 1 n := rfl
+    unitUniformGrid n = FreeKnotSpline.uniformKnots 0 1 n := by rfl
 
 @[grind =]
 theorem unitUniformGrid_apply (n : ℕ) (i : Fin (n + 2)) :
@@ -124,21 +124,21 @@ theorem unitUniformGrid_sub_succ_castSucc (n : ℕ) (e : Fin (n + 1)) :
 
 /-- Global continuous piecewise-linear hat basis function `φ_i` on `unitUniformGrid n`. -/
 def femHatBasis (n : ℕ) (i : Fin (n + 2)) (y : ℝ) : ℝ :=
-  FiniteElement.globalHatBasis (unitUniformGrid n) i y
+  FreeKnotSpline.hatBasis (unitUniformGrid n) i y
 
 /-- Definitional unfolding of `femHatBasis`. -/
 theorem femHatBasis_def (n : ℕ) (i : Fin (n + 2)) (y : ℝ) :
-    femHatBasis n i y = FiniteElement.globalHatBasis (unitUniformGrid n) i y := rfl
+    femHatBasis n i y = FreeKnotSpline.hatBasis (unitUniformGrid n) i y := by rfl
 
 @[grind =]
 theorem femHatBasis_apply (n : ℕ) (i : Fin (n + 2)) (y : ℝ) :
-    femHatBasis n i y = FiniteElement.globalHatBasis (unitUniformGrid n) i y := rfl
+    femHatBasis n i y = FreeKnotSpline.hatBasis (unitUniformGrid n) i y := by rfl
 
 /-- Kronecker delta property `φ_i(y_j) = δ_{ij}`. -/
 @[simp, grind =]
 theorem femHatBasis_node (n : ℕ) (i j : Fin (n + 2)) :
     femHatBasis n i (unitUniformGrid n j) = if i = j then 1 else 0 :=
-  FiniteElement.globalHatBasis_knot (strictMono_unitUniformGrid n) i j
+  FreeKnotSpline.hatBasis_knot (strictMono_unitUniformGrid n) i j
 
 /-- Value of `φ_i` at `y = 0`. -/
 @[simp, grind =]
@@ -157,17 +157,21 @@ theorem femHatBasis_one (n : ℕ) (i : Fin (n + 2)) :
 /-- Partition of unity `∑ i, φ_i(y) = 1` for all `y ∈ [0, 1]`. -/
 theorem sum_femHatBasis_eq_one (n : ℕ) {y : ℝ} (hy : y ∈ Set.Icc 0 1) :
     ∑ i : Fin (n + 2), femHatBasis n i y = 1 :=
-  FiniteElement.sum_globalHatBasis (isStrictIntervalSubdivision_unitUniformGrid n) hy
+  FreeKnotSpline.sum_hatBasis_eq_one (strictMono_unitUniformGrid n)
+    (by simpa only [unitUniformGrid_zero, unitUniformGrid_last] using hy)
 
 /-- Continuity of `femHatBasis n i` on `[0, 1]`. -/
 theorem continuousOn_femHatBasis (n : ℕ) (i : Fin (n + 2)) :
-    ContinuousOn (femHatBasis n i) (Set.Icc 0 1) :=
-  FiniteElement.continuousOn_globalHatBasis (isStrictIntervalSubdivision_unitUniformGrid n) i
+    ContinuousOn (femHatBasis n i) (Set.Icc 0 1) := by
+  change ContinuousOn (FreeKnotSpline.hatBasis (unitUniformGrid n) i) (Set.Icc 0 1)
+  simpa only [unitUniformGrid_zero, unitUniformGrid_last] using
+    FreeKnotSpline.continuousOn_hatBasis (strictMono_unitUniformGrid n) i
 
 /-- Sobolev conformity: every hat basis function `φ_i` belongs to `H¹(0, 1)`. -/
 theorem isRealH1UnitInterval_femHatBasis (n : ℕ) (i : Fin (n + 2)) :
     IsRealH1UnitInterval (femHatBasis n i) :=
-  FiniteElement.isInH1Interval_globalHatBasis (isStrictIntervalSubdivision_unitUniformGrid n) i
+  isRealH1UnitInterval_iff.mpr
+    (isInH1Interval_hatBasis (isStrictIntervalSubdivision_unitUniformGrid n) i)
 
 /-- Conforming `P¹` finite element subspace `V_k = span {φ_0, ..., φ_{n+1}} ⊆ (ℝ → ℝ)`. -/
 def femSpace (n : ℕ) : Submodule ℝ (ℝ → ℝ) :=
@@ -175,7 +179,7 @@ def femSpace (n : ℕ) : Submodule ℝ (ℝ → ℝ) :=
 
 /-- Definitional unfolding of `femSpace`. -/
 theorem femSpace_def (n : ℕ) :
-    femSpace n = Submodule.span ℝ (Set.range (femHatBasis n)) := rfl
+    femSpace n = Submodule.span ℝ (Set.range (femHatBasis n)) := by rfl
 
 /-- Characterization of `χ ∈ femSpace n` via nodal coefficients `c : Fin (n + 2) → ℝ`. -/
 theorem mem_femSpace_iff_exists_coeffs {n : ℕ} {χ : ℝ → ℝ} :
@@ -197,19 +201,21 @@ theorem isRealH1UnitInterval_of_mem_femSpace {n : ℕ} {χ : ℝ → ℝ} (hχ :
     ext y; simp [hc]
   rw [isRealH1UnitInterval_iff, heq, ← TauCeti.mem_h1IntervalSubmodule_iff]
   exact Submodule.sum_mem _ fun j _ ↦ Submodule.smul_mem _ _
-    (TauCeti.mem_h1IntervalSubmodule_iff.mpr (isRealH1UnitInterval_femHatBasis n j))
+    (TauCeti.mem_h1IntervalSubmodule_iff.mpr
+      (isRealH1UnitInterval_iff.mp (isRealH1UnitInterval_femHatBasis n j)))
 
-/-- Galerkin semi-discrete ansatz `u_k(τ, y) = ∑ j, α_j(τ) φ_j(y)` from Eq. `\eqref{a45}`. -/
+/-- Galerkin semi-discrete ansatz `u_k(τ, y) = ∑ j, α_j(τ) φ_j(y)` from Eq. (31)
+(`template.tex:464-466`). -/
 def femAnsatz (n : ℕ) (α : ℝ → Fin (n + 2) → ℝ) (τ y : ℝ) : ℝ :=
   ∑ j : Fin (n + 2), α τ j * femHatBasis n j y
 
 /-- Definitional unfolding of `femAnsatz`. -/
 theorem femAnsatz_def (n : ℕ) (α : ℝ → Fin (n + 2) → ℝ) (τ y : ℝ) :
-    femAnsatz n α τ y = ∑ j : Fin (n + 2), α τ j * femHatBasis n j y := rfl
+    femAnsatz n α τ y = ∑ j : Fin (n + 2), α τ j * femHatBasis n j y := by rfl
 
 @[grind =]
 theorem femAnsatz_apply (n : ℕ) (α : ℝ → Fin (n + 2) → ℝ) (τ y : ℝ) :
-    femAnsatz n α τ y = ∑ j : Fin (n + 2), α τ j * femHatBasis n j y := rfl
+    femAnsatz n α τ y = ∑ j : Fin (n + 2), α τ j * femHatBasis n j y := by rfl
 
 @[simp, grind =]
 theorem femAnsatz_zero (n : ℕ) (α : ℝ → Fin (n + 2) → ℝ) (τ : ℝ) :
@@ -225,8 +231,8 @@ theorem femAnsatz_one (n : ℕ) (α : ℝ → Fin (n + 2) → ℝ) (τ : ℝ) :
   simp only [femHatBasis_one, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
     Finset.mem_univ, ↓reduceIte]
 
-/-- At `τ = 0` with unit nodal values `α 0 j = 1` (`\eqref{a51}`), `femAnsatz n α 0 y = 1`
-for every `y ∈ [0, 1]`. -/
+/-- At `τ = 0` with unit nodal values `α 0 j = 1` (Eq. (32), `template.tex:471`),
+`femAnsatz n α 0 y = 1` for every `y ∈ [0, 1]`. -/
 theorem femAnsatz_init_eq_one (n : ℕ) {α : ℝ → Fin (n + 2) → ℝ}
     (hInit : ∀ j : Fin (n + 2), α 0 j = 1) {y : ℝ} (hy : y ∈ Set.Icc 0 1) :
     femAnsatz n α 0 y = 1 := by
@@ -249,7 +255,7 @@ theorem deriv_femAnsatz_space (n : ℕ) (α : ℝ → Fin (n + 2) → ℝ) (τ :
     deriv (femAnsatz n α τ) y =
       ∑ j : Fin (n + 2), α τ j * deriv (femHatBasis n j) y := by
   have hd : ∀ j : Fin (n + 2), DifferentiableAt ℝ (femHatBasis n j) y := fun j ↦
-    (FiniteElement.hasDerivAt_globalHatBasis_of_mem_Ioo
+    (PaperLib.FiniteElement.hasDerivAt_hatBasis_of_mem_Ioo
       (strictMono_unitUniformGrid n) j hy).differentiableAt
   have hhas : HasDerivAt (fun z ↦ ∑ j : Fin (n + 2), α τ j * femHatBasis n j z)
       (∑ j : Fin (n + 2), α τ j * deriv (femHatBasis n j) y) y :=
@@ -271,13 +277,13 @@ def elementP1AdvectionMatrix (a b : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
 theorem elementP1AdvectionMatrix_def (a b : ℝ) :
     elementP1AdvectionMatrix a b = Matrix.of fun r s ↦
       ∫ y in a..b, y * FiniteElement.linearLagrangeShape a b r y *
-        FiniteElement.linearLagrangeShapeDeriv a b s := rfl
+        FiniteElement.linearLagrangeShapeDeriv a b s := by rfl
 
 @[simp, grind =]
 theorem elementP1AdvectionMatrix_apply (a b : ℝ) (r s : Fin 2) :
     elementP1AdvectionMatrix a b r s =
       ∫ y in a..b, y * FiniteElement.linearLagrangeShape a b r y *
-        FiniteElement.linearLagrangeShapeDeriv a b s := rfl
+        FiniteElement.linearLagrangeShapeDeriv a b s := by rfl
 
 private lemma integral_y_mul_linearShape {a b : ℝ} (hab : a ≠ b) (r : Fin 2) :
     (∫ y in a..b, y * FiniteElement.linearLagrangeShape a b r y) =
@@ -327,16 +333,17 @@ theorem elementP1AdvectionMatrix_eq {a b : ℝ} (hab : a ≠ b) :
 
 /-- Global `P¹` mass matrix `M_{i,j} = ∫₀¹ φ_i(y) φ_j(y) dy` (Section 4). -/
 def femMassMatrix (n : ℕ) : Matrix (Fin (n + 2)) (Fin (n + 2)) ℝ :=
-  FiniteElement.p1MassMatrix (unitUniformGrid n)
+  PaperLib.FiniteElement.p1MassMatrix (unitUniformGrid n)
 
 /-- Definitional unfolding of `femMassMatrix`. -/
 theorem femMassMatrix_def (n : ℕ) :
-    femMassMatrix n = FiniteElement.p1MassMatrix (unitUniformGrid n) := rfl
+    femMassMatrix n = PaperLib.FiniteElement.p1MassMatrix (unitUniformGrid n) := by rfl
 
 @[simp, grind =]
 theorem femMassMatrix_apply (n : ℕ) (i j : Fin (n + 2)) :
     femMassMatrix n i j = ∫ y in (0 : ℝ)..1, femHatBasis n i y * femHatBasis n j y :=
-  FiniteElement.p1MassMatrix_apply_eq_integral (isStrictIntervalSubdivision_unitUniformGrid n) i j
+  PaperLib.FiniteElement.p1MassMatrix_apply_eq_integral
+    (isStrictIntervalSubdivision_unitUniformGrid n) i j
 
 /-- Global `P¹` advection matrix `K_{i,j} = ∫₀¹ y φ_i(y) φ'_j(y) dy` (Section 4). -/
 def femAdvectionMatrix (n : ℕ) : Matrix (Fin (n + 2)) (Fin (n + 2)) ℝ :=
@@ -345,26 +352,26 @@ def femAdvectionMatrix (n : ℕ) : Matrix (Fin (n + 2)) (Fin (n + 2)) ℝ :=
 /-- Definitional unfolding of `femAdvectionMatrix`. -/
 theorem femAdvectionMatrix_def (n : ℕ) :
     femAdvectionMatrix n = Matrix.of fun i j ↦
-      ∫ y in (0 : ℝ)..1, y * femHatBasis n i y * deriv (femHatBasis n j) y := rfl
+      ∫ y in (0 : ℝ)..1, y * femHatBasis n i y * deriv (femHatBasis n j) y := by rfl
 
 @[simp, grind =]
 theorem femAdvectionMatrix_apply (n : ℕ) (i j : Fin (n + 2)) :
     femAdvectionMatrix n i j =
-      ∫ y in (0 : ℝ)..1, y * femHatBasis n i y * deriv (femHatBasis n j) y := rfl
+      ∫ y in (0 : ℝ)..1, y * femHatBasis n i y * deriv (femHatBasis n j) y := by rfl
 
 /-- Global `P¹` stiffness matrix `A_{i,j} = ∫₀¹ φ'_i(y) φ'_j(y) dy` (Section 4). -/
 def femStiffnessMatrix (n : ℕ) : Matrix (Fin (n + 2)) (Fin (n + 2)) ℝ :=
-  FiniteElement.p1StiffnessMatrix (unitUniformGrid n)
+  PaperLib.FiniteElement.p1StiffnessMatrix (unitUniformGrid n)
 
 /-- Definitional unfolding of `femStiffnessMatrix`. -/
 theorem femStiffnessMatrix_def (n : ℕ) :
-    femStiffnessMatrix n = FiniteElement.p1StiffnessMatrix (unitUniformGrid n) := rfl
+    femStiffnessMatrix n = PaperLib.FiniteElement.p1StiffnessMatrix (unitUniformGrid n) := by rfl
 
 @[simp, grind =]
 theorem femStiffnessMatrix_apply (n : ℕ) (i j : Fin (n + 2)) :
     femStiffnessMatrix n i j =
       ∫ y in (0 : ℝ)..1, deriv (femHatBasis n i) y * deriv (femHatBasis n j) y :=
-  FiniteElement.p1StiffnessMatrix_apply_eq_integral
+  PaperLib.FiniteElement.p1StiffnessMatrix_apply_eq_integral
     (isStrictIntervalSubdivision_unitUniformGrid n) i j
 
 private lemma integral_subdivision_unitUniformGrid {n : ℕ} {f : ℝ → ℝ}
@@ -447,24 +454,24 @@ theorem femAdvectionMatrix_eq_sum_elem (n : ℕ) (i j : Fin (n + 2)) :
             (FiniteElement.continuous_linearLagrangeShape _ _ r₀)).mul continuous_const
         obtain ⟨hI, hE⟩ := intervalIntegrable_and_integral_eq_on_Ioo hlt
           (fun y ↦ y * femHatBasis n i y * deriv (femHatBasis n j) y) g hgCont fun y hyy ↦ by
-            have hmem : y ∈ FiniteElement.elemCell (unitUniformGrid n) e :=
-              FiniteElement.mem_elemCell_iff.mpr (Ioo_subset_Icc_self hyy)
+            have hmem : y ∈ PaperLib.FiniteElement.elemCell (unitUniformGrid n) e :=
+              PaperLib.FiniteElement.mem_elemCell_iff.mpr (Ioo_subset_Icc_self hyy)
             have h1 : femHatBasis n i y =
                 FiniteElement.linearLagrangeShape (unitUniformGrid n e.castSucc)
                   (unitUniformGrid n e.succ) r₀ y := by
-              change FiniteElement.globalHatBasis (unitUniformGrid n) i y = _
+              change FreeKnotSpline.hatBasis (unitUniformGrid n) i y = _
               rw [← hr₀]
-              exact FiniteElement.globalHatBasis_eq_linearLagrangeShape hy e r₀ hmem
+              exact PaperLib.FiniteElement.hatBasis_eq_linearLagrangeShape hy e r₀ hmem
             have h2 : deriv (femHatBasis n j) y =
                 FiniteElement.linearLagrangeShapeDeriv (unitUniformGrid n e.castSucc)
                   (unitUniformGrid n e.succ) s₀ := by
-              change deriv (FiniteElement.globalHatBasis (unitUniformGrid n) j) y = _
+              change deriv (FreeKnotSpline.hatBasis (unitUniformGrid n) j) y = _
               rw [← hs₀]
               fin_cases s₀
-              · have hd0 := (FiniteElement.hasDerivAt_globalHatBasis_of_mem_Ioo hy
+              · have hd0 := (PaperLib.FiniteElement.hasDerivAt_hatBasis_of_mem_Ioo hy
                   e.castSucc hyy).deriv
                 simpa [p1LocalToGlobal_zero] using hd0
-              · have hd1 := (FiniteElement.hasDerivAt_globalHatBasis_of_mem_Ioo hy
+              · have hd1 := (PaperLib.FiniteElement.hasDerivAt_hatBasis_of_mem_Ioo hy
                   e.succ hyy).deriv
                 simpa [p1LocalToGlobal_one, Fin.castSucc_lt_succ.ne'] using hd1
             rw [h1, h2]
@@ -483,19 +490,19 @@ theorem femAdvectionMatrix_eq_sum_elem (n : ℕ) (i j : Fin (n + 2)) :
         · exact fun h ↦ absurd (Finset.mem_univ r₀) h
       · push Not at hj
         exact mkZ (fun y hyy ↦ by
-          have hd := (FiniteElement.hasDerivAt_globalHatBasis_of_mem_Ioo hy j hyy).deriv
+          have hd := (PaperLib.FiniteElement.hasDerivAt_hatBasis_of_mem_Ioo hy j hyy).deriv
           change deriv (femHatBasis n j) y = _ at hd
           have h0 : j ≠ e.castSucc := Ne.symm (by simpa using hj 0)
           have h1 : j ≠ e.succ := Ne.symm (by simpa using hj 1)
           simp [hd, h0, h1]) fun _ s h ↦ hj s h.2
     · push Not at hi
       exact mkZ (fun y hyy ↦ by
-        have hmem : y ∈ FiniteElement.elemCell (unitUniformGrid n) e :=
-          FiniteElement.mem_elemCell_iff.mpr (Ioo_subset_Icc_self hyy)
+        have hmem : y ∈ Set.Icc (unitUniformGrid n e.castSucc) (unitUniformGrid n e.succ) :=
+          Ioo_subset_Icc_self hyy
         have h0 : i ≠ e.castSucc := Ne.symm (by simpa using hi 0)
         have h1 : i ≠ e.succ := Ne.symm (by simpa using hi 1)
         have hii : femHatBasis n i y = 0 :=
-          FiniteElement.globalHatBasis_eq_zero_of_ne_endpoints hy h0 h1 hmem
+          FreeKnotSpline.hatBasis_eq_zero_of_mem_Icc_of_ne hy h0 h1 hmem
         rw [hii, mul_zero, zero_mul]) fun r _ h ↦ hi r h.1
   rw [femAdvectionMatrix_apply, integral_subdivision_unitUniformGrid fun e ↦ (hcell e).1]
   exact Finset.sum_congr rfl fun e _ ↦ (hcell e).2
@@ -656,7 +663,7 @@ theorem femMassMatrix_entry (n : ℕ) (i j : Fin (n + 2)) :
   have hy := strictMono_unitUniformGrid n
   have hM := tridiag_const_symm_entry (meshStep n / 3) (meshStep n / 6) (femMassMatrix n)
     (fun a b ↦ by
-      rw [femMassMatrix_def, FiniteElement.p1MassMatrix_eq_sum_elem hy]
+      rw [femMassMatrix_def, PaperLib.FiniteElement.p1MassMatrix_eq_sum_elem hy]
       refine Finset.sum_congr rfl fun e _ ↦ ?_
       rw [FiniteElement.elementP1MassMatrix_eq (hy e.castSucc_lt_succ).ne,
         unitUniformGrid_sub_succ_castSucc]) i j
@@ -683,7 +690,7 @@ theorem femStiffnessMatrix_entry (n : ℕ) (i j : Fin (n + 2)) :
   have hy := strictMono_unitUniformGrid n
   exact tridiag_const_symm_entry (meshStep n)⁻¹ (-(meshStep n)⁻¹) (femStiffnessMatrix n)
     (fun a b ↦ by
-      rw [femStiffnessMatrix_def, FiniteElement.p1StiffnessMatrix_eq_sum_elem hy]
+      rw [femStiffnessMatrix_def, PaperLib.FiniteElement.p1StiffnessMatrix_eq_sum_elem hy]
       refine Finset.sum_congr rfl fun e _ ↦ ?_
       rw [FiniteElement.elementP1StiffnessMatrix_eq (hy e.castSucc_lt_succ).ne,
         unitUniformGrid_sub_succ_castSucc]) i j
@@ -848,7 +855,7 @@ theorem femAdvectionMatrix_add_transpose (n : ℕ) (i j : Fin (n + 2)) :
       rw [← Finset.sum_add_distrib]
       exact Finset.sum_congr rfl fun r _ ↦ (Finset.sum_add_distrib).symm
   rw [hsum_eq, Finset.sum_congr rfl fun e _ ↦ hcell e, Finset.sum_sub_distrib,
-    ← FiniteElement.p1MassMatrix_eq_sum_elem hy i j, ← femMassMatrix_def]
+    ← PaperLib.FiniteElement.p1MassMatrix_eq_sum_elem hy i j, ← femMassMatrix_def]
   congr 1
   have h01 : ¬ ((0 : Fin 2) = 1) := by decide
   have h10 : ¬ ((1 : Fin 2) = 0) := by decide
@@ -907,11 +914,11 @@ theorem femAdvectionMatrix_add_transpose (n : ℕ) (i j : Fin (n + 2)) :
 
 /-- Symmetry of the mass matrix `femMassMatrix n`. -/
 theorem femMassMatrix_isSymm (n : ℕ) : (femMassMatrix n).IsSymm :=
-  FiniteElement.p1MassMatrix_isSymm (unitUniformGrid n)
+  PaperLib.FiniteElement.p1MassMatrix_isSymm (unitUniformGrid n)
 
 /-- Positive definiteness of the mass matrix `femMassMatrix n` (Section 4). -/
 theorem posDef_femMassMatrix (n : ℕ) : (femMassMatrix n).PosDef :=
-  FiniteElement.posDef_p1MassMatrix (strictMono_unitUniformGrid n)
+  PaperLib.FiniteElement.posDef_p1MassMatrix (strictMono_unitUniformGrid n)
 
 /-- Strict diagonal dominance of `femMassMatrix n`:
 `|M_{i,i}| > ∑_{j ≠ i} |M_{i,j}|` for every row `i`. -/
@@ -998,16 +1005,19 @@ theorem isUnit_femMassMatrix (n : ℕ) : IsUnit (femMassMatrix n) :=
 
 /-! ### 3. Galerkin Weak Form and Semi-Discrete ODE System Equivalence -/
 
-/-- Galerkin finite element variational problem `\eqref{a41}`–`\eqref{a44}` and `\eqref{a51}`:
-find nodal trajectory `α : ℝ → Fin (n + 2) → ℝ` and front `h : ℝ → ℝ` with `0 < h` and
-differentiable nodal curves `τ ↦ α τ j` on `(0, T*)` such that
-`u_k(τ, y) = ∑ j, α_j(τ) φ_j(y)` satisfies the projected weak equation for every test function
-`χ ∈ femSpace n`, the interface ODE `h'(τ) = A₀ (u_k(τ, 1) - σDim(h(τ)))`, and initial data
-`α_j(0) = 1`, `h(0) = h₀`. -/
+/-- Galerkin finite element variational problem (Eq. (27)–(30), (32), `template.tex:456-471`):
+find nodal trajectory `α : ℝ → Fin (n + 2) → ℝ` and front `h : ℝ → ℝ` with `0 < h`,
+continuous on `[0, T*]` (coupling the initial conditions at `τ = 0` to `(0, T*)`), and
+differentiable on `(0, T*)` such that `u_k(τ, y) = ∑ j, α_j(τ) φ_j(y)` satisfies Eq. (27)
+(`template.tex:456-458`) for every `χ ∈ femSpace n`, the interface ODE
+`h'(τ) = A₀ (u_k(τ, 1) - σDim(h(τ)))` (Eq. (28), `template.tex:459`), and initial data
+`α_j(0) = 1`, `h(0) = h₀` (Eq. (29)–(30), (32), `template.tex:460-471`). -/
 def SolvesGalerkinFEM (n : ℕ) (Bi A₀ H h₀ Tstar : ℝ) (bDim σDim : ℝ → ℝ)
     (α : ℝ → Fin (n + 2) → ℝ) (h : ℝ → ℝ) : Prop :=
   (∀ τ ∈ Set.Icc 0 Tstar, 0 < h τ) ∧
+  ContinuousOn h (Set.Icc 0 Tstar) ∧
   DifferentiableOn ℝ h (Set.Ioo 0 Tstar) ∧
+  (∀ j : Fin (n + 2), ContinuousOn (fun τ ↦ α τ j) (Set.Icc 0 Tstar)) ∧
   (∀ τ ∈ Set.Ioo 0 Tstar, ∀ j : Fin (n + 2), DifferentiableAt ℝ (fun τ' ↦ α τ' j) τ) ∧
   (∀ τ ∈ Set.Ioo 0 Tstar, ∀ χ : ℝ → ℝ, χ ∈ femSpace n →
     (∫ y in (0 : ℝ)..1, deriv (fun τ' ↦ femAnsatz n α τ' y) τ * χ y) -
@@ -1024,7 +1034,9 @@ theorem solvesGalerkinFEM_def (n : ℕ) (Bi A₀ H h₀ Tstar : ℝ) (bDim σDim
     (α : ℝ → Fin (n + 2) → ℝ) (h : ℝ → ℝ) :
     SolvesGalerkinFEM n Bi A₀ H h₀ Tstar bDim σDim α h =
       ((∀ τ ∈ Set.Icc 0 Tstar, 0 < h τ) ∧
+      ContinuousOn h (Set.Icc 0 Tstar) ∧
       DifferentiableOn ℝ h (Set.Ioo 0 Tstar) ∧
+      (∀ j : Fin (n + 2), ContinuousOn (fun τ ↦ α τ j) (Set.Icc 0 Tstar)) ∧
       (∀ τ ∈ Set.Ioo 0 Tstar, ∀ j : Fin (n + 2), DifferentiableAt ℝ (fun τ' ↦ α τ' j) τ) ∧
       (∀ τ ∈ Set.Ioo 0 Tstar, ∀ χ : ℝ → ℝ, χ ∈ femSpace n →
         (∫ y in (0 : ℝ)..1, deriv (fun τ' ↦ femAnsatz n α τ' y) τ * χ y) -
@@ -1034,17 +1046,19 @@ theorem solvesGalerkinFEM_def (n : ℕ) (Bi A₀ H h₀ Tstar : ℝ) (bDim σDim
           (deriv h τ / h τ) * femAnsatz n α τ 1 * χ 1 = 0) ∧
       (∀ τ ∈ Set.Ioo 0 Tstar, deriv h τ = A₀ * (α τ (Fin.last (n + 1)) - σDim (h τ))) ∧
       (∀ j : Fin (n + 2), α 0 j = 1) ∧
-      h 0 = h₀) :=
+      h 0 = h₀) := by
   rfl
 
-/-- Implicit matrix semi-discrete ODE system `\eqref{a48}` and `\eqref{a50}`–`\eqref{a51}`:
+/-- Implicit matrix semi-discrete ODE system (Eq. (36), (38), (32), `template.tex:487-490, 559`):
 `M α'(τ) - (h'(τ)/h(τ)) K α(τ) + h(τ)⁻² A α(τ)
   - (1/h(τ)) Bi (bDim(τ) - H α₀(τ)) e₀ + (h'(τ)/h(τ)) α_{n+1}(τ) e_{n+1} = 0`
 together with `h'(τ) = A₀ (α_{n+1}(τ) - σDim(h(τ)))`, `α_j(0) = 1`, `h(0) = h₀`. -/
 def SolvesSemiDiscreteMatrixODE (n : ℕ) (Bi A₀ H h₀ Tstar : ℝ) (bDim σDim : ℝ → ℝ)
     (α : ℝ → Fin (n + 2) → ℝ) (h : ℝ → ℝ) : Prop :=
   (∀ τ ∈ Set.Icc 0 Tstar, 0 < h τ) ∧
+  ContinuousOn h (Set.Icc 0 Tstar) ∧
   DifferentiableOn ℝ h (Set.Ioo 0 Tstar) ∧
+  (∀ j : Fin (n + 2), ContinuousOn (fun τ ↦ α τ j) (Set.Icc 0 Tstar)) ∧
   (∀ τ ∈ Set.Ioo 0 Tstar, ∀ j : Fin (n + 2), DifferentiableAt ℝ (fun τ' ↦ α τ' j) τ) ∧
   (∀ τ ∈ Set.Ioo 0 Tstar,
     femMassMatrix n *ᵥ (fun j ↦ deriv (fun τ' ↦ α τ' j) τ) -
@@ -1062,7 +1076,9 @@ theorem solvesSemiDiscreteMatrixODE_def (n : ℕ) (Bi A₀ H h₀ Tstar : ℝ) (
     (α : ℝ → Fin (n + 2) → ℝ) (h : ℝ → ℝ) :
     SolvesSemiDiscreteMatrixODE n Bi A₀ H h₀ Tstar bDim σDim α h =
       ((∀ τ ∈ Set.Icc 0 Tstar, 0 < h τ) ∧
+      ContinuousOn h (Set.Icc 0 Tstar) ∧
       DifferentiableOn ℝ h (Set.Ioo 0 Tstar) ∧
+      (∀ j : Fin (n + 2), ContinuousOn (fun τ ↦ α τ j) (Set.Icc 0 Tstar)) ∧
       (∀ τ ∈ Set.Ioo 0 Tstar, ∀ j : Fin (n + 2), DifferentiableAt ℝ (fun τ' ↦ α τ' j) τ) ∧
       (∀ τ ∈ Set.Ioo 0 Tstar,
         femMassMatrix n *ᵥ (fun j ↦ deriv (fun τ' ↦ α τ' j) τ) -
@@ -1073,16 +1089,19 @@ theorem solvesSemiDiscreteMatrixODE_def (n : ℕ) (Bi A₀ H h₀ Tstar : ℝ) (
             (Pi.single (Fin.last (n + 1)) 1 : Fin (n + 2) → ℝ) = 0) ∧
       (∀ τ ∈ Set.Ioo 0 Tstar, deriv h τ = A₀ * (α τ (Fin.last (n + 1)) - σDim (h τ))) ∧
       (∀ j : Fin (n + 2), α 0 j = 1) ∧
-      h 0 = h₀) :=
+      h 0 = h₀) := by
   rfl
 
-/-- Explicit solved semi-discrete ODE system (corrected Eq. `\eqref{a49}` using `M⁻¹ e₀`):
+/-- Explicit solved semi-discrete ODE system (repaired Eq. (37), `template.tex:551-555`,
+using `M⁻¹ e₀`):
 `α'(τ) = (h'(τ)/h(τ)) M⁻¹ K α(τ) - h(τ)⁻² M⁻¹ A α(τ)
   + (1/h(τ)) Bi (bDim(τ) - H α₀(τ)) M⁻¹ e₀ - (h'(τ)/h(τ)) α_{n+1}(τ) M⁻¹ e_{n+1}`. -/
 def SolvesSemiDiscreteExplicitODE (n : ℕ) (Bi A₀ H h₀ Tstar : ℝ) (bDim σDim : ℝ → ℝ)
     (α : ℝ → Fin (n + 2) → ℝ) (h : ℝ → ℝ) : Prop :=
   (∀ τ ∈ Set.Icc 0 Tstar, 0 < h τ) ∧
+  ContinuousOn h (Set.Icc 0 Tstar) ∧
   DifferentiableOn ℝ h (Set.Ioo 0 Tstar) ∧
+  (∀ j : Fin (n + 2), ContinuousOn (fun τ ↦ α τ j) (Set.Icc 0 Tstar)) ∧
   (∀ τ ∈ Set.Ioo 0 Tstar, ∀ j : Fin (n + 2), DifferentiableAt ℝ (fun τ' ↦ α τ' j) τ) ∧
   (∀ τ ∈ Set.Ioo 0 Tstar,
     (fun j ↦ deriv (fun τ' ↦ α τ' j) τ) =
@@ -1101,7 +1120,9 @@ theorem solvesSemiDiscreteExplicitODE_def (n : ℕ) (Bi A₀ H h₀ Tstar : ℝ)
     (α : ℝ → Fin (n + 2) → ℝ) (h : ℝ → ℝ) :
     SolvesSemiDiscreteExplicitODE n Bi A₀ H h₀ Tstar bDim σDim α h =
       ((∀ τ ∈ Set.Icc 0 Tstar, 0 < h τ) ∧
+      ContinuousOn h (Set.Icc 0 Tstar) ∧
       DifferentiableOn ℝ h (Set.Ioo 0 Tstar) ∧
+      (∀ j : Fin (n + 2), ContinuousOn (fun τ ↦ α τ j) (Set.Icc 0 Tstar)) ∧
       (∀ τ ∈ Set.Ioo 0 Tstar, ∀ j : Fin (n + 2), DifferentiableAt ℝ (fun τ' ↦ α τ' j) τ) ∧
       (∀ τ ∈ Set.Ioo 0 Tstar,
         (fun j ↦ deriv (fun τ' ↦ α τ' j) τ) =
@@ -1113,7 +1134,7 @@ theorem solvesSemiDiscreteExplicitODE_def (n : ℕ) (Bi A₀ H h₀ Tstar : ℝ)
             ((femMassMatrix n)⁻¹ *ᵥ (Pi.single (Fin.last (n + 1)) 1 : Fin (n + 2) → ℝ))) ∧
       (∀ τ ∈ Set.Ioo 0 Tstar, deriv h τ = A₀ * (α τ (Fin.last (n + 1)) - σDim (h τ))) ∧
       (∀ j : Fin (n + 2), α 0 j = 1) ∧
-      h 0 = h₀) :=
+      h 0 = h₀) := by
   rfl
 
 private lemma deriv_ofReal_fem {f : ℝ → ℝ} (y : ℝ) :
@@ -1147,7 +1168,8 @@ private lemma intervalIntegrable_femHat_adv (n : ℕ) (i j : Fin (n + 2)) :
   have hgL2 : TauCeti.IsInL2Interval 0 1 (fun y : ℝ ↦ ((y * femHatBasis n i y : ℝ) : ℂ)) :=
     TauCeti.isInL2Interval_of_continuousOn (Complex.continuous_ofReal.comp_continuousOn hgCont)
   have hdj : TauCeti.IsInL2Interval 0 1 (deriv fun y : ℝ ↦ ((femHatBasis n j y : ℝ) : ℂ)) :=
-    TauCeti.isInL2Interval_iff.mpr (isRealH1UnitInterval_femHatBasis n j).memLp_deriv
+    TauCeti.isInL2Interval_iff.mpr
+      (isRealH1UnitInterval_iff.mp (isRealH1UnitInterval_femHatBasis n j)).memLp_deriv
   have hmul := TauCeti.intervalIntegrable_mul_star_of_isInL2Interval zero_le_one hgL2 hdj
   exact IntervalIntegrable.congr_ae (intervalIntegrable_re_complex hmul)
     (Filter.Eventually.of_forall fun y ↦ by
@@ -1159,9 +1181,11 @@ private lemma intervalIntegrable_femHat_stiff (n : ℕ) (i j : Fin (n + 2)) :
     IntervalIntegrable (fun y ↦ deriv (femHatBasis n i) y * deriv (femHatBasis n j) y)
       volume 0 1 := by
   have hdi : TauCeti.IsInL2Interval 0 1 (deriv fun y : ℝ ↦ ((femHatBasis n i y : ℝ) : ℂ)) :=
-    TauCeti.isInL2Interval_iff.mpr (isRealH1UnitInterval_femHatBasis n i).memLp_deriv
+    TauCeti.isInL2Interval_iff.mpr
+      (isRealH1UnitInterval_iff.mp (isRealH1UnitInterval_femHatBasis n i)).memLp_deriv
   have hdj : TauCeti.IsInL2Interval 0 1 (deriv fun y : ℝ ↦ ((femHatBasis n j y : ℝ) : ℂ)) :=
-    TauCeti.isInL2Interval_iff.mpr (isRealH1UnitInterval_femHatBasis n j).memLp_deriv
+    TauCeti.isInL2Interval_iff.mpr
+      (isRealH1UnitInterval_iff.mp (isRealH1UnitInterval_femHatBasis n j)).memLp_deriv
   have hmul := TauCeti.intervalIntegrable_mul_star_of_isInL2Interval zero_le_one hdi hdj
   exact IntervalIntegrable.congr_ae (intervalIntegrable_re_complex hmul)
     (Filter.Eventually.of_forall fun y ↦ by
@@ -1212,9 +1236,11 @@ private lemma integral_sum_pair_eq {n : ℕ} (a b : Fin (n + 2) → ℝ)
   rw [intervalIntegral.integral_const_mul]
   ring
 
-/-- Nodal testing formula for the Galerkin spatial discretization on `V_k = femSpace n`:
-testing the weak residual against basis element `φ_i` yields the `i`-th row of
-`M α' - (h'/h) K α + h⁻² A α - (Bi/h)(b/m₀ - H α₀) e₀ + (h'/h) α_{n+1} e_{n+1}`. -/
+/-- Nodal testing formula (Eq. (35), `template.tex:480-484`) for the Galerkin spatial
+discretization on `V_k = femSpace n`: testing the weak residual against basis element `φ_i` yields
+the `i`-th row of
+`M α' - (h'/h) K α + h⁻² A α - (Bi/h)(b/m₀ - H α₀) e₀ + (h'/h) α_{n+1} e_{n+1}` (Eq. (36),
+`template.tex:487-490`). -/
 theorem galerkinResidual_basis_eq {n : ℕ} {Bi H : ℝ} (bDim : ℝ → ℝ)
     {α : ℝ → Fin (n + 2) → ℝ} {h : ℝ → ℝ} {τ : ℝ}
     (hDiffα : ∀ j : Fin (n + 2), DifferentiableAt ℝ (fun τ' ↦ α τ' j) τ)
@@ -1273,6 +1299,8 @@ theorem galerkinResidual_basis_eq {n : ℕ} {Bi H : ℝ} (bDim : ℝ → ℝ)
   simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, femAnsatz_zero,
     femAnsatz_one, femHatBasis_zero, femHatBasis_one, Pi.single_apply]
 
+/-- Linearity of the Galerkin residual (Eq. (33), `template.tex:473-477`) in the finite element
+test function `χ`. -/
 private lemma galerkin_linearity {n : ℕ} {Bi H : ℝ} (bDim : ℝ → ℝ)
     {α : ℝ → Fin (n + 2) → ℝ} {h : ℝ → ℝ} {τ : ℝ}
     (hDiffα : ∀ j : Fin (n + 2), DifferentiableAt ℝ (fun τ' ↦ α τ' j) τ)
@@ -1365,7 +1393,7 @@ private lemma galerkin_linearity {n : ℕ} {Bi H : ℝ} (bDim : ℝ → ℝ)
       filter_upwards [ae_uIoc_mem_Ioo_cells n] with y hy hmem
       obtain ⟨e, he⟩ := hy hmem
       have hd : ∀ k : Fin (n + 2), DifferentiableAt ℝ (femHatBasis n k) y := fun k ↦
-        (FiniteElement.hasDerivAt_globalHatBasis_of_mem_Ioo
+        (PaperLib.FiniteElement.hasDerivAt_hatBasis_of_mem_Ioo
           (strictMono_unitUniformGrid n) k he).differentiableAt
       have hdc : deriv (fun z ↦ ∑ k : Fin (n + 2), c k * femHatBasis n k z) y =
           ∑ k : Fin (n + 2), c k * deriv (femHatBasis n k) y :=
@@ -1395,20 +1423,20 @@ private lemma galerkin_linearity {n : ℕ} {Bi H : ℝ} (bDim : ℝ → ℝ)
   ring
 
 /-- **Galerkin Variational – Implicit Matrix ODE Equivalence Theorem**:
-testing the semi-discrete Galerkin equation `\eqref{a41}` against all `χ ∈ V_k` is equivalent to
-the `N × N` matrix ODE `\eqref{a48}`. -/
+testing the semi-discrete Galerkin equation Eq. (27) (`template.tex:456-458`) against all
+`χ ∈ V_k` is equivalent to the `N × N` matrix ODE Eq. (36) (`template.tex:487-490`). -/
 theorem solvesGalerkinFEM_iff_matrixODE {n : ℕ} {Bi A₀ H h₀ Tstar : ℝ}
     (bDim σDim : ℝ → ℝ) (α : ℝ → Fin (n + 2) → ℝ) (h : ℝ → ℝ) :
     SolvesGalerkinFEM n Bi A₀ H h₀ Tstar bDim σDim α h ↔
       SolvesSemiDiscreteMatrixODE n Bi A₀ H h₀ Tstar bDim σDim α h := by
   refine ⟨?_, ?_⟩
-  · rintro ⟨hpos, hdiffh, hdiffα, hvar, hode, hinitα, hinith⟩
-    refine ⟨hpos, hdiffh, hdiffα, fun τ hτ ↦ ?_, hode, hinitα, hinith⟩
+  · rintro ⟨hpos, hconth, hdiffh, hcontα, hdiffα, hvar, hode, hinitα, hinith⟩
+    refine ⟨hpos, hconth, hdiffh, hcontα, hdiffα, fun τ hτ ↦ ?_, hode, hinitα, hinith⟩
     ext i
     rw [Pi.zero_apply, ← galerkinResidual_basis_eq bDim (hdiffα τ hτ) i]
     exact hvar τ hτ (femHatBasis n i) (Submodule.subset_span ⟨i, rfl⟩)
-  · rintro ⟨hpos, hdiffh, hdiffα, hmat, hode, hinitα, hinith⟩
-    refine ⟨hpos, hdiffh, hdiffα, fun τ hτ χ hχ ↦ ?_, hode, hinitα, hinith⟩
+  · rintro ⟨hpos, hconth, hdiffh, hcontα, hdiffα, hmat, hode, hinitα, hinith⟩
+    refine ⟨hpos, hconth, hdiffh, hcontα, hdiffα, fun τ hτ χ hχ ↦ ?_, hode, hinitα, hinith⟩
     obtain ⟨c, hc⟩ := mem_femSpace_iff_exists_coeffs.mp hχ
     have hχfun : χ = fun y ↦ ∑ i : Fin (n + 2), c i * femHatBasis n i y := funext hc
     rw [hχfun, galerkin_linearity bDim (hdiffα τ hτ) c]
@@ -1417,8 +1445,8 @@ theorem solvesGalerkinFEM_iff_matrixODE {n : ℕ} {Bi A₀ H h₀ Tstar : ℝ}
 
 /-- **Implicit – Explicit Semi-Discrete ODE Equivalence Theorem**:
 since `femMassMatrix n` is strictly diagonally dominant and positive definite (hence invertible),
-the implicit ODE `\eqref{a48}` holds if and only if the explicit solved ODE (repaired `\eqref{a49}`)
-holds. -/
+the implicit ODE Eq. (36) (`template.tex:487-490`) holds if and only if the explicit solved ODE
+(repaired Eq. (37), `template.tex:551-555`) holds. -/
 theorem solvesSemiDiscreteMatrixODE_iff_explicitODE {n : ℕ} {Bi A₀ H h₀ Tstar : ℝ}
     (bDim σDim : ℝ → ℝ) (α : ℝ → Fin (n + 2) → ℝ) (h : ℝ → ℝ) :
     SolvesSemiDiscreteMatrixODE n Bi A₀ H h₀ Tstar bDim σDim α h ↔
@@ -1433,8 +1461,8 @@ theorem solvesSemiDiscreteMatrixODE_iff_explicitODE {n : ℕ} {Bi A₀ H h₀ Ts
       femMassMatrix n *ᵥ ((femMassMatrix n)⁻¹ *ᵥ v) = v := fun v ↦ by
     rw [Matrix.mulVec_mulVec v (femMassMatrix n) (femMassMatrix n)⁻¹, hmulR, one_mulVec]
   refine ⟨?_, ?_⟩
-  · rintro ⟨hpos, hdiffh, hdiffα, himp, hode, hinitα, hinith⟩
-    refine ⟨hpos, hdiffh, hdiffα, fun τ hτ ↦ ?_, hode, hinitα, hinith⟩
+  · rintro ⟨hpos, hconth, hdiffh, hcontα, hdiffα, himp, hode, hinitα, hinith⟩
+    refine ⟨hpos, hconth, hdiffh, hcontα, hdiffα, fun τ hτ ↦ ?_, hode, hinitα, hinith⟩
     have heq := congrArg (fun v ↦ (femMassMatrix n)⁻¹ *ᵥ v) (himp τ hτ)
     simp only [Matrix.mulVec_add, Matrix.mulVec_sub, Matrix.mulVec_smul, Matrix.mulVec_zero,
       hcancelL] at heq
@@ -1442,8 +1470,8 @@ theorem solvesSemiDiscreteMatrixODE_iff_explicitODE {n : ℕ} {Bi A₀ H h₀ Ts
     have hi := congr_fun heq i
     simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at hi ⊢
     linear_combination hi
-  · rintro ⟨hpos, hdiffh, hdiffα, hexp, hode, hinitα, hinith⟩
-    refine ⟨hpos, hdiffh, hdiffα, fun τ hτ ↦ ?_, hode, hinitα, hinith⟩
+  · rintro ⟨hpos, hconth, hdiffh, hcontα, hdiffα, hexp, hode, hinitα, hinith⟩
+    refine ⟨hpos, hconth, hdiffh, hcontα, hdiffα, fun τ hτ ↦ ?_, hode, hinitα, hinith⟩
     have heq := congrArg (fun v ↦ femMassMatrix n *ᵥ v) (hexp τ hτ)
     simp only [Matrix.mulVec_add, Matrix.mulVec_sub, Matrix.mulVec_smul, hcancelR] at heq
     ext i
@@ -1451,8 +1479,8 @@ theorem solvesSemiDiscreteMatrixODE_iff_explicitODE {n : ℕ} {Bi A₀ H h₀ Ts
     simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at hi ⊢
     linear_combination hi
 
-/-- Complete chain equivalence: Galerkin weak formulation `\eqref{a41}`–`\eqref{a44}`, `\eqref{a51}`
-holds if and only if the explicit semi-discrete ODE system holds. -/
+/-- Complete chain equivalence: Galerkin weak formulation Eq. (27)–(30), (32)
+(`template.tex:456-471`) holds if and only if the explicit semi-discrete ODE system holds. -/
 theorem solvesGalerkinFEM_iff_explicitODE {n : ℕ} {Bi A₀ H h₀ Tstar : ℝ}
     (bDim σDim : ℝ → ℝ) (α : ℝ → Fin (n + 2) → ℝ) (h : ℝ → ℝ) :
     SolvesGalerkinFEM n Bi A₀ H h₀ Tstar bDim σDim α h ↔

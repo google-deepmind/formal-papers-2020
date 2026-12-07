@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Isam Al-Darabsah, Sue Ann Campbell,
    "M-current Induced Bogdanov-Takens Bifurcation and Switching of Neuron Excitability Class",
-   arXiv:2008.01845 (v1), https://arxiv.org/abs/2008.01845. Original paper copyright (c) 2020
+   arXiv:2008.01845 (v3), https://arxiv.org/abs/2008.01845. Original paper copyright (c) 2020
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -29,7 +29,7 @@ import Mathlib.LinearAlgebra.Matrix.SchurComplement
 /-!
 # Bogdanov–Takens Bifurcation Analysis for Conductance-Based Neuron Models
 
-Formalizes Section 3 (Theorem 3.1 and Remark 3.1) of `arXiv:2008.01845v1`
+Formalizes Section 3 (Theorem 3.1 and Remark 3.1) of `arXiv:2008.01845v3`
 (`AC_II__R1.tex`, lines 352–495).
 
 ## Main declarations
@@ -58,11 +58,11 @@ Formalizes Section 3 (Theorem 3.1 and Remark 3.1) of `arXiv:2008.01845v1`
 
 ## Source correspondence
 
-- `AC_II__R1.tex` (`arXiv:2008.01845v1`): Section 3 (Theorem 3.1, Eqs. (6)–(16), and Remark 3.1).
+- `AC_II__R1.tex` (`arXiv:2008.01845v3`): Section 3 (Theorem 3.1, Eqs. (6)–(16), and Remark 3.1).
 
 ## Formalization notes
 
-In `arXiv:2008.01845v1`, Theorem 3.1 omits the non-degeneracy condition `btNonDegeneracy`
+In `arXiv:2008.01845v3`, Theorem 3.1 omits the non-degeneracy condition `btNonDegeneracy`
 (`Δ₂''(0) ≠ 0`) needed to rule out algebraic multiplicity `≥ 3` of the zero eigenvalue, and
 Remark 3.1 states that biorthogonality uniquely determines `(q₀, q₁, p₀, p₁)`, whereas it leaves
 a two-parameter symmetry `(c, d) ∈ ℝˣ × ℝ`. See `README.md` (`## Formalization Notes`).

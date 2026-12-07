@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mousumi Mandal, Dipak Kumar Pradhan,
-   "Symbolic powers in weighted oriented graphs", arXiv:2006.16748v1,
+   "Symbolic powers in weighted oriented graphs", arXiv:2006.16748v2,
    https://arxiv.org/abs/2006.16748. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -16,7 +16,7 @@ public import Papers.arxiv_2006_16748.UndirectedGraphSymbolic
 # Undirected Symbolic Power Decompositions for Complete Graphs and Odd-Cycle Clique Sums
 
 This module proves under standard Lean axioms the symbolic power decompositions of undirected edge
-ideals invoked in Section 3 of `main.tex` (`arXiv:2006.16748v1`) for
+ideals invoked in Section 3 of `main.tex` (`arXiv:2006.16748v2`) for
 complete graphs $K_n$ and 1-clique sums of two odd cycles of equal length.
 
 ## Main declarations
@@ -28,11 +28,11 @@ complete graphs $K_n$ and 1-clique sums of two odd cycles of equal length.
 
 ## Source correspondence
 
-Section 3 of `main.tex` (`arXiv:2006.16748v1`): `\label{com-sym}`
-(line 439) and `\label{clique-sym}` (lines 570–574).
+Section 3 of `main.tex` (`arXiv:2006.16748v2`): **Proposition 3.10**
+(line 439) and **Proposition 3.12** (lines 570–574).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2006_16748
 
@@ -189,7 +189,7 @@ lemma isOddCycleCliqueSum_def {V : Type*} (G : SimpleGraph V) (n : ℕ)
       (1 ≤ n ∧ c₁ 0 = c₂ 0 ∧ (∀ i j : Fin (2 * n + 1), c₁ i = c₂ j → i = 0 ∧ j = 0) ∧
         Set.range c₁ ∪ Set.range c₂ = Set.univ ∧ ∀ u v : V, G.Adj u v ↔
           (∃ i j, (cycleGraph (2 * n + 1)).Adj i j ∧ c₁ i = u ∧ c₁ j = v) ∨
-          (∃ i j, (cycleGraph (2 * n + 1)).Adj i j ∧ c₂ i = u ∧ c₂ j = v)) := rfl
+          (∃ i j, (cycleGraph (2 * n + 1)).Adj i j ∧ c₂ i = u ∧ c₂ j = v)) := by rfl
 
 /-- Characterization of `IsOddCycleCliqueSum`. -/
 @[simp, grind =]

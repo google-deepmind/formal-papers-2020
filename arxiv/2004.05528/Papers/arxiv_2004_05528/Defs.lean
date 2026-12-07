@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mingwang Zhao, "Analytical Expression and
-   Deconstruction of the Volume of the Controllability Ellipsoid", arXiv:2004.05528 (v1),
+   Deconstruction of the Volume of the Controllability Ellipsoid", arXiv:2004.05528 (v2),
    https://arxiv.org/abs/2004.05528. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Real
 # Core Definitions for Controllability Ellipsoid Volume and Deconstruction
 
 This module defines the fundamental mathematical objects and analytical factors for discrete-time
-controllability ellipsoids in `arXiv:2004.05528v1` (`paper02v2.tex`):
+controllability ellipsoids in `arXiv:2004.05528v2` (`paper02v2.tex`):
 
 1. **Discrete-time controllability Gramians and Schur stability** (Section 1, Eqs. (1)–(3)):
    finite-horizon Gramian `controllabilityGramian`, Schur stability `IsSchurStable`, and
@@ -64,7 +64,7 @@ controllability ellipsoids in `arXiv:2004.05528v1` (`paper02v2.tex`):
 
 ## Source correspondence
 
-* `paper02v2.tex` (`arXiv:2004.05528v1`):
+* `paper02v2.tex` (`arXiv:2004.05528v2`):
   - Eqs. (2)–(3) -> `controllabilityGramian`, `controllabilityEllipsoid`,
     `mem_controllabilityEllipsoid_iff`
   - Eq. (4) -> `det_congr_gramian`, `volume_controllabilityEllipsoid_congr`,
@@ -790,7 +790,7 @@ theorem complexDirectionalSizeFactor_def {n : ℕ} (lam qB : Fin n → ℂ) (i :
     complexDirectionalSizeFactor lam qB i = ‖qB i‖ / Real.sqrt (1 - ‖lam i‖ ^ 2) := by
   rfl
 
-/-- The literal expression written in Eq. (27) of `arXiv:2004.05528v1` without complex
+/-- The literal expression written in Eq. (27) of `arXiv:2004.05528v2` without complex
 conjugation on $\lambda_j$ in $1 - \lambda_i \lambda_j$. -/
 noncomputable def paperComplexDetFormula {n : ℕ} (lam qB : Fin n → ℂ) (detP : ℂ) : ℂ :=
   (detP * ∏ i : Fin n, ∏ j ∈ Finset.Ioi i, (lam j - lam i) / (1 - lam i * lam j)) ^ 2 *

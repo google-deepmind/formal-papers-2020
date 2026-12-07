@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ranadip Gangopadhyay, Anjali Shriwastawa,
    Bankteshwar Tiwari, "On equivalence of two non-Riemannian curvatures in warped product
-   Finsler metrics", arXiv:2011.12045, https://arxiv.org/abs/2011.12045. Original paper
+   Finsler metrics", arXiv:2011.12045v1, https://arxiv.org/abs/2011.12045. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -12,7 +12,6 @@ module
 -/
 
 public import Papers.arxiv_2011_12045.SprayCoefficients
-public import Mathlib.Analysis.Matrix.Normed
 
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -22,11 +21,11 @@ import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 /-!
 # Spray Divergence, Mean Berwald Curvature, and Isotropic $E$-Curvature PDE
 
-Coordinate divergence `sprayDiv` of the geodesic spray (`\eqref{eqn15}`), the block components
+Coordinate divergence `sprayDiv` of the geodesic spray (Eq. (21)), the block components
 `E_{11}`, `E_{1j} = E_{j1}`, and `E_{ij}` of the mean Berwald curvature tensor
-(Proposition 3.2, `\eqref{eqn13}`–`\eqref{eqn14}`), the vertical Hessian of `F = ᾱ φ(r, s)`
-(`\eqref{eqn19}`–`(256)`), and the PDE characterization of isotropic $E$-curvature
-(Theorem 3.1, `\eqref{eqn18.1}`).
+(Proposition 3.2, Eq. (17)–(18)), the vertical Hessian of `F = ᾱ φ(r, s)`
+(Eq. (30)–(32)), and the PDE characterization of isotropic $E$-curvature
+(Theorem 3.1, Eq. (27)).
 
 ## Main declarations
 
@@ -50,44 +49,44 @@ Coordinate divergence `sprayDiv` of the geodesic spray (`\eqref{eqn15}`), the bl
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2011.12045`):
-  - Equations `\eqref{eqn14.0}`–`\eqref{eqn15}` (lines 188–201): `warpedSprayDivProfile`,
+- `main.tex` (`arXiv:2011.12045v1`):
+  - Eq. (19)–(21) (lines 188–201): `warpedSprayDivProfile`,
     `sprayDiv_warpedFinslerOfW`.
-  - Proposition 3.2, `\eqref{eqn13}`–`\eqref{eqn14}` (lines 174–184):
+  - Proposition 3.2, Eq. (17)–(18) (lines 174–184):
     `meanBerwaldCurvature_warpedFinslerOfW_zero_zero`,
     `meanBerwaldCurvature_warpedFinslerOfW_zero_succ`,
     `meanBerwaldCurvature_warpedFinslerOfW_succ_zero`,
     `meanBerwaldCurvature_warpedFinslerOfW_succ_succ`.
-  - Equations `\eqref{eqn19}`–`(256)` (lines 245–256):
+  - Eq. (30)–(32) (lines 245–256):
     `fderiv2_warpedFinslerOfPhi_zero_zero`, `fderiv2_warpedFinslerOfPhi_zero_succ`,
     `fderiv2_warpedFinslerOfPhi_succ_zero`, `fderiv2_warpedFinslerOfPhi_succ_succ`.
-  - Theorem 3.1, `\eqref{eqn18.1}` (lines 229–235): `warpedIsotropicECurvaturePDE`,
+  - Theorem 3.1, Eq. (27) (lines 229–235): `warpedIsotropicECurvaturePDE`,
     `isIsotropicECurvatureOn_warpedFinslerOfPhi_of_pde`,
     `warpedIsotropicECurvaturePDE_of_isIsotropicECurvatureOn`,
     `isIsotropicECurvatureOn_warpedFinslerOfPhi_iff`.
 
 ## Formalization notes
 
-- In `\eqref{eqn15}` (line 200 of `main.tex`), `∑ ∂G^m/∂v^m` is stated as `ᾱ [Φ_s + n Ψ]`;
+- In Eq. (21) (line 200 of `main.tex`), `∑ ∂G^m/∂v^m` is stated as `ᾱ [Φ_s + n Ψ]`;
   because `∑_{j=2}^n s_{v^j} v^j = -s` rather than `0`, the exact spray divergence adds
   `sprayDiv(F̄)` and has profile `Q = Φ_s + (m + 1) Ψ - s Ψ_s` (`n = m + 1`).
-- In Proposition 3.2 (`\eqref{eqn13}`–`\eqref{eqn14}`, lines 178–182), `E_{1j}` omits the factor
+- In Proposition 3.2 (Eq. (17)–(18), lines 178–182), `E_{1j}` omits the factor
   `1 / 2` and has denominator `ᾱ` instead of `ᾱ²`, `E_{ij}` omits `1 / 2` and prints `φ_s`
   for `Φ_s`, and `Q = Φ_s + (m + 1) Ψ - s Ψ_s` replaces `Φ_s + n Ψ`.
-- In Theorem 3.1 (`\eqref{eqn18.1}`, lines 232–234), the exact isotropic $E$-curvature PDE is
+- In Theorem 3.1 (Eq. (27), lines 232–234), the exact isotropic $E$-curvature PDE is
   `Q - s Q_s = κ (φ - s φ_s)` with `κ = ((m + 2) / 2) c(x)` (including `κ = 0`, where both
   curvatures vanish).
   See `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set Matrix FinslerGeometry
 open scoped Topology ContDiff RealInnerProductSpace Matrix.Norms.Operator
 
 namespace Papers.arxiv_2011_12045
 
-/-! ### 1. Spray Divergence Profile and Formula (`\eqref{eqn14.0}`–`\eqref{eqn15}`) -/
+/-! ### 1. Spray Divergence Profile and Formula (Eq. (19)–(21)) -/
 
 section SprayDivWarped
 
@@ -196,7 +195,7 @@ private lemma sprayDiv_eq_of_sprayCoeff_eventuallyEq
     rw [hval]
     simp only [add_apply, smul_apply, smul_eq_mul, nsmul_eq_mul, Nat.cast_ofNat,
       Nat.add_one_sub_one, pow_one, fderiv_warpedRatio_single_zero hAx hy,
-      fderiv_baseAlpha_single_zero, mul_zero, Function.comp_apply, α, sr]
+      fderiv_baseAlpha_single_zero hAx hy, mul_zero, Function.comp_apply, α, sr]
     field_simp [hα_pos.ne']; ring
   have hk_term : ∀ k : Fin m,
       nonlinearConn F x y (EuclideanSpace.single k.succ 1) k.succ =
@@ -244,7 +243,7 @@ private lemma sprayDiv_eq_of_sprayCoeff_eventuallyEq
     rw [h1, h2]; dsimp [sr]; field_simp [hα_pos.ne']
   rw [hsum_s, ← sprayDiv_apply, warpedSprayDivProfile_def]; ring
 
-/-- **Spray Divergence of a Warped Product Metric (`\eqref{eqn15}`).**
+/-- **Spray Divergence of a Warped Product Metric (Eq. (21)).**
 For `F = ᾱ √(w(r, s))` on `M = I × M̄` (`n = m + 1`),
 `sprayDiv F x y = sprayDiv F̄ x̄ ȳ + ᾱ(x̄, ȳ) (Φ_s(x₀, s) + (m + 1) Ψ(x₀, s) - s Ψ_s(x₀, s))`. -/
 theorem sprayDiv_warpedFinslerOfW
@@ -337,7 +336,7 @@ theorem sprayDiv_warpedFinslerOfPhi
 
 end SprayDivWarped
 
-/-! ### 2. Mean Berwald Curvature Components (Proposition 3.2, `\eqref{eqn13}`–`\eqref{eqn14}`) -/
+/-! ### 2. Mean Berwald Curvature Components (Proposition 3.2, Eq. (17)–(18)) -/
 
 section MeanBerwaldWarped
 
@@ -578,7 +577,7 @@ private lemma fderiv2_baseAlpha_mul_comp_warpedRatio_on_zero_zero
       fss (warpedRatio Abar x y) / baseAlpha Abar (tailVec x) (tailVec y) := by
   have hα_pos : 0 < baseAlpha Abar (tailVec x) (tailVec y) := riemannianNorm_pos hA hy
   rw [fderiv2_baseAlpha_mul_comp_warpedRatio_on hA hy hWs hs₀ hfs hfss,
-    fderiv2_baseAlpha_single_zero hA hy, fderiv_baseAlpha_single_zero,
+    fderiv2_baseAlpha_single_zero hA hy, fderiv_baseAlpha_single_zero hA hy,
     fderiv_warpedRatio_single_zero hA hy, fderiv2_warpedRatio_single_zero_zero hA hy]
   field_simp [hα_pos.ne']; ring
 
@@ -596,7 +595,7 @@ private lemma fderiv2_baseAlpha_mul_comp_warpedRatio_on_zero_succ
         (baseAlpha Abar (tailVec x) (tailVec y)) ^ 2 := by
   have hα_pos : 0 < baseAlpha Abar (tailVec x) (tailVec y) := riemannianNorm_pos hA hy
   rw [fderiv2_baseAlpha_mul_comp_warpedRatio_on hA hy hWs hs₀ hfs hfss,
-    fderiv2_baseAlpha_single_zero hA hy, fderiv_baseAlpha_single_zero,
+    fderiv2_baseAlpha_single_zero hA hy, fderiv_baseAlpha_single_zero hA hy,
     fderiv_baseAlpha_single_succ hA hy j, fderiv_warpedRatio_single_zero hA hy,
     fderiv_warpedRatio_single_succ hA hy j, fderiv2_warpedRatio_single_zero_succ hA hy j]
   field_simp [hα_pos.ne']; ring
@@ -624,7 +623,7 @@ private lemma fderiv2_baseAlpha_mul_comp_warpedRatio_on_succ_zero
     (hα_cd.isSymmSndFDerivAt (n := 2) (by simp)).eq _ _
   have hα_pos : 0 < baseAlpha Abar (tailVec x) (tailVec y) := riemannianNorm_pos hA hy
   rw [fderiv2_baseAlpha_mul_comp_warpedRatio_on hA hy hWs hs₀ hfs hfss, hsymm_α,
-    fderiv2_baseAlpha_single_zero hA hy, fderiv_baseAlpha_single_zero,
+    fderiv2_baseAlpha_single_zero hA hy, fderiv_baseAlpha_single_zero hA hy,
     fderiv_baseAlpha_single_succ hA hy j, fderiv_warpedRatio_single_zero hA hy,
     fderiv_warpedRatio_single_succ hA hy j, fderiv2_warpedRatio_symm' hA hy,
     fderiv2_warpedRatio_single_zero_succ hA hy j]
@@ -858,7 +857,7 @@ private lemma fderiv2_warpedFinslerOfPhi_eq_raw
     exact warpedFinslerOfPhi_of_tailVec_ne_zero hz
   exact (Filter.EventuallyEq.fderiv hev).fderiv_eq
 
-/-- Radial second vertical derivative `F_{v¹ v¹} = φ_{ss} / ᾱ` (`\eqref{eqn19}`). -/
+/-- Radial second vertical derivative `F_{v¹ v¹} = φ_{ss} / ᾱ` (Eq. (30)). -/
 theorem fderiv2_warpedFinslerOfPhi_zero_zero
     {Abar : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ}
     {phi phis phiss : ℝ → ℝ → ℝ}
@@ -934,9 +933,10 @@ theorem fderiv2_warpedFinslerOfPhi_succ_succ
   rw [fderiv2_warpedFinslerOfPhi_eq_raw Abar phi x y hy]
   exact fderiv2_baseAlpha_mul_comp_warpedRatio_on_succ_succ hA hy hWs hs₀ hphis hphiss i j
 
-/-- The isotropic $E$-curvature PDE (`\eqref{eqn18.1}`, Theorem 3.1) for a warped product
+/-- The isotropic $E$-curvature PDE (Eq. (27), Theorem 3.1) for a warped product
 Finsler metric `F = ᾱ φ(r, s)` in dimension `n = m + 1`:
 `Q(x₀, s) - s Q_s(x₀, s) = (m + 2) c(x) (φ(x₀, s) - s φ_s(x₀, s))`. -/
+@[expose]
 def warpedIsotropicECurvaturePDE (m : ℕ) (phi phis Q Qs : ℝ → ℝ → ℝ)
     (c : EuclideanSpace ℝ (Fin (m + 1)) → ℝ)
     (x : EuclideanSpace ℝ (Fin (m + 1))) (s : ℝ) : Prop :=

@@ -7,7 +7,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Swapnil Yadav, Kazi Alam, K. A. Muttalib,
    Dong Wang, "Nonmonotonic confining potential and eigenvalue density transition for
-   generalized random matrix model", arXiv:2010.08856 (v1), https://arxiv.org/abs/2010.08856v1,
+   generalized random matrix model", arXiv:2010.08856 (v3), https://arxiv.org/abs/2010.08856v3,
    DOI: https://doi.org/10.1103/PhysRevE.103.042137. Original paper copyright (c) 2020 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -23,7 +23,7 @@ import Mathlib.Analysis.Complex.CauchyIntegral
 /-!
 # Appendix A.2: Exact $\theta = 1$ Riemann--Hilbert Solution and Cauchy Contour Integrals
 
-Formalizes Appendix A.2 (`betaensembles_version3.tex` lines 555--585, `arXiv:2010.08856v1`):
+Formalizes Appendix A.2 (`betaensembles_version3.tex` lines 555--585, `arXiv:2010.08856v3`):
 inverse Joukowsky maps for hard edge (`thetaOneInverseH`) and soft edge (`thetaOneSoftInverseH`),
 collapsing of $\tilde{g}$ and $M(s)$ (`thetaOne_M_reduction`), exact effective potentials
 `f(x) = x` and `f(x) = 4 x / (1 + \gamma)` (line 584), and explicit

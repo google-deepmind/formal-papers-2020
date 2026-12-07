@@ -443,10 +443,11 @@ private lemma exists_basic_optimal_of_injective {m r : ℕ}
           simpa only [hS'_cast] using hμ
         exact Fin.lastCases hμ_last hμ_cast u
 
-/-- Finite rational LP optimum bit-size bound: for $n \ge 1$, $A \in \mathbb{Q}^{m \times n}$,
-$b \in \mathbb{Q}^m$, and $c \in \mathbb{Q}^n$, if $\{x \in \mathbb{R}^n : A x \le b\}$ is
-nonempty and $c \cdot x$ is bounded above on it, then the real supremum is attained by a rational
-feasible vector with objective value $\mathrm{opt} \in \mathbb{Q}$ satisfying
+/-- Lemma 3.7, part 1: finite rational LP optimum bit-size bound: for
+$n \ge 1$, $A \in \mathbb{Q}^{m \times n}$, $b \in \mathbb{Q}^m$, and $c \in \mathbb{Q}^n$, if
+$\{x \in \mathbb{R}^n : A x \le b\}$ is nonempty and $c \cdot x$ is bounded above on it, then the
+real supremum is attained by a rational feasible vector with objective value
+$\mathrm{opt} \in \mathbb{Q}$ satisfying
 $\langle \mathrm{opt} \rangle \le 4 (\langle A \rangle + \langle b \rangle + \langle c \rangle)$. -/
 theorem lp_max_ratBitSize_le {m n : ℕ} (hn : 1 ≤ n)
     (A : Matrix (Fin m) (Fin n) ℚ) (b : Fin m → ℚ) (c : Fin n → ℚ)
@@ -1012,12 +1013,12 @@ private lemma exists_support_minimal_farkas_ray {m n : ℕ}
       _ = cMin := hcard₀
   exact not_lt_of_ge (hmin lam' hray') hcard_lt
 
-/-- Extreme-ray Farkas certificate bit-size bound: for $n \ge 1$, $A \in \mathbb{Q}^{m \times n}$,
-and $b \in \mathbb{Q}^m$, if the Farkas system $\lambda \ge 0$, $A^\top \lambda = 0$,
-$b \cdot \lambda < 0$ is feasible, then there exists a rational Farkas certificate $\lambda^*$
-supported on at most $n + 1$ rows whose active bit-size is bounded by $6(n + 1)$ times the active
-row bit-size of $A$ and whose full dense bit-size satisfies
-`vecBitSize lamStar ≤ 8 * n * matBitSize A` independent of $b$. -/
+/-- Lemma 3.7, part 2 (Remark 3.8): extreme-ray Farkas certificate
+bit-size bound: for $n \ge 1$, $A \in \mathbb{Q}^{m \times n}$, and $b \in \mathbb{Q}^m$, if the
+Farkas system $\lambda \ge 0$, $A^\top \lambda = 0$, $b \cdot \lambda < 0$ is feasible, then there
+exists a rational Farkas certificate $\lambda^*$ supported on at most $n + 1$ rows whose active
+bit-size is bounded by $6(n + 1)$ times the active row bit-size of $A$ and whose full dense
+bit-size satisfies `vecBitSize lamStar ≤ 8 * n * matBitSize A` independent of $b$. -/
 theorem exists_small_farkas_ray {m n : ℕ} (hn : 1 ≤ n)
     (A : Matrix (Fin m) (Fin n) ℚ) (b : Fin m → ℚ)
     (hfeas : ∃ lam : Fin m → ℚ, (∀ i, 0 ≤ lam i) ∧ Aᵀ *ᵥ lam = 0 ∧ b ⬝ᵥ lam < 0) :

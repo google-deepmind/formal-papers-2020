@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Arnab Das, Ian Briggs, Ganesh
    Gopalakrishnan, Pavel Panchekha, Sriram Krishnamoorthy, "An Abstraction-guided Approach to
-   Scalable and Rigorous Floating-Point Error Analysis", arXiv:2004.11960 (v1),
+   Scalable and Rigorous Floating-Point Error Analysis", arXiv:2004.11960 (v3),
    https://arxiv.org/abs/2004.11960. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -33,7 +33,7 @@ import Mathlib.Tactic.Ring
 # Abstraction Heuristics and Benchmark Error Analyses
 
 This module formalizes the abstraction heuristics, algebraic canonicalizations, and analytical
-benchmark error bounds in Sections 5 and 6 of `arXiv:2004.11960v1` under standard Lean axioms:
+benchmark error bounds in Sections 5 and 6 of `arXiv:2004.11960v3` under standard Lean axioms:
 
 1. **Information-theoretic heuristics**: `depthInfo` and `costInfo`, proving nonnegativity on
    `(0, D]`, positivity on `(0, D)`, vanishing at `d = D`, and peak `1 / (e * ln 2)` at `1 / e`.

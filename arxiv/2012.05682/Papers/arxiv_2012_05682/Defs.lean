@@ -34,10 +34,10 @@ Temporal CSPs*, `arXiv:2012.05682`, `LMCS` 18(2:11), 2022):
 * **Section 1**: cross prevention (`IsCrossPreventionFormula`, `CanPreventCrosses`, Definition 1.2)
   with the examples $(\mathbb{Q}; <)$ and $(\mathbb{N}; E, N)$, plus Question 1.5
   (`HighlySetTransitiveCloneCountabilityQuestion`).
-* **Section 2**: 1-to-1 recalls of Theorems 2.2–2.10 (`thm:ryll`, `thm:InvPol`,
-  `thm:existenceGenericComb`, `thm:end`, `thm:mixedmx`, `thm:bod-kara`, `thm:foundational2`,
-  `thm:SNF_base`, `thm:gen-pp`) together with Example 2.1 (`(ℚ; <, R^{\min}_\le)` in `P`, while
-  `(ℚ; <, R^{\min}_\le, ≠)` is `NPComplete`).
+* **Section 2**: 1-to-1 recalls of Theorems 2.1–2.2, 2.5–2.6, and 2.8–2.12 (`thm:ryll`,
+  `thm:InvPol`, `thm:existenceGenericComb`, `thm:end`, `thm:mixedmx`, `thm:bod-kara`,
+  `thm:foundational2`, `thm:SNF_base`, `thm:gen-pp`) together with Example 2.3
+  (`(ℚ; <, R^{\min}_\le)` in `P`, while `(ℚ; <, R^{\min}_\le, ≠)` is `NPComplete`).
 * **Section 3**: disequality independence (`thm:indep`), cardinality compatibility, Example 3.4
   (a non-stably-infinite theory cardinality-compatible with itself), Theorem 3.5 (`thm:P`), and
   Example 3.6 (polynomial-time combination of `(ℚ; <₁, ≤₁)` and `(ℚ; <₂, ≤₂)`).
@@ -146,14 +146,14 @@ theorem canPreventCrosses_pairsEquiv : CanPreventCrosses PairsEquivLang ℕ := b
 
 /-- A permutation group `G` on `B` is *highly set-transitive* (`LMCS-Revision.tex:411`) if any two
 finite subsets of `B` of the same cardinality are mapped to one another by some `g ∈ G`. -/
-@[expose] def IsHighlySetTransitivePermGroup {B : Type*} (G : Set (Equiv.Perm B)) : Prop :=
+@[expose] def IsHighlySetTransitivePermGroup {B : Type*} (G : Subgroup (Equiv.Perm B)) : Prop :=
   ∀ S₁ S₂ : Finset B, S₁.card = S₂.card → ∃ g ∈ G, g '' (S₁ : Set B) = (S₂ : Set B)
 
 /-- A locally closed clone on `B` is *highly set-transitive* (`LMCS-Revision.tex:411`) if it
 contains a highly set-transitive permutation group. -/
 @[expose] def IsHighlySetTransitiveClone {B : Type*} (F : OpFamily B) : Prop :=
   IsLocallyClosed F ∧
-  ∃ G : Set (Equiv.Perm B), IsHighlySetTransitivePermGroup G ∧
+  ∃ G : Subgroup (Equiv.Perm B), IsHighlySetTransitivePermGroup G ∧
     ∀ g ∈ G, (fun x : Fin 1 → B => g (x 0)) ∈ F 1
 
 /-- **Question 1.5 (`quest:lattice`, `LMCS-Revision.tex:423–425`).**
@@ -166,7 +166,7 @@ end Section1Definitions
 
 section Section2Recalls
 
-/-- **Theorem 2.2 (`thm:ryll`, Engeler–Ryll-Nardzewski–Svenonius, `LMCS-Revision.tex:516–523`).**
+/-- **Theorem 2.1 (`thm:ryll`, Engeler–Ryll-Nardzewski–Svenonius, `LMCS-Revision.tex:516–523`).**
 -/
 theorem ryll_nardzewski_tfae (L : Language.{u, v}) [hrel : L.IsRelational]
     [Countable (Σ l, L.Relations l)] (M : Type w) [L.Structure M] [Countable M] [Infinite M] :
@@ -179,7 +179,7 @@ theorem ryll_nardzewski_tfae (L : Language.{u, v}) [hrel : L.IsRelational]
   let _ : IsEmpty (Σ l, L.Functions l) := ⟨fun p => (hrel p.1).false p.2⟩
   exact ryllNardzewski_tfae
 
-/-- **Theorem 2.3 (`thm:InvPol`, Bodirsky–Nešetřil, `LMCS-Revision.tex:541–543`).** -/
+/-- **Theorem 2.2 (`thm:InvPol`, Bodirsky–Nešetřil, `LMCS-Revision.tex:541–543`).** -/
 theorem inv_pol_iff_ppDefinable (L : Language.{u, v}) [L.IsRelational]
     [Countable (Σ l, L.Relations l)] (M : Type w) [L.Structure M]
     (hcat : IsOmegaCategorical L M) {n : ℕ} (R : Set (Fin n → M)) :
@@ -188,7 +188,7 @@ theorem inv_pol_iff_ppDefinable (L : Language.{u, v}) [L.IsRelational]
         IsStructurePolymorphism L f → IsPolymorphism f R :=
   bodirsky_nesetril_iff hcat R
 
-/-- Relation symbols for Example 2.1 (`(ℚ; <, R^{\min}_\le)`). -/
+/-- Relation symbols for Example 2.3 (`(ℚ; <, R^{\min}_\le)`). -/
 inductive RMinLeRel : ℕ → Type where
   | lt : RMinLeRel 2
   | rMinLe : RMinLeRel 3
@@ -221,7 +221,7 @@ instance : Finite (AtomSym RMinLeLang) := by
     | falsum => simp [f] at hab | eq => simp [f] at hab
     | rel _ r2 => cases r2 <;> simp [f] at hab; rfl
 
-/-- Canonical structure $(\mathbb{Q}; <, R^{\min}_\le)$ of Example 2.1. -/
+/-- Canonical structure $(\mathbb{Q}; <, R^{\min}_\le)$ of Example 2.3. -/
 instance rMinLeStructure : RMinLeLang.Structure ℚ where
   funMap f := isEmptyElim f
   RelMap
@@ -234,7 +234,7 @@ theorem isTemporalStructure_rMinLe : IsTemporalStructure RMinLeLang :=
     | lt => exact isTemporalRelation_relLt
     | rMinLe => exact isTemporalRelation_relRMinLe⟩
 
-/-- Relation symbols for Example 2.1 with disequality (`(ℚ; <, R^{\min}_\le, ≠)`). -/
+/-- Relation symbols for Example 2.3 with disequality (`(ℚ; <, R^{\min}_\le, ≠)`). -/
 inductive RMinLeNeRel : ℕ → Type where
   | lt : RMinLeNeRel 2
   | rMinLe : RMinLeNeRel 3
@@ -268,7 +268,7 @@ instance : Finite (AtomSym RMinLeNeLang) := by
     | falsum => simp [f] at hab | eq => simp [f] at hab
     | rel _ r2 => cases r2 <;> simp [f] at hab; rfl
 
-/-- Canonical structure $(\mathbb{Q}; <, R^{\min}_\le, \neq)$ of Example 2.1. -/
+/-- Canonical structure $(\mathbb{Q}; <, R^{\min}_\le, \neq)$ of Example 2.3. -/
 instance rMinLeNeStructure : RMinLeNeLang.Structure ℚ where
   funMap f := isEmptyElim f
   RelMap
@@ -283,7 +283,7 @@ theorem isTemporalStructure_rMinLeNe : IsTemporalStructure RMinLeNeLang :=
     | rMinLe => exact isTemporalRelation_relRMinLe
     | ne => exact isTemporalRelation_relNe⟩
 
-/-- **Example 2.1 (tractable half, `LMCS-Revision.tex:585–590`).**
+/-- **Example 2.3 (tractable half, `LMCS-Revision.tex:585–590`).**
 `CSP(ℚ; <, R^{\min}_\le)` lies in `P` because it is preserved by `opMin`. -/
 theorem example_rMinLe_mem_P (enc : AtomSym RMinLeLang ↪ List Bool) :
     StructureCSP RMinLeLang ℚ ∈ P (encCSP enc encNat) := by
@@ -309,7 +309,7 @@ theorem example_rMinLe_mem_P (enc : AtomSym RMinLeLang ↪ List Bool) :
       · exact Or.inl ((min_le_right _ _).trans h)
       · exact Or.inr ((min_le_right _ _).trans h)
 
-/-- **Example 2.1 (NP-complete half, `LMCS-Revision.tex:585–590`).**
+/-- **Example 2.3 (NP-complete half, `LMCS-Revision.tex:585–590`).**
 Adding `≠` to `(ℚ; <, R^{\min}_\le)` yields an `NPComplete` CSP because none of the constant
 operations or canonical polymorphisms $\min, \mathrm{mi}, \mathrm{mx}, \mathrm{ll}$ and their
 duals preserve `(ℚ; <, R^{\min}_\le, ≠)`. -/
@@ -497,7 +497,7 @@ theorem example_rMinLeNe_npComplete (enc : AtomSym RMinLeNeLang ↪ List Bool) :
     rw [heq1, heq2, heq0] at h'
     rcases h' with h' | h' <;> linarith
 
-/-- **Theorem 2.4 (`thm:existenceGenericComb`, `LMCS-Revision.tex:625–629`).** -/
+/-- **Theorem 2.5 (`thm:existenceGenericComb`, `LMCS-Revision.tex:625–629`).** -/
 theorem existence_generic_combination {L₁ : Language.{u₁, v₁}} {L₂ : Language.{u₂, v₂}}
     [L₁.IsRelational] [L₂.IsRelational]
     [Countable (Σ l, L₁.Relations l)] [Countable (Σ l, L₂.Relations l)]
@@ -510,7 +510,7 @@ theorem existence_generic_combination {L₁ : Language.{u₁, v₁}} {L₂ : Lan
       (¬HasNoAlgebraicity L₂ M₂ ∧ IsPreservedByAllPermutations L₁ M₁) :=
   exists_isGenericCombination_iff M₁ M₂ hcat₁ hcat₂
 
-/-- **Theorem 2.5 (`thm:end`, Bodirsky–Kára Theorem 20, `LMCS-Revision.tex:653–662`).** -/
+/-- **Theorem 2.6 (`thm:end`, Bodirsky–Kára Theorem 20, `LMCS-Revision.tex:653–662`).** -/
 theorem temporal_endomorphism_dichotomy (L : Language.{u, v}) [L.IsRelational] [L.Structure ℚ]
     [IsTemporalStructure L] :
     HasConstantEndomorphism L ℚ ∨
@@ -519,18 +519,18 @@ theorem temporal_endomorphism_dichotomy (L : Language.{u, v}) [L.IsRelational] [
     IsPreservedByAllPermutations L ℚ :=
   temporal_endomorphism_classification L
 
-/-- **Theorem 2.6 (`thm:mixedmx`, Part 1, `LMCS-Revision.tex:695–699`).** -/
+/-- **Theorem 2.8 (`thm:mixedmx`, Part 1, `LMCS-Revision.tex:695–699`).** -/
 theorem mixedmx_clone_eq_pol_X {m : ℕ} (f : (Fin m → ℚ) → ℚ) :
     f ∈ localClosure (cloneGenerated (opWithOrderAut opMx)) m ↔ IsPolymorphism f relX :=
   mem_localClosure_opMx_iff_isPolymorphism_relX f
 
-/-- **Theorem 2.6 (`thm:mixedmx`, Part 2, `LMCS-Revision.tex:700`).** -/
+/-- **Theorem 2.8 (`thm:mixedmx`, Part 2, `LMCS-Revision.tex:700`).** -/
 theorem mixedmx_dichotomy (L : Language.{u, v}) [L.IsRelational] [L.Structure ℚ]
     [IsTemporalStructure L] (hmx : IsStructurePolymorphism L opMx) :
     IsPPDefinable L ℚ relX ∨ HasConstantEndomorphism L ℚ ∨ IsStructurePolymorphism L opMin :=
   mx_preserved_temporal_dichotomy L hmx
 
-/-- **Theorem 2.7 (`thm:bod-kara`, tractable branch, `LMCS-Revision.tex:737–744`).** -/
+/-- **Theorem 2.9 (`thm:bod-kara`, tractable branch, `LMCS-Revision.tex:737–744`).** -/
 theorem bodirsky_kara_dichotomy_P (L : Language.{0, 0}) [L.IsRelational] [Finite (AtomSym L)]
     [L.Structure ℚ] [IsTemporalStructure L] (enc : AtomSym L ↪ List Bool)
     (h : HasConstantEndomorphism L ℚ ∨
@@ -541,7 +541,7 @@ theorem bodirsky_kara_dichotomy_P (L : Language.{0, 0}) [L.IsRelational] [Finite
     StructureCSP L ℚ ∈ P (encCSP enc encNat) :=
   temporal_csp_mem_P_of_canonical_polymorphism L enc h
 
-/-- **Theorem 2.7 (`thm:bod-kara`, NP-complete branch, `LMCS-Revision.tex:737–744`).** -/
+/-- **Theorem 2.9 (`thm:bod-kara`, NP-complete branch, `LMCS-Revision.tex:737–744`).** -/
 theorem bodirsky_kara_dichotomy_npComplete (L : Language.{0, 0}) [L.IsRelational]
     [Finite (AtomSym L)] [L.Structure ℚ] [IsTemporalStructure L] (enc : AtomSym L ↪ List Bool)
     (hconst : ¬HasConstantEndomorphism L ℚ)
@@ -555,32 +555,32 @@ theorem bodirsky_kara_dichotomy_npComplete (L : Language.{0, 0}) [L.IsRelational
   temporal_csp_npComplete_of_not_canonical_polymorphism L enc hconst hmin hmi hmx hll
     hdmin hdmi hdmx hdll
 
-/-- **Theorem 2.8 (`thm:foundational2`, `LMCS-Revision.tex:755–760`).** -/
+/-- **Theorem 2.10 (`thm:foundational2`, `LMCS-Revision.tex:755–760`).** -/
 theorem pp_dichotomy_T3_or_canonical {L : Language.{u, v}} [L.IsRelational] [L.Structure ℚ]
     (hexp : IsFOExpansionOfRatLt L) (hpp : IsStructurePolymorphism L opPp) :
     IsPPDefinable L ℚ relT3 ∨ IsStructurePolymorphism L opMi ∨
     IsStructurePolymorphism L opMx ∨ IsStructurePolymorphism L opMin :=
   pp_preserved_temporal_dichotomy hexp hpp
 
-/-- **Theorem 2.9 (`thm:SNF_base`, item 1, `LMCS-Revision.tex:770–775`).** -/
+/-- **Theorem 2.11 (`thm:SNF_base`, item 1, `LMCS-Revision.tex:770–775`).** -/
 theorem snf_opPp {n : ℕ} [NeZero n] (R : Set (Fin n → ℚ)) :
     (IsTemporalRelation R ∧ IsPolymorphism opPp R) ↔
       ∃ cs : List (PpClause n), R = {a | ∀ c ∈ cs, c.Eval a} :=
   isPolymorphism_opPp_iff_ppClauses R
 
-/-- **Theorem 2.9 (`thm:SNF_base`, item 2, `LMCS-Revision.tex:777–782`).** -/
+/-- **Theorem 2.11 (`thm:SNF_base`, item 2, `LMCS-Revision.tex:777–782`).** -/
 theorem snf_opMin {n : ℕ} [NeZero n] (R : Set (Fin n → ℚ)) :
     (IsTemporalRelation R ∧ IsPolymorphism opMin R) ↔
       ∃ cs : List (MinClause n), R = {a | ∀ c ∈ cs, c.Eval a} :=
   isPolymorphism_opMin_iff_minClauses R
 
-/-- **Theorem 2.9 (`thm:SNF_base`, item 3, `LMCS-Revision.tex:784–788`).** -/
+/-- **Theorem 2.11 (`thm:SNF_base`, item 3, `LMCS-Revision.tex:784–788`).** -/
 theorem snf_opMi {n : ℕ} [NeZero n] (R : Set (Fin n → ℚ)) :
     (IsTemporalRelation R ∧ IsPolymorphism opMi R) ↔
       ∃ cs : List (MiClause n), R = {a | ∀ c ∈ cs, c.Eval a} :=
   isPolymorphism_opMi_iff_miClauses R
 
-/-- **Theorem 2.9 (`thm:SNF_base`, item 4, `LMCS-Revision.tex:791–802`).** -/
+/-- **Theorem 2.11 (`thm:SNF_base`, item 4, `LMCS-Revision.tex:791–802`).** -/
 theorem snf_opMx {n : ℕ} [NeZero n] (R : Set (Fin n → ℚ)) :
     (IsTemporalRelation R ∧ IsPolymorphism opMx R) ↔
       ∃ W : ∀ I : Finset (Fin n), I.Nonempty → Submodule (ZMod 2) (I → ZMod 2),
@@ -588,13 +588,13 @@ theorem snf_opMx {n : ℕ} [NeZero n] (R : Set (Fin n → ℚ)) :
           @minIndicator I _ hI.to_subtype (fun i : I => t i.1) ∈ W I hI} :=
   isPolymorphism_opMx_iff_chiZero_subspace R
 
-/-- **Theorem 2.9 (`thm:SNF_base`, item 5, `LMCS-Revision.tex:804–809`).** -/
+/-- **Theorem 2.11 (`thm:SNF_base`, item 5, `LMCS-Revision.tex:804–809`).** -/
 theorem snf_opLl {n : ℕ} [NeZero n] (R : Set (Fin n → ℚ)) :
     (IsTemporalRelation R ∧ IsPolymorphism opLl R) ↔
       ∃ cs : List (LlClause n), R = {a | ∀ c ∈ cs, c.Eval a} :=
   isPolymorphism_opLl_iff_llClauses R
 
-/-- **Theorem 2.10 (`thm:gen-pp`, `LMCS-Revision.tex:850–857`).** -/
+/-- **Theorem 2.12 (`thm:gen-pp`, `LMCS-Revision.tex:850–857`).** -/
 theorem generating_set_opPp {n : ℕ} [NeZero n] (R : Set (Fin n → ℚ)) :
     (IsTemporalRelation R ∧ IsPolymorphism opPp R) ↔
       @IsPPDefinable PpGenLang ℚ ppGenStructure (Fin n) R :=

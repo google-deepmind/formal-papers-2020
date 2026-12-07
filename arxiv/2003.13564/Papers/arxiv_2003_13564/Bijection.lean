@@ -28,15 +28,14 @@ import Mathlib.Tactic.Ring
 /-!
 # Bijection Between Hypergraph-Like ZH-Diagrams and Canonical Pure Path-Sums
 
-This module formalizes Section 4 (`s:bijection`, `def:zh-data`, `eq:path-sum-eval`,
-`eq:CNOT-path-sum-ZH`) of Lemonnier, van de Wetering, and Kissinger,
+This module formalizes Section 4 (`main.tex:644-723`) of Lemonnier, van de Wetering, and Kissinger,
 *"Hypergraph Simplification: Linking the Path-sum Approach to the ZH-calculus"*
 (`arXiv:2003.13564`, EPTCS 340.10).
 
 ## Main definitions
 
 * `Papers.arxiv_2003_13564.HypergraphZHData`:
-  combinatorial data of a phase-labelled hypergraph-like ZH-diagram (Definition 4.1, `def:zh-data`).
+  combinatorial data of a phase-labelled hypergraph-like ZH-diagram (Definition 4.1).
 * `Papers.arxiv_2003_13564.zhToPps`, `Papers.arxiv_2003_13564.ppsToZh`:
   translations $\zp{\cdot}$ and $\pz{\cdot}$ between hypergraph-like ZH-diagrams and canonical
   pure path-sum expressions (§4).
@@ -44,13 +43,13 @@ This module formalizes Section 4 (`s:bijection`, `def:zh-data`, `eq:path-sum-eva
 ## Main results
 
 * `Papers.arxiv_2003_13564.zhToPps_eval`, `Papers.arxiv_2003_13564.ppsToZh_eval`:
-  semantic preservation of both translations (Eq. (4), `eq:path-sum-eval`).
+  semantic preservation of both translations (Eq. (6), `main.tex:679`).
 * `Papers.arxiv_2003_13564.zhToPps_ppsToZh`, `Papers.arxiv_2003_13564.ppsToZh_zhToPps_iso`:
   exact syntactic bijection (up to permutation of spiders and H-boxes) between canonical
   hypergraph-like ZH-diagrams and canonical pure path-sum expressions (§4).
 * `Papers.arxiv_2003_13564.eval_cnotZHDiag`,
   `Papers.arxiv_2003_13564.zhToPps_cnotHypergraphData_eval`:
-  Example 4.2 (`eq:CNOT-path-sum-ZH`).
+  Example 4.2 (`main.tex:713-723`).
 -/
 
 public section
@@ -59,9 +58,9 @@ namespace Papers.arxiv_2003_13564
 
 open Cslib Finset BigOperators Matrix
 
-/-! ### Definition 4.1 (`def:zh-data`, `main.tex:651-660`) -/
+/-! ### Definition 4.1 (`main.tex:651-660`) -/
 
-/-- Definition 4.1 (`def:zh-data`, `main.tex:651-660`): combinatorial data of a canonical
+/-- Definition 4.1 (`main.tex:651-660`): combinatorial data of a canonical
 phase-labelled hypergraph-like ZH-diagram, with non-trivial phase angles $\alpha_j \in (0, 2\pi)$
 (excluding redundant `0`-phase / `1`-labelled H-boxes eliminated by `(U)`). -/
 @[ext] structure HypergraphZHData (m n : ℕ) : Type where
@@ -181,7 +180,7 @@ noncomputable def ppsToZh {m n : ℕ} (e : CanonicalPurePathSum m n) : Hypergrap
       have h2pi : (0 : ℝ) < 2 * Real.pi := by positivity
       nlinarith }
 
-/-- Equation (4) (`eq:path-sum-eval`, `main.tex:680-684`): translating a hypergraph-like ZH-diagram
+/-- Equation (6) (`main.tex:679-684`): translating a hypergraph-like ZH-diagram
 via $\zp{\cdot}$ preserves its linear-map semantics identically. -/
 theorem zhToPps_eval {m n : ℕ} (D : HypergraphZHData m n) :
     (zhToPps D).toPurePathSum.eval = D.toZHDiagram.eval := by
@@ -333,7 +332,7 @@ theorem ppsToZh_eval {m n : ℕ} (e : CanonicalPurePathSum m n) :
     (ppsToZh e).toZHDiagram.eval = e.toPurePathSum.eval := by
   rw [← zhToPps_eval (ppsToZh e), zhToPps_ppsToZh e]
 
-/-! ### Example 4.2 (`eq:CNOT-path-sum-ZH`, `main.tex:713-723`) -/
+/-! ### Example 4.2 (`main.tex:713-723`) -/
 
 /-- The CNOT gate as a standard ZH-diagram (control Z-spider connected to target X-spider,
 `main.tex:715`). -/
@@ -437,7 +436,7 @@ $\{x_3, x_4\}$. -/
   phase_lt_two_pi := fun _ ↦ by linarith [Real.pi_pos]
 
 /-- Translating `cnotHypergraphData` into a pure path-sum via $\zp{\cdot}$ yields the linear map
-of Eq. `eq:CNOT-path-sum-ZH` (`2 • CNOT`, `main.tex:719`). -/
+of Eq. (7) (`2 • CNOT`, `main.tex:718-719`). -/
 theorem zhToPps_cnotHypergraphData_eval :
     (zhToPps cnotHypergraphData).toPurePathSum.eval = cnotZHPurePathSum.eval := by
   rw [zhToPps_eval, HypergraphZHData.toZHDiagram, ComplexHypergraphZHData.eval_toZHDiagram]

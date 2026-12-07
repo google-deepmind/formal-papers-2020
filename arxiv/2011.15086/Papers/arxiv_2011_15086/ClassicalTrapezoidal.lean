@@ -21,7 +21,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 # Classical Trapezoidal Quadrature Error Bounds in `W^{σ,p}(0, T; ℝ^d)`
 
 This module formalizes Section 3.1 (`\label{sec:ctr}`, Theorem `\label{thm:general_trap}`) of
-Yue Wu, *A randomised trapezoidal quadrature* (`arXiv:2011.15086v3`), under standard Lean axioms.
+Yue Wu, *A randomised trapezoidal quadrature* (`arXiv:2011.15086v2`), under standard Lean axioms.
 
 ## Main declarations
 

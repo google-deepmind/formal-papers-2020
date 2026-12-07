@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2001.07397"
-  description: "Lean 4 formalization of \"On open well-filtered spaces\" (arXiv:2001.07397v3)."
+  description: "Lean 4 formalization of \"On open well-filtered spaces\" (arXiv:2001.07397v4)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -26,7 +26,7 @@ sources:
     url: "https://arxiv.org/abs/2001.07397"
     source_category: "arxiv"
     arxiv: "2001.07397"
-    arxiv_version: "v3"
+    arxiv_version: "v4"
     submitted_date: "2020-01-21"
     updated_date: "2020-12-17"
     doi: "10.23638/LMCS-16(4:18)2020"

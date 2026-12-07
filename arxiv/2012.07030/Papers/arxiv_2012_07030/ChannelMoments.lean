@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Kangda Zhi, Cunhua Pan, Hong Ren, Kezhi
    Wang, "Statistical CSI-based Design for Reconfigurable Intelligent Surface-aided Massive MIMO
-   Systems with Direct Links", arXiv:2012.07030 (v1), https://arxiv.org/abs/2012.07030. Original
+   Systems with Direct Links", arXiv:2012.07030 (v3), https://arxiv.org/abs/2012.07030. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ This module formalizes the closed-form moment polynomials and ergodic rate expre
 III (Theorem 1, Eqs. (7)–(10)) and Appendix A (Eq. (16) and direct-link expectations
 Eqs. (17)–(24)) of Kangda Zhi, Cunhua Pan, Hong Ren, and Kezhi Wang,
 *"Statistical CSI-based Design for Reconfigurable Intelligent Surface-aided Massive MIMO Systems
-with Direct Links"* (`arXiv:2012.07030v1`).
+with Direct Links"* (`arXiv:2012.07030v3`).
 
 ## Main declarations
 

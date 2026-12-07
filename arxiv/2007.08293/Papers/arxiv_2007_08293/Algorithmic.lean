@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tobias Friedrich, Andreas Göbel, Martin S.
    Krejca, Marcus Pappik, "Polymer Dynamics via Cliques: New Conditions for Approximations",
-   arXiv:2007.08293, https://arxiv.org/abs/2007.08293, DOI:
+   arXiv:2007.08293v4, https://arxiv.org/abs/2007.08293, DOI:
    https://doi.org/10.1016/j.tcs.2022.11.035. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -23,25 +23,24 @@ import Mathlib.Algebra.Polynomial.Eval.Degree
 /-!
 # Truncated Sampling and Partition Function Approximation
 
-Formalization of `thm:sampling_trunc` (`clique_truncation.tex:81-96`, `appendix.tex:687-725`) of
-*Polymer Dynamics via Cliques: New Conditions for Approximations* (`arXiv:2007.08293`), proved
-under standard Lean axioms and re-exporting `Sampling` (`thm:sampling`) and `SelfReducibility`
-(`lemma:appx_algo`, `thm:appx_partition_function`).
+Formalization of Theorem 19 (`content/clique_truncation.tex:81-96`, `content/appendix.tex:687-725`)
+of *Polymer Dynamics via Cliques: New Conditions for Approximations* (`arXiv:2007.08293v4`), proved
+under standard Lean axioms and re-exporting `Sampling` (Theorem 2) and `SelfReducibility`
+(Lemma 13, Theorem 3).
 
 ## Main declarations
 
 - Uniform `[0, 1)` oracle & truncated clique sampler: `uniformIcoMeasure`,
   `uniformIcoDrawClique`, `uniformIcoPolymerOracleAlg`, `truncCliqueEnum`, `truncCliqueSampler`,
   `measurable_truncCliqueSampler`, `truncCliqueSampler_law`.
-- Truncated Gibbs sampling & counting (`thm:sampling_trunc`): `truncGibbsSamplerAlg`,
+- Truncated Gibbs sampling & counting (Theorem 19): `truncGibbsSamplerAlg`,
   `measurable_truncGibbsSamplerAlg_out`, `truncApproxPartitionAlg`,
   `measurable_truncApproxPartitionAlg_out`, `truncGibbsSamplerAlg_isEpsApproxDist`,
   `truncApproxPartitionAlg_isRandEpsApprox`, `sampling_trunc_of_enumBound`, `sampling_trunc`.
 
 ## Source correspondence
 
-- `content/clique_truncation.tex`: lines 81–96
-  (`thm:sampling_trunc`).
+- `content/clique_truncation.tex`: lines 81–96 (Theorem 19).
 - `content/appendix.tex`: lines 687–725.
 
 ## Formalization Notes
@@ -56,7 +55,7 @@ open scoped BigOperators ENNReal NNReal
 
 namespace Papers.arxiv_2007_08293
 
-/-! ### 4. Truncated Sampling and Partition Approximation (`thm:sampling_trunc`) -/
+/-! ### 4. Truncated Sampling and Partition Approximation (Theorem 19) -/
 
 section TruncatedSamplingAndCounting
 
@@ -145,6 +144,13 @@ noncomputable def uniformIcoPolymerOracleAlg (P : PolymerModel C) {m : ℕ}
   primTime := primTime
   primTime_poly := hprim
 
+@[simp]
+lemma uniformIcoPolymerOracleAlg_primTime (P : PolymerModel C) {m : ℕ}
+    (Λ : CliqueCover P m) (primTime : ℕ) (hprim : ∃ p : Polynomial ℕ, primTime ≤ p.eval m) :
+    (uniformIcoPolymerOracleAlg P Λ primTime hprim).primTime = primTime := by
+  let _ := P.graph
+  rfl
+
 /-- Injective enumeration of
 `RestrictedFamily (truncModel P s hne) ((truncCliqueCover P Λ s hne).clique i)` into `ℕ` sending
 `∅` to `0` and `{γ}` to `1 + idx(γ)` inside `enumClique i k`. -/
@@ -222,7 +228,7 @@ theorem truncCliqueSampler_law (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover 
   let _ : Countable C := P.countable
   exact Measure.map_countableSampler _ _
 
-/-- Truncated Gibbs sampling algorithm (`thm:sampling_trunc`, `appendix.tex:689-712`) on
+/-- Truncated Gibbs sampling algorithm (Theorem 19, `content/appendix.tex:689-712`) on
 uniform `[0, 1)` tape space `ℕ → Set.Ico (0 : ℝ) 1 × Set.Ico (0 : ℝ) 1`. -/
 noncomputable def truncGibbsSamplerAlg (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
     {ΩStep : Type*} [MeasurableSpace ΩStep] (ops : PolymerOracleAlg P Λ ΩStep)
@@ -257,6 +263,7 @@ theorem measurable_truncGibbsSamplerAlg_out (P : PolymerModel C) {m : ℕ} (Λ :
     Measurable
       ((truncGibbsSamplerAlg P Λ ops s gInv B enumClique henum_mem enumTime Z A).out ε) := by
   let _ : Countable C := P.countable
+  let _ := ops.stepMeasure
   dsimp only [truncGibbsSamplerAlg]
   split_ifs with hne
   · refine (measurable_of_countable _).comp ?_
@@ -265,8 +272,8 @@ theorem measurable_truncGibbsSamplerAlg_out (P : PolymerModel C) {m : ℕ} (Λ :
       (measurable_truncCliqueSampler P Λ s hne enumClique henum_mem) _ _ ε
   · exact measurable_const
 
-/-- Truncated partition-function approximation algorithm (`thm:sampling_trunc`,
-`appendix.tex:714-724`) on uniform `[0, 1)` tape space
+/-- Truncated partition-function approximation algorithm (Theorem 19,
+`content/appendix.tex:714-724`) on uniform `[0, 1)` tape space
 `(Fin m × ℕ) → (ℕ → Set.Ico (0 : ℝ) 1 × Set.Ico (0 : ℝ) 1)`. -/
 noncomputable def truncApproxPartitionAlg (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
     {ΩStep : Type*} [MeasurableSpace ΩStep] (ops : PolymerOracleAlg P Λ ΩStep)
@@ -294,6 +301,23 @@ noncomputable def truncApproxPartitionAlg (P : PolymerModel C) {m : ℕ} (Λ : C
     let stepT : ℕ := enumTime k + (1 + enumTime k) * ops.primTime + (m + 3) * ops.primTime
     m * s0 * (t0 * stepT + (m + 2) * ops.primTime) + 1
 
+lemma truncApproxPartitionAlg_time (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
+    {ΩStep : Type*} [MeasurableSpace ΩStep] (ops : PolymerOracleAlg P Λ ΩStep)
+    (s : SizeFunction C) (gInv : ℝ → ℝ) (B : ℝ)
+    (enumClique : Fin m → ℝ → Finset C)
+    (henum_mem : ∀ i k γ, γ ∈ enumClique i k ↔ γ ∈ truncSet s (Λ.clique i) k)
+    (enumTime : ℝ → ℕ) (Z : ℝ) (A : ℕ) (ε : {ε : ℝ // 0 < ε ∧ ε ≤ 1})
+    (ω : (Fin m × ℕ) → (ℕ → Set.Ico (0 : ℝ) 1 × Set.Ico (0 : ℝ) 1)) :
+    (truncApproxPartitionAlg P Λ ops s gInv B enumClique henum_mem enumTime Z A).time ε ω =
+      let k : ℝ := gInv (2 * B * (m : ℝ) / ε.1)
+      let s0 := Nat.ceil (1 + 125 * max 1 Z * (m : ℝ) / (ε.1 / 2) ^ 2)
+      let t0 := cliqueDynamicsStepCount m (max 1 Z) A ((ε.1 / 2) / (5 * max 1 Z * (m : ℝ)))
+      let stepT : ℕ := enumTime k + (1 + enumTime k) * ops.primTime + (m + 3) * ops.primTime
+      m * s0 * (t0 * stepT + (m + 2) * ops.primTime) + 1 := by
+  let _ := P.graph
+  let _ := ops.stepMeasure
+  rfl
+
 /-- Measurability of `(truncApproxPartitionAlg ...).out ε`. -/
 theorem measurable_truncApproxPartitionAlg_out (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
     {ΩStep : Type*} [MeasurableSpace ΩStep] (ops : PolymerOracleAlg P Λ ΩStep)
@@ -303,6 +327,7 @@ theorem measurable_truncApproxPartitionAlg_out (P : PolymerModel C) {m : ℕ} (�
     (enumTime : ℝ → ℕ) (Z : ℝ) (A : ℕ) (ε : {ε : ℝ // 0 < ε ∧ ε ≤ 1}) :
     Measurable
       ((truncApproxPartitionAlg P Λ ops s gInv B enumClique henum_mem enumTime Z A).out ε) := by
+  let _ := ops.stepMeasure
   dsimp only [truncApproxPartitionAlg]
   split_ifs with hne
   · exact measurable_approxPartitionAlg_out (truncModel P s hne) (truncCliqueCover P Λ s hne) _
@@ -310,7 +335,7 @@ theorem measurable_truncApproxPartitionAlg_out (P : PolymerModel C) {m : ℕ} (�
       (measurable_truncCliqueSampler P Λ s hne enumClique henum_mem) _ _ _ _
   · exact measurable_const
 
-/-- Correctness of `truncGibbsSamplerAlg` (`thm:sampling_trunc`). -/
+/-- Correctness of `truncGibbsSamplerAlg` (Theorem 19). -/
 theorem truncGibbsSamplerAlg_isEpsApproxDist (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
     {f : C → ℝ} (hf : SatisfiesPMC P f) {ΩStep : Type*} [MeasurableSpace ΩStep]
     (ops : PolymerOracleAlg P Λ ΩStep) (s : SizeFunction C) {g gInv : ℝ → ℝ} {B : ℝ}
@@ -387,7 +412,7 @@ theorem truncGibbsSamplerAlg_isEpsApproxDist (P : PolymerModel C) {m : ℕ} (Λ 
     rw [isEpsApproxDist_iff, hmap, ← restrictedGibbsMeasure_empty_map P, ← hemp]
     exact htrunc.2.2.trans (by linarith [ε.2.1])
 
-/-- Correctness of `truncApproxPartitionAlg` (`thm:sampling_trunc`). -/
+/-- Correctness of `truncApproxPartitionAlg` (Theorem 19, `content/clique_truncation.tex:81-96`). -/
 theorem truncApproxPartitionAlg_isRandEpsApprox (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
     {f : C → ℝ} (hf : SatisfiesPMC P f) {ΩStep : Type*} [MeasurableSpace ΩStep]
     (ops : PolymerOracleAlg P Λ ΩStep) (s : SizeFunction C) {g gInv : ℝ → ℝ} {B : ℝ}
@@ -473,9 +498,9 @@ theorem truncApproxPartitionAlg_isRandEpsApprox (P : PolymerModel C) {m : ℕ} (
     norm_num
 
 /-- Uniform truncated sampling and partition-function theorem parameterized by an arbitrary
-enumeration-time bound `enumBound : ℝ → ℕ` (`thm:sampling_trunc`, `clique_truncation.tex:81-96`,
-`appendix.tex:687-725`): given polynomial bounds `pf`, `pz`, `po`, there exist uniform polynomials
-`pg`, `pa` such that the explicit truncated algorithms `truncGibbsSamplerAlg` and
+enumeration-time bound `enumBound : ℝ → ℕ` (Theorem 19, `content/clique_truncation.tex:81-96`,
+`content/appendix.tex:687-725`): given polynomial bounds `pf`, `pz`, `po`, there exist uniform
+polynomials `pg`, `pa` such that the explicit truncated algorithms `truncGibbsSamplerAlg` and
 `truncApproxPartitionAlg` are measurable, achieve the target approximation guarantees, and run in
 time `≤ poly(m * ⌈1 / ε⌉) * (1 + enumBound (2 * B * m / ε))`. -/
 theorem sampling_trunc_of_enumBound (pf pz po : Polynomial ℕ) :
@@ -636,13 +661,14 @@ theorem sampling_trunc_of_enumBound (pf pz po : Polynomial ℕ) :
     simp only [pa, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_one]
     linarith
 
-/-- Uniform truncated sampling and partition function approximation theorem (`thm:sampling_trunc`,
-`clique_truncation.tex:81-96`, `appendix.tex:687-725`): given polynomial bounds `pf`, `pz`, `po`,
-`pb`, `pt` on the PMC weights, clique partition functions, oracle primitives, CTC parameter `B`,
-and clique enumeration time `enumTime (gInv x) ≤ pt.eval ⌈x⌉`, there exist uniform polynomials
-`qg`, `qa` such that the explicit truncated algorithms `truncGibbsSamplerAlg` and
-`truncApproxPartitionAlg` are measurable, achieve the target approximation guarantees, and run in
-time `≤ qg.eval (m * ⌈1 / ε⌉)` and `≤ qa.eval (m * ⌈1 / ε⌉)`. -/
+/-- Uniform truncated sampling and partition function approximation theorem
+(Theorem 19, `content/clique_truncation.tex:81-96`, `content/appendix.tex:687-725`): given
+polynomial bounds `pf`, `pz`, `po`, `pb`, `pt` on the PMC weights, clique partition functions,
+oracle primitives, CTC parameter `B`, and clique enumeration time
+`enumTime (gInv x) ≤ pt.eval ⌈x⌉`, there exist uniform polynomials `qg`, `qa` such that the
+explicit truncated algorithms `truncGibbsSamplerAlg` and `truncApproxPartitionAlg` are
+measurable, achieve the target approximation guarantees, and run in time
+`≤ qg.eval (m * ⌈1 / ε⌉)` and `≤ qa.eval (m * ⌈1 / ε⌉)`. -/
 theorem sampling_trunc (pf pz po pb pt : Polynomial ℕ) :
     ∃ qg qa : Polynomial ℕ, ∀ {C : Type*} (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
       {f : C → ℝ},

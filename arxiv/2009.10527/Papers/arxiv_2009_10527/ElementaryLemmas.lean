@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yogesh J. Bagul, Ramkrishna M. Dhaigude,
    Barkat A. Bhayo, Vinay M. Raut, "Wilker and Huygens type inequalities for mixed
-   trigonometric-hyperbolic functions", arXiv:2009.10527 (v1), https://arxiv.org/abs/2009.10527v1,
+   trigonometric-hyperbolic functions", arXiv:2009.10527 (v2), https://arxiv.org/abs/2009.10527v2,
    DOI: https://doi.org/10.32513/tmj/19322008134. Original paper copyright (c) 2020 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -23,7 +23,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 Formalization of the preliminary trigonometric and hyperbolic inequalities from
 Yogesh J. Bagul, Ramkrishna M. Dhaigude, Barkat A. Bhayo, and Vinay M. Raut,
 *Wilker and Huygens type inequalities for mixed trigonometric-hyperbolic functions*
-(`arXiv:2009.10527v1`):
+(`arXiv:2009.10527v2`):
 
 - Klen–Visuri–Vuorinen bounds: `1 - x ^ 2 / 6 < sin x / x < x / sinh x` for `x ∈ (0, π / 2)`.
 - Bercu–Wu lower bound: `1 + 5 * x ^ 2 / (x ^ 2 + 15) < x / tanh x` for `x ≠ 0`.

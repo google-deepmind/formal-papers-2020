@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mingwang Zhao, "Analytical Expression and
-   Deconstruction of the Volume of the Controllability Ellipsoid", arXiv:2004.05528 (v1),
+   Deconstruction of the Volume of the Controllability Ellipsoid", arXiv:2004.05528 (v2),
    https://arxiv.org/abs/2004.05528. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import Mathlib.LinearAlgebra.Matrix.SchurComplement
 /-!
 # Analytical Volume of the Controllability Ellipsoid for Real Eigenvalues
 
-This module formalizes Section 2 (Eqs. (5)–(21), Theorems 1–2) of `arXiv:2004.05528v1`
+This module formalizes Section 2 (Eqs. (5)–(21), Theorems 1–2) of `arXiv:2004.05528v2`
 (`paper02v2.tex`), establishing exact closed-form expressions for the determinant of the
 infinite-horizon controllability Gramian $G_\infty$ and the Lebesgue volume of the controllability
 ellipsoid $E_\infty$ for single-input linear discrete-time systems with real eigenvalues in
@@ -61,7 +61,7 @@ $(-1, 1)$:
 
 ## Source correspondence
 
-* `paper02v2.tex` (`arXiv:2004.05528v1`):
+* `paper02v2.tex` (`arXiv:2004.05528v2`):
   - Eqs. (5)–(6) -> `controllabilityGramian_diagonal_apply`,
     `controllabilityGramian_diagonal_apply_of_ne_one`
   - Eq. (7) -> `infiniteControllabilityGramian_diagonal_apply`,

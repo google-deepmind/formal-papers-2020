@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohit Mishra, Rene Schoof, Lawrence C.
-   Washington, "Class groups of real cyclotomic fields", arXiv:2011.07409v1,
+   Washington, "Class groups of real cyclotomic fields", arXiv:2011.07409v3,
    https://arxiv.org/abs/2011.07409, DOI: https://doi.org/10.1007/s00605-020-01499-0. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -33,7 +33,7 @@ import TauCeti.NumberTheory.NumberField.LocalGlobal.DecompositionGroup
 
 This module formalizes the cohomological identifications and local Schur-multiplier generator
 counting in Section 6 (Proposition 7) of Mishra–Schoof–Washington (*Class groups of real cyclotomic
-fields*, `arXiv:2011.07409v1`):
+fields*, `arXiv:2011.07409v3`):
 
 1. **Tate–Nakayama duality with Schur multipliers**:
    * $\widehat{H}^{-1}(G, C_K) \simeq \widehat{H}^{-3}(G, \mathbb{Z}) \simeq H_2(G, \mathbb{Z})$

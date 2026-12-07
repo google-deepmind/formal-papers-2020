@@ -17,9 +17,9 @@ import Mathlib.MeasureTheory.Integral.IntegrableOn
 import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
-# Deterministic Upper Bound `(PUB)` and Lemma `upper1`
+# Deterministic Upper Bound `(PUB)` and Lemma 1
 
-Formalizes the fluid / deterministic upper bound relaxation `(PUB)` and proves Lemma `upper1`
+Formalizes the fluid / deterministic upper bound relaxation `(PUB)` and proves Lemma 1
 (`E[R_T^*] ≤ R_T^{\mathrm{UB}}`) via conditional expectation and Jensen's inequality for
 `arXiv:2012.06961`.
 
@@ -30,8 +30,8 @@ Formalizes the fluid / deterministic upper bound relaxation `(PUB)` and proves L
 
 ## Source correspondence
 
-Formalizes Section 3.1 (`\eqref{PUB}`, Lemma `\ref{upper1}`) and Appendix proof of Lemma
-`\ref{upper1}` of `arXiv:2012.06961`.
+Formalizes Section 3.1 (Eq. (4) `(PUB)`, Lemma 1) and Appendix A.1 proof of Lemma 1 of
+`arXiv:2012.06961`.
 
 ## Formalization Notes
 
@@ -299,8 +299,8 @@ theorem expected_policyReward_le_pubVal (h : AssumptionOne X f g q)
     ∫ H, policyReward f H (π.act H) ∂(Measure.pi P) ≤ pubVal X f g c P :=
   expected_reward_le_pubVal h P (Measurable.of_eval π.measurable_act) π.feasible
 
-/-- **Lemma `upper1`**: the deterministic upper bound `R_T^{\mathrm{UB}}` upper-bounds the expected
-offline optimal value `E[R_T^*]`. -/
+/-- **Lemma 1** (label: `upper1`): the deterministic upper bound `R_T^{\mathrm{UB}}` upper-bounds
+the expected offline optimal value `E[R_T^*]`. -/
 theorem expected_offlineOptVal_le_pubVal (h : AssumptionOne X f g q) (hc : ∀ i, 0 ≤ c i)
     (P : Fin T → Measure Θ) [∀ t, IsProbabilityMeasure (P t)] :
     ∫ H, offlineOptVal X f g c H ∂(Measure.pi P) ≤ pubVal X f g c P := by

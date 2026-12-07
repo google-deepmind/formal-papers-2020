@@ -66,7 +66,7 @@ From `main.tex` (arXiv:2006.06782v4):
   `sgd_norm_sub_sq_le_of_noise_le_grad`, `HasRobustConvergence`,
   `HasRobustConvergence.energy_step_le`, `HasRobustConvergence.energy_step_le_of_growth`.
 -/
-@[expose] public section
+public section
 noncomputable section
 open ContinuousLinearMap Filter MeasureTheory ProbabilityTheory Set
 open scoped ENNReal InnerProductSpace NNReal Topology
@@ -162,6 +162,7 @@ variable {Ω E : Type*} [m0 : MeasurableSpace Ω] [NormedAddCommGroup E] [Normed
 `ζ`: at every step `k`, `ζ k` is `𝒢 k`-strongly measurable, `s ↦ ε k (ζ k s) s` is
 `𝒢 (k + 1)`-strongly measurable and square-integrable, and `μ[fun s ↦ ε k (ζ k s) s | 𝒢 k] =ᵐ[μ] 0`.
 -/
+@[expose]
 def IsFilteredZeroMeanNoise (μ : Measure Ω) (𝒢 : Filtration ℕ m0) (ζ : ℕ → Ω → E)
     (ε : ℕ → E → Ω → E) : Prop :=
   ∀ k : ℕ, StronglyMeasurable[𝒢 k] (ζ k) ∧
@@ -172,14 +173,14 @@ theorem isFilteredZeroMeanNoise_def (μ : Measure Ω) (𝒢 : Filtration ℕ m0)
     (ε : ℕ → E → Ω → E) :
     IsFilteredZeroMeanNoise μ 𝒢 ζ ε = ∀ k : ℕ, StronglyMeasurable[𝒢 k] (ζ k) ∧
       StronglyMeasurable[𝒢 (k + 1)] (fun s ↦ ε k (ζ k s) s) ∧
-      MemLp (fun s ↦ ε k (ζ k s) s) 2 μ ∧ μ[fun s ↦ ε k (ζ k s) s | 𝒢 k] =ᵐ[μ] 0 := rfl
+      MemLp (fun s ↦ ε k (ζ k s) s) 2 μ ∧ μ[fun s ↦ ε k (ζ k s) s | 𝒢 k] =ᵐ[μ] 0 := by rfl
 
 @[simp, grind =]
 theorem isFilteredZeroMeanNoise_iff {μ : Measure Ω} {𝒢 : Filtration ℕ m0} {ζ : ℕ → Ω → E}
     {ε : ℕ → E → Ω → E} :
     IsFilteredZeroMeanNoise μ 𝒢 ζ ε ↔ ∀ k : ℕ, StronglyMeasurable[𝒢 k] (ζ k) ∧
       StronglyMeasurable[𝒢 (k + 1)] (fun s ↦ ε k (ζ k s) s) ∧
-      MemLp (fun s ↦ ε k (ζ k s) s) 2 μ ∧ μ[fun s ↦ ε k (ζ k s) s | 𝒢 k] =ᵐ[μ] 0 := Iff.rfl
+      MemLp (fun s ↦ ε k (ζ k s) s) 2 μ ∧ μ[fun s ↦ ε k (ζ k s) s | 𝒢 k] =ᵐ[μ] 0 := by exact Iff.rfl
 
 end FilteredOracle
 
@@ -258,6 +259,7 @@ variable {Ω E : Type*} [m0 : MeasurableSpace Ω] [SeminormedAddCommGroup E]
 `μ`-integrable with `0 ≤ ∫ s, ℰ k s ∂μ`, `0 < r k < 1`, `0 < m_margin k`, `0 < n_noise k`, and
 `∫ s, ℰ (k + 1) s ∂μ ≤ (1 - r k) * ∫ s, ℰ k s ∂μ - m_margin k * ∫ s, ‖g (ζ k s)‖ ^ 2 ∂μ +
   n_noise k * ∫ s, ‖ε k (ζ k s) s‖ ^ 2 ∂μ`. -/
+@[expose]
 def HasRobustConvergence (μ : Measure Ω) (𝒢 : Filtration ℕ m0) (g : E → E) (ζ : ℕ → Ω → E)
     (ε : ℕ → E → Ω → E) (ℰ : ℕ → Ω → ℝ) (r m_margin n_noise : ℕ → ℝ) : Prop :=
   ∀ k : ℕ, StronglyMeasurable[𝒢 k] (ℰ k) ∧ StronglyMeasurable[𝒢 k] (ζ k) ∧
@@ -275,7 +277,7 @@ theorem hasRobustConvergence_def (μ : Measure Ω) (𝒢 : Filtration ℕ m0) (g
         Integrable (fun s ↦ ‖ε k (ζ k s) s‖ ^ 2) μ ∧ 0 ≤ ∫ s, ℰ k s ∂μ ∧
         0 < r k ∧ r k < 1 ∧ 0 < m_margin k ∧ 0 < n_noise k ∧
         ∫ s, ℰ (k + 1) s ∂μ ≤ (1 - r k) * ∫ s, ℰ k s ∂μ -
-          m_margin k * ∫ s, ‖g (ζ k s)‖ ^ 2 ∂μ + n_noise k * ∫ s, ‖ε k (ζ k s) s‖ ^ 2 ∂μ := rfl
+          m_margin k * ∫ s, ‖g (ζ k s)‖ ^ 2 ∂μ + n_noise k * ∫ s, ‖ε k (ζ k s) s‖ ^ 2 ∂μ := by rfl
 
 @[simp, grind =]
 theorem hasRobustConvergence_iff {μ : Measure Ω} {𝒢 : Filtration ℕ m0} {g : E → E}
@@ -286,7 +288,8 @@ theorem hasRobustConvergence_iff {μ : Measure Ω} {𝒢 : Filtration ℕ m0} {g
         Integrable (fun s ↦ ‖ε k (ζ k s) s‖ ^ 2) μ ∧ 0 ≤ ∫ s, ℰ k s ∂μ ∧
         0 < r k ∧ r k < 1 ∧ 0 < m_margin k ∧ 0 < n_noise k ∧
         ∫ s, ℰ (k + 1) s ∂μ ≤ (1 - r k) * ∫ s, ℰ k s ∂μ -
-          m_margin k * ∫ s, ‖g (ζ k s)‖ ^ 2 ∂μ + n_noise k * ∫ s, ‖ε k (ζ k s) s‖ ^ 2 ∂μ := Iff.rfl
+          m_margin k * ∫ s, ‖g (ζ k s)‖ ^ 2 ∂μ + n_noise k * ∫ s, ‖ε k (ζ k s) s‖ ^ 2 ∂μ := by
+  exact Iff.rfl
 
 namespace HasRobustConvergence
 variable {μ : Measure Ω} {𝒢 : Filtration ℕ m0} {g : E → E} {ζ : ℕ → Ω → E}
@@ -347,11 +350,11 @@ section SGD
 def sgdStep {E : Type*} [AddCommGroup E] [Module ℝ E] (η : ℝ) (x ω : E) : E := x - η • ω
 
 theorem sgdStep_def {E : Type*} [AddCommGroup E] [Module ℝ E] (η : ℝ) :
-    sgdStep (E := E) η = fun x ω ↦ x - η • ω := rfl
+    sgdStep (E := E) η = fun x ω ↦ x - η • ω := by rfl
 
 @[simp, grind =]
 theorem sgdStep_apply {E : Type*} [AddCommGroup E] [Module ℝ E] (η : ℝ) (x ω : E) :
-    sgdStep η x ω = x - η • ω := rfl
+    sgdStep η x ω = x - η • ω := by rfl
 
 /-- Sharp combined strong-convexity and `L`-smoothness inner-product bound around a stationary
 point `x_star`: if `0 ≤ m`, `0 < L`, `f` is `m`-strongly convex on `Set.univ` with `L`-Lipschitz

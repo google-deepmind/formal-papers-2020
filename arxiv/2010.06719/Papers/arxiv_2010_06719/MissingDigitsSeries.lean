@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Melvyn B. Nathanson, "Convergent series of integers with missing digits", arXiv:2010.06719v2,
-https://arxiv.org/abs/2010.06719v2, DOI: https://doi.org/10.1007/s11139-021-00444-5. Original paper
+Melvyn B. Nathanson, "Convergent series of integers with missing digits", arXiv:2010.06719v3,
+https://arxiv.org/abs/2010.06719v3, DOI: https://doi.org/10.1007/s11139-021-00444-5. Original paper
 copyright (c) 2020 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -23,7 +23,7 @@ import Papers.arxiv_2010_06719.Chernoff
 This module formalizes Section 1 (Kempner's theorem, Theorem 1 of Lubeck–Ponomarenko across all
 `0 ≤ lam`, and its base-$g$ extension) and Section 2 (Theorem 4 and Corollary 1 on
 $\mathcal{G}$-adic missing-digit sets and their Dirichlet series) of Melvyn B. Nathanson,
-*Convergent series of integers with missing digits* (`arXiv:2010.06719v2`), reusing
+*Convergent series of integers with missing digits* (`arXiv:2010.06719v3`), reusing
 `PaperLib.NumberTheory.GAdic.Basic`, `Papers.arxiv_2010_06719.Chernoff`, and
 `TauCeti.NumberTheory.LSeries.Convergence`.
 
@@ -64,7 +64,7 @@ $\mathcal{G}$-adic missing-digit sets and their Dirichlet series) of Melvyn B. N
 
 ## Source correspondence
 
-- `arXiv:2010.06719v2` (`main.tex`):
+- `arXiv:2010.06719v3` (`main.tex`):
   - Section 1, Kempner's theorem & Hardy–Wright Theorem 144 (lines 99–112):
     `kempnerSet`, `kempner_summable`, `kempner_decimal_nine_summable`.
   - Section 1, Theorem 1 (Lubeck and Ponomarenko, lines 123–132):
@@ -79,7 +79,7 @@ $\mathcal{G}$-adic missing-digit sets and their Dirichlet series) of Melvyn B. N
 
 ## Formalization Notes
 
-- In `arXiv:2010.06719v2`, the proof of Theorem 4 (lines 342–359) writes `0 < λ d_m^*` so that
+- In `arXiv:2010.06719v3`, the proof of Theorem 4 (lines 342–359) writes `0 < λ d_m^*` so that
   `0 < δ = 1 - λ d_m^* < 1` in Chernoff's inequality, which fails at the endpoint `λ = 0`
   (`not_zero_lt_mul_harmonicMean_at_zero`). The block bound (Equation (10)) remains valid at
   `λ = 0` via `chernoff_bernoulli_lower_zero`, yielding `Pr(X ≤ 0) ≤ exp (-μ) ≤ exp (-m / (2d))`,

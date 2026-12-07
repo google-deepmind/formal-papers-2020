@@ -28,7 +28,7 @@ This module wraps the upstream `Cslib.DataStructure.BTree` library (`CslibFronti
 at minimum degree `t = 2`, i.e., 2-3-4 trees) into the `Cslib.Algorithms.Lean.TimeM ℕ` cost monad,
 charging `1` tick per comparison and `1` tick per node visit. It also provides `btSelectM` for
 `O(log n)` order-statistic selection (`tr.toList[k]?`), used to split contiguous blocks in Lemma 8
-(`lem:1d`) and to maintain dynamic coordinate ranks in Theorem 1.
+and to maintain dynamic coordinate ranks in Theorem 1.
 
 ## Main definitions
 

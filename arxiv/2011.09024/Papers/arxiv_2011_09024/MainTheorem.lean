@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 David Conlon, Cosmin Pohoata, and Dmitriy Zakharov, "Random multilinear maps and the Erdős box
-problem", arXiv:2011.09024 (v3), https://arxiv.org/abs/2011.09024. Original paper copyright (c)
+problem", arXiv:2011.09024 (v2), https://arxiv.org/abs/2011.09024. Original paper copyright (c)
 2020 D. Conlon, C. Pohoata, and D. Zakharov, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,11 +22,11 @@ import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.NumberTheory.Bertrand
 
 /-!
-# Main Lower Bound and Ceiling Corollary for the Erdős Box Problem (`arXiv:2011.09024v3`)
+# Main Lower Bound and Ceiling Corollary for the Erdős Box Problem (`arXiv:2011.09024v2`)
 
 Formalization of the main extremal lower bounds from Sections 1 and 2.2 of David Conlon, Cosmin
 Pohoata, and Dmitriy Zakharov, *Random multilinear maps and the Erdős box problem*
-(`pohoata2021_v3.tex`, `arXiv:2011.09024v3`):
+(`pohoata2021_v3.tex`, `arXiv:2011.09024v2`):
 
 1. **Prime-power existence, asymptotics, and Main Theorem (Theorem 2)**:
    - `exists_cleanedHypergraph_card_edges_ge`, `singleTuranNumber_boxHypergraph_mul_pow_ge`,
@@ -55,7 +55,7 @@ Pohoata, and Dmitriy Zakharov, *Random multilinear maps and the Erdős box probl
 
 ## Source correspondence
 
-- `pohoata2021_v3.tex` (`arXiv:2011.09024v3`):
+- `pohoata2021_v3.tex` (`arXiv:2011.09024v2`):
   - Section 1 (`lines 141–146`, Theorem 2): `exists_le_singleTuranNumber_boxHypergraph`,
     `rpow_isBigO_singleTuranNumber_boxHypergraph`, `exists_boxFree_prime_subsequence_asymptotic`.
   - Section 1 (`lines 148–163`, Corollary 1): `not_dvd_two_pow_sub_one`,

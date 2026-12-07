@@ -24,9 +24,10 @@ sources:
     url: "https://arxiv.org/abs/2011.12173"
     source_category: "arxiv"
     arxiv: "2011.12173"
+    arxiv_version: "v1"
     doi: "10.22331/q-2022-06-30-753"
     language: "en"
-    note: "arXiv open-access under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)."
+    note: "Formalizes staged arXiv:2011.12173v1 manuscript; arXiv open-access under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)."
 
 related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4"
@@ -46,9 +47,9 @@ automation:
 
 status:
   axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
+    - propext
+    - Classical.choice
+    - Quot.sound
   sorry_count: 0
   sorry_in_definitions: 0
 

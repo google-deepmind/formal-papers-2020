@@ -46,7 +46,7 @@ Section 4.3), proved under standard Lean axioms.
   `Papers.arxiv_2010_16381.hasDerivAt_diskNeumannPotential_radial`,
   `Papers.arxiv_2010_16381.diskNeumannPotential_neumann_eq_one_iff`,
   `Papers.arxiv_2010_16381.exists_local_phase_of_diskNeumannPotential`: the method-of-images
-  Neumann potential $H$ on the unit disk (`\eqref{eq:pb}`), its harmonicity away from the
+  Neumann potential $H$ on the unit disk (Eq. (19)), its harmonicity away from the
   singularities, exact logarithmic pole weights $k_j / 4$, constant unit normal derivative
   characterization $\partial_n H = 1 \iff \sum_j k_j = 4$, and local harmonic-conjugate phase
   existence.

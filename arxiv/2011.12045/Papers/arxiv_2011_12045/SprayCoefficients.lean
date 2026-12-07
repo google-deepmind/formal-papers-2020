@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ranadip Gangopadhyay, Anjali Shriwastawa,
    Bankteshwar Tiwari, "On equivalence of two non-Riemannian curvatures in warped product
-   Finsler metrics", arXiv:2011.12045, https://arxiv.org/abs/2011.12045. Original paper
+   Finsler metrics", arXiv:2011.12045v1, https://arxiv.org/abs/2011.12045. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 # Geodesic Spray Coefficients of Warped Product Finsler Metrics
 
 Coordinate formulas for the geodesic spray coefficients `G¹ = Φ ᾱ²` and `G^k = Ḡ^k + Ψ ᾱ v^k`
-(`\eqref{eqn10.00}`–`\eqref{eqn10.0}`) of a warped product Finsler metric `F = ᾱ √(w(r, s))`
+(Eq. (5)–(6)) of a warped product Finsler metric `F = ᾱ √(w(r, s))`
 via the fundamental metric tensor `g_{ij}` and spray right-hand side `sprayRHS`.
 
 ## Main declarations
@@ -34,8 +34,8 @@ via the fundamental metric tensor `g_{ij}` and spray right-hand side `sprayRHS`.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2011.12045`):
-  - Section 2 Lemma (`\eqref{eqn10.00}` and `\eqref{eqn10.0}`, lines 105–119):
+- `main.tex` (`arXiv:2011.12045v1`):
+  - Lemma 2.1 (Eq. (5) and Eq. (6), lines 105–119):
     `sprayCoeff_warpedFinslerOfW_eq`, `sprayCoeff_warpedFinslerOfW_zero`,
     `sprayCoeff_warpedFinslerOfW_succ`.
 
@@ -47,14 +47,14 @@ via the fundamental metric tensor `g_{ij}` and spray right-hand side `sprayRHS`.
   See `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set Matrix FinslerGeometry
 open scoped Topology ContDiff RealInnerProductSpace Matrix.Norms.Operator
 
 namespace Papers.arxiv_2011_12045
 
-/-! ### 4. Geodesic Spray Coefficients (`\eqref{eqn10.00}`–`\eqref{eqn10.0}`) -/
+/-! ### 4. Geodesic Spray Coefficients (Eq. (5)–(6)) -/
 
 section GeodesicSprayWarped
 
@@ -1320,7 +1320,7 @@ private lemma sprayCoeff_warpedFinslerOfW_eq_of_posDef
   exact ((fundamentalMatrix_posDef_iff hcd).mp hpd _ h2δ_ne).ne' hδ0
 
 /-- Vector identity for the geodesic spray `G = (Φ ᾱ², Ḡ + Ψ ᾱ ȳ)` of a warped product Finsler
-metric (`\eqref{eqn10.00}`–`\eqref{eqn10.0}`). -/
+metric (Eq. (5)–(6)). -/
 theorem sprayCoeff_warpedFinslerOfW_eq
     {Abar : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ}
     {Ubar : Set (EuclideanSpace ℝ (Fin m))} (hUbar : IsOpen Ubar)
@@ -1436,7 +1436,7 @@ theorem sprayCoeff_warpedFinslerOfPhi_eq
   exact sprayCoeff_warpedFinslerOfW_eq_of_posDef hUbar hA_cd hWdom hw_cd hw_nonneg hws hwss
     hwr hwrs hxbar hA hy hxW hcd hpd hΛ
 
-/-- Radial geodesic spray coefficient `G¹ = Φ ᾱ²` (`\eqref{eqn10.00}`). -/
+/-- Radial geodesic spray coefficient `G¹ = Φ ᾱ²` (Eq. (5)). -/
 theorem sprayCoeff_warpedFinslerOfW_zero
     {Abar : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ}
     {Ubar : Set (EuclideanSpace ℝ (Fin m))} (hUbar : IsOpen Ubar)
@@ -1459,7 +1459,7 @@ theorem sprayCoeff_warpedFinslerOfW_zero
   rw [sprayCoeff_warpedFinslerOfW_eq hUbar hA_cd hWdom hw_cd hw_nonneg hws hwss hwr hwrs
     hxbar hA hy hxW hFx hΛ, joinVec_apply_zero]
 
-/-- Fiber geodesic spray coefficient `G^{k+1} = Ḡ^k + Ψ ᾱ v^{k+1}` (`\eqref{eqn10.00}`). -/
+/-- Fiber geodesic spray coefficient `G^{k+1} = Ḡ^k + Ψ ᾱ v^{k+1}` (Eq. (5)). -/
 theorem sprayCoeff_warpedFinslerOfW_succ
     {Abar : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ}
     {Ubar : Set (EuclideanSpace ℝ (Fin m))} (hUbar : IsOpen Ubar)

@@ -1,5 +1,7 @@
 # Product Subset Problem: Applications to Number Theory and Cryptography
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The following seven statement adjustments and local guards were identified while formalizing K. A. Draziotis, V. Martidis, and S. Tiganourias, *Product Subset Problem: Applications to number theory and cryptography* (`arXiv:2002.07095v3`, `product_subset_5.tex`). Each item cites the exact compiled source location, states the amended formulation, and references compiling Lean theorems and counterexamples on canonical number-theoretic carriers.

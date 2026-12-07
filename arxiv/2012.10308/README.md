@@ -1,5 +1,7 @@
 # On Separation of Level Sets for a Pair of Quadratic Functions (`arXiv:2012.10308`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete Lean 4 formalization of every mathematical definition, example, figure, lemma,
 proposition, theorem, and corollary in H.-Q. Nguyen, Y.-C. Chu, and R.-L. Sheu, *On Separation of
 level sets for a pair of quadratic functions* (`arXiv:2012.10308`, compiled source
@@ -17,7 +19,7 @@ zero `sorry`s.
 - **Title**: *On Separation of level sets for a pair of quadratic functions*
 - **Author(s)**: Huu-Quang Nguyen, Ya-Chi Chu, Ruey-Lin Sheu
 - **Copyright**: Copyright © 2020 Huu-Quang Nguyen, Ya-Chi Chu, Ruey-Lin Sheu (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.10308 (`arXiv:2012.10308`); arXiv math.OC (2020)
+- **Source**: https://arxiv.org/abs/2012.10308 (`arXiv:2012.10308v2`); arXiv math.OC (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -16,7 +16,7 @@ import Mathlib.Tactic.Linarith
 /-!
 # Structural 5-BTree Engine for Dynamic 1D Contiguous Partitions
 
-This module implements the structural 2-3-4 B-tree layer underlying Lemma 8 (`lem:1d`) of
+This module implements the structural 2-3-4 B-tree layer underlying Lemma 8 of
 David Eppstein, *Dynamic Products of Ranks* (`arXiv:2007.08123`, `main.tex:201-220`):
 
 * `elemTree : BTree α Unit`: all active ordered elements;
@@ -112,7 +112,7 @@ theorem pqKey_val_le_of_le {a b : PQKey} (h : a ≤ b) : a.val ≤ b.val := by
 
 /-! ### Dynamic 1D Partition State & Pure Semantics -/
 
-/-- Concrete 5-BTree state for maintaining a dynamic 1D contiguous partition (`lem:1d`). -/
+/-- Concrete 5-BTree state for maintaining a dynamic 1D contiguous partition (Lemma 8). -/
 structure DynPartition1D (α : Type) where
   /-- Balanced 2-3-4 B-tree storing all active elements. -/
   elemTree : BTree α Unit
@@ -868,7 +868,7 @@ section Primitives
 variable {α : Type} [LinearOrder α]
 
 /-- Helper: replace a single entry in `pairPQ` (erase old key, insert new `(key, id2)`). -/
-def replacePairPQM (oldKey newKey : PQKey) (newVal : ℕ) (pq : BTree PQKey ℕ) :
+@[expose] def replacePairPQM (oldKey newKey : PQKey) (newVal : ℕ) (pq : BTree PQKey ℕ) :
     TimeM ℕ (BTree PQKey ℕ) := do
   let pq1 ← btEraseM oldKey pq
   btInsertM newKey newVal pq1

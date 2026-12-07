@@ -1,8 +1,8 @@
 module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Rui Xiong, "Schur Polynomials through Lindström Gessel Viennot Lemma", arXiv:2003.09215 (v1),
-https://arxiv.org/abs/2003.09215v1. Original paper copyright (c) 2020 Rui Xiong, licensed under
+Rui Xiong, "Schur Polynomials through Lindström Gessel Viennot Lemma", arXiv:2003.09215 (v2),
+https://arxiv.org/abs/2003.09215v2. Original paper copyright (c) 2020 Rui Xiong, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
 and proofs translated and formalized in Lean 4; no endorsement by the original author is
@@ -15,7 +15,7 @@ public import PaperLib.Combinatorics.Network.GesselViennot
 
 Formalization of Section 1 (Lemma 1 `LGVLemma` and lattice graph setup) and Section 2 (Lemma 3
 and Corollary 4 `Corollaryoflemma`) of Rui Xiong, *Schur Polynomials through Lindström Gessel
-Viennot Lemma* (`arXiv:2003.09215v1`, `SchurPolynomialsThroughLGVLemma.tex`).
+Viennot Lemma* (`arXiv:2003.09215v2`, `SchurPolynomialsThroughLGVLemma.tex`).
 
 ## Main declarations
 
@@ -54,7 +54,7 @@ Viennot Lemma* (`arXiv:2003.09215v1`, `SchurPolynomialsThroughLGVLemma.tex`).
 
 ## Formalization Notes
 
-* In `SchurPolynomialsThroughLGVLemma.tex` (`arXiv:2003.09215v1`),
+* In `SchurPolynomialsThroughLGVLemma.tex` (`arXiv:2003.09215v2`),
   the inductive diagram on line 125 labels the horizontal arc `(m - 1, n) → (m, n)` with
   `x_m - x_{m+n-1}`, whereas the edge-weight formula `x_j - x_{i+j}` on line 110 and the
   inductive calculation on line 129 give `x_n - x_{m+n-1}`.

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zhenzhen Lu, Yongguang Yu, YangQuan Chen,
    Guojian Ren, Conghui Xu, Shuhui Wang, Zhe Yin, "A fractional-order SEIHDR model for COVID-19
-   with inter-city networked coupling effects", arXiv:2004.12308 (v1),
+   with inter-city networked coupling effects", arXiv:2004.12308 (v3),
    https://arxiv.org/abs/2004.12308. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -36,7 +36,7 @@ import Mathlib.Topology.MetricSpace.Contracting
 
 Formalizes the fractional calculus preliminaries, solution concepts, existence and uniqueness
 theorems for nonautonomous Volterra–Caputo equations, and stability criteria corresponding to
-Section 2.1 of Lu et al. (`arXiv:2004.12308v1`).
+Section 2.1 of Lu et al. (`arXiv:2004.12308v3`).
 
 ## Main declarations
 
@@ -74,7 +74,7 @@ Section 2.1 of Lu et al. (`arXiv:2004.12308v1`).
 
 ## Source correspondence
 
-* `ND_luzhenzhen-submitted_version.tex` (`arXiv:2004.12308v1`):
+* `ND_luzhenzhen-submitted_version.tex` (`arXiv:2004.12308v3`):
   - Section 2.1, Definition 2.1 (lines 148–149): `gamma_eq_integral`.
   - Section 2.1, Definition 2.2 (lines 151–155): `caputoDerivOrder_succ_eq`,
     `caputoDeriv_eq_integral`, `not_def_2_2_literal_eq_caputoDeriv`.

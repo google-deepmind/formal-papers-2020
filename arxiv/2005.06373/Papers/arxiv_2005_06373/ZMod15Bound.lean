@@ -2,11 +2,10 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joseph Keller, Andrew Misseldine, Max
-   Sullivan, "Counting Schur Rings over Cyclic Groups of Semi-prime Order", arXiv:2005.06373,
-   https://arxiv.org/abs/2005.06373, DOI: https://doi.org/10.65908/gja.2026.8416.1028. Original
-   paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
-   (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
-   https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
+   Sullivan, "Counting Schur Rings over Cyclic Groups of Semiprime Order", arXiv:2005.06373v2,
+   https://arxiv.org/abs/2005.06373. Original paper copyright (c) 2020 the author(s), licensed
+   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
+   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
@@ -16,7 +15,7 @@ public import Papers.arxiv_2005_06373.SchurRing
 import Mathlib.Data.ZMod.Basic
 
 /-!
-# Unconditional Upper Bound on $\Omega(15)$ for `arXiv:2005.06373`
+# Unconditional Upper Bound on $\Omega(15)$ for `arXiv:2005.06373v2`
 
 This module proves the upper bound `schurRingCount 15 ≤ 21` purely under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`), without invoking the Leung--Man--Hendrickson cyclic
@@ -31,7 +30,7 @@ leaves $8$ symmetric partitions and $21$ total valid refinements.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2005.06373`):
+* `main.tex` (`arXiv:2005.06373v2`):
   - Supports the standard-Lean-axioms counterexample `cor_main_two_pow_j_counterexample` to
     Corollary 1.2 at $(p, q) = (3, 5)$ in `SemiprimeCorollaries.lean`.
 

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Anqi Dong, Amirhossein Taghvaei, Tryphon T.
-   Georgiou, "Lasso formulation of the shortest path problem", arXiv:2005.09152v1 (2020-05-18),
+   Georgiou, "Lasso formulation of the shortest path problem", arXiv:2005.09152v2 (2020-05-18),
    https://arxiv.org/abs/2005.09152. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Analysis.RCLike.Basic
 # Lasso Formulation of the Shortest Path Problem: Proximal ADMM and InADMM
 
 This module formalizes Section 6 of Dong, Taghvaei, and Georgiou (*Lasso formulation of the
-shortest path problem*, `arXiv:2005.09152v1`), establishing the variable-splitting reformulation,
+shortest path problem*, `arXiv:2005.09152v2`), establishing the variable-splitting reformulation,
 the Augmented Lagrangian and its exact identification with `Optimization.augLagrangian`, the
 Woodbury matrix identity and InADMM linear-system rewrite, the `2|E|` sparsity count of the
 scaled incidence matrix `Q`, scaled-dual ADMM fixed-point optimality and residual convergence

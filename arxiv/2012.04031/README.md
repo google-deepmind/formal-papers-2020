@@ -1,5 +1,7 @@
 # Hyperbolic Relaxation of $k$-Locally Positive Semidefinite Matrices (`arXiv:2012.04031`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Hyperbolic Relaxation of $k$-Locally Positive Semidefinite Matrices* by Grigoriy Blekherman, Santanu S. Dey, Kevin Shu, and Shengding Sun, proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
@@ -90,7 +92,7 @@ The notes below record five minor statement discrepancies identified while forma
 - **Title**: *Hyperbolic Relaxation of $k$-Locally Positive Semidefinite Matrices*
 - **Author(s)**: Grigoriy Blekherman, Santanu S. Dey, Kevin Shu, Shengding Sun
 - **Copyright**: Copyright © 2022 Grigoriy Blekherman, Santanu S. Dey, Kevin Shu, Shengding Sun (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.04031 (`arXiv:2012.04031`); DOI: https://doi.org/10.1137/20m1387407; *SIAM Journal on Optimization* 32(2), 2022
+- **Source**: https://arxiv.org/abs/2012.04031 (`arXiv:2012.04031v2`); DOI: https://doi.org/10.1137/20m1387407; *SIAM Journal on Optimization* 32(2), 2022
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint (`revision.tex`). Five minor statement discrepancies in auxiliary and boundary lemmas are documented with Lean counterexamples and repaired statements in `## Formalization Notes`. No endorsement by or affiliation with the original authors or copyright holders is implied.

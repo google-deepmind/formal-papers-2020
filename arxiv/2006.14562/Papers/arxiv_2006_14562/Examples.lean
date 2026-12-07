@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Melvyn B. Nathanson, "A new class of
-   minimal asymptotic bases", arXiv:2006.14562 (v1), https://arxiv.org/abs/2006.14562v1. Original
+   minimal asymptotic bases", arXiv:2006.14562 (v2), https://arxiv.org/abs/2006.14562v2. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Tactic.Linarith
 
 This module formalizes the $\{2, 3\}$-quotient $\mathcal{G}$-adic families discussed in
 Section 3 (Open Problem 3) of Melvyn B. Nathanson, *A new class of minimal asymptotic bases*
-(`arXiv:2006.14562v1`), constructs explicit periodic `t`-block partitions of `ℕ`, verifies joint
+(`arXiv:2006.14562v2`), constructs explicit periodic `t`-block partitions of `ℕ`, verifies joint
 satisfiability of all main theorems on non-degenerate $\mathcal{G}$-adic sequences
 (`Nat.GAdic.alternatingSeq` and `Nat.GAdic.factorialSeq`), and bridges `gAdicSet` at `powSeq b`
 to `Nat.gadicSet b`.
@@ -50,7 +50,7 @@ to `Nat.gadicSet b`.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2006.14562v1`, Section 3):
+- `main.tex` (`arXiv:2006.14562v2`, Section 3):
   - Open Problem  (lines 724–732): `quotProdSeq`,
     `isSeq_quotProdSeq`, `quotProdSeq_two_mul_eq_six_pow`,
     `quotProdSeq_twoThreeQuotChoice_injective`.

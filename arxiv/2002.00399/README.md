@@ -1,5 +1,7 @@
 # Formalization of `arxiv-2002.00399`: *Non-uniqueness for the ab-family of equations*
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Authors**: John Holmes and Rajan Puri
 - **Publication**: *Journal of Mathematical Analysis and Applications* 493 (2021), 124563
   (`arXiv:2002.00399v1`, https://doi.org/10.1016/j.jmaa.2020.124563)
@@ -8,19 +10,6 @@
   `Papers.arxiv_2002_00399`)
 - **Axiom footprint**: **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound` only;
   zero `PaperLib` `megatheorem`s and zero open-conjecture hypotheses).
-
-## Refuted Key Results
-
-- **Proposition 2.2** (`ab-family-illposedness_submitted.tex:272`, uniform boundedness of
-  $(h, w, z)$ for all $0 \le q$ and all $a \neq 0$, together with the accompanying non-vanishing
-  remark on `ab-family-illposedness_submitted.tex:267`): refuted in Lean by
-  `Papers.arxiv_2002_00399.not_bounded_isQHWZSol_of_nonneg_twoPeakon` and
-  `Papers.arxiv_2002_00399.exists_twoPeakon_not_bounded_of_nonneg` (with explicit finite-time
-  blow-up at $a = 2, b = -8$ while $q(t) \ge \frac{1}{2}\ln(5/4) > 0$ in
-  `Papers.arxiv_2002_00399.exists_isQHWZSol_finite_time_blowup`). The local smooth existence and
-  uniqueness part of Proposition 2.2, uniform boundedness on compact $q$-intervals avoiding zeros
-  of $L_a$ (including the pre-collision interval $[0, \mu(a)]$ used in Lemma 2.3 and Theorem 1.1),
-  and global $0 \le q$ boundedness for $a \in (0, 1)$ all hold and are proved in `QHWZSystem.lean`.
 
 ## Formalization Notes
 

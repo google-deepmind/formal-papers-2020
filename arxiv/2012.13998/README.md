@@ -1,5 +1,7 @@
 # Diophantine Sets in General Are Cantor Sets (`arXiv:2012.13998v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Fernando Argentieri's preprint *"Diophantine sets in general are Cantor sets"* (`arXiv:2012.13998v1`), establishing that for every $\tau > (3 + \sqrt{17}) / 2$ and almost every $\gamma > 0$ (with respect to Lebesgue measure), the $(\gamma, \tau)$-Diophantine set
 $$D_{\gamma, \tau} = \left\{\alpha \in (0, 1) : \|q\alpha\| \ge \frac{\gamma}{q^\tau} \ \forall q \in \mathbb{N}_{\ge 1}\right\}$$
 is a Cantor set (closed, totally disconnected, and perfect) in $\mathbb{R}$.

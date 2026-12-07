@@ -24,7 +24,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 # Core Definitions for Randomised Trapezoidal Quadrature
 
 This module formalizes the foundational definitions and analytic-probabilistic API for Yue Wu,
-*A randomised trapezoidal quadrature* (`arXiv:2011.15086v3`), under standard Lean axioms.
+*A randomised trapezoidal quadrature* (`arXiv:2011.15086v2`), under standard Lean axioms.
 
 ## Main declarations
 

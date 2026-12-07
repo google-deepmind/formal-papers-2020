@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Riccardo Fazio, "A Non-Iterative
-   Transformation Method for an Extended Blasius Problem", arXiv:2003.06264v1,
+   Transformation Method for an Extended Blasius Problem", arXiv:2003.06264v2,
    https://arxiv.org/abs/2003.06264, DOI: https://doi.org/10.1002/mma.6902. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -24,7 +24,7 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 
 Complete, unconditional formalization under standard Lean axioms of the similarity scaling-group
 analysis and non-iterative transformation method (Non-ITM) in Sections 1 and 2.1 of R. Fazio,
-*A Non-Iterative Transformation Method for an Extended Blasius Problem*, `arXiv:2003.06264v1`
+*A Non-Iterative Transformation Method for an Extended Blasius Problem*, `arXiv:2003.06264v2`
 (`ExBlasius2020.tex`):
 
 1. **Classical Blasius scaling group (Equation (2), lines 80–86)**:

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Arnab Das, Ian Briggs, Ganesh
    Gopalakrishnan, Pavel Panchekha, Sriram Krishnamoorthy, "An Abstraction-guided Approach to
-   Scalable and Rigorous Floating-Point Error Analysis", arXiv:2004.11960 (v1),
+   Scalable and Rigorous Floating-Point Error Analysis", arXiv:2004.11960 (v3),
    https://arxiv.org/abs/2004.11960. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -29,7 +29,7 @@ import Mathlib.Tactic.Ring
 # Counterexamples and Repairs for Compiled Source Discrepancies
 
 This module provides compiling, genuine-carrier counterexamples and sharp repairs for the
-mathematical discrepancies identified in the compiled LaTeX source of `arXiv:2004.11960v1`
+mathematical discrepancies identified in the compiled LaTeX source of `arXiv:2004.11960v3`
 (documented in `README.md`, `## Formalization Notes`):
 
 1. **Product vs. sum of path-strength error contributions (`contributions.tex:337-343`)**:

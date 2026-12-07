@@ -36,7 +36,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 This module defines and analyzes the one-variable real analytic functions `u`, `v`, `U`, and
 `η` appearing in the construction and curvature analysis of the Grauert metric on `ℂⁿ \ {0}`,
-following Gehlawat–Verma (arXiv:2007.09491v2).
+following Gehlawat–Verma (arXiv:2007.09491v1).
 
 Specifically, for `t > 0`:
 - `grauertU t = (t - 1) / (t * log t)` (with removable singularity `grauertU 1 = 1`),

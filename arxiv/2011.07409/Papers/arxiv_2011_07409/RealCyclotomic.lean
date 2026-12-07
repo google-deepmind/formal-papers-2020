@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohit Mishra, Rene Schoof, Lawrence C.
-   Washington, "Class groups of real cyclotomic fields", arXiv:2011.07409v1,
+   Washington, "Class groups of real cyclotomic fields", arXiv:2011.07409v3,
    https://arxiv.org/abs/2011.07409, DOI: https://doi.org/10.1007/s00605-020-01499-0. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -31,7 +31,7 @@ import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
 This module defines the maximal real subfield $\mathbb{Q}(\zeta_n)^+ = \mathbb{Q}(\zeta_n +
 \zeta_n^{-1})$ of `CyclotomicField n ℚ` for an arbitrary positive integer $n \ge 1$ (`[NeZero n]`)
 and establishes its Galois-theoretic, ramification, and class-group norm properties needed for
-Mishra–Schoof–Washington (*Class groups of real cyclotomic fields*, `arXiv:2011.07409v1`).
+Mishra–Schoof–Washington (*Class groups of real cyclotomic fields*, `arXiv:2011.07409v3`).
 
 ## Main declarations
 

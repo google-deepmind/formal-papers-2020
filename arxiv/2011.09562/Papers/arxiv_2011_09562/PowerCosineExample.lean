@@ -19,7 +19,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 /-!
 # Sublinear Power-Cosine Boundedness Example (`arXiv:2011.09562v1`, Example 6.3)
 
-Formalizes Example 6.3 (`\label{exsc3}`, lines 1044–1071) of Kassim and Tatar (`arXiv:2011.09562v1`)
+Formalizes Example 6.3 (Eq. (6.12), lines 1044–1071) of Kassim and Tatar (`arXiv:2011.09562v1`)
 together with an explicit non-vacuity witness for Section 6 under standard Lean axioms:
 
 1. **Sublinear power-cosine nonlinearity and global boundedness**:
@@ -38,17 +38,18 @@ together with an explicit non-vacuity witness for Section 6 under standard Lean 
 
 ## Main declarations
 
-- `Papers.«arxiv-2011.09562».exscSource`, `Papers.«arxiv-2011.09562».exscSource_def`,
-  `Papers.«arxiv-2011.09562».condC6_exscSource`, `Papers.«arxiv-2011.09562».bounded_exsc3`.
-- `Papers.«arxiv-2011.09562».exists_nonTrivial_boundedCaputoIVP_solution`.
+- `Papers.arxiv_2011_09562.oddRpow`, `Papers.arxiv_2011_09562.exscSource`,
+  `Papers.arxiv_2011_09562.exscSource_def`, `Papers.arxiv_2011_09562.condC6_exscSource`,
+  `Papers.arxiv_2011_09562.bounded_exsc3`.
+- `Papers.arxiv_2011_09562.exists_nonTrivial_boundedCaputoIVP_solution`.
 
 ## Source correspondence
 
 - `kassim.tex` (Section 6, lines 1044–1071):
-  - `\label{exsc3}` (`\eqref{exsc}`): `exscSource`, `condC6_exscSource`, `bounded_exsc3`.
+  - Example 6.3 (Eq. (6.12)): `exscSource`, `condC6_exscSource`, `bounded_exsc3`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set
 open scoped Interval Topology
@@ -59,26 +60,46 @@ namespace Papers.arxiv_2011_09562
 
 section PowerCosineExample
 
-/-- Sublinear power-cosine nonlinearity
-$f(\tau, u, v) = \tau^{1/q - 2/3} e^{-\lambda \tau} u^{3/5} v^{1/3} \cos v$. -/
-noncomputable def exscSource (q lam τ u v : ℝ) : ℝ :=
-  τ ^ (1 / q - 2 / 3 : ℝ) * Real.exp (-lam * τ) * u ^ (3 / 5 : ℝ) *
-    v ^ (1 / 3 : ℝ) * Real.cos v
+/-- Real odd-root power extension: `u ^ p` for `u ≥ 0` and `-((-u) ^ p)` for `u < 0`,
+matching the real odd-denominator fractional powers `u^{3/5}` and `v^{1/3}` on all of `ℝ`. -/
+@[expose] noncomputable def oddRpow (u p : ℝ) : ℝ :=
+  if 0 ≤ u then u ^ p else -((-u) ^ p)
+
+/-- Definitional unfolding of `oddRpow`. -/
+theorem oddRpow_def (u p : ℝ) :
+    oddRpow u p = if 0 ≤ u then u ^ p else -((-u) ^ p) :=
+  rfl
+
+/-- Evaluation of `oddRpow` on nonnegative inputs. -/
+theorem oddRpow_of_nonneg {u : ℝ} (hu : 0 ≤ u) (p : ℝ) :
+    oddRpow u p = u ^ p := by
+  simp [oddRpow, hu]
+
+/-- Evaluation of `oddRpow` on negative inputs. -/
+theorem oddRpow_of_neg {u : ℝ} (hu : u < 0) (p : ℝ) :
+    oddRpow u p = -((-u) ^ p) := by
+  simp [oddRpow, hu.not_ge]
+
+/-- Absolute value identity `|oddRpow u p| = |u| ^ p` for `p > 0`. -/
+theorem abs_oddRpow_of_pos {u p : ℝ} (_hp : 0 < p) :
+    |oddRpow u p| = |u| ^ p := by
+  rcases le_or_gt 0 u with hu | hu
+  · rw [oddRpow_of_nonneg hu, abs_of_nonneg hu, abs_of_nonneg (Real.rpow_nonneg hu p)]
+  · rw [oddRpow_of_neg hu, abs_neg, abs_of_neg hu,
+      abs_of_nonneg (Real.rpow_nonneg (neg_pos.mpr hu).le p)]
+
+/-- Sublinear power-cosine nonlinearity (Example 6.3, Eq. (6.12)):
+$f(\tau, u, v) = \tau^{1/q - 2/3} e^{-\lambda \tau} u^{3/5} v^{1/3} \cos v$, using `oddRpow`
+for the real odd-denominator fractional powers $u^{3/5}$ and $v^{1/3}$. -/
+@[expose] noncomputable def exscSource (q lam τ u v : ℝ) : ℝ :=
+  τ ^ (1 / q - 2 / 3 : ℝ) * Real.exp (-lam * τ) * oddRpow u (3 / 5) *
+    oddRpow v (1 / 3) * Real.cos v
 
 /-- Definitional unfolding of `exscSource`. -/
 lemma exscSource_def (q lam τ u v : ℝ) :
     exscSource q lam τ u v =
-      τ ^ (1 / q - 2 / 3 : ℝ) * Real.exp (-lam * τ) * u ^ (3 / 5 : ℝ) *
-        v ^ (1 / 3 : ℝ) * Real.cos v := rfl
-
-private lemma abs_rpow_le_abs_rpow_of_pos {u p : ℝ} (hp : 0 < p) :
-    |u ^ p| ≤ |u| ^ p := by
-  rcases lt_trichotomy u 0 with hu | rfl | hu
-  · rw [Real.rpow_def_of_neg hu, abs_mul, Real.abs_exp, (Real.log_neg_eq_log u).symm,
-      ← abs_of_neg hu, ← Real.rpow_def_of_pos (abs_pos.mpr hu.ne)]
-    exact mul_le_of_le_one_right (Real.rpow_nonneg (abs_nonneg u) p) (Real.abs_cos_le_one _)
-  · rw [Real.zero_rpow hp.ne', abs_zero, Real.zero_rpow hp.ne']
-  · rw [abs_of_pos hu, abs_of_pos (Real.rpow_pos_of_pos hu p)]
+      τ ^ (1 / q - 2 / 3 : ℝ) * Real.exp (-lam * τ) * oddRpow u (3 / 5) *
+        oddRpow v (1 / 3) * Real.cos v := rfl
 
 private lemma integrableOn_exp_neg_mul_Ioi {a : ℝ} (ha : 0 < a) :
     IntegrableOn (fun τ : ℝ ↦ Real.exp (-a * τ)) (Ioi 0) := by
@@ -121,24 +142,24 @@ private lemma exscSource_condC6_data {q lam : ℝ} (hq : 3 < q) (hlam : 0 < lam)
     rw [exscSource_def]
     have h1 : 0 ≤ τ ^ (1 / q - 2 / 3 : ℝ) * Real.exp (-lam * τ) :=
       mul_nonneg (Real.rpow_nonneg hτ.le _) (Real.exp_pos _).le
-    calc |τ ^ (1 / q - 2 / 3 : ℝ) * Real.exp (-lam * τ) * u ^ (3 / 5 : ℝ) *
-            v ^ (1 / 3 : ℝ) * Real.cos v|
+    calc |τ ^ (1 / q - 2 / 3 : ℝ) * Real.exp (-lam * τ) * oddRpow u (3 / 5) *
+            oddRpow v (1 / 3) * Real.cos v|
         = (τ ^ (1 / q - 2 / 3 : ℝ) * Real.exp (-lam * τ)) *
-            |u ^ (3 / 5 : ℝ)| * |v ^ (1 / 3 : ℝ)| * |Real.cos v| := by
+            |oddRpow u (3 / 5)| * |oddRpow v (1 / 3)| * |Real.cos v| := by
           rw [abs_mul, abs_mul, abs_mul, abs_of_nonneg h1]
       _ ≤ (τ ^ (1 / q - 2 / 3 : ℝ) * Real.exp (-lam * τ)) *
             |u| ^ (3 / 5 : ℝ) * |v| ^ (1 / 3 : ℝ) * 1 := by
           gcongr
-          · exact abs_rpow_le_abs_rpow_of_pos (by norm_num)
-          · exact abs_rpow_le_abs_rpow_of_pos (by norm_num)
+          · exact (abs_oddRpow_of_pos (by norm_num)).le
+          · exact (abs_oddRpow_of_pos (by norm_num)).le
           · exact Real.abs_cos_le_one v
       _ = τ ^ (1 / q - 2 / 3) * h τ * φ₁ |u| * φ₂ |v| := by dsimp only [h, φ₁, φ₂]; ring
 
-/-- Verification of `(C6)` for `exscSource`: for $q > 3$ and $\lambda > 0$, `exscSource q lam`
-satisfies `CondC6 (2 / 3) (1 / 3)` with $h(\tau) = e^{-\lambda \tau}$, $\varphi_1(r) = r^{3/5}$,
-and $\varphi_2(r) = r^{1/3}$ (while `exscSource` blows up like $\tau^{1/q - 2/3}$ at $0^+$ and
-therefore fails `(C5)` on positive constant inputs, which is why `bounded_exsc3` invokes
-`bounded_of_boundedCaputoIVP_without_C5`). -/
+/-- Verification of `(C6)` for `exscSource` (Example 6.3, Eq. (6.12)): for
+$q > 3$ and $\lambda > 0$, `exscSource q lam` satisfies `CondC6 (2 / 3) (1 / 3)` with
+$h(\tau) = e^{-\lambda \tau}$, $\varphi_1(r) = r^{3/5}$, and $\varphi_2(r) = r^{1/3}$ (while
+`exscSource` blows up like $\tau^{1/q - 2/3}$ at $0^+$ and therefore fails `(C5)` on positive
+constant inputs, which is why `bounded_exsc3` invokes `bounded_of_boundedCaputoIVP_without_C5`). -/
 theorem condC6_exscSource {q lam : ℝ} (hq : 3 < q) (hlam : 0 < lam) :
     CondC6 (2 / 3) (1 / 3) (exscSource q lam) := by
   obtain ⟨hq', hh_cont, hh_nn, hh_int, hf_bound⟩ := exscSource_condC6_data hq hlam
@@ -153,12 +174,12 @@ theorem condC6_exscSource {q lam : ℝ} (hq : 3 < q) (hlam : 0 < lam) :
     hf_bound⟩
 
 /-- Global boundedness for the sublinear power-cosine fractional initial value problem of order
-$(2/3, 1/3)$: for $q > 3$ and $\lambda > 0$, every solution $x \in C^{2/3}[0, \infty)$ of
-$({}^C \mathfrak{D}_{0^+}^{2/3} x)(\tau) = \mathrm{exscSource}(q, \lambda, \tau, x(\tau),
-({}^C \mathfrak{D}_{0^+}^{1/3} x)(\tau))$, $x(0) = b$, satisfies $|x(\tau)| \le C$ and
-$|({}^C \mathfrak{D}_{0^+}^{1/3} x)(\tau)| < C$ for all $\tau > 0$ and some constant $C > 0$.
-(Uses `bounded_of_boundedCaputoIVP_without_C5` because `exscSource` blows up like
-$\tau^{1/q - 2/3}$ at $0^+$.) -/
+$(2/3, 1/3)$ (Example 6.3, Eq. (6.12), `kassim.tex:1044-1055`): for $q > 3$ and $\lambda > 0$,
+every solution $x \in C^{2/3}[0, \infty)$ of $({}^C \mathfrak{D}_{0^+}^{2/3} x)(\tau) =
+\mathrm{exscSource}(q, \lambda, \tau, x(\tau), ({}^C \mathfrak{D}_{0^+}^{1/3} x)(\tau))$,
+$x(0) = b$, satisfies $|x(\tau)| \le C$ and $|({}^C \mathfrak{D}_{0^+}^{1/3} x)(\tau)| < C$ for all
+$\tau > 0$ and some constant $C > 0$. (Uses `bounded_of_boundedCaputoIVP_without_C5` because
+`exscSource` blows up like $\tau^{1/q - 2/3}$ at $0^+$.) -/
 theorem bounded_exsc3
     {q lam b : ℝ} {x : ℝ → ℝ} (hq : 3 < q) (hlam : 0 < lam)
     (hx : IsBoundedCaputoIVP (2 / 3) (1 / 3) b (exscSource q lam) x) :

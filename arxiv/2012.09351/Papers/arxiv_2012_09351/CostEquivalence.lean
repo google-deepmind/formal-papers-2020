@@ -21,7 +21,7 @@ import Mathlib.Analysis.SpecificLimits.Normed
 This module formalizes the Dinkelbach-type average-age to average-cost equivalence, optimal
 average-age range bounds, stationary geometric distributions, and closed-form threshold average cost
 formulas for Guidan Yao, Ahmed M. Bedewy, and Ness B. Shroff, *"Battle between Rate and Error in
-Minimizing Age of Information"* (`arXiv:2012.09351v1`).
+Minimizing Age of Information"* (`arXiv:2012.09351v2`).
 
 ## Main declarations
 

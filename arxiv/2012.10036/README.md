@@ -1,5 +1,7 @@
 # Network Robustness via Global k-cores (`arXiv:2012.10036`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of all definitions, observations, theorems, and corollaries in
 *Network Robustness via Global k-cores* (compiled manuscript title: *Network Robustness via Global
 Coreness*) by Palash Dey, Suman Kalyan Maity, Sourav Medya, and Arlei Silva (`arXiv:2012.10036v1`).

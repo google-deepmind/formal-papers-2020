@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 David Conlon, Cosmin Pohoata, and Dmitriy Zakharov, "Random multilinear maps and the Erdős box
-problem", arXiv:2011.09024 (v3), https://arxiv.org/abs/2011.09024. Original paper copyright (c)
+problem", arXiv:2011.09024 (v2), https://arxiv.org/abs/2011.09024. Original paper copyright (c)
 2020 D. Conlon, C. Pohoata, and D. Zakharov, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -13,11 +13,11 @@ public import PaperLib.Combinatorics.HypergraphRegularity.SparseEnumeration
 public import Papers.arxiv_2011_09024.MainTheorem
 
 /-!
-# Optimal Enumeration of Box-Free Uniform Hypergraphs (`arXiv:2011.09024v3`)
+# Optimal Enumeration of Box-Free Uniform Hypergraphs (`arXiv:2011.09024v2`)
 
 Formalization of Corollary 2 (Section 1) of David Conlon, Cosmin Pohoata, and
 Dmitriy Zakharov, *Random multilinear maps and the Erdős box problem*
-(`pohoata2021_v3.tex`, `arXiv:2011.09024v3`):
+(`pohoata2021_v3.tex`, `arXiv:2011.09024v2`):
 
 1. **Exact maximum `d`-density of the box hypergraph `K^{(d)}_{2, …, 2}`**:
    - `two_le_card_boxHypergraph_edges`: `2 ≤ #(boxHypergraph d).edges` for `d ≥ 2`.
@@ -55,7 +55,7 @@ Dmitriy Zakharov, *Random multilinear maps and the Erdős box problem*
 
 ## Source correspondence
 
-- `pohoata2021_v3.tex` (`arXiv:2011.09024v3`):
+- `pohoata2021_v3.tex` (`arXiv:2011.09024v2`):
   - Section 1 (`lines 197–202`, Corollary 2): `two_le_card_boxHypergraph_edges`,
     `maxUniformDensity_boxHypergraph`, `boxFreeHypergraphs`, `mem_boxFreeHypergraphs_iff`,
     `two_pow_singleTuranNumber_le_card_boxFreeHypergraphs`,

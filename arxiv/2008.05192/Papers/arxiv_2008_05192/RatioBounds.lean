@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Matthieu Rosenfeld, "Lower-bounds on the
-   growth of power-free languages over large alphabets", arXiv:2008.05192 (v1),
+   growth of power-free languages over large alphabets", arXiv:2008.05192 (v2),
    https://arxiv.org/abs/2008.05192. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -64,7 +64,7 @@ all proved under standard Lean axioms:
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2008.05192v1`):
+Corresponds to `main.tex` (`arXiv:2008.05192v2`):
 - Section 1 (extended threshold ordering and monotonicity, lines 79–84) — `PowerThreshold`,
   `alphaExt`, `alphaExt_monotone`.
 - Section 1 (eqs. `(3)`–`(4)`, lines 85–90) — `small_variation_of_shurConjecture`,
@@ -76,7 +76,7 @@ Corresponds to `main.tex` (`arXiv:2008.05192v1`):
 
 ## Formalization notes
 
-- Section 1 (`main.tex` line 84, `arXiv:2008.05192v1`) states that `α(k, x)` is a decreasing
+- Section 1 (`main.tex` line 84, `arXiv:2008.05192v2`) states that `α(k, x)` is a decreasing
   function of `x` under the extended order on `PowerThreshold`. In fact `alphaExt k` is
   monotone (`alphaExt_monotone`), and at `k = 6` we have `alphaExt 6 (exact (6 / 5)) ≤ 1 < 2 ≤
   alphaExt 6 (exact (3 / 2))` (`not_antitone_alphaExt_six`, `not_strictAnti_alphaExt_six`).

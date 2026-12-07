@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2005.00348"
     source_category: "arxiv"
     arxiv: "2005.00348"
-    arxiv_version: "v1"
+    arxiv_version: "v6"
     submitted_date: "2020-04-29"
     updated_date: "2020-06-03"
     doi: "10.13140/RG.2.2.11756.31363"

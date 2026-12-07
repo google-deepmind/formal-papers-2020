@@ -32,9 +32,9 @@ Section 3 (`main.tex:574-601`) of `arXiv:2011.13420`:
   `graphEdgeExpect` equals the universal tree function `treeLocalExpect p d k β γ`
   (`C_T(θ)`, `main.tex:588-589`).
 - Uniform $T$-typical energy approximation (`abs_qaoaEnergy_sub_treeLocalExpect_le`,
-  `eq:universalbndctnb`), anglewise uniformity (`abs_qaoaEnergy_sub_lt_of_isTTypical`,
-  `eq:gonetwotheta`), and maximum-energy uniformity (`abs_maxQaoaEnergy_sub_lt_of_isTTypical`,
-  `eq:uniform_bound2`, `main.tex:585-601`).
+  `main.tex:585-587`), anglewise uniformity (`abs_qaoaEnergy_sub_lt_of_isTTypical`,
+  `main.tex:597`), and maximum-energy uniformity (`abs_maxQaoaEnergy_sub_lt_of_isTTypical`,
+  `main.tex:593`).
 -/
 
 public section
@@ -1399,7 +1399,7 @@ theorem graphEdgeExpect_eq_treeLocalExpect (p d : ℕ) (hd : 2 ≤ d)
   · rw [huR, hvL, graphEdgeExpect_comm]
   · exact absurd (huR.trans hvR.symm) hne
 
-/-- Universal tree approximation bound (`eq:universalbndctnb`, `main.tex:585-587`):
+/-- Universal tree approximation bound (`main.tex:585-587`):
 for any $d$-regular graph `G` (`d ≥ 2`),
 `|E_G(β, γ) - (nd / 2) * C_T(β, γ)| ≤ n_{T_{p,d}}(G)`. -/
 theorem abs_qaoaEnergy_sub_treeLocalExpect_le (p d : ℕ) (hd : 2 ≤ d)
@@ -1452,8 +1452,8 @@ theorem abs_qaoaEnergy_sub_treeLocalExpect_le (p d : ℕ) (hd : 2 ≤ d)
     _ = (nonTreeEdgeCount G p d : ℝ) := by
         rw [Finset.sum_const, nsmul_eq_mul, mul_one, nonTreeEdgeCount_eq_card]
 
-/-- Anglewise uniformity between any two $d$-regular graphs `G₁, G₂` (`eq:gonetwotheta`,
-`main.tex:597`): `|E_{G₁}(β, γ) - E_{G₂}(β, γ)| ≤ n_T(G₁) + n_T(G₂)`. -/
+/-- Anglewise uniformity between any two $d$-regular graphs `G₁, G₂` (`main.tex:597`):
+`|E_{G₁}(β, γ) - E_{G₂}(β, γ)| ≤ n_T(G₁) + n_T(G₂)`. -/
 theorem abs_qaoaEnergy_sub_le (p d : ℕ) (hd : 2 ≤ d) {n k : ℕ} [NeZero k]
     (G₁ G₂ : SimpleGraph (Fin n)) (hreg₁ : IsDRegular G₁ d) (hreg₂ : IsDRegular G₂ d)
     (β : Fin p → ZMod k → ℝ) (γ : Fin p → ℝ) :
@@ -1466,8 +1466,8 @@ theorem abs_qaoaEnergy_sub_le (p d : ℕ) (hd : 2 ≤ d) {n k : ℕ} [NeZero k]
   rw [abs_sub_comm (((n * d : ℝ) / 2) * treeLocalExpect p d k β γ)] at htri
   linarith
 
-/-- Anglewise uniformity for two $T$-typical $d$-regular graphs (`eq:gonetwotheta`,
-`main.tex:597`): `|E_{G₁}(β, γ) - E_{G₂}(β, γ)| < 2 n^B`. -/
+/-- Anglewise uniformity for two $T$-typical $d$-regular graphs (`main.tex:597`):
+`|E_{G₁}(β, γ) - E_{G₂}(β, γ)| < 2 n^B`. -/
 theorem abs_qaoaEnergy_sub_lt_of_isTTypical (p d : ℕ) (hd : 2 ≤ d) {n k : ℕ} [NeZero k]
     (B : ℝ) (G₁ G₂ : SimpleGraph (Fin n)) (hreg₁ : IsDRegular G₁ d) (hreg₂ : IsDRegular G₂ d)
     (htyp₁ : IsTTypical G₁ p d B) (htyp₂ : IsTTypical G₂ p d B)
@@ -1476,8 +1476,8 @@ theorem abs_qaoaEnergy_sub_lt_of_isTTypical (p d : ℕ) (hd : 2 ≤ d) {n k : �
   linarith [abs_qaoaEnergy_sub_le p d hd G₁ G₂ hreg₁ hreg₂ β γ,
     (isTTypical_iff G₁ p d B).mp htyp₁, (isTTypical_iff G₂ p d B).mp htyp₂]
 
-/-- Maximum-energy uniformity for two $T$-typical $d$-regular graphs (`eq:uniform_bound2`,
-`main.tex:593`): `|max_θ E_{G₁}(θ) - max_θ E_{G₂}(θ)| < 2 n^B`. -/
+/-- Maximum-energy uniformity for two $T$-typical $d$-regular graphs (`main.tex:593`):
+`|max_θ E_{G₁}(θ) - max_θ E_{G₂}(θ)| < 2 n^B`. -/
 theorem abs_maxQaoaEnergy_sub_lt_of_isTTypical (p d : ℕ) (hd : 2 ≤ d) {n k : ℕ} [NeZero k]
     (B : ℝ) (G₁ G₂ : SimpleGraph (Fin n)) (hreg₁ : IsDRegular G₁ d) (hreg₂ : IsDRegular G₂ d)
     (htyp₁ : IsTTypical G₁ p d B) (htyp₂ : IsTTypical G₂ p d B) :

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 David Conlon, Cosmin Pohoata, and Dmitriy Zakharov, "Random multilinear maps and the Erdős box
-problem", arXiv:2011.09024 (v3), https://arxiv.org/abs/2011.09024. Original paper copyright (c)
+problem", arXiv:2011.09024 (v2), https://arxiv.org/abs/2011.09024. Original paper copyright (c)
 2020 D. Conlon, C. Pohoata, and D. Zakharov, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,11 +20,11 @@ import Papers.arxiv_2011_09024.AffineLines
 import Papers.arxiv_2011_09024.LinearAlgebra
 
 /-!
-# Random Multilinear Hypergraph Construction and Expectations (`arXiv:2011.09024v3`)
+# Random Multilinear Hypergraph Construction and Expectations (`arXiv:2011.09024v2`)
 
 Formalization of the hypergraph construction and first-moment computations from Section 2.2
 ("Proof of Theorem 2") of David Conlon, Cosmin Pohoata, and Dmitriy Zakharov, *Random multilinear
-maps and the Erdős box problem* (`pohoata2021_v3.tex`, `arXiv:2011.09024v3`):
+maps and the Erdős box problem* (`pohoata2021_v3.tex`, `arXiv:2011.09024v2`):
 
 1. **Canonical hypergraph constructions and box-freeness**:
    - `boxHypergraph` (`K^{(d)}_{2, …, 2}`), `edgeTuples` (`ℰ(T)`), `boxTuples` (`ℱ(T)`),
@@ -49,7 +49,7 @@ maps and the Erdős box problem* (`pohoata2021_v3.tex`, `arXiv:2011.09024v3`):
 
 ## Source correspondence
 
-- `pohoata2021_v3.tex` (`arXiv:2011.09024v3`):
+- `pohoata2021_v3.tex` (`arXiv:2011.09024v2`):
   - Section 2.2 (`lines 253–261`, Claim 2): `edgeTuples`, `multilinearHypergraph`,
     `expect_card_edgeTuples`.
   - Section 2.2 (`lines 263–284`, Claim 3): `boxTuples`, `expect_card_boxTuples`.

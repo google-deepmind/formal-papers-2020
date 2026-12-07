@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Grigorii Trofimiuk, Peter Trifonov, "Window
-   Processing of Binary Polarization Kernels", arXiv:2010.07884 (v2),
+   Processing of Binary Polarization Kernels", arXiv:2010.07884 (v3),
    https://arxiv.org/abs/2010.07884. Original paper copyright (c) 2020-2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 # Worked Examples of Window Processing (Sections III–V & Figure 2)
 
 Formalization of all five worked examples and Figure 2 of Grigorii Trofimiuk and Peter Trifonov,
-*"Window Processing of Binary Polarization Kernels"* (`arXiv:2010.07884v2`), under standard Lean
+*"Window Processing of Binary Polarization Kernels"* (`arXiv:2010.07884v3`), under standard Lean
 axioms.
 
 ## Main declarations
@@ -53,7 +53,7 @@ axioms.
 
 ## Source correspondence
 
-In `arXiv:2010.07884v2`:
+In `arXiv:2010.07884v3`:
 - Section III-B (Eq. (15)): Example 1.
 - Section IV-C: Example 2 and Figure 2.
 - Section IV-D: Example 3.

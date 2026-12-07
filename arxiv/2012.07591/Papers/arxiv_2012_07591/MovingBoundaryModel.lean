@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Surendra Nepal, Robert Meyer, Nils Hendrik
    Kröger, Toyohiko Aiki, Adrian Muntean, Yosief Wondmagegne, Ulrich Giese, "A moving boundary
    approach of capturing diffusants penetration into rubber: FEM approximation and comparison
-   with laboratory measurements", arXiv:2012.07591, https://arxiv.org/abs/2012.07591. Original
+   with laboratory measurements", arXiv:2012.07591v1, https://arxiv.org/abs/2012.07591. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -34,14 +34,18 @@ penetration into rubber and its non-dimensionalization:
 1. **Moving domains**: the diffusant-penetrated region `Ω₁(t) = (0, s(t))`, the diffusant-free
    region `Ω₂(t) = (s(t), ℓ)`, the non-cylindrical open space-time domain
    `Q_s(T) = {(t, x) | t ∈ (0, T), x ∈ (0, s(t))}`, and its closure `closedMovingDomain s T`.
-2. **Dimensional moving-boundary PDE system**: 1D diffusion equation with constant diffusivity
-   `D > 0`, left Robin/Henry absorption boundary condition (`β`, `H`, `b`), right Rankine–Hugoniot
-   mass-conservation condition at `x = s(t)`, kinetic interface ODE (`a₀`, `σ`), and initial
-   conditions `(m₀, s₀)`.
-3. **Non-dimensionalization**: Biot number `Bi = β x_ref / D`, Thiele modulus (second Damköhler
-   number) `A₀ = (x_ref / D) m_ref a₀`, dimensionless time `T* = T D / x_ref²`, rescaled field
-   `u(τ, z)` and front `h(τ)`, and the exact equivalence theorem between dimensional and
-   dimensionless solutions.
+2. **Dimensional moving-boundary PDE system (Eq. (1)–(6), `template.tex:274-318`)**: 1D diffusion
+   equation Eq. (1) (`template.tex:274-275`) with constant diffusivity `D > 0`, left Robin/Henry
+   absorption condition Eq. (2) (`template.tex:298-299`, `β`, `H`, `b`), right Rankine–Hugoniot
+   mass-conservation condition Eq. (3) (`template.tex:305-306`) at `x = s(t)`, kinetic interface
+   ODE Eq. (4) (`template.tex:310-311`, `a₀`, `σ`), and initial conditions Eq. (5)–(6)
+   (`template.tex:315-318`, `m₀`, `s₀`).
+3. **Non-dimensionalization (Eq. (7)–(15), `template.tex:325-349`)**: Biot number
+   `Bi = β x_ref / D` (Eq. (11), `template.tex:340`), Thiele modulus (second Damköhler number)
+   `A₀ = (x_ref / D) m_ref a₀` (Eq. (13), `template.tex:345`), dimensionless time
+   `T* = T D / x_ref²`, rescaled field `u(τ, z)` and front `h(τ)` (Eq. (7), `template.tex:326`),
+   dimensionless PDE Eq. (8)–(10), (12), (14)–(15) (`template.tex:332-349`), and the exact
+   equivalence theorem between dimensional and dimensionless solutions.
 
 ## Main declarations
 - `Papers.arxiv_2012_07591.penetratedRegion`
@@ -61,7 +65,7 @@ penetration into rubber and its non-dimensionalization:
 - `Papers.arxiv_2012_07591.rescaleConc_init_eq_one`
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -77,13 +81,13 @@ def penetratedRegion (s : ℝ → ℝ) (t : ℝ) : Set ℝ :=
 
 /-- Definitional expansion of `penetratedRegion`. -/
 theorem penetratedRegion_def (s : ℝ → ℝ) (t : ℝ) :
-    penetratedRegion s t = Set.Ioo 0 (s t) :=
+    penetratedRegion s t = Set.Ioo 0 (s t) := by
   rfl
 
-@[simp, grind =]
+@[grind =]
 theorem mem_penetratedRegion_iff {s : ℝ → ℝ} {t x : ℝ} :
-    x ∈ penetratedRegion s t ↔ 0 < x ∧ x < s t :=
-  Iff.rfl
+    x ∈ penetratedRegion s t ↔ 0 < x ∧ x < s t := by
+  exact Iff.rfl
 
 /-- Diffusant-free spatial region `Ω₂(t) = (s(t), ℓ)` in a sample of length `ℓ` at time `t`. -/
 def diffusantFreeRegion (s : ℝ → ℝ) (ℓ t : ℝ) : Set ℝ :=
@@ -91,13 +95,13 @@ def diffusantFreeRegion (s : ℝ → ℝ) (ℓ t : ℝ) : Set ℝ :=
 
 /-- Definitional expansion of `diffusantFreeRegion`. -/
 theorem diffusantFreeRegion_def (s : ℝ → ℝ) (ℓ t : ℝ) :
-    diffusantFreeRegion s ℓ t = Set.Ioo (s t) ℓ :=
+    diffusantFreeRegion s ℓ t = Set.Ioo (s t) ℓ := by
   rfl
 
-@[simp, grind =]
+@[grind =]
 theorem mem_diffusantFreeRegion_iff {s : ℝ → ℝ} {ℓ t x : ℝ} :
-    x ∈ diffusantFreeRegion s ℓ t ↔ s t < x ∧ x < ℓ :=
-  Iff.rfl
+    x ∈ diffusantFreeRegion s ℓ t ↔ s t < x ∧ x < ℓ := by
+  exact Iff.rfl
 
 /-- The diffusant-penetrated region `Ω₁(t)` and diffusant-free region `Ω₂(t)` are disjoint. -/
 theorem disjoint_penetratedRegion_diffusantFreeRegion (s : ℝ → ℝ) (ℓ t : ℝ) :
@@ -114,13 +118,13 @@ def movingDomain (s : ℝ → ℝ) (T : ℝ) : Set (ℝ × ℝ) :=
 
 /-- Definitional expansion of `movingDomain`. -/
 theorem movingDomain_def (s : ℝ → ℝ) (T : ℝ) :
-    movingDomain s T = {p | p.1 ∈ Set.Ioo 0 T ∧ p.2 ∈ Set.Ioo 0 (s p.1)} :=
+    movingDomain s T = {p | p.1 ∈ Set.Ioo 0 T ∧ p.2 ∈ Set.Ioo 0 (s p.1)} := by
   rfl
 
-@[simp, grind =]
+@[grind =]
 theorem mem_movingDomain_iff {s : ℝ → ℝ} {T : ℝ} {p : ℝ × ℝ} :
-    p ∈ movingDomain s T ↔ (0 < p.1 ∧ p.1 < T) ∧ (0 < p.2 ∧ p.2 < s p.1) :=
-  Iff.rfl
+    p ∈ movingDomain s T ↔ (0 < p.1 ∧ p.1 < T) ∧ (0 < p.2 ∧ p.2 < s p.1) := by
+  exact Iff.rfl
 
 /-- Closed space-time domain `{(t, x) | t ∈ [0, T] ∧ x ∈ [0, s(t)]}`. -/
 def closedMovingDomain (s : ℝ → ℝ) (T : ℝ) : Set (ℝ × ℝ) :=
@@ -128,13 +132,13 @@ def closedMovingDomain (s : ℝ → ℝ) (T : ℝ) : Set (ℝ × ℝ) :=
 
 /-- Definitional expansion of `closedMovingDomain`. -/
 theorem closedMovingDomain_def (s : ℝ → ℝ) (T : ℝ) :
-    closedMovingDomain s T = {p | p.1 ∈ Set.Icc 0 T ∧ p.2 ∈ Set.Icc 0 (s p.1)} :=
+    closedMovingDomain s T = {p | p.1 ∈ Set.Icc 0 T ∧ p.2 ∈ Set.Icc 0 (s p.1)} := by
   rfl
 
-@[simp, grind =]
+@[grind =]
 theorem mem_closedMovingDomain_iff {s : ℝ → ℝ} {T : ℝ} {p : ℝ × ℝ} :
-    p ∈ closedMovingDomain s T ↔ (0 ≤ p.1 ∧ p.1 ≤ T) ∧ (0 ≤ p.2 ∧ p.2 ≤ s p.1) :=
-  Iff.rfl
+    p ∈ closedMovingDomain s T ↔ (0 ≤ p.1 ∧ p.1 ≤ T) ∧ (0 ≤ p.2 ∧ p.2 ≤ s p.1) := by
+  exact Iff.rfl
 
 /-! ### Classical Regularity and Dimensional Moving-Boundary Model -/
 
@@ -163,15 +167,21 @@ theorem isMovingDomainRegular_def (L : ℝ → ℝ) (T : ℝ) (f : ℝ → ℝ �
       (∀ t ∈ Set.Ioo 0 T, DifferentiableOn ℝ (f t) (Set.Icc 0 (L t))) ∧
       (∀ t ∈ Set.Ioo 0 T, ∀ x ∈ Set.Ioo 0 (L t),
         DifferentiableAt ℝ (Function.uncurry f) (t, x) ∧
-        DifferentiableAt ℝ (derivWithin (f t) (Set.Icc 0 (L t))) x)) :=
+        DifferentiableAt ℝ (derivWithin (f t) (Set.Icc 0 (L t))) x)) := by
   rfl
 
-/-- Classical solution predicate for the dimensional one-phase moving-boundary diffusion problem:
-- diffusion equation `∂_t m - D ∂_x² m = 0` in `Q_s(T)`,
-- left Robin/Henry inflow boundary condition `-D ∂_x m(t, 0) = β (b(t) - H m(t, 0))`,
-- right Rankine–Hugoniot mass conservation `-D ∂_x m(t, s(t)) = s'(t) m(t, s(t))`,
-- kinetic moving-front ODE `s'(t) = a₀ (m(t, s(t)) - σ(s(t)))`,
-- initial conditions `m(0, x) = m₀(x)` on `[0, s(0)]` and `s(0) = s₀`. -/
+/-- Classical solution predicate for the dimensional one-phase moving-boundary diffusion problem
+Eq. (1)–(6) (`template.tex:274-318`):
+- diffusion equation `∂_t m - D ∂_x² m = 0` in `Q_s(T)` (Eq. (1), `template.tex:274-275`),
+- left Robin/Henry inflow condition `-D ∂_x m(t, 0) = β (b(t) - H m(t, 0))` (Eq. (2),
+  `template.tex:298-299`),
+- right Rankine–Hugoniot mass conservation `-D ∂_x m(t, s(t)) = s'(t) m(t, s(t))` (Eq. (3),
+  `template.tex:305-306`),
+- kinetic moving-front ODE `s'(t) = a₀ (m(t, s(t)) - σ(s(t)))` (Eq. (4), `template.tex:310-311`),
+- initial conditions `m(0, x) = m₀(x)` on `[0, s(0)]` (Eq. (5), `template.tex:316`) and
+  `s(0) = s₀` (Eq. (6), `template.tex:317`, enforcing `0 < s 0` and `0 < s t` on `[0, T]` without
+  baking in a fixed slab upper bound `L`, which would conflict with the `T → ∞` asymptotic regime;
+  finite-slab complements `(s(t), ℓ)` are represented by `diffusantFreeRegion s ℓ t`). -/
 def SolvesDimensionalModel (D β a₀ H s₀ T : ℝ) (b σ m₀ : ℝ → ℝ)
     (m : ℝ → ℝ → ℝ) (s : ℝ → ℝ) : Prop :=
   IsMovingDomainRegular s T m ∧
@@ -202,72 +212,77 @@ theorem solvesDimensionalModel_def (D β a₀ H s₀ T : ℝ) (b σ m₀ : ℝ �
       (∀ t ∈ Set.Ioo 0 T,
         deriv s t = a₀ * (m t (s t) - σ (s t))) ∧
       (∀ x ∈ Set.Icc 0 (s 0), m 0 x = m₀ x) ∧
-      s 0 = s₀) :=
+      s 0 = s₀) := by
   rfl
 
 /-! ### Non-Dimensionalization -/
 
-/-- Mass transfer Biot number `Bi = β x_ref / D`. -/
+/-- Mass transfer Biot number `Bi = β x_ref / D` (Eq. (11), `template.tex:340`). -/
 def biotNumber (β xRef D : ℝ) : ℝ :=
   β * xRef / D
 
 /-- Definitional expansion of `biotNumber`. -/
 theorem biotNumber_def (β xRef D : ℝ) :
-    biotNumber β xRef D = β * xRef / D :=
+    biotNumber β xRef D = β * xRef / D := by
   rfl
 
-/-- Thiele modulus (second Damköhler number) `A₀ = (x_ref / D) m_ref a₀`. -/
+/-- Thiele modulus (second Damköhler number) `A₀ = (x_ref / D) m_ref a₀` (Eq. (13),
+`template.tex:345`). -/
 def thieleModulus (xRef D mRef a₀ : ℝ) : ℝ :=
   (xRef / D) * mRef * a₀
 
 /-- Definitional expansion of `thieleModulus`. -/
 theorem thieleModulus_def (xRef D mRef a₀ : ℝ) :
-    thieleModulus xRef D mRef a₀ = (xRef / D) * mRef * a₀ :=
+    thieleModulus xRef D mRef a₀ = (xRef / D) * mRef * a₀ := by
   rfl
 
-/-- Dimensionless observation time `T* = T D / x_ref²`. -/
+/-- Dimensionless observation time `T* = T D / x_ref²` (Eq. (7), `template.tex:326`). -/
 def dimensionlessTime (T D xRef : ℝ) : ℝ :=
   T * D / xRef ^ 2
 
 /-- Definitional expansion of `dimensionlessTime`. -/
 theorem dimensionlessTime_def (T D xRef : ℝ) :
-    dimensionlessTime T D xRef = T * D / xRef ^ 2 :=
+    dimensionlessTime T D xRef = T * D / xRef ^ 2 := by
   rfl
 
-/-- Dimensionless diffusant concentration `u(τ, z) = m(x_ref² τ / D, x_ref z) / m_ref`. -/
+/-- Dimensionless diffusant concentration `u(τ, z) = m(x_ref² τ / D, x_ref z) / m_ref`
+(Eq. (7), `template.tex:326`). -/
 def rescaleConc (m : ℝ → ℝ → ℝ) (xRef D mRef : ℝ) (τ z : ℝ) : ℝ :=
   m (xRef ^ 2 / D * τ) (xRef * z) / mRef
 
 /-- Definitional expansion of `rescaleConc`. -/
 theorem rescaleConc_def (m : ℝ → ℝ → ℝ) (xRef D mRef : ℝ) (τ z : ℝ) :
-    rescaleConc m xRef D mRef τ z = m (xRef ^ 2 / D * τ) (xRef * z) / mRef :=
+    rescaleConc m xRef D mRef τ z = m (xRef ^ 2 / D * τ) (xRef * z) / mRef := by
   rfl
 
 @[simp, grind =]
 theorem rescaleConc_apply (m : ℝ → ℝ → ℝ) (xRef D mRef : ℝ) (τ z : ℝ) :
-    rescaleConc m xRef D mRef τ z = m (xRef ^ 2 / D * τ) (xRef * z) / mRef :=
+    rescaleConc m xRef D mRef τ z = m (xRef ^ 2 / D * τ) (xRef * z) / mRef := by
   rfl
 
-/-- Dimensionless moving front `h(τ) = s(x_ref² τ / D) / x_ref`. -/
+/-- Dimensionless moving front `h(τ) = s(x_ref² τ / D) / x_ref` (Eq. (7),
+`template.tex:326`). -/
 def rescaleFront (s : ℝ → ℝ) (xRef D : ℝ) (τ : ℝ) : ℝ :=
   s (xRef ^ 2 / D * τ) / xRef
 
 /-- Definitional expansion of `rescaleFront`. -/
 theorem rescaleFront_def (s : ℝ → ℝ) (xRef D : ℝ) (τ : ℝ) :
-    rescaleFront s xRef D τ = s (xRef ^ 2 / D * τ) / xRef :=
+    rescaleFront s xRef D τ = s (xRef ^ 2 / D * τ) / xRef := by
   rfl
 
 @[simp, grind =]
 theorem rescaleFront_apply (s : ℝ → ℝ) (xRef D : ℝ) (τ : ℝ) :
-    rescaleFront s xRef D τ = s (xRef ^ 2 / D * τ) / xRef :=
+    rescaleFront s xRef D τ = s (xRef ^ 2 / D * τ) / xRef := by
   rfl
 
-/-- Classical solution predicate for the dimensionless moving-boundary problem on `Q_h(T*)`:
-- diffusion equation `∂_τ u - ∂_z² u = 0` in `Q_h(T*)`,
-- left Robin condition `-∂_z u(τ, 0) = Bi (bDim(τ) - H u(τ, 0))`,
-- right Stefan condition `-∂_z u(τ, h(τ)) = h'(τ) u(τ, h(τ))`,
-- kinetic ODE `h'(τ) = A₀ (u(τ, h(τ)) - σDim(h(τ)))`,
-- initial conditions `u(0, z) = u₀(z)` on `[0, h(0)]` and `h(0) = h₀`. -/
+/-- Classical solution predicate for the dimensionless moving-boundary problem on `Q_h(T*)`
+(Eq. (8)–(10), (12), (14)–(15), `template.tex:332-349`):
+- diffusion equation `∂_τ u - ∂_z² u = 0` in `Q_h(T*)` (Eq. (8), `template.tex:332-333`),
+- left Robin condition `-∂_z u(τ, 0) = Bi (bDim(τ) - H u(τ, 0))` (Eq. (9), `template.tex:337`),
+- right Stefan condition `-∂_z u(τ, h(τ)) = h'(τ) u(τ, h(τ))` (Eq. (10), `template.tex:338`),
+- kinetic ODE `h'(τ) = A₀ (u(τ, h(τ)) - σDim(h(τ)))` (Eq. (12), `template.tex:343`),
+- initial conditions `u(0, z) = u₀(z)` on `[0, h(0)]` (Eq. (14), `template.tex:347`) and
+  `h(0) = h₀` (Eq. (15), `template.tex:348`). -/
 def SolvesDimensionlessModel (Bi A₀ H h₀ Tstar : ℝ) (bDim σDim u₀ : ℝ → ℝ)
     (u : ℝ → ℝ → ℝ) (h : ℝ → ℝ) : Prop :=
   IsMovingDomainRegular h Tstar u ∧
@@ -298,7 +313,7 @@ theorem solvesDimensionlessModel_def (Bi A₀ H h₀ Tstar : ℝ) (bDim σDim u�
       (∀ τ ∈ Set.Ioo 0 Tstar,
         deriv h τ = A₀ * (u τ (h τ) - σDim (h τ))) ∧
       (∀ z ∈ Set.Icc 0 (h 0), u 0 z = u₀ z) ∧
-      h 0 = h₀) :=
+      h 0 = h₀) := by
   rfl
 
 /-! ### Private Rescaling Chain-Rule Helpers -/

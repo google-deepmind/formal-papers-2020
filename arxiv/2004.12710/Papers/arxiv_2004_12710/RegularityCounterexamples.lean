@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andrei Pavlov, Iman Shames, Chris Manzie,
-   "Interior Point Differential Dynamic Programming", arXiv:2004.12710 (v1),
-   https://arxiv.org/abs/2004.12710v1. Original paper copyright (c) 2020 the author(s), licensed
+   "Interior Point Differential Dynamic Programming", arXiv:2004.12710 (v2),
+   https://arxiv.org/abs/2004.12710v2. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -42,7 +42,7 @@ yet produces undamped forward steps with $\|w^+ - w^\star\| = \Theta(\|w - w^\st
 - `Papers.arxiv_2004_12710.counterexample_thm3_requires_C3`
 -/
 
-@[expose] public section
+public section
 
 open Matrix Finset Filter Set
 open scoped BigOperators Topology ContDiff
@@ -53,6 +53,7 @@ open OptimalControlProblem
 
 /-- Scalar perturbation function $\phi(u) = \frac{2}{5} u^2 \sqrt{|u|}$, which is $C^2$ everywhere
 with $\phi'(u) = u \sqrt{|u|}$ and $\phi''(u) = \frac{3}{2} \sqrt{|u|}$ (not $C^3$ at $0$). -/
+@[expose]
 noncomputable def phiC2 (u : ℝ) : ℝ := (2 / 5 : ℝ) * u ^ 2 * Real.sqrt |u|
 
 private lemma hasDerivAt_phiC2 (u : ℝ) : HasDerivAt phiC2 (u * Real.sqrt |u|) u := by
@@ -153,6 +154,7 @@ private lemma contDiff_two_phiC2 : ContDiff ℝ 2 phiC2 := by
 
 /-- $C^2$ (non-$C^3$) 1-stage optimal control problem ($n = m = l = N = 1$) with $f(x, u) = 0$,
 $c(x, u) = -1$, $p(x) = 0$, and $q(x, u) = \frac{1}{2} u^2 + \frac{2}{5} u^2 \sqrt{|u|}$. -/
+@[expose]
 noncomputable def problemC2 : OptimalControlProblem 1 1 1 1 where
   f := fun _ _ _ ↦ 0
   c := fun _ _ _ ↦ -1

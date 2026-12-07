@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2002.07356"
     source_category: "arxiv"
     arxiv: "2002.07356"
+    arxiv_version: "v4"
     submitted_date: "2020-02-17"
     updated_date: "2020-09-08"
     doi: "10.46298/jgcc.2020.12.2.6200"

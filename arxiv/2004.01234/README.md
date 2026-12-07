@@ -1,5 +1,7 @@
 # Formalization of *The Ergodic Theorem for Random Walks on Finite Quantum Groups* (`arXiv:2004.01234v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This package contains a Lean 4 formalization of J. P. McCarthy's paper *"The Ergodic Theorem for
 Random Walks on Finite Quantum Groups"* (`arXiv:2004.01234v2`, *Communications in Algebra*, 49:9,
 2021, 3850–3871), organized across 11 modules under `Papers/arxiv_2004_01234/` inside

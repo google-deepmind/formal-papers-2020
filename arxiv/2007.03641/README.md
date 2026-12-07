@@ -1,7 +1,9 @@
 # Formalization of *One-Bit Compressed Sensing via One-Shot Hard Thresholding*
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Jie Shen, *One-Bit Compressed Sensing via One-Shot Hard Thresholding*
-(`arXiv:2007.03641v1`), built on `Mathlib` and `PaperLib` under standard Lean axioms
+(`arXiv:2007.03641v2`), built on `Mathlib` and `PaperLib` under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
@@ -9,7 +11,7 @@ Lean 4 formalization of Jie Shen, *One-Bit Compressed Sensing via One-Shot Hard 
 - **Title**: *One-Bit Compressed Sensing via One-Shot Hard Thresholding*
 - **Author(s)**: Jie Shen
 - **Copyright**: Copyright © 2020 Jie Shen (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2007.03641 (`arXiv:2007.03641v1`); arXiv cs.LG (2020)
+- **Source**: https://arxiv.org/abs/2007.03641 (`arXiv:2007.03641v2`); arXiv cs.LG (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -64,7 +66,7 @@ Lean 4 formalization of Jie Shen, *One-Bit Compressed Sensing via One-Shot Hard 
 
 ## Theorem-to-Declaration Index
 
-| Source Item (`content.tex`, `arXiv:2007.03641v1`) | Lean Declaration (`Papers.arxiv_2007_03641`) |
+| Source Item (`content.tex`, `arXiv:2007.03641v2`) | Lean Declaration (`Papers.arxiv_2007_03641`) |
 |---|---|
 | Program (2.2) & $\mathcal{H}_k$ (`content.tex:66-74`) | `IsFeasible`, `IsGlobalOpt`, `hardThreshold`, `norm_sub_hardThreshold_le` |
 | Proposition 2.1 (`prop:xhat solution`, `content.tex:76-81`) | `isGlobalOpt_oneShotEstimator` |
@@ -84,7 +86,7 @@ Lean 4 formalization of Jie Shen, *One-Bit Compressed Sensing via One-Shot Hard 
 ## Formalization Notes
 
 This document records mathematical discrepancies found in the compiled source of Jie Shen,
-*One-Bit Compressed Sensing via One-Shot Hard Thresholding* (`arXiv:2007.03641v1`), together with
+*One-Bit Compressed Sensing via One-Shot Hard Thresholding* (`arXiv:2007.03641v2`), together with
 formal counterexamples (under standard Lean axioms) and sharp repairs proved in
 `Papers.arxiv_2007_03641`.
 
@@ -92,7 +94,7 @@ formal counterexamples (under standard Lean axioms) and sharp repairs proved in
 
 - **Source location**: `content.tex:352-358`
   (`thm:sparse approx misspec`), proof at `content.tex:580-586` (and the analogous display
-  `eq:bound` at `content.tex:188`), `arXiv:2007.03641v1`.
+  `eq:bound` at `content.tex:188`), `arXiv:2007.03641v2`.
 - **Literal statement**: Under the assumptions of Theorem 3.1 with $k < s$ and
   $z = \mathcal{H}_k(\bar{x}) / \|\mathcal{H}_k(\bar{x})\|_2$, the theorem states that with
   probability at least $1 - d^{-10}$,
@@ -126,7 +128,7 @@ formal counterexamples (under standard Lean axioms) and sharp repairs proved in
 ### 2. Missing Sample-Size Condition in Theorem 4.5 (Norm Estimation)
 
 - **Source location**: `content.tex:307-321` (`thm:norm`), proof at
-  `content.tex:622-629`, `arXiv:2007.03641v1`.
+  `content.tex:622-629`, `arXiv:2007.03641v2`.
 - **Literal statement**: Under Model (4.2) and assumptions (A1)–(A4) with $\|\bar{x}\|_2 \le R$,
   $\|\bar{x}\|_0 = s$, and $k \ge s + 1$, writing
   $\hat{x}' = (x_0; t_0) / \sqrt{\|x_0\|_2^2 + t_0^2}$, the theorem claims—without any lower bound

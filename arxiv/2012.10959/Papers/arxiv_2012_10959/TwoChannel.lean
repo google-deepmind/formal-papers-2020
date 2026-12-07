@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jiaqing Jiang, Kun Wang, Xin Wang,
    "Physical Implementability of Linear Maps and Its Application in Error Mitigation",
-   arXiv:2012.10959 (v1), https://arxiv.org/abs/2012.10959v1, DOI:
+   arXiv:2012.10959 (v2), https://arxiv.org/abs/2012.10959v2, DOI:
    https://doi.org/10.22331/q-2021-12-07-600. Original paper copyright (c) 2020 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -21,7 +21,7 @@ import PaperLib.InformationTheory.QuantumEntropy.Gibbs
 Section 3.2 (Lemma 2, Theorem 3, primal/dual SDPs, Lemma 4) and Appendix B (inequality-to-equality
 dual reduction) of Jiaqing Jiang, Kun Wang, and Xin Wang,
 *"Physical Implementability of Linear Maps and Its Application in Error Mitigation"*
-(`arXiv:2012.10959v1`).
+(`arXiv:2012.10959v2`).
 
 ## Main declarations
 

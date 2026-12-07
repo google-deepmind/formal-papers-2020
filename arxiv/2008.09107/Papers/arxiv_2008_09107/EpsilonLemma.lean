@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Attila Joó, "Greedoids from flames",
-   arXiv:2008.09107 (v1), https://arxiv.org/abs/2008.09107v1. Original paper copyright (c) 2020
+   arXiv:2008.09107 (v3), https://arxiv.org/abs/2008.09107v3. Original paper copyright (c) 2020
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -17,7 +17,7 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 # Fractional Polygammoid Augmentation Lemma
 
 Formalization of the fractional coloop/polygammoid augmentation lemma in Section 4 of Attila Joó's
-paper *Greedoids from flames* (`arXiv:2008.09107v1`):
+paper *Greedoids from flames* (`arXiv:2008.09107v3`):
 * `epsilon_lemma_forall_le`: uniform `ε'`-interval characterization of
   `polygammoid (y + Assignment.single e ε') r v` for all `0 ≤ ε' ≤ ε` when
   `flowConn y r u < flowConn x r u` for some `u ≠ r`.
@@ -25,7 +25,7 @@ paper *Greedoids from flames* (`arXiv:2008.09107v1`):
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2008.09107v1`), Section 4
+Corresponds to `main.tex` (`arXiv:2008.09107v3`), Section 4
 (, lines 363–392).
 
 ## Formalization Notes

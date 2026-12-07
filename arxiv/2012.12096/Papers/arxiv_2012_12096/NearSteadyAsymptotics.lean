@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Baruch Meerson, Pavel Sasorov, "Persistent
-   fluctuations of the swarm size of Brownian bees", arXiv:2012.12096 (v1),
-   https://arxiv.org/abs/2012.12096v1, DOI: https://doi.org/10.1103/PhysRevE.103.032140. Original
+   fluctuations of the swarm size of Brownian bees", arXiv:2012.12096 (v3),
+   https://arxiv.org/abs/2012.12096v3, DOI: https://doi.org/10.1103/PhysRevE.103.032140. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -12,37 +12,45 @@ module
 -/
 
 public import Papers.arxiv_2012_12096.Defs
-public import Papers.arxiv_2012_12096.SteadyState
 public import PaperLib.Analysis.SpecialFunctions.SineIntegral
+import Papers.arxiv_2012_12096.SteadyState
+import Papers.arxiv_2012_12096.NumericalBounds
+import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # Near-Steady Asymptotics and Radial Helmholtz Green's Function in $d$ Dimensions
 
-Formalization of Section III.A (, Eqs. (`\ref{wnlineartheory}`),
-(`\ref{LTP}`)--(`\ref{alpha3}`)) of Baruch Meerson and Pavel Sasorov, *Persistent fluctuations of
-the swarm size of Brownian bees* (`arXiv:2012.12096v1`, Phys. Rev. E 103, 032140, 2021).
+Formalization of Section III.A (Eqs. (9),
+(41)--(58)) of Baruch Meerson and Pavel Sasorov, *Persistent fluctuations of
+the swarm size of Brownian bees* (`arXiv:2012.12096v3`, Phys. Rev. E 103, 032140, 2021).
 
 ## Main declarations
 
+* `radialLaplacian_nearSteady_expansion_P`, `radialLaplacian_nearSteady_expansion_Q`,
+  `nearSteady_momentum_hierarchy_of_expansion`, `nearSteady_density_hierarchy_of_expansion`:
+  Perturbative $\sqrt{\lambda}$-expansion of Eqs. (27)--(28) via
+  (41)--(42) deriving Eqs. (43)--(46).
 * `besselProfile_wronskian`, `besselSecondProfile_besselSteadyRadius_pos`: Wronskian
   $F(r)G'(r) - F'(r)G(r) = 2/(\pi r^{d-1})$ and positivity $G(\ell_0(d)) > 0$.
 * `radialHelmholtzGreenIntegral`, `radialLaplacian_radialHelmholtzGreenIntegral_add_self`,
   `radialLaplacian_nearSteadyP1_add_self`, `radialLaplacian_nearSteadyQ1_add_self`: Green's
-  function operator solving $\nabla_r^2 u + u = h$ (Eqs. `\ref{eqP1}`--`\ref{G}`).
+  function operator solving $\nabla_r^2 u + u = h$ (Eqs. (45)--(51)).
 * `nearSteady_zero_coincidence_iff`, `nearSteadyAmplitudeSq_pos`, `nearSteadyCurvature_pos`,
   `nearSteady_rate_quadratic`: Subleading zero-coincidence equivalence and quadratic rate
-  $\lambda = \alpha_d(\ell - \ell_0)^2$ (Eqs. `\ref{wnlineartheory}`, `\ref{p0d}`, `\ref{alphad}`).
+  $\lambda = \alpha_d(\ell - \ell_0)^2$ (Eqs. (9), (52), (57)).
 * `nearSteadyAmplitudeSq_one`, `nearSteadyCurvature_one`, `three_mul_sineIntegral_pi_sub_pos`,
-  `nearSteadyAmplitudeSq_three`, `nearSteadyCurvature_three`: Explicit $d = 1$ and $d = 3$ values
-  (Eqs. `\ref{p01}`, `\ref{p03}`, `\ref{alpha3}`).
+  `nearSteadyAmplitudeSq_three`, `nearSteadyCurvature_three`, `nearSteadyAmplitudeSq_two_bounds`,
+  `nearSteadyCurvature_two_bounds`, `nearSteadyAmplitudeSq_three_bounds`,
+  `nearSteadyCurvature_three_bounds`: Explicit $d = 1, 3$ formulas and rigorous $d = 2, 3$
+  decimal bounds (Eqs. (53)--(58)).
 
 ## Source correspondence
 
-* `BrownianBees_revision_3.tex`, Sec. I, Eq. (`\ref{wnlineartheory}`).
+* `BrownianBees_revision_3.tex`, Sec. I, Eq. (9).
 * `BrownianBees_revision_3.tex`, Sec. III.A,
-  Eqs. (`\ref{LTP}`)--(`\ref{alpha3}`).
+  Eqs. (41)--(58).
 -/
 
 public section
@@ -52,7 +60,7 @@ namespace Papers.arxiv_2012_12096
 open Real MeasureTheory Filter Set Topology
 
 /-! ### Wronskian and Green's function ODE verification
-(Eqs. `\ref{eqP1}`, `\ref{eqQ1}`, `\ref{solP1}`, `\ref{solQ1}`, `\ref{G}`) -/
+(Eqs. (45), (46), (49), (50), (51)) -/
 
 private lemma hasDerivAt_besselSecondProfile_explicit {d : ℕ} {r : ℝ} (hr : 0 < r) :
     HasDerivAt (besselSecondProfile d)
@@ -188,7 +196,7 @@ theorem besselProfile_wronskian {d : ℕ} (hd : 1 ≤ d) {r : ℝ} (hr : 0 < r) 
   have hν1 : ν + 1 = (d : ℝ) / 2 := by simp [ν]
   have hF : besselProfile d r = Real.besselJ ν r / r ^ ν := by
     rw [besselProfile_def]; simp [hr.ne', ν]
-  have hG : besselSecondProfile d r = Real.besselY ν r / r ^ ν := rfl
+  have hG : besselSecondProfile d r = Real.besselY ν r / r ^ ν := besselSecondProfile_def d r
   have hF' : deriv (besselProfile d) r = -Real.besselJ (ν + 1) r / r ^ ν := by
     rw [deriv_besselProfile hr, hν1]
   have hG' : deriv (besselSecondProfile d) r = -Real.besselY (ν + 1) r / r ^ ν := by
@@ -233,7 +241,7 @@ theorem besselSecondProfile_besselSteadyRadius_ne_zero {d : ℕ} (hd : 1 ≤ d) 
   (besselSecondProfile_besselSteadyRadius_pos hd).ne'
 
 /-- Green's function integral operator solving $\nabla_r^2 u + u = h$ with $u(0) = u'(0) = 0$
-(Eqs. `\ref{solP1}`, `\ref{solQ1}`, `\ref{G}`). -/
+(Eqs. (49), (50), (51)). -/
 @[expose] noncomputable def radialHelmholtzGreenIntegral (d : ℕ) (h : ℝ → ℝ) (r : ℝ) : ℝ :=
   -(Real.pi / 2) * ∫ y in (0 : ℝ)..r,
     y ^ (d - 1) * (besselProfile d r * besselSecondProfile d y -
@@ -515,7 +523,7 @@ private lemma intervalIntegrable_rpow_mul_besselSecondProfile {d : ℕ} (hd : 1 
     refine (continuous_pow (d - 1)).continuousOn.mul ?_
     have hG : EqOn (besselSecondProfile d)
         (fun y : ℝ ↦ Real.besselY ((d : ℝ) / 2 - 1) y / y ^ ((d : ℝ) / 2 - 1)) (Ioc 0 R) :=
-      fun _ _ ↦ rfl
+      fun y _ ↦ besselSecondProfile_def d y
     refine (((contDiffOn_besselY_Ioi _).continuousOn.mono fun _ hy ↦
       (mem_Ioc.mp hy).1).div
       (continuousOn_id.rpow_const fun y hy ↦ Or.inl (mem_Ioc.mp hy).1.ne')
@@ -601,8 +609,8 @@ private lemma intervalIntegrable_rpow_mul_besselSecondProfile {d : ℕ} (hd : 1 
   rw [Real.norm_eq_abs]; exact hC y hy
 
 /-- For any continuous forcing $h$ on $[0, R]$ and $r \in (0, R)$, the Green's function integral
-solves $\nabla_r^2 u(r) + u(r) = h(r)$ (Eqs. `\ref{eqP1}`, `\ref{eqQ1}`, `\ref{solP1}`,
-`\ref{solQ1}`). -/
+solves $\nabla_r^2 u(r) + u(r) = h(r)$ (Eqs. (45), (46), (49),
+(50)). -/
 theorem radialLaplacian_radialHelmholtzGreenIntegral_add_self {d : ℕ} (hd : 1 ≤ d)
     {h : ℝ → ℝ} {R r : ℝ} (hh : ContinuousOn h (Icc 0 R)) (hr : r ∈ Ioo 0 R) :
     radialLaplacian d (radialHelmholtzGreenIntegral d h) r +
@@ -633,7 +641,7 @@ theorem radialLaplacian_radialHelmholtzGreenIntegral_add_self {d : ℕ} (hd : 1 
   have hG_cont_Ioo : ContinuousOn (fun y : ℝ ↦ y ^ (d - 1) * G y * h y) (Ioo 0 R) := by
     refine ((continuous_pow (d - 1)).continuousOn.mul ?_).mul (hh.mono Ioo_subset_Icc_self)
     have hG : EqOn G (fun y : ℝ ↦ Real.besselY ((d : ℝ) / 2 - 1) y / y ^ ((d : ℝ) / 2 - 1))
-        (Ioo 0 R) := fun _ _ ↦ rfl
+        (Ioo 0 R) := fun y _ ↦ besselSecondProfile_def d y
     exact (((contDiffOn_besselY_Ioi _).continuousOn.mono fun _ hy ↦
       (mem_Ioo.mp hy).1).div
       (continuousOn_id.rpow_const fun y hy ↦ Or.inl (mem_Ioo.mp hy).1.ne')
@@ -701,7 +709,7 @@ theorem radialLaplacian_radialHelmholtzGreenIntegral_add_self {d : ℕ} (hd : 1 
     _ = h r := by field_simp [hpi_ne, hr_pow_ne]
 
 /-- Subleading momentum perturbation $P_1$ solves $\nabla_r^2 P_1 + P_1 = -(1 + P_0^2)$
-(Eqs. `\ref{eqP1}`, `\ref{solP1}`). -/
+(Eqs. (45), (49)). -/
 theorem radialLaplacian_nearSteadyP1_add_self {d : ℕ} (hd : 1 ≤ d) {P₀ : ℝ → ℝ} {R r : ℝ}
     (hP₀ : ContinuousOn P₀ (Icc 0 R)) (hr : r ∈ Ioo 0 R) :
     let P₁ := radialHelmholtzGreenIntegral d (fun y ↦ -(1 + P₀ y ^ 2))
@@ -710,7 +718,7 @@ theorem radialLaplacian_nearSteadyP1_add_self {d : ℕ} (hd : 1 ≤ d) {P₀ : �
     (continuousOn_const.add (hP₀.pow 2)).neg hr
 
 /-- Subleading density perturbation $Q_1$ solves $\nabla_r^2 Q_1 + Q_1 = -2 P_0 Q_0$
-(Eqs. `\ref{eqQ1}`, `\ref{solQ1}`). -/
+(Eqs. (46), (50)). -/
 theorem radialLaplacian_nearSteadyQ1_add_self {d : ℕ} (hd : 1 ≤ d) {P₀ Q₀ : ℝ → ℝ} {R r : ℝ}
     (hP₀ : ContinuousOn P₀ (Icc 0 R)) (hQ₀ : ContinuousOn Q₀ (Icc 0 R)) (hr : r ∈ Ioo 0 R) :
     let Q₁ := radialHelmholtzGreenIntegral d (fun y ↦ -2 * P₀ y * Q₀ y)
@@ -719,7 +727,7 @@ theorem radialLaplacian_nearSteadyQ1_add_self {d : ℕ} (hd : 1 ≤ d) {P₀ Q�
     ((continuousOn_const.mul hP₀).mul hQ₀) hr
 
 /-! ### Zero-coincidence condition and near-steady curvature
-(Eqs. `\ref{wnlineartheory}`, `\ref{p0d}`, `\ref{alphad}`) -/
+(Eqs. (9), (52), (57)) -/
 
 /-- Boundary value of `radialHelmholtzGreenIntegral` at $r = \ell_0(d)$ where $F(\ell_0(d)) = 0$. -/
 theorem radialHelmholtzGreenIntegral_besselSteadyRadius {d : ℕ} (hd : 1 ≤ d) (h : ℝ → ℝ) :
@@ -737,7 +745,7 @@ theorem radialHelmholtzGreenIntegral_besselSteadyRadius {d : ℕ} (hd : 1 ≤ d)
     rw [besselProfile_besselSteadyRadius hd]; ring
   rw [hcongr, intervalIntegral.integral_const_mul]; ring
 
-/-- Boundary value $P_1(\ell_0)$ at the steady-state radius (Eq. `\ref{solP1}`). -/
+/-- Boundary value $P_1(\ell_0)$ at the steady-state radius (Eq. (49)). -/
 theorem nearSteadyP1_besselSteadyRadius {d : ℕ} (hd : 1 ≤ d) (P₀ : ℝ → ℝ) :
     radialHelmholtzGreenIntegral d (fun y ↦ -(1 + P₀ y ^ 2)) (besselSteadyRadius d) =
       -(Real.pi / 2) * besselSecondProfile d (besselSteadyRadius d) *
@@ -751,7 +759,7 @@ theorem nearSteadyP1_besselSteadyRadius {d : ℕ} (hd : 1 ≤ d) (P₀ : ℝ →
     intervalIntegral.integral_congr fun _ _ ↦ by ring
   rw [hcongr, intervalIntegral.integral_neg]; ring
 
-/-- Boundary value $Q_1(\ell_0)$ at the steady-state radius (Eq. `\ref{solQ1}`). -/
+/-- Boundary value $Q_1(\ell_0)$ at the steady-state radius (Eq. (50)). -/
 theorem nearSteadyQ1_besselSteadyRadius {d : ℕ} (hd : 1 ≤ d) (P₀ Q₀ : ℝ → ℝ) :
     radialHelmholtzGreenIntegral d (fun y ↦ -2 * P₀ y * Q₀ y) (besselSteadyRadius d) =
       -Real.pi * besselSecondProfile d (besselSteadyRadius d) *
@@ -790,7 +798,7 @@ private lemma integral_rpow_mul_besselProfile_pos {d : ℕ} (hd : 1 ≤ d) :
     (besselJ_half_dim_besselSteadyRadius_pos hd)
 
 /-- Strict positivity $p_0^2 > 0$ of the near-steady squared amplitude for every $d \ge 1$
-(Eq. `\ref{p0d}`). -/
+(Eq. (52)). -/
 theorem nearSteadyAmplitudeSq_pos {d : ℕ} (hd : 1 ≤ d) : 0 < nearSteadyAmplitudeSq d := by
   have hd_pos : (0 : ℝ) < (d : ℝ) / 2 := by
     have : (1 : ℝ) ≤ (d : ℝ) := by exact_mod_cast hd
@@ -801,7 +809,7 @@ theorem nearSteadyAmplitudeSq_pos {d : ℕ} (hd : 1 ≤ d) : 0 < nearSteadyAmpli
       (integral_rpow_mul_besselProfile_cube_pos hd))
 
 /-- Strict positivity $\alpha_d > 0$ of the near-steady rate curvature for every $d \ge 1$
-(Eq. `\ref{alphad}`). -/
+(Eq. (57)). -/
 theorem nearSteadyCurvature_pos {d : ℕ} (hd : 1 ≤ d) : 0 < nearSteadyCurvature d := by
   set ℓ₀ := besselSteadyRadius d
   have hℓ₀ : 0 < ℓ₀ := besselSteadyRadius_pos hd
@@ -817,7 +825,7 @@ theorem nearSteadyCurvature_pos {d : ℕ} (hd : 1 ≤ d) : 0 < nearSteadyCurvatu
       (integral_rpow_mul_besselProfile_cube_pos hd))
 
 /-- Subleading zero-coincidence condition: the first zeros of $P(r)$ and $Q(r)$ coincide to
-subleading order if and only if $p_0^2$ equals `nearSteadyAmplitudeSq d` (Eq. `\ref{p0d}`). -/
+subleading order if and only if $p_0^2$ equals `nearSteadyAmplitudeSq d` (Eq. (52)). -/
 theorem nearSteady_zero_coincidence_iff {d : ℕ} (hd : 1 ≤ d) {p₀ q₀ : ℝ}
     (hp₀ : p₀ ≠ 0) (hq₀ : q₀ ≠ 0) :
     let ℓ₀ := besselSteadyRadius d
@@ -898,7 +906,7 @@ theorem nearSteady_zero_coincidence_iff {d : ℕ} (hd : 1 ≤ d) {p₀ q₀ : �
       (mul_ne_zero (mul_ne_zero hq₀ hκ_ne) hF'_ne), ← hsub0]; ring
 
 /-- Quadratic relation $\lambda = \alpha_d (\ell - \ell_0)^2$ for the near-steady rate function
-(Eqs. `\ref{wnlineartheory}`, `\ref{alphad}`). -/
+(Eqs. (9), (57)). -/
 theorem nearSteady_rate_quadratic {d : ℕ} (hd : 1 ≤ d) {p₀ lam ell : ℝ} (hlam : 0 ≤ lam)
     (hp₀ : p₀ ^ 2 = nearSteadyAmplitudeSq d) :
     let ℓ₀ := besselSteadyRadius d
@@ -984,7 +992,7 @@ theorem nearSteady_rate_quadratic {d : ℕ} (hd : 1 ≤ d) {p₀ lam ell : ℝ} 
     _ = 0 := by rw [hp_mul, sub_self, zero_mul]
 
 /-! ### Explicit evaluations for $d = 1$ and $d = 3$
-(Eqs. `\ref{p01}`, `\ref{p03}`, `\ref{alpha3}`) -/
+(Eqs. (53), (55), (58)) -/
 
 private lemma integral_rpow_mul_besselProfile_one :
     ∫ r in (0 : ℝ)..(besselSteadyRadius 1), r ^ (1 - 1) * besselProfile 1 r =
@@ -1021,7 +1029,7 @@ private lemma integral_rpow_mul_besselProfile_cube_one :
     norm_num
   rw [hcongr, intervalIntegral.integral_const_mul, hftc]; ring
 
-/-- In $d = 1$, $p_0^2 = 3/2$ (Eq. `\ref{p01}`). -/
+/-- In $d = 1$, $p_0^2 = 3/2$ (Eq. (53)). -/
 theorem nearSteadyAmplitudeSq_one : nearSteadyAmplitudeSq 1 = 3 / 2 := by
   rw [nearSteadyAmplitudeSq_def, integral_rpow_mul_besselProfile_one,
     integral_rpow_mul_besselProfile_cube_one]
@@ -1093,7 +1101,7 @@ private lemma integral_sin_cube_div_eq_sineIntegral :
   ring
 
 /-- Positivity $3\,\mathrm{Si}(\pi) - \mathrm{Si}(3\pi) > 0$ ensuring non-vanishing denominators in
-$d = 3$ (Eqs. `\ref{p03}`, `\ref{alpha3}`). -/
+$d = 3$ (Eqs. (55), (58)). -/
 theorem three_mul_sineIntegral_pi_sub_pos :
     0 < 3 * Real.sineIntegral Real.pi - Real.sineIntegral (3 * Real.pi) := by
   have hint : 0 < ∫ r in (0 : ℝ)..Real.pi, (Real.sin r) ^ 3 / r := by
@@ -1157,7 +1165,7 @@ private lemma integral_rpow_mul_besselProfile_cube_three :
       _ = (Real.sqrt (2 / Real.pi)) ^ 3 * ((Real.sin r) ^ 3 / r) := by field_simp [hr0]
   rw [hcongr, intervalIntegral.integral_const_mul, integral_sin_cube_div_eq_sineIntegral]
 
-/-- In $d = 3$, $p_0^2 = \frac{4\pi}{3\,\mathrm{Si}(\pi) - \mathrm{Si}(3\pi)}$ (Eq. `\ref{p03}`). -/
+/-- In $d = 3$, $p_0^2 = \frac{4\pi}{3\,\mathrm{Si}(\pi) - \mathrm{Si}(3\pi)}$ (Eq. (55)). -/
 theorem nearSteadyAmplitudeSq_three :
     nearSteadyAmplitudeSq 3 =
       4 * Real.pi / (3 * Real.sineIntegral Real.pi - Real.sineIntegral (3 * Real.pi)) := by
@@ -1175,7 +1183,7 @@ theorem nearSteadyAmplitudeSq_three :
   field_simp [pi_ne_zero, hsq, hsi]
 
 /-- In $d = 3$, $\alpha_3 = \frac{1}{\pi [3\,\mathrm{Si}(\pi) - \mathrm{Si}(3\pi)]}$
-(Eq. `\ref{alpha3}`). -/
+(Eq. (58)). -/
 theorem nearSteadyCurvature_three :
     nearSteadyCurvature 3 =
       1 / (Real.pi * (3 * Real.sineIntegral Real.pi - Real.sineIntegral (3 * Real.pi))) := by
@@ -1208,6 +1216,283 @@ theorem nearSteadyCurvature_three :
   field_simp [pi_ne_zero, hpi_sq, h2_sq, hsi]
   rw [sq_sqrt two_pos.le, sq_sqrt pi_pos.le]; ring
 
-end Papers.arxiv_2012_12096
+/-! ### Perturbative $\sqrt{\lambda}$-Expansion of Eqs. (27)--(28)
+(Eqs. (41), (42), (43)--(46)) -/
 
+private lemma radialLaplacian_eq_of_eventuallyEq {d : ℕ} {f g : ℝ → ℝ} {r : ℝ}
+    (h : f =ᶠ[𝓝 r] g) : radialLaplacian d f r = radialLaplacian d g r := by
+  rw [radialLaplacian_def, radialLaplacian_def, h.deriv_eq, h.deriv.deriv_eq]
+
+private lemma radialLaplacian_linearComb3 {d : ℕ} (a b c : ℝ) {f g h : ℝ → ℝ} {r : ℝ}
+    (hf1 : ∀ᶠ y in 𝓝 r, DifferentiableAt ℝ f y) (hf2 : DifferentiableAt ℝ (deriv f) r)
+    (hg1 : ∀ᶠ y in 𝓝 r, DifferentiableAt ℝ g y) (hg2 : DifferentiableAt ℝ (deriv g) r)
+    (hh1 : ∀ᶠ y in 𝓝 r, DifferentiableAt ℝ h y) (hh2 : DifferentiableAt ℝ (deriv h) r) :
+    radialLaplacian d (fun y ↦ a * f y + b * g y + c * h y) r =
+      a * radialLaplacian d f r + b * radialLaplacian d g r + c * radialLaplacian d h r := by
+  have hev : deriv (fun y ↦ a * f y + b * g y + c * h y) =ᶠ[𝓝 r]
+      fun y ↦ a * deriv f y + b * deriv g y + c * deriv h y := by
+    filter_upwards [hf1, hg1, hh1] with y hfy hgy hhy
+    exact (((hfy.hasDerivAt.const_mul a).add (hgy.hasDerivAt.const_mul b)).add
+      (hhy.hasDerivAt.const_mul c)).deriv
+  have hd2 : deriv (deriv (fun y ↦ a * f y + b * g y + c * h y)) r =
+      a * deriv (deriv f) r + b * deriv (deriv g) r + c * deriv (deriv h) r := by
+    rw [hev.deriv_eq]
+    exact (((hf2.hasDerivAt.const_mul a).add (hg2.hasDerivAt.const_mul b)).add
+      (hh2.hasDerivAt.const_mul c)).deriv
+  simp only [radialLaplacian_def, hev.self_of_nhds, hd2]; ring
+
+/-- Exact $\sqrt{\lambda}$-polynomial decomposition of the Cole--Hopf $P$-operator
+(Eq. (28)) under the near-steady ansatz
+$P(x) = \sqrt{\lambda}\,[P_0(x) + \sqrt{\lambda}\,P_1(x) + \lambda R_P(x)]$ (Eq. (41)). -/
+theorem radialLaplacian_nearSteady_expansion_P {d : ℕ}
+    {P₀ P₁ R_P : ℝ → ℝ} {lam r : ℝ} (hlam : 0 ≤ lam)
+    (hP₀1 : ∀ᶠ y in 𝓝 r, DifferentiableAt ℝ P₀ y) (hP₀2 : DifferentiableAt ℝ (deriv P₀) r)
+    (hP₁1 : ∀ᶠ y in 𝓝 r, DifferentiableAt ℝ P₁ y) (hP₁2 : DifferentiableAt ℝ (deriv P₁) r)
+    (hR1 : ∀ᶠ y in 𝓝 r, DifferentiableAt ℝ R_P y) (hR2 : DifferentiableAt ℝ (deriv R_P) r) :
+    let s := Real.sqrt lam
+    let P : ℝ → ℝ := fun x ↦ s * (P₀ x + s * P₁ x + lam * R_P x)
+    radialLaplacian d P r + (P r + 1) * (P r + lam) =
+      s * (radialLaplacian d P₀ r + P₀ r) +
+      lam * (radialLaplacian d P₁ r + P₁ r + (1 + P₀ r ^ 2)) +
+      (s * lam) * (radialLaplacian d R_P r + R_P r + 2 * P₀ r * P₁ r + P₀ r +
+        s * (P₁ r ^ 2 + 2 * P₀ r * R_P r + P₁ r) +
+        lam * (2 * P₁ r * R_P r + R_P r) + (s * lam) * R_P r ^ 2) := by
+  intro s P
+  have hs_sq : s ^ 2 = lam := Real.sq_sqrt hlam
+  rw [show P = fun x ↦ s * P₀ x + lam * P₁ x + (s * lam) * R_P x by
+      funext x; dsimp only [P]; rw [← hs_sq]; ring,
+    radialLaplacian_linearComb3 s lam (s * lam) hP₀1 hP₀2 hP₁1 hP₁2 hR1 hR2, ← hs_sq]
+  ring
+
+/-- Exact $\sqrt{\lambda}$-polynomial decomposition of the Cole--Hopf $Q$-operator
+(Eq. (27)) under the near-steady ansatz (Eqs. (41), (42)). -/
+theorem radialLaplacian_nearSteady_expansion_Q {d : ℕ}
+    {P₀ P₁ R_P Q₀ Q₁ R_Q : ℝ → ℝ} {lam r : ℝ} (hlam : 0 ≤ lam)
+    (hQ₀1 : ∀ᶠ y in 𝓝 r, DifferentiableAt ℝ Q₀ y) (hQ₀2 : DifferentiableAt ℝ (deriv Q₀) r)
+    (hQ₁1 : ∀ᶠ y in 𝓝 r, DifferentiableAt ℝ Q₁ y) (hQ₁2 : DifferentiableAt ℝ (deriv Q₁) r)
+    (hR1 : ∀ᶠ y in 𝓝 r, DifferentiableAt ℝ R_Q y) (hR2 : DifferentiableAt ℝ (deriv R_Q) r) :
+    let s := Real.sqrt lam
+    let P : ℝ → ℝ := fun x ↦ s * (P₀ x + s * P₁ x + lam * R_P x)
+    let Q : ℝ → ℝ := fun x ↦ Q₀ x + s * Q₁ x + lam * R_Q x
+    radialLaplacian d Q r + (2 * P r + 1 + lam) * Q r =
+      (radialLaplacian d Q₀ r + Q₀ r) +
+      s * (radialLaplacian d Q₁ r + Q₁ r + 2 * P₀ r * Q₀ r) +
+      lam * (radialLaplacian d R_Q r + R_Q r + 2 * P₀ r * Q₁ r + 2 * P₁ r * Q₀ r + Q₀ r +
+        s * (2 * P₀ r * R_Q r + 2 * P₁ r * Q₁ r + 2 * R_P r * Q₀ r + Q₁ r) +
+        lam * (2 * P₁ r * R_Q r + 2 * R_P r * Q₁ r + R_Q r) +
+        (s * lam) * (2 * R_P r * R_Q r)) := by
+  intro s P Q
+  have hs_sq : s ^ 2 = lam := Real.sq_sqrt hlam
+  rw [show Q = fun x ↦ 1 * Q₀ x + s * Q₁ x + lam * R_Q x by funext x; dsimp only [Q]; ring,
+    radialLaplacian_linearComb3 1 s lam hQ₀1 hQ₀2 hQ₁1 hQ₁2 hR1 hR2]
+  dsimp only [P]; rw [← hs_sq]; ring
+
+private abbrev BddGT (f : ℝ → ℝ) : Prop := ∃ C, ∀ᶠ x in 𝓝[>] (0 : ℝ), |f x| ≤ C
+private lemma bddGT_c (c : ℝ) : BddGT (fun _ ↦ c) := ⟨|c|, Eventually.of_forall fun _ ↦ le_rfl⟩
+private lemma bddGT_add {f g : ℝ → ℝ} (hf : BddGT f) (hg : BddGT g) :
+    BddGT (fun x ↦ f x + g x) :=
+  ⟨hf.choose + hg.choose, (hf.choose_spec.and hg.choose_spec).mono fun _ ⟨h1, h2⟩ ↦
+    (abs_add_le _ _).trans (add_le_add h1 h2)⟩
+private lemma bddGT_mul {f g : ℝ → ℝ} (hf : BddGT f) (hg : BddGT g) :
+    BddGT (fun x ↦ f x * g x) :=
+  ⟨|hf.choose| * |hg.choose|, (hf.choose_spec.and hg.choose_spec).mono fun _ ⟨h1, h2⟩ ↦ by
+    rw [abs_mul]; exact mul_le_mul (h1.trans (le_abs_self _)) (h2.trans (le_abs_self _))
+      (abs_nonneg _) (abs_nonneg _)⟩
+private lemma bddGT_id : BddGT id :=
+  ⟨1, eventually_of_mem (Ioo_mem_nhdsGT one_pos) fun _ ⟨_, h1⟩ ↦
+    abs_le.mpr ⟨by dsimp; linarith, h1.le⟩⟩
+private lemma bddGT_sqrt : BddGT Real.sqrt :=
+  ⟨1, eventually_of_mem (Ioo_mem_nhdsGT one_pos) fun x ⟨_, h1⟩ ↦
+    abs_le.mpr ⟨by linarith [sqrt_nonneg x], Real.sqrt_le_one.mpr h1.le⟩⟩
+
+private lemma nhdsGT_extract_two_coeffs {A B : ℝ} {rem : ℝ → ℝ} (hrem : BddGT rem)
+    (heq : ∀ᶠ lam in 𝓝[>] (0 : ℝ), A + Real.sqrt lam * B + lam * rem lam = 0) :
+    A = 0 ∧ B = 0 := by
+  obtain ⟨K, hK⟩ := hrem
+  have hs : Tendsto Real.sqrt (𝓝[>] 0) (𝓝 0) :=
+    continuous_sqrt.continuousWithinAt.tendsto.trans (by rw [sqrt_zero])
+  have hl : Tendsto id (𝓝[>] (0 : ℝ)) (𝓝 0) := tendsto_nhdsWithin_of_tendsto_nhds tendsto_id
+  have hmul : ∀ {g : ℝ → ℝ}, Tendsto g (𝓝[>] 0) (𝓝 0) →
+      Tendsto (fun x ↦ g x * rem x) (𝓝[>] 0) (𝓝 0) := fun hg ↦
+    squeeze_zero_norm' (hK.mono fun _ h ↦ by
+      rw [Real.norm_eq_abs, abs_mul]
+      exact mul_le_mul_of_nonneg_left (h.trans (le_abs_self _)) (abs_nonneg _))
+      ((hg.norm.mul_const |K|).trans (by rw [norm_zero, zero_mul]))
+  have h01 := ((tendsto_const_nhds (x := A)).add ((hs.mul_const B).trans (by rw [zero_mul]))).add
+    (hmul hl)
+  rw [add_zero, add_zero] at h01
+  have hA : A = 0 := (tendsto_const_nhds_iff (c := (0 : ℝ)).mp (h01.congr' heq)).symm
+  have hdiv : ∀ᶠ x in 𝓝[>] (0 : ℝ), B + Real.sqrt x * rem x = 0 := by
+    filter_upwards [eventually_mem_nhdsWithin, heq] with x hx he
+    rw [hA, zero_add] at he
+    exact (mul_eq_zero.mp (by
+      rw [mul_add, ← mul_assoc, Real.mul_self_sqrt hx.le]; exact he)).resolve_left
+      (sqrt_pos.mpr hx).ne'
+  have h02 := (tendsto_const_nhds (x := B)).add (hmul hs)
+  rw [add_zero] at h02
+  exact ⟨hA, (tendsto_const_nhds_iff (c := (0 : ℝ)).mp (h02.congr' hdiv)).symm⟩
+
+section
+local infixl:65 " +ᵇ " => bddGT_add
+local infixl:70 " *ᵇ " => bddGT_mul
+
+/-- Coefficient extraction ($\lambda \to 0^+$) deriving Eqs. (43), (45) from
+Eq. (28) under the $\sqrt{\lambda}$-expansion (41). -/
+theorem nearSteady_momentum_hierarchy_of_expansion {d : ℕ}
+    {P_lam R_P : ℝ → ℝ → ℝ} {P₀ P₁ : ℝ → ℝ} {r : ℝ}
+    (hP₀1 : ∀ᶠ y in 𝓝 r, DifferentiableAt ℝ P₀ y) (hP₀2 : DifferentiableAt ℝ (deriv P₀) r)
+    (hP₁1 : ∀ᶠ y in 𝓝 r, DifferentiableAt ℝ P₁ y) (hP₁2 : DifferentiableAt ℝ (deriv P₁) r)
+    (hloc : ∀ᶠ lam in 𝓝[>] (0 : ℝ),
+      P_lam lam =ᶠ[𝓝 r] fun x ↦
+        Real.sqrt lam * (P₀ x + Real.sqrt lam * P₁ x + lam * R_P lam x))
+    (hR1 : ∀ᶠ lam in 𝓝[>] (0 : ℝ), ∀ᶠ y in 𝓝 r, DifferentiableAt ℝ (R_P lam) y)
+    (hR2 : ∀ᶠ lam in 𝓝[>] (0 : ℝ), DifferentiableAt ℝ (deriv (R_P lam)) r)
+    (hsol : ∀ᶠ lam in 𝓝[>] (0 : ℝ),
+      radialLaplacian d (P_lam lam) r + (P_lam lam r + 1) * (P_lam lam r + lam) = 0)
+    (hbdd : ∃ C : ℝ, ∀ᶠ lam in 𝓝[>] (0 : ℝ),
+      |R_P lam r| ≤ C ∧ |radialLaplacian d (R_P lam) r| ≤ C) :
+    radialLaplacian d P₀ r + P₀ r = 0 ∧
+      radialLaplacian d P₁ r + P₁ r = -(1 + P₀ r ^ 2) := by
+  obtain ⟨C, hC⟩ := hbdd
+  have hR : BddGT (fun lam ↦ R_P lam r) := ⟨C, hC.mono fun _ h ↦ h.1⟩
+  have hL : BddGT (fun lam ↦ radialLaplacian d (R_P lam) r) := ⟨C, hC.mono fun _ h ↦ h.2⟩
+  let rem : ℝ → ℝ := fun lam ↦
+    radialLaplacian d (R_P lam) r + R_P lam r + 2 * P₀ r * P₁ r + P₀ r +
+      Real.sqrt lam * (P₁ r ^ 2 + 2 * P₀ r * R_P lam r + P₁ r) +
+      lam * (2 * P₁ r * R_P lam r + R_P lam r) + (Real.sqrt lam * lam) * (R_P lam r * R_P lam r)
+  have hrem : BddGT rem := hL +ᵇ hR +ᵇ bddGT_c _ +ᵇ bddGT_c _ +ᵇ
+    bddGT_sqrt *ᵇ (bddGT_c _ +ᵇ bddGT_c _ *ᵇ hR +ᵇ bddGT_c _) +ᵇ
+    bddGT_id *ᵇ (bddGT_c _ *ᵇ hR +ᵇ hR) +ᵇ (bddGT_sqrt *ᵇ bddGT_id) *ᵇ (hR *ᵇ hR)
+  have hdiv : ∀ᶠ lam in 𝓝[>] (0 : ℝ), (radialLaplacian d P₀ r + P₀ r) +
+      Real.sqrt lam * (radialLaplacian d P₁ r + P₁ r + (1 + P₀ r ^ 2)) + lam * rem lam = 0 := by
+    filter_upwards [eventually_mem_nhdsWithin, hloc, hR1, hR2, hsol]
+      with lam hlam_pos hPloc hR1l hR2l hsoll
+    rw [radialLaplacian_eq_of_eventuallyEq hPloc, hPloc.self_of_nhds] at hsoll
+    have he := radialLaplacian_nearSteady_expansion_P (d := d) hlam_pos.le
+      hP₀1 hP₀2 hP₁1 hP₁2 hR1l hR2l
+    dsimp only at he
+    have he' : Real.sqrt lam * ((radialLaplacian d P₀ r + P₀ r) +
+        Real.sqrt lam * (radialLaplacian d P₁ r + P₁ r + (1 + P₀ r ^ 2)) + lam * rem lam) = 0 := by
+      have hsq : Real.sqrt lam * Real.sqrt lam = lam := Real.mul_self_sqrt hlam_pos.le
+      rw [← hsoll, he]; dsimp only [rem]
+      linear_combination (radialLaplacian d P₁ r + P₁ r + (1 + P₀ r ^ 2)) * hsq
+    exact (mul_eq_zero.mp he').resolve_left (sqrt_pos.mpr hlam_pos).ne'
+  rcases nhdsGT_extract_two_coeffs hrem hdiv with ⟨h0, h1⟩; exact ⟨h0, by linarith⟩
+
+/-- Coefficient extraction ($\lambda \to 0^+$) deriving Eqs. (44), (46) from
+Eq. (27) under the $\sqrt{\lambda}$-expansion (41)--(42). -/
+theorem nearSteady_density_hierarchy_of_expansion {d : ℕ}
+    {P_lam R_P Q_lam R_Q : ℝ → ℝ → ℝ} {P₀ P₁ Q₀ Q₁ : ℝ → ℝ} {r : ℝ}
+    (hQ₀1 : ∀ᶠ y in 𝓝 r, DifferentiableAt ℝ Q₀ y) (hQ₀2 : DifferentiableAt ℝ (deriv Q₀) r)
+    (hQ₁1 : ∀ᶠ y in 𝓝 r, DifferentiableAt ℝ Q₁ y) (hQ₁2 : DifferentiableAt ℝ (deriv Q₁) r)
+    (hPloc : ∀ᶠ lam in 𝓝[>] (0 : ℝ),
+      P_lam lam =ᶠ[𝓝 r] fun x ↦
+        Real.sqrt lam * (P₀ x + Real.sqrt lam * P₁ x + lam * R_P lam x))
+    (hQloc : ∀ᶠ lam in 𝓝[>] (0 : ℝ),
+      Q_lam lam =ᶠ[𝓝 r] fun x ↦ Q₀ x + Real.sqrt lam * Q₁ x + lam * R_Q lam x)
+    (hRQ1 : ∀ᶠ lam in 𝓝[>] (0 : ℝ), ∀ᶠ y in 𝓝 r, DifferentiableAt ℝ (R_Q lam) y)
+    (hRQ2 : ∀ᶠ lam in 𝓝[>] (0 : ℝ), DifferentiableAt ℝ (deriv (R_Q lam)) r)
+    (hsol : ∀ᶠ lam in 𝓝[>] (0 : ℝ),
+      radialLaplacian d (Q_lam lam) r + (2 * P_lam lam r + 1 + lam) * Q_lam lam r = 0)
+    (hbdd : ∃ C : ℝ, ∀ᶠ lam in 𝓝[>] (0 : ℝ),
+      |R_P lam r| ≤ C ∧ |R_Q lam r| ≤ C ∧ |radialLaplacian d (R_Q lam) r| ≤ C) :
+    radialLaplacian d Q₀ r + Q₀ r = 0 ∧
+      radialLaplacian d Q₁ r + Q₁ r = -2 * P₀ r * Q₀ r := by
+  obtain ⟨C, hC⟩ := hbdd
+  have hRP : BddGT (fun lam ↦ R_P lam r) := ⟨C, hC.mono fun _ h ↦ h.1⟩
+  have hRQ : BddGT (fun lam ↦ R_Q lam r) := ⟨C, hC.mono fun _ h ↦ h.2.1⟩
+  have hL : BddGT (fun lam ↦ radialLaplacian d (R_Q lam) r) := ⟨C, hC.mono fun _ h ↦ h.2.2⟩
+  let rem : ℝ → ℝ := fun lam ↦
+    radialLaplacian d (R_Q lam) r + R_Q lam r + 2 * P₀ r * Q₁ r + 2 * P₁ r * Q₀ r + Q₀ r +
+      Real.sqrt lam * (2 * P₀ r * R_Q lam r + 2 * P₁ r * Q₁ r + 2 * R_P lam r * Q₀ r + Q₁ r) +
+      lam * (2 * P₁ r * R_Q lam r + 2 * R_P lam r * Q₁ r + R_Q lam r) +
+      (Real.sqrt lam * lam) * (2 * R_P lam r * R_Q lam r)
+  have hrem : BddGT rem := hL +ᵇ hRQ +ᵇ bddGT_c _ +ᵇ bddGT_c _ +ᵇ bddGT_c _ +ᵇ
+    bddGT_sqrt *ᵇ (bddGT_c _ *ᵇ hRQ +ᵇ bddGT_c _ +ᵇ bddGT_c _ *ᵇ hRP *ᵇ bddGT_c _ +ᵇ
+      bddGT_c _) +ᵇ bddGT_id *ᵇ (bddGT_c _ *ᵇ hRQ +ᵇ bddGT_c _ *ᵇ hRP *ᵇ bddGT_c _ +ᵇ hRQ) +ᵇ
+    (bddGT_sqrt *ᵇ bddGT_id) *ᵇ (bddGT_c _ *ᵇ hRP *ᵇ hRQ)
+  have hexp : ∀ᶠ lam in 𝓝[>] (0 : ℝ), (radialLaplacian d Q₀ r + Q₀ r) +
+      Real.sqrt lam * (radialLaplacian d Q₁ r + Q₁ r + 2 * P₀ r * Q₀ r) + lam * rem lam = 0 := by
+    filter_upwards [eventually_mem_nhdsWithin, hPloc, hQloc, hRQ1, hRQ2, hsol]
+      with lam hlam_pos hPl hQl hRQ1l hRQ2l hsoll
+    rw [radialLaplacian_eq_of_eventuallyEq hQl, hQl.self_of_nhds, hPl.self_of_nhds] at hsoll
+    have he := radialLaplacian_nearSteady_expansion_Q (d := d) (P₀ := P₀) (P₁ := P₁)
+      (R_P := R_P lam) hlam_pos.le hQ₀1 hQ₀2 hQ₁1 hQ₁2 hRQ1l hRQ2l
+    dsimp only at he; rw [← he]; exact hsoll
+  rcases nhdsGT_extract_two_coeffs hrem hexp with ⟨h0, h1⟩; exact ⟨h0, by linarith⟩
+end
+
+/-! ### Rigorous Decimal Enclosures for $d = 2$ and $d = 3$ (`p02`, `p03`, `alpha3`) -/
+
+/-- Rigorous decimal enclosure $3.23787 < p_0^2 < 3.23788$ in $d = 3$ (Eq. (55)). -/
+theorem nearSteadyAmplitudeSq_three_bounds :
+    (323787 / 100000 : ℝ) < nearSteadyAmplitudeSq 3 ∧
+      nearSteadyAmplitudeSq 3 < (323788 / 100000 : ℝ) := by
+  rw [nearSteadyAmplitudeSq_three]
+  have hsi_pos := three_mul_sineIntegral_pi_sub_pos
+  rw [lt_div_iff₀ hsi_pos, div_lt_iff₀ hsi_pos]
+  exact ⟨by nlinarith [three_mul_sineIntegral_pi_sub_bounds, Real.pi_gt_d20],
+    by nlinarith [three_mul_sineIntegral_pi_sub_bounds, Real.pi_lt_d20]⟩
+
+/-- Rigorous decimal enclosure $0.08201 < \alpha_3 < 0.08202$ in $d = 3$ (Eq. (58)). -/
+theorem nearSteadyCurvature_three_bounds :
+    (8201 / 100000 : ℝ) < nearSteadyCurvature 3 ∧
+      nearSteadyCurvature 3 < (8202 / 100000 : ℝ) := by
+  rw [nearSteadyCurvature_three]
+  have hden_pos := mul_pos pi_pos three_mul_sineIntegral_pi_sub_pos
+  have hden : (12192675 / 1000000 : ℝ) <
+      Real.pi * (3 * Real.sineIntegral Real.pi - Real.sineIntegral (3 * Real.pi)) ∧
+      Real.pi * (3 * Real.sineIntegral Real.pi - Real.sineIntegral (3 * Real.pi)) <
+      (12192677 / 1000000 : ℝ) :=
+    ⟨by nlinarith [three_mul_sineIntegral_pi_sub_bounds, Real.pi_gt_d20],
+     by nlinarith [three_mul_sineIntegral_pi_sub_bounds, Real.pi_lt_d20]⟩
+  rw [lt_div_iff₀ hden_pos, div_lt_iff₀ hden_pos]; constructor <;> nlinarith
+
+/-- Rigorous decimal enclosure $2.21500 < p_0^2 < 2.21501$ in $d = 2$ with rounding check
+$|p_0^2 - 2.21501| < 10^{-5}$ (Eq. (54)). -/
+theorem nearSteadyAmplitudeSq_two_bounds :
+    (221500 / 100000 : ℝ) < nearSteadyAmplitudeSq 2 ∧
+      nearSteadyAmplitudeSq 2 < (221501 / 100000 : ℝ) ∧
+      |nearSteadyAmplitudeSq 2 - (221501 / 100000 : ℝ)| < (1 / 100000 : ℝ) := by
+  rw [nearSteadyAmplitudeSq_def]
+  have h3 := integral_rpow_mul_besselProfile_cube_two_bounds
+  have h3_pos : 0 < ∫ r in (0 : ℝ)..(besselSteadyRadius 2),
+      r ^ (2 - 1) * (besselProfile 2 r) ^ 3 := by linarith
+  rw [show (2 : ℝ) ^ (((2 : ℕ) : ℝ) - 2) * (Real.Gamma (((2 : ℕ) : ℝ) / 2)) ^ 2 = 1 by
+    norm_num [Gamma_one], one_mul]
+  refine ⟨(lt_div_iff₀ h3_pos).mpr (by nlinarith [integral_rpow_mul_besselProfile_two_bounds]),
+    (div_lt_iff₀ h3_pos).mpr (by nlinarith [integral_rpow_mul_besselProfile_two_bounds]), ?_⟩
+  rw [abs_lt]; constructor <;> [rw [lt_sub_iff_add_lt, lt_div_iff₀ h3_pos];
+    rw [sub_lt_iff_lt_add, div_lt_iff₀ h3_pos]] <;>
+    nlinarith [integral_rpow_mul_besselProfile_two_bounds]
+
+/-- Rigorous decimal enclosure $0.14924 < \alpha_2 < 0.14925$ in $d = 2$ (Sec. III.A). -/
+theorem nearSteadyCurvature_two_bounds :
+    (14924 / 100000 : ℝ) < nearSteadyCurvature 2 ∧
+      nearSteadyCurvature 2 < (14925 / 100000 : ℝ) := by
+  rw [nearSteadyCurvature_def, deriv_besselProfile (besselSteadyRadius_pos (by decide)),
+    besselSecondProfile_two_eq_besselY0]
+  norm_num only [Nat.cast_ofNat, rpow_zero, div_one, neg_sq]
+  have hnum : (2695136 / 10000000 : ℝ) < (Real.besselJ 1 (besselSteadyRadius 2)) ^ 2 ∧
+      (Real.besselJ 1 (besselSteadyRadius 2)) ^ 2 < (2695147 / 10000000 : ℝ) := by
+    constructor <;> nlinarith [besselJ_one_besselSteadyRadius_two_bounds]
+  have hpiY : (1601967 / 1000000 : ℝ) < Real.pi * Real.besselY 0 (besselSteadyRadius 2) ∧
+      Real.pi * Real.besselY 0 (besselSteadyRadius 2) < (1601983 / 1000000 : ℝ) :=
+    ⟨by nlinarith [Real.pi_gt_d20, besselY_zero_besselSteadyRadius_two_bounds],
+     by nlinarith [Real.pi_lt_d20, besselY_zero_besselSteadyRadius_two_bounds]⟩
+  have hpiY2 : (2566298 / 1000000 : ℝ) < (Real.pi * Real.besselY 0 (besselSteadyRadius 2)) ^ 2 ∧
+      (Real.pi * Real.besselY 0 (besselSteadyRadius 2)) ^ 2 < (2566350 / 1000000 : ℝ) := by
+    constructor <;> nlinarith
+  set I1 := ∫ r in (0 : ℝ)..(besselSteadyRadius 2), r ^ (2 - 1) * besselProfile 2 r
+  set I3 := ∫ r in (0 : ℝ)..(besselSteadyRadius 2), r ^ (2 - 1) * (besselProfile 2 r) ^ 3
+  set D := (Real.pi * Real.besselY 0 (besselSteadyRadius 2)) ^ 2 * I1 * I3
+  have h1 := integral_rpow_mul_besselProfile_two_bounds
+  have h3 := integral_rpow_mul_besselProfile_cube_two_bounds
+  have hI13 : (703677 / 1000000 : ℝ) < I1 * I3 ∧ I1 * I3 < (703679 / 1000000 : ℝ) := by
+    constructor <;> nlinarith
+  have hD : (1805845 / 1000000 : ℝ) < D ∧ D < (1805887 / 1000000 : ℝ) := by
+    dsimp [D]; rw [mul_assoc]; constructor <;> nlinarith
+  exact ⟨(lt_div_iff₀ (by linarith)).mpr (by nlinarith),
+    (div_lt_iff₀ (by linarith)).mpr (by nlinarith)⟩
+end Papers.arxiv_2012_12096
 end

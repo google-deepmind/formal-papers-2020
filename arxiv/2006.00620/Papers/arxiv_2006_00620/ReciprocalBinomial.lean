@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Mümün Can, Levent Kargın, Ayhan Dil, Gültekin Soylu, "Euler sums of generalized harmonic numbers
-and connected extensions", arXiv:2006.00620v2 (revised March 17, 2021),
+and connected extensions", arXiv:2006.00620v3 (revised March 17, 2021),
 https://arxiv.org/abs/2006.00620. Original paper copyright (c) 2020-2021 the author(s), licensed
 under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 This module formalizes the Beta-integral representation, Theorem 6 (Eqs. `(19)` and `(20)`), and
 the $q = l$ diagonal evaluations (Eqs. `(21)`, `(22)`, and Conway--Guy hyperharmonic
 specializations) from Section 3 of Mümün Can, Levent Kargın, Ayhan Dil, and Gültekin Soylu,
-*"Euler sums of generalized harmonic numbers and connected extensions"* (`arXiv:2006.00620v2`).
+*"Euler sums of generalized harmonic numbers and connected extensions"* (`arXiv:2006.00620v3`).
 
 ## Main declarations
 
@@ -42,12 +42,12 @@ specializations) from Section 3 of Mümün Can, Levent Kargın, Ayhan Dil, and G
 
 ## Source correspondence
 
-- `arXiv:2006.00620v2`, Section 3, Theorem 6 (Eqs. `(19)` and `(20)`, and Beta integral, `main.tex`
+- `arXiv:2006.00620v3`, Section 3, Theorem 6 (Eqs. `(19)` and `(20)`, and Beta integral, `main.tex`
   lines 761–821): `one_div_mul_choose_eq_sum`, `intervalIntegral_pow_mul_one_sub_pow`,
   `summable_genHyperharmonic_div_add_mul_choose`, `summable_genHyperharmonic_div_mul_choose`,
   `tsum_genHyperharmonic_div_add_mul_choose_eq_sum_shifted`,
   `tsum_genHyperharmonic_div_add_mul_choose`, `tsum_genHyperharmonic_div_mul_choose`.
-- `arXiv:2006.00620v2`, Section 3, Eqs. `(21)` and `(22)` ($q = l$, `main.tex` lines 823–846):
+- `arXiv:2006.00620v3`, Section 3, Eqs. `(21)` and `(22)` ($q = l$, `main.tex` lines 823–846):
   `tsum_genHyperharmonic_div_add_mul_choose_self`, `tsum_genHyperharmonic_div_mul_choose_self`,
   `tsum_hyperharmonic_div_mul_choose_self`, `tsum_hyperharmonic_pred_div_mul_choose_self`.
 

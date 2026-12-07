@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sebastian Pardo G. and Gabriel A. Silva,
    "A category theory approach using preradicals to model information flows in networks",
-   arXiv:2012.02886 (v1), https://arxiv.org/abs/2012.02886. Original paper copyright (c) 2020
+   arXiv:2012.02886 (v2), https://arxiv.org/abs/2012.02886. Original paper copyright (c) 2020
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4
@@ -20,7 +20,7 @@ import Mathlib.Data.Fintype.Lattice
 
 Formalization of Section 5 (lines 428–560) of Sebastian Pardo G. and
 Gabriel A. Silva, *A category theory approach using preradicals to model information flows in
-networks* (`main.tex`, `arXiv:2012.02886v1`), over any associative
+networks* (`main.tex`, `arXiv:2012.02886v2`), over any associative
 unital ring `R` under standard Lean axioms:
 1. **Multi-arrow quiver path diagrams** (lines 432–434): preservation of path composition and
    parallel channels under `preradicalDiagram σ F` and `preradicalDiagramι σ F`.
@@ -67,7 +67,7 @@ unital ring `R` under standard Lean axioms:
   `networkExtendedDiagram_parallel_int_strict_benchmark`
 
 ## Source correspondence
-- `main.tex` (`arXiv:2012.02886v1`), Section 5 (lines 428–560): lines 432–434
+- `main.tex` (`arXiv:2012.02886v2`), Section 5 (lines 428–560): lines 432–434
   (`quiverPathPreradical_*`), lines 435–473 (`binaryInputMap`, `binarySinglePreradicalMap`,
   `directSumInputMap`, `directSumSinglePreradicalMap`, `finDirectSumInputMap_preradical_map_eq`),
   lines 474–513 (`binaryJoinPreradicalMap`, `multiPreradicalDirectSumInclusion`,
@@ -75,7 +75,7 @@ unital ring `R` under standard Lean axioms:
   (Figure 1, `sourceProduct*`, `sourceSubset*`, `NetworkNode`, `networkExtendedDiagram*`).
 
 ## Formalization notes
-- **Formalization note on projection subscript (`arXiv:2012.02886v1`, Section 5, line 535)**:
+- **Formalization note on projection subscript (`arXiv:2012.02886v2`, Section 5, line 535)**:
   Line 535 writes $\sum_{r=1}^2 (h_r \circ \rho_1)(\lim(A))$ with subscript $1$ in place of
   $\rho_n$, whereas Figure 1 (line 522), line 536 ($\sum_{r=1}^2 h_r(A_n)$), and lines 541–542 use
   $h_r : A_n \to B_1$ composed with $\rho_n : \lim(A) \to A_n$. `sourceProductFlow_iSup_eq_range`

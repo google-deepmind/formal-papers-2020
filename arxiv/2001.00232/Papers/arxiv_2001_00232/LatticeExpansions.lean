@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Chrysafis Hartonas, "A Characterization
-   Result for Non-Distributive Logics", arXiv:2001.00232v1, https://arxiv.org/abs/2001.00232.
+   Result for Non-Distributive Logics", arXiv:2001.00232v2, https://arxiv.org/abs/2001.00232.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Order.Hom.Lattice
 Polarity Galois connections, residuated modal set operators, distribution of Galois-closed image
 operators from section stability, relational semantics of normal lattice expansions, and examples
 from Section 2 of Chrysafis Hartonas, *A Characterization Result for Non-Distributive Logics*
-(`arXiv:2001.00232v1`).
+(`arXiv:2001.00232v2`).
 
 ## Main declarations
 
@@ -41,7 +41,7 @@ from Section 2 of Chrysafis Hartonas, *A Characterization Result for Non-Distrib
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2001.00232v1`), Section 2 (lines 178–286):
+- `main.tex` (`arXiv:2001.00232v2`), Section 2 (lines 178–286):
   lines 210–217 & 285–293 (Galois/residuated operators), Proposition 2.2 (lines 222–238),
   Table 1 (lines 250–264) and closure formulas (lines 418–425), Examples 2.1 & 2.2
   (lines 194–200, 268–282).

@@ -1,5 +1,7 @@
 # Formalization of *An Analytic Propositional Proof System on Graphs* (`arXiv:2012.01102`)
 
+> This formalization is of v6 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Matteo Acclavio, Ross Horne, and Lutz Straßburger,
 *An Analytic Propositional Proof System on Graphs* (`arXiv:2012.01102`, Logical Methods in Computer
 Science, Vol. 18, Issue 4, 2022, DOI: `10.46298/lmcs-18(4:1)2022`).
@@ -9,7 +11,7 @@ Science, Vol. 18, Issue 4, 2022, DOI: `10.46298/lmcs-18(4:1)2022`).
 - **Title**: *An Analytic Propositional Proof System on Graphs*
 - **Author(s)**: Matteo Acclavio, Ross Horne, Lutz Straßburger
 - **Copyright**: Copyright © 2020–2022 Matteo Acclavio, Ross Horne, Lutz Straßburger (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.01102 (`arXiv:2012.01102`, revised Oct. 21, 2022); DOI: https://doi.org/10.46298/lmcs-18(4:1)2022; Logical Methods in Computer Science, Volume 18, Issue 4 (October 21, 2022) lmcs:6957
+- **Source**: https://arxiv.org/abs/2012.01102 (`arXiv:2012.01102v6`, revised Oct. 21, 2022); DOI: https://doi.org/10.46298/lmcs-18(4:1)2022; Logical Methods in Computer Science, Volume 18, Issue 4 (October 21, 2022) lmcs:6957
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source publication. No endorsement by or affiliation with the original authors or copyright holders is implied.

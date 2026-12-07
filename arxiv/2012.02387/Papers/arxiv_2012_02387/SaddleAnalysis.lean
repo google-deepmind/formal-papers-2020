@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Saugata Purkayastha, Sukannya Purkayastha,
-   "A Variant of Gradient Descent Algorithm Based on Gradient Averaging", arXiv:2012.02387 (v1),
+   "A Variant of Gradient Descent Algorithm Based on Gradient Averaging", arXiv:2012.02387 (v2),
    https://arxiv.org/abs/2012.02387. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import TauCeti.Analysis.Convex.Differentiability
 /-!
 # Explicit Heun Equivalence, Strict-Saddle Dichotomy, Discrepancy Counterexamples, and 2D Witnesses
 
-This module completes the formalization of `arXiv:2012.02387v1` on top of
+This module completes the formalization of `arXiv:2012.02387v2` on top of
 `Papers.arxiv_2012_02387.Convergence` and `Papers.arxiv_2012_02387.QuadraticForm`:
 
 1. **Equivalence with Explicit Heun's Method (`sample.tex:61`, Eq. (1))**: `gradAvgStep J α θ`

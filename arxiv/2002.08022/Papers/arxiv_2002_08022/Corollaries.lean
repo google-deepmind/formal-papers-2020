@@ -92,7 +92,7 @@ hypothesis $n > 5040$ (used in the source proofs) is needed when $m \le 3$.
   (`## Formalization Notes`).
 -/
 
-@[expose] public section
+public section
 
 open scoped ArithmeticFunction.sigma
 

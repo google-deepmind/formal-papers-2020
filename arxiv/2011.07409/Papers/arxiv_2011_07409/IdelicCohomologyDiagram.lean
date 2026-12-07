@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohit Mishra, Rene Schoof, Lawrence C.
-   Washington, "Class groups of real cyclotomic fields", arXiv:2011.07409v1,
+   Washington, "Class groups of real cyclotomic fields", arXiv:2011.07409v3,
    https://arxiv.org/abs/2011.07409, DOI: https://doi.org/10.1007/s00605-020-01499-0. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -35,7 +35,7 @@ import TauCeti.RingTheory.RootsOfUnity.ZMod
 
 This module formalizes the diagram chase and unit-group generator bound in the proof of
 Proposition 7 of Mishra–Schoof–Washington (*Class groups of real cyclotomic
-fields*, `arXiv:2011.07409v1`), Section 6, together with the subquotient and minimal-generator-count
+fields*, `arXiv:2011.07409v3`), Section 6, together with the subquotient and minimal-generator-count
 machinery used in Proposition 7 and Corollaries 8 and 9.
 
 ## Main declarations

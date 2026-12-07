@@ -23,7 +23,7 @@ Exact `L²(f₀⁻¹)` inner-product identity for the sub-Gaussian Hermite pertu
 1D Bochner–Fourier transform `bochnerFourier_sgRatio1D`, orthonormality
 `∫ sgRatio1D k * sgRatio1D k' = 2π δ_{kk'}`, and `integral_sgMixturePDF_sub_sq_div_base`, following
 Kim and Guntuboyina (*Minimax bounds for estimating multivariate Gaussian location mixtures*,
-`arXiv:2012.00444v1`).
+`arXiv:2012.00444v2`).
 
 ## Main declarations
 
@@ -32,7 +32,7 @@ Kim and Guntuboyina (*Minimax bounds for estimating multivariate Gaussian locati
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2012.00444v1`):
+Corresponds to `main.tex` (`arXiv:2012.00444v2`):
 - Section 3.3 (lines 1043–1077): ratio transform `\Lambda_j / \sqrt{f_0}`, Bochner–Fourier
   evaluation, Plancherel's theorem, and Hermite orthogonality.
 

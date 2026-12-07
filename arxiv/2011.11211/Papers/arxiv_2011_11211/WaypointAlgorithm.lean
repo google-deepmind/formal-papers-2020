@@ -16,7 +16,7 @@ public import Papers.arxiv_2011_11211.MixedIntegerMPC
 # Waypoint-Following MPC Algorithm and Finite-Time Multi-Waypoint Completion
 
 Formalizes Section V (Algorithm 1 and Proposition 2) of Dixit, Ahmadi, and Burdick,
-*Risk-Sensitive Motion Planning using Entropic Value-at-Risk*, ECC 2021 (`arXiv:2011.11211v1`):
+*Risk-Sensitive Motion Planning using Entropic Value-at-Risk*, ECC 2021 (`arXiv:2011.11211v2`):
 1. **`K`-step reachability & optimal value (`root.tex:709, 740`)**: `IsKStepReachable`,
    `isKStepReachable_iff_zero_of_stationary`, `optCost`, `optCost_nonneg`, and
    `optCost_le_cost_of_feasible`.
@@ -31,7 +31,7 @@ Formalizes Section V (Algorithm 1 and Proposition 2) of Dixit, Ahmadi, and Burdi
 
 ## Formalization Notes
 
-* `root.tex` (`arXiv:2011.11211v1`), lines 706–744.
+* `root.tex` (`arXiv:2011.11211v2`), lines 706–744.
 * Proposition 2 uses `0 < K`, `r(u) ≥ 0`, `r(0) = 0`, positive scenario weights, nonzero face
   normals, and time-uniform (or stationary-obstacle) `K`-step reachability across all `N` segments
   `j ∈ {0, …, N - 1}` starting from `\boldsymbol{w}_0`, and also extends unconditionally via the

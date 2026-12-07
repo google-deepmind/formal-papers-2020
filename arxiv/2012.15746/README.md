@@ -1,6 +1,8 @@
 # Octonionic Quadratic Equations (`arXiv:2012.15746v1`)
 
-Lean 4 formalization (under standard Lean axioms: `propext`, `Classical.choice`, `Quot.sound`) of T. Kalpa Madhawa, *"Octonionic Quadratic Equations"* (`arXiv:2012.15746v1`). All sound definitions, algebraic identities, Lemmas 2.1–2.2, Theorem 2.3 (Cases 1–4), Examples 1–4, Lemma 3.1, and Theorem 3.2(i) are proved unconditionally, while Theorem 3.2(ii) (`main.tex:625`) is formally refuted by counterexample due to octonionic non-associativity and replaced by exact associator and nuclear characterizations (see [Refuted Key Results](#refuted-key-results) and [Formalization Notes](#formalization-notes)).
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization (under standard Lean axioms: `propext`, `Classical.choice`, `Quot.sound`) of T. Kalpa Madhawa, *"Octonionic Quadratic Equations"* (`arXiv:2012.15746v1`). All sound definitions, algebraic identities, Lemmas 2.1–2.2, Theorem 2.3 (Cases 1–4), Examples 1–4, Lemma 3.1, and Theorem 3.2(i) are proved unconditionally, while Theorem 3.2(ii) (`main.tex:625`) is formally refuted by counterexample due to octonionic non-associativity and replaced by exact associator and nuclear characterizations (see [Formalization Notes](#formalization-notes)).
 
 ## Source & Attribution
 
@@ -11,11 +13,6 @@ Lean 4 formalization (under standard Lean axioms: `propext`, `Classical.choice`,
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
-
-## Refuted Key Results
-
-- **Theorem 3.2(ii)** (`main.tex:625`, `arXiv:2012.15746v1`): The published equality $\sigma_l(A) = \{a + bt : t^2 + b^{-1}(a - d)t - b^{-1}c = 0\}$ for all $2 \times 2$ octonionic matrices with $bc \neq 0$ is false in general due to octonionic non-associativity. Formalized standard-Lean-axioms disproofs: `Papers.arxiv_2012_15746.theorem_3_2_part2_disproof` and `Papers.arxiv_2012_15746.theorem_3_2_part2_counterexample` (standing-hypothesis non-vacuity: `Papers.arxiv_2012_15746.theorem_3_2_part2_repaired_nonvacuous`). See [Formalization Notes](#formalization-notes). Downstream results not formalized (depend on refuted Theorem 3.2(ii)): None (Theorem 3.2(ii) is the final theorem of the paper; the unconditional inclusion `theorem_3_2_part2_superset`, exact associator characterization `mem_octLeftSpectrum_twoByTwo_iff_associator`, and repaired equality under $b^{-1}(a - d) \in \mathbb{R}$ `theorem_3_2_part2_repaired` are proved).
-- **Theorem 2.3 Case 2 geometric conclusion** (`main.tex:456`, `arXiv:2012.15746v1`): The proof prose concludes that the solutions form the entire $7$-sphere $S^7$ of norm $\sqrt{c}$; every solution satisfies $|x|^2 = c$ (`Papers.arxiv_2012_15746.normSq_eq_of_case2`), but the solution set is strictly the $6$-sphere section $\mathrm{Re}(x) = -b/2$, refuted as a full $7$-sphere by `Papers.arxiv_2012_15746.case2_not_full_seven_sphere`. See [Formalization Notes](#formalization-notes).
 
 ## Mathematical Scope & Verification Status
 
@@ -71,8 +68,9 @@ All findings below refer to the compiled source `main.tex` of `arXiv:2012.15746v
      $$\{a + bt \mid t^2 + b^{-1}(a - d)t - b^{-1}c = 0\} \subseteq \sigma_l(A).$$
   2. **Exact associator characterization** (`mem_octLeftSpectrum_twoByTwo_iff_associator`): For all $a, b, c, d \in \mathbb{O}$ with $bc \neq 0$,
      $$\sigma_l(A) = \bigl\{a + bt \;\big|\; \exists x \in \mathbb{O} \setminus \{0\},\; \bigl(t^2 + b^{-1}(a - d)t - b^{-1}c\bigr)x = \bigl[b^{-1}(a - d),\, t,\, x\bigr]\bigr\}.$$
-  3. **Exact quadratic equality under nuclearity** (`theorem_3_2_part2_repaired`, `theorem_3_2_part2_repaired_nonvacuous`, `theorem_3_2_part2_repaired_diag_eq`): Whenever $bc \neq 0$ and $b^{-1}(a - d) \in \mathbb{R}$ (which coincides with the left nucleus of $\mathbb{O}$, and holds in particular when $a = d$ or when $a, d \in \mathbb{R}$ and $b \in \mathbb{R} \setminus \{0\}$), the associator vanishes for all $t, x \in \mathbb{O}$ and exact equality holds:
+  3. **Exact quadratic equality under nuclearity** (`theorem_3_2_part2_repaired`, standing-hypothesis non-vacuity: `Papers.arxiv_2012_15746.theorem_3_2_part2_repaired_nonvacuous`, `theorem_3_2_part2_repaired_diag_eq`): Whenever $bc \neq 0$ and $b^{-1}(a - d) \in \mathbb{R}$ (which coincides with the left nucleus of $\mathbb{O}$, and holds in particular when $a = d$ or when $a, d \in \mathbb{R}$ and $b \in \mathbb{R} \setminus \{0\}$), the associator vanishes for all $t, x \in \mathbb{O}$ and exact equality holds:
      $$\sigma_l(A) = \{a + bt \mid t^2 + b^{-1}(a - d)t - b^{-1}c = 0\}.$$
+- **Downstream results not formalized**: None (Theorem 3.2(ii) is the final theorem of the paper; the unconditional inclusion `theorem_3_2_part2_superset`, exact associator characterization `mem_octLeftSpectrum_twoByTwo_iff_associator`, and repaired equality under $b^{-1}(a - d) \in \mathbb{R}$ `theorem_3_2_part2_repaired` are proved).
 
 ### 2. Geometric Conclusion in Theorem 2.3 Case 2 ($S^7$ vs. $S^6$)
 

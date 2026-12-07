@@ -1,5 +1,7 @@
 # The Adjacency Spectra of Some Families of Minimally Connected Prime Graphs (`arXiv:2011.08938`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Chris Florez, Jonathan Higgins, Kyle Huang, Thomas Michael Keller, and
 Dawei Shen, *The Adjacency Spectra of Some Families of Minimally Connected Prime Graphs*
 (`arXiv:2011.08938`, Publication Date: 2020-11-17).
@@ -85,7 +87,7 @@ alongside the repaired true statement and all downstream results.
 - **Title**: *The Adjacency Spectra of Some Families of Minimally Connected Prime Graphs*
 - **Author(s)**: Chris Florez, Jonathan Higgins, Kyle Huang, Thomas Michael Keller, Dawei Shen
 - **Copyright**: Copyright © 2020 Chris Florez, Jonathan Higgins, Kyle Huang, Thomas Michael Keller, Dawei Shen (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2011.08938 (`arXiv:2011.08938`); arXiv math.CO (2020)
+- **Source**: https://arxiv.org/abs/2011.08938 (`arXiv:2011.08938v1`); arXiv math.CO (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

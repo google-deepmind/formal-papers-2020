@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohsen Soltanifar, "A Generalization of the
-   Hausdorff Dimension Theorem for Fractals", arXiv:2007.07991v1 (submitted 2020-07-15, updated
+   Hausdorff Dimension Theorem for Fractals", arXiv:2007.07991v8 (submitted 2020-07-15, updated
    2021-06-05), https://arxiv.org/abs/2007.07991, DOI: https://doi.org/10.3390/math9131546.
    Original paper copyright (c) 2020-2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -20,7 +20,7 @@ import Mathlib.SetTheory.Cardinal.Continuum
 # One-Dimensional Fractals and Continuum Families (`Lemmas 3.1–3.2`)
 
 Formalization of Section 3 (`Lemma 3.1` and `Lemma 3.2`, equations `11`–`15`) of Mohsen Soltanifar,
-*A Generalization of the Hausdorff Dimension Theorem for Fractals* (`arXiv:2007.07991v1`).
+*A Generalization of the Hausdorff Dimension Theorem for Fractals* (`arXiv:2007.07991v8`).
 
 ## Main declarations
 

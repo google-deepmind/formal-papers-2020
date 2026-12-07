@@ -52,16 +52,16 @@ private noncomputable def buildLowerHullAuxM : ℕ → Array Point2D → TimeM �
         buildBaseHullM H
       else
         let sp ← splitBlueRedM H
-        let T_B ← buildLowerHullAuxM fuel sp.H_B
+        let T_B ← buildLowerHullAuxM fuel sp.ptsB
         let cs ← selectAndInsertCrimsonM H sp T_B
-        if cs.H_G.size = 0 then
-          pure cs.T_P1
-        else if cs.H_G.size = 1 then
+        if cs.ptsG.size = 0 then
+          pure cs.triP1
+        else if cs.ptsG.size = 1 then
           let g := cs.origG[0]!
-          insertGapArcTriM cs.H_P1 cs.H_G[0]! (g - 1) cs.T_P1
+          insertGapArcTriM cs.ptsP1 cs.ptsG[0]! (g - 1) cs.triP1
         else
-          let T_G ← buildLowerHullAuxM fuel cs.H_G
-          mergeConvexHullsM H cs.origP1 cs.origG cs.T_P1 T_G
+          let T_G ← buildLowerHullAuxM fuel cs.ptsG
+          mergeConvexHullsM H cs.origP1 cs.origG cs.triP1 T_G
 
 /-- Deterministic `O(n)` perturbed lower-hull triangulation (`ArcTri`) of any lower-left convex
 chain `H` with `2 ≤ H.size`. -/
@@ -216,72 +216,72 @@ private theorem buildLowerHullAuxM_spec :
       dsimp only at hsp_spec
       have hsp_v : (splitBlueRedM H).ret.Valid H := BlueRedSplit.valid_of_splitBlueRedM hH hn
       set sp := (splitBlueRedM H).ret
-      have hB_le : 2 * sp.H_B.size ≤ H.size + 4 := hsp_spec.2.2.2.1
-      have hB_lt : sp.H_B.size < H.size := by omega
-      have hrecB := ih sp.H_B (by omega) hsp_spec.2.2.1 hsp_spec.2.2.2.2.1
-      set T_B := (buildLowerHullAuxM f sp.H_B).ret
+      have hB_le : 2 * sp.ptsB.size ≤ H.size + 4 := hsp_spec.2.2.2.1
+      have hB_lt : sp.ptsB.size < H.size := by omega
+      have hrecB := ih sp.ptsB (by omega) hsp_spec.2.2.1 hsp_spec.2.2.2.2.1
+      set T_B := (buildLowerHullAuxM f sp.ptsB).ret
       have hcs := selectAndInsertCrimsonM_spec hH hn hrecB.2.1 hrecB.2.2
       dsimp only at hcs
       set cs := (selectAndInsertCrimsonM H sp T_B).ret
       have ht_sp : (splitBlueRedM H).time ≤ 3 * H.size := hsp_spec.1
-      have ht_B : (buildLowerHullAuxM f sp.H_B).time ≤ 2000000 * sp.H_B.size := hrecB.1
+      have ht_B : (buildLowerHullAuxM f sp.ptsB).time ≤ 2000000 * sp.ptsB.size := hrecB.1
       have ht_cs : (selectAndInsertCrimsonM H sp T_B).time ≤ 1600 * H.size := hcs.1
-      have hP1sz : cs.H_P1.size = cs.origP1.size := hcs.2.1
-      have hGsz : cs.H_G.size = cs.origG.size := hcs.2.2.1
+      have hP1sz : cs.ptsP1.size = cs.origP1.size := hcs.2.1
+      have hGsz : cs.ptsG.size = cs.origG.size := hcs.2.2.1
       have hsum : cs.origP1.size + cs.origG.size = H.size := hcs.2.2.2.1
       have hP1_ge2 : 2 ≤ cs.origP1.size := hcs.2.2.2.2.1
-      have hprog : 960 * (sp.H_B.size + cs.H_G.size) ≤ 959 * H.size :=
+      have hprog : 960 * (sp.ptsB.size + cs.ptsG.size) ≤ 959 * H.size :=
         hcs.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
-      by_cases hG0 : cs.H_G.size = 0
+      by_cases hG0 : cs.ptsG.size = 0
       · simp only [hG0, ↓reduceIte, TimeM.ret_pure, TimeM.time_pure, add_zero]
-        have heq_H : cs.H_P1 = H := eq_array_of_full_strictMono hP1sz (by omega)
+        have heq_H : cs.ptsP1 = H := eq_array_of_full_strictMono hP1sz (by omega)
           hcs.2.2.2.2.2.2.2.2.2.1 hcs.2.2.2.2.2.2.2.2.2.2.1
         have hvt1 := hcs.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
         have hlc1 := hcs.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
         rw [heq_H] at hvt1 hlc1
         refine ⟨?_, hvt1, hlc1⟩
-        have : 960 * ((splitBlueRedM H).time + ((buildLowerHullAuxM f sp.H_B).time +
+        have : 960 * ((splitBlueRedM H).time + ((buildLowerHullAuxM f sp.ptsB).time +
             (selectAndInsertCrimsonM H sp T_B).time)) ≤ 960 * (2000000 * H.size) := by omega
         omega
-      · by_cases hG1 : cs.H_G.size = 1
+      · by_cases hG1 : cs.ptsG.size = 1
         · simp only [hG0, ↓reduceIte]
           simp only [hG1, ↓reduceIte]
           set g := cs.origG[0]!
           have h0G : 0 < cs.origG.size := by omega
           have hg_iso := hcs.2.2.2.2.2.2.2.2.2.2.2.2.2.1 0 h0G
           rw [← getElem!_pos cs.origG 0 h0G] at hg_iso
-          have hArr : insertPointArr cs.H_P1 (g - 1) cs.H_G[0]! = H :=
+          have hArr : insertPointArr cs.ptsP1 (g - 1) cs.ptsG[0]! = H :=
             insertPointArr_eq_of_single_gap hP1sz (by omega) hsum
               hcs.2.2.2.2.2.2.2.2.2.1 hcs.2.2.2.2.2.2.2.2.2.2.1
               hcs.2.2.2.2.2.2.2.2.2.2.2.1 hg_iso.1 hg_iso.2.1
               hcs.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
           have hvt1 := hcs.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
           have hlc1 := hcs.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-          have hins := insertGapArcTri_spec (H := cs.H_P1) (j := g - 1) (p := cs.H_G[0]!)
-            (by omega) (by rw [hArr]; exact hH) hvt1 hlc1 cs.T_P1 0 (cs.H_P1.size - 1)
+          have hins := insertGapArcTri_spec (H := cs.ptsP1) (j := g - 1) (p := cs.ptsG[0]!)
+            (by omega) (by rw [hArr]; exact hH) hvt1 hlc1 cs.triP1 0 (cs.ptsP1.size - 1)
             hvt1 hlc1 (fun _ _ _ h ↦ h) (Nat.zero_le _) (by omega)
-          have hm := insertGapArcTriM_eq cs.H_P1 cs.H_G[0]! (g - 1) cs.T_P1
-          have hnt1 : cs.T_P1.numTris ≤ H.size := by have := cs.T_P1.numTris_eq hvt1; omega
+          have hm := insertGapArcTriM_eq cs.ptsP1 cs.ptsG[0]! (g - 1) cs.triP1
+          have hnt1 : cs.triP1.numTris ≤ H.size := by have := cs.triP1.numTris_eq hvt1; omega
           have hsh0 : shiftIdx (g - 1) 0 = 0 := by simp [shiftIdx_eq]
-          have hshL : shiftIdx (g - 1) (cs.H_P1.size - 1) = H.size - 1 := by
+          have hshL : shiftIdx (g - 1) (cs.ptsP1.size - 1) = H.size - 1 := by
             simp only [shiftIdx_eq]; split_ifs <;> omega
           refine ⟨?_, ?_, ?_⟩
           · have htm := hm.2
-            have : 960 * ((splitBlueRedM H).time + ((buildLowerHullAuxM f sp.H_B).time +
+            have : 960 * ((splitBlueRedM H).time + ((buildLowerHullAuxM f sp.ptsB).time +
                 ((selectAndInsertCrimsonM H sp T_B).time +
-                  (insertGapArcTriM cs.H_P1 cs.H_G[0]! (g - 1) cs.T_P1).time))) ≤
+                  (insertGapArcTriM cs.ptsP1 cs.ptsG[0]! (g - 1) cs.triP1).time))) ≤
                 960 * (2000000 * H.size) := by omega
             omega
           · have hv := hins.1
-            rw [hsh0, hshL, show cs.H_P1.size + 1 = H.size by omega] at hv
+            rw [hsh0, hshL, show cs.ptsP1.size + 1 = H.size by omega] at hv
             rw [hm.1]
             exact hv
           · rw [hm.1, ← hArr]; exact hins.2.1
         · simp only [hG0, hG1, ↓reduceIte, TimeM.ret_bind, TimeM.time_bind]
-          have hG_ge2 : 2 ≤ cs.H_G.size := by omega
-          have hG_lt : cs.H_G.size < H.size := by omega
-          have hrecG := ih cs.H_G (by omega) hG_ge2 hcs.2.2.2.2.2.2.2.2.1
-          set T_G := (buildLowerHullAuxM f cs.H_G).ret
+          have hG_ge2 : 2 ≤ cs.ptsG.size := by omega
+          have hG_lt : cs.ptsG.size < H.size := by omega
+          have hrecG := ih cs.ptsG (by omega) hG_ge2 hcs.2.2.2.2.2.2.2.2.1
+          set T_G := (buildLowerHullAuxM f cs.ptsG).ret
           have hmg := mergeConvexHullsM_spec hH hcs.2.2.2.2.2.2.2.1 hcs.2.2.2.2.2.2.2.2.1
             hP1sz hGsz hP1_ge2 (by omega) hsum hcs.2.2.2.2.2.1 hcs.2.2.2.2.2.2.1
             (fun k hk ↦ (hcs.2.2.2.2.2.2.2.2.2.1 k hk).2)
@@ -293,13 +293,13 @@ private theorem buildLowerHullAuxM_spec :
             hcs.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 hcs.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
             hrecG.2.1 hrecG.2.2
           dsimp only at hmg
-          have ht_G : (buildLowerHullAuxM f cs.H_G).time ≤ 2000000 * cs.H_G.size := hrecG.1
-          have ht_mg : (mergeConvexHullsM H cs.origP1 cs.origG cs.T_P1 T_G).time ≤ 80 * H.size :=
+          have ht_G : (buildLowerHullAuxM f cs.ptsG).time ≤ 2000000 * cs.ptsG.size := hrecG.1
+          have ht_mg : (mergeConvexHullsM H cs.origP1 cs.origG cs.triP1 T_G).time ≤ 80 * H.size :=
             hmg.1
           refine ⟨?_, hmg.2.1, hmg.2.2⟩
-          have : 960 * ((splitBlueRedM H).time + ((buildLowerHullAuxM f sp.H_B).time +
-              ((selectAndInsertCrimsonM H sp T_B).time + ((buildLowerHullAuxM f cs.H_G).time +
-                (mergeConvexHullsM H cs.origP1 cs.origG cs.T_P1 T_G).time)))) ≤
+          have : 960 * ((splitBlueRedM H).time + ((buildLowerHullAuxM f sp.ptsB).time +
+              ((selectAndInsertCrimsonM H sp T_B).time + ((buildLowerHullAuxM f cs.ptsG).time +
+                (mergeConvexHullsM H cs.origP1 cs.origG cs.triP1 T_G).time)))) ≤
               960 * (2000000 * H.size) := by omega
           omega
 
@@ -439,14 +439,50 @@ private theorem matchHullOrigAuxM_spec :
               simp only [List.length_cons]; omega
             rw [hq1]; congr 1
 
+private def mapSndM : List (Point2D × Point2D) → TimeM ℕ (List Point2D)
+  | [] => pure []
+  | pr :: rest => do
+      TimeM.tick 1
+      let tl ← mapSndM rest
+      pure (pr.2 :: tl)
+
+private theorem mapSndM_spec (l : List (Point2D × Point2D)) :
+    (mapSndM l).ret = l.map Prod.snd ∧ (mapSndM l).time = l.length := by
+  induction l with
+  | nil => simp [mapSndM]
+  | cons _ _ ih => simp [mapSndM, ih]; omega
+
+private def listToArrLocalM {α : Type} : List α → Array α → TimeM ℕ (Array α)
+  | [], acc => pure acc
+  | x :: xs, acc => do
+      TimeM.tick 1
+      listToArrLocalM xs (acc.push x)
+
+private theorem listToArrLocalM_spec {α : Type} (xs : List α) (acc : Array α) :
+    (listToArrLocalM xs acc).time = xs.length ∧
+    (listToArrLocalM xs acc).ret.toList = acc.toList ++ xs := by
+  induction xs generalizing acc with
+  | nil => simp [listToArrLocalM]
+  | cons x xs ih =>
+    have hrec := ih (acc.push x)
+    simp only [listToArrLocalM, TimeM.time_bind, TimeM.ret_bind, TimeM.time_tick, List.length_cons]
+    refine ⟨by omega, ?_⟩
+    rw [hrec.2, Array.toList_push, List.append_assoc, List.singleton_append]
+
+private theorem listToArrLocalM_eq {α : Type} (xs : List α) :
+    (listToArrLocalM xs #[]).ret = xs.toArray ∧ (listToArrLocalM xs #[]).time = xs.length := by
+  have h := listToArrLocalM_spec xs #[]
+  refine ⟨Array.toList_inj.mp ?_, h.1⟩
+  simpa using h.2
+
 /-- Deterministic `O(m)` construction of `MinRigidStruct` from an `x`-sorted list of `(origPt,
 rankPt)` pairs. -/
 noncomputable def buildMinRigidM (pairs : List (Point2D × Point2D)) : TimeM ℕ MinRigidStruct := do
-  let rankPts := pairs.map Prod.snd
+  let rankPts ← mapSndM pairs
   let Hlist ← grahamLowerHullM rankPts
   let origList ← matchHullOrigAuxM Hlist pairs []
-  let H := Hlist.toArray
-  let origPts := origList.toArray
+  let H ← listToArrLocalM Hlist #[]
+  let origPts ← listToArrLocalM origList #[]
   if H.size < 3 then
     pure { hull := H, origPts, tree := none }
   else
@@ -487,6 +523,7 @@ theorem buildMinRigidM_spec (pairs : List (Point2D × Point2D)) (hne : pairs ≠
       ∃ rStar : Point2D, (pStar, rStar) ∈ pairs ∧
         ∀ pr ∈ pairs, shiftedProduct a b rStar ≤ shiftedProduct a b pr.2 := by
   dsimp only
+  have hmap := mapSndM_spec pairs
   set rankPts := pairs.map Prod.snd with hrank_eq
   have hpw_r : rankPts.Pairwise (fun u v ↦ u.1 < v.1) := by
     rw [List.pairwise_map]; exact hpw
@@ -500,6 +537,8 @@ theorem buildMinRigidM_spec (pairs : List (Point2D × Point2D)) (hne : pairs ≠
     exact ⟨pr, hpr, rfl⟩
   obtain ⟨hmt, hmlen, _, hm_get⟩ := matchHullOrigAuxM_spec pairs Hlist [] hgr.2.2.2.1.1 hpw hH_sub
   set origList := (matchHullOrigAuxM Hlist pairs []).ret with horig_eq
+  have harrH := listToArrLocalM_eq Hlist
+  have harrO := listToArrLocalM_eq origList
   have hH_ne : 0 < Hlist.length := by
     cases h : pairs with
     | nil => exact (hne h).elim
@@ -525,7 +564,10 @@ theorem buildMinRigidM_spec (pairs : List (Point2D × Point2D)) (hne : pairs ≠
       change Hlist[idx]'hj = r; exact hr.symm
     rw [hp', hr']; exact hmem
   have hH_len_le : Hlist.length ≤ pairs.length := by rw [← hlen_r]; exact hgr.2.2.1
-  simp only [buildMinRigidM, TimeM.ret_bind, TimeM.time_bind, ← hrank_eq, ← hHlist_eq, ← horig_eq]
+  have hO_len_le : origList.length ≤ pairs.length := by
+    rw [hmlen, List.length_nil, zero_add]; exact hH_len_le
+  simp only [buildMinRigidM, TimeM.ret_bind, TimeM.time_bind, hmap.1, hmap.2,
+    ← hHlist_eq, ← horig_eq, harrH.1, harrH.2, harrO.1, harrO.2]
   by_cases hlt3 : Hlist.toArray.size < 3
   · simp only [hlt3, ↓reduceIte, TimeM.ret_pure, TimeM.time_pure, add_zero]
     refine ⟨by have := hgr.1; omega, fun a b hbd ↦ ?_⟩
@@ -595,7 +637,7 @@ theorem buildMinRigidM_spec (pairs : List (Point2D × Point2D)) (hne : pairs ≠
       rw [hvi] at hvle
       exact le_trans (hqa.2.1 i hiA) hvle
 
-/-- **Lemma 3 (`lem:linmin`, `main.tex:107-110`)**:
+/-- **Lemma 3 (`main.tex:107-110`)**:
 Let `S ⊆ P` be a nonempty subset of size `m = S.card` given in strictly `x`-sorted order `xs`.
 Then in deterministic `O(m)` time (`≤ 2000020 * m + 5` ticks) we build `MinRigidStruct` `ds` such
 that, throughout any update sequence `ops` for which `S` is rigid, querying `ds` with the rank
@@ -612,6 +654,9 @@ theorem lem_linmin {P S : Finset Point2D} (hSP : S ⊆ P) (hSne : S.Nonempty)
       let P' := applyUpdates P ops
       S ⊆ P' ∧
       ∃ a b : ℝ,
+        (∀ p ∈ S,
+          (rankX P' p : ℝ) = (rankPair P p).1 - a ∧
+          (rankY P' p : ℝ) = (rankPair P p).2 - b) ∧
         (queryMinRigidM ds a b).time ≤ 12 * Nat.log 2 S.card + 12 ∧
         (queryMinRigidM ds a b).ret ∈ S ∧
         ∀ q ∈ S, rankProduct P' (queryMinRigidM ds a b).ret ≤ rankProduct P' q := by
@@ -635,12 +680,12 @@ theorem lem_linmin {P S : Finset Point2D} (hSP : S ⊆ P) (hSne : S.Nonempty)
   dsimp only at hspec
   simp only [List.length_map, hlen] at hspec
   refine ⟨hspec.1, fun ops hrig ↦ ?_⟩
-  obtain ⟨hsubP', a, b, hlt_ab, hprod_eq⟩ := rigidSeq_rank_shift hSP hrig
-  refine ⟨hsubP', a, b, ?_⟩
+  obtain ⟨hsubP', a, b, hshift_ab⟩ := rigidSeq_coord_shift hSP hrig
+  refine ⟨hsubP', a, b, fun p hp ↦ ⟨(hshift_ab p hp).2.2.1, (hshift_ab p hp).2.2.2.1⟩, ?_⟩
   have hq := hspec.2 a b (fun pr hpr ↦ by
     obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hpr
     have hpS := (hxs_set p).mp hp
-    exact ⟨(hlt_ab p hpS).1.le, (hlt_ab p hpS).2.le⟩)
+    exact ⟨(hshift_ab p hpS).1.le, (hshift_ab p hpS).2.1.le⟩)
   obtain ⟨rStar, hr_mem, hr_min⟩ := hq.2
   obtain ⟨p0, hp0, hpair_eq⟩ := List.mem_map.mp hr_mem
   simp only [Prod.mk.injEq] at hpair_eq
@@ -651,7 +696,7 @@ theorem lem_linmin {P S : Finset Point2D} (hSP : S ⊆ P) (hSne : S.Nonempty)
   have hle_real : (rankProduct (applyUpdates P ops)
       (queryMinRigidM (buildMinRigidM (xs.map (fun p ↦ (p, rankPair P p)))).ret a b).ret : ℝ) ≤
       (rankProduct (applyUpdates P ops) q : ℝ) := by
-    rw [hprod_eq _ hpStar_mem, hprod_eq q hqS, ← hp0_eq, hr0_eq]
+    rw [(hshift_ab _ hpStar_mem).2.2.2.2, (hshift_ab q hqS).2.2.2.2, ← hp0_eq, hr0_eq]
     exact hr_min (q, rankPair P q) (List.mem_map.mpr ⟨q, (hxs_set q).mpr hqS, rfl⟩)
   exact_mod_cast hle_real
 

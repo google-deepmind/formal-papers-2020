@@ -19,7 +19,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
-# Refutations of Three Informal Proof Claims in `arXiv:2012.00444v1`
+# Refutations of Three Informal Proof Claims in `arXiv:2012.00444v2`
 
 Standard-Lean-axioms counterexamples witnessing the three mathematical errata documented in
 `README.md#formalization-notes`:
@@ -42,7 +42,7 @@ Standard-Lean-axioms counterexamples witnessing the three mathematical errata do
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2012.00444v1`), lines 511, 1059,
+Corresponds to `main.tex` (`arXiv:2012.00444v2`), lines 511, 1059,
 1071, 1075, 1274, and 1292.
 
 ## Formalization notes

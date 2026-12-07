@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Saulo Queiroz, João P. Vilela, Edmundo
-   Monteiro, "Is FFT Fast Enough for Beyond-5G Communications?", arXiv:2012.07497 (v1),
-   https://arxiv.org/abs/2012.07497v1, DOI: https://doi.org/10.1109/ACCESS.2022.3210519. Original
+   Monteiro, "Is FFT Fast Enough for Beyond-5G Communications?", arXiv:2012.07497 (v4),
+   https://arxiv.org/abs/2012.07497v4, DOI: https://doi.org/10.1109/ACCESS.2022.3210519. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Tactic.IntervalCases
 Complete formalization under standard Lean axioms of Subsection III-D and the analytical
 evaluation and numerology setup counts in
 Sections III and IV of Queiroz, Vilela, and Monteiro, *Is FFT Fast Enough for Beyond 5G
-Communications? A Throughput-Complexity Analysis for OFDM Signals* (`arXiv:2012.07497v1`):
+Communications? A Throughput-Complexity Analysis for OFDM Signals* (`arXiv:2012.07497v4`):
 
 1. **Multiplierless $L = 2$ PDFT and Nyquist--Fourier trade-off dichotomy**:
    - Single-block $L = 1$ transmitter identity (`pdft_one_eq_self`) and transmitter-receiver
@@ -66,7 +66,7 @@ Communications? A Throughput-Complexity Analysis for OFDM Signals* (`arXiv:2012.
 
 ## Source correspondence
 
-* `pdft.tex` (`arXiv:2012.07497v1`, Subsection III-D & Section IV):
+* `pdft.tex` (`arXiv:2012.07497v4`, Subsection III-D & Section IV):
   - Subsection III-D (, ,
     , lines 849--947, 1254--1260):
     `pdft_one_eq_self`, `blockDFT_two_eq_blockUnnormalizedIDFT`,

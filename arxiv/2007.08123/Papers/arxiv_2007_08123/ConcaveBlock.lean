@@ -20,10 +20,10 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 
 /-!
-# Concave Block-Size Targets and Growing/Shrinking Potential for Lemma 8 (`lem:1d`)
+# Concave Block-Size Targets and Growing/Shrinking Potential for Lemma 8
 
 This module establishes the analytic concavity estimates and the combinatorial block-size
-maintenance engine underlying **Lemma 8 (`lem:1d`, `main.tex:201-220`)** of David Eppstein's
+maintenance engine underlying **Lemma 8 (`main.tex:201-220`)** of David Eppstein's
 *Dynamic Products of Ranks* (`arXiv:2007.08123`):
 
 * Given any concave function `f : ℝ → ℝ` on `[0, ∞)` with `0 ≤ f 0` and `∀ x > 0, 0 < f x`,
@@ -819,7 +819,7 @@ theorem listSplitAt_spec {l : List ℕ} {g i : ℕ} (hg : 2 ≤ g) (hi : i < l.l
         have := hrec.2.2.2
         omega
 
-/-- Abstract block-size invariant of Lemma 8 (`lem:1d`) for a concave positive function `f`. -/
+/-- Abstract block-size invariant of Lemma 8 for a concave positive function `f`. -/
 structure BlockSizeInv (f : ℝ → ℝ) (sizes : List ℕ) (growing : Bool)
     (lastChangeN : ℕ) : Prop where
   /-- Every block is nonempty (`1 ≤ s`). -/

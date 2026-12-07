@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Soichiro Fujii, "Completeness and
-   injectivity", arXiv:2005.05311, https://arxiv.org/abs/2005.05311v1, DOI:
+   injectivity", arXiv:2005.05311, https://arxiv.org/abs/2005.05311v2, DOI:
    https://doi.org/10.1016/j.topol.2020.107503. Original paper copyright (c) 2020 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -19,7 +19,7 @@ public import Mathlib.Order.CompleteLattice.Basic
 Formalizes Section 6 (, `ms.tex:806-878`) and Section 1
 Theorems 1.5, 1.4, and 1.1 (,
 `ms.tex:196-213`, `260-276`) of Soichiro Fujii, *Completeness and injectivity*
-(`arXiv:2005.05311v1`), under standard Lean axioms:
+(`arXiv:2005.05311v2`), under standard Lean axioms:
 
 - Left and right Yoneda-type action functors (`qFunctorLeftAction`, `qFunctorRightAction`),
   dense and codense `Q`-functors (`QFunctor.IsDense`, `QFunctor.IsCodense`), and basic

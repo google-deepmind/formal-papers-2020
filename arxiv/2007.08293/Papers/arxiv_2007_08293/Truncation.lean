@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tobias Friedrich, Andreas Göbel, Martin S.
    Krejca, Marcus Pappik, "Polymer Dynamics via Cliques: New Conditions for Approximations",
-   arXiv:2007.08293, https://arxiv.org/abs/2007.08293, DOI:
+   arXiv:2007.08293v4, https://arxiv.org/abs/2007.08293, DOI:
    https://doi.org/10.1016/j.tcs.2022.11.035. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -14,7 +14,6 @@ module
 public import Mathlib.Analysis.Complex.Exponential
 public import Papers.arxiv_2007_08293.Defs
 
-import all Papers.arxiv_2007_08293.Defs
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 import Mathlib.Topology.Algebra.InfiniteSum.Ring
@@ -24,10 +23,9 @@ import Mathlib.Topology.Algebra.InfiniteSum.Ring
 
 Monotonicity and finite-union submultiplicativity of restricted partition functions, total-variation
 distance between Gibbs distributions and restricted Gibbs distributions, the clique truncation
-lemma (`lemma:clique_truncation`), the clique truncation condition tail bound (`lemma:ctc`), the
-model truncation corollary (`lemma:model_truncation`), and preservation of clique covers, weight
-ratios, `SatisfiesPMC`, `SatisfiesSPMC`, `SatisfiesFPC`, and self-reducibility prefixes under
-`truncModel`.
+lemma (Lemma 16), the clique truncation condition tail bound (Lemma 17), the model truncation
+corollary (Corollary 18), and preservation of clique covers, weight ratios, `SatisfiesPMC`,
+`SatisfiesSPMC`, `SatisfiesFPC`, and self-reducibility prefixes under `truncModel`.
 
 ## Main declarations
 
@@ -51,16 +49,15 @@ ratios, `SatisfiesPMC`, `SatisfiesSPMC`, `SatisfiesFPC`, and self-reducibility p
 
 ## Source correspondence
 
-- `content/clique_truncation.tex`: `lemma:clique_truncation`,
-  `lemma:ctc`, `lemma:model_truncation`, and truncation setup (`def:size`, `def:truncation`).
-- `content/appendix.tex` (Appendix D): proofs of
-  `lemma:clique_truncation`, `lemma:ctc`, and preservation properties used in `thm:sampling_trunc`.
+- `content/clique_truncation.tex`: Lemma 16, Lemma 17, Corollary 18, and truncation setup
+  (Definition 14, Definition 15).
+- `content/appendix.tex` (Appendix D): proofs of Lemma 16, Lemma 17, and preservation properties
+  used in Theorem 19.
 
 ## Formalization Notes
 
-None for the results in this module. Notice that `lemma:clique_truncation`, `lemma:ctc`, and
-`lemma:model_truncation` hold for all `ε > 0` (the paper states `ε ∈ (0, 1)`, whose upper bound
-`ε < 1` is unused in the proofs).
+None for the results in this module. Notice that Lemma 16, Lemma 17, and Corollary 18 hold for all
+`ε > 0` (the paper states `ε ∈ (0, 1)`, whose upper bound `ε < 1` is unused in the proofs).
 -/
 
 public section
@@ -109,14 +106,16 @@ theorem restrictedPartitionFunction_union_le (P : PolymerModel C) (S₁ S₂ : S
   let φ : RestrictedFamily P (S₁ ∪ S₂) → RestrictedFamily P S₁ × RestrictedFamily P S₂ :=
     fun Γ ↦
       (⟨Γ.val.filter (· ∈ S₁),
-          fun a ha b hb hne ↦
-            Γ.isFamily a (Finset.mem_filter.mp ha).1 b (Finset.mem_filter.mp hb).1 hne,
+          isPolymerFamily_iff.mpr fun a ha b hb hne ↦
+            isPolymerFamily_iff.mp Γ.isFamily a (Finset.mem_filter.mp ha).1 b
+              (Finset.mem_filter.mp hb).1 hne,
           fun x hx ↦ by
             simp only [Finset.mem_coe, Finset.mem_filter] at hx
             exact hx.2⟩,
        ⟨Γ.val.filter (· ∉ S₁),
-          fun a ha b hb hne ↦
-            Γ.isFamily a (Finset.mem_filter.mp ha).1 b (Finset.mem_filter.mp hb).1 hne,
+          isPolymerFamily_iff.mpr fun a ha b hb hne ↦
+            isPolymerFamily_iff.mp Γ.isFamily a (Finset.mem_filter.mp ha).1 b
+              (Finset.mem_filter.mp hb).1 hne,
           fun x hx ↦ by
             simp only [Finset.mem_coe, Finset.mem_filter] at hx
             exact (Γ.subset hx.1).resolve_left hx.2⟩)
@@ -423,10 +422,10 @@ section TruncationTheorems
 
 variable {C : Type*}
 
-/-- Clique truncation lemma (`lemma:clique_truncation`, `clique_truncation.tex:31-41`,
-`appendix.tex:643-667`): if each clique tail has total polymer weight at most `ε / m` for `ε > 0`,
-then `exp (-ε) ≤ Z_{\mid C^{≤ k}} / Z ≤ 1` and the total-variation distance between `μ` and
-`μ_{\mid C^{≤ k}}` is at most `ε`. -/
+/-- Clique truncation lemma (Lemma 16, `content/clique_truncation.tex:31-41`, Eq. (7),
+`content/appendix.tex:643-667`): if each clique tail has total polymer weight at most `ε / m` for
+`ε > 0`, then `exp (-ε) ≤ Z_{\mid C^{≤ k}} / Z ≤ 1` and the total-variation distance between `μ`
+and `μ_{\mid C^{≤ k}}` is at most `ε`. -/
 theorem clique_truncation (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
     (s : SizeFunction C) (k ε : ℝ) (hε : 0 < ε)
     (htail : ∀ i : Fin m, (∑' γ : truncTailSet s (Λ.clique i) k, P.weight γ.1) ≤ ε / m) :
@@ -507,8 +506,8 @@ theorem clique_truncation (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
     linarith
   exact ⟨hratio_lower, hratio_upper, htv_le⟩
 
-/-- Clique truncation condition tail bound (`lemma:ctc`, `clique_truncation.tex:57-66`,
-`appendix.tex:669-685`): if `Λ` satisfies `SatisfiesCTC P Λ s g gInv B`, then for every
+/-- Clique truncation condition tail bound (Lemma 17, `content/clique_truncation.tex:57-66`,
+`content/appendix.tex:669-685`): if `Λ` satisfies `SatisfiesCTC P Λ s g gInv B`, then for every
 `ε' > 0` and every `k ≥ gInv (B / ε')`, the tail weight satisfies
 `∑' γ : truncTailSet s Λ k, P.weight γ.1 ≤ ε'`. -/
 theorem ctc_implies_tail_le {P : PolymerModel C} {Λ : Set C} {s : SizeFunction C}
@@ -555,7 +554,7 @@ theorem ctc_implies_tail_le {P : PolymerModel C} {Λ : Set C} {s : SizeFunction 
     field_simp [hB.ne', hε'.ne']
   exact hle_div.trans_eq heq
 
-/-- Model truncation corollary (`lemma:model_truncation`, `clique_truncation.tex:71-77`):
+/-- Model truncation corollary (Corollary 18, `content/clique_truncation.tex:71-77`):
 if every clique `Λ.clique i` satisfies `SatisfiesCTC P (Λ.clique i) s g gInv B`, then for every
 `ε > 0` and every `k ≥ gInv (B * m / ε)`, the truncated partition function and Gibbs distribution
 satisfy `exp (-ε) ≤ Z_{\mid C^{≤ k}} / Z ≤ 1` and `d_TV(μ, μ_{\mid C^{≤ k}}) ≤ ε`. -/
@@ -585,13 +584,13 @@ variable {C : Type*}
 theorem truncModel_incompat (P : PolymerModel C) (s : SizeFunction C) {k : ℝ}
     (hne : (truncSet s Set.univ k).Nonempty) (γ γ' : truncSet s Set.univ k) :
     (truncModel P s hne).incompat γ γ' ↔ P.incompat γ.1 γ'.1 := by
-  rw [PolymerModel.incompat_iff, PolymerModel.incompat_iff, Subtype.ext_iff]
-  rfl
+  rw [PolymerModel.incompat_iff, PolymerModel.incompat_iff P, truncModel_graph_adj, Subtype.ext_iff]
 
 @[simp]
 theorem truncModel_weight (P : PolymerModel C) (s : SizeFunction C) {k : ℝ}
     (hne : (truncSet s Set.univ k).Nonempty) (γ : truncSet s Set.univ k) :
-    (truncModel P s hne).weight γ = P.weight γ.1 := by rfl
+    (truncModel P s hne).weight γ = P.weight γ.1 :=
+  truncModel_weight_def P s hne γ
 
 /-- Characterization of polymer families in the truncated model `truncModel P s hne`. -/
 theorem isPolymerFamily_truncModel_iff (P : PolymerModel C) (s : SizeFunction C) {k : ℝ}
@@ -617,12 +616,14 @@ def truncCliqueCover (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
   isClique i := by
     rw [isPolymerClique_iff]
     intro γ hγ γ' hγ'
-    exact (truncModel_incompat P s hne γ γ').mpr (Λ.isClique i γ.1 hγ γ'.1 hγ')
+    exact (truncModel_incompat P s hne γ γ').mpr
+      (isPolymerClique_iff.mp (Λ.isClique i) γ.1 hγ γ'.1 hγ')
   cover γ := Λ.cover γ.1
 
 lemma truncCliqueCover_clique_def (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
     (s : SizeFunction C) {k : ℝ} (hne : (truncSet s Set.univ k).Nonempty) (i : Fin m) :
     (truncCliqueCover P Λ s hne).clique i = {γ : truncSet s Set.univ k | γ.1 ∈ Λ.clique i} := by
+  let _ := P.graph
   rfl
 
 @[simp]
@@ -630,7 +631,7 @@ lemma mem_truncCliqueCover_clique (P : PolymerModel C) {m : ℕ} (Λ : CliqueCov
     (s : SizeFunction C) {k : ℝ} (hne : (truncSet s Set.univ k).Nonempty) (i : Fin m)
     (γ : truncSet s Set.univ k) :
     γ ∈ (truncCliqueCover P Λ s hne).clique i ↔ γ.1 ∈ Λ.clique i := by
-  rw [truncCliqueCover_clique_def]
+  rw [truncCliqueCover_clique_def P]
   rfl
 
 /-- Canonical equivalence between restricted polymer families of `truncModel P s hne` over
@@ -645,16 +646,16 @@ noncomputable def truncRestrictedFamilyEquiv (P : PolymerModel C) (s : SizeFunct
       fun x hx ↦ by
         simp only [Finset.mem_coe, Finset.mem_map, Function.Embedding.coe_subtype] at hx
         rcases hx with ⟨γ, hγ, rfl⟩
-        exact ⟨Γ.subset hγ, (mem_truncSet_iff.mp γ.2).2⟩⟩
+        exact mem_truncSet_iff.mpr ⟨Γ.subset hγ, (mem_truncSet_iff.mp γ.2).2⟩⟩
   invFun Δ := by
     classical
     refine ⟨Δ.val.subtype (· ∈ truncSet s Set.univ k), ?_, ?_⟩
-    · rw [isPolymerFamily_truncModel_iff]
+    · rw [isPolymerFamily_truncModel_iff, isPolymerFamily_iff]
       intro a ha b hb hne_ab
       simp only [Finset.mem_map, Function.Embedding.coe_subtype, Finset.mem_subtype] at ha hb
       rcases ha with ⟨γ₁, hγ₁, rfl⟩
       rcases hb with ⟨γ₂, hγ₂, rfl⟩
-      exact Δ.isFamily γ₁.1 hγ₁ γ₂.1 hγ₂ hne_ab
+      exact isPolymerFamily_iff.mp Δ.isFamily γ₁.1 hγ₁ γ₂.1 hγ₂ hne_ab
     · intro γ hγ
       simp only [Finset.mem_coe, Finset.mem_subtype] at hγ
       exact (mem_truncSet_iff.mp (Δ.subset hγ)).1
@@ -672,7 +673,7 @@ noncomputable def truncRestrictedFamilyEquiv (P : PolymerModel C) (s : SizeFunct
       exact hγ
     · intro hx
       have hx_trunc : x ∈ truncSet s Set.univ k :=
-        ⟨Set.mem_univ x, (mem_truncSet_iff.mp (Δ.subset hx)).2⟩
+        mem_truncSet_iff.mpr ⟨Set.mem_univ x, (mem_truncSet_iff.mp (Δ.subset hx)).2⟩
       exact ⟨⟨x, hx_trunc⟩, hx, rfl⟩
 
 @[simp]
@@ -681,6 +682,7 @@ lemma truncRestrictedFamilyEquiv_apply_val (P : PolymerModel C) (s : SizeFunctio
     (Γ : RestrictedFamily (truncModel P s hne) (Subtype.val ⁻¹' B)) :
     (truncRestrictedFamilyEquiv P s hne B Γ).val =
       Γ.val.map (Function.Embedding.subtype _) := by
+  let _ := P.graph
   rfl
 
 /-- Weight preservation under `truncRestrictedFamilyEquiv`. -/
@@ -719,12 +721,12 @@ noncomputable def truncPolymerFamilyEquiv (P : PolymerModel C) (s : SizeFunction
   invFun Δ := by
     classical
     refine ⟨Δ.val.subtype (· ∈ truncSet s Set.univ k), ?_⟩
-    rw [isPolymerFamily_truncModel_iff]
+    rw [isPolymerFamily_truncModel_iff, isPolymerFamily_iff]
     intro a ha b hb hne_ab
     simp only [Finset.mem_map, Function.Embedding.coe_subtype, Finset.mem_subtype] at ha hb
     rcases ha with ⟨γ₁, hγ₁, rfl⟩
     rcases hb with ⟨γ₂, hγ₂, rfl⟩
-    exact Δ.isFamily γ₁.1 hγ₁ γ₂.1 hγ₂ hne_ab
+    exact isPolymerFamily_iff.mp Δ.isFamily γ₁.1 hγ₁ γ₂.1 hγ₂ hne_ab
   left_inv Γ := by
     classical
     ext x
@@ -744,6 +746,7 @@ noncomputable def truncPolymerFamilyEquiv (P : PolymerModel C) (s : SizeFunction
 lemma truncPolymerFamilyEquiv_apply_val (P : PolymerModel C) (s : SizeFunction C) {k : ℝ}
     (hne : (truncSet s Set.univ k).Nonempty) (Γ : PolymerFamily (truncModel P s hne)) :
     (truncPolymerFamilyEquiv P s hne Γ).val = Γ.val.map (Function.Embedding.subtype _) := by
+  let _ := P.graph
   rfl
 
 /-- Forgetful embedding from `PolymerFamily (truncModel P s hne)` into `PolymerFamily P`. -/
@@ -759,12 +762,15 @@ lemma truncToPolymerFamily_def {P : PolymerModel C} {s : SizeFunction C} {k : �
 @[simp]
 lemma truncToPolymerFamily_val {P : PolymerModel C} {s : SizeFunction C} {k : ℝ}
     {hne : (truncSet s Set.univ k).Nonempty} (Γ : PolymerFamily (truncModel P s hne)) :
-    (truncToPolymerFamily Γ).val = Γ.val.map (Function.Embedding.subtype _) := by rfl
+    (truncToPolymerFamily Γ).val = Γ.val.map (Function.Embedding.subtype _) := by
+  simp [truncToPolymerFamily_def, RestrictedFamily.toPolymerFamily_val,
+    truncPolymerFamilyEquiv_apply_val]
 
 @[simp]
 lemma truncToPolymerFamily_empty (P : PolymerModel C) (s : SizeFunction C) {k : ℝ}
     (hne : (truncSet s Set.univ k).Nonempty) :
     truncToPolymerFamily (∅ : PolymerFamily (truncModel P s hne)) = ∅ := by
+  let _ := P.graph
   ext1
   simp
 
@@ -1066,7 +1072,7 @@ theorem restrictedPartitionFunction_selfReducibilityPrefix_truncCliqueCover (P :
     restrictedPartitionFunction (truncModel P s hne)
         (selfReducibilityPrefix (truncCliqueCover P Λ s hne) j) =
       restrictedPartitionFunction P (truncSet s (selfReducibilityPrefix Λ j) k) := by
-  rw [selfReducibilityPrefix_truncCliqueCover, restrictedPartitionFunction_truncModel_eq]
+  rw [selfReducibilityPrefix_truncCliqueCover, restrictedPartitionFunction_truncModel_eq P]
 
 /-- Restricted partition functions of self-reducibility prefixes do not increase under truncation.
 -/

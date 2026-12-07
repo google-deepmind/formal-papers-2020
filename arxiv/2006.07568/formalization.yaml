@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2006.07568"
     source_category: "arxiv"
     arxiv: "2006.07568"
+    arxiv_version: "v4"
     submitted_date: "2020-06-13"
     updated_date: "2021-02-22"
 

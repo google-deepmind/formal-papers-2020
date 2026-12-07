@@ -19,7 +19,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 # Exact $C^1$ Polar Spline Descriptions of 3D Ellipsoids and Spheres
 
 Formalizes Section 3.4 (`sec:ellipsoid`, `conics_3d.tex:439-710`) and the 3D entries of Table 1
-(`tab:conic-sections`, `introduction.tex:50-55`) of `arXiv:2012.03229v2`:
+(`tab:conic-sections`, `introduction.tex:50-55`) of `arXiv:2012.03229v1`:
 
 1. **Generic `(4, 4)` double-pole tensor-product factorization & control triangles**: expresses
    `polarDoubleSurfacePullback` through `ellipsoidDoubleE` and `mdbPeriodicBasis4`, evaluates the
@@ -37,7 +37,7 @@ Formalizes Section 3.4 (`sec:ellipsoid`, `conics_3d.tex:439-710`) and the 3D ent
    pieces (`[0, 2] × [0, 1]`), `6` DOFs, `32` $C^{-1}$ NURBS DOFs, exactness, $C^1$ regularity,
    pole tangent planes, and `(1, 1, 1)` / `(1, 1/2, 1/3)` examples.
 
-## Source correspondence (`arXiv:2012.03229v2`)
+## Source correspondence (`arXiv:2012.03229v1`)
 
 * Section 3.4 (`conics_3d.tex:439-465`):
   `ellipsoid22CtrlPts`, `ellipsoid23CtrlPts`, `ellipsoid33CtrlPts`, exactness & perturbation

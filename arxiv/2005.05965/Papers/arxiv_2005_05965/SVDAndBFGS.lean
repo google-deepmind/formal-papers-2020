@@ -93,10 +93,10 @@ Anchored to `ptctr_bold.tex` (lines 400–675, `arXiv:2005.05965v3`):
   `erratum2_cholesky_cs_equality_counterexample`, `bfgs_cs_equality_repaired`. In the
   Cauchy–Schwarz equality case `Lᵀ z = t Lᵀ s` after Eq. (40) (`ptctr_bold.tex` lines 665–668),
   invertibility yields `z = t s` and `(zᵀ y)² / (yᵀ s) = t² (yᵀ s)` (see
-  `Papers/arxiv_2005_05965/README.md`, `## Formalization Notes`).
+  `README.md`, `## Formalization Notes`).
 -/
 
-@[expose] public section
+public section
 
 open Matrix
 open scoped InnerProductSpace
@@ -109,7 +109,7 @@ section ConstraintProjection
 
 /-- Orthogonal projection of `xp` onto the affine constraint plane `{x | A x = b}` via the
 full-row-rank right-inverse formula `xp + Aᵀ (A Aᵀ)⁻¹ (b - A xp)`. -/
-noncomputable def projectToAffine {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def projectToAffine {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ)
     (b : EuclideanSpace ℝ (Fin m)) (xp : EuclideanSpace ℝ (Fin n)) :
     EuclideanSpace ℝ (Fin n) :=
   xp + (Aᵀ * (A * Aᵀ)⁻¹).toEuclideanLin (b - A.toEuclideanLin xp)
@@ -240,7 +240,7 @@ theorem rank_le_min {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) : A.rank ≤ mi
 
 /-- Reduced `m × r` left singular-vector matrix `U_r` (`r = A.rank`) from
 `Matrix.canonicalThinSVD A`. -/
-noncomputable def reducedU {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) :
+@[expose] noncomputable def reducedU {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) :
     Matrix (Fin m) (Fin A.rank) ℝ :=
   (Matrix.canonicalThinSVD A).U.submatrix id (Fin.castLE (rank_le_min A))
 
@@ -254,7 +254,7 @@ theorem reducedU_apply {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (i : Fin m) 
 
 /-- Reduced `n × r` right singular-vector matrix `V_r` (`r = A.rank`) from
 `Matrix.canonicalThinSVD A`. -/
-noncomputable def reducedV {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) :
+@[expose] noncomputable def reducedV {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) :
     Matrix (Fin n) (Fin A.rank) ℝ :=
   (Matrix.canonicalThinSVD A).V.submatrix id (Fin.castLE (rank_le_min A))
 
@@ -268,7 +268,8 @@ theorem reducedV_apply {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (j : Fin n) 
 
 /-- Vector of the `r = A.rank` positive singular values extracted from
 `Matrix.canonicalThinSVD A`. -/
-noncomputable def reducedSigma {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) : Fin A.rank → ℝ :=
+@[expose] noncomputable def reducedSigma {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) :
+    Fin A.rank → ℝ :=
   fun k ↦ (Matrix.canonicalThinSVD A).s (Fin.castLE (rank_le_min A) k)
 
 /-- Definitional unfolding of `Papers.arxiv_2005_05965.reducedSigma`. -/
@@ -281,7 +282,7 @@ theorem reducedSigma_apply {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (k : Fin
 
 /-- Reduced right-hand side `b_r = (U_rᵀ b) ./ σ_r` of the reduced constraint system
 `V_rᵀ x = b_r`. -/
-noncomputable def reducedRhs {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def reducedRhs {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ)
     (b : EuclideanSpace ℝ (Fin m)) : EuclideanSpace ℝ (Fin A.rank) :=
   WithLp.toLp 2 fun k : Fin A.rank ↦ ((reducedU A)ᵀ.toEuclideanLin b) k / reducedSigma A k
 
@@ -560,7 +561,7 @@ theorem toEuclideanLin_eq_iff_reducedV_transpose_eq_of_consistent {m n : ℕ}
 
 /-- Projection of an initial point `x₀` onto the reduced constraint plane `{x | V_rᵀ x = b_r}`:
 `x₀ + V_r (b_r - V_rᵀ x₀)`. -/
-noncomputable def projectReduced {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] noncomputable def projectReduced {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ)
     (b : EuclideanSpace ℝ (Fin m)) (x₀ : EuclideanSpace ℝ (Fin n)) :
     EuclideanSpace ℝ (Fin n) :=
   x₀ + (reducedV A).toEuclideanLin (reducedRhs A b - (reducedV A)ᵀ.toEuclideanLin x₀)

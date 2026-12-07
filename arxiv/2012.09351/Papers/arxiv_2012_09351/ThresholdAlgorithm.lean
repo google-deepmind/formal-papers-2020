@@ -31,7 +31,7 @@ import Mathlib.Tactic.Ring
 This module formalizes Algorithm 1 (`Threshold-based Age-Optimal Policy`) and its
 end-to-end exactness, finite-step termination, geometric bracket convergence, and optimal policy
 synthesis for Guidan Yao, Ahmed M. Bedewy, and Ness B. Shroff, *"Battle between Rate and Error in
-Minimizing Age of Information"* (`arXiv:2012.09351v1`).
+Minimizing Age of Information"* (`arXiv:2012.09351v2`).
 
 ## Main declarations
 

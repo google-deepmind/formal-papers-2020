@@ -1,5 +1,7 @@
 # On the Cardinality of Sets in $\mathbf{R}^d$ Obeying a Slightly Obtuse Angle Bound
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Tongseok Lim and Robert J. McCann, *On the cardinality of sets in ${\bf R}^d$ obeying a slightly obtuse angle bound* (`arXiv:2007.13871v4`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes

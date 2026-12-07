@@ -25,7 +25,7 @@ densities `g_α` on the hypercube `{0, 1}^{m^d}`, verification of sub-Gaussian t
 `g_α ∈ 𝒢_1(Γ)` for `Γ ≥ 2 * d`, induced Gaussian location mixture densities
 `sgMixturePDF d m ε α ∈ 𝓕_{𝒢_1(Γ)}`, and two-sided envelope `(1 - c) f_0 ≤ f_α ≤ (1 + c) f_0`
 around `f_0 = mvGaussianDensityVar d 2`, following Kim and Guntuboyina (*Minimax bounds for
-estimating multivariate Gaussian location mixtures*, `arXiv:2012.00444v1`).
+estimating multivariate Gaussian location mixtures*, `arXiv:2012.00444v2`).
 
 ## Main declarations
 
@@ -41,7 +41,7 @@ estimating multivariate Gaussian location mixtures*, `arXiv:2012.00444v1`).
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2012.00444v1`):
+Corresponds to `main.tex` (`arXiv:2012.00444v2`):
 - Section 3.3 (lines 950–1028): sub-Gaussian perturbation basis `v_{j_i}`, nonnegativity,
   sub-Gaussian tail `G_α ∈ 𝒢_1(Γ)`, and two-sided `f_0` envelope `\eqref{f_alpha_0}`.
 

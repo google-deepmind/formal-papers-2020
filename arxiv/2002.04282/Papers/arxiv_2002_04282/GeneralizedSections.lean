@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alexis Bès, Christian Choffrut, "Theories
-   of real addition with and without a predicate for integers", arXiv:2002.04282 (v1),
+   of real addition with and without a predicate for integers", arXiv:2002.04282 (v4),
    https://arxiv.org/abs/2002.04282, DOI: https://doi.org/10.23638/LMCS-17(2:18)2021. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -20,7 +20,7 @@ Generalized sections and rational generalized sections $X_{s, a}$, free-coordina
 `fiberOn` and their singular-point bijection, and the singular-point characterization of
 $\langle \mathbb{R}, +, <, 1 \rangle$-definability via rational generalized sections
 (Proposition 6.5), from the first part of Section 6.2 of Alexis Bès and Christian Choffrut,
-*"Theories of real addition with and without a predicate for integers"* (`arXiv:2002.04282v1`),
+*"Theories of real addition with and without a predicate for integers"* (`arXiv:2002.04282v4`),
 under standard Lean axioms.
 
 ## Main declarations

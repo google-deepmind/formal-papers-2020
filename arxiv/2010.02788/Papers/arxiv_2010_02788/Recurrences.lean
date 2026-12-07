@@ -4,7 +4,7 @@ module
 Daniel Herden, Mark R. Sepanski, Jonathan Stanfill, Cordell C. Hammon, Joel Henningsen,
 Henry Ickes, Jorge Marchena Menendez, Taylor Poe, Indalecio Ruiz, and Edward L. Smith,
 "Counting the parts divisible by k in all the partitions of n whose parts have multiplicity less
-than k", arXiv:2010.02788 (v1), https://arxiv.org/abs/2010.02788v1. Original paper copyright (c)
+than k", arXiv:2010.02788 (v2), https://arxiv.org/abs/2010.02788v2. Original paper copyright (c)
 2020 the authors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4; no

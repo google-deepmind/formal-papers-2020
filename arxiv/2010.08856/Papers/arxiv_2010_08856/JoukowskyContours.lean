@@ -7,7 +7,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Swapnil Yadav, Kazi Alam, K. A. Muttalib,
    Dong Wang, "Nonmonotonic confining potential and eigenvalue density transition for
-   generalized random matrix model", arXiv:2010.08856 (v1), https://arxiv.org/abs/2010.08856v1,
+   generalized random matrix model", arXiv:2010.08856 (v3), https://arxiv.org/abs/2010.08856v3,
    DOI: https://doi.org/10.1103/PhysRevE.103.042137. Original paper copyright (c) 2020 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -27,7 +27,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 Branch-cut regularity, asymptotics, contour reality, conjugate symmetry, positive-root geometry,
 and Case-1 counterexamples for `hardEdgeJoukowsky` (§2 Eqs. (2.3)--(2.4), Fig. 1, App. A.2) and
-`softEdgeJoukowsky` (App. B Eqs. (B1)--(B3), Fig. 13) of `arXiv:2010.08856v1`.
+`softEdgeJoukowsky` (App. B Eqs. (B1)--(B3), Fig. 13) of `arXiv:2010.08856v3`.
 -/
 
 public section

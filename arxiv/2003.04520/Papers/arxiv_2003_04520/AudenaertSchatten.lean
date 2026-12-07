@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yongtao Li, "Extensions of some matrix
    inequalities related to trace and partial traces", arXiv:2003.04520,
-   https://arxiv.org/abs/2003.04520v2, DOI: https://doi.org/10.1016/j.laa.2022.01.006. Original
+   https://arxiv.org/abs/2003.04520v3, DOI: https://doi.org/10.1016/j.laa.2022.01.006. Original
    paper copyright (c) 2022 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import TauCeti.Analysis.Matrix.PosSemidef.Basic
 # Audenaert's Schatten Norm Inequality for Partial Traces
 
 Unconditional proof under standard Lean axioms of Audenaert's Schatten $q$-norm inequality (`1 ≤ q`)
-for bipartite positive semidefinite matrices (`arXiv:2003.04520v2`, `main.tex`, lines 716–726;
+for bipartite positive semidefinite matrices (`arXiv:2003.04520v3`, `main.tex`, lines 716–726;
 K.M.R. Audenaert, *J. Math. Phys.* 48 (2007), 083507), via the classical marginal `ℓ_q` bound,
 product-eigenbasis pinching, and Schur–Horn convexity, with sharpness (`0 < q < 1`) and witnesses.
 

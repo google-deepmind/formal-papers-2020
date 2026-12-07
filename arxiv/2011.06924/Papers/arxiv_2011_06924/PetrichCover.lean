@@ -57,7 +57,7 @@ $F$-inverse covers of inverse monoids* (`arXiv:2011.06924v1`):
 - `arXiv:2011.06924v1` (`main.tex`):
   - Section 1 (`main.tex:61-78`): `InverseMonoid`, `IsDualPremorphism`,
     `IsIdempotentSeparatingHom`.
-  - Theorem 1.1 (`main.tex:74-78`): `PetrichCover`, `petrichCover_isFInverseCover`,
+  - Theorem 1.1 (label: `R1`, `main.tex:74-78`): `PetrichCover`, `petrichCover_isFInverseCover`,
     `exists_dualPremorphism_mulEquiv_petrichCover`.
 -/
 
@@ -65,7 +65,7 @@ namespace Papers.arxiv_2011_06924
 
 open InverseSemigroup
 
-@[expose] public section
+public section
 
 section InverseMonoids
 
@@ -110,8 +110,9 @@ section DualPremorphism
 
 /-- A map $\psi : H \to M$ from a group $H$ to an inverse monoid $M$ is a *dual premorphism* if
 $\psi(h^{-1}) = \psi(h)^*$ and $\psi(h_1)\psi(h_2) \le \psi(h_1 h_2)$ in the natural partial
-order for all $h, h_1, h_2 \in H$. -/
-def IsDualPremorphism {H : Type*} {M : Type*} [Group H] [InverseMonoid M]
+order for all $h, h_1, h_2 \in H$ (specializing the Section 1 prose definition `main.tex:73`
+between inverse monoids to the group-domain case used in Theorem 1.1 and Section 3). -/
+@[expose] def IsDualPremorphism {H : Type*} {M : Type*} [Group H] [InverseMonoid M]
     (ψ : H → M) : Prop :=
   (∀ h : H, ψ h⁻¹ = star (ψ h)) ∧
     ∀ h₁ h₂ : H, NaturalLE (ψ h₁ * ψ h₂) (ψ (h₁ * h₂))
@@ -147,7 +148,7 @@ theorem IsDualPremorphism.map_one {H : Type*} {M : Type*} [Group H] [InverseMono
 
 /-- A semigroup homomorphism $\varphi : S \to_{\mathrm{n}*} T$ is *idempotent separating* if it
 is injective on idempotents. -/
-def IsIdempotentSeparatingHom {S : Type*} {T : Type*} [Semigroup S] [Semigroup T]
+@[expose] def IsIdempotentSeparatingHom {S : Type*} {T : Type*} [Semigroup S] [Semigroup T]
     (φ : S →ₙ* T) : Prop :=
   ∀ ⦃e f : S⦄, e ∈ idempotents S → f ∈ idempotents S → φ e = φ f → e = f
 
@@ -183,7 +184,7 @@ structure PetrichCover {H : Type*} {M : Type*} [InverseSemigroup M] (ψ : H → 
 namespace PetrichCover
 
 /-- Canonical $\sigma$-class maximum $(\psi(h), h)$ for each $h \in H$. -/
-def topOfGroup {H : Type*} {M : Type*} [InverseSemigroup M] {ψ : H → M} (h : H) :
+@[expose] def topOfGroup {H : Type*} {M : Type*} [InverseSemigroup M] {ψ : H → M} (h : H) :
     PetrichCover ψ where
   fst := ψ h
   snd := h
@@ -202,13 +203,15 @@ lemma topOfGroup_snd {H : Type*} {M : Type*} [InverseSemigroup M] {ψ : H → M}
 variable {H : Type*} {M : Type*} [Group H] [InverseMonoid M]
 
 /-- Multiplication on `PetrichCover ψ` given componentwise by $(u, h)(v, k) = (u v, h k)$. -/
-def mul {ψ : H → M} (hψ : IsDualPremorphism ψ) (a b : PetrichCover ψ) : PetrichCover ψ where
+@[expose] def mul {ψ : H → M} (hψ : IsDualPremorphism ψ) (a b : PetrichCover ψ) :
+    PetrichCover ψ where
   fst := a.fst * b.fst
   snd := a.snd * b.snd
   le_map := (a.le_map.mul_mono b.le_map).trans (hψ.2 a.snd b.snd)
 
 /-- Involution on `PetrichCover ψ` given by $(u, h)^* = (u^*, h^{-1})$. -/
-def starElem {ψ : H → M} (hψ : IsDualPremorphism ψ) (a : PetrichCover ψ) : PetrichCover ψ where
+@[expose] def starElem {ψ : H → M} (hψ : IsDualPremorphism ψ) (a : PetrichCover ψ) :
+    PetrichCover ψ where
   fst := star a.fst
   snd := a.snd⁻¹
   le_map := by
@@ -216,14 +219,14 @@ def starElem {ψ : H → M} (hψ : IsDualPremorphism ψ) (a : PetrichCover ψ) :
     exact a.le_map.star_mono
 
 /-- Identity element $(1_M, 1_H)$ of `PetrichCover ψ` when $\psi$ covers $M$. -/
-def oneElem {ψ : H → M} (hψ : IsDualPremorphism ψ)
+@[expose] def oneElem {ψ : H → M} (hψ : IsDualPremorphism ψ)
     (hcov : ∀ u : M, ∃ h : H, NaturalLE u (ψ h)) : PetrichCover ψ where
   fst := 1
   snd := 1
   le_map := by rw [hψ.map_one hcov]
 
 /-- `InverseSemigroup` structure on `PetrichCover ψ` for any dual premorphism $\psi : H \to M$. -/
-@[instance_reducible]
+@[expose, instance_reducible]
 def inverseSemigroup {ψ : H → M} (hψ : IsDualPremorphism ψ) :
     InverseSemigroup (PetrichCover ψ) where
   mul := mul hψ
@@ -249,7 +252,7 @@ def inverseSemigroup {ψ : H → M} (hψ : IsDualPremorphism ψ) :
 
 /-- `InverseMonoid` structure on `PetrichCover ψ` when $\psi : H \to M$ is a covering dual
 premorphism. -/
-@[instance_reducible]
+@[expose, instance_reducible]
 def inverseMonoid {ψ : H → M} (hψ : IsDualPremorphism ψ)
     (hcov : ∀ u : M, ∃ h : H, NaturalLE u (ψ h)) : InverseMonoid (PetrichCover ψ) where
   toInverseSemigroup := inverseSemigroup hψ
@@ -375,7 +378,7 @@ theorem sigmaMax_eq {ψ : H → M} (hψ : IsDualPremorphism ψ) (a : PetrichCove
 omit [Group H] in
 /-- First-coordinate projection $\varphi : \mathrm{PetrichCover}(\psi) \to M$,
 $(u, h) \mapsto u$. -/
-def proj {ψ : H → M} (a : PetrichCover ψ) : M := a.fst
+@[expose] def proj {ψ : H → M} (a : PetrichCover ψ) : M := a.fst
 
 omit [Group H] in
 /-- Definitional unfolding of `PetrichCover.proj`. -/
@@ -383,7 +386,7 @@ lemma proj_def {ψ : H → M} (a : PetrichCover ψ) : proj a = a.fst := rfl
 
 /-- First-coordinate projection bundled as a monoid homomorphism $\varphi :
 \mathrm{PetrichCover}(\psi) \to^* M$. -/
-def projHom {ψ : H → M} (hψ : IsDualPremorphism ψ)
+@[expose] def projHom {ψ : H → M} (hψ : IsDualPremorphism ψ)
     (hcov : ∀ u : M, ∃ h : H, NaturalLE u (ψ h)) :
     @MonoidHom (PetrichCover ψ) M
       (inverseMonoid hψ hcov).toMonoid.toMulOneClass.toMulOne
@@ -415,6 +418,7 @@ theorem proj_idempotentSeparating {ψ : H → M} (hψ : IsDualPremorphism ψ) :
   exact PetrichCover.ext hproj (he2.trans hf2.symm)
 
 /-- Canonical group isomorphism $F/\sigma \simeq^* H$ for $F = \mathrm{PetrichCover}(\psi)$. -/
+@[expose]
 noncomputable def maxGroupQuotientMulEquiv {ψ : H → M} (hψ : IsDualPremorphism ψ)
     (hcov : ∀ u : M, ∃ h : H, NaturalLE u (ψ h)) :
     @MaxGroupQuotient (PetrichCover ψ) (inverseSemigroup hψ) ≃* H := by
@@ -433,10 +437,11 @@ end PetrichCover
 
 variable {H : Type*} {M : Type*} [Group H] [InverseMonoid M]
 
-/-- **Petrich's Theorem VII.6.11 (forward direction)**: for any dual premorphism $\psi : H \to M$
-satisfying $\forall u \in M,\; \exists h \in H,\; u \le \psi(h)$, `PetrichCover ψ` is an
-$F$-inverse monoid whose maximal group quotient is isomorphic to $H$ and whose projection onto $M$
-is a surjective idempotent-separating monoid homomorphism. -/
+/-- **Theorem 1.1 (Petrich's Theorem VII.6.11, forward direction, label: `R1`, `main.tex:74-78`)**:
+for any dual premorphism $\psi : H \to M$ satisfying $\forall u \in M,\; \exists h \in H,\;
+u \le \psi(h)$, `PetrichCover ψ` is an $F$-inverse monoid whose maximal group quotient is
+isomorphic to $H$ and whose projection onto $M$ is a surjective idempotent-separating monoid
+homomorphism. -/
 theorem petrichCover_isFInverseCover {ψ : H → M} (hψ : IsDualPremorphism ψ)
     (hcov : ∀ u : M, ∃ h : H, NaturalLE u (ψ h)) :
     @IsFInverse (PetrichCover ψ) (PetrichCover.inverseSemigroup hψ) ∧
@@ -451,10 +456,11 @@ theorem petrichCover_isFInverseCover {ψ : H → M} (hψ : IsDualPremorphism ψ)
     PetrichCover.proj_idempotentSeparating hψ,
     ⟨PetrichCover.maxGroupQuotientMulEquiv hψ hcov⟩⟩
 
-/-- **Petrich's Theorem VII.6.11 (converse direction)**: every $F$-inverse cover $(T, M, \varphi)$
-over $H$ (with $T/\sigma \simeq^* H$) is isomorphic to `PetrichCover ψ` for a dual premorphism
-$\psi : H \to M$ satisfying $\forall u \in M,\; \exists h \in H,\; u \le \psi(h)$, compatibly
-with $\varphi$ and the projection onto $H$. -/
+/-- **Theorem 1.1 (Petrich's Theorem VII.6.11, converse direction, label: `R1`, `main.tex:74-78`)**:
+every $F$-inverse cover $(T, M, \varphi)$ over $H$ (with $T/\sigma \simeq^* H$) is isomorphic to
+`PetrichCover ψ` for a dual premorphism $\psi : H \to M$ satisfying
+$\forall u \in M,\; \exists h \in H,\; u \le \psi(h)$, compatibly with $\varphi$ and the
+projection onto $H$. -/
 theorem exists_dualPremorphism_mulEquiv_petrichCover {T : Type*} [InverseMonoid T]
     (hT : IsFInverse T) (φ : T →* M) (hφ_surj : Function.Surjective φ)
     (hφ_idem : IsIdempotentSeparatingHom φ.toMulHom)

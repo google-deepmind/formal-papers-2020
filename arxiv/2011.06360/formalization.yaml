@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2011.06360"
     source_category: "arxiv"
     arxiv: "2011.06360"
-    arxiv_version: "v2"
+    arxiv_version: "v1"
     doi: "10.5802/jtnb.1161"
 
 related_formalizations:

@@ -1,5 +1,7 @@
 # Formalization of *Contextuality in Entanglement-Assisted One-Shot Classical Communication*
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Shiv Akshar Yadavalli and Ravi Kunjwal, *"Contextuality in
 entanglement-assisted one-shot classical communication"* (`arXiv:2006.00469v4`, compiled source
 `ctxvsccarxivv6.tex`, published in *Quantum* **6**, 839 (2022), DOI

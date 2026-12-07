@@ -1,10 +1,12 @@
 # A Variant of Gradient Descent Algorithm Based on Gradient Averaging
 
-Lean 4 formalization of the mathematical definitions, theorems, and proofs from `arXiv:2012.02387v1`.
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of the mathematical definitions, theorems, and proofs from `arXiv:2012.02387v2`.
 
 ## Formalization Notes
 
-The following notes document the adjustments and formalizations relative to the compiled text of `arXiv:2012.02387v1` (`sample.tex`). They distinguish between repairable typos or implicit conventions (Notes 1 and 4–6) and two prose remarks in the preprint that are formally refuted as stated (Notes 2–3). All counterexamples, repaired statements, Theorem 1, and all convergence and quadratic-form results are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+The following notes document the adjustments and formalizations relative to the compiled text of `arXiv:2012.02387v2` (`sample.tex`). They distinguish between repairable typos or implicit conventions (Notes 1 and 4–6) and two prose remarks in the preprint that are formally refuted as stated (Notes 2–3). All counterexamples, repaired statements, Theorem 1, and all convergence and quadratic-form results are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 1. **Strict inequality in the Lipschitz-gradient assumption (Section 2, Assumption (ii), `sample.tex:76`) — repairable typo**
    - **Compiled statement**: Assumption (ii) states that there exists $L > 0$ such that $\|\nabla J(x) - \nabla J(y)\| < L \|x - y\|$ for all $x, y \in \mathbb{R}^n$.
@@ -44,14 +46,14 @@ The following notes document the adjustments and formalizations relative to the 
 - **Title**: *A Variant of Gradient Descent Algorithm Based on Gradient Averaging*
 - **Author(s)**: Saugata Purkayastha, Sukannya Purkayastha
 - **Copyright**: Copyright © 2020 Saugata Purkayastha, Sukannya Purkayastha (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.02387 (`arXiv:2012.02387v1`); arXiv cs.LG (2020)
+- **Source**: https://arxiv.org/abs/2012.02387 (`arXiv:2012.02387v2`); arXiv cs.LG (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and the accompanying [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope
 
-Every formalizable mathematical definition, equation, theorem, and proof in `arXiv:2012.02387v1` is formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) inside `namespace Papers.arxiv_2012_02387`. Repairable typos and implicit hypotheses (strict `<` in Assumption (ii), $0 \le \alpha$ in Theorem 1, and positive semidefiniteness and standard-basis diagonality in Section 5) as well as two formally refuted prose remarks (the Section 1 remark on exact saddle-point updates and the Section 4/Abstract remark equating $\nabla J(\theta_n) = 0$ with optimality) are documented with formalized counterexamples and adjusted formulations in `## Formalization Notes`.
+Every formalizable mathematical definition, equation, theorem, and proof in `arXiv:2012.02387v2` is formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) inside `namespace Papers.arxiv_2012_02387`. Repairable typos and implicit hypotheses (strict `<` in Assumption (ii), $0 \le \alpha$ in Theorem 1, and positive semidefiniteness and standard-basis diagonality in Section 5) as well as two formally refuted prose remarks (the Section 1 remark on exact saddle-point updates and the Section 4/Abstract remark equating $\nabla J(\theta_n) = 0$ with optimality) are documented with formalized counterexamples and adjusted formulations in `## Formalization Notes`.
 
 - **Sections 1–4 (`Papers/arxiv_2012_02387/Convergence.lean`)**:
   - Classical gradient descent (`gdStep`, `gdIter`) and the `Grad-Avg` predictor-corrector scheme (`gradAvgPredictor`, `gradAvgDirection`, `gradAvgStep`, `gradAvgIter`) on real Hilbert spaces and on $\mathbb{R}^n = \mathrm{EuclideanSpace}\ \mathbb{R}\ (\mathrm{Fin}\ n)$ (Equations (1)–(3) and Algorithm 1).
@@ -73,7 +75,7 @@ Empirical neural-network experiments, training curves, and test-set MSE/accuracy
 
 ## Section-to-Module Mapping
 
-| Paper Section / Result (`arXiv:2012.02387v1`) | Lean Module | Key Declarations (`Papers.arxiv_2012_02387`) |
+| Paper Section / Result (`arXiv:2012.02387v2`) | Lean Module | Key Declarations (`Papers.arxiv_2012_02387`) |
 |:--- |:--- |:--- |
 | Section 1 (Eq. (1)) & Section 3 (Algorithm 1) | `Papers/arxiv_2012_02387/Convergence.lean`, `Papers/arxiv_2012_02387/SaddleAnalysis.lean` | `gdStep`, `gdIter`, `gradAvgPredictor`, `gradAvgDirection`, `gradAvgStep`, `gradAvgIter`, `gradAvgStep_eq_heunStep_neg_gradient` |
 | Section 2 (Assumptions (i)–(ii) & Monotone Convergence Theorem) | `Papers/arxiv_2012_02387/Convergence.lean`, `Papers/arxiv_2012_02387/SaddleAnalysis.lean` | `tendsto_gradAvgIter_ciInf`, `tendsto_gradient_gradAvgIter_zero`, `not_exists_strict_lipschitz_gradient` |

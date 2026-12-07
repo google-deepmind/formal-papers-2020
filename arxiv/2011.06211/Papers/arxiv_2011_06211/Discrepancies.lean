@@ -56,6 +56,7 @@ joint-hypothesis witness for the full repaired protocol:
 * `Papers.arxiv_2011_06211.computeFvk_literal_h2_eq_target_iff`
 * `Papers.arxiv_2011_06211.counterexample_literal_eq1_eq5`
 * `Papers.arxiv_2011_06211.counterexample_downwardClosed_policy`
+* `Papers.arxiv_2011_06211.counterexample_zero_threshold_gate`
 * `Papers.arxiv_2011_06211.key_g2_eq_key_g1_iff`
 * `Papers.arxiv_2011_06211.counterexample_literal_g2_key`
 * `Papers.arxiv_2011_06211.blsSignatureScheme`
@@ -175,9 +176,15 @@ theorem key_g2_eq_key_g1_iff (bp : BilinearPairing p G₁ G₂) (c α s : ZMod p
       gpow p (bp.pair bp.gen bp.gen) (α * s) ↔
       c = 1 ∨ α = 0 ∨ s = 0 := by
   rw [bp.pair_gpow_right, ← gpow_mul (bp.pow_prime_eq_one_G₂ _), bp.pair_gen_gpow_eq_iff]
-  have hsub : c * (α * s) = α * s ↔ (c - 1) * α * s = 0 := by
-    constructor <;> intro h <;> linear_combination h
-  rw [hsub, mul_eq_zero, mul_eq_zero, sub_eq_zero, or_assoc]
+  constructor
+  · intro h
+    have hprod : (c - 1) * (α * s) = 0 := by linear_combination h
+    rcases mul_eq_zero.mp hprod with hc | has
+    · exact Or.inl (sub_eq_zero.mp hc)
+    · rcases mul_eq_zero.mp has with hα | hs
+      · exact Or.inr (Or.inl hα)
+      · exact Or.inr (Or.inr hs)
+  · rintro (rfl | rfl | rfl) <;> ring
 
 end LiteralDiscrepancyGeneral
 
@@ -315,6 +322,50 @@ theorem counterexample_downwardClosed_policy :
   exact ⟨hospitalPolicy_wellFormed.1, fun _ _ hsub h => hospitalPolicy.satisfies_mono hsub h, hsat,
     not_isDownwardClosed_of_wellFormed hospitalPolicy_wellFormed.1 hsat⟩
 
+/-- **Concrete counterexample to literal `0 ≤ k_x` threshold bound (`paper.md:109`)**:
+a threshold-`0` gate `gate 0 [(1, leaf 0)]` is satisfied by the empty attribute set `∅`
+(violating the non-empty authorized sets requirement of `paper.md:105`), and `decryptNode` at
+that gate with `sk.attrs = ∅` outputs `some 1` rather than `some (e(g₁, g₁)^{r · q₀})` whenever
+`r ≠ 0` and `q₀ ≠ 0`. -/
+theorem counterexample_zero_threshold_gate :
+    ∃ (sec : SetupSecrets 5)
+      (hashAttr : Fin 1 → Multiplicative (ZMod 5))
+      (hashVK : Unit → Multiplicative (ZMod 5)),
+      let t : AccessTree (Fin 1) (ZMod 5) := .gate 0 [(1, .leaf 0)]
+      let pk := (setup (canonicalPairing 5) sec hashAttr hashVK).1
+      let mk := (setup (canonicalPairing 5) sec hashAttr hashVK).2
+      let sk : SecretKey (Multiplicative (ZMod 5)) (Fin 1) ℕ :=
+        keyGen (canonicalPairing 5) pk mk ∅ {0} 1 (fun _ => 1)
+      let st : ShareTree 5 (Fin 1) := .gate 0 (Polynomial.C 1) [(1, .leaf 0 (Polynomial.C 1))]
+      t.Satisfies ∅ ∧
+        decryptNode (canonicalPairing 5) sk (encryptTree (canonicalPairing 5) pk st) =
+          some 1 ∧
+        (1 : Multiplicative (ZMod 5)) ≠
+          gpow 5 ((canonicalPairing 5).pair (canonicalPairing 5).gen (canonicalPairing 5).gen)
+            (1 * st.rootSecret) := by
+  refine ⟨secFive, fun _ => (canonicalPairing 5).gen, fun _ => (canonicalPairing 5).gen, ?_⟩
+  dsimp only
+  refine ⟨?_, ?_, ?_⟩
+  · rw [AccessTree.satisfies_gate_iff]
+    exact ⟨∅, by decide, by simp⟩
+  · rw [encryptTree_gate, decryptNode_gate]
+    simp only [List.map_cons, List.map_nil, encryptTree_leaf, decryptNode_leaf, keyGen_attrs,
+      Finset.notMem_empty, ↓reduceIte, Option.map_none, List.filterMap_cons_none,
+      List.filterMap_nil]
+    have hrec := lagrangeCombineShares_reconstruct (p := 5) (G₂ := Multiplicative (ZMod 5))
+      (k := 0) (results := []) (poly := 0) (h := 1) (by simp) (by decide) (by simp)
+      (by simp) (by simp)
+    simpa using hrec
+  · intro h
+    have h0 : (0 : ZMod 5) = 1 * (Polynomial.C (1 : ZMod 5)).eval 0 := by
+      have h' : gpow 5 ((canonicalPairing 5).pair (canonicalPairing 5).gen
+            (canonicalPairing 5).gen) 0 =
+          gpow 5 ((canonicalPairing 5).pair (canonicalPairing 5).gen
+            (canonicalPairing 5).gen) (1 * (Polynomial.C (1 : ZMod 5)).eval 0) := by
+        simpa [ShareTree.rootSecret_gate] using h
+      exact (canonicalPairing 5).pair_gen_gpow_injective h'
+    simp at h0
+
 end ConcreteCounterexamples
 
 section BLSSignatureAndNonVacuity
@@ -384,7 +435,8 @@ theorem mem_support_blsSign {p : ℕ} {G₁ G₂ Msg : Type}
     (bp : BilinearPairing p G₁ G₂) (hashMsg : Msg → G₁) (x : ZMod p) (m : Msg) :
     gpow p (hashMsg m) x ∈
       (Cslib.ProbComp.eval ((blsSignatureScheme bp hashMsg).sign x m)).support := by
-  simp [blsSignatureScheme, Cslib.ProbComp.eval_pure]
+  have hsign : (blsSignatureScheme bp hashMsg).sign x m = pure (gpow p (hashMsg m) x) := rfl
+  simp [hsign, Cslib.ProbComp.eval_pure]
 
 local instance instFactPrimeSeven : Fact (Nat.Prime 7) := ⟨by decide⟩
 

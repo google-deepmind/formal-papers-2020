@@ -17,14 +17,12 @@ import Mathlib.MeasureTheory.Integral.IntegrableOn
 import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
-# Known Non-Stationary Distributions: Algorithm 1 (`IGD(γ)`), Lemma `newupperlemma`,
-# and Theorem `newnonstationtheorem`
+# Known Non-Stationary Distributions: Algorithm 1 (`IGD(γ)`), Lemma 2, and Theorem 1
 
-Formalizes the Informative Gradient Descent meta-algorithm `IGD(γ)` (Algorithm `\ref{alg:SOA}`),
-proves its measurability, causality, feasibility, dual-price boundedness (Lemma
-`\ref{newupperlemma}`), general pointwise and expected dual-regret decomposition bounds (reused in
-the prior-estimate and uninformative settings), and proves the `O(√T)` regret upper bound of
-Theorem `\ref{newnonstationtheorem}` for `arXiv:2012.06961`.
+Formalizes the Informative Gradient Descent meta-algorithm `IGD(γ)` (Algorithm 1), proves its
+measurability, causality, feasibility, dual-price boundedness (Lemma 2), general pointwise and
+expected dual-regret decomposition bounds (reused in the prior-estimate and uninformative
+settings), and proves the `O(√T)` regret upper bound of Theorem 1 for `arXiv:2012.06961`.
 
 ## Main declarations
 
@@ -38,26 +36,24 @@ Theorem `\ref{newnonstationtheorem}` for `arXiv:2012.06961`.
   `igdAction_offlineFeasible`, `igdPrice_depends_only_on_past`, `igdPrice_update_self`,
   `igdAction_causal`, `measurable_igdPrice`, `measurable_igdRemCap`, `measurable_igdVirtualAction`,
   and `measurable_igdAction`.
-* Lemma `\ref{newupperlemma}`: `igd_price_bound` and `norm_igdPrice_le`.
+* Lemma 2: `igd_price_bound` and `norm_igdPrice_le`.
 * Pointwise & expected IGD bounds: `igd_virtual_sub_actual_reward_le`, `igd_telescoping_coord_le`,
   `igd_telescoping_sum_le`, `igd_cum_consumption_sub_cap_le`, `integral_dualLQ_igdPrice_eq`, and
   `igd_expected_sub_dualLt_le`.
-* Theorem `\ref{newnonstationtheorem}`: `expectedRegret_igdPolicy_le_of_isOptimalAllocation`,
-  `thm_newnonstationtheorem`, and `thm_newnonstationtheorem_O_sqrt`.
+* Theorem 1: `expectedRegret_igdPolicy_le_of_isOptimalAllocation`, `thm_newnonstationtheorem`,
+  and `thm_newnonstationtheorem_O_sqrt`.
 
 ## Source correspondence
 
-Formalizes Section 3 (, Algorithm `\ref{alg:SOA}`, Lemma
-`\ref{newupperlemma}`, Theorem `\ref{newnonstationtheorem}`) and Appendix A (proofs of Lemma
-`\ref{newupperlemma}` and Theorem `\ref{newnonstationtheorem}`) of `arXiv:2012.06961`.
+Formalizes Section 3 (Algorithm 1, Lemma 2, Theorem 1) and Appendix A (proofs of Lemma 2 and
+Theorem 1) of `arXiv:2012.06961`.
 
 ## Formalization Notes
 
-Both Lemma `\ref{newupperlemma}` (`igd_price_bound`) and the virtual-vs-actual reward comparison in
-Theorem `\ref{newnonstationtheorem}` (`igd_virtual_sub_actual_reward_le`) rely on `f(0; θ) ≥ 0`
-(`ZeroActionNonneg f`), omitted from Assumption 1 in `arXiv:2012.06961`.
-The optimal budget allocation `γ` is supplied via `exists_optimalAllocation` (repairing Erratum 2
-when `L` is non-differentiable at `p*`).
+Both Lemma 2 (`igd_price_bound`) and the virtual-vs-actual reward comparison in Theorem 1
+(`igd_virtual_sub_actual_reward_le`) rely on `f(0; θ) ≥ 0` (`ZeroActionNonneg f`), omitted from
+Assumption 1 in `arXiv:2012.06961`. The optimal budget allocation `γ` is supplied via
+`exists_optimalAllocation` (repairing Erratum 2 when `L` is non-differentiable at `p*`).
 -/
 
 public section
@@ -471,7 +467,8 @@ theorem canonicalArgmaxSel_opt (h : AssumptionOne X f g q) (p : Fin m → ℝ) (
       dualH X f g p θ :=
   ((Classical.choose_spec (exists_measurable_lagrangianArgmax h)).2 p θ).2
 
-/-- Canonical `IGD(γ)` causal policy (Algorithm 1, `alg:SOA`) using `canonicalArgmaxSel h`. -/
+/-- Canonical `IGD(γ)` causal policy (**Algorithm 1**, label: `alg:SOA`) using
+`canonicalArgmaxSel h`. -/
 noncomputable def igdPolicy (h : AssumptionOne X f g q) (hc : ∀ i, 0 ≤ c i)
     (γ : Fin T → Fin m → ℝ) : CausalPolicy X g c (T := T) :=
   igdPolicyWithSel h hc γ (canonicalArgmaxSel h) (measurable_canonicalArgmaxSel h)
@@ -482,7 +479,7 @@ lemma igdPolicy_act (h : AssumptionOne X f g q) (hc : ∀ i, 0 ≤ c i) (γ : Fi
 
 end IGDPolicyBuild
 
-/-! ### 2. Lemma `newupperlemma`: Dual Price Boundedness -/
+/-! ### 2. Lemma 2: Dual Price Boundedness -/
 
 section DualPriceBounds
 
@@ -540,9 +537,9 @@ theorem igdPrice_le_step_sum (h : AssumptionOne X f g q) (c : Fin m → ℝ) (γ
     have hall : Finset.univ.filter (fun t : Fin T ↦ t.1 < T) = Finset.univ := by ext t; simp
     rwa [hall] at hT_le
 
-/-- **Lemma `newupperlemma`** (Section 3.2, Appendix A.4; reused for Lemmas `upperlemmawp2` and
-`upperlemma`): under `AssumptionOne`, `ZeroActionNonneg f`, `γ ≥ 0`, and `1 ≤ T`, every coordinate
-of the IGD dual price satisfies `p_n i ≤ q + 1` for all `n : ℕ` (including post-horizon `n = T`). -/
+/-- **Lemma 2** (label: `newupperlemma`, Section 3.2, Appendix A.4; reused for Lemmas 4 and 6):
+under `AssumptionOne`, `ZeroActionNonneg f`, `γ ≥ 0`, and `1 ≤ T`, every coordinate of the IGD dual
+price satisfies `p_n i ≤ q + 1` for all `n : ℕ` (including post-horizon `n = T`). -/
 theorem igd_price_bound (h : AssumptionOne X f g q) (hf0 : ZeroActionNonneg f) (c : Fin m → ℝ)
     {γ : Fin T → Fin m → ℝ} (hγ_nonneg : ∀ t i, 0 ≤ γ t i) (hT : 1 ≤ T)
     {xSel : (Fin m → ℝ) → Θ → Fin k → ℝ}
@@ -598,7 +595,7 @@ theorem igd_price_bound (h : AssumptionOne X f g q) (hf0 : ZeroActionNonneg f) (
     · rw [igdPrice_succ_ge hn]
       exact ih i
 
-/-- `ℓ_∞` norm form of Lemma `newupperlemma`: `‖p_n‖_∞ ≤ q + 1`. -/
+/-- `ℓ_∞` norm form of **Lemma 2** (label: `newupperlemma`): `‖p_n‖_∞ ≤ q + 1`. -/
 theorem norm_igdPrice_le (h : AssumptionOne X f g q) (hf0 : ZeroActionNonneg f) (c : Fin m → ℝ)
     {γ : Fin T → Fin m → ℝ} (hγ_nonneg : ∀ t i, 0 ≤ γ t i) (hT : 1 ≤ T)
     {xSel : (Fin m → ℝ) → Θ → Fin k → ℝ}
@@ -1202,7 +1199,7 @@ theorem igd_expected_sub_dualLt_le_of_le_one (h : AssumptionOne X f g q) (hf0 : 
 
 end ExpectedIGDBounds
 
-/-! ### 5. Theorem `newnonstationtheorem`: `O(√T)` Regret for Known Non-Stationary Distributions -/
+/-! ### 5. Theorem 1: `O(√T)` Regret for Known Non-Stationary Distributions -/
 
 section KnownDistributionTheorem
 
@@ -1276,10 +1273,10 @@ theorem expectedRegret_igdPolicy_le_of_isOptimalAllocation
   expectedRegret_igdPolicyWithSel_le_of_isOptimalAllocation h hf0 hc P hpStar hγ
     (measurable_canonicalArgmaxSel h) (canonicalArgmaxSel_mem_X h) (canonicalArgmaxSel_opt h)
 
-/-- **Theorem `newnonstationtheorem`** (Section 3.2, Appendix A.5): for any known non-stationary
-product distribution `P = (P_1, ..., P_T)`, there exist a bounded dual minimizer `p* ∈ [0, q]^m`
-and an optimal budget allocation `γ` such that `IGD(γ)` achieves expected regret (and singleton
-worst-case regret) at most `(m / 2 + m q (q + 1)) √T + q m`. -/
+/-- **Theorem 1** (label: `newnonstationtheorem`, Section 3.2, Appendix A.5): for any known
+non-stationary product distribution `P = (P_1, ..., P_T)`, there exist a bounded dual minimizer
+`p* ∈ [0, q]^m` and an optimal budget allocation `γ` such that `IGD(γ)` achieves expected regret
+(and singleton worst-case regret) at most `(m / 2 + m q (q + 1)) √T + q m`. -/
 theorem thm_newnonstationtheorem (h : AssumptionOne X f g q) (hf0 : ZeroActionNonneg f)
     (hc : ∀ i, 0 ≤ c i) (P : Fin T → Measure Θ) [∀ t, IsProbabilityMeasure (P t)] :
     ∃ (pStar : Fin m → ℝ) (γ : Fin T → Fin m → ℝ),
@@ -1301,10 +1298,10 @@ theorem thm_newnonstationtheorem (h : AssumptionOne X f g q) (hf0 : ZeroActionNo
       exact hreg
   exact ⟨pStar, γ, hpStar_box, hmin, hγ, hreg, hwc⟩
 
-/-- Asymptotic `O(√T)` form of **Theorem `newnonstationtheorem`**: there exists a constant `C ≥ 0`
-(depending only on `m` and `q`, independent of `T`, `c`, and `P`) such that for every horizon
-`T ≥ 1`, every capacity vector `c ≥ 0`, and every distribution profile `P`, `IGD(γ)` with an
-optimal allocation `γ` achieves regret at most `C √T`. -/
+/-- Asymptotic `O(√T)` form of **Theorem 1** (label: `newnonstationtheorem`): there exists a
+constant `C ≥ 0` (depending only on `m` and `q`, independent of `T`, `c`, and `P`) such that for
+every horizon `T ≥ 1`, every capacity vector `c ≥ 0`, and every distribution profile `P`, `IGD(γ)`
+with an optimal allocation `γ` achieves regret at most `C √T`. -/
 theorem thm_newnonstationtheorem_O_sqrt (h : AssumptionOne X f g q) (hf0 : ZeroActionNonneg f) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (T : ℕ), 1 ≤ T →

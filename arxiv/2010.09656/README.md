@@ -1,5 +1,7 @@
 # Operator Shifting for Noisy Elliptic Systems (`arXiv:2010.09656v5`)
 
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 All section, theorem, lemma, corollary, and algorithm numbers below refer to the compiled LaTeX source (`ex_article.tex`) of Philip A. Etter and Lexing Ying, *Operator Shifting for Noisy Elliptic Systems* (`arXiv:2010.09656v5`; published in *Research in the Mathematical Sciences*, 2023, DOI `10.1007/s40687-023-00414-x`). Each note records a local typographical or technical discrepancy in the source manuscript together with a verified Lean counterexample on admissible inputs and the amended statement proved in this formalization.

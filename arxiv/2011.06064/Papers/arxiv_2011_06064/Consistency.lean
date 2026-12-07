@@ -19,7 +19,7 @@ import Mathlib.Probability.Distributions.Gaussian.Fernique
 This module formalizes the measure-theoretic concentration, approximation, codomain consistency,
 minimizer uniqueness, sharpness counterexamples, and Rastrigin benchmark verification from Section 3
 of Nils Müller and Tobias Glasmachers, *Non-local Optimization: Imposing Structure on Optimization
-Problems by Relaxation* (`arXiv:2011.06064v1`), under standard Lean axioms.
+Problems by Relaxation* (`arXiv:2011.06064v3`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -51,21 +51,21 @@ Problems by Relaxation* (`arXiv:2011.06064v1`), under standard Lean axioms.
 
 * Section 3, Definition 3.1 (`writing/theory.tex`, lines 144–150): `IsUniqueGlobalMin`,
   `IsConsistentAt`.
-* Section 3, Definition 3.2 (`\label{def:con}`, lines 155–168): `IsEpsDeltaConcentratedAt`,
+* Section 3, Definition 3.2 (`writing/theory.tex`, lines 155–168): `IsEpsDeltaConcentratedAt`,
   `IsConcentratedAt`, `integrable_max_abs_one`, `integrableOn_max_abs_one`,
   `setIntegral_abs_lt_of_isEpsDeltaConcentratedAt`,
   `toReal_measure_compl_ball_lt_of_isEpsDeltaConcentratedAt`.
-* Section 3, Lemma 3.1 (`\label{lem:approx}`, lines 172–263):
+* Section 3, Lemma 3.1 (`writing/theory.tex`, lines 172–263):
   `exists_abs_stochasticRelaxation_sub_lt`.
 * Section 3, Remark 3.1 (`writing/theory.tex`, lines 265–294):
   `remark_approx_counterexample_quadratic`, `remark_approx_counterexample_neg_exp`.
-* Section 3, Theorem 3.1 (`\label{thm:consistent}`, lines 296–328):
+* Section 3, Theorem 3.1 (`writing/theory.tex`, lines 296–328):
   `isConsistentAt_of_isConcentratedAt`.
 * Section 3, Corollary 3.1.1 (`writing/theory.tex`, lines 332–334):
   `stochasticRelaxation_eq_of_isMinOn`, `eq_dirac_of_isMinOn_stochasticRelaxation`,
   `isMinOn_stochasticRelaxation_iff_eq_dirac`, `unique_measure_of_isMinOn_stochasticRelaxation`,
   `eq_of_isMinOn_stochasticRelaxation_of_injective`.
-* Section 2, Example 2.1 (`\label{ex:Rastrigin}`, lines 12–28) & Section 3:
+* Section 2, Example 2.1 (`writing/theory.tex`, lines 12–28) & Section 3:
   `isStochasticRelaxation_isotropicGaussian_prod_rastrigin`, `isUniqueGlobalMin_rastrigin`,
   `isConcentratedAt_isotropicGaussian_rastrigin`, `isConsistentAt_isotropicGaussian_rastrigin`,
   `rastrigin_isotropicGaussian_consistency`.

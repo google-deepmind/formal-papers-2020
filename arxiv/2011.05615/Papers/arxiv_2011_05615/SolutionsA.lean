@@ -35,9 +35,9 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 /-!
 # Singularity Analysis and Exact/Analytic Solutions for Potential $V_A$
 
-This module formalizes Sections 3.2 and 4.1 of *New cosmological solutions in hybrid
-metric-Palatini gravity from dynamical symmetries* (`arXiv:2011.05615v1`), under standard Lean
-axioms.
+This module formalizes Sections 3.2 and 4.1 (opening Section 4, `sec4`, `main.tex:495-596`) of
+*New cosmological solutions in hybrid metric-Palatini gravity from dynamical symmetries*
+(`arXiv:2011.05615v2`), under standard Lean axioms.
 
 ## Main contents
 
@@ -47,7 +47,7 @@ axioms.
    `ODE.exists_analyticAt_autonomous_ode_cauchy`.
 2. **Potential $V_A(\phi) = V_0 (1 + \phi)^2$ (Section 4.1, `Eqs. (30)`–`(40)`)**:
    Polar transformation `polarToHybrid`, `lagrangianA` pullback from `hybridGaugeLagrangian`,
-   Euler–Lagrange equivalence `lagrangianA_el_iff`, conserved charge `phiA_polar`, reduced ODE
+   Euler–Lagrange equivalence `lagrangianA_el_iff`, conserved charge `phiAPolar`, reduced ODE
    `reducedOdeA`, FTC quadrature `quadratureA_integral`, both ARS branches (`p = -1` with
    repaired `V_0 = 6 / r_0^2` and `p = 1/2` with `Φ_A = -r_0^4`), resonance `s = -1`, explicit
    Laurent/Puiseux residuals (`r_6, r_{12}` and `r_3, r_6`), convergent analytic `1 / r`,
@@ -274,7 +274,7 @@ private theorem ars_consistent_of_poly_div {F : ℝ → ℝ} {r Q : ℝ → ℝ}
 
 /-! ### 2. Potential $V_A(\phi) = V_0 (1 + \phi)^2$ (Section 4.1, `Eqs. (30)`–`(40)`) -/
 
-/-- Polar change of variables `(r, θ) ↦ (r cos θ, tan² θ)` from `Eq. (30)`. -/
+/-- Polar change of variables `(r, θ) ↦ (r cos θ, tan² θ)` from `Eq. (30)` (`mm.01`). -/
 noncomputable def polarToHybrid (r θ : ℝ) : Fin 2 → ℝ := ![r * Real.cos θ, Real.tan θ ^ 2]
 
 /-- Definitional formula for `polarToHybrid`. -/
@@ -292,7 +292,7 @@ theorem polarToHybrid_mem_hybridDomain {r θ : ℝ} (hr : 0 < r) (hc : 0 < Real.
     (htan : Real.tan θ ≠ 0) : polarToHybrid r θ ∈ hybridDomain := by
   rw [mem_hybridDomain_iff]; exact ⟨mul_pos hr hc, sq_pos_of_ne_zero htan⟩
 
-/-- Point-like polar Lagrangian `Eq. (31)`: `6 (r'^2 + r^2 θ'^2) + V_0 r^4`. -/
+/-- Point-like polar Lagrangian `Eq. (31)` (`mm.02`): `6 (r'^2 + r^2 θ'^2) + V_0 r^4`. -/
 noncomputable def lagrangianA (V₀ r r' _θ θ' : ℝ) : ℝ :=
   6 * (r' ^ 2 + r ^ 2 * θ' ^ 2) + V₀ * r ^ 4
 
@@ -359,7 +359,7 @@ theorem hybridLagrangian_pullback_polarToHybrid (V₀ : ℝ) {r r' θ θ' : ℝ}
   simp only [polarToHybrid_zero, polarToHybrid_one] at h
   rw [← h]; exact hybridGaugeLagrangian_pullback_polarToHybrid V₀ hc.ne' htan
 
-/-- Polar Euler–Lagrange equations `Eq. (32)`:
+/-- Polar Euler–Lagrange equations `Eq. (32)` (`mm.03`):
 `r'' - r θ'^2 - (V_0 / 3) r^3 = 0` and `θ'' + 2 (r' / r) θ' = 0`. -/
 def eulerLagrangeA (V₀ r r' r'' θ' θ'' : ℝ) : Prop :=
   r'' - r * θ' ^ 2 - V₀ / 3 * r ^ 3 = 0 ∧ θ'' + 2 * (r' / r) * θ' = 0
@@ -375,18 +375,24 @@ def constraintA (V₀ r r' θ' : ℝ) : Prop := 6 * (r' ^ 2 + r ^ 2 * θ' ^ 2) -
     constraintA V₀ r r' θ' ↔ 6 * (r' ^ 2 + r ^ 2 * θ' ^ 2) - V₀ * r ^ 4 = 0 := by rfl
 
 /-- Conserved angular momentum / dynamical charge `Φ_A = 4 r^4 θ'^2` in polar coordinates. -/
-noncomputable def phiA_polar (r θ' : ℝ) : ℝ := 4 * r ^ 4 * θ' ^ 2
+noncomputable def phiAPolar (r θ' : ℝ) : ℝ := 4 * r ^ 4 * θ' ^ 2
 
-/-- Definitional formula for `phiA_polar`. -/
-theorem phiA_polar_def (r θ' : ℝ) : phiA_polar r θ' = 4 * r ^ 4 * θ' ^ 2 := by rfl
+/-- Definitional formula for `phiAPolar`. -/
+theorem phiAPolar_def (r θ' : ℝ) : phiAPolar r θ' = 4 * r ^ 4 * θ' ^ 2 := by rfl
 
-@[simp] theorem phiA_polar_apply (r θ' : ℝ) : phiA_polar r θ' = 4 * r ^ 4 * θ' ^ 2 := by rfl
+/-- Compatibility alias for `phiAPolar_def`. -/
+theorem phiA_polar_def (r θ' : ℝ) : phiAPolar r θ' = 4 * r ^ 4 * θ' ^ 2 := by rfl
 
-/-- Compatibility of `phiA_polar` with `Φ_A = (a^4 / φ) (φ')^2` under `Eq. (30)`. -/
+@[simp] theorem phiAPolar_apply (r θ' : ℝ) : phiAPolar r θ' = 4 * r ^ 4 * θ' ^ 2 := by rfl
+
+/-- Compatibility alias for `phiAPolar_apply`. -/
+theorem phiA_polar_apply (r θ' : ℝ) : phiAPolar r θ' = 4 * r ^ 4 * θ' ^ 2 := by rfl
+
+/-- Compatibility of `phiAPolar` with `Φ_A = (a^4 / φ) (φ')^2` under `Eq. (30)`. -/
 theorem phiA_polar_eq_cartesian {r θ θ' : ℝ} (hcos : Real.cos θ ≠ 0) (htan : Real.tan θ ≠ 0) :
     (r * Real.cos θ) ^ 4 / (Real.tan θ ^ 2) *
-        (2 * Real.tan θ / Real.cos θ ^ 2 * θ') ^ 2 = phiA_polar r θ' := by
-  rw [phiA_polar_def]; field_simp [hcos, htan]; ring
+        (2 * Real.tan θ / Real.cos θ ^ 2 * θ') ^ 2 = phiAPolar r θ' := by
+  rw [phiAPolar_def]; field_simp [hcos, htan]; ring
 
 /-- Algebraic expression for `Eq. (33)`: `r'^2 + Φ_A / (4 r^2) - (V_0 / 6) r^4`. -/
 noncomputable def reducedOdeAExpr (V₀ Φ_A r r' : ℝ) : ℝ :=
@@ -399,7 +405,7 @@ theorem reducedOdeAExpr_def (V₀ Φ_A r r' : ℝ) :
 @[simp] theorem reducedOdeAExpr_apply (V₀ Φ_A r r' : ℝ) :
     reducedOdeAExpr V₀ Φ_A r r' = r' ^ 2 + Φ_A / (4 * r ^ 2) - V₀ / 6 * r ^ 4 := by rfl
 
-/-- Reduced first-order ODE `Eq. (33)`: `r'^2 + Φ_A / (4 r^2) - (V_0 / 6) r^4 = 0`. -/
+/-- Reduced first-order ODE `Eq. (33)` (`mm.04a`): `r'^2 + Φ_A / (4 r^2) - (V_0 / 6) r^4 = 0`. -/
 def reducedOdeA (V₀ Φ_A r r' : ℝ) : Prop := reducedOdeAExpr V₀ Φ_A r r' = 0
 
 @[simp] theorem reducedOdeA_iff (V₀ Φ_A r r' : ℝ) :
@@ -461,42 +467,42 @@ theorem lagrangianA_el_iff (V₀ : ℝ) {r r' r'' θ θ' θ'' : ℝ → ℝ} {t 
     exact ⟨(by linarith : 12 * r'' t = 12 * r t * θ' t ^ 2 + 4 * V₀ * r t ^ 3) ▸ hdm_r,
       hval2 ▸ hdm_θ⟩
 
-/-- Time derivative of `phiA_polar` vanishes along any solution of `θ'' + 2 (r'/r) θ' = 0`. -/
+/-- Time derivative of `phiAPolar` vanishes along any solution of `θ'' + 2 (r'/r) θ' = 0`. -/
 theorem hasDerivAt_phiA_polar_zero {r r' θ' θ'' : ℝ → ℝ} {t : ℝ}
     (hr : HasDerivAt r (r' t) t) (hθ' : HasDerivAt θ' (θ'' t) t) (hr0 : r t ≠ 0)
     (heq : θ'' t + 2 * (r' t / r t) * θ' t = 0) :
-    HasDerivAt (fun s ↦ phiA_polar (r s) (θ' s)) 0 t := by
+    HasDerivAt (fun s ↦ phiAPolar (r s) (θ' s)) 0 t := by
   refine (((hr.fun_pow 4).const_mul 4).fun_mul (hθ'.fun_pow 2)).congr_deriv ?_
   have : 4 * ((4 : ℕ) * r t ^ ((4 : ℕ) - 1) * r' t) * θ' t ^ 2 +
       4 * r t ^ 4 * ((2 : ℕ) * θ' t ^ ((2 : ℕ) - 1) * θ'' t) =
       8 * r t ^ 4 * θ' t * (θ'' t + 2 * (r' t / r t) * θ' t) := by field_simp [hr0]; ring
   simpa [Nat.cast_ofNat, heq] using this
 
-/-- Conservation of `phiA_polar` along any solution on an open interval `(a, b)`. -/
+/-- Conservation of `phiAPolar` along any solution on an open interval `(a, b)`. -/
 theorem phiA_polar_const {r r' θ' θ'' : ℝ → ℝ} {a b : ℝ}
     (hsol : ∀ t ∈ Ioo a b,
       HasDerivAt r (r' t) t ∧ HasDerivAt θ' (θ'' t) t ∧ r t ≠ 0 ∧
         θ'' t + 2 * (r' t / r t) * θ' t = 0) :
-    ∀ t₀ ∈ Ioo a b, ∀ t ∈ Ioo a b, phiA_polar (r t) (θ' t) = phiA_polar (r t₀) (θ' t₀) := by
+    ∀ t₀ ∈ Ioo a b, ∀ t ∈ Ioo a b, phiAPolar (r t) (θ' t) = phiAPolar (r t₀) (θ' t₀) := by
   intro t₀ ht₀ t ht
   have hint := intervalIntegral.integral_eq_sub_of_hasDerivAt (fun s hs ↦
     let ⟨hr, hθ', hr0, heq⟩ := hsol s (ordConnected_Ioo.uIcc_subset ht₀ ht hs)
     hasDerivAt_phiA_polar_zero hr hθ' hr0 heq) intervalIntegrable_const
   simp only [intervalIntegral.integral_zero] at hint; linarith
 
-/-- Derivation of `Eq. (33)` from `constraintA` and `phiA_polar = Φ_A`. -/
+/-- Derivation of `Eq. (33)` from `constraintA` and `phiAPolar = Φ_A`. -/
 theorem reducedOdeA_of_constraintA {V₀ Φ_A r r' θ' : ℝ}
-    (hcon : constraintA V₀ r r' θ') (hphi : phiA_polar r θ' = Φ_A) (hr0 : r ≠ 0) :
+    (hcon : constraintA V₀ r r' θ') (hphi : phiAPolar r θ' = Φ_A) (hr0 : r ≠ 0) :
     reducedOdeA V₀ Φ_A r r' := by
-  rw [reducedOdeA_iff, ← hphi, phiA_polar_def]
+  rw [reducedOdeA_iff, ← hphi, phiAPolar_def]
   rw [constraintA_iff] at hcon
   rw [show 4 * r ^ 4 * θ' ^ 2 / (4 * r ^ 2) = r ^ 2 * θ' ^ 2 from by
     rw [show 4 * r ^ 4 * θ' ^ 2 = (r ^ 2 * θ' ^ 2) * (4 * r ^ 2) by ring,
       mul_div_cancel_right₀ _ (mul_ne_zero (by norm_num) (pow_ne_zero 2 hr0))]]
   linarith
 
-/-- Quadrature formula `Eq. (34)`: along a `C^1` strictly increasing solution of `Eq. (33)`,
-`∫ u in r t₀..r t, (√(V_0 / 6 * u^4 - Φ_A / (4 u^2)))⁻¹ = t - t₀`. -/
+/-- Quadrature formula `Eq. (34)` (`mm.04`): along a `C^1` strictly increasing solution of
+`Eq. (33)`, `∫ u in r t₀..r t, (√(V_0 / 6 * u^4 - Φ_A / (4 u^2)))⁻¹ = t - t₀`. -/
 theorem quadratureA_integral {V₀ Φ_A : ℝ} {r r' : ℝ → ℝ} {t₀ t : ℝ}
     (hr : ∀ s ∈ uIcc t₀ t, HasDerivAt r (r' s) s)
     (hr'_cont : ContinuousOn r' (uIcc t₀ t)) (hr'_pos : ∀ s ∈ uIcc t₀ t, 0 < r' s)
@@ -609,40 +615,58 @@ theorem isARSResonance_reducedOdeA_neg_one (Φ_A : ℝ) {r₀ : ℝ} (hr₀ : r�
 /-- Truncated 3-term Laurent expansion for `p = -1`:
 `r_A(τ) = r_0 τ⁻¹ + r_6 τ^5 + r_{12} τ^{11}` with `r_6 = Φ_A / (56 r_0^3)` and
 `r_{12} = -9 Φ_A^2 / (81536 r_0^7)`. -/
-noncomputable def rA_laurent4 (r₀ Φ_A τ : ℝ) : ℝ :=
+noncomputable def rALaurent4 (r₀ Φ_A τ : ℝ) : ℝ :=
   r₀ * τ⁻¹ + (Φ_A / (56 * r₀ ^ 3)) * τ ^ 5 + (-9 * Φ_A ^ 2 / (81536 * r₀ ^ 7)) * τ ^ 11
 
-/-- Formal derivative of `rA_laurent4`. -/
-noncomputable def rA_laurent4_deriv (r₀ Φ_A τ : ℝ) : ℝ :=
+/-- Formal derivative of `rALaurent4`. -/
+noncomputable def rALaurent4Deriv (r₀ Φ_A τ : ℝ) : ℝ :=
   -r₀ * τ ^ (-2 : ℤ) + 5 * (Φ_A / (56 * r₀ ^ 3)) * τ ^ 4 +
     11 * (-9 * Φ_A ^ 2 / (81536 * r₀ ^ 7)) * τ ^ 10
 
-/-- Definitional formula for `rA_laurent4`. -/
+/-- Definitional formula for `rALaurent4`. -/
+theorem rALaurent4_def (r₀ Φ_A τ : ℝ) :
+    rALaurent4 r₀ Φ_A τ =
+      r₀ * τ⁻¹ + (Φ_A / (56 * r₀ ^ 3)) * τ ^ 5 + (-9 * Φ_A ^ 2 / (81536 * r₀ ^ 7)) * τ ^ 11 :=
+  by rfl
+
+/-- Compatibility alias for `rALaurent4_def`. -/
 theorem rA_laurent4_def (r₀ Φ_A τ : ℝ) :
-    rA_laurent4 r₀ Φ_A τ =
+    rALaurent4 r₀ Φ_A τ =
       r₀ * τ⁻¹ + (Φ_A / (56 * r₀ ^ 3)) * τ ^ 5 + (-9 * Φ_A ^ 2 / (81536 * r₀ ^ 7)) * τ ^ 11 :=
   by rfl
 
-@[simp] theorem rA_laurent4_apply (r₀ Φ_A τ : ℝ) :
-    rA_laurent4 r₀ Φ_A τ =
+/-- Definitional formula for `rALaurent4Deriv`. -/
+theorem rALaurent4Deriv_def (r₀ Φ_A τ : ℝ) :
+    rALaurent4Deriv r₀ Φ_A τ =
+      -r₀ * τ ^ (-2 : ℤ) + 5 * (Φ_A / (56 * r₀ ^ 3)) * τ ^ 4 +
+        11 * (-9 * Φ_A ^ 2 / (81536 * r₀ ^ 7)) * τ ^ 10 := by rfl
+
+@[simp] theorem rALaurent4_apply (r₀ Φ_A τ : ℝ) :
+    rALaurent4 r₀ Φ_A τ =
       r₀ * τ⁻¹ + (Φ_A / (56 * r₀ ^ 3)) * τ ^ 5 + (-9 * Φ_A ^ 2 / (81536 * r₀ ^ 7)) * τ ^ 11 :=
   by rfl
 
-/-- Derivative relation `HasDerivAt (rA_laurent4 r₀ Φ_A) (rA_laurent4_deriv r₀ Φ_A τ) τ`. -/
+/-- Compatibility alias for `rALaurent4_apply`. -/
+theorem rA_laurent4_apply (r₀ Φ_A τ : ℝ) :
+    rALaurent4 r₀ Φ_A τ =
+      r₀ * τ⁻¹ + (Φ_A / (56 * r₀ ^ 3)) * τ ^ 5 + (-9 * Φ_A ^ 2 / (81536 * r₀ ^ 7)) * τ ^ 11 :=
+  by rfl
+
+/-- Derivative relation `HasDerivAt (rALaurent4 r₀ Φ_A) (rALaurent4Deriv r₀ Φ_A τ) τ`. -/
 theorem hasDerivAt_rA_laurent4 (r₀ Φ_A : ℝ) {τ : ℝ} (hτ : τ ≠ 0) :
-    HasDerivAt (rA_laurent4 r₀ Φ_A) (rA_laurent4_deriv r₀ Φ_A τ) τ := by
+    HasDerivAt (rALaurent4 r₀ Φ_A) (rALaurent4Deriv r₀ Φ_A τ) τ := by
   refine (((hasDerivAt_inv hτ).const_mul r₀).fun_add
     (((hasDerivAt_id τ).fun_pow 5).const_mul (Φ_A / (56 * r₀ ^ 3))) |>.fun_add
     (((hasDerivAt_id τ).fun_pow 11).const_mul (-9 * Φ_A ^ 2 / (81536 * r₀ ^ 7)))).congr_deriv ?_
-  simp only [rA_laurent4_deriv, id_eq, Nat.cast_ofNat, mul_one, zpow_neg, zpow_ofNat]; ring
+  simp only [rALaurent4Deriv, id_eq, Nat.cast_ofNat, mul_one, zpow_neg, zpow_ofNat]; ring
 
 /-- Exact polynomial clearing of the `τ^{-4}`, `τ^2`, and `τ^8` terms of `Eq. (33)` along
-`rA_laurent4`: `4 r^2 · reducedOdeAExpr` vanishes through degree `11` (`τ^{12}` factor). -/
+`rALaurent4`: `4 r^2 · reducedOdeAExpr` vanishes through degree `11` (`τ^{12}` factor). -/
 theorem rA_laurent4_residual_poly {r₀ : ℝ} (Φ_A : ℝ) (hr₀ : r₀ ≠ 0) :
-    ∃ Q : ℝ → ℝ, Continuous Q ∧ ∀ τ : ℝ, τ ≠ 0 → rA_laurent4 r₀ Φ_A τ ≠ 0 →
-      4 * (rA_laurent4 r₀ Φ_A τ) ^ 2 *
-          reducedOdeAExpr (6 / r₀ ^ 2) Φ_A (rA_laurent4 r₀ Φ_A τ)
-            (rA_laurent4_deriv r₀ Φ_A τ) = τ ^ 12 * Q τ := by
+    ∃ Q : ℝ → ℝ, Continuous Q ∧ ∀ τ : ℝ, τ ≠ 0 → rALaurent4 r₀ Φ_A τ ≠ 0 →
+      4 * (rALaurent4 r₀ Φ_A τ) ^ 2 *
+          reducedOdeAExpr (6 / r₀ ^ 2) Φ_A (rALaurent4 r₀ Φ_A τ)
+            (rALaurent4Deriv r₀ Φ_A τ) = τ ^ 12 * Q τ := by
   let r₆ := Φ_A / (56 * r₀ ^ 3); let r₁₂ := -9 * Φ_A ^ 2 / (81536 * r₀ ^ 7)
   let A₀ := r₀ ^ 2; let A₁ := 2 * r₀ * r₆; let A₂ := 2 * r₀ * r₁₂ + r₆ ^ 2
   let E₁ : ℝ → ℝ := fun y ↦ 2 * r₆ * r₁₂ + r₁₂ ^ 2 * y
@@ -671,12 +695,12 @@ theorem rA_laurent4_residual_poly {r₀ : ℝ} (Φ_A : ℝ) (hr₀ : r₀ ≠ 0)
     calc _ = (4 * A₀ * B₁ + Φ_A) * τ ^ 6 + 4 * (A₀ * B₂ + A₁ * B₁) * (τ ^ 6) ^ 2 +
             τ ^ 18 * Q₀ (τ ^ 6) := by simp only [Q₀]; ring
       _ = _ := by rw [hv1, hv2]; ring
-  have hr_eq : rA_laurent4 r₀ Φ_A τ = (r₀ + r₆ * τ ^ 6 + r₁₂ * τ ^ 12) / τ := by
-    simp only [rA_laurent4, r₆, r₁₂]; field_simp [hτ]
+  have hr_eq : rALaurent4 r₀ Φ_A τ = (r₀ + r₆ * τ ^ 6 + r₁₂ * τ ^ 12) / τ := by
+    simp only [rALaurent4, r₆, r₁₂]; field_simp [hτ]
   have hr_num : r₀ + r₆ * τ ^ 6 + r₁₂ * τ ^ 12 ≠ 0 := fun h0 ↦ hrτ (by rw [hr_eq, h0, zero_div])
   have h4_ne : 4 * ((r₀ + r₆ * τ ^ 6 + r₁₂ * τ ^ 12) / τ) ^ 2 ≠ 0 :=
     mul_ne_zero (by norm_num) (pow_ne_zero 2 (div_ne_zero hr_num hτ))
-  simp only [rA_laurent4_deriv, reducedOdeAExpr_apply, zpow_neg, zpow_ofNat]
+  simp only [rALaurent4Deriv, reducedOdeAExpr_apply, zpow_neg, zpow_ofNat]
   rw [hr_eq, mul_sub, mul_add, mul_div_cancel₀ _ h4_ne]
   have hclear : 4 * ((r₀ + r₆ * τ ^ 6 + r₁₂ * τ ^ 12) / τ) ^ 2 *
         (-r₀ * (τ ^ 2)⁻¹ + 5 * r₆ * τ ^ 4 + 11 * r₁₂ * τ ^ 10) ^ 2 + Φ_A -
@@ -688,17 +712,17 @@ theorem rA_laurent4_residual_poly {r₀ : ℝ} (Φ_A : ℝ) (hr₀ : r₀ ≠ 0)
     field_simp [hr₀, hτ]; ring
   rw [hclear, hmain]; field_simp [hτ]
 
-/-- Step 3 ARS consistency for `rA_laurent4`: `reducedOdeAExpr` residual is `O(τ^{14})`. -/
+/-- Step 3 ARS consistency for `rALaurent4`: `reducedOdeAExpr` residual is `O(τ^{14})`. -/
 theorem isARSConsistentUpTo_rA_laurent4 (Φ_A : ℝ) {r₀ : ℝ} (hr₀ : r₀ ≠ 0) :
     IsARSConsistentUpTo (reducedOdeAExpr (6 / r₀ ^ 2) Φ_A)
-      (rA_laurent4 r₀ Φ_A) (rA_laurent4_deriv r₀ Φ_A) 14 := by
+      (rALaurent4 r₀ Φ_A) (rALaurent4Deriv r₀ Φ_A) 14 := by
   obtain ⟨Q, hQ, hpoly⟩ := rA_laurent4_residual_poly Φ_A hr₀
-  have hlim : Tendsto (fun τ : ℝ ↦ τ ^ (1 : ℝ) * rA_laurent4 r₀ Φ_A τ) (𝓝[>] 0) (𝓝 r₀) := by
+  have hlim : Tendsto (fun τ : ℝ ↦ τ ^ (1 : ℝ) * rALaurent4 r₀ Φ_A τ) (𝓝[>] 0) (𝓝 r₀) := by
     have hcont : Continuous (fun τ : ℝ ↦ r₀ + (Φ_A / (56 * r₀ ^ 3)) * τ ^ 6 +
         (-9 * Φ_A ^ 2 / (81536 * r₀ ^ 7)) * τ ^ 12) := by fun_prop
     refine (hcont.continuousAt.tendsto.mono_left nhdsWithin_le_nhds).congr' ?_ |>.trans (by simp)
     filter_upwards [self_mem_nhdsWithin] with τ (hτ : 0 < τ)
-    simp only [Real.rpow_one, rA_laurent4]; field_simp [hτ.ne']
+    simp only [Real.rpow_one, rALaurent4]; field_simp [hτ.ne']
   refine ars_consistent_of_poly_div hr₀ hQ ?_ hlim
   filter_upwards [self_mem_nhdsWithin] with τ (hτ : 0 < τ) hrτ
   rw [show (14 : ℝ) - 2 * 1 = (12 : ℕ) by norm_num, Real.rpow_natCast]
@@ -779,45 +803,67 @@ theorem isARSResonance_reducedOdeA_half (V₀ : ℝ) {r₀ : ℝ} (hr₀ : r₀ 
 /-- Truncated 3-term Puiseux expansion in `s = (t - t_0)^{1/2}` for `p = 1/2`:
 `r_B(s) = r_0 s + r_3 s^7 + r_6 s^{13}` with `r_3 = r_0^3 V_0 / 24`,
 `r_6 = 9 r_3^2 / (14 r_0)`. -/
-noncomputable def rB_puiseux3 (r₀ V₀ s : ℝ) : ℝ :=
+noncomputable def rBPuiseux3 (r₀ V₀ s : ℝ) : ℝ :=
   r₀ * s + (r₀ ^ 3 * V₀ / 24) * s ^ 7 + (9 * (r₀ ^ 3 * V₀ / 24) ^ 2 / (14 * r₀)) * s ^ 13
 
-/-- Time-parameterized Puiseux expansion `τ ↦ rB_puiseux3 r₀ V₀ (√τ)`. -/
-noncomputable def rB_puiseux3_time (r₀ V₀ τ : ℝ) : ℝ := rB_puiseux3 r₀ V₀ (Real.sqrt τ)
+/-- Time-parameterized Puiseux expansion `τ ↦ rBPuiseux3 r₀ V₀ (√τ)`. -/
+noncomputable def rBPuiseux3Time (r₀ V₀ τ : ℝ) : ℝ := rBPuiseux3 r₀ V₀ (Real.sqrt τ)
 
-/-- Derivative `dr/dτ` of `rB_puiseux3` expressed in `s = √τ`. -/
-noncomputable def rB_puiseux3_deriv_s (r₀ V₀ s : ℝ) : ℝ :=
+/-- Derivative `dr/dτ` of `rBPuiseux3` expressed in `s = √τ`. -/
+noncomputable def rBPuiseux3DerivS (r₀ V₀ s : ℝ) : ℝ :=
   (r₀ + 7 * (r₀ ^ 3 * V₀ / 24) * s ^ 6 +
     13 * (9 * (r₀ ^ 3 * V₀ / 24) ^ 2 / (14 * r₀)) * s ^ 12) / (2 * s)
 
-/-- Definitional formula for `rB_puiseux3`. -/
+/-- Definitional formula for `rBPuiseux3`. -/
+theorem rBPuiseux3_def (r₀ V₀ s : ℝ) :
+    rBPuiseux3 r₀ V₀ s =
+      r₀ * s + (r₀ ^ 3 * V₀ / 24) * s ^ 7 + (9 * (r₀ ^ 3 * V₀ / 24) ^ 2 / (14 * r₀)) * s ^ 13 :=
+  by rfl
+
+/-- Compatibility alias for `rBPuiseux3_def`. -/
 theorem rB_puiseux3_def (r₀ V₀ s : ℝ) :
-    rB_puiseux3 r₀ V₀ s =
+    rBPuiseux3 r₀ V₀ s =
       r₀ * s + (r₀ ^ 3 * V₀ / 24) * s ^ 7 + (9 * (r₀ ^ 3 * V₀ / 24) ^ 2 / (14 * r₀)) * s ^ 13 :=
   by rfl
 
-@[simp] theorem rB_puiseux3_apply (r₀ V₀ s : ℝ) :
-    rB_puiseux3 r₀ V₀ s =
+/-- Definitional formula for `rBPuiseux3Time`. -/
+theorem rBPuiseux3Time_def (r₀ V₀ τ : ℝ) :
+    rBPuiseux3Time r₀ V₀ τ = rBPuiseux3 r₀ V₀ (Real.sqrt τ) := by rfl
+
+/-- Definitional formula for `rBPuiseux3DerivS`. -/
+theorem rBPuiseux3DerivS_def (r₀ V₀ s : ℝ) :
+    rBPuiseux3DerivS r₀ V₀ s =
+      (r₀ + 7 * (r₀ ^ 3 * V₀ / 24) * s ^ 6 +
+        13 * (9 * (r₀ ^ 3 * V₀ / 24) ^ 2 / (14 * r₀)) * s ^ 12) / (2 * s) := by rfl
+
+@[simp] theorem rBPuiseux3_apply (r₀ V₀ s : ℝ) :
+    rBPuiseux3 r₀ V₀ s =
       r₀ * s + (r₀ ^ 3 * V₀ / 24) * s ^ 7 + (9 * (r₀ ^ 3 * V₀ / 24) ^ 2 / (14 * r₀)) * s ^ 13 :=
   by rfl
 
-/-- Derivative relation `HasDerivAt (rB_puiseux3_time r₀ V₀) (rB_puiseux3_deriv_s r₀ V₀ (√τ)) τ`
+/-- Compatibility alias for `rBPuiseux3_apply`. -/
+theorem rB_puiseux3_apply (r₀ V₀ s : ℝ) :
+    rBPuiseux3 r₀ V₀ s =
+      r₀ * s + (r₀ ^ 3 * V₀ / 24) * s ^ 7 + (9 * (r₀ ^ 3 * V₀ / 24) ^ 2 / (14 * r₀)) * s ^ 13 :=
+  by rfl
+
+/-- Derivative relation `HasDerivAt (rBPuiseux3Time r₀ V₀) (rBPuiseux3DerivS r₀ V₀ (√τ)) τ`
 for `0 < τ`. -/
 theorem hasDerivAt_rB_puiseux3_time (r₀ V₀ : ℝ) {τ : ℝ} (hτ : 0 < τ) :
-    HasDerivAt (rB_puiseux3_time r₀ V₀) (rB_puiseux3_deriv_s r₀ V₀ (Real.sqrt τ)) τ := by
+    HasDerivAt (rBPuiseux3Time r₀ V₀) (rBPuiseux3DerivS r₀ V₀ (Real.sqrt τ)) τ := by
   have hp1 := (hasDerivAt_id (Real.sqrt τ)).const_mul r₀
   have hp2 := ((hasDerivAt_id (Real.sqrt τ)).fun_pow 7).const_mul (r₀ ^ 3 * V₀ / 24)
   have hp3 := ((hasDerivAt_id (Real.sqrt τ)).fun_pow 13).const_mul
     (9 * (r₀ ^ 3 * V₀ / 24) ^ 2 / (14 * r₀))
   refine (((hp1.fun_add hp2).fun_add hp3).comp τ (Real.hasDerivAt_sqrt hτ.ne')).congr_deriv ?_
-  simp only [rB_puiseux3_deriv_s, id_eq, Nat.cast_ofNat, mul_one]; ring
+  simp only [rBPuiseux3DerivS, id_eq, Nat.cast_ofNat, mul_one]; ring
 
 /-- Exact polynomial clearing of the `s^{-2}`, `s^4`, and `s^{10}` terms of `Eq. (33)` along
-`rB_puiseux3`: `4 r^2 · reducedOdeAExpr` vanishes through degree `17` (`s^{18}` factor). -/
+`rBPuiseux3`: `4 r^2 · reducedOdeAExpr` vanishes through degree `17` (`s^{18}` factor). -/
 theorem rB_puiseux3_residual_poly (V₀ : ℝ) {r₀ : ℝ} (hr₀ : r₀ ≠ 0) :
-    ∃ Q : ℝ → ℝ, Continuous Q ∧ ∀ s : ℝ, s ≠ 0 → rB_puiseux3 r₀ V₀ s ≠ 0 →
-      4 * (rB_puiseux3 r₀ V₀ s) ^ 2 *
-          reducedOdeAExpr V₀ (-r₀ ^ 4) (rB_puiseux3 r₀ V₀ s) (rB_puiseux3_deriv_s r₀ V₀ s) =
+    ∃ Q : ℝ → ℝ, Continuous Q ∧ ∀ s : ℝ, s ≠ 0 → rBPuiseux3 r₀ V₀ s ≠ 0 →
+      4 * (rBPuiseux3 r₀ V₀ s) ^ 2 *
+          reducedOdeAExpr V₀ (-r₀ ^ 4) (rBPuiseux3 r₀ V₀ s) (rBPuiseux3DerivS r₀ V₀ s) =
         s ^ 18 * Q s := by
   let r₃ := r₀ ^ 3 * V₀ / 24; let r₆ := 9 * r₃ ^ 2 / (14 * r₀)
   let A₀ := r₀ ^ 2; let A₁ := 8 * r₀ * r₃; let A₂ := 7 * r₃ ^ 2 + 14 * r₀ * r₆
@@ -827,15 +873,15 @@ theorem rB_puiseux3_residual_poly (V₀ : ℝ) {r₀ : ℝ} (hr₀ : r₀ ≠ 0)
     (2 * V₀ / 3) * (6 * r₀ ^ 5 * r₆ + (15 * r₀ ^ 4 * S u ^ 2 + 20 * r₀ ^ 3 * S u ^ 3 * u +
       15 * r₀ ^ 2 * S u ^ 4 * u ^ 2 + 6 * r₀ * S u ^ 5 * u ^ 3 + S u ^ 6 * u ^ 4))
   refine ⟨fun s ↦ E₂ (s ^ 6), by fun_prop, fun s hs hrs ↦ ?_⟩
-  have hr_eq : rB_puiseux3 r₀ V₀ s = s * (r₀ + r₃ * s ^ 6 + r₆ * s ^ 12) := by
-    simp only [rB_puiseux3, r₃, r₆]; ring
-  have h2rr : 2 * rB_puiseux3 r₀ V₀ s * rB_puiseux3_deriv_s r₀ V₀ s =
+  have hr_eq : rBPuiseux3 r₀ V₀ s = s * (r₀ + r₃ * s ^ 6 + r₆ * s ^ 12) := by
+    simp only [rBPuiseux3, r₃, r₆]; ring
+  have h2rr : 2 * rBPuiseux3 r₀ V₀ s * rBPuiseux3DerivS r₀ V₀ s =
       (r₀ + r₃ * s ^ 6 + r₆ * s ^ 12) * (r₀ + 7 * r₃ * s ^ 6 + 13 * r₆ * s ^ 12) := by
-    rw [hr_eq, rB_puiseux3_deriv_s]; dsimp only [r₃, r₆]; field_simp [hs]
-  have hclear : 4 * (rB_puiseux3 r₀ V₀ s) ^ 2 *
-        reducedOdeAExpr V₀ (-r₀ ^ 4) (rB_puiseux3 r₀ V₀ s) (rB_puiseux3_deriv_s r₀ V₀ s) =
-      (2 * rB_puiseux3 r₀ V₀ s * rB_puiseux3_deriv_s r₀ V₀ s) ^ 2 - r₀ ^ 4 -
-        (2 * V₀ / 3) * (rB_puiseux3 r₀ V₀ s) ^ 6 := by
+    rw [hr_eq, rBPuiseux3DerivS]; dsimp only [r₃, r₆]; field_simp [hs]
+  have hclear : 4 * (rBPuiseux3 r₀ V₀ s) ^ 2 *
+        reducedOdeAExpr V₀ (-r₀ ^ 4) (rBPuiseux3 r₀ V₀ s) (rBPuiseux3DerivS r₀ V₀ s) =
+      (2 * rBPuiseux3 r₀ V₀ s * rBPuiseux3DerivS r₀ V₀ s) ^ 2 - r₀ ^ 4 -
+        (2 * V₀ / 3) * (rBPuiseux3 r₀ V₀ s) ^ 6 := by
     simp only [reducedOdeAExpr_apply]; field_simp [hrs]; ring
   have hprod : (r₀ + r₃ * s ^ 6 + r₆ * s ^ 12) * (r₀ + 7 * r₃ * s ^ 6 + 13 * r₆ * s ^ 12) =
       A₀ + A₁ * s ^ 6 + A₂ * (s ^ 6) ^ 2 + (s ^ 6) ^ 3 * E₁ (s ^ 6) := by
@@ -854,12 +900,12 @@ theorem rB_puiseux3_residual_poly (V₀ : ℝ) {r₀ : ℝ} (hr₀ : r₀ ≠ 0)
           s ^ 18 * E₂ (s ^ 6) := by simp only [A₀, E₂, S]; ring
     _ = _ := by rw [hv1, hv2]; ring
 
-/-- Step 3 ARS consistency for `rB_puiseux3`: `reducedOdeAExpr` residual is `O(τ^8)`. -/
+/-- Step 3 ARS consistency for `rBPuiseux3`: `reducedOdeAExpr` residual is `O(τ^8)`. -/
 theorem isARSConsistentUpTo_rB_puiseux3 (V₀ : ℝ) {r₀ : ℝ} (hr₀ : r₀ ≠ 0) :
     IsARSConsistentUpTo (reducedOdeAExpr V₀ (-r₀ ^ 4))
-      (rB_puiseux3_time r₀ V₀) (fun τ ↦ rB_puiseux3_deriv_s r₀ V₀ (Real.sqrt τ)) 8 := by
+      (rBPuiseux3Time r₀ V₀) (fun τ ↦ rBPuiseux3DerivS r₀ V₀ (Real.sqrt τ)) 8 := by
   obtain ⟨Q, hQ, hpoly⟩ := rB_puiseux3_residual_poly V₀ hr₀
-  have hlim : Tendsto (fun τ : ℝ ↦ τ ^ (-(1 / 2 : ℝ)) * rB_puiseux3_time r₀ V₀ τ)
+  have hlim : Tendsto (fun τ : ℝ ↦ τ ^ (-(1 / 2 : ℝ)) * rBPuiseux3Time r₀ V₀ τ)
       (𝓝[>] 0) (𝓝 r₀) := by
     let r₃ := r₀ ^ 3 * V₀ / 24; let r₆ := 9 * r₃ ^ 2 / (14 * r₀)
     have hcont : Continuous (fun τ : ℝ ↦ r₀ + r₃ * Real.sqrt τ ^ 6 + r₆ * Real.sqrt τ ^ 12) := by
@@ -867,7 +913,7 @@ theorem isARSConsistentUpTo_rB_puiseux3 (V₀ : ℝ) {r₀ : ℝ} (hr₀ : r₀ 
     refine (hcont.continuousAt.tendsto.mono_left nhdsWithin_le_nhds).congr' ?_ |>.trans (by simp)
     filter_upwards [self_mem_nhdsWithin] with τ (hτ : 0 < τ)
     rw [Real.rpow_neg hτ.le, ← Real.sqrt_eq_rpow]
-    simp only [rB_puiseux3_time, rB_puiseux3, r₃, r₆]; field_simp [(Real.sqrt_pos.mpr hτ).ne']
+    simp only [rBPuiseux3Time, rBPuiseux3, r₃, r₆]; field_simp [(Real.sqrt_pos.mpr hτ).ne']
   refine ars_consistent_of_poly_div hr₀ (hQ.comp Real.continuous_sqrt) ?_ hlim
   filter_upwards [self_mem_nhdsWithin] with τ (hτ : 0 < τ) hrτ
   rw [show (8 : ℝ) - 2 * (-(1 / 2 : ℝ)) = (9 : ℕ) by norm_num, Real.rpow_natCast,
@@ -884,7 +930,7 @@ theorem thetaA_leading_sol {r₀ : ℝ} (hr₀ : r₀ ≠ 0) (c θ₁ t₀ : ℝ
     let θ' : ℝ → ℝ := fun s ↦ 3 * c * (s - t₀) ^ 2
     HasDerivAt θ (θ' t) t ∧ HasDerivAt θ' (6 * c * (t - t₀)) t ∧
       (6 * c * (t - t₀) + 2 * (deriv r t / r t) * θ' t = 0) ∧
-      phiA_polar (r t) (θ' t) = 36 * c ^ 2 * r₀ ^ 4 ∧
+      phiAPolar (r t) (θ' t) = 36 * c ^ 2 * r₀ ^ 4 ∧
       Tendsto (fun s ↦ polarToHybrid (r s) (θ s) 0 / r s) (𝓝[≠] t₀) (𝓝 (Real.cos θ₁)) := by
   intro r θ θ'
   have hsub : HasDerivAt (fun s ↦ s - t₀) 1 t := (hasDerivAt_id t).sub_const t₀
@@ -895,7 +941,7 @@ theorem thetaA_leading_sol {r₀ : ℝ} (hr₀ : r₀ ≠ 0) (c θ₁ t₀ : ℝ
     ((hsub.fun_pow 2).const_mul (3 * c)).congr_deriv
       (by simp only [Nat.cast_ofNat, Nat.reduceSub, pow_one, mul_one]; ring), ?_, ?_, ?_⟩
   · rw [hdr.deriv]; simp only [r, θ']; field_simp [hr₀, sub_ne_zero.mpr ht]; ring
-  · simp only [phiA_polar, r, θ']; field_simp [sub_ne_zero.mpr ht]; ring
+  · simp only [phiAPolar, r, θ']; field_simp [sub_ne_zero.mpr ht]; ring
   · have hcont : Continuous (fun s ↦ Real.cos (c * (s - t₀) ^ 3 + θ₁)) := by fun_prop
     have htend : Tendsto (fun s ↦ Real.cos (c * (s - t₀) ^ 3 + θ₁)) (𝓝[≠] t₀)
         (𝓝 (Real.cos θ₁)) := by
@@ -907,7 +953,7 @@ theorem thetaA_leading_sol {r₀ : ℝ} (hr₀ : r₀ ≠ 0) (c θ₁ t₀ : ℝ
     rw [mul_div_cancel_left₀ _ hrs]
 
 /-- Leading-order angular ODE solution `θ_B(t) = c log(t - t_0) + θ_1` for
-`r_B(t) = r_0 (t - t_0)^{1/2}`. Note that `phiA_polar (r t) (θ' t) = 4 c^2 r_0^4 ≥ 0`, whereas the
+`r_B(t) = r_0 (t - t_0)^{1/2}`. Note that `phiAPolar (r t) (θ' t) = 4 c^2 r_0^4 ≥ 0`, whereas the
 `p = 1/2` balance requires `Φ_A = -r_0^4 < 0` (`thetaB_real_obstruction`). -/
 theorem thetaB_leading_sol {r₀ : ℝ} (hr₀ : r₀ ≠ 0) (c θ₁ t₀ : ℝ) {t : ℝ} (ht : t₀ < t) :
     let r : ℝ → ℝ := fun s ↦ r₀ * (s - t₀) ^ ((1 : ℝ) / 2)
@@ -915,7 +961,7 @@ theorem thetaB_leading_sol {r₀ : ℝ} (hr₀ : r₀ ≠ 0) (c θ₁ t₀ : ℝ
     let θ' : ℝ → ℝ := fun s ↦ c * (s - t₀)⁻¹
     HasDerivAt θ (θ' t) t ∧ HasDerivAt θ' (-c * ((t - t₀) ^ 2)⁻¹) t ∧
       (-c * ((t - t₀) ^ 2)⁻¹ + 2 * (deriv r t / r t) * θ' t = 0) ∧
-      phiA_polar (r t) (θ' t) = 4 * c ^ 2 * r₀ ^ 4 := by
+      phiAPolar (r t) (θ' t) = 4 * c ^ 2 * r₀ ^ 4 := by
   intro r θ θ'
   have hτ : 0 < t - t₀ := sub_pos.mpr ht
   have hsub := (hasDerivAt_id t).sub_const t₀
@@ -931,7 +977,7 @@ theorem thetaB_leading_sol {r₀ : ℝ} (hr₀ : r₀ ≠ 0) (c θ₁ t₀ : ℝ
   · rw [hdr.deriv]; simp only [r, θ']
     rw [Real.rpow_sub hτ, Real.rpow_one, div_eq_mul_inv]
     field_simp [hr₀, hτ.ne', (Real.rpow_pos_of_pos hτ _).ne']; ring
-  · simp only [phiA_polar, r, θ']
+  · simp only [phiAPolar, r, θ']
     rw [mul_pow, show ((t - t₀) ^ ((1 : ℝ) / 2)) ^ 4 = (t - t₀) ^ 2 by
       rw [← Real.rpow_natCast, ← Real.rpow_mul hτ.le]; norm_num]
     field_simp [hτ.ne']
@@ -942,7 +988,7 @@ theorem thetaB_leading_sol {r₀ : ℝ} (hr₀ : r₀ ≠ 0) (c θ₁ t₀ : ℝ
 (so `a_B(t) ≃ r_B(t)` fails). -/
 theorem thetaB_real_obstruction :
     (∀ r₀ c _θ₁ t₀ t : ℝ, r₀ ≠ 0 → t₀ < t →
-      phiA_polar (r₀ * (t - t₀) ^ ((1 : ℝ) / 2)) (c * (t - t₀)⁻¹) ≠ -r₀ ^ 4) ∧
+      phiAPolar (r₀ * (t - t₀) ^ ((1 : ℝ) / 2)) (c * (t - t₀)⁻¹) ≠ -r₀ ^ 4) ∧
     (∀ c θ₁ t₀ : ℝ, c ≠ 0 →
       ¬ Tendsto (fun s ↦ Real.cos (c * Real.log (s - t₀) + θ₁)) (𝓝[>] t₀) (𝓝 1)) := by
   refine ⟨fun r₀ c _θ₁ t₀ t hr₀ ht ↦ ?_, fun c θ₁ t₀ hc htend ↦ ?_⟩
@@ -951,7 +997,7 @@ theorem thetaB_real_obstruction :
       rw [mul_pow, show ((t - t₀) ^ ((1 : ℝ) / 2)) ^ 4 = (t - t₀) ^ 2 by
         rw [← Real.rpow_natCast, ← Real.rpow_mul hτ.le]; norm_num]
       field_simp [hτ.ne']
-    rw [phiA_polar_def, mul_assoc, h4]
+    rw [phiAPolar_def, mul_assoc, h4]
     intro h
     have hr4 : 0 < r₀ ^ 4 := by
       rw [show (4 : ℕ) = 2 * 2 by rfl, pow_mul]; exact sq_pos_of_pos (sq_pos_of_ne_zero hr₀)

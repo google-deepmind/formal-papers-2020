@@ -24,13 +24,13 @@ Leroy Chew, and Marijn Heule, verified under standard Lean axioms.
 ## Main declarations
 
 - `rookBoxGraph`: the rook graph $K_n \mathbin{\square} K_n$ on `Fin n × Fin n`
-- `rookGraphSquare_iso_rookBoxGraph`: canonical bridge to `Combinatorics.Chessboard.rookGraph`
+- `rookGraphSquareIsoRookBoxGraph`: canonical bridge to `Combinatorics.Chessboard.rookGraph`
 - `ColoredGraphIso`, `ColoredGraphIsoUpToColorPerm`: colored rook-graph isomorphism relations
 - `rookBoxGraph_iso_classify`: rigidity classification of automorphisms of `rookBoxGraph n`
   for `1 < n` into row/column permutations with or without diagonal transposition
-- `gridIso_of_coloredGraphIso`, `gridIso_of_coloredGraphIsoUpToColorPerm`: Section 3 Prop. 1
-- `rowPerm_graphIso`, `colPerm_graphIso`, `rowSwap_graphIso`, `colSwap_graphIso`,
-  `transpose_graphIso` and colored graph isomorphism corollaries: Section 3 Prop. 2
+- `gridIso_of_coloredGraphIso`, `gridIso_of_coloredGraphIsoUpToColorPerm`: Section 3 Prop. 2
+- `rowPermGraphIso`, `colPermGraphIso`, `rowSwapGraphIso`, `colSwapGraphIso`,
+  `transposeGraphIso` and colored graph isomorphism corollaries: Section 3 Prop. 3
 - `gridIso_iff_coloredGraphIsoUpToColorPerm`: full equivalence between `GridIso` and
   `ColoredGraphIsoUpToColorPerm` when `1 < n`
 
@@ -38,9 +38,9 @@ Leroy Chew, and Marijn Heule, verified under standard Lean axioms.
 
 - `section:class` (`main.tex:831-835`): identification of $G_{n, n}$ with the rook graph on
   $n^2$ vertices.
-- Section 3 Proposition 1 (`main.tex:837-874`): graph isomorphism implies grid coloring
+- Section 3 Proposition 2 (`main.tex:837-874`): graph isomorphism implies grid coloring
   isomorphism for $n > 1$, via the two-case rigidity proof on rows and columns.
-- Section 3 Proposition 2 (`main.tex:877-897`): row transpositions, column transpositions, and
+- Section 3 Proposition 3 (`main.tex:877-897`): row transpositions, column transpositions, and
   diagonal flips induce colored graph isomorphisms, yielding the full characterization up to
   color permutations.
 
@@ -77,7 +77,7 @@ theorem rookBoxGraph_adj {n : ℕ} (u v : Fin n × Fin n) :
 
 /-- Canonical graph isomorphism between the chessboard rook graph on `squareBoard n` and
 `rookBoxGraph n`. -/
-def rookGraphSquare_iso_rookBoxGraph (n : ℕ) :
+def rookGraphSquareIsoRookBoxGraph (n : ℕ) :
     Combinatorics.Chessboard.rookGraph (Combinatorics.Chessboard.squareBoard n) ≃g
       rookBoxGraph n :=
   Combinatorics.Chessboard.rookGraphSquareIso n
@@ -85,12 +85,12 @@ def rookGraphSquare_iso_rookBoxGraph (n : ℕ) :
 @[simp, grind =]
 theorem rookGraphSquare_iso_rookBoxGraph_apply (n : ℕ)
     (u : Combinatorics.Chessboard.squareBoard n) :
-    rookGraphSquare_iso_rookBoxGraph n u =
+    rookGraphSquareIsoRookBoxGraph n u =
       Combinatorics.Chessboard.rookGraphSquareIso n u := by rfl
 
 @[simp, grind =]
 theorem rookGraphSquare_iso_rookBoxGraph_symm_apply (n : ℕ) (w : Fin n × Fin n) :
-    (rookGraphSquare_iso_rookBoxGraph n).symm w =
+    (rookGraphSquareIsoRookBoxGraph n).symm w =
       (Combinatorics.Chessboard.rookGraphSquareIso n).symm w := by rfl
 
 /-! ### 2. Colored rook-graph isomorphisms -/
@@ -183,7 +183,7 @@ theorem coloredGraphIsoUpToColorPerm_of_coloredGraphIso {n k : ℕ}
 /-! ### 3. Symmetries as graph isomorphisms -/
 
 /-- Any row permutation induces an automorphism of `rookBoxGraph n`. -/
-def rowPerm_graphIso {n : ℕ} (ρ : Equiv.Perm (Fin n)) :
+def rowPermGraphIso {n : ℕ} (ρ : Equiv.Perm (Fin n)) :
     rookBoxGraph n ≃g rookBoxGraph n where
   toEquiv := Equiv.prodCongr ρ (Equiv.refl (Fin n))
   map_rel_iff' {u v} := by
@@ -193,14 +193,14 @@ def rowPerm_graphIso {n : ℕ} (ρ : Equiv.Perm (Fin n)) :
 
 @[simp, grind =]
 theorem rowPerm_graphIso_apply {n : ℕ} (ρ : Equiv.Perm (Fin n)) (p : Fin n × Fin n) :
-    rowPerm_graphIso ρ p = (ρ p.1, p.2) := by rfl
+    rowPermGraphIso ρ p = (ρ p.1, p.2) := by rfl
 
 @[simp, grind =]
 theorem rowPerm_graphIso_symm_apply {n : ℕ} (ρ : Equiv.Perm (Fin n)) (p : Fin n × Fin n) :
-    (rowPerm_graphIso ρ).symm p = (ρ⁻¹ p.1, p.2) := by rfl
+    (rowPermGraphIso ρ).symm p = (ρ⁻¹ p.1, p.2) := by rfl
 
 /-- Any column permutation induces an automorphism of `rookBoxGraph n`. -/
-def colPerm_graphIso {n : ℕ} (γ : Equiv.Perm (Fin n)) :
+def colPermGraphIso {n : ℕ} (γ : Equiv.Perm (Fin n)) :
     rookBoxGraph n ≃g rookBoxGraph n where
   toEquiv := Equiv.prodCongr (Equiv.refl (Fin n)) γ
   map_rel_iff' {u v} := by
@@ -210,53 +210,53 @@ def colPerm_graphIso {n : ℕ} (γ : Equiv.Perm (Fin n)) :
 
 @[simp, grind =]
 theorem colPerm_graphIso_apply {n : ℕ} (γ : Equiv.Perm (Fin n)) (p : Fin n × Fin n) :
-    colPerm_graphIso γ p = (p.1, γ p.2) := by rfl
+    colPermGraphIso γ p = (p.1, γ p.2) := by rfl
 
 @[simp, grind =]
 theorem colPerm_graphIso_symm_apply {n : ℕ} (γ : Equiv.Perm (Fin n)) (p : Fin n × Fin n) :
-    (colPerm_graphIso γ).symm p = (p.1, γ⁻¹ p.2) := by rfl
+    (colPermGraphIso γ).symm p = (p.1, γ⁻¹ p.2) := by rfl
 
 /-- A row transposition swapping rows `i₁` and `i₂` induces an automorphism of
 `rookBoxGraph n`. -/
-def rowSwap_graphIso {n : ℕ} (i₁ i₂ : Fin n) : rookBoxGraph n ≃g rookBoxGraph n :=
-  rowPerm_graphIso (Equiv.swap i₁ i₂)
+def rowSwapGraphIso {n : ℕ} (i₁ i₂ : Fin n) : rookBoxGraph n ≃g rookBoxGraph n :=
+  rowPermGraphIso (Equiv.swap i₁ i₂)
 
 @[simp, grind =]
 theorem rowSwap_graphIso_apply {n : ℕ} (i₁ i₂ : Fin n) (p : Fin n × Fin n) :
-    rowSwap_graphIso i₁ i₂ p = (Equiv.swap i₁ i₂ p.1, p.2) := by rfl
+    rowSwapGraphIso i₁ i₂ p = (Equiv.swap i₁ i₂ p.1, p.2) := by rfl
 
 @[simp, grind =]
 theorem rowSwap_graphIso_symm_apply {n : ℕ} (i₁ i₂ : Fin n) (p : Fin n × Fin n) :
-    (rowSwap_graphIso i₁ i₂).symm p = (Equiv.swap i₁ i₂ p.1, p.2) := by
-  change (rowPerm_graphIso (Equiv.swap i₁ i₂)).symm p = _
+    (rowSwapGraphIso i₁ i₂).symm p = (Equiv.swap i₁ i₂ p.1, p.2) := by
+  change (rowPermGraphIso (Equiv.swap i₁ i₂)).symm p = _
   rw [rowPerm_graphIso_symm_apply, Equiv.swap_inv]
 
 /-- A column transposition swapping columns `j₁` and `j₂` induces an automorphism of
 `rookBoxGraph n`. -/
-def colSwap_graphIso {n : ℕ} (j₁ j₂ : Fin n) : rookBoxGraph n ≃g rookBoxGraph n :=
-  colPerm_graphIso (Equiv.swap j₁ j₂)
+def colSwapGraphIso {n : ℕ} (j₁ j₂ : Fin n) : rookBoxGraph n ≃g rookBoxGraph n :=
+  colPermGraphIso (Equiv.swap j₁ j₂)
 
 @[simp, grind =]
 theorem colSwap_graphIso_apply {n : ℕ} (j₁ j₂ : Fin n) (p : Fin n × Fin n) :
-    colSwap_graphIso j₁ j₂ p = (p.1, Equiv.swap j₁ j₂ p.2) := by rfl
+    colSwapGraphIso j₁ j₂ p = (p.1, Equiv.swap j₁ j₂ p.2) := by rfl
 
 @[simp, grind =]
 theorem colSwap_graphIso_symm_apply {n : ℕ} (j₁ j₂ : Fin n) (p : Fin n × Fin n) :
-    (colSwap_graphIso j₁ j₂).symm p = (p.1, Equiv.swap j₁ j₂ p.2) := by
-  change (colPerm_graphIso (Equiv.swap j₁ j₂)).symm p = _
+    (colSwapGraphIso j₁ j₂).symm p = (p.1, Equiv.swap j₁ j₂ p.2) := by
+  change (colPermGraphIso (Equiv.swap j₁ j₂)).symm p = _
   rw [colPerm_graphIso_symm_apply, Equiv.swap_inv]
 
 /-- Diagonal transposition `(i, j) ↦ (j, i)` induces an automorphism of `rookBoxGraph n`. -/
-def transpose_graphIso {n : ℕ} : rookBoxGraph n ≃g rookBoxGraph n :=
+def transposeGraphIso {n : ℕ} : rookBoxGraph n ≃g rookBoxGraph n :=
   SimpleGraph.boxProdComm (⊤ : SimpleGraph (Fin n)) (⊤ : SimpleGraph (Fin n))
 
 @[simp, grind =]
 theorem transpose_graphIso_apply {n : ℕ} (p : Fin n × Fin n) :
-    transpose_graphIso p = (p.2, p.1) := by rfl
+    transposeGraphIso p = (p.2, p.1) := by rfl
 
 @[simp, grind =]
 theorem transpose_graphIso_symm_apply {n : ℕ} (p : Fin n × Fin n) :
-    (transpose_graphIso (n := n)).symm p = (p.2, p.1) := by rfl
+    (transposeGraphIso (n := n)).symm p = (p.2, p.1) := by rfl
 
 /-! ### 4. Rigidity of `rookBoxGraph` automorphisms (`1 < n`) -/
 
@@ -325,7 +325,7 @@ private lemma rookBoxGraph_iso_all_rows_fixed {n : ℕ} (hn : 1 < n)
       rcases hf_de.2 with h1 | h2
       · exact False.elim (hne_row h1)
       · exact h2
-    let g := f.trans transpose_graphIso
+    let g := f.trans transposeGraphIso
     have hcol_a : ∀ t : Fin n, (f (a, t)).2 = (f (a, d)).2 :=
       rookBoxGraph_iso_line_fst_fixed g hde hcol_de
     have hu_i : (f.symm ((f (i, j)).1, (f (a, d)).2)).1 = i :=
@@ -360,7 +360,7 @@ private lemma rookBoxGraph_iso_all_cols_fixed {n : ℕ} (hn : 1 < n)
     (f (a, d)).2 = (f (b, d)).2 := by
   obtain ⟨i', hii'⟩ := exists_ne_fin hn i
   have hcol_j := rookBoxGraph_iso_first_col_fixed f hjq hsame i'
-  let g := transpose_graphIso.trans (f.trans transpose_graphIso)
+  let g := transposeGraphIso.trans (f.trans transposeGraphIso)
   have hsame_g : (g (j, i)).1 = (g (j, i')).1 := by
     simpa [g, RelIso.trans_apply] using hcol_j.symm
   simpa [g, RelIso.trans_apply] using
@@ -402,11 +402,11 @@ theorem rookBoxGraph_iso_classify {n : ℕ} (hn : 1 < n) (f : rookBoxGraph n ≃
   rcases hf_adj.2 with hsame_row | hsame_col
   · exact Or.inl (rookBoxGraph_iso_sameRow hn f hjq hsame_row)
   · right
-    have hsame_swap : ((f.trans transpose_graphIso) (i, j)).1 =
-        ((f.trans transpose_graphIso) (i, q)).1 := by
+    have hsame_swap : ((f.trans transposeGraphIso) (i, j)).1 =
+        ((f.trans transposeGraphIso) (i, q)).1 := by
       simp only [RelIso.trans_apply, transpose_graphIso_apply]
       exact hsame_col
-    obtain ⟨ρ, γ, hfg⟩ := rookBoxGraph_iso_sameRow hn (f.trans transpose_graphIso) hjq hsame_swap
+    obtain ⟨ρ, γ, hfg⟩ := rookBoxGraph_iso_sameRow hn (f.trans transposeGraphIso) hjq hsame_swap
     refine ⟨γ, ρ, fun a b ↦ ?_⟩
     have h1 := congrArg Prod.snd (hfg a b)
     have h2 := congrArg Prod.fst (hfg a b)
@@ -450,13 +450,13 @@ theorem gridIso_of_coloredGraphIso {n k : ℕ} (hn : 1 < n)
 `rowPerm ρ χ`. -/
 theorem coloredGraphIso_rowPerm {n k : ℕ} (χ : GridColoring n n k) (ρ : Equiv.Perm (Fin n)) :
     ColoredGraphIso χ (rowPerm ρ χ) :=
-  (coloredGraphIso_iff _ _).mpr ⟨rowPerm_graphIso ρ⁻¹, fun ⟨i, j⟩ ↦ by simp⟩
+  (coloredGraphIso_iff _ _).mpr ⟨rowPermGraphIso ρ⁻¹, fun ⟨i, j⟩ ↦ by simp⟩
 
 /-- Any column permutation induces an exact colored graph isomorphism between `χ` and
 `colPerm γ χ`. -/
 theorem coloredGraphIso_colPerm {n k : ℕ} (χ : GridColoring n n k) (γ : Equiv.Perm (Fin n)) :
     ColoredGraphIso χ (colPerm γ χ) :=
-  (coloredGraphIso_iff _ _).mpr ⟨colPerm_graphIso γ⁻¹, fun ⟨i, j⟩ ↦ by simp⟩
+  (coloredGraphIso_iff _ _).mpr ⟨colPermGraphIso γ⁻¹, fun ⟨i, j⟩ ↦ by simp⟩
 
 /-- A row transposition induces an exact colored graph isomorphism between `χ` and the
 row-swapped coloring. -/
@@ -474,7 +474,7 @@ theorem coloredGraphIso_colSwap {n k : ℕ} (χ : GridColoring n n k) (j₁ j₂
 `transposeColoring χ`. -/
 theorem coloredGraphIso_transpose {n k : ℕ} (χ : GridColoring n n k) :
     ColoredGraphIso χ (transposeColoring χ) :=
-  (coloredGraphIso_iff _ _).mpr ⟨transpose_graphIso, fun ⟨i, j⟩ ↦ by simp⟩
+  (coloredGraphIso_iff _ _).mpr ⟨transposeGraphIso, fun ⟨i, j⟩ ↦ by simp⟩
 
 /-- A color permutation induces a colored graph isomorphism up to color permutation. -/
 theorem coloredGraphIsoUpToColorPerm_colorPerm {n k : ℕ} (π : Equiv.Perm (Fin k))
@@ -489,8 +489,8 @@ theorem coloredGraphIsoUpToColorPerm_of_gridIso {n k : ℕ} {χ₁ χ₂ : GridC
   obtain ⟨π, ρ, γ, t, rfl⟩ := (gridIso_iff_exists_perms χ₁ χ₂).mp h
   refine (coloredGraphIsoUpToColorPerm_iff _ _).mpr ?_
   cases t
-  · exact ⟨(rowPerm_graphIso ρ⁻¹).trans (colPerm_graphIso γ⁻¹), π, fun ⟨i, j⟩ ↦ by simp⟩
-  · exact ⟨((rowPerm_graphIso ρ⁻¹).trans (colPerm_graphIso γ⁻¹)).trans transpose_graphIso,
+  · exact ⟨(rowPermGraphIso ρ⁻¹).trans (colPermGraphIso γ⁻¹), π, fun ⟨i, j⟩ ↦ by simp⟩
+  · exact ⟨((rowPermGraphIso ρ⁻¹).trans (colPermGraphIso γ⁻¹)).trans transposeGraphIso,
       π, fun ⟨i, j⟩ ↦ by simp⟩
 
 /-- For `1 < n`, two $k$-colorings of $G_{n, n}$ are grid-isomorphic (`GridIso`) iff their
@@ -507,12 +507,12 @@ theorem rookBoxGraph_two_adj_witness :
     (rookBoxGraph 2).Adj (0, 0) (0, 1) ∧ ¬ (rookBoxGraph 2).Adj (0, 0) (1, 1) := by
   simp
 
-/-- Non-triviality witness: `transpose_graphIso` on `rookBoxGraph 2` is not of the form
+/-- Non-triviality witness: `transposeGraphIso` on `rookBoxGraph 2` is not of the form
 `(i, j) ↦ (ρ i, γ j)`, demonstrating that the transpose branch of `rookBoxGraph_iso_classify`
 is genuinely needed. -/
 theorem transpose_graphIso_not_prod_perm :
     ¬ ∃ ρ γ : Equiv.Perm (Fin 2),
-      ∀ i j : Fin 2, (transpose_graphIso (n := 2)) (i, j) = (ρ i, γ j) := by
+      ∀ i j : Fin 2, (transposeGraphIso (n := 2)) (i, j) = (ρ i, γ j) := by
   rintro ⟨ρ, γ, h⟩
   have h00 := congrArg Prod.fst (h 0 0)
   have h01 := congrArg Prod.fst (h 0 1)

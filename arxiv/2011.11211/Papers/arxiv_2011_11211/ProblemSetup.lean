@@ -20,7 +20,7 @@ public import Papers.arxiv_2011_11211.RiskPreliminaries
 
 This module formalizes Section III of Anushri Dixit, Mohamadreza Ahmadi, and Joel W. Burdick,
 *Risk-Sensitive Motion Planning using Entropic Value-at-Risk*, European Control Conference
-(ECC) 2021 (`arXiv:2011.11211v1`), under standard Lean axioms:
+(ECC) 2021 (`arXiv:2011.11211v2`), under standard Lean axioms:
 
 1. **Discrete-time linear system (Eq. (5))**:
    - `Papers.arxiv_2011_11211.LinearOutputSystem` models `x(t + 1) = A x(t) + B u(t)` and
@@ -51,7 +51,7 @@ This module formalizes Section III of Anushri Dixit, Mohamadreza Ahmadi, and Joe
 
 ## Formalization Notes
 
-* `root.tex` (`arXiv:2011.11211v1`), Section III (lines 200–343): Eqs. (5)–(10), Assumption 1,
+* `root.tex` (`arXiv:2011.11211v2`), Section III (lines 200–343): Eqs. (5)–(10), Assumption 1,
   and Problem 1 (Eq. (11)).
 * `\mathcal{O}_l` in Eq. (6) is typed in output space `EuclideanSpace ℝ (Fin ny)` consistent with
   Eqs. (8)–(9) (see `README.md`, `## Formalization Notes`).

@@ -73,12 +73,13 @@ supporting lemmas on Kronecker, antisymmetric, and symmetric tensor powers used 
 
 ## Source correspondence
 
-* `arXiv:2003.05230v2` (`main.tex`), Section 2 (lines 206–262):
+* `arXiv:2003.05230v2` (`main.tex`), Section 2 (label `sec2`, lines 206–262):
   - Partial traces $\mathrm{tr}_1$, $\mathrm{tr}_2$ (lines 206–225, 250–258) -> `firstPartialTrace`,
     `secondPartialTrace`, `firstPartialTrace_eq_sum_diag`, `secondPartialTrace_apply_trace`,
     `trace_one_kronecker_mul`, `trace_kronecker_one_mul`, `posSemidef_firstPartialTrace`,
     `posSemidef_secondPartialTrace`
-  - Supporting tensor-power properties (used in Lemma 2.1, lines 324–330, and Theorem 2.3) ->
+  - Supporting tensor-power properties (used in Lemma 2.1, label `lem32`, lines 324–330, and
+    Theorem 2.3, label `thm23`) ->
     `tensorPower_mul`, `antisymmPower_mul`, `symmPower_mul`, `trace_tensorPower`,
     `det_tensorPower`, `det_antisymmPower`, `det_symmPower`, `posSemidef_tensorPower`,
     `posSemidef_antisymmPower`, `posSemidef_symmPower`, `tensorPower_superadd`,

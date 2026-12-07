@@ -36,7 +36,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes Sections 7.1, 7.2 (setup and factorial-gamma identity), and 7.4 of
 Alexander Varchenko, *Determinant of $\mathbb{F}_p$-hypergeometric solutions under ample
-reduction* (`main.tex`, `arXiv:2010.11275v1`). Every declaration in
+reduction* (`main.tex`, `arXiv:2010.11275v2`). Every declaration in
 this module — including the complex determinant theorems `complex_hypergeom_det_repaired`,
 `complex_hypergeom_det_nonresonant` (via `Complex.varchenko_arrangement_beta_determinant`), and
 `thm_det_C_paper_sign_counterexample` in Section 7.1, as well as all $\mathbb{F}_p$ declarations

@@ -10,7 +10,7 @@ module
 -/
 
 public import Papers.arxiv_2007_08123.Partition1DDelete
-public import Papers.arxiv_2007_08123.ConcaveBlock
+import Papers.arxiv_2007_08123.ConcaveBlock
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -832,7 +832,7 @@ theorem rawMergeBlocksM_growing_lastChangeN (kL : α) (idL sL : ℕ) (kR : α) (
     (st : DynPartition1D α) :
     (rawMergeBlocksM kL idL sL kR idR sR st).ret.growing = st.growing ∧
     (rawMergeBlocksM kL idL sL kR idR sR st).ret.lastChangeN = st.lastChangeN := by
-  simp [rawMergeBlocksM]
+  cases st; simp [rawMergeBlocksM]
 
 end BlockMerge
 

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tobias Friedrich, Andreas Göbel, Martin S.
    Krejca, Marcus Pappik, "Polymer Dynamics via Cliques: New Conditions for Approximations",
-   arXiv:2007.08293, https://arxiv.org/abs/2007.08293, DOI:
+   arXiv:2007.08293v4, https://arxiv.org/abs/2007.08293, DOI:
    https://doi.org/10.1016/j.tcs.2022.11.035. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -20,8 +20,6 @@ public import Papers.arxiv_2007_08293.Defs
 public import Papers.arxiv_2007_08293.ExpanderConditions
 public import Papers.arxiv_2007_08293.ExpanderPolymers
 
-import all Papers.arxiv_2007_08293.Algorithmic
-import all Papers.arxiv_2007_08293.Defs
 import Mathlib.Algebra.Polynomial.Eval.Degree
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -32,14 +30,14 @@ import Mathlib.Probability.ProductMeasure
 /-!
 # FPRAS for the Hard-Core Model on Bipartite Expanders
 
-Formalization of `thm:hc_appx` (`appendix.tex:792-868`) of *Polymer Dynamics via Cliques: New
-Conditions for Approximations* (`arXiv:2007.08293`), re-exporting
+Formalization of Proposition 27 (`content/appendix.tex:792-868`) of *Polymer Dynamics via Cliques:
+New Conditions for Approximations* (`arXiv:2007.08293v4`), re-exporting
 `Papers.arxiv_2007_08293.ExpanderPolymers` (`hc_alpha`, `count_vertex`, `enum_vertex`) and
 `Papers.arxiv_2007_08293.ExpanderConditions` (`hcCliqueCover`, `hcSizeFunction`,
 `hcPolymerModel_satisfiesSPMC`, `hcPolymerModel_satisfiesCTC`), together with a concrete
 non-vacuity witness on `K_{2,2}`:
 
-1. **FPRAS (`hc_appx_of_one_le_deg`, `hc_appx`, `thm:hc_appx`)**: combines `sampling_trunc`
+1. **FPRAS (`hc_appx_of_one_le_deg`, `hc_appx`, Proposition 27)**: combines `sampling_trunc`
    (`truncApproxPartitionAlg`), `18`-trial median amplification (`med18`), `hc_alpha`, and exact
    independent-set enumeration for `ε < 4 * exp (-n)` to obtain a randomized `ε`-approximation
    running in time `(n / ε) ^ (C * log Δ)` (`2 ≤ Δ`), plus the `1 + log Δ` variant for `1 ≤ Δ`.
@@ -59,11 +57,11 @@ non-vacuity witness on `K_{2,2}`:
 
 ## Source correspondence
 
-- `content/appendix.tex`: lines 792–868 (`thm:hc_appx`).
+- `content/appendix.tex`: lines 792–868 (Proposition 27).
 
-## Source notes
+## Formalization Notes
 
-- `thm:hc_appx` inherits the `G.edgeSet.Nonempty` repair of `lemma:hc_alpha` and states
+- Proposition 27 inherits the `G.edgeSet.Nonempty` repair of Lemma 24 and states
   `O(log Δ)`, which requires `2 ≤ Δ`; `hc_appx_of_one_le_deg` supplies the `1 + log Δ` bound for
   `1 ≤ Δ`.
 -/
@@ -75,7 +73,7 @@ open scoped BigOperators ENNReal NNReal Finset
 
 namespace Papers.arxiv_2007_08293
 
-/-! ### 1. Median Amplification, Polynomial-Time Enumeration, and FPRAS (`thm:hc_appx`) -/
+/-! ### 1. Median Amplification, Polynomial-Time Enumeration, and FPRAS (Proposition 27) -/
 
 section ApproxFPRAS
 
@@ -504,7 +502,9 @@ private lemma hcSideAlg_time_eq {V : Type*} [Fintype V] [DecidableEq V]
       let enumT := hcEnumTime n Δ k
       let primT := (n + 1) ^ 2
       let stepT : ℕ := enumT + (1 + enumT) * primT + (side.card + 3) * primT
-      side.card * s0 * (t0 * stepT + (side.card + 2) * primT) + 1 := by rfl
+      side.card * s0 * (t0 * stepT + (side.card + 2) * primT) + 1 := by
+  dsimp only [hcSideAlg]
+  rw [truncApproxPartitionAlg_time, uniformIcoPolymerOracleAlg_primTime]
 
 private lemma hcSideAlg_time_core_le {m n : ℕ} {ε L : ℝ}
     (hn2 : 2 ≤ n) (hm2 : 2 ≤ m) (hmn : m ≤ n) (hε0 : 0 < ε) (hε1 : ε ≤ 1) (hL1 : 1 ≤ L)
@@ -1119,7 +1119,7 @@ private lemma hcApproxAlg_time_le {V : Type*} [Fintype V] [DecidableEq V]
         _ = Y ^ 6 := by ring
         _ ≤ Y ^ (430 * L) := h6_le
 
-/-- **`thm:hc_appx`** (`appendix.tex:792-796`, general `1 ≤ Δ` variant with `1 + log Δ`):
+/-- **Proposition 27** (`content/appendix.tex:792-796`, general `1 ≤ Δ` variant with `1 + log Δ`):
 for every bipartite `α`-expander `G` with `G.edgeSet.Nonempty`, `1 ≤ Δ`, `∀ v, G.degree v ≤ Δ`, and
 `λ ≥ max ((exp 1 * Δ^2 / 0.8)^(1/α)) (exp (11/α))`, `hcApproxAlg` is a randomized
 `ε`-approximation for `hcPartitionFunction G λ` running in time `(n / ε) ^ (C * (1 + log Δ))` for
@@ -1161,7 +1161,7 @@ theorem hc_appx_of_one_le_deg :
           Nat.le_trans Nat.lt_two_pow_self.le (Nat.le_mul_of_pos_right _ (Nat.succ_pos _))
         exact Nat.succ_le_succ h2⟩
 
-/-- **Proposition `thm:hc_appx`** (`appendix.tex:792-868`):
+/-- **Proposition 27** (`content/appendix.tex:792-868`):
 for every bipartite `α`-expander `G` with `G.edgeSet.Nonempty`, `2 ≤ Δ`, `∀ v, G.degree v ≤ Δ`, and
 `λ ≥ max ((exp 1 * Δ^2 / 0.8)^(1/α)) (exp (11/α))`, `hcApproxAlg` is a randomized
 `ε`-approximation for `hcPartitionFunction G λ` running in time `(n / ε) ^ (C * log Δ)` for a

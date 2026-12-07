@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Saulo Queiroz, João P. Vilela, Edmundo
-   Monteiro, "Is FFT Fast Enough for Beyond-5G Communications?", arXiv:2012.07497 (v1),
-   https://arxiv.org/abs/2012.07497v1, DOI: https://doi.org/10.1109/ACCESS.2022.3210519. Original
+   Monteiro, "Is FFT Fast Enough for Beyond-5G Communications?", arXiv:2012.07497 (v4),
+   https://arxiv.org/abs/2012.07497v4, DOI: https://doi.org/10.1109/ACCESS.2022.3210519. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Analysis.Asymptotics.Theta
 Complete formalization under standard Lean axioms of Subsections II-B
 and II-C of Queiroz, Vilela, and Monteiro, *Is FFT Fast Enough for
 Beyond 5G Communications? A Throughput-Complexity Analysis for OFDM Signals*
-(`arXiv:2012.07497v1`):
+(`arXiv:2012.07497v4`):
 
 1. **Spectro-computational analysis of the FFT**:
    - Even/odd time-domain decimation (`evenHalf`, `oddHalf`) and exact Danielson--Lanczos
@@ -60,7 +60,7 @@ Beyond 5G Communications? A Throughput-Complexity Analysis for OFDM Signals*
 
 ## Source correspondence
 
-* `pdft.tex` (`arXiv:2012.07497v1`, Subsections II-B & II-C,
+* `pdft.tex` (`arXiv:2012.07497v4`, Subsections II-B & II-C,
   lines 399--611):
   - Eqs. -- & lines 420--431: `evenHalf`, `oddHalf`,
     `dftFin_two_mul_lt`, `dftFin_two_mul_add`, `fftModelComplexity`,

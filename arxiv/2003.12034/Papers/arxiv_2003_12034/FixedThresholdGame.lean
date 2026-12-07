@@ -48,17 +48,17 @@ carrier-sensing threshold $p_{\text{th}}$.
 Anchored to `main.tex` (`arXiv:2003.12034v1`, Section IV-A,
 lines 233–368):
 
-- Eq. (19) (`main.tex:236-241`): `leaderActionSet`, `jammerActionSet`.
-- Eqs. (20)–(22) (`main.tex:245-267`): `IsJammerBestResponse`, `jammerBestResponseFn`,
-  `IsFixedThresholdStackelbergEq`.
-- Lemma 2 & Eq. (22) (`main.tex:260-286`): `jammerBestResponseFn_isBestResponse`,
-  `isJammerBestResponse_iff_eq`.
-- Eq. (24) (`main.tex:289-294`): `sumKeyRate_jammerBestResponseFn`.
+- Eq. (19) (label: `51`, `main.tex:236-241`): `leaderActionSet`, `jammerActionSet`.
+- Eqs. (20)–(22) (label: `BRj1`, label: `19`, `main.tex:245-267`): `IsJammerBestResponse`,
+  `jammerBestResponseFn`, `IsFixedThresholdStackelbergEq`.
+- Lemma 2 & Eq. (22) (label: `lemma1`, label: `19`, `main.tex:260-286`):
+  `jammerBestResponseFn_isBestResponse`, `isJammerBestResponse_iff_eq`.
+- Eq. (24) (label: `CKsimplification`, `main.tex:289-294`): `sumKeyRate_jammerBestResponseFn`.
 - Trivial regime $P \le p_{\text{th}}$ (`main.tex:258`):
-  `isFixedThresholdStackelbergEq_of_le_threshold`.
-- Theorem 1 & Eq. (25) (`main.tex:297-345`): `subcarrierRate_full_lt_threshold_iff`,
+  `isFixedThresholdStackelbergEq_of_le_threshold`, `fixedThresholdEqRate_of_le_threshold`.
+- Theorem 1 & Eq. (25) (label: `th3`, `main.tex:297-345`): `subcarrierRate_full_lt_threshold_iff`,
   `subcarrierRate_threshold_lt_full_iff`, `subcarrierRate_full_eq_threshold_iff`,
-  `isFixedThresholdStackelbergEq_iff_of_threshold_lt`.
+  `isFixedThresholdStackelbergEq_iff_of_threshold_lt`, `fixedThresholdEqRate`.
 - Eqs. (27)–(28) (`main.tex:363-366`): `deviationLossFullPower`, `deviationLossThreshold`.
 -/
 
@@ -72,7 +72,7 @@ namespace Papers.arxiv_2003_12034
 
 /-- Feasible jamming power allocation set $\mathcal{A}_J(p)$ of the reactive jammer $J$ with
 fixed sensing threshold $p_{\text{th}}$ and average power budget $\Gamma$
-(Eq. (19) of `arXiv:2003.12034v1`). -/
+(Eq. (19), label: `51`, `main.tex:236-241` of `arXiv:2003.12034v1`). -/
 @[expose] noncomputable def jammerActionSet (N : ℕ) (Γ pTh p : ℝ) : Set (Fin N → ℝ) :=
   if p ≤ pTh then
     {fun _ ↦ 0}
@@ -80,14 +80,14 @@ fixed sensing threshold $p_{\text{th}}$ and average power budget $\Gamma$
     {γ : Fin N → ℝ | (∀ i, 0 ≤ γ i) ∧ ∑ i : Fin N, γ i ≤ (N : ℝ) * Γ}
 
 /-- Predicate stating that $\underline{\gamma}$ is a best response of player $J$ in
-$\mathcal{A}_J(p)$ to leader power $p$ (Eq. (21)). -/
+$\mathcal{A}_J(p)$ to leader power $p$ (Eq. (21), label: `BRj1`, `main.tex:250-252`). -/
 @[expose] def IsJammerBestResponse {N : ℕ} (σSq σJSq Γ pTh p : ℝ) (γ : Fin N → ℝ) : Prop :=
   γ ∈ jammerActionSet N Γ pTh p ∧
     ∀ γ' ∈ jammerActionSet N Γ pTh p, sumKeyRate σSq σJSq p γ ≤ sumKeyRate σSq σJSq p γ'
 
 /-- Closed-form uniform best response allocation $\underline{\gamma}^*(p)$ of player $J$
-(Eq. (22)): $(0, \dots, 0)$ if $p \le p_{\text{th}}$, and $(\Gamma, \dots, \Gamma)$
-if $p > p_{\text{th}}$. -/
+(Eq. (22), label: `19`, `main.tex:262-267`): $(0, \dots, 0)$ if $p \le p_{\text{th}}$, and
+$(\Gamma, \dots, \Gamma)$ if $p > p_{\text{th}}$. -/
 @[expose] noncomputable def jammerBestResponseFn (N : ℕ) (Γ pTh p : ℝ) : Fin N → ℝ :=
   if p ≤ pTh then fun _ ↦ 0 else fun _ ↦ Γ
 
@@ -127,7 +127,7 @@ theorem jammerBestResponseFn_of_gt {N : ℕ} {Γ pTh p : ℝ} (hp : pTh < p) :
   simp [jammerBestResponseFn, not_le.mpr hp]
 
 /-- Simplified sum-rate $C_K(p, \underline{\gamma}^*(p))$ under the jammer's best response
-(Eq. (24) of `arXiv:2003.12034v1`). -/
+(Eq. (24), label: `CKsimplification`, `main.tex:289-294` of `arXiv:2003.12034v1`). -/
 theorem sumKeyRate_jammerBestResponseFn (N : ℕ) (σSq σJSq Γ pTh p : ℝ) :
     sumKeyRate σSq σJSq p (jammerBestResponseFn N Γ pTh p) =
       if p ≤ pTh then
@@ -167,9 +167,9 @@ private lemma mul_subcarrierRate_avg_le_sumKeyRate {N : ℕ} (hN : 0 < N)
   rw [havg, hsum, le_div_iff₀ hNpos, mul_comm] at hj
   exact hj
 
-/-- **Lemma 2 (Eq. (22)) — Optimality of uniform jamming**:
-for any $p \in \mathcal{A}_L$, the uniform allocation $\underline{\gamma}^*(p)$ (equal to
-$(0, \dots, 0)$ for $p \le p_{\text{th}}$ and $(\Gamma, \dots, \Gamma)$ for $p > p_{\text{th}}$)
+/-- **Lemma 2 (label: `lemma1`, label: `19`, Eq. (22), `main.tex:260-286`) — Optimality of uniform
+jamming**: for any $p \in \mathcal{A}_L$, the uniform allocation $\underline{\gamma}^*(p)$ (equal
+to $(0, \dots, 0)$ for $p \le p_{\text{th}}$ and $(\Gamma, \dots, \Gamma)$ for $p > p_{\text{th}}$)
 is a best response minimizing $C_K(p, \underline{\gamma})$ over $\mathcal{A}_J(p)$. -/
 theorem jammerBestResponseFn_isBestResponse {N : ℕ} (hN : 0 < N)
     {σSq σJSq Γ pTh p : ℝ} (hσ : 0 ≤ σSq) (hσJ : 0 ≤ σJSq) (hΓ : 0 ≤ Γ) (hp : 0 ≤ p) :
@@ -195,9 +195,9 @@ theorem jammerBestResponseFn_isBestResponse {N : ℕ} (hN : 0 < N)
       _ ≤ sumKeyRate σSq σJSq p γ' :=
         mul_subcarrierRate_avg_le_sumKeyRate hN hσ hσJ hp hγ'0
 
-/-- **Uniqueness strengthening of Lemma 2**: when $N \ge 1$, $\sigma^2 > 0$,
-$\sigma_J^2 > 0$, $\Gamma > 0$, and $p > 0$, $\underline{\gamma}^*(p)$ is the *unique* best
-response of player $J$ in $\mathcal{A}_J(p)$. -/
+/-- **Uniqueness strengthening of Lemma 2 (label: `lemma1`, Eq. (22), `main.tex:260-286`)**:
+when $N \ge 1$, $\sigma^2 > 0$, $\sigma_J^2 > 0$, $\Gamma > 0$, and $p > 0$,
+$\underline{\gamma}^*(p)$ is the *unique* best response of player $J$ in $\mathcal{A}_J(p)$. -/
 theorem isJammerBestResponse_iff_eq {N : ℕ} (hN : 0 < N)
     {σSq σJSq Γ pTh p : ℝ} (hσ : 0 < σSq) (hσJ : 0 < σJSq) (hΓ : 0 < Γ) (hp : 0 < p)
     {γ : Fin N → ℝ} :
@@ -373,9 +373,10 @@ theorem subcarrierRate_full_eq_threshold_iff {σSq σJSq P Γ pTh : ℝ}
     · exact ((subcarrierRate_full_lt_threshold_iff hσ hσJ hΓ hpTh hP).mp hlt).ne heq
     · exact ((subcarrierRate_threshold_lt_full_iff hσ hσJ hΓ hpTh hP).mp hgt).ne' heq
 
-/-- **Theorem 1 (Eq. (25)) — Stackelberg equilibrium with fixed
-$p_{\text{th}}$**: for $N \ge 1$, $\sigma^2 > 0$, $\sigma_J^2 > 0$, $\Gamma > 0$, and
-$0 \le p_{\text{th}} < P$, the Stackelberg equilibrium set of $\mathcal{G}$ is:
+/-- **Theorem 1 (label: `th3`, Eq. (25), `main.tex:297-345`) — Stackelberg equilibrium with fixed
+$p_{\text{th}}$**:
+for $N \ge 1$, $\sigma^2 > 0$, $\sigma_J^2 > 0$, $\Gamma > 0$, and $0 \le p_{\text{th}} < P$, the
+Stackelberg equilibrium set of $\mathcal{G}$ is:
 - $\{(p_{\text{th}}, (0, \dots, 0))\}$ when $P < p_{\text{th}}(\sigma_J^2 \Gamma + 1)$,
 - $\{(P, (\Gamma, \dots, \Gamma))\}$ when $P > p_{\text{th}}(\sigma_J^2 \Gamma + 1)$, and
 - $\{(p_{\text{th}}, (0, \dots, 0)), (P, (\Gamma, \dots, \Gamma))\}$ when
@@ -503,10 +504,13 @@ theorem isFixedThresholdStackelbergEq_iff_of_threshold_lt {N : ℕ} (hN : 0 < N)
       · exact hle_case hr_eq.le
       · exact hge_case hr_eq.ge
 
-/-- Equilibrium sum-rate $C_K^{\text{SE}}$ in the fixed-threshold game for
-$0 \le p_{\text{th}} < P$. -/
+/-- Equilibrium sum-rate $C_K^{\text{SE}}$ in the fixed-threshold game across both the low-power
+regime $P \le p_{\text{th}}$ (`main.tex:258`, yielding $N R(P, 0)$) and the Theorem 1 regime
+$p_{\text{th}} < P$ (`main.tex:297-306`). -/
 @[expose] noncomputable def fixedThresholdEqRate (N : ℕ) (σSq σJSq P Γ pTh : ℝ) : ℝ :=
-  if P < pTh * (σJSq * Γ + 1) then
+  if P ≤ pTh then
+    (N : ℝ) * subcarrierRate σSq σJSq P 0
+  else if P < pTh * (σJSq * Γ + 1) then
     (N : ℝ) * subcarrierRate σSq σJSq pTh 0
   else
     (N : ℝ) * subcarrierRate σSq σJSq P Γ
@@ -514,11 +518,51 @@ $0 \le p_{\text{th}} < P$. -/
 /-- Definitional unfolding lemma for `fixedThresholdEqRate`. -/
 theorem fixedThresholdEqRate_def (N : ℕ) (σSq σJSq P Γ pTh : ℝ) :
     fixedThresholdEqRate N σSq σJSq P Γ pTh =
-      if P < pTh * (σJSq * Γ + 1) then
+      if P ≤ pTh then
+        (N : ℝ) * subcarrierRate σSq σJSq P 0
+      else if P < pTh * (σJSq * Γ + 1) then
         (N : ℝ) * subcarrierRate σSq σJSq pTh 0
       else
         (N : ℝ) * subcarrierRate σSq σJSq P Γ :=
   rfl
+
+/-- Unfolding of `fixedThresholdEqRate` in the low-power regime $P \le p_{\text{th}}$. -/
+theorem fixedThresholdEqRate_of_le_threshold {N : ℕ} {σSq σJSq P Γ pTh : ℝ}
+    (hPTh : P ≤ pTh) :
+    fixedThresholdEqRate N σSq σJSq P Γ pTh = (N : ℝ) * subcarrierRate σSq σJSq P 0 := by
+  simp [fixedThresholdEqRate, hPTh]
+
+/-- Unfolding of `fixedThresholdEqRate` in the Theorem 1 regime $p_{\text{th}} < P$. -/
+theorem fixedThresholdEqRate_of_threshold_lt {N : ℕ} {σSq σJSq P Γ pTh : ℝ}
+    (hThP : pTh < P) :
+    fixedThresholdEqRate N σSq σJSq P Γ pTh =
+      if P < pTh * (σJSq * Γ + 1) then
+        (N : ℝ) * subcarrierRate σSq σJSq pTh 0
+      else
+        (N : ℝ) * subcarrierRate σSq σJSq P Γ := by
+  simp [fixedThresholdEqRate, not_le.mpr hThP]
+
+/-- Every fixed-threshold Stackelberg equilibrium $(p^{\text{SE}}, \underline{\gamma}^{\text{SE}})$
+achieves sum-rate `fixedThresholdEqRate N σSq σJSq P Γ pTh` across both $P \le p_{\text{th}}$ and
+$p_{\text{th}} < P$. -/
+theorem sumKeyRate_eq_fixedThresholdEqRate_of_isFixedThresholdStackelbergEq
+    {N : ℕ} (hN : 0 < N) {σSq σJSq P Γ pTh : ℝ} (hσ : 0 < σSq) (hσJ : 0 < σJSq)
+    (hΓ : 0 < Γ) (hpTh : 0 ≤ pTh) (hP : 0 < P) {p : ℝ} {γ : Fin N → ℝ}
+    (hse : IsFixedThresholdStackelbergEq σSq σJSq P Γ pTh p γ) :
+    sumKeyRate σSq σJSq p γ = fixedThresholdEqRate N σSq σJSq P Γ pTh := by
+  by_cases hPTh : P ≤ pTh
+  · rcases (isFixedThresholdStackelbergEq_of_le_threshold hN hσ hσJ hΓ hP hPTh).mp hse with
+      ⟨rfl, rfl⟩
+    rw [sumKeyRate_const, fixedThresholdEqRate_of_le_threshold hPTh]
+  · have hThP : pTh < P := not_le.mp hPTh
+    rw [fixedThresholdEqRate_of_threshold_lt hThP]
+    rcases (isFixedThresholdStackelbergEq_iff_of_threshold_lt hN hσ hσJ hΓ hpTh hThP).mp hse with
+      ⟨hlt, rfl, rfl⟩ | ⟨hgt, rfl, rfl⟩ | ⟨heq, ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩⟩
+    · simp [hlt]
+    · simp [not_lt.mpr hgt.le]
+    · have hr_eq := (subcarrierRate_full_eq_threshold_iff hσ hσJ hΓ hpTh hP).mpr heq
+      simp [heq.not_lt, hr_eq]
+    · simp [heq.not_lt]
 
 /-- Relative sum-rate loss
 $F = (C_K^{\text{SE}} - C_K(P, (\Gamma, \dots, \Gamma))) / C_K^{\text{SE}}$
@@ -555,7 +599,7 @@ theorem deviationLossFullPower_nonneg {N : ℕ} (hN : 0 < N)
     0 ≤ deviationLossFullPower N σSq σJSq P Γ pTh := by
   have hP : 0 < P := lt_of_le_of_lt hpTh hThP
   have hNpos : (0 : ℝ) < N := Nat.cast_pos.mpr hN
-  rw [deviationLossFullPower_def, fixedThresholdEqRate_def]
+  rw [deviationLossFullPower_def, fixedThresholdEqRate_of_threshold_lt hThP]
   split_ifs with hlt
   · have hr_lt := (subcarrierRate_full_lt_threshold_iff hσ hσJ hΓ hpTh hP).mpr hlt
     have hpTh_pos : 0 < pTh := by
@@ -569,6 +613,21 @@ theorem deviationLossFullPower_nonneg {N : ℕ} (hN : 0 < N)
     exact div_nonneg (by nlinarith) hden.le
   · simp
 
+/-- The relative deviation loss $F$ is strictly positive when
+$0 < p_{\text{th}} < P < p_{\text{th}}(\sigma_J^2 \Gamma + 1)$. -/
+theorem deviationLossFullPower_pos {N : ℕ} (hN : 0 < N)
+    {σSq σJSq P Γ pTh : ℝ} (hσ : 0 < σSq) (hσJ : 0 < σJSq) (hΓ : 0 < Γ)
+    (hpTh : 0 < pTh) (hThP : pTh < P) (hlt : P < pTh * (σJSq * Γ + 1)) :
+    0 < deviationLossFullPower N σSq σJSq P Γ pTh := by
+  have hP : 0 < P := lt_trans hpTh hThP
+  have hNpos : (0 : ℝ) < N := Nat.cast_pos.mpr hN
+  have hr_lt := (subcarrierRate_full_lt_threshold_iff hσ hσJ hΓ hpTh.le hP).mpr hlt
+  have hden : 0 < (N : ℝ) * subcarrierRate σSq σJSq pTh 0 :=
+    mul_pos hNpos (subcarrierRate_pos hσ hσJ.le hpTh le_rfl)
+  simp only [deviationLossFullPower_def, fixedThresholdEqRate_of_threshold_lt hThP, hlt,
+    ↓reduceIte, sumKeyRate_const]
+  exact div_pos (by nlinarith) hden
+
 /-- The relative deviation loss $D$ is nonnegative for all $0 \le p_{\text{th}} < P$. -/
 theorem deviationLossThreshold_nonneg {N : ℕ} (hN : 0 < N)
     {σSq σJSq P Γ pTh : ℝ} (hσ : 0 < σSq) (hσJ : 0 < σJSq) (hΓ : 0 < Γ)
@@ -576,7 +635,7 @@ theorem deviationLossThreshold_nonneg {N : ℕ} (hN : 0 < N)
     0 ≤ deviationLossThreshold N σSq σJSq P Γ pTh := by
   have hP : 0 < P := lt_of_le_of_lt hpTh hThP
   have hNpos : (0 : ℝ) < N := Nat.cast_pos.mpr hN
-  rw [deviationLossThreshold_def, fixedThresholdEqRate_def]
+  rw [deviationLossThreshold_def, fixedThresholdEqRate_of_threshold_lt hThP]
   split_ifs with hlt
   · simp
   · have hge : pTh * (σJSq * Γ + 1) ≤ P := not_lt.mp hlt
@@ -588,5 +647,20 @@ theorem deviationLossThreshold_nonneg {N : ℕ} (hN : 0 < N)
       mul_pos hNpos (subcarrierRate_pos hσ hσJ.le hP hΓ.le)
     rw [sumKeyRate_const]
     exact div_nonneg (by nlinarith) hden.le
+
+/-- The relative deviation loss $D$ is strictly positive when $0 \le p_{\text{th}} < P$ and
+$p_{\text{th}}(\sigma_J^2 \Gamma + 1) < P$. -/
+theorem deviationLossThreshold_pos {N : ℕ} (hN : 0 < N)
+    {σSq σJSq P Γ pTh : ℝ} (hσ : 0 < σSq) (hσJ : 0 < σJSq) (hΓ : 0 < Γ)
+    (hpTh : 0 ≤ pTh) (hThP : pTh < P) (hgt : pTh * (σJSq * Γ + 1) < P) :
+    0 < deviationLossThreshold N σSq σJSq P Γ pTh := by
+  have hP : 0 < P := lt_of_le_of_lt hpTh hThP
+  have hNpos : (0 : ℝ) < N := Nat.cast_pos.mpr hN
+  have hr_gt := (subcarrierRate_threshold_lt_full_iff hσ hσJ hΓ hpTh hP).mpr hgt
+  have hden : 0 < (N : ℝ) * subcarrierRate σSq σJSq P Γ :=
+    mul_pos hNpos (subcarrierRate_pos hσ hσJ.le hP hΓ.le)
+  simp only [deviationLossThreshold_def, fixedThresholdEqRate_of_threshold_lt hThP,
+    not_lt.mpr hgt.le, ↓reduceIte, sumKeyRate_const]
+  exact div_pos (by nlinarith) hden
 
 end Papers.arxiv_2003_12034

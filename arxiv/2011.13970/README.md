@@ -1,5 +1,7 @@
 # Formalization of *Wiener index in graphs with given minimum degree and maximum degree*
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the paper by Alex Alochukwu and Peter Dankelmann (`arXiv:2011.13970`), formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and zero additional axioms.
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 formalization of the paper by Alex Alochukwu and Peter Dankelmann (`arXiv
 - **Title**: *Wiener index in graphs with given minimum degree and maximum degree*
 - **Author(s)**: Peter Dankelmann, Alex Alochukwu
 - **Copyright**: Copyright © 2020 Peter Dankelmann, Alex Alochukwu (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2011.13970 (`arXiv:2011.13970`); DOI: https://doi.org/10.46298/dmtcs.6956; Discrete Mathematics & Theoretical Computer Science, vol. 23 no. 1, Graph Theory (June 3, 2021) dmtcs:6956
+- **Source**: https://arxiv.org/abs/2011.13970 (`arXiv:2011.13970v3`); DOI: https://doi.org/10.46298/dmtcs.6956; Discrete Mathematics & Theoretical Computer Science, vol. 23 no. 1, Graph Theory (June 3, 2021) dmtcs:6956
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

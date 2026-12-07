@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: J. A. Grzesik, "How $Not$ to Compute a
-   Fourier Transform", arXiv:2001.11987 (v1), https://arxiv.org/abs/2001.11987. Original paper
+   Fourier Transform", arXiv:2001.11987 (v4), https://arxiv.org/abs/2001.11987. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 # Section 4 (Part 1): 2D Helmholtz Green's Function (Eq. (20))
 
 Formalization of the first part of Section 4 (Equation (20)) of *How Not to Compute a Fourier
-Transform* (`arXiv:2001.11987v1`), establishing:
+Transform* (`arXiv:2001.11987v4`), establishing:
 
 1. **Small-argument and radial exponential bounds** for `H_0^{(2)}(z)`:
    `exists_norm_hankelH2_zero_le_one_add_log` and `exists_radial_exp_bound_hankelH2_zero`.
@@ -40,7 +40,7 @@ Parts 2–4 of Section 4 (Equations (21)–(24)) are proved in
 
 ## Source correspondence
 
-* `arXiv:2001.11987v1`, Section 4, Equation (20).
+* `arXiv:2001.11987v4`, Section 4, Equation (20).
 -/
 
 public section

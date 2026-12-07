@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Marcus Weber, "An *R-based perspective on
-   solving ordinary differential equations" (arXiv:2006.08395v2; originally submitted as v1 titled
+   solving ordinary differential equations" (arXiv:2006.08395v3; originally submitted as v1 titled
    "A novel *R-based perspective on solving ordinary differential equations"), arXiv:2006.08395,
    https://arxiv.org/abs/2006.08395. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
@@ -30,7 +30,7 @@ import Mathlib.Topology.Sequences
 /-!
 # Hyper-Solutions, Hyper Taylor Approximations, and Hyper Local Approximations
 
-This module formalizes Sections 1 and 2 of Marcus Weber's `arXiv:2006.08395v2` in Lean with
+This module formalizes Sections 1 and 2 of Marcus Weber's `arXiv:2006.08395v3` in Lean with
 standard axioms, developing the nonstandard derivative bridge over `ℝ*` and the algebraic theory
 of polynomial ordinary differential equations over the hypercomplex field `ℂ*`.
 
@@ -58,7 +58,7 @@ of polynomial ordinary differential equations over the hypercomplex field `ℂ*`
 
 ## Source correspondence
 
-Corresponds to `arXiv:2006.08395v2` (`mycitations.tex`), Sections 1 and 2: Equations (1)–(2),
+Corresponds to `arXiv:2006.08395v3` (`mycitations.tex`), Sections 1 and 2: Equations (1)–(2),
 Examples 1–3, Definitions 1–3, Tables 2–3, and Theorem 1(i)–(iv).
 
 ## Implementation notes

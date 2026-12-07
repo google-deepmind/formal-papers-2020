@@ -54,13 +54,13 @@ Section 5.1 to derive Theorems 3.2.1, 3.2.2, and 3.2.3.
   the exact interior splitting lower bound $(\pi / 4) |l.\mathrm{sum}| \le E_{\mathrm{int}}(l)$.
 - `Papers.arxiv_2010_16381.IsOptimalSingularConfig`: global optimality of a quarter-integer
   configuration $(k, l)$ subject to $\sum_i k_i + \sum_j l_j = \chi$.
-- `Papers.arxiv_2010_16381.optimal_balanced_bounds`: **Theorem 3.2.1** (Balanced boundary
-  singularities, $\sum_i k_i = \chi$).
-- `Papers.arxiv_2010_16381.optimal_scarce_bounds`: **Theorem 3.2.2** (Scarce boundary
-  singularities, $\sum_i k_i < \chi$), together with global sufficiency
+- `Papers.arxiv_2010_16381.optimal_balanced_bounds`: **Theorem 3.2.1** (`theo:balanced`,
+  Balanced boundary singularities, $\sum_i k_i = \chi$).
+- `Papers.arxiv_2010_16381.optimal_scarce_bounds`: **Theorem 3.2.2** (`theo:rare`,
+  Scarce boundary singularities, $\sum_i k_i < \chi$), together with global sufficiency
   `Papers.arxiv_2010_16381.isOptimalSingularConfig_of_scarce_bounds`.
-- `Papers.arxiv_2010_16381.optimal_excess_bounds`: **Theorem 3.2.3** (Excess of boundary
-  singularities, $\sum_i k_i > \chi$), together with global sufficiency
+- `Papers.arxiv_2010_16381.optimal_excess_bounds`: **Theorem 3.2.3** (`theo:excess`,
+  Excess of boundary singularities, $\sum_i k_i > \chi$), together with global sufficiency
   `Papers.arxiv_2010_16381.isOptimalSingularConfig_of_excess_bounds`.
 - `Papers.arxiv_2010_16381.exists_isOptimalSingularConfig`: global existence of an optimal
   quarter-integer singularity configuration for any quarter-integer $\chi$ and positive corner
@@ -69,16 +69,18 @@ Section 5.1 to derive Theorems 3.2.1, 3.2.2, and 3.2.3.
 ## Source correspondence
 
 - `plos_latex_template.tex` (`arXiv:2010.16381`):
-  - Section 3.2 (, Table 1 ): `cornerSingularEnergy`,
+  - Section 3.2 (Table 1): `cornerSingularEnergy`,
     `cornerSingularEnergy_pi_zero`, `cornerSingularEnergy_half_pi_quarter`,
     `cornerSingularEnergy_three_half_pi_neg_quarter`, `cornerSingularEnergy_two_pi_neg_half`,
     `boundarySingularEnergy`, `interiorSingularEnergy`, `printedInteriorSingularEnergy`,
     `totalSingularEnergy`, `IsOptimalSingularConfig`, `exists_isOptimalSingularConfig`.
-  - Theorem 3.2.1 and Appendix Section 5.1.1:
-    `optimal_balanced_bounds`.
-  - Theorem 3.2.2 and Appendix Section 5.1.2:
+  - Theorem 3.2.1 (`plos_latex_template.tex:2143-2148`, `theo:balanced`) and Appendix
+    Section 5.1.1 (`plos_latex_template.tex:2822`, `demo:balanced`): `optimal_balanced_bounds`.
+  - Theorem 3.2.2 (`plos_latex_template.tex:2167-2172`, `theo:rare`) and Appendix
+    Section 5.1.2 (`plos_latex_template.tex:2867`, `demo:rare`):
     `optimal_scarce_bounds`, `isOptimalSingularConfig_of_scarce_bounds`.
-  - Theorem 3.2.3 and Appendix Section 5.1.3:
+  - Theorem 3.2.3 (`plos_latex_template.tex:2193-2198`, `theo:excess`) and Appendix
+    Section 5.1.3 (`plos_latex_template.tex:2914`, `demo:excess`):
     `optimal_excess_bounds`, `isOptimalSingularConfig_of_excess_bounds`.
 -/
 
@@ -558,7 +560,8 @@ private theorem cornerSingularEnergy_le_update_step {m : ℕ} {χ : ℝ} {α k :
 
 /-! ### Section 4: Theorems 3.2.1, 3.2.2, and 3.2.3 -/
 
-/-- **Balanced boundary singularities optimality bounds.**
+/-- **Theorem 3.2.1** (`plos_latex_template.tex:2143-2148`, `theo:balanced`, Balanced boundary
+singularities optimality bounds).
 For an optimal quarter-integer configuration `(k, l)` with `∑ i, k i = χ`, every boundary corner
 `f` with interior angle `α f > 0` satisfies
 `(1 - 1/4)/2 - (1 + 1/8)(α_f / (2π)) ≤ k_f ≤ (1 + 1/4)/2 - (1 - 1/8)(α_f / (2π))`. -/
@@ -576,7 +579,8 @@ theorem optimal_balanced_bounds {m : ℕ} {χ : ℝ} {α k : Fin m → ℝ} {l :
   exact ⟨(corner_step_pos_iff (hα f) (k f) 1).1 (by linarith),
     (corner_step_neg_iff (hα f) (k f) 1).1 (by linarith)⟩
 
-/-- **Scarce boundary singularities optimality bounds.**
+/-- **Theorem 3.2.2** (`plos_latex_template.tex:2167-2172`, `theo:rare`, Scarce boundary
+singularities optimality bounds).
 For an optimal quarter-integer configuration `(k, l)` with `∑ i, k i < χ`, every boundary corner
 `f` with interior angle `α f > 0` satisfies
 `(1 - 1/4)/2 - (1 - 1/8)(α_f / (2π)) ≤ k_f ≤ (1 + 1/4)/2 - (1 - 1/8)(α_f / (2π))`. -/
@@ -600,7 +604,8 @@ theorem optimal_scarce_bounds {m : ℕ} {χ : ℝ} {α k : Fin m → ℝ} {l : L
   have hhi := (corner_step_neg_iff (hα f) (k f) 1).1 (by linarith)
   exact ⟨by linarith, by linarith⟩
 
-/-- **Excess boundary singularities optimality bounds.**
+/-- **Theorem 3.2.3** (`plos_latex_template.tex:2193-2198`, `theo:excess`, Excess boundary
+singularities optimality bounds).
 For an optimal quarter-integer configuration `(k, l)` with `∑ i, k i > χ`, every boundary corner
 `f` with interior angle `α f > 0` satisfies
 `(1 - 1/4)/2 - (1 + 1/8)(α_f / (2π)) ≤ k_f ≤ (1 + 1/4)/2 - (1 + 1/8)(α_f / (2π))`. -/

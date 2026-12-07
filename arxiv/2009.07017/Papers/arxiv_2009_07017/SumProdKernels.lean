@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Themis Matsoukas, "The Smoluchowski
-   Ensemble: Statistical Mechanics of Aggregation", arXiv:2009.07017 (v1),
+   Ensemble: Statistical Mechanics of Aggregation", arXiv:2009.07017 (v2),
    https://arxiv.org/abs/2009.07017, DOI: https://doi.org/10.3390/e22101181. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -23,7 +23,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes the closed-form solutions for the sum kernel $K_{i,j} = (i + j) / 2$ and
 product kernel $K_{i,j} = i j$ of Themis Matsoukas, *The Smoluchowski Ensemble: Statistical
-Mechanics of Aggregation* (`arXiv:2009.07017v1`, *Entropy* 2020, 22(10), 1181) under standard Lean
+Mechanics of Aggregation* (`arXiv:2009.07017v2`, *Entropy* 2020, 22(10), 1181) under standard Lean
 axioms.
 
 ## Main declarations
@@ -41,7 +41,7 @@ axioms.
 
 ## Source correspondence
 
-All references are to `arXiv:2009.07017v1` (`arxiv.tex`):
+All references are to `arXiv:2009.07017v2` (`arxiv.tex`):
 - Chapter 5, §5.2 (line 1004) & Table 3 (line 1133): Eq. (64) (line 1010), Eq. (65) (line 1019),
   Eq. (66) (line 1029), Eq. (67) (line 1039), Eq. (69) (line 1057), and repaired Eq. (70)
   (line 1066).

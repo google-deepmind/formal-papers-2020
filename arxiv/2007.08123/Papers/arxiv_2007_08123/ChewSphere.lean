@@ -565,7 +565,7 @@ theorem sphereTriValid_exists_star_cone_containing_ray {R : Array Point2D} {S : 
           -cross2D (P v) (P (A (i₀ + (k + 1)))) Q := by simp only [cross2D_eq]; ring
       linarith
 
-/-- **Seed existence on an `x`-neighbor (`lem_maxadj` + `cone_linear_max_le`)**:
+/-- **Seed existence on an `x`-neighbor (Lemma 6 + `cone_linear_max_le`)**:
 If `w ∈ S` is an `x`-neighbor of `r ∉ S` in `S ∪ {r}` (no `m ∈ S` lies strictly between `w` and
 `r`), then some alive face incident to `w` conflicts with `r`. -/
 theorem sphereTriValid_seed_on_nbr {R : Array Point2D} {S : Finset ℕ} {st : SphereTri}

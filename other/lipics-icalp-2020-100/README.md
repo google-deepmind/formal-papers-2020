@@ -1,5 +1,7 @@
 # On the Degree of Boolean Functions as Polynomials over $\mathbb{Z}_m$
 
+> This formalization is of the published version of the paper (DOI `10.4230/LIPIcs.ICALP.2020.100`) — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then, e.g. in a subsequent revision or extended publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Xiaoming Sun, Yuan Sun, Jiaheng Wang, Kewen Wu, Zhiyu Xia, and Yufan Zheng's ICALP 2020 paper on lower and upper bounds for the modular
 polynomial degree $\deg_m(f)$ of Boolean functions over $\mathbb{Z}_m$, proved unconditionally
 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).

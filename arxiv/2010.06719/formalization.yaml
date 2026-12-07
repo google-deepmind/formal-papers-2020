@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2010.06719"
-  description: "Lean 4 formalization of \"Convergent series of integers with missing digits\" (arXiv:2010.06719v2)."
+  description: "Lean 4 formalization of \"Convergent series of integers with missing digits\" (arXiv:2010.06719v3)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -13,17 +13,17 @@ sources:
   - title: "Convergent series of integers with missing digits"
     authors:
       - "Melvyn B. Nathanson"
-    id: "https://arxiv.org/abs/2010.06719v2"
+    id: "https://arxiv.org/abs/2010.06719v3"
     type: "article"
     relationship: "formalizes"
     license: "CC-BY-4.0"
     license_url: "https://creativecommons.org/licenses/by/4.0/"
     author_endorsement: "not-contacted"
     year: 2020
-    url: "https://arxiv.org/abs/2010.06719v2"
+    url: "https://arxiv.org/abs/2010.06719v3"
     source_category: "arxiv"
     arxiv: "2010.06719"
-    arxiv_version: "v2"
+    arxiv_version: "v3"
     submitted_date: "2020-10-13"
     updated_date: "2020-12-16"
     doi: "10.1007/s11139-021-00444-5"

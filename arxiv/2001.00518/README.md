@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2001.00518v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 Source: Ankit Gupta and Ratna Dev Sarma, *A study of topological structures on equi-continuous mappings*, `arXiv:2001.00518v1` (`main.tex`).

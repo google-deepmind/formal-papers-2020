@@ -22,9 +22,13 @@ import TauCeti.Probability.Independence.Sup
 Constructs machine-checked counterexamples on canonical carriers justifying every nontrivial
 mathematical repair to `main.tex` (`arXiv:2009.06449v1`):
 
-1. **Lemma 2.1 (`erratum_lemma_2_1_negative_y_counterexample`)**:
+1. **Lemma 2.1 (`erratum_lemma_2_1_negative_y_counterexample`,
+   `erratum_lemma_2_1_negative_z_counterexample`)**:
    without `0 ≤ y(t)`, `y(t) = -t` on `[0, 1]` with `z(t) = 1` and `α(r) = max(r, 0)` satisfies
-   `y(0) = 0`, `IsOsgoodModulus α`, and `y(t) ≤ ∫_0^t z(s) α(y(s)) ds`, yet `y(1) = -1 ≠ 0`.
+   `y(0) = 0`, `IsOsgoodModulus α`, and `y(t) ≤ ∫_0^t z(s) α(y(s)) ds`, yet `y(1) = -1 ≠ 0`;
+   and without `0 ≤ z(t)`, even with `0 ≤ y(t)` and `y₀ > 0`, `y(t) = t`, `y₀ = 1`, `z(t) = -1`,
+   `α(r) = 2 max(r, 0)` on `[0, 1 / 2]` satisfies `y(t) ≤ y₀ + ∫_0^t z(s) α(y(s)) ds` yet
+   violates `y(1/2) ≤ G⁻¹(G(y₀) + ∫_0^{1/2} z(s) ds)`.
 2. **Lemma 2.2 (`erratum_lemma_2_2_non_cadlag_counterexample`)**:
    without sample-path right-continuity, there exists a nonnegative continuous-time martingale on
    `[0, 1]` violating Doob's $L^p$ maximal inequality for every `p > 1`.
@@ -59,6 +63,7 @@ Also exports reusable product-space coupling constructors (`productFiltration`,
 * `Papers.arxiv_2009_06449.zeroSVIECoefficients`,
   `Papers.arxiv_2009_06449.assumptionsH1_zeroSVIECoefficients`.
 * `Papers.arxiv_2009_06449.erratum_lemma_2_1_negative_y_counterexample`,
+  `Papers.arxiv_2009_06449.erratum_lemma_2_1_negative_z_counterexample`,
   `Papers.arxiv_2009_06449.erratum_lemma_2_2_non_cadlag_counterexample`,
   `Papers.arxiv_2009_06449.erratum_monotonicity_phi_negative_counterexample`,
   `Papers.arxiv_2009_06449.erratum_lemma_3_3_volterra_ito_not_martingale`,
@@ -67,7 +72,8 @@ Also exports reusable product-space coupling constructors (`productFiltration`,
 ## Source correspondence
 
 * `main.tex` (`arXiv:2009.06449v1`):
-  * Lemma 2.1 (lines 243–259): `erratum_lemma_2_1_negative_y_counterexample`.
+  * Lemma 2.1 (lines 243–259): `erratum_lemma_2_1_negative_y_counterexample`,
+    `erratum_lemma_2_1_negative_z_counterexample`.
   * Lemma 2.2 (lines 260–266): `erratum_lemma_2_2_non_cadlag_counterexample`.
   * Lemma 3.2 & Theorem 3.1 monotonicity hypothesis (lines 297, 305, 338, 343, 362):
     `erratum_monotonicity_phi_negative_counterexample`.
@@ -319,7 +325,7 @@ theorem assumptionsH1_zeroSVIECoefficients (n : ℕ) (ν : Measure (JumpSpace n)
 
 end ProductCoupling
 
-/-! ### Five genuine-carrier errata counterexamples -/
+/-! ### Six genuine-carrier errata counterexamples -/
 
 section Counterexamples
 
@@ -351,6 +357,105 @@ theorem erratum_lemma_2_1_negative_y_counterexample :
     rw [integral_congr_ae hae, integral_zero]
   rw [hint_zero]
   linarith [ht.1]
+
+/-- **Counterexample 1b (Lemma 2.1 omitted `0 ≤ z(t)`, `main.tex` lines 243–257)**:
+on `[0, 1 / 2]` with `y₀ = 1`, `y(t) = t ≥ 0`, `z(t) = -1`, and `α(r) = 2 * max r 0`, all standing
+hypotheses of Lemma 2.1 except `0 ≤ z(t)` hold (including `0 ≤ y(t)` and `y(t) ≤ y₀ + ∫_0^t z(s)
+α(y(s)) ds`), yet `G⁻¹(G(y₀) + ∫_0^{1/2} z(s) ds) = exp(-1) < 1 / 2 = y(1 / 2)` for
+`G(v) = ∫_1^v ds / α(s)`. -/
+theorem erratum_lemma_2_1_negative_z_counterexample :
+    let T : ℝ := 1 / 2
+    let y₀ : ℝ := 1
+    let y : ℝ → ℝ := fun t ↦ t
+    let z : ℝ → ℝ := fun _ ↦ -1
+    let α : ℝ → ℝ := fun r ↦ 2 * max r 0
+    let G : ℝ → ℝ := ODE.bihariPrimitive α 1
+    ConcaveOn ℝ (Set.Ici (0 : ℝ)) α ∧
+    ContinuousOn α (Set.Ici (0 : ℝ)) ∧
+    MonotoneOn α (Set.Ici (0 : ℝ)) ∧
+    (∀ v > 0, 0 < α v) ∧
+    ContinuousOn y (Set.Icc 0 T) ∧
+    (∀ t ∈ Set.Icc 0 T, 0 ≤ y t) ∧
+    ContinuousOn z (Set.Icc 0 T) ∧
+    (∀ t ∈ Set.Icc 0 T, y t ≤ y₀ + ∫ s in (0 : ℝ)..t, z s * α (y s)) ∧
+    (G y₀ + ∫ s in (0 : ℝ)..T, z s ∈ G '' Set.Ioi 0) ∧
+    Function.invFunOn G (Set.Ioi 0) (G y₀ + ∫ s in (0 : ℝ)..T, z s) < y T := by
+  dsimp only
+  have hconc : ConcaveOn ℝ (Set.Ici (0 : ℝ)) (fun r : ℝ ↦ 2 * max r 0) := by
+    refine ⟨convex_Ici 0, fun x hx y hy a b ha hb _ ↦ ?_⟩
+    have hx' : 0 ≤ x := hx
+    have hy' : 0 ≤ y := hy
+    have hxy : 0 ≤ a * x + b * y := add_nonneg (mul_nonneg ha hx') (mul_nonneg hb hy')
+    simp only [smul_eq_mul, max_eq_left hx', max_eq_left hy', max_eq_left hxy]
+    linarith
+  have hcont : ContinuousOn (fun r : ℝ ↦ 2 * max r 0) (Set.Ici (0 : ℝ)) :=
+    (continuous_const.mul (continuous_id.max continuous_const)).continuousOn
+  have hmono : MonotoneOn (fun r : ℝ ↦ 2 * max r 0) (Set.Ici (0 : ℝ)) :=
+    fun _ _ _ _ h ↦ by dsimp only; gcongr
+  have hpos : ∀ v > 0, 0 < (2 : ℝ) * max v 0 := fun v hv ↦ by
+    rw [max_eq_left hv.le]; positivity
+  refine ⟨hconc, hcont, hmono, hpos, continuousOn_id, fun t ht ↦ ht.1, continuousOn_const,
+    fun t ht ↦ ?_, ?_, ?_⟩
+  · have hint : (∫ s in (0 : ℝ)..t, (-1 : ℝ) * (2 * max s 0)) = -(t ^ 2) := by
+      have hae : Set.EqOn (fun s : ℝ ↦ (-1 : ℝ) * (2 * max s 0)) (fun s ↦ -2 * s)
+          (Set.uIcc 0 t) := by
+        intro s hs
+        rw [Set.uIcc_of_le ht.1] at hs
+        dsimp only
+        rw [max_eq_left hs.1]
+        ring
+      rw [intervalIntegral.integral_congr hae, intervalIntegral.integral_const_mul,
+        integral_id]
+      ring
+    rw [hint]
+    nlinarith [ht.1, ht.2]
+  all_goals
+    have hint_z : (∫ s in (0 : ℝ)..(1 / 2 : ℝ), (-1 : ℝ)) = -(1 / 2) := by
+      simp
+    have hG1 : ODE.bihariPrimitive (fun r ↦ 2 * max r 0) 1 1 = 0 :=
+      ODE.bihariPrimitive_self _ _
+    have hexp_pos : 0 < Real.exp (-1) := Real.exp_pos (-1)
+    have hexp_le_one : Real.exp (-1) ≤ 1 := Real.exp_le_one_iff.mpr (by norm_num)
+    have hG_exp : ODE.bihariPrimitive (fun r ↦ 2 * max r 0) 1 (Real.exp (-1)) = -(1 / 2) := by
+      rw [ODE.bihariPrimitive_def, intervalIntegral.integral_symm]
+      have hae : Set.EqOn (fun s : ℝ ↦ (2 * max s 0)⁻¹) (fun s ↦ (1 / 2 : ℝ) * s⁻¹)
+          (Set.uIcc (Real.exp (-1)) 1) := by
+        intro s hs
+        rw [Set.uIcc_of_le hexp_le_one] at hs
+        have hs0 : 0 ≤ s := hexp_pos.le.trans hs.1
+        dsimp only
+        rw [max_eq_left hs0, mul_inv, one_div]
+      rw [intervalIntegral.integral_congr hae, intervalIntegral.integral_const_mul]
+      have hint_inv : ∫ s in Real.exp (-1)..(1 : ℝ), s⁻¹ = 1 := by
+        have hint_i : IntervalIntegrable (fun s : ℝ ↦ s⁻¹) volume (Real.exp (-1)) 1 :=
+          (continuousOn_inv₀.mono fun s hs h0 ↦ by
+            rw [Set.uIcc_of_le hexp_le_one] at hs
+            exact (hexp_pos.trans_le hs.1).ne' h0).intervalIntegrable
+        have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt
+          (fun s hs ↦ Real.hasDerivAt_log (by
+            rw [Set.uIcc_of_le hexp_le_one] at hs
+            exact (hexp_pos.trans_le hs.1).ne'))
+          hint_i
+        rw [hftc, Real.log_one, Real.log_exp]
+        ring
+      rw [hint_inv]
+      ring
+    have hdom : ODE.bihariPrimitive (fun r ↦ 2 * max r 0) 1 1 +
+          ∫ s in (0 : ℝ)..(1 / 2 : ℝ), (-1 : ℝ) ∈
+        ODE.bihariPrimitive (fun r ↦ 2 * max r 0) 1 '' Set.Ioi 0 := by
+      rw [hG1, hint_z, zero_add]
+      exact ⟨Real.exp (-1), hexp_pos, hG_exp⟩
+  · exact hdom
+  · have hstrict : StrictMonoOn (ODE.bihariPrimitive (fun r ↦ 2 * max r 0) 1) (Set.Ioi 0) :=
+      ODE.strictMonoOn_bihariPrimitive zero_lt_one (hcont.mono Set.Ioi_subset_Ici_self) hpos
+    have hinv_eq : Function.invFunOn (ODE.bihariPrimitive (fun r ↦ 2 * max r 0) 1) (Set.Ioi 0)
+        (ODE.bihariPrimitive (fun r ↦ 2 * max r 0) 1 1 +
+          ∫ s in (0 : ℝ)..(1 / 2 : ℝ), (-1 : ℝ)) = Real.exp (-1) := by
+      apply hstrict.injOn (Function.invFunOn_mem hdom) hexp_pos
+      rw [Function.invFunOn_eq hdom, hG1, hint_z, zero_add, hG_exp]
+    rw [hinv_eq, Real.exp_neg, one_div]
+    exact (inv_lt_inv₀ (Real.exp_pos 1) (by norm_num)).mpr
+      (by linarith [Real.add_one_lt_exp (one_ne_zero : (1 : ℝ) ≠ 0)])
 
 /-- **Counterexample 2 (Lemma 2.2 omitted sample-path right-continuity, `main.tex` lines 260–266)**:
 for every `p > 1`, there exists a probability space and a nonnegative continuous-time martingale

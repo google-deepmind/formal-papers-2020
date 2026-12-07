@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Longfei Gao, Omar Ghattas, and David Keyes, "Nonuniform 3D finite difference elastic wave
-simulation on staggered grids", arXiv:2012.13863 (v1), https://arxiv.org/abs/2012.13863v1.
+simulation on staggered grids", arXiv:2012.13863 (v3), https://arxiv.org/abs/2012.13863v3.
 Original paper copyright (c) 2020 the authors, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -33,7 +33,7 @@ Formalizes arbitrary `(nL + 1)`-layer coupled 3D nonconforming staggered-grid el
 semi-discretizations, telescoping discrete energy conservation, global smooth linear ODE flow
 existence and uniqueness, and the four-layer homogeneous (Table 1) and three-layer heterogeneous
 overthrust (Table 3) benchmarks of Longfei Gao, Omar Ghattas, and David Keyes, *"Nonuniform 3D
-finite difference elastic wave simulation on staggered grids"*, `arXiv:2012.13863v1`. All results
+finite difference elastic wave simulation on staggered grids"*, `arXiv:2012.13863v3`. All results
 are proved under standard Lean axioms.
 
 ## Main declarations
@@ -58,7 +58,7 @@ are proved under standard Lean axioms.
 
 ## Source correspondence
 
-Anchored to `main.tex` (`arXiv:2012.13863v1`): Section 2.5
+Anchored to `main.tex` (`arXiv:2012.13863v3`): Section 2.5
 (, `\eqref{3D_modified_spatial_derivative_approximations_plus}`
 --`\eqref{3D_modified_spatial_derivative_approximations_minus}`), Section 3.1
 (, Table 1 ), and Section 3.2

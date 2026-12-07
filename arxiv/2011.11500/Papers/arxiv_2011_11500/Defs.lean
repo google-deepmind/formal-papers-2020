@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Luca Corinzia, Paolo Penna, Wojciech
    Szpankowski, Joachim M. Buhmann, "Statistical and computational thresholds for the planted
-   $k$-densest sub-hypergraph problem", arXiv:2011.11500 (v1), https://arxiv.org/abs/2011.11500.
+   $k$-densest sub-hypergraph problem", arXiv:2011.11500 (v2), https://arxiv.org/abs/2011.11500.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Data.Finset.Sort
 
 This module formalizes the core combinatorial and multilinear objects of Luca Corinzia, Paolo
 Penna, Wojciech Szpankowski, and Joachim M. Buhmann, *Statistical and computational thresholds for
-the planted $k$-densest sub-hypergraph problem* (`arXiv:2011.11500v1`): $d$-uniform hyperedges,
+the planted $k$-densest sub-hypergraph problem* (`arXiv:2011.11500v2`): $d$-uniform hyperedges,
 $k$-element candidate node subsets $\mathcal{C}_{p,k}$, order-$d$ tensor contractions and mappings,
 strictly increasing observation tensors, and the sub-hypergraph weight sum $S(\mathbf{x})$.
 
@@ -54,7 +54,7 @@ strictly increasing observation tensors, and the sub-hypergraph weight sum $S(\m
 
 ## Formalization notes
 
-* In `sections/setting.tex` (Eq. (3), line 24) of `arXiv:2011.11500v1`, the
+* In `sections/setting.tex` (Eq. (3), line 24) of `arXiv:2011.11500v2`, the
   middle equality writes $S(\mathbf{x}) = \sum_i \mathbf{Y}\{\mathbf{x}\}_i =
   \langle \mathbf{Y}, \mathbf{x}^{\otimes d} \rangle$. By Eq. (1) (line 13),
   $\mathbf{Y}\{\mathbf{x}\}_i$ does not multiply by $x_i$, so the true identity is

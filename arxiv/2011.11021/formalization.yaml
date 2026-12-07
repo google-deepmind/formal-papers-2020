@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2011.11021"
     source_category: "arxiv"
     arxiv: "2011.11021"
-    arxiv_version: "v2"
+    arxiv_version: "v3"
     submitted_date: "2020-11-22"
     updated_date: "2021-05-14"
     doi: "10.4208/nmtma.OA-2022-0083"

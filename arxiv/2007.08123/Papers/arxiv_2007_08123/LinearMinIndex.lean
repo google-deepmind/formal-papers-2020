@@ -849,27 +849,27 @@ theorem collectDownCavM_spec (nodes : Array TriNode) (H_B : Array Point2D) (p : 
 
 theorem walkUpCavM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.toList)
     {sp : BlueRedSplit} (hsp : sp.Valid H)
-    {T_B : ArcTri} (hvt : T_B.Valid sp.H_B.size 0 (sp.H_B.size - 1))
-    (hlc : T_B.LocallyConvex sp.H_B)
+    {T_B : ArcTri} (hvt : T_B.Valid sp.ptsB.size 0 (sp.ptsB.size - 1))
+    (hlc : T_B.LocallyConvex sp.ptsB)
     {g : ℕ} (hg : g ∈ sp.redGaps) {ra rb rc : ℕ}
-    (hroot : T_B.cavRoot sp.H_B (sp.gapPt H g) g = some (ra, rb, rc)) :
-    let tbl := (indexArcTriM sp.H_B.size T_B).ret
+    (hroot : T_B.cavRoot sp.ptsB (sp.gapPt H g) g = some (ra, rb, rc)) :
+    let tbl := (indexArcTriM sp.ptsB.size T_B).ret
     ∀ (fuel u : ℕ), u < tbl.nodes.size →
-      inCavity sp.H_B[tbl.nodes[u]!.l]! sp.H_B[tbl.nodes[u]!.m]! sp.H_B[tbl.nodes[u]!.r]!
+      inCavity sp.ptsB[tbl.nodes[u]!.l]! sp.ptsB[tbl.nodes[u]!.m]! sp.ptsB[tbl.nodes[u]!.r]!
         (sp.gapPt H g) →
-      (∀ hid, (walkUpCavM tbl.nodes sp.H_B (sp.gapPt H g) fuel u).ret = some hid →
+      (∀ hid, (walkUpCavM tbl.nodes sp.ptsB (sp.gapPt H g) fuel u).ret = some hid →
         hid < tbl.nodes.size ∧
         tbl.nodes[hid]!.l = ra ∧ tbl.nodes[hid]!.m = rb ∧ tbl.nodes[hid]!.r = rc) ∧
       (T_B.triDepth tbl.nodes[u]!.l tbl.nodes[u]!.m tbl.nodes[u]!.r - T_B.triDepth ra rb rc < fuel →
-        ∃ hid, (walkUpCavM tbl.nodes sp.H_B (sp.gapPt H g) fuel u).ret = some hid) := by
+        ∃ hid, (walkUpCavM tbl.nodes sp.ptsB (sp.gapPt H g) fuel u).ret = some hid) := by
   dsimp only
   have htbl := indexArcTriM_spec hvt
   dsimp only at htbl
-  set tbl := (indexArcTriM sp.H_B.size T_B).ret
+  set tbl := (indexArcTriM sp.ptsB.size T_B).ret
   have hgs := BlueRedSplit.gap_mem_spec hsp hg
   have hszB := hsp.1
   have hch := BlueRedSplit.insertGap_chain hH hsp hg
-  have hcr := (ArcTri.cavRoot_spec (by omega) hch T_B 0 (sp.H_B.size - 1) hvt hlc
+  have hcr := (ArcTri.cavRoot_spec (by omega) hch T_B 0 (sp.ptsB.size - 1) hvt hlc
     (Nat.zero_le _) (by omega)).2 ra rb rc hroot
   intro fuel
   induction fuel with
@@ -898,10 +898,10 @@ theorem walkUpCavM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.toLis
             some (tbl.nodes[par]!.l, tbl.nodes[par]!.m, tbl.nodes[par]!.r) := by
         simpa [hpar] using hnd.2.2
       dsimp only
-      by_cases hpcav : inCavity sp.H_B[tbl.nodes[par]!.l]! sp.H_B[tbl.nodes[par]!.m]!
-          sp.H_B[tbl.nodes[par]!.r]! (sp.gapPt H g)
-      · have hb : (!lexPosBool (orient3D sp.H_B[tbl.nodes[par]!.l]! sp.H_B[tbl.nodes[par]!.m]!
-            sp.H_B[tbl.nodes[par]!.r]! (sp.gapPt H g))) = true := by
+      by_cases hpcav : inCavity sp.ptsB[tbl.nodes[par]!.l]! sp.ptsB[tbl.nodes[par]!.m]!
+          sp.ptsB[tbl.nodes[par]!.r]! (sp.gapPt H g)
+      · have hb : (!lexPosBool (orient3D sp.ptsB[tbl.nodes[par]!.l]! sp.ptsB[tbl.nodes[par]!.m]!
+            sp.ptsB[tbl.nodes[par]!.r]! (sp.gapPt H g))) = true := by
           simp only [Bool.not_eq_true', Bool.eq_false_iff, ne_eq, lexPosBool_eq_true]; exact hpcav
         simp only [hb, ↓reduceIte]
         have hrec := ih par hpar_spec.1 hpcav
@@ -934,10 +934,10 @@ theorem walkUpCavM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.toLis
         have hpar_dep_ge := (hcr.2.2.1 tbl.nodes[par]!.l tbl.nodes[par]!.m tbl.nodes[par]!.r
           (htbl.2.2.2.2.2.1 par hpar_spec.1).1 hpcav).2.2.2
         exact ⟨hrec.1, fun hlt ↦ hrec.2 (by omega)⟩
-      · have hb : (!lexPosBool (orient3D sp.H_B[tbl.nodes[par]!.l]! sp.H_B[tbl.nodes[par]!.m]!
-            sp.H_B[tbl.nodes[par]!.r]! (sp.gapPt H g))) = false := by
-          simp [lexPosBool_eq_true, show lexPos (orient3D sp.H_B[tbl.nodes[par]!.l]!
-            sp.H_B[tbl.nodes[par]!.m]! sp.H_B[tbl.nodes[par]!.r]! (sp.gapPt H g)) by
+      · have hb : (!lexPosBool (orient3D sp.ptsB[tbl.nodes[par]!.l]! sp.ptsB[tbl.nodes[par]!.m]!
+            sp.ptsB[tbl.nodes[par]!.r]! (sp.gapPt H g))) = false := by
+          simp [lexPosBool_eq_true, show lexPos (orient3D sp.ptsB[tbl.nodes[par]!.l]!
+            sp.ptsB[tbl.nodes[par]!.m]! sp.ptsB[tbl.nodes[par]!.r]! (sp.gapPt H g)) by
             simpa [inCavity_iff] using hpcav]
         simp only [hb, Bool.false_eq_true, ↓reduceIte, TimeM.ret_pure]
         have heq : tbl.nodes[u]!.l = ra ∧ tbl.nodes[u]!.m = rb ∧ tbl.nodes[u]!.r = rc := by
@@ -953,46 +953,46 @@ theorem walkUpCavM_spec {H : Array Point2D} (hH : IsLowerLeftConvexChain H.toLis
 
 theorem subCavIds_exact {H : Array Point2D} (hH : IsLowerLeftConvexChain H.toList)
     {sp : BlueRedSplit} (hsp : sp.Valid H)
-    {T_B : ArcTri} (hvt : T_B.Valid sp.H_B.size 0 (sp.H_B.size - 1))
-    (hlc : T_B.LocallyConvex sp.H_B)
+    {T_B : ArcTri} (hvt : T_B.Valid sp.ptsB.size 0 (sp.ptsB.size - 1))
+    (hlc : T_B.LocallyConvex sp.ptsB)
     {g : ℕ} (hg : g ∈ sp.redGaps) {ra rb rc hid : ℕ}
-    (hroot : T_B.cavRoot sp.H_B (sp.gapPt H g) g = some (ra, rb, rc))
-    (_hhid : hid < (indexArcTriM sp.H_B.size T_B).ret.nodes.size)
-    (hnd_eq : (indexArcTriM sp.H_B.size T_B).ret.nodes[hid]!.l = ra ∧
-              (indexArcTriM sp.H_B.size T_B).ret.nodes[hid]!.m = rb ∧
-              (indexArcTriM sp.H_B.size T_B).ret.nodes[hid]!.r = rc)
+    (hroot : T_B.cavRoot sp.ptsB (sp.gapPt H g) g = some (ra, rb, rc))
+    (_hhid : hid < (indexArcTriM sp.ptsB.size T_B).ret.nodes.size)
+    (hnd_eq : (indexArcTriM sp.ptsB.size T_B).ret.nodes[hid]!.l = ra ∧
+              (indexArcTriM sp.ptsB.size T_B).ret.nodes[hid]!.m = rb ∧
+              (indexArcTriM sp.ptsB.size T_B).ret.nodes[hid]!.r = rc)
     {sub : TagArcTri}
     (hrsub : sub.rootId = some hid)
-    (hmsub : sub.MatchesTable (indexArcTriM sp.H_B.size T_B).ret.nodes
-      ((indexArcTriM sp.H_B.size T_B).ret.nodes[hid]!.parent)
-      ((indexArcTriM sp.H_B.size T_B).ret.nodes[hid]!.depth))
+    (hmsub : sub.MatchesTable (indexArcTriM sp.ptsB.size T_B).ret.nodes
+      ((indexArcTriM sp.ptsB.size T_B).ret.nodes[hid]!.parent)
+      ((indexArcTriM sp.ptsB.size T_B).ret.nodes[hid]!.depth))
     (hst : T_B.HasSubtree sub.eraseTag) :
-    let tbl := (indexArcTriM sp.H_B.size T_B).ret
-    let ids := subCavIds sp.H_B (sp.gapPt H g) sub
+    let tbl := (indexArcTriM sp.ptsB.size T_B).ret
+    let ids := subCavIds sp.ptsB (sp.gapPt H g) sub
     ids.Nodup ∧
     (∀ id, id ∈ ids ↔ id < tbl.nodes.size ∧
-      inCavity sp.H_B[tbl.nodes[id]!.l]! sp.H_B[tbl.nodes[id]!.m]!
-        sp.H_B[tbl.nodes[id]!.r]! (sp.gapPt H g)) ∧
-    ids.length = (T_B.cavList sp.H_B (sp.gapPt H g)).length := by
+      inCavity sp.ptsB[tbl.nodes[id]!.l]! sp.ptsB[tbl.nodes[id]!.m]!
+        sp.ptsB[tbl.nodes[id]!.r]! (sp.gapPt H g)) ∧
+    ids.length = (T_B.cavList sp.ptsB (sp.gapPt H g)).length := by
   have htbl := indexArcTriM_spec hvt
   dsimp only at htbl
-  set tbl := (indexArcTriM sp.H_B.size T_B).ret
+  set tbl := (indexArcTriM sp.ptsB.size T_B).ret
   have hgs := BlueRedSplit.gap_mem_spec hsp hg
   have hszB := hsp.1
   have hch := BlueRedSplit.insertGap_chain hH hsp hg
-  have hcr := (ArcTri.cavRoot_spec (by omega) hch T_B 0 (sp.H_B.size - 1) hvt hlc
+  have hcr := (ArcTri.cavRoot_spec (by omega) hch T_B 0 (sp.ptsB.size - 1) hvt hlc
     (Nat.zero_le _) (by omega)).2 ra rb rc hroot
   -- Every `id ∈ subCavIds` satisfies `id < tbl.nodes.size` and `inCavity` and
   -- `sub.eraseTag.HasTri`:
   have hmem_fwd : ∀ (u : TagArcTri) (pid : Option ℕ) (dep : ℕ),
       u.MatchesTable tbl.nodes pid dep →
       (u.eraseTag.triList.Nodup) →
-      (subCavIds sp.H_B (sp.gapPt H g) u).Nodup ∧
-      (∀ id ∈ subCavIds sp.H_B (sp.gapPt H g) u,
+      (subCavIds sp.ptsB (sp.gapPt H g) u).Nodup ∧
+      (∀ id ∈ subCavIds sp.ptsB (sp.gapPt H g) u,
         id < tbl.nodes.size ∧
         u.eraseTag.HasTri tbl.nodes[id]!.l tbl.nodes[id]!.m tbl.nodes[id]!.r ∧
-        inCavity sp.H_B[tbl.nodes[id]!.l]! sp.H_B[tbl.nodes[id]!.m]!
-          sp.H_B[tbl.nodes[id]!.r]! (sp.gapPt H g)) := by
+        inCavity sp.ptsB[tbl.nodes[id]!.l]! sp.ptsB[tbl.nodes[id]!.m]!
+          sp.ptsB[tbl.nodes[id]!.r]! (sp.gapPt H g)) := by
     intro u
     induction u with
     | edge _ _ => intro _ _ _ _; exact ⟨List.nodup_nil, fun _ h ↦ by simp [subCavIds] at h⟩
@@ -1004,7 +1004,7 @@ theorem subCavIds_exact {H : Array Point2D} (hH : IsLowerLeftConvexChain H.toLis
       rcases hnd_t with ⟨hroot_nm, hndL, hndR, hdisjLR⟩
       simp only [subCavIds]
       split_ifs with hc
-      · have hc' : inCavity sp.H_B[l]! sp.H_B[m]! sp.H_B[r]! (sp.gapPt H g) := by
+      · have hc' : inCavity sp.ptsB[l]! sp.ptsB[m]! sp.ptsB[r]! (sp.gapPt H g) := by
           simpa [inCavity_iff, Bool.not_eq_true', Bool.eq_false_iff, lexPosBool_eq_true] using hc
         obtain ⟨hnd_cL, hfL⟩ := ihL (some tid) (dep + 1) hmL hndL
         obtain ⟨hnd_cR, hfR⟩ := ihR (some tid) (dep + 1) hmR hndR
@@ -1034,15 +1034,15 @@ theorem subCavIds_exact {H : Array Point2D} (hH : IsLowerLeftConvexChain H.toLis
   let rootInCav : TagArcTri → Prop := fun s ↦
     match s with
     | .edge _ _ => True
-    | .tri _ a b c _ _ => inCavity sp.H_B[a]! sp.H_B[b]! sp.H_B[c]! (sp.gapPt H g)
+    | .tri _ a b c _ _ => inCavity sp.ptsB[a]! sp.ptsB[b]! sp.ptsB[c]! (sp.gapPt H g)
   have hmem_bwd : ∀ (u : TagArcTri) (ul ur : ℕ) (pid : Option ℕ) (dep : ℕ),
-      u.eraseTag.Valid sp.H_B.size ul ur → u.eraseTag.LocallyConvex sp.H_B →
+      u.eraseTag.Valid sp.ptsB.size ul ur → u.eraseTag.LocallyConvex sp.ptsB →
       u.MatchesTable tbl.nodes pid dep → rootInCav u →
       ∀ id, id < tbl.nodes.size →
         u.eraseTag.HasTri tbl.nodes[id]!.l tbl.nodes[id]!.m tbl.nodes[id]!.r →
-        inCavity sp.H_B[tbl.nodes[id]!.l]! sp.H_B[tbl.nodes[id]!.m]!
-          sp.H_B[tbl.nodes[id]!.r]! (sp.gapPt H g) →
-        id ∈ subCavIds sp.H_B (sp.gapPt H g) u := by
+        inCavity sp.ptsB[tbl.nodes[id]!.l]! sp.ptsB[tbl.nodes[id]!.m]!
+          sp.ptsB[tbl.nodes[id]!.r]! (sp.gapPt H g) →
+        id ∈ subCavIds sp.ptsB (sp.gapPt H g) u := by
     intro u
     induction u with
     | edge _ _ => intro _ _ _ _ _ _ _ _ _ _ ht _; exact ht.elim
@@ -1051,7 +1051,7 @@ theorem subCavIds_exact {H : Array Point2D} (hH : IsLowerLeftConvexChain H.toLis
       have hvu0 := hvu
       rcases hvu with ⟨hl, hr, hlm, hmr, hrk, hvL, hvR⟩; subst l'; subst r'
       rcases hlcu with ⟨hlocL, hlocR, hlL, hlR⟩
-      have hb : (!lexPosBool (orient3D sp.H_B[ul]! sp.H_B[m']! sp.H_B[ur]! (sp.gapPt H g))) =
+      have hb : (!lexPosBool (orient3D sp.ptsB[ul]! sp.ptsB[m']! sp.ptsB[ur]! (sp.gapPt H g))) =
         true := by
         simp only [Bool.not_eq_true', Bool.eq_false_iff, ne_eq, lexPosBool_eq_true]; exact hrcav
       simp only [subCavIds, hb, ↓reduceIte, List.mem_cons, List.mem_append]
@@ -1097,10 +1097,10 @@ theorem subCavIds_exact {H : Array Point2D} (hH : IsLowerLeftConvexChain H.toLis
   obtain ⟨hsl, hsr⟩ := hslr
   rw [hsl, hsr] at hvsub hcap
   obtain ⟨hnd_ids, hfwd⟩ := hmem_fwd sub _ _ hmsub (ArcTri.triList_nodup hvsub)
-  have hiff : ∀ id, id ∈ subCavIds sp.H_B (sp.gapPt H g) sub ↔
+  have hiff : ∀ id, id ∈ subCavIds sp.ptsB (sp.gapPt H g) sub ↔
       id < tbl.nodes.size ∧
-      inCavity sp.H_B[tbl.nodes[id]!.l]! sp.H_B[tbl.nodes[id]!.m]!
-        sp.H_B[tbl.nodes[id]!.r]! (sp.gapPt H g) := by
+      inCavity sp.ptsB[tbl.nodes[id]!.l]! sp.ptsB[tbl.nodes[id]!.m]!
+        sp.ptsB[tbl.nodes[id]!.r]! (sp.gapPt H g) := by
     intro id
     constructor
     · intro hm; exact ⟨(hfwd id hm).1, (hfwd id hm).2.2⟩
@@ -1120,15 +1120,15 @@ theorem subCavIds_exact {H : Array Point2D} (hH : IsLowerLeftConvexChain H.toLis
           dsimp only [rootInCav]; rw [ha, hb', hc']; exact hcr.2.1
       exact hmem_bwd sub ra rc _ _ hvsub hlcsub hmsub hrcav id hid_lt hsub_tri hcav_id
   -- Exact cardinality equality `ids.length = (T_B.cavList ...).length`:
-  have hcard : (subCavIds sp.H_B (sp.gapPt H g) sub).length =
-      (T_B.cavList sp.H_B (sp.gapPt H g)).length := by
+  have hcard : (subCavIds sp.ptsB (sp.gapPt H g) sub).length =
+      (T_B.cavList sp.ptsB (sp.gapPt H g)).length := by
     let f : ℕ → ℕ × ℕ × ℕ := fun id ↦ (tbl.nodes[id]!.l, tbl.nodes[id]!.m, tbl.nodes[id]!.r)
-    have hmap_nd : ((subCavIds sp.H_B (sp.gapPt H g) sub).map f).Nodup := by
+    have hmap_nd : ((subCavIds sp.ptsB (sp.gapPt H g) sub).map f).Nodup := by
       rw [List.nodup_map_iff_inj_on hnd_ids]
       intro i hi j hj heq
       simp only [f, Prod.mk.injEq] at heq
       exact htbl.2.2.2.2.2.2.1 i j ((hiff i).mp hi).1 ((hiff j).mp hj).1 heq.1 heq.2.1 heq.2.2
-    have hsub1 : (subCavIds sp.H_B (sp.gapPt H g) sub).map f ⊆ T_B.cavList sp.H_B (sp.gapPt H g)
+    have hsub1 : (subCavIds sp.ptsB (sp.gapPt H g) sub).map f ⊆ T_B.cavList sp.ptsB (sp.gapPt H g)
       := by
       intro x hx
       obtain ⟨id, hid, rfl⟩ := List.mem_map.mp hx
@@ -1136,15 +1136,15 @@ theorem subCavIds_exact {H : Array Point2D} (hH : IsLowerLeftConvexChain H.toLis
       rw [ArcTri.mem_cavList_iff]
       exact ⟨(htbl.2.2.2.2.2.1 id hlt).1, hc⟩
     have hsub2 :
-        T_B.cavList sp.H_B (sp.gapPt H g) ⊆ (subCavIds sp.H_B (sp.gapPt H g) sub).map f := by
+        T_B.cavList sp.ptsB (sp.gapPt H g) ⊆ (subCavIds sp.ptsB (sp.gapPt H g) sub).map f := by
       intro ⟨a, b, c⟩ hx
       obtain ⟨ht, hc⟩ := ArcTri.mem_cavList_iff.mp hx
       obtain ⟨id, hlt, ha, hb', hc'⟩ := htbl.2.2.2.2.2.2.2.1 a b c ht
       refine List.mem_map.mpr ⟨id, (hiff id).mpr ⟨hlt, by simpa [ha, hb', hc'] using hc⟩, ?_⟩
       simp [f, ha, hb', hc']
     have h1 := List.Nodup.length_le_of_subset hmap_nd hsub1
-    have h2 : (T_B.cavList sp.H_B (sp.gapPt H g)).length ≤
-        ((subCavIds sp.H_B (sp.gapPt H g) sub).map f).length :=
+    have h2 : (T_B.cavList sp.ptsB (sp.gapPt H g)).length ≤
+        ((subCavIds sp.ptsB (sp.gapPt H g) sub).map f).length :=
       List.Nodup.length_le_of_subset ((ArcTri.triList_nodup hvt).filter _) hsub2
     rw [List.length_map] at h1 h2
     omega

@@ -1,5 +1,7 @@
 # Low Rank Approximation of Positive Semi-Definite Symmetric Matrices Using Gaussian Elimination and Volume Sampling
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Markus Hegland** and **Frank de Hoog**, *"Low rank approximation of positive semi-definite symmetric matrices using Gaussian elimination and volume sampling"*, `arXiv:2011.14626v1` (`arXiv:2011.14626`).
 
 ## Formalization Notes

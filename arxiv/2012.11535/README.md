@@ -1,5 +1,7 @@
 # $p$-Adic Fractal Strings of Arbitrary Rational Dimensions and Cantor Strings (`arXiv:2012.11535v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Michel L. Lapidus, Hùng Lũ', and Machiel van Frankenhuijsen,
 *"$p$-adic fractal strings of arbitrary rational dimensions and Cantor strings"*
 (`arXiv:2012.11535v1`), exported via `Papers/arxiv_2012_11535.lean` inside

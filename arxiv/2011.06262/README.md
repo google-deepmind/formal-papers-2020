@@ -1,5 +1,7 @@
 # Reducing the time complexity of testing for local threshold testability (`arXiv:2011.06262`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of A. N. Trahtman, *Reducing the time complexity of testing for
 local threshold testability* (`arXiv:2011.06262`), in `namespace Papers.arxiv_2011_06262`.
 
@@ -27,33 +29,10 @@ are **omitted** rather than formalized.
 - **Title**: *Reducing the time complexity of testing for local threshold testability*
 - **Author(s)**: A. N. Trahtman
 - **Copyright**: Copyright © 2020 A. N. Trahtman (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2011.06262 (`arXiv:2011.06262`)
+- **Source**: https://arxiv.org/abs/2011.06262 (`arXiv:2011.06262v1`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
-
-## Refuted Key Results
-
-- **Corollary 1 (`main.tex:755-763`, `arXiv:2011.06262`)**: Claims that for a locally
-  threshold testable DFA, a cycle state `(q, r)` of `Γ²`, and any `p ∈ P(q, r)`, non-empty
-  `SCC(p, q, r₁)` does not depend on `r₁`. Refuted by
-  `Papers.arxiv_2011_06262.refutation_corollary16` and
-  `Papers.arxiv_2011_06262.not_corollary16_universal` using the 16-state minimal, trim,
-  complete, identity-letter-free, `1`-threshold `1`-testable DFA `subsetDFA` over `Fin 4`
-  (accepting words containing all four letters `{0, 1, 2, 3}`): with `p = {0}`, `q = {0, 1}`,
-  `r = {0, 2}`, `(q₁, r₁) = ({0, 1}, {0, 1, 2})` reached from `(q, r)` via `[1]`, and
-  `(q₂, r₂) = ({0, 1, 3}, {0, 2, 3})` reached from `(q, r)` via `[3]`, all pairs are cycle states
-  fixed by `[0]`, `p, q, r, r₁, r₂` are pairwise distinct, `p ∈ P(q, r)`, and yet
-  `SCC(p, q, r₁) = {{0, 1, 2}} ≠ {{0, 1, 2, 3}} = SCC(p, q, r₂)`.
-- **Section 4 Step 4b (`main.tex:834-854`, `arXiv:2011.06262`)**: Invokes Corollary 1
-  to compare `SCC(p, q, r₁)` and `SCC(p, r, q₂)` independently of `r₁` and `q₂`. Refuted by
-  `Papers.arxiv_2011_06262.refutation_section4_step4b`: on `subsetDFA`,
-  `SCC(p, q, r₁) = {{0, 1, 2}} ≠ {{0, 1, 2, 3}} = SCC(p, r, q₂)`, so Step 4b falsely rejects this
-  locally threshold testable DFA.
-
-Downstream results not formalized (depend on refuted Corollary 1): Section 4 Step
-4b (`main.tex:834-846`) and the overall `O(|Γ|^4 g)` / `O(k^4)` time-complexity claim for the
-Section 4 algorithm (`main.tex:845-854`).
 
 ## Formalization Notes
 
@@ -61,15 +40,27 @@ Section 4 algorithm (`main.tex:845-854`).
    (`main.tex:834-854`, `arXiv:2011.06262`)**:
    Lemma 7 (`main.tex:678-754`) proves `SCC(p, q, r₁) = SCC(p, q, r₂)` when `r₁` and `r₂` are
    related by `ρ_r`, i.e., when there exists a *shared* partner `q₁` with `(q, r) ⪰ (q₁, r₁)` and
-   `(q, r) ⪰ (q₁, r₂)`. Corollary 1 drops the shared partner `q₁`, claiming that
-   non-empty `SCC(p, q, r₁)` is independent of `r₁` altogether. In the 16-state subset-accumulation
-   DFA `subsetDFA` (`Papers/arxiv_2011_06262/Refutations.lean`), changing the partner from
-   `q₁ = {0, 1}` to `q₂ = {0, 1, 3}` changes `SCC(p, q, r₁)` from `{{0, 1, 2}}` to
-   `{{0, 1, 2, 3}}`, formalized in `Papers.arxiv_2011_06262.refutation_corollary16`,
-   `Papers.arxiv_2011_06262.not_corollary16_universal`, and
-   `Papers.arxiv_2011_06262.refutation_section4_step4b`. Theorem 2 and Lemmas 1–7 do not depend
-   on Corollary 1 and remain completely valid; in place of the refuted Step 4b
-   shortcut, `MainTheorem.lean` provides a verified computable decision procedure
+   `(q, r) ⪰ (q₁, r₂)`. Corollary 1 drops the shared partner `q₁`, claiming that for a locally
+   threshold testable DFA, a cycle state `(q, r)` of `Γ²`, and any `p ∈ P(q, r)`, non-empty
+   `SCC(p, q, r₁)` does not depend on `r₁` altogether. This literal statement is negated in
+   `Papers.arxiv_2011_06262.refutation_corollary16` and
+   `Papers.arxiv_2011_06262.not_corollary16_universal` using the 16-state minimal, trim,
+   complete, identity-letter-free, `1`-threshold `1`-testable subset-accumulation DFA `subsetDFA`
+   over `Fin 4` (accepting words containing all four letters `{0, 1, 2, 3}`, in
+   `Papers/arxiv_2011_06262/Refutations.lean`): with `p = {0}`, `q = {0, 1}`, `r = {0, 2}`,
+   `(q₁, r₁) = ({0, 1}, {0, 1, 2})` reached from `(q, r)` via `[1]`, and
+   `(q₂, r₂) = ({0, 1, 3}, {0, 2, 3})` reached from `(q, r)` via `[3]`, all pairs are cycle states
+   fixed by `[0]`, `p, q, r, r₁, r₂` are pairwise distinct, `p ∈ P(q, r)`, and changing the partner
+   from `q₁ = {0, 1}` to `q₂ = {0, 1, 3}` changes `SCC(p, q, r₁)` from `{{0, 1, 2}}` to
+   `{{0, 1, 2, 3}} = SCC(p, q, r₂)`. Section 4 Step 4b (`main.tex:834-854`, `arXiv:2011.06262`)
+   invokes Corollary 1 to compare `SCC(p, q, r₁)` and `SCC(p, r, q₂)` independently of `r₁` and
+   `q₂`, and is likewise negated in `Papers.arxiv_2011_06262.refutation_section4_step4b`: on
+   `subsetDFA`, `SCC(p, q, r₁) = {{0, 1, 2}} ≠ {{0, 1, 2, 3}} = SCC(p, r, q₂)`, so Step 4b falsely
+   rejects this locally threshold testable DFA. Downstream results depending on Corollary 1 are not
+   formalized: Section 4 Step 4b (`main.tex:834-846`) and the overall `O(|Γ|^4 g)` / `O(k^4)`
+   time-complexity claim for the Section 4 algorithm (`main.tex:845-854`). Theorem 2 and Lemmas 1–7
+   do not depend on Corollary 1 and remain completely valid; in place of the Step 4b shortcut,
+   `MainTheorem.lean` provides a verified computable decision procedure
    `decideTrahtmanConditions` deciding Theorem 2's exact Conditions 1–4.
 
 2. **Lemma 5 prose vs. diagram and proof (`main.tex:389-469`, `arXiv:2011.06262`)**:

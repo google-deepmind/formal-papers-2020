@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mahbub Alam, Anish Ghosh, Shucheng Yu,
-   "Quantitative Diophantine approximation with congruence conditions", arXiv:2011.06360v2
-   (congruence_dio_v2.tex), https://arxiv.org/abs/2011.06360v2,
+   "Quantitative Diophantine approximation with congruence conditions", arXiv:2011.06360v1
+   (congruence_dio_v2.tex), https://arxiv.org/abs/2011.06360v1,
    DOI: https://doi.org/10.5802/jtnb.1161. Original paper copyright (c) 2020 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -20,7 +20,7 @@ import Mathlib.MeasureTheory.Measure.OpenPos
 /-!
 # Quantitative Khintchine–Groshev Theorem with Congruence Conditions
 
-This module proves the main theorem (`thm:mainresult`) of Alam, Ghosh, and Yu (`arXiv:2011.06360v2`,
+This module proves the main theorem (`thm:mainresult`) of Alam, Ghosh, and Yu (`arXiv:2011.06360v1`,
 Section 3) together with its explicit norm specializations (`rmk:const`) and an intended-domain
 non-vacuity verification, all under standard Lean axioms.
 
@@ -45,7 +45,7 @@ non-vacuity verification, all under standard Lean axioms.
 
 ## Source correspondence
 
-* Source: `congruence_dio_v2.tex` (`arXiv:2011.06360v2`)
+* Source: `congruence_dio_v2.tex` (`arXiv:2011.06360v1`)
   - Equation `(equ:norma)`: `IsMinIntNormalized`
   - Theorem (, equations `(equ:dipe)`, `(equ:asyfor)`): `thm_mainresult`
     (strictly generalizes the paper statement by omitting the unused normalization `(equ:norma)`

@@ -51,7 +51,7 @@ convention (matching `Defs.lean`, `Reductions.lean`, and `SProcedure.lean`):
 
 - Section 4.1, Case 1 (`main.tex:1122-1135`): `qsic_case1_convex_and_sProcedure`,
   `qsic_case1_optEReal_eq_sSup_G2`.
-- Section 4.1, Case 2 (`main.tex:1139-1168`, `\eqref{27uhhu}`, `\eqref{dfgh}`):
+- Section 4.1, Case 2 (`main.tex:1139-1168`, `Eq. (41)`, `Eq. (42)`):
   `qsic_case2_zero_convex`, `qsicLiftedAbar`, `qsicLiftedPbar`, `qsicLiftedPvec`,
   `qsicHyperplaneVec`, `qsicHyperplaneConst`, `qsicParticularSol`, `qsic_case2_lifted_equiv`,
   `qsic_particularSol_hyperplane`, `qsic_case2_nullspace_qp1eqc`,
@@ -62,7 +62,7 @@ convention (matching `Defs.lean`, `Reductions.lean`, and `SProcedure.lean`):
 None.
 -/
 
-@[expose] public section
+public section
 
 open Set Matrix
 open scoped MatrixOrder
@@ -165,6 +165,7 @@ theorem qsic_case2_zero_convex {n : Type*} [Fintype n]
     hSq (Matrix.inhomogQuad 0 q q₀ x) (Matrix.inhomogQuad 0 q q₀ y)]
 
 /-- Lifted quadratic objective matrix `\bar{A} = Matrix.fromBlocks 0 0 0 1` on `n ⊕ Fin 2`. -/
+@[expose]
 def qsicLiftedAbar (n : Type*) : Matrix (n ⊕ Fin 2) (n ⊕ Fin 2) ℝ :=
   Matrix.fromBlocks 0 0 0 1
 
@@ -182,6 +183,7 @@ theorem isSymm_qsicLiftedAbar (n : Type*) : (qsicLiftedAbar n).IsSymm := by
   ext (i | i) (j | j) <;> simp [qsicLiftedAbar_apply, Matrix.one_apply, eq_comm]
 
 /-- Lifted quadratic constraint matrix `\bar{P} = Matrix.fromBlocks P 0 0 0` on `n ⊕ Fin 2`. -/
+@[expose]
 def qsicLiftedPbar {n : Type*} (P : Matrix n n ℝ) : Matrix (n ⊕ Fin 2) (n ⊕ Fin 2) ℝ :=
   Matrix.fromBlocks P 0 0 0
 
@@ -204,6 +206,7 @@ theorem isSymm_qsicLiftedPbar {n : Type*} {P : Matrix n n ℝ} (hP : P.IsSymm) :
 /-- Lifted linear vector `\bar{p} = Sum.elim p ![-1 / 2, 0]` so that
 `Matrix.inhomogQuad (qsicLiftedPbar P) (qsicLiftedPvec p) p₀ (Sum.elim x z) =
 Matrix.inhomogQuad P p p₀ x - z 0`. -/
+@[expose]
 noncomputable def qsicLiftedPvec {n : Type*} (p : n → ℝ) : (n ⊕ Fin 2) → ℝ :=
   Sum.elim p ![-1 / 2, 0]
 
@@ -218,6 +221,7 @@ lemma qsicLiftedPvec_apply {n : Type*} (p : n → ℝ) (i : n ⊕ Fin 2) :
 
 /-- Eliminated hyperplane normal `h = Sum.elim ((2 : ℝ) • (q - tStar • p)) ![tStar, -1]`
 on `n ⊕ Fin 2`. -/
+@[expose]
 def qsicHyperplaneVec {n : Type*} (p q : n → ℝ) (tStar : ℝ) : (n ⊕ Fin 2) → ℝ :=
   Sum.elim ((2 : ℝ) • (q - tStar • p)) ![tStar, -1]
 
@@ -231,6 +235,7 @@ lemma qsicHyperplaneVec_apply {n : Type*} (p q : n → ℝ) (tStar : ℝ) (i : n
     qsicHyperplaneVec p q tStar i = Sum.elim ((2 : ℝ) • (q - tStar • p)) ![tStar, -1] i := rfl
 
 /-- Eliminated hyperplane constant `h₀ = q₀ - tStar * p₀`. -/
+@[expose]
 def qsicHyperplaneConst (p₀ q₀ tStar : ℝ) : ℝ :=
   q₀ - tStar * p₀
 
@@ -244,6 +249,7 @@ lemma qsicHyperplaneConst_apply (p₀ q₀ tStar : ℝ) :
     qsicHyperplaneConst p₀ q₀ tStar = q₀ - tStar * p₀ := rfl
 
 /-- Particular solution `y₀ = -(h₀ / (h ⬝ᵥ h)) • h` on the hyperplane `h ⬝ᵥ y + h₀ = 0`. -/
+@[expose]
 noncomputable def qsicParticularSol {n : Type*} [Fintype n] (p q : n → ℝ) (p₀ q₀ tStar : ℝ) :
     (n ⊕ Fin 2) → ℝ :=
   (-(qsicHyperplaneConst p₀ q₀ tStar /
@@ -357,7 +363,7 @@ theorem qsic_particularSol_hyperplane {n : Type*} [Fintype n]
   rw [qsicParticularSol_def, dotProduct_smul, smul_eq_mul, neg_mul,
     div_mul_cancel₀ _ (by linarith), neg_add_cancel]
 
-/-- **Section 4.1, Case 2 nullspace reduction to `(QP1EQC)` (`\eqref{dfgh}`)**:
+/-- **Section 4.1, Case 2 nullspace reduction to `(QP1EQC)` (`Eq. (42)`, `main.tex:1163`)**:
 for any nullspace matrix `V : Matrix (n ⊕ Fin 2) k ℝ` of the hyperplane row `h`, substituting
 `y = y₀ + V *ᵥ w` via `Matrix.inhomogQuad_add_mulVec` reduces `(QSIC)` to an unconstrained-dimension
 `(QP1EQC)` over `w : k → ℝ`. -/
@@ -430,6 +436,7 @@ theorem qsic_case2_eq_qp1eqc_po4OptEReal {n k : Type*} [Fintype n] [Fintype k]
 
 /-- Explicit `(n ⊕ Fin 2) × (n ⊕ Fin 1)` nullspace matrix `V` for the hyperplane row
 `h = qsicHyperplaneVec p q tStar`. -/
+@[expose]
 def qsicNullspaceMatrix {n : Type*} [DecidableEq n] (p q : n → ℝ) (tStar : ℝ) :
     Matrix (n ⊕ Fin 2) (n ⊕ Fin 1) ℝ :=
   Matrix.fromBlocks (1 : Matrix n n ℝ) 0

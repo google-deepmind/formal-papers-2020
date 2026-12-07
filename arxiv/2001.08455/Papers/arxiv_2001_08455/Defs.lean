@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Thomas C. Martinez, Steven J. Miller,
    Clayton Mizgerd, Chenyang Sun, "Generalizing Zeckendorf's Theorem to Homogeneous Linear
-   Recurrences, I", arXiv:2001.08455v2, https://arxiv.org/abs/2001.08455. Original paper copyright
+   Recurrences, I", arXiv:2001.08455v6, https://arxiv.org/abs/2001.08455. Original paper copyright
    (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Algebra.GCDMonoid.Nat
 This module formalizes the foundational definitions, sequence growth and monotonicity properties,
 and legal decomposition tuples for $s$-deep Zero Linear Recurrence Relations and Sequences from
 Thomas C. Martinez, Steven J. Miller, Clayton Mizgerd, and Chenyang Sun, *Generalizing
-Zeckendorf's Theorem to Homogeneous Linear Recurrences, I* (`arXiv:2001.08455v2`,
+Zeckendorf's Theorem to Homogeneous Linear Recurrences, I* (`arXiv:2001.08455v6`,
 `main.tex`), proved under standard Lean axioms.
 
 ## Main declarations
@@ -56,7 +56,7 @@ Zeckendorf's Theorem to Homogeneous Linear Recurrences, I* (`arXiv:2001.08455v2`
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2001.08455v2`):
+* `main.tex` (`arXiv:2001.08455v6`):
   * Definition 1.4 (`main.tex:600-610`) — `Papers.arxiv_2001_08455.supportSet`,
     `Papers.arxiv_2001_08455.IsZLRR`, `Papers.arxiv_2001_08455.isZLRR_iff`,
     `Papers.arxiv_2001_08455.isZLRR_ofPaperCoeffs`,
@@ -69,7 +69,7 @@ Zeckendorf's Theorem to Homogeneous Linear Recurrences, I* (`arXiv:2001.08455v2`
 
 ## Implementation notes
 
-In Definition 1.5 of `main.tex` (`arXiv:2001.08455v2`,
+In Definition 1.5 of `main.tex` (`arXiv:2001.08455v6`,
 Section 1.1), the recursive tail index in Condition 3 is printed as
 $\{a_{s+\ell+i}\}_{i=1}^{m-t-\ell}$ rather than the intended $\{a_{t+\ell+i}\}_{i=1}^{m-t-\ell}$
 (and the decomposition display writes $H_{m+1-i}$ for $G_{m+1-i}$);

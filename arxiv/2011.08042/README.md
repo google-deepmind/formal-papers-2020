@@ -1,5 +1,7 @@
 # Mixing ADAM and SGD: a Combined Optimization Method (`arXiv:2011.08042v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical definitions, optimization algorithms, convergence
 theorems, geometric analysis, analytical toy surfaces, and formalization notes counterexamples from Nicola
 Landro, Ignazio Gallo, and Riccardo La Grassa, *Mixing ADAM and SGD: a Combined Optimization

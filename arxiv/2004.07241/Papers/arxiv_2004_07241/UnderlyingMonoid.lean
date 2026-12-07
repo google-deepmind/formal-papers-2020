@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ziqi Liu, "Finite Hyperfields of Order
-   $n\leq 5$", arXiv:2004.07241 (v1), https://arxiv.org/abs/2004.07241v1. Original paper copyright
+   $n\leq 5$", arXiv:2004.07241 (v5), https://arxiv.org/abs/2004.07241v5. Original paper copyright
    (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.GroupTheory.SpecificGroups.Cyclic
 # The Underlying Monoid of a Finite Hyperfield (Section 1.3)
 
 Formalization of Section 1.3 (*The Underlying Monoid of a Finite Hyperfield*) of Ziqi Liu's
-*Finite Hyperfields of Order $n\leq 5$* (`arXiv:2004.07241v1`), together with the multiplicative
+*Finite Hyperfields of Order $n\leq 5$* (`arXiv:2004.07241v5`), together with the multiplicative
 unit-group bridge and order `≤ 4` finite abelian group classifications used in Section 2:
 
 1. **Finite hyperfields and basic examples (L180–188)**: non-existence of hyperfields of order `1`,

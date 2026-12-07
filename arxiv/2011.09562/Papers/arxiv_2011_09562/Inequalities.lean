@@ -26,67 +26,47 @@ Formalizes the function spaces and nonlinear integral inequalities of Section 3 
 Kassim–Tatar (`arXiv:2011.09562v1`) under standard Lean axioms:
 
 1. **Function classes $H_k$, $M$, and $\Phi$**:
-   - `InClassHk`: positive functions $h \in L^1((0, \infty))$ with $s \mapsto s^k h(s)$ integrable
-     on $(1, \infty)$ for $k > -1$, with positive and negative witnesses.
-   - `InClassM`: Carathéodory nonnegative functions
+   - `InClassHk` (Eq. (3.1)): positive functions $h \in L^1((0, \infty))$ with
+     $s \mapsto s^k h(s) \in L^1((1, \infty))$ for $k > -1$, with positive/negative witnesses.
+   - `InClassM` (Eq. (3.2)) and `InClassMWith`: Carathéodory nonnegative functions
      $F : (0, \infty) \times [0, \infty) \to [0, \infty)$ satisfying
-     $0 \le F(\tau, s) - F(\tau, r) \le H(\tau)(s - r)$ for some continuous weight $H$ on
-     $[0, \infty)$, together with `InClassM.lipWeight`, monotonicity, interval integrability of
-     compositions $s \mapsto F(s, u(s))$, and witnesses.
-   - `InClassPhi`: continuous, nondecreasing, positive functions $\varphi$ on $[0, \infty)$
-     satisfying $v^{-1} \varphi(w) \le \varphi(w / v)$ for $w > 0$ and $v \ge 1$, together with
-     sublinear growth, divergence and global surjectivity of `ODE.bihariPrimitive φ ξ₀`, and
-     power-type witnesses.
-2. **Bihari-type power-weight growth inequality**: `bihari_rpow_growth_bound` and
-   `bihari_rpow_growth_bound_le_one`, bounding continuous nonnegative solutions of
-   $z(\tau) \le c_1 + c_2 \tau^\gamma + c_3 \tau^\gamma \int_0^\tau g(s)\varphi(z(s))\,\mathrm{d}s$
-   on $[0, 1)$ and $[1, \infty)$.
-3. **Grönwall-type inequality for class $M$**: `gronwall_classM_bound` (for positive constants
-   $c_1, c_2, c_3, c_4 > 0$) and `gronwall_classM_bound_nonneg` (for nonnegative constants
-   $c_1, c_3, c_4 \ge 0$ via right-limit approximation).
-4. **Hölder conjugate exponent equivalence**: `holderConjugate_mul_sub_one_add_one_pos_iff`.
-5. **Hölder–Beta fractional kernel inequality (repaired)**: `integral_sub_rpow_mul_rpow_mul_le`,
-   establishing the sharp exponent $1 / p$ on the Beta-function prefactor.
-6. **Nonlinear Bihari-type power inequality (repaired)**: `bihari_rpow_prod_bound` and
-   `bihari_rpow_prod_bound_of_tendsto`, establishing the sharp $q$-th powers on $K_1$ and $K_2$.
+     $0 \le F(\tau, s) - F(\tau, r) \le N(\tau)(s - r)$ for a continuous weight $N$ on
+     $[0, \infty)$, with `InClassM.lipWeight`, monotonicity, interval integrability, and witnesses.
+   - `InClassPhi` (Eq. (3.3)): continuous, nondecreasing, positive functions $\varphi$ on
+     $[0, \infty)$ satisfying $v^{-1} \varphi(w) \le \varphi(w / v)$ ($w > 0$, $v \ge 1$), with
+     sublinear growth, divergence and surjectivity of `ODE.bihariPrimitive φ ξ₀`, and witnesses.
+2. **Bihari-type power-weight growth inequality** (Lemma 3.1):
+   `bihari_rpow_growth_bound` and `bihari_rpow_growth_bound_le_one`.
+3. **Grönwall-type inequality for class $M$** (Lemma 3.2): `gronwall_classM_bound` and
+   `gronwall_classM_bound_nonneg` for arbitrary continuous Lipschitz weights `N₁, N₂` witnessing
+   `InClassMWith`, together with `_lipWeight` corollaries.
+4. **Hölder conjugate exponent equivalence** (Remark 3.3):
+   `holderConjugate_mul_sub_one_add_one_pos_iff`.
+5. **Hölder–Beta fractional kernel inequality (repaired)** (Lemma 3.4):
+   `integral_sub_rpow_mul_rpow_mul_le`.
+6. **Nonlinear Bihari-type power inequality (repaired)** (Lemma 3.5):
+   `bihari_rpow_prod_bound` and `bihari_rpow_prod_bound_of_tendsto`.
 
 ## Main declarations
 
-- `Papers.«arxiv-2011.09562».InClassHk`, `Papers.«arxiv-2011.09562».exists_inClassHk`,
-  `Papers.«arxiv-2011.09562».not_inClassHk_one`.
-- `Papers.«arxiv-2011.09562».InClassM`, `Papers.«arxiv-2011.09562».InClassM.lipWeight`,
-  `Papers.«arxiv-2011.09562».InClassM.intervalIntegrable_comp`,
-  `Papers.«arxiv-2011.09562».InClassM.intervalIntegrable_of_integrableOn`.
-- `Papers.«arxiv-2011.09562».InClassPhi`, `Papers.«arxiv-2011.09562».InClassPhi.sublinear`,
-  `Papers.«arxiv-2011.09562».InClassPhi.mul_le`,
-  `Papers.«arxiv-2011.09562».InClassPhi.tendsto_bihariPrimitive_atTop`,
-  `Papers.«arxiv-2011.09562».InClassPhi.Ici_subset_image_bihariPrimitive`.
-- `Papers.«arxiv-2011.09562».bihari_rpow_growth_bound`,
-  `Papers.«arxiv-2011.09562».bihari_rpow_growth_bound_le_one`.
-- `Papers.«arxiv-2011.09562».gronwall_classM_bound`,
-  `Papers.«arxiv-2011.09562».gronwall_classM_bound_nonneg`.
-- `Papers.«arxiv-2011.09562».holderConjugate_mul_sub_one_add_one_pos_iff`.
-- `Papers.«arxiv-2011.09562».integral_sub_rpow_mul_rpow_mul_le`.
-- `Papers.«arxiv-2011.09562».bihari_rpow_prod_bound`,
-  `Papers.«arxiv-2011.09562».bihari_rpow_prod_bound_of_tendsto`.
+- `Papers.arxiv_2011_09562.InClassHk`, `exists_inClassHk`, `not_inClassHk_one`.
+- `Papers.arxiv_2011_09562.InClassM`, `InClassMWith`, `inClassM_iff_exists_inClassMWith`,
+  `InClassM.lipWeight`, `InClassM.intervalIntegrable_comp`,
+  `InClassM.intervalIntegrable_of_integrableOn`.
+- `Papers.arxiv_2011_09562.InClassPhi`, `InClassPhi.sublinear`, `InClassPhi.mul_le`,
+  `InClassPhi.tendsto_bihariPrimitive_atTop`, `InClassPhi.Ici_subset_image_bihariPrimitive`.
+- `Papers.arxiv_2011_09562.bihari_rpow_growth_bound`, `bihari_rpow_growth_bound_le_one`.
+- `Papers.arxiv_2011_09562.gronwall_classM_bound`, `gronwall_classM_bound_nonneg`,
+  `gronwall_classM_bound_lipWeight`, `gronwall_classM_bound_nonneg_lipWeight`.
+- `Papers.arxiv_2011_09562.holderConjugate_mul_sub_one_add_one_pos_iff`.
+- `Papers.arxiv_2011_09562.integral_sub_rpow_mul_rpow_mul_le`.
+- `Papers.arxiv_2011_09562.bihari_rpow_prod_bound`, `bihari_rpow_prod_bound_of_tendsto`.
 
-## Source correspondence
-
-- `kassim.tex` (`\label{sec3}`, lines 397–519):
-  - `\label{space_l}`: `InClassHk`.
-  - `\label{space_h}`: `InClassM`.
-  - `\label{space_f}`: `InClassPhi`.
-  - `\label{lem:3.1.1}`: `bihari_rpow_growth_bound`, `bihari_rpow_growth_bound_le_one`.
-  - `\label{lem:4.2.2}`: `gronwall_classM_bound`, `gronwall_classM_bound_nonneg`.
-  - `\label{rem:equiv}`: `holderConjugate_mul_sub_one_add_one_pos_iff`.
-  - `\label{lem:rec2}`: `integral_sub_rpow_mul_rpow_mul_le` (repaired).
-  - `\label{lem:res1}`: `bihari_rpow_prod_bound`, `bihari_rpow_prod_bound_of_tendsto` (repaired).
-
-See `README.md#formalization-notes` and `Papers/arxiv-2011.09562/Errata.lean` for the
+See `README.md#formalization-notes` and `Papers/arxiv_2011_09562/Errata.lean` for the
 counterexamples and sharp repairs to Lemma 3.4 and Lemma 3.5.
 -/
 
-@[expose] public section
+public section
 
 open Filter Function MeasureTheory ProbabilityTheory Set
 open scoped Interval Topology
@@ -98,8 +78,9 @@ namespace Papers.arxiv_2011_09562
 section FunctionClasses
 
 /-- The weighted integrability class $H_k$ of positive integrable functions $h$ on $(0, \infty)$
-such that $s \mapsto s^k h(s)$ is integrable on $(1, \infty)$ for $k > -1$. -/
-def InClassHk (k : ℝ) (h : ℝ → ℝ) : Prop :=
+such that $s \mapsto s^k h(s)$ is integrable on $(1, \infty)$ for $k > -1$
+(Section 3, Eq. (3.1), `kassim.tex:401-402`). -/
+@[expose] def InClassHk (k : ℝ) (h : ℝ → ℝ) : Prop :=
   -1 < k ∧ IntegrableOn h (Ioi 0) ∧ (∀ s > 0, 0 < h s) ∧
     IntegrableOn (fun s ↦ s ^ k * h s) (Ioi 1)
 
@@ -109,7 +90,7 @@ theorem inClassHk_def (k : ℝ) (h : ℝ → ℝ) :
       IntegrableOn (fun s ↦ s ^ k * h s) (Ioi 1)) := rfl
 
 /-- Characterization of membership in `InClassHk`. -/
-@[simp, grind =]
+@[grind =]
 theorem inClassHk_iff {k : ℝ} {h : ℝ → ℝ} :
     InClassHk k h ↔ -1 < k ∧ IntegrableOn h (Ioi 0) ∧ (∀ s > 0, 0 < h s) ∧
       IntegrableOn (fun s ↦ s ^ k * h s) (Ioi 1) := Iff.rfl
@@ -181,8 +162,8 @@ theorem not_inClassHk_one (k : ℝ) : ¬ InClassHk k (fun _ ↦ 1) := by
 
 /-- The function class $M$ of Carathéodory nonnegative functions $F : (0, \infty) \times
 [0, \infty) \to [0, \infty)$ satisfying $0 \le F(\tau, s) - F(\tau, r) \le H(\tau)(s - r)$ for
-some continuous function $H$ on $[0, \infty)$. -/
-def InClassM (F : ℝ → ℝ → ℝ) : Prop :=
+some continuous function $H$ on $[0, \infty)$ (Section 3, Eq. (3.2)). -/
+@[expose] def InClassM (F : ℝ → ℝ → ℝ) : Prop :=
   (∀ τ > 0, ∀ r ≥ 0, 0 ≤ F τ r) ∧
     (∀ r ≥ 0, AEStronglyMeasurable (fun τ ↦ F τ r) (volume.restrict (Ioi 0))) ∧
     ∃ H : ℝ → ℝ, ContinuousOn H (Ici 0) ∧
@@ -198,13 +179,63 @@ theorem inClassM_def (F : ℝ → ℝ → ℝ) :
           0 ≤ F τ s - F τ r ∧ F τ s - F τ r ≤ H τ * (s - r)) := rfl
 
 /-- Characterization of membership in `InClassM`. -/
-@[simp, grind =]
+@[grind =]
 theorem inClassM_iff {F : ℝ → ℝ → ℝ} :
     InClassM F ↔ (∀ τ > 0, ∀ r ≥ 0, 0 ≤ F τ r) ∧
       (∀ r ≥ 0, AEStronglyMeasurable (fun τ ↦ F τ r) (volume.restrict (Ioi 0))) ∧
       ∃ H : ℝ → ℝ, ContinuousOn H (Ici 0) ∧
         ∀ τ > 0, ∀ r s : ℝ, 0 ≤ r → r ≤ s →
           0 ≤ F τ s - F τ r ∧ F τ s - F τ r ≤ H τ * (s - r) := Iff.rfl
+
+/-- Explicit-weight membership in class $M$ (Section 3, Eq. (3.2)): $F$ is nonnegative,
+Carathéodory measurable, nondecreasing in the second argument, and Lipschitz in the second argument
+with continuous weight $N$ on $[0, \infty)$. -/
+@[expose] def InClassMWith (F : ℝ → ℝ → ℝ) (N : ℝ → ℝ) : Prop :=
+  (∀ τ > 0, ∀ r ≥ 0, 0 ≤ F τ r) ∧
+    (∀ r ≥ 0, AEStronglyMeasurable (fun τ ↦ F τ r) (volume.restrict (Ioi 0))) ∧
+    ContinuousOn N (Ici 0) ∧
+    ∀ τ > 0, ∀ r s : ℝ, 0 ≤ r → r ≤ s →
+      0 ≤ F τ s - F τ r ∧ F τ s - F τ r ≤ N τ * (s - r)
+
+/-- Definitional unfolding of `InClassMWith`. -/
+theorem inClassMWith_def (F : ℝ → ℝ → ℝ) (N : ℝ → ℝ) :
+    InClassMWith F N =
+      ((∀ τ > 0, ∀ r ≥ 0, 0 ≤ F τ r) ∧
+        (∀ r ≥ 0, AEStronglyMeasurable (fun τ ↦ F τ r) (volume.restrict (Ioi 0))) ∧
+        ContinuousOn N (Ici 0) ∧
+        ∀ τ > 0, ∀ r s : ℝ, 0 ≤ r → r ≤ s →
+          0 ≤ F τ s - F τ r ∧ F τ s - F τ r ≤ N τ * (s - r)) := rfl
+
+/-- Characterization of `InClassMWith`. -/
+@[grind =]
+theorem inClassMWith_iff {F : ℝ → ℝ → ℝ} {N : ℝ → ℝ} :
+    InClassMWith F N ↔
+      (∀ τ > 0, ∀ r ≥ 0, 0 ≤ F τ r) ∧
+        (∀ r ≥ 0, AEStronglyMeasurable (fun τ ↦ F τ r) (volume.restrict (Ioi 0))) ∧
+        ContinuousOn N (Ici 0) ∧
+        ∀ τ > 0, ∀ r s : ℝ, 0 ≤ r → r ≤ s →
+          0 ≤ F τ s - F τ r ∧ F τ s - F τ r ≤ N τ * (s - r) := Iff.rfl
+
+/-- Every `InClassMWith F N` witness yields `InClassM F`. -/
+theorem InClassMWith.inClassM {F : ℝ → ℝ → ℝ} {N : ℝ → ℝ} (hF : InClassMWith F N) :
+    InClassM F :=
+  ⟨hF.1, hF.2.1, N, hF.2.2⟩
+
+/-- Characterization of `InClassM F` via existence of a continuous weight `InClassMWith F N`. -/
+theorem inClassM_iff_exists_inClassMWith {F : ℝ → ℝ → ℝ} :
+    InClassM F ↔ ∃ N : ℝ → ℝ, InClassMWith F N :=
+  ⟨fun ⟨h1, h2, N, hN⟩ ↦ ⟨N, h1, h2, hN⟩, fun ⟨_, h⟩ ↦ h.inClassM⟩
+
+/-- Nonnegativity of an explicit continuous Lipschitz weight $N$ witnessing `InClassMWith F N`. -/
+theorem InClassMWith.nonneg {F : ℝ → ℝ → ℝ} {N : ℝ → ℝ} (hF : InClassMWith F N)
+    {τ : ℝ} (hτ : 0 ≤ τ) : 0 ≤ N τ := by
+  have hpos : ∀ t > 0, 0 ≤ N t := fun t ht ↦ by
+    have hsp := hF.2.2.2 t ht 0 1 le_rfl zero_le_one
+    linarith
+  rcases hτ.eq_or_lt with rfl | ht
+  · exact ge_of_tendsto ((hF.2.2.1 0 self_mem_Ici).mono Ioi_subset_Ici_self)
+      (eventually_nhdsWithin_of_forall hpos)
+  · exact hpos τ ht
 
 /-- Continuous Lipschitz weight function $H$ on $[0, \infty)$ witnessing `InClassM F`. -/
 noncomputable def InClassM.lipWeight {F : ℝ → ℝ → ℝ} (hF : InClassM F) : ℝ → ℝ :=
@@ -221,16 +252,15 @@ theorem lipWeight_spec {F : ℝ → ℝ → ℝ} (hF : InClassM F) :
       0 ≤ F τ s - F τ r ∧ F τ s - F τ r ≤ hF.lipWeight τ * (s - r) :=
   (Classical.choose_spec hF.2.2).2
 
+/-- `hF.lipWeight` satisfies `InClassMWith F hF.lipWeight`. -/
+theorem InClassM.inClassMWith_lipWeight {F : ℝ → ℝ → ℝ} (hF : InClassM F) :
+    InClassMWith F hF.lipWeight :=
+  ⟨hF.1, hF.2.1, continuousOn_lipWeight hF, lipWeight_spec hF⟩
+
 /-- Nonnegativity of `InClassM.lipWeight` on $[0, \infty)$. -/
 theorem lipWeight_nonneg {F : ℝ → ℝ → ℝ} (hF : InClassM F) {τ : ℝ} (hτ : 0 ≤ τ) :
-    0 ≤ hF.lipWeight τ := by
-  have hpos : ∀ t > 0, 0 ≤ hF.lipWeight t := fun t ht ↦ by
-    have hsp := lipWeight_spec hF t ht 0 1 le_rfl zero_le_one
-    linarith
-  rcases hτ.eq_or_lt with rfl | ht
-  · exact ge_of_tendsto ((continuousOn_lipWeight hF 0 self_mem_Ici).mono Ioi_subset_Ici_self)
-      (eventually_nhdsWithin_of_forall hpos)
-  · exact hpos τ ht
+    0 ≤ hF.lipWeight τ :=
+  hF.inClassMWith_lipWeight.nonneg hτ
 
 /-- Right-argument monotonicity of functions in `InClassM`. -/
 theorem InClassM.mono_right {F : ℝ → ℝ → ℝ} (hF : InClassM F) {τ r s : ℝ}
@@ -410,8 +440,9 @@ theorem not_inClassM_sq : ¬ InClassM (fun _ r ↦ r ^ 2) := by
   nlinarith
 
 /-- The function class $\Phi$ of continuous, nondecreasing, positive functions $\varphi$ on
-$[0, \infty)$ satisfying $v^{-1} \varphi(w) \le \varphi(w / v)$ for all $w > 0$ and $v \ge 1$. -/
-def InClassPhi (φ : ℝ → ℝ) : Prop :=
+$[0, \infty)$ satisfying $v^{-1} \varphi(w) \le \varphi(w / v)$ for all $w > 0$ and $v \ge 1$
+(Section 3, Eq. (3.3)). -/
+@[expose] def InClassPhi (φ : ℝ → ℝ) : Prop :=
   ContinuousOn φ (Ici 0) ∧ MonotoneOn φ (Ici 0) ∧ (∀ w > 0, 0 < φ w) ∧
     ∀ w > 0, ∀ v ≥ 1, (1 / v) * φ w ≤ φ (w / v)
 
@@ -421,7 +452,7 @@ theorem inClassPhi_def (φ : ℝ → ℝ) :
       ∀ w > 0, ∀ v ≥ 1, (1 / v) * φ w ≤ φ (w / v)) := rfl
 
 /-- Characterization of membership in `InClassPhi`. -/
-@[simp, grind =]
+@[grind =]
 theorem inClassPhi_iff {φ : ℝ → ℝ} :
     InClassPhi φ ↔ ContinuousOn φ (Ici 0) ∧ MonotoneOn φ (Ici 0) ∧ (∀ w > 0, 0 < φ w) ∧
       ∀ w > 0, ∀ v ≥ 1, (1 / v) * φ w ≤ φ (w / v) := Iff.rfl
@@ -505,7 +536,8 @@ private lemma mem_image_bihariPrimitive_of_tendsto_of_le {ω : ℝ → ℝ} {ξ�
 
 section BihariRpowGrowth
 
-/-- Bihari-type power-weight growth bound on $[0, 1]$ for continuous nonnegative solutions of
+/-- Bihari-type power-weight growth bound on $[0, 1]$ (Lemma 3.1, `kassim.tex:420-448`) for
+continuous nonnegative solutions of
 $z(t) \le c_1 + c_2 t^\gamma + c_3 t^\gamma \int_0^t g(s)\varphi(z(s))\,\mathrm{d}s$. -/
 theorem bihari_rpow_growth_bound_le_one {g z φ : ℝ → ℝ} {γ c₁ c₂ c₃ ξ₀ τ : ℝ}
     (hg_cont : ContinuousOn g (Ici 0)) (hg_nonneg : ∀ s ≥ 0, 0 ≤ g s)
@@ -521,9 +553,8 @@ theorem bihari_rpow_growth_bound_le_one {g z φ : ℝ → ℝ} {γ c₁ c₂ c�
       z t ≤ (|c₁| + |c₂|) + ∫ s in (0 : ℝ)..t, (|c₃| * g s) * φ (z s) := by
     intro t ht
     have ht_nn : 0 ≤ t := ht.1
-    have ht_le1 : t ≤ 1 := ht.2.trans hτ.2
     have htp_nn : 0 ≤ t ^ γ := Real.rpow_nonneg ht_nn γ
-    have htp_le1 : t ^ γ ≤ 1 := Real.rpow_le_one ht_nn ht_le1 hγ
+    have htp_le1 : t ^ γ ≤ 1 := Real.rpow_le_one ht_nn (ht.2.trans hτ.2) hγ
     have hint_nn : 0 ≤ ∫ s in (0 : ℝ)..t, g s * φ (z s) :=
       intervalIntegral.integral_nonneg ht_nn fun s hs ↦
         mul_nonneg (hg_nonneg s hs.1) (hφ.nonneg (hz_nonneg s hs.1))
@@ -532,15 +563,11 @@ theorem bihari_rpow_growth_bound_le_one {g z φ : ℝ → ℝ} {γ c₁ c₂ c�
       (mul_le_mul_of_nonneg_right (le_abs_self c₂) htp_nn).trans
         ((mul_le_mul_of_nonneg_left htp_le1 (abs_nonneg c₂)).trans_eq (mul_one _))
     have h3 : c₃ * t ^ γ * ∫ s in (0 : ℝ)..t, g s * φ (z s) ≤
-        |c₃| * ∫ s in (0 : ℝ)..t, g s * φ (z s) := by
-      calc c₃ * t ^ γ * ∫ s in (0 : ℝ)..t, g s * φ (z s)
-          ≤ (|c₃| * t ^ γ) * ∫ s in (0 : ℝ)..t, g s * φ (z s) :=
-            mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_abs_self c₃) htp_nn)
-              hint_nn
-        _ ≤ (|c₃| * 1) * ∫ s in (0 : ℝ)..t, g s * φ (z s) :=
-            mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left htp_le1 (abs_nonneg c₃))
-              hint_nn
-        _ = |c₃| * ∫ s in (0 : ℝ)..t, g s * φ (z s) := by rw [mul_one]
+        |c₃| * ∫ s in (0 : ℝ)..t, g s * φ (z s) :=
+      (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right (le_abs_self c₃) htp_nn) hint_nn).trans
+        (mul_le_mul_of_nonneg_right
+          ((mul_le_mul_of_nonneg_left htp_le1 (abs_nonneg c₃)).trans_eq (mul_one _)) hint_nn)
     have hcongr : |c₃| * ∫ s in (0 : ℝ)..t, g s * φ (z s) =
         ∫ s in (0 : ℝ)..t, (|c₃| * g s) * φ (z s) := by
       rw [← intervalIntegral.integral_const_mul]
@@ -565,8 +592,8 @@ theorem bihari_rpow_growth_bound_le_one {g z φ : ℝ → ℝ} {γ c₁ c₂ c�
     (hφ.1.mono Ioi_subset_Ici_self) hφ.2.2.1 (hc12.trans_le hcV) hy_mem hV_bound
   exact (hint_le τ ⟨hτ.1, le_rfl⟩).trans hV_le
 
-/-- Bihari-type power-weight growth bound on $[0, 1)$ and $[1, \infty)$ for continuous
-nonnegative solutions of
+/-- Bihari-type power-weight growth bound on $[0, 1)$ and $[1, \infty)$
+(Lemma 3.1, `kassim.tex:420-448`) for continuous nonnegative solutions of
 $z(\tau) \le c_1 + c_2 \tau^\gamma + c_3 \tau^\gamma \int_0^\tau g(s)\varphi(z(s))\,\mathrm{d}s$. -/
 theorem bihari_rpow_growth_bound {g z φ : ℝ → ℝ} {γ c₁ c₂ c₃ ξ₀ : ℝ}
     (hg_cont : ContinuousOn g (Ici 0)) (hg_nonneg : ∀ τ ≥ 0, 0 ≤ g τ)
@@ -620,8 +647,7 @@ theorem bihari_rpow_growth_bound {g z φ : ℝ → ℝ} {γ c₁ c₂ c₃ ξ₀
         (by rw [uIcc_of_le zero_le_one]; exact hg_cont.mono Icc_subset_Ici_self)
     have hint_mono : (∫ r in (0 : ℝ)..s, g r) ≤ ∫ r in (0 : ℝ)..1, g r :=
       intervalIntegral.integral_mono_interval le_rfl hs.1 hs.2
-        (ae_restrict_of_forall_mem measurableSet_Ioc fun r hr ↦ hg_nonneg r hr.1.le)
-        hg01_int
+        (ae_restrict_of_forall_mem measurableSet_Ioc fun r hr ↦ hg_nonneg r hr.1.le) hg01_int
     have hCs_le_C : Cs ≤ C := add_le_add_right
       (mul_le_mul_of_nonneg_left hint_mono (abs_nonneg c₃)) _
     exact hs_bound.trans
@@ -649,10 +675,10 @@ theorem bihari_rpow_growth_bound {g z φ : ℝ → ℝ} {γ c₁ c₂ c₃ ξ₀
     have ht_neg_le1 : t ^ (-γ) ≤ 1 :=
       Real.rpow_le_one_of_one_le_of_nonpos ht.1 (neg_nonpos.mpr hγ)
     have hmul_le := mul_le_mul_of_nonneg_left (hle t ht_pos.le) ht_neg_pos.le
+    have hinv : t ^ (-γ) * t ^ γ = 1 := by
+      rw [← Real.rpow_add ht_pos, neg_add_cancel, Real.rpow_zero]
     have h_eq : t ^ (-γ) * (c₁ + c₂ * t ^ γ + c₃ * t ^ γ * ∫ s in (0 : ℝ)..t, g s * φ (z s)) =
         c₁ * t ^ (-γ) + c₂ + c₃ * ∫ s in (0 : ℝ)..t, g s * φ (z s) := by
-      have hinv : t ^ (-γ) * t ^ γ = 1 := by
-        rw [← Real.rpow_add ht_pos, neg_add_cancel, Real.rpow_zero]
       calc t ^ (-γ) * (c₁ + c₂ * t ^ γ + c₃ * t ^ γ * ∫ s in (0 : ℝ)..t, g s * φ (z s))
           = c₁ * t ^ (-γ) + c₂ * (t ^ (-γ) * t ^ γ) +
               c₃ * (t ^ (-γ) * t ^ γ) * ∫ s in (0 : ℝ)..t, g s * φ (z s) := by ring
@@ -682,15 +708,14 @@ theorem bihari_rpow_growth_bound {g z φ : ℝ → ℝ} {γ c₁ c₂ c₃ ξ₀
         (∫ s in (0 : ℝ)..1, g s * φ (z s)) + (∫ s in (1 : ℝ)..t, g s * φ (z s)) :=
       (intervalIntegral.integral_add_adjacent_intervals hint01 hint1t).symm
     have hint01_le : (∫ s in (0 : ℝ)..1, g s * φ (z s)) ≤ φ M * ∫ s in (0 : ℝ)..1, g s := by
-      have hle_pt : ∀ s ∈ Icc (0 : ℝ) 1, g s * φ (z s) ≤ φ M * g s := fun s hs ↦ by
-        rw [mul_comm (φ M)]
-        exact mul_le_mul_of_nonneg_left
-          (hφ.2.1 (hz_nonneg s hs.1) hM_pos.le (hz_le_M s hs)) (hg_nonneg s hs.1)
       have hMg_int : IntervalIntegrable (fun s ↦ φ M * g s) volume 0 1 :=
         ContinuousOn.intervalIntegrable (by
           rw [uIcc_of_le zero_le_one]
           exact continuousOn_const.mul (hg_cont.mono Icc_subset_Ici_self))
-      have hm := intervalIntegral.integral_mono_on zero_le_one hint01 hMg_int hle_pt
+      have hm := intervalIntegral.integral_mono_on zero_le_one hint01 hMg_int fun s hs ↦ by
+        rw [mul_comm (φ M)]
+        exact mul_le_mul_of_nonneg_left
+          (hφ.2.1 (hz_nonneg s hs.1) hM_pos.le (hz_le_M s hs)) (hg_nonneg s hs.1)
       rwa [intervalIntegral.integral_const_mul] at hm
     have hint1t_le : |c₃| * (∫ s in (1 : ℝ)..t, g s * φ (z s)) ≤
         ∫ s in (1 : ℝ)..t, β s * φ (u s) := by
@@ -699,41 +724,29 @@ theorem bihari_rpow_growth_bound {g z φ : ℝ → ℝ} {γ c₁ c₂ c₃ ξ₀
         (hβ_cont.mono (Icc_subset_Icc_right ht.2)).mul
           (hφ.1.comp (hu_cont.mono (Icc_subset_Icc_right ht.2))
             fun s hs ↦ hu_nn s ⟨hs.1, hs.2.trans ht.2⟩)
-      have hβφ_int : IntervalIntegrable (fun s ↦ β s * φ (u s)) volume 1 t :=
-        ContinuousOn.intervalIntegrable (by rw [uIcc_of_le ht.1]; exact hβφ_cont)
       refine intervalIntegral.integral_mono_on ht.1 (hint1t.const_mul |c₃|)
-        hβφ_int fun s hs ↦ ?_
+        (ContinuousOn.intervalIntegrable (by rw [uIcc_of_le ht.1]; exact hβφ_cont)) fun s hs ↦ ?_
       have hs_pos : 0 < s := zero_lt_one.trans_le hs.1
-      have hsp_ge1 : 1 ≤ s ^ γ := Real.one_le_rpow hs.1 hγ
       have hφ_mul := hφ.mul_le
         (mul_nonneg (Real.rpow_nonneg hs_pos.le (-γ)) (hz_nonneg s hs_pos.le))
-        hsp_ge1
+        (Real.one_le_rpow hs.1 hγ)
       have hsp_eq : s ^ γ * (s ^ (-γ) * z s) = z s := by
         rw [← mul_assoc, ← Real.rpow_add hs_pos, add_neg_cancel, Real.rpow_zero, one_mul]
       rw [hsp_eq] at hφ_mul
       dsimp only [β, u]
-      have hmul_g : g s * φ (z s) ≤ s ^ γ * g s * φ (s ^ (-γ) * z s) := by
-        calc g s * φ (z s)
-            ≤ g s * (s ^ γ * φ (s ^ (-γ) * z s)) :=
-              mul_le_mul_of_nonneg_left hφ_mul (hg_nonneg s hs_pos.le)
-          _ = s ^ γ * g s * φ (s ^ (-γ) * z s) := by ring
-      calc |c₃| * (g s * φ (z s))
-          ≤ |c₃| * (s ^ γ * g s * φ (s ^ (-γ) * z s)) :=
-            mul_le_mul_of_nonneg_left hmul_g (abs_nonneg c₃)
-        _ = |c₃| * s ^ γ * g s * φ (s ^ (-γ) * z s) := by ring
-    calc t ^ (-γ) * z t
-        ≤ c₁ * t ^ (-γ) + c₂ + c₃ * ∫ s in (0 : ℝ)..t, g s * φ (z s) := hmul_le
-      _ ≤ |c₁| + |c₂| + |c₃| * ((∫ s in (0 : ℝ)..1, g s * φ (z s)) +
-            (∫ s in (1 : ℝ)..t, g s * φ (z s))) := by
-          rw [← hadj]; linarith
-      _ = |c₁| + |c₂| + |c₃| * (∫ s in (0 : ℝ)..1, g s * φ (z s)) +
-            |c₃| * (∫ s in (1 : ℝ)..t, g s * φ (z s)) := by ring
-      _ ≤ |c₁| + |c₂| + |c₃| * (φ M * ∫ s in (0 : ℝ)..1, g s) +
-            ∫ s in (1 : ℝ)..t, β s * φ (u s) :=
-          add_le_add
-            (add_le_add_right (mul_le_mul_of_nonneg_left hint01_le (abs_nonneg c₃)) _)
-            hint1t_le
-      _ = A + ∫ s in (1 : ℝ)..t, β s * φ (u s) := by dsimp only [A]; ring
+      have hmul_g : g s * φ (z s) ≤ s ^ γ * g s * φ (s ^ (-γ) * z s) :=
+        (mul_le_mul_of_nonneg_left hφ_mul (hg_nonneg s hs_pos.le)).trans_eq (by ring)
+      exact (mul_le_mul_of_nonneg_left hmul_g (abs_nonneg c₃)).trans_eq (by ring)
+    have hmul_c3 : c₃ * ∫ s in (0 : ℝ)..t, g s * φ (z s) ≤
+        |c₃| * (φ M * ∫ s in (0 : ℝ)..1, g s) + ∫ s in (1 : ℝ)..t, β s * φ (u s) := by
+      calc c₃ * ∫ s in (0 : ℝ)..t, g s * φ (z s)
+          ≤ |c₃| * ((∫ s in (0 : ℝ)..1, g s * φ (z s)) + ∫ s in (1 : ℝ)..t, g s * φ (z s)) := by
+            rw [← hadj]; exact hc3_le
+        _ = |c₃| * (∫ s in (0 : ℝ)..1, g s * φ (z s)) +
+              |c₃| * ∫ s in (1 : ℝ)..t, g s * φ (z s) := by ring
+        _ ≤ |c₃| * (φ M * ∫ s in (0 : ℝ)..1, g s) + ∫ s in (1 : ℝ)..t, β s * φ (u s) :=
+            add_le_add (mul_le_mul_of_nonneg_left hint01_le (abs_nonneg c₃)) hint1t_le
+    dsimp only [u, A]; linarith
   obtain ⟨hAV, hV_bound⟩ := ODE.bihari_lasalle_add_integral
     hu_cont hu_nn hβ_cont hβ_nn hA_pos hξ₀ hφ.1 hφ.2.1 hφ.2.2.1 hu_le τ ⟨hτ1, le_rfl⟩
   have hβ_int : (∫ s in (1 : ℝ)..τ, β s) = |c₃| * ∫ s in (1 : ℝ)..τ, s ^ γ * g s := by
@@ -772,12 +785,14 @@ private lemma InClassM.intervalIntegrable_add_const {F : ℝ → ℝ → ℝ} (h
     hF.intervalIntegrable_zero_of_intervalIntegrable hc hT hFc
   exact hF.intervalIntegrable_comp hT continuousOn_const (fun _ _ ↦ add_nonneg hc hd) hF0
 
-/-- Grönwall-type exponential bound for inequalities involving functions in class $M$ with
-strictly positive constants $c_1, c_2, c_3, c_4 > 0$. -/
-theorem gronwall_classM_bound {z h : ℝ → ℝ} {F₁ F₂ : ℝ → ℝ → ℝ} {γ c₁ c₂ c₃ c₄ : ℝ}
+/-- Grönwall-type exponential bound for class $M$ (Lemma 3.2, `kassim.tex:450-474`) with
+positive constants $c_1, c_2, c_3, c_4 > 0$ and arbitrary continuous Lipschitz weights $N_1, N_2$
+witnessing `InClassMWith F₁ N₁` and `InClassMWith F₂ N₂`. -/
+theorem gronwall_classM_bound {z h : ℝ → ℝ} {F₁ F₂ : ℝ → ℝ → ℝ} {N₁ N₂ : ℝ → ℝ}
+    {γ c₁ c₂ c₃ c₄ : ℝ}
     (hz_cont : ContinuousOn z (Ici 0)) (hz_nonneg : ∀ τ ≥ 0, 0 ≤ z τ)
     (hh_cont : ContinuousOn h (Ici 0)) (hh_nonneg : ∀ τ ≥ 0, 0 ≤ h τ)
-    (hF₁ : InClassM F₁) (hF₂ : InClassM F₂)
+    (hF₁ : InClassMWith F₁ N₁) (hF₂ : InClassMWith F₂ N₂)
     (hF₁_int : ∀ T > 0, IntervalIntegrable (fun s ↦ F₁ s c₃) volume 0 T)
     (hF₂_int : ∀ T > 0, IntervalIntegrable (fun s ↦ F₂ s c₄) volume 0 T)
     (hγ : 0 < γ) (hc₁ : 0 < c₁) (hc₂ : 0 < c₂) (hc₃ : 0 < c₃) (hc₄ : 0 < c₄)
@@ -785,99 +800,82 @@ theorem gronwall_classM_bound {z h : ℝ → ℝ} {F₁ F₂ : ℝ → ℝ → �
       c₂ * τ ^ γ * ∫ s in (0 : ℝ)..τ, (F₁ s (z s + c₃) + F₂ s (z s + c₄) + h s)) :
     ∀ τ > 0, z τ ≤ τ ^ γ *
       ((c₁ + c₂ * ∫ s in (0 : ℝ)..τ, (F₁ s c₃ + F₂ s c₄ + h s)) *
-        Real.exp (c₂ * ∫ s in (0 : ℝ)..τ, s ^ γ * (hF₁.lipWeight s + hF₂.lipWeight s))) := by
+        Real.exp (c₂ * ∫ s in (0 : ℝ)..τ, s ^ γ * (N₁ s + N₂ s))) := by
   intro τ hτ
-  have hF₁_0 : IntervalIntegrable (fun s ↦ F₁ s 0) volume 0 τ :=
-    hF₁.intervalIntegrable_zero_of_intervalIntegrable hc₃.le hτ.le (hF₁_int τ hτ)
-  have hF₂_0 : IntervalIntegrable (fun s ↦ F₂ s 0) volume 0 τ :=
-    hF₂.intervalIntegrable_zero_of_intervalIntegrable hc₄.le hτ.le (hF₂_int τ hτ)
+  have hF₁_0 :=
+    hF₁.inClassM.intervalIntegrable_zero_of_intervalIntegrable hc₃.le hτ.le (hF₁_int τ hτ)
+  have hF₂_0 :=
+    hF₂.inClassM.intervalIntegrable_zero_of_intervalIntegrable hc₄.le hτ.le (hF₂_int τ hτ)
   have hF₁_comp : IntervalIntegrable (fun s ↦ F₁ s (z s + c₃)) volume 0 τ :=
-    hF₁.intervalIntegrable_comp hτ.le ((hz_cont.mono Icc_subset_Ici_self).add continuousOn_const)
+    hF₁.inClassM.intervalIntegrable_comp hτ.le
+      ((hz_cont.mono Icc_subset_Ici_self).add continuousOn_const)
       (fun s hs ↦ add_nonneg (hz_nonneg s hs.1) hc₃.le) hF₁_0
   have hF₂_comp : IntervalIntegrable (fun s ↦ F₂ s (z s + c₄)) volume 0 τ :=
-    hF₂.intervalIntegrable_comp hτ.le ((hz_cont.mono Icc_subset_Ici_self).add continuousOn_const)
+    hF₂.inClassM.intervalIntegrable_comp hτ.le
+      ((hz_cont.mono Icc_subset_Ici_self).add continuousOn_const)
       (fun s hs ↦ add_nonneg (hz_nonneg s hs.1) hc₄.le) hF₂_0
   have hh_int : IntervalIntegrable h volume 0 τ :=
     ContinuousOn.intervalIntegrable
       (by rw [uIcc_of_le hτ.le]; exact hh_cont.mono Icc_subset_Ici_self)
-  have hsum_comp_int :
-      IntervalIntegrable (fun s ↦ F₁ s (z s + c₃) + F₂ s (z s + c₄) + h s) volume 0 τ :=
-    (hF₁_comp.add hF₂_comp).add hh_int
-  have hsum_c_int : IntervalIntegrable (fun s ↦ F₁ s c₃ + F₂ s c₄ + h s) volume 0 τ :=
-    ((hF₁_int τ hτ).add (hF₂_int τ hτ)).add hh_int
+  have hsum_comp_int := (hF₁_comp.add hF₂_comp).add hh_int
+  have hsum_c_int := ((hF₁_int τ hτ).add (hF₂_int τ hτ)).add hh_int
   let U : ℝ → ℝ := fun t ↦
     c₁ + c₂ * ∫ s in (0 : ℝ)..t, (F₁ s (z s + c₃) + F₂ s (z s + c₄) + h s)
   let α : ℝ → ℝ := fun t ↦ c₁ + c₂ * ∫ s in (0 : ℝ)..t, (F₁ s c₃ + F₂ s c₄ + h s)
-  let β : ℝ → ℝ := fun s ↦ c₂ * s ^ γ * (hF₁.lipWeight s + hF₂.lipWeight s)
+  let β : ℝ → ℝ := fun s ↦ c₂ * s ^ γ * (N₁ s + N₂ s)
   have hU_cont : ContinuousOn U (Icc 0 τ) := by
-    have hint_icc : IntegrableOn (fun s ↦ F₁ s (z s + c₃) + F₂ s (z s + c₄) + h s)
-        [[0, τ]] volume := by
-      rw [uIcc_of_le hτ.le]
-      exact (intervalIntegrable_iff_integrableOn_Icc_of_le hτ.le).mp hsum_comp_int
     rw [← uIcc_of_le hτ.le]
-    exact continuousOn_const.add
-      (continuousOn_const.mul (intervalIntegral.continuousOn_primitive_interval hint_icc))
+    exact continuousOn_const.add (continuousOn_const.mul
+      (intervalIntegral.continuousOn_primitive_interval (by
+        rw [uIcc_of_le hτ.le]
+        exact (intervalIntegrable_iff_integrableOn_Icc_of_le hτ.le).mp hsum_comp_int)))
   have hα_cont : ContinuousOn α (Icc 0 τ) := by
-    have hint_icc : IntegrableOn (fun s ↦ F₁ s c₃ + F₂ s c₄ + h s) [[0, τ]] volume := by
-      rw [uIcc_of_le hτ.le]
-      exact (intervalIntegrable_iff_integrableOn_Icc_of_le hτ.le).mp hsum_c_int
     rw [← uIcc_of_le hτ.le]
-    exact continuousOn_const.add
-      (continuousOn_const.mul (intervalIntegral.continuousOn_primitive_interval hint_icc))
+    exact continuousOn_const.add (continuousOn_const.mul
+      (intervalIntegral.continuousOn_primitive_interval (by
+        rw [uIcc_of_le hτ.le]
+        exact (intervalIntegrable_iff_integrableOn_Icc_of_le hτ.le).mp hsum_c_int)))
   have hα_mono : MonotoneOn α (Icc 0 τ) := by
     intro t₁ ht₁ t₂ ht₂ ht12
     have hsub : uIcc t₁ t₂ ⊆ uIcc 0 τ := by
-      rw [uIcc_of_le ht12, uIcc_of_le hτ.le]
-      exact Icc_subset_Icc ht₁.1 ht₂.2
+      rw [uIcc_of_le ht12, uIcc_of_le hτ.le]; exact Icc_subset_Icc ht₁.1 ht₂.2
     have hint_nn : 0 ≤ ∫ s in t₁..t₂, (F₁ s c₃ + F₂ s c₄ + h s) := by
       rw [intervalIntegral.integral_of_le ht12, integral_Ioc_eq_integral_Ioo]
-      refine setIntegral_nonneg measurableSet_Ioo fun s hs ↦ ?_
-      have hs_pos : 0 < s := ht₁.1.trans_lt hs.1
-      exact add_nonneg (add_nonneg (hF₁.1 s hs_pos c₃ hc₃.le) (hF₂.1 s hs_pos c₄ hc₄.le))
-        (hh_nonneg s hs_pos.le)
+      exact setIntegral_nonneg measurableSet_Ioo fun s hs ↦
+        add_nonneg (add_nonneg (hF₁.1 s (ht₁.1.trans_lt hs.1) c₃ hc₃.le)
+          (hF₂.1 s (ht₁.1.trans_lt hs.1) c₄ hc₄.le)) (hh_nonneg s (ht₁.1.trans_lt hs.1).le)
     have hadj := intervalIntegral.integral_add_adjacent_intervals
       (hsum_c_int.mono_set (by
-        rw [uIcc_of_le ht₁.1, uIcc_of_le hτ.le]
-        exact Icc_subset_Icc_right ht₁.2))
+        rw [uIcc_of_le ht₁.1, uIcc_of_le hτ.le]; exact Icc_subset_Icc_right ht₁.2))
       (hsum_c_int.mono_set hsub)
-    dsimp only [α]
-    nlinarith
+    dsimp only [α]; nlinarith
   have hβ_cont : ContinuousOn β (Icc 0 τ) :=
-    (continuousOn_const.mul ((continuousOn_id (s := Icc 0 τ)).rpow_const
-      fun _ _ ↦ Or.inr hγ.le)).mul
-      (((continuousOn_lipWeight hF₁).mono Icc_subset_Ici_self).add
-        ((continuousOn_lipWeight hF₂).mono Icc_subset_Ici_self))
+    (continuousOn_const.mul
+      ((continuousOn_id (s := Icc 0 τ)).rpow_const fun _ _ ↦ Or.inr hγ.le)).mul
+      ((hF₁.2.2.1.mono Icc_subset_Ici_self).add (hF₂.2.2.1.mono Icc_subset_Ici_self))
   have hβ_nn : ∀ s ∈ Icc 0 τ, 0 ≤ β s := fun s hs ↦
     mul_nonneg (mul_nonneg hc₂.le (Real.rpow_nonneg hs.1 γ))
-      (add_nonneg (lipWeight_nonneg hF₁ hs.1) (lipWeight_nonneg hF₂ hs.1))
+      (add_nonneg (hF₁.nonneg hs.1) (hF₂.nonneg hs.1))
   have hU_le : ∀ t ∈ Icc 0 τ, U t ≤ α t + ∫ s in (0 : ℝ)..t, β s * U s := by
     intro t ht
     have hsub : uIcc 0 t ⊆ uIcc 0 τ := by
-      rw [uIcc_of_le ht.1, uIcc_of_le hτ.le]
-      exact Icc_subset_Icc_right ht.2
-    have hcomp_t :
-        IntervalIntegrable (fun s ↦ F₁ s (z s + c₃) + F₂ s (z s + c₄) + h s) volume 0 t :=
-      hsum_comp_int.mono_set hsub
-    have hc_t : IntervalIntegrable (fun s ↦ F₁ s c₃ + F₂ s c₄ + h s) volume 0 t :=
-      hsum_c_int.mono_set hsub
+      rw [uIcc_of_le ht.1, uIcc_of_le hτ.le]; exact Icc_subset_Icc_right ht.2
+    have hcomp_t := hsum_comp_int.mono_set hsub
+    have hc_t := hsum_c_int.mono_set hsub
     have hcongr_rhs : (∫ s in (0 : ℝ)..t, β s * U s) =
-        c₂ * ∫ s in (0 : ℝ)..t, s ^ γ * (hF₁.lipWeight s + hF₂.lipWeight s) * U s := by
+        c₂ * ∫ s in (0 : ℝ)..t, s ^ γ * (N₁ s + N₂ s) * U s := by
       rw [← intervalIntegral.integral_const_mul]
       exact intervalIntegral.integral_congr fun _ _ ↦ by dsimp only [β]; ring
     have hβU_integrable :
-        IntervalIntegrable (fun s ↦ s ^ γ * (hF₁.lipWeight s + hF₂.lipWeight s) * U s)
-          volume 0 t := by
-      have hcont_fn : ContinuousOn
-          (fun s ↦ s ^ γ * (hF₁.lipWeight s + hF₂.lipWeight s) * U s) (Icc 0 t) :=
+        IntervalIntegrable (fun s ↦ s ^ γ * (N₁ s + N₂ s) * U s) volume 0 t := by
+      have hcont_fn : ContinuousOn (fun s ↦ s ^ γ * (N₁ s + N₂ s) * U s) (Icc 0 t) :=
         ((((continuousOn_id (s := Icc 0 t)).rpow_const fun _ _ ↦ Or.inr hγ.le).mul
-          (((continuousOn_lipWeight hF₁).mono Icc_subset_Ici_self).add
-            ((continuousOn_lipWeight hF₂).mono Icc_subset_Ici_self)))).mul
+          ((hF₁.2.2.1.mono Icc_subset_Ici_self).add (hF₂.2.2.1.mono Icc_subset_Ici_self)))).mul
           (hU_cont.mono (Icc_subset_Icc_right ht.2))
       exact ContinuousOn.intervalIntegrable (by rw [uIcc_of_le ht.1]; exact hcont_fn)
     have hint_mono :
         (∫ s in (0 : ℝ)..t, (F₁ s (z s + c₃) + F₂ s (z s + c₄) + h s)) ≤
-          ∫ s in (0 : ℝ)..t, ((F₁ s c₃ + F₂ s c₄ + h s) +
-            s ^ γ * (hF₁.lipWeight s + hF₂.lipWeight s) * U s) := by
+          ∫ s in (0 : ℝ)..t, ((F₁ s c₃ + F₂ s c₄ + h s) + s ^ γ * (N₁ s + N₂ s) * U s) := by
       rw [intervalIntegral.integral_of_le ht.1, intervalIntegral.integral_of_le ht.1,
         integral_Ioc_eq_integral_Ioo, integral_Ioc_eq_integral_Ioo]
       refine setIntegral_mono_on
@@ -885,54 +883,38 @@ theorem gronwall_classM_bound {z h : ℝ → ℝ} {F₁ F₂ : ℝ → ℝ → �
         ((intervalIntegrable_iff_integrableOn_Ioo_of_le ht.1).mp (hc_t.add hβU_integrable))
         measurableSet_Ioo fun s hs ↦ ?_
       have hs_pos : 0 < s := hs.1
-      have hsp1 := (lipWeight_spec hF₁ s hs_pos c₃ (z s + c₃) hc₃.le
+      have hsp1 := (hF₁.2.2.2 s hs_pos c₃ (z s + c₃) hc₃.le
         (le_add_of_nonneg_left (hz_nonneg s hs_pos.le))).2
-      have hsp2 := (lipWeight_spec hF₂ s hs_pos c₄ (z s + c₄) hc₄.le
+      have hsp2 := (hF₂.2.2.2 s hs_pos c₄ (z s + c₄) hc₄.le
         (le_add_of_nonneg_left (hz_nonneg s hs_pos.le))).2
-      have hzs : z s ≤ s ^ γ * U s := by
-        have hz_eq := hle s hs_pos.le
-        dsimp only [U]
-        linarith
-      have hF₁_le : F₁ s (z s + c₃) ≤ F₁ s c₃ + hF₁.lipWeight s * (s ^ γ * U s) := by
-        have h1 : hF₁.lipWeight s * (z s + c₃ - c₃) ≤ hF₁.lipWeight s * (s ^ γ * U s) := by
-          rw [add_sub_cancel_right]
-          exact mul_le_mul_of_nonneg_left hzs (lipWeight_nonneg hF₁ hs_pos.le)
-        linarith
-      have hF₂_le : F₂ s (z s + c₄) ≤ F₂ s c₄ + hF₂.lipWeight s * (s ^ γ * U s) := by
-        have h2 : hF₂.lipWeight s * (z s + c₄ - c₄) ≤ hF₂.lipWeight s * (s ^ γ * U s) := by
-          rw [add_sub_cancel_right]
-          exact mul_le_mul_of_nonneg_left hzs (lipWeight_nonneg hF₂ hs_pos.le)
-        linarith
+      rw [add_sub_cancel_right] at hsp1 hsp2
+      have hzs : z s ≤ s ^ γ * U s := by have hz_eq := hle s hs_pos.le; dsimp only [U]; linarith
+      have h1 := mul_le_mul_of_nonneg_left hzs (hF₁.nonneg hs_pos.le)
+      have h2 := mul_le_mul_of_nonneg_left hzs (hF₂.nonneg hs_pos.le)
       linarith
     rw [intervalIntegral.integral_add hc_t hβU_integrable] at hint_mono
-    rw [hcongr_rhs]
-    dsimp only [U, α]
-    nlinarith
+    rw [hcongr_rhs]; dsimp only [U, α]; nlinarith
   have hc_pos : 0 < α τ := by
     have hint_nn : 0 ≤ ∫ s in (0 : ℝ)..τ, (F₁ s c₃ + F₂ s c₄ + h s) := by
       rw [intervalIntegral.integral_of_le hτ.le, integral_Ioc_eq_integral_Ioo]
-      refine setIntegral_nonneg measurableSet_Ioo fun s hs ↦ ?_
-      exact add_nonneg (add_nonneg (hF₁.1 s hs.1 c₃ hc₃.le) (hF₂.1 s hs.1 c₄ hc₄.le))
-        (hh_nonneg s hs.1.le)
-    dsimp only [α]
-    nlinarith
+      exact setIntegral_nonneg measurableSet_Ioo fun s hs ↦
+        add_nonneg (add_nonneg (hF₁.1 s hs.1 c₃ hc₃.le) (hF₂.1 s hs.1 c₄ hc₄.le))
+          (hh_nonneg s hs.1.le)
+    dsimp only [α]; nlinarith
   have hU_nn : ∀ t ∈ Icc 0 τ, 0 ≤ U t := by
     intro t ht
     have hint_nn : 0 ≤ ∫ s in (0 : ℝ)..t, (F₁ s (z s + c₃) + F₂ s (z s + c₄) + h s) := by
       rw [intervalIntegral.integral_of_le ht.1, integral_Ioc_eq_integral_Ioo]
-      refine setIntegral_nonneg measurableSet_Ioo fun s hs ↦ ?_
-      exact add_nonneg
+      exact setIntegral_nonneg measurableSet_Ioo fun s hs ↦ add_nonneg
         (add_nonneg (hF₁.1 s hs.1 (z s + c₃) (add_nonneg (hz_nonneg s hs.1.le) hc₃.le))
           (hF₂.1 s hs.1 (z s + c₄) (add_nonneg (hz_nonneg s hs.1.le) hc₄.le)))
         (hh_nonneg s hs.1.le)
-    dsimp only [U]
-    nlinarith
+    dsimp only [U]; nlinarith
   have hU_le_const : ∀ t ∈ Icc 0 τ, U t ≤ α τ + ∫ s in (0 : ℝ)..t, β s * id (U s) :=
     fun t ht ↦ (hU_le t ht).trans
       (add_le_add_left (hα_mono ht ⟨hτ.le, le_rfl⟩ ht.2) (∫ s in (0 : ℝ)..t, β s * U s))
   obtain ⟨hV_ge, hV_bound⟩ := ODE.bihari_lasalle_add_integral hU_cont hU_nn hβ_cont hβ_nn
-    hc_pos zero_lt_one continuousOn_id monotoneOn_id (fun _ hr ↦ hr) hU_le_const
-    τ ⟨hτ.le, le_rfl⟩
+    hc_pos zero_lt_one continuousOn_id monotoneOn_id (fun _ hr ↦ hr) hU_le_const τ ⟨hτ.le, le_rfl⟩
   have hV_pos : 0 < α τ + ∫ s in (0 : ℝ)..τ, β s * id (U s) := hc_pos.trans_le hV_ge
   have hprim_V : ODE.bihariPrimitive id 1 (α τ + ∫ s in (0 : ℝ)..τ, β s * id (U s)) =
       Real.log (α τ + ∫ s in (0 : ℝ)..τ, β s * id (U s)) := by
@@ -946,20 +928,143 @@ theorem gronwall_classM_bound {z h : ℝ → ℝ} {F₁ F₂ : ℝ → ℝ → �
     Real.log_le_log_iff hV_pos (mul_pos hc_pos (Real.exp_pos _))] at hV_bound
   have hU_τ : U τ ≤ α τ * Real.exp (∫ s in (0 : ℝ)..τ, β s) :=
     (hU_le_const τ ⟨hτ.le, le_rfl⟩).trans hV_bound
-  have hβ_int : (∫ s in (0 : ℝ)..τ, β s) =
-      c₂ * ∫ s in (0 : ℝ)..τ, s ^ γ * (hF₁.lipWeight s + hF₂.lipWeight s) := by
+  have hβ_int : (∫ s in (0 : ℝ)..τ, β s) = c₂ * ∫ s in (0 : ℝ)..τ, s ^ γ * (N₁ s + N₂ s) := by
     rw [← intervalIntegral.integral_const_mul]
     exact intervalIntegral.integral_congr fun _ _ ↦ by dsimp only [β]; ring
   rw [hβ_int] at hU_τ
-  have hz_τ : z τ ≤ τ ^ γ * U τ := by
-    have hz_eq := hle τ hτ.le
-    dsimp only [U]
-    linarith
+  have hz_τ : z τ ≤ τ ^ γ * U τ := by have hz_eq := hle τ hτ.le; dsimp only [U]; linarith
   exact hz_τ.trans (mul_le_mul_of_nonneg_left hU_τ (Real.rpow_nonneg hτ.le γ))
 
-/-- Grönwall-type exponential bound for inequalities involving functions in class $M$ with
-nonnegative constants $c_1, c_3, c_4 \ge 0$ and $c_2 > 0$. -/
-theorem gronwall_classM_bound_nonneg {z h : ℝ → ℝ} {F₁ F₂ : ℝ → ℝ → ℝ} {γ c₁ c₂ c₃ c₄ : ℝ}
+/-- Grönwall-type exponential bound for class $M$ (Lemma 3.2, `kassim.tex:450-474`) with
+nonnegative constants $c_1, c_3, c_4 \ge 0$, $c_2 > 0$, and arbitrary continuous Lipschitz weights
+$N_1, N_2$ witnessing `InClassMWith F₁ N₁` and `InClassMWith F₂ N₂`. -/
+theorem gronwall_classM_bound_nonneg {z h : ℝ → ℝ} {F₁ F₂ : ℝ → ℝ → ℝ} {N₁ N₂ : ℝ → ℝ}
+    {γ c₁ c₂ c₃ c₄ : ℝ}
+    (hz_cont : ContinuousOn z (Ici 0)) (hz_nonneg : ∀ τ ≥ 0, 0 ≤ z τ)
+    (hh_cont : ContinuousOn h (Ici 0)) (hh_nonneg : ∀ τ ≥ 0, 0 ≤ h τ)
+    (hF₁ : InClassMWith F₁ N₁) (hF₂ : InClassMWith F₂ N₂)
+    (hF₁_int : ∀ T > 0, IntervalIntegrable (fun s ↦ F₁ s c₃) volume 0 T)
+    (hF₂_int : ∀ T > 0, IntervalIntegrable (fun s ↦ F₂ s c₄) volume 0 T)
+    (hγ : 0 < γ) (hc₁ : 0 ≤ c₁) (hc₂ : 0 < c₂) (hc₃ : 0 ≤ c₃) (hc₄ : 0 ≤ c₄)
+    (hle : ∀ τ ≥ 0, z τ ≤ c₁ * τ ^ γ +
+      c₂ * τ ^ γ * ∫ s in (0 : ℝ)..τ, (F₁ s (z s + c₃) + F₂ s (z s + c₄) + h s)) :
+    ∀ τ > 0, z τ ≤ τ ^ γ *
+      ((c₁ + c₂ * ∫ s in (0 : ℝ)..τ, (F₁ s c₃ + F₂ s c₄ + h s)) *
+        Real.exp (c₂ * ∫ s in (0 : ℝ)..τ, s ^ γ * (N₁ s + N₂ s))) := by
+  intro τ hτ
+  let I₀ : ℝ := ∫ s in (0 : ℝ)..τ, (F₁ s c₃ + F₂ s c₄ + h s)
+  let L₀ : ℝ := ∫ s in (0 : ℝ)..τ, (N₁ s + N₂ s)
+  let E₁ : ℝ := Real.exp (c₂ * ∫ s in (0 : ℝ)..τ, s ^ γ * (N₁ s + N₂ s))
+  have hh_int : IntervalIntegrable h volume 0 τ :=
+    ContinuousOn.intervalIntegrable
+      (by rw [uIcc_of_le hτ.le]; exact hh_cont.mono Icc_subset_Ici_self)
+  have hL_int : IntervalIntegrable (fun s ↦ N₁ s + N₂ s) volume 0 τ :=
+    ContinuousOn.intervalIntegrable (by
+      rw [uIcc_of_le hτ.le]
+      exact (hF₁.2.2.1.mono Icc_subset_Ici_self).add (hF₂.2.2.1.mono Icc_subset_Ici_self))
+  have hsum_c_int := ((hF₁_int τ hτ).add (hF₂_int τ hτ)).add hh_int
+  have hbound_eps : ∀ ε > 0, z τ ≤ τ ^ γ * ((c₁ + ε + c₂ * (I₀ + ε * L₀)) * E₁) := by
+    intro ε hε
+    have hF₁_eps : ∀ T > 0, IntervalIntegrable (fun s ↦ F₁ s (c₃ + ε)) volume 0 T :=
+      fun T hT ↦ hF₁.inClassM.intervalIntegrable_add_const hc₃ hε.le hT.le (hF₁_int T hT)
+    have hF₂_eps : ∀ T > 0, IntervalIntegrable (fun s ↦ F₂ s (c₄ + ε)) volume 0 T :=
+      fun T hT ↦ hF₂.inClassM.intervalIntegrable_add_const hc₄ hε.le hT.le (hF₂_int T hT)
+    have hle_eps : ∀ t ≥ 0, z t ≤ (c₁ + ε) * t ^ γ + c₂ * t ^ γ *
+        ∫ s in (0 : ℝ)..t, (F₁ s (z s + (c₃ + ε)) + F₂ s (z s + (c₄ + ε)) + h s) := by
+      intro t ht
+      have hc1_le : c₁ * t ^ γ ≤ (c₁ + ε) * t ^ γ :=
+        mul_le_mul_of_nonneg_right (by linarith) (Real.rpow_nonneg ht γ)
+      rcases ht.eq_or_lt with rfl | ht_pos
+      · have hz0 : z 0 ≤ c₁ * 0 ^ γ := by simpa using hle 0 le_rfl
+        simpa using hz0.trans hc1_le
+      have hF₁_t0 :=
+        hF₁.inClassM.intervalIntegrable_zero_of_intervalIntegrable hc₃ ht (hF₁_int t ht_pos)
+      have hF₂_t0 :=
+        hF₂.inClassM.intervalIntegrable_zero_of_intervalIntegrable hc₄ ht (hF₂_int t ht_pos)
+      have hh_t : IntervalIntegrable h volume 0 t :=
+        ContinuousOn.intervalIntegrable
+          (by rw [uIcc_of_le ht]; exact hh_cont.mono Icc_subset_Ici_self)
+      have hz_cc : ContinuousOn z (Icc 0 t) := hz_cont.mono Icc_subset_Ici_self
+      have hint_t1 := ((hF₁.inClassM.intervalIntegrable_comp ht (hz_cc.add continuousOn_const)
+        (fun s hs ↦ add_nonneg (hz_nonneg s hs.1) hc₃) hF₁_t0).add
+        (hF₂.inClassM.intervalIntegrable_comp ht (hz_cc.add continuousOn_const)
+          (fun s hs ↦ add_nonneg (hz_nonneg s hs.1) hc₄) hF₂_t0)).add hh_t
+      have hint_t2 := ((hF₁.inClassM.intervalIntegrable_comp ht (hz_cc.add continuousOn_const)
+        (fun s hs ↦ add_nonneg (hz_nonneg s hs.1) (add_nonneg hc₃ hε.le)) hF₁_t0).add
+        (hF₂.inClassM.intervalIntegrable_comp ht (hz_cc.add continuousOn_const)
+          (fun s hs ↦ add_nonneg (hz_nonneg s hs.1) (add_nonneg hc₄ hε.le)) hF₂_t0)).add hh_t
+      have hint_mono :
+          (∫ s in (0 : ℝ)..t, (F₁ s (z s + c₃) + F₂ s (z s + c₄) + h s)) ≤
+            ∫ s in (0 : ℝ)..t, (F₁ s (z s + (c₃ + ε)) + F₂ s (z s + (c₄ + ε)) + h s) := by
+        rw [intervalIntegral.integral_of_le ht, intervalIntegral.integral_of_le ht,
+          integral_Ioc_eq_integral_Ioo, integral_Ioc_eq_integral_Ioo]
+        refine setIntegral_mono_on
+          ((intervalIntegrable_iff_integrableOn_Ioo_of_le ht).mp hint_t1)
+          ((intervalIntegrable_iff_integrableOn_Ioo_of_le ht).mp hint_t2)
+          measurableSet_Ioo fun s hs ↦ ?_
+        have h1 := hF₁.inClassM.mono_right hs.1 (add_nonneg (hz_nonneg s hs.1.le) hc₃)
+          ((le_add_of_nonneg_right hε.le).trans_eq (add_assoc (z s) c₃ ε))
+        have h2 := hF₂.inClassM.mono_right hs.1 (add_nonneg (hz_nonneg s hs.1.le) hc₄)
+          ((le_add_of_nonneg_right hε.le).trans_eq (add_assoc (z s) c₄ ε))
+        linarith
+      have hmul_int :=
+        mul_le_mul_of_nonneg_left hint_mono (mul_nonneg hc₂.le (Real.rpow_nonneg ht γ))
+      linarith [hle t ht]
+    have hgron := gronwall_classM_bound hz_cont hz_nonneg hh_cont hh_nonneg hF₁ hF₂
+      hF₁_eps hF₂_eps hγ (by linarith) hc₂ (by linarith) (by linarith) hle_eps τ hτ
+    have hint_eps_le :
+        (∫ s in (0 : ℝ)..τ, (F₁ s (c₃ + ε) + F₂ s (c₄ + ε) + h s)) ≤ I₀ + ε * L₀ := by
+      have hm : (∫ s in (0 : ℝ)..τ, (F₁ s (c₃ + ε) + F₂ s (c₄ + ε) + h s)) ≤
+          ∫ s in (0 : ℝ)..τ, ((F₁ s c₃ + F₂ s c₄ + h s) + ε * (N₁ s + N₂ s)) := by
+        rw [intervalIntegral.integral_of_le hτ.le, intervalIntegral.integral_of_le hτ.le,
+          integral_Ioc_eq_integral_Ioo, integral_Ioc_eq_integral_Ioo]
+        refine setIntegral_mono_on
+          ((intervalIntegrable_iff_integrableOn_Ioo_of_le hτ.le).mp
+            (((hF₁_eps τ hτ).add (hF₂_eps τ hτ)).add hh_int))
+          ((intervalIntegrable_iff_integrableOn_Ioo_of_le hτ.le).mp
+            (hsum_c_int.add (hL_int.const_mul ε)))
+          measurableSet_Ioo fun s hs ↦ ?_
+        have h1 := (hF₁.2.2.2 s hs.1 c₃ (c₃ + ε) hc₃ (by linarith)).2
+        have h2 := (hF₂.2.2.2 s hs.1 c₄ (c₄ + ε) hc₄ (by linarith)).2
+        rw [add_sub_cancel_left] at h1 h2; linarith
+      rwa [intervalIntegral.integral_add hsum_c_int (hL_int.const_mul ε),
+        intervalIntegral.integral_const_mul] at hm
+    have hcoeff_le : c₁ + ε + c₂ * ∫ s in (0 : ℝ)..τ, (F₁ s (c₃ + ε) + F₂ s (c₄ + ε) + h s) ≤
+        c₁ + ε + c₂ * (I₀ + ε * L₀) := by linarith [mul_le_mul_of_nonneg_left hint_eps_le hc₂.le]
+    exact hgron.trans (mul_le_mul_of_nonneg_left
+      (mul_le_mul_of_nonneg_right hcoeff_le (Real.exp_pos _).le) (Real.rpow_nonneg hτ.le γ))
+  have hlim : Tendsto (fun ε : ℝ ↦ τ ^ γ * ((c₁ + ε + c₂ * (I₀ + ε * L₀)) * E₁))
+      (𝓝[>] 0) (𝓝 (τ ^ γ * ((c₁ + c₂ * I₀) * E₁))) := by
+    have h_aff : Tendsto (fun ε : ℝ ↦ τ ^ γ * ((c₁ + ε + c₂ * (I₀ + ε * L₀)) * E₁))
+        (𝓝 0) (𝓝 (τ ^ γ * ((c₁ + 0 + c₂ * (I₀ + 0 * L₀)) * E₁))) :=
+      (((tendsto_const_nhds.add tendsto_id).add
+        (tendsto_const_nhds.mul (tendsto_const_nhds.add (tendsto_id.mul tendsto_const_nhds)))).mul
+        tendsto_const_nhds).const_mul (τ ^ γ)
+    simpa only [add_zero, zero_mul] using h_aff.mono_left nhdsWithin_le_nhds
+  exact ge_of_tendsto hlim (eventually_nhdsWithin_of_forall hbound_eps)
+
+/-- Grönwall-type exponential bound specialized to the chosen weights `InClassM.lipWeight`
+(Lemma 3.2, `kassim.tex:450-474`). -/
+theorem gronwall_classM_bound_lipWeight {z h : ℝ → ℝ} {F₁ F₂ : ℝ → ℝ → ℝ} {γ c₁ c₂ c₃ c₄ : ℝ}
+    (hz_cont : ContinuousOn z (Ici 0)) (hz_nonneg : ∀ τ ≥ 0, 0 ≤ z τ)
+    (hh_cont : ContinuousOn h (Ici 0)) (hh_nonneg : ∀ τ ≥ 0, 0 ≤ h τ)
+    (hF₁ : InClassM F₁) (hF₂ : InClassM F₂)
+    (hF₁_int : ∀ T > 0, IntervalIntegrable (fun s ↦ F₁ s c₃) volume 0 T)
+    (hF₂_int : ∀ T > 0, IntervalIntegrable (fun s ↦ F₂ s c₄) volume 0 T)
+    (hγ : 0 < γ) (hc₁ : 0 < c₁) (hc₂ : 0 < c₂) (hc₃ : 0 < c₃) (hc₄ : 0 < c₄)
+    (hle : ∀ τ ≥ 0, z τ ≤ c₁ * τ ^ γ +
+      c₂ * τ ^ γ * ∫ s in (0 : ℝ)..τ, (F₁ s (z s + c₃) + F₂ s (z s + c₄) + h s)) :
+    ∀ τ > 0, z τ ≤ τ ^ γ *
+      ((c₁ + c₂ * ∫ s in (0 : ℝ)..τ, (F₁ s c₃ + F₂ s c₄ + h s)) *
+        Real.exp (c₂ * ∫ s in (0 : ℝ)..τ, s ^ γ * (hF₁.lipWeight s + hF₂.lipWeight s))) :=
+  gronwall_classM_bound hz_cont hz_nonneg hh_cont hh_nonneg
+    hF₁.inClassMWith_lipWeight hF₂.inClassMWith_lipWeight hF₁_int hF₂_int
+    hγ hc₁ hc₂ hc₃ hc₄ hle
+
+/-- Nonnegative-constant Grönwall-type bound specialized to `InClassM.lipWeight`
+(Lemma 3.2, `kassim.tex:450-474`). -/
+theorem gronwall_classM_bound_nonneg_lipWeight {z h : ℝ → ℝ} {F₁ F₂ : ℝ → ℝ → ℝ}
+    {γ c₁ c₂ c₃ c₄ : ℝ}
     (hz_cont : ContinuousOn z (Ici 0)) (hz_nonneg : ∀ τ ≥ 0, 0 ≤ z τ)
     (hh_cont : ContinuousOn h (Ici 0)) (hh_nonneg : ∀ τ ≥ 0, 0 ≤ h τ)
     (hF₁ : InClassM F₁) (hF₂ : InClassM F₂)
@@ -970,113 +1075,10 @@ theorem gronwall_classM_bound_nonneg {z h : ℝ → ℝ} {F₁ F₂ : ℝ → �
       c₂ * τ ^ γ * ∫ s in (0 : ℝ)..τ, (F₁ s (z s + c₃) + F₂ s (z s + c₄) + h s)) :
     ∀ τ > 0, z τ ≤ τ ^ γ *
       ((c₁ + c₂ * ∫ s in (0 : ℝ)..τ, (F₁ s c₃ + F₂ s c₄ + h s)) *
-        Real.exp (c₂ * ∫ s in (0 : ℝ)..τ, s ^ γ * (hF₁.lipWeight s + hF₂.lipWeight s))) := by
-  intro τ hτ
-  let I₀ : ℝ := ∫ s in (0 : ℝ)..τ, (F₁ s c₃ + F₂ s c₄ + h s)
-  let L₀ : ℝ := ∫ s in (0 : ℝ)..τ, (hF₁.lipWeight s + hF₂.lipWeight s)
-  let E₁ : ℝ := Real.exp (c₂ * ∫ s in (0 : ℝ)..τ, s ^ γ * (hF₁.lipWeight s + hF₂.lipWeight s))
-  have hh_int : IntervalIntegrable h volume 0 τ :=
-    ContinuousOn.intervalIntegrable
-      (by rw [uIcc_of_le hτ.le]; exact hh_cont.mono Icc_subset_Ici_self)
-  have hL_int : IntervalIntegrable (fun s ↦ hF₁.lipWeight s + hF₂.lipWeight s) volume 0 τ :=
-    ContinuousOn.intervalIntegrable (by
-      rw [uIcc_of_le hτ.le]
-      exact ((continuousOn_lipWeight hF₁).mono Icc_subset_Ici_self).add
-        ((continuousOn_lipWeight hF₂).mono Icc_subset_Ici_self))
-  have hsum_c_int : IntervalIntegrable (fun s ↦ F₁ s c₃ + F₂ s c₄ + h s) volume 0 τ :=
-    ((hF₁_int τ hτ).add (hF₂_int τ hτ)).add hh_int
-  have hbound_eps : ∀ ε > 0, z τ ≤ τ ^ γ * ((c₁ + ε + c₂ * (I₀ + ε * L₀)) * E₁) := by
-    intro ε hε
-    have hF₁_eps : ∀ T > 0, IntervalIntegrable (fun s ↦ F₁ s (c₃ + ε)) volume 0 T :=
-      fun T hT ↦ hF₁.intervalIntegrable_add_const hc₃ hε.le hT.le (hF₁_int T hT)
-    have hF₂_eps : ∀ T > 0, IntervalIntegrable (fun s ↦ F₂ s (c₄ + ε)) volume 0 T :=
-      fun T hT ↦ hF₂.intervalIntegrable_add_const hc₄ hε.le hT.le (hF₂_int T hT)
-    have hle_eps : ∀ t ≥ 0, z t ≤ (c₁ + ε) * t ^ γ +
-        c₂ * t ^ γ * ∫ s in (0 : ℝ)..t, (F₁ s (z s + (c₃ + ε)) + F₂ s (z s + (c₄ + ε)) + h s) := by
-      intro t ht
-      have hc1_le : c₁ * t ^ γ ≤ (c₁ + ε) * t ^ γ :=
-        mul_le_mul_of_nonneg_right (by linarith) (Real.rpow_nonneg ht γ)
-      rcases ht.eq_or_lt with rfl | ht_pos
-      · have hz0 : z 0 ≤ c₁ * 0 ^ γ := by simpa using hle 0 le_rfl
-        simpa using hz0.trans hc1_le
-      have hF₁_t0 : IntervalIntegrable (fun s ↦ F₁ s 0) volume 0 t :=
-        hF₁.intervalIntegrable_zero_of_intervalIntegrable hc₃ ht (hF₁_int t ht_pos)
-      have hF₂_t0 : IntervalIntegrable (fun s ↦ F₂ s 0) volume 0 t :=
-        hF₂.intervalIntegrable_zero_of_intervalIntegrable hc₄ ht (hF₂_int t ht_pos)
-      have hh_t : IntervalIntegrable h volume 0 t :=
-        ContinuousOn.intervalIntegrable
-          (by rw [uIcc_of_le ht]; exact hh_cont.mono Icc_subset_Ici_self)
-      have hz_cc : ContinuousOn z (Icc 0 t) := hz_cont.mono Icc_subset_Ici_self
-      have hint_t1 :
-          IntervalIntegrable (fun s ↦ F₁ s (z s + c₃) + F₂ s (z s + c₄) + h s) volume 0 t :=
-        ((hF₁.intervalIntegrable_comp ht (hz_cc.add continuousOn_const)
-          (fun s hs ↦ add_nonneg (hz_nonneg s hs.1) hc₃) hF₁_t0).add
-          (hF₂.intervalIntegrable_comp ht (hz_cc.add continuousOn_const)
-            (fun s hs ↦ add_nonneg (hz_nonneg s hs.1) hc₄) hF₂_t0)).add hh_t
-      have hint_t2 : IntervalIntegrable
-          (fun s ↦ F₁ s (z s + (c₃ + ε)) + F₂ s (z s + (c₄ + ε)) + h s) volume 0 t :=
-        ((hF₁.intervalIntegrable_comp ht (hz_cc.add continuousOn_const)
-          (fun s hs ↦ add_nonneg (hz_nonneg s hs.1) (add_nonneg hc₃ hε.le)) hF₁_t0).add
-          (hF₂.intervalIntegrable_comp ht (hz_cc.add continuousOn_const)
-            (fun s hs ↦ add_nonneg (hz_nonneg s hs.1) (add_nonneg hc₄ hε.le)) hF₂_t0)).add hh_t
-      have hint_mono :
-          (∫ s in (0 : ℝ)..t, (F₁ s (z s + c₃) + F₂ s (z s + c₄) + h s)) ≤
-            ∫ s in (0 : ℝ)..t, (F₁ s (z s + (c₃ + ε)) + F₂ s (z s + (c₄ + ε)) + h s) := by
-        rw [intervalIntegral.integral_of_le ht, intervalIntegral.integral_of_le ht,
-          integral_Ioc_eq_integral_Ioo, integral_Ioc_eq_integral_Ioo]
-        refine setIntegral_mono_on
-          ((intervalIntegrable_iff_integrableOn_Ioo_of_le ht).mp hint_t1)
-          ((intervalIntegrable_iff_integrableOn_Ioo_of_le ht).mp hint_t2)
-          measurableSet_Ioo fun s hs ↦ ?_
-        have h1 := hF₁.mono_right hs.1 (add_nonneg (hz_nonneg s hs.1.le) hc₃)
-          ((le_add_of_nonneg_right hε.le).trans_eq (add_assoc (z s) c₃ ε))
-        have h2 := hF₂.mono_right hs.1 (add_nonneg (hz_nonneg s hs.1.le) hc₄)
-          ((le_add_of_nonneg_right hε.le).trans_eq (add_assoc (z s) c₄ ε))
-        linarith
-      have hmul_int := mul_le_mul_of_nonneg_left hint_mono
-        (mul_nonneg hc₂.le (Real.rpow_nonneg ht γ))
-      linarith [hle t ht]
-    have hgron := gronwall_classM_bound hz_cont hz_nonneg hh_cont hh_nonneg hF₁ hF₂
-      hF₁_eps hF₂_eps hγ (by linarith) hc₂ (by linarith) (by linarith) hle_eps τ hτ
-    have hint_eps_le :
-        (∫ s in (0 : ℝ)..τ, (F₁ s (c₃ + ε) + F₂ s (c₄ + ε) + h s)) ≤ I₀ + ε * L₀ := by
-      have hcomb_int : IntervalIntegrable
-          (fun s ↦ (F₁ s c₃ + F₂ s c₄ + h s) + ε * (hF₁.lipWeight s + hF₂.lipWeight s))
-          volume 0 τ :=
-        hsum_c_int.add (hL_int.const_mul ε)
-      have hint_sum_eps :
-          IntervalIntegrable (fun s ↦ F₁ s (c₃ + ε) + F₂ s (c₄ + ε) + h s) volume 0 τ :=
-        ((hF₁_eps τ hτ).add (hF₂_eps τ hτ)).add hh_int
-      have hm : (∫ s in (0 : ℝ)..τ, (F₁ s (c₃ + ε) + F₂ s (c₄ + ε) + h s)) ≤
-          ∫ s in (0 : ℝ)..τ,
-            ((F₁ s c₃ + F₂ s c₄ + h s) + ε * (hF₁.lipWeight s + hF₂.lipWeight s)) := by
-        rw [intervalIntegral.integral_of_le hτ.le, intervalIntegral.integral_of_le hτ.le,
-          integral_Ioc_eq_integral_Ioo, integral_Ioc_eq_integral_Ioo]
-        refine setIntegral_mono_on
-          ((intervalIntegrable_iff_integrableOn_Ioo_of_le hτ.le).mp hint_sum_eps)
-          ((intervalIntegrable_iff_integrableOn_Ioo_of_le hτ.le).mp hcomb_int)
-          measurableSet_Ioo fun s hs ↦ ?_
-        have h1 := (lipWeight_spec hF₁ s hs.1 c₃ (c₃ + ε) hc₃ (by linarith)).2
-        have h2 := (lipWeight_spec hF₂ s hs.1 c₄ (c₄ + ε) hc₄ (by linarith)).2
-        rw [add_sub_cancel_left] at h1 h2
-        linarith
-      rw [intervalIntegral.integral_add hsum_c_int (hL_int.const_mul ε),
-        intervalIntegral.integral_const_mul] at hm
-      exact hm
-    have hcoeff_le : c₁ + ε + c₂ * ∫ s in (0 : ℝ)..τ, (F₁ s (c₃ + ε) + F₂ s (c₄ + ε) + h s) ≤
-        c₁ + ε + c₂ * (I₀ + ε * L₀) := by
-      linarith [mul_le_mul_of_nonneg_left hint_eps_le hc₂.le]
-    exact hgron.trans (mul_le_mul_of_nonneg_left
-      (mul_le_mul_of_nonneg_right hcoeff_le (Real.exp_pos _).le) (Real.rpow_nonneg hτ.le γ))
-  have hlim : Tendsto (fun ε : ℝ ↦ τ ^ γ * ((c₁ + ε + c₂ * (I₀ + ε * L₀)) * E₁))
-      (𝓝[>] 0) (𝓝 (τ ^ γ * ((c₁ + c₂ * I₀) * E₁))) := by
-    have h_aff : Tendsto (fun ε : ℝ ↦ τ ^ γ * ((c₁ + ε + c₂ * (I₀ + ε * L₀)) * E₁))
-        (𝓝 0) (𝓝 (τ ^ γ * ((c₁ + 0 + c₂ * (I₀ + 0 * L₀)) * E₁))) :=
-      (((tendsto_const_nhds.add tendsto_id).add
-        (tendsto_const_nhds.mul (tendsto_const_nhds.add
-          (tendsto_id.mul tendsto_const_nhds)))).mul tendsto_const_nhds).const_mul (τ ^ γ)
-    simpa only [add_zero, zero_mul] using h_aff.mono_left nhdsWithin_le_nhds
-  exact ge_of_tendsto hlim (eventually_nhdsWithin_of_forall hbound_eps)
+        Real.exp (c₂ * ∫ s in (0 : ℝ)..τ, s ^ γ * (hF₁.lipWeight s + hF₂.lipWeight s))) :=
+  gronwall_classM_bound_nonneg hz_cont hz_nonneg hh_cont hh_nonneg
+    hF₁.inClassMWith_lipWeight hF₂.inClassMWith_lipWeight hF₁_int hF₂_int
+    hγ hc₁ hc₂ hc₃ hc₄ hle
 
 end GronwallClassM
 
@@ -1085,7 +1087,7 @@ end GronwallClassM
 section HolderEquivalence
 
 /-- Equivalence $p(\alpha - 1) + 1 > 0 \iff q\alpha > 1$ for Hölder conjugate exponents
-$1 / p + 1 / q = 1$ with $p, q > 1$ and $\alpha > 0$. -/
+$1 / p + 1 / q = 1$ with $p, q > 1$ and $\alpha > 0$ (Remark 3.3, `kassim.tex:476-479`). -/
 theorem holderConjugate_mul_sub_one_add_one_pos_iff {p q α : ℝ}
     (hp : 1 < p) (hq : 1 < q) (hpq : 1 / p + 1 / q = 1) (hα : 0 < α) :
     0 < p * (α - 1) + 1 ↔ 1 < q * α := by
@@ -1125,9 +1127,9 @@ private lemma memLp_of_integrable_norm_rpow {α : Type*} [MeasurableSpace α] {�
     simpa only [ENNReal.toReal_ofReal hp.le] using hf_int
   exact (memLp_norm_rpow_iff hf_meas hq0 ENNReal.ofReal_ne_top).mp h1
 
-/-- Sharp repaired Hölder–Beta integral inequality: for conjugate exponents `1 / p + 1 / r = 1`
-with `r > 1`, parameters `υ > 1 / r` and `λ + 1 > 1 / r`, nonnegative continuous `g` on `[0, ∞)`,
-and `τ > 0`,
+/-- Sharp repaired Hölder–Beta integral inequality (Lemma 3.4, `kassim.tex:481-495`): for conjugate
+exponents `1 / p + 1 / r = 1` with `r > 1`, parameters `υ > 1 / r` and `λ + 1 > 1 / r`, nonnegative
+continuous `g` on `[0, ∞)`, and `τ > 0`,
 `∫ 0..τ (τ - s)^(υ - 1) s^λ g(s) ds ≤ K_{p(υ - 1) + 1, pλ}^(1 / p) τ^(υ + λ - 1 / r)
   (∫ 0..τ g(s)^r ds)^(1 / r)`. -/
 theorem integral_sub_rpow_mul_rpow_mul_le {υ lam r p τ : ℝ} {g : ℝ → ℝ}
@@ -1327,12 +1329,11 @@ private lemma omega_prod_props {φ₁ φ₂ : ℝ → ℝ} {q : ℝ} (hq : 1 < q
       (Real.rpow_pos_of_pos (hφ₂_pos _ hrp) _)
   exact ⟨hω_cont, hω_mono, hω_pos⟩
 
-/-- Sharp repaired nonlinear Bihari-type power inequality (local image form): if
+/-- Sharp repaired nonlinear Bihari-type power inequality
+(local image form, Lemma 3.5, `kassim.tex:497-518`): if
 $z(s) \le K_1 + K_2 \bigl(\int_0^s h(r)^q \varphi_1(z(r))^q
-\varphi_2(z(r))^q\,\mathrm{d}r\bigr)^{1/q}$
-for $s > 0$ with $q > 1$ and $K_1 > 0$, and
-$E(2^{q - 1} K_1^q) + 2^{q - 1} K_2^q \int_0^\tau h(s)^q\,\mathrm{d}s \in E((0, \infty))$,
-then
+\varphi_2(z(r))^q\,\mathrm{d}r\bigr)^{1/q}$ for $s > 0$ with $q > 1$ and $K_1 > 0$, and
+$E(2^{q - 1} K_1^q) + 2^{q - 1} K_2^q \int_0^\tau h(s)^q\,\mathrm{d}s \in E((0, \infty))$, then
 $z(\tau) \le \bigl[E^{-1}\bigl(E(2^{q - 1} K_1^q) +
 2^{q - 1} K_2^q \int_0^\tau h(s)^q\,\mathrm{d}s\bigr)\bigr]^{1/q}$. -/
 theorem bihari_rpow_prod_bound {h z φ₁ φ₂ : ℝ → ℝ} {q K₁ K₂ ξ₀ τ : ℝ}
@@ -1441,10 +1442,11 @@ theorem bihari_rpow_prod_bound {h z φ₁ φ₂ : ℝ → ℝ} {q K₁ K₂ ξ�
   dsimp only [u] at h1
   rwa [← Real.rpow_mul (hz_nonneg τ hτ.le), mul_one_div_cancel hq_pos.ne', Real.rpow_one] at h1
 
-/-- Sharp repaired nonlinear Bihari-type power inequality (global non-explosion form): if
-$z(s) \le K_1 + K_2 \bigl(\int_0^s h(r)^q \varphi_1(z(r))^q
-\varphi_2(z(r))^q\,\mathrm{d}r\bigr)^{1/q}$
-for $s > 0$ with $q > 1$ and $K_1 > 0$, and $E(\xi) \to +\infty$ as $\xi \to +\infty$, then
+/-- Sharp repaired nonlinear Bihari-type power inequality
+(global non-explosion form, Lemma 3.5, `kassim.tex:497-518`):
+if $z(s) \le K_1 + K_2 \bigl(\int_0^s h(r)^q \varphi_1(z(r))^q
+\varphi_2(z(r))^q\,\mathrm{d}r\bigr)^{1/q}$ for $s > 0$ with $q > 1$ and $K_1 > 0$, and
+$E(\xi) \to +\infty$ as $\xi \to +\infty$, then
 $z(\tau) \le \bigl[E^{-1}\bigl(E(2^{q - 1} K_1^q) +
 2^{q - 1} K_2^q \int_0^\tau h(s)^q\,\mathrm{d}s\bigr)\bigr]^{1/q}$. -/
 theorem bihari_rpow_prod_bound_of_tendsto {h z φ₁ φ₂ : ℝ → ℝ} {q K₁ K₂ ξ₀ τ : ℝ}

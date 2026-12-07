@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mingwang Zhao, "Relations among Open-loop
    Control Ability, Control Strategy Space and Closed-loop Performance for Linear Discrte-time
-   Systems", arXiv:2004.05619 (v1), https://arxiv.org/abs/2004.05619v1. Original paper copyright
+   Systems", arXiv:2004.05619 (v3), https://arxiv.org/abs/2004.05619v3. Original paper copyright
    (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.Topology.Algebra.Module.Basic
 
 This module formalizes Section 5 of Mingwang Zhao, *"Relations among Open-loop Control Ability,
 Control Strategy Space and Closed-loop Performance for Linear Discrte-time Systems"*
-(`arXiv:2004.05619v1`):
+(`arXiv:2004.05619v3`):
 
 1. **Property 3 (`pr:p0303`, `eq:a0227`, `paper03v3.tex:393–400`)**:
    If $x_0 \in R(N) \setminus R(N-1)$, the minimum control time (fewest control sampling steps)

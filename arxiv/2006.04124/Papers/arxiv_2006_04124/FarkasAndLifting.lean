@@ -61,7 +61,7 @@ Complexity of Branching Proofs"* (`arXiv:2006.04124v1`):
   - Section 4, Lemma 4.1: `cgCutList_lift`.
 -/
 
-@[expose] public section
+public section
 
 open scoped Matrix
 
@@ -73,7 +73,7 @@ section GeneralizedFarkas
 
 /-- The polyhedron $\{x \in \mathbb{R}^n : A x \le b\}$ defined by $A \in \mathbb{R}^{m \times n}$
 and $b \in \mathbb{R}^m$. -/
-def polyhedronSet {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (b : Fin m → ℝ) :
+@[expose] def polyhedronSet {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (b : Fin m → ℝ) :
     Set (Fin n → ℝ) :=
   {x | A *ᵥ x ≤ b}
 
@@ -108,10 +108,11 @@ lemma convex_polyhedronSet {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (b : Fin
   rw [polyhedronSet_eq_halfspacePolyhedron]
   exact A.convex_halfspacePolyhedron b
 
-/-- A generalized Farkas certificate $\lambda \in \mathbb{R}^m_{\ge 0}$ certifying that
+/-- Definition 2.10: a generalized Farkas certificate
+$\lambda \in \mathbb{R}^m_{\ge 0}$ certifying that
 $K \cap \{x \in \mathbb{R}^n : A x \le b\} = \emptyset$ via $\lambda \ge 0$ and
 $\lambda^\top (A x - b) > 0$ for all $x \in K$. -/
-def IsGenFarkasCert {m n : ℕ} (K : Set (Fin n → ℝ)) (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] def IsGenFarkasCert {m n : ℕ} (K : Set (Fin n → ℝ)) (A : Matrix (Fin m) (Fin n) ℝ)
     (b : Fin m → ℝ) (lam : Fin m → ℝ) : Prop :=
   (∀ i, 0 ≤ lam i) ∧ ∀ x ∈ K, 0 < lam ⬝ᵥ (A *ᵥ x - b)
 
@@ -213,9 +214,9 @@ theorem exists_sparse_isGenFarkasCert {m n : ℕ} {K : Set (Fin n → ℝ)}
       _ = k := Finset.card_fin k
       _ ≤ n + 1 := hfinrank ▸ hk_le
 
-/-- Characterization of empty intersection between a compact convex set $K \subseteq \mathbb{R}^n$
-and a polyhedron $\{x \in \mathbb{R}^n : A x \le b\}$ via sparse generalized Farkas certificates
-with at most $n + 1$ nonzero multipliers. -/
+/-- Lemma 2.11: characterization of empty intersection between a compact
+convex set $K \subseteq \mathbb{R}^n$ and a polyhedron $\{x \in \mathbb{R}^n : A x \le b\}$ via
+sparse generalized Farkas certificates with at most $n + 1$ nonzero multipliers. -/
 theorem exists_isGenFarkasCert_iff {m n : ℕ} {K : Set (Fin n → ℝ)}
     (hK_cpt : IsCompact K) (hK_conv : Convex ℝ K)
     (A : Matrix (Fin m) (Fin n) ℝ) (b : Fin m → ℝ) :
@@ -270,7 +271,7 @@ end GeneralizedFarkas
 section NearbyPolyhedra
 
 /-- The perturbed polyhedron $P_\varepsilon = \{x \in \mathbb{R}^n : A x \le b + \varepsilon\}$. -/
-def perturbedPolyhedron {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ)
+@[expose] def perturbedPolyhedron {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ)
     (b eps : Fin m → ℝ) : Set (Fin n → ℝ) :=
   {x | A *ᵥ x ≤ b + eps}
 
@@ -287,11 +288,11 @@ lemma mem_perturbedPolyhedron_iff {m n : ℕ} {A : Matrix (Fin m) (Fin n) ℝ}
     x ∈ perturbedPolyhedron A b eps ↔ A *ᵥ x ≤ b + eps :=
   Iff.rfl
 
-/-- Nearby polyhedra Farkas lemma: if $K \subseteq \mathbb{R}^n$ is compact and convex and
-disjoint from $\{x : A x \le b\}$, then for any $\varepsilon \in \mathbb{R}^m$, either
-$K \cap P_\varepsilon = \emptyset$ or there exists $j$ with $\varepsilon_j > 0$ such that
-strengthening constraint $j$ to $b_j + \varepsilon_j - (n + 1)\varepsilon_j$ makes the
-intersection with $K$ empty. -/
+/-- Lemma 2.12: nearby polyhedra Farkas lemma: if
+$K \subseteq \mathbb{R}^n$ is compact and convex and disjoint from $\{x : A x \le b\}$, then for
+any $\varepsilon \in \mathbb{R}^m$, either $K \cap P_\varepsilon = \emptyset$ or there exists $j$
+with $\varepsilon_j > 0$ such that strengthening constraint $j$ to
+$b_j + \varepsilon_j - (n + 1)\varepsilon_j$ makes the intersection with $K$ empty. -/
 theorem exists_perturbedPolyhedron_inter_eq_empty {m n : ℕ} {K : Set (Fin n → ℝ)}
     (hK_cpt : IsCompact K) (hK_conv : Convex ℝ K)
     (A : Matrix (Fin m) (Fin n) ℝ) (b : Fin m → ℝ)
@@ -415,9 +416,10 @@ lemma continuous_supportFun {n : ℕ} {K : Set (Fin n → ℝ)}
     nlinarith
   exact (hlip v u).trans_lt (h1.trans_lt h2)
 
-/-- Support-face limit lemma: for a nonempty compact set $K \subseteq \mathbb{R}^n$ and a
-convergent sequence $a_i \to a_\infty$, the maximizing faces $F_K(a_i)$ eventually enter every
-$\ell_1$-neighborhood $F_K(a_\infty) + \varepsilon \mathbb{B}_1^n$. -/
+/-- Lemma 2.15: support-face limit lemma: for a nonempty compact set
+$K \subseteq \mathbb{R}^n$ and a convergent sequence $a_i \to a_\infty$, the maximizing faces
+$F_K(a_i)$ eventually enter every $\ell_1$-neighborhood
+$F_K(a_\infty) + \varepsilon \mathbb{B}_1^n$. -/
 theorem tendsto_supportFace_l1Ball {n : ℕ} {K : Set (Fin n → ℝ)}
     (hK_ne : K.Nonempty) (hK_cpt : IsCompact K)
     (aSeq : ℕ → Fin n → ℝ) (aLim : Fin n → ℝ)
@@ -499,11 +501,11 @@ private lemma supportFace_smul_pos {n : ℕ} {K : Set (Fin n → ℝ)}
   simp only [mem_supportFace_iff, smul_dotProduct, smul_eq_mul, hsup, mul_eq_mul_left_iff,
     ht.ne', or_false]
 
-/-- Lifting a single Chvátal–Gomory cut from a rational supporting face: if
-$K \subseteq \mathbb{R}^n$ is nonempty and compact, $c \in \mathbb{Z}^n$ has integer support
-value $h_K(c) \in \mathbb{Z}$, and $F = F_K(c)$, then for every $a \in \mathbb{Z}^n$, all
-sufficiently large shifts $a + i c$ induce the same Chvátal–Gomory halfspace on $H^=_K(c)$ as $a$
-induces on $F$. -/
+/-- Lemma 2.14: lifting a single Chvátal–Gomory cut from a rational
+supporting face: if $K \subseteq \mathbb{R}^n$ is nonempty and compact, $c \in \mathbb{Z}^n$ has
+integer support value $h_K(c) \in \mathbb{Z}$, and $F = F_K(c)$, then for every
+$a \in \mathbb{Z}^n$, all sufficiently large shifts $a + i c$ induce the same Chvátal–Gomory
+halfspace on $H^=_K(c)$ as $a$ induces on $F$. -/
 theorem cgHalfspace_lift {n : ℕ} {K : Set (Fin n → ℝ)}
     (hK_ne : K.Nonempty) (hK_cpt : IsCompact K)
     (c : Fin n → ℤ) (hc_int : ∃ k : ℤ, supportFun K (intToReal c) = (k : ℝ))
@@ -613,11 +615,12 @@ private lemma zipWith_intCast_cons {α γ : Type*} (f : α → ℤ → γ)
       f a (n : ℤ) :: List.zipWith f rest ((ns : List ℕ) : List ℤ) :=
   rfl
 
-/-- Lifting a sequence of Chvátal–Gomory cuts from a rational supporting face: if
-$K \subseteq \mathbb{R}^n$ is nonempty and compact, $c \in \mathbb{Z}^n$ has integer support
-value $h_K(c) \in \mathbb{Z}$, and $F = F_K(c)$, then any finite list $\mathcal{L}$ of integer
-cut directions on $F$ lifts to a same-length list of shifts $a_r + m_r c$ on $K$ whose cut
-intersection with $H^=_K(c)$ equals $\mathrm{CG}(F, \mathcal{L})$. -/
+/-- Lemma 4.1: lifting a sequence of Chvátal–Gomory cuts from a
+rational supporting face: if $K \subseteq \mathbb{R}^n$ is nonempty and compact,
+$c \in \mathbb{Z}^n$ has integer support value $h_K(c) \in \mathbb{Z}$, and $F = F_K(c)$, then
+any finite list $\mathcal{L}$ of integer cut directions on $F$ lifts to a same-length list of
+shifts $a_r + m_r c$ on $K$ whose cut intersection with $H^=_K(c)$ equals
+$\mathrm{CG}(F, \mathcal{L})$. -/
 theorem cgCutList_lift {n : ℕ} {K : Set (Fin n → ℝ)}
     (hK_ne : K.Nonempty) (hK_cpt : IsCompact K)
     (c : Fin n → ℤ) (hc_int : ∃ m : ℤ, supportFun K (intToReal c) = (m : ℝ))

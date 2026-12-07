@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: J. A. Grzesik, "How $Not$ to Compute a
-   Fourier Transform", arXiv:2001.11987 (v1), https://arxiv.org/abs/2001.11987. Original paper
+   Fourier Transform", arXiv:2001.11987 (v4), https://arxiv.org/abs/2001.11987. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -33,7 +33,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 Core definitions, domain predicates, canonical square-root branch `√(k^2 - w^2)`, exponential
 decay and small-argument logarithmic estimates for `Complex.hankelH2`, and Lebesgue integrability
-results for the paper *How Not to Compute a Fourier Transform* (`arXiv:2001.11987v1`).
+results for the paper *How Not to Compute a Fourier Transform* (`arXiv:2001.11987v4`).
 
 ## Main declarations
 
@@ -56,7 +56,7 @@ results for the paper *How Not to Compute a Fourier Transform* (`arXiv:2001.1198
 
 ## Source correspondence
 
-* `arXiv:2001.11987v1`, Sections 1–4, Equations (1)–(2), (13), (16), (20)–(21), and Footnotes 1–3.
+* `arXiv:2001.11987v4`, Sections 1–4, Equations (1)–(2), (13), (16), (20)–(21), and Footnotes 1–3.
 -/
 
 public section
@@ -70,7 +70,7 @@ namespace Papers.arxiv_2001_11987
 
 /-! ### Wave-Number, Strip, and Slit-Plane Domains -/
 
-/-- Dissipative wave-number quadrant `Re k > 0, Im k < 0` from Footnote 1 (`arXiv:2001.11987v1`). -/
+/-- Dissipative wave-number quadrant `Re k > 0, Im k < 0` from Footnote 1 (`arXiv:2001.11987v4`). -/
 @[expose] def WaveNumberDomain (k : ℂ) : Prop :=
   0 < k.re ∧ k.im < 0
 
@@ -85,7 +85,7 @@ theorem stripDomain_def (k w : ℂ) : StripDomain k w ↔ |w.im| < |k.im| :=
   Iff.rfl
 
 /-- Slit complex `w`-plane avoiding the horizontal branch cuts `{k + t | t ≥ 0}` and
-`{-k - t | t ≥ 0}` emanating from `±k` (Footnote 3 of `arXiv:2001.11987v1`). -/
+`{-k - t | t ≥ 0}` emanating from `±k` (Footnote 3 of `arXiv:2001.11987v4`). -/
 @[expose] def SlitDomain (k w : ℂ) : Prop :=
   (∀ t : ℝ, 0 ≤ t → w ≠ k + (t : ℂ)) ∧ (∀ t : ℝ, 0 ≤ t → w ≠ -k - (t : ℂ))
 

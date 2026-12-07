@@ -14,7 +14,7 @@ module
 
 public import Papers.arxiv_2012_05682.CrossPreventionHardness
 public import Papers.arxiv_2012_05682.Theorem1_1Counterexample
-public import Papers.arxiv_2012_05682.TemporalDichotomyGadgets
+import Papers.arxiv_2012_05682.TemporalDichotomyGadgets
 public import Papers.arxiv_2012_05682.TemporalDichotomyHelpers
 import Papers.arxiv_2012_05682.DefinabilityDichotomy
 import PaperLib.Computability.Complexity.TemporalCSPComplexity

@@ -1,5 +1,7 @@
 # Formalization of Kanno (2020), *Exploiting Lagrange duality for topology optimization with frictionless unilateral contact*
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Author**: Yoshihiro Kanno
 - **Journal**: *Japan Journal of Industrial and Applied Mathematics*, Vol. 37, pp. 25–48 (2020)
 - **Source**: `arXiv:2011.07732v1` (2020-11-16; staged source in `main.tex`)

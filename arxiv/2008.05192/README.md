@@ -1,14 +1,16 @@
 # Lower-Bounds on the Growth of Power-Free Languages over Large Alphabets
 
-Formalization in Lean 4 of **Matthieu Rosenfeld**, *"Lower-bounds on the growth of power-free languages over large alphabets"*, `arXiv:2008.05192v1` (submitted 2020-08-12).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Formalization in Lean 4 of **Matthieu Rosenfeld**, *"Lower-bounds on the growth of power-free languages over large alphabets"*, `arXiv:2008.05192v2` (submitted 2020-08-12).
 
 ## Formalization Notes
 
-The notes below record two minor local discrepancies in the compiled source `main.tex` (`arXiv:2008.05192v1`, 2020-08-12), together with their formal counterexamples and amended Lean statements.
+The notes below record two minor local discrepancies in the compiled source `main.tex` (`arXiv:2008.05192v2`, 2020-08-12), together with their formal counterexamples and amended Lean statements.
 
 ### 1. Monotonicity direction of $\alpha(k, x)$ on the extended threshold order
 
-- **Location**: `main.tex`, Section 1 (*Introduction*), line 84 (`arXiv:2008.05192v1`).
+- **Location**: `main.tex`, Section 1 (*Introduction*), line 84 (`arXiv:2008.05192v2`).
 - **Source statement**: After extending the strict order $<$ of $\mathbb{R}$ to numbers of the form $x^+$ via $x < y^+ \iff x \le y$ and $x^+ < y \iff x < y$, the text states:
   > *"With this definition $\alpha(k,x)$ is a decreasing function of $x$."*
 - **Explanation**: Raising the forbidden-power threshold from $x$ to $y$ (with $x \le y$ in the extended order) relaxes the avoidance condition: every word avoiding powers $\ge x$ (respectively $> x$) also avoids powers $\ge y$ (respectively $> y$). Consequently, the growth rate $\alpha(k, x)$ is **non-decreasing** (`Monotone`), rather than decreasing, in the extended threshold $x$.
@@ -21,7 +23,7 @@ The notes below record two minor local discrepancies in the compiled source `mai
 
 ### 2. Missing superscript `$^+$` in Lemma 4 (Subsection 2.2)
 
-- **Location**: `main.tex`, Subsection 2.2 (*The second lower bound*), Lemma 4 (unlabelled `lemma` at lines 220–223, `arXiv:2008.05192v1`).
+- **Location**: `main.tex`, Subsection 2.2 (*The second lower bound*), Lemma 4 (unlabelled `lemma` at lines 220–223, `arXiv:2008.05192v2`).
 - **Source statement**:
   > *"For any fixed integer $n$ and arbitrarily large integer $k$ the following holds*
   > $$\alpha\left(k,\frac{n}{n-1}\right)\ge k+2-n-\frac{n-1}{k}+O\left(\frac{1}{k^2}\right)\,.$$*"*
@@ -36,7 +38,7 @@ The notes below record two minor local discrepancies in the compiled source `mai
 - **Title**: *Lower-bounds on the growth of power-free languages over large alphabets*
 - **Author(s)**: Matthieu Rosenfeld
 - **Copyright**: Copyright © 2020 Matthieu Rosenfeld (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2008.05192 (`arXiv:2008.05192v1`); arXiv math.CO (2020)
+- **Source**: https://arxiv.org/abs/2008.05192 (`arXiv:2008.05192v2`); arXiv math.CO (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

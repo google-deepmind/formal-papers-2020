@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2012.06676`: *A new approach to the Dyson rank conjectures*
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a complete, `sorry`-free Lean 4 formalization of Frank Garvan's paper *A new approach to the Dyson rank conjectures* (`arXiv:2012.06676v1`, published in *The Ramanujan Journal*, DOI: `10.1007/s11139-021-00530-8`).
 
 All proofs—including the external literature theorems of Bradley–Thrush (2020, Theorem 7.5) and Hickerson–Mortenson (2014, Theorem 1.6), the four two-variable Hecke–Rogers rank identities, Dyson's mod $5$ rank conjecture, Ramanujan's Lost Notebook mod $5$ rank identity, and the mod $7$ linear system and product forms—are proved from first principles under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).

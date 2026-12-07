@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Arnab Das, Ian Briggs, Ganesh
    Gopalakrishnan, Pavel Panchekha, Sriram Krishnamoorthy, "An Abstraction-guided Approach to
-   Scalable and Rigorous Floating-Point Error Analysis", arXiv:2004.11960 (v1),
+   Scalable and Rigorous Floating-Point Error Analysis", arXiv:2004.11960 (v3),
    https://arxiv.org/abs/2004.11960. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -37,7 +37,7 @@ import Mathlib.Tactic.Ring
 # First-Order Error Analysis, Reverse-Mode AD, and Gradual Abstraction Soundness
 
 Formalizes Section 4 (`\label{sec:error-analysis}`, `error-analysis.tex:1-291`) and Figure 1
-(`\label{fig:gradual-abstraction}`, `figs/abstraction-fig.pdf`) of Satire (`arXiv:2004.11960v1`).
+(`\label{fig:gradual-abstraction}`, `figs/abstraction-fig.pdf`) of Satire (`arXiv:2004.11960v3`).
 
 ## Main declarations
 

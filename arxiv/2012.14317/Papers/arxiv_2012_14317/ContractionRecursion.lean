@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Title: Local-to-Global Contraction in Simplicial Complexes
    Authors: Heng Guo and Giorgos Mousa
-   Source: https://arxiv.org/abs/2012.14317 (arXiv:2012.14317v1, 28 Dec 2020)
+   Source: https://arxiv.org/abs/2012.14317 (arXiv:2012.14317v2, 28 Dec 2020)
    Copyright © 2020 Heng Guo and Giorgos Mousa
    License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/,
    legalcode: https://creativecommons.org/licenses/by/4.0/legalcode)
@@ -18,7 +18,7 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 # Contraction Recurrence and Comparison with the Alev–Lau Eigenvalue Bound
 
 Formalizes the scalar variance-contraction recurrence `v_k` of Guo and Mousa
-(`arXiv:2012.14317v1`), its explicit closed-form product-sum solution via the auxiliary sequence
+(`arXiv:2012.14317v2`), its explicit closed-form product-sum solution via the auxiliary sequence
 `x_k = v_k / (v_k - 1)`, the comparison against the Alev–Lau spectral-profile bound for
 admissible spectral profiles, and the inductive bound along Oppenheim's trickling-down profile.
 

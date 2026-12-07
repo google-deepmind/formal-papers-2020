@@ -6,7 +6,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jie Peng, Weiyu Li, Qing Ling,
    "Byzantine-Robust Decentralized Stochastic Optimization over Static and Time-Varying
-   Networks", arXiv:2005.06276, https://arxiv.org/abs/2005.06276. Original paper copyright
+   Networks", arXiv:2005.06276v2, https://arxiv.org/abs/2005.06276. Original paper copyright
    (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -32,6 +32,7 @@ import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import Mathlib.Topology.Algebra.Monoid
 import Mathlib.Topology.Order.LiminfLimsup
 
 /-!
@@ -40,7 +41,7 @@ import Mathlib.Topology.Order.LiminfLimsup
 Penalized objective equivalences, consensus-constrained forms, strong convexity and optimizer
 uniqueness, Hahn–Banach first-order subgradient optimality conditions, weighted incidence matrix
 SVD spectral theory, and exact consensus Theorems 1 and 4 of Peng, Li, and Ling
-(`arXiv:2005.06276`), proved completely under standard Lean axioms.
+(`arXiv:2005.06276v2`), proved completely under standard Lean axioms.
 
 ## Main declarations
 
@@ -64,8 +65,6 @@ SVD spectral theory, and exact consensus Theorems 1 and 4 of Peng, Li, and Ling
 -/
 
 public section
-
-set_option linter.style.longFile 1700
 
 noncomputable section
 
@@ -129,7 +128,7 @@ private lemma integral_finset_sum_aux {Ω ι : Type*} [MeasurableSpace Ω] {μ :
     exact ⟨hfa.add hfs, by rw [integral_add hfa hfs, Finset.sum_insert ha, heq]⟩
 
 /-- The static TV-penalized objective equals the sum of local objectives plus `lam` times the sum
-of $\ell_1$ differences over oriented reliable edges `(i, j)` with `i < j`. -/
+of $\ell_1$ differences over oriented reliable edges `(i, j)` with `i < j` (Eq. (3)). -/
 theorem staticPenalizedObj_eq_orientedSum
     {V Ξ : Type*} [LinearOrder V] [MeasurableSpace Ξ] {p : ℕ}
     (G : SimpleGraph V) [DecidableRel G.Adj] (R : Finset V)
@@ -153,9 +152,9 @@ theorem staticPenalizedObj_eq_orientedSum
       (fun i j ↦ l1Norm (x i - x j)) (fun i j _ ↦ l1Norm_sub_comm (x i) (x j))
   rw [h2]; ring
 
-/-- Expectation form of the time-varying average TV-penalized objective (Eq. (7)): when
-`a i j` equals the expected edge-appearance indicator under `Gbar`, the weighted oriented-edge sum
-equals half the expected sum of $\ell_1$ differences over random regular neighbors. -/
+/-- Expectation form of the time-varying average TV-penalized objective (Eq. (7)): when `a i j`
+equals the expected edge-appearance indicator under `Gbar`, the weighted oriented-edge sum equals
+half the expected sum of $\ell_1$ differences over random regular neighbors. -/
 theorem weightedPenalizedObj_eq_expectationForm
     {V Ξ ΩG' : Type*} [LinearOrder V] [MeasurableSpace Ξ] [MeasurableSpace ΩG'] {p : ℕ}
     (R : Finset V) (μG' : Measure ΩG') [IsFiniteMeasure μG']
@@ -1111,22 +1110,19 @@ theorem weighted_consensus_theorem
   obtain ⟨_, hrank₀, hσ_pos₀, hmem_range₀⟩ :=
     weightedIncidenceMatrix_ker_transpose_and_range H hconn hcard w hw
   have hrank : Module.finrank ℝ (LinearMap.range A.toEuclideanLin) =
-      Fintype.card {v : V // v ∈ R} - 1 := by
-    convert hrank₀
+      Fintype.card {v : V // v ∈ R} - 1 := by convert hrank₀
   have hσ_pos : 0 < minPosSingularValue A := by convert hσ_pos₀
   have hmem_range : ∀ v : EuclideanSpace ℝ {v : V // v ∈ R},
       (∑ i : {v : V // v ∈ R}, v i) = 0 → v ∈ LinearMap.range A.toEuclideanLin := fun v hv ↦ by
     convert hmem_range₀ v hv
-  have hrank_pos : 0 < Module.finrank ℝ (LinearMap.range A.toEuclideanLin) := by
-    rw [hrank]; omega
+  have hrank_pos : 0 < Module.finrank ℝ (LinearMap.range A.toEuclideanLin) := by rw [hrank]; omega
   have hlam0_nonneg : 0 ≤ weightedLambda0 H w (fun i ↦ gradLocal i xTildeStar) := by
     rw [weightedLambda0_def]
     exact mul_nonneg (div_nonneg (Real.sqrt_nonneg _) hσ_pos₀.le) (maxLInfNorm_nonneg _)
   have hlam_nonneg : 0 ≤ lam := hlam0_nonneg.trans hlam
   have hsum_grad : (∑ i : {v : V // v ∈ R}, gradLocal i xTildeStar) = 0 := by
-    have hglobal_fderiv :
-        HasFDerivAt (globalObj R F D f₀)
-          (innerSL ℝ (∑ i : {v : V // v ∈ R}, gradLocal i xTildeStar)) xTildeStar := by
+    have hglobal_fderiv : HasFDerivAt (globalObj R F D f₀)
+        (innerSL ℝ (∑ i : {v : V // v ∈ R}, gradLocal i xTildeStar)) xTildeStar := by
       rw [show globalObj R F D f₀ = fun x ↦ ∑ i : {v : V // v ∈ R}, localObj F (D i) f₀ x by
         ext x; exact globalObj_def R F D f₀ x, map_sum]
       exact HasFDerivAt.fun_sum fun i _ ↦ hgrad i xTildeStar
@@ -1156,16 +1152,14 @@ theorem weighted_consensus_theorem
           (lInfNorm_le_maxLInfNorm _ i)).trans_eq hmax0) (abs_nonneg _)
       simp [hgi, ← hlam0]
     · have hcoord : ∀ c : Fin p, ∃ sc : EuclideanSpace ℝ (OrientedEdge H),
-          (∀ e, |sc e| ≤ 1) ∧
-          ∀ i : {v : V // v ∈ R},
+          (∀ e, |sc e| ≤ 1) ∧ ∀ i : {v : V // v ∈ R},
             gradLocal i xTildeStar c + lam * (A.toEuclideanLin sc i) = 0 := fun c ↦ by
         let vc : EuclideanSpace ℝ {v : V // v ∈ R} :=
           WithLp.toLp 2 fun i ↦ gradLocal i xTildeStar c
         have hvc_sum : (∑ i : {v : V // v ∈ R}, (-vc) i) = 0 := by
           have hc0 := congrArg (fun z : EuclideanSpace ℝ (Fin p) ↦ z c) hsum_grad
           simp only [WithLp.ofLp_sum, Finset.sum_apply, PiLp.zero_apply] at hc0
-          simp only [vc, PiLp.neg_apply, Finset.sum_neg_distrib, neg_eq_zero]
-          exact hc0
+          simp only [vc, PiLp.neg_apply, Finset.sum_neg_distrib, neg_eq_zero]; exact hc0
         obtain ⟨s', hs'_eq, hs'_norm⟩ :=
           exists_minNorm_sol_of_mem_range A hrank_pos (hmem_range (-vc) hvc_sum)
         let sc : EuclideanSpace ℝ (OrientedEdge H) := lam⁻¹ • s'
@@ -1203,8 +1197,7 @@ theorem weighted_consensus_theorem
                     mul_le_mul_of_nonneg_left hvc_norm (one_div_nonneg.mpr hσ_pos.le)
                 _ = Real.sqrt (Fintype.card {v : V // v ∈ R} : ℝ) / minPosSingularValue A *
                       maxLInfNorm (fun j ↦ gradLocal j xTildeStar) := by ring
-            rw [weightedLambda0_def]
-            convert hle
+            rw [weightedLambda0_def]; convert hle
           calc |sc e| ≤ lam⁻¹ * ‖s'‖ := hse
             _ ≤ lam⁻¹ * weightedLambda0 H w (fun j ↦ gradLocal j xTildeStar) :=
                 mul_le_mul_of_nonneg_left hs'_bound (by positivity)
@@ -1229,8 +1222,7 @@ theorem weighted_consensus_theorem
           convert weightedIncidenceMatrix_toEuclideanLin_apply H w (sc c) i
         rw [hlin, PiLp.smul_apply, WithLp.ofLp_sum, Finset.sum_apply, smul_eq_mul]
         congr 1; refine Finset.sum_congr rfl fun e _ ↦ ?_; split_ifs <;> simp
-      simp only [PiLp.add_apply, PiLp.zero_apply, hcomp]
-      exact hsc_eq c i
+      simp only [PiLp.add_apply, PiLp.zero_apply, hcomp]; exact hsc_eq c i
   obtain ⟨s, hs_le, hs_opt⟩ := hexists_s
   have hlocal_lb : ∀ i : {v : V // v ∈ R},
       localObj F (D i) f₀ xTildeStar + ⟪gradLocal i xTildeStar, xStar i - xTildeStar⟫ +
@@ -1256,8 +1248,8 @@ theorem weighted_consensus_theorem
       ← Finset.sum_add_distrib]
     refine Finset.sum_eq_zero fun i _ ↦ ?_
     rw [show (xStar - stackModel {v : V // v ∈ R} xTildeStar) i = xStar i - xTildeStar by
-      simp [stackModel_apply], ← inner_add_left]
-    rw [show gradLocal i xTildeStar + _ = (0 : EuclideanSpace ℝ (Fin p)) by convert hs_opt i,
+      simp [stackModel_apply], ← inner_add_left,
+      show gradLocal i xTildeStar + _ = (0 : EuclideanSpace ℝ (Fin p)) by convert hs_opt i,
       inner_zero_left]
   have hsum_lb := Finset.sum_le_sum (s := Finset.univ) fun i _ ↦ hlocal_lb i
   simp only [Finset.sum_add_distrib] at hsum_lb
@@ -1276,8 +1268,10 @@ theorem weighted_consensus_theorem
     (sq_eq_zero_iff.mp ((mul_eq_zero.mp hi0).resolve_left (by linarith [hu i]))))
   simp [hxi, stackModel_apply]
 
-/-- **Theorem 1**: Over a connected static regular subgraph with at least two regular agents,
-under Assumption 3, if `lam ≥ staticLambda0 G R (fun i ↦ gradLocal i xTildeStar)`, then
+/-- **Theorem 1** (Section 3.1, label: `theorem1`,
+`desto-journal-submitted-revised-1013-black.tex:512-515`): Over a connected static regular subgraph
+with at least two regular agents, under Assumption 3, if
+`lam ≥ staticLambda0 G R (fun i ↦ gradLocal i xTildeStar)`, then
 `xStar = stackModel {v : V // v ∈ R} xTildeStar`. -/
 theorem theorem1_static_consensus
     {V Ξ : Type*} [LinearOrder V] [MeasurableSpace Ξ] {p : ℕ}
@@ -1312,8 +1306,10 @@ theorem theorem1_static_consensus
   exact weighted_consensus_theorem R (G.induce (R : Set V)) hconn hcard (fun _ ↦ 1)
     (fun _ ↦ zero_lt_one) hu hconv hgrad hxTilde hlam hx'
 
-/-- Single-agent edge case of Theorem 1: when there is exactly one regular agent, the static TV
-penalty vanishes identically and `xStar = stackModel _ xTildeStar` holds for every `lam : ℝ`. -/
+/-- Single-agent edge case of Theorem 1 (Section 3.1, label: `theorem1`,
+`desto-journal-submitted-revised-1013-black.tex:512-515`): when there is exactly one regular agent,
+the static TV penalty vanishes identically and `xStar = stackModel _ xTildeStar` holds for every
+`lam : ℝ`. -/
 theorem static_consensus_of_card_eq_one
     {V Ξ : Type*} [MeasurableSpace Ξ] {p : ℕ}
     (G : SimpleGraph V) [DecidableRel G.Adj] (R : Finset V)
@@ -1349,8 +1345,9 @@ theorem static_consensus_of_card_eq_one
     (hz_uniq (xStar i₀) hmin_i₀).trans (hz_uniq xTildeStar hxTilde).symm
   ext i c; rw [Subsingleton.elim i i₀, heq_i₀, stackModel_apply]
 
-/-- **Theorem 4** (deterministic average weights): Over a connected average graph `avgGraph a`
-with at least two regular agents, under Assumption 3, if
+/-- **Theorem 4** (Section 3.2, deterministic average weights, label: `theorem4`,
+`desto-journal-submitted-revised-1013-black.tex:578-580`): Over a connected average graph
+`avgGraph a` with at least two regular agents, under Assumption 3, if
 `lam ≥ weightedLambda0 (avgGraph a) (fun e ↦ a e.1.1 e.1.2) (fun i ↦ gradLocal i xTildeStar)`,
 then `xStar = stackModel {v : V // v ∈ R} xTildeStar`. -/
 theorem theorem4_timeVarying_consensus
@@ -1387,17 +1384,6 @@ theorem theorem4_timeVarying_consensus
     exact hx hxm
   exact weighted_consensus_theorem R (avgGraph a) hconn hcard (fun e ↦ a e.1.1 e.1.2)
     (fun e ↦ (avgGraph_adj.mp e.2.2).2.1) hu hconv hgrad hxTilde hlam hx'
-
-private lemma tendsto_finset_sum_aux {ι β : Type*} {l : Filter β} (s : Finset ι)
-    {f : ι → β → ℝ} {a : ι → ℝ} (hf : ∀ i ∈ s, Filter.Tendsto (f i) l (nhds (a i))) :
-    Filter.Tendsto (fun b ↦ ∑ i ∈ s, f i b) l (nhds (∑ i ∈ s, a i)) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using tendsto_const_nhds
-  | insert x s hx ih =>
-    simp_rw [Finset.sum_insert hx]
-    exact (hf x (Finset.mem_insert_self x s)).add
-      (ih fun i hi ↦ hf i (Finset.mem_insert_of_mem hi))
 
 /-- Under `IsEmpiricalGraphLimit`, almost surely the empirical edge frequency `empEdgeFreq`
 converges for every vertex pair `(i, j)` to `μG'.real {ω' | (Gbar ω').Adj i j}`. -/
@@ -1436,11 +1422,8 @@ theorem ae_tendsto_empEdgeFreq_of_isEmpiricalGraphLimit
     exact measureReal_biUnion_finset
       (fun H₁ _ H₂ _ hne ↦ Set.disjoint_left.mpr fun ω' h1 h2 ↦ hne (h1.symm.trans h2))
       (fun H _ ↦ hmeas H)
-  rw [show empEdgeFreq (fun k ↦ Gseq k ω) i j =
-      fun K ↦ ∑ H ∈ S, (∑ k ∈ Finset.range (K + 1),
-        @ite ℝ (Gseq k ω = H) (Classical.propDecidable _) 1 0) / ((K : ℝ) + 1) from funext hfreq,
-    hmeasure]
-  exact tendsto_finset_sum_aux S fun H _ ↦ hω H
+  rw [funext hfreq, hmeasure]
+  exact tendsto_finsetSum S fun H _ ↦ hω H
 
 /-- Under `IsEmpiricalGraphLimit`, almost surely `liminfEdgeFreq` equals the limiting edge
 appearance probability `μG'.real {ω' | (Gbar ω').Adj i j}` for every vertex pair `(i, j)`. -/
@@ -1457,7 +1440,8 @@ theorem ae_liminfEdgeFreq_eq_of_isEmpiricalGraphLimit
     with ω hω i j
   rw [liminfEdgeFreq_def]; exact (hω i j).liminf_eq
 
-/-- **Theorem 4** (almost sure over random graph sequence `Gseq`): under `IsEmpiricalGraphLimit`
+/-- **Theorem 4** (Section 3.2, almost sure over random graph sequence `Gseq`, label: `theorem4`,
+`desto-journal-submitted-revised-1013-black.tex:578-580`): under `IsEmpiricalGraphLimit`
 (Assumption 2) and Assumption 3, almost surely every regular edge's `liminfEdgeFreq` equals `a i j`
 and `xStar = stackModel _ xTildeStar`. -/
 theorem theorem4_timeVarying_consensus_ae

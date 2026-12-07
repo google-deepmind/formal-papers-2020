@@ -1,8 +1,8 @@
 module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Pedro Felzenszwalb, Caroline Klivans, and
-Alice Paul, "Iterated Linear Optimization", arXiv:2012.02213 (v1),
-https://arxiv.org/abs/2012.02213v1. Original paper copyright (c) 2020 the author(s), licensed
+Alice Paul, "Iterated Linear Optimization", arXiv:2012.02213 (v2),
+https://arxiv.org/abs/2012.02213v2. Original paper copyright (c) 2020 the author(s), licensed
 under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
 statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -85,7 +85,7 @@ points of iterated linear optimization on the symmetric matrix elliptope
 
 ## Source correspondence
 
-Corresponds to `iteration.tex` (`arXiv:2012.02213v1`), Section 4 and
+Corresponds to `iteration.tex` (`arXiv:2012.02213v2`), Section 4 and
 Subsection 4.1 (, , lines 385–663):
 * Definition 8 (lines 406–412) and unit-Gram representation (lines 444–449):
   `Matrix.SymmFrobenius.elliptope` and `Matrix.SymmFrobenius.mem_elliptope_iff_exists_unit_gram`
@@ -125,7 +125,7 @@ Subsection 4.1 (, , lines 385–663):
 ## Formalization Notes
 
 * Statement discrepancy in  part (b)
-  (`iteration.tex`, lines 452–486, `arXiv:2012.02213v1`): when `M`
+  (`iteration.tex`, lines 452–486, `arXiv:2012.02213v2`): when `M`
   is a diagonal matrix (`M.toMatrix.IsDiag`), the inner product `⟪M, Y⟫_ℝ` equals `M.toMatrix.trace`
   for every `Y ∈ elliptope n`, so `Optimization.linOptSet (elliptope n) M = elliptope n`
   (`linOptSet_elliptope_of_isDiag`); in particular, for `M = X = one 3` with orthonormal standard
@@ -136,7 +136,7 @@ Subsection 4.1 (, , lines 385–663):
   sufficient (`forall_rank_lt_of_mem_linOptSet_elliptope_iff`), while parts (a) and (c) hold for
   all symmetric matrices `M`.
 * Statement discrepancy in  (`iteration.tex`,
-  lines 562–570, `arXiv:2012.02213v1`): the normal-cone decomposition `Y = D - M` with
+  lines 562–570, `arXiv:2012.02213v2`): the normal-cone decomposition `Y = D - M` with
   `⟪X, M⟫_ℝ = 0` (as well as the equivalence with outer-product sums over `ker X` on line 569)
   requires `M` to be positive semidefinite (`M.toMatrix.PosSemidef`), as in Proposition 2.3 of
   Laurent and Poljak (1995). Without `M.toMatrix.PosSemidef`,

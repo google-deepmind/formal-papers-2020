@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hieu Tran-Dinh, Sumit Gautam, Symeon
    Chatzinotas, Bjorn Ottersten, "Throughput Maximization for Wireless Communication systems
-   with Backscatter- and Cache-assisted UAV Technology", arXiv:2011.07955 (v1),
+   with Backscatter- and Cache-assisted UAV Technology", arXiv:2011.07955 (v2),
    https://arxiv.org/abs/2011.07955. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ public import Papers.arxiv_2011_07955.NonLinearEH
 # Errata Counterexamples for DTS Selection and Appendix B Equal Cache Splitting
 
 Formal counterexamples and structural theorems documenting Formalization Notes Items 1–2 for
-Theorem 1 (Eq. (34)), Proposition 2 (Eq. (59)), and Appendix B (Eq. (B.1)) of `arXiv:2011.07955v1`
+Theorem 1 (Eq. (34)), Proposition 2 (Eq. (59)), and Appendix B (Eq. (B.1)) of `arXiv:2011.07955v2`
 (`Main_Arxiv.tex`), proved under standard Lean axioms.
 
 ## Main declarations
@@ -30,7 +30,7 @@ Theorem 1 (Eq. (34)), Proposition 2 (Eq. (59)), and Appendix B (Eq. (B.1)) of `a
 
 ## Source correspondence
 
-Anchored to `Main_Arxiv.tex` (`arXiv:2011.07955v1`):
+Anchored to `Main_Arxiv.tex` (`arXiv:2011.07955v2`):
 - Theorem 1 (lines 400–412, Eqs. (34a)–(34b)) and
   Proposition 2 (lines 644–651 and 656–660, Eqs. (59a)–(59b)):
   `erratum1a_max_candidate_violates_constraint`, `erratum1a_p1_witness`, `erratum1a_p2_witness`.

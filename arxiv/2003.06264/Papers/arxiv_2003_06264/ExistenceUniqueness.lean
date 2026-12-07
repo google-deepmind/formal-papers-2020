@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Riccardo Fazio, "A Non-Iterative
-   Transformation Method for an Extended Blasius Problem", arXiv:2003.06264v1,
+   Transformation Method for an Extended Blasius Problem", arXiv:2003.06264v2,
    https://arxiv.org/abs/2003.06264, DOI: https://doi.org/10.1002/mma.6902. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -25,7 +25,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 Complete, unconditional formalization under standard Lean axioms of the classical Blasius
 initial-value and boundary-value theory invoked in Section 1 of R. Fazio, *A Non-Iterative
-Transformation Method for an Extended Blasius Problem*, `arXiv:2003.06264v1`
+Transformation Method for an Extended Blasius Problem*, `arXiv:2003.06264v2`
 (`ExBlasius2020.tex`, Equation (1), Weyl 1942, and Serrin / Meyer 1971):
 
 1. **Integrating-factor representation**: every `C^3([0, ∞))` solution `f` of

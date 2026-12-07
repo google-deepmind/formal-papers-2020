@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Toufik Mansour, Reza Rastegar, "Fixed
-   points of a random restricted growth sequence", arXiv:2012.06891v1,
+   points of a random restricted growth sequence", arXiv:2012.06891v2,
    https://arxiv.org/abs/2012.06891. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 This module formalizes Theorem 1.3, all Section 3 proof
 cases from Stam's urn model, and the final remark combinatorial identity from
 Toufik Mansour and Reza Rastegar, *Fixed points of a random restricted growth sequence*
-(`arXiv:2012.06891v1`), proved under standard Lean axioms.
+(`arXiv:2012.06891v2`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -51,7 +51,7 @@ Toufik Mansour and Reza Rastegar, *Fixed points of a random restricted growth se
 
 ## Source correspondence & errata
 
-Source file: `main.tex` (`arXiv:2012.06891v1`):
+Source file: `main.tex` (`arXiv:2012.06891v2`):
 - Lines 289–304: closed-form distribution of
   $\mathcal{F}_n$ and shifted-Bell expectation formula for $E(\mathcal{F}_n)$.
 - Lines 308–312: combinatorial identity equating the two formulas for $E(\mathcal{F}_n)$.

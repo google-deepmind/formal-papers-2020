@@ -1,8 +1,8 @@
 module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Melvyn B. Nathanson, "Convergent series of integers with missing digits", arXiv:2010.06719v2,
-https://arxiv.org/abs/2010.06719v2, DOI: https://doi.org/10.1007/s11139-021-00444-5. Original paper
+Melvyn B. Nathanson, "Convergent series of integers with missing digits", arXiv:2010.06719v3,
+https://arxiv.org/abs/2010.06719v3, DOI: https://doi.org/10.1007/s11139-021-00444-5. Original paper
 copyright (c) 2020 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -20,7 +20,7 @@ import TauCeti.Probability.Distributions.Bernoulli.Basic
 # Lower-Tail Chernoff Inequality for Independent Bernoulli Sums
 
 This module formalizes Chernoff's lower-tail inequality and its intermediate Appendix steps from
-Melvyn B. Nathanson, *Convergent series of integers with missing digits* (`arXiv:2010.06719v2`),
+Melvyn B. Nathanson, *Convergent series of integers with missing digits* (`arXiv:2010.06719v3`),
 reusing `PaperLib.Probability.Concentration.MultiplicativeChernoff` and
 `TauCeti.Probability.Distributions.Bernoulli.Basic`.
 
@@ -53,7 +53,7 @@ reusing `PaperLib.Probability.Concentration.MultiplicativeChernoff` and
 
 ## Source correspondence
 
-- `arXiv:2010.06719v2` (`main.tex`):
+- `arXiv:2010.06719v3` (`main.tex`):
   - Section 2, Theorem 3 (Chernoff, lines 206–226):
     `Papers.arxiv_2010_06719.chernoff_bernoulli_lower_le`,
     `Papers.arxiv_2010_06719.chernoff_bernoulli_lower_lt_of_pos`,
@@ -74,7 +74,7 @@ reusing `PaperLib.Probability.Concentration.MultiplicativeChernoff` and
 
 ## Formalization Notes
 
-- In `arXiv:2010.06719v2` (Section 2, Theorem 3, lines 206–224), the strict inequality
+- In `arXiv:2010.06719v3` (Section 2, Theorem 3, lines 206–224), the strict inequality
   `Pr(X ≤ (1 - δ) μ) < exp (-μ δ ^ 2 / 2)` is stated for all $p_0, \ldots, p_{m-1} \in [0, 1]$
   and $0 < \delta < 1$. When all $p_i = 0$ (so $\mu = 0$), both sides equal $1$ and the strict
   inequality fails (`Papers.arxiv_2010_06719.not_chernoff_bernoulli_lower_lt`,

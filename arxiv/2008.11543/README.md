@@ -1,5 +1,7 @@
 # The Tree Search Game for Two Players (`arXiv:2008.11543`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Ravi B. Boppana and Joel Brewster Lewis, *"The tree search game for two
 players"*, `arXiv:2008.11543` (*Australasian Journal of Combinatorics*, Volume 82(2) (2022),
 pages 119–145).
@@ -16,7 +18,7 @@ None.
 - **Title**: *The tree search game for two players*
 - **Author(s)**: Ravi B. Boppana, Joel Brewster Lewis
 - **Copyright**: Copyright © 2020 Ravi B. Boppana, Joel Brewster Lewis (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2008.11543 (`arXiv:2008.11543`); Australasian J. of Combinatorics. Volume 82(2) (2022), pages 119-145
+- **Source**: https://arxiv.org/abs/2008.11543 (`arXiv:2008.11543v2`); Australasian J. of Combinatorics. Volume 82(2) (2022), pages 119-145
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

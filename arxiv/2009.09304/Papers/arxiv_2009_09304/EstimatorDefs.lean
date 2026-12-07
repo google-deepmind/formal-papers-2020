@@ -70,7 +70,7 @@ leverage scores, and leverage-weighted noise multiplier bounds from Vaškevičiu
   `minNormSampleERM_min_norm`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -87,12 +87,12 @@ def outerProd {d : ℕ} (x : EuclideanSpace ℝ (Fin d)) : Matrix (Fin d) (Fin d
 
 /-- Definitional expansion of `outerProd`. -/
 theorem outerProd_def {d : ℕ} (x : EuclideanSpace ℝ (Fin d)) :
-    outerProd x = Matrix.vecMulVec x.ofLp x.ofLp := rfl
+    outerProd x = Matrix.vecMulVec x.ofLp x.ofLp := by rfl
 
 /-- Entrywise formula `(outerProd x) i j = x i * x j`. -/
 @[simp, grind =]
 theorem outerProd_apply {d : ℕ} (x : EuclideanSpace ℝ (Fin d)) (i j : Fin d) :
-    outerProd x i j = x.ofLp i * x.ofLp j := rfl
+    outerProd x i j = x.ofLp i * x.ofLp j := by rfl
 
 /-- At `x = 0`, `outerProd 0 = 0`. -/
 @[simp, grind =]
@@ -149,7 +149,7 @@ def unnormRegGram {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (lam : 
 
 /-- Definitional expansion of `unnormRegGram`. -/
 theorem unnormRegGram_def {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (lam : ℝ) :
-    unnormRegGram X lam = lam • 1 + ∑ i : Fin n, outerProd (X i) := rfl
+    unnormRegGram X lam = lam • 1 + ∑ i : Fin n, outerProd (X i) := by rfl
 
 /-- At `lam = 0`, `unnormRegGram X 0 = ∑ i, outerProd (X i)`. -/
 @[simp, grind =]
@@ -178,7 +178,7 @@ def regSampleMoment {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (lam 
 
 /-- Definitional expansion of `regSampleMoment`. -/
 theorem regSampleMoment_def {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (lam : ℝ) :
-    regSampleMoment X lam = (n : ℝ)⁻¹ • unnormRegGram X lam := rfl
+    regSampleMoment X lam = (n : ℝ)⁻¹ • unnormRegGram X lam := by rfl
 
 /-- Scaling `regSampleMoment X lam` by `n` recovers `unnormRegGram X lam` for `0 < n`. -/
 theorem nsmul_regSampleMoment {d n : ℕ} (hn : 0 < n) (X : Fin n → EuclideanSpace ℝ (Fin d))
@@ -358,7 +358,7 @@ def ridgeEstimator {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (Y : F
 theorem ridgeEstimator_def {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (Y : Fin n → ℝ)
     (lam : ℝ) :
     ridgeEstimator X Y lam =
-      (unnormRegGram X lam)⁻¹.toEuclideanLin (∑ i : Fin n, Y i • X i) := rfl
+      (unnormRegGram X lam)⁻¹.toEuclideanLin (∑ i : Fin n, Y i • X i) := by rfl
 
 /-- For `0 < n`, `ridgeEstimator X Y lam` coincides with `((n : ℝ) • regSampleMoment X lam)⁻¹`
 applied to `∑ i, Y_i • X_i`. -/
@@ -385,7 +385,7 @@ def ridgeObjective {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (Y : F
 /-- Definitional expansion of `ridgeObjective`. -/
 theorem ridgeObjective_def {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (Y : Fin n → ℝ)
     (lam : ℝ) (ω : EuclideanSpace ℝ (Fin d)) :
-    ridgeObjective X Y lam ω = empiricalSumSqLoss X Y ω + lam * ‖ω‖ ^ 2 := rfl
+    ridgeObjective X Y lam ω = empiricalSumSqLoss X Y ω + lam * ‖ω‖ ^ 2 := by rfl
 
 /-- Exact quadratic expansion of `ridgeObjective` around `ridgeEstimator X Y lam` for `0 < lam`. -/
 theorem ridgeObjective_sub_eq_quad {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d))
@@ -450,7 +450,7 @@ def unconstrainedSampleERM {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)
 
 /-- Definitional expansion of `unconstrainedSampleERM`. -/
 theorem unconstrainedSampleERM_def {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d))
-    (Y : Fin n → ℝ) : unconstrainedSampleERM X Y = ridgeEstimator X Y 0 := rfl
+    (Y : Fin n → ℝ) : unconstrainedSampleERM X Y = ridgeEstimator X Y 0 := by rfl
 
 /-- Minimum-norm empirical risk minimizer `ω̂_∞ = (∑ i, X_i X_iᵀ)† (∑ i, Y_i X_i)`. -/
 def minNormSampleERM {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (Y : Fin n → ℝ) :
@@ -460,7 +460,7 @@ def minNormSampleERM {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (Y :
 /-- Definitional expansion of `minNormSampleERM`. -/
 theorem minNormSampleERM_def {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (Y : Fin n → ℝ) :
     minNormSampleERM X Y =
-      (unnormRegGram X 0).pinv.toEuclideanLin (∑ i : Fin n, Y i • X i) := rfl
+      (unnormRegGram X 0).pinv.toEuclideanLin (∑ i : Fin n, Y i • X i) := by rfl
 
 private lemma conjTranspose_design_mul_self {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) :
     (Matrix.of fun i j ↦ (X i).ofLp j)ᴴ * (Matrix.of fun i j ↦ (X i).ofLp j) =
@@ -616,7 +616,7 @@ def vawGram {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (lam : ℝ)
 theorem vawGram_def {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (lam : ℝ)
     (x : EuclideanSpace ℝ (Fin d)) :
     vawGram X lam x =
-      lam • (1 : Matrix (Fin d) (Fin d) ℝ) + (∑ i : Fin n, outerProd (X i)) + outerProd x := rfl
+      lam • (1 : Matrix (Fin d) (Fin d) ℝ) + (∑ i : Fin n, outerProd (X i)) + outerProd x := by rfl
 
 /-- Connection `vawGram X lam x = unnormRegGram X lam + outerProd x`. -/
 theorem vawGram_eq_unnormRegGram_add {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d))
@@ -648,12 +648,12 @@ theorem vawWeight_def {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (Y 
     (lam : ℝ) (x : EuclideanSpace ℝ (Fin d)) :
     vawWeight X Y lam x =
       (lam • (1 : Matrix (Fin d) (Fin d) ℝ) + (∑ i : Fin n, outerProd (X i)) +
-        outerProd x).pinv.toEuclideanLin (∑ i : Fin n, Y i • X i) := rfl
+        outerProd x).pinv.toEuclideanLin (∑ i : Fin n, Y i • X i) := by rfl
 
 /-- `vawWeight` expressed via `vawGram`. -/
 theorem vawWeight_eq_vawGram_pinv {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d))
     (Y : Fin n → ℝ) (lam : ℝ) (x : EuclideanSpace ℝ (Fin d)) :
-    vawWeight X Y lam x = (vawGram X lam x).pinv.toEuclideanLin (∑ i : Fin n, Y i • X i) := rfl
+    vawWeight X Y lam x = (vawGram X lam x).pinv.toEuclideanLin (∑ i : Fin n, Y i • X i) := by rfl
 
 /-- For `0 < lam`, `vawWeight X Y lam x` uses `(vawGram X lam x)⁻¹`. -/
 theorem vawWeight_eq_inv_of_pos {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d))
@@ -669,7 +669,7 @@ def vawObjective {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (Y : Fin
 /-- Definitional expansion of `vawObjective`. -/
 theorem vawObjective_def {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (Y : Fin n → ℝ)
     (lam : ℝ) (x ω : EuclideanSpace ℝ (Fin d)) :
-    vawObjective X Y lam x ω = empiricalSumSqLoss X Y ω + lam * ‖ω‖ ^ 2 + ⟪ω, x⟫_ℝ ^ 2 := rfl
+    vawObjective X Y lam x ω = empiricalSumSqLoss X Y ω + lam * ‖ω‖ ^ 2 + ⟪ω, x⟫_ℝ ^ 2 := by rfl
 
 private lemma vawObjective_eq_snoc {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d))
     (Y : Fin n → ℝ) (lam : ℝ) (x ω : EuclideanSpace ℝ (Fin d)) :
@@ -731,7 +731,7 @@ def vawPredictor {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (Y : Fin
 /-- Definitional expansion of `vawPredictor`. -/
 theorem vawPredictor_def {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (Y : Fin n → ℝ)
     (lam : ℝ) (x : EuclideanSpace ℝ (Fin d)) :
-    vawPredictor X Y lam x = ⟪vawWeight X Y lam x, x⟫_ℝ := rfl
+    vawPredictor X Y lam x = ⟪vawWeight X Y lam x, x⟫_ℝ := by rfl
 
 /-- Sample leverage score `h_n(x) = xᵀ (∑ i, X_i X_iᵀ + x xᵀ)† x` defined via `Matrix.pinv`. -/
 def sampleLeverage {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d))
@@ -742,7 +742,7 @@ def sampleLeverage {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d))
 theorem sampleLeverage_def {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d))
     (x : EuclideanSpace ℝ (Fin d)) :
     sampleLeverage X x =
-      ⟪x, ((∑ i : Fin n, outerProd (X i)) + outerProd x).pinv.toEuclideanLin x⟫_ℝ := rfl
+      ⟪x, ((∑ i : Fin n, outerProd (X i)) + outerProd x).pinv.toEuclideanLin x⟫_ℝ := by rfl
 
 /-- Sample leverage score lies in `[0, 1]`: `0 ≤ sampleLeverage X x ∧ sampleLeverage X x ≤ 1`. -/
 theorem sampleLeverage_mem_Icc {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d))
@@ -795,7 +795,7 @@ def modifiedVawPredictor {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) 
 /-- Definitional expansion of `modifiedVawPredictor`. -/
 theorem modifiedVawPredictor_def {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (Y : Fin n → ℝ)
     (x : EuclideanSpace ℝ (Fin d)) :
-    modifiedVawPredictor X Y x = (1 - sampleLeverage X x) * vawPredictor X Y 0 x := rfl
+    modifiedVawPredictor X Y x = (1 - sampleLeverage X x) * vawPredictor X Y 0 x := by rfl
 
 /-! ### 6. Empirical Leverage Scores, Noise Multiplier Bound, and Slow-Rate Trade-off -/
 
@@ -808,7 +808,7 @@ def empiricalLeverage {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (la
 /-- Definitional expansion of `empiricalLeverage`. -/
 theorem empiricalLeverage_def {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (lam : ℝ)
     (i : Fin n) :
-    empiricalLeverage X lam i = ⟪X i, (unnormRegGram X lam)⁻¹.toEuclideanLin (X i)⟫_ℝ := rfl
+    empiricalLeverage X lam i = ⟪X i, (unnormRegGram X lam)⁻¹.toEuclideanLin (X i)⟫_ℝ := by rfl
 
 /-- For `0 < n`, `empiricalLeverage X lam i` equals
 `⟪X i, ((n : ℝ) • regSampleMoment X lam)⁻¹.toEuclideanLin (X i)⟫_ℝ`. -/
@@ -891,7 +891,7 @@ theorem multiplierTerm_def {d n : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) 
       ∫ s : Fin n → EuclideanSpace ℝ (Fin d) × ℝ,
         (n : ℝ)⁻¹ * ∑ i : Fin n,
           (noiseFunc ωStar (s i)) ^ 2 * empiricalLeverage (fun j ↦ (s j).1) lam i
-        ∂(Measure.pi fun _ : Fin n ↦ P) := rfl
+        ∂(Measure.pi fun _ : Fin n ↦ P) := by rfl
 
 private lemma measurable_unnormRegGram {d n : ℕ} (lam : ℝ) :
     Measurable (fun X : Fin n → EuclideanSpace ℝ (Fin d) ↦ unnormRegGram X lam) := by
@@ -1174,7 +1174,7 @@ theorem multiplierTerm_le_sq_div_mul_risk {d n : ℕ} {P : Measure (EuclideanSpa
           MeasureTheory.integral_map (measurable_pi_apply i).aemeasurable
             hcont.measurable.aestronglyMeasurable
         rw [hmp.map_eq] at him
-        exact him.symm
+        exact him.symm.trans (integral_noiseFunc_sq_eq_risk P ωStar)
       rw [hmap]
     simp_rw [heach, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
       ← mul_assoc, inv_mul_cancel₀ hn', one_mul]

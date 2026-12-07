@@ -20,7 +20,7 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 Non-vacuity and separation benchmarks for the multivariate Gaussian location mixture classes
 $\mathcal{F}_d$, $\mathcal{G}_1(\Gamma)$, and $\mathcal{G}_2(p, K)$, together with positive
 and negative membership witnesses and non-Dirac symmetric mixtures, following Kim and Guntuboyina
-(*Minimax bounds for estimating multivariate Gaussian location mixtures*, `arXiv:2012.00444v1`).
+(*Minimax bounds for estimating multivariate Gaussian location mixtures*, `arXiv:2012.00444v2`).
 
 ## Main declarations
 
@@ -42,7 +42,7 @@ and negative membership witnesses and non-Dirac symmetric mixtures, following Ki
 ## Source correspondence
 
 Corresponds to the model definitions in `main.tex`
-(`arXiv:2012.00444v1`, Section 1, `\eqref{class}` and lines 309–319).
+(`arXiv:2012.00444v2`, Section 1, `\eqref{class}` and lines 309–319).
 -/
 
 public section

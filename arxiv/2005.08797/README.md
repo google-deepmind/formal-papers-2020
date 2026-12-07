@@ -1,8 +1,10 @@
-# Formalization of `arXiv:2005.08797v1`: Variational Quantum Gibbs State Preparation with a Truncated Taylor Series
+# Formalization of `arXiv:2005.08797v2`: Variational Quantum Gibbs State Preparation with a Truncated Taylor Series
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-Source: Youle Wang, Guangxi Li, and Xin Wang, *Variational quantum Gibbs state preparation with a truncated Taylor series*, `arXiv:2005.08797v1` (`Gibbs_PRApplied_v3.tex`).
+Source: Youle Wang, Guangxi Li, and Xin Wang, *Variational quantum Gibbs state preparation with a truncated Taylor series*, `arXiv:2005.08797v2` (`Gibbs_PRApplied_v3.tex`).
 
 All statements below are verified on canonical finite-dimensional matrix carriers under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
@@ -44,14 +46,14 @@ All statements below are verified on canonical finite-dimensional matrix carrier
 - **Title**: *Variational quantum Gibbs state preparation with a truncated Taylor series*
 - **Author(s)**: Youle Wang, Guangxi Li, Xin Wang
 - **Copyright**: Copyright © 2020 Youle Wang, Guangxi Li, Xin Wang (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2005.08797 (`arXiv:2005.08797v1`); DOI: https://doi.org/10.1103/PhysRevApplied.16.054035; Phys. Rev. Applied 16, 054035, 2021
+- **Source**: https://arxiv.org/abs/2005.08797 (`arXiv:2005.08797v2`); DOI: https://doi.org/10.1103/PhysRevApplied.16.054035; Phys. Rev. Applied 16, 054035, 2021
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-This directory formalizes the mathematical definitions, quantum circuit constructions (`Fig1.pdf`, `Fig2.pdf`, `Fig4a.pdf`, `Fig4b.pdf`), intermediate lemmas, propositions, and theorems of `arXiv:2005.08797v1` inside `namespace Papers.arxiv_2005_08797`. Statement discrepancies identified during formalization are documented with compiling counterexamples and adjusted formulations in `## Formalization Notes`.
+This directory formalizes the mathematical definitions, quantum circuit constructions (`Fig1.pdf`, `Fig2.pdf`, `Fig4a.pdf`, `Fig4b.pdf`), intermediate lemmas, propositions, and theorems of `arXiv:2005.08797v2` inside `namespace Papers.arxiv_2005_08797`. Statement discrepancies identified during formalization are documented with compiling counterexamples and adjusted formulations in `## Formalization Notes`.
 
 - **Empirical boundary**: Empirical numerical training curves and boxplots in Section III (`Fig5a.pdf`–`Fig9.pdf`, including the numerical XY spin-$1/2$ chain simulation discussion in Section III.B, which states no analytical lemmas or propositions) are outside mathematical proof scope.
 

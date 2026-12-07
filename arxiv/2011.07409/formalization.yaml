@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2011.07409"
-  description: "Lean 4 formalization of \"Class groups of real cyclotomic fields\" (arXiv:2011.07409v1)."
+  description: "Lean 4 formalization of \"Class groups of real cyclotomic fields\" (arXiv:2011.07409v3)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2011.07409"
     source_category: "arxiv"
     arxiv: "2011.07409"
-    arxiv_version: "v1"
+    arxiv_version: "v3"
     doi: "10.1007/s00605-020-01499-0"
     venue: "Monatshefte für Mathematik"
     language: "en"

@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shelly Garion, Andrew W. Cross, "Synthesis
-   of CNOT-Dihedral circuits with optimal number of two qubit gates", arXiv:2006.12042 (v1),
-   https://arxiv.org/abs/2006.12042v1, DOI: https://doi.org/10.22331/q-2020-12-07-369. Original
+   of CNOT-Dihedral circuits with optimal number of two qubit gates", arXiv:2006.12042 (v2),
+   https://arxiv.org/abs/2006.12042v2, DOI: https://doi.org/10.22331/q-2020-12-07-369. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
 Formalizes counterexamples and disproofs under standard Lean axioms for the four literal source
 discrepancies in `CNOT_Dihedral_CS_general_paper_final.tex`
-(`arXiv:2006.12042v1`), together with concrete non-vacuity checks on the two-qubit benchmark
+(`arXiv:2006.12042v2`), together with concrete non-vacuity checks on the two-qubit benchmark
 $m = 8$:
 - Corollary 5 (`CNOT_Dihedral_CS_general_paper_final.tex:265-271`): the formula
   $(2m)^n (m/d)^r (n^2 - n)^r$ bounds only the single layer $F(r)$ (`card_fSet_le`) and fails
@@ -41,7 +41,7 @@ $m = 8$:
 ## Source correspondence
 
 Corresponds to `CNOT_Dihedral_CS_general_paper_final.tex`
-(`arXiv:2006.12042v1`), lines 120, 185, 256–263, 265–271, 278, and 442.
+(`arXiv:2006.12042v2`), lines 120, 185, 256–263, 265–271, 278, and 442.
 
 ## Formalization notes
 

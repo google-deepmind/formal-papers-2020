@@ -47,7 +47,7 @@ rectangular elements, equilateral element median geometry, piecewise-linear para
 interpolation, sub-mesh interior degree-of-freedom lattice cardinalities, mixed Dirichlet–Neumann
 and complex impedance Robin Helmholtz benchmark problems, and $\mathbb{Q}_1$ static-condensation
 gradient orthogonality from Adem Kaya, *Application of adapted-bubbles to the Helmholtz equation
-with large wave numbers in 2d* (`arXiv:2011.11021v2`), under standard Lean axioms.
+with large wave numbers in 2d* (`arXiv:2011.11021v3`), under standard Lean axioms.
 
 ## Main declarations
 

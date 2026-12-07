@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: J. A. Grzesik, "How $Not$ to Compute a
-   Fourier Transform", arXiv:2001.11987 (v1), https://arxiv.org/abs/2001.11987. Original paper
+   Fourier Transform", arXiv:2001.11987 (v4), https://arxiv.org/abs/2001.11987. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 /-!
 # Main Results: Equation (1), Slit-Plane Continuation, Boundary Limits, and Conjugate Theorem
 
-Final synthesis of *How Not to Compute a Fourier Transform* (`arXiv:2001.11987v1`), establishing:
+Final synthesis of *How Not to Compute a Fourier Transform* (`arXiv:2001.11987v4`), establishing:
 
 1. **Unconditional closed form for `F(ζ)` and Eq. (19)**:
    `scaledTransform_eq_I_div_sqrt` (`F(ζ) = i / √(1 - ζ^2)` on `{ζ | ζ.im < 0}`) and
@@ -49,7 +49,7 @@ Final synthesis of *How Not to Compute a Fourier Transform* (`arXiv:2001.11987v1
 
 ## Source correspondence
 
-* `arXiv:2001.11987v1`, Sections 1–3 and 5, Equations (1), (7), (19), (30)–(32), Footnotes 1 and 3.
+* `arXiv:2001.11987v4`, Sections 1–3 and 5, Equations (1), (7), (19), (30)–(32), Footnotes 1 and 3.
 -/
 
 public section
@@ -330,7 +330,7 @@ theorem hankelCosTransform_ofReal_pos {k : ℂ} (hk : k.im < 0) {w : ℝ} (hw : 
 
 /-! ### Main Theorem: Equation (1) on the Strip `StripDomain k` -/
 
-/-- **Equation (1)** (`arXiv:2001.11987v1`): for every `k : ℂ` with `Im k < 0` and every `w : ℂ`
+/-- **Equation (1)** (`arXiv:2001.11987v4`): for every `k : ℂ` with `Im k < 0` and every `w : ℂ`
 in the convergence strip `|Im w| < |Im k|`,
 `∫₀^∞ H_0^{(2)}(k x) cos(w x) dx = (branchSqrtSubSq k w)⁻¹`. -/
 theorem hankelCosTransform_eq {k w : ℂ} (hk : k.im < 0) (hw : StripDomain k w) :
@@ -368,7 +368,7 @@ theorem hankelCosTransform_eq {k w : ℂ} (hk : k.im < 0) (hw : StripDomain k w)
   exact hf.eqOn_of_preconnected_of_frequently_eq hg (convex_stripDomain k).isPreconnected
     h0 hfreq hw
 
-/-- **Equation (1)** (`arXiv:2001.11987v1`) specialized to `WaveNumberDomain k`. -/
+/-- **Equation (1)** (`arXiv:2001.11987v4`) specialized to `WaveNumberDomain k`. -/
 theorem hankelCosTransform_eq_of_waveNumberDomain {k w : ℂ} (hk : WaveNumberDomain k)
     (hw : StripDomain k w) : hankelCosTransform k w = (branchSqrtSubSq k w)⁻¹ :=
   hankelCosTransform_eq ((waveNumberDomain_def k).mp hk).2 hw
@@ -376,7 +376,7 @@ theorem hankelCosTransform_eq_of_waveNumberDomain {k w : ℂ} (hk : WaveNumberDo
 /-! ### Analytic Continuation to the Slit `w`-Plane (Footnote 3) -/
 
 /-- Analytic continuation of `L(k, w)` to the slit `w`-plane `{w : ℂ | SlitDomain k w}`
-(Section 1, Footnote 3 of `arXiv:2001.11987v1`). -/
+(Section 1, Footnote 3 of `arXiv:2001.11987v4`). -/
 @[expose] def hankelCosTransformExt (k w : ℂ) : ℂ :=
   (branchSqrtSubSq k w)⁻¹
 
@@ -392,7 +392,7 @@ theorem hankelCosTransformExt_apply (k w : ℂ) :
   rfl
 
 /-- Holomorphicity of `hankelCosTransformExt k` on the slit plane `{w : ℂ | SlitDomain k w}`
-(Footnote 3 of `arXiv:2001.11987v1`). -/
+(Footnote 3 of `arXiv:2001.11987v4`). -/
 theorem analyticOnNhd_hankelCosTransformExt {k : ℂ} :
     AnalyticOnNhd ℂ (hankelCosTransformExt k) {w : ℂ | SlitDomain k w} := by
   rw [hankelCosTransformExt_def]
@@ -405,7 +405,7 @@ theorem hankelCosTransformExt_eq_on_strip {k w : ℂ} (hk : k.im < 0) (hw : Stri
   rw [hankelCosTransformExt_apply, hankelCosTransform_eq hk hw]
 
 /-- Uniqueness of the analytic continuation of `L(k, ·)` from the strip `StripDomain k` to the
-slit `w`-plane `SlitDomain k` (Footnote 3 of `arXiv:2001.11987v1`). -/
+slit `w`-plane `SlitDomain k` (Footnote 3 of `arXiv:2001.11987v4`). -/
 theorem unique_analyticContinuation_slitDomain {k : ℂ} (hk : k.im < 0) {g : ℂ → ℂ}
     (hg : AnalyticOnNhd ℂ g {w : ℂ | SlitDomain k w})
     (hagree : ∀ w : ℂ, StripDomain k w → g w = hankelCosTransform k w)
@@ -432,7 +432,7 @@ private lemma hankelCosTransform_sub_I_mul_eq (k₀ w : ℝ) {ε : ℝ} (hε : 0
     exact neg_pos.mpr him
   exact hankelCosTransform_eq him hw_strip
 
-/-- Sub-critical non-dissipative boundary limit (`|w| < k₀`, Footnote 1 of `arXiv:2001.11987v1`):
+/-- Sub-critical non-dissipative boundary limit (`|w| < k₀`, Footnote 1 of `arXiv:2001.11987v4`):
 `L(k₀ - i ε, w) → (√(k₀^2 - w^2))⁻¹` as `ε ↓ 0+`. -/
 theorem tendsto_hankelCosTransform_subcritical {k₀ w : ℝ} (_hk₀ : 0 < k₀) (hw : |w| < k₀) :
     Tendsto (fun ε : ℝ ↦ hankelCosTransform ((k₀ : ℂ) - Complex.I * (ε : ℂ)) (w : ℂ))
@@ -473,7 +473,7 @@ theorem tendsto_hankelCosTransform_subcritical {k₀ w : ℝ} (_hk₀ : 0 < k₀
   filter_upwards [self_mem_nhdsWithin] with ε (hε : 0 < ε)
   exact (hankelCosTransform_sub_I_mul_eq k₀ w hε).symm
 
-/-- Super-critical non-dissipative boundary limit (`k₀ < |w|`, Footnote 1 of `arXiv:2001.11987v1`):
+/-- Super-critical non-dissipative boundary limit (`k₀ < |w|`, Footnote 1 of `arXiv:2001.11987v4`):
 `L(k₀ - i ε, w) → i / √(w^2 - k₀^2)` as `ε ↓ 0+`. -/
 theorem tendsto_hankelCosTransform_supercritical {k₀ w : ℝ} (_hk₀ : 0 < k₀) (hw : k₀ < |w|) :
     Tendsto (fun ε : ℝ ↦ hankelCosTransform ((k₀ : ℂ) - Complex.I * (ε : ℂ)) (w : ℂ))
@@ -565,7 +565,7 @@ theorem tendsto_hankelCosTransform_supercritical {k₀ w : ℝ} (_hk₀ : 0 < k�
 
 /-! ### Conjugate `H_0^{(1)}` Theorem and Unconditional `(C, D)` Self-Consistency (Section 5) -/
 
-/-- **Section 5 conjugate theorem** (`arXiv:2001.11987v1`): for `0 < Im k` and `|Im w| < Im k`,
+/-- **Section 5 conjugate theorem** (`arXiv:2001.11987v4`): for `0 < Im k` and `|Im w| < Im k`,
 `∫₀^∞ H_0^{(1)}(k x) cos(w x) dx = (branchSqrtSubSq k w)⁻¹`. -/
 theorem hankelH1CosTransform_eq {k w : ℂ} (hk : 0 < k.im) (hw : StripDomain k w) :
     ∫ x in Ioi (0 : ℝ), hankelH1 0 (k * (x : ℂ)) * Complex.cos (w * (x : ℂ)) =

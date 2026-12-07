@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sandro Mattarei, "Constituents of graded
-   Lie algebras of maximal class and chain lengths of thin Lie algebras", arXiv:2011.04110 (v1),
-   https://arxiv.org/abs/2011.04110v1. Original paper copyright (c) 2020 the author(s), licensed
+   Lie algebras of maximal class and chain lengths of thin Lie algebras", arXiv:2011.04110 (v2),
+   https://arxiv.org/abs/2011.04110v2. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -23,7 +23,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 # Concrete Infinite-Dimensional Graded Lie Algebra Witness
 
 Explicit infinite-dimensional graded Lie algebra inhabiting the core predicates of
-`arXiv:2011.04110v1` under standard Lean axioms:
+`arXiv:2011.04110v2` under standard Lean axioms:
 
 * **`FiliformMaxClass F`**: the standard infinite-dimensional metabelian graded Lie algebra of
   maximal class over an arbitrary field $F$, with $L_1 = \mathrm{span}\{y, x_1\}$ and
@@ -45,7 +45,7 @@ Explicit infinite-dimensional graded Lie algebra inhabiting the core predicates 
 
 * Section 1 (, lines 126–171) and Section 4 (,
   lines 645–646, 859–860) of `Chain_lengths.tex`
-  (`arXiv:2011.04110v1`).
+  (`arXiv:2011.04110v2`).
 
 ## Formalization Notes
 

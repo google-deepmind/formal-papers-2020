@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohamed Mahmoud Chems-Eddin, "The rank of
-   the 2-class group of some fields with large degree", arXiv:2001.00865 (v1),
+   the 2-class group of some fields with large degree", arXiv:2001.00865 (v3),
    https://arxiv.org/abs/2001.00865, DOI: https://doi.org/10.1142/S1005386722000141. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -22,11 +22,11 @@ import TauCeti.NumberTheory.RamificationInertia.NumberField
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
 
 /-!
-# Cyclotomic $\mathbb{Z}_2$-Tower and Fukuda Stabilization for `arXiv:2001.00865v1`
+# Cyclotomic $\mathbb{Z}_2$-Tower and Fukuda Stabilization for `arXiv:2001.00865v3`
 
 Formalizes the cyclotomic $\mathbb{Z}_2$-tower description from the Introduction (`L_{n,d}` as
 the `(n - 2)`-th layer over `ℚ(√d, √(-1))`) and Lemma 1 (Fukuda's rank stabilization theorem
-specialized to `L_{n,d}`) in Chems-Eddin (`arXiv:2001.00865v1`).
+specialized to `L_{n,d}`) in Chems-Eddin (`arXiv:2001.00865v3`).
 
 - Main declarations: `baseFieldTower`, `no_sqrt_two_baseFieldTower`,
   `ramificationIdx_le_two_baseFieldTower`, `nonempty_LField_algEquiv_zpLayer`,

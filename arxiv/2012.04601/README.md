@@ -1,8 +1,10 @@
-# $\sigma$-Stable Matrices (`arXiv:2012.04601v1`)
+# $\sigma$-Stable Matrices (`arXiv:2012.04601v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-All items below refer to the compiled source `main.tex` (`arXiv:2012.04601v1`, submitted 2020-11-30). Each note is accompanied by a verified concrete witness in `Papers/arxiv_2012_04601/ScalingRelation.lean`.
+All items below refer to the compiled source `main.tex` (`arXiv:2012.04601v3`, submitted 2020-11-30). Each note is accompanied by a verified concrete witness in `Papers/arxiv_2012_04601/ScalingRelation.lean`.
 
 ### 1. Real vs. Complex $\sigma$ in the $\sigma$-Stability Definition (`main.tex`, line 68)
 
@@ -41,14 +43,14 @@ All items below refer to the compiled source `main.tex` (`arXiv:2012.04601v1`, s
 - **Title**: *$\sigma$-Stable Matrices*
 - **Author(s)**: Michael Thorne
 - **Copyright**: Copyright © 2020 Michael Thorne (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.04601 (`arXiv:2012.04601v1`, version `v1`, submitted 2020-11-30)
+- **Source**: https://arxiv.org/abs/2012.04601 (`arXiv:2012.04601v3`, version `v1`, submitted 2020-11-30)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Mathematical Scope
 
-This formalization covers all definitions, algebraic identities, theorems, and corollaries in `main.tex` (`arXiv:2012.04601v1`), proved unconditionally **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero custom axioms:
+This formalization covers all definitions, algebraic identities, theorems, and corollaries in `main.tex` (`arXiv:2012.04601v3`), proved unconditionally **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero custom axioms:
 
 1. **Diagonal Scaling & $\sigma$-Stability (`Papers/arxiv_2012_04601/Defs.lean`)**:
    - $M_\sigma = M - (1 - \sigma) D$ (`diagScale`) and $\sigma$-stability (`IsSigmaStable`), requiring a positive threshold $\sigma_0 > 0$ with `spectralAbscissa (diagScale M σ₀) = 0` and Hurwitz stability of `diagScale M σ` for all real $\sigma > \sigma_0$.

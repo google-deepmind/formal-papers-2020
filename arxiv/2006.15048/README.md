@@ -1,13 +1,15 @@
 # Arbitrary Positive Powers of Semicirculant and r-Circulant Matrices
 
-Lean 4 formalization of `arXiv:2006.15048v1` (*Arbitrary positive powers of semicirculant and
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of `arXiv:2006.15048v2` (*Arbitrary positive powers of semicirculant and
 r-circulant matrices* by Mohammed Moucouf).
 
 ## Formalization Notes
 
 The notes below record two minor intermediate index/truncation discrepancies identified in the proof
 of Lemma 2.2 while formalizing **Mohammed Mouçouf**, *"Arbitrary positive powers of semicirculant and
-r-circulant matrices"* (`arXiv:2006.15048v1`, submitted 2020-06-26, updated 2020-08-04,
+r-circulant matrices"* (`arXiv:2006.15048v2`, submitted 2020-06-26, updated 2020-08-04,
 `main.tex`). Neither discrepancy affects the truth of Lemma 2.2,
 Theorem 2.1, or any subsequent theorem in the manuscript.
 
@@ -15,7 +17,7 @@ Theorem 2.1, or any subsequent theorem in the manuscript.
 
 ### 1. Coordinate-Vanishing Threshold in $\Delta(m + 1, q, p)$
 
-- **Source location (`arXiv:2006.15048v1`)**:
+- **Source location (`arXiv:2006.15048v2`)**:
   - Section 2, Proof of Lemma 2.2 (`main.tex`, lines 308–310).
 - **Note**:
   For $(k_1, \ldots, k_{m+1}) \in \Delta(m + 1, q, p)$ (1-indexed), subtracting
@@ -45,7 +47,7 @@ Theorem 2.1, or any subsequent theorem in the manuscript.
 
 ### 2. Degree Truncation Bound in the Polynomial Power Expansion $(a_1 X + \cdots + a_n X^n)^p$
 
-- **Source location (`arXiv:2006.15048v1`)**:
+- **Source location (`arXiv:2006.15048v2`)**:
   - Section 2, Proof of Lemma 2.2 (`main.tex`, lines 327–331 and
     342).
 - **Note**:
@@ -81,7 +83,7 @@ Theorem 2.1, or any subsequent theorem in the manuscript.
 - **Title**: *Arbitrary positive powers of semicirculant and r-circulant matrices*
 - **Author(s)**: Mohammed Moucouf
 - **Copyright**: Copyright © 2020 Mohammed Moucouf (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2006.15048 (`arXiv:2006.15048v1`); arXiv math.RA (2020)
+- **Source**: https://arxiv.org/abs/2006.15048 (`arXiv:2006.15048v2`); arXiv math.RA (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -135,7 +137,7 @@ identity, with zero `sorry`s, zero external axioms, and zero unproven conjecture
 
 ## Section-to-Module Mapping
 
-| Paper Section (`arXiv:2006.15048v1`) | Lean Module | Key Formalized Contents |
+| Paper Section (`arXiv:2006.15048v2`) | Lean Module | Key Formalized Contents |
 |:--- |:--- |:--- |
 | Section 1 (Eq. (1.2)) & Section 2 (Eqs. (2.1)–(2.6), Theorem 2.1, Lemma 2.2) | `Papers.arxiv_2006_15048.RecursivePolynomial` | `deltaSet`, `deltaDiag`, `deltaSetSuccEquiv`, `bellPolyCoeff`, `coeff_pow_sum_X_mul`, `bellPolyCoeff_succ_succ`, `shiftOp`, `recModuleSeq`, `recPoly_eq_sum`, proof-step counterexamples |
 | Sections 1, 3 & 4 (Eqs. (1.1), (1.3), (4.1), `T_{n,r}`, `E_{n,r}`, Remark 4.2(1)) | `Papers.arxiv_2006_15048.Semicirculant` | `IsColFinite`, `ColFinite`, `rCirculant`, `circulantMat`, `strip`, `semicirculant`, `semicirculant_eq_sum_superdiagonalShift_pow`, `infSemicirculant`, `powerSeriesEquivInfSemicirculant`, `hadamardFloorPow`, `rCirculantShift_pow_eq`, `rCirculant_pow_eq_rCirculant` |

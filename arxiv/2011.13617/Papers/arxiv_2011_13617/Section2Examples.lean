@@ -21,7 +21,7 @@ import Mathlib.NumberTheory.ZetaValues
 # Section 2 Examples: Applications of Theorems 3 and 4 (`arXiv:2011.13617`)
 
 This module formalizes all eight worked density formulas in Section 2 of Dmitry I. Khomovsky,
-*On natural densities of sets of some type integers* (`arXiv:2011.13617v1`, `main.tex:121-132,
+*On natural densities of sets of some type integers* (`arXiv:2011.13617v2`, `main.tex:121-132,
 149-180`):
 
 - **Theorem 3 Examples (`main.tex:122-131`, Eqs. (10)–(14))**:

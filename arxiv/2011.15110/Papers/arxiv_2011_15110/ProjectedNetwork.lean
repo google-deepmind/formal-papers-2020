@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Thomas O'Leary-Roseberry, Umberto Villa,
    Peng Chen, and Omar Ghattas, "Derivative-Informed Projected Neural Networks for
-   High-Dimensional Parametric Maps Governed by PDEs", arXiv:2011.15110 (v1),
+   High-Dimensional Parametric Maps Governed by PDEs", arXiv:2011.15110 (v2),
    https://arxiv.org/abs/2011.15110. Original paper copyright (c) 2020 Thomas O'Leary-Roseberry,
    Umberto Villa, Peng Chen, and Omar Ghattas, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -26,7 +26,7 @@ import Mathlib.MeasureTheory.Constructions.Pi
 Formalization of projected feedforward neural networks, empirical and population least-squares
 risk decomposition, Monte Carlo snapshot POD and matrix-free Gauss-Newton actions, single-pass
 Gaussian randomized spectral bounds, and discrete fractional elliptic Matérn covariance operators
-from O'Leary-Roseberry, Villa, Chen, and Ghattas (`arXiv:2011.15110v1`) under standard Lean
+from O'Leary-Roseberry, Villa, Chen, and Ghattas (`arXiv:2011.15110v2`) under standard Lean
 axioms.
 
 ## Main declarations

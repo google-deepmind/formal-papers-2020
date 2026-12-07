@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2012.13039"
     source_category: "arxiv"
     arxiv: "2012.13039"
+    arxiv_version: "v4"
     submitted_date: "2020-12-23"
     updated_date: "2021-09-16"
     doi: "10.1098/rsos.211361"

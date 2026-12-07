@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2011.11225"
     source_category: "arxiv"
     arxiv: "2011.11225"
+    arxiv_version: "v2"
     doi: "10.5070/c61055361"
     note: "Staged source NOTICE records arXiv:2011.11225 without an explicit vN version suffix (published in Combinatorial Theory, 2021, DOI 10.5070/c61055361)."
 

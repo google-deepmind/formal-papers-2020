@@ -30,7 +30,7 @@ $\mathbb{F}_p$-integral operation and its Stokes property, the exponents $M_i$, 
 $\mathbb{F}_p$-master polynomial $\Phi_p(x, z, M)$, the $\mathbb{F}_p$-hypergeometric
 solutions $I^{[l]}(z)$, the rank $r$, ample reduction, and the $\mathbb{F}_p[z^p]$-module
 $\mathcal{M}$ from Section 2 of Alexander Varchenko, *Determinant of $\mathbb{F}_p$-hypergeometric
-solutions under ample reduction* (`main.tex`, `arXiv:2010.11275v1`).
+solutions under ample reduction* (`main.tex`, `arXiv:2010.11275v2`).
 
 ## Main declarations
 

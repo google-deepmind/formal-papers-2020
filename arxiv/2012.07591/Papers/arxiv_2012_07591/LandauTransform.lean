@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Surendra Nepal, Robert Meyer, Nils Hendrik
    Kröger, Toyohiko Aiki, Adrian Muntean, Yosief Wondmagegne, Ulrich Giese, "A moving boundary
    approach of capturing diffusants penetration into rubber: FEM approximation and comparison
-   with laboratory measurements", arXiv:2012.07591, https://arxiv.org/abs/2012.07591. Original
+   with laboratory measurements", arXiv:2012.07591v1, https://arxiv.org/abs/2012.07591. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -31,11 +31,14 @@ Formalization of the fixed-domain coordinate transformation (Section 3.2):
 
 1. **Fixed cylindrical domains**: `fixedDomain Tstar = {(τ, y) | τ ∈ (0, T*) ∧ y ∈ (0, 1)}` and
    `closedFixedDomain Tstar = {(τ, y) | τ ∈ [0, T*] ∧ y ∈ [0, 1]}`.
-2. **Coordinate maps**: `landauPullback u h τ y = u τ (y * h τ)` (mapping moving-domain fields
-   on `Q_h(T*)` to fixed-domain fields on `Q(T*)`) and `landauPushforward w h τ z = w τ (z / h τ)`.
-3. **Fixed-domain PDE system**: `IsFixedDomainRegular` and `SolvesLandauModel`, capturing the
-   advection-diffusion PDE with moving-mesh convection `-y (h'(τ)/h(τ)) ∂_y u - h(τ)⁻² ∂_y² u = 0`,
-   left Robin condition, right Stefan condition, interface speed ODE, and initial data.
+2. **Coordinate maps (Eq. (17), `template.tex:365-366`)**: `landauPullback u h τ y = u τ (y * h τ)`
+   (mapping moving-domain fields on `Q_h(T*)` to fixed-domain fields on `Q(T*)`) and
+   `landauPushforward w h τ z = w τ (z / h τ)`.
+3. **Fixed-domain PDE system (Eq. (18)–(23), `template.tex:371-391`)**: `IsFixedDomainRegular` and
+   `SolvesLandauModel`, capturing the advection-diffusion PDE Eq. (18) (`template.tex:371-375`)
+   with moving-mesh convection `-y (h'(τ)/h(τ)) ∂_y u - h(τ)⁻² ∂_y² u = 0`, left Robin condition
+   Eq. (19) (`template.tex:380`), right Stefan condition Eq. (20) (`template.tex:381`), interface
+   speed ODE Eq. (21) (`template.tex:386`), and initial data Eq. (22)–(23) (`template.tex:389-391`).
 4. **Equivalence theorem**: `solvesLandauModel_iff_solvesDimensionlessModel` proving the exact
    equivalence between solutions on `Q_h(T*)` and solutions on `Q(T*)`, together with the unit
    initial profile specialization `solvesLandauModel_constOne_iff`.
@@ -51,7 +54,7 @@ Formalization of the fixed-domain coordinate transformation (Section 3.2):
 - `Papers.arxiv_2012_07591.solvesLandauModel_constOne_iff`
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -67,13 +70,13 @@ def fixedDomain (Tstar : ℝ) : Set (ℝ × ℝ) :=
 
 /-- Definitional expansion of `fixedDomain`. -/
 theorem fixedDomain_def (Tstar : ℝ) :
-    fixedDomain Tstar = {p | p.1 ∈ Set.Ioo 0 Tstar ∧ p.2 ∈ Set.Ioo 0 1} :=
+    fixedDomain Tstar = {p | p.1 ∈ Set.Ioo 0 Tstar ∧ p.2 ∈ Set.Ioo 0 1} := by
   rfl
 
-@[simp, grind =]
+@[grind =]
 theorem mem_fixedDomain_iff {Tstar : ℝ} {p : ℝ × ℝ} :
-    p ∈ fixedDomain Tstar ↔ (0 < p.1 ∧ p.1 < Tstar) ∧ (0 < p.2 ∧ p.2 < 1) :=
-  Iff.rfl
+    p ∈ fixedDomain Tstar ↔ (0 < p.1 ∧ p.1 < Tstar) ∧ (0 < p.2 ∧ p.2 < 1) := by
+  exact Iff.rfl
 
 /-- Closed cylindrical domain `{ (τ, y) | τ ∈ [0, T*] ∧ y ∈ [0, 1] }`. -/
 def closedFixedDomain (Tstar : ℝ) : Set (ℝ × ℝ) :=
@@ -81,42 +84,42 @@ def closedFixedDomain (Tstar : ℝ) : Set (ℝ × ℝ) :=
 
 /-- Definitional expansion of `closedFixedDomain`. -/
 theorem closedFixedDomain_def (Tstar : ℝ) :
-    closedFixedDomain Tstar = {p | p.1 ∈ Set.Icc 0 Tstar ∧ p.2 ∈ Set.Icc 0 1} :=
+    closedFixedDomain Tstar = {p | p.1 ∈ Set.Icc 0 Tstar ∧ p.2 ∈ Set.Icc 0 1} := by
   rfl
 
-@[simp, grind =]
+@[grind =]
 theorem mem_closedFixedDomain_iff {Tstar : ℝ} {p : ℝ × ℝ} :
-    p ∈ closedFixedDomain Tstar ↔ (0 ≤ p.1 ∧ p.1 ≤ Tstar) ∧ (0 ≤ p.2 ∧ p.2 ≤ 1) :=
-  Iff.rfl
+    p ∈ closedFixedDomain Tstar ↔ (0 ≤ p.1 ∧ p.1 ≤ Tstar) ∧ (0 ≤ p.2 ∧ p.2 ≤ 1) := by
+  exact Iff.rfl
 
-/-- Landau pullback `y = z / h(τ)` mapping moving-domain fields `u(τ, z)` on `Q_h(T*)` to
-fixed-domain fields `w(τ, y) = u(τ, y * h(τ))` on `Q(T*)`. -/
+/-- Landau pullback `y = z / h(τ)` (Eq. (17), `template.tex:365-366`) mapping moving-domain
+fields `u(τ, z)` on `Q_h(T*)` to fixed-domain fields `w(τ, y) = u(τ, y * h(τ))` on `Q(T*)`. -/
 def landauPullback (u : ℝ → ℝ → ℝ) (h : ℝ → ℝ) (τ y : ℝ) : ℝ :=
   u τ (y * h τ)
 
 /-- Definitional expansion of `landauPullback`. -/
 theorem landauPullback_def (u : ℝ → ℝ → ℝ) (h : ℝ → ℝ) (τ y : ℝ) :
-    landauPullback u h τ y = u τ (y * h τ) :=
+    landauPullback u h τ y = u τ (y * h τ) := by
   rfl
 
 @[simp, grind =]
 theorem landauPullback_apply (u : ℝ → ℝ → ℝ) (h : ℝ → ℝ) (τ y : ℝ) :
-    landauPullback u h τ y = u τ (y * h τ) :=
+    landauPullback u h τ y = u τ (y * h τ) := by
   rfl
 
-/-- Inverse Landau pushforward mapping fixed-domain fields `w(τ, y)` on `Q(T*)` to
-moving-domain fields `u(τ, z) = w(τ, z / h(τ))` on `Q_h(T*)`. -/
+/-- Inverse Landau pushforward (Eq. (17), `template.tex:365-366`) mapping fixed-domain fields
+`w(τ, y)` on `Q(T*)` to moving-domain fields `u(τ, z) = w(τ, z / h(τ))` on `Q_h(T*)`. -/
 def landauPushforward (w : ℝ → ℝ → ℝ) (h : ℝ → ℝ) (τ z : ℝ) : ℝ :=
   w τ (z / h τ)
 
 /-- Definitional expansion of `landauPushforward`. -/
 theorem landauPushforward_def (w : ℝ → ℝ → ℝ) (h : ℝ → ℝ) (τ z : ℝ) :
-    landauPushforward w h τ z = w τ (z / h τ) :=
+    landauPushforward w h τ z = w τ (z / h τ) := by
   rfl
 
 @[simp, grind =]
 theorem landauPushforward_apply (w : ℝ → ℝ → ℝ) (h : ℝ → ℝ) (τ z : ℝ) :
-    landauPushforward w h τ z = w τ (z / h τ) :=
+    landauPushforward w h τ z = w τ (z / h τ) := by
   rfl
 
 /-- Inverting `landauPushforward` via `landauPullback` when `h(τ) ≠ 0`. -/
@@ -149,18 +152,23 @@ theorem isFixedDomainRegular_def (Tstar : ℝ) (w : ℝ → ℝ → ℝ) :
       (∀ τ ∈ Set.Ioo 0 Tstar, DifferentiableOn ℝ (w τ) (Set.Icc 0 1)) ∧
       (∀ τ ∈ Set.Ioo 0 Tstar, ∀ y ∈ Set.Ioo 0 1,
         DifferentiableAt ℝ (Function.uncurry w) (τ, y) ∧
-        DifferentiableAt ℝ (derivWithin (w τ) (Set.Icc 0 1)) y)) :=
+        DifferentiableAt ℝ (derivWithin (w τ) (Set.Icc 0 1)) y)) := by
   rfl
 
-/-- Classical solution predicate for the Landau fixed-domain problem on `Q(T*) = (0, T*) × (0, 1)`:
+/-- Classical solution predicate for the Landau fixed-domain problem on `Q(T*) = (0, T*) × (0, 1)`
+(Eq. (18)–(23), `template.tex:371-391`):
 - front positivity and regularity on `[0, T*]`: `0 < h 0`, `∀ τ ∈ [0, T*], 0 < h τ`,
   `ContinuousOn h [0, T*]`, `DifferentiableOn ℝ h (0, T*)`,
 - field regularity `IsFixedDomainRegular Tstar w`,
-- transformed PDE `∂_τ w - y (h'(τ)/h(τ)) ∂_y w - h(τ)⁻² ∂_y² w = 0` in `Q(T*)`,
-- left Robin inflow condition `-(1 / h(τ)) ∂_y w(τ, 0) = Bi (bDim(τ) - H w(τ, 0))`,
-- right Stefan condition `-(1 / h(τ)) ∂_y w(τ, 1) = h'(τ) w(τ, 1)`,
-- kinetic moving-front ODE `h'(τ) = A₀ (w(τ, 1) - σDim(h(τ)))`,
-- initial conditions `w(0, y) = w₀(y)` on `[0, 1]` and `h(0) = h₀`. -/
+- transformed PDE `∂_τ w - y (h'(τ)/h(τ)) ∂_y w - h(τ)⁻² ∂_y² w = 0` in `Q(T*)` (Eq. (18),
+  `template.tex:371-375`),
+- left Robin condition `-(1 / h(τ)) ∂_y w(τ, 0) = Bi (bDim(τ) - H w(τ, 0))` (Eq. (19),
+  `template.tex:380`),
+- right Stefan condition `-(1 / h(τ)) ∂_y w(τ, 1) = h'(τ) w(τ, 1)` (Eq. (20),
+  `template.tex:381`),
+- kinetic moving-front ODE `h'(τ) = A₀ (w(τ, 1) - σDim(h(τ)))` (Eq. (21), `template.tex:386`),
+- initial conditions `w(0, y) = w₀(y)` on `[0, 1]` (Eq. (22), `template.tex:390` when `w₀ ≡ 1`)
+  and `h(0) = h₀` (Eq. (23), `template.tex:391`). -/
 def SolvesLandauModel (Bi A₀ H h₀ Tstar : ℝ) (bDim σDim w₀ : ℝ → ℝ)
     (w : ℝ → ℝ → ℝ) (h : ℝ → ℝ) : Prop :=
   0 < h 0 ∧
@@ -201,7 +209,7 @@ theorem solvesLandauModel_def (Bi A₀ H h₀ Tstar : ℝ) (bDim σDim w₀ : �
       (∀ τ ∈ Set.Ioo 0 Tstar,
         deriv h τ = A₀ * (w τ 1 - σDim (h τ))) ∧
       (∀ y ∈ Set.Icc 0 1, w 0 y = w₀ y) ∧
-      h 0 = h₀) :=
+      h 0 = h₀) := by
   rfl
 
 /-! ### Private Chain-Rule Helpers for the Landau Map -/
@@ -383,6 +391,7 @@ private lemma pullback_differentiableAt_second_space' (u : ℝ → ℝ → ℝ) 
 private lemma isFixedDomainRegular_pullback {Tstar : ℝ} {u : ℝ → ℝ → ℝ} {h : ℝ → ℝ}
     (hReg : IsMovingDomainRegular h Tstar u) :
     IsFixedDomainRegular Tstar (landauPullback u h) := by
+  rw [isMovingDomainRegular_def] at hReg
   rcases hReg with ⟨_, hLpos, hLcont, hLdiff, huCont, huDiff, huInt⟩
   have hSpace : ∀ τ ∈ Set.Ioo 0 Tstar,
       DifferentiableOn ℝ (landauPullback u h τ) (Set.Icc 0 1) := by
@@ -413,6 +422,7 @@ private lemma isMovingDomainRegular_pushforward {Tstar : ℝ} {w : ℝ → ℝ �
     (hLdiff : DifferentiableOn ℝ h (Set.Ioo 0 Tstar))
     (hReg : IsFixedDomainRegular Tstar w) :
     IsMovingDomainRegular h Tstar (landauPushforward w h) := by
+  rw [isMovingDomainRegular_def]
   rcases hReg with ⟨hwCont, hwDiff, hwInt⟩
   have hSpace : ∀ τ ∈ Set.Ioo 0 Tstar,
       DifferentiableOn ℝ (landauPushforward w h τ) (Set.Icc 0 (h τ)) := by
@@ -425,8 +435,10 @@ private lemma isMovingDomainRegular_pushforward {Tstar : ℝ} {w : ℝ → ℝ �
   · have hmap : ContinuousOn (fun p : ℝ × ℝ ↦ (p.1, p.2 / h p.1))
         (closedMovingDomain h Tstar) := by
       refine continuousOn_fst.prodMk (continuousOn_snd.div ?_ ?_)
-      · exact hLcont.comp continuousOn_fst fun p hp ↦ hp.1
-      · intro p hp; exact (hLpos p.1 hp.1).ne'
+      · exact hLcont.comp continuousOn_fst fun p hp ↦ (mem_closedMovingDomain_iff.mp hp).1
+      · intro p hp
+        rw [mem_closedMovingDomain_iff] at hp
+        exact (hLpos p.1 hp.1).ne'
     refine hwCont.comp hmap fun p hp ↦ ?_
     rw [mem_closedMovingDomain_iff] at hp
     rw [mem_closedFixedDomain_iff]
@@ -455,9 +467,11 @@ theorem solvesLandauModel_iff_solvesDimensionlessModel
     have hu_eq : ∀ τ ∈ Set.Icc 0 Tstar, ∀ z,
         landauPushforward (landauPullback u h) h τ z = u τ z := fun τ hτ z ↦
       landauPushforward_landauPullback (hLpos τ hτ).ne' z
+    rw [isMovingDomainRegular_def] at hUReg
     rcases hUReg with ⟨_, _, _, _, huCont, huDiff, huInt⟩
     refine ⟨⟨h0pos, hLpos, hLcont, hLdiff, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_, ?_, hInitH⟩
     · refine huCont.congr fun p hp ↦ ?_
+      rw [mem_closedMovingDomain_iff] at hp
       exact (hu_eq p.1 hp.1 p.2).symm
     · intro τ hτ
       have hτIcc := Ioo_subset_Icc_self hτ
@@ -559,8 +573,9 @@ theorem solvesLandauModel_iff_solvesDimensionlessModel
       simpa [landauPullback_apply, div_mul_cancel₀ z hL0.ne'] using hi
   · rintro ⟨⟨h0pos, hLpos, hLcont, hLdiff, huCont, huDiff, huInt⟩,
       hPDE, hBC0, hBCs, hODE, hInitU, hInitH⟩
-    have hUReg : IsMovingDomainRegular h Tstar u :=
-      ⟨h0pos, hLpos, hLcont, hLdiff, huCont, huDiff, huInt⟩
+    have hUReg : IsMovingDomainRegular h Tstar u := by
+      rw [isMovingDomainRegular_def]
+      exact ⟨h0pos, hLpos, hLcont, hLdiff, huCont, huDiff, huInt⟩
     refine ⟨h0pos, hLpos, hLcont, hLdiff, isFixedDomainRegular_pullback hUReg,
       ?_, ?_, ?_, ?_, ?_, hInitH⟩
     · intro τ y hτy
@@ -570,7 +585,7 @@ theorem solvesLandauModel_iff_solvesDimensionlessModel
         (hLdiff τ hτy.1).differentiableAt (isOpen_Ioo.mem_nhds hτy.1)
       have hz_mem : y * h τ ∈ Set.Ioo 0 (h τ) :=
         ⟨mul_pos hτy.2.1 hL, mul_lt_of_lt_one_left hL hτy.2.2⟩
-      have hpde := hPDE τ (y * h τ) ⟨hτy.1, hz_mem⟩
+      have hpde := hPDE τ (y * h τ) (mem_movingDomain_iff.mpr ⟨hτy.1, hz_mem⟩)
       obtain ⟨hdu, _⟩ := huInt τ hτy.1 (y * h τ) hz_mem
       have hdt := (deriv_pullback_time u h hL (huDiff τ hτy.1) hτy.2 hdh hdu).2
       have hdy := derivWithin_pullback_space u h hL (huDiff τ hτy.1) (Ioo_subset_Icc_self hτy.2)
@@ -621,7 +636,8 @@ theorem solvesLandauModel_iff_solvesDimensionlessModel
         ⟨mul_nonneg hy.1 hL0.le, mul_le_of_le_one_left hL0.le hy.2⟩
       simp only [landauPullback_apply, hInitU (y * h 0) hz]
 
-/-- When `u₀ ≡ 1`, the Landau initial condition simplifies to `w(0, y) = 1` on `[0, 1]`. -/
+/-- When `u₀ ≡ 1`, the Landau initial condition simplifies to `w(0, y) = 1` on `[0, 1]`
+(Eq. (22), `template.tex:390`). -/
 theorem solvesLandauModel_constOne_iff
     {Bi A₀ H h₀ Tstar : ℝ} (bDim σDim : ℝ → ℝ) (u : ℝ → ℝ → ℝ) (h : ℝ → ℝ) :
     SolvesLandauModel Bi A₀ H h₀ Tstar bDim σDim (fun _ ↦ 1) (landauPullback u h) h ↔

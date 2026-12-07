@@ -34,7 +34,7 @@ import Mathlib.Topology.Order.Monotone
 # Concave Regularizers and Scalar Dual Penalty Calculus
 
 Scalar convex-analytic theory of concave regularizers $\rho : [0, \infty) \to [0, \infty)$,
-inverse slopes $q(t)$, and dual penalties $g(w) = \int_w^\kappa q(t)\,dt$ (`arXiv:2006.07702v1`),
+inverse slopes $q(t)$, and dual penalties $g(w) = \int_w^\kappa q(t)\,dt$ (`arXiv:2006.07702v2`),
 under standard Lean axioms.
 
 ## Source correspondence

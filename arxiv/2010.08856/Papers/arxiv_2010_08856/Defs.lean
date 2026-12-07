@@ -7,7 +7,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Swapnil Yadav, Kazi Alam, K. A. Muttalib,
    Dong Wang, "Nonmonotonic confining potential and eigenvalue density transition for
-   generalized random matrix model", arXiv:2010.08856 (v1), https://arxiv.org/abs/2010.08856v1,
+   generalized random matrix model", arXiv:2010.08856 (v3), https://arxiv.org/abs/2010.08856v3,
    DOI: https://doi.org/10.1103/PhysRevE.103.042137. Original paper copyright (c) 2020 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -32,7 +32,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 # Core Definitions for the $\gamma$-Ensemble and Riemann--Hilbert Formalism
 
 Core definitions, canonical measure-theoretic setups, and basic identities for the
-$\gamma$-ensembles of Yadav--Alam--Muttalib--Wang (`arXiv:2010.08856v1`).
+$\gamma$-ensembles of Yadav--Alam--Muttalib--Wang (`arXiv:2010.08856v3`).
 
 ## Main declarations
 
@@ -59,7 +59,7 @@ $\gamma$-ensembles of Yadav--Alam--Muttalib--Wang (`arXiv:2010.08856v1`).
   principal-value operators, and both repaired and literal printed forms of the integral and
   density equations (Eqs. (2.14)--(2.17), (B13)--(B16)).
 
-## Source correspondence (`betaensembles_version3.tex`, `arXiv:2010.08856v1`)
+## Source correspondence (`betaensembles_version3.tex`, `arXiv:2010.08856v3`)
 
 * : `gammaEnsembleWeight`, `gammaEnsembleJPD`.
 * : `channelConductance`, `channelConductanceDensity`.

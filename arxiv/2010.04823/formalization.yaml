@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2010.04823"
     source_category: "arxiv"
     arxiv: "2010.04823"
+    arxiv_version: "v1"
     language: "en"
     note: "arXiv open-access under CC0-1.0 (http://creativecommons.org/publicdomain/zero/1.0/)."
 

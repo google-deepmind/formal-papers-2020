@@ -22,9 +22,8 @@ import Mathlib.Tactic.NormNum
 /-!
 # Staircase Set-Cover Procrastination Lower Bound
 
-This module formalizes the explicit set-cover family `I_{SC}^{(n)}` from Section 2.2
-(`\label{subsec:worst_case}`, lines 291–297) of Fomin, Fraigniaud, and Golovach
-(`arXiv:2012.14736`):
+This module formalizes the explicit set-cover family `I_{SC}^{(n)}` from Section 2.2 (lines
+291–297) of Fomin, Fraigniaud, and Golovach (`arXiv:2012.14736`):
 
 - `staircaseSetCover`: `2n` subsets of `Fin n` consisting of singletons `x_i = {i}` of weight `1`
   and suffixes `y_i = {j | i ≤ j}` of weight `c ≥ 0`.
@@ -42,8 +41,7 @@ This module formalizes the explicit set-cover family `I_{SC}^{(n)}` from Section
 
 ## Source correspondence
 
-From `Procrastination-arxiv.tex`, Section 2.2
-(`\label{subsec:worst_case}`, lines 291–297):
+From `Procrastination-arxiv.tex`, Section 2.2 (lines 291–297):
 
 - Instance `I_{SC}^{(n)}`: `staircaseSetCover`, `staircaseSetCover_procrastination`,
   `staircaseSetCover_consistent_trace_nonempty`.

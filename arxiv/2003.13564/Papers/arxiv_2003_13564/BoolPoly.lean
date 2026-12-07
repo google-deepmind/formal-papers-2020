@@ -41,7 +41,8 @@ identities used throughout Lemonnier, van de Wetering, and Kissinger,
   weight $\lvert \mathbf{b} \rvert$ and the set $\mathbb{B}^n_*$ of nonzero bitstrings (§2).
 * `Papers.arxiv_2003_13564.BoolPoly`: syntactic Boolean polynomials over `Fin k` with
   `evalBool` and inductive lifting `lift : BoolPoly k → MvPolynomial (Fin k) ℤ` (Figure 1).
-* `Papers.arxiv_2003_13564.monomialEval`, `Papers.arxiv_2003_13564.mobiusCoeff`:
+* `Papers.arxiv_2003_13564.monomialBool`, `Papers.arxiv_2003_13564.monomialInt`,
+  `Papers.arxiv_2003_13564.monomialReal`, `Papers.arxiv_2003_13564.mobiusCoeff`:
   Boolean monomial evaluation and canonical multilinear coefficients (Remark 3.3).
 
 ## Main results
@@ -50,7 +51,7 @@ identities used throughout Lemonnier, van de Wetering, and Kissinger,
   `{0, 1}` (Figure 1).
 * `Papers.arxiv_2003_13564.xor_monomials_lift_eval_powerset`,
   `Papers.arxiv_2003_13564.xor_monomials_lift_eval_bitStrings`:
-  the closed-form lifting formulas of Eq. (5) (`eq:lifting-Q`) and §4.2.
+  the closed-form lifting formulas of Eq. (10) (`main.tex:806`) and §4.2.
 * `Papers.arxiv_2003_13564.semiBoolean_eq_sum_mobiusCoeff`,
   `Papers.arxiv_2003_13564.multilinear_coeff_unique`:
   existence and uniqueness of canonical multilinear representations (Remark 3.3).
@@ -367,7 +368,7 @@ theorem evalBool_bigXor {k n : ℕ} (f : Fin n → BoolPoly k) (x : BitString k)
 
 end BoolPoly
 
-/-! ### Closed-form Lifting Formulas (Eq. `eq:lifting-Q` and §4.2) -/
+/-! ### Closed-form Lifting Formulas (Eq. (10) and §4.2) -/
 
 /-- Exact parity-lifting identity for a finite family of bits `f : Fin n → Bool`:
 the Boolean XOR `boolXorFin f` lifted to `ℤ` equals
@@ -424,7 +425,7 @@ theorem bitToInt_boolXorFin_eq_sum_nonempty {n : ℕ} (f : Fin n → Bool) :
   rw [hfactor] at h1
   linarith
 
-/-- Eq. (5) (`eq:lifting-Q`, `main.tex:807`): for any family of Boolean monomials
+/-- Eq. (10) (`main.tex:806`): for any family of Boolean monomials
 $m'_1, \dots, m'_n$, the lifting of $Q = \bigoplus_{i=1}^n m'_i$ evaluates to
 $\sum_{r=1}^n \sum_{E \in \mathcal{P}_r([n])} (-2)^{r-1} \prod_{i \in E} m'_i(\mathbf{x})$. -/
 theorem xor_monomials_lift_eval_powerset {k n : ℕ}
@@ -515,7 +516,7 @@ theorem bitToInt_boolXorFin_eq_sum_bitStrings {n : ℕ} (f : Fin n → Bool) :
     rw [← Finset.prod_filter]
     rfl
 
-/-! ### Canonical Multilinear Expansion (Remark 3.3, `remark:monomials`) -/
+/-! ### Canonical Multilinear Expansion (Remark 3.3) -/
 
 /-- The canonical Möbius coefficient of a semi-Boolean function `φ : BitString k → ℝ`
 on monomial `S ⊆ Fin k` (Remark 3.3). -/
@@ -567,7 +568,7 @@ private theorem sum_neg_one_pow_card_sdiff {k : ℕ} {T U : Finset (Fin k)} (hTU
     exact Finset.prod_eq_zero hne.choose_spec rfl
 
 /-- Existence of the canonical multilinear monomial representation for every semi-Boolean function
-$\phi : \mathbb{B}^k \to \mathbb{R}$ (Remark 3.3, `remark:monomials`). -/
+$\phi : \mathbb{B}^k \to \mathbb{R}$ (Remark 3.3). -/
 theorem semiBoolean_eq_sum_mobiusCoeff {k : ℕ} (φ : BitString k → ℝ) (x : BitString k) :
     φ x = ∑ S : Finset (Fin k), mobiusCoeff φ S * monomialReal S x := by
   classical

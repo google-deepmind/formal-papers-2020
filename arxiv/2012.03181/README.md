@@ -1,5 +1,7 @@
 # Beam Management in 5G: A Stochastic Geometry Analysis (`arXiv:2012.03181v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the stochastic geometry cellular network, directional beamforming,
 downlink SINR coverage, ergodic Shannon rate, geometry-based beam reselection, 3GPP multi-panel
 time overhead, and effective area spectral efficiency framework of Sanket S. Kalamkar, François
@@ -120,20 +122,20 @@ formalization, together with their mathematical repairs and formal counterexampl
 
 - [`Papers/arxiv-2012.03181.lean`](Papers/arxiv_2012_03181/): Root umbrella module re-exporting all
   eight formalization modules under `namespace Papers.arxiv_2012_03181`.
-- [`Papers/arxiv-2012.03181/PoissonPPPBasics.lean`](Papers/arxiv_2012_03181/PoissonPPPBasics.lean): Planar Poisson random
+- [`Papers/arxiv_2012_03181/PoissonPPPBasics.lean`](Papers/arxiv_2012_03181/PoissonPPPBasics.lean): Planar Poisson random
   measure foundations built on `TauCeti.Probability.IsPoissonRandomMeasure` and
   `PaperLib.Probability.StochasticGeometry.VoronoiTessellation`, including void probabilities,
   spherical contact distributions, Campbell–Mecke integration
   (`lintegral_mecke_of_isPoissonRandomMeasure`), polar radial integration in $\mathbb{R}^2$, and
   Poisson–Voronoi cell membership and typical cell area.
-- [`Papers/arxiv-2012.03181/Model.lean`](Papers/arxiv_2012_03181/Model.lean): System model (Section II) and network setup
+- [`Papers/arxiv_2012_03181/Model.lean`](Papers/arxiv_2012_03181/Model.lean): System model (Section II) and network setup
   geometry (Section VI), including planar Poisson point process (PPP) nearest-BS distance
   density/CDF/survival functions bridged to `TauCeti.Probability.IsPoissonRandomMeasure`,
   sectorized directional beamforming gains, mobility-induced beam misalignment probabilities,
   LOS ball path loss and unit-mean Rayleigh fading Laplace transforms, downlink SINR, four-state
   interfering antenna gain probabilities, and Poisson–Voronoi typical cell area and inter-site
   distance relations.
-- [`Papers/arxiv-2012.03181/ErgodicRate.lean`](Papers/arxiv_2012_03181/ErgodicRate.lean): Downlink SINR success probability
+- [`Papers/arxiv_2012_03181/ErgodicRate.lean`](Papers/arxiv_2012_03181/ErgodicRate.lean): Downlink SINR success probability
   and capped ergodic Shannon rate (Section III and Appendix A), including measure-theoretic
   threshold success probability (`sinrSuccessProb`), four-state interference Laplace radial
   integrand, radial integral splitting at the LOS ball radius $R_{\mathrm{c}}$, sub-6 GHz pure-NLOS
@@ -141,7 +143,7 @@ formalization, together with their mathematical repairs and formal counterexampl
   (`integral_log_one_add_min_eq_ergodicShannonRate`) from
   $W\,\mathbb{E}[\log(1 + \min(\mathsf{SINR}, Q_{\mathrm{max}}))]$ to
   $W \int_0^{Q_{\mathrm{max}}} \frac{p_{\mathrm{s}}(z)}{z + 1}\,\mathrm{d}z$.
-- [`Papers/arxiv-2012.03181/MarkedPPPModel.lean`](Papers/arxiv_2012_03181/MarkedPPPModel.lean): Independently marked
+- [`Papers/arxiv_2012_03181/MarkedPPPModel.lean`](Papers/arxiv_2012_03181/MarkedPPPModel.lean): Independently marked
   homogeneous planar PPP downlink network (`MarkedBSPoint`, `rayleighFadingMeasure`,
   `interfGainMeasure`, `servingGainMeasure`, `markedBSIntensity`, `pppInterference`,
   `pppDownlinkSINR`, `pppSub6DownlinkSINR`), a.s. existence and uniqueness of the nearest serving BS
@@ -149,7 +151,7 @@ formalization, together with their mathematical repairs and formal counterexampl
   (`ae_exteriorInterferenceENNReal_lt_top`), and PGFL Laplace functional evaluations
   (`lintegral_expNeg_exteriorInterference_of_lt_Rc`,
   `lintegral_expNeg_exteriorInterference_of_ge_Rc`).
-- [`Papers/arxiv-2012.03181/SuccessProbAndRatePPP.lean`](Papers/arxiv_2012_03181/SuccessProbAndRatePPP.lean): End-to-end
+- [`Papers/arxiv_2012_03181/SuccessProbAndRatePPP.lean`](Papers/arxiv_2012_03181/SuccessProbAndRatePPP.lean): End-to-end
   stochastic marked-PPP derivations of Lemma 1 (`lemma_one_condSuccessProb_eq`,
   `lemma_one_successProb_eq`), Lemma 2 (`lemma_two_sub6CondSuccessProb_eq`,
   `lemma_two_sub6SuccessProb_eq`), Theorem 1 (`theorem_one_pppErgodicShannonRate_eq`,
@@ -158,12 +160,12 @@ formalization, together with their mathematical repairs and formal counterexampl
   `sinrSuccessProb_pppSub6DownlinkSINR_ne_literalSub6CondSuccessProb`,
   `exists_pppSub6_eq12_counterexample`), and an unconditional product-space non-vacuity witness
   (`exists_markedPPP_lemma_one_theorem_one_witness`).
-- [`Papers/arxiv-2012.03181/BeamReselection.lean`](Papers/arxiv_2012_03181/BeamReselection.lean): Beam (re)selection
+- [`Papers/arxiv_2012_03181/BeamReselection.lean`](Papers/arxiv_2012_03181/BeamReselection.lean): Beam (re)selection
   intensities, time-of-stay, and 3GPP multi-panel UE time overheads (Section IV and Appendix B),
   including BS handover intensity, closed-form beam reselection intensities and strip integrals,
   effective reselection intensity and time-of-stay under SSB periodicity $\tau$, limited/full/
   probabilistic overhead formulas, and the overhead sandwich ordering.
-- [`Papers/arxiv-2012.03181/BeamReselectionPPP.lean`](Papers/arxiv_2012_03181/BeamReselectionPPP.lean): End-to-end planar
+- [`Papers/arxiv_2012_03181/BeamReselectionPPP.lean`](Papers/arxiv_2012_03181/BeamReselectionPPP.lean): End-to-end planar
   PPP derivation of Theorem 2 (Section IV-B and Appendix B), formalizing
   the single-boundary and $2^{n-1}$-boundary beam-reselection point processes
   (`singleBoundaryReselectionCount`, `multiBeamReselectionCount`), the Campbell–Mecke bridge
@@ -171,7 +173,7 @@ formalization, together with their mathematical repairs and formal counterexampl
   orientation averaging, multi-beam superposition (`theorem_two_linearBeamReselectionIntensity`,
   `theorem_two_geomBeamReselectionIntensity`), and a planar PPP non-vacuity witness
   (`exists_planarPPP_theorem_two_witness`).
-- [`Papers/arxiv-2012.03181/EffectiveASE.lean`](Papers/arxiv_2012_03181/EffectiveASE.lean): Effective area spectral
+- [`Papers/arxiv_2012_03181/EffectiveASE.lean`](Papers/arxiv_2012_03181/EffectiveASE.lean): Effective area spectral
   efficiency $\mathcal{R}_{\mathrm{eff}}(n, k) = \lambda (1 - T_{\mathrm{o}}(n))^{+}
   \mathcal{R}(n, k)$, finite-range and global existence of the optimal BS beam index $n_* \in
   \mathbb{N}$ across all three overhead regimes (Section V), decibel and $\mathrm{dBm}$ unit

@@ -29,7 +29,7 @@ import TauCeti.Analysis.Fourier.ChangeOfVariables
 This module formalizes the high-pass Fourier filtering theorem, its amplitude-uniform quantitative
 threshold scaling bound, and the one-dimensional unbounded-amplitude counterexample from Section 5c
 of Nils Müller and Tobias Glasmachers, *Non-local Optimization: Imposing Structure on Optimization
-Problems by Relaxation* (`arXiv:2011.06064v1`), under standard Lean axioms.
+Problems by Relaxation* (`arXiv:2011.06064v3`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -68,7 +68,7 @@ Problems by Relaxation* (`arXiv:2011.06064v1`), under standard Lean axioms.
 
 ## Source correspondence
 
-* Section 5c, Theorem 5.2 (`\label{thm:fourier}`, `writing/theory.tex`, lines 744–813):
+* Section 5c, Theorem 5.2 (`writing/theory.tex`, lines 744–813):
   `schwartzNormalizingConst`, `normalizedSchwartzMeasure`,
   `stochasticRelaxation_scaledTranslated_normalizedSchwartzMeasure`,
   `contDiff_two_integral_scaledTranslated_schwartz`,

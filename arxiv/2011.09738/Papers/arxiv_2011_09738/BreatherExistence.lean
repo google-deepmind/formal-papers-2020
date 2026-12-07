@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Dirk Hennig, "Localised time-periodic
    solutions of discrete nonlinear Klein-Gordon systems with convex on-site potentials",
-   arXiv:2011.09738 (v1), https://arxiv.org/abs/2011.09738v1. Original paper copyright (c) 2020
+   arXiv:2011.09738 (v2), https://arxiv.org/abs/2011.09738v2. Original paper copyright (c) 2020
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -20,7 +20,7 @@ import Mathlib.Analysis.Calculus.MeanValue
 # Repaired Weak-Coupling Breather Existence from the Anti-Integrable Limit
 
 This module formalizes the weak-coupling breather continuation theorem
-(`exists_nontrivial_breather_weak_coupling`) for `arXiv:2011.09738v1`:
+(`exists_nontrivial_breather_weak_coupling`) for `arXiv:2011.09738v2`:
 1. The discrete spatial Laplacian `discreteLaplacianPath` on `SymmetricHalfPeriodPath Ω`.
 2. The centered nonlinear remainder operator `nonlinearRemainderPath` around the single-site
    anti-integrable orbit `x_0`, together with its local Lipschitz bound on `closedBall 0 r`.

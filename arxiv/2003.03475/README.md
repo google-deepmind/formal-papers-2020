@@ -1,6 +1,8 @@
 # Beta Critical for the Schrödinger Operator with Delta Potential (`arXiv:2003.03475v1`)
 
-> **Important Scope & Refutation Notice:** All verified positive results and disproofs in this formalization are proved **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero extra axioms or `sorry`. While Section 2 (Theorems 2.1 and 2.2), the Yang–Chu modified Bessel double inequality (Lemma 3.2, Equation (13)), and the positivity claim `β_{cr} > 0` of Theorem 3.1 (`beta_critical.tex:256–263`, `arXiv:2003.03475v1`) are true and proved unconditionally via the exact threshold `β_{cr} = 1 / ((1 + a) * log (1 + a))`, the second conclusion `β ∈ (0, 1/2)` of Theorem 3.1 (`beta_critical.tex:256–263`, `arXiv:2003.03475v1`) is **refuted** (see `## Refuted Key Results` below and `## Formalization Notes`). Section 1 (Theorems 1.1 and 1.2) states background results cited from Puri–Vainberg `[PV]` that are not proved in this paper.
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+> **Important Scope & Refutation Notice:** All verified positive results and disproofs in this formalization are proved **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero extra axioms or `sorry`. While Section 2 (Theorems 2.1 and 2.2), the Yang–Chu modified Bessel double inequality (Lemma 3.2, Equation (13)), and the positivity claim `β_{cr} > 0` of Theorem 3.1 (`beta_critical.tex:256–263`, `arXiv:2003.03475v1`) are true and proved unconditionally via the exact threshold `β_{cr} = 1 / ((1 + a) * log (1 + a))`, the second conclusion `β ∈ (0, 1/2)` of Theorem 3.1 (`beta_critical.tex:256–263`, `arXiv:2003.03475v1`) is **refuted** (see `## Formalization Notes` below). Section 1 (Theorems 1.1 and 1.2) states background results cited from Puri–Vainberg `[PV]` that are not proved in this paper.
 
 ## Formalization Notes
 
@@ -14,19 +16,23 @@ verified Lean 4 disproofs and repairs under standard Lean axioms in
 
 ### 1. Section 3, Theorem 3.1 (`beta_critical.tex:256–263`): Claim `\beta \in (0, 1/2)` and Proof Steps (`lines 271–360`)
 
-### 1a. Refuted Conclusion `\beta \in (0, 1/2)` (`beta_critical.tex:262, 357`)
+### 1a. Conclusion `\beta \in (0, 1/2)` (`beta_critical.tex:262, 357`)
 
-**Source statement:** Theorem 3.1 asserts that for the 2D exterior Dirichlet problem
-`-\Delta y - \beta \delta_{1+a} y = \lambda y` (`y(1) = 0`, `\lambda = -k^2 < 0`, `a > 0`), both
-`\beta_{cr} > 0` and `\beta \in (0, 1/2)` hold.
+**Source statement:** Theorem 3.1 (`beta_critical.tex:256–263`, `arXiv:2003.03475v1`) asserts that for
+negative eigenvalues `\lambda = -k^2 < 0` (`k > 0`) of the 2D exterior Dirichlet problem
+`-\Delta y - \beta \delta_{1+a} y = \lambda y` on `{x ∈ ℝ² | 1 < ‖x‖}` (`y(1) = 0`, `a > 0`),
+both `\beta_{cr} > 0` and `\beta \in (0, 1/2)` hold.
 
 **Mathematical status:**
-- The positivity claim `0 < \beta_{cr}` is **true**: the exact critical coupling is
+- The positivity claim `0 < \beta_{cr}` is **true** and proved unconditionally (see
+  `## Formalization Scope & Literature Background`): the exact critical coupling is
   `\beta_{cr}(a) = 1 / ((1 + a) \log(1 + a)) > 0`
   (`Papers.arxiv_2003_03475.hasTwoDimCircleNegEigen_iff_gt`,
   `Papers.arxiv_2003_03475.betaCritical_twoDimCircle`,
   `Papers.arxiv_2003_03475.betaCritical_twoDimCircle_pos`).
-- The bound `\beta \in (0, 1/2)` is **false** under all standing assumptions:
+- The literal bound `\beta \in (0, 1/2)` and the intermediate Section 3 proof steps used to
+  derive it do not hold under the standing paper hypotheses and are negated by public,
+  zero-`sorry` Lean theorems under standard Lean axioms:
   1. For every `a > 0` and every `M : ℝ`, there exist `\beta \ge M` and `k > 0` admitting a
      genuine radial `H^1_0` weak eigenfunction at eigenvalue `-k^2`
      (`Papers.arxiv_2003_03475.exists_twoDimCircleEigen_coupling_ge`,
@@ -34,9 +40,11 @@ verified Lean 4 disproofs and repairs under standard Lean axioms in
      radial coupling `trueCircleCoupling a k` satisfies `k < trueCircleCoupling a k`
      (`Papers.arxiv_2003_03475.lt_trueCircleCoupling`).
   2. When `a = 1`, `\beta_{cr}(1) = 1 / (2 \log 2) \approx 0.7213 > 1/2`
-     (`Papers.arxiv_2003_03475.not_betaCritical_twoDimCircle_lt_half`), so no coupling
-     `\beta \in [0, 1/2]` produces any negative eigenvalue at all
-     (`Papers.arxiv_2003_03475.not_hasTwoDimCircleNegEigen_one_of_le_half`).
+     (`Papers.arxiv_2003_03475.not_betaCritical_twoDimCircle_lt_half`, since
+     `1 / 2 < 1 / (2 * Real.log 2)`), so no coupling `\beta \in [0, 1/2]` produces any
+     negative eigenvalue at all (`Papers.arxiv_2003_03475.not_hasTwoDimCircleNegEigen_one_of_le_half`).
+- Downstream results not formalized (depending on Theorem 3.1): None (Theorem 3.1 is the final
+  numbered theorem of `beta_critical.tex`).
 
 ### 1b. Sign Discrepancy in Equation (10) and Inner Ansatz (`beta_critical.tex:272–283`)
 
@@ -75,9 +83,9 @@ and `\beta \in (0, 1/2)`.
 true and formalized (`Real.besselK_one_div_zero_double_ineq_iff` and
 `Papers.arxiv_2003_03475.paperReducedCoupling_bounds`), the reduced curve
 `paperReducedCoupling a k = k (-1 + K_1(k(1+a)) / K_0(k(1+a)))` satisfies
-`0 < paperReducedCoupling a k < 1 / (2 (1 + a)) < 1/2` (`paperReducedCoupling_lt_half`) and
-`paperReducedCoupling a k \to 0` as `k \to 0^+` (`tendsto_paperReducedCoupling_nhdsGT_zero`), so
-its critical coupling infimum is `0` (`betaCritical_paperReducedCoupling_eq_zero`), not positive.
+`0 < paperReducedCoupling a k < 1 / (2 (1 + a)) < 1/2` (`Papers.arxiv_2003_03475.paperReducedCoupling_lt_half`) and
+`paperReducedCoupling a k \to 0` as `k \to 0^+` (`Papers.arxiv_2003_03475.tendsto_paperReducedCoupling_nhdsGT_zero`), so
+its critical coupling infimum is `0` (`Papers.arxiv_2003_03475.betaCritical_paperReducedCoupling_eq_zero`), not positive.
 Using the exact jump equation `trueCircleCoupling a k = \beta` with `I_0, K_0` yields the true
 limit `1 / ((1 + a) \log(1 + a)) > 0` (`tendsto_trueCircleCoupling_nhdsGT_zero`).
 
@@ -131,14 +139,6 @@ exists (`Papers.arxiv_2003_03475.not_hasDirichletNegEigen_one_div`). The sharp c
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
-
-## Refuted Key Results
-
-In Section 3 of `arXiv:2003.03475v1` (`beta_critical.tex:256–263`), Theorem 3.1 asserts both `β_{cr} > 0` and `β ∈ (0, 1/2)` for negative eigenvalues `λ = -k² < 0` (`k > 0`) of the 2D exterior Dirichlet problem `-Δ u - β δ_{1+a} u = λ u` on `{x ∈ ℝ² | 1 < ‖x‖}` (`a > 0`). While `0 < β_{cr} = 1 / ((1 + a) * log (1 + a))` is true and proved unconditionally (see `## Formalization Scope & Literature Background`), the coupling bound `β ∈ (0, 1/2)` and the intermediate Section 3 proof steps used to derive it are refuted under all standing paper hypotheses by public, zero-`sorry` Lean disproof theorems under standard Lean axioms (detailed in `## Formalization Notes`):
-
-- **Theorem 3.1 (`beta_critical.tex:256`, `arXiv:2003.03475v1`)**: claims `β ∈ (0, 1/2)` for negative eigenvalues; disproved for every `a > 0` by `Papers.arxiv_2003_03475.not_twoDimCircleEigen_coupling_lt_half` (via `Papers.arxiv_2003_03475.exists_twoDimCircleEigen_coupling_ge`) and at `a = 1` by `Papers.arxiv_2003_03475.not_betaCritical_twoDimCircle_lt_half` (`1 / 2 < 1 / (2 * Real.log 2)`) and `Papers.arxiv_2003_03475.not_hasTwoDimCircleNegEigen_one_of_le_half` (no `β ∈ [0, 1/2]` admits a negative eigenvalue). The intermediate Section 3 proof steps (Equation (10) at `beta_critical.tex:272`, `g(k, a) = -1` at `beta_critical.tex:295`, and Equation (12) at `beta_critical.tex:335`) are likewise disproved by `Papers.arxiv_2003_03475.laplacian_paperInner_wrong_sign`, `Papers.arxiv_2003_03475.paperG_ne_neg_one`, `Papers.arxiv_2003_03475.tendsto_paperG_nhdsGT_zero_atTop`, `Papers.arxiv_2003_03475.paperReducedCoupling_lt_half`, `Papers.arxiv_2003_03475.tendsto_paperReducedCoupling_nhdsGT_zero`, and `Papers.arxiv_2003_03475.betaCritical_paperReducedCoupling_eq_zero`; logged in `## Formalization Notes`.
-
-Downstream results not formalized (depend on refuted Theorem 3.1): None (Theorem 3.1 is the final numbered theorem of `beta_critical.tex`).
 
 ## Standing-Hypothesis Non-Vacuity
 

@@ -12,6 +12,7 @@ module
 -/
 
 public import Papers.arxiv_2009_10262.SingleBarrierControl
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -46,7 +47,7 @@ and the combined SIHRD hospitalization-and-death controller $A_{HD} = \max\{A_H,
   (Eqs. (25)–(28)), and SIHRD combined controller $A_{HD}(x) = \max\{A_H(x), A_D(x)\}$.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set
 
@@ -100,7 +101,7 @@ variable {n m : ℕ}
 
 /-- **Assumption 1**: at state `w`, every selected multiplicative control gain `g_i(w)` (`i ∈ I`)
 and every selected outlet Lie derivative `L_g q_j(w)` (`j ∈ J`) has negative sign (`-1`). -/
-def SameNegativeSignCondition (sys : CompartmentalSystem n m)
+@[expose] def SameNegativeSignCondition (sys : CompartmentalSystem n m)
     (I : Finset (Fin n)) (J : Finset (Fin m)) (w : Fin n → ℝ) : Prop :=
   (∀ i ∈ I, Real.sign (sys.g w i) = -1) ∧
     (∀ j ∈ J, Real.sign (lieDeriv (fun y ↦ sys.q y j) sys.g w) = -1)
@@ -121,7 +122,7 @@ theorem sameNegativeSignCondition_iff_neg {sys : CompartmentalSystem n m}
   simp only [SameNegativeSignCondition, real_sign_eq_neg_one_iff]
 
 /-- Joint safe set requiring `w_i ≤ Cm i` for all `i ∈ I` and `z_j ≤ Co j` for all `j ∈ J`. -/
-def combinedSafeSet (I : Finset (Fin n)) (J : Finset (Fin m))
+@[expose] def combinedSafeSet (I : Finset (Fin n)) (J : Finset (Fin m))
     (Cm : Fin n → ℝ) (Co : Fin m → ℝ) : Set ((Fin n → ℝ) × (Fin m → ℝ)) :=
   {x | (∀ i ∈ I, x ∈ safeSet (multiplicativeBarrier i (Cm i))) ∧
     (∀ j ∈ J, x ∈ safeSet (outletBarrier j (Co j)))}
@@ -132,7 +133,6 @@ theorem combinedSafeSet_def (I : Finset (Fin n)) (J : Finset (Fin m))
       {x | (∀ i ∈ I, x ∈ safeSet (multiplicativeBarrier i (Cm i))) ∧
         (∀ j ∈ J, x ∈ safeSet (outletBarrier j (Co j)))} := rfl
 
-@[simp]
 theorem mem_combinedSafeSet_iff {I : Finset (Fin n)} {J : Finset (Fin m)}
     {Cm : Fin n → ℝ} {Co : Fin m → ℝ} {x : (Fin n → ℝ) × (Fin m → ℝ)} :
     x ∈ combinedSafeSet I J Cm Co ↔
@@ -144,7 +144,7 @@ theorem mem_combinedSafeSet_iff {I : Finset (Fin n)} {J : Finset (Fin m)}
 /-- Combined safety-critical active intervention controller (Eq. (25)) taking the maximum of the
 individual multiplicative controllers `A_i(x)` (`i ∈ I`) and outlet controllers `A_j(x)`
 (`j ∈ J`). -/
-noncomputable def controllerCombined (sys : CompartmentalSystem n m)
+@[expose] noncomputable def controllerCombined (sys : CompartmentalSystem n m)
     (I : Finset (Fin n)) (J : Finset (Fin m))
     (Cm : Fin n → ℝ) (Co : Fin m → ℝ)
     (αm : Fin n → ℝ) (αo αe : Fin m → ℝ)
@@ -454,7 +454,7 @@ end Combined
 
 /-- Positive susceptible-and-infected domain `{x | 0 < S ∧ 0 < I}` for 2-multiplicative-compartment
 models. -/
-def positiveInfectiousDomain (m : ℕ) : Set ((Fin 2 → ℝ) × (Fin m → ℝ)) :=
+@[expose] def positiveInfectiousDomain (m : ℕ) : Set ((Fin 2 → ℝ) × (Fin m → ℝ)) :=
   {x | 0 < x.1 0 ∧ 0 < x.1 1}
 
 /-- **SIR Infected-Population Safety** (Eq. (14)): On `{x | 0 < S ∧ 0 < I}`, the explicit
@@ -483,7 +483,7 @@ theorem sir_infected_safe (p : SIRParams) (Imax αI : ℝ) (hαI : 0 < αI) :
 
 /-- Combined SIHRD active intervention controller `A_{HD}(x) = max(A_H(x), A_D(x))` keeping both
 hospitalizations `H ≤ Hmax` and deaths `D ≤ Dmax` safe (Section III-C). -/
-noncomputable def sihrdControllerHD (p : SIHRDParams) (Hmax Dmax αH αHe αD αDe : ℝ)
+@[expose] noncomputable def sihrdControllerHD (p : SIHRDParams) (Hmax Dmax αH αHe αD αDe : ℝ)
     (x : (Fin 2 → ℝ) × (Fin 3 → ℝ)) : ℝ :=
   max (sihrdControllerH p Hmax αH αHe x) (sihrdControllerD p Dmax αD αDe x)
 

@@ -69,7 +69,7 @@ under standard Lean axioms.
   `empExcessLoss_eq_add`, `empExcessLoss_centered_ge`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -84,7 +84,7 @@ namespace Papers.arxiv_2009_09304
 def ballConstraint (d : ℕ) (b : ℝ) : Set (EuclideanSpace ℝ (Fin d)) := Metric.closedBall 0 b
 
 /-- Definitional expansion of `ballConstraint`. -/
-theorem ballConstraint_def (d : ℕ) (b : ℝ) : ballConstraint d b = Metric.closedBall 0 b := rfl
+theorem ballConstraint_def (d : ℕ) (b : ℝ) : ballConstraint d b = Metric.closedBall 0 b := by rfl
 
 /-- Membership in `ballConstraint d b` is equivalent to `‖ω‖ ≤ b`. -/
 @[simp, grind =]
@@ -116,59 +116,59 @@ theorem ballConstraint_mono {d : ℕ} {b₁ b₂ : ℝ} (h : b₁ ≤ b₂) :
     ballConstraint d b₁ ⊆ ballConstraint d b₂ := Metric.closedBall_subset_closedBall h
 
 /-- Sample covariate extractor on `Fin n → EuclideanSpace ℝ (Fin d) × ℝ`. -/
-def sampleCovariates {d n : ℕ} (s : Fin n → EuclideanSpace ℝ (Fin d) × ℝ) :
+@[expose] def sampleCovariates {d n : ℕ} (s : Fin n → EuclideanSpace ℝ (Fin d) × ℝ) :
     Fin n → EuclideanSpace ℝ (Fin d) := fun i ↦ (s i).1
 
 /-- Definitional expansion of `sampleCovariates`. -/
 theorem sampleCovariates_def {d n : ℕ} (s : Fin n → EuclideanSpace ℝ (Fin d) × ℝ) :
-    sampleCovariates s = fun i ↦ (s i).1 := rfl
+    sampleCovariates s = fun i ↦ (s i).1 := by rfl
 
 /-- Evaluation of `sampleCovariates` at index `i`. -/
 @[simp, grind =]
 theorem sampleCovariates_apply {d n : ℕ} (s : Fin n → EuclideanSpace ℝ (Fin d) × ℝ) (i : Fin n) :
-    sampleCovariates s i = (s i).1 := rfl
+    sampleCovariates s i = (s i).1 := by rfl
 
 /-- Sample response extractor on `Fin n → EuclideanSpace ℝ (Fin d) × ℝ`. -/
-def sampleResponses {d n : ℕ} (s : Fin n → EuclideanSpace ℝ (Fin d) × ℝ) : Fin n → ℝ :=
+@[expose] def sampleResponses {d n : ℕ} (s : Fin n → EuclideanSpace ℝ (Fin d) × ℝ) : Fin n → ℝ :=
   fun i ↦ (s i).2
 
 /-- Definitional expansion of `sampleResponses`. -/
 theorem sampleResponses_def {d n : ℕ} (s : Fin n → EuclideanSpace ℝ (Fin d) × ℝ) :
-    sampleResponses s = fun i ↦ (s i).2 := rfl
+    sampleResponses s = fun i ↦ (s i).2 := by rfl
 
 /-- Evaluation of `sampleResponses` at index `i`. -/
 @[simp, grind =]
 theorem sampleResponses_apply {d n : ℕ} (s : Fin n → EuclideanSpace ℝ (Fin d) × ℝ) (i : Fin n) :
-    sampleResponses s i = (s i).2 := rfl
+    sampleResponses s i = (s i).2 := by rfl
 
 /-- Bundles random covariates `X` and responses `Y` into a product-space sample. -/
-def bundleSample {Ω : Type*} {d n : ℕ} (X : Fin n → Ω → EuclideanSpace ℝ (Fin d))
+@[expose] def bundleSample {Ω : Type*} {d n : ℕ} (X : Fin n → Ω → EuclideanSpace ℝ (Fin d))
     (Y : Fin n → Ω → ℝ) (ω₀ : Ω) : Fin n → EuclideanSpace ℝ (Fin d) × ℝ :=
   fun i ↦ (X i ω₀, Y i ω₀)
 
 /-- Definitional expansion of `bundleSample`. -/
 theorem bundleSample_def {Ω : Type*} {d n : ℕ} (X : Fin n → Ω → EuclideanSpace ℝ (Fin d))
-    (Y : Fin n → Ω → ℝ) (ω₀ : Ω) : bundleSample X Y ω₀ = fun i ↦ (X i ω₀, Y i ω₀) := rfl
+    (Y : Fin n → Ω → ℝ) (ω₀ : Ω) : bundleSample X Y ω₀ = fun i ↦ (X i ω₀, Y i ω₀) := by rfl
 
 /-- Evaluation of `bundleSample` at sample index `i`. -/
 @[simp, grind =]
 theorem bundleSample_apply {Ω : Type*} {d n : ℕ} (X : Fin n → Ω → EuclideanSpace ℝ (Fin d))
-    (Y : Fin n → Ω → ℝ) (ω₀ : Ω) (i : Fin n) : bundleSample X Y ω₀ i = (X i ω₀, Y i ω₀) := rfl
+    (Y : Fin n → Ω → ℝ) (ω₀ : Ω) (i : Fin n) : bundleSample X Y ω₀ i = (X i ω₀, Y i ω₀) := by rfl
 
 /-- Extracting covariates from `bundleSample X Y ω₀` recovers `fun i ↦ X i ω₀`. -/
 @[simp, grind =]
 theorem sampleCovariates_bundleSample {Ω : Type*} {d n : ℕ}
     (X : Fin n → Ω → EuclideanSpace ℝ (Fin d)) (Y : Fin n → Ω → ℝ) (ω₀ : Ω) :
-    sampleCovariates (bundleSample X Y ω₀) = fun i ↦ X i ω₀ := rfl
+    sampleCovariates (bundleSample X Y ω₀) = fun i ↦ X i ω₀ := by rfl
 
 /-- Extracting responses from `bundleSample X Y ω₀` recovers `fun i ↦ Y i ω₀`. -/
 @[simp, grind =]
 theorem sampleResponses_bundleSample {Ω : Type*} {d n : ℕ}
     (X : Fin n → Ω → EuclideanSpace ℝ (Fin d)) (Y : Fin n → Ω → ℝ) (ω₀ : Ω) :
-    sampleResponses (bundleSample X Y ω₀) = fun i ↦ Y i ω₀ := rfl
+    sampleResponses (bundleSample X Y ω₀) = fun i ↦ Y i ω₀ := by rfl
 
 /-- Predicate stating that `(X i, Y i)` for `i : Fin n` form an i.i.d. sample drawn from `P`. -/
-def IsIIDSample {Ω : Type*} [MeasurableSpace Ω] {d n : ℕ} (μ : Measure Ω)
+@[expose] def IsIIDSample {Ω : Type*} [MeasurableSpace Ω] {d n : ℕ} (μ : Measure Ω)
     (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ))
     (X : Fin n → Ω → EuclideanSpace ℝ (Fin d)) (Y : Fin n → Ω → ℝ) : Prop :=
   iIndepFun (fun i ω₀ ↦ (X i ω₀, Y i ω₀)) μ ∧
@@ -215,7 +215,7 @@ def risk {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ))
 
 /-- Definitional expansion of `risk`. -/
 theorem risk_def {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ))
-    (ω : EuclideanSpace ℝ (Fin d)) : risk P ω = ∫ z, (z.2 - ⟪ω, z.1⟫_ℝ) ^ 2 ∂P := rfl
+    (ω : EuclideanSpace ℝ (Fin d)) : risk P ω = ∫ z, (z.2 - ⟪ω, z.1⟫_ℝ) ^ 2 ∂P := by rfl
 
 /-- At `ω = 0`, `risk P 0` equals `∫ z.2 ^ 2 ∂P`. -/
 @[simp, grind =]
@@ -228,12 +228,12 @@ def predictorRisk {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ))
 
 /-- Definitional expansion of `predictorRisk`. -/
 theorem predictorRisk_def {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ))
-    (f : EuclideanSpace ℝ (Fin d) → ℝ) : predictorRisk P f = ∫ z, (z.2 - f z.1) ^ 2 ∂P := rfl
+    (f : EuclideanSpace ℝ (Fin d) → ℝ) : predictorRisk P f = ∫ z, (z.2 - f z.1) ^ 2 ∂P := by rfl
 
 /-- Evaluating `predictorRisk P` on `x ↦ ⟪ω, x⟫_ℝ` recovers `risk P ω`. -/
 @[simp, grind =]
 theorem predictorRisk_linear {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ))
-    (ω : EuclideanSpace ℝ (Fin d)) : predictorRisk P (fun x ↦ ⟪ω, x⟫_ℝ) = risk P ω := rfl
+    (ω : EuclideanSpace ℝ (Fin d)) : predictorRisk P (fun x ↦ ⟪ω, x⟫_ℝ) = risk P ω := by rfl
 
 /-- Nonnegativity of `risk P ω`. -/
 theorem risk_nonneg {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ))
@@ -245,7 +245,8 @@ theorem predictorRisk_nonneg {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) 
   integral_nonneg fun _ ↦ sq_nonneg _
 
 /-- Almost-sure covariate norm bound `0 ≤ r ∧ ∀ᵐ z ∂P, ‖z.1‖ ≤ r` (`‖X‖ ≤ r` a.s.). -/
-def IsCovariateBounded {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ)) (r : ℝ) : Prop :=
+@[expose] def IsCovariateBounded {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ))
+    (r : ℝ) : Prop :=
   0 ≤ r ∧ ∀ᵐ z ∂P, ‖z.1‖ ≤ r
 
 /-- Definitional characterization of `IsCovariateBounded`. -/
@@ -258,7 +259,8 @@ theorem isCovariateBounded_iff {d : ℕ} {P : Measure (EuclideanSpace ℝ (Fin d
     IsCovariateBounded P r ↔ 0 ≤ r ∧ ∀ᵐ z ∂P, ‖z.1‖ ≤ r := Iff.rfl
 
 /-- Almost-sure response magnitude bound `0 ≤ m ∧ ∀ᵐ z ∂P, |z.2| ≤ m` (`‖Y‖_{L_∞(P)} ≤ m`). -/
-def IsResponseBounded {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ)) (m : ℝ) : Prop :=
+@[expose] def IsResponseBounded {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ))
+    (m : ℝ) : Prop :=
   0 ≤ m ∧ ∀ᵐ z ∂P, |z.2| ≤ m
 
 /-- Definitional characterization of `IsResponseBounded`. -/
@@ -271,7 +273,8 @@ theorem isResponseBounded_iff {d : ℕ} {P : Measure (EuclideanSpace ℝ (Fin d)
     IsResponseBounded P m ↔ 0 ≤ m ∧ ∀ᵐ z ∂P, |z.2| ≤ m := Iff.rfl
 
 /-- Square-integrability of the response variable `MemLp Prod.snd 2 P`, modeling `𝔼 Y^2 < ∞`. -/
-def HasSquareIntegrableResponse {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ)) : Prop :=
+@[expose] def HasSquareIntegrableResponse {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ)) :
+    Prop :=
   MemLp Prod.snd 2 P
 
 /-- Definitional characterization of `HasSquareIntegrableResponse`. -/
@@ -284,7 +287,8 @@ theorem hasSquareIntegrableResponse_iff {d : ℕ} {P : Measure (EuclideanSpace �
     HasSquareIntegrableResponse P ↔ MemLp Prod.snd 2 P := Iff.rfl
 
 /-- Joint bounded regression law combining `IsCovariateBounded P r` and `IsResponseBounded P m`. -/
-def IsBoundedRegressionLaw {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ)) (r m : ℝ) : Prop :=
+@[expose] def IsBoundedRegressionLaw {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ))
+    (r m : ℝ) : Prop :=
   IsCovariateBounded P r ∧ IsResponseBounded P m
 
 /-- Definitional characterization of `IsBoundedRegressionLaw`. -/
@@ -423,7 +427,7 @@ theorem convexOn_risk {d : ℕ} {P : Measure (EuclideanSpace ℝ (Fin d) × ℝ)
   convexOn_risk_of_memLp (hr.memLp_fst 2) hY
 
 /-- Predicate stating that `ωStar` minimizes `risk P` over `ballConstraint d b`. -/
-def IsOptimalPredictor {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ))
+@[expose] def IsOptimalPredictor {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ))
     (b : ℝ) (ωStar : EuclideanSpace ℝ (Fin d)) : Prop :=
   ωStar ∈ ballConstraint d b ∧ ∀ ω ∈ ballConstraint d b, risk P ωStar ≤ risk P ω
 
@@ -441,7 +445,7 @@ theorem isOptimalPredictor_iff {d : ℕ} {P : Measure (EuclideanSpace ℝ (Fin d
       ωStar ∈ ballConstraint d b ∧ ∀ ω ∈ ballConstraint d b, risk P ωStar ≤ risk P ω := Iff.rfl
 
 /-- Predicate stating that `ωStar` minimizes `risk P` over all of `EuclideanSpace ℝ (Fin d)`. -/
-def IsUnconstrainedOptimalPredictor {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ))
+@[expose] def IsUnconstrainedOptimalPredictor {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ))
     (ωStar : EuclideanSpace ℝ (Fin d)) : Prop :=
   ∀ ω : EuclideanSpace ℝ (Fin d), risk P ωStar ≤ risk P ω
 
@@ -464,7 +468,7 @@ def constrainedMinRisk {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ
 
 /-- Definitional expansion of `constrainedMinRisk`. -/
 theorem constrainedMinRisk_def {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ)) (b : ℝ) :
-    constrainedMinRisk P b = sInf (risk P '' ballConstraint d b) := rfl
+    constrainedMinRisk P b = sInf (risk P '' ballConstraint d b) := by rfl
 
 /-- Unconstrained minimum population risk `inf_{ω ∈ ℝ^d} R(ω)`. -/
 def unconstrainedMinRisk {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ)) : ℝ :=
@@ -472,7 +476,7 @@ def unconstrainedMinRisk {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × �
 
 /-- Definitional expansion of `unconstrainedMinRisk`. -/
 theorem unconstrainedMinRisk_def {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ)) :
-    unconstrainedMinRisk P = sInf (range (risk P)) := rfl
+    unconstrainedMinRisk P = sInf (range (risk P)) := by rfl
 
 /-- `risk P '' ballConstraint d b` is bounded below by `0`. -/
 theorem bddBelow_image_risk_ballConstraint {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ))
@@ -592,22 +596,22 @@ theorem constrainedMinRisk_le_sq_of_isResponseBounded {d : ℕ}
 /-! ### 3. Noise Function, First-Order Optimality, and Bernstein Condition -/
 
 /-- Population residual (noise) function `ξ(x, y) = y - ⟪ωStar, x⟫_ℝ`. -/
-def noiseFunc {d : ℕ} (ωStar : EuclideanSpace ℝ (Fin d))
+@[expose] def noiseFunc {d : ℕ} (ωStar : EuclideanSpace ℝ (Fin d))
     (z : EuclideanSpace ℝ (Fin d) × ℝ) : ℝ := z.2 - ⟪ωStar, z.1⟫_ℝ
 
 /-- Definitional expansion of `noiseFunc`. -/
 theorem noiseFunc_def {d : ℕ} (ωStar : EuclideanSpace ℝ (Fin d))
-    (z : EuclideanSpace ℝ (Fin d) × ℝ) : noiseFunc ωStar z = z.2 - ⟪ωStar, z.1⟫_ℝ := rfl
+    (z : EuclideanSpace ℝ (Fin d) × ℝ) : noiseFunc ωStar z = z.2 - ⟪ωStar, z.1⟫_ℝ := by rfl
 
 /-- Evaluation of `noiseFunc` at `z = (x, y)`. -/
 @[simp, grind =]
 theorem noiseFunc_apply {d : ℕ} (ωStar : EuclideanSpace ℝ (Fin d))
-    (z : EuclideanSpace ℝ (Fin d) × ℝ) : noiseFunc ωStar z = z.2 - ⟪ωStar, z.1⟫_ℝ := rfl
+    (z : EuclideanSpace ℝ (Fin d) × ℝ) : noiseFunc ωStar z = z.2 - ⟪ωStar, z.1⟫_ℝ := by rfl
 
 /-- Second moment of `noiseFunc ωStar` under `P` equals `risk P ωStar`. -/
 theorem integral_noiseFunc_sq_eq_risk {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ))
     (ωStar : EuclideanSpace ℝ (Fin d)) :
-    (∫ z, (noiseFunc ωStar z) ^ 2 ∂P) = risk P ωStar := rfl
+    (∫ z, (noiseFunc ωStar z) ^ 2 ∂P) = risk P ωStar := by rfl
 
 /-- Pointwise residual decomposition into squared residual, cross term, and prediction square. -/
 theorem sq_sub_inner_eq_noiseFunc {d : ℕ} (ω ωStar : EuclideanSpace ℝ (Fin d))
@@ -637,7 +641,7 @@ theorem risk_sub_eq_of_memLp {d : ℕ} {P : Measure (EuclideanSpace ℝ (Fin d) 
       (z.2 - ⟪ω, z.1⟫_ℝ) ^ 2 - (z.2 - ⟪ωStar, z.1⟫_ℝ) ^ 2) =
       fun z ↦ ⟪ω - ωStar, z.1⟫_ℝ ^ 2 - 2 * (noiseFunc ωStar z * ⟪ω - ωStar, z.1⟫_ℝ) := by
     ext z; rw [sq_sub_inner_eq_noiseFunc ω ωStar z]
-    have hsq : (noiseFunc ωStar z) ^ 2 = (z.2 - ⟪ωStar, z.1⟫_ℝ) ^ 2 := rfl
+    have hsq : (noiseFunc ωStar z) ^ 2 = (z.2 - ⟪ωStar, z.1⟫_ℝ) ^ 2 := by rfl
     rw [hsq]; ring
   rw [hpt, integral_sub hint_quad (hint_cross.const_mul 2), integral_const_mul]
 
@@ -767,7 +771,7 @@ def empiricalSumSqLoss {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (Y
 /-- Definitional expansion of `empiricalSumSqLoss`. -/
 theorem empiricalSumSqLoss_def {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (Y : Fin n → ℝ)
     (ω : EuclideanSpace ℝ (Fin d)) :
-    empiricalSumSqLoss X Y ω = ∑ i : Fin n, (Y i - ⟪ω, X i⟫_ℝ) ^ 2 := rfl
+    empiricalSumSqLoss X Y ω = ∑ i : Fin n, (Y i - ⟪ω, X i⟫_ℝ) ^ 2 := by rfl
 
 /-- Nonnegativity of `empiricalSumSqLoss X Y ω`. -/
 theorem empiricalSumSqLoss_nonneg {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d))
@@ -780,7 +784,7 @@ theorem continuous_empiricalSumSqLoss {d n : ℕ} (X : Fin n → EuclideanSpace 
   unfold empiricalSumSqLoss; fun_prop
 
 /-- Predicate stating that `ωHat` is a constrained ERM over `ballConstraint d b`. -/
-def IsConstrainedERM {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (Y : Fin n → ℝ)
+@[expose] def IsConstrainedERM {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (Y : Fin n → ℝ)
     (b : ℝ) (ωHat : EuclideanSpace ℝ (Fin d)) : Prop :=
   ωHat ∈ ballConstraint d b ∧
     ∀ ω ∈ ballConstraint d b, empiricalSumSqLoss X Y ωHat ≤ empiricalSumSqLoss X Y ω
@@ -818,7 +822,7 @@ def excessLossFunc {d : ℕ} (ωStar ω : EuclideanSpace ℝ (Fin d))
 /-- Definitional expansion of `excessLossFunc`. -/
 theorem excessLossFunc_def {d : ℕ} (ωStar ω : EuclideanSpace ℝ (Fin d))
     (z : EuclideanSpace ℝ (Fin d) × ℝ) :
-    excessLossFunc ωStar ω z = (⟪ω, z.1⟫_ℝ - z.2) ^ 2 - (⟪ωStar, z.1⟫_ℝ - z.2) ^ 2 := rfl
+    excessLossFunc ωStar ω z = (⟪ω, z.1⟫_ℝ - z.2) ^ 2 - (⟪ωStar, z.1⟫_ℝ - z.2) ^ 2 := by rfl
 
 /-- Pointwise decomposition of `excessLossFunc` into quadratic and multiplier components. -/
 theorem excessLossFunc_eq_add {d : ℕ} (ωStar ω : EuclideanSpace ℝ (Fin d))
@@ -835,7 +839,7 @@ def empExcessLoss {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (Y : Fi
 /-- Definitional expansion of `empExcessLoss`. -/
 theorem empExcessLoss_def {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (Y : Fin n → ℝ)
     (ωStar ω : EuclideanSpace ℝ (Fin d)) :
-    empExcessLoss X Y ωStar ω = (n : ℝ)⁻¹ * ∑ i : Fin n, excessLossFunc ωStar ω (X i, Y i) := rfl
+    empExcessLoss X Y ωStar ω = (n : ℝ)⁻¹ * ∑ i : Fin n, excessLossFunc ωStar ω (X i, Y i) := by rfl
 
 /-- Connection between `empExcessLoss` and `empiricalSumSqLoss`. -/
 theorem empExcessLoss_eq_sub_empiricalSumSqLoss {d n : ℕ}
@@ -862,7 +866,7 @@ def empQuadraticProcess {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d))
 /-- Definitional expansion of `empQuadraticProcess`. -/
 theorem empQuadraticProcess_def {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d))
     (v : EuclideanSpace ℝ (Fin d)) :
-    empQuadraticProcess X v = (n : ℝ)⁻¹ * ∑ i : Fin n, ⟪v, X i⟫_ℝ ^ 2 := rfl
+    empQuadraticProcess X v = (n : ℝ)⁻¹ * ∑ i : Fin n, ⟪v, X i⟫_ℝ ^ 2 := by rfl
 
 /-- Empirical multiplier process `P_n ℳ_v = (2 / n) * ∑ i, (⟪ωStar, X i⟫_ℝ - Y i) * ⟪v, X i⟫_ℝ`. -/
 def empMultiplierProcess {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) (Y : Fin n → ℝ)
@@ -873,7 +877,7 @@ def empMultiplierProcess {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d)) 
 theorem empMultiplierProcess_def {d n : ℕ} (X : Fin n → EuclideanSpace ℝ (Fin d))
     (Y : Fin n → ℝ) (ωStar v : EuclideanSpace ℝ (Fin d)) :
     empMultiplierProcess X Y ωStar v =
-      (n : ℝ)⁻¹ * ∑ i : Fin n, 2 * (⟪ωStar, X i⟫_ℝ - Y i) * ⟪v, X i⟫_ℝ := rfl
+      (n : ℝ)⁻¹ * ∑ i : Fin n, 2 * (⟪ωStar, X i⟫_ℝ - Y i) * ⟪v, X i⟫_ℝ := by rfl
 
 /-- Expressing `empMultiplierProcess` in terms of `noiseFunc ωStar`. -/
 theorem empMultiplierProcess_eq_neg_noiseFunc {d n : ℕ}
@@ -890,7 +894,7 @@ def popQuadraticProcess {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × �
 
 /-- Definitional expansion of `popQuadraticProcess`. -/
 theorem popQuadraticProcess_def {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ))
-    (v : EuclideanSpace ℝ (Fin d)) : popQuadraticProcess P v = ∫ z, ⟪v, z.1⟫_ℝ ^ 2 ∂P := rfl
+    (v : EuclideanSpace ℝ (Fin d)) : popQuadraticProcess P v = ∫ z, ⟪v, z.1⟫_ℝ ^ 2 ∂P := by rfl
 
 /-- Population multiplier functional `𝔼 ℳ_v = ∫ 2 * (⟪ωStar, z.1⟫_ℝ - z.2) * ⟪v, z.1⟫_ℝ dP`. -/
 def popMultiplierProcess {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ))
@@ -900,7 +904,7 @@ def popMultiplierProcess {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × �
 /-- Definitional expansion of `popMultiplierProcess`. -/
 theorem popMultiplierProcess_def {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ))
     (ωStar v : EuclideanSpace ℝ (Fin d)) :
-    popMultiplierProcess P ωStar v = ∫ z, 2 * (⟪ωStar, z.1⟫_ℝ - z.2) * ⟪v, z.1⟫_ℝ ∂P := rfl
+    popMultiplierProcess P ωStar v = ∫ z, 2 * (⟪ωStar, z.1⟫_ℝ - z.2) * ⟪v, z.1⟫_ℝ ∂P := by rfl
 
 /-- Population excess risk identity decomposing `risk P ω - risk P ωStar`. -/
 theorem risk_sub_eq_popQuadratic_add_popMultiplier_of_memLp {d : ℕ}

@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andrei Pavlov, Iman Shames, Chris Manzie,
-   "Interior Point Differential Dynamic Programming", arXiv:2004.12710 (v1),
-   https://arxiv.org/abs/2004.12710v1. Original paper copyright (c) 2020 the author(s), licensed
+   "Interior Point Differential Dynamic Programming", arXiv:2004.12710 (v2),
+   https://arxiv.org/abs/2004.12710v2. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -25,7 +25,7 @@ import Mathlib.Topology.Instances.Matrix
 
 Formalization of Section 2, the Bellman and primal-dual dynamic programming
 equivalence at the start of Section 3, and shared block-matrix, positive
-definiteness, and Euclidean norm equivalence helpers for `arXiv:2004.12710v1`:
+definiteness, and Euclidean norm equivalence helpers for `arXiv:2004.12710v2`:
 
 1. **Optimal value and stage Lagrangian coordinate derivatives**: `optimalValue_le_totalCost`,
    `stageLagrangianX`, `stageLagrangianU`, `stageLagrangianXX`, `stageLagrangianUU`,
@@ -76,12 +76,12 @@ definiteness, and Euclidean norm equivalence helpers for `arXiv:2004.12710v1`:
 ## Source correspondence
 
 In `ms.tex`:
-- , ,  (lines 182–210): `IsPerturbedKKT`, `IsKKT`,
+- Section 2 (Eq. (1), Eq. (2), lines 182–210): `IsPerturbedKKT`, `IsKKT`,
   `gradLagrangianX`, `gradLagrangianXN`, `gradLagrangianU`, `gradLagrangianLambda0`,
   `gradLagrangianLambdaSucc`.
-- Assumption 1 (, lines 211–218): `HasStrictComplementarity`, `IsCriticalDirection`,
+- Assumption 1 (lines 211–218): `HasStrictComplementarity`, `IsCriticalDirection`,
   `lagrangianQuadForm`, `SatisfiesAssumption1`.
-- Section 3 (, , , lines 227–250):
+- Section 3 (Eq. (3), Eq. (4), lines 227–250):
   `bellmanValue`, `optimalValue_eq_bellmanValue`, `primalDualStageSup`,
   `primalDualStageSup_eq_of_le_zero`, `bellmanValue_succ_eq_primalDual`.
 
@@ -90,7 +90,7 @@ In `ms.tex`:
 None in Section 2 or the Bellman / primal-dual formulation of Section 3.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2004_12710
 
@@ -102,7 +102,7 @@ variable {n m l N : ℕ}
 
 /-! ### 1. Optimal Value and Stage Lagrangian Derivatives -/
 
-/-- Any feasible state-control trajectory $(\bm{x}, \bm{u})$ for `\eqref{CFTOCP}` has total cost at
+/-- Any feasible state-control trajectory $(\bm{x}, \bm{u})$ for Eq. (1) has total cost at
 least $J_N^\star(\bar x_0)$. -/
 theorem optimalValue_le_totalCost (P : OptimalControlProblem n m l N) {x₀ : Fin n → ℝ}
     {x : Fin (N + 1) → Fin n → ℝ} {u : Fin N → Fin m → ℝ} (h : P.IsOCPFeasible x₀ x u) :
@@ -111,6 +111,7 @@ theorem optimalValue_le_totalCost (P : OptimalControlProblem n m l N) {x₀ : Fi
   exact sInf_le ⟨x, u, h, rfl⟩
 
 /-- Partial gradient $\ell_x(x, u, s)$ of the stage Lagrangian with respect to $x$. -/
+@[expose]
 noncomputable def stageLagrangianX (P : OptimalControlProblem n m l N)
     (x : Fin n → ℝ) (u : Fin m → ℝ) (s : Fin l → ℝ) : Fin n → ℝ :=
   partialGradX (fun x' u' ↦ P.stageLagrangian x' u' s) x u
@@ -121,6 +122,7 @@ theorem stageLagrangianX_def (P : OptimalControlProblem n m l N)
     P.stageLagrangianX x u s = partialGradX (fun x' u' ↦ P.stageLagrangian x' u' s) x u := rfl
 
 /-- Partial gradient $\ell_u(x, u, s)$ of the stage Lagrangian with respect to $u$. -/
+@[expose]
 noncomputable def stageLagrangianU (P : OptimalControlProblem n m l N)
     (x : Fin n → ℝ) (u : Fin m → ℝ) (s : Fin l → ℝ) : Fin m → ℝ :=
   partialGradU (fun x' u' ↦ P.stageLagrangian x' u' s) x u
@@ -131,6 +133,7 @@ theorem stageLagrangianU_def (P : OptimalControlProblem n m l N)
     P.stageLagrangianU x u s = partialGradU (fun x' u' ↦ P.stageLagrangian x' u' s) x u := rfl
 
 /-- Partial Hessian $\ell_{xx}(x, u, s)$ of the stage Lagrangian with respect to $x$. -/
+@[expose]
 noncomputable def stageLagrangianXX (P : OptimalControlProblem n m l N)
     (x : Fin n → ℝ) (u : Fin m → ℝ) (s : Fin l → ℝ) : Matrix (Fin n) (Fin n) ℝ :=
   partialHessXX (fun x' u' ↦ P.stageLagrangian x' u' s) x u
@@ -141,6 +144,7 @@ theorem stageLagrangianXX_def (P : OptimalControlProblem n m l N)
     P.stageLagrangianXX x u s = partialHessXX (fun x' u' ↦ P.stageLagrangian x' u' s) x u := rfl
 
 /-- Partial Hessian $\ell_{uu}(x, u, s)$ of the stage Lagrangian with respect to $u$. -/
+@[expose]
 noncomputable def stageLagrangianUU (P : OptimalControlProblem n m l N)
     (x : Fin n → ℝ) (u : Fin m → ℝ) (s : Fin l → ℝ) : Matrix (Fin m) (Fin m) ℝ :=
   partialHessUU (fun x' u' ↦ P.stageLagrangian x' u' s) x u
@@ -151,6 +155,7 @@ theorem stageLagrangianUU_def (P : OptimalControlProblem n m l N)
     P.stageLagrangianUU x u s = partialHessUU (fun x' u' ↦ P.stageLagrangian x' u' s) x u := rfl
 
 /-- Mixed partial Hessian $\ell_{xu}(x, u, s)$ of the stage Lagrangian with respect to $(x, u)$. -/
+@[expose]
 noncomputable def stageLagrangianXU (P : OptimalControlProblem n m l N)
     (x : Fin n → ℝ) (u : Fin m → ℝ) (s : Fin l → ℝ) : Matrix (Fin n) (Fin m) ℝ :=
   partialHessXU (fun x' u' ↦ P.stageLagrangian x' u' s) x u
@@ -161,6 +166,7 @@ theorem stageLagrangianXU_def (P : OptimalControlProblem n m l N)
     P.stageLagrangianXU x u s = partialHessXU (fun x' u' ↦ P.stageLagrangian x' u' s) x u := rfl
 
 /-- Mixed partial Hessian $\ell_{ux}(x, u, s) = (\ell_{xu}(x, u, s))^T$. -/
+@[expose]
 noncomputable def stageLagrangianUX (P : OptimalControlProblem n m l N)
     (x : Fin n → ℝ) (u : Fin m → ℝ) (s : Fin l → ℝ) : Matrix (Fin m) (Fin n) ℝ :=
   (P.stageLagrangianXU x u s)ᵀ
@@ -175,6 +181,7 @@ theorem stageLagrangianUX_def (P : OptimalControlProblem n m l N)
 /-- Partial gradient $\nabla_{x_t} L(\bm{x}, \bm{u}, \bm{\lambda}, \bm{s}) =
 \ell_x(x_t, u_t, s_t) + f_x(x_t, u_t)^T \lambda_{t+1} - \lambda_t$ for $t \in \{0, \ldots, N-1\}$.
 -/
+@[expose]
 noncomputable def gradLagrangianX (P : OptimalControlProblem n m l N)
     (x : Fin (N + 1) → Fin n → ℝ) (u : Fin N → Fin m → ℝ)
     (lam : Fin (N + 1) → Fin n → ℝ) (s : Fin N → Fin l → ℝ) (t : Fin N) : Fin n → ℝ :=
@@ -191,6 +198,7 @@ theorem gradLagrangianX_def (P : OptimalControlProblem n m l N)
 
 /-- Partial gradient $\nabla_{x_N} L(\bm{x}, \bm{u}, \bm{\lambda}, \bm{s}) =
 p_x(x_N) - \lambda_N$ at the terminal time $t = N$. -/
+@[expose]
 noncomputable def gradLagrangianXN (P : OptimalControlProblem n m l N)
     (x : Fin (N + 1) → Fin n → ℝ) (lam : Fin (N + 1) → Fin n → ℝ) : Fin n → ℝ :=
   gradVec P.p (x (Fin.last N)) - lam (Fin.last N)
@@ -202,6 +210,7 @@ theorem gradLagrangianXN_def (P : OptimalControlProblem n m l N)
 
 /-- Partial gradient $\nabla_{u_t} L(\bm{x}, \bm{u}, \bm{\lambda}, \bm{s}) =
 \ell_u(x_t, u_t, s_t) + f_u(x_t, u_t)^T \lambda_{t+1}$ for $t \in \{0, \ldots, N-1\}$. -/
+@[expose]
 noncomputable def gradLagrangianU (P : OptimalControlProblem n m l N)
     (x : Fin (N + 1) → Fin n → ℝ) (u : Fin N → Fin m → ℝ)
     (lam : Fin (N + 1) → Fin n → ℝ) (s : Fin N → Fin l → ℝ) (t : Fin N) : Fin m → ℝ :=
@@ -218,6 +227,7 @@ theorem gradLagrangianU_def (P : OptimalControlProblem n m l N)
 
 /-- Partial gradient $\nabla_{\lambda_0} L(\bm{x}, \bm{u}, \bm{\lambda}, \bm{s}) =
 \bar x_0 - x_0$. -/
+@[expose]
 def gradLagrangianLambda0 (x₀ : Fin n → ℝ) (x : Fin (N + 1) → Fin n → ℝ) : Fin n → ℝ :=
   x₀ - x 0
 
@@ -227,6 +237,7 @@ theorem gradLagrangianLambda0_def (x₀ : Fin n → ℝ) (x : Fin (N + 1) → Fi
 
 /-- Partial gradient $\nabla_{\lambda_{t+1}} L(\bm{x}, \bm{u}, \bm{\lambda}, \bm{s}) =
 f(x_t, u_t) - x_{t+1}$ for $t \in \{0, \ldots, N-1\}$. -/
+@[expose]
 def gradLagrangianLambdaSucc (P : OptimalControlProblem n m l N)
     (x : Fin (N + 1) → Fin n → ℝ) (u : Fin N → Fin m → ℝ) (t : Fin N) : Fin n → ℝ :=
   P.f (x t.castSucc) (u t) - x t.succ
@@ -236,10 +247,11 @@ theorem gradLagrangianLambdaSucc_def (P : OptimalControlProblem n m l N)
     (x : Fin (N + 1) → Fin n → ℝ) (u : Fin N → Fin m → ℝ) (t : Fin N) :
     P.gradLagrangianLambdaSucc x u t = P.f (x t.castSucc) (u t) - x t.succ := rfl
 
-/-- Perturbed KKT system `\eqref{KKT}` at initial state $\bar x_0$ and perturbation $\mu$:
+/-- Perturbed KKT system Eq. (2) at initial state $\bar x_0$ and perturbation $\mu$:
 $\nabla_{\bm{x}} L = 0$, $\nabla_{\bm{u}} L = 0$, $\nabla_{\bm{\lambda}} L = 0$,
 $\bm{S}\bm{c}(\bm{x}, \bm{u}) + \bm{\mu} = 0$, $\bm{c}(\bm{x}, \bm{u}) \le 0$, and
 $\bm{s} \ge 0$. -/
+@[expose]
 def IsPerturbedKKT (P : OptimalControlProblem n m l N) (x₀ : Fin n → ℝ) (μ : ℝ)
     (x : Fin (N + 1) → Fin n → ℝ) (u : Fin N → Fin m → ℝ)
     (lam : Fin (N + 1) → Fin n → ℝ) (s : Fin N → Fin l → ℝ) : Prop :=
@@ -280,7 +292,7 @@ theorem isPerturbedKKT_iff (P : OptimalControlProblem n m l N) (x₀ : Fin n →
         (∀ t : Fin N, P.c (x t.castSucc) (u t) ≤ 0) ∧
         (∀ t : Fin N, 0 ≤ s t) := Iff.rfl
 
-/-- Any solution of the perturbed KKT system is feasible for `\eqref{CFTOCP}`. -/
+/-- Any solution of the perturbed KKT system is feasible for Eq. (1). -/
 theorem IsPerturbedKKT.isOCPFeasible {P : OptimalControlProblem n m l N} {x₀ : Fin n → ℝ} {μ : ℝ}
     {x : Fin (N + 1) → Fin n → ℝ} {u : Fin N → Fin m → ℝ}
     {lam : Fin (N + 1) → Fin n → ℝ} {s : Fin N → Fin l → ℝ}
@@ -289,7 +301,8 @@ theorem IsPerturbedKKT.isOCPFeasible {P : OptimalControlProblem n m l N} {x₀ :
   refine ⟨(sub_eq_zero.1 h.2.2.2.1).symm, fun t ↦ ?_, h.2.2.2.2.2.2.1⟩
   exact (sub_eq_zero.1 (h.2.2.2.2.1 t)).symm
 
-/-- Unperturbed KKT system (`\eqref{KKT}` with $\mu = 0$). -/
+/-- Unperturbed KKT system (Eq. (2) with $\mu = 0$). -/
+@[expose]
 def IsKKT (P : OptimalControlProblem n m l N) (x₀ : Fin n → ℝ)
     (x : Fin (N + 1) → Fin n → ℝ) (u : Fin N → Fin m → ℝ)
     (lam : Fin (N + 1) → Fin n → ℝ) (s : Fin N → Fin l → ℝ) : Prop :=
@@ -311,6 +324,7 @@ theorem isKKT_iff (P : OptimalControlProblem n m l N) (x₀ : Fin n → ℝ)
 
 /-- Strict complementarity condition of Assumption 1:
 $c(x_t^\star, u_t^\star) < s_t^\star$ elementwise for all $t \in \{0, \ldots, N-1\}$. -/
+@[expose]
 def HasStrictComplementarity (P : OptimalControlProblem n m l N)
     (x : Fin (N + 1) → Fin n → ℝ) (u : Fin N → Fin m → ℝ) (s : Fin N → Fin l → ℝ) : Prop :=
   ∀ t : Fin N, VecLT (P.c (x t.castSucc) (u t)) (s t)
@@ -349,6 +363,7 @@ optimality condition in Assumption 1: directions $(\delta \bm{x}, \delta \bm{u})
 satisfying $\delta x_0 = 0$, $\delta x_{t+1} = f_x \delta x_t + f_u \delta u_t$, and active
 linearized constraints $c_{x,i} \delta x_t + c_{u,i} \delta u_t = 0$ whenever $c_i(x_t, u_t) = 0$.
 -/
+@[expose]
 def IsCriticalDirection (P : OptimalControlProblem n m l N)
     (x : Fin (N + 1) → Fin n → ℝ) (u : Fin N → Fin m → ℝ)
     (dx : Fin (N + 1) → Fin n → ℝ) (du : Fin N → Fin m → ℝ) : Prop :=
@@ -375,6 +390,7 @@ theorem isCriticalDirection_def (P : OptimalControlProblem n m l N)
 
 /-- Second-order quadratic form of the full Lagrangian $L$ along $(\delta \bm{x}, \delta \bm{u})$
 at $(\bm{x}, \bm{u}, \bm{\lambda}, \bm{s})$. -/
+@[expose]
 noncomputable def lagrangianQuadForm (P : OptimalControlProblem n m l N)
     (x : Fin (N + 1) → Fin n → ℝ) (u : Fin N → Fin m → ℝ)
     (lam : Fin (N + 1) → Fin n → ℝ) (s : Fin N → Fin l → ℝ)
@@ -414,6 +430,7 @@ theorem lagrangianQuadForm_def (P : OptimalControlProblem n m l N)
 $(\bm{x}^\star, \bm{u}^\star, \bm{\lambda}^\star, \bm{s}^\star)$ satisfying strict complementarity
 $c(x_t^\star, u_t^\star) < s_t^\star$ and the second-order sufficient optimality condition on all
 nonzero critical directions. -/
+@[expose]
 def SatisfiesAssumption1 (P : OptimalControlProblem n m l N) (x₀ : Fin n → ℝ)
     (xStar : Fin (N + 1) → Fin n → ℝ) (uStar : Fin N → Fin m → ℝ)
     (lamStar : Fin (N + 1) → Fin n → ℝ) (sStar : Fin N → Fin l → ℝ) : Prop :=
@@ -447,9 +464,10 @@ theorem satisfiesAssumption1_iff (P : OptimalControlProblem n m l N) (x₀ : Fin
 
 /-! ### 4. Bellman Principle of Optimality and Primal-Dual Min-Max Recursion -/
 
-/-- Bellman value function recursion $J_k^\star(x)$ from `\eqref{nested}` in `EReal`:
+/-- Bellman value function recursion $J_k^\star(x)$ from Eq. (3) in `EReal`:
 $J_0^\star(x) := p(x)$ and
 $J_{k+1}^\star(x) := \inf_{u : c(x, u) \le 0} (q(x, u) + J_k^\star(f(x, u)))$. -/
+@[expose]
 noncomputable def bellmanValue (P : OptimalControlProblem n m l N) : ℕ → (Fin n → ℝ) → EReal
   | 0, x => (P.p x : EReal)
   | k + 1, x =>
@@ -461,7 +479,7 @@ noncomputable def bellmanValue (P : OptimalControlProblem n m l N) : ℕ → (Fi
 theorem bellmanValue_zero (P : OptimalControlProblem n m l N) (x : Fin n → ℝ) :
     P.bellmanValue 0 x = (P.p x : EReal) := rfl
 
-/-- Definitional unfolding of `OptimalControlProblem.bellmanValue` at $k + 1$ (`\eqref{nested}`).
+/-- Definitional unfolding of `OptimalControlProblem.bellmanValue` at $k + 1$ (Eq. (3)).
 -/
 theorem bellmanValue_succ (P : OptimalControlProblem n m l N) (k : ℕ) (x : Fin n → ℝ) :
     P.bellmanValue (k + 1) x =
@@ -570,8 +588,8 @@ private lemma bellmanValue_eq_sInf_horizonCostSet (P : OptimalControlProblem n m
         rw [ih, ereal_coe_add_sInf]
         exact sInf_le_sInf (hsub u₀ hc₀)
 
-/-- **Bellman Principle of Optimality (`\eqref{nested}`)**: the constrained optimal value
-$J_N^\star(\bar x_0)$ of `\eqref{CFTOCP}` equals the terminal Bellman recursion value
+/-- **Bellman Principle of Optimality (Eq. (3))**: the constrained optimal value
+$J_N^\star(\bar x_0)$ of Eq. (1) equals the terminal Bellman recursion value
 `P.bellmanValue N x₀`. -/
 theorem optimalValue_eq_bellmanValue (P : OptimalControlProblem n m l N) (x₀ : Fin n → ℝ) :
     P.optimalValue x₀ = P.bellmanValue N x₀ := by
@@ -583,7 +601,8 @@ theorem optimalValue_eq_bellmanValue (P : OptimalControlProblem n m l N) (x₀ :
   tauto
 
 /-- Inner dual supremum $\sup_{s \ge 0} (\ell(x, u, s) + J_k^\star(f(x, u)))$ from the primal-dual
-nested formulation `\eqref{pdnested}`. -/
+nested formulation Eq. (4). -/
+@[expose]
 noncomputable def primalDualStageSup (P : OptimalControlProblem n m l N)
     (k : ℕ) (x : Fin n → ℝ) (u : Fin m → ℝ) : EReal :=
   sSup {v : EReal | ∃ s : Fin l → ℝ, 0 ≤ s ∧
@@ -613,8 +632,8 @@ theorem primalDualStageSup_eq_of_le_zero (P : OptimalControlProblem n m l N)
   · refine le_sSup ⟨0, le_rfl, ?_⟩
     rw [stageLagrangian_zero_dual]
 
-/-- Equivalence between the constrained Bellman step `\eqref{nested}` and the primal-dual min-max
-step `\eqref{pdnested}` over feasible controls $c(x, u) \le 0$. -/
+/-- Equivalence between the constrained Bellman step Eq. (3) and the primal-dual min-max
+step Eq. (4) over feasible controls $c(x, u) \le 0$. -/
 theorem bellmanValue_succ_eq_primalDual (P : OptimalControlProblem n m l N)
     (k : ℕ) (x : Fin n → ℝ) :
     P.bellmanValue (k + 1) x =
@@ -679,7 +698,7 @@ theorem primalDualStageSup_eq_top_of_not_le_zero (P : OptimalControlProblem n m 
           rw [hs, EReal.coe_le_coe_iff] at h1
           linarith
 
-/-- Full unconstrained equivalence `\eqref{pdnested}`: when $J_k^\star(f(x, u)) \ne \bot$ for all
+/-- Full unconstrained equivalence Eq. (4): when $J_k^\star(f(x, u)) \ne \bot$ for all
 $u$, $J_{k+1}^\star(x) = \inf_{u} \sup_{s \ge 0} (\ell(x, u, s) + J_k^\star(f(x, u)))$. -/
 theorem bellmanValue_succ_eq_sInf_primalDual (P : OptimalControlProblem n m l N)
     (k : ℕ) (x : Fin n → ℝ) (hnbot : ∀ u : Fin m → ℝ, P.bellmanValue k (P.f x u) ≠ ⊥) :
@@ -872,6 +891,7 @@ private lemma euclidean_norm_le_sqrt_card_mul_pi {ι : Type*} [Fintype ι]
 
 /-- Linear equivalence embedding `FeasTuple n m l N` into Mathlib's `L²`-normed
 `EuclideanSpace ℝ`, enabling Euclidean-norm formulations of local quadratic convergence. -/
+@[expose]
 noncomputable def feasToEuclidean (n m l N : ℕ) :
     OptimalControlProblem.FeasTuple n m l N ≃ₗ[ℝ]
       EuclideanSpace ℝ ((Fin (N + 1) × Fin n) ⊕ (Fin N × Fin m) ⊕ (Fin N × Fin l)) where
@@ -925,6 +945,7 @@ theorem norm_feasToEuclidean_le {n m l N : ℕ}
 
 /-- Linear equivalence embedding `InfeasTuple n m l N` into Mathlib's `L²`-normed
 `EuclideanSpace ℝ`, enabling Euclidean-norm formulations of local quadratic convergence. -/
+@[expose]
 noncomputable def infeasToEuclidean (n m l N : ℕ) :
     OptimalControlProblem.InfeasTuple n m l N ≃ₗ[ℝ]
       EuclideanSpace ℝ

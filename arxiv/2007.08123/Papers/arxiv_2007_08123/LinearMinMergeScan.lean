@@ -177,6 +177,25 @@ structure ListInv (g : MergeGraph) (T_true : ArcTri) (st : MergeState) : Prop wh
   true_alive : ∀ h < g.src.size, T_true.HasUndirEdge g.src[h]! g.dst[h]! →
     h ∈ chainAux st.next g.n st.head[g.src[h]!]!
 
+private theorem listInv_witness :
+    ∃ g T st, ListInv g T st := by
+  let g : MergeGraph := ⟨2, #[0, 1], #[1, 0], #[1, 0], #[0, 0], #[true, false]⟩
+  let st : MergeState :=
+    ⟨#[some 0, some 1], #[none, none], #[0], #[1], #[none], #[0], #[0]⟩
+  refine ⟨g, ArcTri.edge 0 1, st, rfl, rfl, ?_, ?_, ?_⟩
+  · intro u hu h hh
+    rcases (show u = 0 ∨ u = 1 by change u < 2 at hu; omega) with rfl | rfl
+    · have hh0 : h = 0 := by simpa [st] using hh.symm
+      subst hh0; decide
+    · have hh1 : h = 1 := by simpa [st] using hh.symm
+      subst hh1; decide
+  · intro h hh h' hh'
+    rcases (show h = 0 ∨ h = 1 by change h < 2 at hh; omega) with rfl | rfl <;>
+      simp [st] at hh'
+  · intro h hh _
+    rcases (show h = 0 ∨ h = 1 by change h < 2 at hh; omega) with rfl | rfl <;>
+      simp [g, st, chainAux_succ_some, chainAux_none]
+
 /-- Every `rankOf` value is strictly less than `n` when `0 < n`. -/
 theorem rankOf_lt_n {n : ℕ} (hn : 0 < n) (b : Bool) (u x : ℕ) :
     rankOf n b u x < n := by

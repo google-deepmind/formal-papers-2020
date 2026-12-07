@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Isam Al-Darabsah, Sue Ann Campbell,
    "M-current Induced Bogdanov-Takens Bifurcation and Switching of Neuron Excitability Class",
-   arXiv:2008.01845 (v1), https://arxiv.org/abs/2008.01845. Original paper copyright (c) 2020
+   arXiv:2008.01845 (v3), https://arxiv.org/abs/2008.01845. Original paper copyright (c) 2020
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -28,7 +28,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 Formalizes Section 3.1 (Theorem 3.2, normal form coefficients `α₂, β₂`, Fredholm solvability of
 Eq. (19), and invariance of `β₂`) and bridges Section 4 (algebraic parameterizations of BT and BTC
-points) to Sections 3 and 3.1 of `arXiv:2008.01845v1`
+points) to Sections 3 and 3.1 of `arXiv:2008.01845v3`
 (`AC_II__R1.tex`, lines 496–588 and 627–674).
 
 ## Main declarations
@@ -60,12 +60,12 @@ points) to Sections 3 and 3.1 of `arXiv:2008.01845v1`
 
 ## Source correspondence
 
-- `AC_II__R1.tex` (`arXiv:2008.01845v1`): Section 3 (Eqs. (18)–(19)), Section 3.1 (Theorem 3.2,
+- `AC_II__R1.tex` (`arXiv:2008.01845v3`): Section 3 (Eqs. (18)–(19)), Section 3.1 (Theorem 3.2,
   Eq. (20)), and Section 4 (Eq. (24), BTC parameter equations).
 
 ## Formalization notes
 
-In `arXiv:2008.01845v1`, Theorem 3.2 claims that `I_∞''(V^*) = 0` implies both `α₂ = 0` and
+In `arXiv:2008.01845v3`, Theorem 3.2 claims that `I_∞''(V^*) = 0` implies both `α₂ = 0` and
 `β₂ ≠ 0` by varying the solution `h₂₀` of `A h₂₀ = -G(q₀, q₀)`. In fact,
 `p₁ᵀ h₂₀ = 2 α₂ (p₀ᵀ q₁) - p₀ᵀ G(q₀, q₀)` is independent of `h₂₀`, so `β₂` reduces to Kuznetsov's
 invariant formula `p₁ᵀ G(q₀, q₁) + p₀ᵀ G(q₀, q₀)` (whenever `p₀ᵀ q₁ = 0` or `α₂ = 0`) and `β₂ ≠ 0`

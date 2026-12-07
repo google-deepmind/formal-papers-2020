@@ -7,7 +7,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Swapnil Yadav, Kazi Alam, K. A. Muttalib,
    Dong Wang, "Nonmonotonic confining potential and eigenvalue density transition for
-   generalized random matrix model", arXiv:2010.08856 (v1), https://arxiv.org/abs/2010.08856v1,
+   generalized random matrix model", arXiv:2010.08856 (v3), https://arxiv.org/abs/2010.08856v3,
    DOI: https://doi.org/10.1103/PhysRevE.103.042137. Original paper copyright (c) 2020 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -31,7 +31,7 @@ import TauCeti.MeasureTheory.Measure.ResolventTransform.Inversion
 /-!
 # Hard-Edge Diagram Synthesis, Transform Analyticity, and Conductance Distribution
 
-Synthesizes remaining mathematical content from `betaensembles_version3.tex` (`arXiv:2010.08856v1`)
+Synthesizes remaining mathematical content from `betaensembles_version3.tex` (`arXiv:2010.08856v3`)
 and schematic Figs. 1 and 13 (`figures/mapping_sch.pdf`, `figures/mapping_soft_sch.pdf`):
 * Critical point `S_b = 1 / θ` and boundary-ray limits `(5)`/`(6)` bounding `ℍ_θ` on Fig. 1
   (`hardEdgeJoukowsky`) and Fig. 13 (`softEdgeJoukowsky`), plus endpoint limits `ν₁(0⁺) = 1 / θ`
@@ -44,7 +44,7 @@ and schematic Figs. 1 and 13 (`figures/mapping_sch.pdf`, `figures/mapping_soft_s
   (Eq. (1.2)), and intended-domain non-vacuity witnesses + Case-1 Eq. (B3) counterexample
   with `0 < c₁ < c₀` and `1 < θ`.
 
-## Source correspondence (`betaensembles_version3.tex`, `arXiv:2010.08856v1`)
+## Source correspondence (`betaensembles_version3.tex`, `arXiv:2010.08856v3`)
 
 *  (Eq. (1.1)): `gammaEnsembleJPD_pos_witness`.
 *  (Eq. (1.2)): `one_add_sinh_sq_inv_eq_conductanceKernel`,

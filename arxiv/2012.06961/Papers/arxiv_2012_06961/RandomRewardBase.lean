@@ -79,7 +79,7 @@ lemma expectedG_apply {k m : ℕ} {Θ Ξ : Type*} [MeasurableSpace Ξ] (ν : Mea
     expectedG ν gRand x θ i = ∫ ξ, gRand x θ ξ i ∂ν := by rfl
 
 /-- Standing assumptions for Section 6.4 (random reward and consumption): the expected functions
-`(f̂, ĝ)` satisfy `AssumptionOne` (with the metric `ρ` of `\eqref{eqn:distancerandom}`) and
+`(f̂, ĝ)` satisfy `AssumptionOne` (with the metric `ρ` of Eq. (20)) and
 `ZeroActionNonneg`, and the realized functions `(fRand, gRand)` are jointly measurable, bounded,
 nonnegative in consumption, vanish in consumption at `x = 0`, nonnegative in reward at `x = 0`,
 and satisfy the reward-to-consumption ratio bound `q`. -/

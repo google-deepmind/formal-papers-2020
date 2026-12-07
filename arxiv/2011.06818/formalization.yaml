@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2011.06818"
     source_category: "arxiv"
     arxiv: "2011.06818"
-    arxiv_version: "v2"
+    arxiv_version: "v3"
     submitted_date: "2020-11-13"
     updated_date: "2021-06-18"
     venue: "Calcolo, 2021"

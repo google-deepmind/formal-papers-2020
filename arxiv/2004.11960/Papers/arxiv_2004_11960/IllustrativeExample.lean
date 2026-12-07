@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Arnab Das, Ian Briggs, Ganesh
    Gopalakrishnan, Pavel Panchekha, Sriram Krishnamoorthy, "An Abstraction-guided Approach to
-   Scalable and Rigorous Floating-Point Error Analysis", arXiv:2004.11960 (v1),
+   Scalable and Rigorous Floating-Point Error Analysis", arXiv:2004.11960 (v3),
    https://arxiv.org/abs/2004.11960. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 # Illustrative AST Example and Node Abstraction Trade-offs
 
 This module formalizes Section 3 and Figure 2
-(`figs/ast-abstraction.pdf`) of `arXiv:2004.11960v1`, analyzing the straight-line program
+(`figs/ast-abstraction.pdf`) of `arXiv:2004.11960v3`, analyzing the straight-line program
 
 `v₁ = x + y`, `v₂ = v₁ * x`, `v₃ = v₂ + z`, `S = v₃ * 3.5`:
 

@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2002.10637"
     source_category: "arxiv"
     arxiv: "2002.10637"
-    arxiv_version: "v3"
+    arxiv_version: "v4"
     submitted_date: "2020-02-24"
     doi: "10.1017/jfm.2021.271"
     venue: "Journal of Fluid Mechanics"

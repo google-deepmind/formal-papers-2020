@@ -67,7 +67,7 @@ namespace Papers.arxiv_2003_12034
 
 /-- Per-subcarrier W-SKG secret key rate $R(p, \gamma)$ in a block-fading AWGN channel with
 legitimate pilot power $p$, channel variance $\sigma^2$, jammer power $\gamma$, and jammer link
-variance $\sigma_J^2$ (Eq. (17) of `arXiv:2003.12034v1`). -/
+variance $\sigma_J^2$ (Eq. (17), label: `W-SKGjamm`, `main.tex:224` of `arXiv:2003.12034v1`). -/
 @[expose] noncomputable def subcarrierRate (σSq σJSq p γ : ℝ) : ℝ :=
   Real.logb 2 (1 + (p * σSq) / (2 * (1 + γ * σJSq) + (1 + γ * σJSq) ^ 2 / (p * σSq)))
 

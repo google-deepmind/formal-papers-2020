@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yekaterina Epshteyn, Thuong Nguyen,
    "Adaptive Central-Upwind Scheme on Triangular Grids for the Saint-Venant System",
-   arXiv:2011.06143 (v1), https://arxiv.org/abs/2011.06143v1. Original paper copyright (c) 2020 the
+   arXiv:2011.06143 (v2), https://arxiv.org/abs/2011.06143v2. Original paper copyright (c) 2020 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -26,7 +26,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 Section 4 numerical-benchmark infrastructure and intended-domain non-vacuity synthesis for the
 adaptive central-upwind scheme on unstructured triangular grids, formalized from Section 4 of
-Epshteyn and Nguyen (`arXiv:2011.06143v1`, lines 1299–2185) under standard Lean axioms.
+Epshteyn and Nguyen (`arXiv:2011.06143v2`, lines 1299–2185) under standard Lean axioms.
 
 ## Main declarations
 * `rectGridPoint`, `rectLowerTri`, `rectUpperTri`, `rectMeshTriOfIdx`, `rectUniformTriMesh`,

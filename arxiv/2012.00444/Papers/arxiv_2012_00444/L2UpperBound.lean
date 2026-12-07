@@ -26,7 +26,7 @@ Bias-variance decomposition, characteristic-function tail bound for Gaussian loc
 Fourier-truncation squared bias bound, and the `O((log n)^{d/2} / n)` minimax upper bound for
 estimating `d`-dimensional Gaussian location mixtures under squared `L²` loss, following Kim and
 Guntuboyina (*Minimax bounds for estimating multivariate Gaussian location mixtures*,
-`arXiv:2012.00444v1`).
+`arXiv:2012.00444v2`).
 
 ## Main declarations
 
@@ -46,7 +46,7 @@ Guntuboyina (*Minimax bounds for estimating multivariate Gaussian location mixtu
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2012.00444v1`):
+Corresponds to `main.tex` (`arXiv:2012.00444v2`):
 - Section 2 (`\eqref{l2rate.eq}`, `\eqref{sinc.est}`, lines 387–408) & Section 3.2 (`\eqref{vari}`,
   lines 588–703): `sincKDE_expectation_eq`, `l2EstimatorRisk_sincKDE_le_var_add_bias`,
   `bochnerFourier_gaussianLocationMixturePDF_norm_le`, `sincKDE_bias_sq_le`,

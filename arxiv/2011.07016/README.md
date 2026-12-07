@@ -1,5 +1,7 @@
 # Convex Optimization with an Interpolation-based Projection and its Application to Deep Learning
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Riad Akrour, Asma Atamna, and Jan Peters**, *Convex Optimization with an
 Interpolation-based Projection and its Application to Deep Learning* (`arXiv:2011.07016v1`).
 

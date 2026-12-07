@@ -22,11 +22,11 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 /-!
 # MAX-$3$-CUT Angle Optimization Without Gradient Descent
 
-Formalization of Appendix A (`sec:optnograddescent`, `main.tex:1009-1074`) and the Section 5
+Formalization of Appendix A (`main.tex:1009-1074`) and the Section 5
 time-reversal energy symmetry (`main.tex:899`) of `arXiv:2011.13420`:
 
 - $X$-eigenbasis expansion of two-qudit expectation values (`main.tex:1018`) and the
-  `Z^r ⊗ Z^{-r}` formula `eq:zzexpectidentity` (`main.tex:1022`).
+  `Z^r ⊗ Z^{-r}` formula (`main.tex:1022`).
 - Reduction of the $k = 3$ level-$1$ QAOA energy `E(β)` to
   `C + Re ∑_{a ∈ ZMod 3} g_a e^{i (3 β_a - \bar{β})}` (`main.tex:1039-1048`) and linear
   reparameterization to `θ₀ + θ₁ + θ₂ = 0`.
@@ -182,7 +182,7 @@ theorem kronecker_pauliZ_pair_mulVec_phiPairVec {k : ℕ} [NeZero k] (r : ZMod k
 
 /-- Two-qudit observable expectation
 `\mu(O) = \mathrm{Tr}(\rho B(-\beta)^{\otimes 2} O B(\beta)^{\otimes 2})`
-(`eq:rhouvbbetacomputation`, `main.tex:757`). -/
+(`main.tex:757`). -/
 noncomputable def twoQuditExpect {k : ℕ} [NeZero k]
     (ρ : Matrix (ZMod k × ZMod k) (ZMod k × ZMod k) ℂ) (β : ZMod k → ℝ)
     (O : Matrix (ZMod k × ZMod k) (ZMod k × ZMod k) ℂ) : ℂ :=
@@ -203,7 +203,7 @@ theorem twoQuditExpect_eq_sum_phiVec {k : ℕ} [NeZero k]
   rw [← Matrix.mulVec_mulVec, kronecker_mixerB_mulVec_phiPairVec, Matrix.mulVec_smul,
     dotProduct_smul, smul_eq_mul]
 
-/-- Exact formula for `\mu(Z^r \otimes Z^{-r})` (`eq:zzexpectidentity`, `main.tex:1022`). -/
+/-- Exact formula for `\mu(Z^r \otimes Z^{-r})` (`main.tex:1022`). -/
 theorem twoQuditExpect_pauliZ_pair {k : ℕ} [NeZero k]
     (ρ : Matrix (ZMod k × ZMod k) (ZMod k × ZMod k) ℂ) (β : ZMod k → ℝ) (r : ZMod k) :
     twoQuditExpect ρ β

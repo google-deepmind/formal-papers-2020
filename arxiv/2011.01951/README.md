@@ -1,5 +1,7 @@
 # Quantum Reference Frame Transformations as Symmetries and the Paradox of the Third Particle (*Quantum* 5, 530 (2021); `arXiv:2011.01951`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 All theorem, lemma, definition, example, equation, and line numbers below refer to the compiled source `qrf.tex` (*Quantum* 5, 530 (2021), accepted 2021-06-18; `arXiv:2011.01951`, updated 2021-08-21; M. Krumm, P. A. Hoehn, M. P. Mueller). Every clarified hypothesis and statement discrepancy below is backed by a compiling boundary theorem or counterexample and a sharp formulation in `Papers/arxiv_2011_01951/` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
@@ -69,7 +71,7 @@ All theorem, lemma, definition, example, equation, and line numbers below refer 
 - **Title**: *Quantum reference frame transformations as symmetries and the paradox of the third particle*
 - **Author(s)**: Marius Krumm, Philipp A. Hoehn, Markus P. Mueller
 - **Copyright**: Copyright © 2021 Marius Krumm, Philipp A. Hoehn, Markus P. Mueller (retained under CC BY 4.0).
-- **Source**: *Quantum* 5, 530 (2021) (accepted 2021-06-18); DOI: https://doi.org/10.22331/q-2021-08-27-530; https://arxiv.org/abs/2011.01951 (`arXiv:2011.01951`, updated 2021-08-21)
+- **Source**: *Quantum* 5, 530 (2021) (accepted 2021-06-18); DOI: https://doi.org/10.22331/q-2021-08-27-530; https://arxiv.org/abs/2011.01951 (`arXiv:2011.01951v2`, updated 2021-08-21)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source article. No endorsement by or affiliation with the original authors or copyright holders is implied.

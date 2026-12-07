@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Toufik Mansour, Reza Rastegar, "Fixed
-   points of a random restricted growth sequence", arXiv:2012.06891v1,
+   points of a random restricted growth sequence", arXiv:2012.06891v2,
    https://arxiv.org/abs/2012.06891. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 
 This module formalizes the foundational combinatorial, probabilistic, and generating-function
 definitions from Section 1 of Toufik Mansour and Reza Rastegar, *Fixed points of a random
-restricted growth sequence* (`arXiv:2012.06891v1`):
+restricted growth sequence* (`arXiv:2012.06891v2`):
 
 1. Fixed points $\mathcal{F}_\pi$ of a restricted growth sequence $\pi \in \mathcal{R}_n$ and
    their characterization as the length of the maximal record prefix of $\pi$.
@@ -61,7 +61,7 @@ restricted growth sequence* (`arXiv:2012.06891v1`):
 
 ## Source correspondence
 
-Source file: `main.tex` (`arXiv:2012.06891v1`):
+Source file: `main.tex` (`arXiv:2012.06891v2`):
 - Lines 176–213: fixed points $\mathcal{F}_\pi$, record-prefix identity, $\mathcal{R}_n$,
   $\mathcal{R}_{n,k}$, uniform laws $\pi_{(n,k)}$ and $\pi_{(n)}$, and $\mathcal{F}_n$.
 - Lines 229–240: $Q_k(x; q)$, $Q(x, y; q)$, and $R(x, y; q)$.

@@ -1,8 +1,10 @@
 # Formalization of `arXiv:2012.11261`
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
-The notes below record statement discrepancies and missing technical hypotheses identified while formalizing the compiled LaTeX source (`bare_jrnl.tex`, `arXiv:2012.11261`, updated 2022-05-31) of Tongxin Li, Bo Sun, Yue Chen, Zixin Ye, Steven H. Low, and Adam Wierman, *"Learning-Based Predictive Control via Real-Time Aggregate Flexibility"*. All notes refer specifically to `arXiv:2012.11261` (2022-05-31 revision). Each discrepancy is backed by a compiling counterexample in `Papers/arxiv-2012.11261/ErrataCounterexamples.lean` under standard Lean axioms.
+The notes below record statement discrepancies and missing technical hypotheses identified while formalizing the compiled LaTeX source (`bare_jrnl.tex`, `arXiv:2012.11261`, updated 2022-05-31) of Tongxin Li, Bo Sun, Yue Chen, Zixin Ye, Steven H. Low, and Adam Wierman, *"Learning-Based Predictive Control via Real-Time Aggregate Flexibility"*. All notes refer specifically to `arXiv:2012.11261` (2022-05-31 revision). Each discrepancy is backed by a compiling counterexample in `Papers/arxiv_2012_11261/ErrataCounterexamples.lean` under standard Lean axioms.
 
 ---
 
@@ -58,7 +60,7 @@ The notes below record statement discrepancies and missing technical hypotheses 
 - **Title**: *Learning-Based Predictive Control via Real-Time Aggregate Flexibility*
 - **Author(s)**: Tongxin Li, Bo Sun, Yue Chen, Zixin Ye, Steven H. Low, Adam Wierman
 - **Copyright**: Copyright © 2020 Tongxin Li, Bo Sun, Yue Chen, Zixin Ye, Steven H. Low, Adam Wierman (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.11261 (`arXiv:2012.11261`, updated 2022-05-31); DOI: https://doi.org/10.1109/TSG.2021.3094719; arXiv math.OC (2020)
+- **Source**: https://arxiv.org/abs/2012.11261 (`arXiv:2012.11261v4`, updated 2022-05-31); DOI: https://doi.org/10.1109/TSG.2021.3094719; arXiv math.OC (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -81,13 +83,13 @@ This directory provides a Lean 4 formalization of the mathematical theory in the
 | Module | Contents |
 |:--- |:--- |
 | `Papers/arxiv-2012.11261.lean` | Root export re-exporting all seven submodules. |
-| `Papers/arxiv-2012.11261/Defs.lean` | Trajectory splitting equivalences, Lebesgue measure preservation, Tonelli recursions for subsequent feasible sets, MEF densities, conditional differential entropy, `positiveCore`, PPC objectives, and cost-to-go. |
-| `Papers/arxiv-2012.11261/Measurability.lean` | Lemma 1 (`lemma:measurability`) for general time-coupling and time-varying dynamics, subsequent-slice measurability, and the Section II-E EV charging aggregator model. |
-| `Papers/arxiv-2012.11261/MaxEntropyFeedback.lean` | Definition III.1, Lemma 2 (`lemma:explicit`) upper bound, attainment, and a.e. uniqueness, Corollary III.1 (`coro:property`), and the a.e. zero-section remark (Remark 4). |
-| `Papers/arxiv-2012.11261/DiscreteMEF.lean` | Remark 1 discrete MEF theory (`discrete_lemma_explicit`, `discrete_coro_property_*`, `discrete_lemma_connection`, `discrete_corollary_feasibility`) and Example III.1 / Figure 2 (`toyFeasibleSet`, all 14 `toy_mef_*` entries, `toy_mef_total_entropy`). |
-| `Papers/arxiv-2012.11261/PenalizedControl.lean` | Lemma 3 (`lemma:connection`), Corollary V.1 (`corollary:feasibility`), Theorem V.1 (`thm:optimality`), and `exists_pos_ppc_tuning_iff`. |
-| `Papers/arxiv-2012.11261/ErrataCounterexamples.lean` | Explicit disk slice-volume calculus and compiling counterexamples for the five formalization notes in `## Formalization Notes`. |
-| `Papers/arxiv-2012.11261/JointWitness.lean` | Intended-domain joint instantiation (`unitDisk2D_joint_witness`) on a two-stage dynamical system realizing the unit disk. |
+| `Papers/arxiv_2012_11261/Defs.lean` | Trajectory splitting equivalences, Lebesgue measure preservation, Tonelli recursions for subsequent feasible sets, MEF densities, conditional differential entropy, `positiveCore`, PPC objectives, and cost-to-go. |
+| `Papers/arxiv_2012_11261/Measurability.lean` | Lemma 1 (`lemma:measurability`) for general time-coupling and time-varying dynamics, subsequent-slice measurability, and the Section II-E EV charging aggregator model. |
+| `Papers/arxiv_2012_11261/MaxEntropyFeedback.lean` | Definition III.1, Lemma 2 (`lemma:explicit`) upper bound, attainment, and a.e. uniqueness, Corollary III.1 (`coro:property`), and the a.e. zero-section remark (Remark 4). |
+| `Papers/arxiv_2012_11261/DiscreteMEF.lean` | Remark 1 discrete MEF theory (`discrete_lemma_explicit`, `discrete_coro_property_*`, `discrete_lemma_connection`, `discrete_corollary_feasibility`) and Example III.1 / Figure 2 (`toyFeasibleSet`, all 14 `toy_mef_*` entries, `toy_mef_total_entropy`). |
+| `Papers/arxiv_2012_11261/PenalizedControl.lean` | Lemma 3 (`lemma:connection`), Corollary V.1 (`corollary:feasibility`), Theorem V.1 (`thm:optimality`), and `exists_pos_ppc_tuning_iff`. |
+| `Papers/arxiv_2012_11261/ErrataCounterexamples.lean` | Explicit disk slice-volume calculus and compiling counterexamples for the five formalization notes in `## Formalization Notes`. |
+| `Papers/arxiv_2012_11261/JointWitness.lean` | Intended-domain joint instantiation (`unitDisk2D_joint_witness`) on a two-stage dynamical system realizing the unit disk. |
 
 ## Source-to-Lean Map (`arXiv:2012.11261`)
 
@@ -110,7 +112,7 @@ All declarations reside in `namespace Papers.arxiv_2012_11261`.
 
 ## Intended-Domain Verification
 
-`Papers/arxiv-2012.11261/JointWitness.lean` (`unitDisk2D_joint_witness`) constructs a concrete two-stage dynamical system `diskDyn` ($x_{t+1} = x_t + u_t^2$, $x_t \le 1$) whose feasible action set is the closed unit disk `unitDisk2D`, with quadratic stage costs $c_0(u) = (u - 3/2)^2$ and $c_1(u) = (u - 2)^2$ and unique offline optimum $u^* = (3/5, 4/5)$. It jointly discharges all hypotheses of `lemma_measurability_timeVarying`, `isValidCondDensity_mefDensity`, `lemma_explicit_mef_attains`, `lemma_connection_inf_of_dense`, `corollary_feasibility`, and `thm_optimality`, yielding the explicit positive PPC tuning parameter $b_0 = 48 / 25$.
+`Papers/arxiv_2012_11261/JointWitness.lean` (`unitDisk2D_joint_witness`) constructs a concrete two-stage dynamical system `diskDyn` ($x_{t+1} = x_t + u_t^2$, $x_t \le 1$) whose feasible action set is the closed unit disk `unitDisk2D`, with quadratic stage costs $c_0(u) = (u - 3/2)^2$ and $c_1(u) = (u - 2)^2$ and unique offline optimum $u^* = (3/5, 4/5)$. It jointly discharges all hypotheses of `lemma_measurability_timeVarying`, `isValidCondDensity_mefDensity`, `lemma_explicit_mef_attains`, `lemma_connection_inf_of_dense`, `corollary_feasibility`, and `thm_optimality`, yielding the explicit positive PPC tuning parameter $b_0 = 48 / 25$.
 
 ## Building
 

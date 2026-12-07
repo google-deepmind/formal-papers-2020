@@ -142,7 +142,7 @@ theorem mem_bisector_eq (p q r : Point2D) :
     r ∈ bisector p q ↔ diagramFn p r = diagramFn q r := Iff.rfl
 
 /-- Exact algebraic identity linking the shifted product `(x - a)(y - b)` to the linear functional
-on the lifted 3D point `(x, y, x * y)` (Section 2.1, equation in Lemma `lem:rigid`). -/
+on the lifted 3D point `(x, y, x * y)` (Section 2.1, equation in Lemma 1). -/
 theorem shiftedProduct_eq_add_liftedLinear (a b : ℝ) (p : Point2D) :
     shiftedProduct a b p = a * b + liftedLinear a b (lift3D p) := by
   simp only [shiftedProduct, liftedLinear, lift3D]
@@ -650,15 +650,18 @@ theorem rigidStep_rank_shift {S P : Finset Point2D} {op : UpdateOp}
     exact ⟨dx, dy, fun p hp ↦ ⟨hdx p hp, hdy p hp⟩⟩
 
 /-- Throughout any sequence of updates for which `S ⊆ P` is rigid, `S` remains a subset of
-`applyUpdates P ops`, all ranks shift by a common offset pair `(a, b)` satisfying `a < x_i` and
-`b < y_i` (hence `a ≤ x_i` and `b ≤ y_i`), and the updated rank products equal
-`shiftedProduct a b (rankPair P p)` (Section 2.1). -/
-theorem rigidSeq_rank_shift {S P : Finset Point2D} {ops : List UpdateOp}
+`applyUpdates P ops`, and all `x`- and `y`-ranks shift by a common offset pair `(a, b)` satisfying
+`a < x_i`, `b < y_i`, `(rankX P' p : ℝ) = x_i - a`, `(rankY P' p : ℝ) = y_i - b`, and
+`(rankProduct P' p : ℝ) = shiftedProduct a b (rankPair P p)` (Section 2.1). -/
+theorem rigidSeq_coord_shift {S P : Finset Point2D} {ops : List UpdateOp}
     (hSP : S ⊆ P) (hrig : IsRigidSeq S ops) :
     S ⊆ applyUpdates P ops ∧
     ∃ a b : ℝ,
-      (∀ p ∈ S, a < (rankPair P p).1 ∧ b < (rankPair P p).2) ∧
-      (∀ p ∈ S, (rankProduct (applyUpdates P ops) p : ℝ) = shiftedProduct a b (rankPair P p)) := by
+      (∀ p ∈ S,
+        a < (rankPair P p).1 ∧ b < (rankPair P p).2 ∧
+        (rankX (applyUpdates P ops) p : ℝ) = (rankPair P p).1 - a ∧
+        (rankY (applyUpdates P ops) p : ℝ) = (rankPair P p).2 - b ∧
+        (rankProduct (applyUpdates P ops) p : ℝ) = shiftedProduct a b (rankPair P p)) := by
   have hshift : ∀ (Q : Finset Point2D) (l : List UpdateOp),
       S ⊆ Q → IsRigidSeq S l →
       S ⊆ applyUpdates Q l ∧
@@ -685,29 +688,42 @@ theorem rigidSeq_rank_shift {S P : Finset Point2D} {ops : List UpdateOp}
       obtain ⟨hx2, hy2⟩ := h2 p hp
       exact ⟨by linarith, by linarith⟩
   obtain ⟨hsub, dx, dy, hxy⟩ := hshift P ops hSP hrig
-  refine ⟨hsub, (-(dx : ℝ)), (-(dy : ℝ)), ?_, ?_⟩
-  · intro p hp
-    obtain ⟨hx, hy⟩ := hxy p hp
-    have hx_pos : (0 : ℤ) < (rankX (applyUpdates P ops) p : ℤ) :=
-      Int.natCast_pos.mpr (rankX_pos_of_mem (hsub hp))
-    have hy_pos : (0 : ℤ) < (rankY (applyUpdates P ops) p : ℤ) :=
-      Int.natCast_pos.mpr (rankY_pos_of_mem (hsub hp))
-    have hx_real : (0 : ℝ) < (rankX P p : ℝ) + (dx : ℝ) := by exact_mod_cast (hx ▸ hx_pos)
-    have hy_real : (0 : ℝ) < (rankY P p : ℝ) + (dy : ℝ) := by exact_mod_cast (hy ▸ hy_pos)
+  refine ⟨hsub, (-(dx : ℝ)), (-(dy : ℝ)), fun p hp ↦ ?_⟩
+  obtain ⟨hx, hy⟩ := hxy p hp
+  have hx_pos : (0 : ℤ) < (rankX (applyUpdates P ops) p : ℤ) :=
+    Int.natCast_pos.mpr (rankX_pos_of_mem (hsub hp))
+  have hy_pos : (0 : ℤ) < (rankY (applyUpdates P ops) p : ℤ) :=
+    Int.natCast_pos.mpr (rankY_pos_of_mem (hsub hp))
+  have hx_real_pos : (0 : ℝ) < (rankX P p : ℝ) + (dx : ℝ) := by exact_mod_cast (hx ▸ hx_pos)
+  have hy_real_pos : (0 : ℝ) < (rankY P p : ℝ) + (dy : ℝ) := by exact_mod_cast (hy ▸ hy_pos)
+  have hx_real : (rankX (applyUpdates P ops) p : ℝ) = (rankPair P p).1 - (-(dx : ℝ)) := by
+    have : ((rankX (applyUpdates P ops) p : ℤ) : ℝ) = ((rankX P p : ℤ) + dx : ℤ) := by
+      exact_mod_cast hx
+    push_cast at this
     simp only [rankPair]
-    exact ⟨by linarith, by linarith⟩
-  · intro p hp
-    obtain ⟨hx, hy⟩ := hxy p hp
-    have hx_real : (rankX (applyUpdates P ops) p : ℝ) = (rankX P p : ℝ) - (-(dx : ℝ)) := by
-      have : ((rankX (applyUpdates P ops) p : ℤ) : ℝ) = ((rankX P p : ℤ) + dx : ℤ) := by
-        exact_mod_cast hx
-      push_cast at this
-      linarith
-    have hy_real : (rankY (applyUpdates P ops) p : ℝ) = (rankY P p : ℝ) - (-(dy : ℝ)) := by
-      have : ((rankY (applyUpdates P ops) p : ℤ) : ℝ) = ((rankY P p : ℤ) + dy : ℤ) := by
-        exact_mod_cast hy
-      push_cast at this
-      linarith
-    simp only [rankProduct, Nat.cast_mul, shiftedProduct, rankPair, hx_real, hy_real]
+    linarith
+  have hy_real : (rankY (applyUpdates P ops) p : ℝ) = (rankPair P p).2 - (-(dy : ℝ)) := by
+    have : ((rankY (applyUpdates P ops) p : ℤ) : ℝ) = ((rankY P p : ℤ) + dy : ℤ) := by
+      exact_mod_cast hy
+    push_cast at this
+    simp only [rankPair]
+    linarith
+  refine ⟨?_, ?_, hx_real, hy_real, ?_⟩
+  · simp only [rankPair]; linarith
+  · simp only [rankPair]; linarith
+  · exact rankProduct_eq_shiftedProduct_of_offset hx_real hy_real
+
+/-- Throughout any sequence of updates for which `S ⊆ P` is rigid, `S` remains a subset of
+`applyUpdates P ops`, all ranks shift by a common offset pair `(a, b)` satisfying `a < x_i` and
+`b < y_i` (hence `a ≤ x_i` and `b ≤ y_i`), and the updated rank products equal
+`shiftedProduct a b (rankPair P p)` (Section 2.1). -/
+theorem rigidSeq_rank_shift {S P : Finset Point2D} {ops : List UpdateOp}
+    (hSP : S ⊆ P) (hrig : IsRigidSeq S ops) :
+    S ⊆ applyUpdates P ops ∧
+    ∃ a b : ℝ,
+      (∀ p ∈ S, a < (rankPair P p).1 ∧ b < (rankPair P p).2) ∧
+      (∀ p ∈ S, (rankProduct (applyUpdates P ops) p : ℝ) = shiftedProduct a b (rankPair P p)) := by
+  obtain ⟨hsub, a, b, h⟩ := rigidSeq_coord_shift hSP hrig
+  exact ⟨hsub, a, b, fun p hp ↦ ⟨(h p hp).1, (h p hp).2.1⟩, fun p hp ↦ (h p hp).2.2.2.2⟩
 
 end Papers.arxiv_2007_08123

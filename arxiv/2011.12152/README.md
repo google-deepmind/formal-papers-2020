@@ -1,5 +1,7 @@
 # A Solution to Two Old Problems by Menger Concerning Angle Spaces (`arXiv:2011.12152v3`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *A solution to two old problems by Menger concerning angle spaces* by
 Luis Felipe Prieto-Martínez (`arXiv:2011.12152v3`, updated 2021-11-10), built on shared carriers
 in [`PaperLib.Geometry.Metric.AngleSpace`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Geometry/Metric/AngleSpace.lean),

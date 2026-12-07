@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Anqi Dong, Amirhossein Taghvaei, Tryphon T.
-   Georgiou, "Lasso formulation of the shortest path problem", arXiv:2005.09152v1 (2020-05-18),
+   Georgiou, "Lasso formulation of the shortest path problem", arXiv:2005.09152v2 (2020-05-18),
    https://arxiv.org/abs/2005.09152. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 # Post-Connection Single-Tree LARS Analysis (Section 5(c))
 
 This module formalizes the post-connection analysis of Section 5(c) of Dong, Taghvaei, and
-Georgiou (*Lasso formulation of the shortest path problem*, `arXiv:2005.09152v1`,
+Georgiou (*Lasso formulation of the shortest path problem*, `arXiv:2005.09152v2`,
 `main-ArXiv.tex:1139-1337`), proved completely under standard Lean axioms.
 
 Starting from `PostConnInv`, the merged active set `insert eStar (As ∪ At)` forms a single tree

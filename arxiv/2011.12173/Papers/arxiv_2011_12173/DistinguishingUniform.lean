@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Stilck França, Raul Garcia-Patron,
-   "A game of quantum advantage: linking verification and simulation", arXiv:2011.12173,
+   "A game of quantum advantage: linking verification and simulation", arXiv:2011.12173v1,
    https://arxiv.org/abs/2011.12173, DOI: https://doi.org/10.22331/q-2022-06-30-753. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -27,7 +27,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes Section 5, Theorem 2.2, and Appendix B of Daniel Stilck França and
 Raul Garcia-Patron, *A game of quantum advantage: linking verification and simulation*
-(`arXiv:2011.12173`, `main.tex` L389–396, L784–900, L1052–1093):
+(`arXiv:2011.12173v1`, `main.tex` L389–396, L784–900, L1052–1093):
 
 ## Main definitions
 
@@ -38,16 +38,16 @@ Raul Garcia-Patron, *A game of quantum advantage: linking verification and simul
 
 * `expectVal_circuitProb_eq_linearXEB`: `𝔼_{z ∼ μ}[ν(z)] = (1 + ℱ_XEB(μ)) / 2^n`
   (`main.tex` L801).
-* `card_ge_of_renyiTwo_ge` (Lemma 5.1, `lem:highcollisionsmallmass`): high 2-Rényi entropy
+* `card_ge_of_renyiTwo_ge` (Lemma 5.1): high 2-Rényi entropy
   `S₂(ν) ≥ n - log₂(c)` and mass `ν(L) ≥ ε` imply `|L| ≥ ε² c⁻¹ 2^n`.
-* `from_distinguishing_to_hog` (Lemma 5.2, `lem:from_dist_tohog`): for a `2^{-(2n+1)}`-approx
+* `from_distinguishing_to_hog` (Lemma 5.2): for a `2^{-(2n+1)}`-approx
   2-design, with probability `≥ 1 - δ`, any binary distinguisher `f` with advantage `≥ ε`
   defines `L = {x | f x = 1}` with `|L| ≥ (1 / 3) ε² δ 2^n` and
   `ν(L) / |L| ≥ 2⁻ⁿ + ε / |L| ≥ (1 + ε) / 2^n`.
 * `distinguishing_uniform_fools_xhog` (Theorem 5.1 & Theorem 2.2): rejection sampling from
   `𝒰(L)` using `f` fools XHOG / linear XEB up to `ε` (`ℱ_XEB(𝒰(L)) ≥ ε`) with expected
   evaluations `2^n / |L| ≤ 3 / (δ ε²) ≤ 3 / (δ ε⁴)`.
-* `exists_binary_distinguisher_of_unitInterval` (Lemma B.1, `app:hogapp`): any `[0, 1]`-valued
+* `exists_binary_distinguisher_of_unitInterval` (Lemma B.1): any `[0, 1]`-valued
   distinguisher with advantage `ε` yields a binary threshold distinguisher `f'(x) = 1_{f(x) ≥ k/m}`
   with advantage `≥ ε / 2 ≥ ε² / 4`.
 -/
@@ -78,9 +78,9 @@ theorem expectVal_circuitProb_eq_linearXEB {n : ℕ} (ν μ : PMF (BitString n))
   field_simp [h2]
   ring
 
-/-! ### Lemma 5.1 (`lem:highcollisionsmallmass`) and Lemma 5.2 (`lem:from_dist_tohog`) -/
+/-! ### Lemma 5.1 (`main.tex` L815–843) -/
 
-/-- **Lemma 5.1** (`lem:highcollisionsmallmass`, `main.tex` L815–843):
+/-- **Lemma 5.1** (`main.tex` L815–843):
 If `ν` is a probability distribution on `{0, 1}^n` with `S₂(ν) ≥ n - log₂(c)` (`c > 0`),
 then any subset `L ⊆ {0, 1}^n` with `ν(L) ≥ ε` (`ε > 0`) satisfies `|L| ≥ ε² c⁻¹ 2^n`. -/
 theorem card_ge_of_renyiTwo_ge {n : ℕ} (ν : PMF (BitString n)) {c ε : ℝ}
@@ -109,13 +109,15 @@ theorem card_ge_of_renyiTwo_ge {n : ℕ} (ν : PMF (BitString n)) {c ε : ℝ}
   field_simp [hc.ne', h2]
   exact le_rfl
 
-/-- **Lemma 5.2** (`lem:from_dist_tohog`, `main.tex` L846–880):
+/-! ### Lemma 5.2 (`main.tex` L846–880) -/
+
+/-- **Lemma 5.2** (Eq. (17), `main.tex` L846–880):
 For a `2^{-(2n+1)}`-approximate 2-design `τ` on `n` qubits and `δ > 0`, with probability at least
 `1 - δ` over `U ∼ τ`, every binary distinguisher `f : {0, 1}^n → {0, 1}` with
 `𝔼_{ν_U}(f) - 𝔼_𝒰(f) ≥ ε` (`ε > 0`) has acceptance set `L = {x | f x = 1}` satisfying:
 1. `L.Nonempty`,
-2. `|L| ≥ (1 / 3) * ε² * δ * 2^n` (Eq. `equ:Lisbig2`), and
-3. `ν_U(L) / |L| ≥ 2⁻ⁿ + ε / |L| ≥ (1 + ε) / 2^n` (Eq. `equ:generateshog2`). -/
+2. `|L| ≥ (1 / 3) * ε² * δ * 2^n` (Eq. (18)), and
+3. `ν_U(L) / |L| ≥ 2⁻ⁿ + ε / |L| ≥ (1 + ε) / 2^n` (Eq. (19)). -/
 theorem from_distinguishing_to_hog {n : ℕ} {δ : ℝ} (hδ : 0 < δ)
     {τ : Measure (Matrix.unitaryGroup (BitString n) ℂ)}
     (hτ : IsApproxUnitaryDesign n 2 (((2 : ℝ) ^ (2 * n + 1))⁻¹) τ) :
@@ -274,7 +276,7 @@ theorem distinguishing_uniform_fools_xhog {n : ℕ} {δ : ℝ} (hδ : 0 < δ)
     exact mul_le_mul_of_nonneg_left hpow hδ.le
   exact ⟨hexp_μL ▸ hhog, hxeb, hratio, hM_sq, hM_fourth⟩
 
-/-! ### Appendix B: Lemma B.1 (`app:hogapp`, `main.tex` L1057–1093) -/
+/-! ### Appendix B: Lemma B.1 (`main.tex` L1057–1093) -/
 
 /-- Discretization identity: for `m ≥ 1` and `y ∈ [0, 1]`,
 `(1 / m) ∑_{k=1}^m 1_{y ≥ k / m} = ⌊m y⌋ / m` lies in `(y - 1 / m, y]`. -/
@@ -314,7 +316,7 @@ private theorem sum_threshold_eq_floor_div {m : ℕ} (hm : 0 < m) {y : ℝ}
   · rw [div_le_iff₀ hm_pos, mul_comm]
     exact Nat.floor_le (mul_nonneg hm_pos.le hy0)
 
-/-- **Lemma B.1** (`app:hogapp`, `main.tex` L1057–1093):
+/-- **Lemma B.1** (Eq. (25), `main.tex` L1057–1093):
 Given any `f : {0, 1}^n → [0, 1]` satisfying `𝔼_ν(f) - 𝔼_𝒰(f) ≥ ε` (`ε > 0`), there exists
 an integer `1 ≤ k ≤ ⌈2 / ε⌉` such that the binary threshold function
 `f'(x) = 1_{f(x) ≥ k / ⌈2 / ε⌉}` (computable with one evaluation of `f` and one comparison)

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: A. N. Trahtman, "Precise estimation on the
-   order of local testability of deterministic finite automaton", arXiv:2011.06253,
+   order of local testability of deterministic finite automaton", arXiv:2011.06253v1,
    https://arxiv.org/abs/2011.06253. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,23 +17,25 @@ import Mathlib.Data.Nat.Choose.Basic
 /-!
 # Identity `β`, Order Bounds, KMM Sufficiency, and the Quadratic Upper Bound
 
-This module completes Section 3 (except Theorem 3.12, proved in `PolyTimeOrder.lean`) and
-Section 5 of A. N. Trahtman, *"Precise estimation on the order of local testability of
-deterministic finite automaton"* (`arXiv:2011.06253`, LNCS 1436, 1998):
+This module completes Section 3 (except compiled Theorem 3.13 / author-numbered Theorem 3.12,
+proved in `PolyTimeOrder.lean`) and Section 5 of A. N. Trahtman, *"Precise estimation on the order
+of local testability of deterministic finite automaton"* (`arXiv:2011.06253v1`, LNCS 1436, 1998):
 
-* `lemma_3_7` (**Lemma 3.7**, `main.tex:489-499`) and `corollary_3_7` (`main.tex:558-566`):
-  absence of strongly simple (resp. simple) paths of length `k - 1` plus `xyx = xyxyx` implies `β`.
-* `lemma_3_8` (**Lemma 3.8**, `main.tex:568-577`): absence of `SCC`-restricted paths of length
-  `k - 1` plus `xyx = xyxyx` implies `xyxzx = xyxzxyx`.
-* `theorem_3_9` (**Theorem 3.9**, `main.tex:599-608`): absence of simple paths of length `k - 1`
-  implies `k`-testability.
+* `lemma_3_7` (compiled **Lemma 3.8**, source label `3.7`, `main.tex:489-499`) and
+  `corollary_3_7` (**Corollary**, `main.tex:558-566`): absence of strongly simple (resp. simple)
+  paths of length `k - 1` plus `xyx = xyxyx` implies `β`.
+* `lemma_3_8` (compiled **Lemma 3.9**, source label `3.8`, `main.tex:568-577`): absence of
+  `SCC`-restricted paths of length `k - 1` plus `xyx = xyxyx` implies `xyxzx = xyxzxyx`.
+* `theorem_3_9` (compiled **Theorem 3.10**, source label `3.9`, `main.tex:599-608`): absence of
+  simple paths of length `k - 1` implies `k`-testability.
 * `lemma_5_1` (**Lemma 5.1**, `main.tex:788-794`): every simple path on `ΓΓ` of an `n`-state
   locally testable DFA has length at most `(n^2 - n) / 2 - 1`.
 * `isLocallyTestableSemigroup_of_satisfiesKMM` and `isLocallyTestable_of_stronglyConnected_acyclic`:
   unconditional sufficiency converse of the Kim–McNaughton–McCloskey characterization (`[K89]`,
-  `[K91]`), obtained directly by combining Lemma 5.1, Theorem 3.9, and Trahtman (1983).
-* `theorem_3_10` (**Theorem 3.10**, `main.tex:619-632`), `theorem_3_11` (**Theorem 3.11**,
-  `main.tex:634-642`), and `theorem_5_2` (**Theorem 5.2**, `main.tex:812-817`).
+  `[K91]`), obtained directly by combining Lemma 5.1, compiled Theorem 3.10, and Trahtman (1983).
+* `theorem_3_10` (compiled **Theorem 3.11**, source label `3.10`, `main.tex:619-632`),
+  `theorem_3_11` (compiled **Theorem 3.12**, source label `3.11`, `main.tex:634-642`), and
+  `theorem_5_2` (**Theorem 5.2**, `main.tex:812-817`).
 -/
 
 public section
@@ -46,7 +48,8 @@ variable {α : Type u} {Q : Type v}
 
 /-! ## Helper Consequences of `xyx = xyxyx` -/
 
-/-- Helper algebraic consequences `(4)` of `xyx = xyxyx` for `x ∈ S^{k-1}` (`k ≥ 2`). -/
+/-- Helper algebraic consequences `(4)` (source label `(3)`, `main.tex:502-506`) of `xyx = xyxyx`
+for `x ∈ S^{k-1}` (`k ≥ 2`). -/
 theorem xyx_consequences {S : Type*} [Semigroup S] {d : ℕ}
     (hxyx : SatisfiesXYX (d + 2) S) {x : S} (hx : InSemigroupPower S (d + 1) x) (y z : S) :
     x * z * x = x * z * x * z * x ∧
@@ -69,10 +72,11 @@ private theorem mul_toFun_eq_bind {A : PartialDFA α Q}
     s.toFun p = (a.toFun p).bind b.toFun := by
   rw [heq, PartialDFA.TransitionSemigroup.mul_toFun]
 
-/-! ## Lemma 3.7, Corollary of 3.7, and Lemma 3.8 -/
+/-! ## Compiled Lemma 3.8 (Source 3.7), Corollary, and Compiled Lemma 3.9 (Source 3.8) -/
 
-/-- **Lemma 3.7 (`main.tex:489-499`)** under `SatisfiesKMM A`: if `ΓΓ` has no strongly simple path
-of length `k - 1` (`k ≥ 1`) and `S(A)` satisfies `xyx = xyxyx`, then `S(A)` satisfies `β`. -/
+/-- **Compiled Lemma 3.8** (source label `3.7`, `main.tex:489-499`) under `SatisfiesKMM A`: if
+`ΓΓ` has no strongly simple path of length `k - 1` (`k ≥ 1`) and `S(A)` satisfies `xyx = xyxyx`,
+then `S(A)` satisfies `β`. -/
 theorem lemma_3_7_of_satisfiesKMM {A : PartialDFA α Q} (hkmm : SatisfiesKMM A)
     {k : ℕ} (hk : 1 ≤ k)
     (hno : ∀ Φ : PartialDFA.TwoTuplePath A, Φ.IsStronglySimplePath → Φ.length ≠ k - 1)
@@ -421,7 +425,8 @@ theorem lemma_3_7_of_satisfiesKMM {A : PartialDFA α Q} (hkmm : SatisfiesKMM A)
                   (Ψ.nodeAt i hiΨ).reaches
               exact hno (Ψ.take (d + 1) hΨ_len) hΨ_ss (by simp)
 
-/-- **Lemma 3.7 (`main.tex:489-499`)** for a finite locally testable automaton. -/
+/-- **Compiled Lemma 3.8** (source label `3.7`, `main.tex:489-499`) for a finite locally testable
+automaton. -/
 theorem lemma_3_7 [Finite Q] {A : PartialDFA α Q}
     (hlt : IsLocallyTestableSemigroup (PartialDFA.TransitionSemigroup A))
     {k : ℕ} (hk : 1 ≤ k)
@@ -430,7 +435,8 @@ theorem lemma_3_7 [Finite Q] {A : PartialDFA α Q}
     SatisfiesBeta k (PartialDFA.TransitionSemigroup A) :=
   lemma_3_7_of_satisfiesKMM (satisfiesKMM_of_isLocallyTestable hlt) hk hno hxyx
 
-/-- **Corollary of Lemma 3.7 (`main.tex:558-566`)** under `SatisfiesKMM A`. -/
+/-- **Corollary of compiled Lemma 3.8** (source label `3.7`, `main.tex:558-566`) under
+`SatisfiesKMM A`. -/
 theorem corollary_3_7_of_satisfiesKMM {A : PartialDFA α Q} (hkmm : SatisfiesKMM A)
     {k : ℕ} (hk : 1 ≤ k)
     (hno : ∀ Φ : PartialDFA.TwoTuplePath A, Φ.IsSimplePath → Φ.length ≠ k - 1)
@@ -438,7 +444,8 @@ theorem corollary_3_7_of_satisfiesKMM {A : PartialDFA α Q} (hkmm : SatisfiesKMM
     SatisfiesBeta k (PartialDFA.TransitionSemigroup A) :=
   lemma_3_7_of_satisfiesKMM hkmm hk (fun Φ hss => hno Φ hss.isSimple) hxyx
 
-/-- **Corollary of Lemma 3.7 (`main.tex:558-566`)** for a finite locally testable automaton. -/
+/-- **Corollary of compiled Lemma 3.8** (source label `3.7`, `main.tex:558-566`) for a finite
+locally testable automaton. -/
 theorem corollary_3_7 [Finite Q] {A : PartialDFA α Q}
     (hlt : IsLocallyTestableSemigroup (PartialDFA.TransitionSemigroup A))
     {k : ℕ} (hk : 1 ≤ k)
@@ -447,9 +454,9 @@ theorem corollary_3_7 [Finite Q] {A : PartialDFA α Q}
     SatisfiesBeta k (PartialDFA.TransitionSemigroup A) :=
   corollary_3_7_of_satisfiesKMM (satisfiesKMM_of_isLocallyTestable hlt) hk hno hxyx
 
-/-- **Lemma 3.8 (`main.tex:568-577`)**: if `ΓΓ` has no `SCC`-restricted path of length `k - 1`
-(`k ≥ 1`) and `S(A)` satisfies `xyx = xyxyx`, then `S(A)` satisfies `xyxzx = xyxzxyx` for all
-`x ∈ S^{k-1}` and `y, z ∈ S`. -/
+/-- **Compiled Lemma 3.9** (source label `3.8`, `main.tex:568-577`): if `ΓΓ` has no
+`SCC`-restricted path of length `k - 1` (`k ≥ 1`) and `S(A)` satisfies `xyx = xyxyx`, then `S(A)`
+satisfies `xyxzx = xyxzxyx` for all `x ∈ S^{k-1}` and `y, z ∈ S`. -/
 theorem lemma_3_8 {A : PartialDFA α Q} {k : ℕ} (hk : 1 ≤ k)
     (hno : ∀ Φ : PartialDFA.TwoTuplePath A, Φ.IsSCCRestrictedPath → Φ.length ≠ k - 1)
     (hxyx : SatisfiesXYX k (PartialDFA.TransitionSemigroup A))
@@ -627,10 +634,11 @@ theorem lemma_3_8 {A : PartialDFA α Q} {k : ℕ} (hk : 1 ≤ k)
                   A.sameSCC_trans hscc_u1 (A.sameSCC_symm hb_scc)⟩
               exact hno (Ψ.take (d + 1) hΨ_len) hΨ_res (by simp)
 
-/-! ## Theorem 3.9, Lemma 5.1, KMM Sufficiency, Theorems 3.10, 3.11, and 5.2 -/
+/-! ## Compiled Theorem 3.10 (Source 3.9), Lemma 5.1, KMM Sufficiency, Theorems 3.11–3.12, 5.2 -/
 
-/-- **Theorem 3.9 (`main.tex:599-608`)** under `SatisfiesKMM A`: if `ΓΓ` contains no simple path
-of length `k - 1` (`k ≥ 1`), then both `TransitionSemigroup A` and `A` are `k`-testable. -/
+/-- **Compiled Theorem 3.10** (source label `3.9`, `main.tex:599-608`) under `SatisfiesKMM A`:
+if `ΓΓ` contains no simple path of length `k - 1` (`k ≥ 1`), then both `TransitionSemigroup A` and
+`A` are `k`-testable. -/
 theorem theorem_3_9_of_satisfiesKMM {A : PartialDFA α Q} (hkmm : SatisfiesKMM A)
     {k : ℕ} (hk : 1 ≤ k)
     (hno : ∀ Φ : PartialDFA.TwoTuplePath A, Φ.IsSimplePath → Φ.length ≠ k - 1) :
@@ -645,7 +653,8 @@ theorem theorem_3_9_of_satisfiesKMM {A : PartialDFA α Q} (hkmm : SatisfiesKMM A
   exact ⟨isKTestableSemigroup_iff_identities.mpr ⟨hk, hα, hβ⟩,
     isKTestableAutomaton_of_identities hk hα hβ⟩
 
-/-- **Theorem 3.9 (`main.tex:599-608`)** stated for a finite locally testable automaton. -/
+/-- **Compiled Theorem 3.10** (source label `3.9`, `main.tex:599-608`) stated for a finite locally
+testable automaton. -/
 theorem theorem_3_9 [Finite Q] {A : PartialDFA α Q}
     (hlt : IsLocallyTestableSemigroup (PartialDFA.TransitionSemigroup A))
     {k : ℕ} (hk : 1 ≤ k)
@@ -740,8 +749,8 @@ theorem lemma_5_1_le [Fintype Q] {A : PartialDFA α Q}
   omega
 
 /-- **KMM Sufficiency Converse (`[K89]`, `[K91]`)**: every finite partial DFA satisfying the two
-KMM conditions (Lemmas 3.1 and 3.1a) has a locally testable transition semigroup and accepts a
-locally testable language. -/
+KMM conditions (compiled Lemmas 3.1 and 3.2 / source label `3.1a`) has a locally testable
+transition semigroup and accepts a locally testable language. -/
 theorem isLocallyTestable_of_satisfiesKMM [Finite Q] {A : PartialDFA α Q}
     (hkmm : SatisfiesKMM A) :
     IsLocallyTestableSemigroup (PartialDFA.TransitionSemigroup A) ∧
@@ -776,11 +785,11 @@ theorem isLocallyTestable_iff_twoTuple_acyclic_of_stronglyConnected [Finite Q]
         fun hv => absurd hv (hacyc _)⟩
     exact (isLocallyTestable_of_satisfiesKMM hkmm).1
 
-/-- **Theorem 3.10 (`main.tex:619-632`)**: if `ΓΓ` of a locally testable reduced finite DFA `A`
-contains an `SCC`-restricted or `SCC`-semirestricted path of length `k - 2` (`k ≥ 2`), then
-identity `β` of `(k - 1)`-testability fails and neither `S(A)` nor `A` is `(k - 1)`-testable;
-if moreover all simple paths on `ΓΓ` have length at most `k - 2`, then `A` is precisely
-`k`-testable. -/
+/-- **Compiled Theorem 3.11** (source label `3.10`, `main.tex:619-632`): if `ΓΓ` of a locally
+testable reduced finite DFA `A` contains an `SCC`-restricted or `SCC`-semirestricted path of length
+`k - 2` (`k ≥ 2`), then identity `β` of `(k - 1)`-testability fails and neither `S(A)` nor `A` is
+`(k - 1)`-testable; if moreover all simple paths on `ΓΓ` have length at most `k - 2`, then `A` is
+precisely `k`-testable. -/
 theorem theorem_3_10 {α : Type u} {Q : Type u} [Finite Q] {A : PartialDFA α Q}
     (hred : A.IsReduced) (hlt : A.IsLocallyTestableAutomaton)
     {k : ℕ} (hk : 2 ≤ k)
@@ -805,9 +814,9 @@ theorem theorem_3_10 {α : Type u} {Q : Type u} [Finite Q] {A : PartialDFA α Q}
   refine ⟨(theorem_3_9 hltS (by omega) fun Φ hsimp hlen => by
     have := hmax Φ hsimp; omega).2, hnotA⟩
 
-/-- **Theorem 3.11 (`main.tex:634-642`)**: if `Γ` of a locally testable reduced finite DFA `A` is
-strongly connected and the maximum length of simple (equivalently strongly simple) paths on `ΓΓ`
-is `k - 2` (`k ≥ 2`), then `A` is precisely `k`-testable. -/
+/-- **Compiled Theorem 3.12** (source label `3.11`, `main.tex:634-642`): if `Γ` of a locally
+testable reduced finite DFA `A` is strongly connected and the maximum length of simple (equivalently
+strongly simple) paths on `ΓΓ` is `k - 2` (`k ≥ 2`), then `A` is precisely `k`-testable. -/
 theorem theorem_3_11 {α : Type u} {Q : Type u} [Finite Q] {A : PartialDFA α Q}
     (hred : A.IsReduced) (hlt : A.IsLocallyTestableAutomaton) (hsc : A.IsStronglyConnected)
     {k : ℕ} (hk : 2 ≤ k)

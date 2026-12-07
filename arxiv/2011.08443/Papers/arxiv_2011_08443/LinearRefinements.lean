@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Farzaneh Pouladi Najafabadi and Hamid Reza Moradi, "Advanced Refinements of Numerical Radius
-Inequalities", arXiv:2011.08443 (v1), https://arxiv.org/abs/2011.08443. Original paper copyright
+Inequalities", arXiv:2011.08443 (v4), https://arxiv.org/abs/2011.08443. Original paper copyright
 (c) 2020 the authors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -20,7 +20,7 @@ import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 # Linear Numerical Radius Refinements (Section 2, Part 1)
 
 Formalization of Theorem 2.1, Example 2.1, Corollary 2.1, and Remark 2.1 from Najafabadi and Moradi,
-*Advanced Refinements of Numerical Radius Inequalities* (`arXiv:2011.08443v1`):
+*Advanced Refinements of Numerical Radius Inequalities* (`arXiv:2011.08443v4`):
 1. Fixed-`v` El-Haddad–Kittaneh-type bound (eq. (2.2)) and repaired Theorem 2.1 (eq. (2.1)),
    replacing the paper's unattained `\min_{0 ≤ v ≤ 1}` with `sInf` over `Set.Icc 0 1`, together
    with attainment proofs for normal operators (at `v = 1 / 2`) and invertible operators, plus the
@@ -48,7 +48,7 @@ Formalization of Theorem 2.1, Example 2.1, Corollary 2.1, and Remark 2.1 from Na
 
 ## Source correspondence
 
-Compiled `main.tex` (`arXiv:2011.08443v1`):
+Compiled `main.tex` (`arXiv:2011.08443v4`):
 * Theorem 2.1 (eq. (2.1), eq. (2.2)):
   `Papers.arxiv_2011_08443.numericalRadius_le_half_norm_rpow_modulus_add_sub`,
   `Papers.arxiv_2011_08443.numericalRadius_le_half_sInf_norm_rpow_modulus_add`,

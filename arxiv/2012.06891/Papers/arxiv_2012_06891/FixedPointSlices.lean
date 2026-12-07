@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Toufik Mansour, Reza Rastegar, "Fixed
-   points of a random restricted growth sequence", arXiv:2012.06891v1,
+   points of a random restricted growth sequence", arXiv:2012.06891v2,
    https://arxiv.org/abs/2012.06891. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -30,7 +30,7 @@ This module formalizes the fixed-point slice exponential generating functions $R
 power-series decomposition $R(x, y; q) = \sum_{m=0}^\infty R_m(x, y) q^m$, the $m = 0$ identity
 $R_0(x, y) = 1$, and the explicit integral representation of $R_m(x, y)$ for all $m \ge 1$
 (Corollary 1) from Toufik Mansour and Reza Rastegar, *Fixed points of a random restricted growth
-sequence* (`arXiv:2012.06891v1`), proved under standard Lean axioms.
+sequence* (`arXiv:2012.06891v2`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -48,7 +48,7 @@ sequence* (`arXiv:2012.06891v1`), proved under standard Lean axioms.
 
 ## Source correspondence and errata
 
-Source file: `main.tex` (`arXiv:2012.06891v1`), lines 249–260
+Source file: `main.tex` (`arXiv:2012.06891v2`), lines 249–260
 (definition of $R_m(x, y)$ and Corollary 1):
 - The display at `main.tex:251` omits the factorial denominator $1 / n!$, writing $x^n y^k$
   instead of $(x^n / n!) y^k$; `egfFixedPointsSlice` follows the prose ("exponential generating

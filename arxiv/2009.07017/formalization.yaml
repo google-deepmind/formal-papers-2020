@@ -22,7 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2009.07017"
     source_category: "arxiv"
     arxiv: "2009.07017"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2020-09-15"
     updated_date: "2020-11-13"
     doi: "10.3390/e22101181"

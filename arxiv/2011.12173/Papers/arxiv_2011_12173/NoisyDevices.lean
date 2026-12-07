@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Stilck França, Raul Garcia-Patron,
-   "A game of quantum advantage: linking verification and simulation", arXiv:2011.12173,
+   "A game of quantum advantage: linking verification and simulation", arXiv:2011.12173v1,
    https://arxiv.org/abs/2011.12173, DOI: https://doi.org/10.22331/q-2022-06-30-753. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -32,7 +32,7 @@ import Papers.arxiv_2011_12173.MatrixLogResolvent
 
 This module formalizes Section 6 and the corresponding Section 2 results of
 Daniel Stilck França and Raul Garcia-Patron, *A game of quantum advantage: linking verification
-and simulation* (`arXiv:2011.12173`, `main.tex` L406–426, L491, L901–998):
+and simulation* (`arXiv:2011.12173v1`, `main.tex` L406–426, L491, L901–998):
 
 ## Main definitions
 
@@ -45,7 +45,7 @@ and simulation* (`arXiv:2011.12173`, `main.tex` L406–426, L491, L901–998):
   processing inequality with contraction `α` with respect to `I / 2^n`.
 * `Papers.arxiv_2011_12173.zeroState`, `Papers.arxiv_2011_12173.noisyCircuitState`,
   `Papers.arxiv_2011_12173.noisyCircuitOutputDist`: noisy `n`-qubit circuit state and
-  computational-basis outcome distribution `ν` (`main.tex` Eq. `equ:noisyoutput`, L939–948).
+  computational-basis outcome distribution `ν` (Eq. (22), `main.tex` L939–948).
 
 ## Main results
 
@@ -56,10 +56,9 @@ and simulation* (`arXiv:2011.12173`, `main.tex` L406–426, L491, L901–998):
   depolarizing channel (`main.tex` L929–932, proved via `localDepolarizing_sdpi`).
 * `klBits_noisyCircuitOutputDist_le`: exponential relative-entropy decay
   `D(ν ‖ 𝒰) ≤ (1 - α)^{D + 1} n` (`main.tex` L989).
-* `noisy_circuit_mirrorDescent_complexity`: Theorem 6.1 (`thm:complexitynoise`, `main.tex`
-  L950–960).
-* `noisy_circuit_localDepolarizing_complexity`: Theorem 2.3 (`thm:complexitynoise_intro`,
-  `main.tex` L406–417) and Eq. (`equ:localdeplogsobo`, L996).
+* `noisy_circuit_mirrorDescent_complexity`: Theorem 6.1 (`main.tex` L950–960).
+* `noisy_circuit_localDepolarizing_complexity`: Theorem 2.3 (`main.tex` L406–417) and Eq. (23)
+  (`main.tex` L996).
 * `noisy_maxCut_gibbs_approximation`: Example 2.3 (`main.tex` L420–426) for noisy MAXCUT.
 -/
 
@@ -521,8 +520,8 @@ noncomputable def noisyCircuitMeasuredState {n : ℕ} (Φ : QuantumChannel n) (D
     (U : Fin D → Matrix.unitaryGroup (BitString n) ℂ) : Matrix (BitString n) (BitString n) ℂ :=
   (computationalMeasureChannel n).apply (noisyCircuitState Φ D U)
 
-/-- Outcome probability distribution `ν` of the depth-`D` noisy circuit (`main.tex` Eq.
-`equ:noisyoutput`, L939). -/
+/-- Outcome probability distribution `ν` of the depth-`D` noisy circuit
+(Eq. (22), `main.tex` L939). -/
 noncomputable def noisyCircuitOutputDist {n : ℕ} (Φ : QuantumChannel n) (D : ℕ)
     (U : Fin D → Matrix.unitaryGroup (BitString n) ℂ) : PMF (BitString n) :=
   measuredDist (isDensityMatrix_noisyCircuitState Φ D U)
@@ -575,7 +574,7 @@ theorem klBits_noisyCircuitOutputDist_le {n : ℕ} {Φ : QuantumChannel n} {α :
     (isDensityMatrix_noisyCircuitState Φ D U)).trans
     (quantumRelativeEntropyBits_noisyCircuitState_le hΦ hα D U)
 
-/-- **Theorem 6.1** (`thm:complexitynoise`, `main.tex` L950–960):
+/-- **Theorem 6.1** (`main.tex` L950–960):
 Let `ν` be the outcome distribution of a depth-`D` noisy `n`-qubit circuit affected by a doubly
 stochastic channel `Φ` satisfying an SDPI with contraction `α ≤ 1`, and let
 `f_1, …, f_k : {0, 1}^n → [0, 1]` and `ε > 0`. Then mirror descent converges in
@@ -614,8 +613,7 @@ theorem noisy_circuit_mirrorDescent_complexity {n : ℕ} {Φ : QuantumChannel n}
     linarith
   exact ⟨t, seq, ht_bound, hseq_mem, hmatch, hrat, hM_bound⟩
 
-/-- **Theorem 2.3** (`thm:complexitynoise_intro`, `main.tex` L406–417) and
-**Eq. (`equ:localdeplogsobo`, `main.tex` L996)**:
+/-- **Theorem 2.3** (`main.tex` L406–417) and **Eq. (23)** (`main.tex` L996):
 Unconditional specialization of Theorem 6.1 to an `n`-qubit depth-`D` noisy circuit under local
 depolarizing noise `Φ_p^{⊗ n}` with rate `p ∈ [0, 1]`. Mirror descent converges in at most
 `16 (1 - p)^{2D + 2} n / ε²` iterations, and rejection sampling from `μ_t` requires at most

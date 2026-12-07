@@ -1,7 +1,9 @@
 # Lean 4 Formalization of *On Grauert’s examples of complete Kähler metrics*
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This package provides a complete Lean 4 formalization of the paper *On Grauert’s examples of
-complete Kähler metrics* by Sahil Gehlawat and Kaushal Verma (`arXiv:2007.09491v2`, published in
+complete Kähler metrics* by Sahil Gehlawat and Kaushal Verma (`arXiv:2007.09491v1`, published in
 *Proceedings of the American Mathematical Society* **150** (2022), 2059–2069).
 
 ## Mathematical Overview
@@ -119,7 +121,7 @@ from `∂∂̄ log u(|z|²)` at every `z ∈ ℂ*` with `‖z‖ ≠ 1`, as prov
 
 - **Title:** On Grauert’s examples of complete Kähler metrics
 - **Authors:** Sahil Gehlawat, Kaushal Verma
-- **Source:** [https://arxiv.org/abs/2007.09491](https://arxiv.org/abs/2007.09491) (`arXiv:2007.09491v2`), DOI: [https://doi.org/10.1090/proc/15795](https://doi.org/10.1090/proc/15795) (*Proceedings of the American Mathematical Society* **150** (2022), 2059–2069)
+- **Source:** [https://arxiv.org/abs/2007.09491](https://arxiv.org/abs/2007.09491) (`arXiv:2007.09491v1`), DOI: [https://doi.org/10.1090/proc/15795](https://doi.org/10.1090/proc/15795) (*Proceedings of the American Mathematical Society* **150** (2022), 2059–2069)
 - **Copyright:** Copyright (c) 2022 Sahil Gehlawat and Kaushal Verma
 - **Source Paper License:** Creative Commons Attribution 4.0 International (`CC-BY-4.0`) — [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/) (legal code: [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode))
 - **Disclaimer of Warranties:** The original work is provided without warranties of any kind, as set forth in Section 5 of the CC BY 4.0 legal code.

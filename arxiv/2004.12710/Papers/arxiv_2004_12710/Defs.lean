@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andrei Pavlov, Iman Shames, Chris Manzie,
-   "Interior Point Differential Dynamic Programming", arXiv:2004.12710 (v1),
-   https://arxiv.org/abs/2004.12710v1. Original paper copyright (c) 2020 the author(s), licensed
+   "Interior Point Differential Dynamic Programming", arXiv:2004.12710 (v2),
+   https://arxiv.org/abs/2004.12710v2. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -13,17 +13,19 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Data.EReal.Basic
+public import Mathlib.Topology.EMetricSpace.Lipschitz
 
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-!
 # Core Definitions for Interior Point Differential Dynamic Programming
 
 Core data structures and definitions for the finite-horizon constrained optimal control problem and
-the Feasible- and Infeasible-IPDDP algorithms of `arXiv:2004.12710v1`:
+the Feasible- and Infeasible-IPDDP algorithms of `arXiv:2004.12710v2`:
 
 1. **Vector, diagonal-matrix, and horizon recursion primitives**: `diagMat`, `hadamardProd`,
    `perturbationVec`, `VecLT`, `finBackwardRec`, `finForwardRec`, `fin_backward_induction`, and
@@ -31,9 +33,9 @@ the Feasible- and Infeasible-IPDDP algorithms of `arXiv:2004.12710v1`:
 2. **Coordinate Fréchet calculus definitions**: `gradVec`, `hessianMat`, `partialGradX`,
    `partialGradU`, `jacobianX`, `jacobianU`, `partialHessXX`, `partialHessUU`, `partialHessXU`,
    `partialHessUX`, `tensorXX`, `tensorUU`, `tensorXU`, `tensorUX`, and `tensorContract`.
-3. **Optimal control problem and Lagrangian carriers**: `OptimalControlProblem`, `IsC2`, `IsC3`,
-   `totalCost`, `IsDynamicallyFeasible`, `IsConstraintFeasible`, `IsOCPFeasible`, `optimalValue`,
-   `stageLagrangian`, `lagrangian`, and `compResidual`.
+3. **Optimal control problem and Lagrangian carriers**: `OptimalControlProblem`, `IsC2`,
+   `IsC2Lip`, `IsC3`, `totalCost`, `IsDynamicallyFeasible`, `IsConstraintFeasible`,
+   `IsOCPFeasible`, `optimalValue`, `stageLagrangian`, `lagrangian`, and `compResidual`.
 4. **Algorithmic iterate and backward-pass carriers**: `FeasTuple`, `InfeasTuple`, `ValueModel`,
    `StageQModel`, `FeasHatQ`, `FeasBackwardCoeffs`, `InfeasHatQ`, and `InfeasBackwardCoeffs`.
 
@@ -65,9 +67,8 @@ the Feasible- and Infeasible-IPDDP algorithms of `arXiv:2004.12710v1`:
 ## Source correspondence
 
 In `ms.tex`:
-- Section 2 (, , , ,
-  lines 173–210): `OptimalControlProblem`, `totalCost`, `stageLagrangian`, `lagrangian`,
-  `compResidual`.
+- Section 2 (Eq. (1), Eq. (2), lines 173–210): `OptimalControlProblem`, `totalCost`,
+  `stageLagrangian`, `lagrangian`, `compResidual`.
 - Section 3.A and 3.C (lines 255–377, 517–594): `StageQModel`, `FeasHatQ`, `FeasBackwardCoeffs`,
   `FeasTuple`, `InfeasHatQ`, `InfeasBackwardCoeffs`, `InfeasTuple`.
 
@@ -76,7 +77,7 @@ In `ms.tex`:
 None.
 -/
 
-@[expose] public section
+public section
 
 open Matrix Finset
 open scoped BigOperators Topology ContDiff
@@ -90,6 +91,7 @@ variable {k : ℕ}
 
 /-- Diagonal matrix $\mathrm{diag}[v] \in \mathbb{R}^{k \times k}$ obtained by placing vector $v$
 on its main diagonal. -/
+@[expose]
 def diagMat (v : Fin k → ℝ) : Matrix (Fin k) (Fin k) ℝ :=
   Matrix.diagonal v
 
@@ -104,6 +106,7 @@ theorem diagMat_apply_ne (v : Fin k → ℝ) {i j : Fin k} (h : i ≠ j) : diagM
   Matrix.diagonal_apply_ne _ h
 
 /-- Elementwise (Hadamard) vector multiplication $u \odot v$ on $\mathbb{R}^k$. -/
+@[expose]
 def hadamardProd (u v : Fin k → ℝ) : Fin k → ℝ :=
   fun i ↦ u i * v i
 
@@ -147,6 +150,7 @@ theorem inv_diagMat {v : Fin k → ℝ} (h : ∀ i, v i ≠ 0) :
   rw [h1, diagMat, Matrix.diagonal_one]
 
 /-- Constant perturbation vector $\bm{\mu} = (\mu, \ldots, \mu)^T \in \mathbb{R}^k$. -/
+@[expose]
 def perturbationVec (k : ℕ) (μ : ℝ) : Fin k → ℝ :=
   fun _ ↦ μ
 
@@ -159,6 +163,7 @@ theorem perturbationVec_apply (k : ℕ) (μ : ℝ) (i : Fin k) :
 
 /-- Componentwise strict inequality $u < v$ on vectors in $\mathbb{R}^k$ ($u_i < v_i$ for all
 $i$). -/
+@[expose]
 def VecLT (u v : Fin k → ℝ) : Prop :=
   ∀ i, u i < v i
 
@@ -187,6 +192,7 @@ end VectorOps
 section HorizonRecursion
 
 /-- Backward recursion over `Fin (N + 1)` from terminal index `Fin.last N` down to `0`. -/
+@[expose]
 def finBackwardRec : ∀ {N : ℕ} {α : Type*}, α → (Fin N → α → α) → Fin (N + 1) → α
   | 0, _, init, _, _ => init
   | _ + 1, _, init, step, t =>
@@ -229,6 +235,7 @@ theorem fin_backward_induction :
           hlast (fun j hj ↦ hstep j.succ hj) i
 
 /-- Forward recursion over `Fin (N + 1)` from initial index `0` up to `Fin.last N`. -/
+@[expose]
 def finForwardRec : ∀ {N : ℕ} {α : Type*}, α → (Fin N → α → α) → Fin (N + 1) → α
   | 0, _, init, _, _ => init
   | _ + 1, _, init, step, t =>
@@ -294,6 +301,7 @@ private lemma sum_prod_single_eq (dx : Fin n → ℝ) (du : Fin m → ℝ) :
 
 /-- Coordinate gradient vector $\nabla \varphi(x) \in \mathbb{R}^n$ of a scalar function
 $\varphi : \mathbb{R}^n \to \mathbb{R}$. -/
+@[expose]
 noncomputable def gradVec (φ : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) : Fin n → ℝ :=
   fun i ↦ fderiv ℝ φ x (Pi.single i 1)
 
@@ -314,6 +322,7 @@ theorem gradVec_dotProduct (φ : (Fin n → ℝ) → ℝ) (x dx : Fin n → ℝ)
 
 /-- Coordinate Hessian matrix $\nabla^2 \varphi(x) \in \mathbb{R}^{n \times n}$ of a scalar
 function $\varphi : \mathbb{R}^n \to \mathbb{R}$. -/
+@[expose]
 noncomputable def hessianMat (φ : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) : Matrix (Fin n) (Fin n) ℝ :=
   Matrix.of fun i j ↦ fderiv ℝ (fderiv ℝ φ) x (Pi.single i 1) (Pi.single j 1)
 
@@ -347,6 +356,7 @@ theorem hessianMat_isSymm {φ : (Fin n → ℝ) → ℝ} {x : Fin n → ℝ} (h�
 
 /-- Partial gradient $g_x(x, u) \in \mathbb{R}^n$ of $g : \mathbb{R}^n \to \mathbb{R}^m \to
 \mathbb{R}$ with respect to $x$. -/
+@[expose]
 noncomputable def partialGradX (g : (Fin n → ℝ) → (Fin m → ℝ) → ℝ)
     (x : Fin n → ℝ) (u : Fin m → ℝ) : Fin n → ℝ :=
   fun i ↦ fderiv ℝ (Function.uncurry g) (x, u) (Pi.single i 1, 0)
@@ -363,6 +373,7 @@ theorem partialGradX_apply (g : (Fin n → ℝ) → (Fin m → ℝ) → ℝ)
 
 /-- Partial gradient $g_u(x, u) \in \mathbb{R}^m$ of $g : \mathbb{R}^n \to \mathbb{R}^m \to
 \mathbb{R}$ with respect to $u$. -/
+@[expose]
 noncomputable def partialGradU (g : (Fin n → ℝ) → (Fin m → ℝ) → ℝ)
     (x : Fin n → ℝ) (u : Fin m → ℝ) : Fin m → ℝ :=
   fun j ↦ fderiv ℝ (Function.uncurry g) (x, u) (0, Pi.single j 1)
@@ -394,6 +405,7 @@ theorem fderiv_uncurry_eq_partialGrad (g : (Fin n → ℝ) → (Fin m → ℝ) �
 
 /-- Partial Jacobian matrix $F_x(x, u) \in \mathbb{R}^{k \times n}$ of a vector-valued function
 $F : \mathbb{R}^n \to \mathbb{R}^m \to \mathbb{R}^k$ with respect to $x$. -/
+@[expose]
 noncomputable def jacobianX (F : (Fin n → ℝ) → (Fin m → ℝ) → (Fin k → ℝ))
     (x : Fin n → ℝ) (u : Fin m → ℝ) : Matrix (Fin k) (Fin n) ℝ :=
   Matrix.of fun a i ↦ fderiv ℝ (Function.uncurry F) (x, u) (Pi.single i 1, 0) a
@@ -411,6 +423,7 @@ theorem jacobianX_apply (F : (Fin n → ℝ) → (Fin m → ℝ) → (Fin k → 
 
 /-- Partial Jacobian matrix $F_u(x, u) \in \mathbb{R}^{k \times m}$ of a vector-valued function
 $F : \mathbb{R}^n \to \mathbb{R}^m \to \mathbb{R}^k$ with respect to $u$. -/
+@[expose]
 noncomputable def jacobianU (F : (Fin n → ℝ) → (Fin m → ℝ) → (Fin k → ℝ))
     (x : Fin n → ℝ) (u : Fin m → ℝ) : Matrix (Fin k) (Fin m) ℝ :=
   Matrix.of fun a j ↦ fderiv ℝ (Function.uncurry F) (x, u) (0, Pi.single j 1) a
@@ -445,6 +458,7 @@ theorem fderiv_vec_uncurry_eq_jacobian (F : (Fin n → ℝ) → (Fin m → ℝ) 
 
 /-- Partial Hessian matrix $g_{xx}(x, u) \in \mathbb{R}^{n \times n}$ of $g : \mathbb{R}^n \to
 \mathbb{R}^m \to \mathbb{R}$. -/
+@[expose]
 noncomputable def partialHessXX (g : (Fin n → ℝ) → (Fin m → ℝ) → ℝ)
     (x : Fin n → ℝ) (u : Fin m → ℝ) : Matrix (Fin n) (Fin n) ℝ :=
   Matrix.of fun i k ↦
@@ -464,6 +478,7 @@ theorem partialHessXX_apply (g : (Fin n → ℝ) → (Fin m → ℝ) → ℝ)
 
 /-- Partial Hessian matrix $g_{uu}(x, u) \in \mathbb{R}^{m \times m}$ of $g : \mathbb{R}^n \to
 \mathbb{R}^m \to \mathbb{R}$. -/
+@[expose]
 noncomputable def partialHessUU (g : (Fin n → ℝ) → (Fin m → ℝ) → ℝ)
     (x : Fin n → ℝ) (u : Fin m → ℝ) : Matrix (Fin m) (Fin m) ℝ :=
   Matrix.of fun j l ↦
@@ -483,6 +498,7 @@ theorem partialHessUU_apply (g : (Fin n → ℝ) → (Fin m → ℝ) → ℝ)
 
 /-- Mixed partial Hessian matrix $g_{xu}(x, u) \in \mathbb{R}^{n \times m}$ of $g : \mathbb{R}^n
 \to \mathbb{R}^m \to \mathbb{R}$. -/
+@[expose]
 noncomputable def partialHessXU (g : (Fin n → ℝ) → (Fin m → ℝ) → ℝ)
     (x : Fin n → ℝ) (u : Fin m → ℝ) : Matrix (Fin n) (Fin m) ℝ :=
   Matrix.of fun i j ↦
@@ -501,6 +517,7 @@ theorem partialHessXU_apply (g : (Fin n → ℝ) → (Fin m → ℝ) → ℝ)
       fderiv ℝ (fderiv ℝ (Function.uncurry g)) (x, u) (Pi.single i 1, 0) (0, Pi.single j 1) := rfl
 
 /-- Mixed partial Hessian matrix $g_{ux}(x, u) = (g_{xu}(x, u))^T \in \mathbb{R}^{m \times n}$. -/
+@[expose]
 noncomputable def partialHessUX (g : (Fin n → ℝ) → (Fin m → ℝ) → ℝ)
     (x : Fin n → ℝ) (u : Fin m → ℝ) : Matrix (Fin m) (Fin n) ℝ :=
   (partialHessXU g x u)ᵀ
@@ -529,6 +546,7 @@ theorem partialHessUU_isSymm {g : (Fin n → ℝ) → (Fin m → ℝ) → ℝ} {
 
 /-- Third-order state-state derivative tensor $F_{xx}(x, u) : \mathrm{Fin}\,k \to
 \mathbb{R}^{n \times n}$ of $F : \mathbb{R}^n \to \mathbb{R}^m \to \mathbb{R}^k$. -/
+@[expose]
 noncomputable def tensorXX (F : (Fin n → ℝ) → (Fin m → ℝ) → (Fin k → ℝ))
     (x : Fin n → ℝ) (u : Fin m → ℝ) : Fin k → Matrix (Fin n) (Fin n) ℝ :=
   fun a ↦ partialHessXX (fun x' u' ↦ F x' u' a) x u
@@ -545,6 +563,7 @@ theorem tensorXX_apply (F : (Fin n → ℝ) → (Fin m → ℝ) → (Fin k → �
 
 /-- Third-order control-control derivative tensor $F_{uu}(x, u) : \mathrm{Fin}\,k \to
 \mathbb{R}^{m \times m}$ of $F : \mathbb{R}^n \to \mathbb{R}^m \to \mathbb{R}^k$. -/
+@[expose]
 noncomputable def tensorUU (F : (Fin n → ℝ) → (Fin m → ℝ) → (Fin k → ℝ))
     (x : Fin n → ℝ) (u : Fin m → ℝ) : Fin k → Matrix (Fin m) (Fin m) ℝ :=
   fun a ↦ partialHessUU (fun x' u' ↦ F x' u' a) x u
@@ -561,6 +580,7 @@ theorem tensorUU_apply (F : (Fin n → ℝ) → (Fin m → ℝ) → (Fin k → �
 
 /-- Third-order state-control derivative tensor $F_{xu}(x, u) : \mathrm{Fin}\,k \to
 \mathbb{R}^{n \times m}$ of $F : \mathbb{R}^n \to \mathbb{R}^m \to \mathbb{R}^k$. -/
+@[expose]
 noncomputable def tensorXU (F : (Fin n → ℝ) → (Fin m → ℝ) → (Fin k → ℝ))
     (x : Fin n → ℝ) (u : Fin m → ℝ) : Fin k → Matrix (Fin n) (Fin m) ℝ :=
   fun a ↦ partialHessXU (fun x' u' ↦ F x' u' a) x u
@@ -577,6 +597,7 @@ theorem tensorXU_apply (F : (Fin n → ℝ) → (Fin m → ℝ) → (Fin k → �
 
 /-- Third-order control-state derivative tensor $F_{ux}(x, u) : \mathrm{Fin}\,k \to
 \mathbb{R}^{m \times n}$ of $F : \mathbb{R}^n \to \mathbb{R}^m \to \mathbb{R}^k$. -/
+@[expose]
 noncomputable def tensorUX (F : (Fin n → ℝ) → (Fin m → ℝ) → (Fin k → ℝ))
     (x : Fin n → ℝ) (u : Fin m → ℝ) : Fin k → Matrix (Fin m) (Fin n) ℝ :=
   fun a ↦ (tensorXU F x u a)ᵀ
@@ -593,6 +614,7 @@ theorem tensorUX_apply (F : (Fin n → ℝ) → (Fin m → ℝ) → (Fin k → �
 
 /-- Contraction $v \cdot T = \sum_{a} v_a T_a$ of a vector $v \in \mathbb{R}^k$ with a
 matrix-valued family $T : \mathrm{Fin}\,k \to \mathrm{Matrix}\,\alpha\,\beta\,\mathbb{R}$. -/
+@[expose]
 def tensorContract {α β : Type*} (v : Fin k → ℝ) (T : Fin k → Matrix α β ℝ) : Matrix α β ℝ :=
   ∑ a : Fin k, v a • T a
 
@@ -619,7 +641,7 @@ end CoordinateCalculus
 
 /-! ### 4. Constrained Finite-Time Optimal Control Problem and Algorithmic Carriers -/
 
-/-- Discrete-time finite-horizon inequality-constrained optimal control problem `\eqref{CFTOCP}`
+/-- Discrete-time finite-horizon inequality-constrained optimal control problem Eq. (1)
 with state dimension `n`, control dimension `m`, constraint dimension `l`, and horizon length
 `N`: dynamics $x_{t+1} = f(x_t, u_t)$, stage inequality constraints $c(x_t, u_t) \le 0$, stage cost
 $q(x_t, u_t)$, and terminal cost $p(x_N)$. -/
@@ -640,6 +662,7 @@ variable {n m l N : ℕ}
 
 /-- Standing $C^2$ smoothness condition of Section 2: $f$, $c$, $q$, and $p$ are twice continuously
 differentiable. -/
+@[expose]
 def IsC2 (P : OptimalControlProblem n m l N) : Prop :=
   ContDiff ℝ 2 (Function.uncurry P.f) ∧
     ContDiff ℝ 2 (Function.uncurry P.c) ∧
@@ -662,6 +685,7 @@ theorem isC2_iff (P : OptimalControlProblem n m l N) :
 
 /-- $C^3$ smoothness condition on $f$, $c$, $q$, and $p$, ensuring locally Lipschitz second
 derivatives for quadratic Taylor remainders of the first-order optimality map. -/
+@[expose]
 def IsC3 (P : OptimalControlProblem n m l N) : Prop :=
   ContDiff ℝ 3 (Function.uncurry P.f) ∧
     ContDiff ℝ 3 (Function.uncurry P.c) ∧
@@ -687,8 +711,73 @@ theorem IsC3.isC2 {P : OptimalControlProblem n m l N} (h : P.IsC3) : P.IsC2 :=
   ⟨h.1.of_le (by norm_num), h.2.1.of_le (by norm_num),
     h.2.2.1.of_le (by norm_num), h.2.2.2.of_le (by norm_num)⟩
 
+/-- $C^{2,1}$ smoothness condition on $f$, $c$, $q$, and $p$: each map is $C^2$ (`IsC2`) with
+locally Lipschitz second Fréchet derivative. This is the sharp regularity condition ensuring
+quadratic Taylor remainder bounds for the first-order optimality map $F(w, \mu)$ in Theorems 2
+and 3. -/
+@[expose]
+def IsC2Lip (P : OptimalControlProblem n m l N) : Prop :=
+  P.IsC2 ∧
+    LocallyLipschitz (fderiv ℝ (fderiv ℝ (Function.uncurry P.f))) ∧
+    LocallyLipschitz (fderiv ℝ (fderiv ℝ (Function.uncurry P.c))) ∧
+    LocallyLipschitz (fderiv ℝ (fderiv ℝ (Function.uncurry P.q))) ∧
+    LocallyLipschitz (fderiv ℝ (fderiv ℝ P.p))
+
+/-- Definitional unfolding of `OptimalControlProblem.IsC2Lip`. -/
+theorem isC2Lip_def (P : OptimalControlProblem n m l N) :
+    P.IsC2Lip = (P.IsC2 ∧
+      LocallyLipschitz (fderiv ℝ (fderiv ℝ (Function.uncurry P.f))) ∧
+      LocallyLipschitz (fderiv ℝ (fderiv ℝ (Function.uncurry P.c))) ∧
+      LocallyLipschitz (fderiv ℝ (fderiv ℝ (Function.uncurry P.q))) ∧
+      LocallyLipschitz (fderiv ℝ (fderiv ℝ P.p))) := rfl
+
+/-- Equivalence unfolding `OptimalControlProblem.IsC2Lip`. -/
+theorem isC2Lip_iff (P : OptimalControlProblem n m l N) :
+    P.IsC2Lip ↔ P.IsC2 ∧
+      LocallyLipschitz (fderiv ℝ (fderiv ℝ (Function.uncurry P.f))) ∧
+      LocallyLipschitz (fderiv ℝ (fderiv ℝ (Function.uncurry P.c))) ∧
+      LocallyLipschitz (fderiv ℝ (fderiv ℝ (Function.uncurry P.q))) ∧
+      LocallyLipschitz (fderiv ℝ (fderiv ℝ P.p)) := Iff.rfl
+
+/-- Every $C^{2,1}$ optimal control problem is $C^2$. -/
+theorem IsC2Lip.isC2 {P : OptimalControlProblem n m l N} (h : P.IsC2Lip) : P.IsC2 := h.1
+
+private lemma contDiff_one_locallyLipschitz {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {φ : E → F} (hφ : ContDiff ℝ 1 φ) : LocallyLipschitz φ := by
+  intro x
+  have hcont : Continuous (fderiv ℝ φ) := hφ.continuous_fderiv one_ne_zero
+  obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp
+    (hcont.continuousAt.preimage_mem_nhds (Metric.ball_mem_nhds (fderiv ℝ φ x) zero_lt_one))
+  refine ⟨‖fderiv ℝ φ x‖₊ + 1, Metric.ball x r, Metric.ball_mem_nhds x hr, ?_⟩
+  rw [lipschitzOnWith_iff_norm_sub_le]
+  intro y hy z hz
+  refine (convex_ball x r).norm_image_sub_le_of_norm_fderiv_le
+    (fun w _ ↦ hφ.differentiable one_ne_zero w) (fun w hw ↦ ?_) hz hy
+  have hw' : ‖fderiv ℝ φ w - fderiv ℝ φ x‖ < 1 := by
+    simpa [Metric.mem_ball, dist_eq_norm] using hball hw
+  calc ‖fderiv ℝ φ w‖ = ‖fderiv ℝ φ x + (fderiv ℝ φ w - fderiv ℝ φ x)‖ := by abel_nf
+    _ ≤ ‖fderiv ℝ φ x‖ + ‖fderiv ℝ φ w - fderiv ℝ φ x‖ := norm_add_le _ _
+    _ ≤ ‖fderiv ℝ φ x‖ + 1 := by linarith
+    _ = ↑(‖fderiv ℝ φ x‖₊ + 1) := by simp [NNReal.coe_add]
+
+private lemma contDiff_three_locallyLipschitz_snd_fderiv {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {φ : E → F} (hφ : ContDiff ℝ 3 φ) : LocallyLipschitz (fderiv ℝ (fderiv ℝ φ)) :=
+  contDiff_one_locallyLipschitz
+    ((contDiff_succ_iff_fderiv.1 ((contDiff_succ_iff_fderiv.1 hφ).2.2)).2.2)
+
+/-- Every $C^3$ optimal control problem is $C^{2,1}$. -/
+theorem IsC3.isC2Lip {P : OptimalControlProblem n m l N} (h : P.IsC3) : P.IsC2Lip :=
+  ⟨h.isC2,
+    contDiff_three_locallyLipschitz_snd_fderiv h.1,
+    contDiff_three_locallyLipschitz_snd_fderiv h.2.1,
+    contDiff_three_locallyLipschitz_snd_fderiv h.2.2.1,
+    contDiff_three_locallyLipschitz_snd_fderiv h.2.2.2⟩
+
 /-- Total finite-horizon objective cost
-$J(\bm{x}, \bm{u}) = \sum_{t=0}^{N-1} q(x_t, u_t) + p(x_N)$ in `\eqref{CFTOCP}`. -/
+$J(\bm{x}, \bm{u}) = \sum_{t=0}^{N-1} q(x_t, u_t) + p(x_N)$ in Eq. (1). -/
+@[expose]
 def totalCost (P : OptimalControlProblem n m l N)
     (x : Fin (N + 1) → Fin n → ℝ) (u : Fin N → Fin m → ℝ) : ℝ :=
   (∑ t : Fin N, P.q (x t.castSucc) (u t)) + P.p (x (Fin.last N))
@@ -700,6 +789,7 @@ theorem totalCost_def (P : OptimalControlProblem n m l N)
 
 /-- Dynamic feasibility of a state-control pair $(\bm{x}, \bm{u})$: $x_{t+1} = f(x_t, u_t)$ for all
 $t \in \{0, \ldots, N-1\}$. -/
+@[expose]
 def IsDynamicallyFeasible (P : OptimalControlProblem n m l N)
     (x : Fin (N + 1) → Fin n → ℝ) (u : Fin N → Fin m → ℝ) : Prop :=
   ∀ t : Fin N, x t.succ = P.f (x t.castSucc) (u t)
@@ -715,6 +805,7 @@ theorem isDynamicallyFeasible_iff (P : OptimalControlProblem n m l N)
     P.IsDynamicallyFeasible x u ↔ ∀ t : Fin N, x t.succ = P.f (x t.castSucc) (u t) := Iff.rfl
 
 /-- Inequality constraint satisfaction $c(x_t, u_t) \le 0$ for all $t \in \{0, \ldots, N-1\}$. -/
+@[expose]
 def IsConstraintFeasible (P : OptimalControlProblem n m l N)
     (x : Fin (N + 1) → Fin n → ℝ) (u : Fin N → Fin m → ℝ) : Prop :=
   ∀ t : Fin N, P.c (x t.castSucc) (u t) ≤ 0
@@ -729,8 +820,9 @@ theorem isConstraintFeasible_iff (P : OptimalControlProblem n m l N)
     (x : Fin (N + 1) → Fin n → ℝ) (u : Fin N → Fin m → ℝ) :
     P.IsConstraintFeasible x u ↔ ∀ t : Fin N, P.c (x t.castSucc) (u t) ≤ 0 := Iff.rfl
 
-/-- Full feasibility in `\eqref{CFTOCP}` at initial state $\bar x_0$: $x_0 = \bar x_0$,
+/-- Full feasibility in Eq. (1) at initial state $\bar x_0$: $x_0 = \bar x_0$,
 $x_{t+1} = f(x_t, u_t)$, and $c(x_t, u_t) \le 0$ for all $t \in \{0, \ldots, N-1\}$. -/
+@[expose]
 def IsOCPFeasible (P : OptimalControlProblem n m l N) (x₀ : Fin n → ℝ)
     (x : Fin (N + 1) → Fin n → ℝ) (u : Fin N → Fin m → ℝ) : Prop :=
   x 0 = x₀ ∧ P.IsDynamicallyFeasible x u ∧ P.IsConstraintFeasible x u
@@ -747,8 +839,9 @@ theorem isOCPFeasible_iff (P : OptimalControlProblem n m l N) (x₀ : Fin n → 
     P.IsOCPFeasible x₀ x u ↔
       x 0 = x₀ ∧ P.IsDynamicallyFeasible x u ∧ P.IsConstraintFeasible x u := Iff.rfl
 
-/-- Optimal value $J_N^\star(\bar x_0)$ of `\eqref{CFTOCP}` in `EReal`, defined as the infimum of
+/-- Optimal value $J_N^\star(\bar x_0)$ of Eq. (1) in `EReal`, defined as the infimum of
 `totalCost` over all feasible state-control trajectories starting at $\bar x_0$. -/
+@[expose]
 noncomputable def optimalValue (P : OptimalControlProblem n m l N) (x₀ : Fin n → ℝ) : EReal :=
   sInf {v : EReal | ∃ (x : Fin (N + 1) → Fin n → ℝ) (u : Fin N → Fin m → ℝ),
     P.IsOCPFeasible x₀ x u ∧ v = (P.totalCost x u : EReal)}
@@ -759,7 +852,8 @@ theorem optimalValue_def (P : OptimalControlProblem n m l N) (x₀ : Fin n → �
       sInf {v : EReal | ∃ (x : Fin (N + 1) → Fin n → ℝ) (u : Fin N → Fin m → ℝ),
         P.IsOCPFeasible x₀ x u ∧ v = (P.totalCost x u : EReal)} := rfl
 
-/-- Stage Lagrangian function $\ell(x, u, s) := q(x, u) + s^T c(x, u)$ from `\eqref{pdnested}`. -/
+/-- Stage Lagrangian function $\ell(x, u, s) := q(x, u) + s^T c(x, u)$ from Eq. (4). -/
+@[expose]
 def stageLagrangian (P : OptimalControlProblem n m l N)
     (x : Fin n → ℝ) (u : Fin m → ℝ) (s : Fin l → ℝ) : ℝ :=
   P.q x u + s ⬝ᵥ P.c x u
@@ -775,8 +869,9 @@ theorem stageLagrangian_zero_dual (P : OptimalControlProblem n m l N)
     P.stageLagrangian x u 0 = P.q x u := by
   simp [stageLagrangian]
 
-/-- Full Lagrangian function $L(\bm{x}, \bm{u}, \bm{\lambda}, \bm{s})$ for `\eqref{CFTOCP}` at
+/-- Full Lagrangian function $L(\bm{x}, \bm{u}, \bm{\lambda}, \bm{s})$ for Eq. (1) at
 initial state $\bar x_0$. -/
+@[expose]
 def lagrangian (P : OptimalControlProblem n m l N) (x₀ : Fin n → ℝ)
     (x : Fin (N + 1) → Fin n → ℝ) (u : Fin N → Fin m → ℝ)
     (lam : Fin (N + 1) → Fin n → ℝ) (s : Fin N → Fin l → ℝ) : ℝ :=
@@ -794,6 +889,7 @@ theorem lagrangian_def (P : OptimalControlProblem n m l N) (x₀ : Fin n → ℝ
         ∑ t : Fin N, lam t.succ ⬝ᵥ (P.f (x t.castSucc) (u t) - x t.succ) := rfl
 
 /-- Perturbed complementarity residual $r_t := S_t c(x_t, u_t) + \bm{\mu}$ at time step $t$. -/
+@[expose]
 def compResidual (P : OptimalControlProblem n m l N) (μ : ℝ)
     (x : Fin n → ℝ) (u : Fin m → ℝ) (s : Fin l → ℝ) : Fin l → ℝ :=
   diagMat s *ᵥ P.c x u + perturbationVec l μ
@@ -818,18 +914,21 @@ abbrev FeasTuple (n m l N : ℕ) :=
   (Fin (N + 1) → Fin n → ℝ) × (Fin N → Fin m → ℝ) × (Fin N → Fin l → ℝ)
 
 /-- State trajectory $\bm{x} = (x_0, \ldots, x_N)$ of a Feasible-IPDDP tuple $w$. -/
+@[expose]
 def FeasTuple.x (w : FeasTuple n m l N) : Fin (N + 1) → Fin n → ℝ := w.1
 
 /-- Definitional unfolding of `FeasTuple.x`. -/
 theorem FeasTuple.x_def (w : FeasTuple n m l N) : w.x = w.1 := rfl
 
 /-- Control sequence $\bm{u} = (u_0, \ldots, u_{N-1})$ of a Feasible-IPDDP tuple $w$. -/
+@[expose]
 def FeasTuple.u (w : FeasTuple n m l N) : Fin N → Fin m → ℝ := w.2.1
 
 /-- Definitional unfolding of `FeasTuple.u`. -/
 theorem FeasTuple.u_def (w : FeasTuple n m l N) : w.u = w.2.1 := rfl
 
 /-- Dual multiplier sequence $\bm{s} = (s_0, \ldots, s_{N-1})$ of a Feasible-IPDDP tuple $w$. -/
+@[expose]
 def FeasTuple.s (w : FeasTuple n m l N) : Fin N → Fin l → ℝ := w.2.2
 
 /-- Definitional unfolding of `FeasTuple.s`. -/
@@ -851,24 +950,28 @@ abbrev InfeasTuple (n m l N : ℕ) :=
     (Fin N → Fin l → ℝ) × (Fin N → Fin l → ℝ)
 
 /-- State trajectory $\bm{x} = (x_0, \ldots, x_N)$ of an Infeasible-IPDDP tuple $w$. -/
+@[expose]
 def InfeasTuple.x (w : InfeasTuple n m l N) : Fin (N + 1) → Fin n → ℝ := w.1
 
 /-- Definitional unfolding of `InfeasTuple.x`. -/
 theorem InfeasTuple.x_def (w : InfeasTuple n m l N) : w.x = w.1 := rfl
 
 /-- Control sequence $\bm{u} = (u_0, \ldots, u_{N-1})$ of an Infeasible-IPDDP tuple $w$. -/
+@[expose]
 def InfeasTuple.u (w : InfeasTuple n m l N) : Fin N → Fin m → ℝ := w.2.1
 
 /-- Definitional unfolding of `InfeasTuple.u`. -/
 theorem InfeasTuple.u_def (w : InfeasTuple n m l N) : w.u = w.2.1 := rfl
 
 /-- Dual multiplier sequence $\bm{s} = (s_0, \ldots, s_{N-1})$ of an Infeasible-IPDDP tuple $w$. -/
+@[expose]
 def InfeasTuple.s (w : InfeasTuple n m l N) : Fin N → Fin l → ℝ := w.2.2.1
 
 /-- Definitional unfolding of `InfeasTuple.s`. -/
 theorem InfeasTuple.s_def (w : InfeasTuple n m l N) : w.s = w.2.2.1 := rfl
 
 /-- Slack sequence $\bm{y} = (y_0, \ldots, y_{N-1})$ of an Infeasible-IPDDP tuple $w$. -/
+@[expose]
 def InfeasTuple.y (w : InfeasTuple n m l N) : Fin N → Fin l → ℝ := w.2.2.2
 
 /-- Definitional unfolding of `InfeasTuple.y`. -/
@@ -886,7 +989,7 @@ theorem InfeasTuple.y_def (w : InfeasTuple n m l N) : w.y = w.2.2.2 := rfl
 @[simp] theorem InfeasTuple.y_mk (x : Fin (N + 1) → Fin n → ℝ) (u : Fin N → Fin m → ℝ)
     (s y : Fin N → Fin l → ℝ) : InfeasTuple.y (x, u, s, y) = y := rfl
 
-/-- Stage $Q$-model coefficients `\eqref{dQ}` at stage $(x_t, u_t, s_t)$ given future value model
+/-- Stage $Q$-model coefficients Eq. (5) at stage $(x_t, u_t, s_t)$ given future value model
 $(V_x^{t+1}, V_{xx}^{t+1})$. -/
 @[ext]
 structure StageQModel (n m l : ℕ) where
@@ -908,6 +1011,7 @@ structure StageQModel (n m l : ℕ) where
   Qxu : Matrix (Fin n) (Fin m) ℝ
 
 /-- Transpose $Q_{xs}^t = (Q_{sx}^t)^T$. -/
+@[expose]
 def StageQModel.Qxs {n m l : ℕ} (Q : StageQModel n m l) : Matrix (Fin n) (Fin l) ℝ :=
   Q.Qsxᵀ
 
@@ -915,6 +1019,7 @@ def StageQModel.Qxs {n m l : ℕ} (Q : StageQModel n m l) : Matrix (Fin n) (Fin 
 theorem StageQModel.Qxs_def {n m l : ℕ} (Q : StageQModel n m l) : Q.Qxs = Q.Qsxᵀ := rfl
 
 /-- Transpose $Q_{us}^t = (Q_{su}^t)^T$. -/
+@[expose]
 def StageQModel.Qus {n m l : ℕ} (Q : StageQModel n m l) : Matrix (Fin m) (Fin l) ℝ :=
   Q.Qsuᵀ
 
@@ -922,13 +1027,14 @@ def StageQModel.Qus {n m l : ℕ} (Q : StageQModel n m l) : Matrix (Fin m) (Fin 
 theorem StageQModel.Qus_def {n m l : ℕ} (Q : StageQModel n m l) : Q.Qus = Q.Qsuᵀ := rfl
 
 /-- Transpose $Q_{ux}^t = (Q_{xu}^t)^T$. -/
+@[expose]
 def StageQModel.Qux {n m l : ℕ} (Q : StageQModel n m l) : Matrix (Fin m) (Fin n) ℝ :=
   Q.Qxuᵀ
 
 /-- Definitional unfolding of `StageQModel.Qux`. -/
 theorem StageQModel.Qux_def {n m l : ℕ} (Q : StageQModel n m l) : Q.Qux = Q.Qxuᵀ := rfl
 
-/-- Condensed $Q$-coefficients `\eqref{hatQ}` in Feasible-IPDDP:
+/-- Condensed $Q$-coefficients Eq. (12) in Feasible-IPDDP:
 $\hat Q_x, \hat Q_u, \hat Q_{xx}, \hat Q_{xu}, \hat Q_{uu}$. -/
 @[ext]
 structure FeasHatQ (n m : ℕ) where
@@ -944,6 +1050,7 @@ structure FeasHatQ (n m : ℕ) where
   hatQuu : Matrix (Fin m) (Fin m) ℝ
 
 /-- $\hat Q_{ux}^t = (\hat Q_{xu}^t)^T$. -/
+@[expose]
 def FeasHatQ.hatQux {n m : ℕ} (H : FeasHatQ n m) : Matrix (Fin m) (Fin n) ℝ :=
   H.hatQxuᵀ
 
@@ -951,7 +1058,7 @@ def FeasHatQ.hatQux {n m : ℕ} (H : FeasHatQ n m) : Matrix (Fin m) (Fin n) ℝ 
 theorem FeasHatQ.hatQux_def {n m : ℕ} (H : FeasHatQ n m) : H.hatQux = H.hatQxuᵀ := rfl
 
 /-- Backward update coefficients $(\alpha_t, \beta_t, \eta_t, \theta_t)$ solving
-`\eqref{coefficients}` via $P_t$. -/
+Eq. (11) via $P_t$. -/
 @[ext]
 structure FeasBackwardCoeffs (n m l : ℕ) where
   /-- Feedforward control step $\alpha_t \in \mathbb{R}^m$. -/
@@ -963,7 +1070,7 @@ structure FeasBackwardCoeffs (n m l : ℕ) where
   /-- Feedback dual gain $\theta_t \in \mathbb{R}^{l \times n}$. -/
   theta : Matrix (Fin l) (Fin n) ℝ
 
-/-- Condensed $Q$-coefficients `\eqref{hatQinfeas}` in Infeasible-IPDDP:
+/-- Condensed $Q$-coefficients Eq. (18) in Infeasible-IPDDP:
 $\hat Q_x, \hat Q_u, \hat Q_{xx}, \hat Q_{xu}, \hat Q_{uu}$. -/
 @[ext]
 structure InfeasHatQ (n m : ℕ) where
@@ -979,6 +1086,7 @@ structure InfeasHatQ (n m : ℕ) where
   hatQuu : Matrix (Fin m) (Fin m) ℝ
 
 /-- $\hat Q_{ux}^t = (\hat Q_{xu}^t)^T$. -/
+@[expose]
 def InfeasHatQ.hatQux {n m : ℕ} (H : InfeasHatQ n m) : Matrix (Fin m) (Fin n) ℝ :=
   H.hatQxuᵀ
 
@@ -986,7 +1094,7 @@ def InfeasHatQ.hatQux {n m : ℕ} (H : InfeasHatQ n m) : Matrix (Fin m) (Fin n) 
 theorem InfeasHatQ.hatQux_def {n m : ℕ} (H : InfeasHatQ n m) : H.hatQux = H.hatQxuᵀ := rfl
 
 /-- Backward update coefficients $(\alpha_t, \beta_t, \eta_t, \theta_t, \chi_t, \zeta_t)$ solving
-`\eqref{infeas:sys}` in Infeasible-IPDDP. -/
+Eq. (17) in Infeasible-IPDDP. -/
 @[ext]
 structure InfeasBackwardCoeffs (n m l : ℕ) where
   /-- Feedforward control step $\alpha_t \in \mathbb{R}^m$. -/

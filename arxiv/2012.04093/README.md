@@ -1,5 +1,7 @@
 # Formalization of *Hyperoperations in Exponential Fields* (`arXiv:2012.04093`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete Lean 4 formalization of Juan Diego Jaramillo's preprint *"Hyperoperations in Exponential
 Fields"* (`arXiv:2012.04093`, submitted 2020-12-07), staged under `arXiv:2012.04093`.
 All declarations live inside `namespace Papers.arxiv_2012_04093` and export through the umbrella
@@ -10,7 +12,7 @@ module `Papers/arxiv_2012_04093.lean`.
 - **Title**: *Hyperoperations in exponential fields*
 - **Author(s)**: Juan Diego Jaramillo
 - **Copyright**: Copyright © 2020 Juan Diego Jaramillo (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.04093 (`arXiv:2012.04093`); arXiv math.AC
+- **Source**: https://arxiv.org/abs/2012.04093 (`arXiv:2012.04093v2`); arXiv math.AC
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` (`## Formalization Notes`) files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

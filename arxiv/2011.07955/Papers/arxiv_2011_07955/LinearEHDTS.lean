@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hieu Tran-Dinh, Sumit Gautam, Symeon
    Chatzinotas, Bjorn Ottersten, "Throughput Maximization for Wireless Communication systems
-   with Backscatter- and Cache-assisted UAV Technology", arXiv:2011.07955 (v1),
+   with Backscatter- and Cache-assisted UAV Technology", arXiv:2011.07955 (v2),
    https://arxiv.org/abs/2011.07955. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2011_07955.Formulation
 # Dynamic Time-Splitting Subproblem for Linear Energy Harvesting
 
 Formalization of Section III-A (`\mathcal{P}_1^{\boldsymbol{\tau}}`), Theorem 1
-(Eq. (34)), and Appendix B (Eqs. (23)–(33), (B.1)–(B.3)) of `arXiv:2011.07955v1`
+(Eq. (34)), and Appendix B (Eqs. (23)–(33), (B.1)–(B.3)) of `arXiv:2011.07955v2`
 (`Main_Arxiv.tex`, lines 345–412 and 947–1002), proved under
 standard Lean axioms.
 
@@ -41,7 +41,7 @@ standard Lean axioms.
 
 ## Source correspondence
 
-Anchored to `Main_Arxiv.tex` (`arXiv:2011.07955v1`):
+Anchored to `Main_Arxiv.tex` (`arXiv:2011.07955v2`):
 - Section III-A (Eq. (22), Eqs. (23)–(33)): `chi1` through
   `IsP1TauComplementarySlackness`, together with `p1Tau_kkt_sufficient`.
 - Appendix B (Eqs. (B.1)–(B.3)):

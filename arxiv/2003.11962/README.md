@@ -1,5 +1,7 @@
 # A Micro-Macro Markov Chain Monte Carlo Method for Molecular Dynamics Using Reaction Coordinate Proposals II: Indirect Reconstruction
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Hannes Vandecasteele and Giovannni Samaey, *"A micro-macro Markov chain
 Monte Carlo method for molecular dynamics using reaction coordinate proposals II: indirect
 reconstruction"* (`arXiv:2003.11962v1`).

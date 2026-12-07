@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Grigorii Trofimiuk, Peter Trifonov, "Window
-   Processing of Binary Polarization Kernels", arXiv:2010.07884 (v2),
+   Processing of Binary Polarization Kernels", arXiv:2010.07884 (v3),
    https://arxiv.org/abs/2010.07884. Original paper copyright (c) 2020-2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -27,7 +27,7 @@ import Mathlib.Tactic.Ring
 
 Kernel-coupled Algorithm-3 operation-count schedule, CSE-cardinality invariance and `+16`-shift
 theorems, and `K_{32}` phases `5..10` and `21..26` CSE / Step-2 isomorphisms with `K_{16}` from
-Section VI of `arXiv:2010.07884v2`, under standard Lean axioms.
+Section VI of `arXiv:2010.07884v3`, under standard Lean axioms.
 
 ## Main definitions and results
 

@@ -22,7 +22,7 @@ import Mathlib.Tactic.Positivity
 /-!
 # Tree-Like $p$-Local Neighborhoods in Random $d$-Regular and Bipartite Graphs (Lemma 3.2)
 
-Self-contained proof of Lemma 3.2 (`lem:tree`, `main.tex:553-567`) under standard Lean axioms:
+Self-contained proof of Lemma 3.2 (`main.tex:553-567`) under standard Lean axioms:
 
 - Unconditional configuration-model cycle expectation bounds
   `expect_pairingCycleCount_le` (`≤ 2 * (d - 1)^ℓ`) and
@@ -887,7 +887,7 @@ theorem expect_bipPairingCycleCount_le {m d t : ℕ} (hd : 3 ≤ d) (ht : 2 ≤ 
       _ = 2 := one_mul 2
   exact mul_le_mul_of_nonneg_right hprod_le2 (by positivity)
 
-/-! ### Geometric-Series Summation and Lemma 3.2 (`lem:tree`) -/
+/-! ### Geometric-Series Summation and Lemma 3.2 -/
 
 /-- Geometric-series upper bound for base `b ≥ 2`: `∑ k ∈ range (M + 1), b ^ k ≤ 2 * b ^ M`. -/
 private theorem sum_pow_le_two_mul_pow {b : ℝ} (hb : 2 ≤ b) :
@@ -1025,7 +1025,7 @@ theorem expect_nonTreeEdgeCount_regular_le {n d : ℕ} (hd : 3 ≤ d) (hn : 48 *
         rw [pow_add, div_eq_mul_inv, mul_inv, hexp]
         ring
 
-/-- Explicit Markov bound for `¬ IsTTypical` over `RegularGraph n d` (quantitative Eq. 20,
+/-- Explicit Markov bound for `¬ IsTTypical` over `RegularGraph n d` (quantitative Markov bound,
 `main.tex:564`). -/
 theorem prob_not_isTTypical_regular_le {n d : ℕ} (hd : 3 ≤ d) (hn : 48 * d ≤ n)
     (heven : 2 ∣ n * d) (p : ℕ) (B : ℝ) :
@@ -1161,7 +1161,7 @@ theorem expect_nonTreeEdgeCount_bipartite_le {m d : ℕ} (hd : 3 ≤ d) (hm : 16
         ring
 
 /-- Explicit Markov bound for `¬ IsTTypical` over `BipartiteRegularGraph (2 * m) d`
-(quantitative bipartite Eq. 20, `main.tex:564-566`). -/
+(quantitative bipartite Markov bound, `main.tex:564-566`). -/
 theorem prob_not_isTTypical_bipartite_le {m d : ℕ} (hd : 3 ≤ d) (hm : 16 * d ≤ m)
     (hm_exp : 12 * Real.exp (2 * (d : ℝ) ^ 2) ≤ (m : ℝ)) (p : ℕ) (B : ℝ) :
     uniformProb (fun G : BipartiteRegularGraph (2 * m) d ↦ ¬ IsTTypical G.1 p d B) ≤
@@ -1182,7 +1182,7 @@ theorem prob_not_isTTypical_bipartite_le {m d : ℕ} (hd : 3 ≤ d) (hm : 16 * d
     _ ≤ _ := div_le_div_of_nonneg_right
         (expect_nonTreeEdgeCount_bipartite_le hd hm hm_exp p) ht_pos.le
 
-/-- **Lemma 3.2 (`lem:tree`, regular ensemble, `main.tex:553-565`)**: for any fixed degree `d ≥ 3`
+/-- **Lemma 3.2 (regular ensemble, `main.tex:553-565`)**: for any fixed degree `d ≥ 3`
 and `A ∈ (0, 1)`, there exist `A' ∈ (A, 1)` and a constant `C > 0` (depending only on `d`) such
 that for all `n, p` with `48 * d ≤ n`, `2 ∣ n * d`, and `(d - 1)^(2p) < n^A`,
 `𝔼_{G ∈ G_{n,d}}[n_{T_{p,d}}(G)] ≤ C * n^{A'}` and for all `B ∈ (A', 1)`,
@@ -1224,7 +1224,7 @@ theorem lem_tree_regular {d : ℕ} (hd : 3 ≤ d) {A : ℝ} (hA0 : 0 < A) (hA1 :
             (Real.rpow_pos_of_pos hn_pos B).le
       _ = C * (n : ℝ) ^ (A' - B) := by rw [mul_div_assoc, hdiv]
 
-/-- **Lemma 3.2 (`lem:tree`, bipartite ensemble, `main.tex:566`)**: for any fixed degree `d ≥ 3`
+/-- **Lemma 3.2 (bipartite ensemble, `main.tex:566`)**: for any fixed degree `d ≥ 3`
 and `A ∈ (0, 1)`, there exist `A' ∈ (A, 1)` and a constant `C > 0` (depending only on `d`) such
 that for all `m, p` with `16 * d ≤ m`, `12 * exp (2 * d^2) ≤ m`, and `(d - 1)^(2p) < (2m)^A`,
 `𝔼_{G ∈ G^{bi}_{2m,d}}[n_{T_{p,d}}(G)] ≤ C * (2m)^{A'}` and for all `B ∈ (A', 1)`,
@@ -1267,6 +1267,201 @@ theorem lem_tree_bipartite {d : ℕ} (hd : 3 ≤ d) {A : ℝ} (hA0 : 0 < A) (hA1
             (mul_le_mul_of_nonneg_left (hpow.le.trans hrpow_le) hC_pos.le)
             (Real.rpow_pos_of_pos hn_pos B).le
       _ = C * ((2 * m : ℕ) : ℝ) ^ (A' - B) := by rw [mul_div_assoc, hdiv]
+
+/-- Counterexample witness for Lemma 3.2 (`main.tex:553-565`) when `d ≥ 3` is omitted:
+for `d = 2`, every `n ≥ 3`, and `p = n`, `(d - 1)^(2p) = 1 < n^A` holds for every `A ∈ (0, 1)`,
+yet `RegularGraph n 2` is nonempty (`C_n`), every `G : RegularGraph n 2` has
+`nonTreeEdgeCount G.1 n 2 = n`, `𝔼[n_{T_{n,2}}] = n`, and `Pr[¬ IsTTypical · n 2 B] = 1`
+for every `B < 1`. -/
+theorem lem_tree_regular_false_at_deg_two {n : ℕ} (hn : 3 ≤ n) :
+    Nonempty (RegularGraph n 2) ∧
+      (∀ A : ℝ, 0 < A → ((2 - 1 : ℕ) : ℝ) ^ (2 * n) < (n : ℝ) ^ A) ∧
+      (∀ G : RegularGraph n 2, nonTreeEdgeCount G.1 n 2 = n) ∧
+      uniformExpect (fun G : RegularGraph n 2 ↦ (nonTreeEdgeCount G.1 n 2 : ℝ)) = n ∧
+      (∀ B : ℝ, B < 1 →
+        uniformProb (fun G : RegularGraph n 2 ↦ ¬ IsTTypical G.1 n 2 B) = 1) := by
+  classical
+  let C : SimpleGraph (Fin n) :=
+    { Adj := fun i j ↦ (i.1 + 1) % n = j.1 ∨ (j.1 + 1) % n = i.1
+      symm := ⟨fun _ _ h ↦ h.symm⟩
+      loopless := ⟨by
+        intro i h
+        rcases h with h | h <;>
+          · by_cases hi : i.1 + 1 < n
+            · rw [Nat.mod_eq_of_lt hi] at h; omega
+            · have hi' : i.1 + 1 = n := by omega
+              rw [hi', Nat.mod_self] at h; omega⟩ }
+  have hC_reg : IsDRegular C 2 := by
+    rw [isDRegular_iff]
+    intro i
+    let fNext : Fin n := ⟨(i.1 + 1) % n, Nat.mod_lt _ (by omega)⟩
+    let fPrev : Fin n := ⟨(i.1 + (n - 1)) % n, Nat.mod_lt _ (by omega)⟩
+    have hnext_adj : C.Adj i fNext := Or.inl rfl
+    have hprev_adj : C.Adj i fPrev := by
+      refine Or.inr ?_
+      change ((i.1 + (n - 1)) % n + 1) % n = i.1
+      rw [Nat.mod_add_mod, show i.1 + (n - 1) + 1 = i.1 + n by omega, Nat.add_mod_right]
+      exact Nat.mod_eq_of_lt i.isLt
+    have hne : fNext ≠ fPrev := by
+      intro heq
+      have hval : (i.1 + 1) % n = (i.1 + (n - 1)) % n := congrArg Fin.val heq
+      have hmod : (i.1 + 2) % n = i.1 := by
+        calc (i.1 + 2) % n = ((i.1 + 1) % n + 1) % n := by
+              rw [Nat.mod_add_mod, show i.1 + 1 + 1 = i.1 + 2 by omega]
+          _ = ((i.1 + (n - 1)) % n + 1) % n := by rw [hval]
+          _ = (i.1 + n) % n := by
+              rw [Nat.mod_add_mod, show i.1 + (n - 1) + 1 = i.1 + n by omega]
+          _ = i.1 := by rw [Nat.add_mod_right, Nat.mod_eq_of_lt i.isLt]
+      by_cases hi2 : i.1 + 2 < n
+      · rw [Nat.mod_eq_of_lt hi2] at hmod; omega
+      · have hlt : i.1 + 2 - n < n := by omega
+        rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt hlt] at hmod; omega
+    have hfilt : C.neighborFinset i = {fNext, fPrev} := by
+      ext j
+      rw [SimpleGraph.mem_neighborFinset, Finset.mem_insert, Finset.mem_singleton]
+      constructor
+      · intro hadj
+        rcases hadj with h | h
+        · left; exact Fin.ext h.symm
+        · right; apply Fin.ext
+          change j.1 = (i.1 + (n - 1)) % n
+          by_cases hj : j.1 + 1 < n
+          · rw [Nat.mod_eq_of_lt hj] at h
+            have hsum : j.1 + 1 + (n - 1) = n + j.1 := by omega
+            have h' : (i.1 + (n - 1)) % n = (n + j.1) % n := by
+              rw [← h, hsum]
+            rw [h', Nat.add_mod_left, Nat.mod_eq_of_lt j.isLt]
+          · have hj0 : j.1 + 1 = n := by omega
+            rw [hj0, Nat.mod_self] at h
+            have hi0 : i.1 = 0 := h.symm
+            rw [hi0, Nat.zero_add, Nat.mod_eq_of_lt (by omega)]
+            omega
+      · rintro (rfl | rfl)
+        · exact hnext_adj
+        · exact hprev_adj
+    rw [SimpleGraph.degree, hfilt, Finset.card_pair hne]
+  have hnonempty : Nonempty (RegularGraph n 2) := ⟨⟨C, hC_reg⟩⟩
+  have hpow_lt : ∀ A : ℝ, 0 < A → ((2 - 1 : ℕ) : ℝ) ^ (2 * n) < (n : ℝ) ^ A := by
+    intro A hA
+    have hn1 : (1 : ℝ) < (n : ℝ) := by exact_mod_cast (show 1 < n by omega)
+    simpa using Real.one_lt_rpow hn1 hA
+  have hcount : ∀ G : RegularGraph n 2, nonTreeEdgeCount G.1 n 2 = n := by
+    intro G
+    have hreg : G.1.IsRegularOfDegree 2 := (isDRegular_iff G.1 2).mp G.2
+    let leaf : RegularEdgeTreeVert n 2 := (false, ⟨⟨n, Nat.lt_succ_self n⟩, fun _ ↦ 0⟩)
+    let parent : RegularEdgeTreeVert n 2 := (false, ⟨⟨n - 1, by omega⟩, fun _ ↦ 0⟩)
+    have hparent_leaf : isTreeChild parent leaf := by
+      rw [isTreeChild_iff]
+      exact ⟨rfl, by simp [parent, leaf]; omega, fun _ ↦ Fin.ext (by omega)⟩
+    have hleaf_nb : (regularEdgeTree n 2).neighborFinset leaf = {parent} := by
+      ext w
+      rw [SimpleGraph.mem_neighborFinset, Finset.mem_singleton, regularEdgeTree_adj_iff]
+      constructor
+      · intro hadj
+        rcases hadj with ⟨hL, _⟩ | ⟨hR, _⟩ | hchild | hchild
+        · have h0 := congrArg (fun z : RegularEdgeTreeVert n 2 ↦ z.2.1.1) hL
+          rw [regularEdgeTreeLeft_eq] at h0
+          dsimp [leaf] at h0; omega
+        · have hb := congrArg Prod.fst hR
+          rw [regularEdgeTreeRight_eq] at hb
+          dsimp [leaf] at hb
+          exact absurd hb (by decide)
+        · rw [isTreeChild_iff] at hchild
+          rcases hchild with ⟨_, hlen, _⟩
+          have hlt := w.2.1.isLt
+          dsimp [leaf] at hlen; omega
+        · rw [isTreeChild_iff] at hchild
+          rcases hchild with ⟨hside, hlen, _⟩
+          rcases w with ⟨side, ⟨r, hr⟩, f⟩
+          dsimp [leaf] at hside hlen
+          have hr' : r = n - 1 := by omega
+          subst hside hr'
+          have hf : f = fun _ ↦ 0 := funext fun i ↦ Fin.ext (by have := (f i).isLt; omega)
+          simp [parent, hf]
+      · intro hw; subst hw; exact Or.inr (Or.inr (Or.inr hparent_leaf))
+    have hleaf_deg : (regularEdgeTree n 2).degree leaf = 1 := by
+      rw [SimpleGraph.degree, hleaf_nb, Finset.card_singleton]
+    have hed_bound : ∀ a b : Fin n, G.1.Reachable a b → G.1.edist a b ≤ ((n - 1 : ℕ) : ℕ∞) := by
+      intro a b hreach
+      obtain ⟨W⟩ := hreach
+      let P := W.toPath
+      have hnodup : P.1.support.Nodup := P.2.support_nodup
+      have hlen : P.1.support.length ≤ Fintype.card (Fin n) :=
+        hnodup.length_le_card
+      have hsup : P.1.support.length = P.1.length + 1 :=
+        SimpleGraph.Walk.length_support P.1
+      have hwlen : P.1.length ≤ n - 1 := by
+        have hcard : Fintype.card (Fin n) = n := Fintype.card_fin n
+        omega
+      exact (SimpleGraph.edist_le P.1).trans (Nat.cast_le.mpr hwlen)
+    have hnot_tree : ∀ e ∈ G.1.edgeFinset, ¬ isTreeNeighborhood G.1 n 2 e := by
+      intro e he htree
+      rcases e with ⟨u, v⟩
+      have he' : G.1.Adj u v := (SimpleGraph.mem_edgeFinset).mp he
+      rw [isTreeNeighborhood_mk] at htree
+      obtain ⟨φ⟩ := htree
+      let x := φ.symm leaf
+      have hdeg_nb : (edgeNeighborhood G.1 n u v).degree x = 1 := by
+        rw [φ.symm.degree_eq leaf, hleaf_deg]
+      have hclosed : ∀ y : Fin n, G.1.Adj x.1 y → y ∈ edgeNeighborhoodVerts G.1 n u v := by
+        intro y hxy
+        have hxmem : x.1 ∈ edgeNeighborhoodVerts G.1 n u v := x.2
+        rw [mem_edgeNeighborhoodVerts_iff] at hxmem ⊢
+        rcases hxmem with hxu | hxv
+        · left
+          have hreach_ux : G.1.Reachable u x.1 := by
+            rw [G.1.edist_comm] at hxu
+            exact SimpleGraph.reachable_of_edist_ne_top (ne_top_of_le_ne_top (by simp) hxu)
+          have hreach_yu : G.1.Reachable y u := (hreach_ux.trans hxy.reachable).symm
+          exact (hed_bound y u hreach_yu).trans (Nat.cast_le.mpr (by omega))
+        · right
+          have hreach_vx : G.1.Reachable v x.1 := by
+            rw [G.1.edist_comm] at hxv
+            exact SimpleGraph.reachable_of_edist_ne_top (ne_top_of_le_ne_top (by simp) hxv)
+          have hreach_yv : G.1.Reachable y v := (hreach_vx.trans hxy.reachable).symm
+          exact (hed_bound y v hreach_yv).trans (Nat.cast_le.mpr (by omega))
+      have hbij : (edgeNeighborhood G.1 n u v).degree x = G.1.degree x.1 := by
+        rw [SimpleGraph.degree, SimpleGraph.degree]
+        refine Finset.card_nbij (fun y ↦ y.1) ?_ ?_ ?_
+        · intro y hy
+          rw [Finset.mem_coe, SimpleGraph.mem_neighborFinset] at hy ⊢
+          exact hy
+        · intro y₁ _ y₂ _ heq
+          exact Subtype.ext heq
+        · intro y hy
+          rw [Finset.mem_coe, SimpleGraph.mem_neighborFinset] at hy
+          refine ⟨⟨y, hclosed y hy⟩, ?_, rfl⟩
+          rw [Finset.mem_coe, SimpleGraph.mem_neighborFinset]
+          exact hy
+      have hx2 : G.1.degree x.1 = 2 := hreg x.1
+      omega
+    rw [nonTreeEdgeCount_eq_card]
+    have hfilt_eq : (G.1.edgeFinset.filter fun e ↦ ¬ isTreeNeighborhood G.1 n 2 e) =
+        G.1.edgeFinset := by
+      rw [Finset.filter_eq_self]
+      exact hnot_tree
+    rw [hfilt_eq]
+    have h2e := two_mul_card_edgeFinset_of_isRegularOfDegree G.1 hreg
+    omega
+  have hexp : uniformExpect (fun G : RegularGraph n 2 ↦ (nonTreeEdgeCount G.1 n 2 : ℝ)) = n := by
+    have : Nonempty (RegularGraph n 2) := hnonempty
+    rw [uniformExpect_eq]
+    simp_rw [hcount]
+    rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_div_cancel_left₀]
+    exact Nat.cast_ne_zero.mpr (@Fintype.card_pos _ _ hnonempty).ne'
+  have hprob : ∀ B : ℝ, B < 1 →
+      uniformProb (fun G : RegularGraph n 2 ↦ ¬ IsTTypical G.1 n 2 B) = 1 := by
+    intro B hB
+    have hn1 : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast (show 1 ≤ n by omega)
+    have hle : (n : ℝ) ^ B ≤ (n : ℝ) := by
+      simpa using Real.rpow_le_rpow_of_exponent_le hn1 hB.le
+    have hall : ∀ G : RegularGraph n 2, ¬ IsTTypical G.1 n 2 B := by
+      intro G
+      rw [isTTypical_iff, hcount G]
+      exact not_lt_of_ge hle
+    rw [uniformProb_eq, Finset.filter_true_of_mem (fun G _ ↦ hall G), Finset.card_univ, div_self]
+    exact Nat.cast_ne_zero.mpr (@Fintype.card_pos _ _ hnonempty).ne'
+  exact ⟨hnonempty, hpow_lt, hcount, hexp, hprob⟩
 
 end Papers.arxiv_2011_13420
 

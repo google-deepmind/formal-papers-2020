@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jiaqing Jiang, Kun Wang, Xin Wang,
    "Physical Implementability of Linear Maps and Its Application in Error Mitigation",
-   arXiv:2012.10959 (v1), https://arxiv.org/abs/2012.10959v1, DOI:
+   arXiv:2012.10959 (v2), https://arxiv.org/abs/2012.10959v2, DOI:
    https://doi.org/10.22331/q-2021-12-07-600. Original paper copyright (c) 2020 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -20,7 +20,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Base
 Section 3.5 ("Analytic expression for particular linear maps" — amplitude damping and generalized
 amplitude damping channels, Theorem 11, and Lemma 12) of Jiaqing Jiang, Kun Wang, and Xin Wang,
 *"Physical Implementability of Linear Maps and Its Application in Error Mitigation"*
-(`arXiv:2012.10959v1`).
+(`arXiv:2012.10959v2`).
 
 ## Main declarations
 
@@ -66,7 +66,7 @@ amplitude damping channels, Theorem 11, and Lemma 12) of Jiaqing Jiang, Kun Wang
 ## Formalization Notes
 
 - In the proof of Lemma 12 (, Case 2 $N > 1/2$, L1225–1228 of
-  `arXiv:2012.10959v1`), the printed dual variable
+  `arXiv:2012.10959v2`), the printed dual variable
   $N_A = \begin{bmatrix} 1 & 1 \\ 1 & 0 \end{bmatrix}$ violates the positive-semidefiniteness
   constraint $M_{AB} + N_A \otimes I_B \ge 0$ of `eq:r-SDP-Dual` (refuted in
   `not_posSemidef_gad_case2_source_dual_slack` and `not_isDualSDPFeasible_gad_case2_source_dual`).
@@ -1118,7 +1118,7 @@ def gadCase2N : Matrix (Fin 2) (Fin 2) ℂ :=
 theorem gadCase2N_def :
     gadCase2N = !![(1 : ℂ), -1; -1, 0] := by rfl
 
-/-- **Source proof-step counterexample** (Lemma 12, Case 2, L1225–1228 of `arXiv:2012.10959v1`):
+/-- **Source proof-step counterexample** (Lemma 12, Case 2, L1225–1228 of `arXiv:2012.10959v2`):
 with the printed matrix $N_A = \begin{bmatrix} 1 & 1 \\ 1 & 0 \end{bmatrix}$, the dual slack matrix
 $M_{AB} + N_A \otimes I_B$ is not positive semidefinite (for $v = (0, 1, 0, -1)$,
 $v^\dagger (M_{AB} + N_A \otimes I_B) v = -4 < 0$). -/

@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2003.12637v2`
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Collaborative Beamforming Under Localization Errors: A Discrete Optimization Approach* by Erfaun Noorani, Yagiz Savas, Alec Koppel, John Baras, Ufuk Topcu, and Brian M. Sadler (`arXiv:2003.12637v2`).
 
 ## Source & Attribution

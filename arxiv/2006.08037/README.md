@@ -1,18 +1,20 @@
 # Recursive Two-Step Lookahead Expected Payoff for Time-Dependent Bayesian Optimization
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record mathematical and notational discrepancies observed in the compiled TeX source
 `neurips_2020.tex` (up to `\end{document}` on line 1294) of
 S. Ashwin Renganathan, Jeffrey Larson, and Stefan Wild, *Recursive Two-Step Lookahead Expected
-Payoff for Time-Dependent Bayesian Optimization* (`arXiv:2006.08037v1`, submitted 2020-06-14, CC BY
+Payoff for Time-Dependent Bayesian Optimization* (`arXiv:2006.08037v2`, submitted 2020-06-14, CC BY
 4.0). Where a discrepancy affects a mathematical identity or theorem statement, a formal
 counterexample is verified in `Papers/arxiv_2006_08037/ErrataAndExamples.lean` under standard Lean
 axioms.
 
 ### 1. Matrix-Inverse Derivative Sign and Missing Observation Vector (Eq. 10 and Supplementary Eq. 23)
 
-- **Location**: `arXiv:2006.08037v1`, `neurips_2020.tex`, Section 2, Eq. (10)
+- **Location**: `arXiv:2006.08037v2`, `neurips_2020.tex`, Section 2, Eq. (10)
   (lines 592–599) and Supplementary Material, Eq. (23) (lines 1186–1190).
 - **Compiled text**: After writing
   $g^*(\mathbf{x}_{j+1}, T) = \mathbf{k}_{j+1}^\top \mathbf{K}_{j+1}^{-1} \mathbf{y}_{j+1}$
@@ -37,7 +39,7 @@ axioms.
 
 ### 2. Missing Gradient Operator in Monte Carlo Gradient Estimator (Eq. 12)
 
-- **Location**: `arXiv:2006.08037v1`, `neurips_2020.tex`, Section 2, Eq. (12)
+- **Location**: `arXiv:2006.08037v2`, `neurips_2020.tex`, Section 2, Eq. (12)
   (lines 610–616).
 - **Compiled text**: Eq. (12) writes
   $$\nabla \alpha_{2\mathrm{LEY}}(\mathbf{x}_{j+1}) = \mathbb{E}_j\left[\nabla g^*(\mathbf{x}_{j+1}, T)\right] \approx \frac{1}{M} \sum_{i=1}^M g^*(\mathbf{x}_{j+1}, T) \mid y_{j+1}^i$$
@@ -59,7 +61,7 @@ axioms.
 
 ### 3. Theorem 3.1 (and Supplementary Theorem 5.1) Hypotheses and Candidate-Dependent Predictive Density
 
-- **Location**: `arXiv:2006.08037v1`, `neurips_2020.tex`, Section 3, Theorem 3.1
+- **Location**: `arXiv:2006.08037v2`, `neurips_2020.tex`, Section 3, Theorem 3.1
   (lines 717–735) and Supplementary Material, Theorem 5.1 and Proof of Theorem 3.1
   (lines 1142–1194).
 - **Discrepancies**:
@@ -103,7 +105,7 @@ axioms.
 
 ### 4. Expected Improvement Closed Form ($\Phi$ / $\phi$ Swap, Supplementary Eq. 16)
 
-- **Location**: `arXiv:2006.08037v1`, `neurips_2020.tex`, Supplementary Material, Expected
+- **Location**: `arXiv:2006.08037v2`, `neurips_2020.tex`, Supplementary Material, Expected
   Improvement subsection, Eq. (16) (lines 1036–1038), and the preceding derivation in lines
   1014–1031.
 - **Compiled text**: Eq. (16) writes
@@ -122,7 +124,7 @@ axioms.
     $(\mu, \sigma, \xi) = (0, 1, 0)$ the printed Eq. (16) yields $1/2$, whereas the true Expected
     Improvement equals $(2\pi)^{-1/2} \ne 1/2$.
 
-### 5. Minor Notational Typos in Compiled TeX (`arXiv:2006.08037v1`)
+### 5. Minor Notational Typos in Compiled TeX (`arXiv:2006.08037v2`)
 
 - **Three-step lookahead integral indices (Section 2, Eq. 5, lines 525–531)**: The outer integral is
   written over $y_{q-2}$ while the differential at the end of line 529 is $d\mathbf{x}_{q-1}\,
@@ -143,14 +145,14 @@ axioms.
 - **Title**: *Recursive Two-Step Lookahead Expected Payoff for Time-Dependent Bayesian Optimization*
 - **Author(s)**: S. Ashwin Renganathan, Jeffrey Larson, Stefan Wild
 - **Copyright**: Copyright © 2020 S. Ashwin Renganathan, Jeffrey Larson, Stefan Wild (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2006.08037 (`arXiv:2006.08037v1`); arXiv math.OC (2020)
+- **Source**: https://arxiv.org/abs/2006.08037 (`arXiv:2006.08037v2`); arXiv math.OC (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope & Verification Status
 
-- **Source version**: Compiled TeX `neurips_2020.tex` (`arXiv:2006.08037v1`, submitted 2020-06-14; stops at `\end{document}` on line 1294).
+- **Source version**: Compiled TeX `neurips_2020.tex` (`arXiv:2006.08037v2`, submitted 2020-06-14; stops at `\end{document}` on line 1294).
 - **Axioms**: Every theorem, lemma, and counterexample across all 11 modules is proved with zero `sorry`s under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero external `megatheorem` axioms.
 - **Namespace & carriers**: All declarations live inside `namespace Papers.arxiv_2006_08037`, built directly on canonical `Mathlib`, `TauCeti`, and `PaperLib` carriers (`Matrix.PosDef`, `ProbabilityTheory.gaussianReal`, `MeasureTheory.integral`, `ProbabilityTheory.variance`, `ProbabilityTheory.estimatorBias`, `ProbabilityTheory.meanSquaredError`, `PaperLib.Probability.MonteCarlo.Multilevel.Basic`, `PaperLib.Statistics.Bayesian.ExpectedImprovement`, `PaperLib.Statistics.Bayesian.OrdinaryKriging`, `PaperLib.Statistics.Bayesian.UniversalKriging`).
 - **Joint intended-domain non-vacuity**: `ConcreteGPModel.lean` (`demoGP_joint_main_theorems`) instantiates the reparameterization gradient interchange theorem, the score-function decomposition theorem, the $1/M$ Monte Carlo gradient MSE theorem, and the recursive `r2LEY` algorithm specification simultaneously on a concrete non-degenerate two-observation spatiotemporal Gaussian process.

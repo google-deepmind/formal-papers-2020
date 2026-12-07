@@ -1,7 +1,9 @@
-# Formalization of *A general class of $C^1$ smooth rational splines: Application to construction of exact ellipses and ellipsoids* (`arXiv:2012.03229v2`)
+# Formalization of *A general class of $C^1$ smooth rational splines: Application to construction of exact ellipses and ellipsoids* (`arXiv:2012.03229v1`)
+
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Hendrik Speleers and Deepesh Toshniwal, *A general class of $C^1$ smooth
-rational splines: Application to construction of exact ellipses and ellipsoids* (`arXiv:2012.03229v2`,
+rational splines: Application to construction of exact ellipses and ellipsoids* (`arXiv:2012.03229v1`,
 initial version `2020-12-06`; compiled bundle `main_rev.tex` / `sections_2col_rev/`). All paper
 declarations reside inside `namespace Papers.arxiv_2012_03229` and are proved under **standard
 Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s.
@@ -11,7 +13,7 @@ Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s.
 - **Title**: *A general class of $C^1$ smooth rational splines: Application to construction of exact ellipses and ellipsoids*
 - **Author(s)**: Hendrik Speleers, Deepesh Toshniwal
 - **Copyright**: Copyright © 2020 Hendrik Speleers, Deepesh Toshniwal (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.03229 (`arXiv:2012.03229v2`, initial v1 dated `2020-12-06`); arXiv math.NA
+- **Source**: https://arxiv.org/abs/2012.03229 (`arXiv:2012.03229v1`, initial v1 dated `2020-12-06`); arXiv math.NA
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -96,13 +98,13 @@ Built cleanly with zero `sorry`s and standard Lean axioms (`propext`, `Classical
 
 This section documents mathematical discrepancies identified in Hendrik Speleers and Deepesh
 Toshniwal, *A general class of $C^1$ smooth rational splines: Application to construction of exact
-ellipses and ellipsoids* (`arXiv:2012.03229v2`, initial version `2020-12-06`), referencing the
+ellipses and ellipsoids* (`arXiv:2012.03229v1`, initial version `2020-12-06`), referencing the
 compiled LaTeX source bundle in `arXiv:2012.03229`. Each item below is a
 repairable discrepancy with a formalized genuine-carrier counterexample, an exact repaired
 statement, and verified downstream theorems under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`).
 
-### 1. Duplicate Row Index in Reduced Polar Right Inverse $\bar{\mathbf{D}}$ (`sections_2col_rev/conics_3d.tex:404`, `arXiv:2012.03229v2`)
+### 1. Duplicate Row Index in Reduced Polar Right Inverse $\bar{\mathbf{D}}$ (`sections_2col_rev/conics_3d.tex:404`, `arXiv:2012.03229v1`)
 
 - **Source statement**: In the definition of the sparse right inverse
   $\bar{\mathbf{D}} \in \mathbb{R}^{2n^s \times 3}$ of $\bar{\mathbf{E}}$ (Section 3.3), row
@@ -126,7 +128,7 @@ statement, and verified downstream theorems under standard Lean axioms (`propext
   `Papers.arxiv_2012_03229.polarDouble_refinement` hold unconditionally whenever
   $\sin(\theta_\kappa - \theta_\iota) \neq 0$ (`Papers/arxiv_2012_03229/PolarRefinement.lean`).
 
-### 2. Missing Constant Factor $\sqrt{3}/18$ in $\det(\bar{\mathbf{M}})$ (`sections_2col_rev/conics_3d.tex:435`, Remark 3.7 / `rmk:choice-D`, `arXiv:2012.03229v2`)
+### 2. Missing Constant Factor $\sqrt{3}/18$ in $\det(\bar{\mathbf{M}})$ (`sections_2col_rev/conics_3d.tex:435`, Remark 3.7 / `rmk:choice-D`, `arXiv:2012.03229v1`)
 
 - **Source statement**: Remark 3.7 (`rmk:choice-D`) writes
   $\det(\bar{\mathbf{M}}) = \sin(\theta_\kappa - \theta_\iota) \ge 0.86$ for the optimal choice
@@ -149,7 +151,7 @@ statement, and verified downstream theorems under standard Lean axioms (`propext
   prove that the optimal choice still guarantees non-singularity and uniform invertibility
   (`Papers/arxiv_2012_03229/PolarRefinement.lean`).
 
-### 3. Unconditional Polar-Map Orientation and Pushforward Regularity (`sections_2col_rev/conics_3d.tex:157-159, 263-265`, Remark 3.1 / `rmk:polar-local` and Theorem 3.2 / `thm:polar_properties`, `arXiv:2012.03229v2`)
+### 3. Unconditional Polar-Map Orientation and Pushforward Regularity (`sections_2col_rev/conics_3d.tex:157-159, 263-265`, Remark 3.1 / `rmk:polar-local` and Theorem 3.2 / `thm:polar_properties`, `arXiv:2012.03229v1`)
 
 - **Source statement**: Remark 3.1 (`rmk:polar-local`, `conics_3d.tex:157-159`) states literally
   that the choices of $\theta_i, \rho_j, \hat{\theta}_i, \hat{\rho}_j$ ensure that the polar maps

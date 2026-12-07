@@ -109,7 +109,7 @@ Read against `main.tex` (arXiv:2006.06782v4):
   `gradient_convexConj_add_const`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -125,7 +125,7 @@ section BregmanCore
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- Bregman divergence `D_ψ(x, y) = ψ(x) - ψ(y) - Dψ(y)(x - y)` (eq. (2.2) of `main.tex`). -/
-def bregmanDivergence (ψ : E → ℝ) (x y : E) : ℝ :=
+@[expose] def bregmanDivergence (ψ : E → ℝ) (x y : E) : ℝ :=
   ψ x - ψ y - (fderiv ℝ ψ y) (x - y)
 
 /-- Defining formula for `bregmanDivergence`. -/
@@ -153,30 +153,14 @@ theorem bregmanDivergence_add {ψ φ : E → ℝ} {y : E}
   simp only [bregmanDivergence_def, fderiv_fun_add hψ hφ, FunLike.coe_add, Pi.add_apply]
   ring
 
-/-- Scalar homogeneity of `bregmanDivergence` in the potential. -/
-theorem bregmanDivergence_const_mul (c : ℝ) (ψ : E → ℝ) (x y : E) :
+/-- Scalar homogeneity of `bregmanDivergence` in the potential when differentiable at `y`. -/
+theorem bregmanDivergence_const_mul {ψ : E → ℝ} {y : E} (hψ : DifferentiableAt ℝ ψ y)
+    (c : ℝ) (x : E) :
     bregmanDivergence (fun z ↦ c * ψ z) x y = c * bregmanDivergence ψ x y := by
-  by_cases hc : c = 0
-  · subst hc
-    have h0 : HasFDerivAt (fun _ : E ↦ (0 : ℝ)) (0 : E →L[ℝ] ℝ) y :=
-      hasFDerivAt_const (𝕜 := ℝ) (0 : ℝ) y
-    have hfun : (fun z ↦ (0 : ℝ) * ψ z) = fun _ ↦ (0 : ℝ) := by ext z; simp
-    rw [hfun, bregmanDivergence_eq_of_hasFDerivAt h0]
-    simp
-  · by_cases hd : DifferentiableAt ℝ ψ y
-    · have hfd : HasFDerivAt (fun z ↦ c * ψ z) (c • fderiv ℝ ψ y) y := hd.hasFDerivAt.const_mul c
-      rw [bregmanDivergence_eq_of_hasFDerivAt hfd, bregmanDivergence_def]
-      simp only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
-      ring
-    · have hnd : ¬ DifferentiableAt ℝ (fun z ↦ c * ψ z) y := by
-        intro hcd
-        have hψ' : DifferentiableAt ℝ (fun z ↦ c⁻¹ * (c * ψ z)) y := hcd.const_mul c⁻¹
-        have heq : (fun z ↦ c⁻¹ * (c * ψ z)) = ψ := by ext z; field_simp [hc]
-        exact hd (heq ▸ hψ')
-      rw [bregmanDivergence_def, bregmanDivergence_def,
-        fderiv_zero_of_not_differentiableAt hd, fderiv_zero_of_not_differentiableAt hnd]
-      simp
-      ring
+  have hfd : HasFDerivAt (fun z ↦ c * ψ z) (c • fderiv ℝ ψ y) y := hψ.hasFDerivAt.const_mul c
+  rw [bregmanDivergence_eq_of_hasFDerivAt hfd, bregmanDivergence_def]
+  simp only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
+  ring
 
 /-- First-order supporting-hyperplane inequality for a globally convex differentiable function on a
 real normed space: `0 ≤ bregmanDivergence ψ x y`. -/
@@ -248,7 +232,7 @@ theorem bregmanDivergence_add_smul {ψ φ : E → ℝ} {y : E}
     (hψ : DifferentiableAt ℝ ψ y) (hφ : DifferentiableAt ℝ φ y) (a : ℝ) (x : E) :
     bregmanDivergence (fun z ↦ ψ z + a * φ z) x y =
       bregmanDivergence ψ x y + a * bregmanDivergence φ x y := by
-  rw [bregmanDivergence_add hψ (hφ.const_mul a), bregmanDivergence_const_mul]
+  rw [bregmanDivergence_add hψ (hφ.const_mul a), bregmanDivergence_const_mul hφ]
 
 /-- An `m`-strongly convex function with `0 ≤ m` is convex. -/
 theorem strongConvexOn_convexOn {m : ℝ} {f : E → ℝ}
@@ -300,7 +284,7 @@ theorem strongConvexOn_quad_lower_bound {m : ℝ} {f : E → ℝ} {g : E → E}
     (x y : E) : f x + inner ℝ (g x) (y - x) + m / 2 * ‖y - x‖ ^ 2 ≤ f y :=
   hf.add_inner_add_half_le_of_hasFDerivAt (hd x) y
 
-/-- Strong monotonicity of the gradient (`Lemma 2.1(b)`):
+/-- Strong monotonicity of the gradient (`Lemma 2.1(b)`, `main.tex` lines 293–301):
 `m * ‖x - y‖ ^ 2 ≤ ⟪g x - g y, x - y⟫_ℝ`. -/
 theorem strongConvexOn_inner_grad_sub_ge {m : ℝ} {f : E → ℝ} {g : E → E}
     (hf : StrongConvexOn Set.univ m f) (hd : ∀ z : E, HasFDerivAt f (innerSL ℝ (g z)) z)
@@ -312,8 +296,8 @@ theorem strongConvexOn_inner_grad_sub_ge {m : ℝ} {f : E → ℝ} {g : E → E}
     rw [inner_sub_left, show y - x = -(x - y) by abel, inner_neg_right]; ring
   linarith
 
-/-- Gradient norm coercivity lower bound `m * ‖x - y‖ ≤ ‖g x - g y‖` for an `m`-strongly convex
-differentiable function. -/
+/-- Gradient norm coercivity lower bound (`Lemma 2.1(c)`, `main.tex` lines 293–301):
+`m * ‖x - y‖ ≤ ‖g x - g y‖` for an `m`-strongly convex differentiable function. -/
 theorem strongConvexOn_norm_grad_sub_ge {m : ℝ} {f : E → ℝ} {g : E → E}
     (hf : StrongConvexOn Set.univ m f) (hd : ∀ z : E, HasFDerivAt f (innerSL ℝ (g z)) z)
     (x y : E) : m * ‖x - y‖ ≤ ‖g x - g y‖ := by
@@ -326,7 +310,7 @@ theorem strongConvexOn_norm_grad_sub_ge {m : ℝ} {f : E → ℝ} {g : E → E}
     exact le_of_mul_le_mul_right hmul hpos
 
 /-- Upper bound on the Bregman divergence of an `m`-strongly convex differentiable potential
-(`0 < m`) by the squared gradient difference (`Lemma 2.1(c)`):
+(`0 < m`) by the squared gradient difference (`Lemma 2.1(a)`):
 `bregmanDivergence f y x ≤ ‖g y - g x‖ ^ 2 / (2 * m)`. -/
 theorem bregmanDivergence_le_norm_grad_sub_sq_div {m : ℝ} {f : E → ℝ} {g : E → E}
     (hm : 0 < m) (hf : StrongConvexOn Set.univ m f)
@@ -343,7 +327,8 @@ theorem bregmanDivergence_le_norm_grad_sub_sq_div {m : ℝ} {f : E → ℝ} {g :
   exact hstep.trans (inner_sub_half_mul_norm_sq_le_div hm (g y - g x) (y - x))
 
 /-- Quadratic gradient-norm upper bound for an `m`-strongly convex differentiable potential
-(`0 < m`, `Lemma 2.1(c)`): `f y ≤ f x + ⟪g x, y - x⟫_ℝ + (1 / (2 * m)) * ‖g y - g x‖ ^ 2`. -/
+(`0 < m`, `Lemma 2.1(a)`, `main.tex` lines 293–301):
+`f y ≤ f x + ⟪g x, y - x⟫_ℝ + (1 / (2 * m)) * ‖g y - g x‖ ^ 2`. -/
 theorem strongConvexOn_quad_grad_upper_bound {m : ℝ} {f : E → ℝ} {g : E → E}
     (hm : 0 < m) (hf : StrongConvexOn Set.univ m f)
     (hd : ∀ z : E, HasFDerivAt f (innerSL ℝ (g z)) z) (x y : E) :
@@ -552,7 +537,8 @@ section SmoothnessEquivalence
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-- Three-way equivalence (`List.TFAE`) for a globally convex differentiable potential `f : E → ℝ`
-with gradient field `g : E → E` and smoothness parameter `0 < L` (`Lemma 2.2`):
+with gradient field `g : E → E` and smoothness parameter `0 < L`
+(`Lemma 2.2`, `main.tex` lines 303–312):
 1. Global `L`-Lipschitz gradient: `∀ x y, ‖g x - g y‖ ≤ L * ‖x - y‖`.
 2. Quadratic Taylor upper bound: `∀ x y, f y ≤ f x + ⟪g x, y - x⟫_ℝ + (L / 2) * ‖y - x‖ ^ 2`.
 3. Bregman gradient-norm lower bound:
@@ -606,7 +592,7 @@ theorem bregmanDivergence_eq_inner {ψ : E → ℝ} {gψ : E → E} {y : E}
 /-- Real-valued Legendre–Fenchel conjugate
 `convexConj ψ z = (TauCeti.fenchelConjugate (innerₗ E) (fun x ↦ (ψ x : EReal)) z).toReal`
 of a potential `ψ : E → ℝ` on a real inner product space `E`. -/
-def convexConj (ψ : E → ℝ) (z : E) : ℝ :=
+@[expose] def convexConj (ψ : E → ℝ) (z : E) : ℝ :=
   (TauCeti.fenchelConjugate (innerₗ E) (fun x ↦ (ψ x : EReal)) z).toReal
 /-- Function-level defining formula for `convexConj`. -/
 theorem convexConj_def (ψ : E → ℝ) :
@@ -923,8 +909,9 @@ theorem convexConj_eq_inner_gradient_sub {m : ℝ} {ψ : E → ℝ} {gψ : E →
   obtain ⟨xHat, -, -, hxVal, hxFDeriv, -⟩ := exists_hasFDerivAt_and_grad_eq_convexConj hm hψ hd
   rw [(hasGradientAt_iff_hasFDerivAt_innerSL.mpr (hxFDeriv z)).gradient]
   exact hxVal z
-/-- Forward Legendre gradient inversion (`Lemma 2.3(a)`): `gradient (convexConj ψ) (gψ x) = x`
-for any `m`-strongly convex differentiable potential `ψ : E → ℝ` (`0 < m`) on a Hilbert space. -/
+/-- Forward Legendre gradient inversion (`Lemma 2.3(a)`, `main.tex` lines 326–336):
+`gradient (convexConj ψ) (gψ x) = x` for any `m`-strongly convex differentiable potential
+`ψ : E → ℝ` (`0 < m`) on a Hilbert space. -/
 theorem gradient_convexConj_apply_grad {m : ℝ} {ψ : E → ℝ} {gψ : E → E}
     (hm : 0 < m) (hψ : StrongConvexOn Set.univ m ψ)
     (hd : ∀ u : E, HasFDerivAt ψ (innerSL ℝ (gψ u)) u) (x : E) :
@@ -933,8 +920,9 @@ theorem gradient_convexConj_apply_grad {m : ℝ} {ψ : E → ℝ} {gψ : E → E
     (isMaxOn_inner_sub_iff_grad_eq hm.le hψ hd (gψ x) x).mpr rfl
   exact ((isMaxOn_inner_sub_iff_eq_gradient_convexConj hm hψ hd (gψ x) x).mp hmax).symm
 
-/-- Reverse Legendre gradient inversion (`Lemma 2.3(a)`): `gψ (gradient (convexConj ψ) z) = z`
-for any `m`-strongly convex differentiable potential `ψ : E → ℝ` (`0 < m`) on a Hilbert space. -/
+/-- Reverse Legendre gradient inversion (`Lemma 2.3(a)`, `main.tex` lines 326–336):
+`gψ (gradient (convexConj ψ) z) = z` for any `m`-strongly convex differentiable potential
+`ψ : E → ℝ` (`0 < m`) on a Hilbert space. -/
 theorem grad_apply_gradient_convexConj {m : ℝ} {ψ : E → ℝ} {gψ : E → E}
     (hm : 0 < m) (hψ : StrongConvexOn Set.univ m ψ)
     (hd : ∀ u : E, HasFDerivAt ψ (innerSL ℝ (gψ u)) u) (z : E) :
@@ -942,8 +930,8 @@ theorem grad_apply_gradient_convexConj {m : ℝ} {ψ : E → ℝ} {gψ : E → E
   (isMaxOn_inner_sub_iff_grad_eq hm.le hψ hd z (gradient (convexConj ψ) z)).mp
     (isMaxOn_inner_sub_gradient_convexConj hm hψ hd z)
 
-/-- Dual argmax characterization (`Lemma 2.3(a)`): `gψ x` globally maximizes
-`z ↦ ⟪z, x⟫_ℝ - convexConj ψ z` on `Set.univ`. -/
+/-- Dual argmax characterization (`Lemma 2.3(a)`, `main.tex` lines 326–336): `gψ x` globally
+maximizes `z ↦ ⟪z, x⟫_ℝ - convexConj ψ z` on `Set.univ`. -/
 theorem isMaxOn_inner_sub_convexConj_grad {m : ℝ} {ψ : E → ℝ} {gψ : E → E}
     (hm : 0 < m) (hψ : StrongConvexOn Set.univ m ψ)
     (hd : ∀ u : E, HasFDerivAt ψ (innerSL ℝ (gψ u)) u) (x : E) :
@@ -958,9 +946,9 @@ theorem isMaxOn_inner_sub_convexConj_grad {m : ℝ} {ψ : E → ℝ} {gψ : E �
     exact hgreatest.2 ⟨x, mem_univ x, rfl⟩
   linarith
 
-/-- Bregman divergence duality on a Hilbert space (`Lemma 2.3(b)`): for an `m`-strongly convex
-differentiable potential `ψ : E → ℝ` (`0 < m`) with gradient field `gψ`,
-`bregmanDivergence ψ x y = bregmanDivergence (convexConj ψ) (gψ y) (gψ x)`. -/
+/-- Bregman divergence duality on a Hilbert space (`Lemma 2.3(b)`, `main.tex` lines 326–336):
+for an `m`-strongly convex differentiable potential `ψ : E → ℝ` (`0 < m`) with gradient field
+`gψ`, `bregmanDivergence ψ x y = bregmanDivergence (convexConj ψ) (gψ y) (gψ x)`. -/
 theorem bregmanDivergence_eq_bregmanDivergence_convexConj {m : ℝ} {ψ : E → ℝ} {gψ : E → E}
     (hm : 0 < m) (hψ : StrongConvexOn Set.univ m ψ)
     (hd : ∀ u : E, HasFDerivAt ψ (innerSL ℝ (gψ u)) u) (x y : E) :
@@ -1000,7 +988,7 @@ section NormedGroupDefs
 variable {E : Type*} [NormedAddCommGroup E]
 /-- Weighted quadratic regularizer `(A / 2) * ‖x - x0‖ ^ 2` anchored at `x0 : E` with weight
 `A : ℝ`. -/
-def adaQuadReg (A : ℝ) (x0 x : E) : ℝ := (A / 2) * ‖x - x0‖ ^ 2
+@[expose] def adaQuadReg (A : ℝ) (x0 x : E) : ℝ := (A / 2) * ‖x - x0‖ ^ 2
 /-- Function-level defining formula for `adaQuadReg`. -/
 theorem adaQuadReg_def (A : ℝ) (x0 : E) : adaQuadReg A x0 = fun x ↦ (A / 2) * ‖x - x0‖ ^ 2 := rfl
 /-- Pointwise evaluation formula for `adaQuadReg`. -/
@@ -1011,14 +999,14 @@ end NormedGroupDefs
 section NormedDefs
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-- Gradient field `A • (x - x0)` of `adaQuadReg A x0`. -/
-def adaQuadRegGrad (A : ℝ) (x0 x : E) : E := A • (x - x0)
+@[expose] def adaQuadRegGrad (A : ℝ) (x0 x : E) : E := A • (x - x0)
 /-- Function-level defining formula for `adaQuadRegGrad`. -/
 theorem adaQuadRegGrad_def (A : ℝ) (x0 : E) : adaQuadRegGrad A x0 = fun x ↦ A • (x - x0) := rfl
 /-- Pointwise evaluation formula for `adaQuadRegGrad`. -/
 @[simp, grind =]
 theorem adaQuadRegGrad_apply (A : ℝ) (x0 x : E) : adaQuadRegGrad A x0 x = A • (x - x0) := rfl
 /-- Closed-form conjugate gradient `x0 + A⁻¹ • z` of `adaQuadConj A x0`. -/
-def adaQuadConjGrad (A : ℝ) (x0 z : E) : E := x0 + A⁻¹ • z
+@[expose] def adaQuadConjGrad (A : ℝ) (x0 z : E) : E := x0 + A⁻¹ • z
 /-- Function-level defining formula for `adaQuadConjGrad`. -/
 theorem adaQuadConjGrad_def (A : ℝ) (x0 : E) : adaQuadConjGrad A x0 = fun z ↦ x0 + A⁻¹ • z := rfl
 /-- Pointwise evaluation formula for `adaQuadConjGrad`. -/
@@ -1042,7 +1030,7 @@ section InnerProductProps
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 /-- Closed-form convex conjugate `⟪z, x0⟫_ℝ + ‖z‖ ^ 2 / (2 * A)` of `adaQuadReg A x0`
 for `0 < A`. -/
-def adaQuadConj (A : ℝ) (x0 z : E) : ℝ := inner ℝ z x0 + ‖z‖ ^ 2 / (2 * A)
+@[expose] def adaQuadConj (A : ℝ) (x0 z : E) : ℝ := inner ℝ z x0 + ‖z‖ ^ 2 / (2 * A)
 /-- Function-level defining formula for `adaQuadConj`. -/
 theorem adaQuadConj_def (A : ℝ) (x0 : E) :
     adaQuadConj A x0 = fun z ↦ inner ℝ z x0 + ‖z‖ ^ 2 / (2 * A) := rfl
@@ -1051,7 +1039,8 @@ theorem adaQuadConj_def (A : ℝ) (x0 : E) :
 theorem adaQuadConj_apply (A : ℝ) (x0 z : E) :
     adaQuadConj A x0 z = inner ℝ z x0 + ‖z‖ ^ 2 / (2 * A) := rfl
 /-- Dual-averaging primal objective `⟪-z, x - x0⟫_ℝ + (A / 2) * ‖x - x0‖ ^ 2`. -/
-def adaPrimalObj (A : ℝ) (x0 z x : E) : ℝ := inner ℝ (-z) (x - x0) + (A / 2) * ‖x - x0‖ ^ 2
+@[expose] def adaPrimalObj (A : ℝ) (x0 z x : E) : ℝ :=
+  inner ℝ (-z) (x - x0) + (A / 2) * ‖x - x0‖ ^ 2
 /-- Function-level defining formula for `adaPrimalObj`. -/
 theorem adaPrimalObj_def (A : ℝ) (x0 z : E) :
     adaPrimalObj A x0 z = fun x ↦ inner ℝ (-z) (x - x0) + (A / 2) * ‖x - x0‖ ^ 2 := rfl

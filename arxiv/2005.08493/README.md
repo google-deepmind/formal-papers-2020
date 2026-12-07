@@ -1,8 +1,10 @@
 # Formalization of *$X^*$ with weak* uniform Kadec-Klee property has Property($K^*$)*
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Title**: *$X^*$ with weak* uniform Kadec-Klee property has Property($K^*$)*
 - **Author**: Tim Dalby
-- **E-print**: `arXiv:2005.08493` (<https://arxiv.org/abs/2005.08493>, submitted 2020-05-18, updated 2020-06-08)
+- **E-print**: `arXiv:2005.08493v2` (<https://arxiv.org/abs/2005.08493>, submitted 2020-05-18, updated 2020-06-08)
 - **Namespace**: `Papers.arxiv_2005_08493`
 - **Library target**: `Papers_arxiv_2005_08493`
 - **Axioms**: Standard Lean axioms only (`propext`, `Classical.choice`, `Quot.sound`); zero `sorry`s.

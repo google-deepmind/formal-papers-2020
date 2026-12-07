@@ -29,7 +29,7 @@ import TauCeti.NumberTheory.Padics.RingHoms
 
 This module formalizes Section 4 of Alexander Varchenko, *Determinant of
 $\mathbb{F}_p$-hypergeometric solutions under ample reduction*
-(`main.tex`, `arXiv:2010.11275v1`) under standard Lean axioms.
+(`main.tex`, `arXiv:2010.11275v2`) under standard Lean axioms.
 
 ## Main declarations
 
@@ -81,16 +81,16 @@ $\mathbb{F}_p$-hypergeometric solutions under ample reduction*
 
 ## Formalization notes
 
-- In Eq. (4.3) (`arXiv:2010.11275v1`, Section 4.1, line 1098), the numerator displays
+- In Eq. (4.3) (`arXiv:2010.11275v2`, Section 4.1, line 1098), the numerator displays
   $\Gamma(-m_1/q + 1)\Gamma(-m_1/q + 1)$ with $m_1$ repeated; the intended second factor is
   $\Gamma(-m_2/q + 1)$ (matching Eq. (4.5) immediately below), formalized in
   `complex_kz_two_solution_beta` with prime-$q$ counterexample at $q = 5, m = (1, 3)$ in
   `complex_kz_two_solution_paper_typo_counterexample`.
-- In Section 4.2 (`arXiv:2010.11275v1`, line 1155), the text deduces
+- In Section 4.2 (`arXiv:2010.11275v2`, line 1155), the text deduces
   $\Gamma_p(x+1) = (-1)^x (x!)_p$ for positive integers $x$, whereas $\Gamma_p(x)$ has $(-1)^x$
   so $\Gamma_p(x+1) = (-1)^{x+1} (x!)_p$ for $0 < x < p$ (disproved in $\mathbb{Z}_3$ at
   $x = 1$ by `moritaGamma_succ_paper_sign_counterexample`).
-- In Section 4.2 (`arXiv:2010.11275v1`, line 1178), after extending $\Gamma_{\mathbb{F}_p}$ to
+- In Section 4.2 (`arXiv:2010.11275v2`, line 1178), after extending $\Gamma_{\mathbb{F}_p}$ to
   $\mathbb{Z}$ by $p$-periodicity, the display asserts
   $\Gamma_{\mathbb{F}_p}(x)\Gamma_{\mathbb{F}_p}(1-x) = (-1)^x$ for all $x \in \mathbb{Z}$. This
   fails when $p \mid x$ with $x$ even (since $\Gamma_{\mathbb{F}_p}(0)\Gamma_{\mathbb{F}_p}(1) =
@@ -98,7 +98,7 @@ $\mathbb{F}_p$-hypergeometric solutions under ample reduction*
   whereas $(-1)^x$ changes sign under $x \mapsto x + p$); repaired in `fpGamma_mul_one_sub_general`
   and `fpGamma_mul_one_sub` and disproved at $p = 3$ ($x = 0, 4, -1$) in
   `fpGamma_mul_one_sub_paper_counterexample`.
-- In Lemma 4.2 (Eq. (4.6), `arXiv:2010.11275v1`, Section 4.2), for an odd prime $p$
+- In Lemma 4.2 (Eq. (4.6), `arXiv:2010.11275v2`, Section 4.2), for an odd prime $p$
   and $0 < A, B < p$ with $p \le A + B$, $\Gamma_{\mathbb{F}_p}(A+1) = (-1)^{A+1} A!$,
   $\Gamma_{\mathbb{F}_p}(B+1) = (-1)^{B+1} B!$, and
   $\Gamma_{\mathbb{F}_p}(A+B-p+1) = (-1)^{A+B-p+1}(A+B-p)!$, so
@@ -106,7 +106,7 @@ $\mathbb{F}_p$-hypergeometric solutions under ample reduction*
   (-1)^{p+1} A! B!/(A+B-p)! = + A! B!/(A+B-p)!$. Thus the prefactor before the
   $\Gamma_{\mathbb{F}_p}$-quotient in Eq. (4.6) is $(-1)^{A+1}$ rather than $(-1)^A$
   (counterexample at $p = 3, A = 2, B = 2$ in `lem_ga_paper_sign_counterexample`).
-- In Theorem 4.3 (Eq. (4.9), `arXiv:2010.11275v1`, Section 4.3), propagating
+- In Theorem 4.3 (Eq. (4.9), `arXiv:2010.11275v2`, Section 4.3), propagating
   the sign from Lemma 4.2 replaces $(-1)^{M_2}$ by $(-1)^{M_2+1}$ in the first
   expression and $(-1)^{M_1}$ by $(-1)^{M_1+1}$ in the second expression (counterexample at
   $n = 2, p = 7, q = 3, m = (2, 2)$ in `thm_beta_paper_sign_counterexample`).

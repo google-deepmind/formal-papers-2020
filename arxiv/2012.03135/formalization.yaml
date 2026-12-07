@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2012.03135"
     source_category: "arxiv"
     arxiv: "2012.03135"
+    arxiv_version: "v3"
     submitted_date: "2021-07-07"
     doi: "10.1007/s11005-021-01435-9"
     venue: "Letters in Mathematical Physics (Rank #110)"

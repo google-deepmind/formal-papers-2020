@@ -1,24 +1,26 @@
-# Iterated Linear Optimization (`arXiv:2012.02213v1`)
+# Iterated Linear Optimization (`arXiv:2012.02213v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of **Iterated Linear Optimization** by Pedro Felzenszwalb, Caroline Klivans,
-and Alice Paul (`arXiv:2012.02213v1`).
+and Alice Paul (`arXiv:2012.02213v2`).
 
 ## Formalization Notes
 
 The notes below record compiled-source statement discrepancies identified while formalizing
 Pedro Felzenszwalb, Caroline Klivans, and Alice Paul, *Iterated Linear Optimization*,
-`arXiv:2012.02213v1` (`iteration.tex`). Every item below applies to
-`arXiv:2012.02213v1`, respects the standing assumptions of the paper, and is accompanied by both a
+`arXiv:2012.02213v2` (`iteration.tex`). Every item below applies to
+`arXiv:2012.02213v2`, respects the standing assumptions of the paper, and is accompanied by both a
 compiling Lean 4 counterexample (or witness) and the corresponding amended statement.
 
-### 1. Origin Fixed Point and Radial-Segment Trajectories in Section 3 (`iteration.tex`, lines 252–277, 333–343, and 359–364, `arXiv:2012.02213v1`)
+### 1. Origin Fixed Point and Radial-Segment Trajectories in Section 3 (`iteration.tex`, lines 252–277, 333–343, and 359–364, `arXiv:2012.02213v2`)
 
 * **Source location**:
-  * Section 3, Example 3 (, `iteration.tex`, lines 252–268, `arXiv:2012.02213v1`),
-    Example 4 (, `iteration.tex`, lines 270–277, `arXiv:2012.02213v1`), and the
-    three-dimensional cone example (Example 5, `iteration.tex`, lines 333–343, `arXiv:2012.02213v1`).
+  * Section 3, Example 3 (, `iteration.tex`, lines 252–268, `arXiv:2012.02213v2`),
+    Example 4 (, `iteration.tex`, lines 270–277, `arXiv:2012.02213v2`), and the
+    three-dimensional cone example (Example 5, `iteration.tex`, lines 333–343, `arXiv:2012.02213v2`).
   * Subsection 3.1, Definition 7 (`iteration.tex`, lines 359–364,
-    `arXiv:2012.02213v1`).
+    `arXiv:2012.02213v2`).
 * **Note**:
   1. Under the standing assumption in Section 2 (`iteration.tex`, lines 105–106) that $\Delta$ is a
      compact convex set containing the origin $0 \in \Delta$, every point of $\Delta$ maximizes
@@ -71,10 +73,10 @@ compiling Lean 4 counterexample (or witness) and the corresponding amended state
     `Papers.arxiv_2012_02213.linOptSet_circularCone_of_two_mul_lt`
     (`Papers/arxiv_2012_02213/GeometricExamples.lean`).
 
-### 2. Non-Diagonal Objective Requirement in Lemma 9(b) (, `iteration.tex`, lines 452–486, `arXiv:2012.02213v1`)
+### 2. Non-Diagonal Objective Requirement in Lemma 9(b) (, `iteration.tex`, lines 452–486, `arXiv:2012.02213v2`)
 
 * **Source location**: Subsection 4.1, Lemma 9(b)
-  (, `iteration.tex`, lines 452–486, `arXiv:2012.02213v1`).
+  (, `iteration.tex`, lines 452–486, `arXiv:2012.02213v2`).
 * **Note**: For $M \in \mathcal{S}(n)$ and $X \in T(M)$ with unit-vector Gram representation
   $X_{i,j} = \langle v_i, v_j \rangle$, part (b) asserts that $(v_1, \dots, v_n)$ are linearly
   dependent and $\mathrm{rank}(X) < n$. In the proof (`iteration.tex`, lines 478–479), when the
@@ -95,10 +97,10 @@ compiling Lean 4 counterexample (or witness) and the corresponding amended state
     `Papers.arxiv_2012_02213.forall_rank_lt_of_mem_linOptSet_elliptope_iff`
     (`Papers/arxiv_2012_02213/ElliptopeFixedPoints.lean`).
 
-### 3. Reciprocal Diagonal Entries in the Inline Examples Following Proposition 12 (`iteration.tex`, lines 533–557, `arXiv:2012.02213v1`)
+### 3. Reciprocal Diagonal Entries in the Inline Examples Following Proposition 12 (`iteration.tex`, lines 533–557, `arXiv:2012.02213v2`)
 
 * **Source location**: Subsection 4.1, inline examples after
-  Proposition 12 (, `iteration.tex`, lines 533–557, `arXiv:2012.02213v1`).
+  Proposition 12 (, `iteration.tex`, lines 533–557, `arXiv:2012.02213v2`).
 * **Note**: For the irreducible matrix $X \in \mathcal{L}_3$ with first row $(1, -1, -1)$
   (`iteration.tex`, lines 534–544), the text displays $D = \frac{1}{3} I_3$ for $X^2 = D X$, and for
   the reducible block-diagonal matrix $\mathrm{diag}(1, J_2) \in \mathcal{L}_3$ (`iteration.tex`,
@@ -115,10 +117,10 @@ compiling Lean 4 counterexample (or witness) and the corresponding amended state
     `Papers.arxiv_2012_02213.not_exists_const_one_two_two`
     (`Papers/arxiv_2012_02213/ElliptopeExamples.lean`).
 
-### 4. Positive Semidefiniteness of $M$ in Proposition 13 (, `iteration.tex`, lines 562–570, `arXiv:2012.02213v1`)
+### 4. Positive Semidefiniteness of $M$ in Proposition 13 (, `iteration.tex`, lines 562–570, `arXiv:2012.02213v2`)
 
 * **Source location**: Subsection 4.1, Proposition 13
-  (, `iteration.tex`, lines 562–570, `arXiv:2012.02213v1`).
+  (, `iteration.tex`, lines 562–570, `arXiv:2012.02213v2`).
 * **Note**: Proposition 13 states that $Y$ lies in the normal cone of $\mathcal{L}_n$ at $X$
   if and only if $Y = D - M$ where $D$ is diagonal and $X \cdot M = 0$. As in the cited Proposition
   2.3 of Laurent and Poljak (*Linear Algebra and its Applications* 223/224, 1995, pp. 439–461) — and
@@ -135,10 +137,10 @@ compiling Lean 4 counterexample (or witness) and the corresponding amended state
     `Matrix.SymmFrobenius.posSemidef_and_inner_eq_zero_iff_exists_outerSelf_ker`
     (`PaperLib/Optimization/Conic/Elliptope/NormalCone.lean`).
 
-### 5. Interior Rank-3 Fixed Point $I_3$ in Example 16 (, `iteration.tex`, lines 669 and 671–758, `arXiv:2012.02213v1`)
+### 5. Interior Rank-3 Fixed Point $I_3$ in Example 16 (, `iteration.tex`, lines 669 and 671–758, `arXiv:2012.02213v2`)
 
 * **Source location**: Subsection 4.2, Example 16
-  (, `iteration.tex`, lines 669 and 671–758, `arXiv:2012.02213v1`).
+  (, `iteration.tex`, lines 669 and 671–758, `arXiv:2012.02213v2`).
 * **Note**: Example 16 introduces a complete listing of the fixed points of $T$ in
   $\mathcal{L}_3$ and enumerates $4$ irreducible rank-1 vertices, $6$ reducible rank-2 edge
   midpoints, and $4$ irreducible rank-2 face centers ($14$ matrices). Those $14$ matrices exhaust
@@ -160,7 +162,7 @@ compiling Lean 4 counterexample (or witness) and the corresponding amended state
 * **Authors**: Pedro Felzenszwalb, Caroline Klivans, and Alice Paul
 * **Copyright**: Copyright © 2020 Pedro Felzenszwalb, Caroline Klivans, and Alice Paul (retained
   under the Creative Commons Attribution 4.0 International license)
-* **Source**: https://arxiv.org/abs/2012.02213 (`arXiv:2012.02213v1`, published 2020-12-03;
+* **Source**: https://arxiv.org/abs/2012.02213 (`arXiv:2012.02213v2`, published 2020-12-03;
   compiled TeX source `iteration.tex`)
 * **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) —
   https://creativecommons.org/licenses/by/4.0/ (legal code:
@@ -169,7 +171,7 @@ compiling Lean 4 counterexample (or witness) and the corresponding amended state
   set forth in Section 5 of CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/legalcode).
 * **Modifications / Adaptation Notice**: The Lean 4 modules (`Papers/arxiv_2012_02213.lean` and
   `Papers/arxiv_2012_02213/*.lean`) together with `README.md` constitute an
-  AI-generated formalization adapted from the source preprint `arXiv:2012.02213v1`. Mathematical
+  AI-generated formalization adapted from the source preprint `arXiv:2012.02213v2`. Mathematical
   definitions, examples, lemmas, propositions, and theorems have been translated into and machine-checked
   in Lean 4. No endorsement by or affiliation with the original authors or licensors is implied.
 
@@ -210,7 +212,7 @@ zero open-conjecture assumptions:
   the parabolic cap), and the closing open-problem remarks on generic convergence basins $S(X)$ in
   Subsection 4.3 (`iteration.tex`, lines 929–935).
 * **Statement discrepancies**: see `## Formalization Notes` for subtle boundary/origin
-  cases and typographic corrections in `arXiv:2012.02213v1`, each paired with a compiling Lean
+  cases and typographic corrections in `arXiv:2012.02213v2`, each paired with a compiling Lean
   counterexample and amended theorem.
 
 ## Section-to-Module Mapping

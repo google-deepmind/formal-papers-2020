@@ -19,7 +19,7 @@ import Mathlib.Analysis.SpecificLimits.Normed
 
 This module defines the two families of stationary deterministic threshold policies in
 Guidan Yao, Ahmed M. Bedewy, and Ness B. Shroff, *"Battle between Rate and Error in Minimizing Age
-of Information"* (`arXiv:2012.09351v1`), proves their integer threshold bounds, constructs explicit
+of Information"* (`arXiv:2012.09351v2`), proves their integer threshold bounds, constructs explicit
 Poisson potentials solving the average-cost Poisson equation, evaluates their exact long-run
 average cost in terms of `avgCostLowAfter` and `avgCostHighAfter`, and establishes monotonicity
 properties of $J_2(m_2, k_2, \beta)$ for the high-after-threshold regime.

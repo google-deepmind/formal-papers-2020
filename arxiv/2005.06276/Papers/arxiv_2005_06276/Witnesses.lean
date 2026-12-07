@@ -6,7 +6,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jie Peng, Weiyu Li, Qing Ling,
    "Byzantine-Robust Decentralized Stochastic Optimization over Static and Time-Varying
-   Networks", arXiv:2005.06276, https://arxiv.org/abs/2005.06276. Original paper copyright
+   Networks", arXiv:2005.06276v2, https://arxiv.org/abs/2005.06276. Original paper copyright
    (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -35,7 +35,7 @@ import TauCeti.Analysis.InnerProductSpace.SingularValues
 /-!
 # Statement Discrepancy Counterexample and Joint Intended-Domain Witness
 
-Formal verification of two concrete scenarios for Peng, Li, and Ling (`arXiv:2005.06276`) under
+Formal verification of two concrete scenarios for Peng, Li, and Ling (`arXiv:2005.06276v2`) under
 standard Lean axioms:
 
 1. **Statement Discrepancy 1 Counterexample**: A 2-agent Byzantine-free deterministic quadratic
@@ -49,7 +49,7 @@ standard Lean axioms:
 
 ## Source correspondence
 
-From `desto-journal-submitted-revised-1013-black.tex` (`arXiv:2005.06276`, updated 2020-12-17):
+From `desto-journal-submitted-revised-1013-black.tex` (`arXiv:2005.06276v2`, updated 2020-12-17):
 
 * Section 2.1 (`sign(0) ∈ [-1, 1]`), Appendix B (Eq. (B.14)), Theorems 2–3:
   `erratum1_step2_monotonicity_fails`, `erratum1_theorem2_and_theorem3_fail`.
@@ -461,17 +461,17 @@ private lemma witnessGStatic_ne_GOdd : witnessGStatic ≠ witnessGOdd := by
   · simp at h0
   · simp at h1
 
-/-- Two-periodic graph sequence alternating between `witnessGStatic` (even) and `witnessGOdd`
-(odd). -/
-def witnessGSeq : ℕ → Unit → SimpleGraph (Fin 3) :=
-  fun k _ ↦ if Even k then witnessGStatic else witnessGOdd
+/-- Two-periodic graph sequence alternating between `witnessGStatic` and `witnessGOdd` with
+initial phase `b : Bool`. -/
+def witnessGSeq : ℕ → Bool → SimpleGraph (Fin 3) :=
+  fun k b ↦ if Even (k + if b then 0 else 1) then witnessGStatic else witnessGOdd
 
 /-- Decidable adjacency instance for `witnessGSeq`. -/
 @[instance_reducible]
-scoped instance instDecWitnessGSeqAdj (k : ℕ) (ωG : Unit) :
+scoped instance instDecWitnessGSeqAdj (k : ℕ) (ωG : Bool) :
     DecidableRel (witnessGSeq k ωG).Adj :=
   fun u v ↦ decidable_of_iff
-    (if Even k then witnessGStatic.Adj u v else witnessGOdd.Adj u v)
+    (if Even (k + if ωG then 0 else 1) then witnessGStatic.Adj u v else witnessGOdd.Adj u v)
     (by dsimp [witnessGSeq]; split_ifs <;> rfl)
 
 /-- Limiting random graph map sending `true` to `witnessGStatic` and `false` to `witnessGOdd`. -/
@@ -761,120 +761,102 @@ scoped instance instIsProbWitnessMuGBar : IsProbabilityMeasure witnessMuGBar := 
   simp only [Set.mem_univ, Set.indicator_of_mem, Pi.one_apply, mul_one]
   simpa only [one_div] using ENNReal.inv_two_add_inv_two
 
-private lemma witness_empirical_limit :
-    IsEmpiricalGraphLimit (Measure.dirac () : Measure Unit) witnessMuGBar
-      witnessGSeq witnessGBar := by
-  rw [isEmpiricalGraphLimit_def]
-  filter_upwards with _ω H
+private lemma alternating_sum_sub_half_le (g : ℕ → ℝ)
+    (hg01 : ∀ k, 0 ≤ g k ∧ g k ≤ 1) (hgalt : ∀ k, g k + g (k + 1) = 1) (n : ℕ) :
+    |2 * (∑ k ∈ Finset.range n, g k) - (n : ℝ)| ≤ 1 := by
+  induction n using Nat.strong_induction_on with
+  | ind n ih =>
+    match n with
+    | 0 => simp
+    | 1 =>
+      simp only [Finset.sum_range_one, Nat.cast_one, abs_le]
+      have := hg01 0
+      constructor <;> linarith
+    | m + 2 =>
+      rw [Finset.sum_range_succ, Finset.sum_range_succ]
+      have hpair := hgalt m
+      have ihm := ih m (by omega)
+      have heq : 2 * ((∑ k ∈ Finset.range m, g k) + g m + g (m + 1)) - ((m + 2 : ℕ) : ℝ) =
+          2 * (∑ k ∈ Finset.range m, g k) - (m : ℝ) := by
+        push_cast; linarith
+      rwa [heq]
+
+private lemma tendsto_alternating_avg (g : ℕ → ℝ)
+    (hg01 : ∀ k, 0 ≤ g k ∧ g k ≤ 1) (hgalt : ∀ k, g k + g (k + 1) = 1) :
+    Filter.Tendsto (fun K : ℕ ↦ (∑ k ∈ Finset.range (K + 1), g k) / ((K : ℝ) + 1))
+      Filter.atTop (nhds (1 / 2)) := by
   have hzero : Filter.Tendsto (fun K : ℕ ↦ (1 : ℝ) / ((K : ℝ) + 1)) Filter.atTop (nhds 0) := by
     have hcomp := (tendsto_const_div_atTop_nhds_zero_nat (1 : ℝ)).comp
       (Filter.tendsto_add_atTop_nat 1)
     simpa [Function.comp_def, Nat.cast_add, Nat.cast_one] using hcomp
+  refine tendsto_iff_norm_sub_tendsto_zero.mpr
+    (squeeze_zero (fun _ ↦ norm_nonneg _) (fun K ↦ ?_) hzero)
+  have hpos : (0 : ℝ) < (K : ℝ) + 1 := by positivity
+  have hbound : |2 * (∑ k ∈ Finset.range (K + 1), g k) - ((K + 1 : ℕ) : ℝ)| ≤ 1 :=
+    alternating_sum_sub_half_le g hg01 hgalt (K + 1)
+  have hdiff : (∑ k ∈ Finset.range (K + 1), g k) / ((K : ℝ) + 1) - 1 / 2 =
+      (2 * (∑ k ∈ Finset.range (K + 1), g k) - ((K + 1 : ℕ) : ℝ)) / (2 * ((K : ℝ) + 1)) := by
+    push_cast; field_simp [hpos.ne']
+  rw [Real.norm_eq_abs, hdiff, abs_div, abs_of_pos (by positivity : (0 : ℝ) < 2 * ((K : ℝ) + 1))]
+  calc |2 * (∑ k ∈ Finset.range (K + 1), g k) - ((K + 1 : ℕ) : ℝ)| / (2 * ((K : ℝ) + 1))
+      ≤ 1 / (2 * ((K : ℝ) + 1)) := div_le_div_of_nonneg_right hbound (by positivity)
+    _ ≤ 1 / ((K : ℝ) + 1) := div_le_div_of_nonneg_left zero_le_one hpos (by linarith)
+
+private lemma witness_empirical_limit :
+    IsEmpiricalGraphLimit witnessMuGBar witnessMuGBar witnessGSeq witnessGBar := by
+  rw [isEmpiricalGraphLimit_def]
+  filter_upwards with b H
   by_cases hH1 : H = witnessGStatic
   · subst hH1
-    have hmu : witnessMuGBar.real {b : Bool | witnessGBar b = witnessGStatic} = 1 / 2 := by
-      have hset : {b : Bool | witnessGBar b = witnessGStatic} = {true} := by
-        ext b; cases b <;> simp [witnessGBar, witnessGStatic_ne_GOdd.symm]
+    have hmu : witnessMuGBar.real {c : Bool | witnessGBar c = witnessGStatic} = 1 / 2 := by
+      have hset : {c : Bool | witnessGBar c = witnessGStatic} = {true} := by
+        ext c; cases c <;> simp [witnessGBar, witnessGStatic_ne_GOdd.symm]
       rw [hset, measureReal_def, witnessMuGBar, add_apply, smul_apply,
         smul_apply, Measure.dirac_apply, Measure.dirac_apply]
       simp
     rw [hmu]
-    have hbound : ∀ K : ℕ, ‖(∑ k ∈ Finset.range (K + 1),
-        @ite ℝ (witnessGSeq k () = witnessGStatic) (Classical.propDecidable _) 1 0) /
-          ((K : ℝ) + 1) - 1 / 2‖ ≤ 1 / ((K : ℝ) + 1) := by
-      intro K
-      have hind : ∀ n : ℕ, (∑ k ∈ Finset.range n,
-          @ite ℝ (witnessGSeq k () = witnessGStatic) (Classical.propDecidable _) 1 0) =
-          if Even n then (n : ℝ) / 2 else ((n : ℝ) + 1) / 2 := by
-        intro n
-        induction n with
-        | zero => simp
-        | succ n ih =>
-          rw [Finset.sum_range_succ, ih]
-          by_cases hn : Even n
-          · have hn1 : ¬ Even (n + 1) := Nat.not_even_iff_odd.mpr hn.add_one
-            have hseq : witnessGSeq n () = witnessGStatic := by
-              dsimp only [witnessGSeq]; simp [hn]
-            simp only [hn, hn1, hseq, ↓reduceIte]
-            push_cast; ring
-          · have hn1 : Even (n + 1) :=
-              Nat.even_add_one.mpr (by simpa [Nat.not_even_iff_odd] using hn)
-            have hseq : witnessGSeq n () ≠ witnessGStatic := by
-              dsimp only [witnessGSeq]; simp [hn, witnessGStatic_ne_GOdd.symm]
-            simp only [hn, hn1, hseq, ↓reduceIte]
-            push_cast; ring
-      rw [hind (K + 1), Real.norm_eq_abs]
-      have hpos : (0 : ℝ) < (K : ℝ) + 1 := by positivity
-      split_ifs
-      · have hzero_eq : ((↑(K + 1) : ℝ) / 2) / ((K : ℝ) + 1) - 1 / 2 = 0 := by
-          push_cast; field_simp [hpos.ne']; ring
-        rw [hzero_eq, abs_zero]
-        positivity
-      · have hdiff : (((↑(K + 1) : ℝ) + 1) / 2) / ((K : ℝ) + 1) - 1 / 2 =
-            (1 / 2) / ((K : ℝ) + 1) := by
-          push_cast; field_simp [hpos.ne']; ring
-        rw [hdiff, abs_of_nonneg (by positivity)]
-        exact div_le_div_of_nonneg_right (by norm_num) hpos.le
-    exact tendsto_iff_norm_sub_tendsto_zero.mpr (squeeze_zero (fun _ ↦ norm_nonneg _) hbound hzero)
+    refine tendsto_alternating_avg
+      (fun k ↦ @ite ℝ (witnessGSeq k b = witnessGStatic) (Classical.propDecidable _) 1 0)
+      (fun k ↦ by split_ifs <;> norm_num) (fun k ↦ ?_)
+    have hsucc : Even (k + 1 + if b then 0 else 1) ↔ ¬ Even (k + if b then 0 else 1) := by
+      rw [Nat.add_right_comm]; exact Nat.even_add_one
+    dsimp only [witnessGSeq]
+    by_cases hev : Even (k + if b then 0 else 1)
+    · have hnot : ¬ Even (k + 1 + if b then 0 else 1) := fun h ↦ hsucc.mp h hev
+      simp [hev, hnot, witnessGStatic_ne_GOdd.symm]
+    · have hev1 : Even (k + 1 + if b then 0 else 1) := hsucc.mpr hev
+      simp [hev, hev1, witnessGStatic_ne_GOdd.symm]
   · by_cases hH2 : H = witnessGOdd
     · subst hH2
-      have hmu : witnessMuGBar.real {b : Bool | witnessGBar b = witnessGOdd} = 1 / 2 := by
-        have hset : {b : Bool | witnessGBar b = witnessGOdd} = {false} := by
-          ext b; cases b <;> simp [witnessGBar, witnessGStatic_ne_GOdd]
+      have hmu : witnessMuGBar.real {c : Bool | witnessGBar c = witnessGOdd} = 1 / 2 := by
+        have hset : {c : Bool | witnessGBar c = witnessGOdd} = {false} := by
+          ext c; cases c <;> simp [witnessGBar, witnessGStatic_ne_GOdd]
         rw [hset, measureReal_def, witnessMuGBar, add_apply, smul_apply,
           smul_apply, Measure.dirac_apply, Measure.dirac_apply]
         simp
       rw [hmu]
-      have hbound : ∀ K : ℕ, ‖(∑ k ∈ Finset.range (K + 1),
-          @ite ℝ (witnessGSeq k () = witnessGOdd) (Classical.propDecidable _) 1 0) /
-            ((K : ℝ) + 1) - 1 / 2‖ ≤ 1 / ((K : ℝ) + 1) := by
-        intro K
-        have hind : ∀ n : ℕ, (∑ k ∈ Finset.range n,
-            @ite ℝ (witnessGSeq k () = witnessGOdd) (Classical.propDecidable _) 1 0) =
-            if Even n then (n : ℝ) / 2 else ((n : ℝ) - 1) / 2 := by
-          intro n
-          induction n with
-          | zero => simp
-          | succ n ih =>
-            rw [Finset.sum_range_succ, ih]
-            by_cases hn : Even n
-            · have hn1 : ¬ Even (n + 1) := Nat.not_even_iff_odd.mpr hn.add_one
-              have hseq : witnessGSeq n () ≠ witnessGOdd := by
-                dsimp only [witnessGSeq]; simp [hn, witnessGStatic_ne_GOdd]
-              simp only [hn, hn1, hseq, ↓reduceIte]
-              push_cast; ring
-            · have hn1 : Even (n + 1) :=
-                Nat.even_add_one.mpr (by simpa [Nat.not_even_iff_odd] using hn)
-              have hseq : witnessGSeq n () = witnessGOdd := by
-                dsimp only [witnessGSeq]; simp [hn]
-              simp only [hn, hn1, hseq, ↓reduceIte]
-              push_cast; ring
-        rw [hind (K + 1), Real.norm_eq_abs]
-        have hpos : (0 : ℝ) < (K : ℝ) + 1 := by positivity
-        split_ifs
-        · have hzero_eq : ((↑(K + 1) : ℝ) / 2) / ((K : ℝ) + 1) - 1 / 2 = 0 := by
-            push_cast; field_simp [hpos.ne']; ring
-          rw [hzero_eq, abs_zero]
-          positivity
-        · have hdiff : (((↑(K + 1) : ℝ) - 1) / 2) / ((K : ℝ) + 1) - 1 / 2 =
-              -(1 / 2) / ((K : ℝ) + 1) := by
-            push_cast; field_simp [hpos.ne']; ring
-          rw [hdiff, abs_div, abs_neg,
-            abs_of_pos (by norm_num : (0 : ℝ) < 1 / 2), abs_of_pos hpos]
-          exact div_le_div_of_nonneg_right (by norm_num) hpos.le
-      exact tendsto_iff_norm_sub_tendsto_zero.mpr
-        (squeeze_zero (fun _ ↦ norm_nonneg _) hbound hzero)
-    · have hmu : witnessMuGBar.real {b : Bool | witnessGBar b = H} = 0 := by
-        have hset : {b : Bool | witnessGBar b = H} = ∅ := by
-          ext b; cases b <;> simp [witnessGBar, Ne.symm hH1, Ne.symm hH2]
+      refine tendsto_alternating_avg
+        (fun k ↦ @ite ℝ (witnessGSeq k b = witnessGOdd) (Classical.propDecidable _) 1 0)
+        (fun k ↦ by split_ifs <;> norm_num) (fun k ↦ ?_)
+      have hsucc : Even (k + 1 + if b then 0 else 1) ↔ ¬ Even (k + if b then 0 else 1) := by
+        rw [Nat.add_right_comm]; exact Nat.even_add_one
+      dsimp only [witnessGSeq]
+      by_cases hev : Even (k + if b then 0 else 1)
+      · have hnot : ¬ Even (k + 1 + if b then 0 else 1) := fun h ↦ hsucc.mp h hev
+        simp [hev, hnot, witnessGStatic_ne_GOdd]
+      · have hev1 : Even (k + 1 + if b then 0 else 1) := hsucc.mpr hev
+        simp [hev, hev1, witnessGStatic_ne_GOdd]
+    · have hmu : witnessMuGBar.real {c : Bool | witnessGBar c = H} = 0 := by
+        have hset : {c : Bool | witnessGBar c = H} = ∅ := by
+          ext c; cases c <;> simp [witnessGBar, Ne.symm hH1, Ne.symm hH2]
         simp [hset]
       have hzero_seq : ∀ K : ℕ, (∑ k ∈ Finset.range (K + 1),
-          @ite ℝ (witnessGSeq k () = H) (Classical.propDecidable _) 1 0) / ((K : ℝ) + 1) = 0 := by
+          @ite ℝ (witnessGSeq k b = H) (Classical.propDecidable _) 1 0) / ((K : ℝ) + 1) = 0 := by
         intro K
         have hsum0 : (∑ k ∈ Finset.range (K + 1),
-            @ite ℝ (witnessGSeq k () = H) (Classical.propDecidable _) 1 0) = 0 := by
+            @ite ℝ (witnessGSeq k b = H) (Classical.propDecidable _) 1 0) = 0 := by
           refine Finset.sum_eq_zero fun k _ ↦ ?_
-          have hne : witnessGSeq k () ≠ H := by
+          have hne : witnessGSeq k b ≠ H := by
             dsimp only [witnessGSeq]; split_ifs <;> exact Ne.symm ‹_›
           simp [hne]
         rw [hsum0, zero_div]
@@ -1220,7 +1202,7 @@ theorem joint_intended_domain_witness_timeVarying :
       fun _ ↦ Finset.univ
     let μ : Measure witnessΩ := Measure.infinitePi fun _ ↦ Measure.infinitePi witnessD
     let zByz : EuclideanSpace ℝ (Fin 2) := WithLp.toLp 2 ![100, 100]
-    let x : Unit → ℕ → witnessΩ → PiLp 2 fun _ : {v : Fin 3 // v ∈ witnessR} ↦
+    let x : Bool → ℕ → witnessΩ → PiLp 2 fun _ : {v : Fin 3 // v ∈ witnessR} ↦
         EuclideanSpace ℝ (Fin 2) :=
       fun ωG k ω ↦ witnessDetTraj (fun n ↦ witnessGSeq n ωG) (stepAlphaUnder u L) 2 4 zByz k
         (fun (t : Fin k) ↦ ω (t : ℕ))
@@ -1239,7 +1221,7 @@ theorem joint_intended_domain_witness_timeVarying :
       ∃! k₀ : ℕ,
         (2 / ((k₀ : ℝ) + 1) ≤ stepAlphaUnder u L ∧
           ∀ k < k₀, stepAlphaUnder u L < 2 / ((k : ℝ) + 1)) ∧
-        ∀ᵐ ωG ∂(Measure.dirac () : Measure Unit),
+        ∀ᵐ ωG ∂witnessMuGBar,
           (∀ i j : {v : Fin 3 // v ∈ witnessR},
             liminfEdgeFreq (fun k ↦ witnessGSeq k ωG) i.1 j.1 = witnessAvgWeights i j) ∧
           (∀ k < k₀,
@@ -1256,15 +1238,15 @@ theorem joint_intended_domain_witness_timeVarying :
                   ((k : ℝ) + 1) +
                 2 * timeVaryingDelta6 witnessR Rall Ball 2 4 1) := by
   intro u L delta Rall Ball μ zByz x xTildeStar
-  have hdisc : ¬ ((witnessGSeq 1 ()).induce (witnessR : Set (Fin 3))).Connected := by
+  have hdisc : ¬ ((witnessGSeq 1 true).induce (witnessR : Set (Fin 3))).Connected := by
     intro h
     obtain ⟨w⟩ := h reg0 reg1
     have hnot : ∀ a b : {v : Fin 3 // v ∈ witnessR},
-        ¬ ((witnessGSeq 1 ()).induce (witnessR : Set (Fin 3))).Adj a b := by
+        ¬ ((witnessGSeq 1 true).induce (witnessR : Set (Fin 3))).Adj a b := by
       intro a b hab
-      change (witnessGSeq 1 ()).Adj a.1 b.1 at hab
+      change (witnessGSeq 1 true).Adj a.1 b.1 at hab
       dsimp only [witnessGSeq] at hab
-      simp only [Nat.not_even_one, ↓reduceIte] at hab
+      simp only [Nat.add_zero, Nat.not_even_one, ↓reduceIte] at hab
       change (a.1 = 2 ∧ b.1 ≠ 2) ∨ (b.1 = 2 ∧ a.1 ≠ 2) at hab
       rcases reg_cases a with rfl | rfl <;> rcases reg_cases b with rfl | rfl <;> simp at hab
     exact reg0_ne_reg1 (walk_eq_of_adj_eq (x := id) (fun a b hab ↦ False.elim (hnot a b hab)) w)
@@ -1410,9 +1392,9 @@ theorem joint_intended_domain_witness_timeVarying :
   have hmeas_x : ∀ ωG k, AEMeasurable (x ωG k) μ := fun ωG k ↦
     (witness_prod_indep (fun n ↦ witnessGSeq n ωG) (stepAlphaUnder u L) 2 4 zByz k reg0).1
   have hmeas_ξ : ∀ k i, AEMeasurable (fun ω : witnessΩ ↦ ω k i) μ := fun k i ↦
-    (witness_prod_indep (fun n ↦ witnessGSeq n ()) (stepAlphaUnder u L) 2 4 zByz k i).2.1 k i
+    (witness_prod_indep (fun n ↦ witnessGSeq n true) (stepAlphaUnder u L) 2 4 zByz k i).2.1 k i
   have hmap_ξ : ∀ k i, μ.map (fun ω : witnessΩ ↦ ω k i) = witnessD i := fun k i ↦
-    (witness_prod_indep (fun n ↦ witnessGSeq n ()) (stepAlphaUnder u L) 2 4 zByz k i).2.2.1 k i
+    (witness_prod_indep (fun n ↦ witnessGSeq n true) (stepAlphaUnder u L) 2 4 zByz k i).2.2.1 k i
   have hindep : ∀ ωG k i, (fun ω ↦ x ωG k ω i) ⟂ᵢ[μ] (fun ω : witnessΩ ↦ ω k i) :=
     fun ωG k i ↦
       (witness_prod_indep (fun n ↦ witnessGSeq n ωG) (stepAlphaUnder u L) 2 4 zByz k i).2.2.2
@@ -1421,12 +1403,12 @@ theorem joint_intended_domain_witness_timeVarying :
   have hx0_L2_tilde : ∀ ωG, Integrable (fun ω ↦
       ‖x ωG 0 ω - stackModel {v : Fin 3 // v ∈ witnessR} xTildeStar‖ ^ 2) μ := fun _ ↦ by
     dsimp only [x, witnessDetTraj]; exact integrable_const _
-  have hth4 := theorem4_timeVarying_consensus_ae witnessR (Measure.dirac ()) witnessMuGBar
+  have hth4 := theorem4_timeVarying_consensus_ae witnessR witnessMuGBar witnessMuGBar
     witnessGSeq witnessGBar (fun H ↦ MeasurableSet.of_discrete) witness_empirical_limit
     witnessAvgWeights ha_int hconn hcard (fun _ ↦ zero_lt_two) witness_strongConvexOn
     (fun i y ↦ (witness_hasLipschitzGrad i).hasFDerivAt y) witness_isMinOn_globalObj hlam_ge hxStar
   have hth5 := theorem5_timeVarying_convergence_ae (gradf0 := witnessGradF0)
-    witnessR (Measure.dirac ()) witnessMuGBar
+    witnessR witnessMuGBar witnessMuGBar
     witnessGSeq witnessGBar (fun H ↦ MeasurableSet.of_discrete) witness_empirical_limit
     witnessAvgWeights ha_int Rall Ball hRall_seq hRall_bar hBall_seq
     (fun _ ↦ zero_lt_two) (fun _ ↦ zero_lt_two) witness_strongConvexOn witness_hasLipschitzGrad
@@ -1437,7 +1419,7 @@ theorem joint_intended_domain_witness_timeVarying :
     (fun _ _ _ _ _ _ ↦ isSignVec_oddSignVec _)
     (fun _ _ _ _ ↦ rfl)
   have hth6 := theorem6_timeVarying_large_lambda_ae (gradf0 := witnessGradF0)
-    witnessR (Measure.dirac ()) witnessMuGBar
+    witnessR witnessMuGBar witnessMuGBar
     witnessGSeq witnessGBar (fun H ↦ MeasurableSet.of_discrete) witness_empirical_limit
     witnessAvgWeights ha_int hconn hcard Rall Ball hRall_seq hRall_bar hBall_seq
     (fun _ ↦ zero_lt_two) (fun _ ↦ zero_lt_two) witness_strongConvexOn witness_hasLipschitzGrad
@@ -1455,7 +1437,7 @@ theorem joint_intended_domain_witness_timeVarying :
     obtain ⟨k₂, _, hk₂_uniq⟩ := exists_min_thresholdK0 hαU_pos 2
     exact (hk₂_uniq k₁ hk₁_prop).trans (hk₂_uniq k₀ hk₀_prop).symm
   rw [hk_same] at hae6
-  refine ⟨xStar, ⟨1, (), hdisc⟩, hconn, by rw [hlam0_eq]; exact zero_lt_two, hlam_ge, hxStar,
+  refine ⟨xStar, ⟨1, true, hdisc⟩, hconn, by rw [hlam0_eq]; exact zero_lt_two, hlam_ge, hxStar,
     hx_eq, ⟨k₀, ⟨hk₀_prop, ?_⟩, fun k₂ hk₂ ↦ hk₀_uniq k₂ ⟨hk₂.1, ?_⟩⟩⟩
   · filter_upwards [hth4, hae5, hae6] with ωG h4 h5 h6
     exact ⟨h4.1, h5.2.1, h6.2⟩

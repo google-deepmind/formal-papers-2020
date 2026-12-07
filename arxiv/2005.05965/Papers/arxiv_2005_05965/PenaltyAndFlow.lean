@@ -91,13 +91,13 @@ Trusty Time-stepping Scheme for Linearly Constrained Optimization with Noisy Dat
     substituting Eq. (3) omits the factor of `2` in front of `σ`; the sharp `2σ` lower bound,
     the `σ` lower bound for `σ ≥ 0`, and a `2 × 2` refutation of the single-`σ` equality are
     proved in `Papers/arxiv_2005_05965/PenaltyAndFlow.lean` (see
-    `Papers/arxiv_2005_05965/README.md`, `## Formalization Notes`).
+    `README.md`, `## Formalization Notes`).
   - Section 2.1 (Eqs. (8)–(17), Remarks 1–2): KKT equations, Lagrangian,
     DAE-to-ODE reduction, projection matrix properties, feasibility invariance, and objective decay.
   - Section 4.1 (Eqs. (80)–(81)): `ℓ^∞` approximate KKT termination criteria.
 -/
 
-@[expose] public section
+public section
 
 open Filter Matrix Set
 open scoped BigOperators ContDiff Gradient InnerProductSpace Matrix.Norms.L2Operator Topology
@@ -124,7 +124,7 @@ section Basic
 variable {m n : ℕ}
 
 /-- Feasibility predicate `A x = b` for `prob : LinearEqProblem m n`. -/
-def IsFeasible (prob : LinearEqProblem m n) (x : EuclideanSpace ℝ (Fin n)) : Prop :=
+@[expose] def IsFeasible (prob : LinearEqProblem m n) (x : EuclideanSpace ℝ (Fin n)) : Prop :=
   prob.A.toEuclideanLin x = prob.b
 
 /-- Definitional unfolding of `LinearEqProblem.IsFeasible`. -/
@@ -137,7 +137,7 @@ theorem isFeasible_iff (prob : LinearEqProblem m n) (x : EuclideanSpace ℝ (Fin
     prob.IsFeasible x ↔ prob.A.toEuclideanLin x = prob.b := Iff.rfl
 
 /-- Feasible set `{x | prob.A.toEuclideanLin x = prob.b}` of `prob`. -/
-def feasibleSet (prob : LinearEqProblem m n) : Set (EuclideanSpace ℝ (Fin n)) :=
+@[expose] def feasibleSet (prob : LinearEqProblem m n) : Set (EuclideanSpace ℝ (Fin n)) :=
   {x | prob.IsFeasible x}
 
 /-- Definitional unfolding of `LinearEqProblem.feasibleSet`. -/
@@ -150,7 +150,7 @@ theorem mem_feasibleSet_iff (prob : LinearEqProblem m n) {x : EuclideanSpace ℝ
     x ∈ prob.feasibleSet ↔ prob.IsFeasible x := Iff.rfl
 
 /-- Local optimal solution of `prob`: feasible and a local minimum on `prob.feasibleSet`. -/
-def IsLocalSolution (prob : LinearEqProblem m n) (x : EuclideanSpace ℝ (Fin n)) : Prop :=
+@[expose] def IsLocalSolution (prob : LinearEqProblem m n) (x : EuclideanSpace ℝ (Fin n)) : Prop :=
   prob.IsFeasible x ∧ IsLocalMinOn prob.f prob.feasibleSet x
 
 /-- Definitional unfolding of `LinearEqProblem.IsLocalSolution`. -/
@@ -158,12 +158,12 @@ theorem isLocalSolution_def (prob : LinearEqProblem m n) (x : EuclideanSpace ℝ
     prob.IsLocalSolution x = (prob.IsFeasible x ∧ IsLocalMinOn prob.f prob.feasibleSet x) := rfl
 
 /-- Characterization of `LinearEqProblem.IsLocalSolution`. -/
-@[simp, grind =]
+@[grind =]
 theorem isLocalSolution_iff (prob : LinearEqProblem m n) (x : EuclideanSpace ℝ (Fin n)) :
     prob.IsLocalSolution x ↔ prob.IsFeasible x ∧ IsLocalMinOn prob.f prob.feasibleSet x := Iff.rfl
 
 /-- Global optimal solution of `prob`: feasible and a global minimum on `prob.feasibleSet`. -/
-def IsGlobalSolution (prob : LinearEqProblem m n) (x : EuclideanSpace ℝ (Fin n)) : Prop :=
+@[expose] def IsGlobalSolution (prob : LinearEqProblem m n) (x : EuclideanSpace ℝ (Fin n)) : Prop :=
   prob.IsFeasible x ∧ IsMinOn prob.f prob.feasibleSet x
 
 /-- Definitional unfolding of `LinearEqProblem.IsGlobalSolution`. -/
@@ -171,7 +171,7 @@ theorem isGlobalSolution_def (prob : LinearEqProblem m n) (x : EuclideanSpace �
     prob.IsGlobalSolution x = (prob.IsFeasible x ∧ IsMinOn prob.f prob.feasibleSet x) := rfl
 
 /-- Characterization of `LinearEqProblem.IsGlobalSolution`. -/
-@[simp, grind =]
+@[grind =]
 theorem isGlobalSolution_iff (prob : LinearEqProblem m n) (x : EuclideanSpace ℝ (Fin n)) :
     prob.IsGlobalSolution x ↔ prob.IsFeasible x ∧ IsMinOn prob.f prob.feasibleSet x := Iff.rfl
 
@@ -182,25 +182,28 @@ theorem IsGlobalSolution.isLocalSolution {prob : LinearEqProblem m n}
   ⟨hx.1, hx.2.isLocalMinOn⟩
 
 /-- Approximate first-order KKT and feasibility tolerances (Eq. (80)–Eq. (81)):
-`‖∇ f(x) + Aᵀ λ‖_∞ ≤ tol` and `‖A x - b‖_∞ ≤ tol`. -/
-def IsApproxKKT (prob : LinearEqProblem m n) (x : EuclideanSpace ℝ (Fin n))
+`prob.f` is differentiable at `x`, `‖∇ f(x) + Aᵀ λ‖_∞ ≤ tol`, and `‖A x - b‖_∞ ≤ tol`. -/
+@[expose] def IsApproxKKT (prob : LinearEqProblem m n) (x : EuclideanSpace ℝ (Fin n))
     (lam : EuclideanSpace ℝ (Fin m)) (tol : ℝ) : Prop :=
-  ‖(∇ prob.f x + prob.Aᵀ.toEuclideanLin lam).ofLp‖ ≤ tol ∧
+  DifferentiableAt ℝ prob.f x ∧
+    ‖(∇ prob.f x + prob.Aᵀ.toEuclideanLin lam).ofLp‖ ≤ tol ∧
     ‖(prob.A.toEuclideanLin x - prob.b).ofLp‖ ≤ tol
 
 /-- Definitional unfolding of `LinearEqProblem.IsApproxKKT`. -/
 theorem isApproxKKT_def (prob : LinearEqProblem m n) (x : EuclideanSpace ℝ (Fin n))
     (lam : EuclideanSpace ℝ (Fin m)) (tol : ℝ) :
     prob.IsApproxKKT x lam tol =
-      (‖(∇ prob.f x + prob.Aᵀ.toEuclideanLin lam).ofLp‖ ≤ tol ∧
+      (DifferentiableAt ℝ prob.f x ∧
+        ‖(∇ prob.f x + prob.Aᵀ.toEuclideanLin lam).ofLp‖ ≤ tol ∧
         ‖(prob.A.toEuclideanLin x - prob.b).ofLp‖ ≤ tol) := rfl
 
 /-- Characterization of `LinearEqProblem.IsApproxKKT`. -/
-@[simp, grind =]
+@[grind =]
 theorem isApproxKKT_iff (prob : LinearEqProblem m n) (x : EuclideanSpace ℝ (Fin n))
     (lam : EuclideanSpace ℝ (Fin m)) (tol : ℝ) :
     prob.IsApproxKKT x lam tol ↔
-      ‖(∇ prob.f x + prob.Aᵀ.toEuclideanLin lam).ofLp‖ ≤ tol ∧
+      DifferentiableAt ℝ prob.f x ∧
+        ‖(∇ prob.f x + prob.Aᵀ.toEuclideanLin lam).ofLp‖ ≤ tol ∧
         ‖(prob.A.toEuclideanLin x - prob.b).ofLp‖ ≤ tol := Iff.rfl
 
 /-- Coordinatewise `ℓ^∞` characterization of `LinearEqProblem.IsApproxKKT` for `0 ≤ tol`. -/
@@ -208,7 +211,8 @@ theorem isApproxKKT_iff_forall_abs_le (prob : LinearEqProblem m n)
     (x : EuclideanSpace ℝ (Fin n)) (lam : EuclideanSpace ℝ (Fin m)) {tol : ℝ}
     (htol : 0 ≤ tol) :
     prob.IsApproxKKT x lam tol ↔
-      (∀ i : Fin n, |(∇ prob.f x + prob.Aᵀ.toEuclideanLin lam) i| ≤ tol) ∧
+      DifferentiableAt ℝ prob.f x ∧
+        (∀ i : Fin n, |(∇ prob.f x + prob.Aᵀ.toEuclideanLin lam) i| ≤ tol) ∧
         (∀ j : Fin m, |(prob.A.toEuclideanLin x - prob.b) j| ≤ tol) := by
   simp only [isApproxKKT_iff, pi_norm_le_iff_of_nonneg htol, Real.norm_eq_abs]
 
@@ -222,7 +226,7 @@ variable {m n : ℕ}
 
 /-- Full row rank condition for `A : Matrix (Fin m) (Fin n) ℝ`, defined by injectivity of
 `Aᵀ.mulVec`. -/
-def FullRowRank (A : Matrix (Fin m) (Fin n) ℝ) : Prop :=
+@[expose] def FullRowRank (A : Matrix (Fin m) (Fin n) ℝ) : Prop :=
   Function.Injective Aᵀ.mulVec
 
 /-- Definitional unfolding of `FullRowRank`. -/
@@ -274,7 +278,7 @@ section PenaltyAndHessian
 variable {m n : ℕ}
 
 /-- Quadratic penalty objective `P_σ(x) = f(x) + σ ‖A x - b‖²` (Eq. (2)). -/
-noncomputable def LinearEqProblem.penaltyObj (prob : LinearEqProblem m n) (σ : ℝ)
+@[expose] noncomputable def LinearEqProblem.penaltyObj (prob : LinearEqProblem m n) (σ : ℝ)
     (x : EuclideanSpace ℝ (Fin n)) : ℝ :=
   prob.f x + σ * ‖prob.A.toEuclideanLin x - prob.b‖ ^ 2
 
@@ -331,7 +335,7 @@ theorem gradient_penaltyObj (prob : LinearEqProblem m n) (σ : ℝ)
 
 /-- Hessian matrix `∇² f(x)` in the standard Euclidean basis, representing
 `Optimization.gradHessian f x`. -/
-noncomputable def hessianMatrix (f : EuclideanSpace ℝ (Fin n) → ℝ)
+@[expose] noncomputable def hessianMatrix (f : EuclideanSpace ℝ (Fin n) → ℝ)
     (x : EuclideanSpace ℝ (Fin n)) : Matrix (Fin n) (Fin n) ℝ :=
   Matrix.toEuclideanLin.symm
     (Optimization.gradHessian f x :
@@ -375,7 +379,7 @@ theorem l2_opNorm_hessianMatrix_eq (f : EuclideanSpace ℝ (Fin n) → ℝ)
   exact ContinuousLinearMap.ext fun v ↦ toEuclideanLin_hessianMatrix_apply f x v
 
 /-- Hessian matrix `H_σ(x) = ∇² f(x) + 2σ Aᵀ A` of the penalty objective (Eq. (3)). -/
-noncomputable def LinearEqProblem.penaltyHessian (prob : LinearEqProblem m n) (σ : ℝ)
+@[expose] noncomputable def LinearEqProblem.penaltyHessian (prob : LinearEqProblem m n) (σ : ℝ)
     (x : EuclideanSpace ℝ (Fin n)) : Matrix (Fin n) (Fin n) ℝ :=
   hessianMatrix prob.f x + (2 * σ) • (prob.Aᵀ * prob.A)
 
@@ -451,7 +455,7 @@ section SpectralExtremes
 variable {n : ℕ} [NeZero n]
 
 /-- Largest eigenvalue magnitude `max |μ_min(B)| |μ_max(B)|` of a real symmetric matrix `B`. -/
-noncomputable def maxAbsEig (B : Matrix (Fin n) (Fin n) ℝ) (hB : B.IsHermitian) : ℝ :=
+@[expose] noncomputable def maxAbsEig (B : Matrix (Fin n) (Fin n) ℝ) (hB : B.IsHermitian) : ℝ :=
   max |hB.minEigenvalue| |hB.maxEigenvalue|
 
 /-- Definitional unfolding of `maxAbsEig`. -/
@@ -528,7 +532,7 @@ theorem maxAbsEig_neg (B : Matrix (Fin n) (Fin n) ℝ) (hB : B.IsHermitian) :
   rw [maxAbsEig_eq_l2_opNorm, maxAbsEig_eq_l2_opNorm, norm_neg]
 
 /-- Smallest eigenvalue magnitude `min_{1 ≤ i ≤ n} |μ_i(B)|` of a real symmetric matrix `B`. -/
-noncomputable def minAbsEig (B : Matrix (Fin n) (Fin n) ℝ) (hB : B.IsHermitian) : ℝ :=
+@[expose] noncomputable def minAbsEig (B : Matrix (Fin n) (Fin n) ℝ) (hB : B.IsHermitian) : ℝ :=
   Finset.univ.inf' Finset.univ_nonempty (fun i ↦ |hB.eigenvalues i|)
 
 /-- Definitional unfolding of `minAbsEig`. -/
@@ -562,7 +566,7 @@ theorem minAbsEig_le_abs_maxEigenvalue (B : Matrix (Fin n) (Fin n) ℝ) (hB : B.
   exact minAbsEig_le_abs_eigenvalues B hB i
 
 /-- `0 < minAbsEig B hB` if and only if every eigenvalue of `B` is nonzero. -/
-@[simp, grind =]
+@[grind =]
 theorem minAbsEig_pos_iff (B : Matrix (Fin n) (Fin n) ℝ) (hB : B.IsHermitian) :
     0 < minAbsEig B hB ↔ ∀ i : Fin n, hB.eigenvalues i ≠ 0 := by
   rw [minAbsEig_def, Finset.lt_inf'_iff]
@@ -956,7 +960,7 @@ section KKTAndProjection
 variable {m n : ℕ}
 
 /-- Lagrangian function `L(x, λ) = f(x) + ⟪λ, A x - b⟫` (Eq. (10)). -/
-noncomputable def LinearEqProblem.lagrangian (prob : LinearEqProblem m n)
+@[expose] noncomputable def LinearEqProblem.lagrangian (prob : LinearEqProblem m n)
     (x : EuclideanSpace ℝ (Fin n)) (lam : EuclideanSpace ℝ (Fin m)) : ℝ :=
   prob.f x + ⟪lam, prob.A.toEuclideanLin x - prob.b⟫_ℝ
 
@@ -999,24 +1003,28 @@ theorem gradient_lagrangian (prob : LinearEqProblem m n)
     ∇ (fun y ↦ prob.lagrangian y lam) x = ∇ prob.f x + prob.Aᵀ.toEuclideanLin lam :=
   (hasGradientAt_lagrangian prob lam hf.hasGradientAt).gradient
 
-/-- First-order Karush–Kuhn–Tucker conditions `\nabla f(x) + Aᵀ λ = 0` and `A x = b`
-(Eq. (8)–Eq. (9)). -/
-def LinearEqProblem.IsFirstOrderKKT (prob : LinearEqProblem m n)
+/-- First-order Karush–Kuhn–Tucker conditions: `prob.f` is differentiable at `x`,
+`\nabla f(x) + Aᵀ λ = 0`, and `A x = b` (Eq. (8)–Eq. (9)). -/
+@[expose] def LinearEqProblem.IsFirstOrderKKT (prob : LinearEqProblem m n)
     (x : EuclideanSpace ℝ (Fin n)) (lam : EuclideanSpace ℝ (Fin m)) : Prop :=
-  ∇ prob.f x + prob.Aᵀ.toEuclideanLin lam = 0 ∧ prob.A.toEuclideanLin x = prob.b
+  DifferentiableAt ℝ prob.f x ∧
+    ∇ prob.f x + prob.Aᵀ.toEuclideanLin lam = 0 ∧ prob.A.toEuclideanLin x = prob.b
 
 /-- Definitional unfolding of `LinearEqProblem.IsFirstOrderKKT`. -/
 theorem LinearEqProblem.isFirstOrderKKT_def (prob : LinearEqProblem m n)
     (x : EuclideanSpace ℝ (Fin n)) (lam : EuclideanSpace ℝ (Fin m)) :
     prob.IsFirstOrderKKT x lam =
-      (∇ prob.f x + prob.Aᵀ.toEuclideanLin lam = 0 ∧ prob.A.toEuclideanLin x = prob.b) := rfl
+      (DifferentiableAt ℝ prob.f x ∧
+        ∇ prob.f x + prob.Aᵀ.toEuclideanLin lam = 0 ∧ prob.A.toEuclideanLin x = prob.b) := rfl
 
 /-- Characterization of `LinearEqProblem.IsFirstOrderKKT`. -/
-@[simp, grind =]
+@[grind =]
 theorem LinearEqProblem.isFirstOrderKKT_iff (prob : LinearEqProblem m n)
     (x : EuclideanSpace ℝ (Fin n)) (lam : EuclideanSpace ℝ (Fin m)) :
     prob.IsFirstOrderKKT x lam ↔
-      ∇ prob.f x + prob.Aᵀ.toEuclideanLin lam = 0 ∧ prob.A.toEuclideanLin x = prob.b := Iff.rfl
+      DifferentiableAt ℝ prob.f x ∧
+        ∇ prob.f x + prob.Aᵀ.toEuclideanLin lam = 0 ∧
+        prob.A.toEuclideanLin x = prob.b := Iff.rfl
 
 /-- Equivalence between `IsFirstOrderKKT` and vanishing Lagrangian gradient plus feasibility. -/
 theorem isFirstOrderKKT_iff_gradient_lagrangian (prob : LinearEqProblem m n)
@@ -1026,6 +1034,7 @@ theorem isFirstOrderKKT_iff_gradient_lagrangian (prob : LinearEqProblem m n)
       ∇ (fun y ↦ prob.lagrangian y lam) x = 0 ∧ prob.IsFeasible x := by
   rw [LinearEqProblem.isFirstOrderKKT_iff, gradient_lagrangian prob lam hf,
     LinearEqProblem.isFeasible_iff]
+  exact ⟨fun ⟨_, h1, h2⟩ ↦ ⟨h1, h2⟩, fun ⟨h1, h2⟩ ↦ ⟨hf, h1, h2⟩⟩
 
 /-- Exact KKT conditions coincide with `IsApproxKKT` at tolerance `0`. -/
 theorem isApproxKKT_zero_iff_isFirstOrderKKT (prob : LinearEqProblem m n)
@@ -1034,21 +1043,22 @@ theorem isApproxKKT_zero_iff_isFirstOrderKKT (prob : LinearEqProblem m n)
   rw [LinearEqProblem.isApproxKKT_iff, LinearEqProblem.isFirstOrderKKT_iff]
   simp only [norm_le_zero_iff]
   constructor
-  · rintro ⟨h1, h2⟩
-    exact ⟨WithLp.ofLp_injective 2 h1, sub_eq_zero.mp (WithLp.ofLp_injective 2 h2)⟩
-  · rintro ⟨h1, h2⟩
-    exact ⟨congrArg WithLp.ofLp h1, by rw [h2, sub_self, WithLp.ofLp_zero]⟩
+  · rintro ⟨hd, h1, h2⟩
+    exact ⟨hd, WithLp.ofLp_injective 2 h1, sub_eq_zero.mp (WithLp.ofLp_injective 2 h2)⟩
+  · rintro ⟨hd, h1, h2⟩
+    exact ⟨hd, congrArg WithLp.ofLp h1, by rw [h2, sub_self, WithLp.ofLp_zero]⟩
 
 /-- Any first-order KKT pair satisfies `IsApproxKKT` for every tolerance `0 ≤ tol`. -/
 theorem LinearEqProblem.IsFirstOrderKKT.isApproxKKT {prob : LinearEqProblem m n}
     {x : EuclideanSpace ℝ (Fin n)} {lam : EuclideanSpace ℝ (Fin m)}
     (h : prob.IsFirstOrderKKT x lam) {tol : ℝ} (htol : 0 ≤ tol) :
     prob.IsApproxKKT x lam tol := by
-  simp only [LinearEqProblem.isApproxKKT_iff, h.1, h.2, sub_self, WithLp.ofLp_zero, norm_zero]
-  exact ⟨htol, htol⟩
+  refine ⟨h.1, ?_, ?_⟩
+  · simp [h.2.1, htol]
+  · simp [h.2.2, htol]
 
 /-- Explicit Lagrange multiplier map `λ(x) = -(A Aᵀ)⁻¹ A ∇ f(x)` (Eq. (14)). -/
-noncomputable def LinearEqProblem.multiplierMap (prob : LinearEqProblem m n)
+@[expose] noncomputable def LinearEqProblem.multiplierMap (prob : LinearEqProblem m n)
     (x : EuclideanSpace ℝ (Fin n)) : EuclideanSpace ℝ (Fin m) :=
   -((prob.A * prob.Aᵀ)⁻¹ * prob.A).toEuclideanLin (∇ prob.f x)
 
@@ -1086,7 +1096,7 @@ theorem eq_multiplierMap_of_mul_add_transpose_eq_zero {prob : LinearEqProblem m 
 theorem LinearEqProblem.IsFirstOrderKKT.eq_multiplierMap {prob : LinearEqProblem m n}
     (hA : FullRowRank prob.A) {x : EuclideanSpace ℝ (Fin n)} {lam : EuclideanSpace ℝ (Fin m)}
     (hkkt : prob.IsFirstOrderKKT x lam) : lam = prob.multiplierMap x :=
-  eq_multiplierMap_of_mul_add_transpose_eq_zero hA (by rw [hkkt.1, map_zero])
+  eq_multiplierMap_of_mul_add_transpose_eq_zero hA (by rw [hkkt.2.1, map_zero])
 
 /-- Under full row rank, KKT multipliers at a given `x` are unique. -/
 theorem LinearEqProblem.IsFirstOrderKKT.unique_multiplier {prob : LinearEqProblem m n}
@@ -1097,7 +1107,7 @@ theorem LinearEqProblem.IsFirstOrderKKT.unique_multiplier {prob : LinearEqProble
 
 /-- Orthogonal null-space projection matrix `P` (Eq. (16)), defined via
 `Optimization.kerProjector A`. -/
-noncomputable def projMatrix (A : Matrix (Fin m) (Fin n) ℝ) : Matrix (Fin n) (Fin n) ℝ :=
+@[expose] noncomputable def projMatrix (A : Matrix (Fin m) (Fin n) ℝ) : Matrix (Fin n) (Fin n) ℝ :=
   Optimization.kerProjector A
 
 /-- Definitional unfolding of `projMatrix`. -/
@@ -1232,7 +1242,7 @@ theorem isFirstOrderKKT_multiplierMap_of_isLocalSolution {prob : LinearEqProblem
     exact (Submodule.starProjection_apply_eq_zero_iff
       (K := LinearMap.ker prob.A.toEuclideanLin)).mpr
       ((Submodule.mem_orthogonal' (LinearMap.ker prob.A.toEuclideanLin) (∇ prob.f x)).mpr horth)
-  refine ⟨?_, hfeas⟩
+  refine ⟨hf, ?_, hfeas⟩
   rw [add_transpose_multiplierMap_eq_projMatrix hA x, hP0]
 
 end KKTAndProjection

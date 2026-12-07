@@ -970,10 +970,10 @@ end BisectionTree
 
 section MainTheorem
 
-/-- Quasi-polynomial cutting-plane refutation upper bound for Tseitin formulas: for any finite
-simple graph `G` on $n = |V|$ vertices of maximum degree $\Delta$ and any odd-sum parity assignment
-$l : V \to \{0, 1\}$, there exists a sequence `L` of Chvátal–Gomory cuts refuting
-`tseitinPolytope G eEquiv parity` of length at most
+/-- Theorem 1.3: quasi-polynomial cutting-plane refutation upper bound for
+Tseitin formulas: for any finite simple graph `G` on $n = |V|$ vertices of maximum degree $\Delta$
+and any odd-sum parity assignment $l : V \to \{0, 1\}$, there exists a sequence `L` of
+Chvátal–Gomory cuts refuting `tseitinPolytope G eEquiv parity` of length at most
 $2^\Delta (n \Delta)^{6 (\lfloor \log_2 n \rfloor + 1)}$. -/
 theorem tseitin_cp_refutation_upper_bound {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] {m : ℕ} (eEquiv : Fin m ≃ G.edgeFinset)
@@ -1043,7 +1043,7 @@ section K3Benchmark
 
 /-- Explicit edge enumeration `Fin 3 ≃ (SimpleGraph.completeGraph (Fin 3)).edgeFinset` for
 $K_3$. -/
-def k3EdgeEquiv : Fin 3 ≃ (SimpleGraph.completeGraph (Fin 3)).edgeFinset where
+@[expose] def k3EdgeEquiv : Fin 3 ≃ (SimpleGraph.completeGraph (Fin 3)).edgeFinset where
   toFun
     | 0 => ⟨s(0, 1), by decide⟩
     | 1 => ⟨s(1, 2), by decide⟩
@@ -1060,8 +1060,20 @@ def k3EdgeEquiv : Fin 3 ≃ (SimpleGraph.completeGraph (Fin 3)).edgeFinset where
     fin_cases u <;> fin_cases w <;> decide +revert
 
 /-- The Tseitin LP relaxation on $K_3$ with odd parity assignment `![1, 0, 0]`. -/
-def k3TseitinPolytope : Set (Fin 3 → ℝ) :=
+@[expose] def k3TseitinPolytope : Set (Fin 3 → ℝ) :=
   tseitinPolytope (SimpleGraph.completeGraph (Fin 3)) k3EdgeEquiv ![1, 0, 0]
+
+/-- Definitional unfolding of `k3TseitinPolytope`. -/
+lemma k3TseitinPolytope_def :
+    k3TseitinPolytope =
+      tseitinPolytope (SimpleGraph.completeGraph (Fin 3)) k3EdgeEquiv ![1, 0, 0] := by
+  rfl
+
+/-- Membership characterization for `k3TseitinPolytope`. -/
+lemma mem_k3TseitinPolytope_iff {x : Fin 3 → ℝ} :
+    x ∈ k3TseitinPolytope ↔
+      x ∈ tseitinPolytope (SimpleGraph.completeGraph (Fin 3)) k3EdgeEquiv ![1, 0, 0] := by
+  rfl
 
 private lemma maxDegree_k3 : (SimpleGraph.completeGraph (Fin 3)).maxDegree = 2 := by
   change (⊤ : SimpleGraph (Fin 3)).maxDegree = 2

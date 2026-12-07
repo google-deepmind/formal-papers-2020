@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Chrysafis Hartonas, "A Characterization
-   Result for Non-Distributive Logics", arXiv:2001.00232v1, https://arxiv.org/abs/2001.00232.
+   Result for Non-Distributive Logics", arXiv:2001.00232v2, https://arxiv.org/abs/2001.00232.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Data.Finset.Basic
 # Van Benthem Characterization for Sorted Modal and Non-Distributive Logics
 
 This module establishes the main characterization results of Chrysafis Hartonas, *A
-Characterization Result for Non-Distributive Logics* (`arXiv:2001.00232v1`, Section 5.2):
+Characterization Result for Non-Distributive Logics* (`arXiv:2001.00232v2`, Section 5.2):
 the van Benthem characterization for two-sorted residuated modal logic, first-order formula
 stability (proving the equivalence of the Introduction and Section 5.2 syntactic formulations),
 and the van Benthem characterization for the logics of normal lattice expansions, together with
@@ -50,7 +50,7 @@ intended-domain non-vacuity and hypothesis-independence witnesses.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2001.00232v1`):
+- `main.tex` (`arXiv:2001.00232v2`):
   - Section 5.2, Theorem 5.5 (lines 703–710): `sorted_van_benthem` (building on bidirectional
     atomic harmony in `Bisimulation.lean`).
   - Section 1 (line 174) & Section 5.2, Definition 5.6 (lines 714–716): `stabilizeFormula`,

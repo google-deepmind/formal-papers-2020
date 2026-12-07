@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Melvyn B. Nathanson, "A new class of
-   minimal asymptotic bases", arXiv:2006.14562 (v1), https://arxiv.org/abs/2006.14562v1. Original
+   minimal asymptotic bases", arXiv:2006.14562 (v2), https://arxiv.org/abs/2006.14562v2. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,7 +16,7 @@ public import Papers.arxiv_2006_14562.GAdicBasis
 # Prefix Inequality for $\mathcal{G}$-adic Representations
 
 This module formalizes Lemma 2 from Section 2 of Melvyn B. Nathanson,
-*A new class of minimal asymptotic bases* (`arXiv:2006.14562v1`).
+*A new class of minimal asymptotic bases* (`arXiv:2006.14562v2`).
 
 ## Main declarations
 
@@ -29,7 +29,7 @@ This module formalizes Lemma 2 from Section 2 of Melvyn B. Nathanson,
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2006.14562v1`, Section 2):
+- `main.tex` (`arXiv:2006.14562v2`, Section 2):
   - Lemma : `sum_filter_le_sum_filter_of_gAdic_eq`.
 
 ## Formalization Notes

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tobias Friedrich, Andreas Göbel, Martin S.
    Krejca, Marcus Pappik, "Polymer Dynamics via Cliques: New Conditions for Approximations",
-   arXiv:2007.08293, https://arxiv.org/abs/2007.08293, DOI:
+   arXiv:2007.08293v4, https://arxiv.org/abs/2007.08293, DOI:
    https://doi.org/10.1016/j.tcs.2022.11.035. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -29,7 +29,7 @@ import Mathlib.Analysis.Complex.Exponential
 
 Core definitions, structures, probability kernels, truncation operators, computational feasibility
 predicates, and hard-core expander constructions for *Polymer Dynamics via Cliques: New Conditions
-for Approximations* (`arXiv:2007.08293`).
+for Approximations* (`arXiv:2007.08293v4`).
 
 ## Main declarations
 
@@ -50,16 +50,15 @@ for Approximations* (`arXiv:2007.08293`).
 
 ## Source correspondence
 
-- `content/introduction.tex`: polymer model, partition function,
-  Gibbs distribution, `def:pmc`, `def:ctc`.
+- `content/introduction.tex`: polymer model, partition function (Eq. (1)),
+  Gibbs distribution (Eq. (2)), Condition 1, Condition 4.
 - `content/preliminaries.tex`: approximate sampling, randomized
-  `ε`-approximation, restricted models, cliques, clique covers, `mixingTime`.
-- `content/polymer_dynamics.tex`: `def:markov_chain`, `z_γ`,
-  `def:fpc`.
-- `content/algorithmic.tex`: computational feasibility, `eq:spmc`,
+  `ε`-approximation, restricted models, cliques, clique covers, mixing time `τ_M(ε)`.
+- `content/polymer_dynamics.tex`: Definition 6, `z_γ`, Definition 10.
+- `content/algorithmic.tex`: computational feasibility, Observation 12 (Eq. (5)),
   `K_i`, `σ_i`.
-- `content/clique_truncation.tex`: `def:size`, `def:truncation`.
-- `content/appendix.tex`: bipartite `α`-expander, `P^{(L)}`,
+- `content/clique_truncation.tex`: Definition 14, Definition 15.
+- `content/appendix.tex`: Definition 23 (bipartite `α`-expander), `P^{(L)}`,
   `P^{(R)}`.
 
 ## Formalization Notes
@@ -110,16 +109,19 @@ lemma PolymerModel.incompat_def (P : PolymerModel C) (γ γ' : C) :
     P.incompat γ γ' = (γ = γ' ∨ P.graph.Adj γ γ') := by rfl
 
 lemma PolymerModel.incompat_iff (P : PolymerModel C) (γ γ' : C) :
-    P.incompat γ γ' ↔ γ = γ' ∨ P.graph.Adj γ γ' := Iff.rfl
+    P.incompat γ γ' ↔ γ = γ' ∨ P.graph.Adj γ γ' := by
+  rw [PolymerModel.incompat_def P]
 
 /-- Every polymer is incompatible with itself. -/
-lemma PolymerModel.incompat_refl (P : PolymerModel C) (γ : C) : P.incompat γ γ :=
-  Or.inl rfl
+lemma PolymerModel.incompat_refl (P : PolymerModel C) (γ : C) : P.incompat γ γ := by
+  rw [PolymerModel.incompat_iff P]
+  exact Or.inl rfl
 
 /-- Incompatibility is symmetric. -/
 lemma PolymerModel.incompat_symm (P : PolymerModel C) {γ γ' : C} (h : P.incompat γ γ') :
-    P.incompat γ' γ :=
-  h.elim (fun heq ↦ Or.inl heq.symm) (fun hadj ↦ Or.inr hadj.symm)
+    P.incompat γ' γ := by
+  rw [PolymerModel.incompat_iff P] at h ⊢
+  exact h.elim (fun heq ↦ Or.inl heq.symm) (fun hadj ↦ Or.inr hadj.symm)
 
 /-- The polymer graph `(C, incompat)` obtained by forgetting reflexivity of `P.incompat`. -/
 def polymerGraph (P : PolymerModel C) : SimpleGraph C := P.graph
@@ -153,10 +155,11 @@ theorem isPolymerFamily_iff_isIndepSet {P : PolymerModel C} {Γ : Finset C} :
 
 @[simp]
 theorem isPolymerFamily_empty (P : PolymerModel C) : IsPolymerFamily P ∅ := by
-  simp [isPolymerFamily_iff]
+  simp [isPolymerFamily_def P]
 
 @[simp]
 theorem isPolymerFamily_singleton (P : PolymerModel C) (γ : C) : IsPolymerFamily P {γ} := by
+  rw [isPolymerFamily_def P]
   intro a ha b hb hne
   simp only [Finset.mem_singleton] at ha hb
   exact (hne (ha.trans hb.symm)).elim
@@ -229,7 +232,7 @@ lemma familyWeight_def (P : PolymerModel C) (Γ : PolymerFamily P) :
 
 @[simp]
 lemma familyWeight_empty (P : PolymerModel C) : familyWeight P ∅ = 1 := by
-  simp [familyWeight_def]
+  simp [familyWeight_def P]
 
 theorem familyWeight_pos (P : PolymerModel C) (Γ : PolymerFamily P) :
     0 < familyWeight P Γ :=
@@ -309,8 +312,8 @@ noncomputable instance instIsProbabilityMeasureGibbsMeasure (P : PolymerModel C)
 @[simp]
 lemma gibbsMeasure_singleton (P : PolymerModel C) (Γ : PolymerFamily P) :
     gibbsMeasure P {Γ} = ENNReal.ofReal (familyWeight P Γ / partitionFunction P) := by
-  rw [gibbsMeasure_def, PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton Γ),
-    gibbsPMF_apply]
+  rw [gibbsMeasure_def P, PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton Γ),
+    gibbsPMF_apply P]
 
 /-! ### 2. Restricted Polymer Models -/
 
@@ -617,7 +620,7 @@ lemma zWeight_eq_sum (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m) (γ :
     zWeight P Λ γ =
       ∑ i : Fin m,
         if γ ∈ Λ.clique i then 1 / restrictedPartitionFunction P (Λ.clique i) else 0 := by
-  rw [zWeight_def]
+  rw [zWeight_def P]
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   by_cases hi : γ ∈ Λ.clique i <;> simp [hi]
 
@@ -674,8 +677,8 @@ theorem one_add_weight_le_zMax (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover 
 
 /-! ### 4. Mixing Conditions, Size Functions, and Clique Truncation -/
 
-/-- Clique Dynamics Condition (`def:pmc`): `f > 0` and for all `γ ∈ C`,
-`∑' (γ' incompat γ, γ' ≠ γ), f γ' * (w γ' / (1 + w γ')) ≤ f γ`. -/
+/-- Clique Dynamics Condition (Condition 1, `content/introduction.tex:87-93`): `f > 0` and for
+all `γ ∈ C`, `∑' (γ' incompat γ, γ' ≠ γ), f γ' * (w γ' / (1 + w γ')) ≤ f γ`. -/
 def SatisfiesPMC (P : PolymerModel C) (f : C → ℝ) : Prop :=
   (∀ γ, 0 < f γ) ∧
     ∀ γ : C,
@@ -703,8 +706,8 @@ lemma satisfiesPMC_iff {P : PolymerModel C} {f : C → ℝ} :
           (∑' γ' : {γ' : C // P.incompat γ' γ ∧ γ' ≠ γ},
             f γ'.1 * (P.weight γ'.1 / (1 + P.weight γ'.1))) ≤ f γ := Iff.rfl
 
-/-- Strong Clique Dynamics Condition (`eq:spmc`): `f > 0` and for all `γ ∈ C`,
-`∑' (γ' incompat γ), f γ' * w γ' ≤ f γ`. -/
+/-- Strong Clique Dynamics Condition (Observation 12, Eq. (5), `content/algorithmic.tex:52-60`):
+`f > 0` and for all `γ ∈ C`, `∑' (γ' incompat γ), f γ' * w γ' ≤ f γ`. -/
 def SatisfiesSPMC (P : PolymerModel C) (f : C → ℝ) : Prop :=
   (∀ γ, 0 < f γ) ∧
     ∀ γ : C,
@@ -726,8 +729,8 @@ lemma satisfiesSPMC_iff {P : PolymerModel C} {f : C → ℝ} :
           Summable (fun γ' : {γ' : C // P.incompat γ' γ} ↦ f γ'.1 * P.weight γ'.1) ∧
           (∑' γ' : {γ' : C // P.incompat γ' γ}, f γ'.1 * P.weight γ'.1) ≤ f γ := Iff.rfl
 
-/-- Fernández–Procacci condition (`def:fpc`): `f > 0` and for all `γ ∈ C`,
-`∑' Γ ∈ ℱ_{N[γ]}(P), ∏ γ' ∈ Γ, f γ' * w γ' ≤ f γ`. -/
+/-- Fernández–Procacci condition (Definition 10, `content/polymer_dynamics.tex:112-118`): `f > 0`
+and for all `γ ∈ C`, `∑' Γ ∈ ℱ_{N[γ]}(P), ∏ γ' ∈ Γ, f γ' * w γ' ≤ f γ`. -/
 def SatisfiesFPC (P : PolymerModel C) (f : C → ℝ) : Prop :=
   (∀ γ, 0 < f γ) ∧
     ∀ γ : C,
@@ -755,7 +758,8 @@ lemma satisfiesFPC_iff {P : PolymerModel C} {f : C → ℝ} :
           (∑' Γ : RestrictedFamily P {γ' | P.incompat γ' γ},
             ∏ γ' ∈ Γ.val, f γ' * P.weight γ') ≤ f γ := Iff.rfl
 
-/-- Polymer size function `|·| : C → ℝ_{>0}` (`def:size`). -/
+/-- Polymer size function `|·| : C → ℝ_{>0}`
+(Definition 14, `content/clique_truncation.tex:11-15`). -/
 @[ext]
 structure SizeFunction (C : Type*) where
   /-- Size value assigned to each polymer. -/
@@ -766,7 +770,8 @@ structure SizeFunction (C : Type*) where
 instance instCoeFunSizeFunction : CoeFun (SizeFunction C) (fun _ ↦ C → ℝ) :=
   ⟨SizeFunction.toFun⟩
 
-/-- Truncation `B^{≤ k} = {γ ∈ B | s γ ≤ k}` (`def:truncation`). -/
+/-- Truncation `B^{≤ k} = {γ ∈ B | s γ ≤ k}`
+(Definition 15, `content/clique_truncation.tex:19-24`). -/
 def truncSet (s : SizeFunction C) (B : Set C) (k : ℝ) : Set C :=
   {γ ∈ B | s γ ≤ k}
 
@@ -823,8 +828,17 @@ def truncModel (P : PolymerModel C) (s : SizeFunction C) {k : ℝ}
     simp only [Function.comp_apply, φ]
     exact Finset.prod_image (f := P.weight) fun a _ b _ hab ↦ Subtype.ext hab
 
-/-- Clique Truncation Condition (`def:ctc`) for `Λ ⊆ C` with invertible monotone `g : ℝ → ℝ_{>0}`
-and bound `B > 0`. -/
+@[simp]
+lemma truncModel_graph_adj {P : PolymerModel C} {s : SizeFunction C} {k : ℝ}
+    {hne : (truncSet s Set.univ k).Nonempty} (γ γ' : truncSet s Set.univ k) :
+    (truncModel P s hne).graph.Adj γ γ' ↔ P.graph.Adj γ.1 γ'.1 := by rfl
+
+lemma truncModel_weight_def (P : PolymerModel C) (s : SizeFunction C) {k : ℝ}
+    (hne : (truncSet s Set.univ k).Nonempty) (γ : truncSet s Set.univ k) :
+    (truncModel P s hne).weight γ = P.weight γ.1 := by rfl
+
+/-- Clique Truncation Condition (Condition 4, `content/introduction.tex:175-182`) for `Λ ⊆ C` with
+invertible monotone `g : ℝ → ℝ_{>0}` and bound `B > 0`. -/
 def SatisfiesCTC (P : PolymerModel C) (Λ : Set C) (s : SizeFunction C)
     (g gInv : ℝ → ℝ) (B : ℝ) : Prop :=
   Monotone g ∧ (∀ x, 0 < g x) ∧ (∀ y, 0 < y → g (gInv y) = y) ∧
@@ -869,7 +883,7 @@ lemma eraseClique_val (P : PolymerModel C) (Λ : Set C) (Γ : PolymerFamily P)
     [DecidablePred (· ∉ Λ)] :
     (eraseClique P Λ Γ).val = Γ.val.filter (· ∉ Λ) := by
   ext x
-  simp
+  simp [mem_eraseClique (P := P)]
 
 /-- Add `γ` to `Γ` if `Γ ∪ {γ}` remains a valid polymer family; otherwise return `Γ`. -/
 noncomputable def addIfCompatible (P : PolymerModel C) (Γ : PolymerFamily P) (γ : C) :
@@ -895,7 +909,8 @@ lemma addIfCompatible_neg [DecidableEq C] {P : PolymerModel C} {Γ : PolymerFami
   · exact absurd (by convert h') h
   · rfl
 
-/-- Transition map of `def:markov_chain` given chosen clique `Λ` and sampled `Γ' ∈ ℱ_{\mid Λ}`. -/
+/-- Transition map of Definition 6 (`content/polymer_dynamics.tex:6-27`) given chosen clique `Λ`
+and sampled `Γ' ∈ ℱ_{\mid Λ}`. -/
 noncomputable def cliqueStepTarget (P : PolymerModel C) (Λ : Set C) (Γ : PolymerFamily P)
     (Γ' : RestrictedFamily P Λ) : PolymerFamily P := by
   classical
@@ -907,6 +922,7 @@ lemma cliqueStepTarget_empty (P : PolymerModel C) (Λ : Set C) (Γ : PolymerFami
     {Γ' : RestrictedFamily P Λ} (h : Γ'.val = ∅) :
     cliqueStepTarget P Λ Γ Γ' = eraseClique P Λ Γ := by
   classical
+  let _ := P.graph
   simp [cliqueStepTarget, h]
 
 @[simp]
@@ -914,6 +930,7 @@ lemma cliqueStepTarget_singleton_of_compat [DecidableEq C] (P : PolymerModel C) 
     (Γ : PolymerFamily P) {Γ' : RestrictedFamily P Λ} (hne : Γ'.val ≠ ∅)
     (hc : IsPolymerFamily P (Γ.val ∪ Γ'.val)) :
     (cliqueStepTarget P Λ Γ Γ').val = Γ.val ∪ Γ'.val := by
+  let _ := P.graph
   unfold cliqueStepTarget
   split_ifs with h1 h2
   · exact absurd h1 hne
@@ -925,13 +942,15 @@ lemma cliqueStepTarget_singleton_of_incompat [DecidableEq C] (P : PolymerModel C
     (Γ : PolymerFamily P) {Γ' : RestrictedFamily P Λ} (hne : Γ'.val ≠ ∅)
     (hc : ¬ IsPolymerFamily P (Γ.val ∪ Γ'.val)) :
     cliqueStepTarget P Λ Γ Γ' = Γ := by
+  let _ := P.graph
   unfold cliqueStepTarget
   split_ifs with h1 h2
   · exact absurd h1 hne
   · exact absurd (by convert h2) hc
   · rfl
 
-/-- Single-clique step distribution on `PolymerFamily P` (`def:markov_chain`, lines 2–5). -/
+/-- Single-clique step distribution on `PolymerFamily P`
+(Definition 6, `content/polymer_dynamics.tex:6-27`, lines 2–5). -/
 noncomputable def cliqueStepPMF (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m) (i : Fin m)
     (Γ : PolymerFamily P) : PMF (PolymerFamily P) :=
   (restrictedGibbsPMF P (Λ.clique i)).map (cliqueStepTarget P (Λ.clique i) Γ)
@@ -949,7 +968,7 @@ lemma cliqueStepPMF_apply (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m) 
         if Γ'' = cliqueStepTarget P (Λ.clique i) Γ Γ' then
           restrictedGibbsPMF P (Λ.clique i) Γ'
         else 0 := by
-  rw [cliqueStepPMF_def, PMF.map_apply]
+  rw [cliqueStepPMF_def P, PMF.map_apply]
 
 /-- Uniform PMF on `Fin m` for `0 < m`. -/
 noncomputable def uniformFinPMF (m : ℕ) (hm : 0 < m) : PMF (Fin m) :=
@@ -962,7 +981,8 @@ lemma uniformFinPMF_apply {m : ℕ} (hm : 0 < m) (i : Fin m) :
     uniformFinPMF m hm i = (m : ℝ≥0∞)⁻¹ := by
   rw [uniformFinPMF, PMF.ofFintype_apply]
 
-/-- One-step transition PMF of polymer clique dynamics `M(P)` (`def:markov_chain`). -/
+/-- One-step transition PMF of polymer clique dynamics `M(P)`
+(Definition 6, `content/polymer_dynamics.tex:6-27`). -/
 noncomputable def cliqueDynamicsPMF (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
     (Γ : PolymerFamily P) : PMF (PolymerFamily P) :=
   (uniformFinPMF m Λ.pos).bind fun i ↦ cliqueStepPMF P Λ i Γ
@@ -977,7 +997,7 @@ theorem cliqueDynamicsPMF_apply (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover
     (Γ Γ' : PolymerFamily P) :
     cliqueDynamicsPMF P Λ Γ Γ' =
       (∑ i : Fin m, cliqueStepPMF P Λ i Γ Γ') / (m : ℝ≥0∞) := by
-  rw [cliqueDynamicsPMF_def, PMF.bind_apply, tsum_fintype]
+  rw [cliqueDynamicsPMF_def P, PMF.bind_apply, tsum_fintype]
   simp only [uniformFinPMF_apply]
   rw [← Finset.mul_sum, mul_comm, div_eq_mul_inv]
 
@@ -998,7 +1018,7 @@ noncomputable instance instIsMarkovKernelCliqueDynamics (P : PolymerModel C) {m 
 lemma cliqueDynamicsKernel_apply_singleton (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
     (Γ Γ' : PolymerFamily P) :
     cliqueDynamicsKernel P Λ Γ {Γ'} = cliqueDynamicsPMF P Λ Γ Γ' := by
-  rw [cliqueDynamicsKernel_def, Kernel.ofPMF_apply_singleton]
+  rw [cliqueDynamicsKernel_def P, Kernel.ofPMF_apply_singleton]
 
 /-- Total-variation mixing time `τ_M(ε)` of a Markov kernel `κ` with stationary law `π`:
 the least `t ∈ ℕ` such that `probTvDist ((κ ^ t) x) π ≤ ε` for every initial state `x`. -/
@@ -1234,6 +1254,11 @@ def hcIncompat {V : Type*} [Fintype V] (G : SimpleGraph V) {side : Finset V}
     (γ₁ γ₂ : hcPolymer G side) : Prop :=
   ∃ v ∈ γ₁.val, ∃ w ∈ γ₂.val, (G.graphPower 2).edist v w ≤ 1
 
+lemma hcIncompat_iff {V : Type*} [Fintype V] (G : SimpleGraph V) {side : Finset V}
+    (γ₁ γ₂ : hcPolymer G side) :
+    hcIncompat G γ₁ γ₂ ↔ ∃ v ∈ γ₁.val, ∃ w ∈ γ₂.val, (G.graphPower 2).edist v w ≤ 1 :=
+  Iff.rfl
+
 lemma hcIncompat_refl {V : Type*} [Fintype V] (G : SimpleGraph V) {side : Finset V}
     (γ : hcPolymer G side) : hcIncompat G γ γ := by
   obtain ⟨v, hv⟩ := γ.nonempty
@@ -1290,6 +1315,12 @@ lemma hcPolymerModel_incompat {V : Type*} [Fintype V] [DecidableEq V]
     · exact Or.inl heq
     · exact Or.inr ⟨heq, Or.inl h⟩
 
+@[simp]
+lemma hcPolymerModel_weight {V : Type*} [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (side : Finset V) (hs : 2 ≤ side.card)
+    {lam : ℝ} (hlam : 0 < lam) :
+    (hcPolymerModel G side hs hlam).weight = hcWeight G lam := by rfl
+
 /-- Side partition function `Z^{(i)}` (`1` when `side.card ≤ 1` so `hcPolymer G side` is empty, and
 `partitionFunction (hcPolymerModel ...)` otherwise). -/
 noncomputable def hcSidePartition {V : Type*} [Fintype V] [DecidableEq V]
@@ -1297,6 +1328,13 @@ noncomputable def hcSidePartition {V : Type*} [Fintype V] [DecidableEq V]
   ∑' Γ : {Γ : Finset (hcPolymer G side) //
       ∀ γ ∈ Γ, ∀ γ' ∈ Γ, γ ≠ γ' → ¬ hcIncompat G γ γ'},
     ∏ γ ∈ Γ.1, hcWeight G lam γ
+
+lemma hcSidePartition_def {V : Type*} [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (side : Finset V) (lam : ℝ) :
+    hcSidePartition G side lam =
+      ∑' Γ : {Γ : Finset (hcPolymer G side) //
+          ∀ γ ∈ Γ, ∀ γ' ∈ Γ, γ ≠ γ' → ¬ hcIncompat G γ γ'},
+        ∏ γ ∈ Γ.1, hcWeight G lam γ := by rfl
 
 theorem hcSidePartition_eq_one_of_card_le_one {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] {side : Finset V} (hs : side.card ≤ 1)
@@ -1348,6 +1386,10 @@ noncomputable def singletonPolymerModel {w : ℝ} (hw : 0 < w) : PolymerModel (F
   nonempty := ⟨0⟩
   summable_familyWeight := Summable.of_finite
 
+@[simp]
+lemma singletonPolymerModel_weight {w : ℝ} (hw : 0 < w) (γ : Fin 1) :
+    (singletonPolymerModel hw).weight γ = w := by rfl
+
 /-- A size-1 clique cover of `singletonPolymerModel hw`. -/
 noncomputable def singletonCliqueCover {w : ℝ} (hw : 0 < w) :
     CliqueCover (singletonPolymerModel hw) 1 where
@@ -1355,6 +1397,10 @@ noncomputable def singletonCliqueCover {w : ℝ} (hw : 0 < w) :
   clique _ := Set.univ
   isClique _ a _ b _ := Or.inl (Subsingleton.elim a b)
   cover _ := ⟨0, Set.mem_univ _⟩
+
+@[simp]
+lemma singletonCliqueCover_clique {w : ℝ} (hw : 0 < w) (i : Fin 1) :
+    (singletonCliqueCover hw).clique i = Set.univ := by rfl
 
 /-- A non-degenerate 2-polymer model on `Fin 2` with two compatible polymers of weights `w₁, w₂`
 and partition function `(1 + w₁)(1 + w₂)`. -/
@@ -1377,9 +1423,7 @@ theorem exists_nontrivial_polymerModel_witness :
     (by norm_num) (by norm_num)
   let Λ : CliqueCover P 2 :=
     ⟨by norm_num, fun i ↦ {i}, fun i a ha b hb ↦ by
-      simp only [Set.mem_singleton_iff] at ha hb
-      rw [ha, hb]
-      exact P.incompat_refl i,
+      simp only [Set.mem_singleton_iff] at ha hb; rw [ha, hb]; exact P.incompat_refl i,
     fun γ ↦ ⟨γ, rfl⟩⟩
   have hinc_iff : ∀ a b : Fin 2, P.incompat a b ↔ a = b := fun a b ↦ by
     simp [PolymerModel.incompat_iff, P, twoCompatPolymerModel]
@@ -1389,8 +1433,7 @@ theorem exists_nontrivial_polymerModel_witness :
         ∀ Γ : RestrictedFamily P {γ' | P.incompat γ' γ},
           Γ = ∅ ∨ Γ = ⟨{γ}, isPolymerFamily_singleton P γ, fun x hx ↦ by
             simp only [Finset.mem_coe, Finset.mem_singleton] at hx
-            subst hx
-            exact P.incompat_refl x⟩ := by
+            subst hx; exact P.incompat_refl x⟩ := by
       intro Γ
       by_cases h : Γ.val = ∅
       · exact Or.inl (by ext1; exact h)
@@ -1405,9 +1448,7 @@ theorem exists_nontrivial_polymerModel_witness :
     let e0 : RestrictedFamily P {γ' | P.incompat γ' γ} := ∅
     let e1 : RestrictedFamily P {γ' | P.incompat γ' γ} :=
       ⟨{γ}, isPolymerFamily_singleton P γ, fun x hx ↦ by
-        simp only [Finset.mem_coe, Finset.mem_singleton] at hx
-        subst hx
-        exact P.incompat_refl x⟩
+        simp only [Finset.mem_coe, Finset.mem_singleton] at hx; subst hx; exact P.incompat_refl x⟩
     have hene : e0 ≠ e1 := fun h ↦ by
       have h1 : (∅ : Finset (Fin 2)) = {γ} := congrArg RestrictedFamily.val h
       exact Finset.singleton_ne_empty γ h1.symm
@@ -1415,8 +1456,7 @@ theorem exists_nontrivial_polymerModel_witness :
         = ∑ Γ ∈ ({e0, e1} : Finset _), ∏ γ' ∈ Γ.val, 2 * P.weight γ' := by
           symm
           refine Finset.sum_subset (Finset.subset_univ _) fun Γ _ hΓ ↦ ?_
-          exfalso
-          rcases huniq Γ with rfl | h1
+          exfalso; rcases huniq Γ with rfl | h1
           · exact hΓ (Finset.mem_insert_self _ _)
           · exact hΓ (Finset.mem_insert_of_mem (Finset.mem_singleton.mpr h1))
       _ = (∏ γ' ∈ e0.val, 2 * P.weight γ') + (∏ γ' ∈ e1.val, 2 * P.weight γ') :=
@@ -1429,8 +1469,7 @@ theorem exists_nontrivial_polymerModel_witness :
     rw [tsum_fintype]
     let _ : Unique {γ' : Fin 2 // P.incompat γ' γ} :=
       ⟨⟨⟨γ, P.incompat_refl γ⟩⟩, fun ⟨x, hx⟩ ↦ Subtype.ext ((hinc_iff x γ).mp hx)⟩
-    rw [Fintype.sum_unique]
-    change (2 : ℝ) * P.weight γ ≤ 2
+    rw [Fintype.sum_unique]; change (2 : ℝ) * P.weight γ ≤ 2
     fin_cases γ <;> norm_num [P, twoCompatPolymerModel]
   · refine ⟨fun _ ↦ by norm_num, fun γ ↦ ⟨Summable.of_finite, ?_⟩⟩
     have hemp : IsEmpty {γ' : Fin 2 // P.incompat γ' γ ∧ γ' ≠ γ} :=
@@ -1440,8 +1479,7 @@ theorem exists_nontrivial_polymerModel_witness :
     have hne : (∅ : PolymerFamily P) ≠ Γ0 := fun h ↦ by
       have h1 : (∅ : Finset (Fin 2)) = {0} := congrArg PolymerFamily.val h
       exact Finset.singleton_ne_empty 0 h1.symm
-    have hsum :
-        familyWeight P ∅ + familyWeight P Γ0 ≤ partitionFunction P := by
+    have hsum : familyWeight P ∅ + familyWeight P Γ0 ≤ partitionFunction P := by
       rw [partitionFunction_def]
       calc familyWeight P ∅ + familyWeight P Γ0
           = ∑ Γ ∈ ({(∅ : PolymerFamily P), Γ0} : Finset _), familyWeight P Γ :=

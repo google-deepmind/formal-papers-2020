@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hieu Tran-Dinh, Sumit Gautam, Symeon
    Chatzinotas, Bjorn Ottersten, "Throughput Maximization for Wireless Communication systems
-   with Backscatter- and Cache-assisted UAV Technology", arXiv:2011.07955 (v1),
+   with Backscatter- and Cache-assisted UAV Technology", arXiv:2011.07955 (v2),
    https://arxiv.org/abs/2011.07955. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ public import Papers.arxiv_2011_07955.Formulation
 
 Formalization of Section III-B (`\mathcal{P}_1^{\boldsymbol{\eta}}` and
 `\mathcal{P}_{1.1}^{\boldsymbol{\eta}}`), Theorem 2 (Eq. (45)), and
-Appendix C (Cases I–IV) of `arXiv:2011.07955v1`
+Appendix C (Cases I–IV) of `arXiv:2011.07955v2`
 (`Main_Arxiv.tex`), proven under standard Lean axioms.
 
 ## Main declarations
@@ -42,7 +42,7 @@ Appendix C (Cases I–IV) of `arXiv:2011.07955v1`
 
 ## Source correspondence
 
-Anchored to `Main_Arxiv.tex` (`arXiv:2011.07955v1`):
+Anchored to `Main_Arxiv.tex` (`arXiv:2011.07955v2`):
 - Section III-B, `\mathcal{P}_1^{\boldsymbol{\eta}}` (Eq. (35)), Eq. (36),
   and `\mathcal{P}_{1.1}^{\boldsymbol{\eta}}` (Eq. (37)): `varphi1` through
   `isP1Feasible_iff_isP1EtaFeasible`.

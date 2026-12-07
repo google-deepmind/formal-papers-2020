@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Stilck França, Raul Garcia-Patron,
-   "A game of quantum advantage: linking verification and simulation", arXiv:2011.12173,
+   "A game of quantum advantage: linking verification and simulation", arXiv:2011.12173v1,
    https://arxiv.org/abs/2011.12173, DOI: https://doi.org/10.22331/q-2022-06-30-753. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -25,7 +25,7 @@ import Mathlib.Tactic.Ring
 # Mirror Descent and Rejection Sampling for Gibbs Distributions
 
 This module formalizes Sections 3.2 and 3.3 of Daniel Stilck França and Raul Garcia-Patron,
-*A game of quantum advantage: linking verification and simulation* (`arXiv:2011.12173`,
+*A game of quantum advantage: linking verification and simulation* (`arXiv:2011.12173v1`,
 `main.tex` L517–685):
 
 ## Main definitions
@@ -33,20 +33,20 @@ This module formalizes Sections 3.2 and 3.3 of Daniel Stilck França and Raul Ga
 * `Papers.arxiv_2011_12173.partitionFun`, `gibbsDist`: Gibbs probability measure
   `μ(x) = exp(-H(x)) / Z`.
 * `Papers.arxiv_2011_12173.mirrorDescentHamiltonian`, `mirrorDescentDist`: mirror descent
-  iterates `μ_t ∝ exp(-(ε / 4) ∑_{i < t} f_i)` (Algorithm 1, `alg:HUtomo`).
+  iterates `μ_t ∝ exp(-(ε / 4) ∑_{i < t} f_i)` (Algorithm 1).
 * `Papers.arxiv_2011_12173.rejectionRatio`, `rejectionOutputDist`, `mirrorDescentM`:
-  rejection sampling quantities (Algorithm 2, `alg:rejection`).
+  rejection sampling quantities (Algorithm 2).
 
 ## Main results
 
-* `mirrorDescent_klBits_le` (Lemma 3.1, `lem:mirrordesc`): `S(ν ‖ μ_t) ≤ S(ν ‖ 𝒰) - t ε² / 16`.
-* `mirrorDescent_tvDist_le`, `mirrorDescent_terminates_tvDist_le` (Theorem 3.1,
-  `cor:highentropy`): TV error decay `‖μ_t - ν‖_{TV} ≤ √(2(S(ν ‖ 𝒰) - t ε² / 16))` and
-  convergence to `‖μ_t - ν‖_{TV} ≤ ε` within `T ≤ 16 ε⁻² S(ν ‖ 𝒰)` iterations.
+* `mirrorDescent_klBits_le` (Lemma 3.1): `S(ν ‖ μ_t) ≤ S(ν ‖ 𝒰) - t ε² / 16`.
+* `mirrorDescent_tvDist_le`, `mirrorDescent_terminates_tvDist_le` (Theorem 3.1):
+  TV error decay `‖μ_t - ν‖_{TV} ≤ √(2(S(ν ‖ 𝒰) - t ε² / 16))` and convergence to
+  `‖μ_t - ν‖_{TV} ≤ ε` within `T ≤ 16 ε⁻² S(ν ‖ 𝒰)` iterations.
 * `mirrorDescent_finset_converges`: convergence on a fixed finite family `f₁, …, f_k` to
   `|𝔼_ν(f_i) - 𝔼_{μ_t}(f_i)| ≤ ε` for all `i` within `16 ε⁻² S(ν ‖ 𝒰)` iterations.
 * `rejectionSampling_correct`, `geometric_expected_trials`, `rejectionSampling_expectedTrials_le`
-  (Lemma 3.2, `lem:rejectionsamp`): exactness of rejection sampling and expected-trial bound
+  (Lemma 3.2): exactness of rejection sampling and expected-trial bound
   `M_t = 2^n / Z_t ≤ exp((ε / 4) t)`.
 -/
 
@@ -120,7 +120,7 @@ theorem gibbsDist_zero (n : ℕ) :
     simp [div_eq_inv_mul]
   exact (ENNReal.toReal_eq_toReal_iff' (PMF.apply_ne_top _ _) (PMF.apply_ne_top _ _)).mp h1
 
-/-! ### Mirror descent iterates and Lemma 3.1 (`lem:mirrordesc`) -/
+/-! ### Mirror descent iterates (Algorithm 1, Eq. (7)) -/
 
 /-- Accumulated mirror descent Hamiltonian `H_t(x) = (ε / 4) ∑_{i < t} f_i(x)`
 (`main.tex` L558, L649). -/
@@ -134,7 +134,7 @@ theorem mirrorDescentHamiltonian_eq_sum {n : ℕ} (ε : ℝ) (f : ℕ → BitStr
     mirrorDescentHamiltonian ε f t x = (ε / 4) * ∑ i ∈ Finset.range t, f i x :=
   rfl
 
-/-- Mirror descent iterate `μ_t(x) = exp(-H_t(x)) / Z_t` (`main.tex` L558). -/
+/-- Mirror descent iterate `μ_t(x) = exp(-H_t(x)) / Z_t` (Eq. (7), `main.tex` L558). -/
 @[expose] noncomputable def mirrorDescentDist {n : ℕ} (ε : ℝ)
     (f : ℕ → BitString n → ℝ) (t : ℕ) : PMF (BitString n) :=
   gibbsDist (mirrorDescentHamiltonian ε f t)
@@ -179,6 +179,8 @@ private theorem exp_neg_le_one_sub_add_sq_div_two {u : ℝ} (hu : 0 ≤ u) :
   simp only [g, sub_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, zero_div,
     add_zero, neg_zero, Real.exp_zero, sub_self] at h0
   linarith
+
+/-! ### One-step exponential-weights KL decrease -/
 
 /-- Exact one-step KL identity for an exponential-weights / mirror descent update
 `H' x = H x + η * g x`. -/
@@ -281,7 +283,9 @@ theorem klBits_gibbsDist_step_le {α : Type*} [Fintype α] [Nonempty α]
   simp only [klBits_eq_div_log_two] at *
   linarith
 
-/-- **Lemma 3.1** (`lem:mirrordesc`, `main.tex` L570–576):
+/-! ### Lemma 3.1 (`main.tex` L570–576) -/
+
+/-- **Lemma 3.1** (Eq. (8), `main.tex` L570–576):
 The distributions `μ_t` of Algorithm 1 (mirror descent) satisfy
 `S(ν ‖ μ_t) ≤ -t * ε² / 16 + S(ν ‖ 𝒰)` (in bits, and also in nats). -/
 theorem mirrorDescent_klBits_le {n : ℕ} (ν : PMF (BitString n)) {ε : ℝ} (hε : 0 ≤ ε)
@@ -308,8 +312,9 @@ theorem mirrorDescent_klBits_le {n : ℕ} (ν : PMF (BitString n)) {ε : ℝ} (h
     push_cast
     linarith
 
-/-- **Theorem 3.1, part 1** (`cor:highentropy`, Eq. `equ:totalvariationperiteration`,
-`main.tex` L595): at every step `t` of mirror descent,
+/-! ### Theorem 3.1 (`main.tex` L583–599) and Algorithm 1 -/
+
+/-- **Theorem 3.1, part 1** (Eq. (10), `main.tex` L595): at every step `t` of mirror descent,
 `‖μ_t - ν‖_{TV} ≤ √(2 (S(ν ‖ 𝒰) - t ε² / 16))`. -/
 theorem mirrorDescent_tvDist_le {n : ℕ} (ν : PMF (BitString n)) {ε : ℝ} (hε : 0 ≤ ε)
     (f : ℕ → BitString n → ℝ) (t : ℕ)
@@ -336,11 +341,11 @@ theorem mirrorDescent_steps_le {n : ℕ} (ν : PMF (BitString n)) {ε : ℝ} (h�
   rw [le_div_iff₀ (sq_pos_of_pos hε)]
   linarith
 
-/-- Recursive execution of Algorithm 1 (`alg:HUtomo`, `main.tex` L532–554) driven by a
+/-- Recursive execution of **Algorithm 1** (`main.tex` L532–554) driven by a
 distinguisher oracle `oracle : PMF (BitString n) → Option (BitString n → ℝ)`:
 returns `(t, f)` where `t ≤ T` is the stopping round and `f i` (`i < t`) are the received
 distinguishing functions. -/
-noncomputable def runMirrorDescent {n : ℕ} (ε : ℝ)
+@[expose] noncomputable def runMirrorDescent {n : ℕ} (ε : ℝ)
     (oracle : PMF (BitString n) → Option (BitString n → ℝ)) :
     ℕ → ℕ × (ℕ → BitString n → ℝ)
   | 0 => (0, fun _ _ ↦ 0)
@@ -417,7 +422,7 @@ theorem runMirrorDescent_spec {n : ℕ} (ε : ℝ)
           simp only [Function.update, hik, ↓reduceDIte]
           exact hrec i hik''
 
-/-- **Theorem 3.1** (`cor:highentropy`, `main.tex` L583–599):
+/-- **Theorem 3.1** (Eq. (9), `main.tex` L583–599):
 Given any sound distinguisher oracle for `ν` with parameter `ε > 0`, Algorithm 1
 (`runMirrorDescent`) with budget `T = ⌈16 ε⁻² S(ν ‖ 𝒰)⌉ + 1` halts at a round
 `t ≤ 16 ε⁻² S(ν ‖ 𝒰)` whose output Gibbs distribution `μ_t` satisfies `‖μ_t - ν‖_{TV} ≤ ε`. -/
@@ -518,7 +523,7 @@ theorem mirrorDescent_finset_converges {n k : ℕ} (ν : PMF (BitString n)) {ε 
       rw [abs_le]
       exact ⟨by linarith [h1 i], h2 i⟩
 
-/-! ### Rejection sampling (Algorithm 2 and Lemma 3.2 `lem:rejectionsamp`) -/
+/-! ### Rejection sampling (Algorithm 2 and Lemma 3.2) -/
 
 /-- Acceptance probability `μ(x) / (M * γ(x))` at candidate `x` in rejection sampling
 (Algorithm 2, `main.tex` L637–641). -/
@@ -543,7 +548,8 @@ theorem rejectionAcceptProb_eq_inv {α : Type*} [Fintype α] (μ γ : PMF α) {M
       field_simp [hM.ne', hγ_pos.ne']
   simp only [hterm, ← Finset.sum_div, PMF.sum_toReal, one_div]
 
-/-- Exact output distribution of rejection sampling conditional on acceptance (Algorithm 2). -/
+/-- Exact output distribution of rejection sampling conditional on acceptance
+(**Algorithm 2**, `main.tex` L632–646). -/
 noncomputable def rejectionOutputDist {α : Type*} [Fintype α] (μ γ : PMF α) (M : ℝ)
     (hM : 0 < M) (hsupp : μ.support ⊆ γ.support) : PMF α :=
   PMF.ofFintype (fun x ↦ ENNReal.ofReal ((γ x).toReal * rejectionRatio μ γ M x * M)) (by
@@ -553,8 +559,8 @@ noncomputable def rejectionOutputDist {α : Type*} [Fintype α] (μ γ : PMF α)
     rw [← ENNReal.ofReal_sum_of_nonneg (fun x _ ↦ hnn x), ← Finset.sum_mul,
       rejectionAcceptProb_eq_inv μ γ hM hsupp, inv_mul_cancel₀ hM.ne', ENNReal.ofReal_one])
 
-/-- **Correctness of rejection sampling** (`main.tex` L627–629): conditioned on acceptance,
-Algorithm 2 outputs a sample distributed identically to `μ`. -/
+/-- **Correctness of rejection sampling** (Algorithm 2, `main.tex` L627–629):
+conditioned on acceptance, Algorithm 2 outputs a sample distributed identically to `μ`. -/
 theorem rejectionSampling_correct {α : Type*} [Fintype α] (μ γ : PMF α) {M : ℝ} (hM : 0 < M)
     (hsupp : μ.support ⊆ γ.support) :
     rejectionOutputDist μ γ M hM hsupp = μ := by
@@ -609,7 +615,7 @@ theorem mirrorDescent_rejectionRatio_eq {n : ℕ} (ε : ℝ) (f : ℕ → BitStr
   rw [rejectionRatio, mirrorDescentDist, gibbsDist_toReal, uniformBitString_toReal, mirrorDescentM]
   field_simp [hZ.ne', h2.ne']
 
-/-- **Lemma 3.2** (`lem:rejectionsamp`, `main.tex` L657–682):
+/-- **Lemma 3.2** (`main.tex` L657–682):
 At iteration `t` of Algorithm 1 with `[0, 1]`-valued test functions `f_0, …, f_{t-1}` and
 `ε ≥ 0`, rejection sampling with uniform proposal `𝒰` and `M_t = 2^n / Z_t` has valid
 acceptance probabilities `exp(-H_t(x)) ≤ 1`, satisfies `1 ≤ M_t`, and requires at most

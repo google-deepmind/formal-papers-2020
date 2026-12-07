@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hieu Tran-Dinh, Sumit Gautam, Symeon
    Chatzinotas, Bjorn Ottersten, "Throughput Maximization for Wireless Communication systems
-   with Backscatter- and Cache-assisted UAV Technology", arXiv:2011.07955 (v1),
+   with Backscatter- and Cache-assisted UAV Technology", arXiv:2011.07955 (v2),
    https://arxiv.org/abs/2011.07955. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2011_07955.RateModel
 # Problem Formulations, Global Throughput Bound, and Non-Vacuity Witnesses
 
 Optimization problem formulations `\mathcal{P}_1` and `\mathcal{P}_2`, global uniform throughput
-upper bound, and joint intended-domain non-vacuity witnesses for `arXiv:2011.07955v1`
+upper bound, and joint intended-domain non-vacuity witnesses for `arXiv:2011.07955v2`
 (`Main_Arxiv.tex`).
 
 ## Main declarations
@@ -32,7 +32,7 @@ upper bound, and joint intended-domain non-vacuity witnesses for `arXiv:2011.079
 
 ## Source correspondence
 
-Anchored to `Main_Arxiv.tex` (`arXiv:2011.07955v1`):
+Anchored to `Main_Arxiv.tex` (`arXiv:2011.07955v2`):
 - Problem formulations `\mathcal{P}_1` (Eq. (21)) and `\mathcal{P}_2` (Eq. (57)),
   plus the global throughput upper bound: `activeSlotPos` through
   `totalThroughput_le_upperBound_of_isBackscatterBoxFeasible`.

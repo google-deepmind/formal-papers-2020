@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohit Mishra, Rene Schoof, Lawrence C.
-   Washington, "Class groups of real cyclotomic fields", arXiv:2011.07409v1,
+   Washington, "Class groups of real cyclotomic fields", arXiv:2011.07409v3,
    https://arxiv.org/abs/2011.07409, DOI: https://doi.org/10.1007/s00605-020-01499-0. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -51,7 +51,7 @@ import TauCeti.NumberTheory.RamificationInertia.Galois
 This module formalizes the class-group norm exponent theorem, genus-theoretic Galois exponent
 bounds, and $q$-primary norm surjectivity for intermediate fields
 $\mathbb{Q}(\zeta_m) \subseteq F \subseteq \mathbb{Q}(\zeta_n)$ from Sections 2 and 5 of
-Mishra–Schoof–Washington (*Class groups of real cyclotomic fields*, `arXiv:2011.07409v1`), under
+Mishra–Schoof–Washington (*Class groups of real cyclotomic fields*, `arXiv:2011.07409v3`), under
 standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Main declarations

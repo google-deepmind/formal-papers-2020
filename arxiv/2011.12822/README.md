@@ -1,5 +1,7 @@
 # Square-free reducts of words (`arXiv:2011.12822v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Square-free reducts of words* by Jarosław Grytczuk and Szymon Stankiewicz (`arXiv:2011.12822v1` / `arXiv:2011.12822v1`, 2020-11-25), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), zero `sorry`s, and zero custom or `megatheorem` axioms.
 
 ## Formalization Notes

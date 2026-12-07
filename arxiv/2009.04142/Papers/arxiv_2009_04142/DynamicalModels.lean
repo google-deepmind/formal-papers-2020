@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ofir Lindenbaum, Amir Sagiv, Gal Mishne,
    Ronen Talmon, "Kernel-based parameter estimation of dynamical systems with unknown
-   observation functions", arXiv:2009.04142 (v1), https://arxiv.org/abs/2009.04142v1, DOI:
+   observation functions", arXiv:2009.04142 (v3), https://arxiv.org/abs/2009.04142v3, DOI:
    https://doi.org/10.1063/5.0044529. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -57,7 +57,7 @@ instantiation of the kernel parameter-estimation framework.
 
 Formalizes Section 5 (`sec:results`: Eqs. `eq:estimation_err`, `eq:lin1`, `eq:lin2`,
 `eq:prediction_err`, `eq:lorenz`, `eq:lorenz_high`, `eq:partialy`, and `sec:length`) and Appendix C
-(`ap:double`) of `main.tex` (`arXiv:2009.04142v1`).
+(`ap:double`) of `main.tex` (`arXiv:2009.04142v3`).
 
 ## Formalization Notes
 

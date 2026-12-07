@@ -34,15 +34,18 @@ Bo Zhao, and Zheng Zhang, *Active Sampling for Accelerated MRI with Low-Rank Ten
      `totalEnsembleError_eq_sum_sub_totalPredictiveVariance`, proving
      `μ_rec = ∑_{k=1}^d w_k μ_k - μ` whenever `∑_{k=1}^d w_k = 1`, together with the ensemble
      error-reduction inequality `totalEnsembleError_le_sum_modeApproxError`.
-3. **Leverage scores and four greedy utility strategies (`active_strategy.tex:73-213`)**:
-   - Eqs. (6)–(8) (left/right leverage scores, and
-     `\label{eq:lev_measure}`): `modeElemLeverageScore` and `tensorLeverageUtility` via thin SVD
-     leverage scores.
+3. **Leverage scores and four greedy utility strategies (`active_strategy.tex:74-213`)**:
+   - Eqs. (6)–(8) (left/right leverage scores, element-level leverage score, and
+     mode-averaged leverage score): `modeLeftLeverageScore`, `modeRightLeverageScore`,
+     `modeElemLeverageScore`, and `tensorLeverageUtility` via real thin-SVD leverage scores,
+     together with thin-SVD expansions matching Eq. (6) (`modeLeftLeverageScore_eq_of_thinSVD`,
+     `modeRightLeverageScore_eq_of_thinSVD`), Eq. (7) (`modeElemLeverageScore_eq_mul`), and
+     Eq. (8) (`tensorLeverageUtility_eq_sum_modeFold`).
    - Max-normalization `normalizeUtility` and Methods 1–4 (`utilityVar`, `utilityLev`,
      `utilityVarAddLev`, `utilityVarMulLev`), proving nonnegativity, upper bounds (`≤ 2` and
      `≤ 1`), and vanishing of `Var` and `Var × Lev` on observed entries.
-4. **Sampling under pattern constraints (`\label{sec:pattern_sample}`,
-   `active_strategy.tex:215-232`)**:
+4. **Sampling under pattern constraints (Subsection 3.3,
+   `active_strategy.tex:226-243`)**:
    - Eq. (9): additive pattern utility
      `patternUtility u pat = ∑_{ξ ∈ pat} u(ξ)`, singleton degeneration (`patternUtility_singleton`),
      Cartesian fiber specialization `fiberPatternUtility` (`fiberPatternUtility_eq_colSum`),
@@ -66,14 +69,22 @@ Bo Zhao, and Zheng Zhang, *Active Sampling for Accelerated MRI with Low-Rank Ten
   `Papers.arxiv_2012_12496.predictiveVarianceTensor_of_mem`,
   `Papers.arxiv_2012_12496.predictiveVarianceTensor_eq_zero_iff`.
 - `Papers.arxiv_2012_12496.totalPredictiveVariance`,
+  `Papers.arxiv_2012_12496.totalPredictiveVariance_eq_sum_abs`,
   `Papers.arxiv_2012_12496.totalPredictiveVariance_eq_sum_sq_frobeniusNorm`,
   `Papers.arxiv_2012_12496.modeApproxError`,
   `Papers.arxiv_2012_12496.totalEnsembleError`,
   `Papers.arxiv_2012_12496.totalEnsembleError_eq_sum_sub_totalPredictiveVariance`,
   `Papers.arxiv_2012_12496.totalEnsembleError_le_sum_modeApproxError`,
   `Papers.arxiv_2012_12496.totalEnsembleError_eq_zero_of_univ`.
-- `Papers.arxiv_2012_12496.modeElemLeverageScore`,
+- `Papers.arxiv_2012_12496.modeLeftLeverageScore`,
+  `Papers.arxiv_2012_12496.modeRightLeverageScore`,
+  `Papers.arxiv_2012_12496.modeLeftLeverageScore_eq_of_thinSVD`,
+  `Papers.arxiv_2012_12496.modeRightLeverageScore_eq_of_thinSVD`,
+  `Papers.arxiv_2012_12496.modeElemLeverageScore`,
+  `Papers.arxiv_2012_12496.modeElemLeverageScore_eq_mul`,
   `Papers.arxiv_2012_12496.tensorLeverageUtility`,
+  `Papers.arxiv_2012_12496.tensorLeverageUtility_eq_sum_modeFold`,
+  `Papers.arxiv_2012_12496.sum_tensorLeverageUtility`,
   `Papers.arxiv_2012_12496.gridMaxValue`,
   `Papers.arxiv_2012_12496.normalizeUtility`,
   `Papers.arxiv_2012_12496.utilityVar`,
@@ -90,10 +101,11 @@ Bo Zhao, and Zheng Zhang, *Active Sampling for Accelerated MRI with Low-Rank Ten
 
 ## Source correspondence
 
-- `active_strategy.tex`, Section `\label{sec:active_strategy}`:
-  Subsection `\label{sec:element_sample}`, Eq. (3), Eq. (4), Lemma 1 (Eq. 5), Eq. (6)
-  (left/right leverage scores), Eq. (7), Eq. (8), Methods 1–4
-  (`active_strategy.tex:195-213`), Subsection `\label{sec:pattern_sample}`, and Eq. (9).
+- `active_strategy.tex`, Section 3 ("Active Tensor Sampling Method"):
+  Subsection 3.1 ("Query-by-Committee-based Active Sampling"), Subsection 3.2, Eq. (3), Eq. (4),
+  Lemma 1 (Eq. 5), Eq. (6) (left/right leverage scores, specialized to real mode unfoldings),
+  Eq. (7), Eq. (8), Methods 1–4 (`active_strategy.tex:204-212`), Subsection 3.3 ("Sampling under
+  Pattern Constraint"), and Eq. (9).
 -/
 
 public section
@@ -387,6 +399,17 @@ theorem totalPredictiveVariance_nonneg {w : Fin d → ℝ} (hw : ∀ k : Fin d, 
     0 ≤ totalPredictiveVariance w Ω T X :=
   Finset.sum_nonneg fun ξ _ ↦ predictiveVarianceTensor_nonneg hw Ω T X ξ
 
+/-- When `∀ k, 0 ≤ w k`, `totalPredictiveVariance` coincides with the $\ell_1$ norm
+`‖vec(V)‖₁ = ∑_ξ |V(ξ)|` (`active_strategy.tex:58`). -/
+theorem totalPredictiveVariance_eq_sum_abs {w : Fin d → ℝ} (hw : ∀ k : Fin d, 0 ≤ w k)
+    (Ω : Finset ((j : Fin d) → Fin (n j))) (T : CoordTensor n)
+    (X : (k : Fin d) → ModeMatrix n k) :
+    (∑ ξ : (j : Fin d) → Fin (n j), |predictiveVarianceTensor w Ω T X ξ|) =
+      totalPredictiveVariance w Ω T X := by
+  rw [totalPredictiveVariance_def]
+  refine Finset.sum_congr rfl fun ξ _ ↦ ?_
+  exact abs_of_nonneg (predictiveVarianceTensor_nonneg hw Ω T X ξ)
+
 /-- Mode-`k` squared approximation error `μ_k = ‖M - M̃_k‖_F²` (`active_strategy.tex:58`). -/
 noncomputable def modeApproxError (M : CoordTensor n) (Ω : Finset ((j : Fin d) → Fin (n j)))
     (T : CoordTensor n) (X : (k : Fin d) → ModeMatrix n k) (k : Fin d) : ℝ :=
@@ -478,13 +501,80 @@ theorem totalEnsembleError_eq_zero_of_univ {w : Fin d → ℝ} (hw : ∑ k : Fin
 
 end PredictiveVariance
 
-/-! ### 3. Leverage scores and four greedy utility strategies (`active_strategy.tex:73-213`) -/
+/-! ### 3. Leverage scores and four greedy utility strategies (`active_strategy.tex:74-218`) -/
 
 section LeverageAndStrategies
 
+open scoped Matrix
+
 variable {d : ℕ} {n : Fin d → ℕ}
 
-/-- Element-level leverage score `ℓ_k(i, j) = l_k(i) * r_k(j)` of entry `(i, j)` in mode-`k`
+/-- Left leverage score `ℓ_k(i) = (I_k / R) ‖Uᵀ e_i‖₂²` of row `i : Fin (n k)` in mode-`k`
+matrix `A : ModeMatrix n k` (Eq. (6), specialized to real mode unfoldings; totalized to `0` when
+`A = 0`). -/
+noncomputable def modeLeftLeverageScore (k : Fin d) (A : ModeMatrix n k)
+    (i : Fin (n k)) : ℝ :=
+  Matrix.leftLeverageScore A i
+
+/-- Definitional expansion of `modeLeftLeverageScore`. -/
+theorem modeLeftLeverageScore_def (k : Fin d) (A : ModeMatrix n k) (i : Fin (n k)) :
+    modeLeftLeverageScore k A i = Matrix.leftLeverageScore A i := by rfl
+
+/-- Nonnegativity of `modeLeftLeverageScore`. -/
+theorem modeLeftLeverageScore_nonneg (k : Fin d) (A : ModeMatrix n k) (i : Fin (n k)) :
+    0 ≤ modeLeftLeverageScore k A i :=
+  Matrix.leftLeverageScore_nonneg A i
+
+/-- **Thin-SVD formula for left leverage score (Eq. (6))**: for any rank-`R` thin SVD
+`A = U * S * Vᵀ` with orthonormal columns `U`, `V` and invertible `S`,
+`ℓ_k(i) = (n k / R) * ‖Uᵀ e_i‖₂²` (`active_strategy.tex:82`). -/
+theorem modeLeftLeverageScore_eq_of_thinSVD {k : Fin d} {r : Type*} [Fintype r] [DecidableEq r]
+    {A : ModeMatrix n k} {U : Matrix (Fin (n k)) r ℝ} {S : Matrix r r ℝ}
+    {V : Matrix ((j : {j : Fin d // j ≠ k}) → Fin (n j)) r ℝ}
+    (hU : U.IsUnitaryCols) (hV : V.IsUnitaryCols) (hS : IsUnit S) (hA : A = U * S * Vᵀ)
+    (i : Fin (n k)) :
+    modeLeftLeverageScore k A i =
+      ((n k : ℝ) / (Fintype.card r : ℝ)) *
+        ‖WithLp.toLp 2 (Uᵀ *ᵥ Pi.single i (1 : ℝ))‖ ^ 2 := by
+  rw [modeLeftLeverageScore_def,
+    Matrix.leftLeverageScore_eq_of_thinSVD hU hV hS (by simpa using hA) i,
+    Matrix.leverageScore_real_eq_norm_sq_transpose_mulVec U i, Fintype.card_fin]
+
+/-- Right leverage score `r_k(j) = (∏_{m ≠ k} I_m / R) ‖Vᵀ e_j‖₂²` of column `j` in mode-`k`
+matrix `A : ModeMatrix n k` (Eq. (6), specialized to real mode unfoldings; totalized to `0` when
+`A = 0`). -/
+noncomputable def modeRightLeverageScore (k : Fin d) (A : ModeMatrix n k)
+    (j : (j : {j : Fin d // j ≠ k}) → Fin (n j)) : ℝ :=
+  Matrix.rightLeverageScore A j
+
+/-- Definitional expansion of `modeRightLeverageScore`. -/
+theorem modeRightLeverageScore_def (k : Fin d) (A : ModeMatrix n k)
+    (j : (j : {j : Fin d // j ≠ k}) → Fin (n j)) :
+    modeRightLeverageScore k A j = Matrix.rightLeverageScore A j := by rfl
+
+/-- Nonnegativity of `modeRightLeverageScore`. -/
+theorem modeRightLeverageScore_nonneg (k : Fin d) (A : ModeMatrix n k)
+    (j : (j : {j : Fin d // j ≠ k}) → Fin (n j)) :
+    0 ≤ modeRightLeverageScore k A j :=
+  Matrix.rightLeverageScore_nonneg A j
+
+/-- **Thin-SVD formula for right leverage score (Eq. (6))**: for any rank-`R` thin SVD
+`A = U * S * Vᵀ` with orthonormal columns `U`, `V` and invertible `S`,
+`r_k(j) = (card κ / R) * ‖Vᵀ e_j‖₂²` (`active_strategy.tex:83`). -/
+theorem modeRightLeverageScore_eq_of_thinSVD {k : Fin d} {r : Type*} [Fintype r] [DecidableEq r]
+    {A : ModeMatrix n k} {U : Matrix (Fin (n k)) r ℝ} {S : Matrix r r ℝ}
+    {V : Matrix ((j : {j : Fin d // j ≠ k}) → Fin (n j)) r ℝ}
+    (hU : U.IsUnitaryCols) (hV : V.IsUnitaryCols) (hS : IsUnit S) (hA : A = U * S * Vᵀ)
+    (j : (j : {j : Fin d // j ≠ k}) → Fin (n j)) :
+    modeRightLeverageScore k A j =
+      ((Fintype.card ((m : {m : Fin d // m ≠ k}) → Fin (n m)) : ℝ) /
+        (Fintype.card r : ℝ)) *
+        ‖WithLp.toLp 2 (Vᵀ *ᵥ Pi.single j (1 : ℝ))‖ ^ 2 := by
+  rw [modeRightLeverageScore_def,
+    Matrix.rightLeverageScore_eq_of_thinSVD hU hV hS (by simpa using hA) j,
+    Matrix.leverageScore_real_eq_norm_sq_transpose_mulVec V j]
+
+/-- Element-level leverage score `l_k(i, j) = ℓ_k(i) * r_k(j)` of entry `(i, j)` in mode-`k`
 matrix `A : ModeMatrix n k` (Eq. (7)). -/
 noncomputable def modeElemLeverageScore (k : Fin d) (A : ModeMatrix n k)
     (i : Fin (n k)) (j : (j : {j : Fin d // j ≠ k}) → Fin (n j)) : ℝ :=
@@ -495,7 +585,14 @@ theorem modeElemLeverageScore_def (k : Fin d) (A : ModeMatrix n k)
     (i : Fin (n k)) (j : (j : {j : Fin d // j ≠ k}) → Fin (n j)) :
     modeElemLeverageScore k A i j = Matrix.matrixElemLeverageScore A i j := by rfl
 
-/-- Mode-averaged tensor leverage score `L = ∑_{k=1}^d w_k Fold_k(ℓ_k)`
+/-- Product formula `l_k(i, j) = ℓ_k(i) * r_k(j)` (Eq. (7), `active_strategy.tex:92`). -/
+theorem modeElemLeverageScore_eq_mul (k : Fin d) (A : ModeMatrix n k)
+    (i : Fin (n k)) (j : (j : {j : Fin d // j ≠ k}) → Fin (n j)) :
+    modeElemLeverageScore k A i j =
+      modeLeftLeverageScore k A i * modeRightLeverageScore k A j := by
+  rfl
+
+/-- Mode-averaged tensor leverage score `L = ∑_{k=1}^d w_k Fold_k(L_k)`
 (Eq. (8)). -/
 noncomputable def tensorLeverageUtility (w : Fin d → ℝ)
     (X : (k : Fin d) → ModeMatrix n k) : CoordTensor n :=
@@ -505,6 +602,30 @@ noncomputable def tensorLeverageUtility (w : Fin d → ℝ)
 theorem tensorLeverageUtility_def (w : Fin d → ℝ)
     (X : (k : Fin d) → ModeMatrix n k) :
     tensorLeverageUtility w X = Matrix.tensorLeverageScore w X := by rfl
+
+/-- **Mode-folding expansion of tensor leverage utility (Eq. (8), `active_strategy.tex:102`)**:
+`L = ∑_{k=1}^d w_k Fold_k(L_k)`. -/
+theorem tensorLeverageUtility_eq_sum_modeFold (w : Fin d → ℝ)
+    (X : (k : Fin d) → ModeMatrix n k) (ξ : (j : Fin d) → Fin (n j)) :
+    tensorLeverageUtility w X ξ =
+      ∑ k : Fin d, w k * modeFold k (Matrix.of (modeElemLeverageScore k (X k))) ξ := by
+  rw [tensorLeverageUtility_def, Matrix.tensorLeverageScore_apply]
+  refine Finset.sum_congr rfl fun k _ ↦ ?_
+  have h1 : Matrix.modeFold k (fun i rest ↦ Matrix.matrixElemLeverageScore (X k) i rest) ξ =
+      Matrix.matrixElemLeverageScore (X k) (ξ k) (fun j ↦ ξ j.1) := rfl
+  have h2 : modeFold k (Matrix.of (modeElemLeverageScore k (X k))) ξ =
+      modeElemLeverageScore k (X k) (ξ k) (fun j ↦ ξ j.1) := by
+    rw [modeFold_def, Matrix.modeFold_apply]
+    rfl
+  rw [h1, h2, modeElemLeverageScore_def]
+
+/-- Total grid sum of `tensorLeverageUtility` equals `∏ j, n j` when `∑ k, w k = 1` and each
+mode matrix `X k` is nonzero. -/
+theorem sum_tensorLeverageUtility {w : Fin d → ℝ} (hw : ∑ k : Fin d, w k = 1)
+    {X : (k : Fin d) → ModeMatrix n k} (hX : ∀ k : Fin d, X k ≠ 0) :
+    (∑ ξ : (j : Fin d) → Fin (n j), tensorLeverageUtility w X ξ) =
+      ∏ j : Fin d, (n j : ℝ) :=
+  Matrix.sum_tensorLeverageScore hw hX
 
 /-- Global maximum entry of a coordinate tensor `U : CoordTensor n` (totalized to `0` when some
 mode dimension `n j` is `0`). -/
@@ -675,7 +796,7 @@ theorem utilityVar_and_mul_of_mem {w : Fin d → ℝ} (hw : ∑ k : Fin d, w k =
 
 end LeverageAndStrategies
 
-/-! ### 4. Sampling under pattern constraints (`\label{sec:pattern_sample}`, Eq. 9) -/
+/-! ### 4. Sampling under pattern constraints (Subsection 3.3, Eq. 9) -/
 
 section PatternSampling
 

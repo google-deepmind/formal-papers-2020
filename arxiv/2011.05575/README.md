@@ -1,5 +1,7 @@
 # Some new Features and Algorithms for the Study of DFA
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Avraham N. Trahtman, *"Some new Features and Algorithms for the Study of
 DFA"* (`arXiv:2011.05575`). All results are proved unconditionally under standard Lean axioms with
 zero `sorry`s.
@@ -9,7 +11,7 @@ zero `sorry`s.
 - **Title**: *Some new Features and Algorithms for the Study of DFA*
 - **Author(s)**: Avraham N. Trahtman
 - **Copyright**: Copyright © 2020 Avraham N. Trahtman (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2011.05575 (`arXiv:2011.05575`)
+- **Source**: https://arxiv.org/abs/2011.05575 (`arXiv:2011.05575v1`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0)
   (https://creativecommons.org/licenses/by/4.0/, legal code:
   https://creativecommons.org/licenses/by/4.0/legalcode)

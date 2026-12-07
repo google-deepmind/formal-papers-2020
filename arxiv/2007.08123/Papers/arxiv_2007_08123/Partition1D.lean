@@ -13,11 +13,11 @@ public import Papers.arxiv_2007_08123.Partition1DBg
 import Mathlib.Tactic.Linarith
 
 /-!
-# Dynamic One-Dimensional Partition (Lemma 8 / `lem:1d`)
+# Dynamic One-Dimensional Partition (Lemma 8)
 
 This module implements `DynPartition1D.insertM` and `DynPartition1D.deleteM` using the `O(log n)`
 primitives and background rebalancing steps from `Partition1DBg.lean`, and proves
-**Lemma 8 (`lem:1d`, `main.tex:201-205`)** of David Eppstein's *Dynamic Products of Ranks*
+**Lemma 8 (`main.tex:201-205`)** of David Eppstein's *Dynamic Products of Ranks*
 (`arXiv:2007.08123`).
 
 ## Main definitions
@@ -28,7 +28,7 @@ primitives and background rebalancing steps from `Partition1DBg.lean`, and prove
 ## Main results
 
 * `DynPartition1D.insertM_spec`, `DynPartition1D.deleteM_spec`
-* `lem_1d`: **Lemma 8 (`lem:1d`, `main.tex:201-205`)**.
+* `lem_1d`: **Lemma 8 (`main.tex:201-205`)**.
 -/
 
 public section
@@ -899,7 +899,7 @@ theorem DynPartition1D.deleteM_spec {f : ℝ → ℝ}
         have := hbg.2.2.2.2.2.2.2.2.2.2; rw [hsz3] at this; exact this
       omega
 
-/-- **Lemma 8 (`lem:1d`, `main.tex:201-205`)**:
+/-- **Lemma 8 (`main.tex:201-205`)**:
 For any positive concave function `f` on `[0, ∞)`, `DynPartition1D α` maintains an ordered
 partition of a dynamic set `S` of `n` ordered values into `O(n / f(n))` contiguous blocks of size
 `O(f(n))` each, changing at most `15` (`O(1)`) blocks per insertion or deletion, in `O(log n)`

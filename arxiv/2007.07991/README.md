@@ -1,6 +1,8 @@
-# A Generalization of the Hausdorff Dimension Theorem for Fractals (`arXiv:2007.07991v1`)
+# A Generalization of the Hausdorff Dimension Theorem for Fractals (`arXiv:2007.07991v8`)
 
-Lean 4 formalization of Mohsen Soltanifar, *A Generalization of the Hausdorff Dimension Theorem for Fractals* (`arXiv:2007.07991v1`, submitted 2020-07-15, updated 2021-06-05; *Mathematics* 2021, 9(13):1546).
+> This formalization is of v8 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Mohsen Soltanifar, *A Generalization of the Hausdorff Dimension Theorem for Fractals* (`arXiv:2007.07991v8`, submitted 2020-07-15, updated 2021-06-05; *Mathematics* 2021, 9(13):1546).
 
 ## Formalized Results & Module Map
 
@@ -14,23 +16,23 @@ All declarations live in `namespace Papers.arxiv_2007_07991` (importing `Papers.
 
 ## Formalization Notes
 
-The notes below record three statements in Mohsen Soltanifar, *A Generalization of the Hausdorff Dimension Theorem for Fractals* (`arXiv:2007.07991v1`), that require refinement to hold as stated, together with formalized counterexamples and adjusted formulations in `Papers.arxiv_2007_07991`.
+The notes below record three statements in Mohsen Soltanifar, *A Generalization of the Hausdorff Dimension Theorem for Fractals* (`arXiv:2007.07991v8`), that require refinement to hold as stated, together with formalized counterexamples and adjusted formulations in `Papers.arxiv_2007_07991`.
 
 ### 1. Countable Sum Property for Small Inductive Dimension (`Theorem 2.3(iv)`, `main.tex:102`)
 
-- **Statement in `arXiv:2007.07991v1`**: `Theorem 2.3(iv)` (`main.tex:96-104`, at line `102`) states that for a countable family $\{C_i\}_{i \in I}$ of subsets of $\mathbb{R}^n$ ($n \ge 1$), $\dim_{\mathrm{ind}}(\bigcup_{i \in I} C_i) \le k$ for a fixed $k \in \mathbb{N}_0$ whenever $\dim_{\mathrm{ind}}(C_i) \le k$ for all $i \in I$, without assuming the summands $C_i$ are closed (or $F_\sigma$).
+- **Statement in `arXiv:2007.07991v8`**: `Theorem 2.3(iv)` (`main.tex:96-104`, at line `102`) states that for a countable family $\{C_i\}_{i \in I}$ of subsets of $\mathbb{R}^n$ ($n \ge 1$), $\dim_{\mathrm{ind}}(\bigcup_{i \in I} C_i) \le k$ for a fixed $k \in \mathbb{N}_0$ whenever $\dim_{\mathrm{ind}}(C_i) \le k$ for all $i \in I$, without assuming the summands $C_i$ are closed (or $F_\sigma$).
 - **Counterexample (`not_theorem_2_3_iv_unrestricted` in [`Dimensions.lean`](Papers/arxiv_2007_07991/Dimensions.lean))**: For $n = 1$ and $k = 0$, setting $C_0 = \mathbb{Q}$ and $C_1 = \mathbb{R} \setminus \mathbb{Q}$ inside $\mathbb{R}^1$ gives two subspaces with $\dim_{\mathrm{ind}}(C_0) = 0$ and $\dim_{\mathrm{ind}}(C_1) = 0$ whose union is $C_0 \cup C_1 = \mathbb{R}$ with $\dim_{\mathrm{ind}}(\mathbb{R}) = 1 \not\le 0$.
 - **Adjusted formulation (`smallInductiveDimension_iUnion_eq_iSup_of_isClosed`, `smallInductiveDimension_iUnion_le_of_isClosed`, and `smallInductiveDimension_iUnion_le_of_countable_isClosed`, as well as $k = 0$ versions `smallInductiveDimension_iUnion_le_zero_of_isClosed` and `smallInductiveDimension_iUnion_le_zero_of_countable_isClosed`, in [`Dimensions.lean`](Papers/arxiv_2007_07991/Dimensions.lean))**: Assuming each $C_i$ is closed (or $F_\sigma$) in $\mathbb{R}^n$ (which holds for every Uniform Cantor set and for all finite products and translates used in Section 3), the countable sum theorem for $\mathrm{ind}$ yields $\dim_{\mathrm{ind}}(\bigcup_{i \in I} C_i) \le k$ for every $k \in \mathbb{N}_0$.
 
 ### 2. Product Formula for Hausdorff Dimension (`Theorem 2.7(v)`, `main.tex:173`)
 
-- **Statement in `arXiv:2007.07991v1`**: `Theorem 2.7(v)` (`main.tex:166-175`, at line `173`) states that $\dim_H(\prod_{i \in I} C_i) = \sum_{i \in I} \dim_H(C_i)$ whenever $I$ is finite and one of the factors $C_i$ is a Uniform Cantor set.
+- **Statement in `arXiv:2007.07991v8`**: `Theorem 2.7(v)` (`main.tex:166-175`, at line `173`) states that $\dim_H(\prod_{i \in I} C_i) = \sum_{i \in I} \dim_H(C_i)$ whenever $I$ is finite and one of the factors $C_i$ is a Uniform Cantor set.
 - **Counterexample (`not_theorem_2_7_v_unrestricted` in [`ProductDimension.lean`](Papers/arxiv_2007_07991/ProductDimension.lean))**: Taking $C_0$ to be the middle-third Cantor set ($s = 1$, $\beta = 1/3$, $l = 0$) and $C_1 = \emptyset$ yields $C_0 \times C_1 = \emptyset$, so $\dim_H(C_0 \times C_1) = 0 \ne \frac{\log 2}{\log 3} = \dim_H(C_0) + \dim_H(C_1)$. Even when all factors are nonempty, the stated hypothesis is insufficient in general: for $|I| = 2$ with a non-regular (non-geometric) Uniform Cantor factor $C_0$ having $\dim_H(C_0) < \dim_P(C_0)$ paired with a set $C_1$ having $\dim_H(C_1) < \dim_P(C_1)$, or for $|I| \ge 3$ with $C_0$ regular and $(C_1, C_2)$ a Besicovitch–Tricot pair satisfying $\dim_H(C_1 \times C_2) > \dim_H(C_1) + \dim_H(C_2)$, the Hausdorff dimension of the product can strictly exceed the sum of the coordinate Hausdorff dimensions.
 - **Adjusted formulation (`dimH_euclideanBox_geometricCantor` in [`ProductDimension.lean`](Papers/arxiv_2007_07991/ProductDimension.lean))**: Formalizes $\dim_H(\prod_{j=1}^n C_j) = \sum_{j=1}^n \dim_H(C_j)$ when every factor $C_j = C_{\{\beta_n(s_j, \beta_j, l_j)\}}(s_j, l_j)$ ($s_j \ge 1$, $0 < \beta_j < \frac{1}{s_j + 1}$, $0 \le l_j < 1$) is a geometric Uniform Cantor set (each nonempty and Ahlfors/Frostman-regular), which covers all finite-product constructions in Section 3.
 
 ### 3. Scaling Exponent in `Table 2` for Positive Lebesgue Measure (`Lemma 3.3`, `main.tex:296`)
 
-- **Statement in `arXiv:2007.07991v1`**: In `Table 2` (cell $r \in \mathbb{N},\, l > 0$), the higher-dimensional fractal family in $\mathbb{R}^n$ is written as $(1/l)^{n-1} \prod_{j=1}^n {F^*}_{1, l}^{I_j}$ with intended $n$-dimensional Lebesgue measure $l$.
+- **Statement in `arXiv:2007.07991v8`**: In `Table 2` (cell $r \in \mathbb{N},\, l > 0$), the higher-dimensional fractal family in $\mathbb{R}^n$ is written as $(1/l)^{n-1} \prod_{j=1}^n {F^*}_{1, l}^{I_j}$ with intended $n$-dimensional Lebesgue measure $l$.
 - **Counterexample (`not_table2_unscaled_power_volume` in [`MainTheorem.lean`](Papers/arxiv_2007_07991/MainTheorem.lean))**: Since $\lambda_1({F^*}_{1, l}^{I_j}) = l$, the product set $\prod_{j=1}^n {F^*}_{1, l}^{I_j} \subseteq \mathbb{R}^n$ has $n$-dimensional Lebesgue measure $l^n$. Under homogeneous dilation $c \cdot E$ in $\mathbb{R}^n$, $\lambda_n(c \cdot E) = c^n \lambda_n(E)$. Multiplying by $c = (1/l)^{n-1}$ therefore yields
   $$\lambda_n\!\left((1/l)^{n-1} \prod_{j=1}^n {F^*}_{1, l}^{I_j}\right) = \bigl((1/l)^{n-1}\bigr)^n l^n = l^{-n(n-2)},$$
   which differs from $l$ for every $n \ge 2$ and every $l > 0$ with $l \ne 1$ (for instance, for $n = 3$ and $l = 2$, $2^{-3} = 1/8 \ne 2$).
@@ -38,7 +40,7 @@ The notes below record three statements in Mohsen Soltanifar, *A Generalization 
 
 ### 4. Nonemptiness Guard in Mandelbrot's Fractal Definition (`Definition 2.8`, `main.tex:178-185`)
 
-- **Statement in `arXiv:2007.07991v1`**: `Definition 2.8` (`main.tex:178-185`, eq. `(9)`) defines $C \subseteq \mathbb{R}^n$ to be a fractal whenever $\dim_H(C) > \dim_{\mathrm{ind}}(C)$. For $C = \emptyset$, $\dim_{\mathrm{ind}}(\emptyset) = -1 < 0 = \dim_H(\emptyset)$, even though Section 1 (`main.tex:52`) specifies that every fractal has Hausdorff dimension in $(0, +\infty)$.
+- **Statement in `arXiv:2007.07991v8`**: `Definition 2.8` (`main.tex:178-185`, eq. `(9)`) defines $C \subseteq \mathbb{R}^n$ to be a fractal whenever $\dim_H(C) > \dim_{\mathrm{ind}}(C)$. For $C = \emptyset$, $\dim_{\mathrm{ind}}(\emptyset) = -1 < 0 = \dim_H(\emptyset)$, even though Section 1 (`main.tex:52`) specifies that every fractal has Hausdorff dimension in $(0, +\infty)$.
 - **Formalization in [`Dimensions.lean`](Papers/arxiv_2007_07991/Dimensions.lean)**: `IsFractal` explicitly includes `C.Nonempty` alongside $\dim_{\mathrm{ind}}(C) < \dim_H(C)$ (via `∀ k : ℕ, (k : WithBot ℕ∞) ≤ smallInductiveDimension C → (k : ℝ≥0∞) < dimH C`). On nonempty subsets of $\mathbb{R}^n$ (where $\dim_{\mathrm{ind}}(C) \le n < \infty$), this condition is strictly equivalent to $\dim_{\mathrm{ind}}(C) < \dim_H(C)$, and all constructed fractal families in Sections 3 (`Lemmas 3.1–3.3`, `Theorem 3.4`) are nonempty.
 
 ## Source & Attribution
@@ -46,7 +48,7 @@ The notes below record three statements in Mohsen Soltanifar, *A Generalization 
 - **Title**: *A Generalization of the Hausdorff Dimension Theorem for Fractals*
 - **Author**: Mohsen Soltanifar
 - **Copyright**: Copyright © 2020–2021 Mohsen Soltanifar
-- **Preprint & Publication**: `arXiv:2007.07991v1` (<https://arxiv.org/abs/2007.07991>, submitted 2020-07-15, manuscript dated / updated 2021-06-05), *Mathematics* 2021, 9(13):1546, DOI: <https://doi.org/10.3390/math9131546>
+- **Preprint & Publication**: `arXiv:2007.07991v8` (<https://arxiv.org/abs/2007.07991>, submitted 2020-07-15, manuscript dated / updated 2021-06-05), *Mathematics* 2021, 9(13):1546, DOI: <https://doi.org/10.3390/math9131546>
 - **License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (<https://creativecommons.org/licenses/by/4.0/>; legal code: <https://creativecommons.org/licenses/by/4.0/legalcode>)
 - **Warranty Disclaimer**: The original work and this adaptation are provided without warranties of any kind (see CC BY 4.0 Section 5, <https://creativecommons.org/licenses/by/4.0/legalcode>).
 - **Adaptation Notice**: This repository contains an AI-generated Lean 4 formalization and accompanying documentation adapted from the original paper above.

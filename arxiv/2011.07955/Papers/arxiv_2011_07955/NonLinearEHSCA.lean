@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hieu Tran-Dinh, Sumit Gautam, Symeon
    Chatzinotas, Bjorn Ottersten, "Throughput Maximization for Wireless Communication systems
-   with Backscatter- and Cache-assisted UAV Technology", arXiv:2011.07955 (v1),
+   with Backscatter- and Cache-assisted UAV Technology", arXiv:2011.07955 (v2),
    https://arxiv.org/abs/2011.07955. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.Topology.Order.MonotoneConvergence
 # NLEH Trajectory Optimization, SCA Convexification, Algorithm 2, and Convergence
 
 Formalization of Section IV-C (Eqs. (61)–(67) and Algorithm 2, lines 675–725)
-of `arXiv:2011.07955v1` (`Main_Arxiv.tex`) under standard Lean
+of `arXiv:2011.07955v2` (`Main_Arxiv.tex`) under standard Lean
 axioms, plus a 2-slot separation showing cumulative NLEH feasibility strictly beats slot-wise NLEH.
 
 ## Main declarations
@@ -47,7 +47,7 @@ axioms, plus a 2-slot separation showing cumulative NLEH feasibility strictly be
 
 ## Source correspondence & formalization notes
 
-Anchored to `Main_Arxiv.tex` (`arXiv:2011.07955v1`), lines 675–725 and Algorithm 2.
+Anchored to `Main_Arxiv.tex` (`arXiv:2011.07955v2`), lines 675–725 and Algorithm 2.
 Eqs. (62c), (63c), (64), and (67) write
 `\sum_{i=1}^n` with summand index `n`; this module sums over `i ∈ Finset.Iic n` with index `i`.
 Inequality Eq. (66) (`tildeF1 ≤ logisticF1`) holds on the convex region

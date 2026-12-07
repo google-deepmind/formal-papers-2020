@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Punam Gupta, Sanjay Kumar Singh, "Second
    Order parallel tensor on generalized f.pk-space form and hypersurfaces of generalized
-   f.pk-space form", arXiv:2010.05548 (v1), https://arxiv.org/abs/2010.05548. Original paper
+   f.pk-space form", arXiv:2010.05548 (v2), https://arxiv.org/abs/2010.05548. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -49,7 +49,7 @@ import TauCeti.Geometry.Sphere.Connected
 # Explicit Warped-Cone Counterexample to Corollary 3.12 Without Harmonic Curvature
 
 Constructs the smooth connected `4`-dimensional warped cone `(0, ∞) ×_{2t} S³` and proves that
-it satisfies every hypothesis of Corollary 3.12 of `arXiv:2010.05548v1` (it is a smooth connected
+it satisfies every hypothesis of Corollary 3.12 of `arXiv:2010.05548v2` (it is a smooth connected
 generalized `f.pk`-space form of rank `s = 2` with `F 1 1 p ≠ 0`, and is pseudo-Ricci-symmetric
 with `α(a ∂_t, v) = -a / t ≠ 0`), while failing `HasHarmonicCurvature` (`div R = 0`) and
 failing the conclusion of Corollary 3.12 (`Ric ≠ 0`).
@@ -973,7 +973,7 @@ theorem cone_not_hasHarmonicCurvature :
     not_isPseudoRicciSymmetric_of_hasHarmonicCurvature_of_forall_ne_zero
       hharm coneAlpha_ne_zero cone_isPseudoRicciSymmetric
 
-/-- **Refutation of Corollary 3.12 (`arXiv:2010.05548v1`, `main.tex:310-315`) without `div R = 0`**:
+/-- **Refutation of Corollary 3.12 (`arXiv:2010.05548v2`, `main.tex:310-315`) without `div R = 0`**:
 the smooth connected `4`-dimensional warped cone `(0, ∞) ×_{2t} S³` satisfies every remaining
 hypothesis of Corollary 3.12 (`IsGeneralizedFPKSpaceForm` of rank `s = 2` with `F 1 1 p ≠ 0`,
 and `IsPseudoRicciSymmetric` with `coneAlpha p ≠ 0`), while `¬ HasHarmonicCurvature` and

@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Papers.arxiv-2008.10097"
-  description: "Lean 4 formalization of \"Testing correlation of unlabeled random graphs\" (arXiv:2008.10097v4)."
+  description: "Lean 4 formalization of \"Testing correlation of unlabeled random graphs\" (arXiv:2008.10097v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2008.10097"
     source_category: "arxiv"
     arxiv: "2008.10097"
-    arxiv_version: "v4"
+    arxiv_version: "v2"
     submitted_date: "2023-08-01"
     updated_date: "2023-08-01"
     doi: "10.1214/22-aap1786"

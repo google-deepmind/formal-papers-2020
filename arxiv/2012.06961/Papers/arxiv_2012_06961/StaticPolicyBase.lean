@@ -39,8 +39,7 @@ feasibility/causality/measurability of static policies, and the 1-resource linea
 
 ## Source correspondence
 
-Formalizes Definition `\ref{def:staticpolicy}` and the construction in Appendix
-`\ref{pfprop:static}` of `arXiv:2012.06961`.
+Formalizes Definition 1 and the construction in Appendix D.2.1 of `arXiv:2012.06961`.
 -/
 
 public section
@@ -52,8 +51,9 @@ namespace Papers.arxiv_2012_06961
 
 /-! ### 1. Static Policies and Budget-Clipped Execution (Definition 1) -/
 
-/-- A (possibly randomized) static policy described by time-dependent measurable decision rules
-`rule ω t θ ∈ X` that do not depend on the realized resource consumption trajectory. -/
+/-- **Definition 1** (label: `def:staticpolicy`): a (possibly randomized) static policy described
+by time-dependent measurable decision rules `rule ω t θ ∈ X` that do not depend on the realized
+resource consumption trajectory. -/
 structure StaticPolicy {k m T : ℕ} {Ω Θ : Type*} [MeasurableSpace Ω] [MeasurableSpace Θ]
     (X : Set (Fin k → ℝ)) (g : (Fin k → ℝ) → Θ → Fin m → ℝ) (c : Fin m → ℝ) where
   /-- Possibly randomized time-dependent decision rule `h_t^π(θ)`. -/

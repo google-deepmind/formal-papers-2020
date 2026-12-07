@@ -1,14 +1,16 @@
 # A Compositional Sheaf-Theoretic Framework for Event-Based Systems (Extended Version)
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *A Compositional Sheaf-Theoretic Framework for Event-Based Systems
-(Extended Version)* (`arXiv:2005.04715v1`, DOI `10.4204/EPTCS.333.10`).
+(Extended Version)* (`arXiv:2005.04715v4`, DOI `10.4204/EPTCS.333.10`).
 
 ## Source & Attribution
 
 - **Title**: *A Compositional Sheaf-Theoretic Framework for Event-Based Systems (Extended Version)*
 - **Author(s)**: Gioele Zardini, David I. Spivak, Andrea Censi, Emilio Frazzoli
 - **Copyright**: Copyright © 2020 Gioele Zardini, David I. Spivak, Andrea Censi, Emilio Frazzoli (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2005.04715 (`arXiv:2005.04715v1`); DOI: https://doi.org/10.4204/EPTCS.333.10; arXiv eess.SY (2020)
+- **Source**: https://arxiv.org/abs/2005.04715 (`arXiv:2005.04715v4`); DOI: https://doi.org/10.4204/EPTCS.333.10; arXiv eess.SY (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -16,7 +18,7 @@ Lean 4 formalization of *A Compositional Sheaf-Theoretic Framework for Event-Bas
 ## Scope
 
 This formalization covers all compiled mathematical definitions, examples, constructions,
-propositions, and appendix proofs in `arXiv:2005.04715v1` (`chapters/20_background.tex`,
+propositions, and appendix proofs in `arXiv:2005.04715v4` (`chapters/20_background.tex`,
 `chapters/30_event.tex`, `chapters/40_examples.tex`, and `chapters/60_appendix.tex`). Every
 declaration is placed inside `namespace Papers.arxiv_2005_04715` and proved under standard Lean
 axioms with zero `sorry`.
@@ -86,7 +88,7 @@ repaired construction are formalized and documented in [Formalization Notes](#fo
 
 This document records mathematical discrepancies identified in the compiled LaTeX source of
 G. Zardini, D. I. Spivak, A. Censi, and E. Frazzoli, *A Compositional Sheaf-Theoretic Framework
-for Event-Based Systems (Extended Version)* (`arXiv:2005.04715v1`, DOI `10.4204/EPTCS.333.10`).
+for Event-Based Systems (Extended Version)* (`arXiv:2005.04715v4`, DOI `10.4204/EPTCS.333.10`).
 Every item below is accompanied by a compiling Lean 4 counterexample theorem under the paper's
 standing assumptions and the corresponding faithful repair formalized in `Papers.arxiv_2005_04715`.
 

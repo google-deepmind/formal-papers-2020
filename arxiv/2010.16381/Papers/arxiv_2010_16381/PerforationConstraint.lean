@@ -65,7 +65,7 @@ lines 1591–1820). All results are proved under standard Lean axioms.
 - Lines 1804, 1813: $\partial^2 C_{\gamma_i}/\partial x^2 = 2\lambda_i M$ and top-left Hessian
   block $K + 2\lambda_i M$ omit $\lambda_i$ in the printed $2M$ and $K + 2M$; see
   `erratum_section313_hessian_missing_lambda`.
-- Line 1596 (`\eqref{eq:generalConstraint}`) vs line 1181 (`\eqref{eq:fourSing}`): on a planar
+- Line 1596 (Eq. (14)) vs line 1181 (Eq. (10)): on a planar
   domain with $N_{\mathrm{int}} = 2$ internal holes, $\chi = -1$ and $\deg(g, \partial G) = -4$,
   so $\chi \deg(g, \partial G) = 4 \ne -4$; see `erratum_section313_constraint_chi_factor`.
 -/
@@ -874,7 +874,7 @@ fourth-power degrees `4` on `∂B(0, 1)` and `4` on each hole `∂B(±1/2, 1/4)`
 boundary degree `-4`), matching its interior index sum `∑ z ∈ {0}, index(g, z) = -4`, whereas
 multiplying by `χ = -1` gives `χ * (-4) = 4 ≠ -4`. -/
 theorem erratum_section313_constraint_chi_factor :
-    let g : ℂ → ℂ := fun z ↦ ((z - (1 / 2 : ℂ)) * (z + (1 / 2 : ℂ)) * starRingEnd ℂ z) ^ 4
+    (let g : ℂ → ℂ := fun z ↦ ((z - (1 / 2 : ℂ)) * (z + (1 / 2 : ℂ)) * starRingEnd ℂ z) ^ 4
     let c : Fin 2 → ℂ := ![(1 / 2 : ℂ), -(1 / 2 : ℂ)]
     let r : Fin 2 → ℝ := fun _ ↦ 1 / 4
     ∃ (hg : Continuous g) (g_ext : C(Circle, Circle)) (g_hole : Fin 2 → C(Circle, Circle)),
@@ -891,7 +891,7 @@ theorem erratum_section313_constraint_chi_factor :
           ((g_ext ^ 4).circleDegree - ∑ k : Fin 2, (g_hole k ^ 4).circleDegree) = 4 ∧
       surfaceEulerChar 0 (1 + 2) *
           ((g_ext ^ 4).circleDegree - ∑ k : Fin 2, (g_hole k ^ 4).circleDegree) ≠
-        ∑ z ∈ ({(0 : ℂ)} : Finset ℂ), planarVectorFieldIndex hg z := by
+        ∑ z ∈ ({(0 : ℂ)} : Finset ℂ), planarVectorFieldIndex hg z) := by
   dsimp only
   let h : ℂ → ℂ := fun z ↦ (z - (1 / 2 : ℂ)) * (z + (1 / 2 : ℂ)) * starRingEnd ℂ z
   let g : ℂ → ℂ := fun z ↦ h z ^ 4

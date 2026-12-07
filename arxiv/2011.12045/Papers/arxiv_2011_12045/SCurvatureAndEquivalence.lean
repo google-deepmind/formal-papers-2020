@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ranadip Gangopadhyay, Anjali Shriwastawa,
    Bankteshwar Tiwari, "On equivalence of two non-Riemannian curvatures in warped product
-   Finsler metrics", arXiv:2011.12045, https://arxiv.org/abs/2011.12045. Original paper
+   Finsler metrics", arXiv:2011.12045v1, https://arxiv.org/abs/2011.12045. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -13,6 +13,7 @@ module
 
 public import Papers.arxiv_2011_12045.VolumeForms
 
+import PaperLib.Geometry.Finsler.AlphaBeta
 import PaperLib.Geometry.Finsler.Duality
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
@@ -27,11 +28,11 @@ discrepancies.
 
 ## Main declarations
 
-- **Isotropic $S$-curvature ODE (Theorem 3.2 / `\label{eqn23}`)**:
+- **Isotropic $S$-curvature ODE (Theorem 3.2 / Eq. (41))**:
   `warpedIsotropicSCurvatureODE`, `sCurvatureWith_warpedDensity`,
   `isIsotropicSCurvatureOn_warpedDensity_iff`, `isIsotropicSCurvatureOn_busemannHausdorff_iff`,
   `isIsotropicSCurvatureOn_holmesThompson_iff`.
-- **Main equivalence (Theorem 1.1 / `\label{th01}`)**:
+- **Main equivalence (Theorem 1.1)**:
   `isIsotropicSCurvatureOn_implies_isIsotropicECurvatureOn_warped`,
   `isIsotropicECurvatureOn_implies_exists_warpedDensity_isotropicSCurvature`,
   `isIsotropicECurvatureOn_iff_isIsotropicSCurvatureOn_warpedDensity`.
@@ -42,18 +43,18 @@ discrepancies.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2011.12045`):
-  - Theorem 3.2 (`\eqref{eqn23}`, lines 325--358): `warpedIsotropicSCurvatureODE`,
+- `main.tex` (`arXiv:2011.12045v1`):
+  - Theorem 3.2 (Eq. (41), lines 325--358): `warpedIsotropicSCurvatureODE`,
     `sCurvatureWith_warpedDensity`, `isIsotropicSCurvatureOn_warpedDensity_iff`,
     `isIsotropicSCurvatureOn_busemannHausdorff_iff`, `isIsotropicSCurvatureOn_holmesThompson_iff`.
-  - Theorem 1.1 (`\label{th01}`, lines 62--64 and 360--381):
+  - Theorem 1.1 (lines 62--64 and 360--381):
     `isIsotropicSCurvatureOn_implies_isIsotropicECurvatureOn_warped`,
     `isIsotropicECurvatureOn_implies_exists_warpedDensity_isotropicSCurvature`,
     `isIsotropicECurvatureOn_iff_isIsotropicSCurvatureOn_warpedDensity`.
 
 ## Formalization notes
 
-- In Theorem 3.2 (`\eqref{eqn23}`, lines 325--358), because `\sum_{j=2}^n s_{v^j} v^j = -s` rather
+- In Theorem 3.2 (Eq. (41), lines 325--358), because `\sum_{j=2}^n s_{v^j} v^j = -s` rather
   than `0`, the spray-divergence profile is `Q = Φ_s + (m + 1) Ψ - s Ψ_s` rather than `Φ_s + n Ψ`.
 - In Theorem 3.2 (lines 330, 355) and Theorem 1.1 (line 380), `g(r)` is printed as
   `-r k'(r) / k(r)`; the exact logarithmic derivative of `k(r) \sigma_{\bar{\alpha}}` along `v`
@@ -65,7 +66,7 @@ discrepancies.
   See `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set Matrix MeasureTheory intervalIntegral FinslerGeometry
 open scoped Topology ContDiff RealInnerProductSpace Matrix.Norms.Operator
@@ -78,9 +79,10 @@ section IsotropicSCurvature
 
 variable {m : ℕ}
 
-/-- The isotropic $S$-curvature radial ODE (`\eqref{eqn23}` in Theorem 3.2):
+/-- The isotropic $S$-curvature radial ODE (Eq. (41) in Theorem 3.2):
 `Φ_s(x₀, s) + (m + 1) Ψ(x₀, s) - s Ψ_s(x₀, s) + g(x₀) s = (m + 2) c(x) φ(x₀, s)`,
 where `n = m + 1` and `g(r) = -k'(r) / k(r)`. -/
+@[expose]
 def warpedIsotropicSCurvatureODE (m : ℕ) (phi : ℝ → ℝ → ℝ)
     (Phis Psi Psis : ℝ → ℝ → ℝ) (g : ℝ → ℝ)
     (c : EuclideanSpace ℝ (Fin (m + 1)) → ℝ)
@@ -122,7 +124,7 @@ private lemma contDiffOn_sqrt_det_tailVec
     (by simp)).sqrt fun z hz ↦ (hA _ (hxbar_mem z hz)).det_pos.ne'
 
 /-- **$S$-curvature formula for a warped product Finsler metric
-(`\eqref{eqn24}`--`\eqref{eqn25}`).**
+(Eq. (44)--(47)).**
 For `F = ᾱ φ(r, s)` and any positive `C^1` warped volume density `σ(x) = k(x₀) √det(Abar(x̄))`,
 `S_σ(x, y) = ᾱ(x̄, ȳ) (Φ_s(x₀, s) + (m + 1) Ψ(x₀, s) - s Ψ_s(x₀, s) - (k'(x₀)/k(x₀)) s)`
 whenever `ȳ ≠ 0`. -/
@@ -274,7 +276,7 @@ theorem sCurvatureWith_warpedDensity
   simp only [baseAlpha_apply]
   ring
 
-/-- **Theorem 3.2 (`\eqref{eqn23}`, general warped volume density).**
+/-- **Theorem 3.2 (Eq. (41), general warped volume density).**
 For a smooth warped product Finsler metric `F = ᾱ φ(r, s)` in dimension `n = m + 1` (`1 ≤ m`)
 and a positive `C^1` warped volume density `σ(x) = k(x₀) √det(Abar(x̄))`, `F` has isotropic
 $S$-curvature with scalar factor `c(x)` on `U` if and only if
@@ -797,7 +799,7 @@ theorem isIsotropicECurvatureOn_implies_exists_warpedDensity_isotropicSCurvature
   rw [warpedIsotropicSCurvatureODE_def, hg_rel]
   exact hode_x x hx s
 
-/-- **Theorem 1.1 (`\label{th01}`, full bidirectional equivalence in dimension `n = m + 1 ≥ 3`).**
+/-- **Theorem 1.1 (full bidirectional equivalence in dimension `n = m + 1 ≥ 3`).**
 A smooth warped product Finsler metric `F = ᾱ φ(r, s)` on `I × Ubar` has isotropic $E$-curvature
 with scalar factor `c(x)` if and only if there exists a positive `C^1` warped volume density
 `σ(x) = k(x₀) √det(Abar(x̄))` with respect to which `F` has isotropic $S$-curvature with the same
@@ -1078,7 +1080,7 @@ theorem errata_X_formula_counterexample :
   rw [warpedX_def, warpedChi_def, warpedChiS_def, warpedLambda_def]
   norm_num
 
-/-- **README.md#formalization-notes Item 3 counterexample (`\eqref{eqn11.0}`, line 169).**
+/-- **README.md#formalization-notes Item 3 counterexample (Eq. (15), line 169).**
 For `m = 2`, `Abar = I₂`, and `y = (3, 4, 0)`, the fiber radial sum `∑_{j=2}^n s_{v^j} v^j`
 equals `-s = -3 / 4`, refuting the paper's stated `s_{v^j} v^j = 0`. -/
 theorem errata_sum_svj_counterexample :

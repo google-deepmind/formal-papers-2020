@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hoa T. Bui, Ryan Loxton, Asghar Moeini, "A
-   Note on the Finite Convergence of Alternating Projections", arXiv:2008.06314 (v1),
+   Note on the Finite Convergence of Alternating Projections", arXiv:2008.06314 (v2),
    https://arxiv.org/abs/2008.06314. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import TauCeti.Geometry.Convex.Cone.FiniteDuality
 # Finite Convergence for a Polyhedron and Halfspace, Shifted Sets, and Linear Programming
 
 Formalization of Section 4 from Hoa T. Bui, Ryan Loxton, and Asghar Moeini,
-*A Note on the Finite Convergence of Alternating Projections* (`arXiv:2008.06314v1`,
+*A Note on the Finite Convergence of Alternating Projections* (`arXiv:2008.06314v2`,
 `APM_Hv9.tex`):
 
 1. **Repaired active-cone polyhedral transversality parameter** (replacing eq. (19),
@@ -49,7 +49,7 @@ Formalization of Section 4 from Hoa T. Bui, Ryan Loxton, and Asghar Moeini,
 
 ## Source correspondence
 
-Anchored to `APM_Hv9.tex` (`arXiv:2008.06314v1`, Section 4):
+Anchored to `APM_Hv9.tex` (`arXiv:2008.06314v2`, Section 4):
 - Repaired active-cone replacement for eq. (19) (`APM_Hv9.tex:826-831`): `polyhedralAlpha`,
   `polyhedralAlpha_mem_Ioo`, and counterexample `polyhedral_eq19_counterexample`.
 - Proposition 17 (repaired eq. (19), eq. (20), `APM_Hv9.tex:820-878`):

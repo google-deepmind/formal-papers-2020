@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Dong An, Di Fang, Lin Lin, "Time-dependent unbounded Hamiltonian simulation with vector norm
-scaling", arXiv:2012.13105 (v1), https://arxiv.org/abs/2012.13105v1 (DOI:
+scaling", arXiv:2012.13105 (v3), https://arxiv.org/abs/2012.13105v3 (DOI:
 10.22331/q-2021-05-26-459; Quantum 5, 459 (2021)). Original paper copyright (c) 2020-2021 the
 author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -19,7 +19,7 @@ public import Papers.arxiv_2012_13105.VectorNormErrors
 Formalization of the Section 6 commutator bridge,
 effective-mass/frequency control regularity, and time-error
 scaling lemma of Dong An, Di Fang, and Lin Lin, *Time-dependent
-unbounded Hamiltonian simulation with vector norm scaling* (`arXiv:2012.13105v1`).
+unbounded Hamiltonian simulation with vector norm scaling* (`arXiv:2012.13105v3`).
 
 ## Main declarations
 
@@ -34,7 +34,7 @@ unbounded Hamiltonian simulation with vector norm scaling* (`arXiv:2012.13105v1`
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2012.13105v1`), Section 6:
+- `main.tex` (`arXiv:2012.13105v3`), Section 6:
   - Effective-mass controls (, `main.tex:125-129, 902-907`):
     `effMassControl₁`, `effMassControl₂`, `effMassControls_contDiff_two_and_bounded`.
   - Verification of

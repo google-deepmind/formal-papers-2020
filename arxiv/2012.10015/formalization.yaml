@@ -23,7 +23,8 @@ sources:
     year: 2020
     url: "https://arxiv.org/abs/2012.10015v1"
     source_category: "arxiv"
-    arxiv: "2012.10015v1"
+    arxiv: "2012.10015"
+    arxiv_version: "v1"
     submitted_date: "2020-12-17"
     venue: "Proceedings of Bridges 2020: Mathematics, Art, Music, Architecture, Education, Culture. Carolyn Yackel, Robert Bosch, Eve Torrence, and Kristof Fenyvesi, eds., Tessellations Publishing (2020), 243-248"
 

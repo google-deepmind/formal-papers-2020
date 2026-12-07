@@ -74,7 +74,7 @@ Constrained Optimization with Noisy Data* (`arXiv:2005.05965v3`,
   minimizer `testEx1Opt`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2005_05965
 
@@ -214,7 +214,7 @@ end PrivateHelpers
 section Navigation
 
 /-- Squared IMU horizontal-distance residual objective at frame `(xk, yk)` with `distHor`. -/
-noncomputable def navObj (xk yk distHor : ℝ) (w : EuclideanSpace ℝ (Fin 17)) : ℝ :=
+@[expose] noncomputable def navObj (xk yk distHor : ℝ) (w : EuclideanSpace ℝ (Fin 17)) : ℝ :=
   (Real.sqrt ((w 0 - xk) ^ 2 + (w 1 - yk) ^ 2) - distHor) ^ 2
 theorem navObj_def (xk yk distHor : ℝ) (w : EuclideanSpace ℝ (Fin 17)) : navObj xk yk distHor w =
     (Real.sqrt ((w 0 - xk) ^ 2 + (w 1 - yk) ^ 2) - distHor) ^ 2 := rfl
@@ -223,7 +223,7 @@ theorem navObj_apply (xk yk distHor : ℝ) (w : EuclideanSpace ℝ (Fin 17)) : n
     (Real.sqrt ((w.ofLp 0 - xk) ^ 2 + (w.ofLp 1 - yk) ^ 2) - distHor) ^ 2 := rfl
 
 /-- The `4 × 2` camera-position coupling block `B` in the five-landmark linear system. -/
-def navBlockB : Matrix (Fin 4) (Fin 2) ℝ := Matrix.of fun i j ↦
+@[expose] def navBlockB : Matrix (Fin 4) (Fin 2) ℝ := Matrix.of fun i j ↦
   if i.1 = 2 ∧ j.1 = 0 then 1 else if i.1 = 3 ∧ j.1 = 1 then 1 else 0
 theorem navBlockB_def : navBlockB = Matrix.of fun i j ↦
     if i.1 = 2 ∧ j.1 = 0 then 1 else if i.1 = 3 ∧ j.1 = 1 then 1 else 0 := rfl
@@ -233,7 +233,7 @@ theorem navBlockB_apply (i : Fin 4) (j : Fin 2) : navBlockB i j =
 
 /-- The `4 × 3` landmark block `C_n` for focal length `fc` and image coordinates
 `(xp0, yp0)` at frame `k` and `(xp1, yp1)` at frame `k + 1`. -/
-noncomputable def navBlockC (fc xp0 yp0 xp1 yp1 : ℝ) : Matrix (Fin 4) (Fin 3) ℝ :=
+@[expose] noncomputable def navBlockC (fc xp0 yp0 xp1 yp1 : ℝ) : Matrix (Fin 4) (Fin 3) ℝ :=
   Matrix.of fun i j ↦
     if i.1 = 0 then if j.1 = 0 then 1 else if j.1 = 2 then xp0 / fc else 0
     else if i.1 = 1 then if j.1 = 1 then 1 else if j.1 = 2 then yp0 / fc else 0
@@ -254,7 +254,7 @@ theorem navBlockC_apply (fc xp0 yp0 xp1 yp1 : ℝ) (i : Fin 4) (j : Fin 3) :
       else if j.1 = 1 then -1 else if j.1 = 2 then -(yp1 / fc) else 0 := rfl
 
 /-- The `20 × 17` block constraint matrix `A_{k+1}` built from five landmarks. -/
-noncomputable def navMatrix (fc : ℝ) (xp0 yp0 xp1 yp1 : Fin 5 → ℝ) :
+@[expose] noncomputable def navMatrix (fc : ℝ) (xp0 yp0 xp1 yp1 : Fin 5 → ℝ) :
     Matrix (Fin 20) (Fin 17) ℝ :=
   Matrix.of fun i j ↦
     let r : Fin 5 := ⟨i.1 / 4, by omega⟩
@@ -282,7 +282,7 @@ theorem navMatrix_apply (fc : ℝ) (xp0 yp0 xp1 yp1 : Fin 5 → ℝ) (i : Fin 20
       else 0 := rfl
 
 /-- The `20`-dimensional right-hand side vector `b_{k+1}` of the five-landmark linear system. -/
-noncomputable def navRhs (xk yk Δh fc : ℝ) (xp1 yp1 : Fin 5 → ℝ) :
+@[expose] noncomputable def navRhs (xk yk Δh fc : ℝ) (xp1 yp1 : Fin 5 → ℝ) :
     EuclideanSpace ℝ (Fin 20) :=
   WithLp.toLp 2 fun i ↦
     let r : Fin 5 := ⟨i.1 / 4, by omega⟩
@@ -464,19 +464,19 @@ structure NavFramePair where
   landmarks : Fin 5 → ℝ × ℝ × ℝ
 
 /-- Vertical altitude difference `h_n^k = z_k - z_{ln}` between camera and landmark. -/
-def navHeightDiff (zk zl : ℝ) : ℝ := zk - zl
+@[expose] def navHeightDiff (zk zl : ℝ) : ℝ := zk - zl
 theorem navHeightDiff_def (zk zl : ℝ) : navHeightDiff zk zl = zk - zl := rfl
 @[simp, grind =]
 theorem navHeightDiff_apply (zk zl : ℝ) : navHeightDiff zk zl = zk - zl := rfl
 
 /-- Camera altitude change `Δh_k^{k+1} = z_{k+1} - z_k` between consecutive frames. -/
-def navDeltaH (P : NavFramePair) : ℝ := P.zk1 - P.zk
+@[expose] def navDeltaH (P : NavFramePair) : ℝ := P.zk1 - P.zk
 theorem navDeltaH_def (P : NavFramePair) : navDeltaH P = P.zk1 - P.zk := rfl
 @[simp, grind =]
 theorem navDeltaH_apply (P : NavFramePair) : navDeltaH P = P.zk1 - P.zk := rfl
 
 /-- Ideal pinhole camera image coordinate `(x_{pn}^k, y_{pn}^k)`. -/
-noncomputable def navPinholeProj (xk yk zk xl yl zl fc : ℝ) : ℝ × ℝ :=
+@[expose] noncomputable def navPinholeProj (xk yk zk xl yl zl fc : ℝ) : ℝ × ℝ :=
   (((xk - xl) / navHeightDiff zk zl) * fc, ((yk - yl) / navHeightDiff zk zl) * fc)
 theorem navPinholeProj_def (xk yk zk xl yl zl fc : ℝ) :
     navPinholeProj xk yk zk xl yl zl fc =
@@ -487,7 +487,7 @@ theorem navPinholeProj_apply (xk yk zk xl yl zl fc : ℝ) :
       (((xk - xl) / (zk - zl)) * fc, ((yk - yl) / (zk - zl)) * fc) := rfl
 
 /-- Noisy pinhole camera image coordinate `(x_{pn}^k(ε_θ), y_{pn}^k(ε_θ))`. -/
-noncomputable def navNoisyPinholeProj (xk yk zk xl yl zl fc epsTheta : ℝ) : ℝ × ℝ :=
+@[expose] noncomputable def navNoisyPinholeProj (xk yk zk xl yl zl fc epsTheta : ℝ) : ℝ × ℝ :=
   (fc * Real.tan (Real.arctan ((xk - xl) / navHeightDiff zk zl) + epsTheta),
     fc * Real.tan (Real.arctan ((yk - yl) / navHeightDiff zk zl) + epsTheta))
 theorem navNoisyPinholeProj_def (xk yk zk xl yl zl fc epsTheta : ℝ) :
@@ -517,7 +517,7 @@ theorem navPinholeProj_mul_heightDiff (xk yk zk xl yl zl fc : ℝ)
   constructor <;> field_simp
 
 /-- Frame `k` pinhole x-coordinate of landmark `r`. -/
-noncomputable def navFrameXp0 (P : NavFramePair) (r : Fin 5) : ℝ :=
+@[expose] noncomputable def navFrameXp0 (P : NavFramePair) (r : Fin 5) : ℝ :=
   (navPinholeProj P.xk P.yk P.zk (P.landmarks r).1 (P.landmarks r).2.1
     (P.landmarks r).2.2 P.fc).1
 theorem navFrameXp0_def (P : NavFramePair) (r : Fin 5) : navFrameXp0 P r =
@@ -528,7 +528,7 @@ theorem navFrameXp0_apply (P : NavFramePair) (r : Fin 5) :
     navFrameXp0 P r = ((P.xk - (P.landmarks r).1) / (P.zk - (P.landmarks r).2.2)) * P.fc := rfl
 
 /-- Frame `k` pinhole y-coordinate of landmark `r`. -/
-noncomputable def navFrameYp0 (P : NavFramePair) (r : Fin 5) : ℝ :=
+@[expose] noncomputable def navFrameYp0 (P : NavFramePair) (r : Fin 5) : ℝ :=
   (navPinholeProj P.xk P.yk P.zk (P.landmarks r).1 (P.landmarks r).2.1
     (P.landmarks r).2.2 P.fc).2
 theorem navFrameYp0_def (P : NavFramePair) (r : Fin 5) : navFrameYp0 P r =
@@ -539,7 +539,7 @@ theorem navFrameYp0_apply (P : NavFramePair) (r : Fin 5) :
     navFrameYp0 P r = ((P.yk - (P.landmarks r).2.1) / (P.zk - (P.landmarks r).2.2)) * P.fc := rfl
 
 /-- Frame `k + 1` pinhole x-coordinate of landmark `r`. -/
-noncomputable def navFrameXp1 (P : NavFramePair) (r : Fin 5) : ℝ :=
+@[expose] noncomputable def navFrameXp1 (P : NavFramePair) (r : Fin 5) : ℝ :=
   (navPinholeProj P.xk1 P.yk1 P.zk1 (P.landmarks r).1 (P.landmarks r).2.1
     (P.landmarks r).2.2 P.fc).1
 theorem navFrameXp1_def (P : NavFramePair) (r : Fin 5) : navFrameXp1 P r =
@@ -551,7 +551,7 @@ theorem navFrameXp1_apply (P : NavFramePair) (r : Fin 5) :
       ((P.xk1 - (P.landmarks r).1) / (P.zk1 - (P.landmarks r).2.2)) * P.fc := rfl
 
 /-- Frame `k + 1` pinhole y-coordinate of landmark `r`. -/
-noncomputable def navFrameYp1 (P : NavFramePair) (r : Fin 5) : ℝ :=
+@[expose] noncomputable def navFrameYp1 (P : NavFramePair) (r : Fin 5) : ℝ :=
   (navPinholeProj P.xk1 P.yk1 P.zk1 (P.landmarks r).1 (P.landmarks r).2.1
     (P.landmarks r).2.2 P.fc).2
 theorem navFrameYp1_def (P : NavFramePair) (r : Fin 5) : navFrameYp1 P r =
@@ -563,7 +563,7 @@ theorem navFrameYp1_apply (P : NavFramePair) (r : Fin 5) :
       ((P.yk1 - (P.landmarks r).2.1) / (P.zk1 - (P.landmarks r).2.2)) * P.fc := rfl
 
 /-- True `17`-dimensional state vector `[x_{k+1}, y_{k+1}, x_{l1}, y_{l1}, h_1^k, ...]`. -/
-def navTrueState (P : NavFramePair) : EuclideanSpace ℝ (Fin 17) :=
+@[expose] def navTrueState (P : NavFramePair) : EuclideanSpace ℝ (Fin 17) :=
   WithLp.toLp 2 fun j ↦
     if j.1 = 0 then P.xk1 else if j.1 = 1 then P.yk1
     else
@@ -587,7 +587,7 @@ theorem navTrueState_apply (P : NavFramePair) (j : Fin 17) : (navTrueState P).of
 
 /-- Relative-scale null vector
 `[x_{k+1} - x_k, y_{k+1} - y_k, x_{l1} - x_k, y_{l1} - y_k, h_1^k, ..., h_5^k]`. -/
-def navRelScaleVec (P : NavFramePair) : EuclideanSpace ℝ (Fin 17) :=
+@[expose] def navRelScaleVec (P : NavFramePair) : EuclideanSpace ℝ (Fin 17) :=
   WithLp.toLp 2 fun j ↦
     if j.1 = 0 then P.xk1 - P.xk else if j.1 = 1 then P.yk1 - P.yk
     else
@@ -708,13 +708,13 @@ theorem rank_navMatrix_lt_of_deltaH_eq_zero (P : NavFramePair) (hΔh : navDeltaH
   omega
 
 /-- Benchmark trajectory 1 at frame `k`: `(0, 117.5 k, 1200)`. -/
-noncomputable def navTrj1 (k : ℕ) : ℝ × ℝ × ℝ := (0, (235 / 2 : ℝ) * (k : ℝ), 1200)
+@[expose] noncomputable def navTrj1 (k : ℕ) : ℝ × ℝ × ℝ := (0, (235 / 2 : ℝ) * (k : ℝ), 1200)
 theorem navTrj1_def (k : ℕ) : navTrj1 k = (0, (235 / 2 : ℝ) * (k : ℝ), 1200) := rfl
 @[simp, grind =]
 theorem navTrj1_apply (k : ℕ) : navTrj1 k = (0, (235 / 2 : ℝ) * (k : ℝ), 1200) := rfl
 
 /-- Benchmark trajectory 2 at frame `k` (heading change at `k = 1800`, altitude `1200`). -/
-noncomputable def navTrj2 (k : ℕ) : ℝ × ℝ × ℝ :=
+@[expose] noncomputable def navTrj2 (k : ℕ) : ℝ × ℝ × ℝ :=
   let d : ℝ := (235 / 2 : ℝ) * (k : ℝ)
   let d1800 : ℝ := (235 / 2 : ℝ) * 1800
   if k ≤ 1800 then ((1 / 2 : ℝ) * d, (Real.sqrt 3 / 2) * d, 1200)
@@ -733,7 +733,7 @@ theorem navTrj2_apply (k : ℕ) : navTrj2 k =
         (Real.sqrt 3 / 2) * ((235 / 2 : ℝ) * 1800) + (235 / 2 : ℝ) * (k : ℝ), 1200) := rfl
 
 /-- Benchmark trajectory 3 at frame `k`: `((1/2) d_k, (√3/2) d_k, 1200)` with `d_k = 117.5 k`. -/
-noncomputable def navTrj3 (k : ℕ) : ℝ × ℝ × ℝ :=
+@[expose] noncomputable def navTrj3 (k : ℕ) : ℝ × ℝ × ℝ :=
   let d : ℝ := (235 / 2 : ℝ) * (k : ℝ)
   ((1 / 2 : ℝ) * d, (Real.sqrt 3 / 2) * d, 1200)
 theorem navTrj3_def (k : ℕ) : navTrj3 k =
@@ -745,7 +745,7 @@ theorem navTrj3_apply (k : ℕ) : navTrj3 k =
       (Real.sqrt 3 / 2) * ((235 / 2 : ℝ) * (k : ℝ)), 1200) := rfl
 
 /-- Benchmark landmark `(x_{ln}, y_{ln}, z_{ln})_k` among `N` landmarks from `(xk, yk)`. -/
-noncomputable def navBenchmarkLandmarks (N : ℕ) (xk yk : ℝ) (r : Fin N) : ℝ × ℝ × ℝ :=
+@[expose] noncomputable def navBenchmarkLandmarks (N : ℕ) (xk yk : ℝ) (r : Fin N) : ℝ × ℝ × ℝ :=
   (xk + (235 / 4 : ℝ) * ((r.1 : ℝ) + 1) / (N : ℝ),
     yk + (235 / 4 : ℝ) * ((r.1 : ℝ) + 1) / (N : ℝ), 40 * ((r.1 : ℝ) + 1) / (N : ℝ))
 theorem navBenchmarkLandmarks_def (N : ℕ) (xk yk : ℝ) (r : Fin N) :
@@ -759,7 +759,7 @@ theorem navBenchmarkLandmarks_apply (N : ℕ) (xk yk : ℝ) (r : Fin N) :
         yk + (235 / 4 : ℝ) * ((r.1 : ℝ) + 1) / (N : ℝ), 40 * ((r.1 : ℝ) + 1) / (N : ℝ)) := rfl
 
 /-- Frame pair at step `k` along `trj` with five benchmark landmarks and `fc = 24 / 1000`. -/
-noncomputable def navBenchmarkPair (trj : ℕ → ℝ × ℝ × ℝ) (k : ℕ) : NavFramePair :=
+@[expose] noncomputable def navBenchmarkPair (trj : ℕ → ℝ × ℝ × ℝ) (k : ℕ) : NavFramePair :=
   ⟨(trj k).1, (trj k).2.1, (trj k).2.2, (trj (k + 1)).1, (trj (k + 1)).2.1, (trj (k + 1)).2.2,
     24 / 1000, navBenchmarkLandmarks 5 (trj k).1 (trj k).2.1⟩
 theorem navBenchmarkPair_def (trj : ℕ → ℝ × ℝ × ℝ) (k : ℕ) : navBenchmarkPair trj k =
@@ -836,7 +836,7 @@ section TestProblems
 /-! #### Example 1 -/
 
 /-- Objective function of Example 1 in dimension `n = 2 * m`. -/
-def testEx1Obj (m : ℕ) (x : EuclideanSpace ℝ (Fin (2 * m))) : ℝ :=
+@[expose] def testEx1Obj (m : ℕ) (x : EuclideanSpace ℝ (Fin (2 * m))) : ℝ :=
   ∑ k : Fin m, (x ⟨2 * k.1, by omega⟩ ^ 2 + 10 * x ⟨2 * k.1 + 1, by omega⟩ ^ 2)
 theorem testEx1Obj_def (m : ℕ) (x : EuclideanSpace ℝ (Fin (2 * m))) : testEx1Obj m x =
     ∑ k : Fin m, (x ⟨2 * k.1, by omega⟩ ^ 2 + 10 * x ⟨2 * k.1 + 1, by omega⟩ ^ 2) := rfl
@@ -845,7 +845,7 @@ theorem testEx1Obj_apply (m : ℕ) (x : EuclideanSpace ℝ (Fin (2 * m))) : test
     ∑ k : Fin m, (x.ofLp ⟨2 * k.1, by omega⟩ ^ 2 + 10 * x.ofLp ⟨2 * k.1 + 1, by omega⟩ ^ 2) := rfl
 
 /-- Constraint matrix of Example 1 (`x_{2i} + x_{2i+1} = 4`). -/
-def testEx1Matrix (m : ℕ) : Matrix (Fin m) (Fin (2 * m)) ℝ :=
+@[expose] def testEx1Matrix (m : ℕ) : Matrix (Fin m) (Fin (2 * m)) ℝ :=
   Matrix.of fun i j ↦ if j.1 = 2 * i.1 ∨ j.1 = 2 * i.1 + 1 then 1 else 0
 theorem testEx1Matrix_def (m : ℕ) : testEx1Matrix m =
     Matrix.of fun i j ↦ if j.1 = 2 * i.1 ∨ j.1 = 2 * i.1 + 1 then 1 else 0 := rfl
@@ -854,19 +854,19 @@ theorem testEx1Matrix_apply (m : ℕ) (i : Fin m) (j : Fin (2 * m)) :
     testEx1Matrix m i j = if j.1 = 2 * i.1 ∨ j.1 = 2 * i.1 + 1 then 1 else 0 := rfl
 
 /-- Right-hand side vector of Example 1 (`4` in every coordinate). -/
-def testEx1Rhs (m : ℕ) : EuclideanSpace ℝ (Fin m) := WithLp.toLp 2 fun _ ↦ 4
+@[expose] def testEx1Rhs (m : ℕ) : EuclideanSpace ℝ (Fin m) := WithLp.toLp 2 fun _ ↦ 4
 theorem testEx1Rhs_def (m : ℕ) : testEx1Rhs m = WithLp.toLp 2 fun _ : Fin m ↦ 4 := rfl
 @[simp, grind =]
 theorem testEx1Rhs_apply (m : ℕ) (i : Fin m) : (testEx1Rhs m).ofLp i = 4 := rfl
 
 /-- Initial point of Example 1 (`2` in every coordinate). -/
-def testEx1Init (m : ℕ) : EuclideanSpace ℝ (Fin (2 * m)) := WithLp.toLp 2 fun _ ↦ 2
+@[expose] def testEx1Init (m : ℕ) : EuclideanSpace ℝ (Fin (2 * m)) := WithLp.toLp 2 fun _ ↦ 2
 theorem testEx1Init_def (m : ℕ) : testEx1Init m = WithLp.toLp 2 fun _ : Fin (2 * m) ↦ 2 := rfl
 @[simp, grind =]
 theorem testEx1Init_apply (m : ℕ) (j : Fin (2 * m)) : (testEx1Init m).ofLp j = 2 := rfl
 
 /-- Global minimizer `(40/11, 4/11, ..., 40/11, 4/11)` of Example 1. -/
-noncomputable def testEx1Opt (m : ℕ) : EuclideanSpace ℝ (Fin (2 * m)) :=
+@[expose] noncomputable def testEx1Opt (m : ℕ) : EuclideanSpace ℝ (Fin (2 * m)) :=
   WithLp.toLp 2 fun j ↦ if j.1 % 2 = 0 then 40 / 11 else 4 / 11
 theorem testEx1Opt_def (m : ℕ) : testEx1Opt m =
     WithLp.toLp 2 fun j : Fin (2 * m) ↦ if j.1 % 2 = 0 then 40 / 11 else 4 / 11 := rfl
@@ -967,7 +967,7 @@ theorem testEx1Obj_eq_opt_iff (m : ℕ) {x : EuclideanSpace ℝ (Fin (2 * m))}
 /-! #### Example 2 -/
 
 /-- Objective function of Example 2 in dimension `n = 6 * q`. -/
-def testEx2Obj (q : ℕ) (x : EuclideanSpace ℝ (Fin (6 * q))) : ℝ :=
+@[expose] def testEx2Obj (q : ℕ) (x : EuclideanSpace ℝ (Fin (6 * q))) : ℝ :=
   (∑ k : Fin (3 * q),
     ((x ⟨2 * k.1, by omega⟩ - 2) ^ 2 + 2 * (x ⟨2 * k.1 + 1, by omega⟩ - 1) ^ 4)) - 5
 theorem testEx2Obj_def (q : ℕ) (x : EuclideanSpace ℝ (Fin (6 * q))) : testEx2Obj q x =
@@ -979,7 +979,7 @@ theorem testEx2Obj_apply (q : ℕ) (x : EuclideanSpace ℝ (Fin (6 * q))) : test
       2 * (x.ofLp ⟨2 * k.1 + 1, by omega⟩ - 1) ^ 4)) - 5 := rfl
 
 /-- Constraint matrix of Example 2 (`x_{3i} + 4 x_{3i+1} + 2 x_{3i+2} = 3`). -/
-def testEx2Matrix (q : ℕ) : Matrix (Fin (2 * q)) (Fin (6 * q)) ℝ :=
+@[expose] def testEx2Matrix (q : ℕ) : Matrix (Fin (2 * q)) (Fin (6 * q)) ℝ :=
   Matrix.of fun i j ↦ if j.1 = 3 * i.1 then 1 else if j.1 = 3 * i.1 + 1 then 4
     else if j.1 = 3 * i.1 + 2 then 2 else 0
 theorem testEx2Matrix_def (q : ℕ) : testEx2Matrix q = Matrix.of fun i j ↦
@@ -991,13 +991,13 @@ theorem testEx2Matrix_apply (q : ℕ) (i : Fin (2 * q)) (j : Fin (6 * q)) : test
     else if j.1 = 3 * i.1 + 2 then 2 else 0 := rfl
 
 /-- Right-hand side vector of Example 2 (`3` in every coordinate). -/
-def testEx2Rhs (q : ℕ) : EuclideanSpace ℝ (Fin (2 * q)) := WithLp.toLp 2 fun _ ↦ 3
+@[expose] def testEx2Rhs (q : ℕ) : EuclideanSpace ℝ (Fin (2 * q)) := WithLp.toLp 2 fun _ ↦ 3
 theorem testEx2Rhs_def (q : ℕ) : testEx2Rhs q = WithLp.toLp 2 fun _ : Fin (2 * q) ↦ 3 := rfl
 @[simp, grind =]
 theorem testEx2Rhs_apply (q : ℕ) (i : Fin (2 * q)) : (testEx2Rhs q).ofLp i = 3 := rfl
 
 /-- Initial point of Example 2: `(-0.5, 1.5, 1, 0, ..., 0)`. -/
-noncomputable def testEx2Init (q : ℕ) : EuclideanSpace ℝ (Fin (6 * q)) :=
+@[expose] noncomputable def testEx2Init (q : ℕ) : EuclideanSpace ℝ (Fin (6 * q)) :=
   WithLp.toLp 2 fun j ↦
     if j.1 = 0 then -1 / 2 else if j.1 = 1 then 3 / 2 else if j.1 = 2 then 1 else 0
 theorem testEx2Init_def (q : ℕ) : testEx2Init q = WithLp.toLp 2 fun j : Fin (6 * q) ↦
@@ -1022,7 +1022,8 @@ theorem testEx2Init_infeasible {q : ℕ} (hq : 1 ≤ q) :
 /-! #### Example 3 -/
 
 /-- Objective function of Example 3 in dimension `n = 3 * q`. -/
-def testEx3Obj (q : ℕ) (x : EuclideanSpace ℝ (Fin (3 * q))) : ℝ := ∑ k : Fin (3 * q), x k ^ 2
+@[expose] def testEx3Obj (q : ℕ) (x : EuclideanSpace ℝ (Fin (3 * q))) : ℝ :=
+  ∑ k : Fin (3 * q), x k ^ 2
 theorem testEx3Obj_def (q : ℕ) (x : EuclideanSpace ℝ (Fin (3 * q))) :
     testEx3Obj q x = ∑ k : Fin (3 * q), x k ^ 2 := rfl
 @[simp, grind =]
@@ -1031,7 +1032,7 @@ theorem testEx3Obj_apply (q : ℕ) (x : EuclideanSpace ℝ (Fin (3 * q))) :
 
 /-- Constraint matrix of Example 3 (`x_{3i} + 2 x_{3i+1} + x_{3i+2} = 1`,
 `2 x_{3i} - x_{3i+1} - 3 x_{3i+2} = 4`). -/
-def testEx3Matrix (q : ℕ) : Matrix (Fin (2 * q)) (Fin (3 * q)) ℝ :=
+@[expose] def testEx3Matrix (q : ℕ) : Matrix (Fin (2 * q)) (Fin (3 * q)) ℝ :=
   Matrix.of fun i j ↦
     if i.1 % 2 = 0 then
       if j.1 = 3 * (i.1 / 2) then 1 else if j.1 = 3 * (i.1 / 2) + 1 then 2
@@ -1056,7 +1057,7 @@ theorem testEx3Matrix_apply (q : ℕ) (i : Fin (2 * q)) (j : Fin (3 * q)) : test
       else if j.1 = 3 * (i.1 / 2) + 2 then -3 else 0 := rfl
 
 /-- Right-hand side vector of Example 3 (`(1, 4, 1, 4, ...)`). -/
-def testEx3Rhs (q : ℕ) : EuclideanSpace ℝ (Fin (2 * q)) :=
+@[expose] def testEx3Rhs (q : ℕ) : EuclideanSpace ℝ (Fin (2 * q)) :=
   WithLp.toLp 2 fun i ↦ if i.1 % 2 = 0 then 1 else 4
 theorem testEx3Rhs_def (q : ℕ) :
     testEx3Rhs q = WithLp.toLp 2 fun i : Fin (2 * q) ↦ if i.1 % 2 = 0 then 1 else 4 := rfl
@@ -1065,7 +1066,7 @@ theorem testEx3Rhs_apply (q : ℕ) (i : Fin (2 * q)) :
     (testEx3Rhs q).ofLp i = if i.1 % 2 = 0 then 1 else 4 := rfl
 
 /-- Initial point of Example 3: `(1, 0.5, -1, 1, 0.5, -1, ...)`. -/
-noncomputable def testEx3Init (q : ℕ) : EuclideanSpace ℝ (Fin (3 * q)) :=
+@[expose] noncomputable def testEx3Init (q : ℕ) : EuclideanSpace ℝ (Fin (3 * q)) :=
   WithLp.toLp 2 fun j ↦ if j.1 % 3 = 0 then 1 else if j.1 % 3 = 1 then 1 / 2 else -1
 theorem testEx3Init_def (q : ℕ) : testEx3Init q = WithLp.toLp 2 fun j : Fin (3 * q) ↦
     if j.1 % 3 = 0 then 1 else if j.1 % 3 = 1 then 1 / 2 else -1 := rfl
@@ -1098,7 +1099,7 @@ theorem testEx3Init_infeasible {q : ℕ} (hq : 1 ≤ q) :
 /-! #### Example 4 -/
 
 /-- Objective function of Example 4 in dimension `n = 2 * m`. -/
-def testEx4Obj (m : ℕ) (x : EuclideanSpace ℝ (Fin (2 * m))) : ℝ :=
+@[expose] def testEx4Obj (m : ℕ) (x : EuclideanSpace ℝ (Fin (2 * m))) : ℝ :=
   (∑ k : Fin m, (x ⟨2 * k.1, by omega⟩ ^ 2 + x ⟨2 * k.1 + 1, by omega⟩ ^ 6)) - 1
 theorem testEx4Obj_def (m : ℕ) (x : EuclideanSpace ℝ (Fin (2 * m))) : testEx4Obj m x =
     (∑ k : Fin m, (x ⟨2 * k.1, by omega⟩ ^ 2 + x ⟨2 * k.1 + 1, by omega⟩ ^ 6)) - 1 := rfl
@@ -1107,7 +1108,7 @@ theorem testEx4Obj_apply (m : ℕ) (x : EuclideanSpace ℝ (Fin (2 * m))) : test
     (∑ k : Fin m, (x.ofLp ⟨2 * k.1, by omega⟩ ^ 2 + x.ofLp ⟨2 * k.1 + 1, by omega⟩ ^ 6)) - 1 := rfl
 
 /-- Constraint matrix of Example 4 (`x_{2i} + x_{2i+1} = 1`). -/
-def testEx4Matrix (m : ℕ) : Matrix (Fin m) (Fin (2 * m)) ℝ :=
+@[expose] def testEx4Matrix (m : ℕ) : Matrix (Fin m) (Fin (2 * m)) ℝ :=
   Matrix.of fun i j ↦ if j.1 = 2 * i.1 ∨ j.1 = 2 * i.1 + 1 then 1 else 0
 theorem testEx4Matrix_def (m : ℕ) : testEx4Matrix m =
     Matrix.of fun i j ↦ if j.1 = 2 * i.1 ∨ j.1 = 2 * i.1 + 1 then 1 else 0 := rfl
@@ -1116,13 +1117,13 @@ theorem testEx4Matrix_apply (m : ℕ) (i : Fin m) (j : Fin (2 * m)) :
     testEx4Matrix m i j = if j.1 = 2 * i.1 ∨ j.1 = 2 * i.1 + 1 then 1 else 0 := rfl
 
 /-- Right-hand side vector of Example 4 (`1` in every coordinate). -/
-def testEx4Rhs (m : ℕ) : EuclideanSpace ℝ (Fin m) := WithLp.toLp 2 fun _ ↦ 1
+@[expose] def testEx4Rhs (m : ℕ) : EuclideanSpace ℝ (Fin m) := WithLp.toLp 2 fun _ ↦ 1
 theorem testEx4Rhs_def (m : ℕ) : testEx4Rhs m = WithLp.toLp 2 fun _ : Fin m ↦ 1 := rfl
 @[simp, grind =]
 theorem testEx4Rhs_apply (m : ℕ) (i : Fin m) : (testEx4Rhs m).ofLp i = 1 := rfl
 
 /-- Initial point of Example 4 (`1` in every coordinate). -/
-def testEx4Init (m : ℕ) : EuclideanSpace ℝ (Fin (2 * m)) := WithLp.toLp 2 fun _ ↦ 1
+@[expose] def testEx4Init (m : ℕ) : EuclideanSpace ℝ (Fin (2 * m)) := WithLp.toLp 2 fun _ ↦ 1
 theorem testEx4Init_def (m : ℕ) : testEx4Init m = WithLp.toLp 2 fun _ : Fin (2 * m) ↦ 1 := rfl
 @[simp, grind =]
 theorem testEx4Init_apply (m : ℕ) (j : Fin (2 * m)) : (testEx4Init m).ofLp j = 1 := rfl
@@ -1144,7 +1145,7 @@ theorem testEx4Init_infeasible {m : ℕ} (hm : 1 ≤ m) :
 /-! #### Example 5 -/
 
 /-- Objective function of Example 5 in dimension `n = 2 * m`. -/
-def testEx5Obj (m : ℕ) (x : EuclideanSpace ℝ (Fin (2 * m))) : ℝ :=
+@[expose] def testEx5Obj (m : ℕ) (x : EuclideanSpace ℝ (Fin (2 * m))) : ℝ :=
   (∑ k : Fin m, ((x ⟨2 * k.1, by omega⟩ - 2) ^ 4 + 2 * (x ⟨2 * k.1 + 1, by omega⟩ - 1) ^ 6)) - 5
 theorem testEx5Obj_def (m : ℕ) (x : EuclideanSpace ℝ (Fin (2 * m))) : testEx5Obj m x =
     (∑ k : Fin m,
@@ -1155,7 +1156,7 @@ theorem testEx5Obj_apply (m : ℕ) (x : EuclideanSpace ℝ (Fin (2 * m))) : test
       2 * (x.ofLp ⟨2 * k.1 + 1, by omega⟩ - 1) ^ 6)) - 5 := rfl
 
 /-- Constraint matrix of Example 5 (`x_{2i} + 4 x_{2i+1} = 3`). -/
-def testEx5Matrix (m : ℕ) : Matrix (Fin m) (Fin (2 * m)) ℝ :=
+@[expose] def testEx5Matrix (m : ℕ) : Matrix (Fin m) (Fin (2 * m)) ℝ :=
   Matrix.of fun i j ↦ if j.1 = 2 * i.1 then 1 else if j.1 = 2 * i.1 + 1 then 4 else 0
 theorem testEx5Matrix_def (m : ℕ) : testEx5Matrix m =
     Matrix.of fun i j ↦ if j.1 = 2 * i.1 then 1 else if j.1 = 2 * i.1 + 1 then 4 else 0 := rfl
@@ -1164,13 +1165,13 @@ theorem testEx5Matrix_apply (m : ℕ) (i : Fin m) (j : Fin (2 * m)) : testEx5Mat
     if j.1 = 2 * i.1 then 1 else if j.1 = 2 * i.1 + 1 then 4 else 0 := rfl
 
 /-- Right-hand side vector of Example 5 (`3` in every coordinate). -/
-def testEx5Rhs (m : ℕ) : EuclideanSpace ℝ (Fin m) := WithLp.toLp 2 fun _ ↦ 3
+@[expose] def testEx5Rhs (m : ℕ) : EuclideanSpace ℝ (Fin m) := WithLp.toLp 2 fun _ ↦ 3
 theorem testEx5Rhs_def (m : ℕ) : testEx5Rhs m = WithLp.toLp 2 fun _ : Fin m ↦ 3 := rfl
 @[simp, grind =]
 theorem testEx5Rhs_apply (m : ℕ) (i : Fin m) : (testEx5Rhs m).ofLp i = 3 := rfl
 
 /-- Initial point of Example 5: `(-1, 1, -1, 1, ...)`. -/
-def testEx5Init (m : ℕ) : EuclideanSpace ℝ (Fin (2 * m)) :=
+@[expose] def testEx5Init (m : ℕ) : EuclideanSpace ℝ (Fin (2 * m)) :=
   WithLp.toLp 2 fun j ↦ if j.1 % 2 = 0 then -1 else 1
 theorem testEx5Init_def (m : ℕ) :
     testEx5Init m = WithLp.toLp 2 fun j : Fin (2 * m) ↦ if j.1 % 2 = 0 then -1 else 1 := rfl
@@ -1197,7 +1198,7 @@ theorem testEx5Init_feasible (m : ℕ) :
 /-! #### Example 6 -/
 
 /-- Objective function of Example 6 in dimension `n = 3 * q`. -/
-def testEx6Obj (q : ℕ) (x : EuclideanSpace ℝ (Fin (3 * q))) : ℝ :=
+@[expose] def testEx6Obj (q : ℕ) (x : EuclideanSpace ℝ (Fin (3 * q))) : ℝ :=
   ∑ k : Fin q,
     (x ⟨3 * k.1, by omega⟩ ^ 2 + x ⟨3 * k.1 + 1, by omega⟩ ^ 4 + x ⟨3 * k.1 + 2, by omega⟩ ^ 6)
 theorem testEx6Obj_def (q : ℕ) (x : EuclideanSpace ℝ (Fin (3 * q))) : testEx6Obj q x =
@@ -1209,7 +1210,7 @@ theorem testEx6Obj_apply (q : ℕ) (x : EuclideanSpace ℝ (Fin (3 * q))) : test
       x.ofLp ⟨3 * k.1 + 1, by omega⟩ ^ 4 + x.ofLp ⟨3 * k.1 + 2, by omega⟩ ^ 6) := rfl
 
 /-- Constraint matrix of Example 6 (identical to Example 3). -/
-def testEx6Matrix (q : ℕ) : Matrix (Fin (2 * q)) (Fin (3 * q)) ℝ := testEx3Matrix q
+@[expose] def testEx6Matrix (q : ℕ) : Matrix (Fin (2 * q)) (Fin (3 * q)) ℝ := testEx3Matrix q
 theorem testEx6Matrix_def (q : ℕ) : testEx6Matrix q = testEx3Matrix q := rfl
 @[simp, grind =]
 theorem testEx6Matrix_apply (q : ℕ) (i : Fin (2 * q)) (j : Fin (3 * q)) : testEx6Matrix q i j =
@@ -1221,14 +1222,14 @@ theorem testEx6Matrix_apply (q : ℕ) (i : Fin (2 * q)) (j : Fin (3 * q)) : test
       else if j.1 = 3 * (i.1 / 2) + 2 then -3 else 0 := rfl
 
 /-- Right-hand side vector of Example 6 (`(1, 4, 1, 4, ...)`). -/
-def testEx6Rhs (q : ℕ) : EuclideanSpace ℝ (Fin (2 * q)) := testEx3Rhs q
+@[expose] def testEx6Rhs (q : ℕ) : EuclideanSpace ℝ (Fin (2 * q)) := testEx3Rhs q
 theorem testEx6Rhs_def (q : ℕ) : testEx6Rhs q = testEx3Rhs q := rfl
 @[simp, grind =]
 theorem testEx6Rhs_apply (q : ℕ) (i : Fin (2 * q)) :
     (testEx6Rhs q).ofLp i = if i.1 % 2 = 0 then 1 else 4 := rfl
 
 /-- Initial point of Example 6: `(2, 0, ..., 0)`. -/
-def testEx6Init (q : ℕ) : EuclideanSpace ℝ (Fin (3 * q)) :=
+@[expose] def testEx6Init (q : ℕ) : EuclideanSpace ℝ (Fin (3 * q)) :=
   WithLp.toLp 2 fun j ↦ if j.1 = 0 then 2 else 0
 theorem testEx6Init_def (q : ℕ) :
     testEx6Init q = WithLp.toLp 2 fun j : Fin (3 * q) ↦ if j.1 = 0 then 2 else 0 := rfl
@@ -1259,7 +1260,7 @@ theorem testEx6Init_infeasible {q : ℕ} (hq : 1 ≤ q) :
 /-! #### Example 7 -/
 
 /-- Objective function of Example 7 in dimension `n = 2 * m`. -/
-def testEx7Obj (m : ℕ) (x : EuclideanSpace ℝ (Fin (2 * m))) : ℝ :=
+@[expose] def testEx7Obj (m : ℕ) (x : EuclideanSpace ℝ (Fin (2 * m))) : ℝ :=
   ∑ k : Fin m, (x ⟨2 * k.1, by omega⟩ ^ 4 + 3 * x ⟨2 * k.1 + 1, by omega⟩ ^ 2)
 theorem testEx7Obj_def (m : ℕ) (x : EuclideanSpace ℝ (Fin (2 * m))) : testEx7Obj m x =
     ∑ k : Fin m, (x ⟨2 * k.1, by omega⟩ ^ 4 + 3 * x ⟨2 * k.1 + 1, by omega⟩ ^ 2) := rfl
@@ -1268,20 +1269,20 @@ theorem testEx7Obj_apply (m : ℕ) (x : EuclideanSpace ℝ (Fin (2 * m))) : test
     ∑ k : Fin m, (x.ofLp ⟨2 * k.1, by omega⟩ ^ 4 + 3 * x.ofLp ⟨2 * k.1 + 1, by omega⟩ ^ 2) := rfl
 
 /-- Constraint matrix of Example 7 (`x_{2i} + x_{2i+1} = 4`). -/
-def testEx7Matrix (m : ℕ) : Matrix (Fin m) (Fin (2 * m)) ℝ := testEx1Matrix m
+@[expose] def testEx7Matrix (m : ℕ) : Matrix (Fin m) (Fin (2 * m)) ℝ := testEx1Matrix m
 theorem testEx7Matrix_def (m : ℕ) : testEx7Matrix m = testEx1Matrix m := rfl
 @[simp, grind =]
 theorem testEx7Matrix_apply (m : ℕ) (i : Fin m) (j : Fin (2 * m)) :
     testEx7Matrix m i j = if j.1 = 2 * i.1 ∨ j.1 = 2 * i.1 + 1 then 1 else 0 := rfl
 
 /-- Right-hand side vector of Example 7 (`4` in every coordinate). -/
-def testEx7Rhs (m : ℕ) : EuclideanSpace ℝ (Fin m) := testEx1Rhs m
+@[expose] def testEx7Rhs (m : ℕ) : EuclideanSpace ℝ (Fin m) := testEx1Rhs m
 theorem testEx7Rhs_def (m : ℕ) : testEx7Rhs m = testEx1Rhs m := rfl
 @[simp, grind =]
 theorem testEx7Rhs_apply (m : ℕ) (i : Fin m) : (testEx7Rhs m).ofLp i = 4 := rfl
 
 /-- Initial point of Example 7: `(2, 2, 0, ..., 0)`. -/
-def testEx7Init (m : ℕ) : EuclideanSpace ℝ (Fin (2 * m)) :=
+@[expose] def testEx7Init (m : ℕ) : EuclideanSpace ℝ (Fin (2 * m)) :=
   WithLp.toLp 2 fun j ↦ if j.1 < 2 then 2 else 0
 theorem testEx7Init_def (m : ℕ) :
     testEx7Init m = WithLp.toLp 2 fun j : Fin (2 * m) ↦ if j.1 < 2 then 2 else 0 := rfl
@@ -1315,7 +1316,7 @@ theorem testEx7Init_infeasible {m : ℕ} (hm : 2 ≤ m) :
 /-! #### Example 8 -/
 
 /-- Objective function of Example 8 in dimension `n = 3 * q`. -/
-def testEx8Obj (q : ℕ) (x : EuclideanSpace ℝ (Fin (3 * q))) : ℝ := ∑ k : Fin q,
+@[expose] def testEx8Obj (q : ℕ) (x : EuclideanSpace ℝ (Fin (3 * q))) : ℝ := ∑ k : Fin q,
   (x ⟨3 * k.1, by omega⟩ ^ 2 + x ⟨3 * k.1, by omega⟩ ^ 2 * x ⟨3 * k.1 + 2, by omega⟩ ^ 2 +
     2 * x ⟨3 * k.1, by omega⟩ * x ⟨3 * k.1 + 1, by omega⟩ + x ⟨3 * k.1 + 1, by omega⟩ ^ 4 +
     8 * x ⟨3 * k.1 + 1, by omega⟩)
@@ -1332,7 +1333,7 @@ theorem testEx8Obj_apply (q : ℕ) (x : EuclideanSpace ℝ (Fin (3 * q))) : test
       x.ofLp ⟨3 * k.1 + 1, by omega⟩ ^ 4 + 8 * x.ofLp ⟨3 * k.1 + 1, by omega⟩) := rfl
 
 /-- Constraint matrix of Example 8 (`2 x_{3i} + 5 x_{3i+1} + x_{3i+2} = 3`). -/
-def testEx8Matrix (q : ℕ) : Matrix (Fin q) (Fin (3 * q)) ℝ :=
+@[expose] def testEx8Matrix (q : ℕ) : Matrix (Fin q) (Fin (3 * q)) ℝ :=
   Matrix.of fun i j ↦ if j.1 = 3 * i.1 then 2 else if j.1 = 3 * i.1 + 1 then 5
     else if j.1 = 3 * i.1 + 2 then 1 else 0
 theorem testEx8Matrix_def (q : ℕ) : testEx8Matrix q = Matrix.of fun i j ↦
@@ -1344,13 +1345,13 @@ theorem testEx8Matrix_apply (q : ℕ) (i : Fin q) (j : Fin (3 * q)) : testEx8Mat
     else if j.1 = 3 * i.1 + 2 then 1 else 0 := rfl
 
 /-- Right-hand side vector of Example 8 (`3` in every coordinate). -/
-def testEx8Rhs (q : ℕ) : EuclideanSpace ℝ (Fin q) := WithLp.toLp 2 fun _ ↦ 3
+@[expose] def testEx8Rhs (q : ℕ) : EuclideanSpace ℝ (Fin q) := WithLp.toLp 2 fun _ ↦ 3
 theorem testEx8Rhs_def (q : ℕ) : testEx8Rhs q = WithLp.toLp 2 fun _ : Fin q ↦ 3 := rfl
 @[simp, grind =]
 theorem testEx8Rhs_apply (q : ℕ) (i : Fin q) : (testEx8Rhs q).ofLp i = 3 := rfl
 
 /-- Initial point of Example 8: `(1.5, 0, ..., 0)`. -/
-noncomputable def testEx8Init (q : ℕ) : EuclideanSpace ℝ (Fin (3 * q)) :=
+@[expose] noncomputable def testEx8Init (q : ℕ) : EuclideanSpace ℝ (Fin (3 * q)) :=
   WithLp.toLp 2 fun j ↦ if j.1 = 0 then 3 / 2 else 0
 theorem testEx8Init_def (q : ℕ) :
     testEx8Init q = WithLp.toLp 2 fun j : Fin (3 * q) ↦ if j.1 = 0 then 3 / 2 else 0 := rfl
@@ -1385,7 +1386,7 @@ theorem testEx8Init_infeasible {q : ℕ} (hq : 2 ≤ q) :
 /-! #### Example 9 -/
 
 /-- Objective function of Example 9 in dimension `n = 2 * m`. -/
-def testEx9Obj (m : ℕ) (x : EuclideanSpace ℝ (Fin (2 * m))) : ℝ :=
+@[expose] def testEx9Obj (m : ℕ) (x : EuclideanSpace ℝ (Fin (2 * m))) : ℝ :=
   ∑ k : Fin m, (x ⟨2 * k.1, by omega⟩ ^ 4 + 10 * x ⟨2 * k.1 + 1, by omega⟩ ^ 6)
 theorem testEx9Obj_def (m : ℕ) (x : EuclideanSpace ℝ (Fin (2 * m))) : testEx9Obj m x =
     ∑ k : Fin m, (x ⟨2 * k.1, by omega⟩ ^ 4 + 10 * x ⟨2 * k.1 + 1, by omega⟩ ^ 6) := rfl
@@ -1395,20 +1396,20 @@ theorem testEx9Obj_apply (m : ℕ) (x : EuclideanSpace ℝ (Fin (2 * m))) : test
       (x.ofLp ⟨2 * k.1, by omega⟩ ^ 4 + 10 * x.ofLp ⟨2 * k.1 + 1, by omega⟩ ^ 6) := rfl
 
 /-- Constraint matrix of Example 9 (`x_{2i} + x_{2i+1} = 4`). -/
-def testEx9Matrix (m : ℕ) : Matrix (Fin m) (Fin (2 * m)) ℝ := testEx1Matrix m
+@[expose] def testEx9Matrix (m : ℕ) : Matrix (Fin m) (Fin (2 * m)) ℝ := testEx1Matrix m
 theorem testEx9Matrix_def (m : ℕ) : testEx9Matrix m = testEx1Matrix m := rfl
 @[simp, grind =]
 theorem testEx9Matrix_apply (m : ℕ) (i : Fin m) (j : Fin (2 * m)) :
     testEx9Matrix m i j = if j.1 = 2 * i.1 ∨ j.1 = 2 * i.1 + 1 then 1 else 0 := rfl
 
 /-- Right-hand side vector of Example 9 (`4` in every coordinate). -/
-def testEx9Rhs (m : ℕ) : EuclideanSpace ℝ (Fin m) := testEx1Rhs m
+@[expose] def testEx9Rhs (m : ℕ) : EuclideanSpace ℝ (Fin m) := testEx1Rhs m
 theorem testEx9Rhs_def (m : ℕ) : testEx9Rhs m = testEx1Rhs m := rfl
 @[simp, grind =]
 theorem testEx9Rhs_apply (m : ℕ) (i : Fin m) : (testEx9Rhs m).ofLp i = 4 := rfl
 
 /-- Initial point of Example 9 (`2` in every coordinate). -/
-def testEx9Init (m : ℕ) : EuclideanSpace ℝ (Fin (2 * m)) := testEx1Init m
+@[expose] def testEx9Init (m : ℕ) : EuclideanSpace ℝ (Fin (2 * m)) := testEx1Init m
 theorem testEx9Init_def (m : ℕ) : testEx9Init m = testEx1Init m := rfl
 @[simp, grind =]
 theorem testEx9Init_apply (m : ℕ) (j : Fin (2 * m)) : (testEx9Init m).ofLp j = 2 := rfl
@@ -1424,7 +1425,7 @@ theorem testEx9Init_feasible (m : ℕ) :
 /-! #### Example 10 -/
 
 /-- Objective function of Example 10 in dimension `n = 3 * q`. -/
-def testEx10Obj (q : ℕ) (x : EuclideanSpace ℝ (Fin (3 * q))) : ℝ :=
+@[expose] def testEx10Obj (q : ℕ) (x : EuclideanSpace ℝ (Fin (3 * q))) : ℝ :=
   ∑ k : Fin q,
     (x ⟨3 * k.1, by omega⟩ ^ 8 + x ⟨3 * k.1 + 1, by omega⟩ ^ 6 + x ⟨3 * k.1 + 2, by omega⟩ ^ 2)
 theorem testEx10Obj_def (q : ℕ) (x : EuclideanSpace ℝ (Fin (3 * q))) : testEx10Obj q x =
@@ -1436,7 +1437,7 @@ theorem testEx10Obj_apply (q : ℕ) (x : EuclideanSpace ℝ (Fin (3 * q))) : tes
       x.ofLp ⟨3 * k.1 + 1, by omega⟩ ^ 6 + x.ofLp ⟨3 * k.1 + 2, by omega⟩ ^ 2) := rfl
 
 /-- Constraint matrix of Example 10 (`x_{3i} + 2 x_{3i+1} + 2 x_{3i+2} = 1`). -/
-def testEx10Matrix (q : ℕ) : Matrix (Fin q) (Fin (3 * q)) ℝ :=
+@[expose] def testEx10Matrix (q : ℕ) : Matrix (Fin q) (Fin (3 * q)) ℝ :=
   Matrix.of fun i j ↦ if j.1 = 3 * i.1 then 1 else if j.1 = 3 * i.1 + 1 then 2
     else if j.1 = 3 * i.1 + 2 then 2 else 0
 theorem testEx10Matrix_def (q : ℕ) : testEx10Matrix q = Matrix.of fun i j ↦
@@ -1448,13 +1449,13 @@ theorem testEx10Matrix_apply (q : ℕ) (i : Fin q) (j : Fin (3 * q)) : testEx10M
     else if j.1 = 3 * i.1 + 2 then 2 else 0 := rfl
 
 /-- Right-hand side vector of Example 10 (`1` in every coordinate). -/
-def testEx10Rhs (q : ℕ) : EuclideanSpace ℝ (Fin q) := WithLp.toLp 2 fun _ ↦ 1
+@[expose] def testEx10Rhs (q : ℕ) : EuclideanSpace ℝ (Fin q) := WithLp.toLp 2 fun _ ↦ 1
 theorem testEx10Rhs_def (q : ℕ) : testEx10Rhs q = WithLp.toLp 2 fun _ : Fin q ↦ 1 := rfl
 @[simp, grind =]
 theorem testEx10Rhs_apply (q : ℕ) (i : Fin q) : (testEx10Rhs q).ofLp i = 1 := rfl
 
 /-- Initial point of Example 10: `(1, 0, 0, 1, 0, 0, ...)`. -/
-def testEx10Init (q : ℕ) : EuclideanSpace ℝ (Fin (3 * q)) :=
+@[expose] def testEx10Init (q : ℕ) : EuclideanSpace ℝ (Fin (3 * q)) :=
   WithLp.toLp 2 fun j ↦ if j.1 % 3 = 0 then 1 else 0
 theorem testEx10Init_def (q : ℕ) :
     testEx10Init q = WithLp.toLp 2 fun j : Fin (3 * q) ↦ if j.1 % 3 = 0 then 1 else 0 := rfl

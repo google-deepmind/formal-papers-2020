@@ -40,11 +40,11 @@ and Maximum Weight Independent Sets* (`arXiv:2012.07764v1`).
 * `supp`, `indVec`, `hadamardMul`, `hadamardDiv`: `IterativeGraphNormalization.tex` §2.
 * `mwisValue`, `IsBLPFeasible`, `IsBQPFeasible`: `IterativeGraphNormalization.tex` §2 (BLP/BQP).
 * `graphNorm`, `IsNormalizable`, `subsetDensity`: `IterativeGraphNormalization.tex` §2,
-  `\ref{def_density}`.
+  Definition 2.2.
 * `IsActivationFun`, `powerActivation`, `sigmoidActivation`, `actGraphNorm`, `actGraphNormIter`:
-  `IterativeGraphNormalization.tex` §2, `\ref{def_act_fun}`.
+  `IterativeGraphNormalization.tex` §2, Definition 2.3.
 * `conjConvergence`, `conjConvergenceToMIS`, `conjQL1`: `IterativeGraphNormalization.tex`
-  `\ref{conj_convergence}`, `\ref{conj_convergence_to_MIS}`, `\ref{conj_QL1}`.
+  Conjecture 1.1, Conjecture 1.2, Conjecture 8.1.
 
 ## Formalization Notes
 * None in core definitions (see `README.md#formalization-notes` for downstream theorem/proof
@@ -479,17 +479,18 @@ theorem isBQPFeasible_iff (G : SimpleGraph V) [DecidableRel G.Adj] (x : V → �
     IsBQPFeasible G x ↔ IsBinaryVec x ∧ x ⬝ᵥ (G.adjMatrix ℝ *ᵥ x) = 0 := Iff.rfl
 
 /-- Open convergence conjecture: for every simple graph, normalizable vector, and
-activation function, activated graph normalization converges. -/
+activation function (including the linear identity `h = id`), activated graph normalization
+converges. -/
 def conjConvergence : Prop :=
   ∀ {V : Type u} [Fintype V] (G : SimpleGraph V) (h : ℝ → ℝ),
-    IsActivationFun h → ∀ x : V → ℝ, IsNormalizable G x →
+    (h = id ∨ IsActivationFun h) → ∀ x : V → ℝ, IsNormalizable G x →
       ∃ xStar : V → ℝ, Filter.Tendsto (fun k ↦ actGraphNormIter G h k x)
         Filter.atTop (nhds xStar)
 
 theorem conjConvergence_iff :
     conjConvergence.{u} ↔
       ∀ {V : Type u} [Fintype V] (G : SimpleGraph V) (h : ℝ → ℝ),
-        IsActivationFun h → ∀ x : V → ℝ, IsNormalizable G x →
+        (h = id ∨ IsActivationFun h) → ∀ x : V → ℝ, IsNormalizable G x →
           ∃ xStar : V → ℝ, Filter.Tendsto (fun k ↦ actGraphNormIter G h k x)
             Filter.atTop (nhds xStar) := Iff.rfl
 

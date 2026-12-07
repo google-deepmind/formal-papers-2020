@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4
 formalization) from: Sajad Salami and Arman Shamsi Zargar, "The θ-congruent
-numbers elliptic curves via a Fermat-type theorem", arXiv:2012.13451 (2020),
-https://arxiv.org/abs/2012.13451. Original paper copyright (c) 2020 the
+numbers elliptic curves via a Fermat-type theorem", arXiv:2012.13451v1 (2020),
+https://arxiv.org/abs/2012.13451v1. Original paper copyright (c) 2020 the
 authors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -56,7 +56,7 @@ direction of Fujiwara's classification theorem:
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2012.13451`):
+* `main.tex` (`arXiv:2012.13451v1`):
   `fuj2`, `fujproof`, `tab:1`.
 
 ## Formalization notes

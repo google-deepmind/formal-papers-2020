@@ -1,6 +1,6 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Rui Xiong, "A bijection proof of the Capelli's identity", arXiv:2006.10047 (v1),
+Rui Xiong, "A bijection proof of the Capelli's identity", arXiv:2006.10047 (v2),
 https://arxiv.org/abs/2006.10047. Original paper copyright (c) 2020 Rui Xiong, licensed under
 CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -14,7 +14,7 @@ public import Papers.arxiv_2006_10047.CapelliIdentity
 /-! # The Capelli--Cauchy--Binet Identity (Section 4)
 
 This module formalizes Section 4 (`\section{The Capelli--Cauchy--Binet identity}`) of Rui Xiong,
-*A bijection proof of the Capelli's identity* (`arXiv:2006.10047v1`):
+*A bijection proof of the Capelli's identity* (`arXiv:2006.10047v2`):
 
 1. Partial-run summation over $\mathcal{C}^{r+1}_*$ (`section4_partial_sum_identity`, lines
    233--255) and normal-ordering factorization when $\sigma$ fixes $\{0, \dots, r - 1\}$
@@ -218,7 +218,7 @@ theorem cauchy_binet_det_mul_transpose {B : Type*} [CommRing B] {m n : ℕ}
 
 /-! ### Theorem 3: Capelli--Cauchy--Binet Identity (Section 4, lines 266--287) -/
 
-/-- **Theorem 3: Capelli--Cauchy--Binet Identity** (`arXiv:2006.10047v1`, Section 4, lines 266--287,
+/-- **Theorem 3: Capelli--Cauchy--Binet Identity** (`arXiv:2006.10047v2`, Section 4, lines 266--287,
 with repaired diagonal shift $\delta_{ij}(m - 1 - i)$):
 For any $m, n \in \mathbb{N}$ and commutative ring $R$, in the differential operator algebra on
 $R[x_{ik} : 0 \le i < m,\; 0 \le k < n]$,

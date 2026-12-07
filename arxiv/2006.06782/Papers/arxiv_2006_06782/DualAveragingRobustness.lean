@@ -18,6 +18,8 @@ module
 public import Papers.arxiv_2006_06782.DualAveraging
 public import Papers.arxiv_2006_06782.GrowthConvergence
 
+import Papers.arxiv_2006_06782.Recurrence
+
 /-!
 # Accelerated Dual Averaging (DAM+): Robustness and Growth-Condition Convergence
 
@@ -27,10 +29,10 @@ real Hilbert spaces.
 
 ## Source correspondence (`main.tex`, arXiv:2006.06782v4)
 
-- Section 4.1, `Theorem 4.1` (`\label{thm:ADA-robust}`): `adaMargin`, `adaNoiseSens`,
+- Section 4.1, `Theorem 4.1`: `adaMargin`, `adaNoiseSens`,
   `integral_sub_le_adaStochGap`, `ada_expected_gap_one_le`, `ada_expected_gap_step_le`,
   `ada_hasRobustConvergence`, `ada_deterministic_accelerated_rate`.
-- Section 4.1, `Corollary 4.1` (`\label{cor:1}`): `adaGrowthRate`,
+- Section 4.1, `Corollary 4.1` (`Eq. (4.17)`): `adaGrowthRate`,
   `ada_coupled_margin_and_noise`, `ada_growth_step_coupled`, `ada_cor_growth_rate`,
   `exists_nontrivial_ada_robust`.
 -/
@@ -184,7 +186,8 @@ omit mΩ in private lemma lift_hy_step {g : E → E} {η : ℕ → ℝ} {x y : �
   obtain ⟨l, rfl⟩ := Nat.exists_eq_add_of_le (Finset.mem_Icc.mp hj).1
   simpa only [Nat.add_comm 1 l] using hy_step l s
 
-/-- Expected finiteness and upper bound for the initial gap `G_1` (`main.tex` line 1004). -/
+/-- Expected finiteness and upper bound for the initial gap `G_1` (`Theorem 4.1`, `main.tex` lines
+997–1005). -/
 theorem ada_expected_gap_one_le [CompleteSpace E] {μ : Measure Ω} [IsProbabilityMeasure μ]
     {𝒢 : Filtration ℕ mΩ} {m L m0 : ℝ} {f : E → ℝ} {g : E → E} (x_star x0 : E)
     {a η : ℕ → ℝ} {x y : ℕ → Ω → E} {ε : ℕ → E → Ω → E} (hm : 0 < m) (hm0 : 0 ≤ m0)
@@ -261,7 +264,8 @@ theorem ada_expected_gap_one_le [CompleteSpace E] {μ : Measure Ω} [IsProbabili
   exact ada_modulus_relax_le hm hm0 (by simpa using ha1)
     (integral_nonneg fun _ ↦ sq_nonneg _) (integral_nonneg fun _ ↦ sq_nonneg _)
 
-/-- Expected one-step ADA gap contraction for `2 ≤ k` (`main.tex` lines 1066–1075). -/
+/-- Expected one-step ADA gap contraction for `2 ≤ k` (`Theorem 4.1`, `main.tex` lines
+1044–1053). -/
 theorem ada_expected_gap_step_le [CompleteSpace E] {μ : Measure Ω} [IsFiniteMeasure μ]
     {𝒢 : Filtration ℕ mΩ} {m L m0 : ℝ} {f : E → ℝ} {g : E → E} (x_star x0 : E)
     {a η : ℕ → ℝ} {x y : ℕ → Ω → E} {ε : ℕ → E → Ω → E} {k : ℕ} (hk : 2 ≤ k) (hm : 0 < m)
@@ -353,7 +357,7 @@ theorem ada_expected_gap_step_le [CompleteSpace E] {μ : Measure Ω} [IsFiniteMe
   exact ⟨hsharp, hsharp.trans (ada_modulus_relax_le hm hm0 hAk
     (integral_nonneg fun _ ↦ sq_nonneg _) (integral_nonneg fun _ ↦ sq_nonneg _))⟩
 
-/-- **Theorem 1 (`\label{thm:ADA-robust}`, `main.tex` lines 363–368):** ADA satisfies
+/-- **Theorem 4.1 (`main.tex` lines 997–1005):** DAM+ satisfies
 `HasRobustConvergence` along `adaShiftFiltration 𝒢 1`. -/
 theorem ada_hasRobustConvergence [CompleteSpace E] {μ : Measure Ω} [IsFiniteMeasure μ]
     {𝒢 : Filtration ℕ mΩ} {m L m0 : ℝ} {f : E → ℝ} {g : E → E} {x_star x0 : E}
@@ -410,7 +414,8 @@ theorem ada_hasRobustConvergence [CompleteSpace E] {μ : Measure Ω} [IsFiniteMe
     hε2_mem.integrable_norm_pow two_ne_zero, hG1_nn, div_pos (ha_pos n) hAn2, hr_lt,
     hmargin_pos n, hnoise_pos, hstep⟩
 
-/-- Deterministic accelerated ADA rate `1 - √(m / L)` (`main.tex` lines 370–372). -/
+/-- Deterministic accelerated ADA rate `1 - √(m / L)` (`Corollary 4.1` at `δ = 0, σ² = 0`,
+`main.tex` line 1090). -/
 theorem ada_deterministic_accelerated_rate {m L m0 : ℝ} {f : E → ℝ} {g : E → E} {x_star : E}
     (x0 : E) {a η : ℕ → ℝ} {x y : ℕ → E} {K : ℕ} (hK : 1 ≤ K) (hm : 0 < m) (hmL : m ≤ L)
     (hm0 : 0 ≤ m0) (hf : StrongConvexOn Set.univ m f) (hsmooth : TauCeti.HasLipschitzGrad L f g)
@@ -500,7 +505,8 @@ section StochasticGrowth
 variable {Ω E : Type*} [mΩ : MeasurableSpace Ω] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [CompleteSpace E]
 
-/-- Coupled one-step expected ADA gap recurrence (`main.tex` lines 1471–1473 and 1526–1528). -/
+/-- Coupled one-step expected ADA gap recurrence (`Theorem 5.1` proof, `main.tex` lines
+1299–1313). -/
 theorem ada_growth_step_coupled {μ : Measure Ω} [IsFiniteMeasure μ] {𝒢 : Filtration ℕ mΩ}
     {m L m0 δ σ_sq : ℝ} {f : E → ℝ} {g : E → E} (x_star x0 : E) {a η : ℕ → ℝ}
     {x y : ℕ → Ω → E} {ε : ℕ → E → Ω → E} {n : ℕ} (hm : 0 < m) (hm0 : 0 ≤ m0)
@@ -542,8 +548,8 @@ theorem ada_growth_step_coupled {μ : Measure Ω} [IsFiniteMeasure μ] {𝒢 : F
         L * (η (n + 2)) ^ 2 * σ_sq := by rw [← hnet_eq, hn_eq]; ring
   linarith
 
-/-- **Corollary 4 (`\label{cor:ADA-iADA-RMM}`, `main.tex` lines 524–529, 1407–1420):** constant
-stepsize `1 / (L * (1 + δ))` and `adaScheduleWeight` achieve contraction rate `adaGrowthRate`. -/
+/-- **Corollary 4.1 (`Eq. (4.17)`, `main.tex` lines 1067–1072):** constant stepsize
+`1 / (L * (1 + δ))` and `adaScheduleWeight` achieve contraction rate `adaGrowthRate`. -/
 theorem ada_cor_growth_rate {μ : Measure Ω} [IsFiniteMeasure μ] {𝒢 : Filtration ℕ mΩ}
     {m L m0 δ σ_sq : ℝ} {f : E → ℝ} {g : E → E} {x_star x0 : E}
     {x y : ℕ → Ω → E} {ε : ℕ → E → Ω → E} (hm : 0 < m) (hm0 : 0 ≤ m0) (hL : 0 < L)

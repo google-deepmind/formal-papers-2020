@@ -1,5 +1,0 @@
-/paperlib/.lake/packages/TauCeti/TauCeti/NumberTheory/LSeries/CompletedRiemannZeta.lean:33:  exactly the zeros of `riemannZeta` excluded neither by `RiemannHypothesis` as trivial zeros nor
-/paperlib/.lake/packages/TauCeti/TauCeti/NumberTheory/LSeries/CompletedRiemannZeta.lean:156:the hypotheses under which `RiemannHypothesis` constrains a zero. -/
-/paperlib/.lake/packages/TauCeti/TauCeti/NumberTheory/LFunctions/Zeros/CriticalLine.lean:27:`RiemannHypothesis`. Stating it through the divisor of the completed function, rather than
-/paperlib/.lake/packages/TauCeti/TauCeti/NumberTheory/LFunctions/Zeros/CriticalLine.lean:112:    AllOnCriticalLine completedRiemannZeta univ univ ↔ RiemannHypothesis := by
-/paperlib/.lake/packages/TauCeti/TauCeti/NumberTheory/LFunctions/Zeros/CriticalLine.lean:121:    AllOnCriticalLine zetaEntireCompletion univ univ ↔ RiemannHypothesis := by

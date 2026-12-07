@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yongtao Li, "Extensions of some matrix
    inequalities related to trace and partial traces", arXiv:2003.04520,
-   https://arxiv.org/abs/2003.04520v2, DOI: https://doi.org/10.1016/j.laa.2022.01.006. Original
+   https://arxiv.org/abs/2003.04520v3, DOI: https://doi.org/10.1016/j.laa.2022.01.006. Original
    paper copyright (c) 2022 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import TauCeti.LinearAlgebra.Matrix.PosSemidef
 # Partial Traces, Block Swap, Partial Transpose, and Positive Partial Transpose
 
 Formalization of Section 1 of Yongtao Li, *Extensions of some matrix inequalities related to trace
-and partial traces* (`arXiv:2003.04520v2`, `main.tex`,
+and partial traces* (`arXiv:2003.04520v3`, `main.tex`,
 lines 126–278), covering block partitioning, block-swap unitary equivalence, Hilbert–Schmidt
 adjoint identities for partial traces, block-sum and block-trace formulas, partial transpose, the
 positive partial transpose (PPT) property, and the bipartite counterexamples and positive witnesses.

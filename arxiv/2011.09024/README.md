@@ -1,19 +1,21 @@
-# Random Multilinear Maps and the Erdős Box Problem (`arXiv:2011.09024v3`)
+# Random Multilinear Maps and the Erdős Box Problem (`arXiv:2011.09024v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Complete, `sorry`-free Lean 4 (`v4.36.0`) formalization of David Conlon, Cosmin Pohoata, and
-Dmitriy Zakharov, *Random multilinear maps and the Erdős box problem* (`arXiv:2011.09024v3`,
+Dmitriy Zakharov, *Random multilinear maps and the Erdős box problem* (`arXiv:2011.09024v2`,
 *Discrete Analysis* 2021:17, 8 pp.).
 
 ## Formalization Notes
 
 The notes below record statement discrepancies identified while formalizing the compiled source
-`pohoata2021_v3.tex` (`arXiv:2011.09024v3`; *Discrete Analysis*
+`pohoata2021_v3.tex` (`arXiv:2011.09024v2`; *Discrete Analysis*
 2021:17) by David Conlon, Cosmin Pohoata, and Dmitriy Zakharov.
 
 ### 1. Boundary Case $s = 1$ in the Asymptotic Clause of Claim 3
 
 - **Source location**: `pohoata2021_v3.tex`
-  (`arXiv:2011.09024v3`), Section 2.2, line 253 ("Fix positive integers $d$, $r$ and $s$"),
+  (`arXiv:2011.09024v2`), Section 2.2, line 253 ("Fix positive integers $d$, $r$ and $s$"),
   Claim 3 (lines 265–267: "Then $\mathbb{E}[|\mathcal{F}|] \sim q^{2ds - 2^d r}$"),
   and equation on line 281
   ("$\mathbb{E}[|\mathcal{F}|] = (q^s - 1)^d (q^s - q)^d q^{-2^d r} \sim q^{2ds - 2^d r}$").
@@ -55,7 +57,7 @@ The notes below record statement discrepancies identified while formalizing the 
 - **Authors**: David Conlon, Cosmin Pohoata, and Dmitriy Zakharov
 - **Copyright**: Copyright © 2020 David Conlon, Cosmin Pohoata, and Dmitriy Zakharov (retained
   under CC BY 4.0)
-- **Source**: <https://arxiv.org/abs/2011.09024> (`arXiv:2011.09024v3`; published in *Discrete
+- **Source**: <https://arxiv.org/abs/2011.09024> (`arXiv:2011.09024v2`; published in *Discrete
   Analysis* 2021:17, 8 pp., DOI `10.19086/da.28336`; compiled LaTeX source
   `pohoata2021_v3.tex`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`),

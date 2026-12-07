@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: J. A. Grzesik, "How $Not$ to Compute a
-   Fourier Transform", arXiv:2001.11987 (v1), https://arxiv.org/abs/2001.11987. Original paper
+   Fourier Transform", arXiv:2001.11987 (v4), https://arxiv.org/abs/2001.11987. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 Formalization of the Abel-regularized close-in Hankel approximation (Eq. (9)) and the uniform
 integration-by-parts remainder bound proving `w * L(k, w) → i` as `w → +∞` directly from the
 small-argument logarithmic expansion of `H_0^{(2)}(k x / w)` for
-*How Not to Compute a Fourier Transform* (`arXiv:2001.11987v1`).
+*How Not to Compute a Fourier Transform* (`arXiv:2001.11987v4`).
 
 ## Main declarations
 
@@ -45,7 +45,7 @@ small-argument logarithmic expansion of `H_0^{(2)}(k x / w)` for
 
 ## Source correspondence
 
-* `arXiv:2001.11987v1`, Section 3, Equations (9)–(11), (18)–(19), and Footnote 5.
+* `arXiv:2001.11987v4`, Section 3, Equations (9)–(11), (18)–(19), and Footnote 5.
 -/
 
 public section

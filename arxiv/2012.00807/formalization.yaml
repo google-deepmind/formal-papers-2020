@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2012.00807"
     source_category: "arxiv"
     arxiv: "2012.00807"
+    arxiv_version: "v3"
     doi: "10.1214/22-aos2190"
     venue: "The Annals of Statistics"
 

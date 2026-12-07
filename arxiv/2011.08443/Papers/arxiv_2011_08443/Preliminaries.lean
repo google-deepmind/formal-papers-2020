@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Farzaneh Pouladi Najafabadi and Hamid Reza Moradi, "Advanced Refinements of Numerical Radius
-Inequalities", arXiv:2011.08443 (v1), https://arxiv.org/abs/2011.08443. Original paper copyright
+Inequalities", arXiv:2011.08443 (v4), https://arxiv.org/abs/2011.08443. Original paper copyright
 (c) 2020 the authors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -19,7 +19,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 /-!
 # Preliminaries for "Advanced Refinements of Numerical Radius Inequalities"
 
-Section 1 of Najafabadi and Moradi (`arXiv:2011.08443v1`), building directly on
+Section 1 of Najafabadi and Moradi (`arXiv:2011.08443v4`), building directly on
 `PaperLib.Analysis.InnerProductSpace.KatoInequality` and `PaperLib.Analysis.PositiveOperator`:
 * Equality cases in the norm equivalence `(1 / 2) * ‖A‖ ≤ ω(A) ≤ ‖A‖`: `A ^ 2 = 0` gives
   `ω(A) = (1 / 2) * ‖A‖` and `IsStarNormal A` gives `ω(A) = ‖A‖`.
@@ -49,7 +49,7 @@ inequality (first half of Lemma 1.2) are proven directly in
 
 ## Source correspondence
 
-Compiled `main.tex` (`arXiv:2011.08443v1`):
+Compiled `main.tex` (`arXiv:2011.08443v4`):
 * Section 1 (eq. (1.1) equalities, eq. (1.2), eq. (1.3), eq. (1.5), eq. (1.6)):
   `Papers.arxiv_2011_08443.numericalRadius_eq_opNorm_of_isStarNormal`,
   `Papers.arxiv_2011_08443.numericalRadius_eq_half_opNorm_of_sq_eq_zero`,

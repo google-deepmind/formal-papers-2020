@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Greg Markowsky and Dylan Phung,
    "Remarks on results by Müger and Tuset on the moments of polynomials",
-   arXiv:2011.06344 (v1), https://arxiv.org/abs/2011.06344. Original paper copyright (c) 2020
+   arXiv:2011.06344 (v2), https://arxiv.org/abs/2011.06344. Original paper copyright (c) 2020
    Greg Markowsky and Dylan Phung, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5
    of https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import PaperLib.Analysis.Polynomial.Moments.MugerTuset
 Formalization under standard Lean axioms of the normalized moment-to-supremum ratio
 $\kappa(g) = \frac{L_{-1, 1}(g)}{\sup_{x \in [-1, 1]} |g(x)|}$, the four open questions posed at
 the end of Greg Markowsky and Dylan Phung, *Remarks on results by Müger and Tuset on the moments
-of polynomials*, `arXiv:2011.06344v1`, and the unconditional bounds, equivalences, low-degree
+of polynomials*, `arXiv:2011.06344v2`, and the unconditional bounds, equivalences, low-degree
 evaluations, and eliminated polynomial families established or cited there.
 
 For a nonzero complex polynomial $g \in \mathbb{C}[X]$ on $[-1, 1]$, the Müger–Tuset positivity
@@ -91,7 +91,7 @@ quadratic example.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2011.06344v1`, lines 140–160):
+- `main.tex` (`arXiv:2011.06344v2`, lines 140–160):
   - Line 140 (definition of $\kappa(g) = L(g) / \sup_{x \in [-1, 1]} |g(x)|$, upper bound
     $\kappa(g) \le 1$, and complex quadratic example bound $\kappa(f) \le \sqrt{17}/5$):
     `Papers.arxiv_2011_06344.intervalSupNorm_neg_one_one_pos`,

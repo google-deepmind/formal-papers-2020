@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Walter D. van Suijlekom, "Gromov-Hausdorff
-   convergence of state spaces for spectral truncations", arXiv:2005.08544v1,
-   https://arxiv.org/abs/2005.08544v1, DOI: https://doi.org/10.1016/j.geomphys.2020.104075.
+   convergence of state spaces for spectral truncations", arXiv:2005.08544v2,
+   https://arxiv.org/abs/2005.08544v2, DOI: https://doi.org/10.1016/j.geomphys.2020.104075.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ public import Papers.arxiv_2005_08544.OperatorSystemSpectralTriple
 # Fejér–Riesz Operator Systems Converge to the Circle
 
 This module formalizes Section 3.2 (`L492-580`) of Walter D. van Suijlekom, *Gromov--Hausdorff
-convergence of state spaces for spectral truncations* (`arXiv:2005.08544v1`):
+convergence of state spaces for spectral truncations* (`arXiv:2005.08544v2`):
 
 - **Fejér–Riesz operator system** `C^*(ℤ)_{(n)}` (eq. (4)): `fejerRieszContinuousSubmodule`,
   `fejerRieszOpSys`, positivity via pointwise nonnegativity of the associated trigonometric

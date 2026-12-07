@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Darij Grinberg, "The Elser nuclei sum
-   revisited", arXiv:2009.11527 (v9), https://arxiv.org/abs/2009.11527v9, DOI:
+   revisited", arXiv:2009.11527 (v10), https://arxiv.org/abs/2009.11527v10, DOI:
    https://doi.org/10.46298/dmtcs.7012. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -14,10 +14,10 @@ public import Papers.arxiv_2009_11527.Defs
 import Mathlib.Tactic.FinCases
 
 /-!
-# Boolean Interval Partitions and Arbitrary Shade Maps (`arXiv:2009.11527v9`)
+# Boolean Interval Partitions and Arbitrary Shade Maps (`arXiv:2009.11527v10`)
 
 This module formalizes Subsection 4.4 ("Boolean interval partitions and arbitrary shade maps") of
-Darij Grinberg, *The Elser nuclei sum revisited* (`arXiv:2009.11527v9`), building on the
+Darij Grinberg, *The Elser nuclei sum revisited* (`arXiv:2009.11527v10`), building on the
 Boolean-interval carrier library `PaperLib.Combinatorics.SetFamily.BooleanIntervalPartition`
 and the abstract shade-map framework in `Papers.arxiv_2009_11527.Defs` under standard Lean
 axioms.

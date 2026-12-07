@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Mümün Can, Levent Kargın, Ayhan Dil, Gültekin Soylu, "Euler sums of generalized harmonic numbers
-and connected extensions", arXiv:2006.00620v2 (revised March 17, 2021),
+and connected extensions", arXiv:2006.00620v3 (revised March 17, 2021),
 https://arxiv.org/abs/2006.00620. Original paper copyright (c) 2020-2021 the author(s), licensed
 under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ public import Papers.arxiv_2006_00620.Stirling
 This module formalizes the reduction from generalized hyperharmonic numbers $H_n^{(p, q + 1)}$
 to generalized harmonic numbers $H_n^{(p - k)}$ from Section 2 (Theorem 2) of Mümün Can,
 Levent Kargın, Ayhan Dil, and Gültekin Soylu, *"Euler sums of generalized harmonic numbers and
-connected extensions"* (`arXiv:2006.00620v2`):
+connected extensions"* (`arXiv:2006.00620v3`):
 * the inductive partial elementary-symmetric reduction
   (`descFactorial_mul_genHyperharmonic_succ`, Eq. `(18)`);
 * Theorem 2 (`factorial_mul_genHyperharmonic_succ`, Eq. `(17)`), expressing
@@ -38,7 +38,7 @@ connected extensions"* (`arXiv:2006.00620v2`):
 
 ## Source correspondence
 
-- `arXiv:2006.00620v2`, Section 2, Theorem 2 (Eq. `(17)`, Eq. `(18)`, `main.tex` lines 433–499):
+- `arXiv:2006.00620v3`, Section 2, Theorem 2 (Eq. `(17)`, Eq. `(18)`, `main.tex` lines 433–499):
   `descFactorial_mul_genHyperharmonic_succ`, `factorial_mul_genHyperharmonic_succ`,
   `genHyperharmonic_succ_eq_sum_stirlingFirst`.
 

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohammed Moucouf, "Arbitrary positive
-   powers of semicirculant and r-circulant matrices", arXiv:2006.15048 (v1),
+   powers of semicirculant and r-circulant matrices", arXiv:2006.15048 (v2),
    https://arxiv.org/abs/2006.15048. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.Tactic.Ring
 
 Formalization of Section 4—together with the Feng–Jiang modular-residue index sets and unit-ring
 inverse recurrence from Section 1—of Mohammed Moucouf, *Arbitrary positive powers of semicirculant
-and r-circulant matrices*, `arXiv:2006.15048v1`.
+and r-circulant matrices*, `arXiv:2006.15048v2`.
 
 Over an arbitrary commutative ring `R` with identity, this module develops:
 - the explicit unit-ring inverse form of the Section 1 differential recurrence
@@ -80,7 +80,7 @@ Over an arbitrary commutative ring `R` with identity, this module develops:
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2006.15048v1`):
+- `main.tex` (`arXiv:2006.15048v2`):
   - Section 1 (lines 125–130, Eq. (1.2)): Feng–Jiang modular constraints (`fengJiangSet`).
   - Section 1 (lines 155–161): unit-ring differential recurrence
     (`semicirculantPowEntry_eq_unit_inv_mul_sum`).

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tobias Friedrich, Andreas Göbel, Martin S.
    Krejca, Marcus Pappik, "Polymer Dynamics via Cliques: New Conditions for Approximations",
-   arXiv:2007.08293, https://arxiv.org/abs/2007.08293, DOI:
+   arXiv:2007.08293v4, https://arxiv.org/abs/2007.08293, DOI:
    https://doi.org/10.1016/j.tcs.2022.11.035. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -41,8 +41,8 @@ import TauCeti.Probability.Process.PathLaw.Filtration
 
 Formalization of the optional-stopping waiting-time theorem, filtration-to-event reduction,
 repaired exponential-potential coupling mixing-time theorem, and cycle random walk counterexample
-from Section 2 (`preliminaries.tex`) and Appendix A (`appendix.tex`) of *Polymer Dynamics via
-Cliques: New Conditions for Approximations* (`arXiv:2007.08293`).
+from Section 2 (`content/preliminaries.tex`) and Appendix A (`content/appendix.tex`) of *Polymer
+Dynamics via Cliques: New Conditions for Approximations* (`arXiv:2007.08293v4`).
 
 ## Main declarations
 
@@ -50,17 +50,17 @@ Cliques: New Conditions for Approximations* (`arXiv:2007.08293`).
   `Papers.arxiv_2007_08293.greenberg_stopping_integral_le`,
   `Papers.arxiv_2007_08293.greenberg_stopping_ae_lt_top`,
   `Papers.arxiv_2007_08293.greenberg_stopping_integrable`: stopping-time expectation bounds
-  under negative drift and uniform conditional second-moment bound (`lemma:greenberg_stopping`).
+  under negative drift and uniform conditional second-moment bound (Theorem 21).
 - `Papers.arxiv_2007_08293.filtrations_to_events`,
   `Papers.arxiv_2007_08293.isMarkovChain_condExp_pair`,
   `Papers.arxiv_2007_08293.isMarkovChain_condExp_indicator_le_iff`: equivalence between
-  event-conditional drift and filtration-conditional drift (`rem:filtrations_to_events`).
+  event-conditional drift and filtration-conditional drift (Remark 22).
 - `Papers.arxiv_2007_08293.tauPot`, `Papers.arxiv_2007_08293.exp_potential_meetingTime_le`,
   `Papers.arxiv_2007_08293.exp_potential_isEpsApproxDist`,
   `Papers.arxiv_2007_08293.exp_potential`,
   `Papers.arxiv_2007_08293.exp_potential_asymptotic`,
   `Papers.arxiv_2007_08293.exp_potential_nonvacuous`: repaired exponential-potential coupling
-  mixing-time theorem (`lemma:exp_potential`) and non-vacuity witness.
+  mixing-time theorem (Theorem 5) and non-vacuity witness.
 - `Papers.arxiv_2007_08293.cycleDist`, `Papers.arxiv_2007_08293.cycleMetric`,
   `Papers.arxiv_2007_08293.IsCycleAdjacent`,
   `Papers.arxiv_2007_08293.lazyCyclePMF`, `Papers.arxiv_2007_08293.lazyCycleKernel`,
@@ -68,21 +68,20 @@ Cliques: New Conditions for Approximations* (`arXiv:2007.08293`).
   `Papers.arxiv_2007_08293.lazyCycleCouplingKernel`,
   `Papers.arxiv_2007_08293.counterexample_to_coupling_theorem`,
   `Papers.arxiv_2007_08293.counterexample_nonadjacent_obstruction`: lazy cycle random walk
-  counterexample (`ex:counterexampleToCouplingTheorem`).
+  counterexample (Example 20).
 
 ## Source correspondence
 
-- `content/preliminaries.tex`: lines 84-111 (`lemma:exp_potential`).
-- `content/appendix.tex`: lines 4-328 (Appendix A,
-  `ex:counterexampleToCouplingTheorem`, `lemma:greenberg_stopping`, `rem:filtrations_to_events`,
-  and proof of `lemma:exp_potential`).
+- `content/preliminaries.tex`: lines 84–111 (Theorem 5).
+- `content/appendix.tex`: lines 4–328 (Appendix A,
+  Example 20, Theorem 21, Remark 22, and proof of Theorem 5).
 
 ## Formalization Notes
 
-- `lemma:exp_potential` (`preliminaries.tex:103-110`): phase amplification yields
+- Theorem 5 (`content/preliminaries.tex:103-110`): phase amplification yields
   `kernelMixingTime P π ε ≤ ⌈exp 1 * B⌉ * ⌈max 0 (log (1 / ε))⌉` for `ε ∈ (0, 1]` and an
   explicit uniform `O(...)` bound for `ε ∈ (0, 1 / 2]` and `2 * d ≤ D`.
-- `ex:counterexampleToCouplingTheorem` (`appendix.tex:29-48`): `E[δ(X', Y')] = δ(x, y) = 1`
+- Example 20 (`content/appendix.tex:29-48`): `E[δ(X', Y')] = δ(x, y) = 1`
   requires `6 ≤ n` (for `n ∈ {3, 4, 5}`, `δ(x + 1, y - 1) < 3`).
 -/
 
@@ -93,7 +92,7 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace Papers.arxiv_2007_08293
 
-/-! ### 1. Greenberg's Stopping-Time Theorem (`lemma:greenberg_stopping`) -/
+/-! ### 1. Greenberg's Stopping-Time Theorem (Theorem 21) -/
 
 section GreenbergStopping
 
@@ -375,8 +374,7 @@ private lemma greenberg_stopping_core :
 
 end GreenbergPriv
 
-/-- Almost-sure finiteness of the stopping time in Greenberg's theorem
-(`lemma:greenberg_stopping`). -/
+/-- Almost-sure finiteness of the stopping time in Greenberg's theorem (Theorem 21). -/
 theorem greenberg_stopping_ae_lt_top {Ω : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω}
     [IsFiniteMeasure μ] {ℱ : Filtration ℕ m0} {d D Q : ℝ} (hQ : 0 < Q)
     {S : ℕ → Ω → ℝ} (hS_adp : StronglyAdapted ℱ S) (hS_L2 : ∀ t, MemLp (S t) 2 μ)
@@ -391,7 +389,7 @@ theorem greenberg_stopping_ae_lt_top {Ω : Type*} {m0 : MeasurableSpace Ω} {μ 
     ∀ᵐ ω ∂μ, T ω < ⊤ :=
   (greenberg_stopping_core hQ hS_adp hS_L2 hT hS_bnd hdrift hvar).1
 
-/-- Integrability of `(T ω : ℝ≥0∞).toReal` under the hypotheses of `lemma:greenberg_stopping`. -/
+/-- Integrability of `(T ω : ℝ≥0∞).toReal` under the hypotheses of Theorem 21. -/
 theorem greenberg_stopping_integrable {Ω : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω}
     [IsFiniteMeasure μ] {ℱ : Filtration ℕ m0} {d D Q : ℝ} (hQ : 0 < Q)
     {S : ℕ → Ω → ℝ} (hS_adp : StronglyAdapted ℱ S) (hS_L2 : ∀ t, MemLp (S t) 2 μ)
@@ -407,7 +405,7 @@ theorem greenberg_stopping_integrable {Ω : Type*} {m0 : MeasurableSpace Ω} {μ
   (greenberg_stopping_core hQ hS_adp hS_L2 hT hS_bnd hdrift hvar).2.1
 
 /-- Unconditional expectation bound in Greenberg's stopping-time theorem
-(`lemma:greenberg_stopping`, `appendix.tex:65-83`):
+(Theorem 21, `content/appendix.tex:65-83`):
 `Q * E[T] ≤ E[(D - S_T)^2 - (D - S_0)^2]`. -/
 theorem greenberg_stopping_integral_le {Ω : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω}
     [IsFiniteMeasure μ] {ℱ : Filtration ℕ m0} {d D Q : ℝ} (hQ : 0 < Q)
@@ -425,7 +423,7 @@ theorem greenberg_stopping_integral_le {Ω : Type*} {m0 : MeasurableSpace Ω} {�
   simpa only [Measure.restrict_univ] using
     (greenberg_stopping_core hQ hS_adp hS_L2 hT hS_bnd hdrift hvar).2.2 MeasurableSet.univ
 
-/-- Greenberg's stopping-time theorem (`lemma:greenberg_stopping`, `appendix.tex:65-83`):
+/-- Greenberg's stopping-time theorem (Theorem 21, `content/appendix.tex:65-83`):
 `E[T | ℱ_0] ≤ (E[(D - S_T)^2 | ℱ_0] - (D - S_0)^2) / Q` almost surely. -/
 theorem greenberg_stopping {Ω : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω}
     [IsFiniteMeasure μ] {ℱ : Filtration ℕ m0} {d D Q : ℝ} (hQ : 0 < Q)
@@ -481,7 +479,7 @@ theorem greenberg_stopping {Ω : Type*} {m0 : MeasurableSpace Ω} {μ : Measure 
 
 end GreenbergStopping
 
-/-! ### 2. Filtration-to-Events Reduction (`rem:filtrations_to_events`) -/
+/-! ### 2. Filtration-to-Events Reduction (Remark 22, `content/appendix.tex:125-137`) -/
 
 section FiltrationsToEvents
 
@@ -556,7 +554,7 @@ private lemma integrable_pair_of_bounded {Ω S : Type*} {m0 : MeasurableSpace Ω
     C (Eventually.of_forall fun ω ↦ hC (W t ω) (W (t + 1) ω))
 
 /-- Equivalence between event-conditional drift on `{X_t = y}` (with positive-probability
-guard) and `ℱ_t`-conditional drift (`rem:filtrations_to_events`, `appendix.tex:125-137`). -/
+guard) and `ℱ_t`-conditional drift (Remark 22, `content/appendix.tex:125-137`). -/
 theorem filtrations_to_events {Ω : Type*} {m0 : MeasurableSpace Ω} {P : Measure Ω}
     [IsFiniteMeasure P] {ℱ : Filtration ℕ m0} {X : ℕ → Ω → ℝ}
     (hX_adp : StronglyAdapted ℱ X) (t : ℕ) (hX_cnt : Set.Countable (Set.range (X t)))
@@ -649,7 +647,8 @@ theorem isMarkovChain_condExp_indicator_le_iff {Ω S : Type*} {m0 : MeasurableSp
 
 end FiltrationsToEvents
 
-/-! ### 3. Exponential Potential Coupling Mixing-Time Theorem (`lemma:exp_potential`) -/
+/-! ### 3. Exponential Potential Coupling Mixing-Time Theorem
+(Theorem 5, `content/preliminaries.tex:88-111`) -/
 
 section ExpPotential
 
@@ -1043,8 +1042,8 @@ theorem exp_potential_isEpsApproxDist {S : Type*} [MeasurableSpace S]
     (measure_ne_top _ _)).trans ((exp_potential_not_met_le hd hdD hδ_range hδ_zero hdrift hκ hη
       hjump ((Measure.dirac x).prod π) r).trans hexp_le))
 
-/-- Repaired exponential-potential coupling mixing-time bound (`lemma:exp_potential`,
-`preliminaries.tex:88-111`): for all `ε ∈ (0, 1]`,
+/-- Repaired exponential-potential coupling mixing-time bound
+(Theorem 5, `content/preliminaries.tex:88-111`): for all `ε ∈ (0, 1]`,
 `kernelMixingTime P π ε ≤ ⌈exp 1 * B⌉ * ⌈max 0 (log (1 / ε))⌉` where
 `B = (log (D / d) + 2 * log 2)^2 / ((log (1 + η))^2 * κ)`. -/
 theorem exp_potential {S : Type*} [MeasurableSpace S] [MeasurableSingletonClass S] [Countable S]
@@ -1065,7 +1064,7 @@ theorem exp_potential {S : Type*} [MeasurableSpace S] [MeasurableSingletonClass 
     simpa only [isEpsApproxDist_iff] using exp_potential_isEpsApproxDist hπ hC_coup hd hdD
       hδ_range hδ_zero hdrift hκ hη hjump hε le_rfl x
 
-/-- Explicit uniform big-O version of `lemma:exp_potential` (`preliminaries.tex:107-110`):
+/-- Explicit uniform big-O version of Theorem 5 (`content/preliminaries.tex:107-110`):
 whenever `2 * d ≤ D` and `ε ∈ (0, 1 / 2]`,
 `(kernelMixingTime P π ε : ℝ) ≤ 68 * ((ln (D / d))^2 / ((ln (1 + η))^2 * κ) * ln (1 / ε))`. -/
 theorem exp_potential_asymptotic {S : Type*} [MeasurableSpace S]
@@ -1200,7 +1199,7 @@ theorem exp_potential_nonvacuous :
 
 end ExpPotential
 
-/-! ### 4. Cycle Random Walk Counterexample (`ex:counterexampleToCouplingTheorem`) -/
+/-! ### 4. Cycle Random Walk Counterexample (Example 20, `content/appendix.tex:27-54`) -/
 
 section CycleCounterexample
 
@@ -1405,7 +1404,7 @@ private lemma counterexample_four_point_eval {n : ℕ} [NeZero n] {x y a b : Fin
     simp [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _),
       ENNReal.toReal_add]; norm_num
 
-/-- Cycle random walk counterexample (`ex:counterexampleToCouplingTheorem`, `appendix.tex:27-54`)
+/-- Cycle random walk counterexample (Example 20, `content/appendix.tex:27-54`)
 for `6 ≤ n`: on adjacent states `x, y`, `δ(x, y) = 1`, `E[δ(X', Y')] = δ(x, y) = 1`, and
 `Pr[|δ(X', Y') - δ(x, y)| ≥ 0.999 * δ(x, y)] = 3 / 4`. -/
 theorem counterexample_to_coupling_theorem {n : ℕ} [NeZero n] (hn : 6 ≤ n) {x y : Fin n}

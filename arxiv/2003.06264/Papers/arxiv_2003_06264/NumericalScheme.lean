@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Riccardo Fazio, "A Non-Iterative
-   Transformation Method for an Extended Blasius Problem", arXiv:2003.06264v1,
+   Transformation Method for an Extended Blasius Problem", arXiv:2003.06264v2,
    https://arxiv.org/abs/2003.06264, DOI: https://doi.org/10.1002/mma.6902. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -18,7 +18,7 @@ public import PaperLib.NumericalAnalysis.Approximation.RichardsonExtrapolation
 # Dyadic Mesh Refinement, Richardson Extrapolation Tableau, and Numerical Verification
 
 Formalization of the numerical scheme and benchmark tables for R. Fazio, *A Non-Iterative
-Transformation Method for an Extended Blasius Problem*, `arXiv:2003.06264v1` (`ExBlasius2020.tex`),
+Transformation Method for an Extended Blasius Problem*, `arXiv:2003.06264v2` (`ExBlasius2020.tex`),
 proved unconditionally under standard Lean axioms:
 
 1. **Dyadic mesh sequence**:
@@ -240,7 +240,7 @@ theorem fazio_first_order_mode_diag (uStar c : ℝ) (g : ℕ) :
 /-! ## 4. Exact Verification of Tables 1 and 2 (`P = 3 / 2`, `η*_∞ = 5`) -/
 
 /-- The eight grid approximations `U_{g, 0} ≈ f''(0)` (`g = 0, …, 7`) reported in Table 1 of
-`arXiv:2003.06264v1` for `P = 3 / 2` and `η*_∞ = 5` (extended by `0` for `g ≥ 8`). -/
+`arXiv:2003.06264v2` for `P = 3 / 2` and `η*_∞ = 5` (extended by `0` for `g ≥ 8`). -/
 noncomputable def fazioTable1 : ℕ → ℝ
   | 0 => 0.47001559210
   | 1 => 0.46953524356

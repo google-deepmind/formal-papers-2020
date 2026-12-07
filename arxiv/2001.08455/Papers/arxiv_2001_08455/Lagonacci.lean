@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Thomas C. Martinez, Steven J. Miller,
    Clayton Mizgerd, Chenyang Sun, "Generalizing Zeckendorf's Theorem to Homogeneous Linear
-   Recurrences, I", arXiv:2001.08455v2, https://arxiv.org/abs/2001.08455. Original paper copyright
+   Recurrences, I", arXiv:2001.08455v6, https://arxiv.org/abs/2001.08455. Original paper copyright
    (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ terms $1, 2, 4, 3$), existence of legal decompositions for every non-negative in
 Lagonacci sequence, its non-unique decompositions at $N = 10$ despite satisfying $c_{s+1} \le s$,
 and the uniqueness analysis of empirical open problems on $s$-deep Zero Linear Recurrence Sequences
 from Thomas C. Martinez, Steven J. Miller, Clayton Mizgerd, and Chenyang Sun, *Generalizing
-Zeckendorf's Theorem to Homogeneous Linear Recurrences, I* (`arXiv:2001.08455v2`,
+Zeckendorf's Theorem to Homogeneous Linear Recurrences, I* (`arXiv:2001.08455v6`,
 `main.tex`), proved under standard Lean axioms.
 
 ## Main declarations
@@ -47,7 +47,7 @@ Zeckendorf's Theorem to Homogeneous Linear Recurrences, I* (`arXiv:2001.08455v2`
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2001.08455v2`):
+* `main.tex` (`arXiv:2001.08455v6`):
   * Remark after Definition 1.5 (`main.tex:639-643`), Example 1.6 (`main.tex:645-667`),
     Section 2.1 Case 3 (`main.tex:836`), & Section 3 (`main.tex:972`) — `lagonacciRec`,
     `lagonacciRec_lead_le`, `lagonacciSeq`, `lagonacci_ten_decomp_one`,

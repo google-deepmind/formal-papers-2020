@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Anand Srinivasan, Naoya Takeishi, "An MCMC
-   Method for Uncertainty Set Generation via Operator-Theoretic Metrics", arXiv:2006.03795 (v1),
+   Method for Uncertainty Set Generation via Operator-Theoretic Metrics", arXiv:2006.03795 (v2),
    https://arxiv.org/abs/2006.03795, DOI: https://doi.org/10.1109/CDC42340.2020.9304222.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -23,7 +23,7 @@ import Mathlib.Probability.Kernel.Composition.ParallelComp
 # Koopman Hamiltonian Monte Carlo and Parallel Zero-Potential Pre-Runs
 
 This module formalizes Section IV.C and Section IV.D of Srinivasan and Takeishi (*An MCMC Method for
-Uncertainty Set Generation via Operator-Theoretic Metrics*, `arXiv:2006.03795v1`, lines 291–309)
+Uncertainty Set Generation via Operator-Theoretic Metrics*, `arXiv:2006.03795v2`, lines 291–309)
 under standard Lean axioms:
 
 1. **Euclidean phase-space identification (`matEuclideanEquiv`)**:
@@ -77,7 +77,7 @@ under standard Lean axioms:
 
 ## Source correspondence
 
-* `root.tex` (`arXiv:2006.03795v1`, Section IV.C–IV.D, lines 291–309):
+* `root.tex` (`arXiv:2006.03795v2`, Section IV.C–IV.D, lines 291–309):
   * Eqs. (8)–(9) (lines 299–300): `Papers.arxiv_2006_03795.koopmanPotential`,
     `Papers.arxiv_2006_03795.koopmanHamiltonian`,
     `Papers.arxiv_2006_03795.koopmanHamiltonian_eq_separableHamiltonian`.

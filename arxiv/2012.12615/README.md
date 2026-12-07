@@ -1,18 +1,20 @@
-# Formalization of `arXiv:2012.12615v1`: *Probabilistic Iterative Methods for Linear Systems*
+# Formalization of `arXiv:2012.12615v2`: *Probabilistic Iterative Methods for Linear Systems*
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *Probabilistic Iterative Methods for Linear Systems*
 - **Author(s)**: Jon Cockayne, Ilse C. F. Ipsen, Chris J. Oates, Tim W. Reid
 - **Copyright**: Copyright © 2020 Jon Cockayne, Ilse C. F. Ipsen, Chris J. Oates, Tim W. Reid (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.12615 (`arXiv:2012.12615v1`); arXiv stat.ME (2020)
+- **Source**: https://arxiv.org/abs/2012.12615 (`arXiv:2012.12615v2`); arXiv stat.ME (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` (`## Formalization Notes`) files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Verification Scope
 
-This directory formalizes the compiled mathematical content of Jon Cockayne, Ilse C. F. Ipsen, Chris J. Oates, and Tim W. Reid, *Probabilistic Iterative Methods for Linear Systems* (`arXiv:2012.12615v1`), inside `namespace Papers.arxiv_2012_12615`.
+This directory formalizes the compiled mathematical content of Jon Cockayne, Ilse C. F. Ipsen, Chris J. Oates, and Tim W. Reid, *Probabilistic Iterative Methods for Linear Systems* (`arXiv:2012.12615v2`), inside `namespace Papers.arxiv_2012_12615`.
 
 - **Scope**: All formalizable mathematical definitions, examples, lemmas, propositions, remarks, and Appendix A proofs from `main_text.tex` and `supplement_text.tex` (up to `\end{document}`) are formalized on canonical `Mathlib`, `TauCeti`, and `PaperLib` carriers. For the empirical assessment in Section 5 (`d = 440` synthetic grid, Monte Carlo/bootstrap Table 1 runs, and empirical sample plots), the underlying mathematical objects (kernel interpolation systems, strict positive definiteness of the squared exponential kernel, candidate Gaussian initial distributions, optimal matrix/adaptive/second-order Richardson schemes, joint second-order initializations, MMD RKHS mean embeddings, two-sample U-statistic unbiasedness, bootstrap tail statistic bounds, and function-space covariance formulas) are formalized, while numerical floating-point execution of the simulation tables and plots is outside the theorem scope.
 
@@ -35,30 +37,30 @@ Root aggregator: [`Papers/arxiv_2012_12615.lean`](Papers/arxiv_2012_12615/).
 
 ## Formalization Notes
 
-All notes below refer to the compiled LaTeX source of `arXiv:2012.12615v1`. Every discrepancy is accompanied by a compiling Lean 4 counterexample satisfying the paper's standing hypotheses ($\mathbf{A}$ nonsingular, $\mathbf{b} \neq \mathbf{0}$ where applicable) and a verified sharp formulation proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+All notes below refer to the compiled LaTeX source of `arXiv:2012.12615v2`. Every discrepancy is accompanied by a compiling Lean 4 counterexample satisfying the paper's standing hypotheses ($\mathbf{A}$ nonsingular, $\mathbf{b} \neq \mathbf{0}$ where applicable) and a verified sharp formulation proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
-1. **Jacobi iteration display formula (`main_text.tex:172–184`, , `arXiv:2012.12615v1`)**:
+1. **Jacobi iteration display formula (`main_text.tex:172–184`, , `arXiv:2012.12615v2`)**:
    Line 177 writes $\mathbf{x}_m = \mathbf{D}^{-1}(\mathbf{b} - (\mathbf{A} - \mathbf{D})\mathbf{x}_{m-1}) + \mathbf{x}_{m-1}$, where the trailing $+\mathbf{x}_{m-1}$ fails to preserve nonzero solutions of $\mathbf{A}\mathbf{x} = \mathbf{b}$ (`Papers.arxiv_2012_12615.exists_counterexample_jacobi_display_formula`), and lines 181–182 introduce $\omega$ without it appearing in line 177. The standard undamped Jacobi update $\mathbf{D}^{-1}(\mathbf{b} - (\mathbf{A} - \mathbf{D})\mathbf{x}_{m-1}) = \mathbf{D}^{-1}(\mathbf{b} - \mathbf{A}\mathbf{x}_{m-1}) + \mathbf{x}_{m-1}$ and damped form $\mathbf{x}_{m-1} + \omega \mathbf{D}^{-1}(\mathbf{b} - \mathbf{A}\mathbf{x}_{m-1})$ are proved in `jacobiStep`, `jacobiStep_eq_residual`, `jacobiStep_eq_dampedJacobi`, and `jacobiStep_fixed_of_eq`.
 
-2. **Single-step vs. cumulative contraction in `Proposition`  (`main_text.tex:247–259`, , `arXiv:2012.12615v1`)**:
+2. **Single-step vs. cumulative contraction in `Proposition`  (`main_text.tex:247–259`, , `arXiv:2012.12615v2`)**:
    The hypothesis at lines 249–253 bounds each individual map $P_m$ by $\varphi(m)$, whereas the proof at lines 269–270 bounds the cumulative composition $P^m = P_m \circ \cdots \circ P_1$. Allowing $P_1$ to expand error causes the conclusion to fail at $m = 2, k = 2, \delta = 1$ (`Papers.arxiv_2012_12615.exists_counterexample_iterative_contraction_stepwise`), while the cumulative hypothesis on `firstDegreeCumul P m` yields the full proposition (`iterative_contraction_ennreal`, `iterative_contraction`, `tendsto_probabilisticIterate_compl_ball_zero`).
 
-3. **Omitted $\mathbf{b}$-independence in `Proposition`  (`main_text.tex:417–422`, `arXiv:2012.12615v1`)**:
+3. **Omitted $\mathbf{b}$-independence in `Proposition`  (`main_text.tex:417–422`, `arXiv:2012.12615v2`)**:
    Unlike  (`main_text.tex:482`),  omits the hypothesis that $\mathbf{G}$ is independent of $\mathbf{b}$. Even with constant positive-definite $\mathbf{\Sigma}_1(\mathbf{b}) = \tfrac{1}{4}\mathbf{I}_2$, $\mathbf{b}$-dependence of $\mathbf{G}(\mathbf{b})$ breaks whitening by every deterministic left square-root factor (`Papers.arxiv_2012_12615.exists_counterexample_uq_g_nonsingular_bDependent`). Adding $\mathbf{b}$-independence yields `isStronglyCalibratedNonsingular_stationary`, while `stationary_bDependent_adaptedSqrt_law` recovers $\mathcal{N}(\mathbf{0}, \mathbf{I}_d)$ using the $\mathbf{b}$-adapted factor $\mathbf{G}(\mathbf{A}\mathbf{X})^m\mathbf{\Sigma}_0^{1/2}$.
 
-4. **Strong calibration does not imply weak calibration (`main_text.tex:616, 897`, citing Cockayne et al. 2020 Lemma 2.19, `arXiv:2012.12615v1`)**:
+4. **Strong calibration does not imply weak calibration (`main_text.tex:616, 897`, citing Cockayne et al. 2020 Lemma 2.19, `arXiv:2012.12615v2`)**:
    Lines 616 and 897 state that strong calibration implies weak calibration and apply this to stationary Richardson with $\omega = 2/3$ and optimal step sizes. For $\mathbf{A} = \mathbf{I}_2$, $\mu_0 = \mathcal{N}((1, 0)^\top, \mathbf{I}_2)$, and stationary Richardson with $\omega = 2/3$ ($\mathbf{G} = \tfrac{1}{3}\mathbf{I}_2$), the method is strongly calibrated for all $m > 0$, yet the $m = 1$ marginal distribution is $\mathcal{N}((1, 0)^\top, \tfrac{5}{9}\mathbf{I}_2) \neq \mu_0$ (`Papers.arxiv_2012_12615.exists_stronglyCalibrated_not_weaklyCalibrated_richardson`). Exact necessary and sufficient conditions (`isWeaklyCalibrated_stationary_iff`), the uncorrelated implication (`isWeaklyCalibrated_of_stronglyCalibrated_uncorrelated`), and asymptotic marginal convergence (`tendsto_stationaryMarginalCov_of_norm_lt_one`) are proved in `WeakCalibration.lean`. No downstream compiled numbered theorems depend on this claim.
 
-5. **Sign misprint in second-degree Richardson parameter $\sigma$ (`main_text.tex:818`, `arXiv:2012.12615v1`)**:
+5. **Sign misprint in second-degree Richardson parameter $\sigma$ (`main_text.tex:818`, `arXiv:2012.12615v2`)**:
    Line 818 writes $\sigma = (\beta - \alpha) / (2 - (\beta - \alpha))$ instead of $(\beta - \alpha) / (2 - (\beta + \alpha))$, which fails to preserve fixed points $(\mathbf{x}, \mathbf{x})$ when $\alpha \neq 0$ (`Papers.arxiv_2012_12615.exists_counterexample_secondOrderSigmaPaper_not_fixed`), while `secondOrderRichardsonStep_fixed` preserves fixed points under `secondOrderSigma`.
 
-6. **Omitted hypotheses in Appendix `Lemma`  (`supplement_text.tex:13–26`, `arXiv:2012.12615v1`)**:
+6. **Omitted hypotheses in Appendix `Lemma`  (`supplement_text.tex:13–26`, `arXiv:2012.12615v2`)**:
    The statement omits nonsingularity of $\mathbf{\Omega}_{11}$ and either orthogonality of $\mathbf{W}$ or transposition of the product in the kernel equality (`Papers.arxiv_2012_12615.exists_counterexample_lemma_diagRange_untransposed`). Under similarity partitioning $\mathbf{W} = \mathbf{Y}^{-1}$ (used in , `supplement_text.tex:78`), `range_partition_of_isUnit`, `ker_similarity_partition_eq_range_Y2`, `ker_transpose_similarity_partition_eq_range_W2`, and `ker_orthogonal_partition_eq_range_W2` establish each sharp form.
 
-7. **Right vs. left matrix square-root factor convention (`main_text.tex:116–117, 398, 429–438`; `supplement_text.tex:85–88, 114`, `arXiv:2012.12615v1`)**:
+7. **Right vs. left matrix square-root factor convention (`main_text.tex:116–117, 398, 429–438`; `supplement_text.tex:85–88, 114`, `arXiv:2012.12615v2`)**:
    `main_text.tex:116–117` defines $\mathbf{M}^{1/2}$ as a right factor $\mathbf{M} = (\mathbf{M}^{1/2})^\top \mathbf{M}^{1/2}$ without symmetry, whereas the whitening and pushforward steps (`main_text.tex:398, 429–438`; `supplement_text.tex:85–88, 114`) require left factors $\mathbf{L}\mathbf{L}^\top = \mathbf{M}$ or symmetric square roots (`Papers.arxiv_2012_12615.exists_isRightSqrtFactor_not_whitening_and_not_pushforward`, `exists_rightSqrtFactor_not_stdGaussian`). The left-factor and symmetric `CFC.sqrt` characterizations are proved in `isStronglyCalibratedNonsingular_constCov_iff_forall_sqrtFactor` and `isStronglyCalibratedSingular_iff_forall_sqrtFactor`.
 
-8. **Second-degree strong calibration under positive-definite, `IID`, and `CORR` initializations (`main_text.tex:573, 898`, `arXiv:2012.12615v1`)**:
+8. **Second-degree strong calibration under positive-definite, `IID`, and `CORR` initializations (`main_text.tex:573, 898`, `arXiv:2012.12615v2`)**:
    Applying  and  directly to the augmented second-degree method on $\mathbb{R}^{2d}$ fails under positive-definite $2d$-dimensional priors (`Papers.arxiv_2012_12615.not_ae_isFixedPointConsistent_secondDegreeAugFin_zero`), under `IID` initialization (`Papers.arxiv_2012_12615.exists_counterexample_secondDegree_iid_not_calibrated`), and for the nonsingular case under `CORR` initialization (`Papers.arxiv_2012_12615.exists_counterexample_secondDegree_corr_not_nonsingular`). Under `CORR`, rank-$d$ singular strong calibration on $\mathbb{R}^{2d}$ (`isStronglyCalibratedSingular_secondDegreeAug_corr`) and marginal $d$-dimensional nonsingular strong calibration (`isStronglyCalibratedNonsingular_secondDegreeIterate_corr`) hold whenever $\mathbf{H}$ (and `secondDegreeCorrProp G H m`) is invertible. No downstream compiled numbered theorems depend on this claim.
 
 9. **Minor typographical normalizations**:

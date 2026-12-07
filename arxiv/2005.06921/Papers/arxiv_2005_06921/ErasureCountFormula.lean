@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Myna Vajha, Vinayak Ramkumar, Mayank
    Jhamtani, P. Vijay Kumar, "On the Performance Analysis of Streaming Codes over the
-   Gilbert-Elliott Channel", arXiv:2005.06921 (v1), https://arxiv.org/abs/2005.06921v1. Original
+   Gilbert-Elliott Channel", arXiv:2005.06921 (v2), https://arxiv.org/abs/2005.06921v2. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,12 +18,12 @@ import Mathlib.Data.Finset.Powerset
 import Mathlib.Tactic.Ring
 
 /-!
-# Gilbert–Elliott Erasure Count Binomial Formula (`arXiv:2005.06921v1`)
+# Gilbert–Elliott Erasure Count Binomial Formula (`arXiv:2005.06921v2`)
 
 Formalization of the closed-form binomial expansion (`\eqref{eq:gbnk}`) in Section 3.1
 (`sec:comp_prob`, lines 297–306) of Myna Vajha, Vinayak Ramkumar, Mayank Jhamtani, and
 P. Vijay Kumar, *On the Performance Analysis of Streaming Codes over the Gilbert-Elliott
-Channel* (`arXiv:2005.06921v1`, `GE_rev_v11_full.tex`):
+Channel* (`arXiv:2005.06921v2`, `GE_rev_v11_full.tex`):
 
 - `goodErasureCountProb_eq_sum`: closed-form binomial sum for $g(n, k, \pi)$ in terms of
   `goodBadCountProb` ($g_B(n, r, \pi)$).

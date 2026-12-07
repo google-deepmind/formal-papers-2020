@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: J. A. Grzesik, "How $Not$ to Compute a
-   Fourier Transform", arXiv:2001.11987 (v1), https://arxiv.org/abs/2001.11987. Original paper
+   Fourier Transform", arXiv:2001.11987 (v4), https://arxiv.org/abs/2001.11987. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -30,7 +30,7 @@ import TauCeti.MeasureTheory.Integral.RpowLaplace
 # Section 5 Remarks: Conjugate Symmetry, Divergence Warnings, Higher Powers, and `(C, D)` System
 
 Formalization of Section 5 (Equations (25)–(32) and the conjugate `H_0^{(1)}` remark) of
-*How Not to Compute a Fourier Transform* (`arXiv:2001.11987v1`).
+*How Not to Compute a Fourier Transform* (`arXiv:2001.11987v4`).
 
 ## Main declarations
 
@@ -70,7 +70,7 @@ Formalization of Section 5 (Equations (25)–(32) and the conjugate `H_0^{(1)}` 
 
 ## Source correspondence
 
-* `arXiv:2001.11987v1`, Section 5, Equations (25)–(32), and Equations (10), (17).
+* `arXiv:2001.11987v4`, Section 5, Equations (25)–(32), and Equations (10), (17).
 -/
 
 public section

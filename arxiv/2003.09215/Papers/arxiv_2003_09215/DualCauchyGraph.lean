@@ -1,8 +1,8 @@
 module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Rui Xiong, "Schur Polynomials through Lindström Gessel Viennot Lemma", arXiv:2003.09215 (v1),
-https://arxiv.org/abs/2003.09215v1. Original paper copyright (c) 2020 Rui Xiong, licensed under
+Rui Xiong, "Schur Polynomials through Lindström Gessel Viennot Lemma", arXiv:2003.09215 (v2),
+https://arxiv.org/abs/2003.09215v2. Original paper copyright (c) 2020 Rui Xiong, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
 and proofs translated and formalized in Lean 4; no endorsement by the original author is
@@ -14,7 +14,7 @@ public import Papers.arxiv_2003_09215.LatticeGraph
 # Dual Cauchy Digraph, Weights, and Walk Decompositions (`arXiv:2003.09215`)
 
 Formalization of the graph setup for the Dual Cauchy identity in Section 5 (lines 278–288) of
-Rui Xiong, *Schur Polynomials through Lindström Gessel Viennot Lemma* (`arXiv:2003.09215v1`,
+Rui Xiong, *Schur Polynomials through Lindström Gessel Viennot Lemma* (`arXiv:2003.09215v2`,
 `SchurPolynomialsThroughLGVLemma.tex`).
 
 ## Main declarations
@@ -35,7 +35,7 @@ Rui Xiong, *Schur Polynomials through Lindström Gessel Viennot Lemma* (`arXiv:2
 
 ## Formalization Notes
 
-* In `SchurPolynomialsThroughLGVLemma.tex` (`arXiv:2003.09215v1`),
+* In `SchurPolynomialsThroughLGVLemma.tex` (`arXiv:2003.09215v2`),
   lines 280–287 define `V = {1, …, m + n} × {1, …, m + n - 1}` with lower sources
   `(1, 1), …, (1, n)`, upper sources `(m + n, n), …, (m + n, m + n - 1)`, and targets
   `(1, n), …, (m + n, n)` — colliding at both `(1, n)` and `(m + n, n)`, omitting rows above

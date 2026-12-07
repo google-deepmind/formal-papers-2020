@@ -1,5 +1,7 @@
 # Formalization of Ferrari–Furci–Serra-Capizzano (`arXiv:2011.10835v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record three statement discrepancies identified in the compiled LaTeX source of Paola Ferrari, Isabella Furci, and Stefano Serra-Capizzano, *Multilevel symmetrized Toeplitz structures and spectral distribution results for the related matrix-sequences* (`arXiv:2011.10835v1`, `multi_symm.tex`). Each item below cites the exact compiled source location in `arXiv:2011.10835v1`, explains the discrepancy, points to a machine-checked counterexample on the shared paper carriers in `Papers/arxiv_2011_10835/Errata.lean` (under `namespace Papers.arxiv_2011_10835`), and identifies the corresponding amended statement.

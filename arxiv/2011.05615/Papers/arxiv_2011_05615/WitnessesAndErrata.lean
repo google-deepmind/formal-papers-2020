@@ -37,7 +37,7 @@ import TauCeti.Geometry.Symplectic.Manifold.Opens
 
 This module supplies non-degenerate intended-domain joint-satisfiability witnesses and compiling
 genuine-carrier counterexamples for *New cosmological solutions in hybrid metric-Palatini
-gravity from dynamical symmetries* (`arXiv:2011.05615v1`), under standard Lean axioms.
+gravity from dynamical symmetries* (`arXiv:2011.05615v2`), under standard Lean axioms.
 
 ## Main contents
 
@@ -56,7 +56,7 @@ gravity from dynamical symmetries* (`arXiv:2011.05615v1`), under standard Lean a
      `V₁ = 3`, `h₁ = 3`.
 2. **Source discrepancy counterexamples**:
    - `erratum_s03_flrw_counterexample`, `erratum_LB09_factor_two_counterexample`,
-     `erratum_fC_clairaut_counterexample`, `sourcePhiD`, `sourcePhiD_phase`,
+     `erratum_fC_clairaut_counterexample`, `sourcePhiD`, `sourcePhiDPhase`,
      `erratum_phiD_missing_a5_counterexample`, `erratum_rA_V0_power_counterexample`,
      `erratum_VA_thetaB_real_obstruction`, `erratum_VB_power_law_and_laurent_counterexample`,
      `erratum_VC_separated_coeff_counterexample`,
@@ -449,8 +449,8 @@ theorem witness_deSitter_potentialD :
         uvToHybridD (u t) (v t) ∈ hybridDomain ∧
         (u t)⁻¹ ^ 4 / Real.sqrt (V₀ + V₁) = (v t)⁻¹ ^ 4 / Real.sqrt (V₀ - V₁) ∧
         separatedOdeD V₀ V₁ 0 (u t) (deriv u t) (v t) (deriv v t) ∧
-        hamiltonianD V₀ V₁ (u t) (v t) (pU_D (u t) (v t) (deriv u t))
-          (pV_D (u t) (v t) (deriv v t)) = 0 ∧
+        hamiltonianD V₀ V₁ (u t) (v t) (pUD (u t) (v t) (deriv u t))
+          (pVD (u t) (v t) (deriv v t)) = 0 ∧
         HasDerivAt (fun r ↦ deriv (fun w ↦ lagrangianD V₀ V₁ (u r) w (v r) (deriv v r))
             (deriv u r))
           (deriv (fun w ↦ lagrangianD V₀ V₁ w (deriv u t) (v t) (deriv v t)) (u t)) t ∧
@@ -528,7 +528,7 @@ theorem witness_jacobi_potentialB :
   refine ⟨hcn0, by rw [hcn0]; exact one_ne_zero, hmem, hcpl.1, hcpl.2, ?_, hdda, hnonconst⟩
   rw [separatedOdeB_iff]; exact ⟨ha_ode.2.1, hψ_ode.2.1⟩
 
-/-! ### 2. Compiling Genuine-Carrier Statement-Discrepancy Counterexamples (`arXiv:2011.05615v1`) -/
+/-! ### 2. Compiling Genuine-Carrier Statement-Discrepancy Counterexamples (`arXiv:2011.05615v2`) -/
 
 /-- Counterexample refuting the source `Eq. (3)` and inline conformal scalar display (between
 `Eq. (5)` and `Eq. (6)`) using `F = f(R)` in place of `φ = f'(R)`, while confirming the
@@ -603,7 +603,8 @@ theorem erratum_s03_flrw_counterexample :
   · rw [hSc, hRscal, hBoxφ]; simp [N, φ, φ']
 
 /-- Direct specialization of `Variational.harmonic_oscillator_factor_two_sharpness`
-refuting `Eq. (20)` without the factor of `2` (for `Eqs. (17)` and `(21)`). -/
+refuting `Eq. (20)` (`LB.09`) without the factor of `2` (for `Eqs. (17)` (`LB.06`) and `(21)`
+(`LB.10`)). -/
 theorem erratum_LB09_factor_two_counterexample :
     let g : ℝ → ℝ →L[ℝ] ℝ →L[ℝ] ℝ := fun _ ↦ ContinuousLinearMap.mul ℝ ℝ
     let V : ℝ → ℝ := fun q ↦ q ^ 2 / 2
@@ -628,7 +629,7 @@ theorem erratum_LB09_factor_two_counterexample :
   linarith
 
 /-- Counterexample at `V₀ = 1, R = 2` refuting the Sec. 3.1 inline Clairaut formula `f_C`
-while confirming the repaired `clairautFC_V1Zero`. -/
+while confirming the repaired `clairautFCV1Zero`. -/
 theorem erratum_fC_clairaut_counterexample :
     let V₀ : ℝ := 1
     let R : ℝ := 2
@@ -637,8 +638,8 @@ theorem erratum_fC_clairaut_counterexample :
     f_C_src R = 25 / 27 ∧
       deriv f_C_src R = 41 / 9 ∧
       potentialC V₀ 0 (deriv f_C_src R) ≠ R * deriv f_C_src R - f_C_src R ∧
-      potentialC V₀ 0 (deriv (clairautFC_V1Zero V₀) R) =
-        R * deriv (clairautFC_V1Zero V₀) R - clairautFC_V1Zero V₀ R := by
+      potentialC V₀ 0 (deriv (clairautFCV1Zero V₀) R) =
+        R * deriv (clairautFCV1Zero V₀) R - clairautFCV1Zero V₀ R := by
   intro V₀ R f_C_src
   have hval : f_C_src R = 25 / 27 := by
     simp only [f_C_src, V₀, R, div_self (by norm_num : (2 : ℝ) ≠ 0), Real.rpow_one]; norm_num
@@ -681,19 +682,30 @@ theorem sourcePhiD_apply (V₀ V₁ : ℝ) (q v : Fin 2 → ℝ) :
           V₁ / 6 * (q 0) ^ 5 * (1 + 8 * q 1 * (1 + q 1)) / Real.sqrt (1 + q 1)) := by rfl
 
 /-- Phase-space lift of `sourcePhiD` via `(q, p) ↦ sourcePhiD V₀ V₁ q (γ(q)⁻¹ p)`. -/
-noncomputable def sourcePhiD_phase (V₀ V₁ : ℝ)
+noncomputable def sourcePhiDPhase (V₀ V₁ : ℝ)
     (z : (Fin 2 → ℝ) × StrongDual ℝ (Fin 2 → ℝ)) : ℝ :=
   sourcePhiD V₀ V₁ z.1 ((hybridMinisuperspaceMetric z.1).inverse z.2)
 
-/-- Definitional formula for `sourcePhiD_phase`. -/
+/-- Definitional formula for `sourcePhiDPhase`. -/
+theorem sourcePhiDPhase_def (V₀ V₁ : ℝ) :
+    sourcePhiDPhase V₀ V₁ = fun z ↦
+      sourcePhiD V₀ V₁ z.1 ((hybridMinisuperspaceMetric z.1).inverse z.2) := by rfl
+
+/-- Compatibility alias for `sourcePhiDPhase_def`. -/
 theorem sourcePhiD_phase_def (V₀ V₁ : ℝ) :
-    sourcePhiD_phase V₀ V₁ = fun z ↦
+    sourcePhiDPhase V₀ V₁ = fun z ↦
       sourcePhiD V₀ V₁ z.1 ((hybridMinisuperspaceMetric z.1).inverse z.2) := by rfl
 
 @[simp]
+theorem sourcePhiDPhase_apply (V₀ V₁ : ℝ)
+    (z : (Fin 2 → ℝ) × StrongDual ℝ (Fin 2 → ℝ)) :
+    sourcePhiDPhase V₀ V₁ z =
+      sourcePhiD V₀ V₁ z.1 ((hybridMinisuperspaceMetric z.1).inverse z.2) := by rfl
+
+/-- Compatibility alias for `sourcePhiDPhase_apply`. -/
 theorem sourcePhiD_phase_apply (V₀ V₁ : ℝ)
     (z : (Fin 2 → ℝ) × StrongDual ℝ (Fin 2 → ℝ)) :
-    sourcePhiD_phase V₀ V₁ z =
+    sourcePhiDPhase V₀ V₁ z =
       sourcePhiD V₀ V₁ z.1 ((hybridMinisuperspaceMetric z.1).inverse z.2) := by rfl
 
 private noncomputable def basisBilin2 (i j : Fin 2) :
@@ -716,7 +728,7 @@ theorem erratum_phiD_missing_a5_counterexample :
     let q : ℝ → Fin 2 → ℝ := fun t ↦ uvToHybridD (uSolD 5 (-3) 0 t) (vSolD 5 (-3) 0 t)
     z ∈ hybridPhaseDomain ∧
       (TauCeti.strongDualCotangentSymplecticForm (V := Fin 2 → ℝ)).poissonBracket
-        (hybridHamiltonian (potentialD 1 0)) (sourcePhiD_phase 1 0) z ≠ 0 ∧
+        (hybridHamiltonian (potentialD 1 0)) (sourcePhiDPhase 1 0) z ≠ 0 ∧
       (TauCeti.strongDualCotangentSymplecticForm (V := Fin 2 → ℝ)).poissonBracket
         (hybridHamiltonian (potentialD 1 0)) (phasePhiD 1 0) z = 0 ∧
       conservedPhiD 5 (-3) (q 1) (deriv q 1) = conservedPhiD 5 (-3) (q 2) (deriv q 2) ∧
@@ -725,9 +737,9 @@ theorem erratum_phiD_missing_a5_counterexample :
   have hz_mem : z ∈ hybridPhaseDomain := by simp [mem_hybridPhaseDomain_iff, z]
   have hq_mem : z.1 ∈ hybridDomain := (mem_hybridPhaseDomain_iff z).1 hz_mem
   let f_src : (Fin 2 → ℝ) → ℝ := fun y ↦ (2 / 3 : ℝ) * Real.sqrt (y 1) * (1 + 2 * y 1)
-  have hphase_eq : sourcePhiD_phase 1 0 =
+  have hphase_eq : sourcePhiDPhase 1 0 =
       Variational.quadraticPhaseCharge hybridMinisuperspaceMetric killingTensorD f_src := by
-    ext y; simp [sourcePhiD_phase_apply, sourcePhiD_apply, Variational.quadraticPhaseCharge_apply,
+    ext y; simp [sourcePhiDPhase_apply, sourcePhiD_apply, Variational.quadraticPhaseCharge_apply,
       killingTensorD_apply, f_src]; ring
   have hH_eq : hybridHamiltonian (potentialD 1 0) =
       Variational.naturalHamiltonian hybridMinisuperspaceMetric
@@ -803,7 +815,7 @@ theorem erratum_phiD_missing_a5_counterexample :
         φ ((hybridMinisuperspaceMetric z.1).inverse z.2)) hfd_sub
     simp only [sub_apply, smul_apply, proj2_apply, smul_eq_mul, hv0] at heval; linarith
   have hpb_val : (TauCeti.strongDualCotangentSymplecticForm (V := Fin 2 → ℝ)).poissonBracket
-      (hybridHamiltonian (potentialD 1 0)) (sourcePhiD_phase 1 0) z = 5 / 6 := by
+      (hybridHamiltonian (potentialD 1 0)) (sourcePhiDPhase 1 0) z = 5 / 6 := by
     rw [hpb, hKill.2 _, zero_sub, neg_neg]; linarith [hPair, hfdiff_eq]
   have hp : (0 : ℝ) < 5 + (-3) := by norm_num
   have hlt : (5 : ℝ) + (-3) < 5 - (-3) := by norm_num
@@ -886,9 +898,9 @@ theorem erratum_VA_thetaB_real_obstruction :
     (HasLeadingOrderBalance (reducedOdeAExpr 1 (-1)) 1 (1 / 2) (-1)) ∧
     (let r : ℝ → ℝ := fun s ↦ 1 * (s - 0) ^ ((1 : ℝ) / 2)
      let θ' : ℝ → ℝ := fun s ↦ 1 * (s - 0)⁻¹
-     phiA_polar (r 1) (θ' 1) = 4 ∧ (4 : ℝ) ≠ -1) ∧
+     phiAPolar (r 1) (θ' 1) = 4 ∧ (4 : ℝ) ≠ -1) ∧
     (∀ r₀ c _θ₁ t₀ t : ℝ, r₀ ≠ 0 → t₀ < t →
-      phiA_polar (r₀ * (t - t₀) ^ ((1 : ℝ) / 2)) (c * (t - t₀)⁻¹) ≠ -r₀ ^ 4) ∧
+      phiAPolar (r₀ * (t - t₀) ^ ((1 : ℝ) / 2)) (c * (t - t₀)⁻¹) ≠ -r₀ ^ 4) ∧
     (∀ r₀ c θ₁ t₀ : ℝ, r₀ ≠ 0 → c ≠ 0 →
       ¬ Tendsto (fun s ↦ polarToHybrid (r₀ * (s - t₀) ^ ((1 : ℝ) / 2))
           (c * Real.log (s - t₀) + θ₁) 0 / (r₀ * (s - t₀) ^ ((1 : ℝ) / 2)))
@@ -908,7 +920,7 @@ theorem erratum_VA_thetaB_real_obstruction :
 /-- Counterexamples for Section 4.2 (`V_B`) discrepancies (`Eqs. (44)`–`(46)` and inline Sec. 4.2):
 (a) `a_src(t) = (24 / V₀) (t - t₀)^{-2}` fails both first- and second-order ODEs;
 (b) source Laurent expansion fails leading-order balance and `O(1)` ARS consistency while
-repaired `aB_laurent2` achieves `O(τ^4)` consistency;
+repaired `aBLaurent2` achieves `O(τ^4)` consistency;
 (c) `a_lin(t) = h₁ (t - t₀)` fails `6 a'^2 = h₁` at `V₀ = 0, h₁ = 2`, and at `V₀ = 0, h₁ = 0`
 a nonzero constant `a₀ = 1` solves the system rather than `0`;
 (d) true `h₁ = 0, V₀ = 6` solution satisfies `a_true(2)^2 ≠ (2 - t₀)^4`. -/
@@ -926,8 +938,8 @@ theorem erratum_VB_power_law_and_laurent_counterexample :
       deriv (deriv a_true) 1 - V₀ / 3 * (a_true 1) ^ 3 = 0) ∧
     (¬ HasLeadingOrderBalance (separatedOdeBExpr V₀ h₁) (24 / V₀) (-2) (-4) ∧
       ¬ IsARSConsistentUpTo (separatedOdeBExpr V₀ h₁) a_laur_src (deriv a_laur_src) 0 ∧
-      IsARSConsistentUpTo (separatedOdeBExpr V₀ h₁) (aB_laurent2 1 h₁)
-        (aB_laurent2_deriv 1 h₁) 4) ∧
+      IsARSConsistentUpTo (separatedOdeBExpr V₀ h₁) (aBLaurent2 1 h₁)
+        (aBLaurent2Deriv 1 h₁) 4) ∧
     (6 * (deriv a_lin 1) ^ 2 ≠ (2 : ℝ) ∧
       (∀ t : ℝ, 6 * (deriv (fun _ : ℝ ↦ (1 : ℝ)) t) ^ 2 - 0 * (1 : ℝ) ^ 4 = 0 ∧
         deriv (deriv (fun _ : ℝ ↦ (1 : ℝ))) t - 0 / 3 * (1 : ℝ) ^ 3 = 0 ∧
@@ -1072,9 +1084,9 @@ theorem erratum_VC_factor_two_and_laurent_counterexample :
       IsARSResonance (separatedOdeBExpr (6 / u₀ ^ 2) 1) u₀ (-1) (-4) (-1) ∧
       IsARSResonance (separatedOdeBExpr (6 / v₀ ^ 2) (-1)) v₀ (-1) (-4) (-1) ∧
       IsARSConsistentUpTo (separatedOdeBExpr (6 / u₀ ^ 2) 1)
-        (aB_laurent2 u₀ 1) (aB_laurent2_deriv u₀ 1) 4 ∧
+        (aBLaurent2 u₀ 1) (aBLaurent2Deriv u₀ 1) 4 ∧
       IsARSConsistentUpTo (separatedOdeBExpr (6 / v₀ ^ 2) (-1))
-        (aB_laurent2 v₀ (-1)) (aB_laurent2_deriv v₀ (-1)) 4 ∧
+        (aBLaurent2 v₀ (-1)) (aBLaurent2Deriv v₀ (-1)) 4 ∧
       (∃ δ > 0, ∃ wu wv : ℝ → ℝ, wu 0 = 0 ∧ deriv wu 0 = u₀⁻¹ ∧
         AnalyticOnNhd ℝ wu (Set.Ioo (-δ) δ) ∧ wv 0 = 0 ∧ deriv wv 0 = v₀⁻¹ ∧
         AnalyticOnNhd ℝ wv (Set.Ioo (-δ) δ) ∧
@@ -1122,17 +1134,17 @@ theorem erratum_VD_factor_six_counterexample :
     let V₁ : ℝ := -3
     let u := uSolD V₀ V₁ 0
     let v := vSolD V₀ V₁ 0
-    let pu0 := pU_D 2 1 1
-    let pv0 := pV_D 2 1 1
+    let pu0 := pUD 2 1 1
+    let pv0 := pVD 2 1 1
     let H_src : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ := fun u v u' v' pu pv ↦
       1 / (6 * (u' ^ 2 + v' ^ 2)) *
         (pu ^ 2 + pv ^ 2 - 6 * (V₀ + V₁) * u ^ 10 + 6 * (V₀ - V₁) * v ^ 10)
     (H_src 2 1 1 1 pu0 pv0 ≠ pu0 * 1 + pv0 * 1 - lagrangianD V₀ V₁ 2 1 1 1 ∧
       hamiltonianD V₀ V₁ 2 1 pu0 pv0 = pu0 * 1 + pv0 * 1 - lagrangianD V₀ V₁ 2 1 1 1) ∧
-    (H_src (u 1) (v 1) (deriv u 1) (deriv v 1) (pU_D (u 1) (v 1) (deriv u 1))
-        (pV_D (u 1) (v 1) (deriv v 1)) ≠
-      pU_D (u 1) (v 1) (deriv u 1) * deriv u 1 +
-        pV_D (u 1) (v 1) (deriv v 1) * deriv v 1 -
+    (H_src (u 1) (v 1) (deriv u 1) (deriv v 1) (pUD (u 1) (v 1) (deriv u 1))
+        (pVD (u 1) (v 1) (deriv v 1)) ≠
+      pUD (u 1) (v 1) (deriv u 1) * deriv u 1 +
+        pVD (u 1) (v 1) (deriv v 1) * deriv v 1 -
         lagrangianD V₀ V₁ (u 1) (deriv u 1) (v 1) (deriv v 1)) ∧
     (12 * (u 1 ^ 2 + v 1 ^ 2) * deriv u 1) ^ 2 ≠ 0 + 6 * (V₀ + V₁) * u 1 ^ 10 ∧
     separatedOdeD V₀ V₁ 0 (u 1) (deriv u 1) (v 1) (deriv v 1) := by
@@ -1153,7 +1165,7 @@ theorem erratum_VD_factor_six_counterexample :
   refine ⟨⟨by simp [H_src, pu0, pv0, V₀, V₁]; norm_num,
     hamiltonianD_eq_legendre V₀ V₁ 2 1 1 1 (by norm_num)⟩, ?_, ?_, hsol.2.1⟩
   · rw [← hH_leg, hsol.2.2.1]
-    simp only [H_src, pU_D_apply, pV_D_apply]
+    simp only [H_src, pUD_apply, pVD_apply]
     rw [hu_sq, hv_sq]
     have hden_pos : 0 < 6 * (deriv u 1 ^ 2 + deriv v 1 ^ 2) := by
       have hdu_ne : deriv u 1 ≠ 0 := fun h0 ↦ by

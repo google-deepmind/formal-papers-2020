@@ -33,10 +33,9 @@ measurable Lagrangian maximizers in `arXiv:2012.06961`.
 
 ## Source correspondence
 
-Supports measurable selection of `\bm{x}^*(\mathcal{H})` in the proof of Lemma `\ref{upper1}` and
-of `\tilde{\bm{x}}_t \in \arg\max_{\bm{x} \in \mathcal{X}} \{f(\bm{x};\bm{\theta}_t) -
-\bm{p}_t^\top \bm{g}(\bm{x};\bm{\theta}_t)\}` in Algorithms `\ref{alg:SOA}`, `\ref{alg:SOAWOP}`,
-and `\ref{alg:BatchSOA}` of `arXiv:2012.06961`.
+Supports measurable selection of `\bm{x}^*(\mathcal{H})` in the proof of Lemma 1 and of
+`\tilde{\bm{x}}_t \in \arg\max_{\bm{x} \in \mathcal{X}} \{f(\bm{x};\bm{\theta}_t) -
+\bm{p}_t^\top \bm{g}(\bm{x};\bm{\theta}_t)\}` in Algorithms 1, 2, and 4 of `arXiv:2012.06961`.
 
 ## Formalization Notes
 

@@ -1,18 +1,20 @@
 # Physical Implementability of Linear Maps and Its Application in Error Mitigation
 
-Lean 4 formalization of **Jiaqing Jiang, Kun Wang, and Xin Wang**, *"Physical Implementability of Linear Maps and Its Application in Error Mitigation"*, `arXiv:2012.10959v1` (*Quantum* **5**, 600 (2021)).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of **Jiaqing Jiang, Kun Wang, and Xin Wang**, *"Physical Implementability of Linear Maps and Its Application in Error Mitigation"*, `arXiv:2012.10959v2` (*Quantum* **5**, 600 (2021)).
 
 All definitions, intermediate constructions, lemmas, propositions, theorems, corollaries, and proofs in the compiled paper (Sections 2–4 and Appendices A–B, including Figure 1) are formalized inside `namespace Papers.arxiv_2012_10959` and verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no external megatheorems or unproved hypotheses.
 
 ## Formalization Notes
 
-**Paper**: Jiaqing Jiang, Kun Wang, and Xin Wang, *"Physical Implementability of Linear Maps and Its Application in Error Mitigation"*, `arXiv:2012.10959v1` (published in *Quantum* **5**, 600 (2021), DOI: `10.22331/q-2021-12-07-600`).
+**Paper**: Jiaqing Jiang, Kun Wang, and Xin Wang, *"Physical Implementability of Linear Maps and Its Application in Error Mitigation"*, `arXiv:2012.10959v2` (published in *Quantum* **5**, 600 (2021), DOI: `10.22331/q-2021-12-07-600`).
 
 ---
 
 ### 1. Proof of Lemma 12 (, Case 2 dual variable $N_A$)
 
-- **Source location**: `channel-mitigation.tex`, lines 1225–1228 (`arXiv:2012.10959v1`, Section 3.5, proof of Lemma 12, Case 2: $N > 1/2$).
+- **Source location**: `channel-mitigation.tex`, lines 1225–1228 (`arXiv:2012.10959v2`, Section 3.5, proof of Lemma 12, Case 2: $N > 1/2$).
 - **Observation**: The statement of Lemma 12 ($\gamma(\mathcal{A}_{y,N}^{-1}) = \frac{1 + |y - 2Ny|}{1 - y}$ for $y \in [0, 1)$ and $N \in [0, 1]$) holds as stated. In Case 2 ($N > 1/2$) of its proof, lines 1212–1228 specify the dual SDP triple $(M_{AB}, N_A, K_A)$ as
   $$M_{AB} = \begin{bmatrix} 1 & 0 & 1 & 0 \\ 0 & -1 & 0 & 1 \\ 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \end{bmatrix}, \qquad K_A = \begin{bmatrix} 1 & 1 \\ 1 & 0 \end{bmatrix}, \qquad N_A = \begin{bmatrix} 1 & 1 \\ 1 & 0 \end{bmatrix}.$$
   With this printed matrix $N_A$, the dual semidefinite constraint $M_{AB} + N_A \otimes I_B \ge 0$ in Eq. `(8)` is not satisfied: in the computational basis $(|00\rangle, |01\rangle, |10\rangle, |11\rangle)$,
@@ -28,7 +30,7 @@ All definitions, intermediate constructions, lemmas, propositions, theorems, cor
 - **Title**: *Physical Implementability of Linear Maps and Its Application in Error Mitigation*
 - **Author(s)**: Jiaqing Jiang, Kun Wang, Xin Wang
 - **Copyright**: Copyright © 2020 Jiaqing Jiang, Kun Wang, Xin Wang (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.10959 (`arXiv:2012.10959v1`); DOI: https://doi.org/10.22331/q-2021-12-07-600; Quantum 5, 600 (2021)
+- **Source**: https://arxiv.org/abs/2012.10959 (`arXiv:2012.10959v2`); DOI: https://doi.org/10.22331/q-2021-12-07-600; Quantum 5, 600 (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -48,7 +50,7 @@ All definitions, intermediate constructions, lemmas, propositions, theorems, cor
 
 ## Source-to-Lean Correspondence
 
-| Paper Item (`arXiv:2012.10959v1`) | Module | Key Lean Declarations |
+| Paper Item (`arXiv:2012.10959v2`) | Module | Key Lean Declarations |
 |:--- |:--- |:--- |
 | Section 2.1 & Section 3.1 (`eq:implementability`) | `Defs.lean`, `Choi.lean` | `IsCPTP`, `IsCPTN`, `IsHPTP`, `choiOp`, `ofChoiOp`, `quasiprobCostSet`, `gamma`, `nu` |
 | Property 1 (`pro:hermitian`, Section 2.2) | `Choi.lean` | `isHP_inverse_of_isHP`, `isTP_inverse_of_isTP`, `isHPTP_inverse_of_isCPTP` |

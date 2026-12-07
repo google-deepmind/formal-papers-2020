@@ -21,7 +21,7 @@ import TauCeti.MeasureTheory.Integral.RpowLaplace
 
 This module formalizes the four objective prior distributions from Section 3 of Eduardo Ramos,
 Osafu A. Egbon, Pedro L. Ramos, Francisco A. Rodrigues, and Francisco Louzada, *Objective Bayesian
-analysis for the differential entropy of the Gamma distribution* (`arXiv:2012.14081v1`):
+analysis for the differential entropy of the Gamma distribution* (`arXiv:2012.14081v2`):
 Jeffreys' prior (`π₁`), the reference prior with `β` as parameter of interest (`π₂`), the
 reference prior with `α` as parameter of interest (`π₃`), and Tibshirani's matching prior (`π₄`).
 
@@ -50,7 +50,7 @@ posterior densities via the substitution `u = exp (-H)`.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2012.14081v1`, Section 3):
+- `main.tex` (`arXiv:2012.14081v2`, Section 3):
   - `\label{priorjnk}`, Section 3.1 marginal/conditional displays:
     `jeffreysPriorRate`, `jeffreysPriorWH`, `jeffreysPriorRate_jacobian`,
     `jeffreysPostDensity`, `jeffreysMarginalWDensity`.

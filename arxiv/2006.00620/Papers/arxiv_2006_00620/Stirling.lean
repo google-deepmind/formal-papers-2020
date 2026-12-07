@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Mümün Can, Levent Kargın, Ayhan Dil, Gültekin Soylu, "Euler sums of generalized harmonic numbers
-and connected extensions", arXiv:2006.00620v2 (revised March 17, 2021),
+and connected extensions", arXiv:2006.00620v3 (revised March 17, 2021),
 https://arxiv.org/abs/2006.00620. Original paper copyright (c) 2020-2021 the author(s), licensed
 under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import TauCeti.RingTheory.Polynomial.Vieta
 
 This module formalizes the $r$-Stirling and symmetric-polynomial foundations of Section 2 of
 Mümün Can, Levent Kargın, Ayhan Dil, and Gültekin Soylu, *"Euler sums of generalized harmonic
-numbers and connected extensions"* (`arXiv:2006.00620v2`):
+numbers and connected extensions"* (`arXiv:2006.00620v3`):
 * unsigned $r$-Stirling numbers of the first kind $\genfrac{[}{]}{0pt}{}{q}{j}_r$
   (`rStirlingFirst`), their recurrence and boundary values, and specialization at $r = 0$ to
   `Nat.stirlingFirst`;
@@ -51,16 +51,16 @@ numbers and connected extensions"* (`arXiv:2006.00620v2`):
 
 ## Source correspondence
 
-- `arXiv:2006.00620v2`, Section 2, Eqs. `(14)`–`(16)` (`main.tex` lines 397–430) and Section 3
+- `arXiv:2006.00620v3`, Section 2, Eqs. `(14)`–`(16)` (`main.tex` lines 397–430) and Section 3
   (`main.tex` lines 946–956): `rStirlingFirst`, `rStirlingFirst_zero_right`, `rStirlingFirst_self`,
   `prod_add_eq_sum_rStirlingFirst`, `prod_sub_eq_sum_esymm`, `vieta_r_exponent_counterexample`,
   `esymm_nat_add_one_eq_rStirlingFirst`.
-- `arXiv:2006.00620v2`, Section 2 (Nyul--Rácz expansion in the proof of Theorem 3, `main.tex` lines
+- `arXiv:2006.00620v3`, Section 2 (Nyul--Rácz expansion in the proof of Theorem 3, `main.tex` lines
   521–533): `rStirlingFirst_succ_eq_sum_range`, `rStirlingFirst_succ_eq_sum_stirlingFirst`.
 
 ## Formalization notes
 
-- In `arXiv:2006.00620v2`, Section 2, Eq. `(15)` (`main.tex` lines 417–420), the sign factor in
+- In `arXiv:2006.00620v3`, Section 2, Eq. `(15)` (`main.tex` lines 417–420), the sign factor in
   Vieta's expansion of $\prod_{j=1}^q (x - X_j)$ is printed as $(-1)^{r - j}$ with an unbound
   exponent $r$ in place of $q$. At $q = 1$, $r = 0$, $X_1 = 1$, and $x = 0$, the printed expression
   evaluates to $1$ whereas $\prod_{j=1}^1 (0 - 1) = -1$ (`vieta_r_exponent_counterexample`).

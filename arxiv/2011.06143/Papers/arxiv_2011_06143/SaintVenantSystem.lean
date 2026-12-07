@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yekaterina Epshteyn, Thuong Nguyen,
    "Adaptive Central-Upwind Scheme on Triangular Grids for the Saint-Venant System",
-   arXiv:2011.06143 (v1), https://arxiv.org/abs/2011.06143v1. Original paper copyright (c) 2020 the
+   arXiv:2011.06143 (v2), https://arxiv.org/abs/2011.06143v2. Original paper copyright (c) 2020 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -29,7 +29,7 @@ import Mathlib.LinearAlgebra.Eigenspace.Charpoly
 
 Continuous PDE foundations for the two-dimensional Saint-Venant system of shallow-water balance
 laws over variable bottom topography, formalized from Sections 1 and 2 of Epshteyn and Nguyen
-(`arXiv:2011.06143v1`) under standard Lean axioms. We establish the conservative and equilibrium
+(`arXiv:2011.06143v2`) under standard Lean axioms. We establish the conservative and equilibrium
 `(w, hu, hv)` formulations with their exact equivalence on strictly wet states, lake-at-rest
 hydrostatic preservation, and the Fréchet directional flux Jacobian with its hyperbolic real
 eigenstructure.
@@ -50,7 +50,7 @@ eigenstructure.
 
 ## Source correspondence
 * Section 1, conservative 2-D Saint-Venant system `(1.1a)`–`(1.1c)`
-  (–) and lake-at-rest steady state (`arXiv:2011.06143v1`):
+  (–) and lake-at-rest steady state (`arXiv:2011.06143v2`):
   `SatisfiesSaintVenantConservative`, `satisfiesSaintVenantConservative_lakeAtRest`.
 * Section 2, equilibrium state variables $\bm{U} = (w, hu, hv)^\top$ and system
    `(2.1)`: `sweEquilibriumState`, `waterDepth`, `sweFluxF`, `sweFluxG`, `sweSource`,

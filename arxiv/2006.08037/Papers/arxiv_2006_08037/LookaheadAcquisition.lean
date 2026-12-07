@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: S. Ashwin Renganathan, Jeffrey Larson,
    Stefan Wild, "Recursive Two-Step Lookahead Expected Payoff for Time-Dependent Bayesian
-   Optimization", arXiv:2006.08037 (v1), https://arxiv.org/abs/2006.08037. Original paper
+   Optimization", arXiv:2006.08037 (v2), https://arxiv.org/abs/2006.08037. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -33,7 +33,7 @@ import TauCeti.Probability.Distributions.Gaussian.Moments
 This module formalizes the recursive two-step lookahead expected payoff (`r2LEY`) acquisition
 function, its multi-step dynamic programming foundation, and its Monte Carlo estimator from
 Renganathan, Larson, and Wild (*Recursive Two-Step Lookahead Expected Payoff for Time-Dependent
-Bayesian Optimization*, `arXiv:2006.08037v1`, Section 2):
+Bayesian Optimization*, `arXiv:2006.08037v2`, Section 2):
 
 1. **One-step acquisition and final-stage horizon decision**:
    * `Papers.arxiv_2006_08037.oneStepAcquisition`: general Gaussian-posterior expectation

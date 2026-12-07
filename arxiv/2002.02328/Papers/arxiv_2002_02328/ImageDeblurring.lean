@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mathieu Chalvidal, Emilie Chouzenoux,
    "Block Distributed Majorize-Minimize Memory Gradient Algorithm and its application to 3D
-   image restoration", arXiv:2002.02328 (v1), https://arxiv.org/abs/2002.02328v1. Original paper
+   image restoration", arXiv:2002.02328 (v2), https://arxiv.org/abs/2002.02328v2. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Image
 /-!
 # 3D Image Deblurring Model, Half-Quadratic Majorant, and Distributed `BD3MG` Convergence
 
-Section 3.1 of Chalvidal and Chouzenoux (`arXiv:2002.02328v1`) formalized under standard Lean
+Section 3.1 of Chalvidal and Chouzenoux (`arXiv:2002.02328v2`) formalized under standard Lean
 axioms: 3D voxel indexing, linear degradation model, Neumann forward finite-difference 3D discrete
 gradients, projection and squared distance to $[x_{\min}, x_{\max}]^N$, the 4-term smooth 3D
 deblurring criterion, state-dependent Chouzenoux et al. (2013) half-quadratic majorant,

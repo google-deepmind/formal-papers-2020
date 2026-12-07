@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2011.05909v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 All notes below refer to Zhangchi Chen, *"Directed harmonic currents near non-hyperbolic linearized singularities"*, `lelong.tex` (`arXiv:2011.05909v1`, submitted `2020-11-11`; later published in *Ergodic Theory and Dynamical Systems*, 2022, under the title *"Directed harmonic currents near non-hyperbolic linearizable singularities"*, DOI: `10.1017/etds.2022.46`). Every note affects only an intermediate statement or normalization convention; both main theorems of the paper (**Theorem 1.4** and **Theorem 1.5**) hold in full strength and are proved completely under standard Lean axioms.

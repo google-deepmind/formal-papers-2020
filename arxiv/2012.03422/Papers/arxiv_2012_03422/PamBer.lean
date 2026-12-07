@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Thanh V. Pham, Thang V. Nguyen, Anh T.
    Pham, "A General Conditional BER Expression of Rectangular QAM in the Presence of Phase
-   Noise", arXiv:2012.03422 (v1), https://arxiv.org/abs/2012.03422v1. Original paper copyright (c)
+   Noise", arXiv:2012.03422 (v3), https://arxiv.org/abs/2012.03422v3. Original paper copyright (c)
    2020 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -39,7 +39,7 @@ specialization $P_{\mathrm{PAM}}(b_{1, 1}) = \frac{1}{2}\mathrm{erfc}(d / \sqrt{
 ## Source correspondence
 
 - `2020.08.14.thanh-working-first-draft-pham-DONE.tex`
-  (`arXiv:2012.03422v1`, Section II.A–II.C, Eqs. (1)–(3), Eq. (13)):
+  (`arXiv:2012.03422v3`, Section II.A–II.C, Eqs. (1)–(3), Eq. (13)):
   - Eqs. (1), (3): `pamNoiseMeasure`, `pamReceived`.
   - Eq. (13): `pamBitBerContribution`, `pamBitBerClosedForm`,
     `pamBitBerContribution_eq_closedForm`.

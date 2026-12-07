@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Walter D. van Suijlekom, "Gromov-Hausdorff
-   convergence of state spaces for spectral truncations", arXiv:2005.08544v1,
-   https://arxiv.org/abs/2005.08544v1, DOI: https://doi.org/10.1016/j.geomphys.2020.104075.
+   convergence of state spaces for spectral truncations", arXiv:2005.08544v2,
+   https://arxiv.org/abs/2005.08544v2, DOI: https://doi.org/10.1016/j.geomphys.2020.104075.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ $D_{d+1} = \sum_{j < k} \sigma^j \sigma^k \otimes [L_{jk}, \cdot]$, the fuzzy-sp
 triple $(L(V_{d+1}), \mathbb{C}^2 \otimes L(V_{d+1}), D_{d+1})$, and weak-$^*$ agreement of its
 Connes distance from Section 3.3 (`eq:dirac-fuzzy-S2`, `eq:spectral-triple-fuzzy-S2`, `L613-632`)
 of Walter D. van Suijlekom, *Gromov--Hausdorff convergence of state spaces for spectral truncations*
-(`arXiv:2005.08544v1`).
+(`arXiv:2005.08544v2`).
 
 All results are proved under standard Lean axioms.
 -/

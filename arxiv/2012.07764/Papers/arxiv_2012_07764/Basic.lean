@@ -39,7 +39,7 @@ Rayleigh quotient characterizations (§8.2) for `arXiv:2012.07764v1`.
 * `isIndepSet_iff_rayleigh_eq_one`, `isIndepSet_iff_hadamardMul_adjMatrix_eq_zero`: (§8.2).
 
 ## Source correspondence
-* §2 `\ref{def_act_fun}` (L419--443), L408; §3 L479--530; §6 L1145--1169; §8.2 L1659--1710.
+* §2 Definition 2.3 (L419--443), L408; §3 L479--530; §6 L1145--1169; §8.2 L1659--1710.
 
 ## Formalization Notes
 * §3 Prop 5 (L496--497): `actGraphNorm` commutes with every automorphism for all `h : ℝ → ℝ`

@@ -1,19 +1,21 @@
 # Time-Dependent Unbounded Hamiltonian Simulation with Vector Norm Scaling
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Time-dependent unbounded Hamiltonian simulation with vector norm scaling*
-(`arXiv:2012.13105v1`) by Dong An, Di Fang, and Lin Lin.
+(`arXiv:2012.13105v3`) by Dong An, Di Fang, and Lin Lin.
 
 ## Formalization Notes
 
 The notes below record two minor transcription discrepancies identified while formalizing the compiled
-source `main.tex` (`arXiv:2012.13105v1`) of Dong An, Di Fang, and
+source `main.tex` (`arXiv:2012.13105v3`) of Dong An, Di Fang, and
 Lin Lin, *Time-dependent unbounded Hamiltonian simulation with vector norm scaling*. Both occur in
 intermediate integral error-kernel formulas; every downstream operator-norm, vector-norm, and
 complexity theorem in Sections 4–6 holds verbatim as stated.
 
 ### 1. Inner integral upper limit in `E_{g,1}(h)`
 
-- **Compiled source location (`arXiv:2012.13105v1`)**: `main.tex`, lines 453 and 1489
+- **Compiled source location (`arXiv:2012.13105v3`)**: `main.tex`, lines 453 and 1489
   ( and its proof in Appendix B).
 - **Note**: In the Taylor expansion of
   $E_{g,1}(h) = \mathrm{i} f_1(h)\bigl[\exp(\operatorname{ad}_{\mathrm{i}\int_0^h f_2(s')\,ds'\,H_2})(H_1) - H_1\bigr]$,
@@ -36,7 +38,7 @@ complexity theorem in Sections 4–6 holds verbatim as stated.
 
 ### 2. Transcription slips in the expanded kernel `E_{s,2}(h)`
 
-- **Compiled source location (`arXiv:2012.13105v1`)**: `main.tex`, lines 1548–1564
+- **Compiled source location (`arXiv:2012.13105v3`)**: `main.tex`, lines 1548–1564
   (, referenced by  at line 466 and derived in
   Appendix B at lines 1616–1657).
 - **Note**: Three algebraic transcription slips appear in the 17-term expanded display for
@@ -79,7 +81,7 @@ complexity theorem in Sections 4–6 holds verbatim as stated.
 - **Title**: *Time-dependent unbounded Hamiltonian simulation with vector norm scaling*
 - **Author(s)**: Dong An, Di Fang, Lin Lin
 - **Copyright**: Copyright © 2020 Dong An, Di Fang, Lin Lin (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.13105 (`arXiv:2012.13105v1`); DOI: https://doi.org/10.22331/q-2021-05-26-459; Quantum 5, 459 (2021)
+- **Source**: https://arxiv.org/abs/2012.13105 (`arXiv:2012.13105v3`); DOI: https://doi.org/10.22331/q-2021-05-26-459; Quantum 5, 459 (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -87,7 +89,7 @@ complexity theorem in Sections 4–6 holds verbatim as stated.
 ## Scope
 
 All mathematical definitions, assumptions, lemmas, theorems, and corollaries in Sections 2–6 and
-Appendices B–D of `arXiv:2012.13105v1` are formalized inside `namespace Papers.arxiv_2012_13105`
+Appendices B–D of `arXiv:2012.13105v3` are formalized inside `namespace Papers.arxiv_2012_13105`
 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no `sorry`s and no
 additional axioms. Appendix A (*Derivation of results in Table 1*) surveys complexity estimates from
 cited prior works and Section 7 (*Numerical Results*) presents empirical plots; both are outside the
@@ -95,14 +97,14 @@ scope of formal theorem proving, though the periodic potential $V(x) = 1 - \cos(
 Section 7 is verified as an explicit non-commuting non-vacuity witness in `HarmonicComplexity.lean`.
 
 Two minor transcription discrepancies were found in intermediate error-kernel formulas of
-`arXiv:2012.13105v1` ( and ); both are documented in
+`arXiv:2012.13105v3` ( and ); both are documented in
 `## Formalization Notes` with machine-checked counterexamples and corrected formulas. All downstream
 error bounds and complexity theorems
 hold verbatim as stated.
 
 ## Module Structure
 
-| Section / Appendix (`arXiv:2012.13105v1`) | Module | Key Declarations |
+| Section / Appendix (`arXiv:2012.13105v3`) | Module | Key Declarations |
 | --- | --- | --- |
 | Section 2 (Preliminaries, Lemmas 1–2) | `Preliminaries.lean` | `rescaledNorm`, `ad`, `adCLM`, `exp_adCLM_apply`, `supNormIcc`, `taylor_integral_remainder_Icc`, `variation_of_parameters_algebra_Icc` |
 | Section 3.1 (Trotter schemes) | `TrotterSchemes.lean` | `exactPropagator`, `stdTrotter1`, `genTrotter1`, `stdTrotter2`, `genTrotter2`, `discretePropagator`, shift & unitarity lemmas |

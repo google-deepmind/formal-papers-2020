@@ -1,14 +1,16 @@
 # $(2,3)$-Cordial Trees and Paths
 
-Lean 4 formalization of **"$(2,3)$-Cordial Trees and Paths"** by Manuel Santana, Jonathan Mousley, David Brown, and LeRoy B. Beasley (`arXiv:2012.10591v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of **"$(2,3)$-Cordial Trees and Paths"** by Manuel Santana, Jonathan Mousley, David Brown, and LeRoy B. Beasley (`arXiv:2012.10591v2`).
 
 ## Formalization Notes
 
-The notes below record one statement discrepancy encountered while formalizing Manuel Santana, Jonathan Mousley, David Brown, and LeRoy B. Beasley, *"$(2,3)$-Cordial Trees and Paths"*, `arXiv:2012.10591v1` (`ConjectureResolution.tex`).
+The notes below record one statement discrepancy encountered while formalizing Manuel Santana, Jonathan Mousley, David Brown, and LeRoy B. Beasley, *"$(2,3)$-Cordial Trees and Paths"*, `arXiv:2012.10591v2` (`ConjectureResolution.tex`).
 
 ### 1. Off-by-one maximum edge count in Section 4, Theorem 4.2 when $n \not\equiv 2 \pmod{4}$
 
-- **Source location**: `ConjectureResolution.tex` (`arXiv:2012.10591v1`), Section 4, Theorem 4.2 and Equations (1)–(2) (, lines 502–507), and the final two sentences of its proof (line 544). *(Note also a minor wording slip in line 502 writing "Given a directed graph $G = (V, E)$ … such that $G$ is $(2,3)$ orientable", where an undirected simple graph $G$ — or equivalently the arc count of an oriented $(2,3)$-cordial digraph — is intended, as confirmed by lines 501 and 542–545.)*
+- **Source location**: `ConjectureResolution.tex` (`arXiv:2012.10591v2`), Section 4, Theorem 4.2 and Equations (1)–(2) (, lines 502–507), and the final two sentences of its proof (line 544). *(Note also a minor wording slip in line 502 writing "Given a directed graph $G = (V, E)$ … such that $G$ is $(2,3)$ orientable", where an undirected simple graph $G$ — or equivalently the arc count of an oriented $(2,3)$-cordial digraph — is intended, as confirmed by lines 501 and 542–545.)*
 - **Mathematical explanation**:
   For $n \ge 6$, let
   $$Z = \binom{\lceil n/2 \rceil}{2} + \binom{\lfloor n/2 \rfloor}{2}, \qquad B = \binom{n}{2} - Z = \left\lceil \frac{n}{2} \right\rceil \left\lfloor \frac{n}{2} \right\rfloor.$$
@@ -33,14 +35,14 @@ The notes below record one statement discrepancy encountered while formalizing M
 - **Title**: *(2,3)-Cordial Trees and Paths*
 - **Author(s)**: Manuel Santana, Jonathan Mousley, David Brown, LeRoy B. Beasley
 - **Copyright**: Copyright © 2020 Manuel Santana, Jonathan Mousley, David Brown, LeRoy B. Beasley (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.10591 (`arXiv:2012.10591v1`); arXiv math.CO (2020)
+- **Source**: https://arxiv.org/abs/2012.10591 (`arXiv:2012.10591v2`); arXiv math.CO (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope
 
-Every definition, lemma, counterexample construction, and theorem in `arXiv:2012.10591v1` is formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no external megatheorems and no unproved conditional hypotheses. All paper-specific declarations live inside `namespace Papers.arxiv_2012_10591` over `SimpleGraph`, `Digraph`, `Quasigroup`, `SimpleGraph.pathGraph`, `SimpleGraph.caterpillarGraph`, and `SimpleGraph.generalizedPetersenGraph`.
+Every definition, lemma, counterexample construction, and theorem in `arXiv:2012.10591v2` is formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no external megatheorems and no unproved conditional hypotheses. All paper-specific declarations live inside `namespace Papers.arxiv_2012_10591` over `SimpleGraph`, `Digraph`, `Quasigroup`, `SimpleGraph.pathGraph`, `SimpleGraph.caterpillarGraph`, and `SimpleGraph.generalizedPetersenGraph`.
 
 In Section 4 (Theorem 4.2, Equation (1)), the printed maximum-edge formula $|E|_{\max} = B + \lceil B / 2 \rceil$ (with $B = \binom{n}{2} - Z$) matches the true maximum when $n \equiv 2 \pmod{4}$ (such as $n = 6$ in Figure 9), whereas for $n \ge 6$ with $n \not\equiv 2 \pmod{4}$ ($B$ even, starting at $n = 7$) a connected $(2,3)$-orientable simple graph on $n$ vertices can have one additional monochromatic edge, giving the uniform sharp maximum $|E|_{\max} = B + \lfloor B / 2 \rfloor + 1$. Both the standing-assumption-compliant counterexamples (`n = 7` with $19 > 18$ edges, and every $n \ge 6$ with $n \not\equiv 2 \pmod{4}$) and the sharp `IsGreatest` theorems for all $n \ge 6$ are formalized; see `## Formalization Notes`.
 

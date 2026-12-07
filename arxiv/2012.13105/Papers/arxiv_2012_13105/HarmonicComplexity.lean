@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Dong An, Di Fang, Lin Lin, "Time-dependent unbounded Hamiltonian simulation with vector norm
-scaling", arXiv:2012.13105 (v1), https://arxiv.org/abs/2012.13105v1 (DOI:
+scaling", arXiv:2012.13105 (v3), https://arxiv.org/abs/2012.13105v3 (DOI:
 10.22331/q-2021-05-26-459; Quantum 5, 459 (2021)). Original paper copyright (c) 2020-2021 the
 author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -19,7 +19,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 # Overall Space-Time Complexity Bounds for the Effective-Mass Schrödinger Equation
 
 Formalization of  (Section 6.2) of Dong An, Di Fang, and Lin Lin,
-*Time-dependent unbounded Hamiltonian simulation with vector norm scaling* (`arXiv:2012.13105v1`),
+*Time-dependent unbounded Hamiltonian simulation with vector norm scaling* (`arXiv:2012.13105v3`),
 combining spatial finite-difference discretization with
 operator-norm and vector-norm Trotter bounds, together with
 intended-domain non-vacuity witnesses.
@@ -35,7 +35,7 @@ intended-domain non-vacuity witnesses.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2012.13105v1`), Section 6.2:
+- `main.tex` (`arXiv:2012.13105v3`), Section 6.2:
   - Effective-mass time-error specialization (,
     `main.tex:1013-1038`): `harmonic_time_error_effMass`.
   - Spatial grid scaling (, `main.tex:1009-1011`) and total Trotter-step

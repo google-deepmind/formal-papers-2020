@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Mümün Can, Levent Kargın, Ayhan Dil, Gültekin Soylu, "Euler sums of generalized harmonic numbers
-and connected extensions", arXiv:2006.00620v2 (revised March 17, 2021),
+and connected extensions", arXiv:2006.00620v3 (revised March 17, 2021),
 https://arxiv.org/abs/2006.00620. Original paper copyright (c) 2020-2021 the author(s), licensed
 under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ This module formalizes Chu's and Boyadzhiev's alternating harmonic binomial iden
 Sofo's identity (Eq. `(23)`), Corollary 8 (Eq. `(24)`), Eq. `(25)`, and the explicit weight-$2$ and
 weight-$3$ reciprocal-binomial evaluations from Section 3 of Mümün Can, Levent Kargın, Ayhan Dil,
 and Gültekin Soylu, *"Euler sums of generalized harmonic numbers and connected extensions"*
-(`arXiv:2006.00620v2`).
+(`arXiv:2006.00620v3`).
 
 ## Main declarations
 
@@ -44,12 +44,12 @@ and Gültekin Soylu, *"Euler sums of generalized harmonic numbers and connected 
 
 ## Source correspondence
 
-- `arXiv:2006.00620v2`, Section 3 ($p = 1$ sums, Chu and Boyadzhiev identities, and Corollary 7,
+- `arXiv:2006.00620v3`, Section 3 ($p = 1$ sums, Chu and Boyadzhiev identities, and Corollary 7,
   `main.tex` lines 847–884): `tsum_hyperharmonic_div_add_mul_choose_eq_sum`,
   `tsum_hyperharmonic_div_mul_choose_eq_sum`, `sum_alternating_choose_harmonic_div`,
   `sum_alternating_choose_harmonic_div_self`, `tsum_hyperharmonic_div_add_mul_choose`,
   `tsum_hyperharmonic_div_add_mul_choose_ne_paper_rhs`, `tsum_hyperharmonic_div_mul_choose`.
-- `arXiv:2006.00620v2`, Section 3, Eq. `(23)`, Corollary 8 (Eq. `(24)`), Eq. `(25)`, and the
+- `arXiv:2006.00620v3`, Section 3, Eq. `(23)`, Corollary 8 (Eq. `(24)`), Eq. `(25)`, and the
   $p = 3$ and $(m, l) = (6, 3)$ specializations (`main.tex` lines 886–942):
   `tsum_harmonic_div_add_mul_choose`, `tsum_harmonic_div_mul_choose`,
   `tsum_harmonic_div_add_mul_choose_ne_paper_rhs`, `tsum_genHarmonic_div_mul_choose`,
@@ -59,13 +59,13 @@ and Gültekin Soylu, *"Euler sums of generalized harmonic numbers and connected 
 
 ## Formalization notes
 
-- In `arXiv:2006.00620v2`, Section 3, Corollary 7 (`main.tex` lines 875–876), the bound summation
+- In `arXiv:2006.00620v3`, Section 3, Corollary 7 (`main.tex` lines 875–876), the bound summation
   variable $n$ appears on the right-hand side inside $\binom{n + m + l - q}{l - q}$ in place of
   $\binom{m + l - q}{l - q}$. At $q = 1$, $l = 2$, and $m = 1$, the left-hand series equals
   $\frac{1}{4}$, whereas the printed right-hand side equals $\frac{1}{2(n + 2)} \ne \frac{1}{4}$
   for every integer $n \ge 1$ (`tsum_hyperharmonic_div_add_mul_choose_ne_paper_rhs`). The repaired
   statement is `tsum_hyperharmonic_div_add_mul_choose`.
-- In `arXiv:2006.00620v2`, Section 3 (`main.tex` lines 888–889), the $p = q = 1$ specialization
+- In `arXiv:2006.00620v3`, Section 3 (`main.tex` lines 888–889), the $p = q = 1$ specialization
   prints $\frac{H_{n + q - 1} - H_{q - 1}}{n\binom{n + q - 1}{q - 1}}$ with the summation index $n$
   in place of the shift parameter $m$. At $q = 2$ and $m = 1$, the series equals $\frac{1}{4}$,
   whereas the printed right-hand side differs from $\frac{1}{4}$ for every integer $n \ge 2$

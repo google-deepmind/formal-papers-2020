@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tobias Friedrich, Andreas Göbel, Martin S.
    Krejca, Marcus Pappik, "Polymer Dynamics via Cliques: New Conditions for Approximations",
-   arXiv:2007.08293, https://arxiv.org/abs/2007.08293, DOI:
+   arXiv:2007.08293v4, https://arxiv.org/abs/2007.08293, DOI:
    https://doi.org/10.1016/j.tcs.2022.11.035. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -21,32 +21,31 @@ import Mathlib.Probability.Moments.Variance
 /-!
 # Self-Reducibility Concentration and Partition Function Approximation
 
-Formalization of `algo:appx_prt`, `lemma:appx_algo`, and `thm:appx_partition_function`
-(`introduction.tex:161-167`, `algorithmic.tex:148-182`, `appendix.tex:549-638`) of *Polymer
-Dynamics via Cliques: New Conditions for Approximations* (`arXiv:2007.08293`), proved under
-standard Lean axioms.
+Formalization of Algorithm 1, Lemma 13, and Theorem 3 (`content/introduction.tex:161-167`,
+`content/algorithmic.tex:148-182`, `content/appendix.tex:549-638`) of *Polymer Dynamics via
+Cliques: New Conditions for Approximations* (`arXiv:2007.08293v4`), proved under standard Lean
+axioms.
 
 ## Main declarations
 
-- Concentration (`lemma:appx_algo`): `appx_algo`.
-- Prefix models & covers (`appendix.tex:637`): `prefixModel`, `prefixCover`,
+- Concentration (Lemma 13): `appx_algo`.
+- Prefix models & covers (`content/appendix.tex:637`): `prefixModel`, `prefixCover`,
   `prefixPolymerEquiv`, `prefixCliqueEquiv`, `zMax_prefixCover_le`, `prefixModel_satisfiesPMC`.
-- Partition function approximation (`thm:appx_partition_function`): `approxPartitionAlg`,
+- Partition function approximation (Theorem 3): `approxPartitionAlg`,
   `measurable_approxPartitionAlg_out`, `appx_partition_function_explicit`,
   `appx_partition_function`.
 
 ## Source correspondence
 
-- `content/introduction.tex`: lines 161–167
-  (`thm:appx_partition_function`).
-- `content/algorithmic.tex`: lines 148–182.
+- `content/introduction.tex`: lines 161–167 (Theorem 3).
+- `content/algorithmic.tex`: lines 148–182 (Algorithm 1, Lemma 13).
 - `content/appendix.tex`: lines 549–638.
 
 ## Formalization Notes
 
 None for the results in this module; Chebyshev concentration in `appx_algo` uses threshold
 `(ε / 4) * E[hatPrtFrac]` (yielding `16 / ε^2 * (exp(ε^2 / 100) - 1) ≤ 16 / 99 < 1 / 4`),
-avoiding the tight `25 / 99` slack in `appendix.tex:615`.
+avoiding the tight `25 / 99` slack in `content/appendix.tex:615`.
 -/
 
 public section
@@ -56,7 +55,7 @@ open scoped BigOperators ENNReal NNReal
 
 namespace Papers.arxiv_2007_08293
 
-/-! ### 1. Concentration Analysis (`lemma:appx_algo`) -/
+/-! ### 1. Concentration Analysis (Lemma 13) -/
 
 section AppxAlgo
 
@@ -147,8 +146,8 @@ private lemma iIndepFun_hatSigma {P : PolymerModel C} {m s : ℕ} {Λ : CliqueCo
   exact (iIndepFun_iff_map_fun_eq_pi_map (fun i ↦ aemeasurable_hatSigma P Λ hX_meas i)).mpr
     hmap_hat
 
-/-- Self-reducibility approximation lemma (`lemma:appx_algo`, `algorithmic.tex:165-171`,
-`appendix.tex:549-629`): averaging `s ≥ 1 + 125 * zMax P Λ * m / ε^2` independent
+/-- Self-reducibility approximation lemma (Lemma 13, `content/algorithmic.tex:165-171`,
+`content/appendix.tex:549-629`): averaging `s ≥ 1 + 125 * zMax P Λ * m / ε^2` independent
 `(ε / (5 * zMax P Λ * m))`-approximate samples for each prefix `K_{i+1}` gives a randomized
 `ε`-approximation of `partitionFunction P`. -/
 theorem appx_algo (P : PolymerModel C) {m s : ℕ} (Λ : CliqueCover P m) {ε : ℝ}
@@ -550,7 +549,7 @@ theorem appx_algo (P : PolymerModel C) {m s : ℕ} (Λ : CliqueCover P m) {ε : 
 
 end AppxAlgo
 
-/-! ### 2. Partition Function Approximation (`thm:appx_partition_function`) -/
+/-! ### 2. Partition Function Approximation (Theorem 3) -/
 
 section ApproxPartitionFunction
 
@@ -586,7 +585,8 @@ lemma prefixModel_incompat (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
     (hne : (selfReducibilityPrefix Λ (i.1 + 1)).Nonempty)
     (γ γ' : selfReducibilityPrefix Λ (i.1 + 1)) :
     (prefixModel P Λ i hne).incompat γ γ' ↔ P.incompat γ.1 γ'.1 := by
-  simp [PolymerModel.incompat_iff, prefixModel, Subtype.ext_iff]
+  rw [PolymerModel.incompat_iff, PolymerModel.incompat_iff P]
+  simp [prefixModel, Subtype.ext_iff]
 
 @[simp]
 lemma prefixModel_weight (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m) (i : Fin m)
@@ -892,7 +892,7 @@ private lemma prefixChainOut_of_not_nonempty (P : PolymerModel C) {m : ℕ} (Λ 
   dsimp only [prefixChainOut]
   simp only [hne, ↓reduceDIte]
 
-/-- Explicit `ProbAlg` implementing `algo:appx_prt` (`algorithmic.tex:148-161`) on tape space
+/-- Explicit `ProbAlg` implementing Algorithm 1 (`content/algorithmic.tex:148-161`) on tape space
 `(Fin m × ℕ) → (ℕ → ΩStep × ΩStep)` using `s = ⌈1 + 125 * max 1 Z * m / ε^2⌉` independent
 chain runs of length `cliqueDynamicsStepCount m (max 1 Z) A (ε / (5 * max 1 Z * m))` for
 each prefix `i : Fin m`. -/
@@ -934,7 +934,9 @@ lemma approxPartitionAlg_time (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P
     (approxPartitionAlg P Λ ops innerSampler stepTime Z A).time ε ω =
       let s := Nat.ceil (1 + 125 * max 1 Z * (m : ℝ) / ε.1 ^ 2)
       let t := cliqueDynamicsStepCount m (max 1 Z) A (ε.1 / (5 * max 1 Z * (m : ℝ)))
-      m * s * (t * stepTime + (m + 2) * ops.primTime) := by rfl
+      m * s * (t * stepTime + (m + 2) * ops.primTime) := by
+  let _ := P.graph
+  rfl
 
 private lemma measurable_prefixChainOut (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
     {ΩStep : Type*} [MeasurableSpace ΩStep] (ops : PolymerOracleAlg P Λ ΩStep)
@@ -997,7 +999,8 @@ theorem measurable_approxPartitionAlg_out (P : PolymerModel C) {m : ℕ} (Λ : C
   exact (measurable_prefixChainOut P Λ ops hdraw hinner _ i).comp
     (measurable_pi_apply (i, j.1))
 
-/-- Explicit self-reducibility randomized approximation theorem (`thm:appx_partition_function`). -/
+/-- Explicit self-reducibility randomized approximation theorem
+(Theorem 3, `content/introduction.tex:161-167`). -/
 theorem appx_partition_function_explicit (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
     {f : C → ℝ} (hf : SatisfiesPMC P f) {ΩStep : Type*} [MeasurableSpace ΩStep]
     (ops : PolymerOracleAlg P Λ ΩStep)
@@ -1353,9 +1356,9 @@ lemma approxPartitionAlg_time_le_poly (pz pf pi po : Polynomial ℕ) :
   simp only [p_tot, Polynomial.eval_mul, Polynomial.eval_add, Polynomial.eval_X, Polynomial.eval_C]
   gcongr
 
-/-- Approximation of the partition function (`thm:appx_partition_function`): given polynomial
-bounds `pf`, `pz`, `pi`, `po` on the PMC test function, `zMax`, inner-sampler runtime, and
-primitive-oracle runtime, there exists a single uniform polynomial `q` such that
+/-- Approximation of the partition function (Theorem 3, `content/introduction.tex:161-167`):
+given polynomial bounds `pf`, `pz`, `pi`, `po` on the PMC test function, `zMax`, inner-sampler
+runtime, and primitive-oracle runtime, there exists a single uniform polynomial `q` such that
 `approxPartitionAlg` gives a randomized `ε`-approximation of `partitionFunction P` with runtime
 at most `q(m * ⌈1 / ε⌉)` across all instances. -/
 theorem appx_partition_function (pf pz pi po : Polynomial ℕ) :

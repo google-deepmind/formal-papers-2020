@@ -25,7 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2012.07705"
     source_category: "arxiv"
     arxiv: "2012.07705"
-    arxiv_version: "v1"
+    arxiv_version: "v5"
     submitted_date: "2020-12-14"
     doi: "10.1016/j.ifacol.2021.08.505"
     venue: "IFAC-PapersOnLine, 54(5), 241-246 (2021)"

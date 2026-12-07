@@ -16,7 +16,7 @@ public import Papers.arxiv_2011_11211.ProblemSetup
 
 This module formalizes Subsection IV-A of Anushri Dixit, Mohamadreza Ahmadi, and Joel W. Burdick,
 *Risk-Sensitive Motion Planning using Entropic Value-at-Risk*, European Control Conference
-(ECC) 2021 (`arXiv:2011.11211v1`), under standard Lean axioms:
+(ECC) 2021 (`arXiv:2011.11211v2`), under standard Lean axioms:
 
 1. **Euclidean safe-set distance and ray characterizations (Eqs. (13)–(14), (20))**:
    closed-half-space distance (`infDist_halfSpace_eq`), closed-form minimum over faces
@@ -55,7 +55,7 @@ This module formalizes Subsection IV-A of Anushri Dixit, Mohamadreza Ahmadi, and
 
 ## Formalization Notes
 
-* `root.tex` (`arXiv:2011.11211v1`), Subsection IV-A (lines 382–562) and Subsection IV-B
+* `root.tex` (`arXiv:2011.11211v2`), Subsection IV-A (lines 382–562) and Subsection IV-B
   (Eq. (20), lines 585–602): Lemma 1 (Eq. (12)), Eqs. (13)–(16), and Theorem 1 (Eqs. (17)–(18)).
 * Inherited from Eq. (4), the log factor in Eqs. (12), (15), (16), and (17b) is written
   `-\ln \alpha` rather than `-\ln(1 - \alpha)`.

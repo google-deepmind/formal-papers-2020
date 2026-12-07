@@ -1,14 +1,16 @@
-# Equitable Preference Relations on Infinite Utility Streams (`arXiv:2012.06481v1`)
+# Equitable Preference Relations on Infinite Utility Streams (`arXiv:2012.06481v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Complete Lean 4 formalization of Ram S. Dubey and Giorgio Laguzzi, *"Equitable preference relations
-on infinite utility streams"* (`arXiv:2012.06481v1`), proved entirely under standard Lean axioms
+on infinite utility streams"* (`arXiv:2012.06481v2`), proved entirely under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
 
 - **Title**: *Equitable preference relations on infinite utility streams*
 - **Authors**: Ram S. Dubey, Giorgio Laguzzi
-- **Source version**: `arXiv:2012.06481v1` ([https://arxiv.org/abs/2012.06481](https://arxiv.org/abs/2012.06481))
+- **Source version**: `arXiv:2012.06481v2` ([https://arxiv.org/abs/2012.06481](https://arxiv.org/abs/2012.06481))
 - **Copyright**: Copyright © 2020 the author(s)
 - **License**: CC BY 4.0 ([https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/),
   legal code: [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode))
@@ -22,7 +24,7 @@ on infinite utility streams"* (`arXiv:2012.06481v1`), proved entirely under stan
 ## Scope
 
 All definitions, axioms, examples, remarks, questions, lemmas, propositions, and theorems in Sections
-1–5 and the Appendix of `arXiv:2012.06481v1` (except the prose-only open future-research discussion
+1–5 and the Appendix of `arXiv:2012.06481v2` (except the prose-only open future-research discussion
 in Section 5 on asymptotic equity, whose formal definition from Footnote 9 is included in `Defs.lean`)
 are formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) inside
 `namespace Papers.arxiv_2012_06481`. Reusable order-theoretic infrastructure (partial pairing
@@ -85,12 +87,12 @@ prefix-lexicographic orders) resides in
 
 ## Formalization Notes
 
-These notes record the verified mathematical discrepancies between `arXiv:2012.06481v1`
+These notes record the verified mathematical discrepancies between `arXiv:2012.06481v2`
 (`GSE-2021-02-02-2021.tex`) and the Lean 4 statements.
 
 ### 1. Empty-domain pairing in Generalized Equity and Generalized Pigou-Dalton (Section 3, lines 528–534)
 
-- **Source location**: `GSE-2021-02-02-2021.tex` (`arXiv:2012.06481v1`), Section 3, Definitions of
+- **Source location**: `GSE-2021-02-02-2021.tex` (`arXiv:2012.06481v2`), Section 3, Definitions of
   Generalized Equity (GE) and Generalized Pigou-Dalton (GPD), lines 528–534.
 - **Discrepancy**: Both definitions quantify over all pairing functions `α ∈ Π` without requiring
   `dom(α) ≠ ∅`. Since the empty partial function `Order.PairingFn.empty` (`Dom = ∅`) belongs to
@@ -107,7 +109,7 @@ These notes record the verified mathematical discrepancies between `arXiv:2012.0
 
 ### 2. Sign condition in Proposition 1 (Section 4, lines 661–676, and Appendix, lines 1129–1151)
 
-- **Source location**: `GSE-2021-02-02-2021.tex` (`arXiv:2012.06481v1`), Section 4, Proposition 1
+- **Source location**: `GSE-2021-02-02-2021.tex` (`arXiv:2012.06481v2`), Section 4, Proposition 1
   (lines 661–676) and Appendix proof (lines 1129–1151).
 - **Discrepancy**: Proposition 1 states that for every five-element domain
   `Y = {a, b, c, d, e} ⊂ ℝ` with `a < b < c < d < e`, the piecewise social welfare function
@@ -132,7 +134,7 @@ These notes record the verified mathematical discrepancies between `arXiv:2012.0
 
 ### 3. Strict vs. weak monotonicity in Lemma 1 (Section 4, lines 714–721, and Appendix, lines 1005–1067)
 
-- **Source location**: `GSE-2021-02-02-2021.tex` (`arXiv:2012.06481v1`), Section 4, Lemma 1
+- **Source location**: `GSE-2021-02-02-2021.tex` (`arXiv:2012.06481v2`), Section 4, Lemma 1
   (lines 714–721) and Appendix proof (lines 1005–1067).
 - **Discrepancy**: Lemma 1 assumes only that `f : I → Y` is "monotone (increasing or
   decreasing)", whereas the Appendix proof (equations `(0L4)` and `(0L5)`) applies strict order
@@ -154,7 +156,7 @@ These notes record the verified mathematical discrepancies between `arXiv:2012.0
 
 ### 4. GPD/IPD/WPD failure under non-affine monotone transformations (Section 3.1 line 651; Section 4 line 709)
 
-- **Source location**: `GSE-2021-02-02-2021.tex` (`arXiv:2012.06481v1`), Section 3.1 (line 651,
+- **Source location**: `GSE-2021-02-02-2021.tex` (`arXiv:2012.06481v2`), Section 3.1 (line 651,
   which remarks that the impossibility constructions of Examples 1 and 2 on `ℤ` and `ℕ⁻` carry over
   to GPD and WPD) and Section 4 (line 709, which states that in most cases analogous results can be
   proven for GPD, IPD, and WPD by appealing to Lemma 1).
@@ -189,7 +191,7 @@ These notes record the verified mathematical discrepancies between `arXiv:2012.0
 
 ### 5. Placement of `Y ⊂ [0, 1]` and reversed inequality in Theorem 5 (Section 4.3, lines 918–925, and Appendix, line 1409)
 
-- **Source location**: `GSE-2021-02-02-2021.tex` (`arXiv:2012.06481v1`), Section 4.3, Theorem 5
+- **Source location**: `GSE-2021-02-02-2021.tex` (`arXiv:2012.06481v2`), Section 4.3, Theorem 5
   (lines 918–925) and Appendix Case `(ii)(a)` (line 1409).
 - **Discrepancy**:
   1. Clause `(iii)` of Theorem 5 places `Y ⊂ [0, 1]` inside the third equivalence item
@@ -217,7 +219,7 @@ These notes record the verified mathematical discrepancies between `arXiv:2012.0
 
 ### 6. Minor indexing and presentation adjustments
 
-- **0-based vs. 1-based indexing in Footnote 2 (`arXiv:2012.06481v1`, lines 350–352)**: Under
+- **0-based vs. 1-based indexing in Footnote 2 (`arXiv:2012.06481v2`, lines 350–352)**: Under
   1-based `ℕ`, `{1/(n+2), n/(n+1) : n ≥ 1}` has no minimum or maximum and is order-isomorphic to `ℤ`,
   whereas under 0-based `ℕ` the `n = 0` term `0 / 1 = 0` introduces a least element
   ([`footnote2SetY_not_orderIso_int`](Papers/arxiv_2012_06481/ImpossibilityExamples.lean#L510-L516)).
@@ -225,8 +227,8 @@ These notes record the verified mathematical discrepancies between `arXiv:2012.0
   and establishes its order isomorphism with `ℤ`. Similarly,
   [`footnote2SetBoldYExact_min_max`](Papers/arxiv_2012_06481/ImpossibilityExamples.lean#L624-L643) attains exact minimum `0`
   and maximum `1` under 1-based indexing.
-- **Zero-indexed parity blocks in Section 4 proofs**: `arXiv:2012.06481v1` indexes utility streams
+- **Zero-indexed parity blocks in Section 4 proofs**: `arXiv:2012.06481v2` indexes utility streams
   by `n ≥ 1` and pairs `(2n - 1, 2n)` (resp. `(2(n!) + 1, 2(n!) + 2)`). In 0-based Lean `ℕ`, these
   appear as `(2n, 2n + 1)` and `(2(n+1)!, 2(n+1)! + 1)` without affecting any statement.
-- **Cross-reference typo in Table 2 (`arXiv:2012.06481v1`, line 968)**: Table 2 prints
+- **Cross-reference typo in Table 2 (`arXiv:2012.06481v2`, line 968)**: Table 2 prints
   `Theorem 4` on the `no subset of order type σ` row referring to Theorem 5.

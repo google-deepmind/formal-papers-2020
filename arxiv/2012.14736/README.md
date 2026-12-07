@@ -1,5 +1,7 @@
 # Present-Biased Optimization (`arXiv:2012.14736v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Fedor V. Fomin, Pierre Fraigniaud, and Petr A. Golovach, *"Present-Biased Optimization"* (`arXiv:2012.14736v1`, December 2020), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
@@ -22,7 +24,6 @@ Formalization in Lean 4 of Fedor V. Fomin, Pierre Fraigniaud, and Petr A. Golova
 
 | Module | Contents |
 | :--- | :--- |
-| [`Papers/arxiv-2012.14736.lean`](Papers/arxiv_2012_14736/) | Root module importing all formalization components. |
 | [`Defs.lean`](Papers/arxiv_2012_14736/Defs.lean) | Combinatorial optimization instances (`OptInstance`), upward-closed minimization (`MinimizationProblem`), downward-closed maximization (`MaximizationProblem`), present-biased costs (`biasedCost`, `maxBiasedCost`), and planning traces (`MinPlanTrace`, `MaxCompletionPlanTrace`). |
 | [`MinimizationBounds.lean`](Papers/arxiv_2012_14736/MinimizationBounds.lean) | Lemma 1 (`biased_step_weight_le`, `biased_step_cost_le`, `biased_step_weight_le_of_minimal`, `biased_step_cost_le_of_minimal`), Theorem 1 (`minPlan_cost_le_mul_steps`, `minPlan_cost_ratio_le_mul_steps`), and Theorem 3 (`consistent_minPlan_cost_le`, `consistent_minPlan_cost_ratio_le`). |
 | [`StaircaseSetCover.lean`](Papers/arxiv_2012_14736/StaircaseSetCover.lean) | Staircase set-cover instance $I_{SC}^{(n)}$ (`staircaseSetCover`), procrastination lower bound (`staircaseSetCover_procrastination`), and consistent-trace witness (`staircaseSetCover_consistent_trace_nonempty`). |

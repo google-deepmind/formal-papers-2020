@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Madieyna Diouf, "The gap $g_n$ between two
-   consecutive primes satisfies $g_n=O({p_n}^{2/3})$", arXiv:2004.10528,
-   https://arxiv.org/abs/2004.10528, DOI: https://doi.org/10.12988/ijcms.2020.91439. Public
+   consecutive primes satisfies $g_n=O({p_n}^{2/3})$", arXiv:2004.10528v2,
+   https://arxiv.org/abs/2004.10528v2, DOI: https://doi.org/10.12988/ijcms.2020.91439. Public
    domain dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/),
    provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -29,7 +29,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes Section 2 (and the Section 1 preview bounds (1)–(2)) of Madieyna Diouf,
 *The Gap $g_n$ Between Two Consecutive Primes Satisfies* $g_n = \mathcal{O}(p_n^{2/3})$
-(`arXiv:2004.10528`, *Int. J. Contemp. Math. Sci.*, Vol. 15, 2020, no. 3, 113–120), inside
+(`arXiv:2004.10528v2`, *Int. J. Contemp. Math. Sci.*, Vol. 15, 2020, no. 3, 113–120), inside
 `namespace Papers.arxiv_2004_10528`. Here $c_{n+1}'$ and $X_{n+1}'$ denote the source's
 $c_{n+1}$ and $X_{n+1}$ associated with $p_{n+1}$ in the pair $(p_n, p_{n+1})$ (specifically,
 `oddMulCount (nthPrime (n + 1)) (nthPrime n) (nthPrime (n + 1))` and
@@ -37,56 +37,57 @@ $c_{n+1}$ and $X_{n+1}$ associated with $p_{n+1}$ in the pair $(p_n, p_{n+1})$ (
 
 ## Main declarations
 
-- **Lemma 1** (`oddMulCount_right_le_left`, `prime_oddMulCount_right_le_left`): $c_q \le c_p$
+- **Lemma 2.1** (`oddMulCount_right_le_left`, `prime_oddMulCount_right_le_left`): $c_q \le c_p$
   for odd natural numbers $p < q$, and $c_{n+1}' \le c_n$ for odd consecutive primes (in Lean with
   standard axioms).
-- **Lemma 2** (`betaMul_sub_alphaMul_eq_modOffset_sub`, `prime_betaMul_sub_alphaMul_eq`):
+- **Lemma 2.2** (`betaMul_sub_alphaMul_eq_modOffset_sub`, `prime_betaMul_sub_alphaMul_eq`):
   $\beta q - \alpha p = X_p - X_q$ in $\mathbb{Z}$ (under standard Lean axioms).
-- **Corollary 2.1** (`betaMul_sub_alphaMul_lt`, `prime_betaMul_sub_alphaMul_lt`):
+- **Corollary 2.2.1** (`betaMul_sub_alphaMul_lt`, `prime_betaMul_sub_alphaMul_lt`):
   $\beta q - \alpha p < 2 p$ in $\mathbb{Z}$, together with positivity of $X_q$ when $q$ is prime
   (under standard Lean axioms).
-- **Corollary 2.2** (`betaMul_sub_alphaMul_eq_two_mul_iff`, `betaMul_sub_alphaMul_lt_of_count_lt`,
+- **Corollary 2.2.2** (`betaMul_sub_alphaMul_eq_two_mul_iff`, `betaMul_sub_alphaMul_lt_of_count_lt`,
   `prime_betaMul_sub_alphaMul_eq_of_gap_sq_lt`, `not_corollary2_2_odd_primes_three_seventeen`):
   exact equivalence $\beta q - \alpha p = 2 c_p (q - p) \iff c_q = c_p$, strict failure when
   $c_q < c_p$, unconditional validity when $g_n^2 < 8 p_n$, and the odd-prime counterexample
   $(p, q) = (3, 17)$ (under standard Lean axioms).
-- **Lemma 3** (`oddMulCount_lt_div_of_count_eq`, `oddMulCount_lt_div_of_gap_cube_lt`,
+- **Lemma 2.3** (`oddMulCount_lt_div_of_count_eq`, `oddMulCount_lt_div_of_gap_cube_lt`,
   `not_lemma3_odd_primes_three_seventeen`): conditional deduction of $c_p < p / (q - p)$ from
   $c_q = c_p$, unconditional deduction from $g_n^3 < 8 p_n^2$, and the counterexample $(3, 17)$
   (under standard Lean axioms).
-- **Lemma 4** (`odd_pair_gap_lt_two_sqrt`, `primeGap_lt_two_sqrt`):
+- **Lemma 2.4** (`odd_pair_gap_lt_two_sqrt`, `primeGap_lt_two_sqrt`):
   $g_n < 2 \sqrt{2 p_n (c_n + 1)}$ (unconditional under standard Lean axioms).
-- **Theorem 1** (`primeGap_cube_lt_of_oddMulCount_lt`, `primeGap_isBigO_nthPrime_two_thirds`):
-  conditional derivation of $g_n^3 < 16 p_n^2$ from Lemma 3, Lemma 4, and Bertrand's postulate (in
-  standard Lean axioms), and the unconditional asymptotic bound $g_n = \mathcal{O}(p_n^{2/3})$
+- **Theorem 2.1** (`primeGap_cube_lt_of_oddMulCount_lt`, `primeGap_isBigO_nthPrime_two_thirds`):
+  conditional derivation of $g_n^3 < 16 p_n^2$ from Lemma 2.3, Lemma 2.4, and Bertrand's postulate
+  (in standard Lean axioms), and the unconditional asymptotic bound $g_n = \mathcal{O}(p_n^{2/3})$
   proved via `PaperLib.Nat.cullyHugill_dudek_exists_prime_Ioc_two_thirds` (using the allowlisted
   `PaperLib.Chebyshev.cullyHugill_dudek_theta_lt_add_two_thirds` pillar in `PaperLib`).
 
 ## Source correspondence
 
 - `main.tex`, Section 1, eqs. (1)–(2), and Section 2, eqs. (11)–(49):
-  - Lemma 1 (Lemma 2.1), eqs. (11)–(17): `oddMulCount_right_le_left`,
+  - Lemma 2.1, eqs. (11)–(17): `oddMulCount_right_le_left`,
     `prime_oddMulCount_right_le_left`.
-  - Lemma 2 (Lemma 2.2), eq. (20): `betaMul_sub_alphaMul_eq_modOffset_sub`,
+  - Lemma 2.2, eq. (20): `betaMul_sub_alphaMul_eq_modOffset_sub`,
     `prime_betaMul_sub_alphaMul_eq`.
-  - Corollary 2.1 (Corollary 2.2.1), eqs. (21)–(24): `modOffset_right_pos_of_prime`,
+  - Corollary 2.2.1, eqs. (21)–(24): `modOffset_right_pos_of_prime`,
     `betaMul_sub_alphaMul_lt`, `prime_betaMul_sub_alphaMul_lt`.
-  - Corollary 2.2 (Corollary 2.2.2), eqs. (25)–(31): `betaMul_sub_alphaMul_eq_two_mul_iff`,
+  - Corollary 2.2.2, eqs. (25)–(31): `betaMul_sub_alphaMul_eq_two_mul_iff`,
     `betaMul_sub_alphaMul_lt_of_count_lt`, `prime_betaMul_sub_alphaMul_eq_of_gap_sq_lt`,
     `not_corollary2_2_odd_primes_three_seventeen`.
-  - Lemma 3 (Lemma 2.3), eqs. (2) and (32)–(35): `oddMulCount_lt_div_of_count_eq`,
+  - Lemma 2.3, eqs. (2) and (32)–(35): `oddMulCount_lt_div_of_count_eq`,
     `oddMulCount_lt_div_of_gap_cube_lt`, `not_lemma3_odd_primes_three_seventeen`.
-  - Lemma 4 (Lemma 2.4), eqs. (1) and (36)–(44): `odd_pair_gap_lt_two_sqrt`, `primeGap_lt_two_sqrt`.
-  - Theorem 1 (Theorem 2.1), eqs. (45)–(49): `primeGap_lt_nthPrime`,
+  - Lemma 2.4, eqs. (1) and (36)–(44): `odd_pair_gap_lt_two_sqrt`, `primeGap_lt_two_sqrt`.
+  - Theorem 2.1, eqs. (45)–(49): `primeGap_lt_nthPrime`,
     `primeGap_cube_lt_of_oddMulCount_lt`, `primeGap_isBigO_nthPrime_two_thirds`.
 
 ## Formalization Notes
 
-See `README.md#formalization-notes` for details on the deduction in Corollary 2.2 (lines
-185–210) when $c_{n+1}' < c_n$, and the downstream conditional status of Lemma 3 and equation (48).
+See `README.md#formalization-notes` for details on the deduction in Corollary 2.2.2 (lines
+185–210) when $c_{n+1}' < c_n$, and the downstream conditional status of Lemma 2.3 and
+equation (48).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2004_10528
 

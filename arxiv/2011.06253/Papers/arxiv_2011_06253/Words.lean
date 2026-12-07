@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: A. N. Trahtman, "Precise estimation on the
-   order of local testability of deterministic finite automaton", arXiv:2011.06253,
+   order of local testability of deterministic finite automaton", arXiv:2011.06253v1,
    https://arxiv.org/abs/2011.06253. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import Mathlib.Data.List.TakeDrop
 
 This module contains the word-combinatorial and algebraic definitions from Section 2 of
 A. N. Trahtman, *"Precise estimation on the order of local testability of deterministic finite
-automaton"* (`arXiv:2011.06253`, LNCS 1436, 1998):
+automaton"* (`arXiv:2011.06253v1`, LNCS 1436, 1998):
 
 * Conversions between `FreeSemigroup α` and nonempty `List α` (`freeWordToList`, `freeWordOfList`).
 * Prefix `wordPrefix`, suffix `wordSuffix`, factor sets `wordFactors`, and `k`-local equivalence
@@ -634,7 +634,8 @@ theorem satisfiesBeta_iff {k : ℕ} {S : Type*} [Semigroup S] :
   rfl
 
 /-- Helper evaluating `x y x = x y x y x` for `k ≥ 2`, or `y = y * y` for `k = 1`.
-This is the `α_k` identity used as a hypothesis in Lemmas 3.7, 3.8, and 4.1. -/
+This is the `α_k` identity used as a hypothesis in compiled Lemmas 3.8, 3.9 (source labels
+`3.7`, `3.8`), and 4.1. -/
 def SatisfiesXYX (k : ℕ) (S : Type*) [Semigroup S] : Prop :=
   match k with
   | 0 => True

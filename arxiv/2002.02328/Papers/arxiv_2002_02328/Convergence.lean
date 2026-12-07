@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mathieu Chalvidal, Emilie Chouzenoux,
    "Block Distributed Majorize-Minimize Memory Gradient Algorithm and its application to 3D
-   image restoration", arXiv:2002.02328 (v1), https://arxiv.org/abs/2002.02328v1. Original paper
+   image restoration", arXiv:2002.02328 (v2), https://arxiv.org/abs/2002.02328v2. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 
 This module formalizes the asynchronous Lyapunov decrease analysis and global finite-length
 Kurdyka–Łojasiewicz (`KL`) convergence theory of the Block Distributed Majorize-Minimize Memory
-Gradient (`BD3MG`) algorithm of Chalvidal and Chouzenoux (`arXiv:2002.02328v1`) under standard
+Gradient (`BD3MG`) algorithm of Chalvidal and Chouzenoux (`arXiv:2002.02328v2`) under standard
 Lean axioms.
 
 ## Main declarations

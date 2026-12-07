@@ -31,7 +31,7 @@ Formalizes Section 1.1 (`def:dasExtraction`, `eq:basis_expansion`) and Section 2
    `NURBS.clampedBasisClosed`, proving closed-interval $C^1$ regularity, linear independence,
    and Piegl–Tiller endpoint derivative formulas (`eq:C1-end`).
 
-## Source correspondence (`arXiv:2012.03229v2`)
+## Source correspondence (`arXiv:2012.03229v1`)
 
 * Section 1.1 (`introduction.tex:70-96`): `basisExpansion`,
   `IsDtaMatrix`, `dtaExtraction_properties`.

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Attila Joó, "Greedoids from flames",
-   arXiv:2008.09107 (v1), https://arxiv.org/abs/2008.09107v1. Original paper copyright (c) 2020
+   arXiv:2008.09107 (v3), https://arxiv.org/abs/2008.09107v3. Original paper copyright (c) 2020
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -23,7 +23,7 @@ import Mathlib.Data.Finset.Max
 # Core Definitions for Greedoids from Flames
 
 Shared definitions, contraction auxiliary types, and complete API lemmas for the formalization
-of Attila Joó's paper *Greedoids from flames* (`arXiv:2008.09107v1`).
+of Attila Joó's paper *Greedoids from flames* (`arXiv:2008.09107v3`).
 
 All digraph definitions extend the canonical `TauCeti.ArrowSubgraph`, `TauCeti.Assignment`,
 `TauCeti.Flow`, `PaperLib.Combinatorics.Network.Flame`, and `Greedoid.IsGreedoid` carriers.
@@ -43,7 +43,7 @@ All digraph definitions extend the canonical `TauCeti.ArrowSubgraph`, `TauCeti.A
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2008.09107v1`):
+Corresponds to `main.tex` (`arXiv:2008.09107v3`):
 * Section 2 (`Notation`): `Greedoid.IsGreedoid`, `TauCeti.ArrowSubgraph.IsFlame`,
   `TauCeti.ArrowSubgraph.localGammoid` (imported from upstream carriers).
 * Section 3 (`The flame greedoid of a rooted digraph`): `ContractHom` (auxiliary digraph

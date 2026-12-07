@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mingwang Zhao, "Analytical Expression and
-   Deconstruction of the Volume of the Controllability Ellipsoid", arXiv:2004.05528 (v1),
+   Deconstruction of the Volume of the Controllability Ellipsoid", arXiv:2004.05528 (v2),
    https://arxiv.org/abs/2004.05528. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 /-!
 # Deconstruction of the Controllability Ellipsoid: Shape Factors and Circumscribed Boxes
 
-This module formalizes Section 3 (Eqs. (22)–(26), subsections 3.1–3.4) of `arXiv:2004.05528v1`
+This module formalizes Section 3 (Eqs. (22)–(26), subsections 3.1–3.4) of `arXiv:2004.05528v2`
 (`paper02v2.tex`), analyzing the geometric and spectral meaning of the deconstructed volume
 factors $F_1$, $F_{1, i, j}$, and $F_{2, i}$:
 
@@ -60,7 +60,7 @@ factors $F_1$, $F_{1, i, j}$, and $F_{2, i}$:
 
 ## Source correspondence
 
-* `paper02v2.tex` (`arXiv:2004.05528v1`):
+* `paper02v2.tex` (`arXiv:2004.05528v2`):
   - Eqs. (22), (26) -> `ellipsoidShapeFactor_eq_prod_sectionShapeFactor2D`,
     `sectionShapeFactor2D_lt_one`, `sectionShapeFactor2D_strictMono_right`
   - Eq. (23) -> `infiniteControllabilityGramian_diagonal_diag_eq_sq`,

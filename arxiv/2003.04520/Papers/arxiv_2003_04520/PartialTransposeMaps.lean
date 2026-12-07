@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yongtao Li, "Extensions of some matrix
    inequalities related to trace and partial traces", arXiv:2003.04520,
-   https://arxiv.org/abs/2003.04520v2, DOI: https://doi.org/10.1016/j.laa.2022.01.006. Original
+   https://arxiv.org/abs/2003.04520v3, DOI: https://doi.org/10.1016/j.laa.2022.01.006. Original
    paper copyright (c) 2022 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import TauCeti.Analysis.Matrix.PosSemidef.Determinant
 # Positive Matrix Maps, Choi's Partial-Transpose Lemma, and Ando's Inequality
 
 Formalization of the first part of Section 4 of Yongtao Li, *Extensions of some matrix
-inequalities related to trace and partial traces* (`arXiv:2003.04520v2`,
+inequalities related to trace and partial traces* (`arXiv:2003.04520v3`,
 `main.tex`, lines 730–916): map positivity/copositivity/PPT
 hierarchy, complete positivity of `tr` and `det`, Choi's partial-transpose bounds, $\Phi_1^\pm$
 and $\Phi_2^\pm$ and their commutation, Ando's and Li–Liu–Huang's inequalities, and Bell-state

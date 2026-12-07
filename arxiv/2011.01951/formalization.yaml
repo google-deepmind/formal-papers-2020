@@ -25,6 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2011.01951"
     source_category: "arxiv"
     arxiv: "2011.01951"
+    arxiv_version: "v2"
     submitted_date: "2020-11-03"
     updated_date: "2021-08-21"
     doi: "10.22331/q-2021-08-27-530"

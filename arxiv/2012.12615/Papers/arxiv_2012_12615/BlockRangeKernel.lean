@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jon Cockayne, Ilse C. F. Ipsen, Chris J.
    Oates, Tim W. Reid, "Probabilistic Iterative Methods for Linear Systems", arXiv:2012.12615
-   (v1), https://arxiv.org/abs/2012.12615v1. Original paper copyright (c) 2020 the author(s),
+   (v1), https://arxiv.org/abs/2012.12615v2. Original paper copyright (c) 2020 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
    mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
@@ -23,7 +23,7 @@ import Mathlib.Tactic.FinCases
 
 This module formalizes the nonsingular matrix range-and-kernel invariance lemmas and the
 block-partitioned matrix algebra (`partitionCols`, `partitionDiag`, `partitionRows`) underlying
-Appendix A of Cockayne, Ipsen, Oates, and Reid (`arXiv:2012.12615v1`,
+Appendix A of Cockayne, Ipsen, Oates, and Reid (`arXiv:2012.12615v2`,
 `supplement_text.tex`, lines 8–26), proved under standard Lean
 axioms:
 
@@ -67,7 +67,7 @@ axioms:
 
 ## Source correspondence
 
-- `supplement_text.tex` (`arXiv:2012.12615v1`, Appendix A
+- `supplement_text.tex` (`arXiv:2012.12615v2`, Appendix A
   , lines 8–26):
   -  (`supplement_text.tex:8–11`):
     `ker_mulVecLin_mul_of_isUnit`, `range_mulVecLin_mul_of_isUnit`.
@@ -82,7 +82,7 @@ axioms:
 ## Statement Notes
 
 - **Statement note in  (`supplement_text.tex:13–26` in
-  `arXiv:2012.12615v1`)**:
+  `arXiv:2012.12615v2`)**:
   The lemma states for partitioned nonsingular matrices
   $\mathbf{Y} = \begin{bmatrix} \mathbf{Y}_1 & \mathbf{Y}_2 \end{bmatrix}$ and
   $\mathbf{W} = \begin{bmatrix} \mathbf{W}_1^\top \\ \mathbf{W}_2^\top \end{bmatrix}$ and diagonal

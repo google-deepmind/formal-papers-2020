@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 David Conlon, Cosmin Pohoata, and Dmitriy Zakharov, "Random multilinear maps and the Erdős box
-problem", arXiv:2011.09024 (v3), https://arxiv.org/abs/2011.09024. Original paper copyright (c)
+problem", arXiv:2011.09024 (v2), https://arxiv.org/abs/2011.09024. Original paper copyright (c)
 2020 D. Conlon, C. Pohoata, and D. Zakharov, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,12 +27,12 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.Ring
 
 /-!
-# Affine Hull Invariance and Affine Line Counting (`arXiv:2011.09024v3`)
+# Affine Hull Invariance and Affine Line Counting (`arXiv:2011.09024v2`)
 
 This module formalizes the multilinearity invariance across affine hulls of box corners and the
 uniqueness and cardinality properties of affine lines over vector spaces used in David Conlon,
 Cosmin Pohoata, and Dmitriy Zakharov, *Random multilinear maps and the Erdős box problem*
-(`pohoata2021_v3.tex`, `arXiv:2011.09024v3`), proved under
+(`pohoata2021_v3.tex`, `arXiv:2011.09024v2`), proved under
 standard Lean axioms:
 
 1. **Affine hull invariance of multilinear forms**:

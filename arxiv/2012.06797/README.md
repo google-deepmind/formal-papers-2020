@@ -1,5 +1,7 @@
 # A General Approach to Nonautonomous Shadowing for Nonlinear Dynamics
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Authors**: Lucas Backes, Davor Dragičević
 - **Source**: `arXiv:2012.06797v1` (submitted 2020-12-12; published in *Bulletin des Sciences Mathématiques*, DOI `10.1016/j.bulsci.2021.102996`)
 - **Namespace / Module Root**: `Papers.arxiv_2012_06797` ([`Papers/arxiv_2012_06797.lean`](Papers/arxiv_2012_06797/))

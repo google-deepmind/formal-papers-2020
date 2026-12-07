@@ -1,5 +1,7 @@
 # Paths in Tournaments: A Simple Proof of Rosenfeld's Conjecture (`arXiv:2011.14394v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Charbel Bou Hanna, *"Paths in tournaments, a simple proof of Rosenfeld's
 Conjecture"* (`arXiv:2011.14394v1`, 2020), establishing Rosenfeld's Conjecture (originally proved
 by Havet and Thomassé in 2000) via the paper's simplified inductive proof: every finite

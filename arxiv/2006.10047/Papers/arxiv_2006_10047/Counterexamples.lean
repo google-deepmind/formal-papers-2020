@@ -1,6 +1,6 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Rui Xiong, "A bijection proof of the Capelli's identity", arXiv:2006.10047 (v1),
+Rui Xiong, "A bijection proof of the Capelli's identity", arXiv:2006.10047 (v2),
 https://arxiv.org/abs/2006.10047. Original paper copyright (c) 2020 Rui Xiong, licensed under
 CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -14,7 +14,7 @@ public import Papers.arxiv_2006_10047.CayleyIdentity
 /-! # Source Discrepancy Counterexamples and Concrete Joint Witnesses
 
 This module serves two verification roles for the formalization of Rui Xiong, *A bijection proof of
-the Capelli's identity* (`arXiv:2006.10047v1`):
+the Capelli's identity* (`arXiv:2006.10047v2`):
 
 1. **Shared-Carrier Disproofs of Preprint Typos & Non-Identities**:
    - `not_capelli_cauchy_binet_literal_n_sub_i` and `not_capelli_cauchy_binet_literal_n_sub_m`:
@@ -201,7 +201,7 @@ theorem not_turnbull_literal_parenthesis_rhs :
   rw [hevX] at heval
   exact zero_ne_one heval
 
-/-- **Verification of Section 5 Fiberwise Non-Identity** (`arXiv:2006.10047v1`, lines 358--359):
+/-- **Verification of Section 5 Fiberwise Non-Identity** (`arXiv:2006.10047v2`, lines 358--359):
 for Turnbull's configuration operators $\Sigma(\sigma, \varphi, m)$, the fiberwise step identity
 $(-1)^\sigma \Sigma(\sigma, \varphi, m + 1) =
 \sum_{\Lambda^m(\sigma', \varphi') = (\sigma, \varphi)}

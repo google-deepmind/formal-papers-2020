@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Quanling Deng, Victor M. Calo, "A boundary
    penalization technique to remove outliers from isogeometric analysis on tensor-product
-   meshes", arXiv:2010.08159 (v1), https://arxiv.org/abs/2010.08159v1, DOI:
+   meshes", arXiv:2010.08159 (v2), https://arxiv.org/abs/2010.08159v2, DOI:
    https://doi.org/10.1016/j.cma.2021.113907. Original paper copyright (c) 2020 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -25,7 +25,7 @@ eigenmodes, canonical uniform open B-spline Galerkin spaces and stiffness/mass m
 discrete-correction boundary-penalized bilinear forms in 1D and 2D, multidimensional
 Kronecker-product discrete operators, and spectral error and condition-number metrics from
 Quanling Deng and Victor M. Calo, *"A boundary penalization technique to remove outliers from
-isogeometric analysis on tensor-product meshes"* (`arXiv:2010.08159v1`).
+isogeometric analysis on tensor-product meshes"* (`arXiv:2010.08159v2`).
 
 Generalized matrix eigenproblems reuse `FiniteElement.IsGeneralizedEigenpair` and prolongation
 condensations reuse `FiniteElement.congruenceMatrix` from
@@ -66,7 +66,7 @@ condensations reuse `FiniteElement.congruenceMatrix` from
 
 ## Source correspondence
 
-* `or4IGArev.tex` (`arXiv:2010.08159v1`):
+* `or4IGArev.tex` (`arXiv:2010.08159v2`):
   * Section 2.
   * Section 3.
   * Section 4.

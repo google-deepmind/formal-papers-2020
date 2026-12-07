@@ -3,8 +3,8 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yikun Mei, Zhen Gao, Yongpeng Wu, Wei Chen,
    Jun Zhang, Derrick Wing Kwan Ng, Marco Di Renzo, "Compressive Sensing Based Joint Activity
-   and Data Detection for Grant-Free Massive IoT Access", arXiv:2011.07928 (v1),
-   https://arxiv.org/abs/2011.07928v1. Public domain dedication under CC0 1.0
+   and Data Detection for Grant-Free Massive IoT Access", arXiv:2011.07928 (v3),
+   https://arxiv.org/abs/2011.07928v3. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
    Lean 4; no endorsement by the original authors is implied. See
@@ -30,7 +30,7 @@ Formalization under standard Lean axioms of the standard complex Gaussian measur
 state-evolution (SE) recursion and variance contraction, Monte Carlo SE recursions for OAMP-MMV-SSL
 and OAMP-MMV-ASL, per-iteration computational complexity formulas, and activity-detection,
 bit-error-rate, and mean-square-error metrics from Mei, Gao, Wu, Chen, Zhang, Ng, and Di Renzo
-(`arXiv:2011.07928v1`).
+(`arXiv:2011.07928v3`).
 
 ## Main declarations
 
@@ -53,7 +53,7 @@ bit-error-rate, and mean-square-error metrics from Mei, Gao, Wu, Chen, Zhang, Ng
 
 ## Source correspondence & errata
 
-- `massive_access_v4.tex` (`arXiv:2011.07928v1`): Section IV-A
+- `massive_access_v4.tex` (`arXiv:2011.07928v3`): Section IV-A
   (, Eqs. (41a)–(43b), Algorithm 4), Section IV-B (, Table I
   ), and Section V (, Eqs. (44)–(45)). Initial sparsity ratios in
   `seMcSslInit` and `seMcAslInit` use `phaseTransitionInit` (Eq. (23); see

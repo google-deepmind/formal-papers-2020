@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yihong Wu, Jiaming Xu, Sophie H. Yu,
-   "Testing correlation of unlabeled random graphs", arXiv:2008.10097 (v4),
-   https://arxiv.org/abs/2008.10097v4, DOI: https://doi.org/10.1214/22-aap1786. Original paper
+   "Testing correlation of unlabeled random graphs", arXiv:2008.10097 (v2),
+   https://arxiv.org/abs/2008.10097v2, DOI: https://doi.org/10.1214/22-aap1786. Original paper
    copyright (c) 2023 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,10 +25,10 @@ import Papers.arxiv_2008_10097.SparseImpossibility
 import Papers.arxiv_2008_10097.UnconditionalSecondMoment
 
 /-!
-# Main Theorems and Paper-Wide Summary (`arXiv:2008.10097v4`)
+# Main Theorems and Paper-Wide Summary (`arXiv:2008.10097v2`)
 
 This module collects and recalls the main results of *Testing Correlation of Unlabeled Random
-Graphs* (Yihong Wu, Jiaming Xu, Sophie H. Yu, `arXiv:2008.10097v4`, DOI:
+Graphs* (Yihong Wu, Jiaming Xu, Sophie H. Yu, `arXiv:2008.10097v2`, DOI:
 `10.1214/22-aap1786`), covering both the labeled reformulation and
 the unlabeled observation model:
 
@@ -59,7 +59,7 @@ the unlabeled observation model:
 
 ## Formalization Notes
 
-- In `main.tex` line 4682 (`arXiv:2008.10097v4`), Lemma
+- In `main.tex` line 4682 (`arXiv:2008.10097v2`), Lemma
    states `P((A, B, π) ∈ ℰ) = 1 - o(1 / n ^ 3)` under
   `n p s ^ 2 ≤ 1 - ω(n ^ (-1/3))`. As shown in `exists_sparse_er_params_not_littleO_inv_cube`
   (`SparseConditioning.lean`), taking `p_n = 50 / n`, `s_n = 1 / 10` yields `n p_n s_n ^ 2 = 1 / 2`

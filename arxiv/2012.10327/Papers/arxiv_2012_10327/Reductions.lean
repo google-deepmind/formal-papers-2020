@@ -50,7 +50,7 @@ a joint numerical range constraint* (`arXiv:2012.10327`), under standard Lean ax
 None.
 -/
 
-@[expose] public section
+public section
 
 open Set Matrix
 open scoped MatrixOrder
@@ -187,6 +187,7 @@ theorem gtrs_optEReal_eq {n : Type*} [Fintype n]
 
 /-- Objective function of the Double Well Potential problem `(DWP)`:
 `(1/2) * ((1/2) * ‖WithLp.toLp 2 (B *ᵥ x - c)‖ ^ 2 - d) ^ 2 + (1/2) * (x ⬝ᵥ A *ᵥ x) - u ⬝ᵥ x`. -/
+@[expose]
 noncomputable def dwpObj {k n : Type*} [Fintype k] [Fintype n]
     (B : Matrix k n ℝ) (c : k → ℝ) (d : ℝ) (A : Matrix n n ℝ) (u : n → ℝ)
     (x : n → ℝ) : ℝ :=

@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2006.08395"
-  description: "Lean 4 formalization of \"An *R-based perspective on solving ordinary differential equations\" (arXiv:2006.08395v2)."
+  description: "Lean 4 formalization of \"An *R-based perspective on solving ordinary differential equations\" (arXiv:2006.08395v3)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2006.08395"
     source_category: "arxiv"
     arxiv: "2006.08395"
-    arxiv_version: "v2"
+    arxiv_version: "v3"
     submitted_date: "2020-06-15"
     updated_date: "2021-11-29"
     note: "Compiled source mycitations.tex is arXiv:2006.08395v2 (revised from v1, \"A novel *R-based perspective on solving ordinary differential equations\")."

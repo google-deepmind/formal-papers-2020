@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yihong Wu, Jiaming Xu, Sophie H. Yu,
-   "Testing correlation of unlabeled random graphs", arXiv:2008.10097 (v4),
-   https://arxiv.org/abs/2008.10097v4, DOI: https://doi.org/10.1214/22-aap1786. Original paper
+   "Testing correlation of unlabeled random graphs", arXiv:2008.10097 (v2),
+   https://arxiv.org/abs/2008.10097v2, DOI: https://doi.org/10.1214/22-aap1786. Original paper
    copyright (c) 2023 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.Tactic.Ring
 # Enumeration of Orbit Forests and Orbit Pseudoforests (`thm:jk`)
 
 This module formalizes Sections 5.3 and 5.4 of *Testing Correlation of Unlabeled Random Graphs*
-(Wu, Xu, Yu, `arXiv:2008.10097v4`), proving Lemma `lmm:counting_pseudoforests` and the
+(Wu, Xu, Yu, `arXiv:2008.10097v2`), proving Lemma `lmm:counting_pseudoforests` and the
 generating-function upper bounds for orbit forests (`eq:jk-forest`) and orbit pseudoforests
 (**Theorem `thm:jk`**, `eq:jk`):
 
@@ -55,7 +55,7 @@ Source file: `main.tex`:
 
 ## Formalization notes
 
-- In `main.tex` line 7437 (`arXiv:2008.10097v4`), the inline proof
+- In `main.tex` line 7437 (`arXiv:2008.10097v2`), the inline proof
   expression prints `2 t a_t + t b_t + 2 t d_t + 4 t d_t` for `2 t a_t + t b_t + 2 t c_t + 4 t d_t`
   (immediately written as `2 t c_t` in the displayed multinomial sum at lines 7438–7442).
 -/

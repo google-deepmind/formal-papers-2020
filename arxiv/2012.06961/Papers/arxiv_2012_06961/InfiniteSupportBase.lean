@@ -45,9 +45,8 @@ infinite-support stationary distribution `infSuppMeasure`, the history concatena
 
 ## Source correspondence
 
-Supports Section 3.2 (Proposition `\ref{prop:infinitesupportlower}`), Section 4.1
-(Theorem `\ref{newlowertheorem}`), and Section 5.1 (Proposition `\ref{worstCase}`,
-Theorem `\ref{lowertheorem}`) of `arXiv:2012.06961`.
+Supports Section 3.2 (Proposition 2), Section 4.1 (Theorem 2), and Section 5.1
+(Proposition 3, Theorem 4) of `arXiv:2012.06961`.
 -/
 
 public section

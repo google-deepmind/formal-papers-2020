@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Saulo Queiroz, João P. Vilela, Edmundo
-   Monteiro, "Is FFT Fast Enough for Beyond-5G Communications?", arXiv:2012.07497 (v1),
-   https://arxiv.org/abs/2012.07497v1, DOI: https://doi.org/10.1109/ACCESS.2022.3210519. Original
+   Monteiro, "Is FFT Fast Enough for Beyond-5G Communications?", arXiv:2012.07497 (v4),
+   https://arxiv.org/abs/2012.07497v4, DOI: https://doi.org/10.1109/ACCESS.2022.3210519. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Analysis.Asymptotics.Lemmas
 
 Complete formalization under standard Lean axioms of Subsections III-A, III-B, and III-C
 of Queiroz, Vilela, and Monteiro, *Is FFT Fast Enough for Beyond 5G Communications? A
-Throughput-Complexity Analysis for OFDM Signals* (`arXiv:2012.07497v1`):
+Throughput-Complexity Analysis for OFDM Signals* (`arXiv:2012.07497v4`):
 
 1. **Vector OFDM block structure and normalization**: equivalence between flat length-$(L M)$
    symbols and $L$ vector blocks of length $M$ via `finProdFinEquiv`, `ZMod.blockSlice`, and
@@ -60,7 +60,7 @@ Throughput-Complexity Analysis for OFDM Signals* (`arXiv:2012.07497v1`):
 
 ## Source correspondence
 
-* `pdft.tex` (`arXiv:2012.07497v1`, Subsections III-A--III-C):
+* `pdft.tex` (`arXiv:2012.07497v4`, Subsections III-A--III-C):
   - Subsections III-A & III-B (--,
     lines 687--747): `blockSlice_natCast_eq_finProdFinEquiv`,
     `blockSlice_blockUnnormalizedIDFT_eq_sum_fin`, `blockSlice_blockIDFT_eq_inv_smul_sum_fin`,

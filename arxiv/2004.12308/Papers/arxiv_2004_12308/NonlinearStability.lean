@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zhenzhen Lu, Yongguang Yu, YangQuan Chen,
    Guojian Ren, Conghui Xu, Shuhui Wang, Zhe Yin, "A fractional-order SEIHDR model for COVID-19
-   with inter-city networked coupling effects", arXiv:2004.12308 (v1),
+   with inter-city networked coupling effects", arXiv:2004.12308 (v3),
    https://arxiv.org/abs/2004.12308. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -58,7 +58,7 @@ $0 < \alpha \le 1$, as well as along pointwise Caputo-differentiable trajectorie
 
 ## Source correspondence
 
-* `ND_luzhenzhen-submitted_version.tex` (`arXiv:2004.12308v1`):
+* `ND_luzhenzhen-submitted_version.tex` (`arXiv:2004.12308v3`):
   - Section 3.2, Theorem 3.3 (lines 271–295): `seihdr_infectedEIH_tendsto_zero_of_S_le`,
     `seihdr_dfe_neighborhood_infectedEIH_stability`, and `_caputo` variants.
   - Section 3.2, Remark 3.1 (lines 296–298): `seihdr_isolatedCity_infectedEIH_stability`,

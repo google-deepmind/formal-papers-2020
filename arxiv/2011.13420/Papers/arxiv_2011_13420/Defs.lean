@@ -30,13 +30,12 @@ Koenig, and Tang, *Hybrid quantum-classical algorithms for approximate graph col
 
 - Primitive $k$-th root of unity `omega` and `omegaPow`, generalized Pauli operators `pauliX`
   and `pauliZ`, $X$-eigenbasis `phiVec` and `plusVec`, and diagonal mixer unitary `mixerB`
-  (`eq:Deltadef`, `main.tex:465`).
-- Two-qudit projectors `pairProj` and `liftPairProj` (`eq:Pibprojectordef`, `main.tex:437`),
-  Fourier expansion (`eq:ftpiuvb`, `main.tex:801`), general cost Hamiltonians `costHamiltonian`
-  (`eq:costfunctionhamiltonian`, `main.tex:433`), and MAX-$k$-CUT Hamiltonian
-  `maxKCutHamiltonian` (`eq:jijbeq`, `main.tex:443`).
-- Level-$p$ QAOA unitary `qaoaUnitary`, ansatz state `qaoaState` (`eq:psigammaqaoa`,
-  `main.tex:456`), expected energy `qaoaEnergy`, attained maximum `maxQaoaEnergy`, and
+  (`main.tex:465`).
+- Two-qudit projectors `pairProj` and `liftPairProj` (`main.tex:437`), Fourier expansion
+  (`main.tex:801`), general cost Hamiltonians `costHamiltonian` (`main.tex:433`), and
+  MAX-$k$-CUT Hamiltonian `maxKCutHamiltonian` (`main.tex:443`).
+- Level-$p$ QAOA unitary `qaoaUnitary`, ansatz state `qaoaState` (`main.tex:456`),
+  expected energy `qaoaEnergy`, attained maximum `maxQaoaEnergy`, and
   approximation ratio `qaoaApproxRatio` (`\alpha_p^{\mathrm{MC}_k}(G)`, `main.tex:531`).
 -/
 
@@ -232,7 +231,7 @@ theorem pauliZ_pow {k : ℕ} [NeZero k] (r : ℕ) :
 noncomputable def plusVec (k : ℕ) : ZMod k → ℂ :=
   fun _ ↦ ((Real.sqrt (k : ℝ) : ℂ))⁻¹
 
-/-- The $X$-eigenbasis state `|φ_a⟩ = Z^a |+⟩` (`eq:Deltadef`, `main.tex:465`). -/
+/-- The $X$-eigenbasis state `|φ_a⟩ = Z^a |+⟩` (`main.tex:465`). -/
 noncomputable def phiVec (k : ℕ) (a : ZMod k) : ZMod k → ℂ :=
   fun c ↦ omegaPow k (a * c) * ((Real.sqrt (k : ℝ) : ℂ))⁻¹
 
@@ -348,7 +347,7 @@ theorem sum_outer_phiVec {k : ℕ} [NeZero k] :
 /-! ### Mixer Unitary and Two-Qudit Projectors -/
 
 /-- The single-qudit QAOA mixer unitary `B(β) = ∑_{a ∈ ZMod k} e^{i β_a} |φ_a⟩⟨φ_a|`
-(`eq:Deltadef`, `main.tex:465`). -/
+(`main.tex:465`). -/
 noncomputable def mixerB (k : ℕ) [NeZero k] (β : ZMod k → ℝ) : Matrix (ZMod k) (ZMod k) ℂ :=
   ∑ a : ZMod k, Complex.exp (I * (β a : ℂ)) •
     Matrix.of (fun r c ↦ phiVec k a r * star (phiVec k a c))
@@ -482,7 +481,7 @@ theorem commute_mixerB_pauliX {k : ℕ} [NeZero k] (β : ZMod k → ℝ) :
   rw [hbasis a]
 
 /-- Two-qudit diagonal projector `\Pi(b) = ∑_a |a, a+b⟩⟨a, a+b|` on `ℂ^k ⊗ ℂ^k`
-(`eq:Pibprojectordef`, `main.tex:437`). -/
+(`main.tex:437`). -/
 def pairProj (k : ℕ) (b : ZMod k) : Matrix (ZMod k × ZMod k) (ZMod k × ZMod k) ℂ :=
   Matrix.diagonal fun p ↦ by classical exact if p.2 = p.1 + b then 1 else 0
 
@@ -600,7 +599,7 @@ noncomputable def liftPauliZPow (n k : ℕ) (u : Fin n) (a : ZMod k) :
   Matrix.diagonal fun x ↦ omegaPow k (a * x u)
 
 /-- Fourier expansion `\Pi_{u,v}(b) = (1/k) ∑_{a ∈ ZMod k} ω^{ab} Z_u^a Z_v^{-a}`
-(`eq:ftpiuvb`, `main.tex:801`). -/
+(`main.tex:801`). -/
 theorem liftPairProj_eq_fourier {n k : ℕ} [NeZero k] (u v : Fin n) (b : ZMod k) :
     liftPairProj n k u v b =
       ((k : ℂ)⁻¹) • ∑ a : ZMod k, omegaPow k (a * b) •
@@ -636,8 +635,7 @@ theorem liftPairProj_eq_fourier {n k : ℕ} [NeZero k] (u v : Fin n) (b : ZMod k
 /-! ### Cost Hamiltonians and Level-$p$ QAOA -/
 
 /-- General $2$-local cost function Hamiltonian
-`C = ∑_{i < j} ∑_{b ∈ ZMod k} J_{i,j}(b) \Pi_{i,j}(b)` (`eq:costfunctionhamiltonian`,
-`main.tex:433`). -/
+`C = ∑_{i < j} ∑_{b ∈ ZMod k} J_{i,j}(b) \Pi_{i,j}(b)` (`main.tex:433`). -/
 def costHamiltonian {n k : ℕ} [NeZero k] (J : Fin n → Fin n → ZMod k → ℝ) :
     Matrix (Fin n → ZMod k) (Fin n → ZMod k) ℂ :=
   ∑ i : Fin n, ∑ j : Fin n, if i < j then
@@ -715,12 +713,12 @@ theorem commute_costHamiltonian_pauliXPow {n k : ℕ} [NeZero k]
     simp [hprod]
 
 /-- MAX-$k$-CUT couplings `J_{i,j}(b) = 1 - δ_{b,0}` for `(i,j) ∈ E`, else `0`
-(`eq:jijbeq`, `main.tex:443`). -/
+(`main.tex:443`). -/
 noncomputable def maxKCutCouplings {n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ) :
     Fin n → Fin n → ZMod k → ℝ :=
   fun i j b ↦ by classical exact if G.Adj i j ∧ b ≠ 0 then 1 else 0
 
-/-- MAX-$k$-CUT cost Hamiltonian `C(G)` (`eq:costfunctionhamiltonian`, `eq:jijbeq`). -/
+/-- MAX-$k$-CUT cost Hamiltonian `C(G)` (`main.tex:433, 443`). -/
 noncomputable def maxKCutHamiltonian {n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ) [NeZero k] :
     Matrix (Fin n → ZMod k) (Fin n → ZMod k) ℂ :=
   costHamiltonian (maxKCutCouplings G k)
@@ -888,8 +886,7 @@ theorem qaoaUnitary_mem_unitaryGroup {p n k : ℕ} [NeZero k] (E : (Fin n → ZM
     exact mul_mem (mul_mem (tensorPow_mem_unitaryGroup (mixerB_mem_unitaryGroup _))
       (phaseSep_mem_unitaryGroup E _)) (ih _ _)
 
-/-- Level-$p$ QAOA ansatz state `|ψ(β, γ)⟩ = U(β, γ) |+^n⟩` (`eq:psigammaqaoa`,
-`main.tex:456`). -/
+/-- Level-$p$ QAOA ansatz state `|ψ(β, γ)⟩ = U(β, γ) |+^n⟩` (`main.tex:456`). -/
 noncomputable def qaoaState (p n k : ℕ) [NeZero k] (E : (Fin n → ZMod k) → ℝ)
     (β : Fin p → ZMod k → ℝ) (γ : Fin p → ℝ) : (Fin n → ZMod k) → ℂ :=
   qaoaUnitary p n k E β γ *ᵥ plusPowVec n k

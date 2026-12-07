@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jie Shen, "One-Bit Compressed Sensing via
-   One-Shot Hard Thresholding", arXiv:2007.03641 (v1), https://arxiv.org/abs/2007.03641v1.
+   One-Shot Hard Thresholding", arXiv:2007.03641 (v2), https://arxiv.org/abs/2007.03641v2.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ public import Mathlib.Probability.Moments.SubGaussian
 This module defines the vector norms, support sets, top-$k$ hard thresholding operator,
 non-convex 1-bit compressed sensing optimization program, one-shot hard thresholding estimator,
 correlation parameters, and statistical observation models from Sections 2–4 of Jie Shen,
-*One-Bit Compressed Sensing via One-Shot Hard Thresholding* (`arXiv:2007.03641v1`).
+*One-Bit Compressed Sensing via One-Shot Hard Thresholding* (`arXiv:2007.03641v2`).
 
 All vector operations are formulated on the canonical Euclidean carrier
 `EuclideanSpace ℝ (Fin d)`, reusing `Matrix.sparseSupport`, `Matrix.vecL1Norm`,

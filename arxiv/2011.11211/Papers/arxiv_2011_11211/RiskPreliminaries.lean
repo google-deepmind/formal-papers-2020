@@ -17,7 +17,7 @@ public import PaperLib.Probability.Decision.RiskEnvelope.Examples
 
 This module formalizes Section II of Anushri Dixit, Mohamadreza Ahmadi, and Joel W. Burdick,
 *Risk-Sensitive Motion Planning using Entropic Value-at-Risk*, European Control Conference
-(ECC) 2021 (`arXiv:2011.11211v1`), under standard Lean axioms:
+(ECC) 2021 (`arXiv:2011.11211v2`), under standard Lean axioms:
 
 1. **Paper-convention primal and dual exponential cones**:
    - `Papers.arxiv_2011_11211.paperExpCone` and `Papers.arxiv_2011_11211.paperDualExpCone`
@@ -48,7 +48,7 @@ This module formalizes Section II of Anushri Dixit, Mohamadreza Ahmadi, and Joel
 
 ## Formalization Notes
 
-* `root.tex` (`arXiv:2011.11211v1`), Section II (lines 127–197, Eqs. (1)–(4)) and Figure 2
+* `root.tex` (`arXiv:2011.11211v2`), Section II (lines 127–197, Eqs. (1)–(4)) and Figure 2
   (line 289).
 * In Eq. (4) (`root.tex:193`), the discrete KL bound is written `-\ln \alpha` rather than
   `-\ln(1 - \alpha)` (compare Eqs. (2)–(3), `root.tex:165, 179`); `klConeEnvelope` and
@@ -94,7 +94,7 @@ lemma expCoordSwapCLM_involutive (v : EuclideanSpace ℝ (Fin 3)) :
     expCoordSwapCLM (expCoordSwapCLM v) = v := by
   rw [ProperCone.eq_expTriple v, expCoordSwapCLM_expTriple, expCoordSwapCLM_expTriple]
 
-/-- Primal exponential cone in the coordinate ordering `(p, q, r)` of `arXiv:2011.11211v1`, where
+/-- Primal exponential cone in the coordinate ordering `(p, q, r)` of `arXiv:2011.11211v2`, where
 `(p, q, -δ) ∈ K_exp` encodes `q * log (q / p) ≤ δ`. -/
 noncomputable def paperExpCone : ProperCone ℝ (EuclideanSpace ℝ (Fin 3)) :=
   ProperCone.exponentialCone.comap expCoordSwapCLM

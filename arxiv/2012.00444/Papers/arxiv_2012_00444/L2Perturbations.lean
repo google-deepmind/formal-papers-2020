@@ -25,7 +25,7 @@ Hermite-function perturbation basis, perturbed Gaussian mixing densities `g_α` 
 `{0, 1}^{m^d}`, mixture density decompositions `f_α`, and exact squared `L²` separation
 `‖f_α - f_β‖₂² = ε² (2π)^d d_H(α, β)` via Plancherel's isometry and Hermite orthogonality,
 following Kim and Guntuboyina (*Minimax bounds for estimating multivariate Gaussian location
-mixtures*, `arXiv:2012.00444v1`).
+mixtures*, `arXiv:2012.00444v2`).
 
 ## Main declarations
 
@@ -38,7 +38,7 @@ mixtures*, `arXiv:2012.00444v1`).
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2012.00444v1`):
+Corresponds to `main.tex` (`arXiv:2012.00444v2`):
 - Section 3.2 (lines 705–885): Hermite-function perturbations `γ_{2j+1}`, perturbed mixing
   densities `g_α`, mixture densities `f_α ∈ 𝓕_d`, and exact `L²` separation via Plancherel and
   Hermite orthogonality.

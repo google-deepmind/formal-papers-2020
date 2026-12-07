@@ -1,26 +1,28 @@
-# Pseudocompact and Precompact Subsemigroups of Topological Groups (`arXiv:2012.10570v1`)
+# Pseudocompact and Precompact Subsemigroups of Topological Groups (`arXiv:2012.10570v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-Both statements below are **local intermediate proof-step discrepancies** in `main.tex` (`arXiv:2012.10570v1`, 2020-12-18). The theorem statements (Theorem 2.5 and Theorem 2.10) themselves hold as written, and the formalization adjusts both proof steps by working inside the closure subgroup $\overline{S}$ rather than the ambient group $G$.
+Both statements below are **local intermediate proof-step discrepancies** in `main.tex` (`arXiv:2012.10570v2`, 2020-12-18). The theorem statements (Theorem 2.5 and Theorem 2.10) themselves hold as written, and the formalization adjusts both proof steps by working inside the closure subgroup $\overline{S}$ rather than the ambient group $G$.
 
 ### 1. Quotient $G/N$ need not be second-countable in the proof of Theorem 2.5 (`main.tex` line 112)
 
-- **Source location**: `main.tex` (`arXiv:2012.10570v1`), Section 2, proof of Theorem 2.5, line 112.
+- **Source location**: `main.tex` (`arXiv:2012.10570v2`), Section 2, proof of Theorem 2.5, line 112.
 - **Note**: The proof states that when $N$ is an admissible normal subgroup of a $T_2$ topological group $G$ contained in a precompact pseudocompact subsemigroup $S \subseteq G$, "$\overline{S}/N$ is a compact subgroup of the $T_2$ group with a countable base $G/N$, particularly $\overline{S}/N$ is metrizable." In fact, `Corollary 2.3.13` of Hrušák–Tamariz-Mascarúa–Tkachenko (*Pseudocompact Topological Spaces*, 2018) establishes that $G/N$ is **metrizable** (or equivalently first-countable, because $N$ is an admissible normal subgroup of $G$), not that $G/N$ has a countable base when $G$ itself is non-separable or discrete and uncountable. Metrizability (first-countability) of $\overline{S}/N$, together with pseudocompactness of $\overline{S}/N$, already implies that $\overline{S}/N$ is compact, so the rest of the proof of Theorem 2.5 goes through unchanged.
 - **Counterexample**: [`Papers.arxiv_2012_10570.erratum_line_112_quotient_not_second_countable`](Papers/arxiv_2012_10570/WitnessesAndErrata.lean) constructs $G = \mathrm{Multiplicative}\,\mathbb{R}$ with the discrete topology and $S = N = \{1\}$. All hypotheses of Theorem 2.5 are satisfied ($G$ is a $T_2$ topological group, $S$ is nonempty, precompact, and pseudocompact, and $N = \{1\}$ is an admissible normal subgroup of $G$ contained in $S$), yet $G/N \cong \mathrm{Multiplicative}\,\mathbb{R}$ is uncountable and discrete, hence fails `SecondCountableTopology`.
 - **Amended proof**: [`Papers.arxiv_2012_10570.theorem_2810_isSubgroup_of_isPrecompactSet_isPseudocompact_admissible_normal`](Papers/arxiv_2012_10570/PseudocompactSubsemigroups.lean) proves directly that $H_0 / (N \cap H_0)$ (for $H_0 = \overline{S}$) is first-countable—hence metrizable by Birkhoff–Kakutani (`TopologicalGroup.metrizableSpace_of_firstCountableTopology`)—and pseudocompact, hence compact, yielding the conclusion of Theorem 2.5 unconditionally.
 
 ### 2. Normal-core intersection $H = \bigcap_{s \in \overline{S}} s K s^{-1}$ need not be normal in $G$ in the proof of Theorem 2.10 (`main.tex` line 154)
 
-- **Source location**: `main.tex` (`arXiv:2012.10570v1`), Section 2, proof of Theorem 2.10, line 154.
+- **Source location**: `main.tex` (`arXiv:2012.10570v2`), Section 2, proof of Theorem 2.10, line 154.
 - **Note**: Given an open precompact subsemigroup $S \subseteq G$, with $K = S \cap S^{-1}$ an open subgroup of $\overline{S}$, the proof defines $H = \bigcap_{s \in \overline{S}} s K s^{-1}$ and asserts that "$H$ is a normal subgroup of $G$", and subsequently that "$\pi(S)$ is a subgroup of $G$" (where $\pi \colon \overline{S} \to \overline{S}/H$). Because the intersection runs only over conjugates $s \in \overline{S}$ rather than $g \in G$, $H$ is guaranteed to be a normal subgroup of $\overline{S}$, not necessarily of $G$, and $\pi(S)$ is a finite subsemigroup—hence a subgroup—of $\overline{S}/H$ (rather than of $G$).
 - **Counterexample**: [`Papers.arxiv_2012_10570.erratum_line_154_intersection_not_normal_in_G`](Papers/arxiv_2012_10570/WitnessesAndErrata.lean) takes $G = S_3 = \mathrm{Equiv.Perm}\,(\mathrm{Fin}\,3)$ with the discrete topology and $S = \{1, (0\;1)\}$. Then $S$ is a nonempty open precompact subsemigroup of the finite discrete $T_2$ group $G$, $\overline{S} = S$, $K = S$, and $H = \bigcap_{s \in \overline{S}} s K s^{-1} = S$, which is normal in $\overline{S}$ (equal to $H$) but not normal in $G$ (conjugating $(0\;1)$ by $(1\;2)$ produces $(0\;2) \notin S$).
 - **Amended proof**: [`Papers.arxiv_2012_10570.theorem_2012_isClosed_subgroup_of_isOpen_isPrecompactSet_subsemigroup`](Papers/arxiv_2012_10570/PrecompactSubsemigroups.lean) forms the normal core $H = \bigcap_{s \in \overline{S}} s K s^{-1}$ as a normal subgroup of $\overline{S}$ (rather than $G$), proves it is open and hence finite-index in $\overline{S}$, shows $\pi(S)$ is a finite subsemigroup (hence a subgroup) of $\overline{S}/H$, and deduces that $S$ is a closed subgroup of $G$.
 
 ### 3. Countably compact definition wording in the final remark (`main.tex` line 164)
 
-- **Source location**: `main.tex` (`arXiv:2012.10570v1`), Section 2, line 164.
+- **Source location**: `main.tex` (`arXiv:2012.10570v2`), Section 2, line 164.
 - **Note**: The text states "A space $X$ is called *countably compact* if any open cover of $X$ has a numerable subcover" (which is the Lindelöf property rather than countable compactness: every countable open cover has a finite subcover), before citing Engelking Theorem 3.10.20 (every Tychonoff countably compact space is pseudocompact). The formalization [`Papers.arxiv_2012_10570.remark_164_hasSuslinProperty_of_isOpen_countablyCompact_submonoid`](Papers/arxiv_2012_10570/PrecompactSubsemigroups.lean) uses the standard mathematical definition (`CountablyCompactSpace`) matching Engelking Theorem 3.10.20.
 
 ## Source & Attribution
@@ -28,14 +30,14 @@ Both statements below are **local intermediate proof-step discrepancies** in `ma
 - **Title**: *Pseudocompact and precompact subsemigroups of topological groups*
 - **Author**: Julio César Hernández Arzusa
 - **Copyright**: Copyright © 2020 Julio César Hernández Arzusa (retained under CC BY 4.0)
-- **Source**: [arXiv:2012.10570](https://arxiv.org/abs/2012.10570) (`arXiv:2012.10570v1`, 2020-12-18)
+- **Source**: [arXiv:2012.10570](https://arxiv.org/abs/2012.10570) (`arXiv:2012.10570v2`, 2020-12-18)
 - **Source Paper License**: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) ([legal code](https://creativecommons.org/licenses/by/4.0/legalcode))
 - **Disclaimer of Warranties**: Provided without warranties as stated in Section 5 of CC BY 4.0 (`https://creativecommons.org/licenses/by/4.0/legalcode`).
 - **Modifications / Adaptation Notice**: These Lean 4 modules (`Papers/arxiv-2012.10570.lean`, `Papers/arxiv-2012.10570/*.lean`) and this `README.md` are an AI-generated formalization adapted from the source preprint. Mathematical statements, proofs, and supplementary non-vacuity witnesses and proof-step counterexamples were translated and formalized in Lean 4. No endorsement by or affiliation with the original author or copyright holder is implied.
 
 ## Scope & Verification Summary
 
-This formalization covers all compiled statements in Section 1 (`Preliminaries`) and Section 2 (`Main Results`) of `main.tex` (`arXiv:2012.10570v1`, lines 39–238), proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+This formalization covers all compiled statements in Section 1 (`Preliminaries`) and Section 2 (`Main Results`) of `main.tex` (`arXiv:2012.10570v2`, lines 39–238), proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 Key points of the formalization:
 - All topological groups, subsemigroups, submonoids, precompact sets, admissible subgroups, Raïkov completions, Haar measure, Suslin cellularity, and pseudocompactness properties are modeled on canonical `Mathlib`, `TauCeti`, and `PaperLib` types and predicates.

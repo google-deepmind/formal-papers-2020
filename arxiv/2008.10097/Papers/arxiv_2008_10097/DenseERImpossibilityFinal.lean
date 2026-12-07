@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yihong Wu, Jiaming Xu, Sophie H. Yu,
-   "Testing correlation of unlabeled random graphs", arXiv:2008.10097 (v4),
-   https://arxiv.org/abs/2008.10097v4, DOI: https://doi.org/10.1214/22-aap1786. Original paper
+   "Testing correlation of unlabeled random graphs", arXiv:2008.10097 (v2),
+   https://arxiv.org/abs/2008.10097v2, DOI: https://doi.org/10.1214/22-aap1786. Original paper
    copyright (c) 2023 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Papers.arxiv_2008_10097.UnconditionalSecondMoment
 # Dense Erdős–Rényi Impossibility Completion (`thm:er`, `eq:2lowerbound`, `sec:er_dense`)
 
 This module completes the dense Erdős–Rényi impossibility theorem from Appendix A.3 of
-*Testing Correlation of Unlabeled Random Graphs* (Wu, Xu, Yu, `arXiv:2008.10097v4`):
+*Testing Correlation of Unlabeled Random Graphs* (Wu, Xu, Yu, `arXiv:2008.10097v2`):
 
 1. **Case 2(c) (`⌊α n⌋₊ + 1 ≤ n₁ < ⌈β' n⌉₊`)**: `er_dense_case2c_tendsto_zero`, proved via
    `erDenseFixedPointIntegral_drop_neg_le`, `exp_one_add_lambertW_div_exp_le_four_mul_div_log`,

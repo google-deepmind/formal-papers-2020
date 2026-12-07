@@ -30,7 +30,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 Verification of Assumptions 1--3, closed-form inverse slopes $q(t)$, closed-form scalar dual
 penalties $g(w)$, strong convexity on $(0, \kappa]$, and paper counterexamples for Example 1 and
-all six regularizer families of Tables 1 and 2 in `arXiv:2006.07702v1`, under standard Lean axioms.
+all six regularizer families of Tables 1 and 2 in `arXiv:2006.07702v2`, under standard Lean axioms.
 
 ## Main declarations
 

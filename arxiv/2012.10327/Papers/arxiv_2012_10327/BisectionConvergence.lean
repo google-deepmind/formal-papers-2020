@@ -26,7 +26,7 @@ range constraint* (`arXiv:2012.10327`), under standard Lean axioms:
 - 2D triangle and segment geometry: `checkZ_hatZ_det_neg`, `eq_lin_comb_of_det_ne_zero`,
   `mem_convexHull_triangle_iff`, `mem_segment_zero_iff`, `mem_segment_pair_iff`.
 - Proposition 1: `proposition1_segment_inter_nonempty`.
-- Theorem 3: `theorem3_bisection_approx_solution`.
+- Theorem 4 (`main.tex:971-972`): `theorem3_bisection_approx_solution`.
 - Non-closed counterexample: `bisection_nonclosed_counterexample`.
 
 ## Formalization Notes
@@ -34,7 +34,7 @@ range constraint* (`arXiv:2012.10327`), under standard Lean axioms:
 None.
 -/
 
-@[expose] public section
+public section
 
 open Set Matrix
 open scoped MatrixOrder
@@ -257,8 +257,8 @@ private lemma subset_convexHull_of_segment_disjoint {Ω₀ : Set (ℝ × ℝ)} {
 
 /-- **Proposition 1**: suppose `Ω₀` is convex,
 `zStar ∈ Ω₀ ∩ conv{O, checkZ, hatZ}`, and `[O, checkZ] ∩ Ω₀ = ∅` and `[O, hatZ] ∩ Ω₀ = ∅`. If
-either `Ω₀` is unbounded or `Ω₀` contains an open ball `Metric.ball y' r` with `ε < r ^ 2` (and
-`vOpt ≤ z.1² + z.2²` on `Ω₀`), then `[checkZ, hatZ] ∩ Ω₀` is nonempty. -/
+either `Ω₀` is unbounded or `Ω₀` contains an open Euclidean ball `B(y', r)` with `ε < r ^ 2`
+(and `vOpt ≤ z.1² + z.2²` on `Ω₀`), then `[checkZ, hatZ] ∩ Ω₀` is nonempty. -/
 theorem proposition1_segment_inter_nonempty {Ω₀ : Set (ℝ × ℝ)}
     (hConv : Convex ℝ Ω₀) {vOpt vbar ε l u : ℝ} {zStar : ℝ × ℝ}
     (hvOpt : 0 ≤ vOpt) (hε : 0 < ε) (hle1 : vOpt ≤ vbar) (hle2 : vbar ≤ vOpt + ε / 2)
@@ -270,7 +270,8 @@ theorem proposition1_segment_inter_nonempty {Ω₀ : Set (ℝ × ℝ)}
     (hDisj1 : segment ℝ (0 : ℝ × ℝ) (checkZ vbar u) ∩ Ω₀ = ∅)
     (hDisj2 : segment ℝ (0 : ℝ × ℝ) (hatZ vbar (bisectionSteps vbar ε) l) ∩ Ω₀ = ∅)
     (hReg : ¬ Bornology.IsBounded Ω₀ ∨
-      ∃ (y' : ℝ × ℝ) (r : ℝ), 0 < r ∧ Metric.ball y' r ⊆ Ω₀ ∧ ε < r ^ 2) :
+      ∃ (y' : ℝ × ℝ) (r : ℝ),
+        0 < r ∧ {z : ℝ × ℝ | (z.1 - y'.1) ^ 2 + (z.2 - y'.2) ^ 2 < r ^ 2} ⊆ Ω₀ ∧ ε < r ^ 2) :
     (segment ℝ (checkZ vbar u) (hatZ vbar (bisectionSteps vbar ε) l) ∩ Ω₀).Nonempty := by
   let k := bisectionSteps vbar ε
   let cz := checkZ vbar u
@@ -291,8 +292,10 @@ theorem proposition1_segment_inter_nonempty {Ω₀ : Set (ℝ × ℝ)}
   · exact hUnbdd ((isBounded_convexHull.mpr
       (Set.Finite.isBounded (by simp : ({(0 : ℝ × ℝ), cz, hz} : Set (ℝ × ℝ)).Finite))).subset hSub)
   · obtain ⟨x, y, hy'_eq, _⟩ := eq_lin_comb_of_det_ne_zero hdet y'
+    have hy'_mem : y' ∈ {z : ℝ × ℝ | (z.1 - y'.1) ^ 2 + (z.2 - y'.2) ^ 2 < r ^ 2} := by
+      simp [sq_pos_of_pos hr_pos]
     obtain ⟨hx_nn, hy_nn, hxy_le⟩ := (mem_convexHull_triangle_iff hdet).mp
-      (hy'_eq ▸ hSub (hBall (Metric.mem_ball_self hr_pos)))
+      (hy'_eq ▸ hSub (hBall hy'_mem))
     obtain ⟨hcz_sq, hhz_ub, _, _, hdot_hz, _⟩ :=
       norm_sq_le_on_segment_checkZ_hatZ hvOpt hε hle1 hle2 hdiff
     have hy'_ub : y'.1 ^ 2 + y'.2 ^ 2 ≤ vOpt + ε := by
@@ -306,14 +309,12 @@ theorem proposition1_segment_inter_nonempty {Ω₀ : Set (ℝ × ℝ)}
         show x ^ 2 + 2 * x * y + y ^ 2 ≤ 1 by nlinarith]
     let R := Real.sqrt (y'.1 ^ 2 + y'.2 ^ 2)
     have hR_sq : R ^ 2 = y'.1 ^ 2 + y'.2 ^ 2 := Real.sq_sqrt (by positivity)
-    have hCoord : |y'.1| ≤ R ∧ |y'.2| ≤ R :=
-      ⟨Real.sqrt_sq_eq_abs _ ▸ Real.sqrt_le_sqrt (by linarith [sq_nonneg y'.2]),
-        Real.sqrt_sq_eq_abs _ ▸ Real.sqrt_le_sqrt (by linarith [sq_nonneg y'.1])⟩
     have hr_le_R : r ≤ R := by
-      have h0_notBall : (0 : ℝ × ℝ) ∉ Metric.ball y' r := fun h ↦ h0_notMem (hBall h)
-      rw [Metric.mem_ball, Prod.dist_eq, not_lt] at h0_notBall
-      simp only [Prod.fst_zero, Prod.snd_zero, Real.dist_eq, zero_sub, abs_neg] at h0_notBall
-      exact h0_notBall.trans (max_le hCoord.1 hCoord.2)
+      have h0_notBall : ¬ ((0 - y'.1) ^ 2 + (0 - y'.2) ^ 2 < r ^ 2) :=
+        fun h ↦ h0_notMem (hBall h)
+      rw [not_lt] at h0_notBall
+      have hsq : r ^ 2 ≤ R ^ 2 := by linarith
+      exact (sq_le_sq₀ hr_pos.le (Real.sqrt_nonneg _)).mp hsq
     have hR_pos : 0 < R := hr_pos.trans_le hr_le_R
     have hsqrt_eps_lt : Real.sqrt ε < r :=
       Real.sqrt_sq hr_pos.le ▸ Real.sqrt_lt_sqrt hε.le hε_lt
@@ -321,14 +322,13 @@ theorem proposition1_segment_inter_nonempty {Ω₀ : Set (ℝ × ℝ)}
     have hs_pos : 0 < s := by positivity
     have hs_lt_r : s < r := by dsimp [s]; linarith
     let zs : ℝ × ℝ := (1 - s / R) • y'
-    have hzs_ball : zs ∈ Metric.ball y' r := by
-      rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff]
-      have hSub_le : ∀ c : ℝ, |c| ≤ R → |(1 - s / R) * c - c| < r := fun c hc ↦ by
-        rw [show (1 - s / R) * c - c = -(s / R) * c by ring, abs_mul, abs_neg,
-          abs_of_pos (div_pos hs_pos hR_pos)]
-        have hmul := mul_le_mul_of_nonneg_left hc (div_pos hs_pos hR_pos).le
-        rw [div_mul_cancel₀ s hR_pos.ne'] at hmul; exact hmul.trans_lt hs_lt_r
-      exact ⟨hSub_le y'.1 hCoord.1, hSub_le y'.2 hCoord.2⟩
+    have hzs_ball : zs ∈ {z : ℝ × ℝ | (z.1 - y'.1) ^ 2 + (z.2 - y'.2) ^ 2 < r ^ 2} := by
+      change (zs.1 - y'.1) ^ 2 + (zs.2 - y'.2) ^ 2 < r ^ 2
+      have hdiff_eq : (zs.1 - y'.1) ^ 2 + (zs.2 - y'.2) ^ 2 =
+          (s / R) ^ 2 * (y'.1 ^ 2 + y'.2 ^ 2) := by
+        dsimp [zs]; ring
+      rw [hdiff_eq, ← hR_sq, div_pow, div_mul_cancel₀ _ (sq_pos_of_pos hR_pos).ne']
+      exact pow_lt_pow_left₀ hs_lt_r hs_pos.le (by norm_num : 2 ≠ 0)
     have hzs_sq : zs.1 ^ 2 + zs.2 ^ 2 = (R - s) ^ 2 := by
       dsimp [zs]
       rw [show ((1 - s / R) * y'.1) ^ 2 + ((1 - s / R) * y'.2) ^ 2 =
@@ -344,12 +344,12 @@ theorem proposition1_segment_inter_nonempty {Ω₀ : Set (ℝ × ℝ)}
         mul_nonneg (Real.sqrt_nonneg vOpt) (Real.sqrt_nonneg ε)]
     linarith
 
-/-- **Theorem 3**: suppose `F(z) = z₁² + z₂²`, `C = jointRange P p p₀ Q q q₀`
+/-- **Theorem 4 (`main.tex:971-972`)**: suppose `F(z) = z₁² + z₂²`, `C = jointRange P p p₀ Q q q₀`
 is convex, `Ω₀ = po4FeasibleSet P p p₀ Q q q₀ a b c` is closed and nonempty with finite optimal
 value `vOpt`, `vOpt ≤ vbar ≤ vOpt + ε / 2` for `ε > 0`, and `Ω₀` is either unbounded or contains
-a ball `Metric.ball y' r` with `ε < r ^ 2`. Then after `k = bisectionSteps vbar ε` iterations of
-Algorithm 2, Step 2.5 yields a nearest point `zbar ∈ Ω₀` in each of its three branches satisfying
-`vOpt ≤ zbar.1 ^ 2 + zbar.2 ^ 2 ≤ vOpt + ε`. -/
+an open Euclidean ball `B(y', r)` with `ε < r ^ 2`. Then after `k = bisectionSteps vbar ε`
+iterations of Algorithm 2, Step 2.5 yields a nearest point `zbar ∈ Ω₀` in each of its three
+branches satisfying `vOpt ≤ zbar.1 ^ 2 + zbar.2 ^ 2 ≤ vOpt + ε`. -/
 theorem theorem3_bisection_approx_solution {n : Type*} [Fintype n] {m : ℕ}
     {P : Matrix n n ℝ} {p : n → ℝ} {p₀ : ℝ}
     {Q : Matrix n n ℝ} {q : n → ℝ} {q₀ : ℝ}
@@ -361,7 +361,8 @@ theorem theorem3_bisection_approx_solution {n : Type*} [Fintype n] {m : ℕ}
     (hε : 0 < ε) (hle1 : vOpt ≤ vbar) (hle2 : vbar ≤ vOpt + ε / 2)
     (hReg : ¬ Bornology.IsBounded (po4FeasibleSet P p p₀ Q q q₀ a b c) ∨
       ∃ (y' : ℝ × ℝ) (r : ℝ),
-        0 < r ∧ Metric.ball y' r ⊆ po4FeasibleSet P p p₀ Q q q₀ a b c ∧ ε < r ^ 2) :
+        0 < r ∧ {z : ℝ × ℝ | (z.1 - y'.1) ^ 2 + (z.2 - y'.2) ^ 2 < r ^ 2} ⊆
+          po4FeasibleSet P p p₀ Q q q₀ a b c ∧ ε < r ^ 2) :
     let Ω₀ := po4FeasibleSet P p p₀ Q q q₀ a b c
     let k := bisectionSteps vbar ε
     let st := runBisection vOpt Ω₀ k
@@ -460,12 +461,12 @@ theorem theorem3_bisection_approx_solution {n : Type*} [Fintype n] {m : ℕ}
     · rw [Set.not_nonempty_iff_eq_empty] at h1 h2
       obtain ⟨zbar, hzbar, _, hlo, hhi⟩ := hB3 ⟨h1, h2⟩; exact ⟨zbar, hzbar.2, hlo, hhi⟩
 
-/-- **Non-closed counterexample for Theorem 3 & Theorem 4**:
+/-- **Non-closed counterexample for Theorem 4 & Theorem 5**:
 for `n = 2`, `m = 0`, `f(x) = -x₀² - 1`, `g(x) = x₀ x₁ + 2`, `{P, Q}` is linearly independent and
 `Ω₀ = jointRange P 0 (-1) Q 0 2 = {(-1, 2)} ∪ {z | z₁ < -1}` is convex, unbounded, and has
 nonempty interior (with `vOpt = 1`), yet `Ω₀` is not closed; for `vbar = 5 / 4`, `ε = 1`,
 `[O, checkZ] ∩ Ω₀` is nonempty while `{z | checkZ.2 * z.1 - checkZ.1 * z.2 = 0} ∩ Ω₀` has
-no point nearest to `O` and Theorem 4's `argmin` set is empty. -/
+no point nearest to `O` and Theorem 5's `argmin` set is empty. -/
 theorem bisection_nonclosed_counterexample :
     let P : Matrix (Fin 2) (Fin 2) ℝ := Matrix.diagonal ![-1, 0]
     let Q : Matrix (Fin 2) (Fin 2) ℝ := !![0, 1 / 2; 1 / 2, 0]
@@ -478,7 +479,8 @@ theorem bisection_nonclosed_counterexample :
       ¬ IsClosed Ω₀ ∧
       Convex ℝ Ω₀ ∧
       ¬ Bornology.IsBounded Ω₀ ∧
-      (∃ (y' : ℝ × ℝ) (r : ℝ), 0 < r ∧ Metric.ball y' r ⊆ Ω₀) ∧
+      (∃ (y' : ℝ × ℝ) (r : ℝ),
+        0 < r ∧ {z : ℝ × ℝ | (z.1 - y'.1) ^ 2 + (z.2 - y'.2) ^ 2 < r ^ 2} ⊆ Ω₀) ∧
       po4OptEReal P 0 (-1) Q 0 2 1 0 1 0 0 (0 : Fin 0 → ℝ) 0 0 = (1 : EReal) ∧
       (segment ℝ (0 : ℝ × ℝ) cz ∩ Ω₀).Nonempty ∧
       (¬ ∃ zbar ∈ {z : ℝ × ℝ | cz.2 * z.1 - cz.1 * z.2 = 0} ∩ Ω₀,
@@ -549,9 +551,11 @@ theorem bisection_nonclosed_counterexample :
     have h1 : |-(|R| + 2)| ≤ R :=
       (le_max_left _ _).trans (Prod.norm_def (-(|R| + 2), (0 : ℝ)) ▸ hR _ hmem)
     rw [abs_neg, abs_of_nonneg (by positivity)] at h1; linarith [le_abs_self R]
-  have hInt : ∃ (y' : ℝ × ℝ) (r : ℝ), 0 < r ∧ Metric.ball y' r ⊆ Ω₀ :=
+  have hInt : ∃ (y' : ℝ × ℝ) (r : ℝ),
+      0 < r ∧ {z : ℝ × ℝ | (z.1 - y'.1) ^ 2 + (z.2 - y'.2) ^ 2 < r ^ 2} ⊆ Ω₀ :=
     ⟨(-3, 0), 1, zero_lt_one, fun z hz ↦ (hMem_iff z).mpr (Or.inr (by
-      rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff] at hz; linarith [(abs_lt.mp hz.1).2]))⟩
+      change (z.1 - -3) ^ 2 + (z.2 - 0) ^ 2 < 1 ^ 2 at hz
+      nlinarith [sq_nonneg (z.2 - 0)]))⟩
   have hInf_eq_one : ∀ S : Set (ℝ × ℝ), S ⊆ Ω₀ →
       (∀ r : ℝ, 1 < r → ∃ z ∈ S, z.1 ^ 2 + z.2 ^ 2 ≤ r) →
       (⨅ z ∈ S, ((z.1 ^ 2 + z.2 ^ 2 : ℝ) : EReal)) = (1 : EReal) := by

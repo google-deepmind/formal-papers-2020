@@ -1,5 +1,7 @@
 # The Generalized Gassert–Shor Formula as Combinatorial Stokes Theorem (`arXiv:2012.11505v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Gennadiy Ilyuta, *"The generalized Gassert-Shor formula as combinatorial Stokes theorem"* (original Russian title: *"Обобщённая формула Гассерта-Шора как комбинаторная теорема Стокса"*, Г. Г. Ильюта, `arXiv:2012.11505v1`; written in Russian with propositions labeled `Предложение 1`–`Предложение 6`). All definitions, equations, propositions, and proofs across Sections 1–5 of the paper are formalized inside `namespace Papers.arxiv_2012_11505` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution

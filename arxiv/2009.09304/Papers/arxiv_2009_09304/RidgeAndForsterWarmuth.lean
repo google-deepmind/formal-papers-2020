@@ -57,7 +57,7 @@ under standard Lean axioms.
   `IsIIDSample.ridgeEstimator_excess_risk_le`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -107,8 +107,9 @@ theorem empiricalLeverage_le_norm_sq_div_add {d n : ℕ}
       abel
     rw [hdiff]
     exact Matrix.posSemidef_sum _ fun j _ ↦ posSemidef_outerProd (X j)
-  have hmono : empiricalLeverage X lam i ≤ ⟪X i, S₀⁻¹.toEuclideanLin (X i)⟫_ℝ :=
-    inner_inv_le_of_posDef_le hS₀_posDef hle (X i)
+  have hmono : empiricalLeverage X lam i ≤ ⟪X i, S₀⁻¹.toEuclideanLin (X i)⟫_ℝ := by
+    rw [empiricalLeverage_def]
+    exact inner_inv_le_of_posDef_le hS₀_posDef hle (X i)
   have hdenom : 0 < ‖X i‖ ^ 2 + lam := by linarith [sq_nonneg ‖X i‖]
   have heig : S₀.toEuclideanLin (X i) = (‖X i‖ ^ 2 + lam) • X i := by
     change (lam • (1 : Matrix (Fin d) (Fin d) ℝ) + outerProd (X i)).toEuclideanLin (X i) = _
@@ -175,8 +176,7 @@ theorem inv_unnormRegGram_removeNth {d n : ℕ} (X : Fin (n + 1) → EuclideanSp
     calc P * (S⁻¹ * P * S⁻¹)
         = (P * S⁻¹ * P) * S⁻¹ := by simp only [Matrix.mul_assoc]
       _ = (h • P) * S⁻¹ := by
-          rw [hP_def, outerProd_mul_mul_outerProd]
-          rfl
+          rw [hP_def, outerProd_mul_mul_outerProd, hh_def, empiricalLeverage_def]
       _ = h • (P * S⁻¹) := Matrix.smul_mul _ _ _
   rw [hSS, h1, h2, smul_smul]
   have hscalar : (1 - h)⁻¹ - 1 - (1 - h)⁻¹ * h = 0 := by field_simp; ring
@@ -199,7 +199,7 @@ theorem inv_unnormRegGram_removeNth_apply_self {d n : ℕ}
   set h := empiricalLeverage X lam j with hh_def
   set v := (unnormRegGram X lam)⁻¹.toEuclideanLin (X j)
   have hne : 1 - h ≠ 0 := sub_ne_zero.mpr hlt.ne'
-  have hq : ⟪X j, v⟫_ℝ = h := rfl
+  have hq : ⟪X j, v⟫_ℝ = h := by rw [hh_def, empiricalLeverage_def]
   rw [hq]
   calc v + ((1 - h)⁻¹ * h) • v
       = (1 + (1 - h)⁻¹ * h) • v := by rw [add_smul, one_smul]
@@ -232,7 +232,7 @@ theorem loo_ridge_residual_eq {d n : ℕ} (X : Fin (n + 1) → EuclideanSpace �
         ⟪ridgeEstimator X Y lam, X i⟫_ℝ := by
       rw [ridgeEstimator_def, ← LinearMap.adjoint_inner_right,
         ← Matrix.toEuclideanLin_conjTranspose_eq_adjoint, hH.eq]
-    rw [hfull]; rfl
+    rw [hfull, empiricalLeverage_def]
   rw [hpred]
   set h := empiricalLeverage X lam i
   set u := ⟪ridgeEstimator X Y lam, X i⟫_ℝ
@@ -501,6 +501,7 @@ theorem measurable_inv_matrix_local {d : ℕ} :
 private lemma measurable_ridgeEstimator {d m : ℕ} (lam : ℝ) :
     Measurable (fun s : Fin m → EuclideanSpace ℝ (Fin d) × ℝ ↦
       ridgeEstimator (fun k ↦ (s k).1) (fun k ↦ (s k).2) lam) := by
+  simp_rw [ridgeEstimator_def]
   refine measurable_toEuclideanLin_apply ?_ ?_
   · refine measurable_inv_matrix_local.comp (Measurable.of_eval_matrix _ fun a b ↦ ?_)
     have hfun : (fun s : Fin m → EuclideanSpace ℝ (Fin d) × ℝ ↦
@@ -541,6 +542,7 @@ theorem integral_loo_sq_eq_integral_predictorRisk {d n : ℕ}
           ∂(Measure.pi fun _ : Fin (n + 1) ↦ P)) =
         ∫ u : Fin n → EuclideanSpace ℝ (Fin d) × ℝ,
           predictorRisk P (G u) ∂(Measure.pi fun _ : Fin n ↦ P) := by
+  simp only [predictorRisk_def] at *
   refine ⟨hInt.integral_prod_right, fun i ↦ ?_⟩
   let e := MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) ↦ EuclideanSpace ℝ (Fin d) × ℝ) i
   have hmp : MeasurePreserving e (Measure.pi fun _ : Fin (n + 1) ↦ P)
@@ -552,7 +554,6 @@ theorem integral_loo_sq_eq_integral_predictorRisk {d n : ℕ}
       ((s i).2 - G (i.removeNth s) (s i).1) ^ 2) = Φ ∘ e := rfl
   refine ⟨hcomp_eq ▸ hmp.integrable_comp_of_integrable hInt, ?_⟩
   rw [hcomp_eq, Function.comp_def, hmp.integral_comp' Φ, integral_prod_symm Φ hInt]
-  simp only [Φ, predictorRisk_def]
 
 private lemma integrable_prod_ridge_sq {d n : ℕ}
     {P : Measure (EuclideanSpace ℝ (Fin d) × ℝ)} [IsProbabilityMeasure P] {r lam : ℝ}

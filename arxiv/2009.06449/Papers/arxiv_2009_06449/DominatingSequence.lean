@@ -230,8 +230,8 @@ theorem dominatingPsi_antitone {T : ℝ≥0} {C₁ : ℝ} {lam κ : ℝ → ℝ}
       · exact le_rfl
   exact fun t ↦ antitone_nat_of_succ_le fun k ↦ hstep k t
 
-/-- **Global Picard difference domination** (`main.tex` lines 421–448):
-for `C₁ = 4 (1 + max Mφ 0) exp(12 C T̃²)` and all `k, m : ℕ` and `t ∈ [0, T]`,
+/-- **Lemma 3.4 — Global Picard difference domination** (`main.tex` lines 421–448, compiled Eq.
+(9)): for `C₁ = 4 (1 + max Mφ 0) exp(12 C T̃²)` and all `k, m : ℕ` and `t ∈ [0, T]`,
 `E‖x^{k+m}(t) - x^k(t)‖² ≤ ψ_k(t)`. -/
 theorem picardIterate_diff_le_dominatingPsi {Ω : Type*} {mΩ : MeasurableSpace Ω} {n : ℕ}
     {ℱ : Filtration ℝ≥0 mΩ} {W : ℝ≥0 → Ω → ℝ} {N : Ω → Measure (ℝ≥0 × JumpSpace n)}

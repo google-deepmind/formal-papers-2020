@@ -1,5 +1,7 @@
 # Boundedness of Weighted Multilinear $p$-Adic Hardy Operator on Herz Type Spaces
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record six statement discrepancies identified in the compiled LaTeX source of Amjad Hussain and Naqash Sarfraz, *Boundedness of weighted multilinear $p$-adic Hardy operator on Herz type spaces*, `arXiv:2003.02009v1` (`main.tex`, lines 1–327), together with the corresponding compiling counterexamples in `Papers/arxiv_2003_02009/ConcreteExamples.lean` and the repaired formal statements.

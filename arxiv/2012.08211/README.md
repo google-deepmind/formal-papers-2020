@@ -1,5 +1,7 @@
 # The $H$ and $J$ Functional in the Theory of Complete Exponential Sums (`arXiv:2012.08211v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of James Wright, *"The $H$ and $J$ functional in the theory of complete exponential sums"* (`arXiv:2012.08211v1`, compiled LaTeX in `main.tex`, lines 1–2544 through `\end{document}`).
 
 ## Scope & Verification Status

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Thomas O'Leary-Roseberry, Umberto Villa,
    Peng Chen, and Omar Ghattas, "Derivative-Informed Projected Neural Networks for High-Dimensional
-   Parametric Maps Governed by PDEs", arXiv:2011.15110 (v1), https://arxiv.org/abs/2011.15110.
+   Parametric Maps Governed by PDEs", arXiv:2011.15110 (v2), https://arxiv.org/abs/2011.15110.
    Original paper copyright (c) 2020 Thomas O'Leary-Roseberry, Umberto Villa, Peng Chen, and Omar
    Ghattas, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -23,7 +23,7 @@ import TauCeti.Analysis.Matrix.Sqrt
 # Core Definitions for Input-Output Projected Ridge Surrogates
 
 Shared definitions and foundational operator identities for Section 1 and Section 2 of
-O'Leary-Roseberry, Villa, Chen, and Ghattas (`arXiv:2011.15110v1`) under standard Lean axioms:
+O'Leary-Roseberry, Villa, Chen, and Ghattas (`arXiv:2011.15110v2`) under standard Lean axioms:
 expected $L^2(\nu)$ surrogate error, input-output projected ridge function surrogates and the
 three-stage encoder-ridge-decoder decomposition, truncated spectral basis prefixes and
 Karhunen-Loève projectors, averaged Gauss-Newton Hessians, generalized active-subspace eigenbases

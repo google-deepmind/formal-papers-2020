@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Davod Khojasteh Salkuyeh, "A new iterative
-   method for solving a class of two-by-two block complex linear systems", arXiv:2011.06818v2,
+   method for solving a class of two-by-two block complex linear systems", arXiv:2011.06818v3,
    https://arxiv.org/abs/2011.06818. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ public import Papers.arxiv_2011_06818.RealReformulation
 Formalization of the uniform `Q_1` bilinear finite element discretization model, exact 2D mass
 matrix spectrum, optimal ASSS parameter `α*`, mesh-refinement limits as `m → ∞`, and a combined
 4-DOF two-by-two block witness from Davod Khojasteh Salkuyeh, *"A new iterative method for solving
-a class of two-by-two block complex linear systems"* (`arXiv:2011.06818v2`), proved under standard
+a class of two-by-two block complex linear systems"* (`arXiv:2011.06818v3`), proved under standard
 Lean axioms:
 
 1. **Target state and uniform `Q_1` mass matrix diagonal**:
@@ -55,7 +55,7 @@ Lean axioms:
 
 ## Source correspondence
 
-- `ASSS-Rev.tex` (`arXiv:2011.06818v2`):
+- `ASSS-Rev.tex` (`arXiv:2011.06818v3`):
   - Section 5, Eq. (20) (`ASSS-Rev.tex:656-663`): `quadrantTargetState`.
   - Lines `664-670`, Table 1 (`ASSS-Rev.tex:680-684`): `q1MassDiagScalar`, `diagPart_q1Mass2D`,
     `inv_diagPart_mul_q1Mass2D`, `minEigenvalue_q1Mass2D`, `maxEigenvalue_q1Mass2D`,

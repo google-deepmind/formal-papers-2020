@@ -111,9 +111,9 @@ structure SecretKey (G₁ Attr Time : Type*) where
   /-- Attribute set `S` assigned to this PHR user. -/
   attrs : Finset Attr
   /-- Per-attribute component `D_j = g₁^r · H(j)^{r_j}` for `j ∈ S`. -/
-  D_attr : Attr → G₁
+  dAttr : Attr → G₁
   /-- Per-attribute blinding component `D_j' = g₁^{r_j}` for `j ∈ S`. -/
-  D_attr' : Attr → G₁
+  dAttr' : Attr → G₁
   /-- Minimum cover set `𝕋` of valid access time slots (`paper.md:143`). -/
   validTimes : Finset Time
 
@@ -154,8 +154,8 @@ def keyGen (bp : BilinearPairing p G₁ G₂) (pk : PublicKey G₁ G₂ Attr VK)
   D := gpow p (mk.gAlpha * gpow p bp.gen r) mk.β₁⁻¹
   E := gpow p bp.gen (r / mk.β₂)
   attrs := attrs
-  D_attr j := gpow p bp.gen r * gpow p (pk.hashAttr j) (rAttr j)
-  D_attr' j := gpow p bp.gen (rAttr j)
+  dAttr j := gpow p bp.gen r * gpow p (pk.hashAttr j) (rAttr j)
+  dAttr' j := gpow p bp.gen (rAttr j)
   validTimes := validTimes
 
 /-- Literal Algorithm 2 (`paper.md:154`), setting `D = g₁^α · g₁^{r/β₁} = g₁^{α + r/β₁}` as
@@ -166,86 +166,75 @@ def keyGenLiteral (bp : BilinearPairing p G₁ G₂) (pk : PublicKey G₁ G₂ A
   D := mk.gAlpha * gpow p bp.gen (r / mk.β₁)
   E := gpow p bp.gen (r / mk.β₂)
   attrs := attrs
-  D_attr j := gpow p bp.gen r * gpow p (pk.hashAttr j) (rAttr j)
-  D_attr' j := gpow p bp.gen (rAttr j)
+  dAttr j := gpow p bp.gen r * gpow p (pk.hashAttr j) (rAttr j)
+  dAttr' j := gpow p bp.gen (rAttr j)
   validTimes := validTimes
 
 /-- Field projections of `setup`. -/
 @[simp]
 theorem setup_fst_h₁ (bp : BilinearPairing p G₁ G₂) (sec : SetupSecrets p)
     (hashAttr : Attr → G₁) (hashVK : VK → G₁) :
-    (setup bp sec hashAttr hashVK).1.h₁ = gpow p bp.gen sec.β₁ := by
-  rfl
+    (setup bp sec hashAttr hashVK).1.h₁ = gpow p bp.gen sec.β₁ := by rfl
 
 /-- `h₂` component of repaired `setup`. -/
 @[simp]
 theorem setup_fst_h₂ (bp : BilinearPairing p G₁ G₂) (sec : SetupSecrets p)
     (hashAttr : Attr → G₁) (hashVK : VK → G₁) :
-    (setup bp sec hashAttr hashVK).1.h₂ = gpow p bp.gen sec.β₂ := by
-  rfl
+    (setup bp sec hashAttr hashVK).1.h₂ = gpow p bp.gen sec.β₂ := by rfl
 
 /-- `eAlpha` component of repaired `setup`. -/
 @[simp]
 theorem setup_fst_eAlpha (bp : BilinearPairing p G₁ G₂) (sec : SetupSecrets p)
     (hashAttr : Attr → G₁) (hashVK : VK → G₁) :
-    (setup bp sec hashAttr hashVK).1.eAlpha = gpow p (bp.pair bp.gen bp.gen) sec.α := by
-  rfl
+    (setup bp sec hashAttr hashVK).1.eAlpha = gpow p (bp.pair bp.gen bp.gen) sec.α := by rfl
 
 /-- `hashAttr` component of repaired `setup`. -/
 @[simp]
 theorem setup_fst_hashAttr (bp : BilinearPairing p G₁ G₂) (sec : SetupSecrets p)
     (hashAttr : Attr → G₁) (hashVK : VK → G₁) :
-    (setup bp sec hashAttr hashVK).1.hashAttr = hashAttr := by
-  rfl
+    (setup bp sec hashAttr hashVK).1.hashAttr = hashAttr := by rfl
 
 /-- `hashVK` component of repaired `setup`. -/
 @[simp]
 theorem setup_fst_hashVK (bp : BilinearPairing p G₁ G₂) (sec : SetupSecrets p)
     (hashAttr : Attr → G₁) (hashVK : VK → G₁) :
-    (setup bp sec hashAttr hashVK).1.hashVK = hashVK := by
-  rfl
+    (setup bp sec hashAttr hashVK).1.hashVK = hashVK := by rfl
 
 /-- `β₁` component of `setup`'s master key. -/
 @[simp]
 theorem setup_snd_β₁ (bp : BilinearPairing p G₁ G₂) (sec : SetupSecrets p)
     (hashAttr : Attr → G₁) (hashVK : VK → G₁) :
-    (setup bp sec hashAttr hashVK).2.β₁ = sec.β₁ := by
-  rfl
+    (setup bp sec hashAttr hashVK).2.β₁ = sec.β₁ := by rfl
 
 /-- `β₂` component of `setup`'s master key. -/
 @[simp]
 theorem setup_snd_β₂ (bp : BilinearPairing p G₁ G₂) (sec : SetupSecrets p)
     (hashAttr : Attr → G₁) (hashVK : VK → G₁) :
-    (setup bp sec hashAttr hashVK).2.β₂ = sec.β₂ := by
-  rfl
+    (setup bp sec hashAttr hashVK).2.β₂ = sec.β₂ := by rfl
 
 /-- `gAlpha` component of `setup`'s master key. -/
 @[simp]
 theorem setup_snd_gAlpha (bp : BilinearPairing p G₁ G₂) (sec : SetupSecrets p)
     (hashAttr : Attr → G₁) (hashVK : VK → G₁) :
-    (setup bp sec hashAttr hashVK).2.gAlpha = gpow p bp.gen sec.α := by
-  rfl
+    (setup bp sec hashAttr hashVK).2.gAlpha = gpow p bp.gen sec.α := by rfl
 
 /-- `h₂` component of literal `setupLiteral` (`paper.md:131`). -/
 @[simp]
 theorem setupLiteral_fst_h₂ (bp : BilinearPairing p G₁ G₂) (sec : SetupSecrets p)
     (hashAttr : Attr → G₁) (hashVK : VK → G₁) :
-    (setupLiteral bp sec hashAttr hashVK).1.h₂ = gpow p bp.gen sec.β₁ := by
-  rfl
+    (setupLiteral bp sec hashAttr hashVK).1.h₂ = gpow p bp.gen sec.β₁ := by rfl
 
 /-- `hashVK` component of literal `setupLiteral`. -/
 @[simp]
 theorem setupLiteral_fst_hashVK (bp : BilinearPairing p G₁ G₂) (sec : SetupSecrets p)
     (hashAttr : Attr → G₁) (hashVK : VK → G₁) :
-    (setupLiteral bp sec hashAttr hashVK).1.hashVK = hashVK := by
-  rfl
+    (setupLiteral bp sec hashAttr hashVK).1.hashVK = hashVK := by rfl
 
 /-- `β₂` component of literal `setupLiteral`'s master key. -/
 @[simp]
 theorem setupLiteral_snd_β₂ (bp : BilinearPairing p G₁ G₂) (sec : SetupSecrets p)
     (hashAttr : Attr → G₁) (hashVK : VK → G₁) :
-    (setupLiteral bp sec hashAttr hashVK).2.β₂ = sec.β₂ := by
-  rfl
+    (setupLiteral bp sec hashAttr hashVK).2.β₂ = sec.β₂ := by rfl
 
 /-- `D` component of repaired `keyGen`. -/
 @[simp]
@@ -253,49 +242,43 @@ theorem keyGen_D (bp : BilinearPairing p G₁ G₂) (pk : PublicKey G₁ G₂ At
     (mk : MasterKey p G₁) (attrs : Finset Attr) (validTimes : Finset Time)
     (r : ZMod p) (rAttr : Attr → ZMod p) :
     (keyGen bp pk mk attrs validTimes r rAttr).D =
-      gpow p (mk.gAlpha * gpow p bp.gen r) mk.β₁⁻¹ := by
-  rfl
+      gpow p (mk.gAlpha * gpow p bp.gen r) mk.β₁⁻¹ := by rfl
 
 /-- `E` component of repaired `keyGen`. -/
 @[simp]
 theorem keyGen_E (bp : BilinearPairing p G₁ G₂) (pk : PublicKey G₁ G₂ Attr VK)
     (mk : MasterKey p G₁) (attrs : Finset Attr) (validTimes : Finset Time)
     (r : ZMod p) (rAttr : Attr → ZMod p) :
-    (keyGen bp pk mk attrs validTimes r rAttr).E = gpow p bp.gen (r / mk.β₂) := by
-  rfl
+    (keyGen bp pk mk attrs validTimes r rAttr).E = gpow p bp.gen (r / mk.β₂) := by rfl
 
 /-- `attrs` component of repaired `keyGen`. -/
 @[simp]
 theorem keyGen_attrs (bp : BilinearPairing p G₁ G₂) (pk : PublicKey G₁ G₂ Attr VK)
     (mk : MasterKey p G₁) (attrs : Finset Attr) (validTimes : Finset Time)
     (r : ZMod p) (rAttr : Attr → ZMod p) :
-    (keyGen bp pk mk attrs validTimes r rAttr).attrs = attrs := by
-  rfl
+    (keyGen bp pk mk attrs validTimes r rAttr).attrs = attrs := by rfl
 
-/-- `D_attr` component of repaired `keyGen`. -/
+/-- `dAttr` component of repaired `keyGen`. -/
 @[simp]
 theorem keyGen_D_attr (bp : BilinearPairing p G₁ G₂) (pk : PublicKey G₁ G₂ Attr VK)
     (mk : MasterKey p G₁) (attrs : Finset Attr) (validTimes : Finset Time)
     (r : ZMod p) (rAttr : Attr → ZMod p) (j : Attr) :
-    (keyGen bp pk mk attrs validTimes r rAttr).D_attr j =
-      gpow p bp.gen r * gpow p (pk.hashAttr j) (rAttr j) := by
-  rfl
+    (keyGen bp pk mk attrs validTimes r rAttr).dAttr j =
+      gpow p bp.gen r * gpow p (pk.hashAttr j) (rAttr j) := by rfl
 
-/-- `D_attr'` component of repaired `keyGen`. -/
+/-- `dAttr'` component of repaired `keyGen`. -/
 @[simp]
 theorem keyGen_D_attr' (bp : BilinearPairing p G₁ G₂) (pk : PublicKey G₁ G₂ Attr VK)
     (mk : MasterKey p G₁) (attrs : Finset Attr) (validTimes : Finset Time)
     (r : ZMod p) (rAttr : Attr → ZMod p) (j : Attr) :
-    (keyGen bp pk mk attrs validTimes r rAttr).D_attr' j = gpow p bp.gen (rAttr j) := by
-  rfl
+    (keyGen bp pk mk attrs validTimes r rAttr).dAttr' j = gpow p bp.gen (rAttr j) := by rfl
 
 /-- `validTimes` component of repaired `keyGen`. -/
 @[simp]
 theorem keyGen_validTimes (bp : BilinearPairing p G₁ G₂) (pk : PublicKey G₁ G₂ Attr VK)
     (mk : MasterKey p G₁) (attrs : Finset Attr) (validTimes : Finset Time)
     (r : ZMod p) (rAttr : Attr → ZMod p) :
-    (keyGen bp pk mk attrs validTimes r rAttr).validTimes = validTimes := by
-  rfl
+    (keyGen bp pk mk attrs validTimes r rAttr).validTimes = validTimes := by rfl
 
 /-- `D` component of literal `keyGenLiteral` (`paper.md:154`). -/
 @[simp]
@@ -303,8 +286,7 @@ theorem keyGenLiteral_D (bp : BilinearPairing p G₁ G₂) (pk : PublicKey G₁ 
     (mk : MasterKey p G₁) (attrs : Finset Attr) (validTimes : Finset Time)
     (r : ZMod p) (rAttr : Attr → ZMod p) :
     (keyGenLiteral bp pk mk attrs validTimes r rAttr).D =
-      mk.gAlpha * gpow p bp.gen (r / mk.β₁) := by
-  rfl
+      mk.gAlpha * gpow p bp.gen (r / mk.β₁) := by rfl
 
 /-- The repaired `D` component equals `g₁^{(α + r) / β₁}`. -/
 theorem keyGen_D_eq_gpow (bp : BilinearPairing p G₁ G₂) (sec : SetupSecrets p)
@@ -576,6 +558,8 @@ theorem encryptTree_leaf {p : ℕ} {G₁ G₂ Attr VK : Type*} [Fact p.Prime]
     (a : Attr) (poly : (ZMod p)[X]) :
     encryptTree bp pk (.leaf a poly) =
       .leaf a (gpow p bp.gen (poly.eval 0)) (gpow p (pk.hashAttr a) (poly.eval 0)) := by
+  show encryptTree bp pk (.leaf a poly) =
+      .leaf a (gpow p bp.gen (poly.eval 0)) (gpow p (pk.hashAttr a) (poly.eval 0))
   rw [encryptTree]
 
 /-- Equation lemma for `encryptTree` at a gate. -/
@@ -597,9 +581,9 @@ structure CiphertextBody (p : ℕ) (G₁ Attr : Type*) where
   /-- Root blinding component `C₁ = h₁^s`. -/
   C₁ : G₁
   /-- Verification-key component `C_{v_k} = h₂^{q_{v_k}(0)}`. -/
-  C_vk : G₁
+  cVk : G₁
   /-- Verification-key hash component `C'_{v_k} = H(v_k)^{q_{v_k}(0)}`. -/
-  C_vk' : G₁
+  cVk' : G₁
   /-- Top-level interpolation index of the access-tree root `R` (Algorithm 4 line 209). -/
   idxRoot : ZMod p
   /-- Top-level interpolation index of the verification-key branch `v_k` (Algorithm 4 line 209). -/
@@ -639,8 +623,8 @@ def encryptBody {p : ℕ} {G₁ G₂ Attr VK : Type*} [Fact p.Prime] [CommGroup 
     CiphertextBody p G₁ Attr where
   tree := encryptTree bp pk st
   C₁ := gpow p pk.h₁ s
-  C_vk := gpow p pk.h₂ qVK0
-  C_vk' := gpow p (pk.hashVK vk) qVK0
+  cVk := gpow p pk.h₂ qVK0
+  cVk' := gpow p (pk.hashVK vk) qVK0
   idxRoot := idxRoot
   idxVK := idxVK
 
@@ -650,8 +634,7 @@ theorem encryptBody_tree {p : ℕ} {G₁ G₂ Attr VK : Type*} [Fact p.Prime]
     [CommGroup G₁] [CommGroup G₂]
     (bp : BilinearPairing p G₁ G₂) (pk : PublicKey G₁ G₂ Attr VK)
     (vk : VK) (s qVK0 idxRoot idxVK : ZMod p) (st : ShareTree p Attr) :
-    (encryptBody bp pk vk s qVK0 idxRoot idxVK st).tree = encryptTree bp pk st := by
-  rfl
+    (encryptBody bp pk vk s qVK0 idxRoot idxVK st).tree = encryptTree bp pk st := by rfl
 
 /-- `C₁` projection of `encryptBody`. -/
 @[simp]
@@ -659,26 +642,23 @@ theorem encryptBody_C₁ {p : ℕ} {G₁ G₂ Attr VK : Type*} [Fact p.Prime]
     [CommGroup G₁] [CommGroup G₂]
     (bp : BilinearPairing p G₁ G₂) (pk : PublicKey G₁ G₂ Attr VK)
     (vk : VK) (s qVK0 idxRoot idxVK : ZMod p) (st : ShareTree p Attr) :
-    (encryptBody bp pk vk s qVK0 idxRoot idxVK st).C₁ = gpow p pk.h₁ s := by
-  rfl
+    (encryptBody bp pk vk s qVK0 idxRoot idxVK st).C₁ = gpow p pk.h₁ s := by rfl
 
-/-- `C_vk` projection of `encryptBody`. -/
+/-- `cVk` projection of `encryptBody`. -/
 @[simp]
 theorem encryptBody_C_vk {p : ℕ} {G₁ G₂ Attr VK : Type*} [Fact p.Prime]
     [CommGroup G₁] [CommGroup G₂]
     (bp : BilinearPairing p G₁ G₂) (pk : PublicKey G₁ G₂ Attr VK)
     (vk : VK) (s qVK0 idxRoot idxVK : ZMod p) (st : ShareTree p Attr) :
-    (encryptBody bp pk vk s qVK0 idxRoot idxVK st).C_vk = gpow p pk.h₂ qVK0 := by
-  rfl
+    (encryptBody bp pk vk s qVK0 idxRoot idxVK st).cVk = gpow p pk.h₂ qVK0 := by rfl
 
-/-- `C_vk'` projection of `encryptBody`. -/
+/-- `cVk'` projection of `encryptBody`. -/
 @[simp]
 theorem encryptBody_C_vk' {p : ℕ} {G₁ G₂ Attr VK : Type*} [Fact p.Prime]
     [CommGroup G₁] [CommGroup G₂]
     (bp : BilinearPairing p G₁ G₂) (pk : PublicKey G₁ G₂ Attr VK)
     (vk : VK) (s qVK0 idxRoot idxVK : ZMod p) (st : ShareTree p Attr) :
-    (encryptBody bp pk vk s qVK0 idxRoot idxVK st).C_vk' = gpow p (pk.hashVK vk) qVK0 := by
-  rfl
+    (encryptBody bp pk vk s qVK0 idxRoot idxVK st).cVk' = gpow p (pk.hashVK vk) qVK0 := by rfl
 
 /-- `idxRoot` projection of `encryptBody`. -/
 @[simp]
@@ -686,8 +666,7 @@ theorem encryptBody_idxRoot {p : ℕ} {G₁ G₂ Attr VK : Type*} [Fact p.Prime]
     [CommGroup G₁] [CommGroup G₂]
     (bp : BilinearPairing p G₁ G₂) (pk : PublicKey G₁ G₂ Attr VK)
     (vk : VK) (s qVK0 idxRoot idxVK : ZMod p) (st : ShareTree p Attr) :
-    (encryptBody bp pk vk s qVK0 idxRoot idxVK st).idxRoot = idxRoot := by
-  rfl
+    (encryptBody bp pk vk s qVK0 idxRoot idxVK st).idxRoot = idxRoot := by rfl
 
 /-- `idxVK` projection of `encryptBody`. -/
 @[simp]
@@ -695,8 +674,7 @@ theorem encryptBody_idxVK {p : ℕ} {G₁ G₂ Attr VK : Type*} [Fact p.Prime]
     [CommGroup G₁] [CommGroup G₂]
     (bp : BilinearPairing p G₁ G₂) (pk : PublicKey G₁ G₂ Attr VK)
     (vk : VK) (s qVK0 idxRoot idxVK : ZMod p) (st : ShareTree p Attr) :
-    (encryptBody bp pk vk s qVK0 idxRoot idxVK st).idxVK = idxVK := by
-  rfl
+    (encryptBody bp pk vk s qVK0 idxRoot idxVK st).idxVK = idxVK := by rfl
 
 end ShareAndCiphertext
 
@@ -714,8 +692,8 @@ theorem computeFvk_eq_div {p : ℕ} {G₁ G₂ Attr VK : Type*} [Fact p.Prime]
     [CommGroup G₁] [CommGroup G₂]
     (bp : BilinearPairing p G₁ G₂) (pk : PublicKey G₁ G₂ Attr VK)
     (E C_vk C_vk' : G₁) (vk : VK) :
-    computeFvk bp pk E C_vk C_vk' vk = bp.pair C_vk (pk.hashVK vk * E) / bp.pair C_vk' pk.h₂ := by
-  rfl
+    computeFvk bp pk E C_vk C_vk' vk = bp.pair C_vk (pk.hashVK vk * E) / bp.pair C_vk' pk.h₂ :=
+  by rfl
 
 /-- Combine the first `k` decrypted child shares `(index(z), F_z)` in `results` in the exponent
 using `lagrangeWeightAtZero`, returning `none` (`⊥`) if fewer than `k` children succeeded
@@ -786,7 +764,7 @@ noncomputable def decryptNode {p : ℕ} {G₁ G₂ Attr Time : Type*}
     CiphertextTree G₁ Attr (ZMod p) → Option G₂
   | .leaf attr C C' =>
       if attr ∈ sk.attrs then
-        some (bp.pair (sk.D_attr attr) C / bp.pair (sk.D_attr' attr) C')
+        some (bp.pair (sk.dAttr attr) C / bp.pair (sk.dAttr' attr) C')
       else
         none
   | .gate k children =>
@@ -803,9 +781,14 @@ theorem decryptNode_leaf {p : ℕ} {G₁ G₂ Attr Time : Type*}
     (attr : Attr) (C C' : G₁) :
     decryptNode bp sk (.leaf attr C C') =
       if attr ∈ sk.attrs then
-        some (bp.pair (sk.D_attr attr) C / bp.pair (sk.D_attr' attr) C')
+        some (bp.pair (sk.dAttr attr) C / bp.pair (sk.dAttr' attr) C')
       else
         none := by
+  show decryptNode bp sk (.leaf attr C C') =
+      if attr ∈ sk.attrs then
+        some (bp.pair (sk.dAttr attr) C / bp.pair (sk.dAttr' attr) C')
+      else
+        none
   rw [decryptNode]
 
 /-- Gate equation for `decryptNode`. -/
@@ -819,6 +802,41 @@ theorem decryptNode_gate {p : ℕ} {G₁ G₂ Attr Time : Type*}
   rw [decryptNode]
   exact congrArg (lagrangeCombineShares k)
     (list_filterMap_attach children fun c => (decryptNode bp sk c.2).map fun val => (c.1, val))
+
+/-- `decryptNode` depends on `sk.dAttr` and `sk.dAttr'` only on attributes in `sk.attrs`
+(matching Algorithm 2's partial family `{D_j, D_j'}_{j ∈ S}`, `paper.md:154`). -/
+theorem decryptNode_congr_attrs {p : ℕ} {G₁ G₂ Attr Time : Type*}
+    [Fact p.Prime] [CommGroup G₁] [CommGroup G₂] [DecidableEq Attr]
+    (bp : BilinearPairing p G₁ G₂) (sk₁ sk₂ : SecretKey G₁ Attr Time)
+    (hattrs : sk₁.attrs = sk₂.attrs)
+    (hD : ∀ j ∈ sk₁.attrs, sk₁.dAttr j = sk₂.dAttr j)
+    (hD' : ∀ j ∈ sk₁.attrs, sk₁.dAttr' j = sk₂.dAttr' j) :
+    ∀ ct : CiphertextTree G₁ Attr (ZMod p),
+      decryptNode bp sk₁ ct = decryptNode bp sk₂ ct
+  | .leaf attr C C' => by
+      rw [decryptNode_leaf, decryptNode_leaf]
+      by_cases hattr : attr ∈ sk₁.attrs
+      · have hattr2 : attr ∈ sk₂.attrs := hattrs ▸ hattr
+        simp only [hattr, hattr2, ↓reduceIte, hD attr hattr, hD' attr hattr]
+      · have hattr2 : attr ∉ sk₂.attrs := fun h => hattr (hattrs ▸ h)
+        simp only [hattr, hattr2, ↓reduceIte]
+  | .gate k children => by
+      rw [decryptNode_gate, decryptNode_gate]
+      have hchildren : ∀ c ∈ children, decryptNode bp sk₁ c.2 = decryptNode bp sk₂ c.2 :=
+        fun c hc => decryptNode_congr_attrs bp sk₁ sk₂ hattrs hD hD' c.2
+      congr 1
+      clear hattrs hD hD'
+      induction children with
+      | nil => rfl
+      | cons c cs ih =>
+          have hc := hchildren c List.mem_cons_self
+          have hcs := ih fun d hd => hchildren d (List.mem_cons_of_mem _ hd)
+          simp only [List.filterMap_cons, hc]
+          cases decryptNode bp sk₂ c.2 with
+          | none => exact hcs
+          | some val => exact congrArg (List.cons (c.1, val)) hcs
+termination_by ct => sizeOf ct
+decreasing_by exact CiphertextTree.sizeOf_snd_lt_gate hc
 
 /-- Combine the root pairing share `F_R` and the verification-key pairing share `F_{v_k}` at
 top-level indices `idxRoot, idxVK` via Lagrange interpolation at `0` (Algorithm 4 line 209). -/
@@ -870,8 +888,7 @@ def recoverKey {p : ℕ} {G₁ G₂ : Type*} [Fact p.Prime] [CommGroup G₁] [Co
 /-- Quotient formula for `recoverKey` (`paper.md:212,229`). -/
 theorem recoverKey_eq_div {p : ℕ} {G₁ G₂ : Type*} [Fact p.Prime] [CommGroup G₁] [CommGroup G₂]
     (bp : BilinearPairing p G₁ G₂) (C₁ D : G₁) (A : G₂) :
-    recoverKey bp C₁ D A = bp.pair C₁ D / A := by
-  rfl
+    recoverKey bp C₁ D A = bp.pair C₁ D / A := by rfl
 
 /-- Full end-to-end Algorithm 4 decryption (`paper.md:182-213`):
 1. Verify digital signature `σ` on `CT` under `v_k` using
@@ -886,7 +903,7 @@ noncomputable def decrypt {p : ℕ} {G₁ G₂ Attr VK SignSK Sig Time : Type}
     (pk : PublicKey G₁ G₂ Attr VK) (sk : SecretKey G₁ Attr Time)
     (ct : SignedCiphertext p G₁ Attr VK Sig) (currentTime : Time) : Option G₂ :=
   if sigScheme.verify ct.vk ct.body ct.sig && decide (currentTime ∈ sk.validTimes) then
-    let F_vk := computeFvk bp pk sk.E ct.body.C_vk ct.body.C_vk' ct.vk
+    let F_vk := computeFvk bp pk sk.E ct.body.cVk ct.body.cVk' ct.vk
     match decryptNode bp sk ct.body.tree with
     | none => none
     | some F_R =>
@@ -894,6 +911,23 @@ noncomputable def decrypt {p : ℕ} {G₁ G₂ Attr VK SignSK Sig Time : Type}
         some (recoverKey bp ct.body.C₁ sk.D A)
   else
     none
+
+private theorem decrypt_eq_if {p : ℕ} {G₁ G₂ Attr VK SignSK Sig Time : Type}
+    [Fact p.Prime] [CommGroup G₁] [CommGroup G₂] [DecidableEq Attr] [DecidableEq Time]
+    (bp : BilinearPairing p G₁ G₂)
+    (sigScheme : Cslib.Crypto.Signature.Scheme VK SignSK (CiphertextBody p G₁ Attr) Sig)
+    (pk : PublicKey G₁ G₂ Attr VK) (sk : SecretKey G₁ Attr Time)
+    (ct : SignedCiphertext p G₁ Attr VK Sig) (currentTime : Time) :
+    decrypt bp sigScheme pk sk ct currentTime =
+      if sigScheme.verify ct.vk ct.body ct.sig && decide (currentTime ∈ sk.validTimes) then
+        let F_vk := computeFvk bp pk sk.E ct.body.cVk ct.body.cVk' ct.vk
+        match decryptNode bp sk ct.body.tree with
+        | none => none
+        | some F_R =>
+            let A := combineRootAndVK ct.body.idxRoot ct.body.idxVK F_R F_vk
+            some (recoverKey bp ct.body.C₁ sk.D A)
+      else
+        none := by rfl
 
 /-- Decryption aborts (`none`) whenever signature verification fails (`paper.md:187,246`). -/
 theorem decrypt_eq_none_of_verify_false {p : ℕ} {G₁ G₂ Attr VK SignSK Sig Time : Type}
@@ -904,7 +938,8 @@ theorem decrypt_eq_none_of_verify_false {p : ℕ} {G₁ G₂ Attr VK SignSK Sig 
     (ct : SignedCiphertext p G₁ Attr VK Sig) (currentTime : Time)
     (hbad : sigScheme.verify ct.vk ct.body ct.sig = false) :
     decrypt bp sigScheme pk sk ct currentTime = none := by
-  simp [decrypt, hbad]
+  rw [decrypt_eq_if bp sigScheme pk sk ct currentTime]
+  simp [hbad]
 
 /-- Decryption aborts (`none`) whenever `currentTime ∉ sk.validTimes` (`paper.md:184`). -/
 theorem decrypt_eq_none_of_not_mem_validTimes {p : ℕ} {G₁ G₂ Attr VK SignSK Sig Time : Type}
@@ -915,7 +950,8 @@ theorem decrypt_eq_none_of_not_mem_validTimes {p : ℕ} {G₁ G₂ Attr VK SignS
     (ct : SignedCiphertext p G₁ Attr VK Sig) (currentTime : Time)
     (hexp : currentTime ∉ sk.validTimes) :
     decrypt bp sigScheme pk sk ct currentTime = none := by
-  simp [decrypt, hexp]
+  rw [decrypt_eq_if bp sigScheme pk sk ct currentTime]
+  simp [hexp]
 
 /-- Decryption aborts (`none`) whenever `decryptNode` outputs `none` (`⊥`, `paper.md:248`). -/
 theorem decrypt_eq_none_of_decryptNode_none {p : ℕ} {G₁ G₂ Attr VK SignSK Sig Time : Type}
@@ -926,7 +962,8 @@ theorem decrypt_eq_none_of_decryptNode_none {p : ℕ} {G₁ G₂ Attr VK SignSK 
     (ct : SignedCiphertext p G₁ Attr VK Sig) (currentTime : Time)
     (hnode : decryptNode bp sk ct.body.tree = none) :
     decrypt bp sigScheme pk sk ct currentTime = none := by
-  simp [decrypt, hnode]
+  rw [decrypt_eq_if bp sigScheme pk sk ct currentTime]
+  simp [hnode]
 
 /-- When signature verification passes, `currentTime ∈ sk.validTimes`, and `decryptNode` returns
 `some F_R`, `decrypt` outputs `some (recoverKey bp ct.body.C₁ sk.D A)`. -/
@@ -942,8 +979,30 @@ theorem decrypt_eq_some_of_valid {p : ℕ} {G₁ G₂ Attr VK SignSK Sig Time : 
     decrypt bp sigScheme pk sk ct currentTime =
       some (recoverKey bp ct.body.C₁ sk.D
         (combineRootAndVK ct.body.idxRoot ct.body.idxVK F_R
-          (computeFvk bp pk sk.E ct.body.C_vk ct.body.C_vk' ct.vk))) := by
-  simp [decrypt, hsig, htime, hnode]
+          (computeFvk bp pk sk.E ct.body.cVk ct.body.cVk' ct.vk))) := by
+  rw [decrypt_eq_if bp sigScheme pk sk ct currentTime]
+  simp [hsig, htime, hnode]
+
+/-- `decrypt` depends on `sk.dAttr` and `sk.dAttr'` only on attributes in `sk.attrs`. -/
+theorem decrypt_congr_attrs {p : ℕ} {G₁ G₂ Attr VK SignSK Sig Time : Type}
+    [Fact p.Prime] [CommGroup G₁] [CommGroup G₂] [DecidableEq Attr] [DecidableEq Time]
+    (bp : BilinearPairing p G₁ G₂)
+    (sigScheme : Cslib.Crypto.Signature.Scheme VK SignSK (CiphertextBody p G₁ Attr) Sig)
+    (pk : PublicKey G₁ G₂ Attr VK) (sk₁ sk₂ : SecretKey G₁ Attr Time)
+    (ct : SignedCiphertext p G₁ Attr VK Sig) (currentTime : Time)
+    (hD0 : sk₁.D = sk₂.D) (hE : sk₁.E = sk₂.E) (hattrs : sk₁.attrs = sk₂.attrs)
+    (htimes : sk₁.validTimes = sk₂.validTimes)
+    (hD : ∀ j ∈ sk₁.attrs, sk₁.dAttr j = sk₂.dAttr j)
+    (hD' : ∀ j ∈ sk₁.attrs, sk₁.dAttr' j = sk₂.dAttr' j) :
+    decrypt bp sigScheme pk sk₁ ct currentTime =
+      decrypt bp sigScheme pk sk₂ ct currentTime := by
+  have hnode : decryptNode bp sk₁ ct.body.tree = decryptNode bp sk₂ ct.body.tree :=
+    decryptNode_congr_attrs bp sk₁ sk₂ hattrs hD hD' ct.body.tree
+  have hFvk :
+      computeFvk bp pk sk₁.E ct.body.cVk ct.body.cVk' ct.vk =
+        computeFvk bp pk sk₂.E ct.body.cVk ct.body.cVk' ct.vk := by
+    rw [hE]
+  simp only [decrypt, hD0, htimes, hnode, hFvk]
 
 end Decryption
 
@@ -973,7 +1032,8 @@ def secretKeyMessageSize {G₁ Attr Time : Type*} (sk : SecretKey G₁ Attr Time
 theorem secretKeyMessageSize_eq {G₁ Attr Time : Type*} (sk : SecretKey G₁ Attr Time)
     (elemSize : ℕ) :
     secretKeyMessageSize sk elemSize = (2 + 2 * sk.attrs.card) * elemSize := by
-  unfold secretKeyMessageSize
+  change elemSize + elemSize + sk.attrs.card * (elemSize + elemSize) =
+    (2 + 2 * sk.attrs.card) * elemSize
   ring
 
 /-- Total message size of the Algorithm 3 signed ciphertext `C = (CT, σ)` in Section 5.2

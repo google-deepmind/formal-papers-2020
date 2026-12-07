@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hardeep Bassi, Richard Yim, Rohith
    Kodukula, Joshua Vendrow, Cherlin Zhu, Hanbaek Lyu, "Learning to predict synchronization of
-   coupled oscillators on randomly generated graphs", arXiv:2012.14048 (arXiv:2012.14048v1),
+   coupled oscillators on randomly generated graphs", arXiv:2012.14048 (arXiv:2012.14048v3),
    https://arxiv.org/abs/2012.14048. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -30,7 +30,7 @@ import Mathlib.Tactic.Ring
 # Baseline Synchronization Predictor, Ensemble Rule, and NWS Random Graph Edge Count
 
 Quantitative formalization of the Methods and Results sections of Bassi, Yim, Kodukula, Vendrow,
-Zhu, and Lyu (`arXiv:2012.14048v1`), proved under standard Lean axioms:
+Zhu, and Lyu (`arXiv:2012.14048v3`), proved under standard Lean axioms:
 
 1. **Baseline predictor**: exact accuracy (`baselineExpectedAccuracy_eq`,
    `baselineExpectedAccuracy_eq_paper_form`, `baselineExpectedAccuracy_balanced`), recall

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yongtao Li, "Extensions of some matrix
    inequalities related to trace and partial traces", arXiv:2003.04520,
-   https://arxiv.org/abs/2003.04520v2, DOI: https://doi.org/10.1016/j.laa.2022.01.006. Original
+   https://arxiv.org/abs/2003.04520v3, DOI: https://doi.org/10.1016/j.laa.2022.01.006. Original
    paper copyright (c) 2022 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
 # Adjugate Monotonicity, Lin's Four-Matrix Determinant Lemma, and Partial-Trace Determinant Bounds
 
 Formalization of the determinant inequalities in the first half of Section 4 of Yongtao Li,
-*Extensions of some matrix inequalities related to trace and partial traces* (`arXiv:2003.04520v2`,
+*Extensions of some matrix inequalities related to trace and partial traces* (`arXiv:2003.04520v3`,
 `main.tex`, lines 920–993), covering rank-one determinant updates,
 Loewner monotonicity of the adjugate on the positive semidefinite cone, supermodularity of the
 determinant, Lin's four-matrix determinant inequality, Lin's partial-trace determinant inequality,

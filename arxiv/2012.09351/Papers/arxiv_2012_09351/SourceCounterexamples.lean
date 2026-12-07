@@ -29,7 +29,7 @@ Theorem 1 (`THRE_PROP`), the printed expressions for $B_1$ and $C_1$ in Table 1,
 floor/ceiling bracketing step in line 218 of Algorithm 1 (`alg1`), together with intended-domain
 non-vacuity witnesses for both rate regimes under standard Lean axioms for Guidan Yao, Ahmed M.
 Bedewy, and Ness B. Shroff, *"Battle between Rate and Error in Minimizing Age of Information"*
-(`arXiv:2012.09351v1`).
+(`arXiv:2012.09351v2`).
 
 ## Main declarations
 

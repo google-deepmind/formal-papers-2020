@@ -1,5 +1,7 @@
 # Balancing non-rectangular tables (`arXiv:2004.09260v3`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Antoine Gournay, *Balancing non-rectangular tables*
 (`arXiv:2004.09260v3`, `wobbly28.tex`).
 
@@ -60,13 +62,13 @@ Sections 2–5, and Remark 5.9(g).
 
 | File | Mathematical content | Source section |
 |:--- |:--- |:--- |
-| [Geometry.lean](Papers/arxiv_2004_09260/Geometry.lean) | Cyclic tables in `ℝ²`, 3D coplanarity criterion, Assumptions 3.1–3.3, finite angle orbits, hexagon trapezoid and `2×1` rectangle | §1, §2, §3.1 |
+| [Geometry.lean](Papers/arxiv_2004_09260/Geometry.lean) | Cyclic tables in `ℝ²`, 3D coplanarity criterion, Equation (3.1), Assumptions 3.2–3.3, finite angle orbits, hexagon trapezoid and `2×1` rectangle | §1, §2, §3.1 |
 | [TouchdownAndTurning.lean](Papers/arxiv_2004_09260/TouchdownAndTurning.lean) | Idealised vertical-drop Touchdown Lemma (Lemma 2.1), Table-Turning Theorem (Theorem 2.2), and Remark 2.3(b) | §2 |
 | [DiracApproximation.lean](Papers/arxiv_2004_09260/DiracApproximation.lean) | Empirical Cesàro Dirac approximations and common invariant probability measure for commuting finite families | §3.2 |
 | [InvariantMeasures.lean](Papers/arxiv_2004_09260/InvariantMeasures.lean) | Circle-map height relations, invariant-measure balancing, and finite-normal-extension amenability (`TauCeti.Amenable`) | §3.2 |
 | [RigidCoordinates.lean](Papers/arxiv_2004_09260/RigidCoordinates.lean) | Rigid cyclic table `RigidTable`, `SO(3)` tilt decomposition, tilted foot coordinates, Eq. (4.1), Lemmas 4.1–4.3 | §4.1 |
 | [EqualHovering.lean](Papers/arxiv_2004_09260/EqualHovering.lean) | Small-slope condition, Banach fixed-point equal hovering (`C^k` regularity, Prop. 4.4), Lemma 4.7, Props. 4.8–4.10, Cor. 4.11, and **Theorem A** | §1.2, §4.2 |
-| [WirtingerCircleFourier.lean](Papers/arxiv_2004_09260/WirtingerCircleFourier.lean) | Swept annulus, circle Fourier coefficients, Wirtinger derivatives, and recurrence Eq. (4.6) | §4.3 |
+| [WirtingerCircleFourier.lean](Papers/arxiv_2004_09260/WirtingerCircleFourier.lean) | Swept annulus, circle Fourier coefficients, Wirtinger derivatives, and recurrence Eq. (4.4) | §4.3 |
 | [AxisRigidity.lean](Papers/arxiv_2004_09260/AxisRigidity.lean) | Mollification reduction, moving-axis rigidity (Proposition 4.13), and **Theorem D** | §1.2, §4.3 |
 | [Rectangle.lean](Papers/arxiv_2004_09260/Rectangle.lean) | Rigid stabilization of rectangular tables under the small-slope condition (Theorem 5.1) | §5.1 |
 | [ThirdOrderExpansion.lean](Papers/arxiv_2004_09260/ThirdOrderExpansion.lean) | Radial extension, `C^2` Taylor remainder on the closed unit disc, idealised tilt, and third-order wobbling expansion (Proposition 5.2) | §5.2 |
@@ -78,3 +80,49 @@ Sections 2–5, and Remark 5.9(g).
 | [UnequalDiagonalsTable.lean](Papers/arxiv_2004_09260/UnequalDiagonalsTable.lean) | Root isolation of `G_{π/6}`, unequal-diagonals table `cexUnequalTable`, exact `ℚ(√3, i)` reductions, multipliers, and low-degree tilt bounds | §5.5 |
 | [UnequalDiagonalsCounterexample.lean](Papers/arxiv_2004_09260/UnequalDiagonalsCounterexample.lean) | Explicit unequal-diagonals counterexample (Proposition 5.8) and headline **Theorem C** | §1.2, §5.5 |
 | [FiniteOrbitStabilization.lean](Papers/arxiv_2004_09260/FiniteOrbitStabilization.lean) | Discrete Fourier transform and circulant coercivity on `ZMod n`, finite-orbit stabilization (Theorem 5.11), hexagonal bound `L ≤ 0.065` (Corollary 5.12), and **Theorem B** | §1.2, §5.6 |
+
+## Statement Map
+
+| Paper statement | TeX label key | Lean declaration(s) | Module |
+|:--- |:--- |:--- |:--- |
+| Theorem A | `thmA` | `theorem_A` | [EqualHovering.lean](Papers/arxiv_2004_09260/EqualHovering.lean) |
+| Theorem B | `thmB` | `theorem_B` | [FiniteOrbitStabilization.lean](Papers/arxiv_2004_09260/FiniteOrbitStabilization.lean) |
+| Theorem C | `thmC` | `theorem_C` | [UnequalDiagonalsCounterexample.lean](Papers/arxiv_2004_09260/UnequalDiagonalsCounterexample.lean) |
+| Theorem D | `thmD` | `theorem_D` | [AxisRigidity.lean](Papers/arxiv_2004_09260/AxisRigidity.lean) |
+| Lemma 2.1 | `lelem` | `wobblesAt_imp_diagHeight_ne` | [TouchdownAndTurning.lean](Papers/arxiv_2004_09260/TouchdownAndTurning.lean) |
+| Theorem 2.2 | `leteo` | `exists_not_wobblesAt_of_continuous` | [TouchdownAndTurning.lean](Papers/arxiv_2004_09260/TouchdownAndTurning.lean) |
+| Remark 2.3 | `rmk-ivt` | `IsIdealisedBalanced`, `exists_idealisedBalanced_of_continuous` | [TouchdownAndTurning.lean](Papers/arxiv_2004_09260/TouchdownAndTurning.lean) |
+| Equation (3.1) | `ass-len` | `HasEqualDiagonals` | [Geometry.lean](Papers/arxiv_2004_09260/Geometry.lean) |
+| Remark 3.1 | `rmk-naive-chain` | `finite_angle_orbit_of_rational_assumptions` | [Geometry.lean](Papers/arxiv_2004_09260/Geometry.lean) |
+| Assumption 3.2 | `ass-rot2` | `HasRationalDiagonalRotation` | [Geometry.lean](Papers/arxiv_2004_09260/Geometry.lean) |
+| Assumption 3.3 | `ass-rot` | `HasRationalDiagonalEndRotation` | [Geometry.lean](Papers/arxiv_2004_09260/Geometry.lean) |
+| Lemma 4.1 | `lem-coord` | `tiltRotation_mem_SO3`, `tiltRotation_mulVec_horizontal`, `tiltRotation_fixes_axis`, `tiltRotation_lifts_dir` | [RigidCoordinates.lean](Papers/arxiv_2004_09260/RigidCoordinates.lean) |
+| Equation (4.1) | `eq-plane` | `RigidTable.coplanar_heights_eq` | [RigidCoordinates.lean](Papers/arxiv_2004_09260/RigidCoordinates.lean) |
+| Lemma 4.2 | `lem-phi` | `norm_tiltShift_le`, `norm_tiltShift_sub_le` | [RigidCoordinates.lean](Papers/arxiv_2004_09260/RigidCoordinates.lean) |
+| Lemma 4.3 | `lem-diag` | `norm_le_K_mul_of_abs_inner_le`, `RigidTable.norm_le_K_mul_of_abs_inner_le`, `RigidTable.norm_solve2_le` | [RigidCoordinates.lean](Papers/arxiv_2004_09260/RigidCoordinates.lean) |
+| Equation (4.2) | `eq-hover` | `RigidTable.IsEqualHoveringAC`, `RigidTable.hoverMap` | [EqualHovering.lean](Papers/arxiv_2004_09260/EqualHovering.lean) |
+| Equation (4.3) | `eq-smallL` | `RigidTable.SmallL` | [EqualHovering.lean](Papers/arxiv_2004_09260/EqualHovering.lean) |
+| Proposition 4.4 | `prop-hover` | `RigidTable.existsUnique_equalHoveringAC`, `RigidTable.continuous_tiltAC`, `RigidTable.continuous_heightAC`, `RigidTable.contDiff_tiltAC`, `RigidTable.contDiff_heightAC` | [EqualHovering.lean](Papers/arxiv_2004_09260/EqualHovering.lean) |
+| Definition 4.6 | — | `RigidTable.wobbleAC`, `RigidTable.wobbleBD` | [EqualHovering.lean](Papers/arxiv_2004_09260/EqualHovering.lean) |
+| Lemma 4.7 | `lem-wobble` | `RigidTable.four_feet_iff_wobbleAC_eq_zero` | [EqualHovering.lean](Papers/arxiv_2004_09260/EqualHovering.lean) |
+| Proposition 4.8 | `prop-w` | `RigidTable.wobbleAC_eq_sum`, `RigidTable.wobbleAC_eq` | [EqualHovering.lean](Papers/arxiv_2004_09260/EqualHovering.lean) |
+| Proposition 4.9 | `prop-common` | `RigidTable.equalHoveringBD_of_AC` | [EqualHovering.lean](Papers/arxiv_2004_09260/EqualHovering.lean) |
+| Proposition 4.10 | `prop-error` | `RigidTable.integral_idealWobble`, `RigidTable.abs_wobbleAC_sub_idealWobble_le` | [EqualHovering.lean](Papers/arxiv_2004_09260/EqualHovering.lean) |
+| Corollary 4.11 | `cor-small` | `RigidTable.exists_stabilized_of_idealWobble_ne_zero` | [EqualHovering.lean](Papers/arxiv_2004_09260/EqualHovering.lean) |
+| Remark 4.12 | `rmk-fourier` | `RigidTable.modeMultiplier`, `circleFourierCoeff_eq_zero_of_idealWobble_zero` | [FourierModes.lean](Papers/arxiv_2004_09260/FourierModes.lean), [WirtingerCircleFourier.lean](Papers/arxiv_2004_09260/WirtingerCircleFourier.lean) |
+| Proposition 4.13 | `prop-axis` | `RigidTable.idealWobble_shifted_eq_zero_iff`, `RigidTable.idealWobble_shifted_univ_iff` | [AxisRigidity.lean](Papers/arxiv_2004_09260/AxisRigidity.lean) |
+| Equation (4.4) | `eq-rec` | `circleFourierCoeff_rec` | [WirtingerCircleFourier.lean](Papers/arxiv_2004_09260/WirtingerCircleFourier.lean) |
+| Theorem 5.1 | `teo-rect` | `RigidTable.IsRectangle.canBeStabilized` | [Rectangle.lean](Papers/arxiv_2004_09260/Rectangle.lean) |
+| Proposition 5.2 | `prop-w3` | `RigidTable.abs_wobbleAC_sub_thirdOrder_le`, `RigidTable.thirdOrderRem_div_pow_five_monotone_and_tendsto` | [ThirdOrderExpansion.lean](Papers/arxiv_2004_09260/ThirdOrderExpansion.lean) |
+| Lemma 5.3(a)–(b) | `lem-modes` | `RigidTable.zero_mem_degenerateModes`, `RigidTable.one_mem_degenerateModes`, `RigidTable.IsRectangle.odd_mem_degenerateModes` | [FourierModes.lean](Papers/arxiv_2004_09260/FourierModes.lean) |
+| Lemma 5.3(c)–(d) | `lem-modes` | `isoTrapezoidTable_mem_degenerateModes_iff_chebyshev`, `isoTrapezoidTable_four_mem_degenerateModes_iff`, `RigidTable.IsRational.mem_degenerateModes` | [FourierModes.lean](Papers/arxiv_2004_09260/FourierModes.lean) |
+| Lemma 5.3(e) | `lem-modes` | `RigidTable.modeMultiplier_two_ne_zero`, `RigidTable.mem_degenerateModes_iff_linear_comb`, `RigidTable.degenerateMode_coeffs_eq` | [FourierModes.lean](Papers/arxiv_2004_09260/FourierModes.lean) |
+| Lemma 5.3(f) | `lem-modes` | `RigidTable.three_mem_degenerateModes_iff`, `RigidTable.four_mem_degenerateModes_iff`, `RigidTable.five_mem_degenerateModes_iff`, `RigidTable.diag_eq_of_degenerateMode_le_four` | [DegenerateModeClassification.lean](Papers/arxiv_2004_09260/DegenerateModeClassification.lean) |
+| Proposition 5.4 | `prop-rational` | `RigidTable.rational_thirdOrder_orbit_sum` | [RationalDegenerate.lean](Papers/arxiv_2004_09260/RationalDegenerate.lean) |
+| Corollary 5.5 | `cor-hexagon` | `hexagonalRigidTable_thirdOrder_stabilization` | [RationalDegenerate.lean](Papers/arxiv_2004_09260/RationalDegenerate.lean) |
+| Proposition 5.6 | `prop-closed` | `RigidTable.idealWobble_cexBaseTerrain`, `RigidTable.idealTilt_cexBaseTerrain`, `RigidTable.thirdOrderWobble_cexBaseTerrain`, `RigidTable.thirdOrderWobble_plus_cancel_eq`, `RigidTable.thirdOrderWobble_plus_cancel_ge` | [ClosedFormThirdOrder.lean](Papers/arxiv_2004_09260/ClosedFormThirdOrder.lean) |
+| Theorem 5.7 | `teo-cex` | `theorem_5_7` | [TrapezoidCounterexample.lean](Papers/arxiv_2004_09260/TrapezoidCounterexample.lean) |
+| Proposition 5.8 | `prop-cex-uneq` | `proposition_5_8` | [UnequalDiagonalsCounterexample.lean](Papers/arxiv_2004_09260/UnequalDiagonalsCounterexample.lean) |
+| Remark 5.9(g) | `rmk-cex-comments` | `RigidTable.IsLocallyBalancedAt`, `cexTrapezoidTable_not_locally_balanced` | [TrapezoidCounterexample.lean](Papers/arxiv_2004_09260/TrapezoidCounterexample.lean) |
+| Theorem 5.11 | `teo-orbit` | `RigidTable.orbit_stabilization` | [FiniteOrbitStabilization.lean](Papers/arxiv_2004_09260/FiniteOrbitStabilization.lean) |
+| Corollary 5.12 | `cor-hexagon-L` | `hexagonalRigidTable_canBeStabilized` | [FiniteOrbitStabilization.lean](Papers/arxiv_2004_09260/FiniteOrbitStabilization.lean) |

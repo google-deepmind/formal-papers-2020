@@ -25,7 +25,7 @@ Formalizes the multi-segment setup of Section 2.2 (`eq:phi`, `eq:mdbC1Extraction
    `segBetaPer`, `extractInterior`, `extractMat`, `extractMatPer`, together with index-ordering,
    partition-of-unity, nonnegativity, and linear independence properties of `piecewiseBasis`.
 
-## Source correspondence (`arXiv:2012.03229v2`)
+## Source correspondence (`arXiv:2012.03229v1`)
 
 * Section 2.2 (`conics_2d.tex:78-218`): `cumDim`, `eta`, `segPhi`,
   `composedDomain`, `piecewiseBasis`, `segAlpha`, `segBeta`, `segBetaPer`, `extractInterior`,

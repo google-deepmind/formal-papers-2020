@@ -1,9 +1,0 @@
-Build completed successfully (9586 jobs).
-duplicate-declarations: checked 3 local modules and 6502 dependency modules; no duplicate declarations.
-axioms: audited 194 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).
-axioms-used: ["propext","Classical.choice","Quot.sound"]
-[«arxiv-2002-08022»/Papers_arxiv_2002_08022:default] Axiom audit: 3674 declarations checked; axioms used: [Quot.sound, Classical.choice, propext]
--- Linting passed for «arxiv-2002-08022»/Papers_arxiv_2002_08022:default.
-OK   /work/paper/formalization.yaml
-eligible for public
-{"paper_id": "formal-papers-2020/arxiv/2002.08022", "status": "fixed_ready", "resolved_issues": ["v3-mechanical-polish-only", "polish-only"], "summary": "Removed the obsolete PaperLib.NumberTheory.ColossallyAbundant.Pillars import in Conjectures.lean by making the two optional RiemannHypothesis bridge corollaries explicitly conditional on Robin's 1984 criterion while keeping all 7 results of McCann (arXiv:2002.08022v1) proved unconditionally under standard Lean axioms; pinned arxiv_version: v1 and stamped status.axioms in formalization.yaml; fixed stale module/namespace references, grammar typo, and added ## Axioms in README.md; verified clean build, zero non-standard axioms, passing linters, and public eligibility."}

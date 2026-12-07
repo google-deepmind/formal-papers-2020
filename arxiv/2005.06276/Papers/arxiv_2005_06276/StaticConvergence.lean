@@ -6,7 +6,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jie Peng, Weiyu Li, Qing Ling,
    "Byzantine-Robust Decentralized Stochastic Optimization over Static and Time-Varying
-   Networks", arXiv:2005.06276, https://arxiv.org/abs/2005.06276. Original paper copyright
+   Networks", arXiv:2005.06276v2, https://arxiv.org/abs/2005.06276. Original paper copyright
    (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ import Papers.arxiv_2005_06276.Recurrence
 # Convergence Analysis over Static Networks (Theorems 2 and 3)
 
 Formalization of the static-network convergence guarantees of Peng, Li, and Ling
-(`arXiv:2005.06276`), proved under standard Lean axioms.
+(`arXiv:2005.06276v2`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -37,20 +37,20 @@ Formalization of the static-network convergence guarantees of Peng, Li, and Ling
 * `static_one_step_pointwise_bound`: pointwise one-step descent inequality combining
   Nesterov coercivity, sign bounds, Young's inequality, and TV subgradient monotonicity
   (Eqs. (B.1)–(B.15)).
-* `theorem2_static_convergence`: Theorem 2 (Eqs. (10)–(11)) for general square-integrable random
-  initializations and arbitrary equivocating Byzantine messages.
+* `theorem2_static_convergence`: Theorem 2 (Section 3.1, Eqs. (10)–(11)) for general
+  square-integrable random initializations and arbitrary equivocating Byzantine messages.
 * `theorem2_static_convergence_det_init`: deterministic-initialization specialization of Theorem 2
   displaying `‖x₀ - xStar‖ ^ 2` directly.
 * `theorem2_static_convergence_oddSign`: canonical `oddSignVec` specialization of Theorem 2
   automatically discharging sign validity and edge-antisymmetry.
-* `theorem3_static_large_lambda`: Theorem 3 (Eq. (12)) for `lam ≥ staticLambda0`, combining
-  Theorems 1 and 2 to bound distance to `stackModel _ xTildeStar`.
-* `theorem3_static_small_lambda`: Theorem 3 (Eq. (13)) under an optimizer-gap bound
+* `theorem3_static_large_lambda`: Theorem 3 (Section 3.1, Eq. (12)) for `lam ≥ staticLambda0`,
+  combining Theorems 1 and 2 to bound distance to `stackModel _ xTildeStar`.
+* `theorem3_static_small_lambda`: Theorem 3 (Section 3.1, Eq. (13)) under an optimizer-gap bound
   `‖xStar - stackModel _ xTildeStar‖ ^ 2 ≤ delta3`.
 
 ## Source correspondence
 
-From `desto-journal-submitted-revised-1013-black.tex` (`arXiv:2005.06276`, updated 2020-12-17):
+From `desto-journal-submitted-revised-1013-black.tex` (`arXiv:2005.06276v2`, updated 2020-12-17):
 
 * Section 2.1: Algorithm 1 and Eq. (5).
 * Section 3.1: Theorem 2 and Theorem 3.
@@ -540,7 +540,8 @@ private theorem static_L2_integrable_and_recurrence
     | succ k ih => exact (hstep_integrable_and_rec k ih).1
   exact ⟨hall_L2, fun k ↦ (hstep_integrable_and_rec k (hall_L2 k)).2⟩
 
-/-- **Theorem 2** (Eqs. (10)–(11)): under Assumptions 3–5, with step size
+/-- **Theorem 2** (Section 3.1, Eqs. (10)–(11), label: `theorem2`,
+`desto-journal-submitted-revised-1013-black.tex:519-538`): under Assumptions 3–5, with step size
 `α^k = min{stepAlphaUnder u L, alphaOver / (k + 1)}`, `alphaOver > 1 / η`, and edge-antisymmetric
 regular sign subgradients, there exists a unique smallest threshold `k₀` such that the expected
 squared error decays geometrically for `k < k₀` and sublinearly at rate `O(1 / (k + 1))` up to
@@ -621,7 +622,8 @@ theorem theorem2_static_convergence
   · exact recurrence_sublinear_phase (e := fun n ↦ ∫ ω, ‖x n ω - xStar‖ ^ 2 ∂μ)
       (he_nonneg k₀) heta hprod halphaO hD0 hD2 hk₀_le hrec hk
 
-/-- Deterministic-initialization specialization of Theorem 2 (Eq. (10)), displaying
+/-- Deterministic-initialization specialization of Theorem 2 (Section 3.1, Eqs. (10)–(11),
+label: `theorem2`, `desto-journal-submitted-revised-1013-black.tex:519-538`), displaying
 `‖x₀ - xStar‖ ^ 2` directly in the geometric phase bound. -/
 theorem theorem2_static_convergence_det_init
     {V Ω Ξ : Type*} [Fintype V] [DecidableEq V] [MeasurableSpace Ω] [MeasurableSpace Ξ] {p : ℕ}
@@ -692,8 +694,9 @@ theorem theorem2_static_convergence_det_init
   rw [hint0] at hgeom
   exact ⟨k₀, ⟨hk₀_prop, hgeom, hsub⟩, fun k₁ h1 ↦ eq_of_thresholdK0 h1.1 hk₀_prop⟩
 
-/-- Specialization of Theorem 2 using the canonical odd sign subgradient `oddSignVec`,
-automatically discharging regular sign validity and edge-antisymmetry. -/
+/-- Specialization of Theorem 2 (Section 3.1, Eqs. (10)–(11), label: `theorem2`,
+`desto-journal-submitted-revised-1013-black.tex:519-538`) using the canonical odd sign subgradient
+`oddSignVec`, automatically discharging regular sign validity and edge-antisymmetry. -/
 theorem theorem2_static_convergence_oddSign
     {V Ω Ξ : Type*} [Fintype V] [DecidableEq V] [MeasurableSpace Ω] [MeasurableSpace Ξ] {p : ℕ}
     (G : SimpleGraph V) [DecidableRel G.Adj] (R : Finset V) [Nonempty {v : V // v ∈ R}]
@@ -761,10 +764,11 @@ end StaticTheorem2
 
 section StaticTheorem3
 
-/-- **Theorem 3, large-penalty regime** (Eq. (12)): under the hypotheses of Theorem 2 together
-with static regular connectivity, at least two regular agents, and `lam ≥ staticLambda0`, combining
-Theorems 1 and 2 yields convergence to a neighborhood of the stacked Byzantine-free optimum
-`stackModel _ xTildeStar` for all `k ≥ k₀`. -/
+/-- **Theorem 3, large-penalty regime** (Section 3.1, Eq. (12), label: `theorem3`,
+`desto-journal-submitted-revised-1013-black.tex:542-555`): under the hypotheses of Theorem 2
+together with static regular connectivity, at least two regular agents, and `lam ≥ staticLambda0`,
+combining Theorems 1 and 2 yields convergence to a neighborhood of the stacked Byzantine-free
+optimum `stackModel _ xTildeStar` for all `k ≥ k₀`. -/
 theorem theorem3_static_large_lambda
     {V Ω Ξ : Type*} [Fintype V] [LinearOrder V] [MeasurableSpace Ω] [MeasurableSpace Ξ] {p : ℕ}
     (G : SimpleGraph V) [DecidableRel G.Adj] (R : Finset V) [Nonempty {v : V // v ∈ R}]
@@ -838,8 +842,9 @@ theorem theorem3_static_large_lambda
     hdist hindep hx0_L2 hsReg hsReg_anti hsByz hstep
   exact ⟨k₀, ⟨hk₀_prop, hsub⟩, fun k₁ h1 ↦ eq_of_thresholdK0 h1.1 hk₀_prop⟩
 
-/-- **Theorem 3, small-penalty regime** (Eq. (13)): under the hypotheses of Theorem 2 and an
-optimizer-gap bound `‖xStar - stackModel _ xTildeStar‖ ^ 2 ≤ delta3`, for all `k ≥ k₀` the
+/-- **Theorem 3, small-penalty regime** (Section 3.1, Eq. (13), label: `theorem3`,
+`desto-journal-submitted-revised-1013-black.tex:542-555`): under the hypotheses of Theorem 2
+and an optimizer-gap bound `‖xStar - stackModel _ xTildeStar‖ ^ 2 ≤ delta3`, for all `k ≥ k₀` the
 expected squared distance to `stackModel _ xTildeStar` is bounded by
 `2 * Δ₁ / (k + 1) + 2 * alphaOver * Δ₂ + 2 * delta3`. -/
 theorem theorem3_static_small_lambda

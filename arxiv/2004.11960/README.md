@@ -1,11 +1,13 @@
-# Formalization of *An Abstraction-guided Approach to Scalable and Rigorous Floating-Point Error Analysis* (`arXiv:2004.11960v1`)
+# Formalization of *An Abstraction-guided Approach to Scalable and Rigorous Floating-Point Error Analysis* (`arXiv:2004.11960v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
 The notes below record mathematical discrepancies observed in the compiled LaTeX source of
 Arnab Das, Ian Briggs, Ganesh Gopalakrishnan, Pavel Panchekha, and Sriram Krishnamoorthy,
 *An Abstraction-guided Approach to Scalable and Rigorous Floating-Point Error Analysis*
-(`arXiv:2004.11960v1`), together with compiling counterexamples in
+(`arXiv:2004.11960v3`), together with compiling counterexamples in
 `Papers/arxiv_2004_11960/ErrataCounterexamples.lean` and the amended formulations used in the
 formalization.
 
@@ -124,14 +126,14 @@ formalization.
 - **Title**: *An Abstraction-guided Approach to Scalable and Rigorous Floating-Point Error Analysis*
 - **Author(s)**: Arnab Das, Ian Briggs, Ganesh Gopalakrishnan, Pavel Panchekha, Sriram Krishnamoorthy
 - **Copyright**: Copyright © 2020 Arnab Das, Ian Briggs, Ganesh Gopalakrishnan, Pavel Panchekha, Sriram Krishnamoorthy (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2004.11960 (`arXiv:2004.11960v1`); arXiv cs.PL (2020)
+- **Source**: https://arxiv.org/abs/2004.11960 (`arXiv:2004.11960v3`); arXiv cs.PL (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Mathematical Scope
 
-This Lean 4 formalization covers the mathematical definitions, error decompositions, first-order Taylor and reverse-mode automatic differentiation bounds, concolic node-abstraction soundness theorems, information-theoretic abstraction heuristics, and analytical benchmark bounds from the compiled LaTeX source of `arXiv:2004.11960v1` (`satire.tex` and its active `\input` files). All theorems are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+This Lean 4 formalization covers the mathematical definitions, error decompositions, first-order Taylor and reverse-mode automatic differentiation bounds, concolic node-abstraction soundness theorems, information-theoretic abstraction heuristics, and analytical benchmark bounds from the compiled LaTeX source of `arXiv:2004.11960v3` (`satire.tex` and its active `\input` files). All theorems are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 - **Included**:
   - Binary floating-point normal representations $s \cdot m \cdot 2^e$ on canonical `IsBinaryFloat`/`IsFiniteBinaryFloat` grids (including IEEE-754 single $p = 24$ and double $p = 53$), unit round-off $\mathbf{u} = \frac{1}{2}2^{1-p} = 2^{-p}$, standard rounding model $\circ(x \diamond y) = (x \diamond y)(1 + \delta)$ ($|\delta| \le \mathbf{u}$) for $\{+, -, \cdot, /\}$ and library transcendentals, affine arithmetic forms with self-subtraction cancellation, and effective path-strength factorization (`FloatingPointModel.lean`).

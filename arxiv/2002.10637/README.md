@@ -1,18 +1,20 @@
 # `arXiv:2002.10637` — Sparsity-Promoting Algorithms for the Discovery of Informative Koopman-Invariant Subspaces
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *Sparsity-promoting algorithms for the discovery of informative Koopman invariant subspaces*
 - **Author(s)**: Shaowu Pan, Nicholas Arnold-Medabalimi, Karthik Duraisamy
 - **Copyright**: Copyright © 2020 Shaowu Pan, Nicholas Arnold-Medabalimi, Karthik Duraisamy (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2002.10637v3 (`arXiv:2002.10637v3`); DOI: https://doi.org/10.1017/jfm.2021.271; *Journal of Fluid Mechanics* / Cambridge University Press
+- **Source**: https://arxiv.org/abs/2002.10637v4 (`arXiv:2002.10637v4`); DOI: https://doi.org/10.1017/jfm.2021.271; *Journal of Fluid Mechanics* / Cambridge University Press
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and documentation are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview
 
-This package formalizes the mathematical formulations, derivations, matrix identities, optimization properties, and analytical dynamical-system examples of `arXiv:2002.10637v3` in Lean 4 (`v4.36.0`), **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`).
+This package formalizes the mathematical formulations, derivations, matrix identities, optimization properties, and analytical dynamical-system examples of `arXiv:2002.10637v4` in Lean 4 (`v4.36.0`), **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`).
 
 All declarations live in `namespace Papers.arxiv_2002_10637` on top of canonical shared `Mathlib`, `TauCeti`, and `PaperLib` carriers (Koopman semiflows, Moore–Penrose pseudoinverses, Frobenius inner products, complex SVD, Moreau–Yosida resolvents, weighted group $\ell_{2,1}$ norms, reproducing kernels, and Mercer expansions).
 

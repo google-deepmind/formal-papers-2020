@@ -1,5 +1,7 @@
 # On Lagrange Multiplier Theorems for Non-Smooth Optimization in Banach Spaces
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Fabio Silva Botelho**, *On Lagrange multiplier theorems for non-smooth optimization for a large class of variational models in Banach spaces* (`arXiv:2007.02772v3`, revised 2023-01-19).
 
 ## Source & Attribution

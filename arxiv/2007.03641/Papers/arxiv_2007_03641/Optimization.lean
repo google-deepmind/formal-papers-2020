@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jie Shen, "One-Bit Compressed Sensing via
-   One-Shot Hard Thresholding", arXiv:2007.03641 (v1), https://arxiv.org/abs/2007.03641v1.
+   One-Shot Hard Thresholding", arXiv:2007.03641 (v2), https://arxiv.org/abs/2007.03641v2.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,7 +16,7 @@ public import Papers.arxiv_2007_03641.Defs
 # Deterministic Optimization, Error Decomposition, and Norm Estimation Lemmas
 
 This module proves the deterministic optimization and algebraic ingredients of Jie Shen,
-*One-Bit Compressed Sensing via One-Shot Hard Thresholding* (`arXiv:2007.03641v1`):
+*One-Bit Compressed Sensing via One-Shot Hard Thresholding* (`arXiv:2007.03641v2`):
 
 - Hard thresholding argmin and inner-product bounds, and Proposition 2.1 (closed-form global
   optimum of the non-convex 1-bit compressed sensing program).

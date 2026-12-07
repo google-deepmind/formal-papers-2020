@@ -1,5 +1,7 @@
 # The Wasserstein Proximal Gradient Algorithm
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *"The Wasserstein Proximal Gradient Algorithm"* (`arXiv:2002.03035v3`) in
 `namespace Papers.arxiv_2002_03035`, proved under standard Lean axioms (`propext`,
 `Classical.choice`, and `Quot.sound`).

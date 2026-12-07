@@ -13,11 +13,11 @@ public import Papers.arxiv_2011_11211.ConicReformulation
 public import Papers.arxiv_2011_11211.MixedIntegerMPC
 
 /-!
-# Compiled-Source Statement Discrepancy Counterexamples (`arXiv:2011.11211v1`)
+# Compiled-Source Statement Discrepancy Counterexamples (`arXiv:2011.11211v2`)
 
 Formalizes concrete counterexamples on canonical shared carriers under all standing and local
 assumptions of Dixit, Ahmadi, and Burdick, *Risk-Sensitive Motion Planning using Entropic
-Value-at-Risk*, ECC 2021 (`arXiv:2011.11211v1`), for all six compiled-source statement and sign
+Value-at-Risk*, ECC 2021 (`arXiv:2011.11211v2`), for all six compiled-source statement and sign
 discrepancies (`root.tex:193, 289, 418-425, 443-457, 491-504, 515-542, 600-615, 630-635, 661,
 695-704, 778-780`; see `README.md`, `## Formalization Notes`).
 
@@ -37,7 +37,7 @@ discrepancies (`root.tex:193, 289, 418-425, 443-457, 491-504, 515-542, 600-615, 
 
 ## Formalization Notes
 
-* `root.tex` (`arXiv:2011.11211v1`), Sections II, III, IV, and VI-A; documents statement and sign
+* `root.tex` (`arXiv:2011.11211v2`), Sections II, III, IV, and VI-A; documents statement and sign
   discrepancies repaired in `RiskPreliminaries`, `ConicReformulation`, and `MixedIntegerMPC` (see
   `README.md`, `## Formalization Notes`).
 -/

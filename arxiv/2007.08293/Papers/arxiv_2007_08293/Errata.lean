@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tobias Friedrich, Andreas Göbel, Martin S.
    Krejca, Marcus Pappik, "Polymer Dynamics via Cliques: New Conditions for Approximations",
-   arXiv:2007.08293, https://arxiv.org/abs/2007.08293, DOI:
+   arXiv:2007.08293v4, https://arxiv.org/abs/2007.08293, DOI:
    https://doi.org/10.1016/j.tcs.2022.11.035. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -17,14 +17,13 @@ public import Papers.arxiv_2007_08293.BipartiteExpanders
 public import Papers.arxiv_2007_08293.Defs
 public import Papers.arxiv_2007_08293.PolymerDynamics
 public import Papers.arxiv_2007_08293.StoppingMixing
-public import Papers.arxiv_2007_08293.TotalVariationAndStopping
 public import TauCeti.Probability.MarkovChain.Coupling.Basic
 public import TauCeti.Probability.MarkovChain.Invariant
 public import TauCeti.Probability.MarkovChain.Period
 
-import all Papers.arxiv_2007_08293.Defs
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Papers.arxiv_2007_08293.TotalVariationAndStopping
 import TauCeti.Probability.Kernel.Composition.Power
 import TauCeti.Probability.Kernel.Invariance
 import TauCeti.Probability.Kernel.Reachability
@@ -35,35 +34,35 @@ import TauCeti.Probability.MarkovChain.Equilibrium
 
 Formal disproofs (strictly under standard Lean axioms, without megatheorems) of the seven literal
 source discrepancies identified in *Polymer Dynamics via Cliques: New Conditions for
-Approximations* (`arXiv:2007.08293`), together with joint non-vacuity witnesses confirming that
+Approximations* (`arXiv:2007.08293v4`), together with joint non-vacuity witnesses confirming that
 the repaired theorems across `StoppingMixing`, `PolymerDynamics`, `ExpanderPolymers`, and
 `BipartiteExpanders` are inhabited on genuine non-degenerate mathematical objects.
 
 ## Main declarations
 
 - `Papers.arxiv_2007_08293.not_exp_potential_literal`: disproves the literal bound in
-  `lemma:exp_potential` (`content/preliminaries.tex:88-111`, L105) for `ε = 0.98` via an explicit
+  Theorem 5 (`content/preliminaries.tex:88-111`, line 105) for `ε = 0.98` via an explicit
   ergodic uniform Markov kernel on `Fin 100` (`kernelMixingTime = 1`, while the literal RHS is
   strictly less than `1`).
 - `Papers.arxiv_2007_08293.not_counterexampleToCouplingTheorem_3_4_5`: disproves the exact
   distance-preservation identity `E[δ(X', Y')] = δ(x, y) = 1` in
-  `ex:counterexampleToCouplingTheorem` (`content/appendix.tex:27-47`) for `n ∈ {3, 4, 5}`,
+  Example 20 (`content/appendix.tex:27-47`) for `n ∈ {3, 4, 5}`,
   showing the exact expectation is `(n - 2) / 4 < 1`.
 - `Papers.arxiv_2007_08293.not_mixing_literal` and
   `Papers.arxiv_2007_08293.not_markov_chain_literal`: disprove the literal `O(...)` bounds in
-  `lemma:mixing` (`content/polymer_dynamics.tex:73-87`) and `thm:markov_chain`
+  Lemma 8 (`content/polymer_dynamics.tex:73-87`) and Theorem 9
   (`content/polymer_dynamics.tex:91-107`) on `singletonPolymerModel` (`m = 1`, `f ≡ 1`), where
-  the literal log factor vanishes at `w = 2` (`lemma:mixing`) and shrinks below `1 / C` as
-  `w → 0⁺` (`thm:markov_chain`) while `kernelMixingTime = 1`.
+  the literal log factor vanishes at `w = 2` (Lemma 8) and shrinks below `1 / C` as
+  `w → 0⁺` (Theorem 9) while `kernelMixingTime = 1`.
 - `Papers.arxiv_2007_08293.not_count_vertex_at_most_k`: disproves the "at most `k` vertices"
-  phrasing of `lemma:count_vertex` (`content/appendix.tex:771-774`) on `K₂` (`d = 1, k = 2`),
+  phrasing of Lemma 25 (`content/appendix.tex:771-774`) on `K₂` (`d = 1, k = 2`),
   wrapping `SimpleGraph.not_ncard_setOf_connected_induce_le_two_top_fin_two`.
 - `Papers.arxiv_2007_08293.not_hc_alpha_edgeless`: disproves the edgeless case of
-  `lemma:hc_alpha` (`content/appendix.tex:756-766`) on `⊥ : SimpleGraph (Fin 2)` (`K₂ᶜ`).
+  Lemma 24 (`content/appendix.tex:756-766`) on `⊥ : SimpleGraph (Fin 2)` (`K₂ᶜ`).
 - `Papers.arxiv_2007_08293.not_enum_vertex_deg_one`: disproves the `exp (O(k log Δ))` runtime
-  bound of `lemma:enum_vertex` (`content/appendix.tex:784-788`) at `Δ = 1, k = 2` on `K₂`.
+  bound of Lemma 26 (`content/appendix.tex:784-788`) at `Δ = 1, k = 2` on `K₂`.
 - `Papers.arxiv_2007_08293.not_hc_appx_deg_one`: disproves the `(n / ε)^{O(log Δ)}` runtime
-  bound of `thm:hc_appx` (`content/appendix.tex:792-796`) at `Δ = 1` on `K₂` for `hcApproxAlg`
+  bound of Proposition 27 (`content/appendix.tex:792-796`) at `Δ = 1` on `K₂` for `hcApproxAlg`
   (and any algorithm taking `≥ 2` steps), while referencing `not_hc_alpha_edgeless` for `K₂ᶜ`.
 - Joint non-vacuity witnesses:
   `Papers.arxiv_2007_08293.exp_potential_and_cycle_repaired_nonvacuous`,
@@ -73,13 +72,10 @@ the repaired theorems across `StoppingMixing`, `PolymerDynamics`, `ExpanderPolym
 
 ## Source correspondence
 
-- `content/preliminaries.tex`: lines 88–111
-  (`lemma:exp_potential`).
-- `content/polymer_dynamics.tex`: lines 73–87 (`lemma:mixing`)
-  and 91–107 (`thm:markov_chain`).
-- `content/appendix.tex`: lines 27–47
-  (`ex:counterexampleToCouplingTheorem`), 756–766 (`lemma:hc_alpha`), 771–774
-  (`lemma:count_vertex`), 784–788 (`lemma:enum_vertex`), and 792–796 (`thm:hc_appx`).
+- `content/preliminaries.tex`: lines 88–111 (Theorem 5).
+- `content/polymer_dynamics.tex`: lines 73–87 (Lemma 8) and 91–107 (Theorem 9).
+- `content/appendix.tex`: lines 27–47 (Example 20), 756–766 (Lemma 24), 771–774 (Lemma 25),
+  784–788 (Lemma 26), and 792–796 (Proposition 27).
 
 ## Formalization Notes
 
@@ -95,7 +91,7 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace Papers.arxiv_2007_08293
 
-/-! ### 1. Exponential-Potential Coupling Disproof (`lemma:exp_potential`) -/
+/-! ### 1. Exponential-Potential Coupling Disproof (Theorem 5) -/
 
 section ExpPotentialDisproof
 
@@ -175,10 +171,10 @@ private lemma exp_potential_literal_rhs_lt_one :
     mul_le_mul hfrac_lt.le hlog_eps_le hlog_eps_nn (by norm_num)
   linarith
 
-/-- **Disproof of literal `lemma:exp_potential`** (`content/preliminaries.tex:88-111`, line 105):
+/-- **Disproof of literal Theorem 5** (`content/preliminaries.tex:88-111`, line 105):
 an explicit ergodic Markov chain on `Fin 100` (uniform `1/100` transitions, stationary measure
 `π`, diagonal coupling `C`, metric `δ(x, y) = [x ≠ y]`, `d = D = 1`, `κ = η = 0.9`) satisfies
-all hypotheses of `lemma:exp_potential`, yet at `ε = 0.98` the literal mixing-time bound fails:
+all hypotheses of Theorem 5, yet at `ε = 0.98` the literal mixing-time bound fails:
 `probTvDist (dirac 0) π = 99 / 100 > 0.98`, so `1 ≤ kernelMixingTime P π 0.98`, while the
 literal right-hand side is strictly less than `1`. -/
 theorem not_exp_potential_literal :
@@ -353,7 +349,7 @@ private lemma cycle_four_point_integral {n : ℕ} [NeZero n] {x y a b : Fin n}
     Nat.cast_ofNat, h4, smul_eq_mul, f, hxx, hyy, h1, h3]
   ring
 
-/-- **Disproof of `ex:counterexampleToCouplingTheorem` for `n ∈ {3, 4, 5}`**
+/-- **Disproof of Example 20 for `n ∈ {3, 4, 5}`**
 (`content/appendix.tex:27-47`): on the `n`-cycle with `n ∈ {3, 4, 5}`, the adjacent-pair coupling
 `lazyCycleCouplingKernel n (x, y)` satisfies `δ(x, y) = 1`, yet the fourth outcome
 `(x + 1, y - 1)` wraps around to distance `n - 3 < 3`, giving exact expectation
@@ -398,7 +394,7 @@ theorem not_counterexampleToCouplingTheorem_3_4_5 {n : ℕ} [NeZero n]
 
 end CycleCounterexampleDisproof
 
-/-! ### 3. Polymer Clique Dynamics Mixing-Time Disproofs (`lemma:mixing`, `thm:markov_chain`) -/
+/-! ### 3. Polymer Clique Dynamics Mixing-Time Disproofs (Lemma 8, Theorem 9) -/
 
 section PolymerMixingDisproof
 
@@ -442,8 +438,7 @@ private lemma singleton_partitionFunction_eq {w : ℝ} (hw : 0 < w) :
   rw [huniv, Finset.sum_pair (singleton_empty_ne_single hw), familyWeight_empty]
   have hwt1 : familyWeight P (singletonSingleFamily hw) = w := by
     rw [familyWeight_def]
-    change (∏ _ ∈ ({0} : Finset (Fin 1)), w) = w
-    simp
+    simp [P, singletonSingleFamily, singletonPolymerModel_weight]
   rw [hwt1]
 
 private lemma singleton_zMax_eq {w : ℝ} (hw : 0 < w) :
@@ -460,7 +455,7 @@ private lemma singleton_zMax_eq {w : ℝ} (hw : 0 < w) :
         (fun i ↦ restrictedPartitionFunction (singletonPolymerModel hw)
           ((singletonCliqueCover hw).clique i))
         (Finset.mem_univ (0 : Fin 1)))
-  have hcl : (singletonCliqueCover hw).clique 0 = Set.univ := rfl
+  have hcl : (singletonCliqueCover hw).clique 0 = Set.univ := singletonCliqueCover_clique hw 0
   rw [hsup, hcl, restrictedPartitionFunction_univ, singleton_partitionFunction_eq hw]
 
 private lemma singleton_kernel_pow_one_eq {w : ℝ} (hw : 0 < w)
@@ -472,7 +467,7 @@ private lemma singleton_kernel_pow_one_eq {w : ℝ} (hw : 0 < w)
   let Λ := singletonCliqueCover hw
   have htarget : ∀ Δ : RestrictedFamily P (Λ.clique 0),
       cliqueStepTarget P (Λ.clique 0) Γ Δ = Δ.toPolymerFamily := fun Δ ↦ by
-    have hcl : Λ.clique 0 = Set.univ := rfl
+    have hcl : Λ.clique 0 = Set.univ := singletonCliqueCover_clique hw 0
     rcases Δ.val.eq_empty_or_nonempty with hemp | ⟨γ, hγ⟩
     · rw [cliqueStepTarget_empty P _ Γ hemp]
       ext x
@@ -483,8 +478,8 @@ private lemma singleton_kernel_pow_one_eq {w : ℝ} (hw : 0 < w)
         rw [Fin.eq_zero γ] at hγ
         simp [hγ]
       have hne : Δ.val ≠ ∅ := by rw [hΔ0]; exact Finset.singleton_ne_empty 0
-      have hcompat : IsPolymerFamily P (Γ.val ∪ Δ.val) := fun a _ b _ hne_ab ↦
-        (hne_ab (Subsingleton.elim a b)).elim
+      have hcompat : IsPolymerFamily P (Γ.val ∪ Δ.val) :=
+        isPolymerFamily_iff.mpr fun a _ b _ hne_ab ↦ (hne_ab (Subsingleton.elim a b)).elim
       ext1
       rw [cliqueStepTarget_singleton_of_compat P (Λ.clique 0) Γ hne hcompat]
       rcases singleton_polymerFamily_cases hw Γ with rfl | rfl
@@ -493,17 +488,20 @@ private lemma singleton_kernel_pow_one_eq {w : ℝ} (hw : 0 < w)
   refine Measure.ext_iff_singleton.mpr fun Γ' ↦ ?_
   rw [pow_one, cliqueDynamicsKernel_apply_singleton, cliqueDynamicsPMF_apply,
     Fin.sum_univ_one, Nat.cast_one, div_one, cliqueStepPMF_apply]
-  let Δ₀ : RestrictedFamily P (Λ.clique 0) := ⟨Γ'.val, Γ'.prop, Set.subset_univ _⟩
+  let Δ₀ : RestrictedFamily P (Λ.clique 0) :=
+    ⟨Γ'.val, Γ'.prop, (singletonCliqueCover_clique hw 0).symm ▸ Set.subset_univ _⟩
   have huniq : ∀ Δ : RestrictedFamily P (Λ.clique 0),
       Γ' = cliqueStepTarget P (Λ.clique 0) Γ Δ ↔ Δ = Δ₀ := fun Δ ↦ by
     rw [htarget Δ]
-    exact ⟨fun h ↦ RestrictedFamily.ext (congrArg PolymerFamily.val h).symm,
-      fun h ↦ by subst h; rfl⟩
+    exact ⟨fun h ↦ RestrictedFamily.ext
+        ((RestrictedFamily.toPolymerFamily_val Δ).symm.trans (congrArg PolymerFamily.val h).symm),
+      fun h ↦ by subst h; exact PolymerFamily.ext (RestrictedFamily.toPolymerFamily_val Δ₀).symm⟩
   rw [tsum_eq_single Δ₀ fun Δ hΔ ↦ ite_eq_right fun he ↦ hΔ ((huniq Δ).mp he)]
   rw [ite_eq_left ((huniq Δ₀).mpr rfl), restrictedGibbsPMF_apply, gibbsMeasure_singleton]
-  have hwt_eq : familyWeight P Δ₀.toPolymerFamily = familyWeight P Γ' := rfl
+  have hwt_eq : familyWeight P Δ₀.toPolymerFamily = familyWeight P Γ' := by
+    rw [familyWeight_def, familyWeight_def, RestrictedFamily.toPolymerFamily_val]
   have hden_eq : restrictedPartitionFunction P (Λ.clique 0) = partitionFunction P := by
-    have hcl : Λ.clique 0 = Set.univ := rfl
+    have hcl : Λ.clique 0 = Set.univ := singletonCliqueCover_clique hw 0
     rw [hcl, restrictedPartitionFunction_univ]
   rw [hwt_eq, hden_eq]
 
@@ -532,6 +530,7 @@ private lemma singleton_mixingTime_eq_one {w ε : ℝ} (hw : 0 < w) (hε_pos : 0
       rw [singleton_kernel_pow_one_eq hw Γ, probTvDist_self]
       exact hε_pos.le
   have hne0 : kernelMixingTime κ (gibbsMeasure P) ε ≠ 0 := fun h0 ↦ by
+    rw [kernelMixingTime_def] at h0
     have hmem : 0 ∈ {t : ℕ | ∀ Γ : PolymerFamily P, probTvDist ((κ ^ t : Kernel _ _) Γ)
         (gibbsMeasure P) ≤ ε} := by
       have hne : {t : ℕ | ∀ Γ : PolymerFamily P, probTvDist ((κ ^ t : Kernel _ _) Γ)
@@ -543,7 +542,7 @@ private lemma singleton_mixingTime_eq_one {w ε : ℝ} (hw : 0 < w) (hε_pos : 0
     linarith
   exact Nat.le_antisymm h1 (Nat.pos_of_ne_zero hne0)
 
-/-- **Disproof of literal `lemma:mixing`** (`content/polymer_dynamics.tex:73-87`): for
+/-- **Disproof of literal Lemma 8** (`content/polymer_dynamics.tex:73-87`): for
 `singletonPolymerModel` with `w = 2`, `singletonCliqueCover` (`m = 1`), `f ≡ 1`, and `ε = 1 / 2`,
 `SatisfiesPMC P f` holds and `probTvDist ((cliqueDynamicsKernel P Λ ^ 0) ∅) (gibbsMeasure P) =
 2 / 3 > 1 / 2`, so `kernelMixingTime = 1`, whereas `Real.log (1 * dMax / dMin) = Real.log 1 = 0`,
@@ -590,7 +589,7 @@ theorem not_mixing_literal :
   rw [hlog0, hmix]
   norm_num
 
-/-- **Disproof of literal `thm:markov_chain`** (`content/polymer_dynamics.tex:91-107`): for every
+/-- **Disproof of literal Theorem 9** (`content/polymer_dynamics.tex:91-107`): for every
 proposed universal constant `C > 0`, choosing `w = min (1 / 2) (1 / (64 * C + 1))` and
 `ε = w / (2 * (1 + w)) ∈ (0, 1]` on `singletonPolymerModel hw`, `singletonCliqueCover hw`
 (`m = 1`), and `f ≡ 1` yields `SatisfiesPMC P f` and `kernelMixingTime = 1`, while the literal RHS
@@ -683,7 +682,7 @@ end PolymerMixingDisproof
 
 section ExpanderDisproofs
 
-/-- **Disproof of "at most `k`" phrasing of `lemma:count_vertex`**
+/-- **Disproof of "at most `k`" phrasing of Lemma 25**
 (`content/appendix.tex:771-774`): on `⊤ : SimpleGraph (Fin 2)` (`K₂`, maximum degree `Δ = 1`) at
 root `0` and `k = 2`, there are `2` connected induced subsets of size at most `2` containing `0`
 (namely `{0}` and `{0, 1}`), which strictly exceeds `e^2 * 1^1 / (2^(3/2) * √(2π))`. -/
@@ -734,7 +733,7 @@ private lemma hcPartitionFunction_bot_fin_two {lam : ℝ} (hlam : 0 ≤ lam) :
   rw [hsum, h00, h10, h01, h11]
   ring
 
-/-- **Disproof of edgeless case of `lemma:hc_alpha`** (`content/appendix.tex:756-766`): on the
+/-- **Disproof of edgeless case of Lemma 24** (`content/appendix.tex:756-766`): on the
 edgeless 2-vertex graph `G = (⊥ : SimpleGraph (Fin 2))` (`K₂ᶜ`) with `V_L = {0}`, `V_R = {1}`,
 `α = 1 / 2`, and `λ = exp 22 ≥ exp (11 / α)`, `IsBipartiteAlphaExpander G V_L V_R α` holds
 vacuously (since every small subset is empty), yet `hcSidePartition G V_L λ = hcSidePartition G
@@ -807,7 +806,7 @@ theorem not_hc_alpha_edgeless :
         mul_lt_mul_of_pos_right hstep h1lam_pos
     _ = (1 - Real.exp (-(2 : ℕ) : ℝ)) * (1 + lam) ^ 2 := by ring
 
-/-- **Disproof of `Δ = 1` case of `lemma:enum_vertex`** (`content/appendix.tex:784-788`):
+/-- **Disproof of `Δ = 1` case of Lemma 26** (`content/appendix.tex:784-788`):
 on `G = (⊤ : SimpleGraph (Fin 2))` (`K₂`, maximum degree `d = 1`) at root `u = 0` and `k = 2`,
 every valid enumerator `out` of `{W | 0 ∈ W ∧ 1 ≤ #W ∧ #W ≤ 2 ∧ (G.induce W).Connected}`
 contains both `{0}` and `Finset.univ`, so `2 ≤ #out` (and in particular
@@ -867,9 +866,9 @@ theorem not_enum_vertex_deg_one :
   · rw [Real.log_one, mul_zero, Real.exp_zero]
     exact_mod_cast (by omega : 1 < enumRootedConnectedRuntime 1 2)
 
-/-- **Disproof of `Δ = 1` case of `thm:hc_appx`** (`content/appendix.tex:792-796`):
+/-- **Disproof of `Δ = 1` case of Proposition 27** (`content/appendix.tex:792-796`):
 on `G = (⊤ : SimpleGraph (Fin 2))` (`K₂`, `n = 2`, `Δ = 1`, `α = 1 / 2`, `λ = exp 22`,
-`V_L = {0}`, `V_R = {1}`), all hypotheses of `thm:hc_appx` (including `G.edgeSet.Nonempty` and
+`V_L = {0}`, `V_R = {1}`), all hypotheses of Proposition 27 (including `G.edgeSet.Nonempty` and
 `1 ≤ Δ`) hold, and `hc_appx_of_one_le_deg` supplies an FPRAS `alg` with runtime bounded by
 `(n / ε) ^ (C₀ * (1 + log 1))`, yet `((n : ℝ) / ε) ^ (C * log 1) = 1 < 3 ≤ (alg.time ε ω : ℝ)`
 for every `C : ℝ` (as well as `< alg'.time ε ω` for every `ProbAlg` `alg'` taking `≥ 2` steps). -/

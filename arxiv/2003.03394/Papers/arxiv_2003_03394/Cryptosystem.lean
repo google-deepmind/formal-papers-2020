@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ikram Ullah, Umar Hayat, Miguel D.
    Bustamante, "Image Encryption Using Elliptic Curves and Rossby/Drift Wave Triads",
-   arXiv:2003.03394 (v1), https://arxiv.org/abs/2003.03394v1, DOI:
+   arXiv:2003.03394 (v2), https://arxiv.org/abs/2003.03394v2, DOI:
    https://doi.org/10.3390/e22040454. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ wave triads, the grid-based triad generation procedure and its pre-sortedness on
 arithmetic progressions, the discrepancy caused by the outer-loop `break` in the printed triad
 generation pseudocode, two-stage diffusion/confusion image encryption and decryption invertibility,
 and the $\max\{\mathcal{O}(n_1 n_2 n_3), p^2\}$ worst-case time-complexity bound for
-`arXiv:2003.03394v1` (*Image Encryption Using Elliptic Curves and Rossby/Drift Wave Triads* by
+`arXiv:2003.03394v2` (*Image Encryption Using Elliptic Curves and Rossby/Drift Wave Triads* by
 Ikram Ullah, Umar Hayat, and Miguel D. Bustamante).
 
 ## Main declarations

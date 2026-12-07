@@ -1,5 +1,7 @@
 # Formalization of Karagodin & Lifshits (`arXiv:2012.03222v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete, `sorry`-free Lean 4 formalization of Nikita Karagodin and Mikhail Lifshits, *On the distribution of the last exit time over a slowly growing linear boundary for a Gaussian process* (`arXiv:2012.03222v1`), proved strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero additional axioms.
 
 ## Source & Attribution
@@ -24,17 +26,17 @@ All paper declarations live inside `namespace Papers.arxiv_2012_03222`.
 
 | Source Item (`main.tex`) | Lean Declaration(s) | Module |
 | :--- | :--- | :--- |
-| Assumptions Eq. (1), Eq. (2) (`main.tex:158-165`) | `HasLocalCovExpansion`, `HasLogCovDecay` | `Papers/arxiv-2012.03222/Defs.lean` |
-| Lemma 1 (Pickands–Piterbarg, repaired; `main.tex:170-183`) | `pickands_piterbarg_lemma`, `pickands_piterbarg_lemma_subexp` (backed by `ProbabilityTheory.pickands_piterbarg_tendsto`, `ProbabilityTheory.pickands_piterbarg_subexp`, `ProbabilityTheory.zero_lt_pickandsConst`, `ProbabilityTheory.pickandsConst_one`, and upstream `ProbabilityTheory.pickandsConst_two`) | `Papers/arxiv-2012.03222/BlockBounds.lean`, `PaperLib/Probability/ExtremeValue/PickandsPiterbarg.lean` |
-| Last exit time $T(\varepsilon)$ (`main.tex:191-194`) | `lastExitTime`, `lastExitTime_gt_iff`, `lastExitTime_rescale`, `ae_bddAbove_exitSet`, `ae_nonempty_hitSet` | `Papers/arxiv-2012.03222/Defs.lean`, `Papers/arxiv-2012.03222/BlockBounds.lean` |
-| Scaling constants $A_\varepsilon$, $B_\varepsilon$, $\tau$, $\sigma$ (`main.tex:206-211, 234, 244, 346-352`) | `scaleA`, `scaleB`, `thresholdTau`, `cutoffSigma`, `tau_asymp`, `tau_laplace_asymp`, `sigma_laplace_tendsto_zero`, `scale_change_asymp` | `Papers/arxiv-2012.03222/LaplaceSum.lean` |
-| Theorem 2 (`main.tex:198-212`) | `main_theorem_unit`, `main_theorem`, `exists_ornsteinUhlenbeck_main_theorem` | `Papers/arxiv-2012.03222/MainTheorem.lean` |
-| Interval partition, events $\mathcal{E}_1$–$\mathcal{E}_4$, sandwich & parameter schedule (`main.tex:240-314, 472, 526-530, 691-699`) | `longInterval`, `shortInterval`, `finsetI1`–`finsetI3`, `eventE1`–`eventE4`, `measureReal_eventE2_le_eventE1`, `measureReal_eventE1_le_add_eventE2`, `sParam`, `δParam`, `hParam`, `ℓParam`, `RParam` | `Papers/arxiv-2012.03222/Defs.lean` |
-| Negligible-event limits for $\mathcal{E}_1 \setminus \mathcal{E}_2$, $\mathcal{E}_3$, $\mathcal{E}_4$ (`main.tex:322-418`) | `tendsto_eventE1_sub_eventE2`, `tendsto_eventE3_zero`, `tendsto_eventE4_zero` | `Papers/arxiv-2012.03222/BlockBounds.lean` |
-| Lemma 3 (`main.tex:374-381, 703-733`) | `laplace_sum_asymp`, `laplace_sum_asymp_rpow`, `laplaceTailIntegral_asymp` | `Papers/arxiv-2012.03222/LaplaceSum.lean` |
-| Slepian's lemma & Eq. (11) (`main.tex:425-453`) | `slepian_vector_lemma`, `slepian_vector_nonneg_lemma`, `slepian_process_lemma` (backed by `ProbabilityTheory.slepian_measure_exists_ge`, `ProbabilityTheory.slepian_process_exists_sSup_ge`) | `Papers/arxiv-2012.03222/BlockBounds.lean`, `PaperLib/Probability/Gaussian/Slepian.lean` |
-| Upper & lower Slepian comparison bounds on $1 - \mathbb{P}(\mathcal{E}_1)$ (`main.tex:456-701`) | `eventually_one_sub_eventE1_le`, `eventually_le_one_sub_eventE1`, `tendsto_one_sub_eventE1` | `Papers/arxiv-2012.03222/SlepianBounds.lean` |
-| Counterexamples to the unnormalized / decay-free forms of Lemma 1 | `counterexample_pickandsPiterbarg_unnormalized_limsup`, `counterexample_pickandsPiterbarg_without_berman_decay` | `Papers/arxiv-2012.03222/Counterexamples.lean` |
+| Assumptions Eq. (1), Eq. (2) (`main.tex:158-165`) | `HasLocalCovExpansion`, `HasLogCovDecay` | `Papers/arxiv_2012_03222/Defs.lean` |
+| Lemma 1 (Pickands–Piterbarg, repaired; `main.tex:170-183`) | `pickands_piterbarg_lemma`, `pickands_piterbarg_lemma_subexp` (backed by `ProbabilityTheory.pickands_piterbarg_tendsto`, `ProbabilityTheory.pickands_piterbarg_subexp`, `ProbabilityTheory.zero_lt_pickandsConst`, `ProbabilityTheory.pickandsConst_one`, and upstream `ProbabilityTheory.pickandsConst_two`) | `Papers/arxiv_2012_03222/BlockBounds.lean`, `PaperLib/Probability/ExtremeValue/PickandsPiterbarg.lean` |
+| Last exit time $T(\varepsilon)$ (`main.tex:191-194`) | `lastExitTime`, `lastExitTime_gt_iff`, `lastExitTime_rescale`, `ae_bddAbove_exitSet`, `ae_nonempty_hitSet` | `Papers/arxiv_2012_03222/Defs.lean`, `Papers/arxiv_2012_03222/BlockBounds.lean` |
+| Scaling constants $A_\varepsilon$, $B_\varepsilon$, $\tau$, $\sigma$ (`main.tex:206-211, 234, 244, 346-352`) | `scaleA`, `scaleB`, `thresholdTau`, `cutoffSigma`, `tau_asymp`, `tau_laplace_asymp`, `sigma_laplace_tendsto_zero`, `scale_change_asymp` | `Papers/arxiv_2012_03222/LaplaceSum.lean` |
+| Theorem 2 (`main.tex:198-212`) | `main_theorem_unit`, `main_theorem`, `exists_ornsteinUhlenbeck_main_theorem` | `Papers/arxiv_2012_03222/MainTheorem.lean` |
+| Interval partition, events $\mathcal{E}_1$–$\mathcal{E}_4$, sandwich & parameter schedule (`main.tex:240-314, 472, 526-530, 691-699`) | `longInterval`, `shortInterval`, `finsetI1`–`finsetI3`, `eventE1`–`eventE4`, `measureReal_eventE2_le_eventE1`, `measureReal_eventE1_le_add_eventE2`, `sParam`, `δParam`, `hParam`, `ℓParam`, `RParam` | `Papers/arxiv_2012_03222/Defs.lean` |
+| Negligible-event limits for $\mathcal{E}_1 \setminus \mathcal{E}_2$, $\mathcal{E}_3$, $\mathcal{E}_4$ (`main.tex:322-418`) | `tendsto_eventE1_sub_eventE2`, `tendsto_eventE3_zero`, `tendsto_eventE4_zero` | `Papers/arxiv_2012_03222/BlockBounds.lean` |
+| Lemma 3 (`main.tex:374-381, 703-733`) | `laplace_sum_asymp`, `laplace_sum_asymp_rpow`, `laplaceTailIntegral_asymp` | `Papers/arxiv_2012_03222/LaplaceSum.lean` |
+| Slepian's lemma & Eq. (11) (`main.tex:425-453`) | `slepian_vector_lemma`, `slepian_vector_nonneg_lemma`, `slepian_process_lemma` (backed by `ProbabilityTheory.slepian_measure_exists_ge`, `ProbabilityTheory.slepian_process_exists_sSup_ge`) | `Papers/arxiv_2012_03222/BlockBounds.lean`, `PaperLib/Probability/Gaussian/Slepian.lean` |
+| Upper & lower Slepian comparison bounds on $1 - \mathbb{P}(\mathcal{E}_1)$ (`main.tex:456-701`) | `eventually_one_sub_eventE1_le`, `eventually_le_one_sub_eventE1`, `tendsto_one_sub_eventE1` | `Papers/arxiv_2012_03222/SlepianBounds.lean` |
+| Counterexamples to the unnormalized / decay-free forms of Lemma 1 | `counterexample_pickandsPiterbarg_unnormalized_limsup`, `counterexample_pickandsPiterbarg_without_berman_decay` | `Papers/arxiv_2012_03222/Counterexamples.lean` |
 
 ## Supporting Reusable Library Modules (`PaperLib/Probability/`)
 

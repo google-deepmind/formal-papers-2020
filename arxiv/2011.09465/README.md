@@ -1,10 +1,12 @@
-# Detecting Hierarchical Changes in Latent Variable Models (`arXiv:2011.09465v1`)
+# Detecting Hierarchical Changes in Latent Variable Models (`arXiv:2011.09465v3`)
 
-Lean 4 formalization of Shintaro Fukushima and Kenji Yamanishi, *Detecting Hierarchical Changes in Latent Variable Models* (`arXiv:2011.09465v1`).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Shintaro Fukushima and Kenji Yamanishi, *Detecting Hierarchical Changes in Latent Variable Models* (`arXiv:2011.09465v3`).
 
 ## Formalization Notes
 
-During the formalization of Shintaro Fukushima and Kenji Yamanishi, *Detecting Hierarchical Changes in Latent Variable Models* (`arXiv:2011.09465v1`), two displayed formulas in Section 4 (`4_Theory_for_Making_Reliable_Alarms.tex`) were found to require minor corrections to hold as stated under the paper's standing assumptions. Both discrepancies are proved via explicit Lean 4 counterexamples and paired with sharp amended theorems in `Papers/arxiv_2011_09465/ReliableAlarms.lean` and `Papers/arxiv_2011_09465/ThresholdSelection.lean`.
+During the formalization of Shintaro Fukushima and Kenji Yamanishi, *Detecting Hierarchical Changes in Latent Variable Models* (`arXiv:2011.09465v3`), two displayed formulas in Section 4 (`4_Theory_for_Making_Reliable_Alarms.tex`) were found to require minor corrections to hold as stated under the paper's standing assumptions. Both discrepancies are proved via explicit Lean 4 counterexamples and paired with sharp amended theorems in `Papers/arxiv_2011_09465/ReliableAlarms.lean` and `Papers/arxiv_2011_09465/ThresholdSelection.lean`.
 
 ### 1. Missing Model Code-Length $+ L(M)$ in the Type II Error Bound (`eq:type2`)
 
@@ -36,14 +38,14 @@ During the formalization of Shintaro Fukushima and Kenji Yamanishi, *Detecting H
 - **Title**: *Detecting Hierarchical Changes in Latent Variable Models*
 - **Author(s)**: Shintaro Fukushima, Kenji Yamanishi
 - **Copyright**: Copyright © 2020 Shintaro Fukushima, Kenji Yamanishi (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2011.09465 (`arXiv:2011.09465v1`); arXiv stat.ML (2020)
+- **Source**: https://arxiv.org/abs/2011.09465 (`arXiv:2011.09465v3`); arXiv stat.ML (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Scope
 
-All definitions, formulas, theorems, and algorithmic transitions in Sections 2–6 of `arXiv:2011.09465v1` are formalized and proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
+All definitions, formulas, theorems, and algorithmic transitions in Sections 2–6 of `arXiv:2011.09465v3` are formalized and proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 - **Factorized latent variable models & MDL change statistics** (Sections 2 and 3.1): general factorized joint distributions $f(x, z; \theta, M) = f(x \mid z; \theta_1, M) f(z; \theta_2, M)$, i.i.d. sliding-window likelihoods, Kraft's inequality in natural and binary units, the general MDL change statistic $\Phi_t$, and joint normalized maximum likelihood (NML) code-lengths.
 - **DNML code-length & Stochastic Block Model** (Section 3.2): decomposed normalized maximum likelihood (DNML) code-lengths $L_{\mathrm{DNML}}(x, z; M) = L_{\mathrm{NML}}(x \mid z; M) + L_{\mathrm{NML}}(z; M)$, conditional and latent parametric complexities $C_{X \mid z}(M)$, $C_Z(M)$, $C_{X \mid Z}(M) = \max_z C_{X \mid z}(M)$, and $C(M) = C_{X \mid Z}(M) C_Z(M)$, normalized DNML probability distributions, the explicit Stochastic Block Model (SBM) DNML code-length formula, DNML model selection $\hat{M}_t$, and the MDL+DNML change test $\Phi_t > \epsilon$.

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hieu Tran-Dinh, Sumit Gautam, Symeon
    Chatzinotas, Bjorn Ottersten, "Throughput Maximization for Wireless Communication systems
-   with Backscatter- and Cache-assisted UAV Technology", arXiv:2011.07955 (v1),
+   with Backscatter- and Cache-assisted UAV Technology", arXiv:2011.07955 (v2),
    https://arxiv.org/abs/2011.07955. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2011_07955.LinearEHBackscatter
 # Non-Linear Energy Harvesting (NLEH) DTS and Backscatter Subproblems
 
 Formalization of Sections IV-A and IV-B (lines 622–651, 656–660, 665–672) of
-`arXiv:2011.07955v1` (`Main_Arxiv.tex`) under standard Lean axioms,
+`arXiv:2011.07955v2` (`Main_Arxiv.tex`) under standard Lean axioms,
 covering the dynamic time-splitting (DTS) subproblem `\mathcal{P}_2^{\boldsymbol{\tau}}`
 (Proposition 2) and the backscatter coefficient subproblem `\mathcal{P}_2^{\boldsymbol{\eta}}`
 (reduction to Theorem 2).
@@ -39,7 +39,7 @@ covering the dynamic time-splitting (DTS) subproblem `\mathcal{P}_2^{\boldsymbol
 
 ## Source correspondence
 
-Anchored to `Main_Arxiv.tex` (`arXiv:2011.07955v1`), lines
+Anchored to `Main_Arxiv.tex` (`arXiv:2011.07955v2`), lines
 622–651, 656–660, and 665–672:
 - Section IV-A (Eq. (58), Proposition 2, Eq. (59)): `chi2`
   through `proposition2_p2Tau_singleSlot_optimal`.

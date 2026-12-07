@@ -1,12 +1,14 @@
-# A Note on Directional Lipschitz Continuity in the Euclidean Plane (`arXiv:2012.00162v1`)
+# A Note on Directional Lipschitz Continuity in the Euclidean Plane (`arXiv:2012.00162v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 (`v4.36.0`, `module` system) formalization under standard Lean axioms of David Hruška,
-*A note on directional Lipschitz continuity in the Euclidean plane* (`arXiv:2012.00162v1`).
+*A note on directional Lipschitz continuity in the Euclidean plane* (`arXiv:2012.00162v2`).
 
 ## Formalization Notes
 
 None. Every formalizable definition, proposition, lemma, conjecture, and theorem in David Hruška,
-*A note on directional Lipschitz continuity in the Euclidean plane* (`arXiv:2012.00162v1`,
+*A note on directional Lipschitz continuity in the Euclidean plane* (`arXiv:2012.00162v2`,
 *Real Anal. Exchange* 46(2): 441–450, 2021) holds as stated.
 
 ## Source & Attribution
@@ -15,7 +17,7 @@ None. Every formalizable definition, proposition, lemma, conjecture, and theorem
 - **Author**: David Hruška
 - **Copyright**: Copyright © 2020 David Hruška (retained under the Creative Commons Attribution
   4.0 International license)
-- **Source**: https://arxiv.org/abs/2012.00162 (`arXiv:2012.00162v1`); published in *Real Analysis
+- **Source**: https://arxiv.org/abs/2012.00162 (`arXiv:2012.00162v2`); published in *Real Analysis
   Exchange* 46(2): 441–450 (2021), DOI: `10.14321/realanalexch.46.2.0441`
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`,
   https://creativecommons.org/licenses/by/4.0/, legal code:
@@ -24,14 +26,14 @@ None. Every formalizable definition, proposition, lemma, conjecture, and theorem
   set forth in Section 5 of CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: The Lean 4 modules under `Papers/arxiv_2012_00162/`,
   `Papers/arxiv_2012_00162.lean`, and the accompanying `README.md` files are an
-  AI-generated formalization adapted from the source preprint `arXiv:2012.00162v1`, translating
+  AI-generated formalization adapted from the source preprint `arXiv:2012.00162v2`, translating
   its mathematical definitions, statements, and proofs into Lean 4. No endorsement by or
   affiliation with the original author or copyright holder is implied.
 
 ## Mathematical Scope
 
 All formalizable definitions, propositions, lemmas, conjectures, and theorems in
-`arXiv:2012.00162v1` are formalized unconditionally under standard Lean axioms (`propext`,
+`arXiv:2012.00162v2` are formalized unconditionally under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`), with zero custom axioms or imported megatheorems:
 
 1. **Positive result (Theorem 1 & Conjecture 1)**: For every function
@@ -65,4 +67,4 @@ All formalizable definitions, propositions, lemmas, conjectures, and theorems in
 | §3 Prop. 2 & Prop. 3 | `Papers/arxiv_2012_00162/SubtendedAngle.lean` | Subtended directions and subtended $\mathcal{H}^1$-angle of an open planar disc (`subtendedDirections`, `subtendedAngle`), exact $2\arcsin(r/\|y - x\|)$ bound, strict Jordan bound $\theta < \pi r / \|y - x\|$, and the Borel–Cantelli lemma. |
 | §3 Thm. 2 Step 1 | `Papers/arxiv_2012_00162/DiscPacking.lean` | Dense non-touching open disc packings (`DiscSystem`, `exists_discSystem`), enlarged closed disc systems (`enlargedBall`), finite total measure (`tsum_volume_enlargedBall_lt_top`), half-area bound (`volume_iUnion_ball_le_half`, `volume_diff_iUnion_pos`), and small-disc extraction (`exists_ball_subset_ball`). |
 | §1 Thm. 2 & §3 Steps 2–3 | `Papers/arxiv_2012_00162/NegativeResult.lean` | Iterated disc families $\mathcal{D}_k$, alternating union $Z$, full-measure good set $E$ where $\chi_Z$ is differentiable in $\mathcal{H}^1$-almost every direction, and nowhere relative continuity/Lipschitzness of $\chi_Z$ on $E$. |
-| Umbrella | `Papers/arxiv_2012_00162.lean` | Top-level re-export of all modules for `arXiv:2012.00162v1`. |
+| Umbrella | `Papers/arxiv_2012_00162.lean` | Top-level re-export of all modules for `arXiv:2012.00162v2`. |

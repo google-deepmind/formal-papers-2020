@@ -22,7 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2004.05619"
     source_category: "arxiv"
     arxiv: "2004.05619"
-    arxiv_version: "v1"
+    arxiv_version: "v3"
     submitted_date: "2020-04-12"
     updated_date: "2020-06-08"
     venue: "arXiv eess.SY (2020)"

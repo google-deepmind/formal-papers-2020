@@ -1,5 +1,7 @@
 # A Variational Approach to Privacy and Fairness (`arXiv:2006.06332`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of *A Variational Approach to Privacy and Fairness* by Borja Rodríguez-Gálvez, Ragnar Thobaben, and Mikael Skoglund (`arXiv:2006.06332`, submitted 2020-06-11, updated 2021-09-06).
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Formalization in Lean 4 of *A Variational Approach to Privacy and Fairness* by B
 - **Title**: *A Variational Approach to Privacy and Fairness*
 - **Author(s)**: Borja Rodríguez-Gálvez, Ragnar Thobaben, Mikael Skoglund
 - **Copyright**: Copyright © 2020 Borja Rodríguez-Gálvez, Ragnar Thobaben, Mikael Skoglund (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2006.06332 (`arXiv:2006.06332`, submitted 2020-06-11, updated 2021-09-06); arXiv stat.ML (2020)
+- **Source**: https://arxiv.org/abs/2006.06332 (`arXiv:2006.06332v3`, submitted 2020-06-11, updated 2021-09-06); arXiv stat.ML (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

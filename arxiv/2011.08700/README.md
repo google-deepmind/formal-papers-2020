@@ -1,5 +1,7 @@
 # On a Conjecture for the Fifth Coefficients for the Class $\mathcal{U}(\lambda)$
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Milutin Obradović and Nikola Tuneski, *On a conjecture for the fifth
 coefficients for the class $\mathcal{U}(\lambda)$* (`arXiv:2011.08700`).
 
@@ -17,7 +19,7 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`).
 - **Authors**: Milutin Obradović, Nikola Tuneski
 - **Copyright**: Copyright © 2020 Milutin Obradović and Nikola Tuneski (retained by the authors
   under the Creative Commons Attribution 4.0 International license)
-- **Source**: [https://arxiv.org/abs/2011.08700](https://arxiv.org/abs/2011.08700) (`arXiv:2011.08700`,
+- **Source**: [https://arxiv.org/abs/2011.08700](https://arxiv.org/abs/2011.08700) (`arXiv:2011.08700v2`,
   `math.CV`, submitted 2020-11-16, updated 2021-04-22; source cites `arXiv:2104.05346`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`),
   [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/)

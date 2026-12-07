@@ -1,5 +1,7 @@
 # Presentations of Coxeter Groups of Type $A$, $B$, and $D$ Using Prefix-Reversal Generators
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the preprint *"Presentations of Coxeter groups of type $A$, $B$, and $D$ using prefix-reversal generators"* by Saúl A. Blanco and Charles Buehrle (`arXiv:2010.13274`).
 
 ## Formalization Notes
@@ -26,7 +28,7 @@ Lean 4 formalization of the preprint *"Presentations of Coxeter groups of type $
 - **Title**: *Presentations of Coxeter groups of type $A$, $B$, and $D$ using prefix-reversal generators*
 - **Author(s)**: Saúl A. Blanco, Charles Buehrle
 - **Copyright**: Copyright © 2020 Saúl A. Blanco, Charles Buehrle (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2010.13274 (`arXiv:2010.13274`); arXiv math.GR (2020)
+- **Source**: https://arxiv.org/abs/2010.13274 (`arXiv:2010.13274v1`); arXiv math.GR (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

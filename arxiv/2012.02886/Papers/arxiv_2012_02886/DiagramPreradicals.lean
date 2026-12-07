@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sebastian Pardo G. and Gabriel A. Silva,
    "A category theory approach using preradicals to model information flows in networks",
-   arXiv:2012.02886 (v1), https://arxiv.org/abs/2012.02886. Original paper copyright (c) 2020
+   arXiv:2012.02886 (v2), https://arxiv.org/abs/2012.02886. Original paper copyright (c) 2020
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4
@@ -23,7 +23,7 @@ subrepresentations, the opening `2`-torsion preradical `twoTorsionPreradical` on
 `ModuleCat.{v} ℤ`, and the concrete `2ℤ ≤ ℤ`, `ZMod 4`, `DirectSum`, and `ℚ` evaluation and
 separation witnesses for Sebastian Pardo G. and Gabriel A. Silva, *A category theory approach
 using preradicals to model information flows in networks*
-(`main.tex`, `arXiv:2012.02886v1`), over standard Lean axioms:
+(`main.tex`, `arXiv:2012.02886v2`), over standard Lean axioms:
 
 1. **Diagram-restricted $\alpha$ and $\omega$ subrepresentations** (Section 4, lines 271–340,
    411–426): `diagramAlphaRestricted`, `diagramAlpha`, `diagramOmegaRestricted`, `diagramOmega`,
@@ -61,7 +61,7 @@ using preradicals to model information flows in networks*
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2012.02886v1`):
+- `main.tex` (`arXiv:2012.02886v2`):
   - Section 3 (opening Example, lines 187–202): `twoTorsionPreradical*`.
   - Section 4 (lines 271–340, 411–426): `diagramAlpha*`,
     `diagramOmega*`.

@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2002.02665"
     source_category: "arxiv"
     arxiv: "2002.02665"
+    arxiv_version: "v1"
     submitted_date: "2020-02-07"
 
 classification:

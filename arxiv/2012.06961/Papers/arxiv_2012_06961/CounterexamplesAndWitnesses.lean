@@ -29,11 +29,11 @@ Provides:
    for `AssumptionOne ∧ ZeroActionNonneg`, `RandomRewardAssumption`, `FiniteSupportAssumption`,
    `StaticPolicy`, and main regret theorems.
 2. Formal counterexample theorems establishing the four source discrepancies documented in
-   `Papers/arxiv_2012_06961/README.md`:
+   `README.md`:
    * **Erratum 1**: Omitting `ZeroActionNonneg f` (`f(0; θ) ≥ 0`) from Assumption 1 allows
-     `dualH < 0` and violates Lemma `\ref{newupperlemma}` (`‖p_t‖_∞ ≤ q + 1`).
+     `dualH < 0` and violates Lemma 2 (`‖p_t‖_∞ ≤ q + 1`).
    * **Erratum 2**: At a non-differentiable minimizer `p*` of `dualL`, an arbitrary pointwise
-     Lagrangian maximizer `x*(θ)` in `\eqref{new2007}` can violate complementary slackness
+     Lagrangian maximizer `x*(θ)` in Eq. (6) can violate complementary slackness
      `cᵀ p* = ∑ t, γ_tᵀ p*`, necessitating subdifferential selection (`exists_optimalAllocation`).
    * **Erratum 3**: Under Assumption 1 (`|f| ≤ 1`), `worstCaseRegret ≤ 2 T` unconditionally, so
      `Ω(max(√T, W_T))` requires `W_T ≤ T` (or `min W_T T`).
@@ -534,9 +534,9 @@ theorem err1_assumptionOne_and_not_zeroActionNonneg :
     linarith
 
 /-- **Erratum 1 counterexample**: without `ZeroActionNonneg f`, `dualH` can be strictly negative
-(`dualH errX err1F err1G (fun _ ↦ 3) () = -1 < 0`), and Lemma `\ref{newupperlemma}`
-(`‖p_t‖_∞ ≤ q + 1`) fails even for a valid pointwise Lagrangian maximizer selector (`xSel`) with
-`γ = 0` (`p_7 = 7/3 > 2 = q + 1` at `T = 9`). -/
+(`dualH errX err1F err1G (fun _ ↦ 3) () = -1 < 0`), and Lemma 2 (`‖p_t‖_∞ ≤ q + 1`) fails even
+for a valid pointwise Lagrangian maximizer selector (`xSel`) with `γ = 0` (`p_7 = 7/3 > 2 = q + 1`
+at `T = 9`). -/
 theorem erratum1_counterexample_without_zeroActionNonneg :
     dualH errX err1F err1G (fun _ ↦ 3) () < 0 ∧
     ∃ (T : ℕ) (c : Fin 1 → ℝ) (γ : Fin T → Fin 1 → ℝ)
@@ -724,8 +724,8 @@ theorem worstCaseRegret_le_two_mul {k m T : ℕ} {Θ : Type*}
 
 /-- **Erratum 3 counterexample**: for every constant `C > 0` and horizon `T₀`, fixing `T = max T₀ 1`
 and letting `W_T = (2 T + 1) / C`, every instance `(X, f, g, c)` satisfying `AssumptionOne` and
-every policy `π` has `worstCaseRegret < C * max (√T) W_T` (so `Ω(max(√T, W_T))` in Theorems
-`\ref{newlowertheorem}` and `\ref{lowertheorem}` cannot hold without `W_T ≤ T` or `min W_T T`). -/
+every policy `π` has `worstCaseRegret < C * max (√T) W_T` (so `Ω(max(√T, W_T))` in Theorems 2
+and 4 cannot hold without `W_T ≤ T` or `min W_T T`). -/
 theorem erratum3_unbounded_WT_counterexample {k m : ℕ} {Θ : Type*}
     [MetricSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
     {X : Set (Fin k → ℝ)} {f : (Fin k → ℝ) → Θ → ℝ}

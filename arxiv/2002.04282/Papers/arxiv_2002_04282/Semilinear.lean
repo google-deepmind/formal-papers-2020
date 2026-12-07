@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alexis Bès, Christian Choffrut, "Theories
-   of real addition with and without a predicate for integers", arXiv:2002.04282 (v1),
+   of real addition with and without a predicate for integers", arXiv:2002.04282 (v4),
    https://arxiv.org/abs/2002.04282, DOI: https://doi.org/10.23638/LMCS-17(2:18)2021. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -20,7 +20,7 @@ Equivalence between parameter-free $\langle \mathbb{Z}, +, < \rangle$-definabili
 (`IsIntOrderDefinable`) on $\mathbb{Z}^n$ and Mathlib's `IsSemilinearSet`, together with the
 existence of infinite arithmetic rays inside infinite semilinear subsets of $\mathbb{Z}^n$, for
 Alexis Bès and Christian Choffrut, *"Theories of real addition with and without a predicate for
-integers"* (`arXiv:2002.04282v1`), under standard Lean axioms.
+integers"* (`arXiv:2002.04282v4`), under standard Lean axioms.
 
 ## Main declarations
 

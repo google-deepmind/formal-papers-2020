@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Vaibhav Kumar, Barry Cardiff, Mark F.
    Flanagan, "NOMA-Based Cooperative Relaying with Receive Diversity in Nakagami-m Fading
-   Channels", arXiv:2011.11692 (v1), https://arxiv.org/abs/2011.11692. Original paper copyright
+   Channels", arXiv:2011.11692 (v2), https://arxiv.org/abs/2011.11692. Original paper copyright
    (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -33,7 +33,7 @@ Formalization of the system parameters, selection combining (SC) and maximal-rat
 channel gains, SINR/SNR expressions, ergodic rate integrals, outage probability formulations, and
 intended-domain Nakagami-$m$ channel realizations from Sections II, III-A/C, and IV-A/C of
 *NOMA-Based Cooperative Relaying with Receive Diversity in Nakagami-$m$ Fading Channels*
-(`arXiv:2011.11692v1`).
+(`arXiv:2011.11692v2`).
 
 All results in this module are proved under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`).

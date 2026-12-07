@@ -18,7 +18,7 @@ import Mathlib.Tactic.Ring
 
 This module proves the combinatorial packing core of Aggarwal–Guibas–Saxe–Shor (1989):
 given `H` of size `n ≥ 40`, the Blue-Red partition `sp = (splitBlueRedM H).ret`, and the perturbed
-lower-hull triangulation `T_B` of `sp.H_B`, either at least `n / 20` Red vertices have empty cavity
+lower-hull triangulation `T_B` of `sp.ptsB`, either at least `n / 20` Red vertices have empty cavity
 in `T_B`, or there exists a subset `I_small` of at least `n / 960` non-empty-cavity Red vertices
 whose extended cavities `M(g) = K(g) ∪ {parent(h(g))}` are pairwise disjoint and satisfy
 `|K(g)| ≤ 480`.
@@ -52,14 +52,14 @@ theorem BlueRedSplit.gapPt_eq (H : Array Point2D) (sp : BlueRedSplit) (g : ℕ) 
 
 /-- Structural validity invariants of a `BlueRedSplit` on `H`. -/
 @[expose] def BlueRedSplit.Valid (H : Array Point2D) (sp : BlueRedSplit) : Prop :=
-  sp.H_B.size = sp.origB.size ∧
-  2 ≤ sp.H_B.size ∧
-  2 * sp.H_B.size ≤ H.size + 4 ∧
-  IsLowerLeftConvexChain sp.H_B.toList ∧
+  sp.ptsB.size = sp.origB.size ∧
+  2 ≤ sp.ptsB.size ∧
+  2 * sp.ptsB.size ≤ H.size + 4 ∧
+  IsLowerLeftConvexChain sp.ptsB.toList ∧
   sp.origB[0]! = 0 ∧
   sp.origB[sp.origB.size - 1]! = H.size - 1 ∧
   sp.gapRed.size + 1 = sp.origB.size ∧
-  (∀ k (hk : k < sp.origB.size), sp.H_B[k]! = H[sp.origB[k]]!) ∧
+  (∀ k (hk : k < sp.origB.size), sp.ptsB[k]! = H[sp.origB[k]]!) ∧
   (∀ k (hk : k < sp.origB.size), sp.origB[k] < H.size) ∧
   (∀ a b (ha : a < sp.origB.size) (hb : b < sp.origB.size), a < b → sp.origB[a] < sp.origB[b]) ∧
   (∀ g (hg : g + 1 < sp.origB.size),
@@ -102,11 +102,11 @@ theorem BlueRedSplit.gap_mem_spec {H : Array Point2D} {sp : BlueRedSplit}
     · omega
     · simp [BlueRedSplit.gapPt, hv, h0, hspec.1]
 
-/-- Inserting the Red point `sp.gapPt H g` into `sp.H_B` at gap `g` preserves lower-left
+/-- Inserting the Red point `sp.gapPt H g` into `sp.ptsB` at gap `g` preserves lower-left
 convexity because it is a strictly increasing subsequence of `H`. -/
 theorem BlueRedSplit.insertGap_chain {H : Array Point2D} (hH : IsLowerLeftConvexChain H.toList)
     {sp : BlueRedSplit} (hsp : sp.Valid H) {g : ℕ} (hg : g ∈ sp.redGaps) :
-    IsLowerLeftConvexChain (insertPointArr sp.H_B g (sp.gapPt H g)).toList := by
+    IsLowerLeftConvexChain (insertPointArr sp.ptsB g (sp.gapPt H g)).toList := by
   have hgs := BlueRedSplit.gap_mem_spec hsp hg
   let idx : Array ℕ := Array.ofFn (n := sp.origB.size + 1) fun i ↦
     if h1 : i.1 ≤ g then sp.origB[i.1]'(by omega)
@@ -148,45 +148,45 @@ theorem BlueRedSplit.insertGap_chain {H : Array Point2D} (hH : IsLowerLeftConvex
     · exact hsp.2.2.2.2.2.2.2.2.1 (i - 1) (by omega)
   have hsub := isLowerLeftConvexChain_of_strictMono hH hmono hbnd
   have heq : (idx.map (fun k ↦ H[k]!)).toList =
-    (insertPointArr sp.H_B g (sp.gapPt H g)).toList := by
+    (insertPointArr sp.ptsB g (sp.gapPt H g)).toList := by
     apply List.ext_getElem (by simp [hidx_sz, insertPointArr_size, hsp.1])
     intro i hi1 hi2
     have hi : i < sp.origB.size + 1 := by
       simp only [Array.length_toList, Array.size_map, hidx_sz] at hi1; exact hi1
     simp only [Array.toList_map, List.getElem_map, Array.getElem_toList]
-    have hgetR : (insertPointArr sp.H_B g (sp.gapPt H g))[i]'(by
+    have hgetR : (insertPointArr sp.ptsB g (sp.gapPt H g))[i]'(by
         simpa [Array.length_toList] using hi2) =
-        (insertPointArr sp.H_B g (sp.gapPt H g))[i]! :=
+        (insertPointArr sp.ptsB g (sp.gapPt H g))[i]! :=
       (getElem!_pos _ _ (by simpa [Array.length_toList] using hi2)).symm
     rw [hgetR]
-    have hHB_sz : sp.H_B.size = sp.origB.size := hsp.1
+    have hHB_sz : sp.ptsB.size = sp.origB.size := hsp.1
     by_cases h1 : i ≤ g
     · have hshift : shiftIdx g i = i := by simp [shiftIdx_eq, h1]
       have hL : idx[i] = sp.origB[i]'(by omega) := by simp [idx, h1]
       rw [hL, ← hsp.2.2.2.2.2.2.2.1 i (by omega)]
       conv_rhs => rw [← hshift]
-      rw [insertPointArr_shiftIdx sp.H_B g i (sp.gapPt H g) (by omega)]
+      rw [insertPointArr_shiftIdx sp.ptsB g i (sp.gapPt H g) (by omega)]
     · by_cases h2 : i = g + 1
       · subst h2
         have hL : idx[g + 1] = sp.origB[g]! + 1 := by simp [idx, h1]
-        rw [hL, ← hgs.2.2.2.2, insertPointArr_mid sp.H_B g (sp.gapPt H g) (by omega)]
+        rw [hL, ← hgs.2.2.2.2, insertPointArr_mid sp.ptsB g (sp.gapPt H g) (by omega)]
       · have hshift : shiftIdx g (i - 1) = i := by simp only [shiftIdx_eq]; split_ifs <;> omega
         have hL : idx[i] = sp.origB[i - 1]'(by omega) := by simp [idx, h1, h2]
         rw [hL, ← hsp.2.2.2.2.2.2.2.1 (i - 1) (by omega)]
         conv_rhs => rw [← hshift]
-        rw [insertPointArr_shiftIdx sp.H_B g (i - 1) (sp.gapPt H g) (by omega)]
+        rw [insertPointArr_shiftIdx sp.ptsB g (i - 1) (sp.gapPt H g) (by omega)]
   rwa [heq] at hsub
 
 /-- Non-degeneracy: `orient3D` of any Blue triangle `(a, b, c)` and any Red gap point `gapPt g`
 is non-zero. -/
 theorem BlueRedSplit.orient3D_ne_zero_of_gap {H : Array Point2D}
     (hH : IsLowerLeftConvexChain H.toList) {sp : BlueRedSplit} (hsp : sp.Valid H)
-    {T_B : ArcTri} (hvt : T_B.Valid sp.H_B.size 0 (sp.H_B.size - 1))
+    {T_B : ArcTri} (hvt : T_B.Valid sp.ptsB.size 0 (sp.ptsB.size - 1))
     {a b c g : ℕ} (ht : T_B.HasTri a b c) (hg : g ∈ sp.redGaps) :
-    orient3D sp.H_B[a]! sp.H_B[b]! sp.H_B[c]! (sp.gapPt H g) ≠ (0, 0) := by
+    orient3D sp.ptsB[a]! sp.ptsB[b]! sp.ptsB[c]! (sp.gapPt H g) ≠ (0, 0) := by
   have hbd := ArcTri.hasTri_bounds hvt ht
   have hgs := BlueRedSplit.gap_mem_spec hsp hg
-  have hHB_sz : sp.H_B.size = sp.origB.size := hsp.1
+  have hHB_sz : sp.ptsB.size = sp.origB.size := hsp.1
   have ha : a < sp.origB.size := by omega
   have hb : b < sp.origB.size := by omega
   have hc : c < sp.origB.size := by omega
@@ -297,21 +297,21 @@ private theorem extractGoodPairs_spec (bad : ℕ → ℕ → Prop) :
 
 /-- **Two-Target Spine Bound**: if every Red gap in a strictly increasing list `L ⊆ sp.redGaps`
 contains at least one of two fixed triangles `(a₁, b₁, c₁)` or `(a₂, b₂, c₂)` of `T_B` in its
-cavity, then `L.length ≤ 3 + badCavPairs sp.H_B T_B (sp.gapPt H) L`. -/
+cavity, then `L.length ≤ 3 + badCavPairs sp.ptsB T_B (sp.gapPt H) L`. -/
 theorem list_length_le_three_add_bad_of_two_targets {H : Array Point2D}
     (hH : IsLowerLeftConvexChain H.toList) {sp : BlueRedSplit} (hsp : sp.Valid H)
-    {T_B : ArcTri} (hvt : T_B.Valid sp.H_B.size 0 (sp.H_B.size - 1))
+    {T_B : ArcTri} (hvt : T_B.Valid sp.ptsB.size 0 (sp.ptsB.size - 1))
     {a₁ b₁ c₁ a₂ b₂ c₂ : ℕ} (ht1 : T_B.HasTri a₁ b₁ c₁) (ht2 : T_B.HasTri a₂ b₂ c₂)
     {L : List ℕ} (hpw : L.Pairwise (· < ·)) (hmem : ∀ g ∈ L, g ∈ sp.redGaps)
     (hcov : ∀ g ∈ L,
-      inCavity sp.H_B[a₁]! sp.H_B[b₁]! sp.H_B[c₁]! (sp.gapPt H g) ∨
-      inCavity sp.H_B[a₂]! sp.H_B[b₂]! sp.H_B[c₂]! (sp.gapPt H g)) :
-    L.length ≤ 3 + badCavPairs sp.H_B T_B (sp.gapPt H) L := by
+      inCavity sp.ptsB[a₁]! sp.ptsB[b₁]! sp.ptsB[c₁]! (sp.gapPt H g) ∨
+      inCavity sp.ptsB[a₂]! sp.ptsB[b₂]! sp.ptsB[c₂]! (sp.gapPt H g)) :
+    L.length ≤ 3 + badCavPairs sp.ptsB T_B (sp.gapPt H) L := by
   let bad : ℕ → ℕ → Prop := fun g₁ g₂ ↦
     ∃ a b c, T_B.HasTri a b c ∧
-      inCavity sp.H_B[a]! sp.H_B[b]! sp.H_B[c]! (sp.gapPt H g₁) ∧
-      inCavity sp.H_B[a]! sp.H_B[b]! sp.H_B[c]! (sp.gapPt H g₂)
-  have hbad_eq : ∀ xs : List ℕ, badRelCount bad xs = badCavPairs sp.H_B T_B (sp.gapPt H) xs := by
+      inCavity sp.ptsB[a]! sp.ptsB[b]! sp.ptsB[c]! (sp.gapPt H g₁) ∧
+      inCavity sp.ptsB[a]! sp.ptsB[b]! sp.ptsB[c]! (sp.gapPt H g₂)
+  have hbad_eq : ∀ xs : List ℕ, badRelCount bad xs = badCavPairs sp.ptsB T_B (sp.gapPt H) xs := by
     intro xs
     induction xs with
     | nil => rfl
@@ -336,8 +336,8 @@ theorem list_length_le_three_add_bad_of_two_targets {H : Array Point2D}
   have hp3 := hgp_mem p3 (List.getElem_mem _)
   have ho12 : p1.2 ≤ p2.1 := hgp_ord 0 (by omega)
   have ho23 : p2.2 ≤ p3.1 := hgp_ord 1 (by omega)
-  let in1 : ℕ → Prop := fun g ↦ inCavity sp.H_B[a₁]! sp.H_B[b₁]! sp.H_B[c₁]! (sp.gapPt H g)
-  let in2 : ℕ → Prop := fun g ↦ inCavity sp.H_B[a₂]! sp.H_B[b₂]! sp.H_B[c₂]! (sp.gapPt H g)
+  let in1 : ℕ → Prop := fun g ↦ inCavity sp.ptsB[a₁]! sp.ptsB[b₁]! sp.ptsB[c₁]! (sp.gapPt H g)
+  let in2 : ℕ → Prop := fun g ↦ inCavity sp.ptsB[a₂]! sp.ptsB[b₂]! sp.ptsB[c₂]! (sp.gapPt H g)
   have hgood_type : ∀ p : ℕ × ℕ, p.1 ∈ L → p.2 ∈ L → ¬ bad p.1 p.2 →
       ((in1 p.1 ∧ ¬ in2 p.1) ∧ (¬ in1 p.2 ∧ in2 p.2)) ∨
       ((¬ in1 p.1 ∧ in2 p.1) ∧ (in1 p.2 ∧ ¬ in2 p.2)) := by
@@ -364,18 +364,18 @@ theorem list_length_le_three_add_bad_of_two_targets {H : Array Point2D}
     have hs4 := BlueRedSplit.gap_mem_spec hsp (hmem r₄ hr4)
     have hbd1 := ArcTri.hasTri_bounds hvt ht1
     have hbd2 := ArcTri.hasTri_bounds hvt ht2
-    have getHB : ∀ {k : ℕ} (hk : k < sp.H_B.size),
-        sp.H_B[k]! = sp.H_B.toList[k]'(by simpa using hk) := fun hk ↦ by simp [hk]
+    have getHB : ∀ {k : ℕ} (hk : k < sp.ptsB.size),
+        sp.ptsB[k]! = sp.ptsB.toList[k]'(by simpa using hk) := fun hk ↦ by simp [hk]
     have getH : ∀ {k : ℕ} (hk : k < H.size),
         H[k]! = H.toList[k]'(by simpa using hk) := fun hk ↦ by simp [hk]
-    have hcr1 : 0 < cross2D sp.H_B[a₁]! sp.H_B[b₁]! sp.H_B[c₁]! := by
+    have hcr1 : 0 < cross2D sp.ptsB[a₁]! sp.ptsB[b₁]! sp.ptsB[c₁]! := by
       rw [getHB (by omega), getHB (by omega), getHB (by omega)]
       exact cross2D_pos_of_chain hsp.2.2.2.1 hbd1.2.1 hbd1.2.2.1
-        (by simpa using (by omega : c₁ < sp.H_B.size))
-    have hcr2 : 0 < cross2D sp.H_B[a₂]! sp.H_B[b₂]! sp.H_B[c₂]! := by
+        (by simpa using (by omega : c₁ < sp.ptsB.size))
+    have hcr2 : 0 < cross2D sp.ptsB[a₂]! sp.ptsB[b₂]! sp.ptsB[c₂]! := by
       rw [getHB (by omega), getHB (by omega), getHB (by omega)]
       exact cross2D_pos_of_chain hsp.2.2.2.1 hbd2.2.1 hbd2.2.2.1
-        (by simpa using (by omega : c₂ < sp.H_B.size))
+        (by simpa using (by omega : c₂ < sp.ptsB.size))
     have hi12 : sp.origB[r₁]! + 1 < sp.origB[r₂]! + 1 := by
       rw [getElem!_pos sp.origB r₁ (by omega), getElem!_pos sp.origB r₂ (by omega)]
       have := hsp.2.2.2.2.2.2.2.2.2.1 r₁ r₂ (by omega) (by omega) h12; omega
@@ -394,22 +394,22 @@ theorem list_length_le_three_add_bad_of_two_targets {H : Array Point2D}
         (getH (BlueRedSplit.gap_mem_spec hsp (hmem r hr)).2.2.2.1)
     rw [← hgp_eq r₁ hr1, ← hgp_eq r₂ hr2, ← hgp_eq r₃ hr3, ← hgp_eq r₄ hr4] at hq
     have toIn1 : ∀ r (hr : r ∈ L), in1 r →
-        lexLt (zLex (sp.gapPt H r)) (planeValLex sp.H_B[a₁]! sp.H_B[b₁]! sp.H_B[c₁]! (sp.gapPt H r))
-          :=
+        lexLt (zLex (sp.gapPt H r))
+          (planeValLex sp.ptsB[a₁]! sp.ptsB[b₁]! sp.ptsB[c₁]! (sp.gapPt H r)) :=
       fun r hr h ↦ (inCavity_iff_zLex_lt hcr1
         (BlueRedSplit.orient3D_ne_zero_of_gap hH hsp hvt ht1 (hmem r hr))).mp h
     have toOut1 : ∀ r (hr : r ∈ L), ¬ in1 r →
-        lexLt (planeValLex sp.H_B[a₁]! sp.H_B[b₁]! sp.H_B[c₁]! (sp.gapPt H r)) (zLex (sp.gapPt H r))
-          :=
+        lexLt (planeValLex sp.ptsB[a₁]! sp.ptsB[b₁]! sp.ptsB[c₁]! (sp.gapPt H r))
+          (zLex (sp.gapPt H r)) :=
       fun r hr h ↦ (planeValLex_lt_zLex_iff hcr1).mpr (by simpa [in1, inCavity_iff] using h)
     have toIn2 : ∀ r (hr : r ∈ L), in2 r →
-        lexLt (zLex (sp.gapPt H r)) (planeValLex sp.H_B[a₂]! sp.H_B[b₂]! sp.H_B[c₂]! (sp.gapPt H r))
-          :=
+        lexLt (zLex (sp.gapPt H r))
+          (planeValLex sp.ptsB[a₂]! sp.ptsB[b₂]! sp.ptsB[c₂]! (sp.gapPt H r)) :=
       fun r hr h ↦ (inCavity_iff_zLex_lt hcr2
         (BlueRedSplit.orient3D_ne_zero_of_gap hH hsp hvt ht2 (hmem r hr))).mp h
     have toOut2 : ∀ r (hr : r ∈ L), ¬ in2 r →
-        lexLt (planeValLex sp.H_B[a₂]! sp.H_B[b₂]! sp.H_B[c₂]! (sp.gapPt H r)) (zLex (sp.gapPt H r))
-          :=
+        lexLt (planeValLex sp.ptsB[a₂]! sp.ptsB[b₂]! sp.ptsB[c₂]! (sp.gapPt H r))
+          (zLex (sp.gapPt H r)) :=
       fun r hr h ↦ (planeValLex_lt_zLex_iff hcr2).mpr (by simpa [in2, inCavity_iff] using h)
     rcases halt with ⟨h1a, h1b, h2a, h2b, h3a, h3b, h4a, h4b⟩ |
       ⟨h1a, h1b, h2a, h2b, h3a, h3b, h4a, h4b⟩
@@ -861,16 +861,16 @@ private theorem badCavPairs_all_hit {H_B : Array Point2D} {T_B : ArcTri} {gapPt 
 
 /-- **AGSS LCA-Closure Hitting-Set Bound**: if `W` hits the cavity `K(g)` of every Red gap `g`
 in a strictly increasing list `L ⊆ sp.redGaps`, then
-`L.length ≤ 16 * W.length + badCavPairs sp.H_B T_B (sp.gapPt H) L`. -/
+`L.length ≤ 16 * W.length + badCavPairs sp.ptsB T_B (sp.gapPt H) L`. -/
 theorem hitting_set_card_bound {H : Array Point2D} (hH : IsLowerLeftConvexChain H.toList)
     {sp : BlueRedSplit} (hsp : sp.Valid H)
-    {T_B : ArcTri} (hvt : T_B.Valid sp.H_B.size 0 (sp.H_B.size - 1))
-    (hlc : T_B.LocallyConvex sp.H_B)
+    {T_B : ArcTri} (hvt : T_B.Valid sp.ptsB.size 0 (sp.ptsB.size - 1))
+    (hlc : T_B.LocallyConvex sp.ptsB)
     {L : List ℕ} (hpw : L.Pairwise (· < ·)) (hmem : ∀ g ∈ L, g ∈ sp.redGaps)
     {W : List (ℕ × ℕ × ℕ)}
     (hhit : ∀ g ∈ L, ∃ w ∈ W, T_B.HasTri w.1 w.2.1 w.2.2 ∧
-      inCavity sp.H_B[w.1]! sp.H_B[w.2.1]! sp.H_B[w.2.2]! (sp.gapPt H g)) :
-    L.length ≤ 16 * W.length + badCavPairs sp.H_B T_B (sp.gapPt H) L := by
+      inCavity sp.ptsB[w.1]! sp.ptsB[w.2.1]! sp.ptsB[w.2.2]! (sp.gapPt H g)) :
+    L.length ≤ 16 * W.length + badCavPairs sp.ptsB T_B (sp.gapPt H) L := by
   let inW : ℕ × ℕ × ℕ → Prop := (· ∈ W)
   let subL : ℕ → ℕ → List ℕ := fun l r ↦ L.filter (fun g ↦ decide (l ≤ g ∧ g + 1 ≤ r))
   have hsub_pw : ∀ l r, (subL l r).Pairwise (· < ·) := fun l r ↦ hpw.filter _
@@ -878,9 +878,9 @@ theorem hitting_set_card_bound {H : Array Point2D} (hH : IsLowerLeftConvexChain 
     intro l r g hg
     obtain ⟨h1, h2⟩ := List.mem_filter.mp hg
     exact ⟨h1, of_decide_eq_true h2⟩
-  have hzero : ∀ (sub : ArcTri) (l r : ℕ), T_B.HasSubtree sub → sub.Valid sp.H_B.size l r →
+  have hzero : ∀ (sub : ArcTri) (l r : ℕ), T_B.HasSubtree sub → sub.Valid sp.ptsB.size l r →
       ¬ hasW inW sub →
-      (subL l r).length ≤ 1 + badCavPairs sp.H_B T_B (sp.gapPt H) (subL l r) := by
+      (subL l r).length ≤ 1 + badCavPairs sp.ptsB T_B (sp.gapPt H) (subL l r) := by
     intro sub l r hsub hvsub hnoW
     cases sub with
     | edge l' r' =>
@@ -911,12 +911,12 @@ theorem hitting_set_card_bound {H : Array Point2D} (hH : IsLowerLeftConvexChain 
         intro htin; exact hnoW ((hasW_iff _).mpr ⟨w.1, w.2.1, w.2.2, htin, hwW⟩)
       have hgs := BlueRedSplit.gap_mem_spec hsp (hmem g hgL)
       have hch := BlueRedSplit.insertGap_chain hH hsp (hmem g hgL)
-      have hHB_sz : sp.H_B.size = sp.origB.size := hsp.1
+      have hHB_sz : sp.ptsB.size = sp.origB.size := hsp.1
       exact root_inCavity_of_outside_witness (by omega) hch hvt hlc hsub hvsub hlg hgr
         ⟨w.1, w.2.1, w.2.2, hwt, hnot_in, hwcav⟩
   have hmain : ∀ (N : ℕ) (sub : ArcTri) (l r : ℕ), sub.numTris ≤ N →
-      T_B.HasSubtree sub → sub.Valid sp.H_B.size l r → hasW inW sub →
-      (subL l r).length ≤ 8 * cntW' inW sub + badCavPairs sp.H_B T_B (sp.gapPt H) (subL l r) := by
+      T_B.HasSubtree sub → sub.Valid sp.ptsB.size l r → hasW inW sub →
+      (subL l r).length ≤ 8 * cntW' inW sub + badCavPairs sp.ptsB T_B (sp.gapPt H) (subL l r) := by
     intro N
     induction N with
     | zero =>
@@ -978,8 +978,8 @@ theorem hitting_set_card_bound {H : Array Point2D} (hH : IsLowerLeftConvexChain 
         have hrt_v : T_B.HasTri lv mv rv :=
           hinc_sub lv mv rv (hinc_v lv mv rv (Or.inl ⟨rfl, rfl, rfl⟩))
         have hA_cov : ∀ g ∈ A,
-            inCavity sp.H_B[ls']! sp.H_B[ms']! sp.H_B[rs']! (sp.gapPt H g) ∨
-            inCavity sp.H_B[lv]! sp.H_B[mv]! sp.H_B[rv]! (sp.gapPt H g) := by
+            inCavity sp.ptsB[ls']! sp.ptsB[ms']! sp.ptsB[rs']! (sp.gapPt H g) ∨
+            inCavity sp.ptsB[lv]! sp.ptsB[mv]! sp.ptsB[rv]! (sp.gapPt H g) := by
           intro g hg
           obtain ⟨hgS, hglv⟩ := List.mem_filter.mp hg
           have hglv' : g < lv := of_decide_eq_true hglv
@@ -997,8 +997,8 @@ theorem hitting_set_card_bound {H : Array Point2D} (hH : IsLowerLeftConvexChain 
             exact root_inCavity_of_outside_witness (by omega) hch hvt hlc hsub hvsub hlg hgr
               ⟨w.1, w.2.1, w.2.2, hwt, hwin, hwcav⟩
         have hD_cov : ∀ g ∈ D,
-            inCavity sp.H_B[ls']! sp.H_B[ms']! sp.H_B[rs']! (sp.gapPt H g) ∨
-            inCavity sp.H_B[lv]! sp.H_B[mv]! sp.H_B[rv]! (sp.gapPt H g) := by
+            inCavity sp.ptsB[ls']! sp.ptsB[ms']! sp.ptsB[rs']! (sp.gapPt H g) ∨
+            inCavity sp.ptsB[lv]! sp.ptsB[mv]! sp.ptsB[rv]! (sp.gapPt H g) := by
           intro g hg
           obtain ⟨hg1, hgrv⟩ := List.mem_filter.mp hg
           have hgrv' : rv ≤ g := of_decide_eq_true hgrv
@@ -1041,15 +1041,15 @@ theorem hitting_set_card_bound {H : Array Point2D} (hH : IsLowerLeftConvexChain 
               · have := ihuL hL; simp [ArcTri.numTris_tri]; omega
               · have := ihuR hR; simp [ArcTri.numTris_tri]; omega
           exact hnt_le hsub_v
-        have hvL_valid : vL.Valid sp.H_B.size lv mv := hv_v.2.2.2.2.2.1
-        have hvR_valid : vR.Valid sp.H_B.size mv rv := hv_v.2.2.2.2.2.2
+        have hvL_valid : vL.Valid sp.ptsB.size lv mv := hv_v.2.2.2.2.2.1
+        have hvR_valid : vR.Valid sp.ptsB.size mv rv := hv_v.2.2.2.2.2.2
         have hTvL : T_B.HasSubtree vL :=
           ArcTri.hasSubtree_trans hTv (Or.inr (Or.inl (ArcTri.hasSubtree_refl _)))
         have hTvR : T_B.HasSubtree vR :=
           ArcTri.hasSubtree_trans hTv (Or.inr (Or.inr (ArcTri.hasSubtree_refl _)))
         have hvn : v.numTris = 1 + vL.numTris + vR.numTris := rfl
         have hB_bnd : B.length ≤ 1 + 8 * cntW' inW vL +
-            badCavPairs sp.H_B T_B (sp.gapPt H) B := by
+            badCavPairs sp.ptsB T_B (sp.gapPt H) B := by
           rw [hB_eq]
           by_cases hLv : hasW inW vL
           · have h1 := ih vL lv mv (by omega) hTvL hvL_valid hLv
@@ -1058,7 +1058,7 @@ theorem hitting_set_card_bound {H : Array Point2D} (hH : IsLowerLeftConvexChain 
             have h0 := cntW'_eq_zero_of_not_hasW hLv
             omega
         have hC_bnd : C.length ≤ 1 + 8 * cntW' inW vR +
-            badCavPairs sp.H_B T_B (sp.gapPt H) C := by
+            badCavPairs sp.ptsB T_B (sp.gapPt H) C := by
           rw [hC_eq]
           by_cases hRv : hasW inW vR
           · have h1 := ih vR mv rv (by omega) hTvR hvR_valid hRv
@@ -1067,27 +1067,27 @@ theorem hitting_set_card_bound {H : Array Point2D} (hH : IsLowerLeftConvexChain 
             have h0 := cntW'_eq_zero_of_not_hasW hRv
             omega
         have hbad_sum :
-            badCavPairs sp.H_B T_B (sp.gapPt H) A + badCavPairs sp.H_B T_B (sp.gapPt H) B +
-            badCavPairs sp.H_B T_B (sp.gapPt H) C + badCavPairs sp.H_B T_B (sp.gapPt H) D ≤
-            badCavPairs sp.H_B T_B (sp.gapPt H) (subL ls' rs') := by
+            badCavPairs sp.ptsB T_B (sp.gapPt H) A + badCavPairs sp.ptsB T_B (sp.gapPt H) B +
+            badCavPairs sp.ptsB T_B (sp.gapPt H) C + badCavPairs sp.ptsB T_B (sp.gapPt H) D ≤
+            badCavPairs sp.ptsB T_B (sp.gapPt H) (subL ls' rs') := by
           rw [hsplit_eq]
-          have h1 := badCavPairs_append_ge sp.H_B T_B (sp.gapPt H) (A ++ (B ++ C)) D
-          have h2 := badCavPairs_append_ge sp.H_B T_B (sp.gapPt H) A (B ++ C)
-          have h3 := badCavPairs_append_ge sp.H_B T_B (sp.gapPt H) B C
+          have h1 := badCavPairs_append_ge sp.ptsB T_B (sp.gapPt H) (A ++ (B ++ C)) D
+          have h2 := badCavPairs_append_ge sp.ptsB T_B (sp.gapPt H) A (B ++ C)
+          have h3 := badCavPairs_append_ge sp.ptsB T_B (sp.gapPt H) B C
           omega
         have hlen_sum : (subL ls' rs').length = A.length + B.length + C.length + D.length := by
           rw [hsplit_eq]; simp [List.length_append]; omega
         have hcnt_v : cntW' inW (ArcTri.tri ls' ms' rs' subLch subRch) =
             1 + cntW' inW vL + cntW' inW vR := by
           rw [← hcnt_eq]; simp [v, cntW', hisv]
-        have hA_bnd' : A.length ≤ 3 + badCavPairs sp.H_B T_B (sp.gapPt H) A := hA_bnd
-        have hD_bnd' : D.length ≤ 3 + badCavPairs sp.H_B T_B (sp.gapPt H) D := hD_bnd
+        have hA_bnd' : A.length ≤ 3 + badCavPairs sp.ptsB T_B (sp.gapPt H) A := hA_bnd
+        have hD_bnd' : D.length ≤ 3 + badCavPairs sp.ptsB T_B (sp.gapPt H) D := hD_bnd
         omega
-  have hsubL_all : subL 0 (sp.H_B.size - 1) = L := by
+  have hsubL_all : subL 0 (sp.ptsB.size - 1) = L := by
     rw [List.filter_eq_self]
     intro g hg
     have hgs := BlueRedSplit.gap_mem_spec hsp (hmem g hg)
-    have hHB_sz : sp.H_B.size = sp.origB.size := hsp.1
+    have hHB_sz : sp.ptsB.size = sp.origB.size := hsp.1
     simp only [decide_eq_true_eq]; omega
   cases L with
   | nil => simp
@@ -1095,7 +1095,7 @@ theorem hitting_set_card_bound {H : Array Point2D} (hH : IsLowerLeftConvexChain 
     have hhasT : hasW inW T_B := by
       obtain ⟨w, hwW, hwt, _⟩ := hhit g₀ (List.mem_cons_self ..)
       exact (hasW_iff T_B).mpr ⟨w.1, w.2.1, w.2.2, hwt, hwW⟩
-    have h1 := hmain T_B.numTris T_B 0 (sp.H_B.size - 1) le_rfl (ArcTri.hasSubtree_refl T_B)
+    have h1 := hmain T_B.numTris T_B 0 (sp.ptsB.size - 1) le_rfl (ArcTri.hasSubtree_refl T_B)
       hvt hhasT
     rw [hsubL_all] at h1
     have h2 := (cntW'_le_two_mul_cntW inW T_B).2

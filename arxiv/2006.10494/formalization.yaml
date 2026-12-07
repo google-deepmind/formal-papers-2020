@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2006.10494"
     source_category: "arxiv"
     arxiv: "2006.10494"
+    arxiv_version: "v1"
     doi: "10.1145/3382734.3405749"
     language: "en"
     note: "arXiv open-access under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)."

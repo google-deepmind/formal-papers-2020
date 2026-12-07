@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Nasser Aldaghri, Hessam Mahdavifar, Ahmad
-   Beirami, "Coded Machine Unlearning", arXiv:2012.15721 (v1), https://arxiv.org/abs/2012.15721,
+   Beirami, "Coded Machine Unlearning", arXiv:2012.15721 (v2), https://arxiv.org/abs/2012.15721,
    DOI: https://doi.org/10.1109/ACCESS.2021.3090019. Original paper copyright (c) 2020 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -17,7 +17,7 @@ public import Papers.arxiv_2012_15721.CodedLearning
 This module formalizes single-sample and batch sample removal on $s$-sharded uncoded datasets
 together with the coded shard subtraction loop, sequential list-fold equivalence, and affected
 coded-shard deduplication of Algorithm 3 (`Unlearn`, Section II-B.2, lines 1–18) of
-`arXiv:2012.15721v1` under standard Lean axioms.
+`arXiv:2012.15721v2` under standard Lean axioms.
 
 ## Main declarations
 

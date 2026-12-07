@@ -1,8 +1,8 @@
 module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Pedro Felzenszwalb, Caroline Klivans, and
-Alice Paul, "Iterated Linear Optimization", arXiv:2012.02213 (v1),
-https://arxiv.org/abs/2012.02213v1. Original paper copyright (c) 2020 the author(s), licensed
+Alice Paul, "Iterated Linear Optimization", arXiv:2012.02213 (v2),
+https://arxiv.org/abs/2012.02213v2. Original paper copyright (c) 2020 the author(s), licensed
 under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
 statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -62,7 +62,7 @@ and the complete classification of fixed points of iterated linear optimization 
 
 ## Source correspondence
 
-Corresponds to `iteration.tex` (`arXiv:2012.02213v1`), Section 4:
+Corresponds to `iteration.tex` (`arXiv:2012.02213v2`), Section 4:
 * Off-diagonal `Fin 3` parameterization (lines 414–421) and Subsection 4.1 inline examples
   (lines 533–557): `symmFinThree`, `eq_symmFinThree_of_isStandardized`,
   `signedRankOneFinThree_sq_ne_one_third_diagonal_mul`,
@@ -80,7 +80,7 @@ Corresponds to `iteration.tex` (`arXiv:2012.02213v1`), Section 4:
 ## Formalization Notes
 
 * Statement discrepancy in the Subsection 4.1 inline diagonal-factor examples
-  (`iteration.tex`, lines 533–557, `arXiv:2012.02213v1`): the
+  (`iteration.tex`, lines 533–557, `arXiv:2012.02213v2`): the
   displayed diagonal matrices invert the nonzero row-norm-squared entries `D_{i,i} = ∑_j X_{i,j}^2`.
   For `X = signedRankOneFinThree` (lines 534–544), `X ^ 2 = diag(3, 3, 3) * X` rather than
   `diag(1/3, 1/3, 1/3) * X` (`signedRankOneFinThree_sq_ne_one_third_diagonal_mul`,
@@ -89,7 +89,7 @@ Corresponds to `iteration.tex` (`arXiv:2012.02213v1`), Section 4:
   (`symmFinThree_zero_zero_one_sq_ne_inv_diagonal_mul`,
   `symmFinThree_zero_zero_one_sq_eq_diagonal_mul`, `not_exists_const_one_two_two`).
 * Enumeration note in  (`iteration.tex`, lines
-  671–758, `arXiv:2012.02213v1`): the `14` matrices listed constitute the exact set of rank-`< 3`
+  671–758, `arXiv:2012.02213v2`): the `14` matrices listed constitute the exact set of rank-`< 3`
   boundary fixed points of `elliptope 3`
   (`mem_l3BoundaryFixedPtSet_iff_isLinOptFixedPt_and_rank_lt`,
   `card_l3BoundaryFixedPtSet`), while `one 3 = symmFinThree 0 0 0` is the unique rank-`3` fixed

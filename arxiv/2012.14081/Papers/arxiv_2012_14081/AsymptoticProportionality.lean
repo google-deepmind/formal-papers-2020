@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted from Eduardo Ramos, Osafu A. Egbon, Pedro L. Ramos, Francisco A. Rodrigues, and
    Francisco Louzada, "Objective Bayesian analysis for the differential entropy of the Gamma
-   distribution", arXiv:2012.14081 (v1), https://arxiv.org/abs/2012.14081. Copyright © 2020 the
+   distribution", arXiv:2012.14081 (v2), https://arxiv.org/abs/2012.14081. Copyright © 2020 the
    authors, licensed under Creative Commons Attribution 4.0 International (CC BY 4.0,
    https://creativecommons.org/licenses/by/4.0/,
    https://creativecommons.org/licenses/by/4.0/legalcode), provided without warranties (CC BY 4.0
@@ -21,7 +21,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 This module formalizes the extended-real asymptotic proportionality calculus and the special
 function and sample-ratio asymptotics from Section 3 of Eduardo Ramos, Osafu A. Egbon, Pedro L.
 Ramos, Francisco A. Rodrigues, and Francisco Louzada, *Objective Bayesian analysis for the
-differential entropy of the Gamma distribution* (`arXiv:2012.14081v1`).
+differential entropy of the Gamma distribution* (`arXiv:2012.14081v2`).
 
 Given an extended-real limit point $a \in \overline{\mathbb{R}}$ and strictly positive functions
 $g, h : U \to (0, \infty)$ on $U \subseteq \mathbb{R}$, `AsymptoticPropAt U a g h` expresses
@@ -67,7 +67,7 @@ Gamma-product kernel $\Gamma(n w) / \Gamma(w)^n$, the posterior-mean logarithmic
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2012.14081v1`, Section 3):
+* `main.tex` (`arXiv:2012.14081v2`, Section 3):
   - `\label{def31}`: `AsymptoticPropAt`, `asymptoticPropAt_iff`.
   - `\label{prop32}`: `IntegralPropOn`, `integralPropOn_erealIoo_left`,
     `integralPropOn_erealIoo_right`.

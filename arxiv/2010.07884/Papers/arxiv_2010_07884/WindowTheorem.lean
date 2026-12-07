@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Grigorii Trofimiuk, Peter Trifonov, "Window
-   Processing of Binary Polarization Kernels", arXiv:2010.07884 (v2),
+   Processing of Binary Polarization Kernels", arXiv:2010.07884 (v3),
    https://arxiv.org/abs/2010.07884. Original paper copyright (c) 2020-2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 # Window Processing Theorems in the Probability and LLR Domains (Sections III-B & III-C)
 
 Sections III-B and III-C of Grigorii Trofimiuk and Peter Trifonov, *"Window Processing of Binary
-Polarization Kernels"* (`arXiv:2010.07884v2`): canonical & minimum-span decoding windows, Theorem 1
+Polarization Kernels"* (`arXiv:2010.07884v3`): canonical & minimum-span decoding windows, Theorem 1
 (`theoremWindow`, Eq. (14)), max-log & LLR window processing
 (`windowApproxBitLLR_eq_polarApproxBitLLR`, Eqs. (16)--(17)), and the repaired final-step nonzero
 penalty bound (`card_nonzero_last_scPathPenalty_le`).

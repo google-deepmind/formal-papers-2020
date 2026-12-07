@@ -44,7 +44,7 @@ type of quadratic optimization problem having a joint numerical range constraint
 
 - Section 2, Theorem 1: `th1_counterexample_without_slater`,
   `sProcedure_iff_of_slater`, `sProcedure_iff_of_zero_constraints`.
-- Section 2, Theorem 2 (`\label{th001}`, quoting Flores-Bazán--Opazo Theorem 4.16):
+- Section 2, Theorem 2 (`main.tex:369`, quoting Flores-Bazán--Opazo Theorem 4.16):
   `jointRange_convex_of_linearIndependent`.
 - Section 2, Examples 1–2:
   `example1_nonconvex_jointRange_counterexample`, `example2_nonconvex_obj_counterexample`.
@@ -58,7 +58,7 @@ type of quadratic optimization problem having a joint numerical range constraint
   equivalence under Slater strict feasibility.
 -/
 
-@[expose] public section
+public section
 
 open Set Matrix
 open scoped MatrixOrder
@@ -545,7 +545,7 @@ theorem sProcedure_iff_of_zero_constraints {n : Type*} [Fintype n] {m : ℕ}
   simp only [Pi.zero_apply, mul_zero, add_zero, sub_zero, Finset.sum_const_zero]
   exact mul_nonneg ht hge
 
-/-- **Theorem 2 (`\label{th001}`, Flores-Bazán--Opazo Theorem 4.16)**: if `P, Q : Matrix n n ℝ`
+/-- **Theorem 2 (`main.tex:369`, Flores-Bazán--Opazo Theorem 4.16)**: if `P, Q : Matrix n n ℝ`
 are symmetric and linearly independent over `ℝ`, then `jointRange P p p₀ Q q q₀` is convex. -/
 theorem jointRange_convex_of_linearIndependent {n : Type*} [Fintype n]
     {P Q : Matrix n n ℝ} (hP : P.IsSymm) (hQ : Q.IsSymm)
@@ -553,7 +553,7 @@ theorem jointRange_convex_of_linearIndependent {n : Type*} [Fintype n]
     Convex ℝ (jointRange P p p₀ Q q q₀) :=
   Matrix.convex_jointQuadRange hP hQ hIndep p q p₀ q₀
 
-/-- **Example 1 (`\label{inequa1}`, non-convex joint numerical range `C`)**:
+/-- **Example 1 (`main.tex:376`, non-convex joint numerical range `C`)**:
 with `f(x) = x₀ + x₁`, `g(x) = 2x₀² - x₁²`, `F(z) = 4z₁² + z₂`, and `a = b = c = 0, γ = 0`:
 1. `bivarQuadMatrix 4 0 0` is positive semidefinite;
 2. `jointRange` is not convex;
@@ -612,7 +612,7 @@ theorem example1_nonconvex_jointRange_counterexample :
     have hy_neg : α - y < 0 := by have := le_abs_self α; dsimp [y]; linarith
     nlinarith
 
-/-- **Example 2 (`\label{inequa2}`, non-convex objective `F(z) = 2 z₁ z₂`)**:
+/-- **Example 2 (`main.tex:410`, non-convex objective `F(z) = 2 z₁ z₂`)**:
 with `f(x) = x₀²`, `g(x) = x₁²`, `F(z) = 2z₁z₂`, and `a = b = c = 0, γ = 0`:
 1. `P` and `Q` are linearly independent;
 2. `jointRange` is convex;

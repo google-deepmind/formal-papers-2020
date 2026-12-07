@@ -18,17 +18,17 @@ import Mathlib.MeasureTheory.Integral.IntegrableOn
 import Mathlib.MeasureTheory.Measure.Decomposition.Hahn
 import Mathlib.MeasureTheory.Measure.Sub
 import Mathlib.MeasureTheory.Measure.TotalVariation.Basic
+import Papers.arxiv_2012_06961.MeasurableSelection
 import TauCeti.MeasureTheory.OptimalTransport.Coupling
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.KantorovichRubinstein
 
 /-!
-# Dual Problem, Measurable Lagrangian Maximizer, Wasserstein Distance, and Lemma `wasserlemma`
+# Dual Problem, Measurable Lagrangian Maximizer, Wasserstein Distance, and Lemma 3
 
 Formalizes the pointwise dual function `h`, integrated dual functions `L_Q`, `L`, `L_t`,
 measurable Lagrangian maximizer selection, dual box attainment, weak duality, Wasserstein-1
 deviation and non-stationarity budgets (WBDB / WBNB), ambiguity sets `\Xi_P` / `\Xi_U`,
-Lemma `wasserlemma` (`\eqref{02}`), and the Wasserstein vs. total variation inequality for
-`arXiv:2012.06961`.
+Lemma 3 (Eq. (12)), and the Wasserstein vs. total variation inequality for `arXiv:2012.06961`.
 
 ## Main declarations
 
@@ -44,9 +44,9 @@ Lemma `wasserlemma` (`\eqref{02}`), and the Wasserstein vs. total variation ineq
 ## Source correspondence
 
 Formalizes Section 3.1 (dual functions `h`, `L`, `L_t`), Sections 4.1 and 4.3
-(`\eqref{wasserstein}`, WBDB, `\Xi_P(W_T)`, `L_Q`, Lemma `\ref{wasserlemma}` / `\eqref{02}`),
-Section 5.1 (uniform mixture, WBNB, `\Xi_U(W_T)`), and Section 6.3 (Wasserstein versus total
-variation comparison) of `arXiv:2012.06961`.
+(Eq. (8), WBDB, `\Xi_P(W_T)`, `L_Q`, Lemma 3 / Eq. (12)), Section 5.1 (uniform mixture, WBNB,
+`\Xi_U(W_T)`), and Section 6.3 (Wasserstein versus total variation comparison) of
+`arXiv:2012.06961`.
 
 ## Formalization Notes
 
@@ -669,7 +669,7 @@ theorem expected_offlineOptVal_le_dualL (h : AssumptionOne X f g q) (hc : ∀ i,
 
 end DualLProps
 
-/-! ### 3. Wasserstein Distance, WBDB, WBNB, Lemma `wasserlemma`, and TV Comparison -/
+/-! ### 3. Wasserstein Distance, WBDB, WBNB, Lemma 3, and TV Comparison -/
 
 /-- Real-valued Wasserstein-1 distance `W(Q₁, Q₂)` on the metric parameter space `(Θ, ρ)`,
 backed by `TauCeti.wassersteinEDist 1`. -/
@@ -811,8 +811,8 @@ theorem wDist_dirac_dirac (θ₁ θ₂ : Θ) :
   rw [wDist_def, TauCeti.wassersteinEDist_dirac_dirac one_ne_zero, edist_dist,
     ENNReal.toReal_ofReal dist_nonneg]
 
-/-- **Lemma `wasserlemma` (pointwise form, `\eqref{02}`)**: for any `p ∈ [0, pBar]^m`
-and probability measures `Q₁, Q₂` on `(Θ, ρ)`,
+/-- **Lemma 3** (label: `wasserlemma`, pointwise form, Eq. (12)): for any `p ∈ [0, pBar]^m` and
+probability measures `Q₁, Q₂` on `(Θ, ρ)`,
 `|L_{Q₁}(p) - L_{Q₂}(p)| ≤ max 1 pBar * (m + 1) * W(Q₁, Q₂)`. -/
 theorem abs_dualLQ_sub_le_wDist (h : AssumptionOne X f g q)
     (Q₁ Q₂ : Measure Θ) [IsProbabilityMeasure Q₁] [IsProbabilityMeasure Q₂]
@@ -858,7 +858,7 @@ theorem abs_dualLQ_sub_le_wDist (h : AssumptionOne X f g q)
     exact hmul
   exact abs_sub_le_iff.mpr ⟨hone Q₁ Q₂, by rw [wDist_comm h Q₁ Q₂]; exact hone Q₂ Q₁⟩
 
-/-- **Lemma `wasserlemma` (supremum form, `\eqref{02}`)**:
+/-- **Lemma 3** (label: `wasserlemma`, supremum form, Eq. (12)):
 `sup_{p ∈ [0, pBar]^m} |L_{Q₁}(p) - L_{Q₂}(p)| ≤ max 1 pBar * (m + 1) * W(Q₁, Q₂)`. -/
 theorem sup_abs_dualLQ_sub_le_wDist (h : AssumptionOne X f g q)
     (Q₁ Q₂ : Measure Θ) [IsProbabilityMeasure Q₁] [IsProbabilityMeasure Q₂]

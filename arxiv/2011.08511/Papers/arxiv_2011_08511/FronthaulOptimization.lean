@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pouya Agheli, Mohammad Javad Emadi, Hamzeh
    Beyranvand, "Designing Cost- and Energy-Efficient Cell-Free Massive MIMO Network with Fiber
-   and FSO Fronthaul Links", arXiv:2011.08511 (v1), https://arxiv.org/abs/2011.08511. Original
+   and FSO Fronthaul Links", arXiv:2011.08511 (v4), https://arxiv.org/abs/2011.08511. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -101,7 +101,7 @@ axioms.
 
 ## Source notes
 
-* In `arXiv:2011.08511v1`, Proposition 1 (`\label{Eq:Eq27}`) and Appendix B (`\label{App:App2}`),
+* In `arXiv:2011.08511v4`, Proposition 1 (`\label{Eq:Eq27}`) and Appendix B (`\label{App:App2}`),
   the quadratic root omits numerator parentheses, writing
   $\chi = -u_2 - \sqrt{u_2^2 - 4 u_1 u_3} / (2 u_1)$ instead of
   $(-u_2 \pm \sqrt{u_2^2 - 4 u_1 u_3}) / (2 u_1)$. `prop1ChiPrinted_not_root_counterexample`
@@ -114,7 +114,7 @@ axioms.
   prefactor $M_{\mathrm{OF}} / (\lambda_4 + N M_{\mathrm{OF}} \Gamma_{\mathrm{OF}})^2$ when
   differentiating $\Lambda(N, M_{\mathrm{OF}})$ with respect to $N$
   (`hasDerivAt_lambdaHighCapInTermsOfLambda`), and step `(c)` drops $1 / \ln 2$ on the last term.
-* In `arXiv:2011.08511v1`, Proposition 2 (`\label{Eq:Eq28}`) and Appendix C (`\label{App:App3}`,
+* In `arXiv:2011.08511v4`, Proposition 2 (`\label{Eq:Eq28}`) and Appendix C (`\label{App:App3}`,
   `\label{Eq:Eq40}`), $\kappa_1$ is printed as $L_2 + M \alpha_{\mathrm{OF}}$ instead of
   $L_2 + M \alpha_{\mathrm{FSO}}$ (`lambdaObjective_eq_eq40Objective_repaired`,
   `lambdaObjective_ne_eq40Objective_printed_counterexample`,

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hieu Tran-Dinh, Sumit Gautam, Symeon
    Chatzinotas, Bjorn Ottersten, "Throughput Maximization for Wireless Communication systems
-   with Backscatter- and Cache-assisted UAV Technology", arXiv:2011.07955 (v1),
+   with Backscatter- and Cache-assisted UAV Technology", arXiv:2011.07955 (v2),
    https://arxiv.org/abs/2011.07955. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,7 +16,7 @@ public import Papers.arxiv_2011_07955.Formulation
 # Backscatter- and Cache-Assisted UAV Communications: Benchmark Schemes and Section V Geometry
 
 Table I benchmark feasibility predicates, structural dominance and comparative monotonicity
-theorems, and Section V horizontal geometry joint-feasibility witness for `arXiv:2011.07955v1`
+theorems, and Section V horizontal geometry joint-feasibility witness for `arXiv:2011.07955v2`
 (`Main_Arxiv.tex`, lines 790–814 and 825–870), proved under
 standard Lean axioms.
 
@@ -37,7 +37,7 @@ standard Lean axioms.
 
 ## Source correspondence
 
-Anchored to `Main_Arxiv.tex` (`arXiv:2011.07955v1`):
+Anchored to `Main_Arxiv.tex` (`arXiv:2011.07955v2`):
 - Section V (lines 790–814 and 825–870) and Table I:
   `IsLNCFeasible` through `exists_section5_geometry_p1_and_p2_feasible`.
 

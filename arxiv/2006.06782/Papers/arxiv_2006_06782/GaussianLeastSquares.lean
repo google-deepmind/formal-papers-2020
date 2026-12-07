@@ -47,7 +47,7 @@ Read against `main.tex` (arXiv:2006.06782v4):
   `integral_invSigma_quadForm_lsrGrad`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -99,7 +99,8 @@ private lemma integrable_lsrStochGrad_norm_sq_multivariateGaussian {ι : Type*} 
     integrable_finsetSum _ fun k _ ↦
       (integrable_coord_prod4_multivariateGaussian S i j k k).const_mul _
 
-/-- **Tracy–Sultan fourth-order Gaussian quadratic-form expectation** (`main.tex` line 1795):
+/-- **Tracy–Sultan fourth-order Gaussian quadratic-form expectation** (`main.tex` Section 1.1,
+lines 218–222, 251–252):
 for any matrix `A`, symmetric matrix `B` (`B.IsSymm`), and positive-semidefinite covariance `S`
 (`S.PosSemidef`),
 `∫ a, (a ⬝ᵥ A *ᵥ a) * (a ⬝ᵥ B *ᵥ a) ∂N(0, S) = tr(A * S) * tr(B * S) + 2 * tr(A * S * B * S)`.
@@ -259,7 +260,8 @@ theorem gaussian_lsr_expected_grad_eq {ι : Type*} [Fintype ι] [DecidableEq ι]
   rw [hmul, Matrix.mulVec, dotProduct]
   exact Finset.sum_congr rfl fun j _ ↦ mul_comm _ _
 
-/-- **Exact variance equality for Gaussian LSR** (`main.tex` lines 1800–1802):
+/-- **Exact variance equality for Gaussian LSR** (`main.tex` Section 1.1, lines 218–222,
+251–252):
 for `a ~ N(0, S)` (`S.PosSemidef`) and `u = x - x_star`,
 `∫ a, ‖⟪a, u⟫ • a - S.toEuclideanLin u‖ ^ 2 ∂N(0, S)` equals both
 `tr(u uᵀ * S) * tr(S) + 2 * tr(u uᵀ * S * S) - ‖S.toEuclideanLin u‖ ^ 2` and
@@ -319,7 +321,7 @@ theorem gaussian_lsr_variance_eq {ι : Type*} [Fintype ι] [DecidableEq ι]
   rw [hvar, htr1, htr2]
   ring
 
-/-- **Gaussian LSR growth bound (`\label{eq:GC-SGD}`, `main.tex` line 1803)**:
+/-- **Gaussian LSR growth bound** (`main.tex` Section 1.1, lines 218–222, 251–252):
 for `0 < d`, `S.PosDef` with `m * ‖u‖ ^ 2 ≤ u.ofLp ⬝ᵥ S.mulVec u.ofLp ≤ L * ‖u‖ ^ 2` (`0 < m`),
 we have `m ≤ L` and `∫ a, ‖⟪a, x - x_star⟫ • a - S.toEuclideanLin (x - x_star)‖ ^ 2 ∂N(0, S) ≤
 (d * L / m + 1) * ‖S.toEuclideanLin (x - x_star)‖ ^ 2`. -/
@@ -426,7 +428,7 @@ theorem satisfiesGrowthCondition_gaussian_lsr {d : ℕ} (hd : 0 < d) {S : Matrix
       (integral_norm_sub_integral_sq hXmeas hXsq).2.1
   · simpa only [add_zero] using (gaussian_lsr_variance_le hd hS hm hlb hub x x_star).2
 
-/-- **Repaired $\Sigma^{-1}$-weighted norm expectation identity** (`main.tex` line 1808):
+/-- **$\Sigma^{-1}$-weighted norm expectation identity** (`main.tex` Section 1.1, lines 218–222):
 for `S.PosDef` on `Fin d`,
 `∫ a, (((a ⬝ᵥ u) • a) ⬝ᵥ S⁻¹ *ᵥ ((a ⬝ᵥ u) • a)) ∂N(0, S) = (d + 2) * ((S *ᵥ u) ⬝ᵥ S⁻¹ *ᵥ (S *ᵥ u))`.
 -/

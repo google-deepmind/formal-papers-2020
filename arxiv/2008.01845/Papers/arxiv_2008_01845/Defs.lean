@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Isam Al-Darabsah, Sue Ann Campbell,
    "M-current Induced Bogdanov-Takens Bifurcation and Switching of Neuron Excitability Class",
-   arXiv:2008.01845 (v1), https://arxiv.org/abs/2008.01845. Original paper copyright (c) 2020
+   arXiv:2008.01845 (v3), https://arxiv.org/abs/2008.01845. Original paper copyright (c) 2020
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -25,7 +25,7 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 # General Conductance-Based Neuron Models with M-Current: Definitions
 
 Core definitions and basic API for the general conductance-based neuron model with an
-acetylcholine-sensitive M-current studied in `arXiv:2008.01845v1`
+acetylcholine-sensitive M-current studied in `arXiv:2008.01845v3`
 (`AC_II__R1.tex`).
 
 ## Main declarations
@@ -53,7 +53,7 @@ acetylcholine-sensitive M-current studied in `arXiv:2008.01845v1`
 
 ## Source correspondence
 
-- `AC_II__R1.tex` (`arXiv:2008.01845v1`): Section 2 (Eqs. (1)–(4)), Section 3 (Eqs. (5)–(7),
+- `AC_II__R1.tex` (`arXiv:2008.01845v3`): Section 2 (Eqs. (1)–(4)), Section 3 (Eqs. (5)–(7),
   (18)–(19)), and Section 4 (Eqs. (21)–(23)).
 
 ## Formalization notes

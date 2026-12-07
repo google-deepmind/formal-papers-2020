@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alexis Bès, Christian Choffrut, "Theories
-   of real addition with and without a predicate for integers", arXiv:2002.04282 (v1),
+   of real addition with and without a predicate for integers", arXiv:2002.04282 (v4),
    https://arxiv.org/abs/2002.04282, DOI: https://doi.org/10.23638/LMCS-17(2:18)2021. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -20,7 +20,7 @@ counterexamples to the two literal typos in Lemma 6.4 and $\chi(x)$, the sharp r
 equivalence (Lemma 6.4), the characterization of $\langle \mathbb{R}, +, <, 1 \rangle$-definable
 relations among $\langle \mathbb{R}, +, <, \mathbb{Z} \rangle$-definable relations (Theorem 6.1),
 and the two sharpness examples, from Section 6.1 of Alexis Bès and Christian Choffrut, *"Theories
-of real addition with and without a predicate for integers"* (`arXiv:2002.04282v1`), under standard
+of real addition with and without a predicate for integers"* (`arXiv:2002.04282v4`), under standard
 Lean axioms.
 
 ## Main declarations
@@ -81,7 +81,7 @@ lemma cellHeightLt_sum_lt {h₁ h₂ : ℕ × ℕ} (h : CellHeightLt h₁ h₂) 
 lemma not_cellHeightLt_self (h : ℕ × ℕ) : ¬ CellHeightLt h h :=
   fun hlt ↦ Nat.lt_irrefl _ (cellHeightLt_sum_lt hlt)
 
-/-- Counterexample to the literal sign $y - x = \alpha v$ ($\alpha > 0$) in `arXiv:2002.04282v1`
+/-- Counterexample to the literal sign $y - x = \alpha v$ ($\alpha > 0$) in `arXiv:2002.04282v4`
 Lemma 6.4 (`\label{le:descente}`, line 1404) on $n = 1$, $X = (1, +\infty)$, $I = \emptyset$,
 $E = X$, and $V = \{(1)\}$:
 (1) necessity fails at $x = (2) \in E \cap Q'_\emptyset$;
@@ -218,7 +218,7 @@ theorem not_descent_literal_sign_example :
       dsimp [E]; rw [hE_eq]; simp only [X, Set.mem_ofPred_eq, Pi.add_apply, Pi.smul_apply,
         smul_eq_mul, Matrix.cons_val_zero, Rat.cast_one]; linarith
 
-/-- Counterexample showing that in `arXiv:2002.04282v1` page 23, line 1469, omitting the filter
+/-- Counterexample showing that in `arXiv:2002.04282v4` page 23, line 1469, omitting the filter
 $v \in Q_I$ from $V'$ in $\chi(x)$ produces false positives: for $n = 2$,
 $X = \{w \in \mathbb{R}^2 \mid 0 < w_1 < 1\}$, $I = \{1\}$, $E = X$ ($E \cap Q'_I = \emptyset$),
 and $v = (1, -1) \notin Q_I$, the formula $\chi_v(x)$ holds at $x = (1, 0) \in Q'_I \setminus E$. -/

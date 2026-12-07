@@ -1,5 +1,7 @@
 # A Heuristic Based on Randomized Greedy Algorithms for the Clustered Shortest-Path Tree Problem
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical formulation, structural theory, and Randomized Greedy
 Algorithm (NRGA / RGA) for the Clustered Shortest-Path Tree Problem (CluSPT) from
 `arXiv:2005.04095v1`.

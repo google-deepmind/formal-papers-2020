@@ -1,5 +1,7 @@
 # A Proof of Anđelić–Fonseca Conjectures on the Determinant of Some Toeplitz Matrices and Their Generalization (`arXiv:2004.01186v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *A proof of Anđelić–Fonseca conjectures on the determinant of some Toeplitz matrices and their generalization*

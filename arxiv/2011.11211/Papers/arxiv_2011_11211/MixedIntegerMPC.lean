@@ -16,7 +16,7 @@ public import Papers.arxiv_2011_11211.ProblemSetup
 # Mixed-Integer Disjunctive Safe Sets, Task-Completion MPC, and Recursive Feasibility
 
 Formalizes Subsections IV-B and IV-C (including Proposition 1) of Dixit, Ahmadi, and Burdick,
-*Risk-Sensitive Motion Planning using Entropic Value-at-Risk*, ECC 2021 (`arXiv:2011.11211v1`):
+*Risk-Sensitive Motion Planning using Entropic Value-at-Risk*, ECC 2021 (`arXiv:2011.11211v2`):
 1. **Subsection IV-B (Eqs. (20), (21))**: `faceRayLHS`, `SatisfiesSafeDisjunction`,
    `SatisfiesObstacleBigM`, soundness, exactness, and `M` bounds.
 2. **Subsection IV-C (Eqs. (22)–(27))**: `psiTraj`, `SatisfiesTerminalBigM`, `TaskMPCProblem`,
@@ -28,7 +28,7 @@ Formalizes Subsections IV-B and IV-C (including Proposition 1) of Dixit, Ahmadi,
 
 ## Formalization Notes
 
-* `root.tex` (`arXiv:2011.11211v1`), lines 581–704.
+* `root.tex` (`arXiv:2011.11211v2`), lines 581–704.
 * Eq. (20) uses `O.rotatedUnitNormal R i`; Eq. (23) uses `+M (1 - \mu_k)`; Eq. (27) uses
   `-\ln(1 - \alpha)` and scenario-indexed `h_{l,k}(j)`; Proposition 1 holds unconditionally for
   `TaskRelaxedMPCFeasible` and within the `M`-envelope for `BigMMPCFeasible` (see `README.md`,

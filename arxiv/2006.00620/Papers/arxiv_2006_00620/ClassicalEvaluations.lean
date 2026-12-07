@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Mümün Can, Levent Kargın, Ayhan Dil, Gültekin Soylu, "Euler sums of generalized harmonic numbers
-and connected extensions", arXiv:2006.00620v2 (revised March 17, 2021),
+and connected extensions", arXiv:2006.00620v3 (revised March 17, 2021),
 https://arxiv.org/abs/2006.00620. Original paper copyright (c) 2020-2021 the author(s), licensed
 under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,7 +16,7 @@ public import PaperLib.NumberTheory.Harmonic.EulerSum
 
 This module formalizes the classical generalized-harmonic Euler sum identities and shifted
 reciprocal series from Section 1 of Mümün Can, Levent Kargın, Ayhan Dil, and Gültekin Soylu,
-*Euler sums of generalized harmonic numbers and connected extensions* (`arXiv:2006.00620v2`):
+*Euler sums of generalized harmonic numbers and connected extensions* (`arXiv:2006.00620v3`):
 * integer-order linear Euler sums $\zeta_{H^{(p)}}(r) = \sum_{n=1}^\infty \frac{H_n^{(p)}}{n^r}$
   (`intLinearEulerSum`) for $p \in \mathbb{Z}$ and $r \in \mathbb{N}$, their bridge to
   `Harmonic.linearEulerSum` for $p \in \mathbb{N}$, summability for $r \ge 2$ and $r + p > 2$, and
@@ -47,13 +47,13 @@ reciprocal series from Section 1 of Mümün Can, Levent Kargın, Ayhan Dil, and 
 
 ## Source correspondence
 
-- `arXiv:2006.00620v2`, Section 1, Eq. `(1)`: `two_mul_linearEulerSum_one`.
-- `arXiv:2006.00620v2`, Section 1, Eq. `(2)`: `intLinearEulerSum`, `intLinearEulerSum_def`,
+- `arXiv:2006.00620v3`, Section 1, Eq. `(1)`: `two_mul_linearEulerSum_one`.
+- `arXiv:2006.00620v3`, Section 1, Eq. `(2)`: `intLinearEulerSum`, `intLinearEulerSum_def`,
   `intLinearEulerSum_natCast`, `summable_intLinearEulerSum`, `intLinearEulerSum_zero`,
   `intLinearEulerSum_neg_one`, `intLinearEulerSum_neg_two`, `intLinearEulerSum_neg_three`.
-- `arXiv:2006.00620v2`, Section 1, Eq. `(3)`: `linearEulerSum_odd_weight_huard`.
-- `arXiv:2006.00620v2`, Section 1, Eq. `(4)`: `intLinearEulerSum_reflection`.
-- `arXiv:2006.00620v2`, Section 1, Eq. `(7)`: `shiftedHarmonicSeries`, `shiftedHarmonicSeries_def`,
+- `arXiv:2006.00620v3`, Section 1, Eq. `(3)`: `linearEulerSum_odd_weight_huard`.
+- `arXiv:2006.00620v3`, Section 1, Eq. `(4)`: `intLinearEulerSum_reflection`.
+- `arXiv:2006.00620v3`, Section 1, Eq. `(7)`: `shiftedHarmonicSeries`, `shiftedHarmonicSeries_def`,
   `summable_shiftedHarmonicSeries`, `not_summable_shiftedHarmonicSeries_zero`,
   `shiftedHarmonicClosed`, `shiftedHarmonicClosed_def`, `shiftedHarmonicClosed_zero`,
   `shiftedHarmonicClosed_one`, `shiftedHarmonicSeries_zero`, `shiftedHarmonicSeries_eq_closed`,

@@ -1,5 +1,7 @@
 # Defining Phylogenetic Networks Using Ancestral Profiles (`arXiv:2012.00109`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a Lean 4 formalization of Allan Bai, Péter L. Erdős, Charles Semple, and
 Mike Steel (2020), *Defining phylogenetic networks using ancestral profiles*
 ([`arXiv:2012.00109`](https://arxiv.org/abs/2012.00109)), compiled from `orchard2.tex`.
@@ -162,7 +164,7 @@ together with machine-checked counterexamples and amended theorems inside
 - **Title**: *Defining phylogenetic networks using ancestral profiles*
 - **Author(s)**: Allan Bai, Péter L. Erdős, Charles Semple, Mike Steel
 - **Copyright**: Copyright © 2020 Allan Bai, Péter L. Erdős, Charles Semple, Mike Steel (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.00109 (`arXiv:2012.00109`); arXiv math.CO (2020)
+- **Source**: https://arxiv.org/abs/2012.00109 (`arXiv:2012.00109v1`); arXiv math.CO (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

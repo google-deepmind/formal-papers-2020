@@ -27,7 +27,7 @@ This module formalizes the core weak-convexity definitions, Lebesgue density sca
 preservation under translation families, second-order coordinate-Hessian strong-convexity bridges,
 and the one-dimensional Gaussian expectation of `x ↦ x ^ 2 + x cos x` for Nils Müller and Tobias
 Glasmachers, *Non-local Optimization: Imposing Structure on Optimization Problems by Relaxation*
-(`arXiv:2011.06064v1`), under standard Lean axioms.
+(`arXiv:2011.06064v3`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -56,15 +56,15 @@ Glasmachers, *Non-local Optimization: Imposing Structure on Optimization Problem
 
 ## Source correspondence
 
-* Section 5, Definition 5.1 (`\label{def:Weak Convexity}`, `writing/theory.tex`, lines 573–584):
+* Section 5, Definition 5.1 (`writing/theory.tex`, lines 573–584):
   `IsWeaklyConvex`, `IsStrictlyWeaklyConvex`, `IsStronglyWeaklyConvex`, and monotonicity/hierarchy
   lemmas.
 * Section 5, Lemma 5.1 (`writing/theory.tex`, lines 586–603):
   `hasMeasureDensity_scaledTranslatedMeasure`, `scaledTranslatedMeasure_apply_eq_ofReal_integral`.
-* Section 5, Theorem 5.1 (`\label{thm:strongconv}`, `writing/theory.tex`, lines 606–674) and
+* Section 5, Theorem 5.1 (`writing/theory.tex`, lines 606–674) and
   Remark 5.1 (lines 675–677): `strongConvexOn_stochasticRelaxation`,
   `convexOn_stochasticRelaxation`, `strictConvexOn_stochasticRelaxation`.
-* Section 5, proof of Theorem 5.2 (`\label{thm:fourier}`, `writing/theory.tex`, lines 788–812):
+* Section 5, proof of Theorem 5.2 (`writing/theory.tex`, lines 788–812):
   `strongConvexOn_of_contDiff_two_lineDeriv_le`, `strongConvexOn_add_of_contDiff_two_lineDeriv_le`.
 -/
 

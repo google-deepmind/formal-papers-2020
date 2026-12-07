@@ -1,6 +1,6 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Rui Xiong, "A bijection proof of the Capelli's identity", arXiv:2006.10047 (v1),
+Rui Xiong, "A bijection proof of the Capelli's identity", arXiv:2006.10047 (v2),
 https://arxiv.org/abs/2006.10047. Original paper copyright (c) 2020 Rui Xiong, licensed under
 CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -14,7 +14,7 @@ public import Papers.arxiv_2006_10047.DiffOperators
 /-! # Turnbull's Identity for Symmetric Matrices (Section 5)
 
 This module formalizes Section 5 (`\section{The Turnbull's identity}`) of Rui Xiong, *A bijection
-proof of the Capelli's identity* (`arXiv:2006.10047v1`), over the polynomial ring in symmetric
+proof of the Capelli's identity* (`arXiv:2006.10047v2`), over the polynomial ring in symmetric
 indeterminates $x_{ij} = x_{ji}$ (`Sym2 (Fin n)`):
 
 ## Main declarations
@@ -884,7 +884,7 @@ theorem sigmaConfig_step_decomp {n : ℕ} {R : Type*} [CommRing R]
       turnbullS_mul_symNormalOrder, hderiv_expand, hfirst0, zero_add, hsucc_P,
       mul_add, ← sigmaConfig, hcross_eq, smul_add, Finset.smul_sum]
 
-/-- **Lemma 4** (`arXiv:2006.10047v1`, Section 5, lines 363--366):
+/-- **Lemma 4** (`arXiv:2006.10047v2`, Section 5, lines 363--366):
 Summing over $\mathcal{C}^{r+1}$ cancels the symmetric cross-terms via `turnbullInvolution`, giving
 $\sum_{c \in \mathcal{C}^{r+1}} (-1)^{c.\sigma} \Sigma(c, r + 1) =
 \sum_{c' \in \mathcal{C}^r} (-1)^{c'.\sigma} \Sigma(c', r)$. -/
@@ -1170,7 +1170,7 @@ private theorem det_submatrix_rev_both {B : Type*} [CommRing B] {n : ℕ}
     rw [← Int.cast_mul, hu, Int.cast_one]
   rw [hsq, one_mul]
 
-/-- **Turnbull's Identity** (`arXiv:2006.10047v1`, Section 5, line 344, with the sharp `+` diagonal
+/-- **Turnbull's Identity** (`arXiv:2006.10047v2`, Section 5, line 344, with the sharp `+` diagonal
 shift proved by Lemma 4):
 Over the symmetric indeterminate ring $R[x_{ij} : x_{ij} = x_{ji}]$,
 $$\mathrm{colDet}\bigl(S_{ij} + \delta_{ij}(n - 1 - i)\bigr) =

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Myna Vajha, Vinayak Ramkumar, Mayank
    Jhamtani, P. Vijay Kumar, "On the Performance Analysis of Streaming Codes over the
-   Gilbert-Elliott Channel", arXiv:2005.06921 (v1), https://arxiv.org/abs/2005.06921v1. Original
+   Gilbert-Elliott Channel", arXiv:2005.06921 (v2), https://arxiv.org/abs/2005.06921v2. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,11 +17,11 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
-# Definitions, Admissible Erasure Patterns, and BEP (`arXiv:2005.06921v1`)
+# Definitions, Admissible Erasure Patterns, and BEP (`arXiv:2005.06921v2`)
 
 Core definitions and Section 2.2–2.3 setup from Myna Vajha, Vinayak Ramkumar, Mayank Jhamtani,
 and P. Vijay Kumar, *On the Performance Analysis of Streaming Codes over the Gilbert-Elliott
-Channel* (`arXiv:2005.06921v1`, `GE_rev_v11_full.tex`):
+Channel* (`arXiv:2005.06921v2`, `GE_rev_v11_full.tex`):
 
 - **Window weight and span**: `erasureSupport`, `windowErasureFinset`, `windowWeight` ($w(e_i^j)$),
   `patternWeight` ($w(e_1^n)$), `windowSpan` ($\mathrm{span}(e_i^j)$), and `patternSpan`

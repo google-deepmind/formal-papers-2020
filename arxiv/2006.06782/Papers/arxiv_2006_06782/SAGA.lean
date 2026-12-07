@@ -24,12 +24,12 @@ import Mathlib.Probability.ConditionalExpectation
 /-!
 # Mini-Batch SAGA Variance-Reduced Gradient Estimators
 
-Formalization of Proposition `\label{prop:SAGA}` (`lines 1652–1690`) in Appendix
-`\label{appendix:variance-reduction}` of Chen–Na–Kolar: mini-batch SAGA under both independent
-with-replacement sampling (`Fin b → Fin n`) and uniform without-replacement subset sampling
-(`{S : Finset (Fin n) // S.card = b}`), together with discrete-selection conditional expectation
-bridges and a counterexample showing that with-replacement sampling has exact table refresh rate
-$r = 1 - (1 - 1 / n)^b$ rather than $b / n$ for $b \ge 2$.
+Mini-batch SAGA under both independent with-replacement sampling (`Fin b → Fin n`) and
+uniform without-replacement subset sampling (`{S : Finset (Fin n) // S.card = b}`), together with
+discrete-selection conditional expectation bridges and a counterexample showing that
+with-replacement sampling has exact table refresh rate $r = 1 - (1 - 1 / n)^b$ rather than
+$b / n$ for $b \ge 2$ (from the variance-reduction appendix of earlier pre-v4 versions of
+Chen–Na–Kolar).
 
 ## Main declarations
 
@@ -44,9 +44,8 @@ $r = 1 - (1 - 1 / n)^b$ rather than $b / n$ for $b \ge 2$.
 
 ## Source correspondence
 
-Read against `main.tex`,
-Section `\label{appendix:variance-reduction}`:
-- `\label{prop:SAGA}`, `\eqref{eq:SAGA}` (`lines 1652–1690`): `sagaGrad`, `sagaTableUpdate`,
+Pre-v4 variance-reduction appendix (omitted from `arXiv:2006.06782v4`):
+- Mini-batch SAGA (pre-v4 variance-reduction appendix): `sagaGrad`, `sagaTableUpdate`,
   `sagaGrad_avg_eq`, `sagaGrad_variance_le`, `sagaTableUpdate_avg_eq`,
   `saga_withReplacement_rate_bounds`, `saga_exists_counterexample_with_replacement_rate`,
   `saga_satisfiesGGC`, `sagaSetGrad`, `sagaSetTableUpdate`, `sagaSetGrad_avg_eq`,
@@ -54,14 +53,14 @@ Section `\label{appendix:variance-reduction}`:
 
 ## Formalization notes
 
-1. **`main.tex` lines 1662, 1685–1690 (`\label{prop:SAGA}`)**: defines $S_k$ by independent
-   with-replacement draws on line 1655, under which $\mathbb{P}(i \in S_k) = 1 - (1 - 1 / n)^b
+1. **Pre-v4 variance-reduction appendix (mini-batch SAGA)**: defines $S_k$ by independent
+   with-replacement draws, under which $\mathbb{P}(i \in S_k) = 1 - (1 - 1 / n)^b
    < b / n$ for $b \ge 2, n \ge 2$ (`saga_exists_counterexample_with_replacement_rate`). Repaired
    for with-replacement sampling in `saga_satisfiesGGC` ($r = 1 - (1 - 1 / n)^b$,
    $c_2 = 2 r / b$), and simultaneously proved with the exact printed constants
    $(2 / b, 2 / n, b / n)$ for uniform $b$-subsets without replacement in `sagaSet_satisfiesGGC`.
 -/
-@[expose] public section
+public section
 noncomputable section
 open ContinuousLinearMap Filter MeasureTheory ProbabilityTheory Set
 open scoped BigOperators ENNReal InnerProductSpace NNReal Topology
@@ -211,7 +210,7 @@ end IndepFintypeHelpers
 
 section SAGA
 
-/-- Mini-batch SAGA stochastic gradient estimator (`\eqref{eq:SAGA}`) for a batch
+/-- Mini-batch SAGA stochastic gradient estimator (pre-v4 variance-reduction appendix) for a batch
 `batch : Fin b → Fin n` and stored iterate table `table : Fin n → E`. -/
 def sagaGrad {E : Type*} [AddCommGroup E] [Module ℝ E] {n b : ℕ}
     (g_comp : Fin n → E → E) (table : Fin n → E) (batch : Fin b → Fin n) (y : E) : E :=
@@ -222,13 +221,13 @@ theorem sagaGrad_def {E : Type*} [AddCommGroup E] [Module ℝ E] {n b : ℕ}
     (g_comp : Fin n → E → E) (table : Fin n → E) (batch : Fin b → Fin n) (y : E) :
     sagaGrad g_comp table batch y =
       (1 / (b : ℝ)) • (∑ j : Fin b, (g_comp (batch j) y - g_comp (batch j) (table (batch j)))) +
-        (1 / (n : ℝ)) • ∑ i : Fin n, g_comp i (table i) := rfl
+        (1 / (n : ℝ)) • ∑ i : Fin n, g_comp i (table i) := by rfl
 
 @[simp, grind =] theorem sagaGrad_apply {E : Type*} [AddCommGroup E] [Module ℝ E] {n b : ℕ}
     (g_comp : Fin n → E → E) (table : Fin n → E) (batch : Fin b → Fin n) (y : E) :
     sagaGrad g_comp table batch y =
       (1 / (b : ℝ)) • (∑ j : Fin b, (g_comp (batch j) y - g_comp (batch j) (table (batch j)))) +
-        (1 / (n : ℝ)) • ∑ i : Fin n, g_comp i (table i) := rfl
+        (1 / (n : ℝ)) • ∑ i : Fin n, g_comp i (table i) := by rfl
 
 /-- Mini-batch SAGA table update: entry `i` is updated to `y` if `i` appears in `batch`. -/
 def sagaTableUpdate {E : Type*} {n b : ℕ} (table : Fin n → E) (batch : Fin b → Fin n)
@@ -237,11 +236,11 @@ def sagaTableUpdate {E : Type*} {n b : ℕ} (table : Fin n → E) (batch : Fin b
 
 theorem sagaTableUpdate_def {E : Type*} {n b : ℕ} (table : Fin n → E) (batch : Fin b → Fin n)
     (y : E) (i : Fin n) :
-    sagaTableUpdate table batch y i = if ∃ j : Fin b, batch j = i then y else table i := rfl
+    sagaTableUpdate table batch y i = if ∃ j : Fin b, batch j = i then y else table i := by rfl
 
 @[simp, grind =] theorem sagaTableUpdate_apply {E : Type*} {n b : ℕ}
     (table : Fin n → E) (batch : Fin b → Fin n) (y : E) (i : Fin n) :
-    sagaTableUpdate table batch y i = if ∃ j : Fin b, batch j = i then y else table i := rfl
+    sagaTableUpdate table batch y i = if ∃ j : Fin b, batch j = i then y else table i := by rfl
 
 private lemma sum_batch_zero_mean {E : Type*} [AddCommGroup E] {n : ℕ} (v : Fin n → E)
     (hv : ∑ i : Fin n, v i = 0) :
@@ -662,7 +661,7 @@ private lemma saga_generic_satisfiesGGC {Ω E α : Type*} [m0 : MeasurableSpace 
     simp_rw [hcomp_eq, Finset.sum_add_distrib, ← Finset.mul_sum]
     field_simp [hb_pos.ne', hn_pos.ne']
 
-/-- Repaired Proposition `\label{prop:SAGA}` for with-replacement mini-batch SAGA. -/
+/-- Repaired pre-v4 SAGA variance-reduction proposition for with-replacement mini-batch SAGA. -/
 theorem saga_satisfiesGGC {Ω E : Type*} [m0 : MeasurableSpace Ω] {μ : Measure Ω}
     [IsProbabilityMeasure μ] {𝒢 : Filtration ℕ m0}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
@@ -728,13 +727,13 @@ theorem sagaSetGrad_def {E : Type*} [AddCommGroup E] [Module ℝ E] {n : ℕ}
     (g_comp : Fin n → E → E) (table : Fin n → E) (S : Finset (Fin n)) (y : E) :
     sagaSetGrad g_comp table S y =
       (1 / (S.card : ℝ)) • (∑ j ∈ S, (g_comp j y - g_comp j (table j))) +
-        (1 / (n : ℝ)) • ∑ i : Fin n, g_comp i (table i) := rfl
+        (1 / (n : ℝ)) • ∑ i : Fin n, g_comp i (table i) := by rfl
 
 @[simp, grind =] theorem sagaSetGrad_apply {E : Type*} [AddCommGroup E] [Module ℝ E] {n : ℕ}
     (g_comp : Fin n → E → E) (table : Fin n → E) (S : Finset (Fin n)) (y : E) :
     sagaSetGrad g_comp table S y =
       (1 / (S.card : ℝ)) • (∑ j ∈ S, (g_comp j y - g_comp j (table j))) +
-        (1 / (n : ℝ)) • ∑ i : Fin n, g_comp i (table i) := rfl
+        (1 / (n : ℝ)) • ∑ i : Fin n, g_comp i (table i) := by rfl
 
 /-- Without-replacement mini-batch SAGA table update for `S : Finset (Fin n)`. -/
 def sagaSetTableUpdate {E : Type*} {n : ℕ} (table : Fin n → E) (S : Finset (Fin n))
@@ -743,11 +742,11 @@ def sagaSetTableUpdate {E : Type*} {n : ℕ} (table : Fin n → E) (S : Finset (
 
 theorem sagaSetTableUpdate_def {E : Type*} {n : ℕ} (table : Fin n → E) (S : Finset (Fin n))
     (y : E) (i : Fin n) :
-    sagaSetTableUpdate table S y i = if i ∈ S then y else table i := rfl
+    sagaSetTableUpdate table S y i = if i ∈ S then y else table i := by rfl
 
 @[simp, grind =] theorem sagaSetTableUpdate_apply {E : Type*} {n : ℕ}
     (table : Fin n → E) (S : Finset (Fin n)) (y : E) (i : Fin n) :
-    sagaSetTableUpdate table S y i = if i ∈ S then y else table i := rfl
+    sagaSetTableUpdate table S y i = if i ∈ S then y else table i := by rfl
 
 private lemma card_powersetCard_mem_fin {n b : ℕ} (hb : 1 ≤ b) (hbn : b ≤ n) (i : Fin n) :
     ((Finset.powersetCard b (Finset.univ : Finset (Fin n))).filter (fun S ↦ i ∈ S)).card =

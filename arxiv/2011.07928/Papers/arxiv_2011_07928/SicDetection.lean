@@ -3,8 +3,8 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yikun Mei, Zhen Gao, Yongpeng Wu, Wei Chen,
    Jun Zhang, Derrick Wing Kwan Ng, Marco Di Renzo, "Compressive Sensing Based Joint Activity
-   and Data Detection for Grant-Free Massive IoT Access", arXiv:2011.07928 (v1),
-   https://arxiv.org/abs/2011.07928v1. Public domain dedication under CC0 1.0
+   and Data Detection for Grant-Free Massive IoT Access", arXiv:2011.07928 (v3),
+   https://arxiv.org/abs/2011.07928v3. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
    Lean 4; no endorsement by the original authors is implied. See
@@ -30,7 +30,7 @@ Formalization under standard Lean axioms of successive interference cancellation
 subtraction, sparsity reduction, bit-labeled constellations, exact soft-decision log-likelihood
 ratios (LLRs), max-log approximate LLRs (ALLRs), reliability-ordered active device selection,
 block channel coding/modulation interfaces, and iterative SIC-based OAMP-MMV-SSL and OAMP-MMV-ASL
-algorithms from Mei, Gao, Wu, Chen, Zhang, Ng, and Di Renzo (`arXiv:2011.07928v1`).
+algorithms from Mei, Gao, Wu, Chen, Zhang, Ng, and Di Renzo (`arXiv:2011.07928v3`).
 
 ## Main declarations
 
@@ -50,7 +50,7 @@ algorithms from Mei, Gao, Wu, Chen, Zhang, Ng, and Di Renzo (`arXiv:2011.07928v1
 
 ## Source correspondence
 
-- `massive_access_v4.tex` (`arXiv:2011.07928v1`), Section III-D
+- `massive_access_v4.tex` (`arXiv:2011.07928v3`), Section III-D
   (, lines 529–611): residual signal (, Eq. (37), Fig. 4
   ), exact LLR (, Eq. (38)), max-log ALLR (,
   Eq. (39)), average ALLR (, Eq. (40)), and Algorithm 3

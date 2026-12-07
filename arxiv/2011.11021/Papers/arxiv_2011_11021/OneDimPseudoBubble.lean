@@ -29,7 +29,7 @@ element stiffness/mass/cross integrals, the Galerkin Ritz midpoint height $\alph
 two-element variational assembly of the 1D pseudo-bubble stencil, plane-wave truncation bounds,
 and sharp pollution-reduction threshold equivalences from Sections 3.2–3.3 of Adem Kaya,
 *Application of adapted-bubbles to the Helmholtz equation with large wave numbers in 2d*
-(`arXiv:2011.11021v2`), under standard Lean axioms.
+(`arXiv:2011.11021v3`), under standard Lean axioms.
 
 ## Main declarations
 

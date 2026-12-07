@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2005.10878v2`
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of *Multi-weight Nuclear Norm Minimization for Low-rank Matrix Recovery in Presence of Subspace Prior Information* (`arXiv:2005.10878v2`), strictly inside `namespace Papers.arxiv_2005_10878`.
 
 ## Source & Attribution

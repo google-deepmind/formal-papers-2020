@@ -26,7 +26,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 # Exact and Analytic Cosmological Solutions for Potential $V_B$
 
 This module formalizes Section 4.2 of *New cosmological solutions in hybrid metric-Palatini gravity
-from dynamical symmetries* (`arXiv:2011.05615v1`), under standard Lean axioms.
+from dynamical symmetries* (`arXiv:2011.05615v2`), under standard Lean axioms.
 
 ## Main contents
 
@@ -37,7 +37,7 @@ from dynamical symmetries* (`arXiv:2011.05615v1`), under standard Lean axioms.
    repaired `h_1 = 0` (`h1_zero_exact_sol`, `h1_zero_conformal_metric`) and `V_0 = 0`
    (`v0_zero_exact_sol`) exact solutions.
 3. **ARS singularity analysis**: `hasLeadingOrderBalance_separatedOdeB` (`p = -1`, `V_0 = 6/a_0^2`),
-   `isARSResonance_separatedOdeB` (`s = -1`), `aB_laurent2`, `isARSConsistentUpTo_aB_laurent2`,
+   `isARSResonance_separatedOdeB` (`s = -1`), `aBLaurent2`, `isARSConsistentUpTo_aB_laurent2`,
    and convergent analytic `1 / a` via `exists_analytic_inv_sol_separatedOdeB`.
 -/
 
@@ -538,45 +538,58 @@ theorem isARSResonance_separatedOdeB (h₁ : ℝ) {a₀ : ℝ} (ha₀ : a₀ ≠
   · rintro ⟨_, h⟩; linarith [(mul_eq_zero.mp (by linarith : a₀ * (s + 1) = 0)).resolve_left ha₀]
   · rintro rfl; exact ⟨rfl, by ring⟩
 
-/-- Repaired step-4 Laurent expansion for `6 a'^2 - (6 / a_0^2) a^4 = h_1`:
-`a(τ) = a_0 τ⁻¹ + (-h_1 / (60 a_0)) τ^3`. -/
-noncomputable def aB_laurent2 (a₀ h₁ τ : ℝ) : ℝ := a₀ * τ⁻¹ + (-h₁ / (60 * a₀)) * τ ^ 3
+/-- Repaired step-4 Laurent expansion (`Eqs. (44)`–`(45)`, `mm.02a`, `mm.02b`) for
+`6 a'^2 - (6 / a_0^2) a^4 = h_1`: `a(τ) = a_0 τ⁻¹ + (-h_1 / (60 a_0)) τ^3`. -/
+noncomputable def aBLaurent2 (a₀ h₁ τ : ℝ) : ℝ := a₀ * τ⁻¹ + (-h₁ / (60 * a₀)) * τ ^ 3
 
-/-- Formal derivative of `aB_laurent2`. -/
-noncomputable def aB_laurent2_deriv (a₀ h₁ τ : ℝ) : ℝ :=
+/-- Formal derivative of `aBLaurent2`. -/
+noncomputable def aBLaurent2Deriv (a₀ h₁ τ : ℝ) : ℝ :=
   -a₀ * τ ^ (-2 : ℤ) + 3 * (-h₁ / (60 * a₀)) * τ ^ 2
 
-/-- Definitional formula for `aB_laurent2`. -/
+/-- Definitional formula for `aBLaurent2`. -/
+theorem aBLaurent2_def (a₀ h₁ τ : ℝ) :
+    aBLaurent2 a₀ h₁ τ = a₀ * τ⁻¹ + (-h₁ / (60 * a₀)) * τ ^ 3 := by rfl
+
+/-- Compatibility alias for `aBLaurent2_def`. -/
 theorem aB_laurent2_def (a₀ h₁ τ : ℝ) :
-    aB_laurent2 a₀ h₁ τ = a₀ * τ⁻¹ + (-h₁ / (60 * a₀)) * τ ^ 3 := by rfl
+    aBLaurent2 a₀ h₁ τ = a₀ * τ⁻¹ + (-h₁ / (60 * a₀)) * τ ^ 3 := by rfl
 
-@[simp] theorem aB_laurent2_apply (a₀ h₁ τ : ℝ) :
-    aB_laurent2 a₀ h₁ τ = a₀ * τ⁻¹ + (-h₁ / (60 * a₀)) * τ ^ 3 := by rfl
+@[simp] theorem aBLaurent2_apply (a₀ h₁ τ : ℝ) :
+    aBLaurent2 a₀ h₁ τ = a₀ * τ⁻¹ + (-h₁ / (60 * a₀)) * τ ^ 3 := by rfl
 
-/-- Derivative relation `HasDerivAt (aB_laurent2 a₀ h₁) (aB_laurent2_deriv a₀ h₁ τ) τ`. -/
+/-- Compatibility alias for `aBLaurent2_apply`. -/
+theorem aB_laurent2_apply (a₀ h₁ τ : ℝ) :
+    aBLaurent2 a₀ h₁ τ = a₀ * τ⁻¹ + (-h₁ / (60 * a₀)) * τ ^ 3 := by rfl
+
+/-- Definitional formula for `aBLaurent2Deriv`. -/
+theorem aBLaurent2Deriv_def (a₀ h₁ τ : ℝ) :
+    aBLaurent2Deriv a₀ h₁ τ =
+      -a₀ * τ ^ (-2 : ℤ) + 3 * (-h₁ / (60 * a₀)) * τ ^ 2 := by rfl
+
+/-- Derivative relation `HasDerivAt (aBLaurent2 a₀ h₁) (aBLaurent2Deriv a₀ h₁ τ) τ`. -/
 theorem hasDerivAt_aB_laurent2 (a₀ h₁ : ℝ) {τ : ℝ} (hτ : τ ≠ 0) :
-    HasDerivAt (aB_laurent2 a₀ h₁) (aB_laurent2_deriv a₀ h₁ τ) τ := by
+    HasDerivAt (aBLaurent2 a₀ h₁) (aBLaurent2Deriv a₀ h₁ τ) τ := by
   refine (((hasDerivAt_inv hτ).const_mul a₀).fun_add
     (((hasDerivAt_id τ).fun_pow 3).const_mul (-h₁ / (60 * a₀)))).congr_deriv ?_
-  simp only [aB_laurent2_deriv, id_eq, Nat.cast_ofNat, mul_one, zpow_neg, zpow_ofNat]; ring
+  simp only [aBLaurent2Deriv, id_eq, Nat.cast_ofNat, mul_one, zpow_neg, zpow_ofNat]; ring
 
-/-- Exact polynomial residual for `aB_laurent2`: `τ^{-4}` and `τ^0` terms cancel identically,
+/-- Exact polynomial residual for `aBLaurent2`: `τ^{-4}` and `τ^0` terms cancel identically,
 leaving `O(τ^4)`. -/
 theorem aB_laurent2_residual_poly (h₁ : ℝ) {a₀ : ℝ} (ha₀ : a₀ ≠ 0) :
     ∃ Q : ℝ → ℝ, Continuous Q ∧ ∀ τ : ℝ, τ ≠ 0 →
-      separatedOdeBExpr (6 / a₀ ^ 2) h₁ (aB_laurent2 a₀ h₁ τ) (aB_laurent2_deriv a₀ h₁ τ) =
+      separatedOdeBExpr (6 / a₀ ^ 2) h₁ (aBLaurent2 a₀ h₁ τ) (aBLaurent2Deriv a₀ h₁ τ) =
         τ ^ 4 * Q τ := by
   let a₄ := -h₁ / (60 * a₀)
   refine ⟨fun u ↦ 54 * a₄ ^ 2 - (6 / a₀ ^ 2) *
       (6 * a₀ ^ 2 * a₄ ^ 2 + 4 * a₀ * a₄ ^ 3 * u ^ 4 + a₄ ^ 4 * u ^ 8),
     by fun_prop, fun τ hτ ↦ ?_⟩
-  simp only [aB_laurent2, aB_laurent2_deriv, separatedOdeBExpr_apply, zpow_neg, zpow_ofNat]
+  simp only [aBLaurent2, aBLaurent2Deriv, separatedOdeBExpr_apply, zpow_neg, zpow_ofNat]
   field_simp [ha₀, hτ]; simp only [a₄]; field_simp [ha₀]; ring
 
-/-- Step 3 ARS consistency for `aB_laurent2`: residual is `O(τ^4)` as `τ → 0⁺`. -/
+/-- Step 3 ARS consistency for `aBLaurent2`: residual is `O(τ^4)` as `τ → 0⁺`. -/
 theorem isARSConsistentUpTo_aB_laurent2 (h₁ : ℝ) {a₀ : ℝ} (ha₀ : a₀ ≠ 0) :
     IsARSConsistentUpTo (separatedOdeBExpr (6 / a₀ ^ 2) h₁)
-      (aB_laurent2 a₀ h₁) (aB_laurent2_deriv a₀ h₁) 4 := by
+      (aBLaurent2 a₀ h₁) (aBLaurent2Deriv a₀ h₁) 4 := by
   obtain ⟨Q, hQ, hpoly⟩ := aB_laurent2_residual_poly h₁ ha₀
   rw [isARSConsistentUpTo_iff]
   refine ⟨|Q 0| + 1, ?_⟩

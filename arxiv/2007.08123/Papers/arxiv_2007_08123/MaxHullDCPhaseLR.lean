@@ -116,7 +116,7 @@ theorem eventConsec_iff (H : List ℕ) (ev : HullMovieEvent) :
     EventConsec H ev ↔
       if ev.isDel then
         ∃ k, ∃ _hk : k + 2 < H.length, H[k] = ev.a ∧ H[k + 1] = ev.b ∧ H[k + 2] = ev.c
-      else ∃ k, ∃ _hk : k + 1 < H.length, H[k] = ev.a ∧ H[k + 1] = ev.c := Iff.rfl
+      else ∃ k, ∃ _hk : k + 1 < H.length, H[k] = ev.a ∧ H[k + 1] = ev.c := by cases ev; rfl
 
 /-- Applying an event `ev₁` on `(ev₁.a, ev₁.c)` preserves `EventConsec` for any event `ev₂` whose
 open interval `(ev₂.a, ev₂.c)` is disjoint from `(ev₁.a, ev₁.c)` (`ev₁.c ≤ ev₂.a ∨ ev₂.c ≤ ev₁.a`).

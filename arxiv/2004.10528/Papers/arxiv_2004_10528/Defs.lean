@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Madieyna Diouf, "The gap $g_n$ between two
-   consecutive primes satisfies $g_n=O({p_n}^{2/3})$", arXiv:2004.10528,
-   https://arxiv.org/abs/2004.10528, DOI: https://doi.org/10.12988/ijcms.2020.91439. Public
+   consecutive primes satisfies $g_n=O({p_n}^{2/3})$", arXiv:2004.10528v2,
+   https://arxiv.org/abs/2004.10528v2, DOI: https://doi.org/10.12988/ijcms.2020.91439. Public
    domain dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/),
    provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -14,8 +14,8 @@ public import Mathlib.Algebra.Ring.Parity
 public import Mathlib.Data.Finset.Interval
 public import Mathlib.Data.Nat.Prime.Basic
 public import Mathlib.Data.Nat.Prime.Nth
-public import Mathlib.Data.Nat.PrimeFin
 
+import Mathlib.Data.Nat.PrimeFin
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -25,7 +25,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes the basic definitions and algebraic identities from Section 2 of Madieyna
 Diouf, *The Gap $g_n$ Between Two Consecutive Primes Satisfies* $g_n = \mathcal{O}(p_n^{2/3})$
-(`arXiv:2004.10528`, *Int. J. Contemp. Math. Sci.*, Vol. 15, 2020, no. 3, 113–120), for pairs of
+(`arXiv:2004.10528v2`, *Int. J. Contemp. Math. Sci.*, Vol. 15, 2020, no. 3, 113–120), for pairs of
 odd natural numbers $p < q$ and their specialization to odd consecutive primes $p_n < p_{n+1}$.
 
 All declarations are placed inside `namespace Papers.arxiv_2004_10528` and proved in Lean with
@@ -64,12 +64,12 @@ None in the setup definitions (the integer midpoint $m = (p_n + p_{n+1}) / 2$ im
 Section 2 to odd consecutive primes $p_n \ge 3$, i.e. $n \ge 1$ for 0-indexed `Nat.nth Nat.Prime`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2004_10528
 
 /-- The $n$-th prime number (0-indexed: `nthPrime 0 = 2`, `nthPrime 1 = 3`, ...). -/
-noncomputable def nthPrime (n : ℕ) : ℕ :=
+@[expose] noncomputable def nthPrime (n : ℕ) : ℕ :=
   Nat.nth Nat.Prime n
 
 /-- Unfolding lemma for `nthPrime`. -/
@@ -77,7 +77,7 @@ theorem nthPrime_def (n : ℕ) : nthPrime n = Nat.nth Nat.Prime n :=
   rfl
 
 /-- The prime gap $g_n = p_{n+1} - p_n$ between the $n$-th and $(n+1)$-th primes. -/
-noncomputable def primeGap (n : ℕ) : ℕ :=
+@[expose] noncomputable def primeGap (n : ℕ) : ℕ :=
   nthPrime (n + 1) - nthPrime n
 
 /-- Unfolding lemma for `primeGap`. -/
@@ -113,7 +113,7 @@ theorem primeGap_pos (n : ℕ) : 0 < primeGap n := by
   exact Nat.sub_pos_of_lt (nthPrime_lt_succ n)
 
 /-- The midpoint $m = (p + q) / 2$ of two natural numbers $p, q$. -/
-def midpoint (p q : ℕ) : ℕ :=
+@[expose] def midpoint (p q : ℕ) : ℕ :=
   (p + q) / 2
 
 /-- Unfolding lemma for `midpoint`. -/
@@ -121,7 +121,7 @@ theorem midpoint_def (p q : ℕ) : midpoint p q = (p + q) / 2 :=
   rfl
 
 /-- The half-gap $b = (q - p) / 2$ of two natural numbers $p, q$. -/
-def halfGap (p q : ℕ) : ℕ :=
+@[expose] def halfGap (p q : ℕ) : ℕ :=
   (q - p) / 2
 
 /-- Unfolding lemma for `halfGap`. -/
@@ -189,7 +189,7 @@ theorem prod_lt_midpoint_sq {p q : ℕ} (hp : Odd p) (hq : Odd q) (hpq : p < q) 
   omega
 
 /-- The finite set of odd multiples of $a$ strictly between $p q$ and $m^2$. -/
-def oddMulSet (a p q : ℕ) : Finset ℕ :=
+@[expose] def oddMulSet (a p q : ℕ) : Finset ℕ :=
   (Finset.Ioc (p * q) (midpoint p q ^ 2)).filter (fun k ↦ Odd k ∧ a ∣ k)
 
 /-- Unfolding lemma for `oddMulSet`. -/
@@ -205,7 +205,7 @@ theorem mem_oddMulSet {a p q k : ℕ} :
   simp [oddMulSet_def, and_assoc]
 
 /-- The count $c$ of odd multiples of $a$ strictly between $p q$ and $m^2$. -/
-def oddMulCount (a p q : ℕ) : ℕ :=
+@[expose] def oddMulCount (a p q : ℕ) : ℕ :=
   (oddMulSet a p q).card
 
 /-- Unfolding lemma for `oddMulCount`. -/
@@ -298,7 +298,7 @@ theorem oddMulCount_eq_div {a p q : ℕ} (ha : Odd a) (ha_pos : 0 < a) (had : a 
 
 /-- The largest odd multiple $\alpha p$ of $p$ not exceeding $m^2$, written in the form
 $p (q + 2 c_p)$. -/
-def alphaMul (p q : ℕ) : ℕ :=
+@[expose] def alphaMul (p q : ℕ) : ℕ :=
   p * (q + 2 * oddMulCount p p q)
 
 /-- Unfolding lemma for `alphaMul`. -/
@@ -307,7 +307,7 @@ theorem alphaMul_def (p q : ℕ) : alphaMul p q = p * (q + 2 * oddMulCount p p q
 
 /-- The largest odd multiple $\beta q$ of $q$ not exceeding $m^2$, written in the form
 $q (p + 2 c_q)$. -/
-def betaMul (p q : ℕ) : ℕ :=
+@[expose] def betaMul (p q : ℕ) : ℕ :=
   q * (p + 2 * oddMulCount q p q)
 
 /-- Unfolding lemma for `betaMul`. -/
@@ -440,7 +440,7 @@ theorem betaMul_sub_alphaMul_eq (p q : ℕ) :
 
 /-- The modular offset $X_a(m) = (m^2 - a) \bmod (2 a)$ measuring the distance from $m^2$ to the
 largest odd multiple of $a$ not exceeding $m^2$. -/
-def modOffset (a m : ℕ) : ℕ :=
+@[expose] def modOffset (a m : ℕ) : ℕ :=
   (m ^ 2 - a) % (2 * a)
 
 /-- Unfolding lemma for `modOffset`. -/

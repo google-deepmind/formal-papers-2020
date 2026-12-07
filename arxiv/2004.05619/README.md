@@ -1,12 +1,14 @@
-# Formalization of `arXiv:2004.05619v1`
+# Formalization of `arXiv:2004.05619v3`
 
-Lean 4 formalization of Mingwang Zhao, *"Relations among Open-loop Control Ability, Control Strategy Space and Closed-loop Performance for Linear Discrte-time Systems"* (`arXiv:2004.05619v1`, compiled source `paper03v3.tex`).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Mingwang Zhao, *"Relations among Open-loop Control Ability, Control Strategy Space and Closed-loop Performance for Linear Discrte-time Systems"* (`arXiv:2004.05619v3`, compiled source `paper03v3.tex`).
 
 All declarations reside in `namespace Papers.arxiv_2004_05619` and are verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), reusing canonical control-theory and convex-geometry carriers from `PaperLib` (`Matrix.controlTrajectory`, `Matrix.controllabilityGramian`, `Matrix.IsControllable`, `Matrix.controllabilityRank`, `Convex.zonotope`) and `Mathlib`.
 
 ## Scope and Verified Formalization Notes
 
-Every compiled mathematical definition, normalization construction, property, theorem, and explicit matrix calculation in `paper03v3.tex` is formalized. Four literal claims in `arXiv:2004.05619v1` fail under all standing hypotheses (Property 1 for non-generic directions, Property 2 Eq. `eq:a0223` for $N_2 = N_1 + 1$ and singular $A$, Definitions 1–2 equivalence and horizon-$1$ obstruction for single-input systems, and Theorem 1 Conclusion 2 Eqs. `eq:a0237a`–`eq:a0237f` and `eq:a0241` at shared boundary points); for each, we commit both a formal counterexample/disproof and a sharp amended theorem. See `## Formalization Notes` for details.
+Every compiled mathematical definition, normalization construction, property, theorem, and explicit matrix calculation in `paper03v3.tex` is formalized. Four literal claims in `arXiv:2004.05619v3` fail under all standing hypotheses (Property 1 for non-generic directions, Property 2 Eq. `eq:a0223` for $N_2 = N_1 + 1$ and singular $A$, Definitions 1–2 equivalence and horizon-$1$ obstruction for single-input systems, and Theorem 1 Conclusion 2 Eqs. `eq:a0237a`–`eq:a0237f` and `eq:a0241` at shared boundary points); for each, we commit both a formal counterexample/disproof and a sharp amended theorem. See `## Formalization Notes` for details.
 
 In addition, the narrow controllability (stabilizing) region $R^c_*(N)$ (`eq:a0218`, `narrowControllabilityRegion`) is defined via negative powers $A^{-k-1}$ (`sys.A⁻¹` in Lean). Wherever $R^c_*(N)$ is interpreted as the set of initial states stabilizable to the origin (`mem_narrowControllabilityRegion_iff_trajectory_eq_zero`, `property3_minStabilizingSteps_eq`, `theorem1_part1_minStabilizingSteps_le`, `repaired_theorem1_part2_stabilizing_of_interior_inclusion`, and `refuted_theorem1_eq_a0241_stabilizing_solutionSpaceDim`), nonsingularity (`IsUnit sys.A.det`) is required; on singular matrices ($\det A = 0$), Lean's totalized `Matrix.inv` evaluates to $0$ and collapses `narrowControllabilityRegion` to $\{0\}$ rather than $\{x_0 : \exists u,\, x_N = 0\}$. Likewise, the $\ell_p$ input constraint sets (`inputAmplitudeLpConstraint`, `horizonAmplitudeLpConstraint`, `totalInputLpConstraint`) explicitly enforce $0 < p$ matching `eq:a0212`–`eq:a0214`.
 
@@ -42,7 +44,7 @@ In Section 6, the numerical simulation values in Table 1 (`tab:t0301`) and Figur
 
 ## Formalization Notes
 
-This document records compiled mathematical claims in Mingwang Zhao, *"Relations among Open-loop Control Ability, Control Strategy Space and Closed-loop Performance for Linear Discrte-time Systems"* (`arXiv:2004.05619v1`, source file `paper03v3.tex`) that fail as literally stated under all standing assumptions, together with formal counterexamples and sharp amended statements proved under standard Lean axioms in `Papers.arxiv_2004_05619`.
+This document records compiled mathematical claims in Mingwang Zhao, *"Relations among Open-loop Control Ability, Control Strategy Space and Closed-loop Performance for Linear Discrte-time Systems"* (`arXiv:2004.05619v3`, source file `paper03v3.tex`) that fail as literally stated under all standing assumptions, together with formal counterexamples and sharp amended statements proved under standard Lean axioms in `Papers.arxiv_2004_05619`.
 
 ### 1. Property 1 (`pr:p0301`, Eq. `eq:a0222`, `paper03v3.tex:313–319`)
 
@@ -91,7 +93,7 @@ This document records compiled mathematical claims in Mingwang Zhao, *"Relations
 - **Title**: *Relations among Open-loop Control Ability, Control Strategy Space and Closed-loop Performance for Linear Discrte-time Systems*
 - **Author(s)**: Mingwang Zhao
 - **Copyright**: Copyright © 2020 Mingwang Zhao (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2004.05619 (`arXiv:2004.05619v1`); arXiv eess.SY (2020)
+- **Source**: https://arxiv.org/abs/2004.05619 (`arXiv:2004.05619v3`); arXiv eess.SY (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Govinda M. Kamath, Tavor Z. Baharav, Ilan
    Shomorony, "Adaptive Learning of Rank-One Models for Efficient Pairwise Sequence Alignment",
-   arXiv:2011.04832 (v1), https://arxiv.org/abs/2011.04832. Original paper copyright (c) 2020
+   arXiv:2011.04832 (v2), https://arxiv.org/abs/2011.04832. Original paper copyright (c) 2020
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -19,7 +19,7 @@ import PaperLib.Analysis.Matrix.SingularSubspacePerturbation
 import TauCeti.Analysis.Matrix.L2OpNorm
 
 /-!
-# Spectral Matrix Concentration and Rank-One Perturbation (`arXiv:2011.04832v1`)
+# Spectral Matrix Concentration and Rank-One Perturbation (`arXiv:2011.04832v2`)
 
 Matrix concentration (Lemma 4, Eqs. (29)–(30)) and rank-one singular vector perturbation (Lemma 2)
 from `analysis.tex` and `app_spectral.tex` under standard Lean axioms (`propext`,

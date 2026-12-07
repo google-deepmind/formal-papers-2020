@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Quanling Deng, Victor M. Calo, "A boundary
    penalization technique to remove outliers from isogeometric analysis on tensor-product
-   meshes", arXiv:2010.08159 (v1), https://arxiv.org/abs/2010.08159v1, DOI:
+   meshes", arXiv:2010.08159 (v2), https://arxiv.org/abs/2010.08159v2, DOI:
    https://doi.org/10.1016/j.cma.2021.113907. Original paper copyright (c) 2020 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -31,7 +31,7 @@ Concrete B-spline linear independence and mass positive-definiteness for uniform
 and Neumann spaces, instantiation of the variational-to-matrix Galerkin equivalences on
 `igaDirichletBasis1D` and `igaBasis1D`, constrained infinite-penalty variational eigenpairs, 2D
 boundary-Laplacian variational consistency, 2D and 3D Kronecker analytical eigenpairs, Neumann
-boundary dispersion row-order verification, and a joint non-vacuity witness (`arXiv:2010.08159v1`).
+boundary dispersion row-order verification, and a joint non-vacuity witness (`arXiv:2010.08159v2`).
 
 ## Main declarations
 
@@ -58,7 +58,7 @@ boundary dispersion row-order verification, and a joint non-vacuity witness (`ar
 
 ## Source correspondence
 
-* `or4IGArev.tex` (`arXiv:2010.08159v1`): Sections 2–5, and
+* `or4IGArev.tex` (`arXiv:2010.08159v2`): Sections 2–5, and
   Remark 3 (line 571).
 
 ## Formalization notes

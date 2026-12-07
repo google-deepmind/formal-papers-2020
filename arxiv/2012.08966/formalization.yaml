@@ -25,6 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2012.08966v1"
     source_category: "arxiv"
     arxiv: "2012.08966"
+    arxiv_version: "v1"
     submitted_date: "2020-12-16"
 
 classification:

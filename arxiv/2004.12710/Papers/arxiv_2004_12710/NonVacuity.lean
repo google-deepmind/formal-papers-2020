@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andrei Pavlov, Iman Shames, Chris Manzie,
-   "Interior Point Differential Dynamic Programming", arXiv:2004.12710 (v1),
-   https://arxiv.org/abs/2004.12710v1. Original paper copyright (c) 2020 the author(s), licensed
+   "Interior Point Differential Dynamic Programming", arXiv:2004.12710 (v2),
+   https://arxiv.org/abs/2004.12710v2. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -44,7 +44,7 @@ the unperturbed KKT solution $(\bm{0}, \bm{0}, \bm{0}, \bm{0})$.
 - `Papers.arxiv_2004_12710.nonvacuous_assumption1`
 -/
 
-@[expose] public section
+public section
 
 open Matrix Finset Filter Set
 open scoped BigOperators Topology ContDiff
@@ -58,6 +58,7 @@ open OptimalControlProblem
 section Fin1Calculus
 
 /-- First coordinate projection $((x, u) \in \mathbb{R}^1 \times \mathbb{R}^1) \mapsto x_0$. -/
+@[expose]
 noncomputable def projX1 : ((Fin 1 → ℝ) × (Fin 1 → ℝ)) →L[ℝ] ℝ :=
   (ContinuousLinearMap.proj (R := ℝ) (0 : Fin 1)).comp (ContinuousLinearMap.fst ℝ _ _)
 
@@ -65,6 +66,7 @@ noncomputable def projX1 : ((Fin 1 → ℝ) × (Fin 1 → ℝ)) →L[ℝ] ℝ :=
 theorem projX1_apply (p : (Fin 1 → ℝ) × (Fin 1 → ℝ)) : projX1 p = p.1 0 := rfl
 
 /-- Second coordinate projection $((x, u) \in \mathbb{R}^1 \times \mathbb{R}^1) \mapsto u_0$. -/
+@[expose]
 noncomputable def projU1 : ((Fin 1 → ℝ) × (Fin 1 → ℝ)) →L[ℝ] ℝ :=
   (ContinuousLinearMap.proj (R := ℝ) (0 : Fin 1)).comp (ContinuousLinearMap.snd ℝ _ _)
 
@@ -72,6 +74,7 @@ noncomputable def projU1 : ((Fin 1 → ℝ) × (Fin 1 → ℝ)) →L[ℝ] ℝ :=
 theorem projU1_apply (p : (Fin 1 → ℝ) × (Fin 1 → ℝ)) : projU1 p = p.2 0 := rfl
 
 /-- Coordinate projection $(x \in \mathbb{R}^1) \mapsto x_0$. -/
+@[expose]
 noncomputable def projVec1 : (Fin 1 → ℝ) →L[ℝ] ℝ :=
   ContinuousLinearMap.proj (R := ℝ) (0 : Fin 1)
 
@@ -80,6 +83,7 @@ theorem projVec1_apply (x : Fin 1 → ℝ) : projVec1 x = x 0 := rfl
 
 /-- Lift a scalar-valued linear functional on $\mathbb{R}^1 \times \mathbb{R}^1$ into
 $\mathbb{R}^1$. -/
+@[expose]
 noncomputable def liftVec1 (L : ((Fin 1 → ℝ) × (Fin 1 → ℝ)) →L[ℝ] ℝ) :
     ((Fin 1 → ℝ) × (Fin 1 → ℝ)) →L[ℝ] (Fin 1 → ℝ) :=
   ContinuousLinearMap.pi fun _ ↦ L
@@ -178,6 +182,7 @@ dynamics $f(x, u) = x + u + \frac{1}{2} x^2$, nonlinear constraint $c(x, u) = x^
 stage cost $q(x, u) = \frac{1}{2} x^2 + \frac{1}{2} u^2 - 2 u$, and terminal cost
 $p(x) = x + \frac{1}{2} x^2$. At $w^\star$ with $\mu = 1$, $V_x^1 = V_x^2 = 1$, $c_u = 1$,
 $f_{xx} = 1$, and $c_{xx} = 2$ are all nonzero. -/
+@[expose]
 noncomputable def nonlinearHorizon2Problem : OptimalControlProblem 1 1 1 2 where
   f := fun x u _ ↦ x 0 + u 0 + (1 / 2 : ℝ) * (x 0) ^ 2
   c := fun x u _ ↦ (x 0) ^ 2 + u 0 - 1
@@ -186,11 +191,13 @@ noncomputable def nonlinearHorizon2Problem : OptimalControlProblem 1 1 1 2 where
 
 /-- Stationary trajectory tuple $w^\star = (\bm{0}, \bm{0}, \bm{1})$ for `nonlinearHorizon2Problem`
 at $\mu = 1$. -/
+@[expose]
 def nonlinearHorizon2FeasStar : FeasTuple 1 1 1 2 :=
   (fun _ _ ↦ 0, fun _ _ ↦ 0, fun _ _ ↦ 1)
 
 /-- Stationary trajectory tuple $w^\star = (\bm{0}, \bm{0}, \bm{1}, \bm{1})$ for
 `nonlinearHorizon2Problem` in Infeasible-IPDDP at $\mu = 1$. -/
+@[expose]
 def nonlinearHorizon2InfeasStar : InfeasTuple 1 1 1 2 :=
   (fun _ _ ↦ 0, fun _ _ ↦ 0, fun _ _ ↦ 1, fun _ _ ↦ 1)
 
@@ -585,6 +592,7 @@ theorem nonvacuous_nonlinear_horizon2 :
 unperturbed KKT point $(\bm{0}, \bm{0}, \bm{0}, \bm{0})$:
 $f(x, u) = x + u + \frac{1}{2} x^2$, $c(x, u) = x^2 - 1$, $q(x, u) = \frac{1}{2}(x^2 + u^2)$,
 $p(x) = \frac{1}{2} x^2$. -/
+@[expose]
 noncomputable def nonlinearKKTProblem : OptimalControlProblem 1 1 1 2 where
   f := fun x u _ ↦ x 0 + u 0 + (1 / 2 : ℝ) * (x 0) ^ 2
   c := fun x _ _ ↦ (x 0) ^ 2 - 1

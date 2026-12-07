@@ -1,14 +1,16 @@
-# On ratio measures of population heterogeneity for meta-analyses (`arXiv:2009.10332v1`)
+# On ratio measures of population heterogeneity for meta-analyses (`arXiv:2009.10332v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of the mathematical definitions, algebraic and logit-scale identities,
 second-order Taylor-series Delta-method variance and bias approximations, and confidence-interval
 properties from Maxwell Cairns and Luke Prendergast, *On ratio measures of population heterogeneity
-for meta-analyses* (`arXiv:2009.10332v1`).
+for meta-analyses* (`arXiv:2009.10332v3`).
 
 ## Formalization Notes
 
 The notes below record typographical and algebraic discrepancies identified in the compiled LaTeX
-source (`main.tex`, `arXiv:2009.10332v1`) during formalization,
+source (`main.tex`, `arXiv:2009.10332v3`) during formalization,
 together with their formal resolutions and verified counterexamples in
 `Papers/arxiv_2009_10332/ExamplesAndErrata.lean`.
 
@@ -66,7 +68,7 @@ together with their formal resolutions and verified counterexamples in
 - **Title**: *On ratio measures of population heterogeneity for meta-analyses*
 - **Author(s)**: Maxwell Cairns, Luke Prendergast
 - **Copyright**: Copyright © 2020 Maxwell Cairns, Luke Prendergast (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2009.10332 (`arXiv:2009.10332v1`); arXiv stat.ME (2020)
+- **Source**: https://arxiv.org/abs/2009.10332 (`arXiv:2009.10332v3`); arXiv stat.ME (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

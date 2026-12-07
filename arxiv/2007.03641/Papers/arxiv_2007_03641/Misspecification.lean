@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jie Shen, "One-Bit Compressed Sensing via
-   One-Shot Hard Thresholding", arXiv:2007.03641 (v1), https://arxiv.org/abs/2007.03641v1.
+   One-Shot Hard Thresholding", arXiv:2007.03641 (v2), https://arxiv.org/abs/2007.03641v2.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import Mathlib.MeasureTheory.Measure.Real
 # Model Misspecification Extension (Section 4.3, Theorem 4.7)
 
 This module formalizes Section 4.3 of Jie Shen,
-*One-Bit Compressed Sensing via One-Shot Hard Thresholding* (`arXiv:2007.03641v1`):
+*One-Bit Compressed Sensing via One-Shot Hard Thresholding* (`arXiv:2007.03641v2`):
 
 1. **Repaired Theorem 4.7 (`sparse_approx_misspec_repaired`)**: high-probability sparse
    approximation bound under model misspecification ($1 \le k < s$) with the sharp factor

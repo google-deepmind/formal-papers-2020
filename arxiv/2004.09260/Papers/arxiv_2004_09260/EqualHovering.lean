@@ -74,7 +74,7 @@ namespace Papers.arxiv_2004_09260
 
 /-! ### 1. Smallness Assumption (4.3) and Rigid Hovering Predicates -/
 
-/-- The smallness assumption (Equation 4.3, `§4.2`, line 510):
+/-- The smallness assumption (Equation (4.3), `§4.2`, line 510):
 `L * K ≤ 1/2` and `λ := (4 / √3) * (r / d_min) * (L * K)² < 1`. -/
 @[expose]
 def RigidTable.SmallL (T : RigidTable) (L : ℝ) : Prop :=
@@ -104,7 +104,7 @@ def RigidTable.IsOnGround (T : RigidTable) (g : ℂ → ℝ) (θ : ℝ) (q : ℂ
 def RigidTable.CanBeStabilized (T : RigidTable) (g : ℂ → ℝ) : Prop :=
   ∃ (θ : ℝ) (q : ℂ) (c : ℝ), T.IsOnGround g θ q c
 
-/-- Equal hovering position with respect to diagonal `AC` at rotation angle `θ` (Equation 4.2,
+/-- Equal hovering position with respect to diagonal `AC` at rotation angle `θ` (Equation (4.2),
 `§4.2`, lines 503–506): `‖q‖ < 1`, feet `A` and `C` are on the ground, and feet `B` and `D` have
 the same signed height above the ground. -/
 @[expose]
@@ -138,6 +138,7 @@ noncomputable def RigidTable.hoverMap (T : RigidTable) (g : ℂ → ℝ) (θ : �
 
 theorem RigidTable.hoverMap_add_two_pi (T : RigidTable) (g : ℂ → ℝ) (θ : ℝ) (q : ℂ) :
     T.hoverMap g (θ + 2 * Real.pi) q = T.hoverMap g θ q := by
+  show T.hoverMap g (θ + 2 * Real.pi) q = T.hoverMap g θ q
   simp only [RigidTable.hoverMap, rot_add_two_pi]
 
 /-- Characterization of equal hovering with respect to `AC` as a fixed point of `Q_θ`. -/
@@ -434,8 +435,8 @@ theorem RigidTable.eq_tiltAC_of_hoverMap_eq (T : RigidTable) {g : ℂ → ℝ} {
     nlinarith [norm_nonneg (q - T.tiltAC g hg hL θ)]
   exact sub_eq_zero.mp (norm_eq_zero.mp h0)
 
-/-- Proposition 4.4 (existence and uniqueness): under Equation (4.3), there is a unique equal
-hovering position `(θ, q, c)` with respect to `AC` at every angle `θ`. -/
+/-- Proposition 4.4 (existence and uniqueness): under Equation (4.3), there is
+a unique equal hovering position `(θ, q, c)` with respect to `AC` at every angle `θ`. -/
 theorem RigidTable.existsUnique_equalHoveringAC (T : RigidTable) {g : ℂ → ℝ} {L : NNReal}
     (hg : LipschitzWith L g) (hL : T.SmallL L) (θ : ℝ) :
     ∃! p : ℂ × ℝ, T.IsEqualHoveringAC g θ p.1 p.2 := by
@@ -715,8 +716,8 @@ private theorem opNorm_fderiv_hoverMap_le (T : RigidTable) {g : ℂ → ℝ} {L 
       · exact lt_of_lt_of_le (mul_lt_of_lt_one_left (norm_pos_iff.mpr hq0) hlt1) hq₀
     exact le_of_tendsto (hcont_fd.tendsto.comp htend) (Eventually.of_forall hle_seq)
 
-/-- Proposition 4.4 (`C^k` regularity): if `g` is `C^k` (`1 ≤ k ≤ ∞`) and `L`-Lipschitz under
-Equation (4.3), then `q_AC` is `C^k`. -/
+/-- Proposition 4.4 (`C^k` regularity): if `g` is `C^k` (`1 ≤ k ≤ ∞`) and
+`L`-Lipschitz under Equation (4.3), then `q_AC` is `C^k`. -/
 theorem RigidTable.contDiff_tiltAC (T : RigidTable) {g : ℂ → ℝ} {L : NNReal} {k : WithTop ℕ∞}
     (hg : LipschitzWith L g) (hL : T.SmallL L) (hgk : ContDiff ℝ k g) (hk : 1 ≤ k) :
     ContDiff ℝ k (T.tiltAC g hg hL) := by
@@ -806,8 +807,8 @@ theorem RigidTable.contDiff_tiltAC (T : RigidTable) {g : ℂ → ℝ} {L : NNRea
       (hinv_cd.comp θ₀ (contDiffAt_id.prodMk (contDiffAt_const (c := (0 : ℂ)))))
   exact hcomp_cd.congr_of_eventuallyEq hev_eq
 
-/-- Proposition 4.4 (`C^k` regularity of height): if `g` is `C^k` (`1 ≤ k ≤ ∞`) and `L`-Lipschitz
-under Equation (4.3), then `c_AC` is `C^k`. -/
+/-- Proposition 4.4 (`C^k` regularity of height): if `g` is `C^k`
+(`1 ≤ k ≤ ∞`) and `L`-Lipschitz under Equation (4.3), then `c_AC` is `C^k`. -/
 theorem RigidTable.contDiff_heightAC (T : RigidTable) {g : ℂ → ℝ} {L : NNReal} {k : WithTop ℕ∞}
     (hg : LipschitzWith L g) (hL : T.SmallL L) (hgk : ContDiff ℝ k g) (hk : 1 ≤ k) :
     ContDiff ℝ k (T.heightAC g hg hL) := by
@@ -845,9 +846,9 @@ noncomputable def RigidTable.wobbleBD (T : RigidTable) (g : ℂ → ℝ) {L : NN
   footHeight (rot θ * T.foot .A) (T.tiltAC g hg hL θ) (T.heightBD g hg hL θ) -
     g (footHoriz (rot θ * T.foot .A) (T.tiltAC g hg hL θ))
 
-/-- Proposition 4.9 (`§4.2`, lines 579–584) and Remark 4.5(b): the equal hovering positions with
-respect to `AC` and `BD` share the same tilt `q_BD(θ) = q_AC(θ)`, have center heights related by
-`c_BD(θ) = c_AC(θ) - w_AC(θ)`, and satisfy `w_BD(θ) = -w_AC(θ)`. -/
+/-- Proposition 4.9 (`§4.2`, lines 579–584) and Remark 4.5(b): the equal
+hovering positions with respect to `AC` and `BD` share the same tilt `q_BD(θ) = q_AC(θ)`, have
+center heights related by `c_BD(θ) = c_AC(θ) - w_AC(θ)`, and satisfy `w_BD(θ) = -w_AC(θ)`. -/
 theorem RigidTable.equalHoveringBD_of_AC (T : RigidTable) {g : ℂ → ℝ} {L : NNReal}
     (hg : LipschitzWith L g) (hL : T.SmallL L) (θ : ℝ) :
     T.IsEqualHoveringBD g θ (T.tiltAC g hg hL θ) (T.heightBD g hg hL θ) ∧
@@ -933,9 +934,9 @@ theorem RigidTable.wobbleAC_periodic (T : RigidTable) {g : ℂ → ℝ} {L : NNR
   simp only [RigidTable.wobbleAC, rot_add_two_pi, T.tiltAC_periodic hg hL θ,
     T.heightAC_periodic hg hL θ]
 
-/-- Lemma 4.7 (`§4.2`, lines 557–567): under Equation (4.3), at any angle `θ`, the following are
-equivalent: (a) there is a position `(θ, q, c)` (`‖q‖ < 1`) with all four feet on the ground,
-(b) `w_AC(θ) = 0`, and (c) `w_BD(θ) = 0`. -/
+/-- Lemma 4.7 (`§4.2`, lines 557–567): under Equation (4.3), at any angle
+`θ`, the following are equivalent: (a) there is a position `(θ, q, c)` (`‖q‖ < 1`) with all four
+feet on the ground, (b) `w_AC(θ) = 0`, and (c) `w_BD(θ) = 0`. -/
 theorem RigidTable.four_feet_iff_wobbleAC_eq_zero (T : RigidTable) {g : ℂ → ℝ} {L : NNReal}
     (hg : LipschitzWith L g) (hL : T.SmallL L) (θ : ℝ) :
     ((∃ (q : ℂ) (c : ℝ), T.IsOnGround g θ q c) ↔ T.wobbleAC g hg hL θ = 0) ∧
@@ -980,8 +981,7 @@ theorem RigidTable.idealWobble_eq (T : RigidTable) (g : ℂ → ℝ) (θ : ℝ) 
   have huniv : (Finset.univ : Finset TableLeg) = {.A, .B, .C, .D} := rfl
   rw [huniv]
   simp only [Finset.sum_insert, Finset.mem_insert, Finset.mem_singleton, reduceCtorEq, or_self,
-    not_false_eq_true, Finset.sum_singleton, RigidTable.cWeight_A, RigidTable.cWeight_B,
-    RigidTable.cWeight_C, RigidTable.cWeight_D]
+    not_false_eq_true, Finset.sum_singleton, T.cWeight_A, T.cWeight_B, T.cWeight_C, T.cWeight_D]
   ring
 
 theorem RigidTable.continuous_idealWobble (T : RigidTable) {g : ℂ → ℝ} (hg : Continuous g) :
@@ -999,9 +999,10 @@ theorem RigidTable.continuous_idealWobble (T : RigidTable) {g : ℂ → ℝ} (hg
 theorem RigidTable.idealWobble_periodic (T : RigidTable) (g : ℂ → ℝ) :
     Function.Periodic (T.idealWobble g) (2 * Real.pi) := by
   intro θ
-  simp only [RigidTable.idealWobble, rot_add_two_pi]
+  simp only [T.idealWobble_eq, rot_add_two_pi]
 
-/-- Proposition 4.10 (zero mean): `∫_0^{2π} F_0(θ) dθ = 0` for any continuous terrain `g`. -/
+/-- Proposition 4.10 (zero mean): `∫_0^{2π} F_0(θ) dθ = 0` for any
+continuous terrain `g`. -/
 theorem RigidTable.integral_idealWobble (T : RigidTable) {g : ℂ → ℝ} (hg : Continuous g) :
     ∫ θ in (0 : ℝ)..2 * Real.pi, T.idealWobble g θ = 0 := by
   have hint : ∀ E : TableLeg, IntervalIntegrable
@@ -1235,9 +1236,9 @@ theorem exists_pos_and_neg_of_integral_zero {f : ℝ → ℝ} (hf : Continuous f
       linarith
     exact hθ₀'_ne (hzero θ₀' hθ₀'_mem)
 
-/-- Corollary 4.11 (`§4.2`, lines 602–611): if `g₁ : ℂ → ℝ` is Lipschitz and its idealised
-wobbling function `F_0^{(1)}` is not identically zero, then there exists `ε₀ > 0` such that for
-every `0 < ε ≤ ε₀`, the table can be stabilized by rotating it on the terrain `ε g₁`. -/
+/-- Corollary 4.11 (`§4.2`, lines 602–611): if `g₁ : ℂ → ℝ` is Lipschitz and
+its idealised wobbling function `F_0^{(1)}` is not identically zero, then there exists `ε₀ > 0` such
+that for every `0 < ε ≤ ε₀`, the table can be stabilized by rotating it on the terrain `ε g₁`. -/
 theorem RigidTable.exists_stabilized_of_idealWobble_ne_zero (T : RigidTable) {g₁ : ℂ → ℝ}
     {L₁ : NNReal} (hg₁ : LipschitzWith L₁ g₁) (hne : ∃ θ₀, T.idealWobble g₁ θ₀ ≠ 0) :
     ∃ ε₀ > (0 : ℝ), ∀ ε : ℝ, 0 < ε → ε ≤ ε₀ → T.CanBeStabilized (fun z ↦ ε * g₁ z) := by
@@ -1373,8 +1374,8 @@ theorem RigidTable.exists_stabilized_of_idealWobble_ne_zero (T : RigidTable) {g�
   obtain ⟨q, c, hground⟩ := (T.four_feet_iff_wobbleAC_eq_zero hgε hLε_small θ).1.mpr hθ
   exact ⟨θ, q, c, hground⟩
 
-/-- **Theorem A** (`wobbly28.tex`, lines 161–173; summarizing Propositions 4.4 and 4.10 and
-Corollary 4.11):
+/-- **Theorem A** (`wobbly28.tex`, lines 161–173; summarizing Propositions 4.4 and
+4.10 and Corollary 4.11):
 1. Under Equation (4.3) (`T.SmallL L`), the equal hovering position `(θ, q_AC(θ), c_AC(θ))` is
    uniquely defined and continuous in `θ`, and `|w_AC(θ) - F_0(θ)| ≤ 4(2 - √3) r K² L³` for every
    `θ`.

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Punam Gupta, Sanjay Kumar Singh, "Second
    Order parallel tensor on generalized f.pk-space form and hypersurfaces of generalized
-   f.pk-space form", arXiv:2010.05548 (v1), https://arxiv.org/abs/2010.05548. Original paper
+   f.pk-space form", arXiv:2010.05548 (v2), https://arxiv.org/abs/2010.05548. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -40,11 +40,11 @@ import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Geometry.Manifold.VectorField.Prod
 
 /-!
-# Hypersurfaces of Generalized `f.pk`-Space Forms for `arXiv:2010.05548v1`
+# Hypersurfaces of Generalized `f.pk`-Space Forms for `arXiv:2010.05548v2`
 
 Formalizes Section 4 (`main.tex:345-451`) of Punam Gupta and
 Sanjay Kumar Singh, *"Second Order parallel tensor on generalized f.pk-space form and hypersurfaces
-of generalized f.pk-space form"* (`arXiv:2010.05548v1`): tangential hypersurfaces and Eq. `(4.1)`,
+of generalized f.pk-space form"* (`arXiv:2010.05548v2`): tangential hypersurfaces and Eq. `(4.1)`,
 Theorem 4.1 (`n = 1` counterexample on `TauCeti.Nil` and `1 < n` repair), Remark 4.2, and the
 refutation of Theorem 4.3 on `S⁵` and `S⁵ × ℝ` with Clifford-torus non-vacuity witnesses.
 See `README.md#formalization-notes`.

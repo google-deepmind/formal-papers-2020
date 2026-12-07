@@ -22,14 +22,14 @@ import TauCeti.GroupTheory.Perm.Coxeter
 This module formalizes the remaining results in Section 2 of Hasan Arslan's paper
 *A New Approach to a Theorem of Eng* (`arXiv:2001.04022v1`):
 
-* Type-$B_n$ Example (`main.tex:125--128`): for `(SignedPerm.coxeterSystem n)` (`n : ℕ`),
+* Type-$B_n$ Example (`main.tex:125-128`): for `(SignedPerm.coxeterSystem n)` (`n : ℕ`),
   `D_J = 0` for every proper subset `J ≠ Set.univ`, `D_{univ} = 1`, and consequently
   `∑_{J ⊆ S_n} (-1)^{|J|} D_J = (-1)^n`.
-* Lemma 2.3 (Tan, `main.tex:129--135`): for `I ⊆ J ⊆ B`, setting `X_I^J := X_I ∩ W_J`, we prove
+* Lemma 2.3 (Tan, `main.tex:129-135`): for `I ⊆ J ⊆ B`, setting `X_I^J := X_I ∩ W_J`, we prove
   the unique parabolic factorization `W_J = X_I^J W_I`, the descent-sum product identity
   `x_I = x_J x_I^J`, the parabolic identification of `D_{J, I}`, and multiplicativity
   `D_{S, I} = D_{S, J} D_{J, I}`.
-* Corollary 2.4 (`main.tex:136--143`): for any finite Coxeter system of positive rank
+* Corollary 2.4 (`main.tex:136-143`): for any finite Coxeter system of positive rank
   (`[Nonempty B]`), `∑_{w ∈ W} (-1)^{ℓ(w)} = 0`, proved via `Φ(x_∅)` (the regular character)
   and the unconditional symmetry identity at `(x_∅, w_0)`.
 * Explicit `Equiv.Perm (Fin 3)` counterexample to the intermediate step
@@ -37,44 +37,45 @@ This module formalizes the remaining results in Section 2 of Hasan Arslan's pape
 
 ## Main declarations
 
-* `Papers.«arxiv-2001.04022».signedPerm_longestElement_eq`,
-  `Papers.«arxiv-2001.04022».typeB_proper_signedCount_eq_zero`,
-  `Papers.«arxiv-2001.04022».typeB_alternating_signedCount_sum`: Type-$B_n$ example.
-* `Papers.«arxiv-2001.04022».subMinimalCosetSet`,
-  `Papers.«arxiv-2001.04022».subMinimalCosetFinset`,
-  `Papers.«arxiv-2001.04022».subMinimalCosetSum`,
-  `Papers.«arxiv-2001.04022».tan_parabolic_factorization`,
-  `Papers.«arxiv-2001.04022».minimalCosetSum_eq_mul_subMinimalCosetSum`,
-  `Papers.«arxiv-2001.04022».relativeParabolicSignedCount`,
-  `Papers.«arxiv-2001.04022».relativeParabolicSignedCount_eq_parabolicSignedCount`,
-  `Papers.«arxiv-2001.04022».tan_signedCount_mul`: Tan's factorization and signed-count lemma.
-* `Papers.«arxiv-2001.04022».sum_neg_one_pow_length_eq_zero`,
-  `Papers.«arxiv-2001.04022».fintype_sum_neg_one_pow_length_eq_zero`: alternating length sum.
-* `Papers.«arxiv-2001.04022».tan_proof_step_counterexample`: counterexample to the intermediate
+* `Papers.arxiv_2001_04022.signedPerm_longestElement_eq`,
+  `Papers.arxiv_2001_04022.typeB_proper_signedCount_eq_zero`,
+  `Papers.arxiv_2001_04022.typeB_alternating_signedCount_sum`: Type-$B_n$ example.
+* `Papers.arxiv_2001_04022.subMinimalCosetSet`,
+  `Papers.arxiv_2001_04022.subMinimalCosetFinset`,
+  `Papers.arxiv_2001_04022.subMinimalCosetSum`,
+  `Papers.arxiv_2001_04022.tan_parabolic_factorization`,
+  `Papers.arxiv_2001_04022.minimalCosetSum_eq_mul_subMinimalCosetSum`,
+  `Papers.arxiv_2001_04022.relativeParabolicSignedCount`,
+  `Papers.arxiv_2001_04022.relativeParabolicSignedCount_eq_parabolicSignedCount`,
+  `Papers.arxiv_2001_04022.tan_signedCount_mul`: Tan's factorization and signed-count lemma.
+* `Papers.arxiv_2001_04022.sum_neg_one_pow_length_eq_zero`,
+  `Papers.arxiv_2001_04022.fintype_sum_neg_one_pow_length_eq_zero`: alternating length sum.
+* `Papers.arxiv_2001_04022.tan_proof_step_counterexample`: counterexample to the intermediate
   step `Φ(x_I) = Φ(x_J) Φ(x_I^J)` on `Equiv.Perm (Fin 3)`.
 
 ## Source correspondence
 
 * `main.tex` (`arXiv:2001.04022v1`):
-  * Example (`main.tex:125--128`): `typeB_proper_signedCount_eq_zero`,
+  * Example (Type-$B_n$, `main.tex:125-128`): `typeB_proper_signedCount_eq_zero`,
     `typeB_alternating_signedCount_sum`.
-  * Lemma 2.3 (Tan, `main.tex:130--132`): `tan_parabolic_factorization`, `tan_parabolic_mul_eq`,
+  * Lemma 2.3 (Tan, `main.tex:130-132`, proof `main.tex:133-135`):
+    `tan_parabolic_factorization`, `tan_parabolic_mul_eq`,
     `minimalCosetSum_eq_mul_subMinimalCosetSum`, `tan_signedCount_mul`.
-  * Corollary 2.4 (`main.tex:136--143`): `sum_neg_one_pow_length_eq_zero`,
-    `fintype_sum_neg_one_pow_length_eq_zero`.
+  * Corollary 2.4 (`main.tex:136-139`, proof `main.tex:140-143`):
+    `sum_neg_one_pow_length_eq_zero`, `fintype_sum_neg_one_pow_length_eq_zero`.
 
 ## Formalization Notes
 
-* In `main.tex:133--135` (`arXiv:2001.04022v1`), the proof of Tan's lemma derives
+* In `main.tex:133-135` (`arXiv:2001.04022v1`), the proof of Lemma 2.3 (Tan's lemma) derives
   `D_{S, I} = D_{S, J} D_{J, I}` by applying Solomon's morphism `Φ : Σ(W) → ℚ Irr(W)` to
   `x_I = x_J x_I^J` and writing `Φ(x_I) = Φ(x_J) Φ(x_I^J)`. In general `x_I^J ∉ Σ(W)` (proved in
   `tan_proof_step_counterexample` for `S_3`, `I = ∅`, `J = {0}`), and `Φ` does not extend to an
   algebra morphism on `ℚ[W]`. `tan_signedCount_mul` instead applies the global algebra map
   `cs.signAlgHom ℤ : ℤ[W] →ₐ[ℤ] ℤ` to `x_I = x_J x_I^J`.
-
-(Note: Corollary 2.4 at `main.tex:136--139` tacitly assumes positive rank `[Nonempty B]`, which
-is passed explicitly in `sum_neg_one_pow_length_eq_zero`; `rankZero_signedCount_witness` exhibits
-the rank-0 value `1`.)
+* Corollary 2.4 (`main.tex:136-143`) tacitly assumes positive rank (`[Nonempty B]`, equivalently
+  `Nontrivial W`), which is passed explicitly in `sum_neg_one_pow_length_eq_zero` and
+  `fintype_sum_neg_one_pow_length_eq_zero`; `rankZero_signedCount_witness` exhibits the rank-0
+  value `1 ≠ 0`.
 -/
 
 public section
@@ -178,16 +179,16 @@ theorem univ_signedCount_eq_one {B W : Type*} [Group W] {M : CoxeterMatrix B}
   rw [parabolicSignedCount_eq_sum, cs.minimalCosetRepFinset_univ, Finset.sum_singleton,
     cs.length_one, pow_zero]
 
-/-- Type-$B_n$ vanishing of proper parabolic signed counts: for every proper subset
-`J ≠ Set.univ` of `Fin n`, `D_J = 0` in the type-$B_n$ Coxeter system `SignedPerm.coxeterSystem n`,
-because `w_0` is central and does not lie in `W_J`. -/
+/-- Type-$B_n$ **Example** (`main.tex:125-128`), vanishing of proper parabolic signed counts:
+for every proper subset `J ≠ Set.univ` of `Fin n`, `D_J = 0` in the type-$B_n$ Coxeter system
+`SignedPerm.coxeterSystem n`, because `w_0` is central and does not lie in `W_J`. -/
 theorem typeB_proper_signedCount_eq_zero (n : ℕ) {J : Set (Fin n)} (hJ : J ≠ Set.univ) :
     parabolicSignedCount (SignedPerm.coxeterSystem n) J = 0 :=
   proper_signedCount_eq_zero_of_longestElement_central (SignedPerm.coxeterSystem n)
     (signedPerm_longestElement_mem_center n) hJ
 
-/-- Type-$B_n$ alternating sum of signed parabolic coset counts:
-`∑_{J ⊆ S_n} (-1)^{|J|} D_J = (-1)^n`. -/
+/-- Type-$B_n$ **Example** (`main.tex:125-128`), alternating sum of signed parabolic coset
+counts: `∑_{J ⊆ S_n} (-1)^{|J|} D_J = (-1)^n`. -/
 theorem typeB_alternating_signedCount_sum (n : ℕ) :
     ∑ J ∈ (SignedPerm.coxeterSystem n).supersetFinset ∅,
         (-1 : ℤ) ^ J.ncard * parabolicSignedCount (SignedPerm.coxeterSystem n) J =
@@ -267,8 +268,9 @@ noncomputable def subMinimalCosetSum (R : Type*) [CommSemiring R] [Finite W]
     (I J : Set B) : MonoidAlgebra R W :=
   ∑ w ∈ subMinimalCosetFinset cs I J, MonoidAlgebra.single w 1
 
-/-- **Tan's unique parabolic factorization**: for `I ⊆ J ⊆ B`, every element `w ∈ W_J` factors
-uniquely as `w = u * v` with `u ∈ X_I^J` and `v ∈ W_I`. -/
+/-- **Lemma 2.3 (Tan's unique parabolic factorization)** (`main.tex:130-132`): for
+`I ⊆ J ⊆ B`, every element `w ∈ W_J` factors uniquely as `w = u * v` with `u ∈ X_I^J` and
+`v ∈ W_I`. -/
 theorem tan_parabolic_factorization {I J : Set B} (hIJ : I ⊆ J) {w : W}
     (hw : w ∈ cs.parabolic J) :
     ∃! p : W × W, p.1 ∈ subMinimalCosetSet cs I J ∧ p.2 ∈ cs.parabolic I ∧ w = p.1 * p.2 := by
@@ -402,7 +404,8 @@ theorem relativeParabolicSignedCount_eq_parabolicSignedCount [Finite W]
   · intro w _
     rw [cs.parabolicSystem_length J _]
 
-/-- **Tan's Lemma**: for `I ⊆ J ⊆ B`, `D_{S, I} = D_{S, J} * D_{J, I}`. -/
+/-- **Lemma 2.3 (Tan's Lemma)** (`main.tex:130-132`): for `I ⊆ J ⊆ B`,
+`D_{S, I} = D_{S, J} * D_{J, I}`. -/
 theorem tan_signedCount_mul [Finite W] {I J : Set B} (hIJ : I ⊆ J) :
     parabolicSignedCount cs I =
       parabolicSignedCount cs J * relativeParabolicSignedCount cs J I := by
@@ -462,9 +465,9 @@ theorem indTrivialCharacter_empty_eq_ite {B W : Type*} [Group W] {M : CoxeterMat
       exact hw (inv_eq_one.mp hw1)
     rw [Nat.card_eq_zero.mpr (Or.inl hnone), Nat.cast_zero]
 
-/-- Vanishing of the alternating length sum for any finite Coxeter system of positive rank
-(`[Nonempty B]`): `∑_{w ∈ X_∅} (-1)^{ℓ(w)} = 0`, proved via
-`ε(x_∅) = Φ(w_0)(x_∅) = Φ(x_∅)(w_0) = 0`. -/
+/-- **Corollary 2.4** (`main.tex:136-139`, proof `main.tex:140-143`): vanishing of the
+alternating length sum for any finite Coxeter system of positive rank (`[Nonempty B]`):
+`∑_{w ∈ X_∅} (-1)^{ℓ(w)} = 0`, proved via `ε(x_∅) = Φ(w_0)(x_∅) = Φ(x_∅)(w_0) = 0`. -/
 theorem sum_neg_one_pow_length_eq_zero {B W : Type*} [Group W] {M : CoxeterMatrix B}
     (cs : CoxeterSystem M W) [Finite W] [Nonempty B] :
     ∑ w ∈ cs.minimalCosetRepFinset ∅, (-1 : ℤ) ^ cs.length w = 0 := by
@@ -498,8 +501,8 @@ theorem sum_neg_one_pow_length_eq_zero {B W : Type*} [Group W] {M : CoxeterMatri
           simp only [hne, ↓reduceIte]
   exact Int.cast_injective (α := ℚ) hrat
 
-/-- `[Fintype W]` sum form of alternating length vanishing: `∑_{w : W} (-1)^{ℓ(w)} = 0` when
-`[Nonempty B]`. -/
+/-- **Corollary 2.4** (`main.tex:136-139`), `[Fintype W]` sum form of alternating length
+vanishing: `∑_{w : W} (-1)^{ℓ(w)} = 0` when `[Nonempty B]`. -/
 theorem fintype_sum_neg_one_pow_length_eq_zero {B W : Type*} [Group W] {M : CoxeterMatrix B}
     (cs : CoxeterSystem M W) [Fintype W] [Nonempty B] :
     ∑ w : W, (-1 : ℤ) ^ cs.length w = 0 := by

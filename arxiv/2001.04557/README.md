@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2001.04557v2` (Drake & Wright, 2020)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`, `module` system) formalization of Kathryn P. Drake and Grady B. Wright,
 *"A stable algorithm for divergence-free radial basis functions in the flat limit"*
 (`arXiv:2001.04557v2`, DOI `10.1016/j.jcp.2020.109595`), located in `Papers/arxiv_2001_04557/` under

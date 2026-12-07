@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hoa T. Bui, Ryan Loxton, Asghar Moeini, "A
-   Note on the Finite Convergence of Alternating Projections", arXiv:2008.06314 (v1),
+   Note on the Finite Convergence of Alternating Projections", arXiv:2008.06314 (v2),
    https://arxiv.org/abs/2008.06314. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import PaperLib.Optimization.VariationalAnalysis.NearestPoint
 
 Foundational definitions and auxiliary results from Sections 1 and 2 of Hoa T. Bui, Ryan Loxton,
 and Asghar Moeini, *A Note on the Finite Convergence of Alternating Projections*
-(`arXiv:2008.06314v1`, `APM_Hv9.tex`):
+(`arXiv:2008.06314v2`, `APM_Hv9.tex`):
 
 1. **Rays, set-to-set distance, and alternating projection sequences**: `rayCone`, `setDist`, and
    `IsAlternatingProjSeq` built on `VariationalAnalysis.nearestPts`.
@@ -41,7 +41,7 @@ and Asghar Moeini, *A Note on the Finite Convergence of Alternating Projections*
 
 ## Source correspondence
 
-Anchored to `APM_Hv9.tex` (`arXiv:2008.06314v1`):
+Anchored to `APM_Hv9.tex` (`arXiv:2008.06314v2`):
 - Section 1: `IsAlternatingProjSeq`.
 - Section 2: `rayCone`, `setDist`, `infDist_unit_rayCone_sq`,
   `infDist_unit_rayCone_symm`, `proximalNormalCone`, `proximalSubdiff`, `indicatorEReal`, and

@@ -47,9 +47,10 @@ for Linearly Constrained Optimization with Noisy Data*
 - `Papers.arxiv_2005_05965.ptctrPDCond_of_lt_inv_two_mul`, `norm_ptctrSearchDir_le`,
   `norm_proj_ptctrSearchDir_le`, `abs_actual_sub_predicted_le`,
   `abs_ptctrStepRatio_sub_one_le_eta1`, `abs_ptctrStepRatio_sub_one_le_eta1_of_dt_le`.
-- `Papers.arxiv_2005_05965.ptctr_dt_lower_bound` (Lemma 2).
+- `Papers.arxiv_2005_05965.ptctr_dt_lower_bound` (Lemma 2, `DTBOUND`, `ptctr_bold.tex:919-953`).
 - `Papers.arxiv_2005_05965.ptctr_liminf_norm_pg_le_eps`,
-  `Papers.arxiv_2005_05965.ptctr_liminf_norm_pg_eq_zero` (Theorem 1).
+  `Papers.arxiv_2005_05965.ptctr_liminf_norm_pg_eq_zero` (Theorem 1, unlabeled in
+  `ptctr_bold.tex:1075-1085`).
 
 ## Source correspondence
 
@@ -61,12 +62,12 @@ for Linearly Constrained Optimization with Noisy Data*
     `norm_ptctrSearchDir_le`, `norm_proj_ptctrSearchDir_le`.
   - Eqs. (62)–(68): `abs_actual_sub_predicted_le`,
     `abs_ptctrStepRatio_sub_one_le_eta1`, `abs_ptctrStepRatio_sub_one_le_eta1_of_dt_le`.
-  - Lemma 2 (Eq. (57)): `ptctr_dt_lower_bound`.
-  - Theorem 1 (Eqs. (69)–(79)): `ptctr_liminf_norm_pg_le_eps`,
-    `ptctr_liminf_norm_pg_eq_zero`.
+  - Lemma 2 (`DTBOUND`, Eq. (57), `ptctr_bold.tex:919-953`): `ptctr_dt_lower_bound`.
+  - Theorem 1 (Eqs. (69)–(79), unlabeled in `ptctr_bold.tex:1075-1085`):
+    `ptctr_liminf_norm_pg_le_eps`, `ptctr_liminf_norm_pg_eq_zero`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Matrix Set
 open scoped BigOperators ContDiff Gradient InnerProductSpace Matrix.Norms.L2Operator Topology
@@ -78,7 +79,7 @@ namespace Papers.arxiv_2005_05965
 section SublevelSet
 
 /-- Constrained sublevel set `S_f = {x ∈ ℝⁿ | f(x) ≤ f(x₀) ∧ A x = b}` (Eq. (53)). -/
-def constrainedSublevelSet {m n : ℕ} (prob : LinearEqProblem m n)
+@[expose] def constrainedSublevelSet {m n : ℕ} (prob : LinearEqProblem m n)
     (x₀ : EuclideanSpace ℝ (Fin n)) : Set (EuclideanSpace ℝ (Fin n)) :=
   {x | prob.f x ≤ prob.f x₀ ∧ prob.IsFeasible x}
 
@@ -88,7 +89,7 @@ theorem constrainedSublevelSet_def {m n : ℕ} (prob : LinearEqProblem m n)
     constrainedSublevelSet prob x₀ = {x | prob.f x ≤ prob.f x₀ ∧ prob.IsFeasible x} := rfl
 
 /-- Membership characterization for `constrainedSublevelSet`. -/
-@[simp, grind =]
+@[grind =]
 theorem mem_constrainedSublevelSet_iff {m n : ℕ} (prob : LinearEqProblem m n)
     (x₀ x : EuclideanSpace ℝ (Fin n)) :
     x ∈ constrainedSublevelSet prob x₀ ↔ prob.f x ≤ prob.f x₀ ∧ prob.IsFeasible x := Iff.rfl
@@ -464,7 +465,7 @@ theorem abs_ptctrStepRatio_sub_one_le_eta1 {m n : ℕ} (prob : LinearEqProblem m
     (st : PtctrState n) (hf : ContDiff ℝ 2 prob.f)
     (hfVal : st.fVal = prob.f st.x) (hg : st.g = ∇ prob.f st.x)
     (hpg_eq : st.pg = (projMatrix prob.A).toEuclideanLin st.g)
-    (hdt : 0 < st.dt) (hB_pd : st.B.PosDef) (hpd : PtctrPDCond prob.A st.dt st.B)
+    (hdt : 0 < st.dt) (hB_sym : st.B.IsSymm) (hpd : PtctrPDCond prob.A st.dt st.B)
     {Lc MG MB eps_pg eta1 : ℝ} (hLc : 0 < Lc) (hMG_pos : 0 < MG) (hMB_pos : 0 < MB)
     (heps_pg : 0 < eps_pg) (heta1 : 0 < eta1)
     (hLip : ∀ x y : EuclideanSpace ℝ (Fin n),
@@ -478,15 +479,6 @@ theorem abs_ptctrStepRatio_sub_one_le_eta1 {m n : ℕ} (prob : LinearEqProblem m
   have hpg_ne : st.pg ≠ 0 := fun h0 ↦ by
     rw [h0, norm_zero] at hpg_ge
     linarith
-  have hn_pos : 0 < n := by
-    by_contra hn0
-    have : n = 0 := Nat.eq_zero_of_not_pos hn0
-    subst this
-    exact hpg_ne (Subsingleton.elim _ _)
-  have hB_norm_pos : 0 < ‖st.B‖ := by
-    have : NeZero n := ⟨hn_pos.ne'⟩
-    rw [hB_pd.posSemidef.l2_opNorm_eq_maxEigenvalue]
-    exact hB_pd.minEigenvalue_pos.trans_le hB_pd.isHermitian.minEigenvalue_le_maxEigenvalue
   have hdenom_pos : 0 < ptctrQuadApprox st.fVal st.g st.B st.x st.x -
       ptctrQuadApprox st.fVal st.g st.B st.x (ptctrTrialPoint prob.A st) :=
     ptctr_quadApprox_sub_pos_state prob.A st hpg_eq hpg_ne hpd
@@ -517,16 +509,16 @@ theorem abs_ptctrStepRatio_sub_one_le_eta1 {m n : ℕ} (prob : LinearEqProblem m
       rfl
     rw [← hrew]
     exact hbase.trans hmon
-  have hlem31 := ptctr_quadApprox_decrease_state prob.A st hpg_eq hdt hB_pd.isHermitian.isSymm hpd
+  have hlem31 := ptctr_quadApprox_decrease_state_of_norm_le prob.A st hpg_eq hdt hB_sym hpd
+    hMB_pos hMB
   have h3MB_pos : 0 < 3 * MB := by positivity
-  have h3B_pos : 0 < 3 * ‖st.B‖ := by linarith
-  have hdiv_ge : eps_pg / (3 * MB) ≤ ‖st.pg‖ / (3 * ‖st.B‖) :=
-    (div_le_div_iff₀ h3MB_pos h3B_pos).mpr (by nlinarith)
-  have hmin_le : ‖p‖ ≤ min ‖p‖ (‖st.pg‖ / (3 * ‖st.B‖)) :=
+  have hdiv_ge : eps_pg / (3 * MB) ≤ ‖st.pg‖ / (3 * MB) :=
+    div_le_div_of_nonneg_right hpg_ge h3MB_pos.le
+  have hmin_le : ‖p‖ ≤ min ‖p‖ (‖st.pg‖ / (3 * MB)) :=
     le_min le_rfl (hp_le_cap.trans hdiv_ge)
   have hdenom_ge : (1 / 2 : ℝ) * eps_pg * ‖p‖ ≤ denom := by
     calc (1 / 2 : ℝ) * eps_pg * ‖p‖
-        ≤ (1 / 2 : ℝ) * ‖st.pg‖ * min ‖p‖ (‖st.pg‖ / (3 * ‖st.B‖)) :=
+        ≤ (1 / 2 : ℝ) * ‖st.pg‖ * min ‖p‖ (‖st.pg‖ / (3 * MB)) :=
           mul_le_mul (mul_le_mul_of_nonneg_left hpg_ge (by norm_num)) hmin_le
             (norm_nonneg p) (by positivity)
       _ ≤ denom := hlem31
@@ -552,7 +544,7 @@ theorem abs_ptctrStepRatio_sub_one_le_eta1_of_dt_le {m n : ℕ} (prob : LinearEq
     (st : PtctrState n) (hf : ContDiff ℝ 2 prob.f)
     (hfVal : st.fVal = prob.f st.x) (hg : st.g = ∇ prob.f st.x)
     (hpg_eq : st.pg = (projMatrix prob.A).toEuclideanLin st.g)
-    (hdt : 0 < st.dt) (hB_pd : st.B.PosDef)
+    (hdt : 0 < st.dt) (hB_sym : st.B.IsSymm)
     {Lc Mg MG MB eps_pg eta1 : ℝ} (hLc : 0 < Lc) (hMg_pos : 0 < Mg) (hMG_pos : 0 < MG)
     (hMB_pos : 0 < MB) (heps_pg : 0 < eps_pg) (heta1 : 0 < eta1)
     (hLip : ∀ x y : EuclideanSpace ℝ (Fin n),
@@ -574,7 +566,7 @@ theorem abs_ptctrStepRatio_sub_one_le_eta1_of_dt_le {m n : ℕ} (prob : LinearEq
       one_div_lt_one_div_of_lt (by positivity) (by linarith)
     exact h1.trans_lt h2
   have hpd : PtctrPDCond prob.A st.dt st.B :=
-    ptctrPDCond_of_lt_inv_two_mul prob.A hB_pd.isHermitian.isSymm hMB_pos hMB hdt hdt_lt
+    ptctrPDCond_of_lt_inv_two_mul prob.A hB_sym hMB_pos hMB hdt hdt_lt
   have hMB_lt : MB < 1 / st.dt := by
     have hprod_lt : st.dt * (2 * MB) < 1 := (lt_div_iff₀ (by positivity)).mp hdt_lt
     have h1 : 2 * MB < 1 / st.dt := (lt_div_iff₀' hdt).mpr hprod_lt
@@ -593,7 +585,7 @@ theorem abs_ptctrStepRatio_sub_one_le_eta1_of_dt_le {m n : ℕ} (prob : LinearEq
       rw [hrew, le_div_iff₀ hdt]
       nlinarith
     exact h1.trans hinv_le
-  exact abs_ptctrStepRatio_sub_one_le_eta1 prob st hf hfVal hg hpg_eq hdt hB_pd hpd
+  exact abs_ptctrStepRatio_sub_one_le_eta1 prob st hf hfVal hg hpg_eq hdt hB_sym hpd
     hLc hMG_pos hMB_pos heps_pg heta1 hLip hMG hMB hpg_ge hp_le
 
 end RatioAccuracy
@@ -602,7 +594,7 @@ end RatioAccuracy
 
 section TimeStepLowerBound
 
-/-- **Lemma 2 (Eq. (57))**: suppose `params.Admissible`,
+/-- **Lemma 2 (`DTBOUND`, Eq. (57), `ptctr_bold.tex:919-953`)**: suppose `params.Admissible`,
 `FullRowRank prob.A`, `x₀` is feasible (`prob.IsFeasible x₀`), `prob.f` is `C²` with `Lc`-Lipschitz
 Hessian (`0 < Lc`), the constrained sublevel set `constrainedSublevelSet prob x₀` is bounded,
 `‖B_k‖ ≤ MB` (`0 < MB`) for all `k`, and `params.eps < eps_pg ≤ ‖p_{g_k}‖` (`0 < eps_pg`) for all
@@ -655,7 +647,7 @@ theorem ptctr_dt_lower_bound {m n : ℕ} {params : PtctrParams} (hadm : params.A
         exact hg_x
       have habs := abs_ptctrStepRatio_sub_one_le_eta1_of_dt_le prob st hf
         (ptctrSeq_fVal_eq params prob x₀ k) (ptctrSeq_g_eq params prob x₀ k)
-        (ptctrSeq_pg_eq params prob x₀ k) hdt_k (ptctrSeq_B_posDef params prob x₀ k)
+        (ptctrSeq_pg_eq params prob x₀ k) hdt_k (ptctrSeq_B_isSymm params prob x₀ k)
         hLc hMg_pos hMG_pos hMB_pos heps_pg heta1 hLip hg_norm hMG_x (hB_bdd k) (hpg_ge k)
         (hsmall.trans (min_le_right _ _))
       have habs' : |1 - ptctrStepRatio prob st| ≤ params.eta1 := by rwa [abs_sub_comm]
@@ -768,10 +760,11 @@ private lemma ptctr_accept_set_infinite {m n : ℕ} {params : PtctrParams} (hadm
     (pow_nonneg hadm.2.2.2.2.2.2.1.le M₀) hdt_K0.le), ← hrej_from M₀] at h1
   linarith [hdt_ge (K₀ + 1 + M₀)]
 
-/-- **General tolerance form of Theorem 1**: under `params.Admissible`, `FullRowRank prob.A`,
-feasible `x₀`, `C²` objective `prob.f` with `Lc`-Lipschitz Hessian (`0 < Lc`), bounded constrained
-sublevel set `constrainedSublevelSet prob x₀`, and bounded quasi-Newton matrices `‖B_k‖ ≤ MB`
-(`0 < MB`), the projected gradient norm satisfies `liminf_{k → ∞} ‖p_{g_k}‖ ≤ params.eps`. -/
+/-- **General tolerance form of Theorem 1 (`ptctr_bold.tex:1075-1085`)**: under
+`params.Admissible`, `FullRowRank prob.A`, feasible `x₀`, `C²` objective `prob.f` with
+`Lc`-Lipschitz Hessian (`0 < Lc`), bounded constrained sublevel set
+`constrainedSublevelSet prob x₀`, and bounded quasi-Newton matrices `‖B_k‖ ≤ MB` (`0 < MB`),
+the projected gradient norm satisfies `liminf_{k → ∞} ‖p_{g_k}‖ ≤ params.eps`. -/
 theorem ptctr_liminf_norm_pg_le_eps {m n : ℕ} {params : PtctrParams} (hadm : params.Admissible)
     {prob : LinearEqProblem m n} (hFull : FullRowRank prob.A)
     {x₀ : EuclideanSpace ℝ (Fin n)} (hx0 : prob.IsFeasible x₀)
@@ -935,25 +928,19 @@ theorem ptctr_liminf_norm_pg_le_eps {m n : ℕ} {params : PtctrParams} (hadm : p
       exact h1.trans h2
     have hPd_ge : cd ≤ ‖Pd‖ := (div_le_iff₀' hMg_pos).mpr hcs_Pd
     obtain ⟨_, hdec⟩ := ptctrSeq_accept_decrease hadm prob x₀ (h_all_gt_eps k) hk_acc
-    have hlem31 := ptctr_quadApprox_decrease_state prob.A st
+    have hlem31 := ptctr_quadApprox_decrease_state_of_norm_le prob.A st
       (ptctrSeq_pg_eq params prob x₀ k) hdt_k (ptctrSeq_B_isSymm params prob x₀ k) hpd
-    have hB_pd := ptctrSeq_B_posDef params prob x₀ k
-    have hB_norm_pos : 0 < ‖st.B‖ := by
-      rw [hB_pd.posSemidef.l2_opNorm_eq_maxEigenvalue]
-      exact hB_pd.minEigenvalue_pos.trans_le hB_pd.isHermitian.minEigenvalue_le_maxEigenvalue
+      hMB_pos (hB_bdd k)
     have h3MB_pos : 0 < 3 * MB := by positivity
-    have h3B_pos : 0 < 3 * ‖st.B‖ := mul_pos (by norm_num) hB_norm_pos
-    have hB_k : ‖st.B‖ ≤ MB := hB_bdd k
-    have hpg_k : eps_pg ≤ ‖st.pg‖ := hpg_ge k
-    have hdiv_ge : eps_pg / (3 * MB) ≤ ‖st.pg‖ / (3 * ‖st.B‖) :=
-      (div_le_div_iff₀ h3MB_pos h3B_pos).mpr (by nlinarith)
-    have hmin_ge : min cd (eps_pg / (3 * MB)) ≤ min ‖Pd‖ (‖st.pg‖ / (3 * ‖st.B‖)) :=
+    have hdiv_ge : eps_pg / (3 * MB) ≤ ‖st.pg‖ / (3 * MB) :=
+      div_le_div_of_nonneg_right (hpg_ge k) h3MB_pos.le
+    have hmin_ge : min cd (eps_pg / (3 * MB)) ≤ min ‖Pd‖ (‖st.pg‖ / (3 * MB)) :=
       min_le_min hPd_ge hdiv_ge
     have hmodel_ge : (1 / 2 : ℝ) * eps_pg * min cd (eps_pg / (3 * MB)) ≤
         ptctrQuadApprox st.fVal st.g st.B st.x st.x -
           ptctrQuadApprox st.fVal st.g st.B st.x (ptctrTrialPoint prob.A st) := by
       calc (1 / 2 : ℝ) * eps_pg * min cd (eps_pg / (3 * MB))
-          ≤ (1 / 2 : ℝ) * ‖st.pg‖ * min ‖Pd‖ (‖st.pg‖ / (3 * ‖st.B‖)) :=
+          ≤ (1 / 2 : ℝ) * ‖st.pg‖ * min ‖Pd‖ (‖st.pg‖ / (3 * MB)) :=
             mul_le_mul (mul_le_mul_of_nonneg_left (hpg_ge k) (by norm_num)) hmin_ge
               (le_min hcd_pos.le (div_nonneg heps_pg.le h3MB_pos.le)) (by positivity)
         _ ≤ ptctrQuadApprox st.fVal st.g st.B st.x st.x -
@@ -964,11 +951,11 @@ theorem ptctr_liminf_norm_pg_le_eps {m n : ℕ} {params : PtctrParams} (hadm : p
     exact not_lt_of_ge hstep_ge hcontra
   exact h_liminf_le
 
-/-- **Theorem 1 (Global first-order convergence of Ptctr)**: in the non-terminating ideal
-regime `params.eps = 0` under `params.Admissible`, `FullRowRank prob.A`, feasible `x₀`, `C²`
-objective `prob.f` with `Lc`-Lipschitz Hessian (`0 < Lc`), bounded constrained sublevel set
-`constrainedSublevelSet prob x₀`, and bounded quasi-Newton matrices `‖B_k‖ ≤ MB` (`0 < MB`),
-`liminf_{k → ∞} ‖p_{g_k}‖ = 0`. -/
+/-- **Theorem 1 (unlabeled in `ptctr_bold.tex:1075-1085`, global first-order convergence of
+Ptctr)**: in the non-terminating ideal regime `params.eps = 0` under `params.Admissible`,
+`FullRowRank prob.A`, feasible `x₀`, `C²` objective `prob.f` with `Lc`-Lipschitz Hessian (`0 < Lc`),
+bounded constrained sublevel set `constrainedSublevelSet prob x₀`, and bounded quasi-Newton
+matrices `‖B_k‖ ≤ MB` (`0 < MB`), `liminf_{k → ∞} ‖p_{g_k}‖ = 0`. -/
 theorem ptctr_liminf_norm_pg_eq_zero {m n : ℕ} {params : PtctrParams} (hadm : params.Admissible)
     (heps : params.eps = 0) {prob : LinearEqProblem m n} (hFull : FullRowRank prob.A)
     {x₀ : EuclideanSpace ℝ (Fin n)} (hx0 : prob.IsFeasible x₀)

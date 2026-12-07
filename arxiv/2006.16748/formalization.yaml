@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2006.16748"
-  description: "Lean 4 formalization of \"Symbolic powers in weighted oriented graphs\" (arXiv:2006.16748v1)."
+  description: "Lean 4 formalization of \"Symbolic powers in weighted oriented graphs\" (arXiv:2006.16748v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2006.16748"
     source_category: "arxiv"
     arxiv: "2006.16748"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2020-06-30"
     updated_date: "2021-06-05"
     venue: "International Journal of Algebra and Computation, 2021"
@@ -47,9 +47,9 @@ automation:
 
 status:
   axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
+    - propext
+    - Classical.choice
+    - Quot.sound
   sorry_count: 0
   sorry_in_definitions: 0
 

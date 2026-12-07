@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Julio César Hernández Arzusa,
-   "Pseudocompact and precompact subsemigroups of topological groups", arXiv:2012.10570v1,
+   "Pseudocompact and precompact subsemigroups of topological groups", arXiv:2012.10570v2,
    https://arxiv.org/abs/2012.10570 (2020-12-18).
    Original paper copyright (c) 2020 Julio César Hernández Arzusa, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -23,7 +23,7 @@ import PaperLib.Topology.Algebra.Group.OmegaBounded
 
 This module formalizes Section 1 (`Preliminaries`), Definition 2.1, and the auxiliary
 topological-algebraic predicates from Section 2 of Julio César Hernández Arzusa,
-*Pseudocompact and precompact subsemigroups of topological groups* (`arXiv:2012.10570v1`).
+*Pseudocompact and precompact subsemigroups of topological groups* (`arXiv:2012.10570v2`).
 
 ## Main declarations
 
@@ -51,7 +51,7 @@ topological-algebraic predicates from Section 2 of Julio César Hernández Arzus
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2012.10570v1`):
+Corresponds to `main.tex` (`arXiv:2012.10570v2`):
 - Section 1 (`Preliminaries`, lines 56–75): retracts, pseudocompactness of closures, continuous
   images, and retracts, clopen retracts, closures of subsemigroups
   (`Subsemigroup.topologicalClosure`), and open shifts (`HasOpenShifts`).

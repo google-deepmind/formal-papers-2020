@@ -31,7 +31,7 @@ of `arXiv:2012.07764v1`, proved under standard Lean axioms.
 
 ## Main declarations
 * `sum_graphNorm_sub_identity`, `norm1_graphNormIter_strictly_increasing_counterexample`,
-  `norm1_graphNormIter_mono_of_conjQL1`: §8.1 `L_1`-norm monotonicity identity, `K_2` erratum
+  `norm1_graphNormIter_mono_of_conjQL1`: §8.1 `L_1`-norm monotonicity identity, `K_2`
   counterexample, and repaired conditional convergence theorem under `conjQL1`.
 * `numActGraphNorm`, `altActGraphNorm`, `squaredNumGraphNorm`,
   `isFixedPt_numActGraphNorm_indVec`, `isFixedPt_altActGraphNorm_indVec`,
@@ -48,7 +48,7 @@ of `arXiv:2012.07764v1`, proved under standard Lean axioms.
 
 ## Source correspondence
 * `sum_graphNorm_sub_identity`, `norm1_graphNormIter_mono_of_conjQL1`:
-  `IterativeGraphNormalization.tex` §8.1 `\ref{conj_QL1}`, `\ref{ref_thLoneincreases}`
+  `IterativeGraphNormalization.tex` §8.1 Conjecture 8.1, Theorem 8.1
   (L1613--1654, Appendix proof L2115--2167).
 * `numActGraphNorm`, `altActGraphNorm`, `squaredNumGraphNorm`,
   `hadamardMul_smul_indVec_shifted_eq_smul_iff`: §8.2 (L1698--1710).
@@ -59,7 +59,7 @@ of `arXiv:2012.07764v1`, proved under standard Lean axioms.
 * `integralNorm`, `integralNorm_*`: §8.4.4 (L1787--1798).
 
 ## Formalization Notes
-* §8.1 `\ref{ref_thLoneincreases}` (L1639--1643, L2119--2123): the paper claims `‖x^k‖_1` is
+* §8.1 Theorem 8.1 (L1639--1643, L2119--2123): the paper claims `‖x^k‖_1` is
   strictly increasing for all `k ≥ 0` whenever `x^0` is not a fixed point. This fails on `K_2`
   with `x^0 = ![2, 1]` (`norm1_graphNormIter_strictly_increasing_counterexample`), where
   `‖x^1‖_1 = 1 < 3 = ‖x^0‖_1` and `‖x^k‖_1 = 1` for all `k ≥ 1`. The repaired theorem
@@ -426,22 +426,30 @@ theorem squaredNumGraphNorm_apply [Fintype V] (G : SimpleGraph V) [DecidableRel 
     squaredNumGraphNorm G x i = (x i) ^ 2 / (x i + ∑ j ∈ G.neighborFinset i, x j) := by
   rw [squaredNumGraphNorm_def]
 
-/-- Every positive scalar multiple `c • indVec S` of any independent set `S` is a fixed point
-of `squaredNumGraphNorm G` (§8.2, L1705--1709). -/
+/-- Every positive scalar multiple `c • indVec S` of a maximal independent set `S` is a fixed
+point of `squaredNumGraphNorm G` (§8.2, L1705--1709). -/
 theorem isFixedPt_squaredNumGraphNorm_of_isIndepSet [Fintype V] {G : SimpleGraph V}
-    {S : Set V} (hS : G.IsIndepSet S) {c : ℝ} (hc : 0 < c) :
+    {S : Set V} (hmax : Maximal G.IsIndepSet S) {c : ℝ} (hc : 0 < c) :
     squaredNumGraphNorm G (c • indVec S) = c • indVec S := by
   classical
+  have hnorm : IsNormalizable G (indVec S) :=
+    (isNormalizable_indVec_iff_maximal_isIndepSet hmax.1).mpr hmax
   ext i
+  have hden_pos : 0 < (c • indVec S) i + ∑ j ∈ G.neighborFinset i, (c • indVec S) j := by
+    have hden0 : 0 < indVec S i + ∑ j ∈ G.neighborFinset i, indVec S j :=
+      ((isNormalizable_iff G (indVec S)).mp hnorm).2 i
+    simpa [Pi.smul_apply, smul_eq_mul, ← Finset.mul_sum, mul_add] using mul_pos hc hden0
   rw [squaredNumGraphNorm_apply, Pi.smul_apply, smul_eq_mul]
   by_cases hi : i ∈ S
   · have hsum0 : ∑ j ∈ G.neighborFinset i, (c • indVec S) j = 0 := by
       refine Finset.sum_eq_zero fun j hj ↦ ?_
       rw [SimpleGraph.mem_neighborFinset] at hj
-      have hjS : j ∉ S := fun hjS ↦ hS hi hjS (G.ne_of_adj hj) hj
+      have hjS : j ∉ S := fun hjS ↦ hmax.1 hi hjS (G.ne_of_adj hj) hj
       simp [Pi.smul_apply, smul_eq_mul, indVec_apply_notMem hjS]
     rw [indVec_apply_mem hi, mul_one, hsum0, add_zero, sq, mul_div_cancel_right₀ _ hc.ne']
-  · simp [indVec_apply_notMem hi]
+  · rw [Pi.smul_apply, smul_eq_mul, indVec_apply_notMem hi, mul_zero] at hden_pos
+    rw [indVec_apply_notMem hi, mul_zero, zero_pow two_ne_zero]
+    exact (div_eq_iff hden_pos.ne').mpr (zero_mul _).symm
 
 end VariantNormalizations
 

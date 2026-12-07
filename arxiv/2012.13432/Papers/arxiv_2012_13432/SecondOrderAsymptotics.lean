@@ -31,7 +31,7 @@ functionals, substitution repair and two-sphere benchmark counterexample, second
   `fineq22cor_substitution_discrepancy_twoSphere`, `SolvesPaperSecondOrderSDE`,
   `SolvesRepairedSecondOrderSDE`, `brownianDiffQuot`,
   `tendsto_integral_sq_brownianDiffQuot_atTop`.
-* **Erratum (`\eqref{fineq22cor}`, `\eqref{fineq33cor}`)**: substituting `Rdot_i = (v_∞ - 1 / R_i)
+* **Discrepancy note (Eqs. (4.22)–(4.23))**: substituting `Rdot_i = (v_∞ - 1 / R_i)
   / R_i` into `(Rdot_i / R_i)(v_∞ - 1 / R_i)` yields `(1 / R_i²)(v_∞ - 1 / R_i)²`, whereas the
   displayed formulas omit the factor `1 / R_i²` whenever `R_i ≠ 1` and `v_∞ ≠ 1 / R_i`.
 -/

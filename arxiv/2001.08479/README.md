@@ -1,5 +1,7 @@
 # Nonlocal Boundary Value Problem for Generalized Hilfer Implicit Fractional Differential Equations (`arXiv:2001.08479v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Ashwini D. Mali and Kishor D. Kucche, *Nonlocal Boundary Value Problem for Generalized Hilfer Implicit Fractional Differential Equations*, `arXiv:2001.08479v1` (*Mathematical Methods in the Applied Sciences*, 2020, 1–24, DOI `10.1002/mma.6521`).
 
 All definitions, proofs, counterexamples, and repaired theorems in `Papers.arxiv_2001_08479` and the supporting paper-independent `PaperLib` modules are proved strictly under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with no extra axioms or `megatheorem`s. Where unguarded statements in the compiled source (`main.tex`, `arXiv:2001.08479v1`) fail as literally stated, explicit counterexamples are proved under standard Lean axioms together with sharp verified repairs; see [Formalization Notes](#formalization-notes) below.

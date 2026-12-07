@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mahya Aghaee, William W. Hager, "The Switch
-   Point Algorithm", arXiv:2011.10022 (v1), https://arxiv.org/abs/2011.10022, DOI:
+   Point Algorithm", arXiv:2011.10022 (v5), https://arxiv.org/abs/2011.10022, DOI:
    https://doi.org/10.1137/21M1393315. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -32,7 +32,7 @@ proved under standard Lean axioms.
 
 ## Source correspondence
 
-* `paper.tex` (`arXiv:2011.10022v1`): Section 2 (`\label{IVP}`,
+* `paper.tex` (`arXiv:2011.10022v5`): Section 2 (`\label{IVP}`,
   `\label{IC}`, `\label{y-IVP}`, `\label{tube}`, `\label{errorw}`, `\label{normdot}`,
   lines 530–540, 612–673).
 

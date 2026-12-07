@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mathieu Chalvidal, Emilie Chouzenoux,
    "Block Distributed Majorize-Minimize Memory Gradient Algorithm and its application to 3D
-   image restoration", arXiv:2002.02328 (v1), https://arxiv.org/abs/2002.02328v1. Original paper
+   image restoration", arXiv:2002.02328 (v2), https://arxiv.org/abs/2002.02328v2. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Analysis.SpecificLimits.Basic
 # Counterexamples for Source Statements Under Standing Assumptions
 
 This module formalizes concrete counterexamples on genuine Euclidean, matrix, and Master/Worker
-state carriers for the literal statements in Chalvidal and Chouzenoux (`arXiv:2002.02328v1`),
+state carriers for the literal statements in Chalvidal and Chouzenoux (`arXiv:2002.02328v2`),
 verified under standard Lean axioms. Every witness satisfies all standing smoothness,
 lower-boundedness, semialgebraicity, Lipschitz-gradient, positive-definite majorant, block
 disjointness, delay, and curvature assumptions applicable to its setting.
@@ -69,7 +69,7 @@ disjointness, delay, and curvature assumptions applicable to its setting.
 
 Each theorem in this module supplies a concrete, assumption-satisfying counterexample corresponding
 to the repaired formulations in `QuadraticMajorant.lean` and `Convergence.lean` (documented in
-`README.md#formalization-notes` against `arXiv:2002.02328v1`).
+`README.md#formalization-notes` against `arXiv:2002.02328v2`).
 -/
 
 @[expose] public section

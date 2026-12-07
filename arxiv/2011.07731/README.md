@@ -1,5 +1,7 @@
 # The Extension of Linear Inequality Method for Generalised Rational Chebyshev Approximation to Approximation by General Quasilinear Functions
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 All mathematical theorems and equivalences in `arXiv:2011.07731v1` hold as intended. We record one explicit standing hypothesis for generalized bases and two minor typographical conventions from `Paper_August.tex` (`arXiv:2011.07731v1`) where the formalization follows the intended mathematical meaning stated in the surrounding text:

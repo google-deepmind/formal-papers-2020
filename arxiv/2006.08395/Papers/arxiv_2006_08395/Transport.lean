@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Marcus Weber, "An *R-based perspective on
-   solving ordinary differential equations" (arXiv:2006.08395v2; originally submitted as v1 titled
+   solving ordinary differential equations" (arXiv:2006.08395v3; originally submitted as v1 titled
    "A novel *R-based perspective on solving ordinary differential equations"), arXiv:2006.08395,
    https://arxiv.org/abs/2006.08395. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
@@ -20,7 +20,7 @@ import Mathlib.Topology.Algebra.Polynomial
 /-!
 # Transporting Polynomial ODE Recipes and Initial Value Problems
 
-This module formalizes Sections 3 and 4 of Marcus Weber's `arXiv:2006.08395v2` in Lean with
+This module formalizes Sections 3 and 4 of Marcus Weber's `arXiv:2006.08395v3` in Lean with
 standard axioms, studying center-point shifts of polynomial ordinary differential equations over
 `ℂ*`, exponential-like, polynomial-like, and logarithm-like solvability, and transported initial
 value problems with uniform residual bounds and multi-step continuation.
@@ -49,7 +49,7 @@ value problems with uniform residual bounds and multi-step continuation.
 
 ## Source correspondence
 
-Corresponds to `arXiv:2006.08395v2` (`mycitations.tex`), Sections 3 and 4: Equations (3)–(6),
+Corresponds to `arXiv:2006.08395v3` (`mycitations.tex`), Sections 3 and 4: Equations (3)–(6),
 Definitions 4–8, Examples 4–6, the logarithm-like solvability proof, the Good and Bad Examples,
 uniform residual control, and step-size continuation with the two-step numerical example.
 

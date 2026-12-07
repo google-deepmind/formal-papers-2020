@@ -25,19 +25,18 @@ import Mathlib.Tactic.Ring
 # Weighted DAG Navigation and Minimization under Overestimation
 
 This module formalizes the weighted DAG navigation model and Theorems 4–5 on DAGs and
-minimization problems from Section 3 (`\label{sec:min2}`) of Fomin, Fraigniaud, and Golovach
-(`arXiv:2012.14736`); see `MaximizationBounds.lean` for Theorem 5 on downward-closed
-maximization problems and Corollary 1, and `OverestimationLowerBound.lean` for Theorem 6 and the
-`G_k` counterexample:
+minimization problems from Section 3 of Fomin, Fraigniaud, and Golovach (`arXiv:2012.14736`); see
+`MaximizationBounds.lean` for Theorem 5 on downward-closed maximization problems and Corollary 1,
+and `OverestimationLowerBound.lean` for Theorem 6 and the `G_k` counterexample:
 
 - **Weighted DAG Navigation (`WeightedDAG`)**: shortest and longest sink-path distances
   `dagMinCost` and `dagMaxCost`, present-biased navigation policies `DAGBiasedMinPolicy` and
   `DAGBiasedMaxPolicy`, Claim 3.1 (`dagBiasedMinCost_le_mul`), and Claim 3.2
   (`dagBiasedMaxCost_ge_mul`, `dagMaxCost_le_mul_pow`).
-- **Theorem 4 (`\label{thm:min-betamoreone}`)**: `dag_min_overestimation_ratio_le`,
-  `minPlan_overestimation_cost_le`, and `minPlan_overestimation_ratio_le`, showing cost ratio at
-  most `β` for minimization problems with `β ≥ 1`.
-- **Theorem 5 on DAGs (`\label{thm:min-max-beta}`)**: `dag_max_underestimation_ratio_le` and
+- **Theorem 4**: `dag_min_overestimation_ratio_le`, `minPlan_overestimation_cost_le`, and
+  `minPlan_overestimation_ratio_le`, showing cost ratio at most `β` for minimization problems with
+  `β ≥ 1`.
+- **Theorem 5 on DAGs**: `dag_max_underestimation_ratio_le` and
   `dag_max_overestimation_ratio_le`, proving ratio at most `1 / β` for `0 < β ≤ 1` and
   `opt ≤ c * β ^ c` for `β ≥ 1`.
 
@@ -57,13 +56,13 @@ maximization problems and Corollary 1, and `OverestimationLowerBound.lean` for T
 
 From `Procrastination-arxiv.tex`:
 
-- Section 3 (`\label{sec:min2}`):
-  - Claim 3.1 (`\label{lem:ratio-maxmin}`, lines 472–498): `dagBiasedMinCost_le_mul`.
-  - Theorem 4 (`\label{thm:min-betamoreone}`, lines 449–499): `dag_min_overestimation_ratio_le`,
+- Section 3:
+  - Claim 3.1 (lines 472–498): `dagBiasedMinCost_le_mul`.
+  - Theorem 4 (lines 449–499): `dag_min_overestimation_ratio_le`,
     `minPlan_overestimation_cost_le`, `minPlan_overestimation_ratio_le`.
-  - Claim 3.2 (`\label{lem:ratio-maxmin2a}`, lines 529–574): `dagBiasedMaxCost_ge_mul`,
+  - Claim 3.2 (lines 529–574): `dagBiasedMaxCost_ge_mul`,
     `dagMaxCost_le_mul_pow`.
-  - Theorem 5 (`\label{thm:min-max-beta}`, lines 504–574): `dag_max_underestimation_ratio_le`,
+  - Theorem 5 (lines 504–574): `dag_max_underestimation_ratio_le`,
     `dag_max_overestimation_ratio_le`.
 
 ## Formalization notes
@@ -78,7 +77,7 @@ namespace Papers.arxiv_2012_14736
 section WeightedDAGModel
 
 /-- A directed acyclic graph with non-negative edge weights and a designated sink `sink`
-(`\label{sec:min2}`). -/
+(Section 3). -/
 structure WeightedDAG (V : Type*) where
   /-- Underlying directed graph. -/
   digraph : Digraph V
@@ -98,12 +97,14 @@ def WeightedDAG.ReachesSink {V : Type*} (G : WeightedDAG V) (v : V) : Prop :=
   Relation.ReflTransGen G.digraph.Adj v G.sink
 
 theorem WeightedDAG.reachesSink_sink {V : Type*} (G : WeightedDAG V) :
-    G.ReachesSink G.sink :=
-  Relation.ReflTransGen.refl
+    G.ReachesSink G.sink := by
+  change Relation.ReflTransGen G.digraph.Adj G.sink G.sink
+  exact Relation.ReflTransGen.refl
 
 theorem WeightedDAG.reachesSink_of_adj {V : Type*} (G : WeightedDAG V) {u v : V}
-    (huv : G.digraph.Adj u v) (hv : G.ReachesSink v) : G.ReachesSink u :=
-  Relation.ReflTransGen.head huv hv
+    (huv : G.digraph.Adj u v) (hv : G.ReachesSink v) : G.ReachesSink u := by
+  change Relation.ReflTransGen G.digraph.Adj u G.sink
+  exact Relation.ReflTransGen.head huv hv
 
 private noncomputable def dagRank {V : Type*} [Fintype V] (G : WeightedDAG V) (v : V) : ℕ :=
   let σ := Classical.choose (Digraph.isAcyclic_iff_exists_equiv_fin.mp G.acyclic)
@@ -325,15 +326,20 @@ theorem dagBiasedPathCost_step {V : Type*} [Fintype V] (G : WeightedDAG V)
     (hadj : G.digraph.Adj v (next v)) :
     dagBiasedPathCost G next v = G.weight v (next v) + dagBiasedPathCost G next (next v) := by
   classical
+  have hcond : G.ReachesSink v ∧ v ≠ G.sink ∧ G.digraph.Adj v (next v) := ⟨hv, hne, hadj⟩
   rw [dagBiasedPathCost]
-  simp [hv, hne, hadj]
+  simp [hcond]
 
 @[simp]
 theorem dagBiasedPathCost_sink {V : Type*} [Fintype V] (G : WeightedDAG V) (next : V → V) :
     dagBiasedPathCost G next G.sink = 0 := by
   classical
+  have hnot : ¬ (G.ReachesSink G.sink ∧ G.sink ≠ G.sink ∧ G.digraph.Adj G.sink (next G.sink)) :=
+    fun h ↦ h.2.1 rfl
   rw [dagBiasedPathCost]
-  simp
+  simp only [dite_eq_right_iff]
+  intro h
+  exact (hnot h).elim
 
 /-- Integer-valued total path cost from `v` to `G.sink` under natural-number edge weights. -/
 noncomputable def dagBiasedNatPathCost {V : Type*} [Fintype V] (G : WeightedDAG V)
@@ -378,7 +384,7 @@ theorem dagBiasedPathCost_of_natWeights {V : Type*} [Fintype V] (G : WeightedDAG
       rw [hw v (next v) h.2.2, ih _ (dagRank_lt_of_adj G h.2.2) (next v) rfl]
     · simp
 
-/-- **Claim 3.1** (`\label{lem:ratio-maxmin}`): in any weighted DAG with `β ≥ 1`, the path cost
+/-- **Claim 3.1**: in any weighted DAG with `β ≥ 1`, the path cost
 incurred by a present-biased minimization policy from any vertex `v` reaching `G.sink` is at most
 `β * dagMinCost G v`. -/
 theorem dagBiasedMinCost_le_mul {V : Type*} [Fintype V] (G : WeightedDAG V) {β : ℝ}
@@ -405,7 +411,7 @@ theorem dagBiasedMinCost_le_mul {V : Type*} [Fintype V] (G : WeightedDAG V) {β 
       · nlinarith
       · exact (h_cond ⟨hv, hsink, hadj⟩).elim
 
-/-- **Theorem 4 on DAGs** (`\label{thm:min-betamoreone}`): for `β ≥ 1` and `0 < dagMinCost G s`,
+/-- **Theorem 4 on DAGs**: for `β ≥ 1` and `0 < dagMinCost G s`,
 the ratio of present-biased path cost to shortest path cost is at most `β`. -/
 theorem dag_min_overestimation_ratio_le {V : Type*} [Fintype V] (G : WeightedDAG V) {β : ℝ}
     (hβ : 1 ≤ β) (pol : DAGBiasedMinPolicy G β) {s : V} (hs : G.ReachesSink s)
@@ -414,7 +420,7 @@ theorem dag_min_overestimation_ratio_le {V : Type*} [Fintype V] (G : WeightedDAG
   rw [div_le_iff₀ hpos]
   exact dagBiasedMinCost_le_mul G hβ pol hs
 
-/-- **Claim 3.2(i)** (`\label{lem:ratio-maxmin2a}`): in any weighted DAG with `β ≤ 1`, the path
+/-- **Claim 3.2(i)**: in any weighted DAG with `β ≤ 1`, the path
 cost incurred by a present-biased maximization policy from any vertex `v` reaching `G.sink` is at
 least `β * dagMaxCost G v`. -/
 theorem dagBiasedMaxCost_ge_mul {V : Type*} [Fintype V] (G : WeightedDAG V) {β : ℝ}
@@ -441,7 +447,7 @@ theorem dagBiasedMaxCost_ge_mul {V : Type*} [Fintype V] (G : WeightedDAG V) {β 
       · nlinarith
       · exact (h_cond ⟨hv, hsink, hadj⟩).elim
 
-/-- **Claim 3.2(ii)** (`\label{lem:ratio-maxmin2a}`): in any weighted DAG with positive integer
+/-- **Claim 3.2(ii)**: in any weighted DAG with positive integer
 edge weights and `β ≥ 1`, `dagMaxCost G v ≤ c * β ^ c` where `c` is the path cost incurred by a
 present-biased maximization policy from `v`. -/
 theorem dagMaxCost_le_mul_pow {V : Type*} [Fintype V] (G : WeightedDAG V)
@@ -496,7 +502,7 @@ theorem dagMaxCost_le_mul_pow {V : Type*} [Fintype V] (G : WeightedDAG V)
         linarith
       · exact (h_cond ⟨hv, hsink, hadj⟩).elim
 
-/-- **Theorem 5(i) on DAGs** (`\label{thm:min-max-beta}`): for `0 < β ≤ 1`, the ratio of longest
+/-- **Theorem 5(i) on DAGs**: for `0 < β ≤ 1`, the ratio of longest
 path cost to present-biased path cost is at most `1 / β`. -/
 theorem dag_max_underestimation_ratio_le {V : Type*} [Fintype V] (G : WeightedDAG V) {β : ℝ}
     (hβ0 : 0 < β) (hβ1 : β ≤ 1) (pol : DAGBiasedMaxPolicy G β) {s : V} (hs : G.ReachesSink s)
@@ -505,7 +511,7 @@ theorem dag_max_underestimation_ratio_le {V : Type*} [Fintype V] (G : WeightedDA
   rw [div_le_div_iff₀ hc hβ0, one_mul]
   linarith [dagBiasedMaxCost_ge_mul G hβ1 pol hs]
 
-/-- **Theorem 5(ii) on DAGs** (`\label{thm:min-max-beta}`): for `β ≥ 1` and positive integer edge
+/-- **Theorem 5(ii) on DAGs**: for `β ≥ 1` and positive integer edge
 weights, the ratio of longest path cost to present-biased path cost `c > 0` is at most `β ^ c`. -/
 theorem dag_max_overestimation_ratio_le {V : Type*} [Fintype V] (G : WeightedDAG V)
     (w_nat : V → V → ℕ)
@@ -722,7 +728,7 @@ private theorem minPlan_overestimation_cost_le_inconsistent :
       _ ≤ β * cost I.toOptInstance S_opt := hbias_opt
       _ = β * optMin I.toOptInstance := by rw [hopt_eq]
 
-/-- **Theorem 4** (`\label{thm:min-betamoreone}`, cost form): on any upward-closed minimization
+/-- **Theorem 4** (cost form): on any upward-closed minimization
 problem `I`, a present-biased agent with `β ≥ 1` (`approx = 1`) constructs a feasible solution
 `S` of cost at most `β * opt(I)`. -/
 theorem minPlan_overestimation_cost_le {n : ℕ} (I : MinimizationProblem α) {β : ℝ}
@@ -777,7 +783,7 @@ theorem minPlan_overestimation_cost_le {n : ℕ} (I : MinimizationProblem α) {�
               biasedCost_le_mul_cost_of_one_le I.toOptInstance hβ (I.subset_ground S_opt hS_opt)
         _ = β * optMin I.toOptInstance := by rw [hopt_eq]
 
-/-- **Theorem 4** (`\label{thm:min-betamoreone}`, ratio form): on any upward-closed minimization
+/-- **Theorem 4** (ratio form): on any upward-closed minimization
 problem `I` with `0 < opt(I)`, a present-biased agent with `β ≥ 1` (`approx = 1`) incurs cost
 ratio `cost(S) / opt(I) ≤ β`. -/
 theorem minPlan_overestimation_ratio_le (I : MinimizationProblem α) {β : ℝ}

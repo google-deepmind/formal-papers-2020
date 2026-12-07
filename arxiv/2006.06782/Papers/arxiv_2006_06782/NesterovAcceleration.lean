@@ -18,6 +18,7 @@ module
 public import Papers.arxiv_2006_06782.GrowthConvergence
 
 import Papers.arxiv_2006_06782.ConvexConjugate
+import Papers.arxiv_2006_06782.Recurrence
 
 /-!
 # Nesterov's Accelerated Method (NAM) Under the Growth Condition
@@ -42,16 +43,16 @@ multiplicative noise `δ ∈ [0, 1)` (`Corollary 3.1`).
 
 Read against `main.tex` (arXiv:2006.06782v4):
 
-- Section 3.1, eqs. (3.1a)–(3.1b) and (3.4): `namX`, `namYNext`, `namBeta`, `namRhoSq`, `namTau`,
+- Section 3.1, eqs. (3.1a)–(3.1b) and (3.2): `namX`, `namYNext`, `namBeta`, `namRhoSq`, `namTau`,
   `namState`, `namPotential`.
-- Section 3.1, `Theorem 3.1` (eq. (3.5) and eq. (3.11)):
+- Section 3.1, `Theorem 3.1` (Eq. (3.3) and Eq. (3.12)):
   `nam_dissipativity_identity`, `nam_one_step_pointwise`, `nam_expected_potential_step_le`.
 - Section 3.1, `Corollary 3.1`:
   `nam_cor_potential_step_le`, `nam_cor_iterate_sq_le_nonasymptotic`, `nam_cor_growth_rate`,
   `nam_cor_growth_rate_of_init_step`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -69,38 +70,38 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 /-- Extrapolation point `x_k = y_k + β • (y_k - y_{k-1})` of NAM (eq. (3.1a)). -/
 def namX (β : ℝ) (y y_prev : E) : E := y + β • (y - y_prev)
 
-theorem namX_def (β : ℝ) : namX (E := E) β = fun y y_prev ↦ y + β • (y - y_prev) := rfl
+theorem namX_def (β : ℝ) : namX (E := E) β = fun y y_prev ↦ y + β • (y - y_prev) := by rfl
 
 @[simp, grind =]
-theorem namX_apply (β : ℝ) (y y_prev : E) : namX β y y_prev = y + β • (y - y_prev) := rfl
+theorem namX_apply (β : ℝ) (y y_prev : E) : namX β y y_prev = y + β • (y - y_prev) := by rfl
 
 /-- Iterate update `y_{k+1} = y_k + β • (y_k - y_{k-1}) - η • ω` of NAM (eq. (3.1b)). -/
 def namYNext (β η : ℝ) (y y_prev ω : E) : E := y + β • (y - y_prev) - η • ω
 
 theorem namYNext_def (β η : ℝ) :
-    namYNext (E := E) β η = fun y y_prev ω ↦ y + β • (y - y_prev) - η • ω := rfl
+    namYNext (E := E) β η = fun y y_prev ω ↦ y + β • (y - y_prev) - η • ω := by rfl
 
 @[simp, grind =]
 theorem namYNext_apply (β η : ℝ) (y y_prev ω : E) :
-    namYNext β η y y_prev ω = y + β • (y - y_prev) - η • ω := rfl
+    namYNext β η y y_prev ω = y + β • (y - y_prev) - η • ω := by rfl
 
 /-- Momentum parameter `β = (1 - √(η * m)) / (1 + √(η * m))` of NAM (`Theorem 3.1`). -/
 def namBeta (m η : ℝ) : ℝ := (1 - Real.sqrt (η * m)) / (1 + Real.sqrt (η * m))
 
 theorem namBeta_def :
-    namBeta = fun m η ↦ (1 - Real.sqrt (η * m)) / (1 + Real.sqrt (η * m)) := rfl
+    namBeta = fun m η ↦ (1 - Real.sqrt (η * m)) / (1 + Real.sqrt (η * m)) := by rfl
 
 @[simp, grind =]
 theorem namBeta_apply (m η : ℝ) :
-    namBeta m η = (1 - Real.sqrt (η * m)) / (1 + Real.sqrt (η * m)) := rfl
+    namBeta m η = (1 - Real.sqrt (η * m)) / (1 + Real.sqrt (η * m)) := by rfl
 
 /-- Contraction factor `ρ^2 = 1 - √(η * m)` of NAM (`Theorem 3.1`). -/
 def namRhoSq (m η : ℝ) : ℝ := 1 - Real.sqrt (η * m)
 
-theorem namRhoSq_def : namRhoSq = fun m η ↦ 1 - Real.sqrt (η * m) := rfl
+theorem namRhoSq_def : namRhoSq = fun m η ↦ 1 - Real.sqrt (η * m) := by rfl
 
 @[simp, grind =]
-theorem namRhoSq_apply (m η : ℝ) : namRhoSq m η = 1 - Real.sqrt (η * m) := rfl
+theorem namRhoSq_apply (m η : ℝ) : namRhoSq m η = 1 - Real.sqrt (η * m) := by rfl
 
 /-- Dissipation coefficient `τ(η) = m * (1 - √(η * m)) ^ 3 / (2 * η * m + 2 * √(η * m))`
 (`Theorem 3.1`). -/
@@ -108,11 +109,12 @@ def namTau (m η : ℝ) : ℝ :=
   m * (1 - Real.sqrt (η * m)) ^ 3 / (2 * η * m + 2 * Real.sqrt (η * m))
 
 theorem namTau_def :
-    namTau = fun m η ↦ m * (1 - Real.sqrt (η * m)) ^ 3 / (2 * η * m + 2 * Real.sqrt (η * m)) := rfl
+    namTau = fun m η ↦ m * (1 - Real.sqrt (η * m)) ^ 3 / (2 * η * m + 2 * Real.sqrt (η * m)) := by
+  rfl
 
 @[simp, grind =]
 theorem namTau_apply (m η : ℝ) :
-    namTau m η = m * (1 - Real.sqrt (η * m)) ^ 3 / (2 * η * m + 2 * Real.sqrt (η * m)) := rfl
+    namTau m η = m * (1 - Real.sqrt (η * m)) ^ 3 / (2 * η * m + 2 * Real.sqrt (η * m)) := by rfl
 
 /-- Nonnegativity of `namTau m η` for `0 < m`, `0 < η`, `η * m ≤ 1`. -/
 theorem namTau_nonneg {m η : ℝ} (hm : 0 < m) (hη : 0 < η) (hηm : η * m ≤ 1) :
@@ -127,7 +129,7 @@ theorem namTau_nonneg {m η : ℝ} (hm : 0 < m) (hη : 0 < η) (hηm : η * m �
 
 /-- Rank-one Lyapunov state vector
 `s_k = √(1 / (2 * η)) • (y - x_star) + (√(m / 2) - √(1 / (2 * η))) • (y_prev - x_star)`
-such that `‖s_k‖ ^ 2 = ξ_k^⊤ P ξ_k` (eq. (3.4) and `Corollary 3.1`). -/
+such that `‖s_k‖ ^ 2 = ξ_k^⊤ P ξ_k` (Eq. (3.2) and `Corollary 3.1`). -/
 def namState (m η : ℝ) (x_star y y_prev : E) : E :=
   Real.sqrt (1 / (2 * η)) • (y - x_star) +
     (Real.sqrt (m / 2) - Real.sqrt (1 / (2 * η))) • (y_prev - x_star)
@@ -135,13 +137,13 @@ def namState (m η : ℝ) (x_star y y_prev : E) : E :=
 theorem namState_def (m η : ℝ) (x_star : E) :
     namState m η x_star = fun y y_prev ↦
       Real.sqrt (1 / (2 * η)) • (y - x_star) +
-        (Real.sqrt (m / 2) - Real.sqrt (1 / (2 * η))) • (y_prev - x_star) := rfl
+        (Real.sqrt (m / 2) - Real.sqrt (1 / (2 * η))) • (y_prev - x_star) := by rfl
 
 @[simp, grind =]
 theorem namState_apply (m η : ℝ) (x_star y y_prev : E) :
     namState m η x_star y y_prev =
       Real.sqrt (1 / (2 * η)) • (y - x_star) +
-        (Real.sqrt (m / 2) - Real.sqrt (1 / (2 * η))) • (y_prev - x_star) := rfl
+        (Real.sqrt (m / 2) - Real.sqrt (1 / (2 * η))) • (y_prev - x_star) := by rfl
 
 /-- Factored form of `namState`: when `0 ≤ m` and `0 < η`,
 `namState m η x_star y y_prev = √(1 / (2 * η)) • ((y - x_star) - namRhoSq m η • (y_prev - x_star))`.
@@ -163,18 +165,18 @@ section NAMPotential
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-- NAM Lyapunov potential `V_k = ‖namState m η x_star y y_prev‖ ^ 2 + (f y - f x_star)`
-(eq. (3.4)). -/
+(Eq. (3.2)). -/
 def namPotential (f : E → ℝ) (x_star : E) (m η : ℝ) (y y_prev : E) : ℝ :=
   ‖namState m η x_star y y_prev‖ ^ 2 + (f y - f x_star)
 
 theorem namPotential_def (f : E → ℝ) (x_star : E) (m η : ℝ) :
     namPotential f x_star m η = fun y y_prev ↦
-      ‖namState m η x_star y y_prev‖ ^ 2 + (f y - f x_star) := rfl
+      ‖namState m η x_star y y_prev‖ ^ 2 + (f y - f x_star) := by rfl
 
 @[simp, grind =]
 theorem namPotential_apply (f : E → ℝ) (x_star : E) (m η : ℝ) (y y_prev : E) :
     namPotential f x_star m η y y_prev =
-      ‖namState m η x_star y y_prev‖ ^ 2 + (f y - f x_star) := rfl
+      ‖namState m η x_star y y_prev‖ ^ 2 + (f y - f x_star) := by rfl
 
 /-- Nonnegativity of `namPotential` at any global minimizer `x_star`. -/
 theorem namPotential_nonneg {f : E → ℝ} {x_star : E} (hmin : IsMinOn f univ x_star)
@@ -192,7 +194,7 @@ theorem norm_namState_sq {m η : ℝ} (hm : 0 ≤ m) (hη : 0 < η) (x_star y y_
 
 /-! ### Section 2: Exact Dissipativity Identity and One-Step Pointwise Bound -/
 
-/-- Exact coordinate-free NAM dissipativity matrix identity (eq. (3.11) of `Theorem 3.1`):
+/-- Exact coordinate-free NAM dissipativity matrix identity (Eq. (3.12) of `Theorem 3.1`):
 for `0 < m`, `0 < η`, `η * m ≤ 1`, writing `u_k = y_k - x_star`, `u_{k-1} = y_{k-1} - x_star`,
 `x_k = namX (namBeta m η) y_k y_{k-1}`, and
 `y_{k+1} = namYNext (namBeta m η) η y_k y_{k-1} (g_k + e_k)`,
@@ -233,7 +235,7 @@ theorem nam_dissipativity_identity {m L η : ℝ} (hm : 0 < m) (hη : 0 < η) (_
       rw [← ha_sq]
       field_simp [h1pa]
       ring
-    have hβ_eq : β = (1 - a) / (1 + a) := rfl
+    have hβ_eq : β = (1 - a) / (1 + a) := by rfl
     have hstep : (y_next - x_star) - ρ2 • u =
         (1 + β - ρ2) • u - β • u0 - η • g_k - η • e_k := by
       simp only [y_next, namYNext_apply, u, u0]; module
@@ -250,7 +252,7 @@ theorem nam_dissipativity_identity {m L η : ℝ} (hm : 0 < m) (hη : 0 < η) (_
       η ^ 2 * ‖g_k‖ ^ 2 - 2 * ((1 + η * m) / (1 + a)) * ((1 - a) / (1 + a)) * ⟪u, u0⟫_ℝ -
       2 * ((1 + η * m) / (1 + a)) * η * ⟪u, g_k⟫_ℝ +
       2 * ((1 - a) / (1 + a)) * η * ⟪u0, g_k⟫_ℝ := by
-    have hv_eq : v = (-((1 + η * m) / (1 + a)) • u + ((1 - a) / (1 + a)) • u0) + η • g_k := rfl
+    have hv_eq : v = (-((1 + η * m) / (1 + a)) • u + ((1 - a) / (1 + a)) • u0) + η • g_k := by rfl
     rw [hv_eq, norm_add_sq_real, norm_add_sq_real, norm_smul, norm_smul, norm_smul,
       Real.norm_eq_abs, Real.norm_eq_abs, Real.norm_of_nonneg hη.le, mul_pow, mul_pow, mul_pow,
       sq_abs, sq_abs, inner_add_left, real_inner_smul_left, real_inner_smul_left,
@@ -290,14 +292,14 @@ theorem nam_dissipativity_identity {m L η : ℝ} (hm : 0 < m) (hη : 0 < η) (_
     linear_combination (2 * (1 - a) ^ 3 * (1 + a)) * hm_eq
   rw [htau_eq]
   have hm_sub : m = a ^ 2 / η := by rw [ha_sq, mul_div_cancel_left₀ m hη0]
-  have hβ_def : β = (1 - a) / (1 + a) := rfl
-  have hρ2_def : ρ2 = 1 - a := rfl
+  have hβ_def : β = (1 - a) / (1 + a) := by rfl
+  have hρ2_def : ρ2 = 1 - a := by rfl
   rw [hβ_def, hρ2_def, ← ha_sq, hm_sub]
   field_simp [hη0, h1pa]
   ring
 
-/-- Pointwise one-step NAM potential inequality combining IQCs (3.8)–(3.10) with the exact
-dissipativity identity (eq. (3.11)). -/
+/-- Pointwise one-step NAM potential inequality combining IQCs (3.7)–(3.11) with the exact
+dissipativity identity (Eq. (3.12)). -/
 theorem nam_one_step_pointwise {m L η : ℝ} {f : E → ℝ} {g : E → E} {x_star : E}
     (hf : StrongConvexOn univ m f) (hsmooth : HasLipschitzGrad L f g)
     (hm : 0 < m) (hη : 0 < η) (hηm : η * m ≤ 1) (y y_prev e_k : E) :
@@ -459,7 +461,7 @@ private lemma integrable_namPotential_of_memLp [IsFiniteMeasure μ] {m L η : �
   have hstate_mem : MemLp (fun s ↦ namState m η x_star (y s) (y_prev s)) 2 μ := by
     have heq : (fun s ↦ namState m η x_star (y s) (y_prev s)) =
         fun s ↦ Real.sqrt (1 / (2 * η)) • (y s - x_star) +
-          (Real.sqrt (m / 2) - Real.sqrt (1 / (2 * η))) • (y_prev s - x_star) := rfl
+          (Real.sqrt (m / 2) - Real.sqrt (1 / (2 * η))) • (y_prev s - x_star) := by rfl
     rw [heq]
     exact ((hy_mem.sub (memLp_const x_star)).const_smul _).add
       ((hyp_mem.sub (memLp_const x_star)).const_smul _)
@@ -485,9 +487,10 @@ private lemma integrable_namPotential_of_memLp [IsFiniteMeasure μ] {m L η : �
     constructor <;> linarith [(abs_le.mp hcs).1, (abs_le.mp hcs).2]
   exact hnsq_int.add hf_int
 
-/-- **Theorem 3.1 (`\label{thm:nam}`, eq. (3.5))**: expected potential recursion for Nesterov's
-Accelerated Method under the multiplicative-plus-additive growth condition (`Definition 1.1`) for
-all `0 < η ≤ 1 / m` and all `k ≥ 1`. -/
+/-- **Theorem 3.1 (`Eq. (3.3)`, `main.tex` lines 418–440)**: expected potential recursion for
+Nesterov's Accelerated Method under the
+multiplicative-plus-additive growth condition (`Definition 1.1`) for all `0 < η ≤ 1 / m` and all
+`k ≥ 1`. -/
 theorem nam_expected_potential_step_le [IsFiniteMeasure μ] {𝒢 : Filtration ℕ m0}
     {m L η δ σ_sq : ℝ} {f : E → ℝ} {g : E → E} {x_star : E}
     {x y : ℕ → Ω → E} {ε : ℕ → E → Ω → E}
@@ -887,7 +890,7 @@ theorem nam_cor_iterate_sq_le_nonasymptotic [IsFiniteMeasure μ] {𝒢 : Filtrat
     field_simp [h1mr.ne', h1mq.ne', h1mr3.ne']
   linarith
 
-/-- **Corollary 3.1 (`\label{cor:nam}`, Big-O Iterate Convergence for `q > 0`)**:
+/-- **Corollary 3.1 (`main.tex` lines 606–616, Big-O Iterate Convergence for `q > 0`)**:
 for `δ ∈ [0, 1)`, `0 < m ≤ L` with `(1 - δ) * m < (1 + δ) * L` (equivalently `q > 0`, which holds
 whenever `δ > 0` or `m < L`), there exists `C > 0` such that
 `∫ s, ‖y k s - x_star‖ ^ 2 ∂μ ≤ C * ((1 - √((1 - δ) / ((1 + δ) * (L / m)))) ^ k + σ_sq)`
@@ -955,7 +958,7 @@ theorem nam_cor_growth_rate [IsFiniteMeasure μ] {𝒢 : Filtration ℕ m0}
     dsimp only [η, q, r, V1, v_noise] at hna hq_pow h1 h2 ⊢
     linarith
 
-/-- **Corollary 3.1 (`\label{cor:nam}`, All `0 < m ≤ L` with Standard First-Step Initialization)**:
+/-- **Corollary 3.1 (`main.tex` lines 606–616, All `0 < m ≤ L`, Standard Init)**:
 when initialized from `y 0` via `x 0 = y 0` and `y 1 = y 0 - η • (g (y 0) + ε 0 (y 0))`, the
 iterate bound `∃ C > 0, ∀ k : ℕ, ∫ ‖y k - x_star‖ ^ 2 ≤ C * (q ^ k + σ_sq)` holds for EVERY
 `0 < m ≤ L` and EVERY `δ ∈ [0, 1)`, including the degenerate case `m = L, δ = 0` (`q = 0`). -/

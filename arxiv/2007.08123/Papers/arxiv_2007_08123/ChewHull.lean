@@ -22,8 +22,8 @@ import Mathlib.Tactic.Ring
 
 Implements Paul Chew's (1990) randomized incremental construction of the 3D lifted lower hull
 (dual to the maximization diagram of a maximal chain `R` in `x`-sorted order), together with
-the reverse doubly-linked-list deletion schedule from Eppstein's proof of Lemma 7 (`lem:linmax`,
-`main.tex:188-194`) and an exact permutation-average backward analysis over
+the reverse doubly-linked-list deletion schedule from Eppstein's proof of Lemma 7
+(`main.tex:188-194`) and an exact permutation-average backward analysis over
 `Equiv.Perm (Fin R.size)`.
 
 ## Main definitions

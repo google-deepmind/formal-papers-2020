@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Konstantin Osetrin, Evgeny Osetrin, Altair
    Filippov, "Exact models of pure radiation in R2 gravity for spatially homogeneous wave-like
-   Shapovalov spacetimes type II", arXiv:2012.08470, https://arxiv.org/abs/2012.08470v1, DOI:
+   Shapovalov spacetimes type II", arXiv:2012.08470, https://arxiv.org/abs/2012.08470v2, DOI:
    https://doi.org/10.1063/5.0054684. Original paper copyright (c) 2021 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical

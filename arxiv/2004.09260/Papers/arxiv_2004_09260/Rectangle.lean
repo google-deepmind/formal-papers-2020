@@ -581,9 +581,9 @@ private theorem height_eq_rodHeight_of_antipodal (T : RigidTable) {g : ℂ → �
 
 /-! ### 3. Theorem 5.1 (Stabilization of Rectangular Tables) -/
 
-/-- **Theorem 5.1** (`wobbly28.tex`, lines 719–724; Baritompa, Löwen, Polster & Ross):
-every rectangular cyclic table satisfying Equation (4.3) (`T.SmallL L`) can be stabilized by
-rotation on any `L`-Lipschitz terrain `g`. -/
+/-- **Theorem 5.1** (`wobbly28.tex`, lines 719–724; Baritompa, Löwen, Polster & Ross): every
+rectangular cyclic table satisfying Equation (4.3) (`T.SmallL L`) can be stabilized by rotation on
+any `L`-Lipschitz terrain `g`. -/
 theorem RigidTable.IsRectangle.canBeStabilized {T : RigidTable} (hR : T.IsRectangle)
     {g : ℂ → ℝ} {L : NNReal} (hg : LipschitzWith L g) (hL : T.SmallL L) :
     T.CanBeStabilized g := by

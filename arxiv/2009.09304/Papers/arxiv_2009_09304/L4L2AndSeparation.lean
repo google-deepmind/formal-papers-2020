@@ -63,7 +63,7 @@ predictors* (`arXiv:2009.09304v2`, *Bernoulli* 29(1), 2023) in Lean 4 under stan
   `constrainedERM_excess_risk_le_of_l4_l2`, `l4_l2_multiplier_nonvacuity_fin2`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -753,6 +753,7 @@ theorem constrainedERM_excess_risk_le_of_l4_l2 {d n : ℕ}
       ∫ z, ⟪ω, z.1⟫_ℝ ^ 4 ∂P ≤ c * (∫ z, ⟪ω, z.1⟫_ℝ ^ 2 ∂P) ^ 2)
     (hn_large : (2048 * c + 4096 * c * Real.log (16384 * c)) * (d : ℝ) ≤ (n : ℝ))
     {ωHat : (Fin n → EuclideanSpace ℝ (Fin d) × ℝ) → EuclideanSpace ℝ (Fin d)}
+    (hmeas : AEMeasurable ωHat (Measure.pi fun _ : Fin n ↦ P))
     (hERM : ∀ᵐ s ∂(Measure.pi fun _ : Fin n ↦ P),
       IsConstrainedERM (sampleCovariates s) (sampleResponses s) b (ωHat s)) :
     (∫ s, risk P (ωHat s) ∂(Measure.pi fun _ : Fin n ↦ P)) - risk P ωStar ≤
@@ -760,7 +761,7 @@ theorem constrainedERM_excess_risk_le_of_l4_l2 {d n : ℕ}
         19224 * (r ^ 2 * b ^ 2 / (n : ℝ)) +
         42000000 * (r ^ 2 * b ^ 2 * Real.log (2 * (min n d : ℝ)) / (n : ℝ)) := by
   have hmain := thm_main_repaired_explicit hn hd hb hr_pos zero_lt_one hOpt hrm.1
-    hrm.2.hasSquareIntegrableResponse hERM
+    hrm.2.hasSquareIntegrableResponse hmeas hERM
   have hmult := multiplierTerm_le_of_fourthMoment_l4_l2 hb.le hrm hOpt hSigma hc
     (by positivity : 0 < (1 : ℝ) * r ^ 2) hξ_l4 hl4l2 hn_large hn
   have hreg : (1 : ℝ) * r ^ 2 * b ^ 2 / (n : ℝ) = r ^ 2 * b ^ 2 / (n : ℝ) := by ring
@@ -877,9 +878,337 @@ theorem l4_l2_multiplier_nonvacuity_fin2 :
 
 /-! ### 2. Unified Proper-versus-Improper Statistical Separation (Informal Main Theorem) -/
 
+private def padZero {d' d : ℕ} (_hdd' : d' ≤ d)
+    (x : EuclideanSpace ℝ (Fin d')) : EuclideanSpace ℝ (Fin d) :=
+  WithLp.toLp 2 fun j : Fin d ↦ if hj : j.1 < d' then x.ofLp ⟨j.1, hj⟩ else 0
+
+private def projPrefix {d' d : ℕ} (hdd' : d' ≤ d)
+    (ω : EuclideanSpace ℝ (Fin d)) : EuclideanSpace ℝ (Fin d') :=
+  WithLp.toLp 2 fun i : Fin d' ↦ ω.ofLp (Fin.castLE hdd' i)
+
+private lemma projPrefix_padZero {d' d : ℕ} (hdd' : d' ≤ d)
+    (x : EuclideanSpace ℝ (Fin d')) :
+    projPrefix hdd' (padZero hdd' x) = x := by
+  ext i; simp [projPrefix, padZero]
+
+private lemma inner_padZero {d' d : ℕ} (hdd' : d' ≤ d)
+    (ω : EuclideanSpace ℝ (Fin d)) (x : EuclideanSpace ℝ (Fin d')) :
+    ⟪ω, padZero hdd' x⟫_ℝ = ⟪projPrefix hdd' ω, x⟫_ℝ := by
+  rw [PiLp.inner_apply, PiLp.inner_apply]
+  have hsplit : (∑ j : Fin d, (padZero hdd' x).ofLp j * ω.ofLp j) =
+      ∑ j ∈ Finset.univ.filter (fun j : Fin d ↦ j.1 < d'),
+        (padZero hdd' x).ofLp j * ω.ofLp j := by
+    rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (fun j : Fin d ↦ j.1 < d')]
+    have hzero : (∑ j ∈ Finset.univ.filter (fun j : Fin d ↦ ¬ j.1 < d'),
+        (padZero hdd' x).ofLp j * ω.ofLp j) = 0 := by
+      refine Finset.sum_eq_zero fun j hj ↦ ?_
+      have hnot : ¬ j.1 < d' := (Finset.mem_filter.mp hj).2
+      simp [padZero, hnot]
+    rw [hzero, add_zero]
+  change (∑ j : Fin d, (padZero hdd' x).ofLp j * ω.ofLp j) =
+    ∑ i : Fin d', x.ofLp i * (projPrefix hdd' ω).ofLp i
+  rw [hsplit]
+  symm
+  refine Finset.sum_bij (fun i _ ↦ Fin.castLE hdd' i) ?_ ?_ ?_ ?_
+  · intro i _; exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, i.2⟩
+  · intro i₁ _ i₂ _ h; exact Fin.castLE_injective hdd' h
+  · intro j hj
+    have hjlt : j.1 < d' := (Finset.mem_filter.mp hj).2
+    exact ⟨⟨j.1, hjlt⟩, Finset.mem_univ _, Fin.ext rfl⟩
+  · intro i _
+    simp [padZero, projPrefix, i.2]
+
+private lemma norm_padZero {d' d : ℕ} (hdd' : d' ≤ d)
+    (x : EuclideanSpace ℝ (Fin d')) : ‖padZero hdd' x‖ = ‖x‖ := by
+  have hsq : ‖padZero hdd' x‖ ^ 2 = ‖x‖ ^ 2 := by
+    rw [← real_inner_self_eq_norm_sq, inner_padZero, projPrefix_padZero,
+      real_inner_self_eq_norm_sq]
+  nlinarith [norm_nonneg (padZero hdd' x), norm_nonneg x]
+
+private lemma norm_projPrefix_le {d' d : ℕ} (hdd' : d' ≤ d)
+    (ω : EuclideanSpace ℝ (Fin d)) : ‖projPrefix hdd' ω‖ ≤ ‖ω‖ := by
+  have hsq : ‖projPrefix hdd' ω‖ ^ 2 ≤ ‖ω‖ ^ 2 := by
+    rw [PiLp.norm_sq_eq_of_L2, PiLp.norm_sq_eq_of_L2]
+    have hmap : ∑ i : Fin d', ‖(projPrefix hdd' ω).ofLp i‖ ^ 2 =
+        ∑ j ∈ Finset.univ.map (Fin.castLEEmb hdd'), ‖ω.ofLp j‖ ^ 2 := by
+      rw [Finset.sum_map]
+      rfl
+    rw [hmap]
+    exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
+      fun _ _ _ ↦ sq_nonneg _
+  nlinarith [norm_nonneg (projPrefix hdd' ω), norm_nonneg ω]
+
+private lemma continuous_padZero {d' d : ℕ} (hdd' : d' ≤ d) :
+    Continuous (padZero hdd') := by
+  let L : EuclideanSpace ℝ (Fin d') →ₗ[ℝ] EuclideanSpace ℝ (Fin d) :=
+    { toFun := padZero hdd'
+      map_add' := fun x y ↦ by
+        ext j; by_cases hj : j.1 < d' <;> simp [padZero, hj]
+      map_smul' := fun c x ↦ by
+        ext j; by_cases hj : j.1 < d' <;> simp [padZero, hj] }
+  exact L.continuous_of_finiteDimensional
+
+private lemma exists_bounded_law_erm_suboptimality_gap_all_dim :
+    ∃ (d₀ : ℕ) (c_b C_n c_risk : ℝ),
+      0 < c_b ∧ 0 < C_n ∧ 0 < c_risk ∧
+      ∀ (d : ℕ), d₀ ≤ d →
+        ∃ P : Measure (EuclideanSpace ℝ (Fin d) × ℝ),
+          P Set.univ = 1 ∧ IsBoundedRegressionLaw P 1 1 ∧
+          ∀ (n : ℕ) (b C_b : ℝ),
+            c_b * Real.sqrt (d : ℝ) ≤ b → b ≤ C_b * Real.sqrt (d : ℝ) →
+            C_n * (d : ℝ) ^ 3 * Real.log (d : ℝ) ≤ (n : ℝ) →
+            ∀ (ωHat : (Fin n → EuclideanSpace ℝ (Fin d) × ℝ) → EuclideanSpace ℝ (Fin d)),
+              (∀ s, IsConstrainedERM (sampleCovariates s) (sampleResponses s) b (ωHat s)) →
+              c_risk * ((d : ℝ) ^ (3 / 2 : ℝ) / (n : ℝ)) ≤
+                  (∫ s, risk P (ωHat s) ∂Measure.pi fun _ : Fin n ↦ P) -
+                    constrainedMinRisk P b ∧
+                (c_risk / (1 + C_b ^ 2)) * Real.sqrt (d : ℝ) *
+                    (((d : ℝ) * 1 ^ 2) / (n : ℝ) + (1 ^ 2 * b ^ 2) / (n : ℝ)) ≤
+                  (∫ s, risk P (ωHat s) ∂Measure.pi fun _ : Fin n ↦ P) -
+                    constrainedMinRisk P b := by
+  classical
+  refine ⟨256, 17, 256, 1 / 71663616, by norm_num, by norm_num, by norm_num, ?_⟩
+  intro d hd256
+  let k : ℕ := Nat.sqrt d
+  let d' : ℕ := k * k
+  have hk16 : 16 ≤ k := by
+    have h16 : 16 * 16 ≤ d := by omega
+    exact Nat.le_sqrt.mpr h16
+  have hd'_sq : IsSquare d' := ⟨k, rfl⟩
+  have hd'256 : 256 ≤ d' := by
+    dsimp [d']
+    nlinarith
+  have hdd' : d' ≤ d := Nat.sqrt_le d
+  have hd_lt_4d' : d ≤ 4 * d' := by
+    have hlt : d < (k + 1) * (k + 1) := Nat.lt_succ_sqrt d
+    have hle : (k + 1) * (k + 1) ≤ 4 * (k * k) := by nlinarith
+    exact le_of_lt (lt_of_lt_of_le hlt hle)
+  let φ : EuclideanSpace ℝ (Fin d') × ℝ → EuclideanSpace ℝ (Fin d) × ℝ :=
+    fun z ↦ (padZero hdd' z.1, z.2)
+  have hφ_cont : Continuous φ :=
+    ((continuous_padZero hdd').comp continuous_fst).prodMk continuous_snd
+  have hφ_meas : Measurable φ := hφ_cont.measurable
+  let P : Measure (EuclideanSpace ℝ (Fin d) × ℝ) := (badDistMeasure d').map φ
+  have hP_prob : IsProbabilityMeasure P :=
+    ⟨by rw [Measure.map_apply hφ_meas MeasurableSet.univ, Set.preimage_univ, measure_univ]⟩
+  have hP_univ : P Set.univ = 1 := measure_univ
+  have hP_bdd : IsBoundedRegressionLaw P 1 1 := by
+    refine ⟨⟨by norm_num, ?_⟩, ⟨by norm_num, ?_⟩⟩
+    · have hae : ∀ᵐ z ∂badDistMeasure d', ‖(φ z).1‖ ≤ 1 := by
+        filter_upwards [ae_badDistMeasure_norm_le_one hd'_sq] with z hz
+        simpa [φ, norm_padZero] using hz.1
+      exact (ae_map_iff hφ_meas.aemeasurable
+        (measurableSet_le (measurable_norm.comp measurable_fst) measurable_const)).mpr hae
+    · have hae : ∀ᵐ z ∂badDistMeasure d', |(φ z).2| ≤ 1 := by
+        filter_upwards [ae_badDistMeasure_norm_le_one hd'_sq] with z hz
+        simpa [φ] using hz.2
+      exact (ae_map_iff hφ_meas.aemeasurable
+        (measurableSet_le (continuous_abs.measurable.comp measurable_snd)
+          measurable_const)).mpr hae
+  have hrisk_eq : ∀ ω : EuclideanSpace ℝ (Fin d),
+      risk P ω = risk (badDistMeasure d') (projPrefix hdd' ω) := by
+    intro ω
+    rw [risk_def, risk_def]
+    have hint_g : AEStronglyMeasurable (fun z : EuclideanSpace ℝ (Fin d) × ℝ ↦
+        (z.2 - ⟪ω, z.1⟫_ℝ) ^ 2) P :=
+      ((continuous_snd.sub
+        (continuous_const.inner continuous_fst)).pow 2).measurable.aestronglyMeasurable
+    rw [integral_map hφ_meas.aemeasurable hint_g]
+    refine integral_congr_ae (ae_of_all _ fun z ↦ ?_)
+    dsimp [φ]
+    rw [inner_padZero]
+  refine ⟨P, hP_univ, hP_bdd, fun n b C_b hb_lo hb_hi hn ωHat hERM ↦ ?_⟩
+  have hmin_eq : constrainedMinRisk P b = constrainedMinRisk (badDistMeasure d') b := by
+    rw [constrainedMinRisk_def, constrainedMinRisk_def]
+    refine le_antisymm ?_ ?_
+    · refine le_csInf ?_ ?_
+      · exact ⟨risk (badDistMeasure d') 0, 0,
+          zero_mem_ballConstraint (le_trans (by positivity) hb_lo), rfl⟩
+      · rintro _ ⟨u, hu, rfl⟩
+        have hu' : padZero hdd' u ∈ ballConstraint d b := by
+          rw [mem_ballConstraint_iff, norm_padZero]
+          exact mem_ballConstraint_iff.mp hu
+        have hle := constrainedMinRisk_le_risk P hu'
+        rw [constrainedMinRisk_def, hrisk_eq, projPrefix_padZero] at hle
+        exact hle
+    · refine le_csInf ?_ ?_
+      · exact ⟨risk P 0, 0, zero_mem_ballConstraint (le_trans (by positivity) hb_lo), rfl⟩
+      · rintro _ ⟨ω, hω, rfl⟩
+        have hω' : projPrefix hdd' ω ∈ ballConstraint d' b :=
+          mem_ballConstraint_iff.mpr ((norm_projPrefix_le hdd' ω).trans
+            (mem_ballConstraint_iff.mp hω))
+        rw [hrisk_eq, ← constrainedMinRisk_def]
+        exact constrainedMinRisk_le_risk (badDistMeasure d') hω'
+  let liftSample : (Fin n → EuclideanSpace ℝ (Fin d') × ℝ) →
+      (Fin n → EuclideanSpace ℝ (Fin d) × ℝ) := fun s₀ i ↦ φ (s₀ i)
+  let ωHat' : (Fin n → EuclideanSpace ℝ (Fin d') × ℝ) → EuclideanSpace ℝ (Fin d') :=
+    fun s₀ ↦ projPrefix hdd' (ωHat (liftSample s₀))
+  have hERM' : ∀ s₀,
+      IsConstrainedERM (sampleCovariates s₀) (sampleResponses s₀) b (ωHat' s₀) := by
+    intro s₀
+    have hs := hERM (liftSample s₀)
+    refine ⟨mem_ballConstraint_iff.mpr ((norm_projPrefix_le hdd' _).trans
+      (mem_ballConstraint_iff.mp hs.1)), fun u hu ↦ ?_⟩
+    have hu' : padZero hdd' u ∈ ballConstraint d b := by
+      rw [mem_ballConstraint_iff, norm_padZero]
+      exact mem_ballConstraint_iff.mp hu
+    have hloss1 : empiricalSumSqLoss (sampleCovariates s₀) (sampleResponses s₀) (ωHat' s₀) =
+        empiricalSumSqLoss (sampleCovariates (liftSample s₀))
+          (sampleResponses (liftSample s₀)) (ωHat (liftSample s₀)) := by
+      rw [empiricalSumSqLoss_def, empiricalSumSqLoss_def]
+      simp only [sampleCovariates_apply, sampleResponses_apply, liftSample, φ, ωHat']
+      refine Finset.sum_congr rfl fun i _ ↦ ?_
+      rw [inner_padZero]
+    have hloss2 : empiricalSumSqLoss (sampleCovariates s₀) (sampleResponses s₀) u =
+        empiricalSumSqLoss (sampleCovariates (liftSample s₀))
+          (sampleResponses (liftSample s₀)) (padZero hdd' u) := by
+      rw [empiricalSumSqLoss_def, empiricalSumSqLoss_def]
+      simp only [sampleCovariates_apply, sampleResponses_apply, liftSample, φ]
+      refine Finset.sum_congr rfl fun i _ ↦ ?_
+      rw [inner_padZero, projPrefix_padZero]
+    rw [hloss1, hloss2]
+    exact hs.2 (padZero hdd' u) hu'
+  have hF_supp : ∃ Fn : Finset (Fin n → EuclideanSpace ℝ (Fin d') × ℝ),
+      ∀ᵐ s₀ ∂Measure.pi (fun _ : Fin n ↦ badDistMeasure d'), s₀ ∈ (Fn : Set _) := by
+    let F : Finset (EuclideanSpace ℝ (Fin d') × ℝ) := (finite_badDistSupport d').toFinset
+    let Fn : Finset (Fin n → EuclideanSpace ℝ (Fin d') × ℝ) :=
+      Fintype.piFinset fun _ : Fin n ↦ F
+    refine ⟨Fn, ?_⟩
+    have hall : ∀ i : Fin n, ∀ᵐ s₀ ∂Measure.pi (fun _ : Fin n ↦ badDistMeasure d'),
+        s₀ i ∈ badDistSupport d' := fun i ↦
+      (MeasureTheory.measurePreserving_eval
+        (fun _ : Fin n ↦ badDistMeasure d') i).quasiMeasurePreserving.ae (ae_mem_badDistSupport d')
+    filter_upwards [eventually_all.mpr hall] with s₀ hs₀
+    exact Finset.mem_coe.mpr
+      (Fintype.mem_piFinset.mpr fun i ↦ (finite_badDistSupport d').mem_toFinset.mpr (hs₀ i))
+  obtain ⟨Fn, hae_Fn⟩ := hF_supp
+  let Fn_d : Finset (Fin n → EuclideanSpace ℝ (Fin d) × ℝ) := Fn.image liftSample
+  have hpi_map : (Measure.pi fun _ : Fin n ↦ P) =
+      (Measure.pi fun _ : Fin n ↦ badDistMeasure d').map liftSample := by
+    have hmp : MeasurePreserving liftSample (Measure.pi fun _ : Fin n ↦ badDistMeasure d')
+        (Measure.pi fun _ : Fin n ↦ P) :=
+      measurePreserving_pi (fun _ ↦ badDistMeasure d') (fun _ ↦ P)
+        (fun _ ↦ ⟨hφ_meas, rfl⟩)
+    exact hmp.map_eq.symm
+  have hlift_meas : Measurable liftSample :=
+    measurable_pi_iff.mpr fun i ↦ hφ_meas.comp (measurable_pi_apply i)
+  have hae_Fn_d : ∀ᵐ s ∂Measure.pi (fun _ : Fin n ↦ P), s ∈ (Fn_d : Set _) := by
+    rw [hpi_map]
+    exact (ae_map_iff hlift_meas.aemeasurable Fn_d.finite_toSet.measurableSet).mpr
+      (hae_Fn.mono fun s₀ hs₀ ↦ Finset.mem_coe.mpr (Finset.mem_image.mpr ⟨s₀, hs₀, rfl⟩))
+  let g : (Fin n → EuclideanSpace ℝ (Fin d) × ℝ) → ℝ := fun s ↦ risk P (ωHat s)
+  let g_meas : (Fin n → EuclideanSpace ℝ (Fin d) × ℝ) → ℝ :=
+    fun s ↦ ∑ s₁ ∈ Fn_d, ({s₁} : Set (Fin n → EuclideanSpace ℝ (Fin d) × ℝ)).indicator
+      (fun _ ↦ g s₁) s
+  have hg_meas : Measurable g_meas := by
+    refine Finset.measurable_sum Fn_d fun s₁ _ ↦ ?_
+    exact measurable_const.indicator (measurableSet_singleton s₁)
+  have hae_g : ∀ᵐ s ∂Measure.pi (fun _ : Fin n ↦ P), g s = g_meas s := by
+    filter_upwards [hae_Fn_d] with s hs
+    simp only [g_meas]
+    symm
+    rw [Finset.sum_eq_single s]
+    · exact Set.indicator_of_mem (Set.mem_singleton s) _
+    · intro s₁ _ hne
+      exact Set.indicator_of_notMem (mt Set.mem_singleton_iff.mp hne.symm) _
+    · intro hnot
+      exact absurd (Finset.mem_coe.mp hs) hnot
+  have hae_g_comp : ∀ᵐ s₀ ∂Measure.pi (fun _ : Fin n ↦ badDistMeasure d'),
+      g (liftSample s₀) = g_meas (liftSample s₀) := by
+    filter_upwards [hae_Fn] with s₀ hs₀
+    have hs1 : liftSample s₀ ∈ Fn_d := Finset.mem_image.mpr ⟨s₀, hs₀, rfl⟩
+    simp only [g_meas]
+    symm
+    rw [Finset.sum_eq_single (liftSample s₀)]
+    · exact Set.indicator_of_mem (Set.mem_singleton _) _
+    · intro s₁ _ hne
+      exact Set.indicator_of_notMem (mt Set.mem_singleton_iff.mp hne.symm) _
+    · intro hnot
+      exact absurd hs1 hnot
+  have hint_eq : (∫ s, risk P (ωHat s) ∂Measure.pi fun _ : Fin n ↦ P) =
+      ∫ s₀, risk (badDistMeasure d') (ωHat' s₀) ∂Measure.pi fun _ : Fin n ↦ badDistMeasure d' := by
+    calc (∫ s, g s ∂Measure.pi fun _ : Fin n ↦ P)
+        = ∫ s, g_meas s ∂Measure.pi fun _ : Fin n ↦ P := integral_congr_ae hae_g
+      _ = ∫ s₀, g_meas (liftSample s₀) ∂Measure.pi fun _ : Fin n ↦ badDistMeasure d' := by
+          rw [hpi_map, integral_map hlift_meas.aemeasurable hg_meas.aestronglyMeasurable]
+      _ = ∫ s₀, g (liftSample s₀) ∂Measure.pi fun _ : Fin n ↦ badDistMeasure d' :=
+          integral_congr_ae (hae_g_comp.mono fun _ h ↦ h.symm)
+      _ = ∫ s₀, risk (badDistMeasure d') (ωHat' s₀)
+            ∂Measure.pi fun _ : Fin n ↦ badDistMeasure d' := by
+          refine integral_congr_ae (ae_of_all _ fun s₀ ↦ ?_)
+          exact hrisk_eq (ωHat (liftSample s₀))
+  have hd'_pos : (0 : ℝ) < (d' : ℝ) := by exact_mod_cast (by omega : 0 < d')
+  have hd_pos : (0 : ℝ) < (d : ℝ) := by exact_mod_cast (by omega : 0 < d)
+  have hd'_le_d : (d' : ℝ) ≤ (d : ℝ) := by exact_mod_cast hdd'
+  have hb_lo' : 17 * Real.sqrt (d' : ℝ) ≤ b :=
+    le_trans (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hd'_le_d) (by norm_num)) hb_lo
+  have hlog_le : Real.log (d' : ℝ) ≤ Real.log (d : ℝ) :=
+    Real.log_le_log hd'_pos hd'_le_d
+  have hlog_nn : 0 ≤ Real.log (d' : ℝ) :=
+    Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ d'))
+  have hn' : 256 * (d' : ℝ) ^ 3 * Real.log (d' : ℝ) ≤ (n : ℝ) := by
+    have hpow : (d' : ℝ) ^ 3 ≤ (d : ℝ) ^ 3 := pow_le_pow_left₀ hd'_pos.le hd'_le_d 3
+    have hmul : 256 * (d' : ℝ) ^ 3 * Real.log (d' : ℝ) ≤
+        256 * (d : ℝ) ^ 3 * Real.log (d : ℝ) :=
+      mul_le_mul (mul_le_mul_of_nonneg_left hpow (by norm_num)) hlog_le hlog_nn (by positivity)
+    exact hmul.trans hn
+  have hlower := erm_suboptimality_lower_bound_constrainedMinRisk hd'_sq hd'256 hb_lo' hn' hERM'
+  have hd_le_4d' : (d : ℝ) ≤ 4 * (d' : ℝ) := by exact_mod_cast hd_lt_4d'
+  have hrpow_le : (d : ℝ) ^ (3 / 2 : ℝ) ≤ 8 * (d' : ℝ) ^ (3 / 2 : ℝ) := by
+    calc (d : ℝ) ^ (3 / 2 : ℝ) ≤ (4 * (d' : ℝ)) ^ (3 / 2 : ℝ) :=
+          Real.rpow_le_rpow hd_pos.le hd_le_4d' (by norm_num)
+      _ = (4 : ℝ) ^ (3 / 2 : ℝ) * (d' : ℝ) ^ (3 / 2 : ℝ) :=
+          Real.mul_rpow (by norm_num) hd'_pos.le
+      _ = 8 * (d' : ℝ) ^ (3 / 2 : ℝ) := by
+          have h4 : (4 : ℝ) ^ (3 / 2 : ℝ) = 8 := by
+            rw [show (4 : ℝ) = 2 ^ 2 by norm_num, ← Real.rpow_natCast,
+              ← Real.rpow_mul (by norm_num)]
+            norm_num
+          rw [h4]
+  have hn_pos : (0 : ℝ) < (n : ℝ) := by
+    have hlog1 : (0 : ℝ) < Real.log (d : ℝ) := Real.log_pos (by exact_mod_cast (by omega : 1 < d))
+    exact lt_of_lt_of_le (by positivity) hn
+  have hmain : (1 / 71663616 : ℝ) * ((d : ℝ) ^ (3 / 2 : ℝ) / (n : ℝ)) ≤
+      (∫ s, risk P (ωHat s) ∂Measure.pi fun _ : Fin n ↦ P) - constrainedMinRisk P b := by
+    rw [hint_eq, hmin_eq]
+    have hstep : (1 / 71663616 : ℝ) * ((d : ℝ) ^ (3 / 2 : ℝ) / (n : ℝ)) ≤
+        (1 / 8957952 : ℝ) * ((d' : ℝ) ^ (3 / 2 : ℝ) / (n : ℝ)) := by
+      have hdiv : (d : ℝ) ^ (3 / 2 : ℝ) / (n : ℝ) ≤ 8 * ((d' : ℝ) ^ (3 / 2 : ℝ) / (n : ℝ)) := by
+        rw [mul_div_assoc']
+        exact div_le_div_of_nonneg_right hrpow_le hn_pos.le
+      linarith
+    exact hstep.trans hlower
+  refine ⟨hmain, ?_⟩
+  have hsqrt_pos : 0 < Real.sqrt (d : ℝ) := Real.sqrt_pos.mpr hd_pos
+  have hb_nn : 0 ≤ b := le_trans (by positivity) hb_lo
+  have hCb_nn : 0 ≤ C_b := by
+    have h1 : 0 ≤ C_b * Real.sqrt (d : ℝ) := le_trans (by positivity) (hb_lo.trans hb_hi)
+    nlinarith
+  have hb_sq_le : b ^ 2 ≤ C_b ^ 2 * (d : ℝ) := by
+    calc b ^ 2 ≤ (C_b * Real.sqrt (d : ℝ)) ^ 2 := pow_le_pow_left₀ hb_nn hb_hi 2
+      _ = C_b ^ 2 * (d : ℝ) := by rw [mul_pow, Real.sq_sqrt hd_pos.le]
+  have hshamir_le : ((d : ℝ) * 1 ^ 2) / (n : ℝ) + (1 ^ 2 * b ^ 2) / (n : ℝ) ≤
+      (1 + C_b ^ 2) * ((d : ℝ) / (n : ℝ)) := by
+    rw [one_pow, mul_one, one_mul, ← add_div, mul_div_assoc']
+    exact div_le_div_of_nonneg_right (by linarith) hn_pos.le
+  have h1Cb_pos : 0 < 1 + C_b ^ 2 := by positivity
+  refine le_trans ?_ hmain
+  have h3 : (d : ℝ) ^ (3 / 2 : ℝ) = (d : ℝ) * Real.sqrt (d : ℝ) := by
+    have := Real.sqrt_eq_rpow (d : ℝ)
+    calc (d : ℝ) ^ (3 / 2 : ℝ) = (d : ℝ) ^ ((1 : ℝ) + (1 / 2 : ℝ)) := by norm_num
+      _ = (d : ℝ) ^ (1 : ℝ) * (d : ℝ) ^ (1 / 2 : ℝ) := Real.rpow_add hd_pos _ _
+      _ = (d : ℝ) * Real.sqrt (d : ℝ) := by rw [Real.rpow_one, ← Real.sqrt_eq_rpow]
+  calc ((1 / 71663616 : ℝ) / (1 + C_b ^ 2)) * Real.sqrt (d : ℝ) *
+          (((d : ℝ) * 1 ^ 2) / (n : ℝ) + (1 ^ 2 * b ^ 2) / (n : ℝ))
+      ≤ ((1 / 71663616 : ℝ) / (1 + C_b ^ 2)) * Real.sqrt (d : ℝ) *
+          ((1 + C_b ^ 2) * ((d : ℝ) / (n : ℝ))) :=
+        mul_le_mul_of_nonneg_left hshamir_le (by positivity)
+    _ = (1 / 71663616 : ℝ) * ((d : ℝ) ^ (3 / 2 : ℝ) / (n : ℝ)) := by
+        rw [h3]; field_simp [h1Cb_pos.ne', hn_pos.ne']
+
 /-- **Proper-versus-Improper Statistical Separation**:
 1. (*Constrained least squares lower bound*): There exist absolute constants `d₀`, `c_b > 0`,
-   `C_n > 0`, and `c_risk > 0` such that for every integer square `d ≥ d₀`, there exists a
+   `C_n > 0`, and `c_risk > 0` such that for **every** dimension `d ≥ d₀`, there exists a
    probability law `P` on `ℝ^d × ℝ` with `‖X‖ ≤ 1` and `|Y| ≤ 1` `P`-a.s. (`r = 1, m = 1`) such
    that whenever `c_b √d ≤ b ≤ C_b √d` and `C_n d^3 log d ≤ n`, **every** constrained least
    squares estimator `ωHat` over `ballConstraint d b` satisfies
@@ -893,7 +1222,7 @@ theorem l4_l2_multiplier_nonvacuity_fin2 :
 theorem proper_vs_improper_separation :
     (∃ (d₀ : ℕ) (c_b C_n c_risk : ℝ),
       0 < c_b ∧ 0 < C_n ∧ 0 < c_risk ∧
-      ∀ (d : ℕ), IsSquare d → d₀ ≤ d →
+      ∀ (d : ℕ), d₀ ≤ d →
         ∃ P : Measure (EuclideanSpace ℝ (Fin d) × ℝ),
           P Set.univ = 1 ∧ IsBoundedRegressionLaw P 1 1 ∧
           ∀ (n : ℕ) (b C_b : ℝ),
@@ -914,7 +1243,7 @@ theorem proper_vs_improper_separation :
           predictorRisk P (modifiedVawPredictor (fun k ↦ (s k).1) (fun k ↦ (s k).2))
           ∂(Measure.pi fun _ : Fin n ↦ P)) - extUnconstrainedMinRisk P ≤
         2 * (d : ℝ) * m ^ 2 / (n : ℝ)) :=
-  ⟨exists_bounded_law_erm_suboptimality_gap,
+  ⟨exists_bounded_law_erm_suboptimality_gap_all_dim,
    fun _ _ _ _ _ hn hm ↦ modifiedVawPredictor_excess_extUnconstrainedMinRisk_le hn hm⟩
 
 /-- Specialization of `proper_vs_improper_separation` writing the Forster–Warmuth excess-risk bound
@@ -922,7 +1251,7 @@ directly against Bochner `unconstrainedMinRisk P` whenever `MemLp Prod.fst 2 P` 
 theorem proper_vs_improper_separation_of_memLp :
     (∃ (d₀ : ℕ) (c_b C_n c_risk : ℝ),
       0 < c_b ∧ 0 < C_n ∧ 0 < c_risk ∧
-      ∀ (d : ℕ), IsSquare d → d₀ ≤ d →
+      ∀ (d : ℕ), d₀ ≤ d →
         ∃ P : Measure (EuclideanSpace ℝ (Fin d) × ℝ),
           P Set.univ = 1 ∧ IsBoundedRegressionLaw P 1 1 ∧
           ∀ (n : ℕ) (b C_b : ℝ),
@@ -943,18 +1272,18 @@ theorem proper_vs_improper_separation_of_memLp :
           predictorRisk P (modifiedVawPredictor (fun k ↦ (s k).1) (fun k ↦ (s k).2))
           ∂(Measure.pi fun _ : Fin n ↦ P)) - unconstrainedMinRisk P ≤
         2 * (d : ℝ) * m ^ 2 / (n : ℝ)) :=
-  ⟨exists_bounded_law_erm_suboptimality_gap,
+  ⟨exists_bounded_law_erm_suboptimality_gap_all_dim,
    fun _ _ _ _ _ hn hX hm ↦ modifiedVawPredictor_excess_risk_le hn hX hm⟩
 
-/-- **Head-to-Head Separation on the Same Unfavorable Bounded Law**: on the exact bounded
-distribution `P` (`r = 1`, `m = 1`) from `exists_bounded_law_erm_suboptimality_gap`, constrained
-least squares incurs expected excess risk at least `(1 / 8957952) * d^{3/2} / n`, while
-`modifiedVawPredictor` simultaneously achieves expected excess risk at most `2 * d / n` even against
-the stronger unconstrained infimum `unconstrainedMinRisk P ≤ constrainedMinRisk P b`. -/
+/-- **Head-to-Head Separation on the Same Unfavorable Bounded Law**: for every dimension `d ≥ d₀`,
+there exists a bounded law `P` (`r = 1`, `m = 1`) on which every constrained least squares estimator
+incurs expected excess risk at least `(1 / 71663616) * d^{3/2} / n`, while `modifiedVawPredictor`
+simultaneously achieves expected excess risk at most `2 * d / n` even against the stronger
+unconstrained infimum `unconstrainedMinRisk P ≤ constrainedMinRisk P b`. -/
 theorem exists_head_to_head_erm_vs_vaw_gap :
     ∃ (d₀ : ℕ) (c_b C_n c_risk : ℝ),
       0 < c_b ∧ 0 < C_n ∧ 0 < c_risk ∧
-      ∀ (d : ℕ), IsSquare d → d₀ ≤ d →
+      ∀ (d : ℕ), d₀ ≤ d →
         ∃ P : Measure (EuclideanSpace ℝ (Fin d) × ℝ),
           IsProbabilityMeasure P ∧ IsBoundedRegressionLaw P 1 1 ∧
           ∀ (n : ℕ) (b : ℝ),
@@ -969,9 +1298,10 @@ theorem exists_head_to_head_erm_vs_vaw_gap :
                 predictorRisk P (modifiedVawPredictor (fun k ↦ (s k).1) (fun k ↦ (s k).2))
                 ∂(Measure.pi fun _ : Fin n ↦ P)) - unconstrainedMinRisk P ≤
               2 * (d : ℝ) / (n : ℝ) := by
-  obtain ⟨d₀, c_b, C_n, c_risk, hcb, hCn, hcr, hmain⟩ := exists_bounded_law_erm_suboptimality_gap
-  refine ⟨max d₀ 2, c_b, C_n, c_risk, hcb, hCn, hcr, fun d hd hd_max ↦ ?_⟩
-  obtain ⟨P, hP_univ, hPbdd, hP⟩ := hmain d hd ((le_max_left _ _).trans hd_max)
+  obtain ⟨d₀, c_b, C_n, c_risk, hcb, hCn, hcr, hmain⟩ :=
+    exists_bounded_law_erm_suboptimality_gap_all_dim
+  refine ⟨max d₀ 2, c_b, C_n, c_risk, hcb, hCn, hcr, fun d hd_max ↦ ?_⟩
+  obtain ⟨P, hP_univ, hPbdd, hP⟩ := hmain d ((le_max_left _ _).trans hd_max)
   have hP_prob : IsProbabilityMeasure P := ⟨hP_univ⟩
   have hd2 : (2 : ℝ) ≤ d := by exact_mod_cast (le_max_right d₀ 2).trans hd_max
   have hd_pos : (0 : ℝ) < d := by linarith

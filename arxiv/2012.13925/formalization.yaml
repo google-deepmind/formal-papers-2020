@@ -24,7 +24,8 @@ sources:
     year: 2020
     url: "https://arxiv.org/abs/2012.13925v1"
     source_category: "arxiv"
-    arxiv: "2012.13925v1"
+    arxiv: "2012.13925"
+    arxiv_version: "v1"
     doi: "10.1007/s10817-020-09584-7"
     language: "en"
     note: "arXiv open-access under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)."

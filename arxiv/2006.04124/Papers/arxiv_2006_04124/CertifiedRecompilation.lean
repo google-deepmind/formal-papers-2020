@@ -21,6 +21,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Papers.arxiv_2006_04124.CertifiedBinarySearch
 
 /-!
 # Certified Branching Proof Recompilation for Rational Polytopes
@@ -38,22 +39,26 @@ of Branching Proofs"* (`arXiv:2006.04124v1`) under standard Lean axioms:
   $K \subseteq 2^{4 L + 16 n} \mathbb{B}_1^n$ where $L = \langle C, d \rangle$, proved via
   `lp_max_ratBitSize_le` over sign vectors $y \in \{-1, 1\}^n$.
 - Sparse rational Farkas leaf certification (`exists_sparse_leaf_farkas`) and recursive tree
-  certification (`certifyBranchingTree`): every branching proof `U` for $K$ with edge bit-sizes
-  bounded by `B_row` extends to a `CertifiedBranchingTree` of identical topology whose leaf Farkas
-  certificates each have active bit-size at most
+  certification (`exists_certified_tree_indexed_aux`): every branching proof `U` for $K$ with edge
+  bit-sizes bounded by `B_row` extends to a `CertifiedBranchingTree` of identical topology whose
+  leaf Farkas certificates each have active bit-size at most
   $6 (n + 1) (\langle C \rangle + (n + 1) B_{\mathrm{row}})$.
-- Corollary 1.2 (`certifiedBranchingProof_polytope_bound`): every
-  branching proof $\mathcal{T}$ for a rational polytope $K = \{x \in \mathbb{R}^n : C x \le d\}$
-  ($n \ge 1$, bit-size $L = \langle C, d \rangle$) admits a certified branching proof $\mathcal{T}'$
-  with $|\mathcal{T}'| \le 9 n |\mathcal{T}|$, sparse certificate bit-size
-  `T'.sparseBitSize ≤ 230000 * n ^ 6 * L * T.size`, and dense bit-size
+- Corollary 1.2 (`certifiedBranchingProof_polytope_bound` and index-inclusive companion
+  `certifiedBranchingProof_polytope_indexed_bound`): every branching proof $\mathcal{T}$ for a
+  rational polytope $K = \{x \in \mathbb{R}^n : C x \le d\}$ ($n \ge 1$, bit-size
+  $L = \langle C, d \rangle$) admits a certified branching proof $\mathcal{T}'$ with
+  $|\mathcal{T}'| \le 9 n |\mathcal{T}|$, sparse certificate bit-size
+  `T'.sparseBitSize ≤ 230000 * n ^ 6 * L * T.size`, index-inclusive sparse bit-size
+  `T'.indexedSparseBitSize ≤ 230000 * n ^ 6 * L * T.size`, and dense bit-size
   `T'.denseBitSize ≤ T'.sparseBitSize + 3 * r * T'.size + 3 * T'.leafDepthSum`.
 - Encoding analysis on caterpillar trees (`caterpillarTree`,
-  `caterpillar_denseBitSize_lower_bound`): any certified branching tree whose underlying binary
-  tree is a right-skewed caterpillar of $k$ internal nodes ($|\mathcal{T}| = 2 k + 1$) satisfies
-  `2 * T.denseBitSize ≥ 3 * k * (k + 3)` ($\Omega(|\mathcal{T}|^2)$), clarifying that the
-  $O(n^6 L |\mathcal{T}|)$ proof in Section 3.4 measures active (nonzero) Farkas entries
-  (`sparseBitSize`) rather than zero-padded dense leaf vectors (`denseBitSize`).
+  `caterpillar_denseBitSize_lower_bound`, `exists_valid_caterpillar_certifiedBranchingTree`): any
+  certified branching tree whose underlying binary tree is a right-skewed caterpillar of $k$
+  internal nodes ($|\mathcal{T}| = 2 k + 1$) satisfies `2 * T.denseBitSize ≥ 3 * k * (k + 3)`
+  ($\Omega(|\mathcal{T}|^2)$), and valid certified caterpillar proofs exist for every $k \ge 1$
+  (`exists_valid_caterpillar_certifiedBranchingTree`), clarifying that the $O(n^6 L |\mathcal{T}|)$
+  proof in Section 3.4 measures active Farkas entries (`sparseBitSize` / `indexedSparseBitSize`)
+  rather than zero-padded dense leaf vectors (`denseBitSize`).
 - Concrete two-dimensional non-vacuity witness on the rational square
   $[1/4, 3/4]^2$ (`unitHalfBoxPolytope_certified_nonvacuity`).
 
@@ -61,8 +66,10 @@ of Branching Proofs"* (`arXiv:2006.04124v1`) under standard Lean axioms:
 
 - `CertifiedBranchingTree.isProofFor_toBranchingTree`.
 - `bounded_rational_polyhedron_r_pos`, `polytope_subset_l1Ball_of_bounded`.
-- `exists_sparse_leaf_farkas`, `certifiedBranchingProof_polytope_bound`.
-- `caterpillarTree`, `caterpillar_denseBitSize_lower_bound`.
+- `exists_sparse_leaf_farkas`, `certifiedBranchingProof_polytope_bound`,
+  `certifiedBranchingProof_polytope_indexed_bound`.
+- `caterpillarTree`, `caterpillar_denseBitSize_lower_bound`,
+  `exists_valid_caterpillar_certifiedBranchingTree`.
 - `unitHalfBoxPolytope_certified_nonvacuity`.
 
 ## Source correspondence
@@ -131,6 +138,18 @@ private lemma cbt_sparseBitSize_branch {n r depth : ℕ} (a : Fin n → ℤ) (b 
     (CertifiedBranchingTree.branch a b l rt).sparseBitSize =
       1 + 2 + intIneqBitSize a b + intIneqBitSize a b + intIneqBitSize (-a) (-b - 1) +
         l.sparseBitSize + rt.sparseBitSize := rfl
+
+private lemma cbt_indexedSparseBitSize_leaf {n r depth : ℕ} (lam₁ : Fin r → ℚ)
+    (lam₂ : Fin depth → ℚ) :
+    (CertifiedBranchingTree.leaf lam₁ lam₂ :
+      CertifiedBranchingTree n r depth).indexedSparseBitSize =
+      1 + CertifiedBranchingTree.indexedActiveCertBitSize lam₁ lam₂ := rfl
+
+private lemma cbt_indexedSparseBitSize_branch {n r depth : ℕ} (a : Fin n → ℤ) (b : ℤ)
+    (l rt : CertifiedBranchingTree n r (depth + 1)) :
+    (CertifiedBranchingTree.branch a b l rt).indexedSparseBitSize =
+      1 + 2 + intIneqBitSize a b + intIneqBitSize a b + intIneqBitSize (-a) (-b - 1) +
+        l.indexedSparseBitSize + rt.indexedSparseBitSize := rfl
 
 private lemma cbt_denseBitSize_leaf {n r depth : ℕ} (lam₁ : Fin r → ℚ) (lam₂ : Fin depth → ℚ) :
     (CertifiedBranchingTree.leaf lam₁ lam₂ : CertifiedBranchingTree n r depth).denseBitSize =
@@ -399,7 +418,7 @@ section SparseLeafCertification
 has vector bit-size at most `B_row`, then there exist nonnegative rational multipliers
 `lam₁ : Fin r → ℚ` and `lam₂ : Fin depth → ℚ` certifying infeasibility with active bit-size at
 most `6 * (n + 1) * (matBitSize C + (n + 1) * B_row)`. -/
-theorem exists_sparse_leaf_farkas {n r depth : ℕ} (hn : 1 ≤ n)
+private lemma exists_sparse_leaf_farkas_core {n r depth : ℕ} (hn : 1 ≤ n)
     (C : Matrix (Fin r) (Fin n) ℚ) (d : Fin r → ℚ)
     (A : Matrix (Fin depth) (Fin n) ℤ) (rhs : Fin depth → ℤ) (B_row : ℕ)
     (hEmpty : polyhedronSet (C.map (Rat.cast : ℚ → ℝ)) (fun i ↦ (d i : ℝ)) ∩
@@ -411,7 +430,10 @@ theorem exists_sparse_leaf_farkas {n r depth : ℕ} (hn : 1 ≤ n)
       Cᵀ *ᵥ lam₁ + (A.map (Int.cast : ℤ → ℚ))ᵀ *ᵥ lam₂ = 0 ∧
       d ⬝ᵥ lam₁ + (fun j ↦ (rhs j : ℚ)) ⬝ᵥ lam₂ < 0 ∧
       CertifiedBranchingTree.activeCertBitSize lam₁ lam₂ ≤
-        6 * (n + 1) * (matBitSize C + (n + 1) * B_row) := by
+        6 * (n + 1) * (matBitSize C + (n + 1) * B_row) ∧
+      CertifiedBranchingTree.indexedActiveCertBitSize lam₁ lam₂ ≤
+        CertifiedBranchingTree.activeCertBitSize lam₁ lam₂ +
+          (n + 1) * (r.size + depth.size) := by
   classical
   let M : Matrix (Fin (r + depth)) (Fin n) ℚ :=
     Matrix.of fun i k ↦ Fin.addCases (fun i₁ ↦ C i₁ k) (fun i₂ ↦ (A i₂ k : ℚ)) i
@@ -506,12 +528,81 @@ theorem exists_sparse_leaf_farkas {n r depth : ℕ} (hn : 1 ≤ n)
         _ = supp₂.card * B_row := by simp
         _ ≤ (n + 1) * B_row := Nat.mul_le_mul_right B_row hcard₂
     exact Nat.add_le_add hleft hright
+  have hidx_sum :
+      CertifiedBranchingTree.indexedActiveCertBitSize lam₁ lam₂ ≤
+        CertifiedBranchingTree.activeCertBitSize lam₁ lam₂ +
+          (n + 1) * (r.size + depth.size) := by
+    have h1 : ∀ i : Fin r,
+        (if lam₁ i = 0 then 0 else (i.1 + 1).size + ratBitSize (lam₁ i)) ≤
+          (if lam₁ i = 0 then 0 else ratBitSize (lam₁ i)) +
+            (if lam₁ i = 0 then 0 else r.size + depth.size) := by
+      intro i
+      split_ifs
+      · omega
+      · have hs : (i.1 + 1).size ≤ r.size := Nat.size_le_size (Nat.succ_le_of_lt i.2)
+        omega
+    have h2 : ∀ j : Fin depth,
+        (if lam₂ j = 0 then 0 else (j.1 + 1).size + ratBitSize (lam₂ j)) ≤
+          (if lam₂ j = 0 then 0 else ratBitSize (lam₂ j)) +
+            (if lam₂ j = 0 then 0 else r.size + depth.size) := by
+      intro j
+      split_ifs
+      · omega
+      · have hs : (j.1 + 1).size ≤ depth.size := Nat.size_le_size (Nat.succ_le_of_lt j.2)
+        omega
+    have hsum1 := Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) ↦ h1 i
+    have hsum2 := Finset.sum_le_sum fun j (_ : j ∈ Finset.univ) ↦ h2 j
+    rw [Finset.sum_add_distrib] at hsum1 hsum2
+    have hsupp_idx :
+        (∑ i : Fin r, if lam₁ i = 0 then 0 else r.size + depth.size) +
+          (∑ j : Fin depth, if lam₂ j = 0 then 0 else r.size + depth.size) ≤
+          (n + 1) * (r.size + depth.size) := by
+      have heq : (∑ i : Fin r, if lam₁ i = 0 then 0 else r.size + depth.size) +
+            (∑ j : Fin depth, if lam₂ j = 0 then 0 else r.size + depth.size) =
+          ∑ k : Fin (r + depth), if lamStar k = 0 then 0 else r.size + depth.size := by
+        rw [Fin.sum_univ_add]
+      rw [heq]
+      calc (∑ k : Fin (r + depth), if lamStar k = 0 then 0 else r.size + depth.size)
+          = ∑ _k ∈ supp, (r.size + depth.size) := by
+              rw [Finset.sum_filter]
+              simp [ite_not]
+        _ = supp.card * (r.size + depth.size) := by simp
+        _ ≤ (n + 1) * (r.size + depth.size) := Nat.mul_le_mul_right _ hcard
+    change ((∑ i : Fin r, if lam₁ i = 0 then 0 else (i.1 + 1).size + ratBitSize (lam₁ i)) +
+        (∑ j : Fin depth, if lam₂ j = 0 then 0 else (j.1 + 1).size + ratBitSize (lam₂ j))) ≤
+      ((∑ i : Fin r, if lam₁ i = 0 then 0 else ratBitSize (lam₁ i)) +
+        (∑ j : Fin depth, if lam₂ j = 0 then 0 else ratBitSize (lam₂ j))) +
+        (n + 1) * (r.size + depth.size)
+    omega
   refine ⟨lam₁, lam₂, fun i ↦ hnonneg (Fin.castAdd depth i), fun j ↦ hnonneg (Fin.natAdd r j),
-    hcomb, hneg, ?_⟩
+    hcomb, hneg, ?_, hidx_sum⟩
   rw [hactive_eq]
   exact hactive.trans (Nat.mul_le_mul_left (6 * (n + 1)) hsupp_sum_le)
 
-private lemma exists_certified_tree_aux {n r : ℕ} (hn : 1 ≤ n)
+/-- Sparse rational Farkas leaf certification (Section 3.4, L2333–2346): given `1 ≤ n`,
+a rational matrix `C : Matrix (Fin r) (Fin n) ℚ`, `d : Fin r → ℚ`, integer path matrix
+`A : Matrix (Fin depth) (Fin n) ℤ`, `rhs : Fin depth → ℤ` whose rows each have bit-size at most
+`B_row`, and infeasibility of $C x \le d \land A x \le \mathrm{rhs}$, there exist multipliers
+`lam₁ : Fin r → ℚ` and `lam₂ : Fin depth → ℚ` certifying infeasibility with active bit-size at
+most `6 * (n + 1) * (matBitSize C + (n + 1) * B_row)`. -/
+theorem exists_sparse_leaf_farkas {n r depth : ℕ} (hn : 1 ≤ n)
+    (C : Matrix (Fin r) (Fin n) ℚ) (d : Fin r → ℚ)
+    (A : Matrix (Fin depth) (Fin n) ℤ) (rhs : Fin depth → ℤ) (B_row : ℕ)
+    (hEmpty : polyhedronSet (C.map (Rat.cast : ℚ → ℝ)) (fun i ↦ (d i : ℝ)) ∩
+      polyhedronSet (A.map (Int.cast : ℤ → ℝ)) (fun j ↦ (rhs j : ℝ)) = ∅)
+    (hRow : ∀ j : Fin depth, vecBitSize (fun k ↦ (A j k : ℚ)) ≤ B_row) :
+    ∃ (lam₁ : Fin r → ℚ) (lam₂ : Fin depth → ℚ),
+      (∀ i, 0 ≤ lam₁ i) ∧
+      (∀ j, 0 ≤ lam₂ j) ∧
+      Cᵀ *ᵥ lam₁ + (A.map (Int.cast : ℤ → ℚ))ᵀ *ᵥ lam₂ = 0 ∧
+      d ⬝ᵥ lam₁ + (fun j ↦ (rhs j : ℚ)) ⬝ᵥ lam₂ < 0 ∧
+      CertifiedBranchingTree.activeCertBitSize lam₁ lam₂ ≤
+        6 * (n + 1) * (matBitSize C + (n + 1) * B_row) := by
+  obtain ⟨lam₁, lam₂, h1, h2, h3, h4, h5, _⟩ :=
+    exists_sparse_leaf_farkas_core hn C d A rhs B_row hEmpty hRow
+  exact ⟨lam₁, lam₂, h1, h2, h3, h4, h5⟩
+
+private lemma exists_certified_tree_indexed_aux {n r : ℕ} (hn : 1 ≤ n)
     (C : Matrix (Fin r) (Fin n) ℚ) (d : Fin r → ℚ) (B_row : ℕ)
     {depth : ℕ} (A : Matrix (Fin depth) (Fin n) ℤ) (rhs : Fin depth → ℤ)
     (hRowA : ∀ j : Fin depth, vecBitSize (fun k ↦ (A j k : ℚ)) ≤ B_row)
@@ -525,15 +616,20 @@ private lemma exists_certified_tree_aux {n r : ℕ} (hn : 1 ≤ n)
       T_cert.toBranchingTree = U ∧
       T_cert.size = U.size ∧
       T_cert.sparseBitSize ≤
-        U.bitSize + U.size * (6 * (n + 1) * (matBitSize C + (n + 1) * B_row)) := by
+        U.bitSize + U.size * (6 * (n + 1) * (matBitSize C + (n + 1) * B_row)) ∧
+      T_cert.indexedSparseBitSize ≤
+        T_cert.sparseBitSize + U.size * ((n + 1) * (r.size + (depth + btDepth U).size)) := by
   induction U generalizing depth A rhs with
   | leaf =>
       rw [bt_isProofFor_leaf] at hU
-      obtain ⟨lam₁, lam₂, h1, h2, hcomb, hneg, hbit⟩ :=
-        exists_sparse_leaf_farkas hn C d A rhs B_row hU hRowA
-      refine ⟨.leaf lam₁ lam₂, ⟨h1, h2, hcomb, hneg⟩, rfl, rfl, ?_⟩
-      rw [cbt_sparseBitSize_leaf, bt_bitSize_leaf, bt_size_leaf, one_mul]
-      omega
+      obtain ⟨lam₁, lam₂, h1, h2, hcomb, hneg, hbit, hidx⟩ :=
+        exists_sparse_leaf_farkas_core hn C d A rhs B_row hU hRowA
+      refine ⟨.leaf lam₁ lam₂, ⟨h1, h2, hcomb, hneg⟩, rfl, rfl, ?_, ?_⟩
+      · rw [cbt_sparseBitSize_leaf, bt_bitSize_leaf, bt_size_leaf, one_mul]
+        omega
+      · rw [cbt_indexedSparseBitSize_leaf, cbt_sparseBitSize_leaf, bt_size_leaf, one_mul]
+        rw [btDepth_leaf, add_zero]
+        omega
   | branch a b l rt ihl ihr =>
       rcases hU with ⟨hl, hr⟩
       have hl' : l.IsProofFor
@@ -568,11 +664,11 @@ private lemma exists_certified_tree_aux {n r : ℕ} (hn : 1 ≤ n)
         fun e he ↦ hEdges e (by rw [bt_edgeLabels_branch]; simp [he])
       have hr_edges : ∀ e ∈ rt.edgeLabels, intIneqBitSize e.1 e.2 ≤ B_row :=
         fun e he ↦ hEdges e (by rw [bt_edgeLabels_branch]; simp [he])
-      obtain ⟨Tl, hTl_proof, hTl_to, hTl_sz, hTl_bit⟩ :=
+      obtain ⟨Tl, hTl_proof, hTl_to, hTl_sz, hTl_bit, hTl_idx⟩ :=
         ihl (snocRowCert A a) (Fin.snoc (α := fun _ ↦ ℤ) rhs b) hRowA_l hl' hl_edges
-      obtain ⟨Tr, hTr_proof, hTr_to, hTr_sz, hTr_bit⟩ :=
+      obtain ⟨Tr, hTr_proof, hTr_to, hTr_sz, hTr_bit, hTr_idx⟩ :=
         ihr (snocRowCert A (-a)) (Fin.snoc (α := fun _ ↦ ℤ) rhs (-b - 1)) hRowA_r hr' hr_edges
-      refine ⟨.branch a b Tl Tr, ⟨hTl_proof, hTr_proof⟩, ?_, ?_, ?_⟩
+      refine ⟨.branch a b Tl Tr, ⟨hTl_proof, hTr_proof⟩, ?_, ?_, ?_, ?_⟩
       · rw [cbt_toBranchingTree_branch, hTl_to, hTr_to]
       · rw [cbt_size_branch, bt_size_branch, hTl_sz, hTr_sz]
       · rw [cbt_sparseBitSize_branch, bt_bitSize_branch, bt_size_branch]
@@ -580,6 +676,47 @@ private lemma exists_certified_tree_aux {n r : ℕ} (hn : 1 ≤ n)
         have hdist : (1 + l.size + rt.size) * C_leaf =
             C_leaf + l.size * C_leaf + rt.size * C_leaf := by ring
         omega
+      · rw [cbt_indexedSparseBitSize_branch, cbt_sparseBitSize_branch, bt_size_branch]
+        set D : ℕ := btDepth (.branch a b l rt)
+        set C_idx : ℕ := (n + 1) * (r.size + (depth + D).size)
+        have hDl : depth + 1 + btDepth l ≤ depth + D := by
+          simp only [D, btDepth_branch]
+          omega
+        have hDr : depth + 1 + btDepth rt ≤ depth + D := by
+          simp only [D, btDepth_branch]
+          omega
+        have hl_ds : (depth + 1 + btDepth l).size ≤ (depth + D).size := Nat.size_le_size hDl
+        have hr_ds : (depth + 1 + btDepth rt).size ≤ (depth + D).size := Nat.size_le_size hDr
+        have hl_idx' : Tl.indexedSparseBitSize ≤ Tl.sparseBitSize + l.size * C_idx := by
+          have h1 : (n + 1) * (r.size + (depth + 1 + btDepth l).size) ≤ C_idx :=
+            Nat.mul_le_mul_left _ (Nat.add_le_add_left hl_ds _)
+          exact hTl_idx.trans (Nat.add_le_add_left (Nat.mul_le_mul_left _ h1) _)
+        have hr_idx' : Tr.indexedSparseBitSize ≤ Tr.sparseBitSize + rt.size * C_idx := by
+          have h1 : (n + 1) * (r.size + (depth + 1 + btDepth rt).size) ≤ C_idx :=
+            Nat.mul_le_mul_left _ (Nat.add_le_add_left hr_ds _)
+          exact hTr_idx.trans (Nat.add_le_add_left (Nat.mul_le_mul_left _ h1) _)
+        have hdist : (1 + l.size + rt.size) * C_idx =
+            C_idx + l.size * C_idx + rt.size * C_idx := by ring
+        omega
+
+private lemma exists_certified_tree_aux {n r : ℕ} (hn : 1 ≤ n)
+    (C : Matrix (Fin r) (Fin n) ℚ) (d : Fin r → ℚ) (B_row : ℕ)
+    {depth : ℕ} (A : Matrix (Fin depth) (Fin n) ℤ) (rhs : Fin depth → ℤ)
+    (hRowA : ∀ j : Fin depth, vecBitSize (fun k ↦ (A j k : ℚ)) ≤ B_row)
+    (U : BranchingTree n)
+    (hU : U.IsProofFor
+      (polyhedronSet (C.map (Rat.cast : ℚ → ℝ)) (fun i ↦ (d i : ℝ)) ∩
+        polyhedronSet (A.map (Int.cast : ℤ → ℝ)) (fun j ↦ (rhs j : ℝ))))
+    (hEdges : ∀ e ∈ U.edgeLabels, intIneqBitSize e.1 e.2 ≤ B_row) :
+    ∃ T_cert : CertifiedBranchingTree n r depth,
+      T_cert.IsProofForAux C d A rhs ∧
+      T_cert.toBranchingTree = U ∧
+      T_cert.size = U.size ∧
+      T_cert.sparseBitSize ≤
+        U.bitSize + U.size * (6 * (n + 1) * (matBitSize C + (n + 1) * B_row)) := by
+  obtain ⟨T_cert, h1, h2, h3, h4, _⟩ :=
+    exists_certified_tree_indexed_aux hn C d B_row A rhs hRowA U hU hEdges
+  exact ⟨T_cert, h1, h2, h3, h4⟩
 
 end SparseLeafCertification
 
@@ -615,7 +752,101 @@ private lemma logb_two_mul_n_mul_R_le {n r : ℕ} (hn : 1 ≤ n) (hr : 1 ≤ r)
           rw [← Real.rpow_natCast, Real.logb_rpow (by norm_num) (by norm_num)]
     _ = 10 * (L : ℝ) := by push_cast; ring
 
-/-- Corollary 1.2: Let $K = \{x \in \mathbb{R}^n : C x \le d\}$ be a
+private lemma certifiedBranchingProof_recompile_core {n r : ℕ} (hn : 1 ≤ n)
+    (C : Matrix (Fin r) (Fin n) ℚ) (d : Fin r → ℚ)
+    (hK_bdd : Bornology.IsBounded
+      (polyhedronSet (C.map (Rat.cast : ℚ → ℝ)) (fun i ↦ (d i : ℝ))))
+    {T : BranchingTree n}
+    (hT : T.IsProofFor (polyhedronSet (C.map (Rat.cast : ℚ → ℝ)) (fun i ↦ (d i : ℝ)))) :
+    let L : ℕ := matBitSize C + vecBitSize d
+    ∃ T' : CertifiedBranchingTree n r 0,
+      T'.IsProofFor C d ∧
+      T'.size ≤ 9 * n * T.size ∧
+      T'.sparseBitSize ≤ 220428 * n ^ 6 * L * T.size ∧
+      T'.indexedSparseBitSize ≤
+        T'.sparseBitSize + (9 * n * T.size) * ((n + 1) * (r.size + (9 * n * T.size).size)) := by
+  dsimp only
+  set K : Set (Fin n → ℝ) := polyhedronSet (C.map (Rat.cast : ℚ → ℝ)) (fun i ↦ (d i : ℝ))
+  set L : ℕ := matBitSize C + vecBitSize d
+  have hr : 1 ≤ r := bounded_rational_polyhedron_r_pos hn C d hK_bdd
+  have hK_cpt : IsCompact K :=
+    Metric.isCompact_of_isClosed_isBounded (isClosed_polyhedronSet _ _) hK_bdd
+  have hK_conv : Convex ℝ K := convex_polyhedronSet _ _
+  set R : ℕ := 2 ^ (4 * L + 16 * n)
+  have hR : 1 ≤ R := Nat.one_le_pow _ 2 (by norm_num)
+  have hK_ball : K ⊆ l1Ball n (R : ℝ) := polytope_subset_l1Ball_of_bounded hn C d hK_bdd
+  set U : BranchingTree n := recompileTree R K T
+  have hU_sz : U.size ≤ 9 * n * T.size :=
+    (size_recompileTree_le hn hR hK_cpt hK_conv hK_ball hT).trans
+      (Nat.mul_le_mul_right T.size (by omega))
+  have hlog : Real.logb 2 (2 * (n : ℝ) * (R : ℝ)) ≤ 10 * (L : ℝ) :=
+    logb_two_mul_n_mul_R_le hn hr C d
+  have hU_edges : ∀ e ∈ U.edgeLabels, intIneqBitSize e.1 e.2 ≤ 950 * n ^ 3 * L := by
+    intro e he
+    have hreal := intIneqBitSize_edgeLabels_recompileTree_le hn hR K T e he
+    have hle : (intIneqBitSize e.1 e.2 : ℝ) ≤ ((950 * n ^ 3 * L : ℕ) : ℝ) := by
+      have h1 : 95 * (n : ℝ) ^ 3 * Real.logb 2 (2 * (n : ℝ) * (R : ℝ)) ≤
+          95 * (n : ℝ) ^ 3 * (10 * (L : ℝ)) :=
+        mul_le_mul_of_nonneg_left hlog (by positivity)
+      have h2 : 95 * (n : ℝ) ^ 3 * (10 * (L : ℝ)) = ((950 * n ^ 3 * L : ℕ) : ℝ) := by
+        push_cast; ring
+      linarith
+    exact_mod_cast hle
+  have hU_bit : U.bitSize ≤ 15120 * n ^ 3 * L * T.size := by
+    have hreal := bitSize_recompileTree_le hn hR hK_cpt hK_conv hK_ball hT
+    have hle : (U.bitSize : ℝ) ≤ ((15120 * n ^ 3 * L * T.size : ℕ) : ℝ) := by
+      have h1 : 1512 * (n : ℝ) ^ 3 * Real.logb 2 (2 * (n : ℝ) * (R : ℝ)) * (T.size : ℝ) ≤
+          1512 * (n : ℝ) ^ 3 * (10 * (L : ℝ)) * (T.size : ℝ) := by
+        have hm := mul_le_mul_of_nonneg_left hlog (by positivity : (0 : ℝ) ≤ 1512 * (n : ℝ) ^ 3)
+        exact mul_le_mul_of_nonneg_right hm (Nat.cast_nonneg _)
+      have h2 : 1512 * (n : ℝ) ^ 3 * (10 * (L : ℝ)) * (T.size : ℝ) =
+          ((15120 * n ^ 3 * L * T.size : ℕ) : ℝ) := by
+        push_cast; ring
+      linarith
+    exact_mod_cast hle
+  have hpoly0 : polyhedronSet ((Matrix.of ![] : Matrix (Fin 0) (Fin n) ℤ).map (Int.cast : ℤ → ℝ))
+      (fun i : Fin 0 ↦ ((![] : Fin 0 → ℤ) i : ℝ)) = Set.univ := by
+    ext x; simp [mem_polyhedronSet_iff]
+  have hU_proof : U.IsProofFor K := isProofFor_recompileTree hn hR hK_cpt hK_conv hK_ball hT
+  obtain ⟨T_cert, hT_proof, _, hT_sz, hT_sparse, hT_idx⟩ :=
+    exists_certified_tree_indexed_aux hn C d (950 * n ^ 3 * L) (Matrix.of ![]) ![]
+      (fun i ↦ Fin.elim0 i) U (by rw [hpoly0, Set.inter_univ]; exact hU_proof) hU_edges
+  have hn1 : n + 1 ≤ 2 * n := by omega
+  have h1_le_n4 : 1 ≤ n ^ 4 := Nat.one_le_pow 4 n hn
+  have hleaf_bd : 6 * (n + 1) * (matBitSize C + (n + 1) * (950 * n ^ 3 * L)) ≤
+      22812 * n ^ 5 * L := by
+    have hC_le : matBitSize C ≤ L := Nat.le_add_right _ _
+    have hinner : matBitSize C + (n + 1) * (950 * n ^ 3 * L) ≤ 1901 * n ^ 4 * L := by
+      have h2 : (n + 1) * (950 * n ^ 3 * L) ≤ 2 * n * (950 * n ^ 3 * L) :=
+        Nat.mul_le_mul_right _ hn1
+      have h1 : matBitSize C ≤ n ^ 4 * L := hC_le.trans (Nat.le_mul_of_pos_left L h1_le_n4)
+      calc matBitSize C + (n + 1) * (950 * n ^ 3 * L)
+          ≤ n ^ 4 * L + 2 * n * (950 * n ^ 3 * L) := Nat.add_le_add h1 h2
+        _ = 1901 * n ^ 4 * L := by ring
+    calc 6 * (n + 1) * (matBitSize C + (n + 1) * (950 * n ^ 3 * L))
+        ≤ 6 * (2 * n) * (1901 * n ^ 4 * L) :=
+          Nat.mul_le_mul (Nat.mul_le_mul_left 6 hn1) hinner
+      _ = 22812 * n ^ 5 * L := by ring
+  have hsparse_final : T_cert.sparseBitSize ≤ 220428 * n ^ 6 * L * T.size := by
+    have hU_bit_le : U.bitSize ≤ 15120 * n ^ 6 * L * T.size := by
+      have hn3_le_n6 : n ^ 3 ≤ n ^ 6 := Nat.pow_le_pow_right hn (by decide)
+      calc U.bitSize ≤ 15120 * n ^ 3 * L * T.size := hU_bit
+        _ ≤ 15120 * n ^ 6 * L * T.size := by gcongr
+    calc T_cert.sparseBitSize
+        ≤ U.bitSize + U.size * (6 * (n + 1) * (matBitSize C + (n + 1) * (950 * n ^ 3 * L))) :=
+            hT_sparse
+      _ ≤ 15120 * n ^ 6 * L * T.size + (9 * n * T.size) * (22812 * n ^ 5 * L) :=
+            Nat.add_le_add hU_bit_le (Nat.mul_le_mul hU_sz hleaf_bd)
+      _ = 220428 * n ^ 6 * L * T.size := by ring
+  have hidx_final : T_cert.indexedSparseBitSize ≤
+      T_cert.sparseBitSize + (9 * n * T.size) * ((n + 1) * (r.size + (9 * n * T.size).size)) := by
+    have hd : (0 + btDepth U).size ≤ (9 * n * T.size).size :=
+      Nat.size_le_size (by simpa using (btDepth_le_size U).trans hU_sz)
+    exact hT_idx.trans (Nat.add_le_add_left
+      (Nat.mul_le_mul hU_sz (Nat.mul_le_mul_left _ (Nat.add_le_add_left hd _))) _)
+  exact ⟨T_cert, hT_proof, hT_sz.symm ▸ hU_sz, hsparse_final, hidx_final⟩
+
+/-- Corollary 1.2: let $K = \{x \in \mathbb{R}^n : C x \le d\}$ be a
 rational polytope (bounded rational polyhedron) with $n \ge 1$, $C \in \mathbb{Q}^{r \times n}$,
 $d \in \mathbb{Q}^r$, and bit-size $L = \langle C, d \rangle$. Every branching proof `T` for $K$
 can be recompiled into a valid certified branching proof `T'` for $C x \le d$ such that:
@@ -634,87 +865,165 @@ theorem certifiedBranchingProof_polytope_bound {n r : ℕ} (hn : 1 ≤ n)
       T'.size ≤ 9 * n * T.size ∧
       T'.sparseBitSize ≤ 230000 * n ^ 6 * L * T.size ∧
       T'.denseBitSize ≤ T'.sparseBitSize + 3 * r * T'.size + 3 * T'.leafDepthSum := by
+  obtain ⟨T_cert, h1, h2, h3, _⟩ :=
+    certifiedBranchingProof_recompile_core hn C d hK_bdd hT
+  refine ⟨T_cert, h1, h2, h3.trans (by gcongr; norm_num),
+    CertifiedBranchingTree.denseBitSize_le_sparseBitSize_add T_cert⟩
+
+/-- Index-inclusive Corollary 1.2: every branching proof `T` for a
+bounded rational polyhedron $K = \{x \in \mathbb{R}^n : C x \le d\}$ ($n \ge 1$, bit-size
+$L = \langle C, d \rangle$) can be recompiled into a valid certified branching proof `T'` for
+$C x \le d$ satisfying `T'.size ≤ 9 * n * T.size`, `T'.sparseBitSize ≤ 230000 * n ^ 6 * L * T.size`,
+`T'.indexedSparseBitSize ≤ 230000 * n ^ 6 * L * T.size` (counting nonzero coefficient bit-sizes
+together with their coordinate index bits), and
+`T'.denseBitSize ≤ T'.sparseBitSize + 3 * r * T'.size + 3 * T'.leafDepthSum`. -/
+theorem certifiedBranchingProof_polytope_indexed_bound {n r : ℕ} (hn : 1 ≤ n)
+    (C : Matrix (Fin r) (Fin n) ℚ) (d : Fin r → ℚ)
+    (hK_bdd : Bornology.IsBounded
+      (polyhedronSet (C.map (Rat.cast : ℚ → ℝ)) (fun i ↦ (d i : ℝ))))
+    {T : BranchingTree n}
+    (hT : T.IsProofFor (polyhedronSet (C.map (Rat.cast : ℚ → ℝ)) (fun i ↦ (d i : ℝ)))) :
+    let L : ℕ := matBitSize C + vecBitSize d
+    ∃ T' : CertifiedBranchingTree n r 0,
+      T'.IsProofFor C d ∧
+      T'.size ≤ 9 * n * T.size ∧
+      T'.sparseBitSize ≤ 230000 * n ^ 6 * L * T.size ∧
+      T'.indexedSparseBitSize ≤ 230000 * n ^ 6 * L * T.size ∧
+      T'.denseBitSize ≤ T'.sparseBitSize + 3 * r * T'.size + 3 * T'.leafDepthSum := by
   dsimp only
   set K : Set (Fin n → ℝ) := polyhedronSet (C.map (Rat.cast : ℚ → ℝ)) (fun i ↦ (d i : ℝ))
   set L : ℕ := matBitSize C + vecBitSize d
   have hr : 1 ≤ r := bounded_rational_polyhedron_r_pos hn C d hK_bdd
-  have hK_cpt : IsCompact K :=
-    Metric.isCompact_of_isClosed_isBounded (isClosed_polyhedronSet _ _) hK_bdd
-  have hK_conv : Convex ℝ K := convex_polyhedronSet _ _
-  set R : ℕ := 2 ^ (4 * L + 16 * n)
-  have hR : 1 ≤ R := Nat.one_le_pow _ 2 (by norm_num)
-  have hK_ball : K ⊆ l1Ball n (R : ℝ) := polytope_subset_l1Ball_of_bounded hn C d hK_bdd
-  set U : BranchingTree n := recompileTree R K T
-  have hU_proof : U.IsProofFor K := isProofFor_recompileTree hn hR hK_cpt hK_conv hK_ball hT
-  have hU_sz : U.size ≤ 9 * n * T.size := by
-    have h := size_recompileTree_le hn hR hK_cpt hK_conv hK_ball hT
-    exact h.trans (Nat.mul_le_mul_right T.size (by omega))
-  have hlog : Real.logb 2 (2 * (n : ℝ) * (R : ℝ)) ≤ 10 * (L : ℝ) :=
-    logb_two_mul_n_mul_R_le hn hr C d
-  have hU_edges : ∀ e ∈ U.edgeLabels, intIneqBitSize e.1 e.2 ≤ 950 * n ^ 3 * L := by
-    intro e he
-    have hreal := intIneqBitSize_edgeLabels_recompileTree_le hn hR K T e he
-    have hle : (intIneqBitSize e.1 e.2 : ℝ) ≤ ((950 * n ^ 3 * L : ℕ) : ℝ) := by
-      have h1 : 95 * (n : ℝ) ^ 3 * Real.logb 2 (2 * (n : ℝ) * (R : ℝ)) ≤
-          95 * (n : ℝ) ^ 3 * (10 * (L : ℝ)) :=
-        mul_le_mul_of_nonneg_left hlog (by positivity)
-      have h2 : 95 * (n : ℝ) ^ 3 * (10 * (L : ℝ)) = ((950 * n ^ 3 * L : ℕ) : ℝ) := by
-        push_cast
-        ring
-      linarith
-    exact_mod_cast hle
-  have hU_bit : U.bitSize ≤ 15120 * n ^ 3 * L * T.size := by
-    have hreal := bitSize_recompileTree_le hn hR hK_cpt hK_conv hK_ball hT
-    have hle : (U.bitSize : ℝ) ≤ ((15120 * n ^ 3 * L * T.size : ℕ) : ℝ) := by
-      have h1 : 1512 * (n : ℝ) ^ 3 * Real.logb 2 (2 * (n : ℝ) * (R : ℝ)) * (T.size : ℝ) ≤
-          1512 * (n : ℝ) ^ 3 * (10 * (L : ℝ)) * (T.size : ℝ) := by
-        have hnonneg : (0 : ℝ) ≤ (T.size : ℝ) := Nat.cast_nonneg _
-        have hm := mul_le_mul_of_nonneg_left hlog (by positivity : (0 : ℝ) ≤ 1512 * (n : ℝ) ^ 3)
-        exact mul_le_mul_of_nonneg_right hm hnonneg
-      have h2 : 1512 * (n : ℝ) ^ 3 * (10 * (L : ℝ)) * (T.size : ℝ) =
-          ((15120 * n ^ 3 * L * T.size : ℕ) : ℝ) := by
-        push_cast
-        ring
-      linarith
-    exact_mod_cast hle
-  have hpoly0 : polyhedronSet ((Matrix.of ![] : Matrix (Fin 0) (Fin n) ℤ).map (Int.cast : ℤ → ℝ))
-      (fun i : Fin 0 ↦ ((![] : Fin 0 → ℤ) i : ℝ)) = Set.univ := by
-    ext x
-    simp [mem_polyhedronSet_iff]
-  obtain ⟨T_cert, hT_proof, _, hT_sz, hT_sparse⟩ :=
-    exists_certified_tree_aux hn C d (950 * n ^ 3 * L) (Matrix.of ![]) ![]
-      (fun i ↦ Fin.elim0 i) U (by rwa [hpoly0, Set.inter_univ]) hU_edges
+  have h3n_le_L : 3 * n ≤ L := (three_mul_n_le_matBitSize hr C).trans (Nat.le_add_right _ _)
+  have hr_le_L : r ≤ L := by
+    have h1 : r ≤ matBitSize C := by
+      rw [matBitSize_def]
+      calc r = r * 1 := (mul_one r).symm
+        _ ≤ r * n := Nat.mul_le_mul_left r hn
+        _ ≤ r * n + ∑ i : Fin r, ∑ j : Fin n, ratBitSize (C i j) := Nat.le_add_right _ _
+    exact h1.trans (Nat.le_add_right _ _)
+  have hr_sz : r.size ≤ L := (Nat.size_le.mpr Nat.lt_two_pow_self).trans hr_le_L
   have hn1 : n + 1 ≤ 2 * n := by omega
-  have h1_le_n4 : 1 ≤ n ^ 4 := Nat.one_le_pow 4 n hn
-  have h1_le_n3 : 1 ≤ n ^ 3 := Nat.one_le_pow 3 n hn
-  have hleaf_bd : 6 * (n + 1) * (matBitSize C + (n + 1) * (950 * n ^ 3 * L)) ≤
-      22812 * n ^ 5 * L := by
-    have hC_le : matBitSize C ≤ L := Nat.le_add_right _ _
-    have hinner : matBitSize C + (n + 1) * (950 * n ^ 3 * L) ≤ 1901 * n ^ 4 * L := by
-      have h2 : (n + 1) * (950 * n ^ 3 * L) ≤ 2 * n * (950 * n ^ 3 * L) :=
-        Nat.mul_le_mul_right _ hn1
-      have h1 : matBitSize C ≤ n ^ 4 * L := hC_le.trans (Nat.le_mul_of_pos_left L h1_le_n4)
-      calc matBitSize C + (n + 1) * (950 * n ^ 3 * L)
-          ≤ n ^ 4 * L + 2 * n * (950 * n ^ 3 * L) := Nat.add_le_add h1 h2
-        _ = 1901 * n ^ 4 * L := by ring
-    calc 6 * (n + 1) * (matBitSize C + (n + 1) * (950 * n ^ 3 * L))
-        ≤ 6 * (2 * n) * (1901 * n ^ 4 * L) :=
-          Nat.mul_le_mul (Nat.mul_le_mul_left 6 hn1) hinner
-      _ = 22812 * n ^ 5 * L := by ring
-  have hsparse_final : T_cert.sparseBitSize ≤ 230000 * n ^ 6 * L * T.size := by
-    have hU_bit_le : U.bitSize ≤ 15120 * n ^ 6 * L * T.size := by
+  by_cases hsmall : T.size < 2 ^ (n * (4 * L + 16 * n + 4))
+  · obtain ⟨T_cert, hT_proof, hT_sz, hsparse_final, hT_idx⟩ :=
+      certifiedBranchingProof_recompile_core hn C d hK_bdd hT
+    have hU_depth_sz : (9 * n * T.size).size ≤ 28 * n * L := by
+      have hU_lt : 9 * n * T.size < 2 ^ (4 * n + n * (4 * L + 16 * n + 4)) := by
+        calc 9 * n * T.size
+            < 2 ^ (4 * n) * 2 ^ (n * (4 * L + 16 * n + 4)) :=
+              Nat.mul_lt_mul_of_lt_of_le' (nine_mul_lt_two_pow_four_mul n hn)
+                (le_of_lt hsmall) T.one_le_size
+          _ = 2 ^ (4 * n + n * (4 * L + 16 * n + 4)) := (pow_add 2 _ _).symm
+      have hbound : 4 * n + n * (4 * L + 16 * n + 4) ≤ 28 * n * L := by
+        have h16 : 16 * n * n ≤ 16 * n * L := by nlinarith
+        have h4 : 4 * n * 1 ≤ 4 * n * L := by nlinarith
+        nlinarith
+      exact (Nat.size_le.mpr hU_lt).trans hbound
+    have hidx_final : T_cert.indexedSparseBitSize ≤ 230000 * n ^ 6 * L * T.size := by
+      have hsum : r.size + (9 * n * T.size).size ≤ 29 * n * L := by nlinarith
+      have hinner : (n + 1) * (r.size + (9 * n * T.size).size) ≤ 58 * n ^ 2 * L :=
+        calc (n + 1) * (r.size + (9 * n * T.size).size)
+            ≤ (2 * n) * (29 * n * L) := Nat.mul_le_mul hn1 hsum
+          _ = 58 * n ^ 2 * L := by ring
       have hn3_le_n6 : n ^ 3 ≤ n ^ 6 := Nat.pow_le_pow_right hn (by decide)
-      calc U.bitSize ≤ 15120 * n ^ 3 * L * T.size := hU_bit
-        _ ≤ 15120 * n ^ 6 * L * T.size := by gcongr
-    calc T_cert.sparseBitSize
-        ≤ U.bitSize + U.size * (6 * (n + 1) * (matBitSize C + (n + 1) * (950 * n ^ 3 * L))) :=
-            hT_sparse
-      _ ≤ 15120 * n ^ 6 * L * T.size + (9 * n * T.size) * (22812 * n ^ 5 * L) :=
-            Nat.add_le_add hU_bit_le (Nat.mul_le_mul hU_sz hleaf_bd)
-      _ = 220428 * n ^ 6 * L * T.size := by ring
-      _ ≤ 230000 * n ^ 6 * L * T.size := by gcongr; norm_num
-  refine ⟨T_cert, hT_proof, hT_sz.symm ▸ hU_sz, hsparse_final,
-    CertifiedBranchingTree.denseBitSize_le_sparseBitSize_add T_cert⟩
+      have hadd : (9 * n * T.size) * ((n + 1) * (r.size + (9 * n * T.size).size)) ≤
+          9572 * n ^ 6 * L * T.size := by
+        calc (9 * n * T.size) * ((n + 1) * (r.size + (9 * n * T.size).size))
+            ≤ (9 * n * T.size) * (58 * n ^ 2 * L) := Nat.mul_le_mul_left _ hinner
+          _ = 522 * n ^ 3 * L * T.size := by ring
+          _ ≤ 522 * n ^ 6 * L * T.size := by gcongr
+          _ ≤ 9572 * n ^ 6 * L * T.size := by gcongr; norm_num
+      calc T_cert.indexedSparseBitSize
+          ≤ T_cert.sparseBitSize +
+              (9 * n * T.size) * ((n + 1) * (r.size + (9 * n * T.size).size)) := hT_idx
+        _ ≤ 220428 * n ^ 6 * L * T.size + 9572 * n ^ 6 * L * T.size :=
+            Nat.add_le_add hsparse_final hadd
+        _ = 230000 * n ^ 6 * L * T.size := by ring
+    exact ⟨T_cert, hT_proof, hT_sz, hsparse_final.trans (by gcongr; norm_num), hidx_final,
+      CertifiedBranchingTree.denseBitSize_le_sparseBitSize_add T_cert⟩
+  · have hlarge : 2 ^ (n * (4 * L + 16 * n + 4)) ≤ T.size := Nat.le_of_not_lt hsmall
+    set R : ℕ := 2 ^ (4 * L + 16 * n)
+    have hK_ball : K ⊆ l1Ball n (R : ℝ) := polytope_subset_l1Ball_of_bounded hn C d hK_bdd
+    have hpoly0 : polyhedronSet ((Matrix.of ![] : Matrix (Fin 0) (Fin n) ℤ).map (Int.cast : ℤ → ℝ))
+        (fun i : Fin 0 ↦ ((![] : Fin 0 → ℤ) i : ℝ)) = Set.univ := by
+      ext x; simp [mem_polyhedronSet_iff]
+    set k_bs : ℕ := 4 * L + 16 * n + 1
+    set U : BranchingTree n := bsFullTreeAux k_bs n
+    have hWR : R ≤ 2 ^ k_bs - 1 := by
+      have h2R : 2 ^ k_bs = 2 * R := by simp only [k_bs, R, pow_succ']
+      omega
+    have hU_proof : U.IsProofFor K :=
+      bsFullTreeAux_isProofFor k_bs n R hWR le_rfl K hK_ball
+        (BranchingTree.disjoint_intPoints_of_isProofFor hT)
+        fun j hj ↦ False.elim (Nat.not_le_of_gt j.2 hj)
+    have hU_sz_le_T : U.size ≤ T.size := by
+      have h1 := bsFullTreeAux_size (n := n) k_bs n le_rfl
+      have hk3 : k_bs + 3 = 4 * L + 16 * n + 4 := by omega
+      rw [hk3, ← pow_mul, mul_comm] at h1
+      exact h1.trans hlarge
+    have hU_sz : U.size ≤ 9 * n * T.size :=
+      hU_sz_le_T.trans (Nat.le_mul_of_pos_left T.size (by omega))
+    have hU_edges : ∀ e ∈ U.edgeLabels, intIneqBitSize e.1 e.2 ≤ 31 * L := by
+      intro e he
+      exact (bsFullTreeAux_edge_bounds k_bs n e he).trans (by simp only [k_bs]; omega)
+    have hU_bit : U.bitSize ≤ 96 * L * T.size := by
+      calc U.bitSize
+          ≤ U.size * (3 + 3 * (31 * L)) := bt_bitSize_le_of_edgeLabels_bound hU_edges
+        _ ≤ T.size * (96 * L) := Nat.mul_le_mul hU_sz_le_T (by omega)
+        _ = 96 * L * T.size := by ring
+    obtain ⟨T_cert, hT_proof, _, hT_sz, hT_sparse, hT_idx⟩ :=
+      exists_certified_tree_indexed_aux hn C d (31 * L) (Matrix.of ![]) ![]
+        (fun i ↦ Fin.elim0 i) U (by rw [hpoly0, Set.inter_univ]; exact hU_proof) hU_edges
+    have hleaf_bd : 6 * (n + 1) * (matBitSize C + (n + 1) * (31 * L)) ≤ 756 * n ^ 2 * L := by
+      have hC_le : matBitSize C ≤ L := Nat.le_add_right _ _
+      have hinner : matBitSize C + (n + 1) * (31 * L) ≤ 63 * n * L := by
+        have h1 : matBitSize C ≤ n * L := hC_le.trans (Nat.le_mul_of_pos_left L hn)
+        have h2 : (n + 1) * (31 * L) ≤ 2 * n * (31 * L) := Nat.mul_le_mul_right _ hn1
+        nlinarith
+      calc 6 * (n + 1) * (matBitSize C + (n + 1) * (31 * L))
+          ≤ 6 * (2 * n) * (63 * n * L) := Nat.mul_le_mul (Nat.mul_le_mul_left 6 hn1) hinner
+        _ = 756 * n ^ 2 * L := by ring
+    have hsparse_final : T_cert.sparseBitSize ≤ 852 * n ^ 2 * L * T.size := by
+      have h96 : U.bitSize ≤ 96 * n ^ 2 * L * T.size := by
+        have : 1 ≤ n ^ 2 := Nat.one_le_pow 2 n hn
+        calc U.bitSize ≤ 96 * 1 * L * T.size := by simpa using hU_bit
+          _ ≤ 96 * n ^ 2 * L * T.size := by gcongr
+      calc T_cert.sparseBitSize
+          ≤ U.bitSize + U.size * (6 * (n + 1) * (matBitSize C + (n + 1) * (31 * L))) := hT_sparse
+        _ ≤ 96 * n ^ 2 * L * T.size + T.size * (756 * n ^ 2 * L) :=
+            Nat.add_le_add h96 (Nat.mul_le_mul hU_sz_le_T hleaf_bd)
+        _ = 852 * n ^ 2 * L * T.size := by ring
+    have hU_depth : (0 + btDepth U).size ≤ 12 * n * L := by
+      have hd1 : btDepth U ≤ n * (k_bs + 3) := bsFullTreeAux_depth k_bs n le_rfl
+      have hd2 : btDepth U ≤ 12 * n * L := by
+        have hk : k_bs + 3 ≤ 12 * L := by simp only [k_bs]; omega
+        calc btDepth U ≤ n * (k_bs + 3) := hd1
+          _ ≤ n * (12 * L) := Nat.mul_le_mul_left n hk
+          _ = 12 * n * L := by ring
+      exact (Nat.size_le.mpr Nat.lt_two_pow_self).trans (by simpa using hd2)
+    have hidx_final : T_cert.indexedSparseBitSize ≤ 904 * n ^ 2 * L * T.size := by
+      have hsum : r.size + (0 + btDepth U).size ≤ 13 * n * L := by nlinarith
+      have hadd : U.size * ((n + 1) * (r.size + (0 + btDepth U).size)) ≤
+          26 * n ^ 2 * L * T.size := by
+        calc U.size * ((n + 1) * (r.size + (0 + btDepth U).size))
+            ≤ T.size * ((2 * n) * (13 * n * L)) :=
+              Nat.mul_le_mul hU_sz_le_T (Nat.mul_le_mul hn1 hsum)
+          _ = 26 * n ^ 2 * L * T.size := by ring
+      calc T_cert.indexedSparseBitSize
+          ≤ T_cert.sparseBitSize + U.size * ((n + 1) * (r.size + (0 + btDepth U).size)) := hT_idx
+        _ ≤ 852 * n ^ 2 * L * T.size + 26 * n ^ 2 * L * T.size :=
+            Nat.add_le_add hsparse_final hadd
+        _ = 878 * n ^ 2 * L * T.size := by ring
+        _ ≤ 904 * n ^ 2 * L * T.size := by gcongr; norm_num
+    have hn2_le_n6 : n ^ 2 ≤ n ^ 6 := Nat.pow_le_pow_right hn (by decide)
+    refine ⟨T_cert, hT_proof, hT_sz.symm ▸ hU_sz, ?_, ?_,
+      CertifiedBranchingTree.denseBitSize_le_sparseBitSize_add T_cert⟩
+    · calc T_cert.sparseBitSize ≤ 852 * n ^ 2 * L * T.size := hsparse_final
+        _ ≤ 852 * n ^ 6 * L * T.size := by gcongr
+        _ ≤ 230000 * n ^ 6 * L * T.size := by gcongr; norm_num
+    · calc T_cert.indexedSparseBitSize ≤ 904 * n ^ 2 * L * T.size := hidx_final
+        _ ≤ 904 * n ^ 6 * L * T.size := by gcongr
+        _ ≤ 230000 * n ^ 6 * L * T.size := by gcongr; norm_num
 
 end CertifiedRecompilation
 
@@ -821,13 +1130,136 @@ section NonVacuity
 
 /-- Constraint matrix $C \in \mathbb{Q}^{4 \times 2}$ defining the rational square
 $[1/4, 3/4]^2 \subseteq \mathbb{R}^2$. -/
-def unitHalfBoxMat : Matrix (Fin 4) (Fin 2) ℚ :=
+@[expose] def unitHalfBoxMat : Matrix (Fin 4) (Fin 2) ℚ :=
   !![1, 0; -1, 0; 0, 1; 0, -1]
+
+/-- Definitional unfolding of `unitHalfBoxMat`. -/
+lemma unitHalfBoxMat_def :
+    unitHalfBoxMat = !![1, 0; -1, 0; 0, 1; 0, -1] := by
+  rfl
 
 /-- Right-hand side vector $d \in \mathbb{Q}^4$ defining the rational square
 $[1/4, 3/4]^2 \subseteq \mathbb{R}^2$. -/
-def unitHalfBoxRHS : Fin 4 → ℚ :=
+@[expose] def unitHalfBoxRHS : Fin 4 → ℚ :=
   ![3 / 4, -1 / 4, 3 / 4, -1 / 4]
+
+/-- Definitional unfolding of `unitHalfBoxRHS`. -/
+lemma unitHalfBoxRHS_def :
+    unitHalfBoxRHS = ![3 / 4, -1 / 4, 3 / 4, -1 / 4] := by
+  rfl
+
+private lemma exists_valid_caterpillar_aux :
+    ∀ (k depth : ℕ) (A : Matrix (Fin depth) (Fin 2) ℤ) (rhs : Fin depth → ℤ),
+      (1 ≤ k ∨ ∃ idx : Fin depth, A idx = -![1, 0] ∧ rhs idx = -1) →
+      ∃ T : CertifiedBranchingTree 2 4 depth,
+        T.IsProofForAux unitHalfBoxMat unitHalfBoxRHS A rhs ∧
+        T.toBranchingTree = caterpillarTree k := by
+  intro k
+  induction k with
+  | zero =>
+      intro depth A rhs hcond
+      rcases hcond with h1 | ⟨idx, hAidx, hrhs_idx⟩
+      · exact False.elim (Nat.not_succ_le_zero 0 h1)
+      · refine ⟨.leaf ![1, 0, 0, 0] (Pi.single idx (1 : ℚ) : Fin depth → ℚ),
+          ⟨?_, ?_, ?_, ?_⟩, rfl⟩
+        · intro i; fin_cases i <;> norm_num
+        · intro j; by_cases hj : j = idx <;> simp [hj]
+        · ext c
+          simp only [Matrix.mulVec, Matrix.transpose_apply, dotProduct, Pi.add_apply, Pi.zero_apply,
+            Matrix.map_apply]
+          have hsum1 : ∑ i : Fin 4, unitHalfBoxMat i c * (![1, 0, 0, 0] : Fin 4 → ℚ) i =
+              unitHalfBoxMat 0 c := by
+            rw [Fin.sum_univ_four]
+            simp
+          have hsum2 : ∑ j : Fin depth,
+              (A j c : ℚ) * (Pi.single idx (1 : ℚ) : Fin depth → ℚ) j = (A idx c : ℚ) := by
+            rw [Finset.sum_eq_single idx]
+            · simp
+            · intro j _ hj; simp [hj]
+            · intro hi; exact False.elim (hi (Finset.mem_univ idx))
+          rw [hsum1, hsum2, hAidx]
+          fin_cases c <;> norm_num [unitHalfBoxMat]
+        · simp only [dotProduct]
+          have hsum1 : ∑ i : Fin 4, unitHalfBoxRHS i * (![1, 0, 0, 0] : Fin 4 → ℚ) i =
+              3 / 4 := by
+            rw [Fin.sum_univ_four]
+            norm_num [unitHalfBoxRHS]
+          have hsum2 : ∑ j : Fin depth,
+              (rhs j : ℚ) * (Pi.single idx (1 : ℚ) : Fin depth → ℚ) j = (rhs idx : ℚ) := by
+            rw [Finset.sum_eq_single idx]
+            · simp
+            · intro j _ hj; simp [hj]
+            · intro hi; exact False.elim (hi (Finset.mem_univ idx))
+          rw [hsum1, hsum2, hrhs_idx]
+          norm_num
+  | succ k ih =>
+      intro depth A rhs _
+      let Al := snocRowCert A ![1, 0]
+      let rhsl : Fin (depth + 1) → ℤ := Fin.snoc (α := fun _ ↦ ℤ) rhs 0
+      let Tl : CertifiedBranchingTree 2 4 (depth + 1) :=
+        .leaf ![0, 1, 0, 0] (Pi.single (Fin.last depth) (1 : ℚ) : Fin (depth + 1) → ℚ)
+      have hTl : Tl.IsProofForAux unitHalfBoxMat unitHalfBoxRHS Al rhsl := by
+        refine ⟨?_, ?_, ?_, ?_⟩
+        · intro i; fin_cases i <;> norm_num
+        · intro j; by_cases hj : j = Fin.last depth <;> simp [hj]
+        · ext c
+          simp only [Matrix.mulVec, Matrix.transpose_apply, dotProduct, Pi.add_apply, Pi.zero_apply,
+            Matrix.map_apply]
+          have hsum1 : ∑ i : Fin 4, unitHalfBoxMat i c * (![0, 1, 0, 0] : Fin 4 → ℚ) i =
+              unitHalfBoxMat 1 c := by
+            rw [Fin.sum_univ_four]
+            simp
+          have hsum2 : ∑ j : Fin (depth + 1),
+              (Al j c : ℚ) * (Pi.single (Fin.last depth) (1 : ℚ) : Fin (depth + 1) → ℚ) j =
+              (Al (Fin.last depth) c : ℚ) := by
+            rw [Finset.sum_eq_single (Fin.last depth)]
+            · simp
+            · intro j _ hj; simp [hj]
+            · intro hi; exact False.elim (hi (Finset.mem_univ _))
+          rw [hsum1, hsum2]
+          have hlast : Al (Fin.last depth) = ![1, 0] := snocRowCert_last A ![1, 0]
+          rw [hlast]
+          fin_cases c <;> norm_num [unitHalfBoxMat]
+        · simp only [dotProduct]
+          have hsum1 : ∑ i : Fin 4, unitHalfBoxRHS i * (![0, 1, 0, 0] : Fin 4 → ℚ) i =
+              -1 / 4 := by
+            rw [Fin.sum_univ_four]
+            norm_num [unitHalfBoxRHS]
+          have hsum2 : ∑ j : Fin (depth + 1),
+              (rhsl j : ℚ) * (Pi.single (Fin.last depth) (1 : ℚ) : Fin (depth + 1) → ℚ) j =
+              (rhsl (Fin.last depth) : ℚ) := by
+            rw [Finset.sum_eq_single (Fin.last depth)]
+            · simp
+            · intro j _ hj; simp [hj]
+            · intro hi; exact False.elim (hi (Finset.mem_univ _))
+          rw [hsum1, hsum2]
+          have hlast : rhsl (Fin.last depth) = 0 := Fin.snoc_last _ _
+          rw [hlast]
+          norm_num
+      let Ar := snocRowCert A (-![1, 0])
+      let rhsr : Fin (depth + 1) → ℤ := Fin.snoc (α := fun _ ↦ ℤ) rhs (-1)
+      have hAr : 1 ≤ k ∨ ∃ idx : Fin (depth + 1), Ar idx = -![1, 0] ∧ rhsr idx = -1 :=
+        Or.inr ⟨Fin.last depth, snocRowCert_last A (-![1, 0]), Fin.snoc_last _ _⟩
+      obtain ⟨Tr, hTr, hTr_to⟩ := ih (depth + 1) Ar rhsr hAr
+      refine ⟨.branch ![1, 0] 0 Tl Tr, ⟨hTl, hTr⟩, ?_⟩
+      rw [cbt_toBranchingTree_branch, cbt_toBranchingTree_leaf, hTr_to, caterpillarTree_succ]
+
+/-- For every `k ≥ 1`, there exists a valid certified branching proof
+`T : CertifiedBranchingTree 2 4 0` for `unitHalfBoxMat` and `unitHalfBoxRHS` whose underlying
+branching tree is `caterpillarTree k`, exhibiting `T.size = 2 * k + 1` and
+`3 * k * (k + 3) ≤ 2 * T.denseBitSize`. -/
+theorem exists_valid_caterpillar_certifiedBranchingTree (k : ℕ) (hk : 1 ≤ k) :
+    ∃ T : CertifiedBranchingTree 2 4 0,
+      T.IsProofFor unitHalfBoxMat unitHalfBoxRHS ∧
+      T.toBranchingTree = caterpillarTree k ∧
+      T.size = 2 * k + 1 ∧
+      3 * k * (k + 3) ≤ 2 * T.denseBitSize := by
+  obtain ⟨T, hT_aux, hT_to⟩ :=
+    exists_valid_caterpillar_aux k 0 (Matrix.of ![]) ![] (Or.inl hk)
+  have hT_proof : T.IsProofFor unitHalfBoxMat unitHalfBoxRHS :=
+    (cbt_isProofFor_def unitHalfBoxMat unitHalfBoxRHS T).mpr hT_aux
+  obtain ⟨hsz, hdense⟩ := caterpillar_denseBitSize_lower_bound k T hT_to
+  exact ⟨T, hT_proof, hT_to, hsz, hdense⟩
 
 /-- The rational polyhedron defined by `unitHalfBoxMat` and `unitHalfBoxRHS` equals
 `unitHalfBoxFinTwo`. -/

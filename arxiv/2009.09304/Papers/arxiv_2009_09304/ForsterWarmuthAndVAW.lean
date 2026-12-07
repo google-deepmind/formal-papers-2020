@@ -57,7 +57,7 @@ Lean axioms.
   `IsIIDSample.modifiedVawPredictor_excess_extUnconstrainedMinRisk_le`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -74,7 +74,7 @@ def pinvLeverage {d m : ℕ} (X : Fin m → EuclideanSpace ℝ (Fin d)) (j : Fin
 
 /-- Definitional expansion of `pinvLeverage`. -/
 theorem pinvLeverage_def {d m : ℕ} (X : Fin m → EuclideanSpace ℝ (Fin d)) (j : Fin m) :
-    pinvLeverage X j = ⟪X j, (unnormRegGram X 0).pinv.toEuclideanLin (X j)⟫_ℝ := rfl
+    pinvLeverage X j = ⟪X j, (unnormRegGram X 0).pinv.toEuclideanLin (X j)⟫_ℝ := by rfl
 
 /-- On `(n + 1)` points, `pinvLeverage X j` equals `sampleLeverage (j.removeNth X) (X j)`. -/
 theorem pinvLeverage_eq_sampleLeverage_removeNth {d n : ℕ}
@@ -175,7 +175,7 @@ theorem modifiedVawPredictor_removeNth_apply {d n : ℕ}
   rw [modifiedVawPredictor_def, ← pinvLeverage_eq_sampleLeverage_removeNth, vawPredictor_def, hvaw0,
     map_sub, map_smul, inner_sub_left, real_inner_smul_left]
   have h1 : ⟪(unnormRegGram X 0).pinv.toEuclideanLin (∑ i : Fin (n + 1), Y i • X i), X j⟫_ℝ =
-      ⟪minNormSampleERM X Y, X j⟫_ℝ := rfl
+      ⟪minNormSampleERM X Y, X j⟫_ℝ := by rw [minNormSampleERM_def]
   have h2 : ⟪(unnormRegGram X 0).pinv.toEuclideanLin (X j), X j⟫_ℝ = pinvLeverage X j := by
     rw [real_inner_comm, pinvLeverage_def]
   rw [h1, h2, mul_comm (Y j)]
@@ -397,8 +397,9 @@ private lemma measurable_modifiedVawPredictor {d n : ℕ} :
     exact hy.smul hx
   have hlev_meas : Measurable (fun p :
       (EuclideanSpace ℝ (Fin d) × ℝ) × (Fin n → EuclideanSpace ℝ (Fin d) × ℝ) ↦
-      sampleLeverage (fun k ↦ (p.2 k).1) p.1.1) :=
-    continuous_inner.measurable.comp
+      sampleLeverage (fun k ↦ (p.2 k).1) p.1.1) := by
+    simp_rw [sampleLeverage_def]
+    exact continuous_inner.measurable.comp
       (hx_meas.prodMk (measurable_toEuclideanLin_apply hPinv_meas hx_meas))
   have hvaw_meas : Measurable (fun p :
       (EuclideanSpace ℝ (Fin d) × ℝ) × (Fin n → EuclideanSpace ℝ (Fin d) × ℝ) ↦
@@ -415,7 +416,7 @@ private lemma measurable_modifiedVawPredictor {d n : ℕ} :
       modifiedVawPredictor (fun k ↦ (p.2 k).1) (fun k ↦ (p.2 k).2) p.1.1) =
       fun p ↦ (1 - sampleLeverage (fun k ↦ (p.2 k).1) p.1.1) *
         vawPredictor (fun k ↦ (p.2 k).1) (fun k ↦ (p.2 k).2) 0 p.1.1 := by
-    ext p; rfl
+    ext p; rw [modifiedVawPredictor_def]
   rw [hfun_eq]
   exact (measurable_const.sub hlev_meas).mul hvaw_meas
 
@@ -499,7 +500,7 @@ def erisk {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ))
 
 /-- Definitional expansion of `erisk`. -/
 theorem erisk_def {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ))
-    (f : EuclideanSpace ℝ (Fin d) → ℝ) : erisk P f = predictorRisk P f := rfl
+    (f : EuclideanSpace ℝ (Fin d) → ℝ) : erisk P f = predictorRisk P f := by rfl
 
 /-- Integrability of `s ↦ erisk P (modifiedVawPredictor ...)` on `P^n` under
 `HasSquareIntegrableResponse P` (requiring **zero** boundedness on covariates `X`). -/
@@ -524,7 +525,7 @@ def extRisk {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ))
 /-- Definitional expansion of `extRisk`. -/
 theorem extRisk_def {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ))
     (ω : EuclideanSpace ℝ (Fin d)) :
-    extRisk P ω = ∫⁻ z, ENNReal.ofReal ((z.2 - ⟪ω, z.1⟫_ℝ) ^ 2) ∂P := rfl
+    extRisk P ω = ∫⁻ z, ENNReal.ofReal ((z.2 - ⟪ω, z.1⟫_ℝ) ^ 2) ∂P := by rfl
 
 /-- When `(z.2 - ⟪ω, z.1⟫_ℝ) ^ 2` is `P`-integrable, `extRisk P ω` agrees with
 `ENNReal.ofReal (risk P ω)`. -/
@@ -561,7 +562,7 @@ def extUnconstrainedMinRisk {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) �
 
 /-- Definitional expansion of `extUnconstrainedMinRisk`. -/
 theorem extUnconstrainedMinRisk_def {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ)) :
-    extUnconstrainedMinRisk P = (⨅ ω : EuclideanSpace ℝ (Fin d), extRisk P ω).toReal := rfl
+    extUnconstrainedMinRisk P = (⨅ ω : EuclideanSpace ℝ (Fin d), extRisk P ω).toReal := by rfl
 
 /-- Nonnegativity of `extUnconstrainedMinRisk`. -/
 theorem extUnconstrainedMinRisk_nonneg {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ)) :

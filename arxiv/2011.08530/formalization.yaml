@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2011.08530"
     source_category: "arxiv"
     arxiv: "2011.08530"
+    arxiv_version: "v1"
     submitted_date: "2020-11-17"
 
 classification:

@@ -32,7 +32,7 @@ numerical range constraint* (`arXiv:2012.10327`), under standard Lean axioms:
 
 ## Source correspondence
 
-- Section 3.2, Algorithm 2 (`\label{algo2}`, Step 2.1–2.4):
+- Section 3.2, Algorithm 2 (`main.tex:704`, Step 2.1–2.4):
   `exists_normSq_minimizer_of_isClosed`, `runBisection_invariant`.
 
 ## Formalization Notes
@@ -40,7 +40,7 @@ numerical range constraint* (`arXiv:2012.10327`), under standard Lean axioms:
 None.
 -/
 
-@[expose] public section
+public section
 
 open Set Matrix
 open scoped MatrixOrder

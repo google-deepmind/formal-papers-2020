@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohammed Moucouf, "Arbitrary positive
-   powers of semicirculant and r-circulant matrices", arXiv:2006.15048 (v1),
+   powers of semicirculant and r-circulant matrices", arXiv:2006.15048 (v2),
    https://arxiv.org/abs/2006.15048. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.Tactic.Ring
 
 Formalization of Section 3 (together with the Section 1 unit-ring differential recurrence) of
 Mohammed Moucouf, *Arbitrary positive powers of semicirculant and r-circulant matrices*,
-`arXiv:2006.15048v1`.
+`arXiv:2006.15048v2`.
 
 Over an arbitrary commutative ring `R` with identity, this module develops:
 - the binomial power convention `powChoose a k p = a ^ (k - p) * (Nat.choose k p : R)` matching
@@ -79,7 +79,7 @@ Over an arbitrary commutative ring `R` with identity, this module develops:
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2006.15048v1`):
+- `main.tex` (`arXiv:2006.15048v2`):
   - Section 1 (lines 155–160): unit-ring differential recurrence
     (`natCast_mul_semicirculantPowEntry_eq_sum`).
   - Section 3 (lines 369–399, Eqs. (3.1)–(3.2)): `semicirculantPowEntry`,

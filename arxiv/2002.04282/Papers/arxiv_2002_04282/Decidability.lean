@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alexis Bès, Christian Choffrut, "Theories
-   of real addition with and without a predicate for integers", arXiv:2002.04282 (v1),
+   of real addition with and without a predicate for integers", arXiv:2002.04282 (v4),
    https://arxiv.org/abs/2002.04282, DOI: https://doi.org/10.23638/LMCS-17(2:18)2021. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -23,7 +23,7 @@ computable decision procedure for testing whether an
 $\langle \mathbb{R}, +, <, \mathbb{Z} \rangle$-definable relation is
 $\langle \mathbb{R}, +, <, 1 \rangle$-definable (Theorem 6.7), from Section 6.2 of Alexis Bès and
 Christian Choffrut, *"Theories of real addition with and without a predicate for integers"*
-(`arXiv:2002.04282v1`), under standard Lean axioms.
+(`arXiv:2002.04282v4`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -58,7 +58,7 @@ open FirstOrder FirstOrder.Language Set
 /-! ### Section 6.2.2: Counterexample for Equation `(6.4)` and Computable Sentence $\psi_n$ -/
 
 /-- Counterexample to literal equation `(6.4)` (`\label{eq:I-singular}`, line 1582) in
-`arXiv:2002.04282v1`:
+`arXiv:2002.04282v4`:
 (1) unguarded $\forall r \in \mathbb{R}\, \exists s \in (0, r)$ is false at $r = 0$;
 (2) even after guarding $\forall r > 0$, unguarded $\forall q \in \mathbb{R}^I,\, |q| < s \to \dots$
 without $q \ne 0$ is false at $q = 0$ ($y + z \in X \leftrightarrow y + z \notin X$);

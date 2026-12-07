@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2012.08470"
     source_category: "arxiv"
     arxiv: "2012.08470"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2020-12-15"
     updated_date: "2021-01-03"
     doi: "10.1063/5.0054684"

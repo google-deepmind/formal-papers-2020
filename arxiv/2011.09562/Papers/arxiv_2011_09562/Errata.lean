@@ -29,7 +29,7 @@ Provides compiling Lean counterexamples on canonical carriers (satisfying every 
 assumption of `kassim.tex`) and sharp repaired theorems for all four
 compiled-source statement discrepancies in `arXiv:2011.09562`:
 
-1. **Power-rule exponent and boundary discrepancies (`\label{pro:2.2.1}`, lines 265–277)**:
+1. **Power-rule exponent and boundary discrepancies (Lemma 2.5, lines 265–277)**:
    - `riemannLiouvilleIntegral_power_counterexample`,
      `not_riemannLiouvilleIntegral_power_exponent_add_one`,
      `riemannLiouvilleIntegral_sub_rpow_eq`: the Riemann–Liouville fractional integral of
@@ -40,7 +40,7 @@ compiled-source statement discrepancies in `arXiv:2011.09562`:
      the Caputo derivative power rule `({}^C D_{a^+}^α (t ↦ (t - a)^(β - 1)))(τ) =
      (Γ(β) / Γ(β - α)) (τ - a)^(β - α - 1)` requires `β > 1` when `0 ≤ α < 1`, failing at
      `(α, β, a, τ) = (1 / 2, 1, 0, 1)` where `({}^C D_{0^+}^{1/2} 1)(1) = 0 ≠ Γ(1) / Γ(1 / 2)`.
-2. **Fractional L'Hôpital rule (`\label{lem:4.1.1}`, lines 342–395)**:
+2. **Fractional L'Hôpital rule (Lemma 2.11, lines 342–395)**:
    - `caputoLHopitalCounterexample`, `contDiffOn_caputoLHopitalCounterexample`,
      `absolutelyContinuousOnInterval_caputoLHopitalCounterexample`,
      `caputoDeriv_caputoLHopitalCounterexample`, `memWeightedContDiffOn_caputoDeriv_counterexample`,
@@ -53,13 +53,13 @@ compiled-source statement discrepancies in `arXiv:2011.09562`:
      `D_{0^+}^{1/2} x' = cos ∉ L^1(0, ∞)`.
    - `caputo_lhopital_repaired`: sharp repaired Caputo L'Hôpital theorem under the explicit
      existence of `lim_{τ → ∞} ({}^C D_{0^+}^α x)(τ) = L`.
-3. **Hölder–Beta integral inequality (`\label{lem:rec2}`, lines 481–495)**:
+3. **Hölder–Beta integral inequality (Lemma 3.4, lines 481–495)**:
    - `holderBeta_counterexample`, `not_holderBeta_unpowered_constant`: at
      `(υ, λ, r, p, g, τ) = (2, 0, 2, 2, 1, 1)`, the integral equals `1 / 2` whereas using
      `K_{p(υ - 1) + 1, pλ} = K_{3, 0} = 1 / 3` without the `1 / p` exponent yields `1 / 3`.
    - `holderBeta_repaired`: sharp repaired Hölder–Beta inequality with constant
      `K_{p(υ - 1) + 1, pλ}^(1 / p)`.
-4. **Nonlinear Bihari-type power inequality (`\label{lem:res1}`, lines 497–518)**:
+4. **Nonlinear Bihari-type power inequality (Lemma 3.5, lines 497–518)**:
    - `bihariRpow_K1_counterexample`, `bihariRpow_K2_counterexample`: concrete disproofs on
      `ODE.bihariPrimitive` and `Function.invFunOn ... (Ioi 0)` showing that both `K₁` and `K₂`
      must be raised to the `q`-th power inside `E(2^(q - 1) K₁^q) + 2^(q - 1) K₂^q ∫ 0..τ h^q`.
@@ -69,24 +69,24 @@ compiled-source statement discrepancies in `arXiv:2011.09562`:
 ## Source correspondence
 
 * `kassim.tex`:
-  - `\label{pro:2.2.1}` (lines 265–277): `riemannLiouvilleIntegral_power_counterexample`,
+  - Lemma 2.5 (lines 265–277): `riemannLiouvilleIntegral_power_counterexample`,
     `riemannLiouvilleIntegral_sub_rpow_eq`, `caputoDeriv_power_counterexample`,
     `caputoDeriv_sub_rpow_repaired`, `caputoDeriv_sub_rpow_one_eq_zero`.
-  - `\label{lem:4.1.1}` (lines 342–395): `caputoLHopitalCounterexample` and its regularity,
+  - Lemma 2.11 (lines 342–395): `caputoLHopitalCounterexample` and its regularity,
     asymptotic, and non-integrability theorems, together with `caputo_lhopital_repaired`.
-  - `\label{lem:rec2}` (lines 481–495): `holderBeta_counterexample` and `holderBeta_repaired`.
-  - `\label{lem:res1}` (lines 497–518): `bihariRpow_K1_counterexample`,
+  - Lemma 3.4 (lines 481–495): `holderBeta_counterexample` and `holderBeta_repaired`.
+  - Lemma 3.5 (lines 497–518): `bihariRpow_K1_counterexample`,
     `bihariRpow_K2_counterexample`, `bihari_rpow_le_of_mem_image`, and `bihari_rpow_le`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Function MeasureTheory ProbabilityTheory Set
 open scoped ContDiff ENNReal Interval NNReal Topology
 
 namespace Papers.arxiv_2011_09562
 
-/-! ### 1. Fractional Power Rules (`\label{pro:2.2.1}`) -/
+/-! ### 1. Fractional Power Rules (Lemma 2.5) -/
 
 section PowerRules
 
@@ -158,13 +158,13 @@ theorem caputoDeriv_sub_rpow_one_eq_zero (α a τ : ℝ) :
 
 end PowerRules
 
-/-! ### 2. Fractional L'Hôpital Rule (`\label{lem:4.1.1}`) -/
+/-! ### 2. Fractional L'Hôpital Rule (Lemma 2.11) -/
 
 section CaputoLHopital
 
 /-- Counterexample to the unguarded Caputo L'Hôpital rule:
 `x(τ) = (I_{0^+}^{1/2} sin)(τ)`. -/
-noncomputable def caputoLHopitalCounterexample (τ : ℝ) : ℝ :=
+@[expose] noncomputable def caputoLHopitalCounterexample (τ : ℝ) : ℝ :=
   riemannLiouvilleIntegral (1 / 2) 0 Real.sin τ
 
 /-- Definitional unfolding of `caputoLHopitalCounterexample`. -/
@@ -1015,7 +1015,7 @@ theorem caputo_lhopital_repaired {x : ℝ → ℝ} {α L : ℝ}
 
 end CaputoLHopital
 
-/-! ### 3. Hölder–Beta Integral Inequality (`\label{lem:rec2}`) -/
+/-! ### 3. Hölder–Beta Integral Inequality (Lemma 3.4) -/
 
 section HolderBeta
 
@@ -1200,7 +1200,7 @@ theorem holderBeta_repaired {υ lam r p τ : ℝ} {g : ℝ → ℝ}
 
 end HolderBeta
 
-/-! ### 4. Nonlinear Bihari-Type Power Inequality (`\label{lem:res1}`) -/
+/-! ### 4. Nonlinear Bihari-Type Power Inequality (Lemma 3.5) -/
 
 section BihariRpow
 

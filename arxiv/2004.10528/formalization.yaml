@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2004.10528"
-  description: "Lean 4 formalization of \"The gap $g_n$ between two consecutive primes satisfies $g_n=O({p_n}^{2/3})$\" (arXiv:2004.10528)."
+  description: "Lean 4 formalization of \"The gap $g_n$ between two consecutive primes satisfies $g_n=O({p_n}^{2/3})$\" (arXiv:2004.10528v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2004.10528"
     source_category: "arxiv"
     arxiv: "2004.10528"
+    arxiv_version: "v2"
     submitted_date: "2020-04-19"
     updated_date: "2020-06-07"
     doi: "10.12988/ijcms.2020.91439"

@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2010.13274"
     source_category: "arxiv"
     arxiv: "2010.13274"
+    arxiv_version: "v1"
     submitted_date: "2020-10-25"
 
 classification:

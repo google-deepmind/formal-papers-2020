@@ -1,5 +1,7 @@
 # Formalization of arXiv:2002.07356 — *Density of Metric Small Cancellation in Finitely Presented Groups*
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Paper**: Alex Bishop and Michal Ferov, *Density of Metric Small Cancellation in Finitely Presented Groups* ([arXiv:2002.07356](https://arxiv.org/abs/2002.07356), updated `2020-09-08`; published in J. Groups Complex. Cryptol. **12** (2020), no. 2, `gcc:6200`, DOI: [10.46298/jgcc.2020.12.2.6200](https://doi.org/10.46298/jgcc.2020.12.2.6200))
 - **Source**: `small_cancellation.tex` (published jGCC camera-ready revision `10.46298/jgcc.2020.12.2.6200`, updated `2020-09-08`)
 - **Lean module root**: `Papers.arxiv_2002_07356` (`Papers/arxiv_2002_07356/*.lean`)
@@ -16,7 +18,7 @@
 - **Title**: *Density of Metric Small Cancellation in Finitely Presented Groups*
 - **Author(s)**: Alex Bishop, Michal Ferov
 - **Copyright**: Copyright © 2020 Alex Bishop, Michal Ferov (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2002.07356 (`arXiv:2002.07356`, updated `2020-09-08`); DOI: https://doi.org/10.46298/jgcc.2020.12.2.6200; *Journal of Groups, Complexity, Cryptology*, Volume 12, Issue 2 (September 9, 2020), `gcc:6200`
+- **Source**: https://arxiv.org/abs/2002.07356 (`arXiv:2002.07356v4`, updated `2020-09-08`); DOI: https://doi.org/10.46298/jgcc.2020.12.2.6200; *Journal of Groups, Complexity, Cryptology*, Volume 12, Issue 2 (September 9, 2020), `gcc:6200`
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source article. No endorsement by or affiliation with the original authors or copyright holders is implied.

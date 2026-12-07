@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jabari Hastings, Amy Kanne, Ray Li, Mary
-   Wootters, "Wedge-Lifted Codes", arXiv:2011.12435 (v1), https://arxiv.org/abs/2011.12435v1.
+   Wootters, "Wedge-Lifted Codes", arXiv:2011.12435 (v2), https://arxiv.org/abs/2011.12435v2.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -29,7 +29,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 # Preliminaries for Wedge-Lifted Codes
 
 This module formalizes the foundational definitions and preliminary theorems for
-*Wedge-Lifted Codes* (Hastings, Kanne, Li, and Wootters, `arXiv:2011.12435v1`):
+*Wedge-Lifted Codes* (Hastings, Kanne, Li, and Wootters, `arXiv:2011.12435v2`):
 
 1. **Codes, dimension, redundancy, and the $t$-disjoint repair group property ($t$-DRGP)**:
    block length $N$, dimension $K = \dim_F \mathcal{C} = \log_{|F|} |\mathcal{C}|$, redundancy

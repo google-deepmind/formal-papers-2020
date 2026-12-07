@@ -3,8 +3,8 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Melanija Mitrovic, Mahouton Norbert
    Hounkonnou, Marian Alexandru Baroni, "Theory of constructive semigroups with apartness --
-   foundations, development and practice", arXiv:2008.11008 (v1),
-   https://arxiv.org/abs/2008.11008v1. Original paper copyright (c) 2020 the author(s), licensed
+   foundations, development and practice", arXiv:2008.11008 (v4),
+   https://arxiv.org/abs/2008.11008v4. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -25,7 +25,7 @@ This module formalizes the theory of sets with apartness, distinguishing subsets
 apartness complements, co-quasiorders, Brouwerian reversals, and the Constant Domain Axiom (`CD`)
 from Melanija Mitrović, Mahouton Norbert Hounkonnou, and Marian Alexandru Baroni,
 *Theory of Constructive Semigroups with Apartness -- Foundations, Development and Practice*
-(`arXiv:2008.11008v1`).
+(`arXiv:2008.11008v4`).
 
 Every theorem in this module—including both the universal Brouwerian reversals (proved via Cantor
 space `ℕ → Bool` and `ConstructiveLogic.cantorApart` / `ConstructiveLogic.cantorLt`) and the
@@ -68,7 +68,7 @@ concrete real-line reversals on Bishop's constructive reals `ConstructiveLogic.B
 
 ## Source correspondence
 
-* `8941-final.tex` (`arXiv:2008.11008v1`):
+* `8941-final.tex` (`arXiv:2008.11008v4`):
   - Section 3.1 (, lines 1056--1062): `Remark `
     (`aset1_excludedMiddle`, `aset1_deMorgan`).
   - Section 3.1.1 (, lines 1158--1281): basic apartness complement properties,

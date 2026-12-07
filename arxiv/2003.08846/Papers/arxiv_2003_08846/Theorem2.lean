@@ -10,8 +10,9 @@ module
    authors is implied.
 -/
 
-public import Papers.arxiv_2003_08846.Prelims
+public import PaperLib.Analysis.Nevanlinna.Counting
 
+import Papers.arxiv_2003_08846.Prelims
 import PaperLib.Analysis.Complex.NevanlinnaLogDeriv
 import PaperLib.Analysis.MeromorphicDifference.Valiron
 import PaperLib.Analysis.Nevanlinna.LogDeriv

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yekaterina Epshteyn, Thuong Nguyen,
    "Adaptive Central-Upwind Scheme on Triangular Grids for the Saint-Venant System",
-   arXiv:2011.06143 (v1), https://arxiv.org/abs/2011.06143v1. Original paper copyright (c) 2020 the
+   arXiv:2011.06143 (v2), https://arxiv.org/abs/2011.06143v2. Original paper copyright (c) 2020 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -23,7 +23,7 @@ import TauCeti.MeasureTheory.Integral.DivergenceTheorem.CompactSupport
 
 Weak integral formulation of shallow-water mass conservation and Manning bottom-friction extension
 for the two-dimensional Saint-Venant system, formalized from Sections 3.4 and 4.3 of Epshteyn and
-Nguyen (`arXiv:2011.06143v1`) under standard Lean axioms. We prove classical-to-weak soundness on
+Nguyen (`arXiv:2011.06143v2`) under standard Lean axioms. We prove classical-to-weak soundness on
 space-time cylinders via the compactly supported divergence theorem and fundamental theorem of
 calculus, provide non-tautology jump witnesses, and establish the exact mechanical energy balance
 and dissipation inequality under Manning bottom friction.
@@ -39,7 +39,7 @@ and dissipation inequality under Manning bottom friction.
 
 ## Source correspondence
 * Section 3.4, weak integral form of mass conservation  `(3.6)`
-  (`arXiv:2011.06143v1`): `IsWeakMassConservation`, `isWeakMassConservation_of_classical`,
+  (`arXiv:2011.06143v2`): `IsWeakMassConservation`, `isWeakMassConservation_of_classical`,
   `isWeakMassConservation_of_saintVenantConservative`.
 * Section 4.3, Manning friction momentum equations (Example 3, lines 2008–2013):
   `manningFrictionSource`, `SatisfiesSaintVenantManning`,

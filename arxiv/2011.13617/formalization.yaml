@@ -22,7 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2011.13617"
     source_category: "arxiv"
     arxiv: "2011.13617"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2020-11-27"
 
 classification:

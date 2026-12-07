@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Melvyn B. Nathanson, "A new class of
-   minimal asymptotic bases", arXiv:2006.14562 (v1), https://arxiv.org/abs/2006.14562v1. Original
+   minimal asymptotic bases", arXiv:2006.14562 (v2), https://arxiv.org/abs/2006.14562v2. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Linarith
 
 This module formalizes the foundational definitions, quotient identities, unique finite-support
 $\mathcal{G}$-adic representations, and block bounds from Section 1 of Melvyn B. Nathanson,
-*A new class of minimal asymptotic bases* (`arXiv:2006.14562v1`).
+*A new class of minimal asymptotic bases* (`arXiv:2006.14562v2`).
 
 It builds directly on `Nat.GAdic` (`PaperLib.NumberTheory.GAdic.Basic`) and
 `Set.IsAsymptoticAddBasisOfOrder` (`PaperLib.NumberTheory.AsymptoticBasis.Basic`).
@@ -51,7 +51,7 @@ It builds directly on `Nat.GAdic` (`PaperLib.NumberTheory.GAdic.Basic`) and
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2006.14562v1`, Section 1):
+- `main.tex` (`arXiv:2006.14562v2`, Section 1):
   - Additive basis of order `h` (lines 95–96): `IsAddBasisOfOrder`.
   - Equations `\eqref{MinBasis:g1}`–`\eqref{MinBasis:g3}`: `Nat.GAdic.IsSeq.two_le_quotBase`,
     `Nat.GAdic.IsSeq.eq_prod_quotBase`, `gAdic_div_add_eq_prod`.

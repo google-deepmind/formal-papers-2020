@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shelly Garion, Andrew W. Cross, "Synthesis
-   of CNOT-Dihedral circuits with optimal number of two qubit gates", arXiv:2006.12042 (v1),
-   https://arxiv.org/abs/2006.12042v1, DOI: https://doi.org/10.22331/q-2020-12-07-369. Original
+   of CNOT-Dihedral circuits with optimal number of two qubit gates", arXiv:2006.12042 (v2),
+   https://arxiv.org/abs/2006.12042v2, DOI: https://doi.org/10.22331/q-2020-12-07-369. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,7 +16,7 @@ public import Papers.arxiv_2006_12042.TwoQubitClasses
 /-!
 # Two-Qubit CNOT-Dihedral Partition, Exact Order, and Sharpness Remark
 
-Formalizes Theorem 2 and Remark 4 of `arXiv:2006.12042v1`:
+Formalizes Theorem 2 and Remark 4 of `arXiv:2006.12042v2`:
 - Pairwise disjointness of `csDihedralGroup 2 m`, `classCX1 m`, `classCX2 m`, and `classCX3 m`
   via the `GL (Fin 2) (ZMod 2)` linear-part invariant (`disjoint_*`).
 - Partition equality `cnotDihedralGroup 2 m = csDihedralGroup 2 m ∪ classCX1 m ∪ classCX2 m ∪
@@ -31,7 +31,7 @@ Formalizes Theorem 2 and Remark 4 of `arXiv:2006.12042v1`:
 ## Source correspondence
 
 Corresponds to `CNOT_Dihedral_CS_general_paper_final.tex`
-(`arXiv:2006.12042v1`), Section 1 (Theorem  at lines 188–221, Remark
+(`arXiv:2006.12042v2`), Section 1 (Theorem  at lines 188–221, Remark
  at lines 256–263) and Section 3 (proof of  at lines 698–706).
 
 ## Formalization notes

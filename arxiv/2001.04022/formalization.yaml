@@ -46,9 +46,9 @@ automation:
 
 status:
   axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
+    - propext
+    - Classical.choice
+    - Quot.sound
   sorry_count: 0
   sorry_in_definitions: 0
 
@@ -57,3 +57,32 @@ fidelity:
 
 review:
   status: "agent-reviewed"
+
+alignment:
+  - tex: "Theorem 1.1 (Eng's theorem, main.tex:65-71; Eq. (1.1), main.tex:67-69)"
+    tex_label: "Eng"
+    label: "-1 phnmn"
+    lean:
+      - "Papers.arxiv_2001_04022.eng_theorem"
+      - "Papers.arxiv_2001_04022.parabolicSignedCount_eq_solomonHom_longestElement"
+      - "Papers.arxiv_2001_04022.parabolicSignedCount_eq_card_fixedMinimalCosetRep"
+  - tex: "Corollary 2.1 (main.tex:103-105)"
+    lean: "Papers.arxiv_2001_04022.parabolicSignedCount_eq_of_isParabolicConj"
+  - tex: "Corollary 2.2 (main.tex:113-117)"
+    tex_label: "sum"
+    lean: "Papers.arxiv_2001_04022.sum_neg_one_pow_card_mul_signedCount"
+  - tex: "Example (Type-B_n, main.tex:125-128)"
+    lean:
+      - "Papers.arxiv_2001_04022.typeB_proper_signedCount_eq_zero"
+      - "Papers.arxiv_2001_04022.typeB_alternating_signedCount_sum"
+      - "Papers.arxiv_2001_04022.typeB_two_witness"
+  - tex: "Lemma 2.3 (Tan's Lemma, main.tex:130-132)"
+    lean:
+      - "Papers.arxiv_2001_04022.tan_parabolic_factorization"
+      - "Papers.arxiv_2001_04022.tan_parabolic_mul_eq"
+      - "Papers.arxiv_2001_04022.minimalCosetSum_eq_mul_subMinimalCosetSum"
+      - "Papers.arxiv_2001_04022.tan_signedCount_mul"
+  - tex: "Corollary 2.4 (main.tex:136-139)"
+    lean:
+      - "Papers.arxiv_2001_04022.sum_neg_one_pow_length_eq_zero"
+      - "Papers.arxiv_2001_04022.fintype_sum_neg_one_pow_length_eq_zero"

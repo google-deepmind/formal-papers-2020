@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Stilck França, Raul Garcia-Patron,
-   "A game of quantum advantage: linking verification and simulation", arXiv:2011.12173,
+   "A game of quantum advantage: linking verification and simulation", arXiv:2011.12173v1,
    https://arxiv.org/abs/2011.12173, DOI: https://doi.org/10.22331/q-2022-06-30-753. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -12,7 +12,9 @@ module
 -/
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
-public import Papers.arxiv_2011_12173.MatrixLogResolvent
+public import Mathlib.Analysis.Matrix.HermitianFunctionalCalculus
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -20,6 +22,7 @@ import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 import Mathlib.LinearAlgebra.Matrix.Adjugate
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic.Ring
+import Papers.arxiv_2011_12173.MatrixLogResolvent
 
 /-!
 # Parametric Trace-Log Differentiation for Positive Definite Matrix Curves

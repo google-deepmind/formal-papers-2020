@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Toufik Mansour, Reza Rastegar, "Fixed
-   points of a random restricted growth sequence", arXiv:2012.06891v1,
+   points of a random restricted growth sequence", arXiv:2012.06891v2,
    https://arxiv.org/abs/2012.06891. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -34,7 +34,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Constructions
 This module formalizes the bivariate ordinary and exponential generating function PDEs and the
 integral representation of $R(x, y; q)$ (Theorem 1.1 and its $q = 1, 0$ specializations) from
 Section 1.1 and Section 2 of Toufik Mansour and Reza Rastegar, *Fixed points of a random
-restricted growth sequence* (`arXiv:2012.06891v1`), proved under standard Lean axioms.
+restricted growth sequence* (`arXiv:2012.06891v2`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -66,7 +66,7 @@ restricted growth sequence* (`arXiv:2012.06891v1`), proved under standard Lean a
 
 ## Source correspondence
 
-Source file: `main.tex` (`arXiv:2012.06891v1`):
+Source file: `main.tex` (`arXiv:2012.06891v2`):
 - Lines 241–247: integral representation of $R(x, y; q)$ (Theorem 1.1) and
   specializations at $q = 1$ and $q = 0$.
 - Lines 332–345 (`\eqref{eqA2}`): bivariate OGF partial differential equation for $Q(X, Y; q)$,

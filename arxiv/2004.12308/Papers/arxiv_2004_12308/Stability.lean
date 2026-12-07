@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zhenzhen Lu, Yongguang Yu, YangQuan Chen,
    Guojian Ren, Conghui Xu, Shuhui Wang, Zhe Yin, "A fractional-order SEIHDR model for COVID-19
-   with inter-city networked coupling effects", arXiv:2004.12308 (v1),
+   with inter-city networked coupling effects", arXiv:2004.12308 (v3),
    https://arxiv.org/abs/2004.12308. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -37,7 +37,7 @@ import TauCeti.LinearAlgebra.Eigenspace.Matrix
 # Stability Analysis, Sensitivity Indices, and Section 3.2 Notes
 
 Formalizes Section 3.2 (Theorem 3.3, Remark 3.1, Remark 3.2, and all Section 3.2 discrepancy
-counterexamples) of Lu et al. (`arXiv:2004.12308v1`).
+counterexamples) of Lu et al. (`arXiv:2004.12308v3`).
 
 ## Main declarations
 
@@ -78,7 +78,7 @@ counterexamples) of Lu et al. (`arXiv:2004.12308v1`).
 
 ## Source correspondence
 
-* `ND_luzhenzhen-submitted_version.tex` (`arXiv:2004.12308v1`):
+* `ND_luzhenzhen-submitted_version.tex` (`arXiv:2004.12308v3`):
   - Section 3.2, Theorem 3.3 (lines 271–295); Remark 3.1 (lines 296–298); Remark 3.2 (300–318).
 
 ## Formalization notes

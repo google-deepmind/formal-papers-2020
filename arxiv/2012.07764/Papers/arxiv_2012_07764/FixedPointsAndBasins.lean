@@ -25,26 +25,26 @@ counterexample (§5.3.3) for `arXiv:2012.07764v1`, proved under standard Lean ax
 
 ## Main declarations
 * `isFixedPt_actGraphNorm_of_isBinaryVec_iff`: binary fixed points coincide with maximal
-  independent sets (`\ref{refthbinaryfparemis}`).
+  independent sets (Proposition 5.1).
 * `IsCluster`, `IsFixedCluster`, `isFixedCluster_iff_sum_eq_one`,
   `isFixedPt_graphNorm_iff_clusters`: cluster characterization of fixed points.
 * `complete_cluster_isFixedCluster`, `P3_fixed_cluster_segment`, `isFixedCluster_of_isRegular`,
   `cycleGraph6_isFixedCluster`, `isRegularOfDegree_of_isFixedCluster_const`: fixed cluster
-  examples and regularity classification (`\ref{ref_propfixedregular}`).
+  examples and regularity classification (Proposition 5.3).
 * `card_eq_two_of_isFixedCluster_of_degree_one`, `card_le_two_of_isFixedCluster_of_isTree`,
-  `not_isFixedCluster_of_dangling_triangle`, `IsClusterLPFeasible`: structural obstructions and
-  LP characterization.
+  `not_isFixedCluster_of_dangling_triangle`, `IsClusterLPFeasible`,
+  `P3_clusterLPFeasible_zero_counterexample`: structural obstructions and LP characterization.
 * `step1D`, `compWeight`, `localTarget`, `graphNorm_eq_convex_comb_localTarget`,
   `basin_convergence_repaired`, `P3_taco_basin_monotone`, `basin_monotone_counterexample`:
   1D dynamics, coupled interpolation, repaired basin theorem, and 21-vertex counterexample.
 
 ## Source correspondence
-* §5.3.1 `\ref{refthbinaryfparemis}` (L740--744, L1974--1987); L747--842;
-  `\ref{ref_propfixedregular}` (L802--804, L1990--2005).
-* §5.3.3 `\ref{sec_basins}` (L1043--1137); `\ref{ref_thmisbasin}` (L1120--1131, L2099--2112).
+* §5.3.1 Proposition 5.1 (L740--744, L1974--1987); L747--842;
+  Proposition 5.3 (L802--804, L1990--2005).
+* §5.3.3 Basins of attraction (L1043--1137); Theorem 5.5 (L1120--1131, L2099--2112).
 
 ## Formalization Notes
-* §5.3.3 Thm `\ref{ref_thmisbasin}` (L1120--1131): componentwise monotonicity on `S` fails in
+* §5.3.3 Theorem 5.5 (L1120--1131): componentwise monotonicity on `S` fails in
   general under `x_i > 1/2` (`i ∈ S`) and `x_j < 1/(2 d_S)` (`j ∉ S`) alone (`21`-vertex
   counterexample `basin_monotone_counterexample`, where `x 0 = 10/11` drops to `103/114`);
   `basin_convergence_repaired` proves convergence to `indVec S` in the basin and monotonicity
@@ -591,6 +591,54 @@ theorem sum_pos_of_isClusterLPFeasible_of_not_isFixedCluster [Fintype V] [Decida
   by_contra! hle
   have hsum_le : ∑ i, y i ≤ 0 := Finset.sum_nonpos fun i _ ↦ hle i
   linarith
+
+/-- Without strict positivity `x > 0`, a connected graph with no fixed cluster can admit an
+LP-feasible pair `(x, y)` with `y = 0` (and objective `∑ i, y i = 0`): on `P_3`, no fixed cluster
+exists, yet `((0, 1, 0), (0, 0, 0))` is LP-feasible (`IterativeGraphNormalization.tex` §5.3.1,
+L836--837). -/
+theorem P3_clusterLPFeasible_zero_counterexample :
+    (SimpleGraph.pathGraph 3).Connected ∧
+      (∀ x : Fin 3 → ℝ, ¬ IsFixedCluster (SimpleGraph.pathGraph 3) x) ∧
+      IsClusterLPFeasible (SimpleGraph.pathGraph 3) ![0, 1, 0] 0 ∧
+      ∑ i, (0 : Fin 3 → ℝ) i = 0 := by
+  have h01 : (SimpleGraph.pathGraph 3).Adj 0 1 := by
+    simp [SimpleGraph.pathGraph_adj]
+  have h12 : (SimpleGraph.pathGraph 3).Adj 1 2 := by
+    simp [SimpleGraph.pathGraph_adj]
+  have hconn : (SimpleGraph.pathGraph 3).Connected := by
+    refine ⟨fun u v ↦ ?_⟩
+    have h0u : (SimpleGraph.pathGraph 3).Reachable 0 u := by
+      fin_cases u
+      · exact SimpleGraph.Reachable.refl 0
+      · exact h01.reachable
+      · exact h01.reachable.trans h12.reachable
+    have h0v : (SimpleGraph.pathGraph 3).Reachable 0 v := by
+      fin_cases v
+      · exact SimpleGraph.Reachable.refl 0
+      · exact h01.reachable
+      · exact h01.reachable.trans h12.reachable
+    exact h0u.symm.trans h0v
+  have hn0 : (SimpleGraph.pathGraph 3).neighborFinset 0 = {1} := by
+    ext j; fin_cases j <;> simp [SimpleGraph.mem_neighborFinset, SimpleGraph.pathGraph_adj]
+  have hn1 : (SimpleGraph.pathGraph 3).neighborFinset 1 = {0, 2} := by
+    ext j; fin_cases j <;> simp [SimpleGraph.mem_neighborFinset, SimpleGraph.pathGraph_adj]
+  have hn2 : (SimpleGraph.pathGraph 3).neighborFinset 2 = {1} := by
+    ext j; fin_cases j <;> simp [SimpleGraph.mem_neighborFinset, SimpleGraph.pathGraph_adj]
+  have hdeg0 : (SimpleGraph.pathGraph 3).degree 0 = 1 := by
+    rw [← SimpleGraph.card_neighborFinset_eq_degree, hn0, Finset.card_singleton]
+  have hnfc : ∀ x : Fin 3 → ℝ, ¬ IsFixedCluster (SimpleGraph.pathGraph 3) x := by
+    intro x hfc
+    have hcard := (card_eq_two_of_isFixedCluster_of_degree_one hfc ⟨0, hdeg0⟩).1
+    norm_num at hcard
+  have hlp : IsClusterLPFeasible (SimpleGraph.pathGraph 3) ![0, 1, 0] 0 := by
+    refine ⟨fun i ↦ by fin_cases i <;> norm_num, fun _ ↦ le_rfl, ?_⟩
+    ext i
+    rw [Pi.add_apply, Pi.zero_apply, add_zero, Pi.one_apply, shiftedAdjMatrix_mulVec_apply]
+    fin_cases i
+    · simp [hn0]
+    · dsimp; rw [hn1, Finset.sum_pair (by decide)]; simp
+    · simp [hn2]
+  exact ⟨hconn, hnfc, hlp, Finset.sum_const_zero⟩
 
 end ClustersAndFixedClusters
 

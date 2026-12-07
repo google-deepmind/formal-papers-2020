@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yizhe Huang, Boris Kramer, "Balanced
    Reduced-Order Models for Iterative Nonlinear Control of Large-Scale Systems",
-   arXiv:2012.02305 (v1), https://arxiv.org/abs/2012.02305, DOI:
+   arXiv:2012.02305 (v2), https://arxiv.org/abs/2012.02305, DOI:
    https://doi.org/10.1109/LCSYS.2020.3042835. Original paper copyright (c) 2020 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -24,14 +24,14 @@ import Mathlib.Analysis.Normed.Lp.WithLp
 /-!
 # Burgers Equation FEM Semi-Discretization, Petrov–Galerkin ROM, and Jacobians
 
-Formalizes Section IV of Huang and Kramer (`arXiv:2012.02305v1`), covering:
+Formalizes Section IV of Huang and Kramer (`arXiv:2012.02305v2`), covering:
 
 1. **1D periodic Burgers PDE setup**: spatial initial condition $z_0(\xi)$ and equidistant
    distributed actuator indicator fields $\chi_{[(k-1)/m, k/m]}$ on $[0, 1]$.
-2. **Semi-discrete P1 FEM mass inversion (`eq:BurgersODE`)**: invertibility of `Matrix.gramMass`,
+2. **Semi-discrete P1 FEM mass inversion (equation (6))**: invertibility of `Matrix.gramMass`,
    exact equivalence between weak-form mass ODE and `burgersOdeRhs`, and Hurwitz stability of
    $A = M^{-1}(-\varepsilon K)$.
-3. **Petrov–Galerkin ROM (`eq:BurgersROM`)**: reduced operators `romA`, `romB`, `romC`, `romG`,
+3. **Petrov–Galerkin ROM (equation (7))**: reduced operators `romA`, `romB`, `romC`, `romG`,
    `romInitState`, projection identities (`petrovGalerkin_burgersOdeRhs`, `romOutput_eq`,
    `romStateCost_eq`), and BT / LQG-BT integration via `btTruncLeftProj` / `btTruncRightProj`.
 4. **Explicit Jacobians & Section IV discretization**: `jacX_burgersOdeRhs`, `jacU_burgersOdeRhs`,
@@ -43,8 +43,7 @@ All proofs use standard Lean axioms only.
 ## Source correspondence
 
 Corresponds to `Yuang-Kramer-balanced-model-reduction-iterative-linear-quadratic-regulator-2020.tex`
-(`arXiv:2012.02305v1`), Section IV (`\label{sec:Numerics}`, `\eqref{eq:BurgersODE}`,
-`\eqref{eq:BurgersROM}`, lines 294–412).
+(`arXiv:2012.02305v2`), Section IV (equations (6)–(7), lines 294–412).
 -/
 
 public section
@@ -197,11 +196,11 @@ theorem sum_burgersActuatorField_eq_one_of_mem_Ioo {m : ℕ} {j : Fin m} {ξ : �
 
 end PDESetup
 
-/-! ### 2. Semi-Discrete FEM Mass Inversion and Diffusion Stability (`eq:BurgersODE`) -/
+/-! ### 2. Semi-Discrete FEM Mass Inversion and Diffusion Stability (equation (6)) -/
 
 section SemiDiscreteFEM
 
-/-- Right-hand side of the mass-inverted quadratic-in-state Burgers ODE (`\eqref{eq:BurgersODE}`):
+/-- Right-hand side of the mass-inverted quadratic-in-state Burgers ODE (equation (6)):
 $\dot{x} = A x + G(x \otimes x) + B u$. -/
 def burgersOdeRhs {n m : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)
     (G : Matrix (Fin n) (Fin (n * n)) ℝ) (B : Matrix (Fin n) (Fin m) ℝ)
@@ -326,11 +325,11 @@ theorem isHurwitzStable_galerkinDiffusion {V H : Type*} [NormedAddCommGroup V]
 
 end SemiDiscreteFEM
 
-/-! ### 3. Petrov–Galerkin Reduced-Order Model and BT / LQG-BT Integration (`eq:BurgersROM`) -/
+/-! ### 3. Petrov–Galerkin Reduced-Order Model and BT / LQG-BT Integration (equation (7)) -/
 
 section PetrovGalerkinROM
 
-/-- Reduced-order drift matrix $A_r = T_l A T_r$ (`\eqref{eq:BurgersROM}`, line 322). -/
+/-- Reduced-order drift matrix $A_r = T_l A T_r$ (equation (7), line 322). -/
 def romA {n r : ℕ} (T_l : Matrix (Fin r) (Fin n) ℝ) (A : Matrix (Fin n) (Fin n) ℝ)
     (T_r : Matrix (Fin n) (Fin r) ℝ) : Matrix (Fin r) (Fin r) ℝ :=
   Matrix.btReducedA T_l A T_r
@@ -345,7 +344,7 @@ theorem romA_eq {n r : ℕ} (T_l : Matrix (Fin r) (Fin n) ℝ) (A : Matrix (Fin 
     romA T_l A T_r = T_l * A * T_r := by
   rw [romA_def, Matrix.btReducedA_def]
 
-/-- Reduced-order input matrix $B_r = T_l B$ (`\eqref{eq:BurgersROM}`, line 322). -/
+/-- Reduced-order input matrix $B_r = T_l B$ (equation (7), line 322). -/
 def romB {n m r : ℕ} (T_l : Matrix (Fin r) (Fin n) ℝ) (B : Matrix (Fin n) (Fin m) ℝ) :
     Matrix (Fin r) (Fin m) ℝ :=
   Matrix.btReducedB T_l B
@@ -358,7 +357,7 @@ theorem romB_eq {n m r : ℕ} (T_l : Matrix (Fin r) (Fin n) ℝ) (B : Matrix (Fi
     romB T_l B = T_l * B := by
   rw [romB_def, Matrix.btReducedB_def]
 
-/-- Reduced-order output matrix $C_r = C T_r$ (`\eqref{eq:BurgersROM}`, line 322). -/
+/-- Reduced-order output matrix $C_r = C T_r$ (equation (7), line 322). -/
 def romC {n p r : ℕ} (C : Matrix (Fin p) (Fin n) ℝ) (T_r : Matrix (Fin n) (Fin r) ℝ) :
     Matrix (Fin p) (Fin r) ℝ :=
   Matrix.btReducedC C T_r
@@ -371,7 +370,7 @@ theorem romC_eq {n p r : ℕ} (C : Matrix (Fin p) (Fin n) ℝ) (T_r : Matrix (Fi
     romC C T_r = C * T_r := by
   rw [romC_def, Matrix.btReducedC_def]
 
-/-- Reduced-order quadratic operator $G_r = T_l G (T_r \otimes T_r)$ (`\eqref{eq:BurgersROM}`,
+/-- Reduced-order quadratic operator $G_r = T_l G (T_r \otimes T_r)$ (equation (7),
 line 322). -/
 def romG {n r : ℕ} (T_l : Matrix (Fin r) (Fin n) ℝ) (G : Matrix (Fin n) (Fin (n * n)) ℝ)
     (T_r : Matrix (Fin n) (Fin r) ℝ) : Matrix (Fin r) (Fin (r * r)) ℝ :=
@@ -382,7 +381,7 @@ theorem romG_def {n r : ℕ} (T_l : Matrix (Fin r) (Fin n) ℝ) (G : Matrix (Fin
     (T_r : Matrix (Fin n) (Fin r) ℝ) :
     romG T_l G T_r = T_l * G * Matrix.kronMat T_r T_r := by rfl
 
-/-- Reduced-order initial state $x_r(0) = T_l x_0$ (`\eqref{eq:BurgersROM}`, line 322). -/
+/-- Reduced-order initial state $x_r(0) = T_l x_0$ (equation (7), line 322). -/
 def romInitState {n r : ℕ} (T_l : Matrix (Fin r) (Fin n) ℝ) (x₀ : Fin n → ℝ) : Fin r → ℝ :=
   T_l *ᵥ x₀
 
@@ -390,7 +389,7 @@ def romInitState {n r : ℕ} (T_l : Matrix (Fin r) (Fin n) ℝ) (x₀ : Fin n �
 theorem romInitState_def {n r : ℕ} (T_l : Matrix (Fin r) (Fin n) ℝ) (x₀ : Fin n → ℝ) :
     romInitState T_l x₀ = T_l *ᵥ x₀ := by rfl
 
-/-- **Petrov–Galerkin projection of quadratic Burgers dynamics (`\eqref{eq:BurgersROM}`)**:
+/-- **Petrov–Galerkin projection of quadratic Burgers dynamics (equation (7))**:
 projecting `burgersOdeRhs A G B (T_r *ᵥ x_r) u` by `T_l` yields
 `burgersOdeRhs (romA T_l A T_r) (romG T_l G T_r) (romB T_l B) x_r u`. -/
 theorem petrovGalerkin_burgersOdeRhs {n m r : ℕ} (T_l : Matrix (Fin r) (Fin n) ℝ)
@@ -475,13 +474,13 @@ theorem lqgbt_burgersROM_exists {n m p r : ℕ} (hr : r ≤ n)
     ∃ P Q R_lqg L_lqg : Matrix (Fin n) (Fin n) ℝ,
       P.PosDef ∧ IsLQGFilterARE A B C P ∧ Q.PosDef ∧ IsLQGControlARE A B C R_cost Q ∧
       R_lqg * R_lqgᵀ = P ∧ L_lqg * L_lqgᵀ = Q ∧
-      let hrm : r ≤ min n n := by simpa [min_self] using hr
+      let hrm : r ≤ min n n := le_min hr hr
       let T_l := btTruncLeftProj L_lqg R_lqg hrm
       let T_r := btTruncRightProj L_lqg R_lqg hrm
       T_l * T_r = 1 ∧
         ∀ x_r u, T_l *ᵥ burgersOdeRhs A G B (T_r *ᵥ x_r) u =
           burgersOdeRhs (romA T_l A T_r) (romG T_l G T_r) (romB T_l B) x_r u := by
-  obtain ⟨P, Q, R_lqg, L_lqg, hP, hPare, _, hQ, hQare, _, hRfac, hLfac, hrest⟩ :=
+  obtain ⟨⟨P, Q⟩, ⟨hP, hPare, _, hQ, hQare, _, R_lqg, L_lqg, hRfac, hLfac, hrest⟩, _⟩ :=
     existsUnique_lqgBalancedTruncation hr hR hctrl hobs
   refine ⟨P, Q, R_lqg, L_lqg, hP, hPare, hQ, hQare, hRfac, hLfac, ?_⟩
   intro hrm T_l T_r
@@ -813,13 +812,13 @@ theorem burgersBT_rom_fin_two_witness :
     let C : Matrix (Fin 2) (Fin 2) ℝ := Matrix.diagonal ![2 * Real.sqrt 2, 2]
     let L : Matrix (Fin 2) (Fin 2) ℝ := Matrix.diagonal ![2, 1]
     let R : Matrix (Fin 2) (Fin 2) ℝ := 1
-    let h1 : 1 ≤ min 2 2 := by decide
+    let h1 : 1 ≤ min 2 2 := le_min (Nat.le_succ 1) (Nat.le_succ 1)
     let T_l := btTruncLeftProj L R h1
     let T_r := btTruncRightProj L R h1
     let δ := Matrix.btHankelSingularValues L R ∘ Fin.castLE h1
     M.PosDef ∧ K.PosDef ∧ A.IsHurwitzStable ∧
       T_l * T_r = 1 ∧ (romA T_l A T_r).IsHurwitzStable ∧
-      Matrix.btHankelSingularValues L R ⟨0, by decide⟩ = 2 ∧
+      Matrix.btHankelSingularValues L R ⟨0, lt_min (Nat.zero_lt_succ 1) (Nat.zero_lt_succ 1)⟩ = 2 ∧
       Matrix.infiniteControllabilityGramian (romA T_l A T_r) (romB T_l B) =
         Matrix.diagonal δ ∧
       Matrix.infiniteObservabilityGramian (romA T_l A T_r) (romC C T_r) =

@@ -1,7 +1,9 @@
-# Refined Bounds for Randomized Experimental Design (`arXiv:2012.15726`)
+# Refined Bounds for Randomized Experimental Design (`arXiv:2012.15726v1`)
+
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of **Geovani Rizk, Igor Colin, Albert Thomas, and Moez Draief**,
-*"Refined bounds for randomized experimental design"* (`arXiv:2012.15726`, 2020-12-22).
+*"Refined bounds for randomized experimental design"* (`arXiv:2012.15726v1`, 2020-12-22).
 
 ## Mathematical Scope & Verification
 
@@ -38,25 +40,23 @@ formalization are proved completely in Lean 4 under standard Lean axioms (`prope
 
 All declarations live inside `namespace Papers.arxiv_2012_15726`:
 
-- [`Papers/arxiv-2012.15726.lean`](Papers/arxiv_2012_15726/): Top-level entry module re-exporting
-  all six leaf modules below.
-- [`Papers/arxiv-2012.15726/MatrixLemmas.lean`](Papers/arxiv_2012_15726/MatrixLemmas.lean): Appendix A.1–A.2 matrix Loewner
+- [`Papers/arxiv_2012_15726/MatrixLemmas.lean`](Papers/arxiv_2012_15726/MatrixLemmas.lean): Appendix A.1–A.2 matrix Loewner
   order rules (`conjugation_rule`, `transfer_rule`), functional-calculus trace and logarithm
   monotonicity (`trace_cfc_mono_of_le`, `log_mono_of_posDef_le`), and Master Tail Bounds
-  (`master_bound_lambdaMax`, `master_bound_norm_of_posSemidef`, `master_bound_lambdaMin`,
-  `not_master_bound_norm_symm`).
-- [`Papers/arxiv-2012.15726/MatrixChernoff.lean`](Papers/arxiv_2012_15726/MatrixChernoff.lean): Appendix A.2.1 positive
+  (`master_bound_lambdaMax`, `master_bound_lambdaMax_of_pos_of_integrable`,
+  `master_bound_norm_of_posSemidef`, `master_bound_lambdaMin`, `not_master_bound_norm_symm`).
+- [`Papers/arxiv_2012_15726/MatrixChernoff.lean`](Papers/arxiv_2012_15726/MatrixChernoff.lean): Appendix A.2.1 positive
   semidefinite matrix MGF bound (`mgf_bound_posSemidef`), Matrix Chernoff inequalities
   (`chernoff_matrix_lambdaMin`, `chernoff_matrix_norm`), exponential-form corollary
   (`chernoff_matrix_lambdaMin_exp`, `chernoff_matrix_lambdaMin_exp_weak`), and canonical-basis
   tightness remark (`canonical_basis_norm_eq_card_mul_mean`).
-- [`Papers/arxiv-2012.15726/MatrixBernstein.lean`](Papers/arxiv_2012_15726/MatrixBernstein.lean): Appendix A.2.2 Matrix
+- [`Papers/arxiv_2012_15726/MatrixBernstein.lean`](Papers/arxiv_2012_15726/MatrixBernstein.lean): Appendix A.2.2 Matrix
   Bennett MGF and tail bounds (`bennett_mgf_bound`, `bennett_mgf_bound_of_norm_le`,
   `bennett_matrix_lambdaMax`, `bennett_matrix_norm`, `not_bennett_matrix_norm_prefactor_one`) and
   Matrix Bernstein MGF and tail bounds (`bernstein_mgf_bound`, `bernstein_mgf_bound_loewner`,
   `not_bernstein_mgf_bound_matrix_var`, `bernstein_matrix_lambdaMax`, `bernstein_matrix_norm`,
   `not_bernstein_matrix_norm_prefactor_one`).
-- [`Papers/arxiv-2012.15726/IntrinsicDimension.lean`](Papers/arxiv_2012_15726/IntrinsicDimension.lean): Section 3.1 and
+- [`Papers/arxiv_2012_15726/IntrinsicDimension.lean`](Papers/arxiv_2012_15726/IntrinsicDimension.lean): Section 3.1 and
   Appendix B standard intrinsic dimension (`intdim`), functional-calculus Markov inequality
   (`intdim_markov_lambdaMax`, `intdim_markov_norm_of_posSemidef`,
   `not_intdim_markov_norm_hermitian`), convex trace bounds (`intdim_cvx`, `updim_cvx`,
@@ -65,7 +65,7 @@ All declarations live inside `namespace Papers.arxiv_2012_15726`:
   (`chernoff_matrix_int_lambdaMin`, `chernoff_matrix_int_norm`), and refined intrinsic Matrix
   Bernstein (`bernstein_matrix_int_lambdaMax`, `bernstein_matrix_int_norm`,
   `bernstein_matrix_int_norm_quarter`, `not_bernstein_matrix_int_unscaled`).
-- [`Papers/arxiv-2012.15726/OptimalDesign.lean`](Papers/arxiv_2012_15726/OptimalDesign.lean): Section 2, Section 3, and
+- [`Papers/arxiv_2012_15726/OptimalDesign.lean`](Papers/arxiv_2012_15726/OptimalDesign.lean): Section 2, Section 3, and
   Appendix C optimal design criteria (`designInfoMatrix`, `eOptimality`, `gOptimality`,
   `eOptimalSampleValue`, `gOptimalSampleValue`), Kiefer–Wolfowitz equivalence
   (`isGOptimalDesign_iff_isLocallyDOptimal`, `gOptimalSampleValue_eq_card_div`), matrix inverse
@@ -74,19 +74,19 @@ All declarations live inside `namespace Papers.arxiv_2012_15726`:
   (`norm_designSampleCov_le_half_sigmaSq`), and ridge regression closed-form optimality
   (`ridgeDesignMatrix_mulVec_ridgeEstimator`, `isMinOn_ridgeObjective_ridgeEstimator_half`,
   `ridgeEstimator_isMinOn_two_mul`).
-- [`Papers/arxiv-2012.15726/Convergence.lean`](Papers/arxiv_2012_15726/Convergence.lean): Section 3 and Appendix A.2.3
+- [`Papers/arxiv_2012_15726/Convergence.lean`](Papers/arxiv_2012_15726/Convergence.lean): Section 3 and Appendix A.2.3
   high-probability convergence bounds for randomized E- and G-optimal experimental design
   (`thm:big-result` and the refined intrinsic-dimension G-optimal convergence theorem) together
   with non-degenerate domain witnesses.
 - `## Formalization Notes`: Detailed account of the ten compiled
-  statement discrepancies and adjustments in `arXiv:2012.15726` alongside their Lean 4
+  statement discrepancies and adjustments in `arXiv:2012.15726v1` alongside their Lean 4
   counterexamples and amended theorems.
 
 ## Formalization Notes
 
 The notes below record ten mathematical statement discrepancies and adjustments identified in the
 compiled LaTeX source of Geovani Rizk, Igor Colin, Albert Thomas, and Moez Draief, *"Refined bounds
-for randomized experimental design"* (`arXiv:2012.15726`, 2020-12-22), together with their
+for randomized experimental design"* (`arXiv:2012.15726v1`, 2020-12-22), together with their
 machine-checked counterexamples and amended theorems in `Papers/arxiv_2012_15726/`.
 
 ---
@@ -138,10 +138,10 @@ machine-checked counterexamples and amended theorems in `Papers/arxiv_2012_15726
 - **Counterexample (`MatrixBernstein.lean`, `not_bennett_matrix_norm_prefactor_one`)**:
   Take $d = 1$, $n = 1$, Rademacher $\mathbf{X}_1 \in \{-1, +1\}$ with probability $1/2$ each,
   $L = 1$, $\sigma^2 = 1$, and $t = 1$. Then $\mathbb{P}(\|\mathbf{X}_1\| \geq 1) = 1$, whereas
-  $d \exp(-n \sigma^2 h(Lt / (n \sigma^2)) / L^2) = 1 \cdot \exp(-(2 \log 2 - 1)) = e / 4 < 1$.
+  $d \exp(-t^2 / (2 L t / 3 + 2 n \sigma^2)) = 1 \cdot \exp(-1 / (2/3 + 2)) = e^{-3/8} < 1$.
 - **Repair (`MatrixBernstein.lean`)**:
   - `bennett_matrix_lambdaMax`: one-sided bound on $\lambda_{\mathrm{max}}(\sum_{i=1}^n \mathbf{X}_i)$
-    with prefactor $d$ under $\mathbf{X}_i \preceq L \mathbf{I}$.
+    with prefactor $d$ under $\|\mathbf{X}_i\| \leq L$.
   - `bennett_matrix_norm`: two-sided bound on $\|\sum_{i=1}^n \mathbf{X}_i\|$ with prefactor $2d$
     under $\|\mathbf{X}_i\| \leq L$.
 
@@ -158,11 +158,13 @@ machine-checked counterexamples and amended theorems in `Papers/arxiv_2012_15726
      matrix-order MGF bound $\mathbb{E} \exp(t \mathbf{X}) \preceq \exp(\frac{t^2/2}{1 - ct} \mathbb{E}[\mathbf{X}^2])$,
      because higher moments in a small-variance coordinate can exceed $\mathbb{E}[\mathbf{X}^2]$ in
      the Loewner order even when their operator norms are bounded by $\sigma^2$.
-  2. **Two-sided norm prefactor and linear term (`thm:bernstein`, line 377)**: The two-sided tail
-     bound for $\|\sum_{i=1}^n \mathbf{X}_i\|$ is stated with prefactor $d$ and threshold
-     $\sqrt{2 n \sigma^2 t} + c t$ instead of prefactor $2d$ and threshold
-     $\sqrt{2 n \sigma^2 t} + 2 c t$ (from solving $u^2 / (2(n \sigma^2 + c u)) \geq t$ and taking
-     a union bound over $\pm \mathbf{X}_i$).
+  2. **Two-sided norm prefactor and negative-part moments (`thm:bernstein`, line 377)**: The
+     two-sided tail bound for $\|\sum_{i=1}^n \mathbf{X}_i\| \geq \sqrt{2 n \sigma^2 t} + c t$ is
+     stated with prefactor $d$ instead of $2d$, and assumes only the positive-part moment bound
+     $\|\mathbb{E}[(\mathbf{X}_1)_+^q]\| \leq \frac{q!}{2} \sigma^2 c^{q-2}$ without stating the
+     corresponding negative-part moment bound
+     $\|\mathbb{E}[(-\mathbf{X}_1)_+^q]\| \leq \frac{q!}{2} \sigma^2 c^{q-2}$ needed for the
+     lower tail via $-\mathbf{X}_i$. (The threshold $\sqrt{2 n \sigma^2 t} + c t$ itself is sharp.)
 - **Counterexamples (`MatrixBernstein.lean`)**:
   - `not_bernstein_mgf_bound_matrix_var`: On $2 \times 2$ diagonal matrices with $p = 10^{-6}$,
     $\mathbf{X} = \mathrm{diag}(10, 0)$ with probability $p$ and
@@ -176,17 +178,18 @@ machine-checked counterexamples and amended theorems in `Papers/arxiv_2012_15726
     $\mathbb{P}(\|\mathbf{X}_1\| \geq \sqrt{2/10} + 1/10) = 1 > e^{-1/10} = d e^{-t}$.
 - **Repairs (`MatrixBernstein.lean`)**:
   - `bernstein_mgf_bound`: proves $\mathbb{E}\exp(t\mathbf{X}) \preceq \exp(\frac{t^2/2}{1 - ct} \sigma^2 \mathbf{I})$
-    under the operator-norm moment hypotheses.
+    under the operator-norm moment hypotheses (and Bochner integrability of $\mathbf{X}^2$ and
+    $(\mathbf{X})_+^q$ for $q \geq 3$).
   - `bernstein_mgf_bound_loewner`: proves $\mathbb{E}\exp(t\mathbf{X}) \preceq \exp(\frac{t^2/2}{1 - ct} \mathbb{E}[\mathbf{X}^2])$
-    under the Loewner moment hypothesis $\mathbb{E}[(\mathbf{X})_+^q] \preceq \frac{q!}{2} c^{q-2} \mathbb{E}[\mathbf{X}^2]$.
+    under the Loewner moment hypothesis $\mathbb{E}[(\mathbf{X})_+^q] \preceq \frac{q!}{2} c^{q-2} \mathbb{E}[\mathbf{X}^2]$
+    (and Bochner integrability of $\mathbf{X}^2$ and $(\mathbf{X})_+^q$ for $q \geq 3$).
   - `bernstein_matrix_lambdaMax` and `bernstein_matrix_norm`: prove the one-sided bound (prefactor
-    $d$) and two-sided bound (prefactor $2d$) with threshold $\sqrt{2 n \sigma^2 t} + 2 c t$.
-    Both theorems explicitly require a uniform operator-norm bound $\|\mathbf{X}_i\| \leq B$
-    almost surely to guarantee Bochner integrability of $\mathbf{X}_i$, $\mathbf{X}_i^2$,
-    $(\mathbf{X}_i)_+^q$, and $\exp(t\mathbf{X}_i)$, and `bernstein_matrix_norm` additionally
-    requires the negative-part moment bound
-    $\|\mathbb{E}[(-\mathbf{X}_i)_+^q]\| \leq \frac{q!}{2} \sigma^2 c^{q-2}$ for $q \geq 3$
-    to apply the one-sided tail bound to $-\mathbf{X}_i$.
+    $d$) and two-sided bound (prefactor $2d$) with the paper's sharp threshold
+    $\sqrt{2 n \sigma^2 t} + c t$ without any uniform boundedness assumption $\|\mathbf{X}_i\| \leq B$,
+    requiring only Bochner integrability of $\mathbf{X}_i^2$ and $(\mathbf{X}_i)_+^q$ (and, for
+    `bernstein_matrix_norm`, Bochner integrability and the moment bound
+    $\|\mathbb{E}[(-\mathbf{X}_i)_+^q]\| \leq \frac{q!}{2} \sigma^2 c^{q-2}$ for $(-\mathbf{X}_i)_+^q$
+    with $q \geq 3$).
 
 ---
 
@@ -321,7 +324,7 @@ machine-checked counterexamples and amended theorems in `Papers/arxiv_2012_15726
 - **Title**: *Refined bounds for randomized experimental design*
 - **Author(s)**: Geovani Rizk, Igor Colin, Albert Thomas, Moez Draief
 - **Copyright**: Copyright © 2020 Geovani Rizk, Igor Colin, Albert Thomas, Moez Draief
-- **Source**: <https://arxiv.org/abs/2012.15726> (`arXiv:2012.15726`, version 1, 2020-12-22)
+- **Source**: <https://arxiv.org/abs/2012.15726> (`arXiv:2012.15726v1`, version 1, 2020-12-22)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`),
   <https://creativecommons.org/licenses/by/4.0/> (full legal code:
   <https://creativecommons.org/licenses/by/4.0/legalcode>)
@@ -331,8 +334,7 @@ machine-checked counterexamples and amended theorems in `Papers/arxiv_2012_15726
   kind are made concerning the licensed material, whether express, implied, statutory, or
   otherwise.
 - **Modifications / Adaptation Notice**: This repository directory contains an AI-generated Lean 4
-  formalization adapted from the source preprint (`arXiv:2012.15726`), translating the mathematical
-  definitions, statements, and proofs into machine-checked Lean 4 modules and accompanying
-  documentation (`Papers/arxiv-2012.15726.lean`, `Papers/arxiv-2012.15726/*.lean`,
-  `Papers/arxiv-2012.15726/README.md`). No endorsement of
+  formalization adapted from the source preprint (`arXiv:2012.15726v1`), translating the
+  mathematical definitions, statements, and proofs into machine-checked Lean 4 modules and
+  accompanying documentation (`Papers/arxiv_2012_15726/*.lean`, `README.md`). No endorsement of
   this adaptation by the original authors or licensors is implied.

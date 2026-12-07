@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Luca Corinzia, Paolo Penna, Wojciech
    Szpankowski, Joachim M. Buhmann, "Statistical and computational thresholds for the planted
-   $k$-densest sub-hypergraph problem", arXiv:2011.11500 (v1), https://arxiv.org/abs/2011.11500.
+   $k$-densest sub-hypergraph problem", arXiv:2011.11500 (v2), https://arxiv.org/abs/2011.11500.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -38,7 +38,7 @@ import TauCeti.Probability.Distributions.Gaussian.Affine
 This module formalizes the statistical impossibility lower bounds and dependent Gaussian score
 structure of Luca Corinzia, Paolo Penna, Wojciech Szpankowski, and Joachim M. Buhmann,
 *Statistical and computational thresholds for the planted $k$-densest sub-hypergraph problem*
-(`arXiv:2011.11500v1`):
+(`arXiv:2011.11500v2`):
 
 1. **Joint Gaussian law, covariance, and vanishing correlation** (Lemma 4):
    proves that the centered sub-hypergraph score vector of any finite family of candidate
@@ -67,13 +67,13 @@ unconditionally via `ProbabilityTheory.harper_normal_comparison`.
 
 ## Formalization notes
 
-* In `appendix/postponed_proofs_reloaded.tex` (Lemma 5, lines 109--117) of `arXiv:2011.11500v1`,
+* In `appendix/postponed_proofs_reloaded.tex` (Lemma 5, lines 109--117) of `arXiv:2011.11500v2`,
   divergence of the coverage cardinality $|\mathcal{C}(r_p)| \to \infty$ is left implicit until
   line 212 of the proof; `tendsto_prob_max_coverage_le_zero` makes
   `(hC_card : Tendsto (fun p ↦ (C p).card) atTop atTop)` explicit (otherwise a constant-size
   2-block partition coverage $\mathcal{C}(1)$ of $\mathcal{C}_{2m, m}$ with $d \ge 2$ and
   $\beta = 0$ has $\rho(1) = 0$ and lower-tail probability $\ge 1/4$).
-* In `appendix/postponed_proofs_reloaded.tex` (Lemma 6, lines 121--128) of `arXiv:2011.11500v1`,
+* In `appendix/postponed_proofs_reloaded.tex` (Lemma 6, lines 121--128) of `arXiv:2011.11500v2`,
   the condition $\Delta = \Omega(\binom{k}{d} / \log p)$ does not force the planted upper-tail
   probability to vanish (`exists_planted_score_upper_tail_not_tendsto_zero`); the repaired
   condition $\Delta \in \omega(\binom{k}{d} / \log p)$ holds in

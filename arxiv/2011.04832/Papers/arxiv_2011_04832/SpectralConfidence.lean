@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Govinda M. Kamath, Tavor Z. Baharav, Ilan
    Shomorony, "Adaptive Learning of Rank-One Models for Efficient Pairwise Sequence Alignment",
-   arXiv:2011.04832 (v1), https://arxiv.org/abs/2011.04832. Original paper copyright (c) 2020
+   arXiv:2011.04832 (v2), https://arxiv.org/abs/2011.04832. Original paper copyright (c) 2020
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -18,12 +18,12 @@ import Mathlib.Probability.Independence.Integration
 import Mathlib.Probability.Moments.SubGaussian
 
 /-!
-# Elementwise Spectral Confidence Intervals (`arXiv:2011.04832v1`)
+# Elementwise Spectral Confidence Intervals (`arXiv:2011.04832v2`)
 
 Formalization of the elementwise error decomposition (Lemma 1), row-sum Hoeffding bound
 (Eq. (11)), and per-coordinate spectral confidence intervals (Eq. (12), Theorem 1, Eq. (10)) from
 `analysis.tex` and `app_spectral.tex` of Kamath, Baharav, and Shomorony (*Adaptive Learning of
-Rank-One Models for Efficient Pairwise Sequence Alignment*, `arXiv:2011.04832v1`), proved under
+Rank-One Models for Efficient Pairwise Sequence Alignment*, `arXiv:2011.04832v2`), proved under
 standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 Also formalizes the `n = 2, m = 1` rank-1 Bernoulli counterexample to the literal `ℓ_∞` left-hand

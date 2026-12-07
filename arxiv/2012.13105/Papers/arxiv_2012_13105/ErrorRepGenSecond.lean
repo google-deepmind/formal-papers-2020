@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Dong An, Di Fang, Lin Lin, "Time-dependent unbounded Hamiltonian simulation with vector norm
-scaling", arXiv:2012.13105 (v1), https://arxiv.org/abs/2012.13105v1 (DOI:
+scaling", arXiv:2012.13105 (v3), https://arxiv.org/abs/2012.13105v3 (DOI:
 10.22331/q-2021-05-26-459; Quantum 5, 459 (2021)). Original paper copyright (c) 2020-2021 the
 author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -16,7 +16,7 @@ public import Papers.arxiv_2012_13105.ErrorRepFirstOrder
 
 Formalization of Section 3.2 and Appendix B ( and )
 for Dong An, Di Fang, and Lin Lin, *Time-dependent unbounded Hamiltonian simulation with vector
-norm scaling* (`arXiv:2012.13105v1`).
+norm scaling* (`arXiv:2012.13105v3`).
 
 ## Main declarations
 
@@ -27,7 +27,7 @@ norm scaling* (`arXiv:2012.13105v1`).
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2012.13105v1`), Section 3.2 and Appendix B:
+- `main.tex` (`arXiv:2012.13105v3`), Section 3.2 and Appendix B:
   -  (`main.tex:468-477`, `1681-1753`): `error_rep_gen2`.
   -  (`main.tex:1566-1579`, `1699-1748`): `errorKernelGen2`,
     `errorKernelGen2_def`, `errorKernelGen2_apply`, `errorKernelGen2_eq_conj`.

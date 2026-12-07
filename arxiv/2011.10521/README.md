@@ -1,5 +1,7 @@
 # Zero Queueing for Multi-Server Jobs (`arXiv:2011.10521v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Weina Wang, Qiaomin Xie, and Mor Harchol-Balter, *"Zero Queueing for Multi-Server Jobs"* (`arXiv:2011.10521v2`, submitted 2020-11-20, updated 2021-02-04).
 
 All definitions, lemmas, theorems, claims, and non-vacuity witnesses are verified in Lean 4 (`namespace Papers.arxiv_2011_10521`) under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and no additional axioms.

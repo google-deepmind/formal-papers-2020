@@ -21,7 +21,7 @@ import Papers.arxiv_2003_11577.Combinatorics
 # Refutation of Theorem 2 for `arxiv-2003.11577`
 
 Proves under standard Lean axioms only that at Mutafchiev's threshold `mutafchievThreshold c n`
-from Theorem 2 (`arXiv:2003.11577v1`), the large conjugate-trace part count $X_{m,n}$ degenerates
+from Theorem 2 (`arXiv:2003.11577v3`), the large conjugate-trace part count $X_{m,n}$ degenerates
 in probability to $0$:
 $\mathbb{P}(X_{m,n} > 0) \to 0$, $\mathbb{P}(X_{m,n} = 0) \to 1$, and
 $\mathbb{P}(X_{m,n} = k) \to 0$ for every $k > 0$.

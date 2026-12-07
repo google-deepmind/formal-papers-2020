@@ -1,5 +1,7 @@
 # Foundations of Space-Time Finite Element Methods: Polytopes, Interpolation, and Integration (`arXiv:2012.08701`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of the mathematical definitions, constructions, and proofs in Cory V. Frontin, Gage S. Walters, Freddie D. Witherden, Carl W. Lee, David M. Williams, and David L. Darmofal, *Foundations of Space-Time Finite Element Methods: Polytopes, Interpolation, and Integration* (`arXiv:2012.08701`, `main.tex`).
 
 ## Formalization Notes
@@ -15,7 +17,7 @@ The notes below record statement discrepancies identified in the compiled LaTeX 
 - **Note**: With prefactor $4$, the constant mode $(i, j, k, q) = (0, 0, 0, 0)$ evaluates identically to
   $$4 \cdot \frac{1}{\sqrt{2}} \cdot \frac{1}{\sqrt{2}} \cdot \frac{1}{\sqrt{8/3}} \cdot \frac{1}{\sqrt{4}} = \sqrt{\frac{3}{8}},$$
   so its squared $L^2$ integral over the volume-$\frac{2}{3}$ reference pentatope is $\frac{2}{3} \cdot \frac{3}{8} = \frac{1}{4} \neq 1$. Under the Duffy/collapsed pullback onto $[-1, 1]^4$, the Jacobian determinant is $\frac{1}{64}(1-b)(1-c)^2(1-d)^3$, whose constant factor $\frac{1}{64}$ requires prefactor $\sqrt{64} = 8$ rather than $4$.
-- **Counterexample and repair (`Papers/arxiv-2012.08701/OrthonormalBases.lean`)**:
+- **Counterexample and repair (`Papers/arxiv_2012_08701/OrthonormalBases.lean`)**:
   - `Papers.arxiv_2012_08701.pentatopeBasisPaperErratum` defines the basis with the printed prefactor $4$, and `Papers.arxiv_2012_08701.pentatopeBasisPaperErratum_not_orthonormal` proves $\int_{\text{refPentatope}} \psi^{\mathrm{err}}_{0000}(\boldsymbol{x})^2\,d\boldsymbol{x} = \frac{1}{4} \neq 1$.
   - `Papers.arxiv_2012_08701.pentatopeBasis` uses the repaired prefactor $8$, and `Papers.arxiv_2012_08701.pentatopeBasis_orthonormal` proves $\int_{\text{refPentatope}} \psi_{ijkq}(\boldsymbol{x})\,\psi_{rstv}(\boldsymbol{x})\,d\boldsymbol{x} = \delta_{ir}\delta_{js}\delta_{kt}\delta_{qv}$ for all $i, j, k, q, r, s, t, v \in \mathbb{N}$.
 
@@ -25,7 +27,7 @@ The notes below record statement discrepancies identified in the compiled LaTeX 
 - **Printed statement**: For a monomial $g_{rstv}(\boldsymbol{x}) = x_1^r x_2^s x_3^t x_4^v$ on the unit tetrahedral prism $\kappa = \Delta_3 \times [0, 1]$, the exact integral $I_{g_{rstv}} = \int_{\kappa} g_{rstv}(\boldsymbol{x})\,d\boldsymbol{x}$ is printed as
   $$I_{g_{rstv}} = \frac{s!\,t!\,v!}{(r+1)(s+t+v+3)!}.$$
 - **Note**: Throughout the paper (Section 3.4, line 473, and Section 6.2, line 813), the first three coordinates $(x_1, x_2, x_3)$ span the standard $3$-simplex $\Delta_3$ and the fourth coordinate $x_4$ is the prismatic interval $[0, 1]$. Consequently, the prismatic exponent is $v$ (paired with $x_4$), whereas the printed formula exchanges the roles of $r$ and $v$.
-- **Counterexample and repair (`Papers/arxiv-2012.08701/QuadratureExperiments.lean`)**:
+- **Counterexample and repair (`Papers/arxiv_2012_08701/QuadratureExperiments.lean`)**:
   - `Papers.arxiv_2012_08701.tetPrismMonomialPaperFormula` encodes the printed formula, and `Papers.arxiv_2012_08701.tetPrism_monomial_erratum_counterexample` proves that at $(r, s, t, v) = (1, 0, 0, 0)$ the exact integral over `polytopePrism (stdSimplex 3)` equals $\frac{1}{24}$, whereas the printed formula evaluates to $\frac{1}{12} \neq \frac{1}{24}$.
   - `Papers.arxiv_2012_08701.setIntegral_unitTetPrism_monomial` proves the corrected identity
     $$\int_{\Delta_3 \times [0, 1]} x_1^r x_2^s x_3^t x_4^v\,d\boldsymbol{x} = \frac{r!\,s!\,t!}{(v+1)(r+s+t+3)!}$$
@@ -36,7 +38,7 @@ The notes below record statement discrepancies identified in the compiled LaTeX 
 - **Title**: *Foundations of space-time finite element methods: polytopes, interpolation, and integration*
 - **Author(s)**: Cory V. Frontin, Gage S. Walters, Freddie D. Witherden, Carl W. Lee, David M. Williams, David L. Darmofal
 - **Copyright**: Copyright © 2020 Cory V. Frontin, Gage S. Walters, Freddie D. Witherden, Carl W. Lee, David M. Williams, David L. Darmofal (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.08701 (`arXiv:2012.08701`); arXiv math.NA (2020)
+- **Source**: https://arxiv.org/abs/2012.08701 (`arXiv:2012.08701v2`); arXiv math.NA (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

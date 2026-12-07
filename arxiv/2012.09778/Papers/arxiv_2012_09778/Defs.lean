@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Marco De Angelis, Marco Behrendt, Liam
    Comerford, Yuanjin Zhang, Michael Beer, "Interval propagation through the discrete Fourier
-   transform", arXiv:2012.09778 (v1), https://arxiv.org/abs/2012.09778. Original paper copyright
+   transform", arXiv:2012.09778 (v2), https://arxiv.org/abs/2012.09778. Original paper copyright
    (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -43,7 +43,7 @@ brute-force corner propagation, and iterative convex-hull pruning.
 
 ## Source correspondence
 
-Formalizes the definitions in `arXiv:2012.09778v1`:
+Formalizes the definitions in `arXiv:2012.09778v2`:
 - Section 2 (Equations (1)–(3)): real/complex intervals, interval DFT, amplitude
   spectrum, and constant-precision centered decomposition.
 - Section 3 (Equations (4)–(7)): real and complex interval arithmetic via `RealInterval` and
@@ -53,7 +53,7 @@ Formalizes the definitions in `arXiv:2012.09778v1`:
 
 ## Formalization Notes
 
-In `arXiv:2012.09778v1`, Listing 4 (`Selective`, line 275) contains a typographical index `k*0/N`
+In `arXiv:2012.09778v2`, Listing 4 (`Selective`, line 275) contains a typographical index `k*0/N`
 in place of `k*n/N` inside the loop over `n`, and Listing 5 (`RigorousBox`, line 300) contains
 `intervalsignal[k]` in place of `intervalsignal[n]`. Both definitions here formalize the intended
 mathematical recurrences with index `n`.

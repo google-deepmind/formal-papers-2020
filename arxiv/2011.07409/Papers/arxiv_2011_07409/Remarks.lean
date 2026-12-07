@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohit Mishra, Rene Schoof, Lawrence C.
-   Washington, "Class groups of real cyclotomic fields", arXiv:2011.07409v1,
+   Washington, "Class groups of real cyclotomic fields", arXiv:2011.07409v3,
    https://arxiv.org/abs/2011.07409, DOI: https://doi.org/10.1007/s00605-020-01499-0. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -29,7 +29,7 @@ import TauCeti.NumberTheory.Multiquadratic.Cyclotomic.FundamentalDiscriminant
 
 This module formalizes the field-inclusion and norm-non-surjectivity examples in Section 4
 (*Remarks*) of Mishra–Schoof–Washington (*Class groups of real cyclotomic fields*,
-`arXiv:2011.07409v1`), illustrating that the hypothesis $q \nmid [F : \mathbb{Q}(\zeta_m)]$ in
+`arXiv:2011.07409v3`), illustrating that the hypothesis $q \nmid [F : \mathbb{Q}(\zeta_m)]$ in
 Proposition 3 cannot be omitted:
 
 1. $\mathbb{Q}(\sqrt{105}) \subset \mathbb{Q}(\zeta_{420})^+$, where

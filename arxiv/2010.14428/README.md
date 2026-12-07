@@ -1,5 +1,7 @@
 # Optimal Model-Based Trajectory Planning with Static Polygonal Constraints (`arXiv:2010.14428v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Optimal model-based trajectory planning with static polygonal constraints* by Andreas B. Martinsen, Anastasios M. Lekkas, and Sébastien Gros (`arXiv:2010.14428v1`; published in *IEEE Transactions on Control Systems Technology*, 2021, DOI `10.1109/TCST.2021.3094617`), proved unconditionally under standard Lean axioms.
 
 ## Formalization Notes

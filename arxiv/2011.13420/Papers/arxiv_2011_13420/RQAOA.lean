@@ -12,6 +12,7 @@ module
 -/
 
 public import Papers.arxiv_2011_13420.Defs
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Data.Fintype.Perm
 import Mathlib.GroupTheory.Perm.Basic
 
@@ -178,8 +179,7 @@ theorem dropIndex_succAbove {n : ℕ} (i : Fin (n + 1)) (w : Fin n)
   i.succAbove_right_injective (succAbove_dropIndex i (i.succAbove w) h)
 
 /-- Reconstruct an assignment on `Fin (n + 1)` satisfying `x j = x i + b` from a reduced
-assignment `y : Fin n → ZMod k` on the remaining `n` vertices (`eq:xjxiconstraint`,
-`main.tex:502, 519`). -/
+assignment `y : Fin n → ZMod k` on the remaining `n` vertices (`main.tex:502, 519`). -/
 def reconstructAssignment {n k : ℕ} (i j : Fin (n + 1)) (hij : i ≠ j) (b : ZMod k)
     (y : Fin n → ZMod k) : Fin (n + 1) → ZMod k :=
   fun v ↦ if hv : v = i then y (dropIndex i j hij) - b else y (dropIndex i v (Ne.symm hv))
@@ -199,7 +199,7 @@ theorem reconstructAssignment_self {n k : ℕ} (i j : Fin (n + 1)) (hij : i ≠ 
   simp [reconstructAssignment]
 
 /-- The reconstructed assignment satisfies the RQAOA constraint `x j = x i + b`
-(`eq:xjxiconstraint`, `main.tex:502`). -/
+(`main.tex:502`). -/
 theorem reconstructAssignment_constraint {n k : ℕ} (i j : Fin (n + 1)) (hij : i ≠ j)
     (b : ZMod k) (y : Fin n → ZMod k) :
     reconstructAssignment i j hij b y j = reconstructAssignment i j hij b y i + b := by
@@ -662,6 +662,317 @@ theorem rqaoaCorrelation_maxKCut_eq_of_ne_zero {p n k : ℕ} [NeZero k]
   have hne1 : a ≠ a + b₁ := fun h ↦ hb₁ (by linear_combination -h)
   have hne2 : a ≠ a + b₂ := fun h ↦ hb₂ (by linear_combination -h)
   exact hmarg a (a + b₁) a (a + b₂) hne1 hne2
+
+/-- Counterexample witness showing that without the $S_k$-symmetry hypothesis on the mixer
+angles `β` (`main.tex:487`), the first-step correlation `M_{i,j}(b)` can still depend on the
+nonzero shift `b` even at an energy-maximizing angle choice: for MAX-$4$-CUT on `K_2` at
+`γ = π` and `β = (0, 0, π/2, 0)`, `qaoaEnergy 1 G 4 β γ = maxQaoaEnergy 1 G 4 = 1`, yet
+`M_{0,1}(1) = 0 ≠ 1 = M_{0,1}(2)`. -/
+theorem rqaoaCorrelation_maxKCut_ne_without_symm :
+    let G : SimpleGraph (Fin 2) := ⊤
+    let β : Fin 1 → ZMod 4 → ℝ := fun _ a ↦ if a = 2 then Real.pi / 2 else 0
+    let γ : Fin 1 → ℝ := fun _ ↦ Real.pi
+    let ψ := qaoaState 1 2 4 (costEnergy (maxKCutCouplings G 4)) β γ
+    qaoaEnergy 1 G 4 β γ = maxQaoaEnergy 1 G 4 ∧
+      rqaoaCorrelation ψ 0 1 1 ≠ rqaoaCorrelation ψ 0 1 2 := by
+  intro G β γ ψ
+  have hω : omega 4 = Complex.I := by
+    rw [omega_eq_exp,
+      show 2 * (Real.pi : ℂ) * Complex.I / (4 : ℕ) = ((Real.pi / 2 : ℝ) : ℂ) * Complex.I by
+        push_cast; ring,
+      Complex.exp_mul_I]
+    simp
+  have hsqrt4 : (Real.sqrt ((4 : ℕ) : ℝ) : ℂ) = 2 := by
+    exact_mod_cast (show Real.sqrt ((4 : ℕ) : ℝ) = 2 by
+      rw [show ((4 : ℕ) : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)])
+  have hcases : ∀ t : ZMod 4, t = 0 ∨ t = 1 ∨ t = 2 ∨ t = 3 := by decide
+  have hpow4 : ∀ c : ZMod 4, (-1 : ℂ) ^ c.val = if c = 0 ∨ c = 2 then 1 else -1 := by
+    intro c
+    rcases hcases c with rfl | rfl | rfl | rfl
+    · rw [show ZMod.val (0 : ZMod 4) = 0 by decide]; simp
+    · rw [show ZMod.val (1 : ZMod 4) = 1 by decide]
+      simp (config := { decide := true })
+    · rw [show ZMod.val (2 : ZMod 4) = 2 by decide]
+      simp (config := { decide := true })
+    · rw [show ZMod.val (3 : ZMod 4) = 3 by decide]
+      simp (config := { decide := true })
+  have hω2 : ∀ c : ZMod 4, omegaPow 4 (2 * c) = (-1 : ℂ) ^ c.val := by
+    intro c
+    rw [hpow4]
+    rcases hcases c with rfl | rfl | rfl | rfl
+    · rw [omegaPow_eq_pow, hω, show ZMod.val (2 * (0 : ZMod 4)) = 0 by decide]; simp
+    · rw [omegaPow_eq_pow, hω, show ZMod.val (2 * (1 : ZMod 4)) = 2 by decide]
+      simp (config := { decide := true }) [Complex.I_sq]
+    · rw [omegaPow_eq_pow, hω, show ZMod.val (2 * (2 : ZMod 4)) = 0 by decide]
+      simp (config := { decide := true })
+    · rw [omegaPow_eq_pow, hω, show ZMod.val (2 * (3 : ZMod 4)) = 2 by decide]
+      simp (config := { decide := true }) [Complex.I_sq]
+  have hexpPi2 : Complex.exp (Complex.I * ((Real.pi / 2 : ℝ) : ℂ)) = Complex.I := by
+    rw [show Complex.I * ((Real.pi / 2 : ℝ) : ℂ) = ((Real.pi / 2 : ℝ) : ℂ) * Complex.I by ring,
+      Complex.exp_mul_I]
+    simp
+  have hexpNegPi : Complex.exp (-Complex.I * (Real.pi : ℂ)) = -1 := by
+    rw [show -Complex.I * (Real.pi : ℂ) = -((Real.pi : ℂ) * Complex.I) by ring,
+      Complex.exp_neg, Complex.exp_pi_mul_I]
+    norm_num
+  have hB : ∀ r c : ZMod 4, mixerB 4 (β 0) r c =
+      (if r = c then (1 : ℂ) else 0) +
+        ((Complex.I - 1) / 4) * ((-1 : ℂ) ^ r.val * (-1 : ℂ) ^ c.val) := by
+    intro r c
+    rw [mixerB_apply]
+    have hsum1 : ∑ a : ZMod 4, phiVec 4 a r * star (phiVec 4 a c) =
+        if r = c then (1 : ℂ) else 0 := by
+      have h := congrFun (congrFun (sum_outer_phiVec (k := 4)) r) c
+      simpa [Matrix.sum_apply, Matrix.one_apply] using h
+    have hsplit : ∑ a : ZMod 4, Complex.exp (Complex.I * (β 0 a : ℂ)) *
+          (phiVec 4 a r * star (phiVec 4 a c)) =
+        (∑ a : ZMod 4, phiVec 4 a r * star (phiVec 4 a c)) +
+        ∑ a : ZMod 4, (Complex.exp (Complex.I * (β 0 a : ℂ)) - 1) *
+          (phiVec 4 a r * star (phiVec 4 a c)) := by
+      rw [← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun a _ ↦ ?_; ring
+    rw [hsplit, hsum1]
+    congr 1
+    rw [Finset.sum_eq_single (2 : ZMod 4)]
+    · simp only [β, ↓reduceIte, hexpPi2, phiVec_apply, star_mul', star_inv₀]
+      rw [hsqrt4, star_omegaPow, show -(2 * c) = 2 * (-c) by ring, hω2, hω2]
+      have hneg : (-1 : ℂ) ^ (-c).val = (-1 : ℂ) ^ c.val := by
+        rw [hpow4, hpow4]
+        rcases hcases c with rfl | rfl | rfl | rfl <;> simp (config := { decide := true })
+      rw [hneg]
+      simp only [star_ofNat]
+      ring
+    · intro a _ ha; simp [β, ha]
+    · intro h; exact absurd (Finset.mem_univ _) h
+  have hE : ∀ x : Fin 2 → ZMod 4,
+      costEnergy (maxKCutCouplings G 4) x = if x 0 ≠ x 1 then 1 else 0 := by
+    intro x
+    rw [costEnergy_maxKCutCouplings, kCutCost_fin_eq_sum_lt, Fin.sum_univ_two]
+    simp only [Fin.sum_univ_two, G, top_adj]
+    have h01 : (0 : Fin 2) < 1 := by decide
+    have h00 : ¬ ((0 : Fin 2) < 0) := by decide
+    have h10 : ¬ ((1 : Fin 2) < 0) := by decide
+    have h11 : ¬ ((1 : Fin 2) < 1) := by decide
+    simp only [h01, h00, h10, h11, true_and, false_and, ↓reduceIte, add_zero, zero_add]
+    by_cases hx : x 0 ≠ x 1 <;> simp [hx]
+  let e : (ZMod 4 × ZMod 4) ≃ (Fin 2 → ZMod 4) :=
+    { toFun := fun p i ↦ if i = 0 then p.1 else p.2
+      invFun := fun y ↦ (y 0, y 1)
+      left_inv := fun ⟨_, _⟩ ↦ rfl
+      right_inv := fun y ↦ by ext i; fin_cases i <;> rfl }
+  have hsum_v : ∑ a : ZMod 4, (-1 : ℂ) ^ a.val = 0 := by
+    change ∑ a : Fin 4, (-1 : ℂ) ^ a.val = 0
+    rw [Fin.sum_univ_four]; norm_num
+  have hsum_B : ∀ r : ZMod 4, ∑ a : ZMod 4, mixerB 4 (β 0) r a = 1 := by
+    intro r
+    simp_rw [hB, Finset.sum_add_distrib, ← Finset.mul_sum, hsum_v, mul_zero, add_zero]
+    simp
+  have hB_dot : ∀ r s : ZMod 4,
+      ∑ a : ZMod 4, mixerB 4 (β 0) r a * mixerB 4 (β 0) s a =
+        (if r = s then (1 : ℂ) else 0) - (1 / 2 : ℂ) * ((-1 : ℂ) ^ r.val * (-1 : ℂ) ^ s.val) := by
+    intro r s
+    have hexp : ∀ a : ZMod 4, mixerB 4 (β 0) r a * mixerB 4 (β 0) s a =
+        (if r = a ∧ s = a then (1 : ℂ) else 0) +
+        ((Complex.I - 1) / 4) * (-1 : ℂ) ^ s.val * (if r = a then (-1 : ℂ) ^ a.val else 0) +
+        ((Complex.I - 1) / 4) * (-1 : ℂ) ^ r.val * (if s = a then (-1 : ℂ) ^ a.val else 0) +
+        ((Complex.I - 1) / 4) ^ 2 * ((-1 : ℂ) ^ r.val * (-1 : ℂ) ^ s.val) *
+          ((-1 : ℂ) ^ a.val * (-1 : ℂ) ^ a.val) := by
+      intro a
+      rw [hB r a, hB s a]
+      by_cases hra : r = a <;> by_cases hsa : s = a <;> simp [hra, hsa] <;> ring
+    simp_rw [hexp, Finset.sum_add_distrib, ← Finset.mul_sum]
+    have h1 : (∑ a : ZMod 4, if r = a ∧ s = a then (1 : ℂ) else 0) =
+        if r = s then 1 else 0 := by
+      by_cases hrs : r = s
+      · subst hrs; simp
+      · simp only [hrs, ↓reduceIte]
+        refine Finset.sum_eq_zero fun a _ ↦ ?_
+        simp only [ite_eq_right_iff, one_ne_zero, imp_false]
+        rintro ⟨rfl, rfl⟩; exact hrs rfl
+    have h2 : ∑ a : ZMod 4, (if r = a then (-1 : ℂ) ^ a.val else 0) = (-1 : ℂ) ^ r.val := by
+      rw [Finset.sum_eq_single r]
+      · simp
+      · intro b _ hb; simp [hb.symm]
+      · intro h; exact absurd (Finset.mem_univ _) h
+    have h3 : ∑ a : ZMod 4, (if s = a then (-1 : ℂ) ^ a.val else 0) = (-1 : ℂ) ^ s.val := by
+      rw [Finset.sum_eq_single s]
+      · simp
+      · intro b _ hb; simp [hb.symm]
+      · intro h; exact absurd (Finset.mem_univ _) h
+    have h4 : ∑ a : ZMod 4, (-1 : ℂ) ^ a.val * (-1 : ℂ) ^ a.val = 4 := by
+      change ∑ a : Fin 4, (-1 : ℂ) ^ a.val * (-1 : ℂ) ^ a.val = 4
+      rw [Fin.sum_univ_four]; norm_num
+    rw [h1, h2, h3, h4]
+    have hcoeff : ((Complex.I - 1) / 4) * ((-1 : ℂ) ^ s.val * (-1 : ℂ) ^ r.val) +
+        ((Complex.I - 1) / 4) * ((-1 : ℂ) ^ r.val * (-1 : ℂ) ^ s.val) +
+        ((Complex.I - 1) / 4) ^ 2 * ((-1 : ℂ) ^ r.val * (-1 : ℂ) ^ s.val) * 4 =
+        -(1 / 2 : ℂ) * ((-1 : ℂ) ^ r.val * (-1 : ℂ) ^ s.val) := by
+      rw [show ((Complex.I - 1) / 4 : ℂ) ^ 2 = -(Complex.I / 8) by
+        linear_combination (1 / 16 : ℂ) * Complex.I_sq]
+      ring
+    rw [add_assoc, add_assoc]
+    rw [show ((Complex.I - 1) / 4) * (-1 : ℂ) ^ s.val * (-1 : ℂ) ^ r.val +
+        (((Complex.I - 1) / 4) * (-1 : ℂ) ^ r.val * (-1 : ℂ) ^ s.val +
+          ((Complex.I - 1) / 4) ^ 2 * ((-1 : ℂ) ^ r.val * (-1 : ℂ) ^ s.val) * 4) =
+        ((Complex.I - 1) / 4) * ((-1 : ℂ) ^ s.val * (-1 : ℂ) ^ r.val) +
+        ((Complex.I - 1) / 4) * ((-1 : ℂ) ^ r.val * (-1 : ℂ) ^ s.val) +
+        ((Complex.I - 1) / 4) ^ 2 * ((-1 : ℂ) ^ r.val * (-1 : ℂ) ^ s.val) * 4 by ring,
+      hcoeff]
+    ring
+  have hψ_val : ∀ x : Fin 2 → ZMod 4,
+      ψ x = if x 1 = x 0 + 2 then (-1 / 2 : ℂ) else 0 := by
+    intro x
+    have hq : ψ = tensorPow 2 4 (mixerB 4 (β 0)) *ᵥ
+        (phaseSep 2 4 (costEnergy (maxKCutCouplings G 4)) Real.pi *ᵥ plusPowVec 2 4) := by
+      simp only [ψ, qaoaState_eq_mulVec, qaoaUnitary_succ, qaoaUnitary_zero, mul_one,
+        Matrix.mulVec_mulVec]
+      rfl
+    have hphase : ∀ y : Fin 2 → ZMod 4,
+        (phaseSep 2 4 (costEnergy (maxKCutCouplings G 4)) Real.pi *ᵥ plusPowVec 2 4) y =
+          (if y 0 = y 1 then (1 / 2 : ℂ) else 0) - 1 / 4 := by
+      intro y
+      rw [phaseSep_eq_diagonal, Matrix.mulVec_diagonal, plusPowVec_apply, Fin.prod_univ_two,
+        plusVec_apply, plusVec_apply, hsqrt4, hE]
+      by_cases hy : y 0 = y 1
+      · simp [hy]; ring
+      · simp only [hy, ne_eq, not_false_eq_true, ↓reduceIte, ofReal_one, mul_one, hexpNegPi]
+        ring
+    rw [hq, Matrix.mulVec, dotProduct]
+    have hrew : ∀ y : Fin 2 → ZMod 4,
+        tensorPow 2 4 (mixerB 4 (β 0)) x y *
+          (phaseSep 2 4 (costEnergy (maxKCutCouplings G 4)) Real.pi *ᵥ plusPowVec 2 4) y =
+        (if y 0 = y 1 then (1 / 2 : ℂ) * (mixerB 4 (β 0) (x 0) (y 0) * mixerB 4 (β 0) (x 1) (y 1))
+          else 0) -
+          (1 / 4 : ℂ) * (mixerB 4 (β 0) (x 0) (y 0) * mixerB 4 (β 0) (x 1) (y 1)) := by
+      intro y
+      rw [tensorPow_apply, Fin.prod_univ_two, hphase]
+      by_cases hy : y 0 = y 1 <;> simp [hy] <;> ring
+    simp_rw [hrew, Finset.sum_sub_distrib, ← Equiv.sum_comp e, Fintype.sum_prod_type]
+    have hdiag : (∑ a : ZMod 4, ∑ b : ZMod 4,
+        if e (a, b) 0 = e (a, b) 1 then
+          (1 / 2 : ℂ) * (mixerB 4 (β 0) (x 0) (e (a, b) 0) *
+            mixerB 4 (β 0) (x 1) (e (a, b) 1))
+        else 0) =
+        (1 / 2 : ℂ) * ((if x 0 = x 1 then (1 : ℂ) else 0) -
+          (1 / 2 : ℂ) * ((-1 : ℂ) ^ (x 0).val * (-1 : ℂ) ^ (x 1).val)) := by
+      have hrow : ∀ a : ZMod 4,
+          (∑ b : ZMod 4, if e (a, b) 0 = e (a, b) 1 then
+            (1 / 2 : ℂ) * (mixerB 4 (β 0) (x 0) (e (a, b) 0) *
+              mixerB 4 (β 0) (x 1) (e (a, b) 1))
+          else 0) =
+          (1 / 2 : ℂ) * (mixerB 4 (β 0) (x 0) a * mixerB 4 (β 0) (x 1) a) := by
+        intro a
+        rw [Finset.sum_eq_single a]
+        · have he0 : e (a, a) 0 = a := rfl
+          have he1 : e (a, a) 1 = a := rfl
+          simp [he0, he1]
+        · intro b _ hb
+          have he0 : e (a, b) 0 = a := rfl
+          have he1 : e (a, b) 1 = b := rfl
+          simp [he0, he1, hb.symm]
+        · intro h; exact absurd (Finset.mem_univ _) h
+      simp_rw [hrow, ← Finset.mul_sum, hB_dot]
+    have hoff : (∑ a : ZMod 4, ∑ b : ZMod 4,
+        (1 / 4 : ℂ) * (mixerB 4 (β 0) (x 0) (e (a, b) 0) *
+          mixerB 4 (β 0) (x 1) (e (a, b) 1))) = 1 / 4 := by
+      have heab : ∀ a b : ZMod 4,
+          (1 / 4 : ℂ) * (mixerB 4 (β 0) (x 0) (e (a, b) 0) *
+            mixerB 4 (β 0) (x 1) (e (a, b) 1)) =
+          (1 / 4 : ℂ) * (mixerB 4 (β 0) (x 0) a * mixerB 4 (β 0) (x 1) b) := fun _ _ ↦ rfl
+      simp_rw [heab, ← Finset.mul_sum, ← Finset.sum_mul, hsum_B]
+      ring
+    rw [hdiag, hoff]
+    have hfin : ∀ r s : ZMod 4,
+        (1 / 2 : ℂ) * ((if r = s then (1 : ℂ) else 0) -
+          (1 / 2 : ℂ) * ((-1 : ℂ) ^ r.val * (-1 : ℂ) ^ s.val)) - 1 / 4 =
+        if s = r + 2 then (-1 / 2 : ℂ) else 0 := by
+      have hcases : ∀ t : ZMod 4, t = 0 ∨ t = 1 ∨ t = 2 ∨ t = 3 := by decide
+      intro r s
+      rw [hpow4 r, hpow4 s]
+      rcases hcases r with rfl | rfl | rfl | rfl <;>
+        rcases hcases s with rfl | rfl | rfl | rfl <;>
+        simp (config := { decide := true }) <;> norm_num
+    exact hfin (x 0) (x 1)
+  have hcorr : ∀ b : ZMod 4,
+      rqaoaCorrelation ψ 0 1 b = if b = 2 then 1 else 0 := by
+    intro b
+    rw [rqaoaCorrelation_eq_sum, ← Equiv.sum_comp e, Fintype.sum_prod_type]
+    have hinner : ∀ a : ZMod 4,
+        (∑ c : ZMod 4, if e (a, c) 1 = e (a, c) 0 + b then ‖ψ (e (a, c))‖ ^ 2 else 0) =
+        if b = 2 then (1 / 4 : ℝ) else 0 := by
+      intro a
+      rw [Finset.sum_eq_single (a + b)]
+      · have he0 : e (a, a + b) 0 = a := rfl
+        have he1 : e (a, a + b) 1 = a + b := rfl
+        rw [he0, he1]
+        simp only [↓reduceIte, hψ_val, he0, he1]
+        by_cases hb2 : b = 2
+        · subst hb2; simp only [↓reduceIte]; norm_num
+        · have hne : a + b ≠ a + 2 := fun h ↦ hb2 (add_left_cancel h)
+          simp [hne, hb2]
+      · intro c _ hc
+        have he0 : e (a, c) 0 = a := rfl
+        have he1 : e (a, c) 1 = c := rfl
+        rw [he0, he1]; simp [hc]
+      · intro h; exact absurd (Finset.mem_univ _) h
+    simp_rw [hinner]
+    rw [Finset.sum_const, Finset.card_univ, ZMod.card]
+    by_cases hb2 : b = 2
+    · subst hb2; simp
+    · simp [hb2]
+  have hM_ne : rqaoaCorrelation ψ 0 1 1 ≠ rqaoaCorrelation ψ 0 1 2 := by
+    rw [hcorr 1, hcorr 2]
+    have h12 : (1 : ZMod 4) ≠ 2 := by decide
+    simp [h12]
+  have hEn : qaoaEnergy 1 G 4 β γ = 1 := by
+    rw [qaoaEnergy_eq_stateExpect, maxKCutHamiltonian_eq_costHamiltonian,
+      costHamiltonian_eq_diagonal, stateExpect_diagonal_ofReal]
+    change (∑ x : Fin 2 → ZMod 4,
+      ‖ψ x‖ ^ 2 * costEnergy (maxKCutCouplings G 4) x) = 1
+    rw [← Equiv.sum_comp e, Fintype.sum_prod_type]
+    have hinner : ∀ a : ZMod 4,
+        (∑ c : ZMod 4,
+          ‖ψ (e (a, c))‖ ^ 2 * costEnergy (maxKCutCouplings G 4) (e (a, c))) =
+        (1 / 4 : ℝ) := by
+      intro a
+      rw [Finset.sum_eq_single (a + 2)]
+      · have he0 : e (a, a + 2) 0 = a := rfl
+        have he1 : e (a, a + 2) 1 = a + 2 := rfl
+        rw [hψ_val, hE, he0, he1]
+        have hne : a ≠ a + 2 := by
+          intro h
+          have h02 : (0 : ZMod 4) = 2 := add_left_cancel (a := a) (by simpa using h)
+          exact (by decide : (0 : ZMod 4) ≠ 2) h02
+        rw [show (if a + 2 = a + 2 then (-1 / 2 : ℂ) else 0) = (-1 / 2 : ℂ) by simp,
+          show (if a ≠ a + 2 then (1 : ℝ) else 0) = 1 by simp [hne]]
+        norm_num
+      · intro c _ hc
+        have he0 : e (a, c) 0 = a := rfl
+        have he1 : e (a, c) 1 = c := rfl
+        rw [hψ_val, he0, he1]
+        simp [hc]
+      · intro h; exact absurd (Finset.mem_univ _) h
+    simp_rw [hinner]
+    rw [Finset.sum_const, Finset.card_univ, ZMod.card]
+    norm_num
+  have hmax : maxKCut G 4 ≤ 1 := by
+    rw [maxKCut_le_iff]
+    intro x
+    have hcost : (kCutCost G 4 x : ℝ) = costEnergy (maxKCutCouplings G 4) x :=
+      (costEnergy_maxKCutCouplings G x).symm
+    rw [hE] at hcost
+    by_cases hx : x 0 ≠ x 1
+    · rw [show (if x 0 ≠ x 1 then (1 : ℝ) else 0) = 1 by simp [hx]] at hcost
+      exact_mod_cast (le_of_eq hcost)
+    · rw [show (if x 0 ≠ x 1 then (1 : ℝ) else 0) = 0 by simp [hx]] at hcost
+      have : (kCutCost G 4 x : ℝ) ≤ 1 := by linarith
+      exact_mod_cast this
+  have hEn_max : qaoaEnergy 1 G 4 β γ = maxQaoaEnergy 1 G 4 := by
+    apply le_antisymm (qaoaEnergy_le_maxQaoaEnergy G β γ)
+    calc maxQaoaEnergy 1 G 4 ≤ (maxKCut G 4 : ℝ) := maxQaoaEnergy_le_maxKCut G
+      _ ≤ 1 := by exact_mod_cast hmax
+      _ = qaoaEnergy 1 G 4 β γ := hEn.symm
+  exact ⟨hEn_max, hM_ne⟩
 
 end Papers.arxiv_2011_13420
 

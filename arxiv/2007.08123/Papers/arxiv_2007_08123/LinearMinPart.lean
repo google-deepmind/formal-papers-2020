@@ -21,7 +21,7 @@ Blue/Red split and Crimson selection flags, preserving chain monotonicity, Blue 
 and Green isolation (`g - 1, g + 1 ∈ P₁`).
 
 ## Main definitions
-* `PartitionArrays`: partition arrays `origP1`, `H_P1`, `origG`, `H_G`, `shiftB`, `gapCrimIdx`.
+* `PartitionArrays`: partition arrays `origP1`, `ptsP1`, `origG`, `ptsG`, `shiftB`, `gapCrimIdx`.
 * `buildPartitionArraysM`: linear-time construction of `P₁ = B ∪ C`, `G`, and `shiftB`.
 
 ## Main results
@@ -43,12 +43,12 @@ structure PartitionArrays where
   /-- Strictly increasing original indices of `P₁ = B ∪ C`. -/
   origP1 : Array ℕ
   /-- Points of `P₁ = B ∪ C`. -/
-  H_P1 : Array Point2D
+  ptsP1 : Array Point2D
   /-- Strictly increasing original indices of `G = R \ C`. -/
   origG : Array ℕ
   /-- Points of `G = R \ C`. -/
-  H_G : Array Point2D
-  /-- Index of Blue vertex `k` inside `H_P1` (`shiftB.size = sp.origB.size`). -/
+  ptsG : Array Point2D
+  /-- Index of Blue vertex `k` inside `ptsP1` (`shiftB.size = sp.origB.size`). -/
   shiftB : Array ℕ
   /-- For each Blue gap `g`, `some cIdx` (where `cIdx = shiftB[g] + 1`) if `g ∈ C`, else `none`. -/
   gapCrimIdx : Array (Option ℕ)
@@ -78,7 +78,7 @@ private def buildPartLoopM (H : Array Point2D) (sp : BlueRedSplit) (isCrim : Arr
     else
       buildPartLoopM H sp isCrim (k + 1) origP1' H_P1' origG H_G shiftB' gapCrimIdx
   else
-    pure { origP1, H_P1, origG, H_G, shiftB, gapCrimIdx }
+    pure { origP1, ptsP1 := H_P1, origG, ptsG := H_G, shiftB, gapCrimIdx }
 termination_by sp.origB.size - k
 
 /-- Build the `P₁ = B ∪ C` and `G = R \ C` partition arrays in `O(|B|)` ticks. -/
@@ -139,8 +139,8 @@ private theorem buildPartLoopM_spec {H : Array Point2D}
         (∃ a < origP1.size, origP1[a]! = x) ↔ ¬(∃ b < origG.size, origG[b]! = x)) →
       let pa := (buildPartLoopM H sp isCrim k origP1 H_P1 origG H_G shiftB gapCrimIdx).ret
       (buildPartLoopM H sp isCrim k origP1 H_P1 origG H_G shiftB gapCrimIdx).time = m ∧
-      pa.H_P1.size = pa.origP1.size ∧
-      pa.H_G.size = pa.origG.size ∧
+      pa.ptsP1.size = pa.origP1.size ∧
+      pa.ptsG.size = pa.origG.size ∧
       pa.origP1.size + pa.origG.size = H.size ∧
       pa.origP1.size = sp.origB.size + (List.range sp.gapRed.size).countP
         (fun g ↦ isCrim[g]! && (sp.gapRed[g]!).isSome) ∧
@@ -148,14 +148,14 @@ private theorem buildPartLoopM_spec {H : Array Point2D}
       pa.gapCrimIdx.size = sp.gapRed.size ∧
       pa.origP1[0]! = 0 ∧
       pa.origP1[pa.origP1.size - 1]! = H.size - 1 ∧
-      (∀ i (hi : i < pa.origP1.size), pa.origP1[i] < H.size ∧ pa.H_P1[i]! = H[pa.origP1[i]]!) ∧
+      (∀ i (hi : i < pa.origP1.size), pa.origP1[i] < H.size ∧ pa.ptsP1[i]! = H[pa.origP1[i]]!) ∧
       (∀ a b (ha : a < pa.origP1.size) (hb : b < pa.origP1.size), a < b →
         pa.origP1[a] < pa.origP1[b]) ∧
-      (∀ i (hi : i < pa.origG.size), pa.origG[i] < H.size ∧ pa.H_G[i]! = H[pa.origG[i]]!) ∧
+      (∀ i (hi : i < pa.origG.size), pa.origG[i] < H.size ∧ pa.ptsG[i]! = H[pa.origG[i]]!) ∧
       (∀ a b (ha : a < pa.origG.size) (hb : b < pa.origG.size), a < b →
         pa.origG[a] < pa.origG[b]) ∧
       (∀ i < sp.origB.size, pa.shiftB[i]! < pa.origP1.size ∧
-        pa.origP1[pa.shiftB[i]!]! = sp.origB[i]! ∧ pa.H_P1[pa.shiftB[i]!]! = sp.H_B[i]!) ∧
+        pa.origP1[pa.shiftB[i]!]! = sp.origB[i]! ∧ pa.ptsP1[pa.shiftB[i]!]! = sp.ptsB[i]!) ∧
       (∀ a b, a < b → b < sp.origB.size → pa.shiftB[a]! < pa.shiftB[b]!) ∧
       pa.shiftB[0]! = 0 ∧
       pa.shiftB[sp.origB.size - 1]! = pa.origP1.size - 1 ∧
@@ -167,7 +167,7 @@ private theorem buildPartLoopM_spec {H : Array Point2D}
               pa.gapCrimIdx[g]! = some (pa.shiftB[g]! + 1) ∧
               pa.shiftB[g]! + 1 < pa.origP1.size ∧
               pa.origP1[pa.shiftB[g]! + 1]! = r ∧
-              pa.H_P1[pa.shiftB[g]! + 1]! = H[r]! ∧
+              pa.ptsP1[pa.shiftB[g]! + 1]! = H[r]! ∧
               pa.shiftB[g + 1]! = pa.shiftB[g]! + 2
             else
               pa.gapCrimIdx[g]! = none ∧ pa.shiftB[g + 1]! = pa.shiftB[g]! + 1) ∧
@@ -900,8 +900,8 @@ theorem buildPartitionArraysM_spec {H : Array Point2D} (hH : IsLowerLeftConvexCh
     (_hisz : isCrim.size = sp.gapRed.size) :
     let pa := (buildPartitionArraysM H sp isCrim).ret
     (buildPartitionArraysM H sp isCrim).time = sp.origB.size ∧
-    pa.H_P1.size = pa.origP1.size ∧
-    pa.H_G.size = pa.origG.size ∧
+    pa.ptsP1.size = pa.origP1.size ∧
+    pa.ptsG.size = pa.origG.size ∧
     pa.origP1.size + pa.origG.size = H.size ∧
     pa.origP1.size = sp.origB.size + (List.range sp.gapRed.size).countP
       (fun g ↦ isCrim[g]! && (sp.gapRed[g]!).isSome) ∧
@@ -909,16 +909,16 @@ theorem buildPartitionArraysM_spec {H : Array Point2D} (hH : IsLowerLeftConvexCh
     pa.gapCrimIdx.size = sp.gapRed.size ∧
     pa.origP1[0]! = 0 ∧
     pa.origP1[pa.origP1.size - 1]! = H.size - 1 ∧
-    IsLowerLeftConvexChain pa.H_P1.toList ∧
-    IsLowerLeftConvexChain pa.H_G.toList ∧
-    (∀ i (hi : i < pa.origP1.size), pa.origP1[i] < H.size ∧ pa.H_P1[i]! = H[pa.origP1[i]]!) ∧
+    IsLowerLeftConvexChain pa.ptsP1.toList ∧
+    IsLowerLeftConvexChain pa.ptsG.toList ∧
+    (∀ i (hi : i < pa.origP1.size), pa.origP1[i] < H.size ∧ pa.ptsP1[i]! = H[pa.origP1[i]]!) ∧
     (∀ a b (ha : a < pa.origP1.size) (hb : b < pa.origP1.size), a < b →
       pa.origP1[a] < pa.origP1[b]) ∧
-    (∀ i (hi : i < pa.origG.size), pa.origG[i] < H.size ∧ pa.H_G[i]! = H[pa.origG[i]]!) ∧
+    (∀ i (hi : i < pa.origG.size), pa.origG[i] < H.size ∧ pa.ptsG[i]! = H[pa.origG[i]]!) ∧
     (∀ a b (ha : a < pa.origG.size) (hb : b < pa.origG.size), a < b →
       pa.origG[a] < pa.origG[b]) ∧
     (∀ i < sp.origB.size, pa.shiftB[i]! < pa.origP1.size ∧
-      pa.origP1[pa.shiftB[i]!]! = sp.origB[i]! ∧ pa.H_P1[pa.shiftB[i]!]! = sp.H_B[i]!) ∧
+      pa.origP1[pa.shiftB[i]!]! = sp.origB[i]! ∧ pa.ptsP1[pa.shiftB[i]!]! = sp.ptsB[i]!) ∧
     (∀ a b, a < b → b < sp.origB.size → pa.shiftB[a]! < pa.shiftB[b]!) ∧
     pa.shiftB[0]! = 0 ∧
     pa.shiftB[sp.origB.size - 1]! = pa.origP1.size - 1 ∧
@@ -930,7 +930,7 @@ theorem buildPartitionArraysM_spec {H : Array Point2D} (hH : IsLowerLeftConvexCh
             pa.gapCrimIdx[g]! = some (pa.shiftB[g]! + 1) ∧
             pa.shiftB[g]! + 1 < pa.origP1.size ∧
             pa.origP1[pa.shiftB[g]! + 1]! = r ∧
-            pa.H_P1[pa.shiftB[g]! + 1]! = H[r]! ∧
+            pa.ptsP1[pa.shiftB[g]! + 1]! = H[r]! ∧
             pa.shiftB[g + 1]! = pa.shiftB[g]! + 2
           else
             pa.gapCrimIdx[g]! = none ∧ pa.shiftB[g + 1]! = pa.shiftB[g]! + 1) ∧
@@ -955,20 +955,20 @@ theorem buildPartitionArraysM_spec {H : Array Point2D} (hH : IsLowerLeftConvexCh
   set pa := (buildPartitionArraysM H sp isCrim).ret
   have hpa_def : (buildPartLoopM H sp isCrim 0 #[] #[] #[] #[] #[] #[]).ret = pa := rfl
   rw [hpa_def] at h
-  have hchP1 : IsLowerLeftConvexChain pa.H_P1.toList := by
+  have hchP1 : IsLowerLeftConvexChain pa.ptsP1.toList := by
     have hsub := isLowerLeftConvexChain_of_strictMono hH h.2.2.2.2.2.2.2.2.2.2.1
       (fun i hi ↦ (h.2.2.2.2.2.2.2.2.2.1 i hi).1)
-    have heq : (pa.origP1.map (fun k ↦ H[k]!)).toList = pa.H_P1.toList := by
+    have heq : (pa.origP1.map (fun k ↦ H[k]!)).toList = pa.ptsP1.toList := by
       apply List.ext_getElem (by simp [h.2.1])
       intro i hi1 hi2
       have hi : i < pa.origP1.size := by simpa using hi1
       simp only [Array.toList_map, List.getElem_map, Array.getElem_toList]
       rw [← (h.2.2.2.2.2.2.2.2.2.1 i hi).2, getElem!_pos _ _ (by rw [h.2.1]; exact hi)]
     rwa [heq] at hsub
-  have hchG : IsLowerLeftConvexChain pa.H_G.toList := by
+  have hchG : IsLowerLeftConvexChain pa.ptsG.toList := by
     have hsub := isLowerLeftConvexChain_of_strictMono hH h.2.2.2.2.2.2.2.2.2.2.2.2.1
       (fun i hi ↦ (h.2.2.2.2.2.2.2.2.2.2.2.1 i hi).1)
-    have heq : (pa.origG.map (fun k ↦ H[k]!)).toList = pa.H_G.toList := by
+    have heq : (pa.origG.map (fun k ↦ H[k]!)).toList = pa.ptsG.toList := by
       apply List.ext_getElem (by simp [h.2.2.1])
       intro i hi1 hi2
       have hi : i < pa.origG.size := by simpa using hi1

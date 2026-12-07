@@ -1,5 +1,7 @@
 # On Quaternion Algebras over Some Extensions of Quadratic Number Fields (`arXiv:2004.01040v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of every compiled definition, lemma, proposition, remark, and theorem of
 Vincenzo Acciaro, Diana Savin, Mohammed Taous, and Abdelkader Zekhnini, *"On quaternion algebras
 over some extensions of quadratic number fields"* (`arXiv:2004.01040v1`), proved under standard

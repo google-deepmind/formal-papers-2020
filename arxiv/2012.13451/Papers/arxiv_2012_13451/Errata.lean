@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4
 formalization) from: Sajad Salami and Arman Shamsi Zargar, "The θ-congruent
-numbers elliptic curves via a Fermat-type theorem", arXiv:2012.13451 (2020),
-https://arxiv.org/abs/2012.13451. Original paper copyright (c) 2020 the
+numbers elliptic curves via a Fermat-type theorem", arXiv:2012.13451v1 (2020),
+https://arxiv.org/abs/2012.13451v1. Original paper copyright (c) 2020 the
 authors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -17,12 +17,12 @@ import Mathlib.Data.Rat.Squarefree
 import Mathlib.Tactic.IntervalCases
 
 /-!
-# Source Discrepancy Counterexamples for `arXiv:2012.13451`
+# Source Discrepancy Counterexamples for `arXiv:2012.13451v1`
 
 This module formalizes concrete Lean 4 counterexamples on genuine `RationalCosineAngle`,
 `IsThetaTriple`, `IsThetaTriangle`, and `ThetaTriple` carriers verifying the exact boundaries of
 four printed claims and intermediate proof steps in `main.tex`
-(`arXiv:2012.13451`):
+(`arXiv:2012.13451v1`):
 
 1. **Equal-leg criterion (`crite`, lines 351–369)**: `errata_crite_piDivThree_one` shows that for
    $\theta = \pi / 3$ ($r = 2, s = 1$) and $N = 1$, the equilateral rational $(\pi / 3)$-triple
@@ -56,7 +56,7 @@ four printed claims and intermediate proof steps in `main.tex`
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2012.13451`):
+* `main.tex` (`arXiv:2012.13451v1`):
   `crite` (lines 351–369), `eq4a` (lines 466–471), `eq5` (lines 476–480),
   `fer2` Case 1 (lines 485–503), `t5` (lines 601–604), `fer6` (lines 613–626).
 -/

@@ -2,11 +2,10 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joseph Keller, Andrew Misseldine, Max
-   Sullivan, "Counting Schur Rings over Cyclic Groups of Semi-prime Order", arXiv:2005.06373,
-   https://arxiv.org/abs/2005.06373, DOI: https://doi.org/10.65908/gja.2026.8416.1028. Original
-   paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
-   (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
-   https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
+   Sullivan, "Counting Schur Rings over Cyclic Groups of Semiprime Order", arXiv:2005.06373v2,
+   https://arxiv.org/abs/2005.06373. Original paper copyright (c) 2020 the author(s), licensed
+   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
+   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
@@ -21,7 +20,7 @@ import Papers.arxiv_2005_06373.SubgroupCounting
 # Subgroups, Quotients, and Small-Order Schur Rings for Order $4p$
 
 Formalizes the structural prerequisites for Section 4 of Keller, Misseldine,
-and Sullivan, *Counting Schur Rings over Cyclic Groups of Semi-prime Order* (`arXiv:2005.06373`):
+and Sullivan, *Counting Schur Rings over Cyclic Groups of Semiprime Order* (`arXiv:2005.06373v2`):
 coset invariance and wedge-product helper lemmas, the complete classification of Schur rings over
 $\mathcal{Z}_4$, the subgroup and quotient lattice of $\mathcal{Z}_4 \times \mathcal{Z}_p$ for an
 odd prime $p$, and the classification and subring counts of Schur rings over

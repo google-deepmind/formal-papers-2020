@@ -20,7 +20,7 @@ import Mathlib.NumberTheory.SumPrimeReciprocals
 # Shared-Carrier Counterexamples for Proof-Display Discrepancies in `arXiv:2011.13617`
 
 While all five main theorem/corollary statements of Dmitry I. Khomovsky,
-*On natural densities of sets of some type integers* (`arXiv:2011.13617v1`, Theorems 1–4 and
+*On natural densities of sets of some type integers* (`arXiv:2011.13617v2`, Theorems 1–4 and
 Corollary 1) hold verbatim as stated, two intermediate proof displays in Section 2 require minor
 corrections:
 

@@ -1,5 +1,7 @@
 # Intelligent Reflecting Surface Aided Full-Duplex Communication: Passive Beamforming and Deployment Design (`arXiv:2012.07218v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical system models, transmit power allocations, deterministic and asymptotic full-duplex (FD) vs. half-duplex (HD) power comparison theorems, distributed vs. centralized deployment scaling bounds, and block coordinate descent (BCD) passive beamforming algorithm from Yunlong Cai, Ming-Min Zhao, Kaidi Xu, and Rui Zhang, *"Intelligent Reflecting Surface Aided Full-Duplex Communication: Passive Beamforming and Deployment Design"* (`arXiv:2012.07218v1`).
 
 ## Formalization Notes

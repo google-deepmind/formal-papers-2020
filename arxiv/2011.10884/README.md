@@ -1,5 +1,7 @@
 # Orthogonal Polynomials on Planar Cubic Curves (`arXiv:2011.10884v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Orthogonal polynomials on planar cubic curves* by Marco Fasondini, Sheehan Olver, and Yuan Xu (`paper_OPs_cubic.tex`, compiled lines 1–2620 up to `\end{document}`).
 
 ## Source & Attribution

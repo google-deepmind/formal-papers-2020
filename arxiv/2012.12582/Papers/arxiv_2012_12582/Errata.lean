@@ -121,7 +121,7 @@ theorem eq2LiteralBound_def (m n i j n₁ m₁ : ℕ) :
     Eq2LiteralBound m n i j n₁ m₁ = (1 ≤ m₁ ∧ m₁ ≤ m - j ∧ 1 ≤ n₁ ∧ n₁ ≤ n - i) := by rfl
 
 /-- Characterization of `Eq2LiteralBound`. -/
-@[simp, grind =]
+@[grind =]
 theorem eq2LiteralBound_iff (m n i j n₁ m₁ : ℕ) :
     Eq2LiteralBound m n i j n₁ m₁ ↔ 1 ≤ m₁ ∧ m₁ ≤ m - j ∧ 1 ≤ n₁ ∧ n₁ ≤ n - i := by rfl
 

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Soichiro Fujii, "Completeness and
-   injectivity", arXiv:2005.05311, https://arxiv.org/abs/2005.05311v1, DOI:
+   injectivity", arXiv:2005.05311, https://arxiv.org/abs/2005.05311v2, DOI:
    https://doi.org/10.1016/j.topol.2020.107503. Original paper copyright (c) 2020 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -49,7 +49,7 @@ their fundamental categorical properties:
 ## Source correspondence
 
 Formalizes Section 5 of Soichiro Fujii, *Completeness and
-injectivity*, `arXiv:2005.05311v1`:
+injectivity*, `arXiv:2005.05311v2`:
 
 -  → `IsHInjective`, `IsEssential`, `IsInjectiveEnvelope`
 -  → `IsEssential.isIso_of_comp_eq`, `inj_hull_uniqueness`

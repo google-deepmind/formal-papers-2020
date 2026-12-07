@@ -1,5 +1,7 @@
 # General Adaptive Rational Interpolation with Maximum Order Close to Discontinuities
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Authors:** Francesc Aràndiga and Dionisio F. Yáñez
 - **Source:** `arXiv:2010.00867v1` (2020); *Applied Mathematics and Computation* 416 (2022), 126795 (`DOI: 10.1016/j.amc.2021.126795`)
 - **Lean module root:** `Papers.arxiv_2010_00867` (`Papers/arxiv_2010_00867/`)

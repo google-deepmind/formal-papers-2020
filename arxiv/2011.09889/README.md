@@ -1,5 +1,7 @@
 # Dynamically Consistent Approximate Rational Solutions to the Thomas-Fermi Equation
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Ronald E. Mickens and Isom H. Herron, *"Dynamically Consistent Approximate Rational Solutions to the Thomas-Fermi Equation"* (`arXiv:2011.09889v1`), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes

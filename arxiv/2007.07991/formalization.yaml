@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2007.07991"
     source_category: "arxiv"
     arxiv: "2007.07991"
-    arxiv_version: "v1"
+    arxiv_version: "v8"
     submitted_date: "2020-07-15"
     updated_date: "2021-06-05"
     doi: "10.3390/math9131546"

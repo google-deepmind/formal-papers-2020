@@ -28,7 +28,7 @@ sources:
     url: "https://arxiv.org/abs/2004.12308"
     source_category: "arxiv"
     arxiv: "2004.12308"
-    arxiv_version: "v1"
+    arxiv_version: "v3"
     submitted_date: "2020-04-26"
     updated_date: "2020-04-30"
     venue: "arXiv physics.soc-ph (2020)"

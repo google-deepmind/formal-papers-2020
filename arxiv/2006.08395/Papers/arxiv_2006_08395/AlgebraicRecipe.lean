@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Marcus Weber, "An *R-based perspective on
-   solving ordinary differential equations" (arXiv:2006.08395v2; originally submitted as v1 titled
+   solving ordinary differential equations" (arXiv:2006.08395v3; originally submitted as v1 titled
    "A novel *R-based perspective on solving ordinary differential equations"), arXiv:2006.08395,
    https://arxiv.org/abs/2006.08395. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
@@ -22,7 +22,7 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 # Algebraically Motivated Choice of the Recipe and the `insola` Algorithm
 
 This module formalizes Section 5, the Conclusion, and the algebraic root-filtering foundations of
-the Appendix of Marcus Weber's `arXiv:2006.08395v2` under standard Lean axioms. Rather than
+the Appendix of Marcus Weber's `arXiv:2006.08395v3` under standard Lean axioms. Rather than
 seeking a single global polynomial solution on `ℂ`, the algebraic paradigm evaluates the residual
 `F(f'(x), f(x), x)` for every hyper-solution `f ∈ ℂ[X]` on the monad of `0`, extracts its finite
 set `T_f(F)` of exact infinitesimal roots `β`, and constructs the hypercomplex solution relation
@@ -62,7 +62,7 @@ set `T_f(F)` of exact infinitesimal roots `β`, and constructs the hypercomplex 
 
 ## Source correspondence
 
-Corresponds to `arXiv:2006.08395v2` (`mycitations.tex`), Section 5, Section 6 (Conclusion),
+Corresponds to `arXiv:2006.08395v3` (`mycitations.tex`), Section 5, Section 6 (Conclusion),
 Figures 1–4, and Appendix (Matlab Code).
 
 ## Implementation notes

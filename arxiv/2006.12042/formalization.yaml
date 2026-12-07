@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2006.12042"
     source_category: "arxiv"
     arxiv: "2006.12042"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2020-06-22"
     updated_date: "2020-12-03"
     doi: "10.22331/q-2020-12-07-369"

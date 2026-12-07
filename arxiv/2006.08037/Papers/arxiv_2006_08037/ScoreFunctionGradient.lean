@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: S. Ashwin Renganathan, Jeffrey Larson,
    Stefan Wild, "Recursive Two-Step Lookahead Expected Payoff for Time-Dependent Bayesian
-   Optimization", arXiv:2006.08037 (v1), https://arxiv.org/abs/2006.08037. Original paper
+   Optimization", arXiv:2006.08037 (v2), https://arxiv.org/abs/2006.08037. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -38,7 +38,7 @@ import TauCeti.Probability.Distributions.Gaussian.PolynomialMemLp
 This module formalizes the score-function comparison for the un-reparameterized Gaussian density
 representation of `twoStepLookaheadPayoff` from Renganathan, Larson, and Wild (*Recursive
 Two-Step Lookahead Expected Payoff for Time-Dependent Bayesian Optimization*,
-`arXiv:2006.08037v1`, Sections 2–3 and Supplementary Material):
+`arXiv:2006.08037v2`, Sections 2–3 and Supplementary Material):
 
 1. **Derivative of adaptive Gaussian density (`gaussianPDFDerivMuVar`,
    `hasDerivAt_gaussianPDFReal_comp`)**:

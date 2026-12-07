@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: S. Ashwin Renganathan, Jeffrey Larson,
    Stefan Wild, "Recursive Two-Step Lookahead Expected Payoff for Time-Dependent Bayesian
-   Optimization", arXiv:2006.08037 (v1), https://arxiv.org/abs/2006.08037. Original paper
+   Optimization", arXiv:2006.08037 (v2), https://arxiv.org/abs/2006.08037. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -41,7 +41,7 @@ This module formalizes concrete counterexamples establishing each compiled-TeX s
 documented in `README.md` (`## Formalization Notes`) for Renganathan, Larson, and Wild
 (*Recursive
 Two-Step Lookahead Expected Payoff for Time-Dependent Bayesian Optimization*,
-`arXiv:2006.08037v1`, `neurips_2020.tex`), built on the concrete spatiotemporal GP model in
+`arXiv:2006.08037v2`, `neurips_2020.tex`), built on the concrete spatiotemporal GP model in
 `Papers.arxiv_2006_08037.ConcreteGPModel`:
 
 * **Eq. (10) and Supplementary Eq. (23) (`\label{e:2LEY-grad}`)**:

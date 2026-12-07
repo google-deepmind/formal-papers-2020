@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Saugata Purkayastha, Sukannya Purkayastha,
-   "A Variant of Gradient Descent Algorithm Based on Gradient Averaging", arXiv:2012.02387 (v1),
+   "A Variant of Gradient Descent Algorithm Based on Gradient Averaging", arXiv:2012.02387 (v2),
    https://arxiv.org/abs/2012.02387. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -33,7 +33,7 @@ import Mathlib.Topology.Order.MonotoneConvergence
 
 This module formalizes the mathematical definitions, auxiliary calculus identities, inner-product
 estimates, and monotone descent and convergence theorems for the `Grad-Avg` optimization algorithm
-introduced by Saugata Purkayastha and Sukannya Purkayastha (`arXiv:2012.02387v1`, Sections 1–4).
+introduced by Saugata Purkayastha and Sukannya Purkayastha (`arXiv:2012.02387v2`, Sections 1–4).
 
 Given a differentiable objective function $J : E \to \mathbb{R}$ on a real Hilbert space $E$ (with
 explicit specialization to Euclidean space $\mathbb{R}^n = \text{EuclideanSpace } \mathbb{R}

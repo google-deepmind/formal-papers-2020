@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Title: Local-to-Global Contraction in Simplicial Complexes
    Authors: Heng Guo and Giorgos Mousa
-   Source: https://arxiv.org/abs/2012.14317 (arXiv:2012.14317v1, 28 Dec 2020)
+   Source: https://arxiv.org/abs/2012.14317 (arXiv:2012.14317v2, 28 Dec 2020)
    Copyright © 2020 Heng Guo and Giorgos Mousa
    License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/,
    legalcode: https://creativecommons.org/licenses/by/4.0/legalcode)
@@ -20,7 +20,7 @@ public import Papers.arxiv_2012_14317.TricklingDownLink
 Formalizes the main local-to-global variance contraction theorem, spectral gap bounds,
 trickling-down corollaries, local-to-global relative entropy contraction theorem, modified
 log-Sobolev constant bounds, and a concrete non-vacuity witness on the triangle boundary complex
-from Guo and Mousa (`arXiv:2012.14317v1`).
+from Guo and Mousa (`arXiv:2012.14317v2`).
 
 ## Main declarations
 

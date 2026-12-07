@@ -7,7 +7,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Peter Ashwin and Claire M. Postlethwaite, "Excitable Networks for Finite State Computation with
-Continuous Time Recurrent Neural Networks", arXiv:2012.04129v1, https://arxiv.org/abs/2012.04129.
+Continuous Time Recurrent Neural Networks", arXiv:2012.04129v2, https://arxiv.org/abs/2012.04129.
 Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and

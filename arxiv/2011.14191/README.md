@@ -1,5 +1,7 @@
 # On linear shifts of finite type and their endomorphisms
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Tullio Ceccherini-Silberstein, Michel Coornaert, and Xuan Kien Phung,
 *On linear shifts of finite type and their endomorphisms* (`arXiv:2011.14191`).
 
@@ -77,7 +79,7 @@ characterization in [`Examples.lean`](Papers/arxiv_2011_14191/Examples.lean).
 
 - **Title**: *On linear shifts of finite type and their endomorphisms*
 - **Authors**: Tullio Ceccherini-Silberstein, Michel Coornaert, Xuan Kien Phung
-- **Source**: [arXiv:2011.14191](https://arxiv.org/abs/2011.14191) (submitted November 28, 2020; source preprint revised September 12, 2021 in `main.tex`); published in *Journal of Pure and Applied Algebra* 226 (2022), no. 6, Paper No. 106962, 27 pp, DOI [`10.1016/j.jpaa.2021.106962`](https://doi.org/10.1016/j.jpaa.2021.106962)
+- **Source**: [arXiv:2011.14191v4](https://arxiv.org/abs/2011.14191) (submitted November 28, 2020; source preprint revised September 12, 2021 in `main.tex`); published in *Journal of Pure and Applied Algebra* 226 (2022), no. 6, Paper No. 106962, 27 pp, DOI [`10.1016/j.jpaa.2021.106962`](https://doi.org/10.1016/j.jpaa.2021.106962)
 - **Source License / Dedication**: CC0 1.0 Universal (`CC0 1.0`) Public Domain Dedication ([https://creativecommons.org/publicdomain/zero/1.0/](https://creativecommons.org/publicdomain/zero/1.0/), [legal code](https://creativecommons.org/publicdomain/zero/1.0/legalcode)). Under CC0 1.0, the authors waived copyright and related rights in the source preprint; standard attribution and provenance are retained here.
 - **Warranty Disclaimer**: This formalization is provided on an "as-is" basis without warranties of any kind (cf. Section 4 of the CC0 1.0 legal code).
 - **Modification / Adaptation Notice**: The Lean 4 modules (`Papers/arxiv_2011_14191/*.lean`) and companion documentation (`README.md`) are an AI-generated Lean 4 formalization adapted from `main.tex`.

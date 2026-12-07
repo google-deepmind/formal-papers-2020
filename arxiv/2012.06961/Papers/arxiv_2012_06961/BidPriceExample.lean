@@ -15,11 +15,11 @@ public import Papers.arxiv_2012_06961.StaticPolicyBase
 import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
-# Fixed Bid-Price Policy Counterexample (Appendix `\ref{bidPrice}`)
+# Fixed Bid-Price Policy Counterexample (Appendix D.2.2)
 
-Formalizes the deterministic 1-resource online LP counterexample (`\eqref{egg1}`–`\eqref{egg2}`)
-showing that a static bid-price policy using a dual optimal price `p̂*` from an arbitrarily
-slightly misspecified prior (`W_T = (2/3) ε T`) can suffer linear regret `T / 6 = Ω(T)`.
+Formalizes the deterministic 1-resource online LP counterexample (Eqs. (44)–(45)) showing that a
+static bid-price policy using a dual optimal price `p̂*` from an arbitrarily slightly misspecified
+prior (`W_T = (2/3) ε T`) can suffer linear regret `T / 6 = Ω(T)`.
 
 ## Main declarations
 
@@ -33,8 +33,8 @@ slightly misspecified prior (`W_T = (2/3) ε T`) can suffer linear regret `T / 6
 
 ## Source correspondence
 
-Formalizes Appendix `\ref{bidPrice}` (`\eqref{egg1}`–`\eqref{egg2}`) of `arXiv:2012.06961`
-(scaled by `1/2` so per-period rewards lie in `[0, 1]`).
+Formalizes Appendix D.2.2 (Eqs. (44)–(45)) of `arXiv:2012.06961` (scaled by `1/2` so per-period
+rewards lie in `[0, 1]`).
 -/
 
 public section
@@ -52,13 +52,13 @@ lemma bidPriceCap_apply (T : ℕ) (i : Fin 1) : bidPriceCap T i = ((T / 3 : ℕ)
   unfold bidPriceCap; rfl
 
 /-- True per-period reward coefficient `(1/2, 1/2, 1/4)` on the three thirds of `{0, ..., T - 1}`
-(scaled by `1/2` from `\eqref{egg1}` so all rewards lie in `[0, 1]`). -/
+(scaled by `1/2` from Eq. (44) so all rewards lie in `[0, 1]`). -/
 noncomputable def bidPriceTrueTheta (T : ℕ) (t : Fin T) : Set.Icc (0 : ℝ) 1 :=
   if t.1 < 2 * (T / 3) then ⟨1 / 2, by norm_num, by norm_num⟩
   else ⟨1 / 4, by norm_num, by norm_num⟩
 
 /-- Prior per-period reward coefficient `(1/2 + ε, 1/2 + ε/2, 1/4 + ε/2)` on the three thirds
-(scaled by `1/2` from `\eqref{egg2}`). -/
+(scaled by `1/2` from Eq. (45)). -/
 noncomputable def bidPricePriorTheta (T : ℕ) (ε : ℝ) (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1 / 4) (t : Fin T) :
     Set.Icc (0 : ℝ) 1 :=
   if t.1 < T / 3 then ⟨1 / 2 + ε, by linarith, by linarith⟩
@@ -398,7 +398,7 @@ theorem wbdb_bidPriceTrue_bidPricePrior_le {T : ℕ} (hT : 3 ∣ T)
     wbdb (bidPriceTrue T) (bidPricePrior T ε hε0 hε1) ≤ (2 / 3 : ℝ) * ε * (T : ℝ) :=
   (wbdb_bidPriceTrue_bidPricePrior_eq hT hε0 hε1).le
 
-/-- Combined bid-price policy failure theorem (Appendix `\ref{bidPrice}`): for any `3 ∣ T` and
+/-- Combined bid-price policy failure theorem (Appendix D.2.2): for any `3 ∣ T` and
 `ε ∈ (0, 1/4]`, any dual minimizer `pHatStar 0 ∈ (1/2 + ε/2, 1/2 + ε)` of the prior problem selects
 `x_t = 0` at every true period `t`, incurring linear regret `T / 6` while `wbdb = (2/3) ε T`. -/
 theorem bidPriceZeroPolicy_regret_and_wbdb {T : ℕ} (hT : 3 ∣ T)

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Themis Matsoukas, "The Smoluchowski
-   Ensemble: Statistical Mechanics of Aggregation", arXiv:2009.07017 (v1),
+   Ensemble: Statistical Mechanics of Aggregation", arXiv:2009.07017 (v2),
    https://arxiv.org/abs/2009.07017, DOI: https://doi.org/10.3390/e22101181. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -24,7 +24,7 @@ import Mathlib.Tactic.Ring
 This module formalizes the affine-linear-combination Gibbs kernels, the uniqueness/characterization
 of the strict Gibbs condition (Eq. (72)), and the exact discrete $M$-ratios and
 scaling limits ($\beta$ and $q$) for the sum and product kernels in Themis Matsoukas,
-*The Smoluchowski Ensemble: Statistical Mechanics of Aggregation* (`arXiv:2009.07017v1`, *Entropy*
+*The Smoluchowski Ensemble: Statistical Mechanics of Aggregation* (`arXiv:2009.07017v2`, *Entropy*
 2020, 22(10), 1181) under standard Lean axioms.
 
 ## Main declarations
@@ -42,7 +42,7 @@ scaling limits ($\beta$ and $q$) for the sum and product kernels in Themis Matso
 
 ## Source correspondence
 
-All references are to `arXiv:2009.07017v1` (`arxiv.tex`):
+All references are to `arXiv:2009.07017v2` (`arxiv.tex`):
 - Chapter 5, §5 (Eqs. (56)–(57), lines 920–938) & §5.3 (Eq. (72), lines 1146–1156):
   `meanKernel_linearComb_eq`, `linearComb_satisfies_gibbsCondition`, `partitionFn_linearComb_eq`,
   `meanKernel_const_iff_exists_linearComb`, `gibbsCondition_iff_exists_linearComb`.

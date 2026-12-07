@@ -1,15 +1,17 @@
-# Formalization of *How $Not$ to Compute a Fourier Transform* (`arXiv:2001.11987v1`)
+# Formalization of *How $Not$ to Compute a Fourier Transform* (`arXiv:2001.11987v4`)
 
-Lean 4 formalization of J. A. Grzesik, *How $Not$ to Compute a Fourier Transform* (`arXiv:2001.11987v1`, `math.GM`), placed entirely inside `namespace Papers.arxiv_2001_11987` and built on canonical `Mathlib`, `TauCeti`, and `PaperLib` carriers (`Complex.hankelH2`, `Complex.hankelH1`, `Complex.besselJ`, `Complex.besselY`, `Complex.besselK`, `Real.besselK`, `Real.eulerMascheroniConstant`, and `TemperedDistribution`).
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
-All compiled definitions, constructions, lemmas, equations, analytic continuations, boundary limits, and theorems in `arXiv:2001.11987v1` are formalized and proved without `sorry` strictly under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`). Zero external `megatheorem` axioms or conjecture axioms are used. Footnote 6's remark that Equations (16)–(17) were cross-checked in Mathematica and the prose remark in Section 5 regarding numerical quadrature inaccuracies for Equation (30) describe external computer-algebra / numerical checks rather than mathematical theorems; the analytical formulas Equations (16)–(17), the `(C, D)` linear system (31)–(32), and its exact node-pair self-consistency (`solveCD_unconditional_selfConsistent`) are all formally proved.
+Lean 4 formalization of J. A. Grzesik, *How $Not$ to Compute a Fourier Transform* (`arXiv:2001.11987v4`, `math.GM`), placed entirely inside `namespace Papers.arxiv_2001_11987` and built on canonical `Mathlib`, `TauCeti`, and `PaperLib` carriers (`Complex.hankelH2`, `Complex.hankelH1`, `Complex.besselJ`, `Complex.besselY`, `Complex.besselK`, `Real.besselK`, `Real.eulerMascheroniConstant`, and `TemperedDistribution`).
+
+All compiled definitions, constructions, lemmas, equations, analytic continuations, boundary limits, and theorems in `arXiv:2001.11987v4` are formalized and proved without `sorry` strictly under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`). Zero external `megatheorem` axioms or conjecture axioms are used. Footnote 6's remark that Equations (16)–(17) were cross-checked in Mathematica and the prose remark in Section 5 regarding numerical quadrature inaccuracies for Equation (30) describe external computer-algebra / numerical checks rather than mathematical theorems; the analytical formulas Equations (16)–(17), the `(C, D)` linear system (31)–(32), and its exact node-pair self-consistency (`solveCD_unconditional_selfConsistent`) are all formally proved.
 
 ## Source & Attribution
 
 - **Title**: *How $Not$ to Compute a Fourier Transform*
 - **Author(s)**: J. A. Grzesik
 - **Copyright**: Copyright © 2020 J. A. Grzesik (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2001.11987 (`arXiv:2001.11987v1`); arXiv math.GM (2020)
+- **Source**: https://arxiv.org/abs/2001.11987 (`arXiv:2001.11987v4`); arXiv math.GM (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` file are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -29,7 +31,7 @@ All compiled definitions, constructions, lemmas, equations, analytic continuatio
 | `Papers/arxiv_2001_11987/GreensFunctionFourier.lean` | Section 4 1D Fourier transform `G̃(w, y)` and reduced tempered ODE `(∂_y^2 + k^2 - w^2) G̃(w, ·) = δ` (Eqs. (21)–(22)) |
 | `Papers/arxiv_2001_11987/GreensFunctionSolution.lean` | Section 4 distributional ODE uniqueness, explicit solution `G̃(w, y)` (Eq. (23)), evaluation at `y = 0`, and Green's-function proof of Eq. (1) (Eq. (24)) |
 
-## Correspondence to Source (`arXiv:2001.11987v1`)
+## Correspondence to Source (`arXiv:2001.11987v4`)
 
 | Source item (`main.tex`) | Lean declaration(s) in `Papers.arxiv_2001_11987` |
 | :--- | :--- |

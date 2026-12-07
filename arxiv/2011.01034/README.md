@@ -1,5 +1,7 @@
 # Wavefronts for Degenerate Diffusion-Convection Reaction Equations with Sign-Changing Diffusivity (`arXiv:2011.01034v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Diego Berti, Andrea Corli, and Luisa Malaguti, *Wavefronts for degenerate diffusion-convection reaction equations with sign-changing diffusivity* (`arXiv:2011.01034v2`, *Discrete and Continuous Dynamical Systems*, Vol. 41, Issue 12, pp. 6023–6046, 2021).
 
 ## Source & Attribution

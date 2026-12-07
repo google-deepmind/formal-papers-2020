@@ -1,6 +1,6 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Rui Xiong, "A bijection proof of the Capelli's identity", arXiv:2006.10047 (v1),
+Rui Xiong, "A bijection proof of the Capelli's identity", arXiv:2006.10047 (v2),
 https://arxiv.org/abs/2006.10047. Original paper copyright (c) 2020 Rui Xiong, licensed under
 CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -18,7 +18,7 @@ public import Mathlib.GroupTheory.Perm.Sign
 
 This module formalizes Section 2 (`\section{The algorithm}`) and the combinatorial core of
 Section 4 (`\section{The Capelli--Cauchy--Binet identity}`) of Rui Xiong, *A bijection proof of
-the Capelli's identity* (`arXiv:2006.10047v1`).
+the Capelli's identity* (`arXiv:2006.10047v2`).
 
 ## Main declarations
 

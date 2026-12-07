@@ -17,9 +17,9 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
-# Deterministic `O(m log m)` Rigid-Subset Lifted-Hull Structure (Lemma 1 / `lem:rigid`)
+# Deterministic `O(m log m)` Rigid-Subset Lifted-Hull Structure (Lemma 1)
 
-Formalizes **Lemma 1 (`lem:rigid`, `main.tex:67-70`)** of David Eppstein's
+Formalizes **Lemma 1** (`main.tex:67-70`) of David Eppstein's
 *Dynamic Products of Ranks* (`arXiv:2007.08123`): given any subset `S ⊆ P` of size `m = S.card`
 in arbitrary (unsorted) order, we sort `S` by `x`-rank via deterministic `O(m log m)` merge sort
 (`mergeSortPairsM`), build the deterministic minimum-product structure (`buildMinRigidM`), build
@@ -39,7 +39,7 @@ update sequence for which `S` is rigid.
 * `mergeSortPairsM_spec`: exact permutation, strict `x`-sorting, and `O(m log m)` time bound.
 * `buildRigidM_spec`: deterministic `O(m log m)` build time and `O(log m)` worst-case min/max
   query guarantees over `shiftedProduct a b`.
-* `lem_rigid`: **Lemma 1 (`lem:rigid`, `main.tex:67-70`)**.
+* `lem_rigid`: **Lemma 1** (`main.tex:67-70`).
 -/
 
 namespace Papers.arxiv_2007_08123
@@ -398,7 +398,7 @@ theorem buildRigidM_spec {pairs : List (Point2D × Point2D)} (hne : pairs ≠ []
       shiftedProduct_mono hpr_bd.1 hpr_bd.2 hxj hyj
     exact le_trans hdom_prod (hmax_R j hj)
 
-/-- **Lemma 1 (`lem:rigid`, `main.tex:67-70`)**:
+/-- **Lemma 1 (`main.tex:67-70`)**:
 Let `S ⊆ P` be any nonempty subset of size `m = S.card` in the product-of-ranks problem
 (given in arbitrary unsorted order `xs` without duplicates). Then in deterministic `O(m log m)`
 worst-case time (`≤ 2050050 * m * (Nat.log 2 m + 1) + 50010` ticks) we can build a data structure
@@ -416,6 +416,9 @@ theorem lem_rigid {P S : Finset Point2D} (hdist : HasDistinctCoords (P : Set Poi
       let P' := applyUpdates P ops
       S ⊆ P' ∧
       ∃ a b : ℝ,
+        (∀ p ∈ S,
+          (rankX P' p : ℝ) = (rankPair P p).1 - a ∧
+          (rankY P' p : ℝ) = (rankPair P p).2 - b) ∧
         (queryMinRigidStructM ds a b).time ≤ 12 * Nat.log 2 S.card + 12 ∧
         (queryMinRigidStructM ds a b).ret ∈ S ∧
         (∀ q ∈ S, rankProduct P' (queryMinRigidStructM ds a b).ret ≤ rankProduct P' q) ∧
@@ -446,12 +449,12 @@ theorem lem_rigid {P S : Finset Point2D} (hdist : HasDistinctCoords (P : Set Poi
   dsimp only at hspec
   simp only [List.length_map, hlen] at hspec
   refine ⟨hspec.1, fun ops hrig ↦ ?_⟩
-  obtain ⟨hsubP', a, b, hlt_ab, hprod_eq⟩ := rigidSeq_rank_shift hSP hrig
-  refine ⟨hsubP', a, b, ?_⟩
+  obtain ⟨hsubP', a, b, hshift_ab⟩ := rigidSeq_coord_shift hSP hrig
+  refine ⟨hsubP', a, b, fun p hp ↦ ⟨(hshift_ab p hp).2.2.1, (hshift_ab p hp).2.2.2.1⟩, ?_⟩
   have hq := hspec.2 a b (fun pr hpr ↦ by
     obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hpr
     have hpS := (hxs_set p).mp hp
-    exact ⟨(hlt_ab p hpS).1.le, (hlt_ab p hpS).2.le⟩)
+    exact ⟨(hshift_ab p hpS).1.le, (hshift_ab p hpS).2.1.le⟩)
   obtain ⟨rMin, hrMin_mem, hrMin_opt⟩ := hq.2.1
   obtain ⟨pMin, hpMin_xs, hpMin_eq⟩ := List.mem_map.mp hrMin_mem
   simp only [Prod.mk.injEq] at hpMin_eq
@@ -471,14 +474,14 @@ theorem lem_rigid {P S : Finset Point2D} (hdist : HasDistinctCoords (P : Set Poi
         (queryMinRigidStructM
           (buildRigidM (xs.map (fun p ↦ (p, rankPair P p)))).ret a b).ret : ℝ) ≤
         (rankProduct (applyUpdates P ops) q : ℝ) := by
-      rw [hprod_eq _ hpMin_S, hprod_eq q hqS, ← hpMin_ret, hrMin_val]
+      rw [(hshift_ab _ hpMin_S).2.2.2.2, (hshift_ab q hqS).2.2.2.2, ← hpMin_ret, hrMin_val]
       exact hrMin_opt (q, rankPair P q) (List.mem_map.mpr ⟨q, (hxs_set q).mpr hqS, rfl⟩)
     exact_mod_cast hle_real
   · have hle_real : (rankProduct (applyUpdates P ops) q : ℝ) ≤
         (rankProduct (applyUpdates P ops)
           (queryMaxRigidStructM
             (buildRigidM (xs.map (fun p ↦ (p, rankPair P p)))).ret a b).ret : ℝ) := by
-      rw [hprod_eq _ hpMax_S, hprod_eq q hqS, ← hpMax_ret, hrMax_val]
+      rw [(hshift_ab _ hpMax_S).2.2.2.2, (hshift_ab q hqS).2.2.2.2, ← hpMax_ret, hrMax_val]
       exact hrMax_opt (q, rankPair P q) (List.mem_map.mpr ⟨q, (hxs_set q).mpr hqS, rfl⟩)
     exact_mod_cast hle_real
 

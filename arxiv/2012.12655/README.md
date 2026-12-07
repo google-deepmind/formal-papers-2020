@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2012.12655v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 All items below refer to the compiled LaTeX source `generalization_01.tex` of `arXiv:2012.12655v1` (Yasushi Ieno, *"A newly-generalized problem from a problem for the Mathematical Olympiad and the methods to solve it"*). None of the main theorems of the paper are affected; each discrepancy occurs in an intermediate estimate or numerical threshold and is paired below with its compiling Lean counterexample and amended statement.

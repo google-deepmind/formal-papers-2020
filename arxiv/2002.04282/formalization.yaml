@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2002.04282"
     source_category: "arxiv"
     arxiv: "2002.04282"
-    arxiv_version: "v1"
+    arxiv_version: "v4"
     submitted_date: "2020-02-11"
     updated_date: "2021-05-25"
     doi: "10.23638/LMCS-17(2:18)2021"

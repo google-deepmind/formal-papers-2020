@@ -277,18 +277,17 @@ theorem integrable_risk_comp_of_aemeasurable {Ω : Type*} [MeasurableSpace Ω] {
     rw [Measure.measure_univ_eq_zero.mp hempty]; exact integrable_zero_measure
 
 /-- Expected excess-risk bound from an almost-everywhere upper bound by an integrable random
-variable with nonnegative expectation, handling both integrable and non-integrable estimators. -/
+variable, given integrability of `ω₀ ↦ risk P (ωHat ω₀)`. -/
 theorem expected_risk_sub_le_of_ae_bound {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     [IsProbabilityMeasure μ] {d : ℕ} {P : Measure (EuclideanSpace ℝ (Fin d) × ℝ)}
     {ωStar : EuclideanSpace ℝ (Fin d)} {ωHat : Ω → EuclideanSpace ℝ (Fin d)}
-    {U : Ω → ℝ} (hU_int : Integrable U μ) (hU_nn : 0 ≤ ∫ ω₀, U ω₀ ∂μ)
+    {U : Ω → ℝ} (hint : Integrable (fun ω₀ ↦ risk P (ωHat ω₀)) μ)
+    (hU_int : Integrable U μ)
     (hle : ∀ᵐ ω₀ ∂μ, risk P (ωHat ω₀) - risk P ωStar ≤ U ω₀) :
     (∫ ω₀, risk P (ωHat ω₀) ∂μ) - risk P ωStar ≤ ∫ ω₀, U ω₀ ∂μ := by
-  by_cases hint : Integrable (fun ω₀ ↦ risk P (ωHat ω₀)) μ
-  · rw [show risk P ωStar = ∫ _ : Ω, risk P ωStar ∂μ by simp,
-      ← integral_sub hint (integrable_const _)]
-    exact integral_mono_ae (hint.sub (integrable_const _)) hU_int hle
-  · rw [integral_undef hint, zero_sub]; linarith [risk_nonneg P ωStar]
+  rw [show risk P ωStar = ∫ _ : Ω, risk P ωStar ∂μ by simp,
+    ← integral_sub hint (integrable_const _)]
+  exact integral_mono_ae (hint.sub (integrable_const _)) hU_int hle
 
 /-- Single-index `regSampleMoment` form of `multiplierTerm`, matching
 `(𝔼[ξ^2 Xᵀ Σ̂_μ⁻¹ X]) / n` for any sample index `i₀ : Fin n` when `0 < n` and `0 < μ`. -/

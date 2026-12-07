@@ -26,6 +26,7 @@ sources:
     url: "https://arxiv.org/abs/2012.04031"
     source_category: "arxiv"
     arxiv: "2012.04031"
+    arxiv_version: "v2"
     submitted_date: "2020-12-07"
     updated_date: "2021-07-20"
 

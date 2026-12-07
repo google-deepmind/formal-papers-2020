@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Surendra Nepal, Robert Meyer, Nils Hendrik
    Kröger, Toyohiko Aiki, Adrian Muntean, Yosief Wondmagegne, Ulrich Giese, "A moving boundary
    approach of capturing diffusants penetration into rubber: FEM approximation and comparison
-   with laboratory measurements", arXiv:2012.07591, https://arxiv.org/abs/2012.07591. Original
+   with laboratory measurements", arXiv:2012.07591v1, https://arxiv.org/abs/2012.07591. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,11 +26,11 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 Formalization of Sections 5, 6, and 7 of Nepal et al. (`arXiv:2012.07591v1`):
 
-1. **Calibrated physical parameters (Table `\ref{parameter}`, Sections 5–6)**:
+1. **Calibrated physical parameters (Table 3, `template.tex:572-592`, Sections 5–6)**:
    `ModelParameters`, `denseEPDMParams`, and `foamEPDMParams`, with verified values and exact
    bounds for the Biot number `Bi ≈ 1.54 × 10⁴ = O(10⁴)` and Thiele modulus
    `A₀ ≈ 1.37 × 10⁶ = O(10⁶)` (dense) and `A₀ ≈ 5.46 × 10⁶` (foam).
-2. **Fitted power-law exponents `γ` (Tables `\ref{tab:1}`–`\ref{tab:4}`)**:
+2. **Fitted power-law exponents `γ` (Eq. (39), Tables 4–7, `template.tex:732-950`)**:
    Formalization of the fitted power-law exponents entering `s(t) = t^γ` for dense and foamed EPDM
    over short (`T = 40` min) and large (`T = 5000` min) time spans, proving strict monotonicity
    in the swelling stiffness `σ` and kinetic speed coefficient `a₀`, plus sub-diffusive (`γ < 1/2`)
@@ -43,7 +43,7 @@ Formalization of Sections 5, 6, and 7 of Nepal et al. (`arXiv:2012.07591v1`):
    - `exists_galerkinFEM_solution`: explicit global trajectory jointly satisfying
      `SolvesGalerkinFEM`, `SolvesSemiDiscreteMatrixODE`, and `SolvesSemiDiscreteExplicitODE`
      for every `n : ℕ`.
-4. **Large-time asymptotic conjecture (`\eqref{conjecture}`, Section 7)**:
+4. **Large-time asymptotic conjecture (Eq. (40), `template.tex:951-956`, Section 7)**:
    `HasLargeTimePowerLawBounds` and `AsymptoticPenetrationConjecture : Prop`
    (`c₁ t^γ ≤ s(t) ≤ c₂ t^γ` for sufficiently large `t`), together with `s(t) → ∞` for `γ > 0`.
 
@@ -62,9 +62,10 @@ Formalization of Sections 5, 6, and 7 of Nepal et al. (`arXiv:2012.07591v1`):
 - `Papers.arxiv_2012_07591.exists_galerkinFEM_solution`
 - `Papers.arxiv_2012_07591.HasLargeTimePowerLawBounds`
 - `Papers.arxiv_2012_07591.AsymptoticPenetrationConjecture`
+- `Papers.arxiv_2012_07591.linearSwelling_saturation_equilibrium`
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -75,7 +76,7 @@ open Filter MeasureTheory Set
 /-! ### 1. Calibrated Physical and Dimensionless Parameters (Sections 5–6) -/
 
 /-- Dimensional and reference parameter bundle for the rubber diffusant penetration model
-(Section 5, Table `\ref{parameter}`). -/
+(Section 5, Table 3, `template.tex:572-592`). -/
 @[ext]
 structure ModelParameters where
   /-- Diffusion coefficient `D` (`mm²/min`). -/
@@ -105,8 +106,9 @@ def ModelParameters.biotNumber (p : ModelParameters) : ℝ :=
 
 /-- Definitional expansion of `ModelParameters.biotNumber`. -/
 theorem ModelParameters.biotNumber_def (p : ModelParameters) :
-    p.biotNumber = p.β * p.xRef / p.D :=
-  rfl
+    p.biotNumber = p.β * p.xRef / p.D := by
+  dsimp [ModelParameters.biotNumber]
+  rw [Papers.arxiv_2012_07591.biotNumber_def]
 
 /-- Dimensionless Thiele modulus `A₀ = (x_ref / D) m_ref a₀` for `p : ModelParameters`. -/
 def ModelParameters.thieleModulus (p : ModelParameters) : ℝ :=
@@ -114,8 +116,9 @@ def ModelParameters.thieleModulus (p : ModelParameters) : ℝ :=
 
 /-- Definitional expansion of `ModelParameters.thieleModulus`. -/
 theorem ModelParameters.thieleModulus_def (p : ModelParameters) :
-    p.thieleModulus = (p.xRef / p.D) * p.mRef * p.a₀ :=
-  rfl
+    p.thieleModulus = (p.xRef / p.D) * p.mRef * p.a₀ := by
+  dsimp [ModelParameters.thieleModulus]
+  rw [Papers.arxiv_2012_07591.thieleModulus_def]
 
 /-- Dimensionless observation time `T* = T D / x_ref²` for `p : ModelParameters`. -/
 def ModelParameters.dimensionlessTime (p : ModelParameters) : ℝ :=
@@ -123,12 +126,13 @@ def ModelParameters.dimensionlessTime (p : ModelParameters) : ℝ :=
 
 /-- Definitional expansion of `ModelParameters.dimensionlessTime`. -/
 theorem ModelParameters.dimensionlessTime_def (p : ModelParameters) :
-    p.dimensionlessTime = p.T * p.D / p.xRef ^ 2 :=
-  rfl
+    p.dimensionlessTime = p.T * p.D / p.xRef ^ 2 := by
+  dsimp [ModelParameters.dimensionlessTime]
+  rw [Papers.arxiv_2012_07591.dimensionlessTime_def]
 
-/-- Calibrated parameter set for dense EPDM rubber (Section 5, Table `\ref{parameter}`,
+/-- Calibrated parameter set for dense EPDM rubber (Section 5, Table 3, `template.tex:572-592`,
 with `T = 40` min, `x_ref = 10` mm, `m_ref = 0.1` gram/mm³). -/
-def denseEPDMParams : ModelParameters where
+@[expose] def denseEPDMParams : ModelParameters where
   D := 3.66e-4
   β := 0.564
   a₀ := 500
@@ -142,7 +146,7 @@ def denseEPDMParams : ModelParameters where
 
 /-- Calibrated parameter set for foamed EPDM rubber (Section 6, line 803: same physical and
 reference constants as dense rubber except `a₀ = 2000` mm⁴/min/gram). -/
-def foamEPDMParams : ModelParameters where
+@[expose] def foamEPDMParams : ModelParameters where
   D := 3.66e-4
   β := 0.564
   a₀ := 2000
@@ -160,12 +164,12 @@ def linearSwelling (κ s : ℝ) : ℝ :=
 
 /-- Definitional expansion of `linearSwelling`. -/
 theorem linearSwelling_def (κ s : ℝ) :
-    linearSwelling κ s = κ * s :=
+    linearSwelling κ s = κ * s := by
   rfl
 
 @[simp, grind =]
 theorem linearSwelling_apply (κ s : ℝ) :
-    linearSwelling κ s = κ * s :=
+    linearSwelling κ s = κ * s := by
   rfl
 
 /-- Positivity of all physical and reference parameters in `denseEPDMParams`. -/
@@ -189,14 +193,16 @@ theorem foamEPDMParams_pos :
 /-- Order-of-magnitude verification for dense rubber Biot number (`Bi = O(10⁴)` in Section 5). -/
 theorem denseEPDMParams_biotNumber_bounds :
     (10 : ℝ) ^ 4 < denseEPDMParams.biotNumber ∧ denseEPDMParams.biotNumber < 2 * (10 : ℝ) ^ 4 := by
-  dsimp [ModelParameters.biotNumber, biotNumber, denseEPDMParams]
+  rw [ModelParameters.biotNumber_def]
+  dsimp [denseEPDMParams]
   norm_num
 
 /-- Order-of-magnitude verification for dense rubber Thiele modulus (`A₀ = O(10⁶)` in Section 5). -/
 theorem denseEPDMParams_thieleModulus_bounds :
     (10 : ℝ) ^ 6 < denseEPDMParams.thieleModulus ∧
     denseEPDMParams.thieleModulus < 2 * (10 : ℝ) ^ 6 := by
-  dsimp [ModelParameters.thieleModulus, thieleModulus, denseEPDMParams]
+  rw [ModelParameters.thieleModulus_def]
+  dsimp [denseEPDMParams]
   norm_num
 
 /-- Comparison between foamed and dense EPDM dimensionless numbers (Section 6):
@@ -206,15 +212,16 @@ theorem foamEPDMParams_thieleModulus_eq_four_mul :
     foamEPDMParams.biotNumber = denseEPDMParams.biotNumber ∧
     foamEPDMParams.thieleModulus = 4 * denseEPDMParams.thieleModulus ∧
     5 * (10 : ℝ) ^ 6 < foamEPDMParams.thieleModulus := by
-  dsimp [ModelParameters.biotNumber, ModelParameters.thieleModulus,
-    biotNumber, thieleModulus, denseEPDMParams, foamEPDMParams]
+  simp only [ModelParameters.biotNumber_def, ModelParameters.thieleModulus_def,
+    denseEPDMParams, foamEPDMParams]
   norm_num
 
-/-! ### 2. Fitted Power-Law Exponents `γ` (Tables `\ref{tab:1}`–`\ref{tab:4}`) -/
+/-! ### 2. Fitted Power-Law Exponents `γ` (Eq. (39), Tables 4–7, `template.tex:732-950`) -/
 
-/-- Short-time (`T = 40` min) fitted power-law exponent `γ` in `s(t) = t^γ` for dense EPDM rubber
-(Table `\ref{tab:1}`), indexed by row `i ∈ {0, 1, 2}` (`a₀ ∈ ![100, 500, 1000]`) and
-column `j ∈ {0, 1, 2}` (`σ(s) ∈ ![s/20, s/10, s/5]`). -/
+/-- Short-time (`T = 40` min) fitted power-law exponent `γ` in `s(t) = t^γ` (Eq. (39),
+`template.tex:732`) for dense EPDM rubber (Table 4, `template.tex:784-799`), indexed by row
+`i ∈ {0, 1, 2}` (`a₀ ∈ ![100, 500, 1000]`) and column `j ∈ {0, 1, 2}`
+(`σ(s) ∈ ![s/20, s/10, s/5]`). -/
 def denseShortTimeExponent (i j : Fin 3) : ℝ :=
   ![![0.25684094, 0.18829908, 0.11140718],
     ![0.37263160, 0.26559534, 0.16501296],
@@ -225,12 +232,13 @@ theorem denseShortTimeExponent_def (i j : Fin 3) :
     denseShortTimeExponent i j =
       ![![0.25684094, 0.18829908, 0.11140718],
         ![0.37263160, 0.26559534, 0.16501296],
-        ![0.40093566, 0.28627561, 0.18102778]] i j :=
+        ![0.40093566, 0.28627561, 0.18102778]] i j := by
   rfl
 
-/-- Short-time (`T = 40` min) fitted power-law exponent `γ` in `s(t) = t^γ` for foamed EPDM rubber
-(Table `\ref{tab:3}`), indexed by row `i ∈ {0, 1, 2}` (`a₀ ∈ ![500, 1000, 2000]`) and
-column `j ∈ {0, 1, 2}` (`σ(s) ∈ ![s/100, s/50, s/25]`). -/
+/-- Short-time (`T = 40` min) fitted power-law exponent `γ` in `s(t) = t^γ` (Eq. (39),
+`template.tex:732`) for foamed EPDM rubber (Table 5, `template.tex:871-886`), indexed by row
+`i ∈ {0, 1, 2}` (`a₀ ∈ ![500, 1000, 2000]`) and column `j ∈ {0, 1, 2}`
+(`σ(s) ∈ ![s/100, s/50, s/25]`). -/
 def foamShortTimeExponent (i j : Fin 3) : ℝ :=
   ![![0.63059691, 0.52306905, 0.40861496],
     ![0.70484987, 0.56983803, 0.44029209],
@@ -241,12 +249,13 @@ theorem foamShortTimeExponent_def (i j : Fin 3) :
     foamShortTimeExponent i j =
       ![![0.63059691, 0.52306905, 0.40861496],
         ![0.70484987, 0.56983803, 0.44029209],
-        ![0.74367275, 0.59585696, 0.45929860]] i j :=
+        ![0.74367275, 0.59585696, 0.45929860]] i j := by
   rfl
 
-/-- Large-time (`T = 5000` min) fitted power-law exponent `γ` in `s(t) = t^γ` for dense EPDM
-rubber (Table `\ref{tab:2}`), indexed by `i ∈ {0, 1, 2}` (`a₀ ∈ ![100, 500, 1000]`) and
-`j ∈ {0, 1, 2}` (`σ(s) ∈ ![s/20, s/10, s/5]`). -/
+/-- Large-time (`T = 5000` min) fitted power-law exponent `γ` in `s(t) = t^γ` (Eq. (39),
+`template.tex:732`) for dense EPDM rubber (Table 6, `template.tex:918-933`), indexed by
+`i ∈ {0, 1, 2}` (`a₀ ∈ ![100, 500, 1000]`) and `j ∈ {0, 1, 2}`
+(`σ(s) ∈ ![s/20, s/10, s/5]`). -/
 def denseLargeTimeExponent (i j : Fin 3) : ℝ :=
   ![![0.30145999, 0.26945110, 0.23967876],
     ![0.30531516, 0.26961346, 0.23571825],
@@ -257,12 +266,13 @@ theorem denseLargeTimeExponent_def (i j : Fin 3) :
     denseLargeTimeExponent i j =
       ![![0.30145999, 0.26945110, 0.23967876],
         ![0.30531516, 0.26961346, 0.23571825],
-        ![0.30841906, 0.27189137, 0.23634618]] i j :=
+        ![0.30841906, 0.27189137, 0.23634618]] i j := by
   rfl
 
-/-- Large-time (`T = 5000` min) fitted power-law exponent `γ` in `s(t) = t^γ` for foamed EPDM
-rubber (Table `\ref{tab:4}`), indexed by `i ∈ {0, 1, 2}` (`a₀ ∈ ![500, 1000, 2000]`) and
-`j ∈ {0, 1, 2}` (`σ(s) ∈ ![s/100, s/50, s/25]`). -/
+/-- Large-time (`T = 5000` min) fitted power-law exponent `γ` in `s(t) = t^γ` (Eq. (39),
+`template.tex:732`) for foamed EPDM rubber (Table 7, `template.tex:935-950`), indexed by
+`i ∈ {0, 1, 2}` (`a₀ ∈ ![500, 1000, 2000]`) and `j ∈ {0, 1, 2}`
+(`σ(s) ∈ ![s/100, s/50, s/25]`). -/
 def foamLargeTimeExponent (i j : Fin 3) : ℝ :=
   ![![0.39449518, 0.35425142, 0.31698023],
     ![0.39890782, 0.35803523, 0.32025865],
@@ -273,80 +283,85 @@ theorem foamLargeTimeExponent_def (i j : Fin 3) :
     foamLargeTimeExponent i j =
       ![![0.39449518, 0.35425142, 0.31698023],
         ![0.39890782, 0.35803523, 0.32025865],
-        ![0.40184547, 0.36058810, 0.32252626]] i j :=
+        ![0.40184547, 0.36058810, 0.32252626]] i j := by
   rfl
 
-/-- Every short-time dense EPDM configuration in Table `\ref{tab:1}` is strictly sub-diffusive
-(`0 < γ < 1/2`). -/
+/-- Every short-time dense EPDM configuration in Table 4 (`template.tex:784-799`) is strictly
+sub-diffusive (`0 < γ < 1/2`). -/
 theorem denseShortTimeExponent_subdiffusive (i j : Fin 3) :
     0 < denseShortTimeExponent i j ∧ denseShortTimeExponent i j < 1 / 2 := by
   fin_cases i <;> fin_cases j <;> simp [denseShortTimeExponent] <;> norm_num
 
-/-- Every large-time dense EPDM configuration in Table `\ref{tab:2}` is strictly sub-diffusive
-(`0 < γ < 1/2`). -/
+/-- Every large-time dense EPDM configuration in Table 6 (`template.tex:918-933`) is strictly
+sub-diffusive (`0 < γ < 1/2`). -/
 theorem denseLargeTimeExponent_subdiffusive (i j : Fin 3) :
     0 < denseLargeTimeExponent i j ∧ denseLargeTimeExponent i j < 1 / 2 := by
   fin_cases i <;> fin_cases j <;> simp [denseLargeTimeExponent] <;> norm_num
 
-/-- Short-time foam EPDM classification (Table `\ref{tab:3}`): weak and intermediate swelling
-(`j = 0, 1`, `σ(s) = s/100, s/50`) yield super-diffusive exponents `γ > 1/2`, whereas strong
-swelling (`j = 2`, `σ(s) = s/25`) yields sub-diffusive exponents `γ < 1/2`. -/
+/-- Short-time foam EPDM classification (Table 5, `template.tex:871-886`): weak and intermediate
+swelling (`j = 0, 1`, `σ(s) = s/100, s/50`) yield super-diffusive exponents `γ > 1/2`, whereas
+strong swelling (`j = 2`, `σ(s) = s/25`) yields sub-diffusive exponents `γ < 1/2`. -/
 theorem foamShortTimeExponent_superdiffusive_iff (i j : Fin 3) :
     (1 / 2 < foamShortTimeExponent i j ↔ j.val ≤ 1) ∧
     0 < foamShortTimeExponent i j ∧ foamShortTimeExponent i j < 1 := by
   fin_cases i <;> fin_cases j <;> simp [foamShortTimeExponent] <;> norm_num
 
 /-- Over the large-time horizon (`T = 5000` min), every foamed EPDM configuration in
-Table `\ref{tab:4}` transitions to sub-diffusive scaling (`0 < γ < 1/2`). -/
+Table 7 (`template.tex:935-950`) transitions to sub-diffusive scaling (`0 < γ < 1/2`). -/
 theorem foamLargeTimeExponent_subdiffusive (i j : Fin 3) :
     0 < foamLargeTimeExponent i j ∧ foamLargeTimeExponent i j < 1 / 2 := by
   fin_cases i <;> fin_cases j <;> simp [foamLargeTimeExponent] <;> norm_num
 
-/-- Mechanical braking monotonicity in Table `\ref{tab:1}`: stronger swelling `σ` strictly reduces
-the fitted exponent `γ` for every fixed kinetic constant `a₀`. -/
+/-- Mechanical braking monotonicity in Table 4 (`template.tex:784-799`): stronger swelling `σ`
+strictly reduces the fitted exponent `γ` for every fixed kinetic constant `a₀`. -/
 theorem denseShortTimeExponent_strictAnti_swelling (i : Fin 3) :
     StrictAnti (fun j : Fin 3 ↦ denseShortTimeExponent i j) := by
   intro j₁ j₂ hj
   fin_cases i <;> fin_cases j₁ <;> fin_cases j₂ <;> simp at hj ⊢ <;>
     simp [denseShortTimeExponent] <;> norm_num
 
-/-- Mechanical braking monotonicity in Table `\ref{tab:2}` (large-time dense EPDM). -/
+/-- Mechanical braking monotonicity in Table 6 (`template.tex:918-933`, large-time dense
+EPDM). -/
 theorem denseLargeTimeExponent_strictAnti_swelling (i : Fin 3) :
     StrictAnti (fun j : Fin 3 ↦ denseLargeTimeExponent i j) := by
   intro j₁ j₂ hj
   fin_cases i <;> fin_cases j₁ <;> fin_cases j₂ <;> simp at hj ⊢ <;>
     simp [denseLargeTimeExponent] <;> norm_num
 
-/-- Mechanical braking monotonicity in Table `\ref{tab:3}` (short-time foam EPDM). -/
+/-- Mechanical braking monotonicity in Table 5 (`template.tex:871-886`, short-time foam
+EPDM). -/
 theorem foamShortTimeExponent_strictAnti_swelling (i : Fin 3) :
     StrictAnti (fun j : Fin 3 ↦ foamShortTimeExponent i j) := by
   intro j₁ j₂ hj
   fin_cases i <;> fin_cases j₁ <;> fin_cases j₂ <;> simp at hj ⊢ <;>
     simp [foamShortTimeExponent] <;> norm_num
 
-/-- Mechanical braking monotonicity in Table `\ref{tab:4}` (large-time foam EPDM). -/
+/-- Mechanical braking monotonicity in Table 7 (`template.tex:935-950`, large-time foam
+EPDM). -/
 theorem foamLargeTimeExponent_strictAnti_swelling (i : Fin 3) :
     StrictAnti (fun j : Fin 3 ↦ foamLargeTimeExponent i j) := by
   intro j₁ j₂ hj
   fin_cases i <;> fin_cases j₁ <;> fin_cases j₂ <;> simp at hj ⊢ <;>
     simp [foamLargeTimeExponent] <;> norm_num
 
-/-- Kinetic acceleration monotonicity in Table `\ref{tab:1}`: larger `a₀` strictly increases
-the fitted exponent `γ` for every swelling law `σ` in dense EPDM. -/
+/-- Kinetic acceleration monotonicity in Table 4 (`template.tex:784-799`): larger `a₀` strictly
+increases the fitted exponent `γ` for every swelling law `σ` in dense EPDM. -/
 theorem denseShortTimeExponent_strictMono_kinetic (j : Fin 3) :
     StrictMono (fun i : Fin 3 ↦ denseShortTimeExponent i j) := by
   intro i₁ i₂ hi
   fin_cases j <;> fin_cases i₁ <;> fin_cases i₂ <;> simp at hi ⊢ <;>
     simp [denseShortTimeExponent] <;> norm_num
 
-/-- Kinetic acceleration monotonicity in Table `\ref{tab:3}` (short-time foam EPDM). -/
+/-- Kinetic acceleration monotonicity in Table 5 (`template.tex:871-886`, short-time foam
+EPDM). -/
 theorem foamShortTimeExponent_strictMono_kinetic (j : Fin 3) :
     StrictMono (fun i : Fin 3 ↦ foamShortTimeExponent i j) := by
   intro i₁ i₂ hi
   fin_cases j <;> fin_cases i₁ <;> fin_cases i₂ <;> simp at hi ⊢ <;>
     simp [foamShortTimeExponent] <;> norm_num
 
-/-- Kinetic acceleration monotonicity in Table `\ref{tab:4}` (large-time foam EPDM). -/
+/-- Kinetic acceleration monotonicity in Table 7 (`template.tex:935-950`, large-time foam
+EPDM). -/
 theorem foamLargeTimeExponent_strictMono_kinetic (j : Fin 3) :
     StrictMono (fun i : Fin 3 ↦ foamLargeTimeExponent i j) := by
   intro i₁ i₂ hi
@@ -437,6 +452,7 @@ theorem exists_travelingWave_pde_solution :
     · rw [derivWithin_zero_of_notMem_closure (by rwa [closure_Icc]),
         Set.indicator_of_notMem hx]
   have hReg : IsMovingDomainRegular s T m := by
+    rw [isMovingDomainRegular_def]
     refine ⟨by dsimp [s]; norm_num, hsPos, hsDiff.continuous.continuousOn, hsDiff.differentiableOn,
       hmUncurryDiff.continuous.continuousOn, fun t _ ↦ ?_, fun t ht x hx ↦ ?_⟩
     · exact Differentiable.differentiableOn
@@ -451,6 +467,7 @@ theorem exists_travelingWave_pde_solution :
       exact hev.differentiableAt_iff.mpr
         (hasDerivAt_neg_travelingWave_space t x).differentiableAt
   have hDim : SolvesDimensionalModel D β a₀ H s₀ T b σ m₀ m s := by
+    rw [solvesDimensionalModel_def]
     refine ⟨hReg, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · intro t x htx
       rw [mem_movingDomain_iff] at htx
@@ -511,7 +528,7 @@ theorem exists_travelingWave_pde_solution :
     rwa [hrf0] at hL
   have hRegLandau : IsFixedDomainRegular (dimensionlessTime T D 1)
       (landauPullback (rescaleConc m 1 D 1) (rescaleFront s 1 D)) :=
-    hLandau.2.2.2.2.1
+    ((solvesLandauModel_def _ _ _ _ _ _ _ _ _ _).mp hLandau).2.2.2.2.1
   have hSmooth : ∀ τ ∈ Set.Ioo 0 (dimensionlessTime T D 1),
       ContDiffOn ℝ 2 (landauPullback (rescaleConc m 1 D 1) (rescaleFront s 1 D) τ)
         (Set.Icc 0 1) ∧
@@ -581,7 +598,9 @@ theorem exists_galerkinFEM_solution (n : ℕ) :
   let α : ℝ → Fin (n + 2) → ℝ := fun _ _ ↦ 1
   let h : ℝ → ℝ := fun _ ↦ 1
   have hGal : SolvesGalerkinFEM n Bi A₀ H h₀ Tstar bDim σDim α h := by
-    refine ⟨fun _ _ ↦ zero_lt_one, differentiableOn_const 1, fun _ _ _ ↦ differentiableAt_const 1,
+    rw [solvesGalerkinFEM_def]
+    refine ⟨fun _ _ ↦ zero_lt_one, continuousOn_const, differentiableOn_const 1,
+      fun _ ↦ continuousOn_const, fun _ _ _ ↦ differentiableAt_const 1,
       fun τ _ χ _ ↦ ?_, fun τ _ ↦ ?_, fun _ ↦ rfl, rfl⟩
     · have hdh : deriv h τ = 0 := deriv_const τ 1
       have hdt : ∀ y, deriv (fun τ' ↦ femAnsatz n α τ' y) τ = 0 := fun y ↦ by
@@ -628,9 +647,9 @@ theorem exists_galerkinFEM_solution (n : ℕ) :
     (solvesGalerkinFEM_iff_matrixODE bDim σDim α h).mp hGal,
     (solvesGalerkinFEM_iff_explicitODE bDim σDim α h).mp hGal⟩
 
-/-! ### 4. Large-Time Power-Law Conjecture (`\eqref{conjecture}`, Section 7) -/
+/-! ### 4. Large-Time Power-Law Conjecture (Eq. (40), `template.tex:951-956`, Section 7) -/
 
-/-- Large-time two-sided power-law estimate `\eqref{conjecture}` from Section 7:
+/-- Large-time two-sided power-law estimate Eq. (40) (`template.tex:952-954`) from Section 7:
 there exist positive constants `c₁, c₂ > 0` and a threshold time `T₀ > 0` such that
 `c₁ t^γ ≤ s(t) ≤ c₂ t^γ` for all `t ≥ T₀`. -/
 def HasLargeTimePowerLawBounds (s : ℝ → ℝ) (γ : ℝ) : Prop :=
@@ -641,7 +660,7 @@ def HasLargeTimePowerLawBounds (s : ℝ → ℝ) (γ : ℝ) : Prop :=
 theorem hasLargeTimePowerLawBounds_def (s : ℝ → ℝ) (γ : ℝ) :
     HasLargeTimePowerLawBounds s γ =
       (∃ c₁ c₂ T₀ : ℝ, 0 < c₁ ∧ 0 < c₂ ∧ 0 < T₀ ∧
-        ∀ t : ℝ, T₀ ≤ t → c₁ * t ^ γ ≤ s t ∧ s t ≤ c₂ * t ^ γ) :=
+        ∀ t : ℝ, T₀ ≤ t → c₁ * t ^ γ ≤ s t ∧ s t ≤ c₂ * t ^ γ) := by
   rfl
 
 /-- An exact power-law front `s(t) = c t^γ` (`c > 0`) satisfies `HasLargeTimePowerLawBounds`. -/
@@ -659,11 +678,11 @@ theorem tendsto_atTop_of_hasLargeTimePowerLawBounds {s : ℝ → ℝ} {γ : ℝ}
     (tendsto_rpow_atTop hγ).const_mul_atTop hc₁
   exact tendsto_atTop_mono' atTop (eventually_atTop.mpr ⟨T₀, fun t ht ↦ (hbound t ht).1⟩) hpow
 
-/-- **Section 7 Open Conjecture (`\eqref{conjecture}`)** of Nepal et al. (`arXiv:2012.07591v1`):
-under positive physical parameters `(D, β, a₀, H, s₀)`, positive constant boundary bath
-concentration `b(t) = bConst > 0`, vanishing mechanical resistance `σ ≡ 0` (the non-saturating
-one-phase kinetic Stefan regime of `template.tex:313, 955`), and non-negative initial
-diffusant profile `m₀`, if `(m, s)` solves the moving-boundary diffusion model globally
+/-- **Section 7 Open Conjecture (Eq. (40), `template.tex:951-956`)** of Nepal et al.
+(`arXiv:2012.07591v1`): under positive physical parameters `(D, β, a₀, H, s₀)`, positive constant
+boundary bath concentration `b(t) = bConst > 0`, vanishing mechanical resistance `σ ≡ 0` (the
+non-saturating one-phase kinetic Stefan regime of `template.tex:313, 955`), and non-negative
+initial diffusant profile `m₀`, if `(m, s)` solves the moving-boundary diffusion model globally
 (on `[0, T]` for every `T > 0`), then there exist an exponent `γ > 0` and constants
 `c₁, c₂ > 0` such that `c₁ t^γ ≤ s(t) ≤ c₂ t^γ` for all sufficiently large `t`. -/
 def AsymptoticPenetrationConjecture : Prop :=
@@ -682,7 +701,7 @@ theorem asymptoticPenetrationConjecture_def :
         (∀ x ∈ Set.Icc 0 s₀, 0 ≤ m₀ x) →
         (∀ T : ℝ, 0 < T →
           SolvesDimensionalModel D β a₀ H s₀ T (fun _ ↦ bConst) (fun _ ↦ 0) m₀ m s) →
-        ∃ γ : ℝ, 0 < γ ∧ HasLargeTimePowerLawBounds s γ) :=
+        ∃ γ : ℝ, 0 < γ ∧ HasLargeTimePowerLawBounds s γ) := by
   rfl
 
 /-- Under `AsymptoticPenetrationConjecture`, any global moving front `s(t)` satisfies
@@ -697,6 +716,72 @@ theorem AsymptoticPenetrationConjecture.tendsto_front_atTop
     Tendsto s atTop atTop := by
   obtain ⟨γ, hγ, hbound⟩ := hConj D β a₀ H s₀ bConst m₀ m s hD hβ ha₀ hH hs₀ hb hm₀ hGlobal
   exact tendsto_atTop_of_hasLargeTimePowerLawBounds hγ hbound
+
+/-- **Saturation counterexample for positive linear swelling (`σ(s) = κ s`, `κ > 0`)**:
+for any positive physical parameters `(D, β, a₀, H, bConst, κ)`, the constant steady state
+`m(t, x) = bConst / H`, `s(t) = bConst / (H * κ)` solves `SolvesDimensionalModel` on `[0, T]`
+for every `T > 0`, yet fails `HasLargeTimePowerLawBounds s γ` for every `γ > 0`. This confirms
+formally why the Section 7 conjecture Eq. (40) (`template.tex:951-956`) restricts "suitable
+conditions" to non-saturating regimes such as `σ ≡ 0`. -/
+theorem linearSwelling_saturation_equilibrium
+    {D β a₀ H bConst κ : ℝ}
+    (_hD : 0 < D) (_hβ : 0 < β) (_ha₀ : 0 < a₀) (hH : 0 < H) (hb : 0 < bConst) (hκ : 0 < κ) :
+    let s₀ := bConst / (H * κ)
+    let m : ℝ → ℝ → ℝ := fun _ _ ↦ bConst / H
+    let s : ℝ → ℝ := fun _ ↦ s₀
+    (∀ T : ℝ, 0 < T →
+      SolvesDimensionalModel D β a₀ H s₀ T (fun _ ↦ bConst) (linearSwelling κ)
+        (fun _ ↦ bConst / H) m s) ∧
+    (∀ γ : ℝ, 0 < γ → ¬ HasLargeTimePowerLawBounds s γ) := by
+  intro s₀ m s
+  have hs₀Pos : 0 < s₀ := div_pos hb (mul_pos hH hκ)
+  have hdx0 : ∀ x ∈ Set.Icc (0 : ℝ) s₀,
+      derivWithin (fun _ : ℝ ↦ bConst / H) (Set.Icc 0 s₀) x = 0 := by
+    intro x hx
+    exact ((hasDerivAt_const x (bConst / H)).hasDerivWithinAt).derivWithin
+      (uniqueDiffOn_Icc hs₀Pos x hx)
+  refine ⟨fun T _ ↦ ?_, fun γ hγ hbound ↦ ?_⟩
+  · have hReg : IsMovingDomainRegular s T m := by
+      rw [isMovingDomainRegular_def]
+      refine ⟨hs₀Pos, fun _ _ ↦ hs₀Pos, continuousOn_const, differentiableOn_const s₀,
+        continuousOn_const, fun _ _ ↦ differentiableOn_const (bConst / H), fun _ _ x hx ↦ ?_⟩
+      refine ⟨differentiableAt_const _, ?_⟩
+      have hnhds : Set.Icc (0 : ℝ) s₀ ∈ nhds x :=
+        mem_nhds_iff.mpr ⟨Set.Ioo 0 s₀, Ioo_subset_Icc_self, isOpen_Ioo, hx⟩
+      have hev : derivWithin (fun _ : ℝ ↦ bConst / H) (Set.Icc 0 s₀) =ᶠ[nhds x] fun _ ↦ 0 := by
+        filter_upwards [hnhds] with ξ hξ
+        exact hdx0 ξ hξ
+      exact hev.differentiableAt_iff.mpr (differentiableAt_const (0 : ℝ))
+    rw [solvesDimensionalModel_def]
+    refine ⟨hReg, ?_, ?_, ?_, ?_, fun _ _ ↦ rfl, rfl⟩
+    · intro t x htx
+      rw [mem_movingDomain_iff] at htx
+      have hnhds : Set.Icc (0 : ℝ) s₀ ∈ nhds x :=
+        mem_nhds_iff.mpr ⟨Set.Ioo 0 s₀, Ioo_subset_Icc_self, isOpen_Ioo, htx.2⟩
+      have hev : derivWithin (m t) (Set.Icc 0 (s t)) =ᶠ[nhds x] fun _ ↦ (0 : ℝ) := by
+        filter_upwards [hnhds] with ξ hξ
+        exact hdx0 ξ hξ
+      have hd1 : deriv (fun τ : ℝ ↦ m τ x) t = 0 := deriv_const t (bConst / H)
+      have hd2 : deriv (derivWithin (m t) (Set.Icc 0 (s t))) x = 0 := by
+        rw [hev.deriv.eq_of_nhds, deriv_const x (0 : ℝ)]
+      rw [hd1, hd2, mul_zero, sub_zero]
+    · intro t _
+      rw [hdx0 0 ⟨le_rfl, hs₀Pos.le⟩]
+      dsimp only [m]
+      field_simp [hH.ne']
+      ring
+    · intro t _
+      rw [hdx0 s₀ ⟨hs₀Pos.le, le_rfl⟩, deriv_const t s₀]
+      ring
+    · intro t _
+      rw [deriv_const t s₀]
+      dsimp only [m, s, s₀, linearSwelling]
+      field_simp [hH.ne', hκ.ne']
+      ring
+  · have htend : Tendsto s atTop atTop := tendsto_atTop_of_hasLargeTimePowerLawBounds hγ hbound
+    have hev := htend.eventually (eventually_gt_atTop s₀)
+    obtain ⟨t, ht⟩ := hev.exists
+    exact lt_irrefl s₀ ht
 
 end Papers.arxiv_2012_07591
 end

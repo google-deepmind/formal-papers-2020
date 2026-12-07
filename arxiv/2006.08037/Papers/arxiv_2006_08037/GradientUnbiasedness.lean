@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: S. Ashwin Renganathan, Jeffrey Larson,
    Stefan Wild, "Recursive Two-Step Lookahead Expected Payoff for Time-Dependent Bayesian
-   Optimization", arXiv:2006.08037 (v1), https://arxiv.org/abs/2006.08037. Original paper
+   Optimization", arXiv:2006.08037 (v2), https://arxiv.org/abs/2006.08037. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -33,7 +33,7 @@ import TauCeti.Probability.Distributions.Gaussian.Affine
 This module formalizes the differentiation-expectation interchange theorem (Theorem 3.1) and the
 pathwise standard normal reparameterization gradient of `twoStepLookaheadPayoff` from Renganathan,
 Larson, and Wild (*Recursive Two-Step Lookahead Expected Payoff for Time-Dependent Bayesian
-Optimization*, `arXiv:2006.08037v1`, Sections 2–3 and Supplementary Material):
+Optimization*, `arXiv:2006.08037v2`, Sections 2–3 and Supplementary Material):
 
 1. **Repaired Leibniz differentiation-expectation interchange (Theorem 3.1)**:
    * `Papers.arxiv_2006_08037.hasFDerivAt_expectation_of_dominated` and

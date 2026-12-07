@@ -426,7 +426,7 @@ theorem buildMaxRigidRandM_spec {pairs : List (Point2D × Point2D)} (hne : pairs
       exact mul_le_mul (by linarith) (by linarith) (by linarith) (by linarith)
     exact le_trans hdom_prod (hmax_R j hj)
 
-/-- **Lemma 7 (`lem:linmax`, `main.tex:183-186`)**:
+/-- **Lemma 7 (`main.tex:183-186`)**:
 Let `S ⊆ P` be a nonempty subset of size `m = S.card` given in strictly `x`-sorted order `xs`.
 Then in randomized expected time `O(m)` (exact expectation `≤ 50200 * m + 50100` ticks over a
 uniform random permutation `π` of the maximal chain of `S`) we build `MaxRigidStruct` `ds` such
@@ -447,6 +447,9 @@ theorem lem_linmax {P S : Finset Point2D} (hSP : S ⊆ P) (hSne : S.Nonempty)
         let P' := applyUpdates P ops
         S ⊆ P' ∧
         ∃ a b : ℝ,
+          (∀ p ∈ S,
+            (rankX P' p : ℝ) = (rankPair P p).1 - a ∧
+            (rankY P' p : ℝ) = (rankPair P p).2 - b) ∧
           (queryMaxRigidM ds a b).time ≤ 350 * Nat.log 2 S.card + 1500 ∧
           (queryMaxRigidM ds a b).ret ∈ S ∧
           ∀ q ∈ S, rankProduct P' q ≤ rankProduct P' (queryMaxRigidM ds a b).ret := by
@@ -470,12 +473,12 @@ theorem lem_linmax {P S : Finset Point2D} (hSP : S ⊆ P) (hSne : S.Nonempty)
   dsimp only at hspec
   simp only [List.length_map, hlen] at hspec
   refine ⟨hspec.1, fun π ops hrig ↦ ?_⟩
-  obtain ⟨hsubP', a, b, hlt_ab, hprod_eq⟩ := rigidSeq_rank_shift hSP hrig
-  refine ⟨hsubP', a, b, ?_⟩
+  obtain ⟨hsubP', a, b, hshift_ab⟩ := rigidSeq_coord_shift hSP hrig
+  refine ⟨hsubP', a, b, fun p hp ↦ ⟨(hshift_ab p hp).2.2.1, (hshift_ab p hp).2.2.2.1⟩, ?_⟩
   have hq := hspec.2 π a b (fun pr hpr ↦ by
     obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hpr
     have hpS := (hxs_set p).mp hp
-    exact ⟨(hlt_ab p hpS).1.le, (hlt_ab p hpS).2.le⟩)
+    exact ⟨(hshift_ab p hpS).1.le, (hshift_ab p hpS).2.1.le⟩)
   obtain ⟨rStar, hr_mem, hr_max⟩ := hq.2
   obtain ⟨p0, hp0, hpair_eq⟩ := List.mem_map.mp hr_mem
   simp only [Prod.mk.injEq] at hpair_eq
@@ -488,7 +491,7 @@ theorem lem_linmax {P S : Finset Point2D} (hSP : S ⊆ P) (hSne : S.Nonempty)
       (rankProduct (applyUpdates P ops)
         (queryMaxRigidM
           (buildMaxRigidRandM (xs.map (fun p ↦ (p, rankPair P p))) π).ret a b).ret : ℝ) := by
-    rw [hprod_eq _ hpStar_mem, hprod_eq q hqS, ← hp0_eq, hr0_eq]
+    rw [(hshift_ab _ hpStar_mem).2.2.2.2, (hshift_ab q hqS).2.2.2.2, ← hp0_eq, hr0_eq]
     exact hr_max (q, rankPair P q) (List.mem_map.mpr ⟨q, (hxs_set q).mpr hqS, rfl⟩)
   exact_mod_cast hle_real
 

@@ -3,8 +3,8 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yikun Mei, Zhen Gao, Yongpeng Wu, Wei Chen,
    Jun Zhang, Derrick Wing Kwan Ng, Marco Di Renzo, "Compressive Sensing Based Joint Activity
-   and Data Detection for Grant-Free Massive IoT Access", arXiv:2011.07928 (v1),
-   https://arxiv.org/abs/2011.07928v1. Public domain dedication under CC0 1.0
+   and Data Detection for Grant-Free Massive IoT Access", arXiv:2011.07928 (v3),
+   https://arxiv.org/abs/2011.07928v3. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
    Lean 4; no endorsement by the original authors is implied. See
@@ -28,7 +28,7 @@ import Mathlib.Tactic.Ring
 Formalization under standard Lean axioms of the bipartite factor graph `\mathcal{G}`, hierarchical
 prior and observation factor potentials, forward and backward sum-product message updates, and
 exact marginalization theorems for the accurate structure learning (ASL) model from Mei, Gao, Wu,
-Chen, Zhang, Ng, and Di Renzo (`arXiv:2011.07928v1`).
+Chen, Zhang, Ng, and Di Renzo (`arXiv:2011.07928v3`).
 
 ## Main declarations
 
@@ -48,7 +48,7 @@ Chen, Zhang, Ng, and Di Renzo (`arXiv:2011.07928v1`).
 
 ## Source correspondence
 
-- `massive_access_v4.tex` (`arXiv:2011.07928v1`):
+- `massive_access_v4.tex` (`arXiv:2011.07928v3`):
   - Section III-C-2, Fig. 3: hierarchical ASL priors, joint factorization,
     and marginal posterior.
   - Appendix B: sum-product forward message,

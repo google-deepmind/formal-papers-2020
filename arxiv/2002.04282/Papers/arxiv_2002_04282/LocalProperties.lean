@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alexis Bès, Christian Choffrut, "Theories
-   of real addition with and without a predicate for integers", arXiv:2002.04282 (v1),
+   of real addition with and without a predicate for integers", arXiv:2002.04282 (v4),
    https://arxiv.org/abs/2002.04282, DOI: https://doi.org/10.23638/LMCS-17(2:18)2021. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -21,7 +21,7 @@ countability and rationality of singular points, rational bases of strata subspa
 uniform small-shift characterization of singular points to arbitrary
 $\langle \mathbb{R}, +, <, \mathbb{Z} \rangle$-definable relations $X \subseteq \mathbb{R}^n$ for
 Alexis Bès and Christian Choffrut, *"Theories of real addition with and without a predicate for
-integers"* (`arXiv:2002.04282v1`), under standard Lean axioms.
+integers"* (`arXiv:2002.04282v4`), under standard Lean axioms.
 
 ## Main declarations
 

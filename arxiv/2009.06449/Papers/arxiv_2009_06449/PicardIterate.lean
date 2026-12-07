@@ -552,8 +552,7 @@ theorem picardIterate_zero (hW : IsFilteredPreBrownianReal ℱ W P)
     (hφ_prog : IsStronglyProgressive ℱ φ)
     (hφ_lp : ∀ t ≤ T, MemLp (φ t) 2 P)
     {Mφ : ℝ} (hφ_bdd : ∀ t ≤ T, ∫ ω, ‖φ t ω‖ ^ 2 ∂P ≤ Mφ) :
-    picardIterate hW hc hN hH1 φ hφ_prog hφ_lp hφ_bdd 0 = φ := by
-  rfl
+    picardIterate hW hc hN hH1 φ hφ_prog hφ_lp hφ_bdd 0 = φ := by rfl
 
 /-- Every Picard iterate `x^k` is globally strongly `ℱ`-progressive. -/
 theorem isStronglyProgressive_picardIterate (hW : IsFilteredPreBrownianReal ℱ W P)
@@ -606,8 +605,7 @@ theorem picardIterate_succ (hW : IsFilteredPreBrownianReal ℱ W P)
       picardStep hW hc hN hH1 φ
         (picardIterate hW hc hN hH1 φ hφ_prog hφ_lp hφ_bdd k)
         (isStronglyProgressive_picardIterate hW hc hN hH1 φ hφ_prog hφ_lp hφ_bdd k)
-        (memLp_prod_picardIterate hW hc hN hH1 φ hφ_prog hφ_lp hφ_bdd k) := by
-  rfl
+        (memLp_prod_picardIterate hW hc hN hH1 φ hφ_prog hφ_lp hφ_bdd k) := by rfl
 
 /-- Recursive `P`-almost-sure Volterra representation Eq. (2) (`main.tex` lines 300–304) and
 recursive `L²(P)` step inequality for `x^{k+1}(t)` at every `t ∈ [0, T]`. -/

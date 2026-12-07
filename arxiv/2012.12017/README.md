@@ -1,5 +1,7 @@
 # Formalization of arXiv:2012.12017 — *On the structure of the $h$-fold sumsets*
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of:
 
 > Jun-Yu Zhou and Quan-Hui Yang, *"On the structure of the $h$-fold sumsets"*, *Comptes Rendus. Mathématique*, 359(5), 625–628 (2021), DOI: `10.5802/crmath.191`, arXiv:2012.12017v1 (`main.tex`).

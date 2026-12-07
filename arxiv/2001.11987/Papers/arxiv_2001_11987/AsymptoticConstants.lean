@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: J. A. Grzesik, "How $Not$ to Compute a
-   Fourier Transform", arXiv:2001.11987 (v1), https://arxiv.org/abs/2001.11987. Original paper
+   Fourier Transform", arXiv:2001.11987 (v4), https://arxiv.org/abs/2001.11987. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -31,7 +31,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 Asymptotic analysis as `w → +∞`, determination of the integration constants `A = i` and `B = 0`
 directly from Eq. (8) and the close-in Hankel limit `w * L(k, w) → i`
 (`Papers.arxiv_2001_11987.AsymptoticCloseIn`), and independent exact evaluation along the
-negative imaginary axis for *How Not to Compute a Fourier Transform* (`arXiv:2001.11987v1`).
+negative imaginary axis for *How Not to Compute a Fourier Transform* (`arXiv:2001.11987v4`).
 
 ## Main declarations
 
@@ -46,7 +46,7 @@ negative imaginary axis for *How Not to Compute a Fourier Transform* (`arXiv:200
 
 ## Source correspondence
 
-* `arXiv:2001.11987v1`, Section 3, Equations (8)–(9) and (19).
+* `arXiv:2001.11987v4`, Section 3, Equations (8)–(9) and (19).
 -/
 
 public section

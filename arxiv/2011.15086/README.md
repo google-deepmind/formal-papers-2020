@@ -1,10 +1,12 @@
-# A Randomised Trapezoidal Quadrature (`arXiv:2011.15086v3`)
+# A Randomised Trapezoidal Quadrature (`arXiv:2011.15086v2`)
 
-Formalization in Lean 4 of Yue Wu, *A randomised trapezoidal quadrature* (`arXiv:2011.15086v3`), proved entirely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Formalization in Lean 4 of Yue Wu, *A randomised trapezoidal quadrature* (`arXiv:2011.15086v2`), proved entirely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
-The notes below record minor typographical and notational discrepancies identified in Yue Wu, *A randomised trapezoidal quadrature* (`arXiv:2011.15086v3`, `main_v3.tex`) during formalization in Lean 4, together with how each statement is formulated accurately in the Lean modules.
+The notes below record minor typographical and notational discrepancies identified in Yue Wu, *A randomised trapezoidal quadrature* (`arXiv:2011.15086v2`, `main_v3.tex`) during formalization in Lean 4, together with how each statement is formulated accurately in the Lean modules.
 
 ### 1. Boundary Case $\sigma = 1$ in the Fractional Sobolev Norm (Section 1, p. 2)
 
@@ -46,14 +48,14 @@ The notes below record minor typographical and notational discrepancies identifi
 - **Title**: *A randomised trapezoidal quadrature*
 - **Author(s)**: Yue Wu
 - **Copyright**: Copyright © 2020 Yue Wu (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2011.15086v3 (`arXiv:2011.15086v3`); arXiv math.NA (2020)
+- **Source**: https://arxiv.org/abs/2011.15086v2 (`arXiv:2011.15086v2`); arXiv math.NA (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Scope
 
-This formalization covers all analytical and probabilistic definitions, intermediate estimates, and main theorems of `arXiv:2011.15086v3` (`main_v3.tex`) under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
+This formalization covers all analytical and probabilistic definitions, intermediate estimates, and main theorems of `arXiv:2011.15086v2` (`main_v3.tex`) under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 - **Discrete-time Hilbert-space Burkholder–Davis–Gundy inequality** (Section 2, Theorem 2.1): formalized in `PaperLib.Probability.Martingale.BurkholderLower.TwoSided` (`MeasureTheory.Martingale.two_sided_bdg_norm` and `MeasureTheory.two_sided_bdg_indep_partialSum`) for arbitrary real Hilbert spaces and all exponents $p \in (1, \infty)$.
 - **Classical trapezoidal quadrature error bound** (Section 3.1, Theorem 3.1, Eq. (5)): establishes $\|I[g] - Q_h[g]\| \le 3 T^{1 - 1/p} h^\sigma \|g\|_{W^{\sigma,p}(0, T; \mathbb{R}^d)}$ for $g \in W^{\sigma, p}(0, T; \mathbb{R}^d)$ with $\sigma \in [1, 2)$ and $p \in [2, \infty)$.

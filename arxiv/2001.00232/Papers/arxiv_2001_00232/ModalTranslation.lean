@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Chrysafis Hartonas, "A Characterization
-   Result for Non-Distributive Logics", arXiv:2001.00232v1, https://arxiv.org/abs/2001.00232.
+   Result for Non-Distributive Logics", arXiv:2001.00232v2, https://arxiv.org/abs/2001.00232.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ public import Papers.arxiv_2001_00232.LatticeExpansions
 # Sorted Modal Logic, 2KB/2KDB Validity, and Full-and-Faithful Modal Translation
 
 Formalizes Section 3 (`main.tex`, lines 287–448) of Chrysafis
-Hartonas, *A Characterization Result for Non-Distributive Logics* (`arXiv:2001.00232v1`):
+Hartonas, *A Characterization Result for Non-Distributive Logics* (`arXiv:2001.00232v2`):
 Section 3.1 (modal extension identities, `2KB`/`2KDB` validity, Eq. (4)),
 Section 3.2 (Table 3: `transBullet`, `transCirc`), Theorem 3.2
 (`SortedModel.toNLEModel`, `properties_of_trans`, valid on arbitrary

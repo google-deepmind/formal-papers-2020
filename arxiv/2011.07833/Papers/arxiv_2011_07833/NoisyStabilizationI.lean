@@ -4,7 +4,7 @@ module
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Meichen Guo, Claudio De Persis, Pietro
 Tesi, "Data-driven stabilization of nonlinear polynomial systems with noisy data",
-arXiv:2011.07833v6, https://arxiv.org/abs/2011.07833. Original paper copyright (c) 2020 the
+arXiv:2011.07833v1, https://arxiv.org/abs/2011.07833. Original paper copyright (c) 2020 the
 author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
 without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,7 +21,7 @@ import Mathlib.LinearAlgebra.Matrix.Rank
 
 This module formalizes Section III-A (lines 193–368) of
 Meichen Guo, Claudio De Persis, and Pietro Tesi,
-*Data-driven stabilization of nonlinear polynomial systems with noisy data* (`arXiv:2011.07833v6`,
+*Data-driven stabilization of nonlinear polynomial systems with noisy data* (`arXiv:2011.07833v1`,
 `Bx_stabilization_v6.tex`), inside
 `namespace Papers.arxiv_2011_07833`:
 

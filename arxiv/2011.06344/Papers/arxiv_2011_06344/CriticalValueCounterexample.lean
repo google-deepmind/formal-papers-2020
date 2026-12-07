@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Greg Markowsky and Dylan Phung,
    "Remarks on results by Müger and Tuset on the moments of polynomials",
-   arXiv:2011.06344 (v1), https://arxiv.org/abs/2011.06344. Original paper copyright (c) 2020
+   arXiv:2011.06344 (v2), https://arxiv.org/abs/2011.06344. Original paper copyright (c) 2020
    Greg Markowsky and Dylan Phung, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5
    of https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ Formalization of the unit-interval moment framework, the Müger–Tuset strict p
 real-quadratic counterexample $f(x) = 4 - (x + 1)^2$ refuting the Müger–Tuset critical-value
 conjecture, the real-coefficient supremum identity, and the affine interval invariance of the
 complex supremum-norm moment conjecture from Greg Markowsky and Dylan Phung, *Remarks on results by
-Müger and Tuset on the moments of polynomials*, `arXiv:2011.06344v1` (lines 78–107).
+Müger and Tuset on the moments of polynomials*, `arXiv:2011.06344v2` (lines 78–107).
 
 For a complex-valued function $f$ on $[0, 1]$, the $p$-th moment is $M_p = \int_0^1 f(x)^p \, dx$
 and the asymptotic root-moment growth is $L(f) = \limsup_{p \to \infty} |M_p|^{1/p}$. When $f$ is a
@@ -70,7 +70,7 @@ interval $[a, b]$.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2011.06344v1`, lines 78–107):
+- `main.tex` (`arXiv:2011.06344v2`, lines 78–107):
   - Line 78 (unit-interval $p$-th moment $M_p = \int_0^1 f(x)^p \, dx$ for $p \in \mathbb{N}_+$):
     `Papers.arxiv_2011_06344.unitPowerMoment`,
     `Papers.arxiv_2011_06344.unitPowerMoment_eq_integral`,

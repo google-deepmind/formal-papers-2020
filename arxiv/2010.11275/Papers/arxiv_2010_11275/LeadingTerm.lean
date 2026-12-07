@@ -25,7 +25,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes Section 5 of Alexander Varchenko, *Determinant of
 $\mathbb{F}_p$-hypergeometric solutions under ample reduction*
-(`main.tex`, `arXiv:2010.11275v1`), under standard Lean axioms.
+(`main.tex`, `arXiv:2010.11275v2`), under standard Lean axioms.
 
 ## Main declarations
 

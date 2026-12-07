@@ -1,5 +1,7 @@
 # $d$-To-1 Hardness of Coloring $3$-Colorable Graphs with $O(1)$ Colors
 
+> This formalization is of the published version of the paper (DOI `10.4230/LIPIcs.ICALP.2020.62`) — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then, e.g. in a subsequent revision or extended publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete Lean 4 (`v4.36.0`) formalization of Venkatesan Guruswami and Sai Sandeep,
 *"$d$-To-1 Hardness of Coloring $3$-Colorable Graphs with $O(1)$ Colors"*
 (LIPIcs ICALP 2020, DOI `10.4230/LIPIcs.ICALP.2020.62`), verified unconditionally under standard

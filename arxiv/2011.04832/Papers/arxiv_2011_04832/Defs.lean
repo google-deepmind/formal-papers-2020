@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Govinda M. Kamath, Tavor Z. Baharav, Ilan
    Shomorony, "Adaptive Learning of Rank-One Models for Efficient Pairwise Sequence Alignment",
-   arXiv:2011.04832 (v1), https://arxiv.org/abs/2011.04832. Original paper copyright (c) 2020
+   arXiv:2011.04832 (v2), https://arxiv.org/abs/2011.04832. Original paper copyright (c) 2020
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -19,13 +19,13 @@ import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.Topology.MetricSpace.ProperSpace
 
 /-!
-# Definitions for Adaptive Learning of Rank-One Models (`arXiv:2011.04832v1`)
+# Definitions for Adaptive Learning of Rank-One Models (`arXiv:2011.04832v2`)
 
 Shared definitions, canonical rank-one Bernoulli probability predicates, sequence-alignment
 min-hash / Jaccard constructions, matched-filter and row-split spectral estimators (Algorithm 1),
 algorithmic constants `C₁`–`C₅`, and adaptive top-`k` / thresholding quantities for Kamath,
 Baharav, and Shomorony (*Adaptive Learning of Rank-One Models for Efficient Pairwise Sequence
-Alignment*, `arXiv:2011.04832v1`).
+Alignment*, `arXiv:2011.04832v2`).
 
 ## Main declarations
 

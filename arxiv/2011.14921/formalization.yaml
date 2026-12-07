@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2011.14921"
     source_category: "arxiv"
     arxiv: "2011.14921"
+    arxiv_version: "v1"
     submitted_date: "2020-11-26"
 
 classification:

@@ -1,8 +1,10 @@
 # Excitable Networks for Finite State Computation with Continuous Time Recurrent Neural Networks
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 (under standard Lean axioms: `propext`, `Classical.choice`, `Quot.sound`)
 of Peter Ashwin and Claire M. Postlethwaite, *"Excitable Networks for Finite State Computation with
-Continuous Time Recurrent Neural Networks"* (`arXiv:2012.04129v1`, submitted 2020-12-07; compiled
+Continuous Time Recurrent Neural Networks"* (`arXiv:2012.04129v2`, submitted 2020-12-07; compiled
 TeX source `ctrnn_biocyb_resubmission.tex`).
 
 ## Scope & Results Formalized
@@ -75,7 +77,7 @@ All declarations live in `namespace Papers.arxiv_2012_04129` and are built direc
 
 7. **Formalization notes & Counterexamples (`Papers/arxiv-2012.04129/ErrataCounterexamples.lean`, `Papers/arxiv-2012.04129/DiamondCounterexample.lean`, `## Formalization Notes`)**
    - Compiling counterexamples and boundary estimates documenting minor sign and remainder
-     discrepancies in `arXiv:2012.04129v1` (`no_twoNode_equilibrium_above_wpSN`,
+     discrepancies in `arXiv:2012.04129v2` (`no_twoNode_equilibrium_above_wpSN`,
      `sneq_sublinear_eta_error_not_O_eps_sq`, `appendixB1_yl_deriv_bounds`), plus the explicit
      5-node off-plane CTRNN counterexample to Appendix A's bidirectional realization definition
      (`diamondCycleGraph`, `diamondPerturbedState`,
@@ -92,18 +94,18 @@ All declarations live in `namespace Papers.arxiv_2012_04129` and are built direc
 This document records minor typographical and asymptotic discrepancies identified during the
 Lean 4 formalization (under standard Lean axioms) of Peter Ashwin and Claire M. Postlethwaite,
 *"Excitable Networks for Finite State Computation with Continuous Time Recurrent Neural Networks"*
-(`arXiv:2012.04129v1`, submitted 2020-12-07; compiled TeX source
+(`arXiv:2012.04129v2`, submitted 2020-12-07; compiled TeX source
 `ctrnn_biocyb_resubmission.tex`), together with the repaired
 statements and compiling counterexamples in `Papers/arxiv-2012.04129/ErrataCounterexamples.lean`
 and `Papers/arxiv-2012.04129/DiamondCounterexample.lean`.
 
 ---
 
-### 1. Saddle-Node Unfolding Remainder and Sign (`arXiv:2012.04129v1`, Lemma 2, Section 3.1 lines 437–442 & Section 3.3 line 566)
+### 1. Saddle-Node Unfolding Remainder and Sign (`arXiv:2012.04129v2`, Lemma 2, Section 3.1 lines 437–442 & Section 3.3 line 566)
 
-### Discrepancies in Source (`arXiv:2012.04129v1`)
+### Discrepancies in Source (`arXiv:2012.04129v2`)
 
-1. **Remainder term when $\eta$ is not $O(\varepsilon^2)$ (`arXiv:2012.04129v1`, Section 3.1, lines 437–442)**:
+1. **Remainder term when $\eta$ is not $O(\varepsilon^2)$ (`arXiv:2012.04129v2`, Section 3.1, lines 437–442)**:
    Lemma 2 sets $w_p = w_p^{\mathrm{SN}} - \eta$ with $0 < \eta \ll \varepsilon / 4$
    and writes
    $$J_2^\pm = \frac{\varepsilon}{w_s} \pm \frac{\sqrt{2 \eta \varepsilon}}{w_s} + O(\varepsilon^2).$$
@@ -119,7 +121,7 @@ and `Papers/arxiv-2012.04129/DiamondCounterexample.lean`.
    rather than $O(\varepsilon^2)$; when $\eta = O(\varepsilon^2)$ ($\eta \le K \varepsilon^2$), the
    $O(\varepsilon^2)$ remainder holds.
 
-2. **Sign of $\eta$ in the Kirk–Silber unfolding (`arXiv:2012.04129v1`, Section 3.3, line 566)**:
+2. **Sign of $\eta$ in the Kirk–Silber unfolding (`arXiv:2012.04129v2`, Section 3.3, line 566)**:
    Line 566 states that for $w_p = w_p^{\mathrm{SN}} + \eta$ with $0 < \eta < \varepsilon / 4$, equilibria
    exist near $(1, \varepsilon / w_s \pm \sqrt{2 \eta \varepsilon} / w_s, 0, 0)$. Because the
    saddle-node branch exists for $w_p < w_p^{\mathrm{SN}}$ (as in Section 3.1, line 438,
@@ -143,9 +145,9 @@ and `Papers/arxiv-2012.04129/DiamondCounterexample.lean`.
 
 ---
 
-### 2. Direction of Inequality for $\dot{y}_l$ on $y_l = \theta + \delta / 4$ (`arXiv:2012.04129v1`, Appendix B.1, line 1053)
+### 2. Direction of Inequality for $\dot{y}_l$ on $y_l = \theta + \delta / 4$ (`arXiv:2012.04129v2`, Appendix B.1, line 1053)
 
-### Discrepancy in Source (`arXiv:2012.04129v1`)
+### Discrepancy in Source (`arXiv:2012.04129v2`)
 
 In Appendix B.1 (line 1053), along the lower boundary $y_l = \theta + \delta / 4$ of
 $\mathcal{S}_{kl}$ ($0 < \delta < 1/2$, $\theta = 1/2$, $w_s = 1$, $w_p = \theta - \delta / 2$),
@@ -164,9 +166,9 @@ $w_s - \theta - \delta / 4 = 1/2 - \delta / 4 > 0$ (attained when $\phi_P(y_k) =
 
 ---
 
-### 3. Directional vs. Bidirectional Graph Realisation (`arXiv:2012.04129v1`, Appendix A, line 841 vs. Theorem 1)
+### 3. Directional vs. Bidirectional Graph Realisation (`arXiv:2012.04129v2`, Appendix A, line 841 vs. Theorem 1)
 
-### Discrepancy in Source (`arXiv:2012.04129v1`)
+### Discrepancy in Source (`arXiv:2012.04129v2`)
 
 Appendix A (line 841) defines $\Sigma_E$ to realize $G$ if there is an edge from $v_i$ to $v_j$
 "if only if" there is an excitable connection from $\xi_i$ to $\xi_j$, whereas Theorem 1
@@ -197,7 +199,7 @@ off-plane non-edge connections in $B_\delta(\xi_k)$ are not excluded.
 - **Title**: *Excitable Networks for Finite State Computation with Continuous Time Recurrent Neural Networks*
 - **Author(s)**: Peter Ashwin, Claire M Postlethwaite
 - **Copyright**: Copyright © 2020 Peter Ashwin, Claire M Postlethwaite (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.04129 (`arXiv:2012.04129v1`, submitted 2020-12-07; `arXiv:2012.04129`); arXiv math.DS (2020), compiled TeX file `ctrnn_biocyb_resubmission.tex`
+- **Source**: https://arxiv.org/abs/2012.04129 (`arXiv:2012.04129v2`, submitted 2020-12-07; `arXiv:2012.04129`); arXiv math.DS (2020), compiled TeX file `ctrnn_biocyb_resubmission.tex`
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules are an AI-generated mathematical formalization adapted from the source preprint, with minor typographical discrepancies documented in [Formalization Notes](#formalization-notes). No endorsement by or affiliation with the original authors or copyright holders is implied.

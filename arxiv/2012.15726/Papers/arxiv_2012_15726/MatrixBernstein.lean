@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Geovani Rizk, Igor Colin, Albert Thomas,
-   Moez Draief, "Refined bounds for randomized experimental design", arXiv:2012.15726,
+   Moez Draief, "Refined bounds for randomized experimental design", arXiv:2012.15726v1,
    https://arxiv.org/abs/2012.15726. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 Formalizes Appendix A.2.2 (`concentration.tex`, lines 287–399) from
 Rizk–Colin–Thomas–Draief (`arXiv:2012.15726`), built on `Mathlib`, `TauCeti`, `PaperLib`,
-and `Papers.«arxiv-2012.15726».MatrixLemmas`:
+and `Papers.arxiv_2012_15726.MatrixLemmas`:
 
 1. **Matrix Bennett MGF and Tail Bounds (`lma:bennett`, `thm:bennett`)**:
    `bennett_mgf_bound` (one-sided Loewner upper bound `X ≤ L • 1`),
@@ -149,19 +149,37 @@ private lemma integral_mono_loewner_ae_mc2 {Ω : Type*} [MeasurableSpace Ω] {μ
   filter_upwards [hfg] with ω hω
   exact Matrix.le_iff.mp hω
 
-private lemma norm_exp_le_of_symm_mc2 {A : Matrix d d ℝ} (hA : A.IsSymm) {r : ℝ}
-    (hAr : ‖A‖ ≤ r) : ‖exp A‖ ≤ Real.exp r := by
+private lemma norm_exp_le_of_symm_of_le_smul_one_mc2 {A : Matrix d d ℝ} (hA : A.IsSymm)
+    {t L : ℝ} (ht : 0 ≤ t) (hAL : A ≤ L • (1 : Matrix d d ℝ)) :
+    ‖exp (t • A)‖ ≤ Real.exp (t * L) := by
   let _ : NormedAlgebra ℝ (Matrix d d ℝ) := Matrix.l2OpNormedAlgebraReal
-  have hH := Matrix.isHermitian_iff_isSymm.mpr hA
-  rw [← CFC.real_exp_eq_normedSpace_exp hH.isSelfAdjoint]
-  refine norm_cfc_le (Real.exp_nonneg r) fun x hx ↦ ?_
+  have hHt := Matrix.isHermitian_iff_isSymm.mpr (hA.smul t)
+  rw [← CFC.real_exp_eq_normedSpace_exp hHt.isSelfAdjoint]
+  refine norm_cfc_le (Real.exp_nonneg (t * L)) fun x hx ↦ ?_
   rw [Real.norm_eq_abs, abs_of_nonneg (Real.exp_nonneg x)]
-  rw [hH.spectrum_real_eq_range_eigenvalues] at hx
+  rw [hHt.spectrum_real_eq_range_eigenvalues] at hx
   obtain ⟨i, rfl⟩ := hx
-  have hle : |hH.eigenvalues i| ≤ ‖A‖ := by
-    rw [hH.l2_opNorm_eq_norm_eigenvalues]
-    exact norm_le_pi_norm hH.eigenvalues i
-  exact Real.exp_le_exp.mpr ((le_abs_self _).trans (hle.trans hAr))
+  have _ : Nonempty d := ⟨i⟩
+  have htAL : t • A ≤ (t * L) • (1 : Matrix d d ℝ) := by
+    rw [Matrix.le_iff, mul_smul, ← smul_sub]
+    exact (Matrix.le_iff.mp hAL).smul ht
+  have hlam : (t • A).lambdaMax ≤ t * L :=
+    ((hA.smul t).lambdaMax_le_iff_le_smul_one (t * L)).mpr htAL
+  exact Real.exp_le_exp.mpr ((hHt.le_lambdaMax_eigenvalues i).trans hlam)
+
+private lemma integrable_of_integrable_sq_mc2 {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    [IsFiniteMeasure μ] {X : Ω → Matrix d d ℝ} (hXm : AEMeasurable X μ)
+    (hXs : ∀ᵐ ω ∂μ, (X ω).IsSymm)
+    (hXsq_int : Integrable (fun ω ↦ (X ω) ^ 2) μ) : Integrable X μ := by
+  refine Integrable.mono' ((integrable_const (1 : ℝ)).add hXsq_int.norm)
+    hXm.aestronglyMeasurable ?_
+  filter_upwards [hXs] with ω hω
+  have hsq : ‖X ω‖ * ‖X ω‖ = ‖(X ω) ^ 2‖ := by
+    have h := Matrix.l2_opNorm_conjTranspose_mul_self (X ω)
+    rw [Matrix.conjTranspose_eq_transpose_of_trivial, hω.eq, ← sq] at h
+    exact h.symm
+  dsimp only [Pi.add_apply]
+  nlinarith [norm_nonneg (X ω), sq_nonneg (‖X ω‖ - 1)]
 
 private lemma trace_exp_smul_one_eq_mc2 (c : ℝ) :
     (exp (c • (1 : Matrix d d ℝ))).trace = (Fintype.card d : ℝ) * Real.exp c := by
@@ -262,31 +280,25 @@ section BennettMGF
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
 
 /-- **Matrix Bennett MGF Lemma (`lma:bennett`, `concentration.tex:302-338`, one-sided Loewner
-form)**: if `X` is a.e. symmetric with `∫ X = 0`, `‖X ω‖ ≤ B` a.e. (ensuring Bochner
-integrability), and `X ω ≤ L • 1` a.e. (`L > 0`), then for `0 < t < 3 / L`,
+form)**: if `X` is a.e. symmetric with `∫ X = 0`, `X ω ≤ L • 1` a.e. (`L > 0`), and `X ^ 2`
+is Bochner integrable, then for `0 < t < 3 / L`,
 `∫ exp (t • X) ≤ exp (((t ^ 2 / 2) / (1 - t * L / 3)) • ∫ X ^ 2)`. -/
 theorem bennett_mgf_bound {X : Ω → Matrix d d ℝ} (hXm : AEMeasurable X μ)
     (hXs : ∀ᵐ ω ∂μ, (X ω).IsSymm) (hXmean : ∫ ω, X ω ∂μ = 0)
-    {B L : ℝ} (hL : 0 < L) (hXb : ∀ᵐ ω ∂μ, ‖X ω‖ ≤ B)
+    {L : ℝ} (hL : 0 < L) (hXsq_int : Integrable (fun ω ↦ (X ω) ^ 2) μ)
     (hXle : ∀ᵐ ω ∂μ, X ω ≤ L • (1 : Matrix d d ℝ)) {t : ℝ} (ht0 : 0 < t) (htL : t < 3 / L) :
     ∫ ω, exp (t • X ω) ∂μ ≤
       exp (((t ^ 2 / 2) / (1 - t * L / 3)) • ∫ ω, (X ω) ^ 2 ∂μ) := by
   let _ : NormedAlgebra ℝ (Matrix d d ℝ) := Matrix.l2OpNormedAlgebraReal
   let +nondep : NormedAlgebra ℚ (Matrix d d ℝ) := .restrictScalars ℚ ℝ (Matrix d d ℝ)
   set c : ℝ := (t ^ 2 / 2) / (1 - t * L / 3)
-  have hXint : Integrable X μ := Integrable.of_bound hXm.aestronglyMeasurable B hXb
-  have hXsq_int : Integrable (fun ω ↦ (X ω) ^ 2) μ := Integrable.of_bound
-    (hXm.pow_const 2).aestronglyMeasurable (B ^ 2) (by
-      filter_upwards [hXb] with ω hω
-      exact (norm_pow_le' _ (by omega)).trans (pow_le_pow_left₀ (norm_nonneg _) hω 2))
+  have hXint : Integrable X μ := integrable_of_integrable_sq_mc2 hXm hXs hXsq_int
   have hexp_int : Integrable (fun ω ↦ exp (t • X ω)) μ := Integrable.of_bound
     ((NormedSpace.exp_continuous).measurable.comp_aemeasurable
       (hXm.const_smul t)).aestronglyMeasurable
-    (Real.exp (t * B)) (by
-      filter_upwards [hXs, hXb] with ω hs hb
-      refine norm_exp_le_of_symm_mc2 (hs.smul t) ?_
-      rw [norm_smul, Real.norm_of_nonneg ht0.le]
-      exact mul_le_mul_of_nonneg_left hb ht0.le)
+    (Real.exp (t * L)) (by
+      filter_upwards [hXs, hXle] with ω hs hle
+      exact norm_exp_le_of_symm_of_le_smul_one_mc2 hs ht0.le hle)
   have h1 : Integrable (fun _ : Ω ↦ (1 : Matrix d d ℝ)) μ := integrable_const _
   have h2 : Integrable (fun ω ↦ t • X ω) μ := hXint.smul t
   have h3 : Integrable (fun ω ↦ c • (X ω) ^ 2) μ := hXsq_int.smul c
@@ -312,7 +324,12 @@ theorem bennett_mgf_bound_of_norm_le {X : Ω → Matrix d d ℝ} (hXm : AEMeasur
     {L : ℝ} (hL : 0 < L) (hXb : ∀ᵐ ω ∂μ, ‖X ω‖ ≤ L) {t : ℝ} (ht0 : 0 < t) (htL : t < 3 / L) :
     ∫ ω, exp (t • X ω) ∂μ ≤
       exp (((t ^ 2 / 2) / (1 - t * L / 3)) • ∫ ω, (X ω) ^ 2 ∂μ) := by
-  refine bennett_mgf_bound hXm hXs hXmean hL hXb ?_ ht0 htL
+  let _ : NormedAlgebra ℝ (Matrix d d ℝ) := Matrix.l2OpNormedAlgebraReal
+  have hXsq_int : Integrable (fun ω ↦ (X ω) ^ 2) μ := Integrable.of_bound
+    (hXm.pow_const 2).aestronglyMeasurable (L ^ 2) (by
+      filter_upwards [hXb] with ω hω
+      exact (norm_pow_le' _ (by omega)).trans (pow_le_pow_left₀ (norm_nonneg _) hω 2))
+  refine bennett_mgf_bound hXm hXs hXmean hL hXsq_int ?_ ht0 htL
   filter_upwards [hXs, hXb] with ω hs hb
   by_cases hd : Nonempty d
   · exact (hs.lambdaMax_le_iff_le_smul_one L).mp (hs.lambdaMax_le_norm.trans hb)
@@ -586,79 +603,166 @@ private lemma norm_posPart_le_of_symm {A : Matrix d d ℝ} (hA : A.IsSymm) :
   rw [Real.norm_eq_abs, abs_of_nonneg (le_max_right _ _)]
   exact max_le ((le_abs_self _).trans hle) (norm_nonneg A)
 
-private lemma integrable_posPart_pow {X : Ω → Matrix d d ℝ} (hXm : AEMeasurable X μ)
-    (hXs : ∀ᵐ ω ∂μ, (X ω).IsSymm) {B : ℝ} (hXb : ∀ᵐ ω ∂μ, ‖X ω‖ ≤ B) (q : ℕ) :
-    Integrable (fun ω ↦ (posPart (X ω)) ^ q) μ := by
-  by_cases hq0 : q = 0
-  · subst hq0; simp
-  · have hpos_meas : AEMeasurable (fun ω ↦ posPart (X ω)) μ :=
-      measurable_posPart.comp_aemeasurable hXm
-    have hpos_bdd : ∀ᵐ ω ∂μ, ‖posPart (X ω)‖ ≤ B := by
-      filter_upwards [hXs, hXb] with ω hs hb
-      exact (norm_posPart_le_of_symm hs).trans hb
-    exact Integrable.of_bound (hpos_meas.pow_const q).aestronglyMeasurable (B ^ q) (by
-      filter_upwards [hpos_bdd] with ω hb
-      exact (norm_pow_le' _ (Nat.pos_of_ne_zero hq0)).trans
-        (pow_le_pow_left₀ (norm_nonneg _) hb q))
+private lemma norm_le_trace_of_posSemidef_mc2 {A : Matrix d d ℝ} (hA : A.PosSemidef) :
+    ‖A‖ ≤ A.trace := by
+  by_cases hd : Nonempty d
+  · rw [← hA.lambdaMax_eq_norm]
+    obtain ⟨i₀, hi₀⟩ := hA.isHermitian.exists_eigenvalues_eq_lambdaMax
+    have htr := hA.isHermitian.trace_cfc id
+    simp only [cfc_id' ℝ A hA.isHermitian.isSelfAdjoint, RCLike.ofReal_real_eq_id, id_eq] at htr
+    rw [← hi₀, htr]
+    exact Finset.single_le_sum (fun i _ ↦ hA.eigenvalues_nonneg i) (Finset.mem_univ i₀)
+  · have : IsEmpty d := not_nonempty_iff.mp hd
+    simp [Subsingleton.elim A 0]
+
+private lemma posPart_tsum_props_mc2
+    {X : Ω → Matrix d d ℝ} (hXm : AEMeasurable X μ) (hXs : ∀ᵐ ω ∂μ, (X ω).IsSymm)
+    (hXsq_int : Integrable (fun ω ↦ (X ω) ^ 2) μ)
+    (hXmom_int : ∀ q ≥ 3, Integrable (fun ω ↦ (posPart (X ω)) ^ q) μ)
+    {σ_sq c t : ℝ} (hc : 0 < c) (ht0 : 0 < t) (hct : t < 1 / c)
+    (hXmom : ∀ q ≥ 3, ‖∫ ω, (posPart (X ω)) ^ q ∂μ‖ ≤ (q.factorial / 2 : ℝ) * σ_sq * c ^ (q - 2)) :
+    let f : ℕ → Ω → Matrix d d ℝ := fun k ω ↦
+      (t ^ (k + 3) / ((k + 3).factorial : ℝ)) • (posPart (X ω)) ^ (k + 3)
+    Integrable (fun ω ↦ ∑' k : ℕ, f k ω) μ ∧
+      (∫ ω, ∑' k : ℕ, f k ω ∂μ) = (∑' k : ℕ, ∫ ω, f k ω ∂μ) ∧
+      Integrable (fun ω ↦ exp (t • X ω)) μ := by
+  intro f
+  have hct1 : c * t < 1 := by rw [mul_comm]; exact (lt_div_iff₀ hc).mp hct
+  have hf_int : ∀ k : ℕ, Integrable (f k) μ := fun k ↦
+    (hXmom_int (k + 3) (by omega)).smul (t ^ (k + 3) / ((k + 3).factorial : ℝ))
+  have hf_norm_sum : Summable fun k : ℕ ↦ ∫ ω, ‖f k ω‖ ∂μ := by
+    have hgeom : Summable fun k : ℕ ↦
+        (Fintype.card d : ℝ) * (t ^ 2 / 2) * σ_sq * (c * t) ^ (k + 1) := by
+      have hg := summable_geometric_of_lt_one (mul_nonneg hc.le ht0.le) hct1
+      have hsh : Summable fun k : ℕ ↦ (c * t) ^ (k + 1) := by
+        simpa only [pow_succ'] using hg.mul_left (c * t)
+      exact hsh.mul_left ((Fintype.card d : ℝ) * (t ^ 2 / 2) * σ_sq)
+    refine Summable.of_nonneg_of_le (fun k ↦ integral_nonneg fun _ ↦ norm_nonneg _)
+      (fun k ↦ ?_) hgeom
+    let T : Matrix d d ℝ →L[ℝ] ℝ := LinearMap.toContinuousLinearMap
+      { toFun := Matrix.trace
+        map_add' := Matrix.trace_add
+        map_smul' := fun r A ↦ Matrix.trace_smul r A }
+    have hle_tr : ∫ ω, ‖f k ω‖ ∂μ ≤ ∫ ω, T (f k ω) ∂μ := by
+      refine integral_mono (hf_int k).norm (T.integrable_comp (hf_int k)) fun ω ↦ ?_
+      have hpsd : (f k ω).PosSemidef :=
+        ((posPart_posSemidef (X ω)).pow (k + 3)).smul (by positivity)
+      exact norm_le_trace_of_posSemidef_mc2 hpsd
+    have htr_eq : ∫ ω, T (f k ω) ∂μ = (∫ ω, f k ω ∂μ).trace := T.integral_comp_comm (hf_int k)
+    have htr_le : (∫ ω, f k ω ∂μ).trace ≤ (Fintype.card d : ℝ) * ‖∫ ω, f k ω ∂μ‖ :=
+      (le_abs_self _).trans (by
+        simpa only [Real.norm_eq_abs] using
+          Matrix.norm_trace_le_card_mul_l2_opNorm (∫ ω, f k ω ∂μ))
+    have hmom := hXmom (k + 3) (by omega)
+    have hsub3 : k + 3 - 2 = k + 1 := by omega
+    rw [hsub3] at hmom
+    have hfac_ne : ((k + 3).factorial : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
+    have hnorm_le : ‖∫ ω, f k ω ∂μ‖ ≤ (t ^ 2 / 2) * σ_sq * (c * t) ^ (k + 1) := by
+      calc ‖∫ ω, f k ω ∂μ‖
+          = (t ^ (k + 3) / ((k + 3).factorial : ℝ)) *
+              ‖∫ ω, (posPart (X ω)) ^ (k + 3) ∂μ‖ := by
+            simp only [f, integral_smul, norm_smul,
+              Real.norm_of_nonneg (div_nonneg (pow_nonneg ht0.le _) (Nat.cast_nonneg _))]
+        _ ≤ (t ^ (k + 3) / ((k + 3).factorial : ℝ)) *
+              (((k + 3).factorial / 2 : ℝ) * σ_sq * c ^ (k + 1)) :=
+            mul_le_mul_of_nonneg_left hmom (div_nonneg (pow_nonneg ht0.le _) (Nat.cast_nonneg _))
+        _ = (t ^ 2 / 2) * σ_sq * (c * t) ^ (k + 1) := by
+            rw [mul_pow, pow_add t k 3, pow_add t k 1, pow_one]; field_simp [hfac_ne]
+    calc ∫ ω, ‖f k ω‖ ∂μ
+        ≤ (∫ ω, f k ω ∂μ).trace := hle_tr.trans_eq htr_eq
+      _ ≤ (Fintype.card d : ℝ) * ‖∫ ω, f k ω ∂μ‖ := htr_le
+      _ ≤ (Fintype.card d : ℝ) * ((t ^ 2 / 2) * σ_sq * (c * t) ^ (k + 1)) :=
+          mul_le_mul_of_nonneg_left hnorm_le (Nat.cast_nonneg _)
+      _ = (Fintype.card d : ℝ) * (t ^ 2 / 2) * σ_sq * (c * t) ^ (k + 1) := by ring
+  have htsum_int : Integrable (fun ω ↦ ∑' k : ℕ, f k ω) μ := by
+    refine ⟨AEStronglyMeasurable.tsum fun k ↦ (hf_int k).aestronglyMeasurable, ?_⟩
+    have hfin : (∑' k : ℕ, ∫⁻ ω, ‖f k ω‖ₑ ∂μ) ≠ ∞ := by
+      have hconv (k : ℕ) : ∫⁻ ω, ‖f k ω‖ₑ ∂μ = ENNReal.ofReal (∫ ω, ‖f k ω‖ ∂μ) := by
+        rw [ofReal_integral_norm_eq_lintegral_eNorm (hf_int k)]
+      simp_rw [hconv]
+      rw [← ENNReal.ofReal_tsum_of_nonneg (fun k ↦ integral_nonneg fun _ ↦ norm_nonneg _)
+        hf_norm_sum]
+      exact ENNReal.ofReal_ne_top
+    have hle : ∫⁻ ω, ‖∑' k : ℕ, f k ω‖ₑ ∂μ ≤ ∑' k : ℕ, ∫⁻ ω, ‖f k ω‖ₑ ∂μ := by
+      calc ∫⁻ ω, ‖∑' k : ℕ, f k ω‖ₑ ∂μ
+          ≤ ∫⁻ ω, ∑' k : ℕ, ‖f k ω‖ₑ ∂μ := by
+            refine lintegral_mono fun ω ↦ ?_
+            by_cases hs : Summable fun k : ℕ ↦ ‖f k ω‖
+            · have hle_r : ‖∑' k : ℕ, f k ω‖ ≤ ∑' k : ℕ, ‖f k ω‖ := norm_tsum_le_tsum_norm hs
+              calc ‖∑' k : ℕ, f k ω‖ₑ
+                  = ENNReal.ofReal ‖∑' k : ℕ, f k ω‖ := (ofReal_norm _).symm
+                _ ≤ ENNReal.ofReal (∑' k : ℕ, ‖f k ω‖) := ENNReal.ofReal_le_ofReal hle_r
+                _ = ∑' k : ℕ, ‖f k ω‖ₑ := by
+                    rw [ENNReal.ofReal_tsum_of_nonneg (fun _ ↦ norm_nonneg _) hs]
+                    simp_rw [ofReal_norm]
+            · have htop : (∑' k : ℕ, ‖f k ω‖ₑ) = ∞ := by
+                have hs' : ¬Summable fun k : ℕ ↦ ‖f k ω‖₊ := by rwa [← NNReal.summable_coe]
+                rw [← ENNReal.tsum_coe_ne_top_iff_summable, not_not] at hs'
+                have hcoe (k : ℕ) : (‖f k ω‖₊ : ℝ≥0∞) = ‖f k ω‖ₑ := by
+                  rw [← ENNReal.ofReal_coe_nnreal, coe_nnNorm, ofReal_norm]
+                simpa only [hcoe] using hs'
+              rw [htop]
+              exact le_top
+        _ = ∑' k : ℕ, ∫⁻ ω, ‖f k ω‖ₑ ∂μ :=
+            lintegral_tsum fun k ↦ (hf_int k).aestronglyMeasurable.eNorm
+    exact lt_of_le_of_lt hle (lt_top_iff_ne_top.mpr hfin)
+  have htsum_comm : (∫ ω, ∑' k : ℕ, f k ω ∂μ) = ∑' k : ℕ, ∫ ω, f k ω ∂μ :=
+    (integral_tsum_of_summable_integral_norm hf_int hf_norm_sum).symm
+  have hXint := integrable_of_integrable_sq_mc2 hXm hXs hXsq_int
+  have hrhs_int : Integrable (fun ω ↦ (1 : Matrix d d ℝ) + t • X ω + (t ^ 2 / 2) • (X ω) ^ 2 +
+      ∑' k : ℕ, f k ω) μ :=
+    (((integrable_const _).add (hXint.smul t)).add (hXsq_int.smul (t ^ 2 / 2))).add htsum_int
+  have hexp_int : Integrable (fun ω ↦ exp (t • X ω)) μ := by
+    let _ : NormedAlgebra ℝ (Matrix d d ℝ) := Matrix.l2OpNormedAlgebraReal
+    let +nondep : NormedAlgebra ℚ (Matrix d d ℝ) := .restrictScalars ℚ ℝ (Matrix d d ℝ)
+    refine Integrable.mono' (hrhs_int.norm.const_mul (Fintype.card d : ℝ))
+      ((NormedSpace.exp_continuous).measurable.comp_aemeasurable
+        (hXm.const_smul t)).aestronglyMeasurable ?_
+    filter_upwards [hXs] with ω hω
+    have hExp_psd : (exp (t • X ω)).PosSemidef :=
+      (Matrix.isHermitian_iff_isSymm.mpr (hω.smul t)).posDef_exp.posSemidef
+    have hle_mat := matrix_exp_smul_le_posPart_tsum hω ht0.le
+    have htr_le : (exp (t • X ω)).trace ≤
+        ((1 : Matrix d d ℝ) + t • X ω + (t ^ 2 / 2) • (X ω) ^ 2 + ∑' k : ℕ, f k ω).trace := by
+      have hdiff_psd : (((1 : Matrix d d ℝ) + t • X ω + (t ^ 2 / 2) • (X ω) ^ 2 +
+          ∑' k : ℕ, f k ω) - exp (t • X ω)).PosSemidef := Matrix.le_iff.mp hle_mat
+      have htr_nn : 0 ≤ (((1 : Matrix d d ℝ) + t • X ω + (t ^ 2 / 2) • (X ω) ^ 2 +
+          ∑' k : ℕ, f k ω) - exp (t • X ω)).trace := by
+        by_cases hd : Nonempty d
+        · have htr := hdiff_psd.isHermitian.trace_cfc id
+          simp only [cfc_id' ℝ _ hdiff_psd.isHermitian.isSelfAdjoint,
+            RCLike.ofReal_real_eq_id, id_eq] at htr
+          rw [htr]
+          exact Finset.sum_nonneg fun i _ ↦ hdiff_psd.eigenvalues_nonneg i
+        · have : IsEmpty d := not_nonempty_iff.mp hd
+          simp only [Matrix.trace_eq_zero_of_isEmpty, le_refl]
+      rw [Matrix.trace_sub] at htr_nn
+      linarith
+    have hnorm_rhs : ((1 : Matrix d d ℝ) + t • X ω + (t ^ 2 / 2) • (X ω) ^ 2 +
+        ∑' k : ℕ, f k ω).trace ≤ (Fintype.card d : ℝ) *
+          ‖(1 : Matrix d d ℝ) + t • X ω + (t ^ 2 / 2) • (X ω) ^ 2 + ∑' k : ℕ, f k ω‖ := by
+      have hnt := Matrix.norm_trace_le_card_mul_l2_opNorm
+        ((1 : Matrix d d ℝ) + t • X ω + (t ^ 2 / 2) • (X ω) ^ 2 + ∑' k : ℕ, f k ω)
+      rw [Real.norm_eq_abs] at hnt
+      exact (le_abs_self _).trans hnt
+    exact (norm_le_trace_of_posSemidef_mc2 hExp_psd).trans (htr_le.trans hnorm_rhs)
+  exact ⟨htsum_int, htsum_comm, hexp_int⟩
 
 private lemma integral_exp_smul_le_posPart_tsum [IsProbabilityMeasure μ]
     {X : Ω → Matrix d d ℝ} (hXm : AEMeasurable X μ)
     (hXs : ∀ᵐ ω ∂μ, (X ω).IsSymm) (hXmean : ∫ ω, X ω ∂μ = 0)
-    {B : ℝ} (hXb : ∀ᵐ ω ∂μ, ‖X ω‖ ≤ B) {t : ℝ} (ht : 0 ≤ t) :
+    (hXsq_int : Integrable (fun ω ↦ (X ω) ^ 2) μ)
+    (hXmom_int : ∀ q ≥ 3, Integrable (fun ω ↦ (posPart (X ω)) ^ q) μ)
+    {σ_sq c t : ℝ} (hc : 0 < c) (ht0 : 0 < t) (hct : t < 1 / c)
+    (hXmom : ∀ q ≥ 3, ‖∫ ω, (posPart (X ω)) ^ q ∂μ‖ ≤ (q.factorial / 2 : ℝ) * σ_sq * c ^ (q - 2)) :
     ∫ ω, exp (t • X ω) ∂μ ≤ 1 + (t ^ 2 / 2) • ∫ ω, (X ω) ^ 2 ∂μ +
       ∑' k : ℕ, (t ^ (k + 3) / ((k + 3).factorial : ℝ)) •
         ∫ ω, (posPart (X ω)) ^ (k + 3) ∂μ := by
   let f : ℕ → Ω → Matrix d d ℝ := fun k ω ↦
     (t ^ (k + 3) / ((k + 3).factorial : ℝ)) • (posPart (X ω)) ^ (k + 3)
-  let bound : ℕ → ℝ := fun k ↦
-    (t ^ (k + 3) / ((k + 3).factorial : ℝ)) * B ^ (k + 3)
-  have hf_meas : ∀ k : ℕ, AEStronglyMeasurable (f k) μ := fun k ↦
-    (integrable_posPart_pow hXm hXs hXb (k + 3)).aestronglyMeasurable.const_smul
-      (t ^ (k + 3) / ((k + 3).factorial : ℝ))
-  let _ : NormedAlgebra ℝ (Matrix d d ℝ) := Matrix.l2OpNormedAlgebraReal
-  let +nondep : NormedAlgebra ℚ (Matrix d d ℝ) := .restrictScalars ℚ ℝ (Matrix d d ℝ)
-  have hB0 : 0 ≤ B := by
-    obtain ⟨ω, hω⟩ := hXb.exists
-    exact (norm_nonneg _).trans hω
-  have hXint : Integrable X μ := Integrable.of_bound hXm.aestronglyMeasurable B hXb
-  have hXsq_int : Integrable (fun ω ↦ (X ω) ^ 2) μ := Integrable.of_bound
-    (hXm.pow_const 2).aestronglyMeasurable (B ^ 2) (by
-      filter_upwards [hXb] with ω hω
-      exact (norm_pow_le' _ (by omega)).trans (pow_le_pow_left₀ (norm_nonneg _) hω 2))
-  have hf_bdd : ∀ k : ℕ, ∀ᵐ ω ∂μ, ‖f k ω‖ ≤ bound k := fun k ↦ by
-    filter_upwards [hXs, hXb] with ω hs hb
-    have hpb : ‖posPart (X ω)‖ ≤ B := (norm_posPart_le_of_symm hs).trans hb
-    dsimp only [f, bound]
-    rw [norm_smul, Real.norm_of_nonneg (div_nonneg (pow_nonneg ht _) (Nat.cast_nonneg _))]
-    refine mul_le_mul_of_nonneg_left ?_ (div_nonneg (pow_nonneg ht _) (Nat.cast_nonneg _))
-    exact (norm_pow_le' _ (by omega)).trans (pow_le_pow_left₀ (norm_nonneg _) hpb _)
-  have hbound_sum : Summable bound := by
-    have hfull : Summable fun k : ℕ ↦ (t * B) ^ k / (k.factorial : ℝ) :=
-      (NormedSpace.expSeries_div_hasSum_exp (t * B)).summable
-    refine ((summable_nat_add_iff 3).mpr hfull).congr fun k ↦ ?_
-    dsimp only [bound]
-    rw [mul_pow, div_mul_eq_mul_div]
-  have htsum_ae : ∀ᵐ ω ∂μ, ∀ k : ℕ, ‖f k ω‖ ≤ bound k := ae_all_iff.mpr hf_bdd
-  have htsum_int : Integrable (fun ω ↦ ∑' k : ℕ, f k ω) μ :=
-    Integrable.of_bound (AEStronglyMeasurable.tsum hf_meas) (∑' k : ℕ, bound k) (by
-      filter_upwards [htsum_ae] with ω hω
-      have hsum_norm : Summable fun k : ℕ ↦ ‖f k ω‖ :=
-        hbound_sum.of_nonneg_of_le (fun _ ↦ norm_nonneg _) hω
-      exact (norm_tsum_le_tsum_norm hsum_norm).trans
-        (hsum_norm.tsum_le_tsum hω hbound_sum))
-  have htsum_comm : (∫ ω, ∑' k : ℕ, f k ω ∂μ) = ∑' k : ℕ, ∫ ω, f k ω ∂μ :=
-    (hasSum_integral_of_dominated_convergence (fun k _ ↦ bound k) hf_meas hf_bdd
-      (Filter.Eventually.of_forall fun _ ↦ hbound_sum) (integrable_const _) (by
-        filter_upwards [htsum_ae] with ω hω
-        exact (Summable.of_norm_bounded hbound_sum hω).hasSum)).tsum_eq.symm
-  have hexp_int : Integrable (fun ω ↦ exp (t • X ω)) μ := Integrable.of_bound
-    ((NormedSpace.exp_continuous).measurable.comp_aemeasurable
-      (hXm.const_smul t)).aestronglyMeasurable
-    (Real.exp (t * B)) (by
-      filter_upwards [hXs, hXb] with ω hs hb
-      refine norm_exp_le_of_symm_mc2 (hs.smul t) ?_
-      rw [norm_smul, Real.norm_of_nonneg ht]
-      exact mul_le_mul_of_nonneg_left hb ht)
+  obtain ⟨htsum_int, htsum_comm, hexp_int⟩ :=
+    posPart_tsum_props_mc2 hXm hXs hXsq_int hXmom_int hc ht0 hct hXmom
+  have hXint := integrable_of_integrable_sq_mc2 hXm hXs hXsq_int
   have h1 : Integrable (fun _ : Ω ↦ (1 : Matrix d d ℝ)) μ := integrable_const _
   have h2 : Integrable (fun ω ↦ t • X ω) μ := hXint.smul t
   have h3 : Integrable (fun ω ↦ (t ^ 2 / 2) • (X ω) ^ 2) μ := hXsq_int.smul (t ^ 2 / 2)
@@ -670,7 +774,7 @@ private lemma integral_exp_smul_le_posPart_tsum [IsProbabilityMeasure μ]
     h123.add htsum_int
   refine (integral_mono_loewner_ae_mc2 hexp_int hrhs_int (by
     filter_upwards [hXs] with ω hs
-    exact matrix_exp_smul_le_posPart_tsum hs ht)).trans_eq ?_
+    exact matrix_exp_smul_le_posPart_tsum hs ht0.le)).trans_eq ?_
   rw [integral_add h123 htsum_int, integral_add h12 h3, integral_add h1 h2, integral_const,
     probReal_univ, one_smul, integral_smul, integral_smul, hXmean, smul_zero, add_zero,
     htsum_comm]
@@ -679,9 +783,11 @@ private lemma integral_exp_smul_le_posPart_tsum [IsProbabilityMeasure μ]
   dsimp only [f]
   rw [integral_smul]
 
-private lemma tsum_posPart_le_of_le {X : Ω → Matrix d d ℝ} (hXm : AEMeasurable X μ)
-    (hXs : ∀ᵐ ω ∂μ, (X ω).IsSymm) {B c t : ℝ} (hc : 0 < c) (ht0 : 0 < t) (hct : t < 1 / c)
-    (hXb : ∀ᵐ ω ∂μ, ‖X ω‖ ≤ B) {W : Matrix d d ℝ} (hWs : W.IsSymm)
+omit [IsFiniteMeasure μ] in
+private lemma tsum_posPart_le_of_le {X : Ω → Matrix d d ℝ}
+    (hXmom_int : ∀ q ≥ 3, Integrable (fun ω ↦ (posPart (X ω)) ^ q) μ)
+    {c t : ℝ} (hc : 0 < c) (ht0 : 0 < t) (hct : t < 1 / c)
+    {W : Matrix d d ℝ} (hWs : W.IsSymm)
     (hM_le : ∀ k : ℕ, ∫ ω, (posPart (X ω)) ^ (k + 3) ∂μ ≤
       (((k + 3).factorial / 2 : ℝ) * c ^ (k + 1)) • W) :
     (∑' k : ℕ, (t ^ (k + 3) / ((k + 3).factorial : ℝ)) •
@@ -714,7 +820,7 @@ private lemma tsum_posPart_le_of_le {X : Ω → Matrix d d ℝ} (hXm : AEMeasura
     refine Summable.of_norm_bounded (g := fun k : ℕ ↦
       (t ^ 2 / 2) * (c * t) ^ (k + 1) * ‖W‖) (hgeom_sum.mul_right ‖W‖) fun k ↦ ?_
     have hMpsd : (∫ ω, (posPart (X ω)) ^ (k + 3) ∂μ).PosSemidef :=
-      posSemidef_integral_mc2 (integrable_posPart_pow hXm hXs hXb (k + 3))
+      posSemidef_integral_mc2 (hXmom_int (k + 3) (by omega))
         (Filter.Eventually.of_forall fun ω ↦ (posPart_posSemidef (X ω)).pow (k + 3))
     have hMnorm : ‖∫ ω, (posPart (X ω)) ^ (k + 3) ∂μ‖ ≤
         ((k + 3).factorial / 2 : ℝ) * c ^ (k + 1) * ‖W‖ := by
@@ -752,7 +858,7 @@ private lemma tsum_posPart_le_of_le {X : Ω → Matrix d d ℝ} (hXm : AEMeasura
           (t ^ (k + 3) / ((k + 3).factorial : ℝ)) •
             ∫ ω, (posPart (X ω)) ^ (k + 3) ∂μ).IsSymm := fun k ↦ by
         have hMs : (∫ ω, (posPart (X ω)) ^ (k + 3) ∂μ).IsSymm :=
-          isSymm_integral_mc2 (integrable_posPart_pow hXm hXs hXb (k + 3))
+          isSymm_integral_mc2 (hXmom_int (k + 3) (by omega))
             (Filter.Eventually.of_forall fun ω ↦ by
               rw [Matrix.IsSymm, Matrix.transpose_pow, (posPart_isSymm (X ω)).eq])
         exact (hWs.smul _).sub (hMs.smul _)
@@ -786,13 +892,26 @@ private lemma tsum_posPart_le_of_le {X : Ω → Matrix d d ℝ} (hXm : AEMeasura
 
 variable [IsProbabilityMeasure μ]
 
+omit [IsFiniteMeasure μ] [IsProbabilityMeasure μ] in
+private lemma posSemidef_integral_sq_of_int {X : Ω → Matrix d d ℝ}
+    (hXs : ∀ᵐ ω ∂μ, (X ω).IsSymm) (hXsq_int : Integrable (fun ω ↦ (X ω) ^ 2) μ) :
+    (∫ ω, (X ω) ^ 2 ∂μ).PosSemidef := by
+  refine posSemidef_integral_mc2 hXsq_int ?_
+  filter_upwards [hXs] with ω hω
+  rw [sq]
+  nth_rw 1 [← hω.eq]
+  exact Matrix.posSemidef_conjTranspose_mul_self (X ω)
+
 /-- **Matrix Bernstein MGF Lemma (`lma:bernstein`, `concentration.tex:383-393`, scalar-variance
 form)**: under `∫ X = 0`, `‖∫ X ^ 2‖ ≤ σ_sq`, and
-`‖∫ (posPart X) ^ q‖ ≤ (q! / 2) * σ_sq * c ^ (q - 2)` for `q ≥ 3`, for every `0 < t < 1 / c`,
+`‖∫ (posPart X) ^ q‖ ≤ (q! / 2) * σ_sq * c ^ (q - 2)` for `q ≥ 3` (with integrability of `X ^ 2`
+and `(posPart X) ^ q`), for every `0 < t < 1 / c`,
 `∫ exp (t • X) ≤ exp (((t ^ 2 / 2) / (1 - c * t) * σ_sq) • 1)`. -/
 theorem bernstein_mgf_bound {X : Ω → Matrix d d ℝ} (hXm : AEMeasurable X μ)
     (hXs : ∀ᵐ ω ∂μ, (X ω).IsSymm) (hXmean : ∫ ω, X ω ∂μ = 0)
-    {B σ_sq c : ℝ} (hσ : 0 < σ_sq) (hc : 0 < c) (hXb : ∀ᵐ ω ∂μ, ‖X ω‖ ≤ B)
+    {σ_sq c : ℝ} (hσ : 0 < σ_sq) (hc : 0 < c)
+    (hXsq_int : Integrable (fun ω ↦ (X ω) ^ 2) μ)
+    (hXmom_int : ∀ q ≥ 3, Integrable (fun ω ↦ (posPart (X ω)) ^ q) μ)
     (hXvar : ‖∫ ω, (X ω) ^ 2 ∂μ‖ ≤ σ_sq)
     (hXmom : ∀ q ≥ 3, ‖∫ ω, (posPart (X ω)) ^ q ∂μ‖ ≤ (q.factorial / 2 : ℝ) * σ_sq * c ^ (q - 2))
     {t : ℝ} (ht0 : 0 < t) (hct : t < 1 / c) :
@@ -801,11 +920,12 @@ theorem bernstein_mgf_bound {X : Ω → Matrix d d ℝ} (hXm : AEMeasurable X μ
   have hct1 : c * t < 1 := by rw [mul_comm]; exact (lt_div_iff₀ hc).mp hct
   have h1ct : 0 < 1 - c * t := sub_pos.mpr hct1
   have h1tc : 1 - t * c ≠ 0 := by linarith
-  have hbase := integral_exp_smul_le_posPart_tsum hXm hXs hXmean hXb ht0.le
+  have hbase := integral_exp_smul_le_posPart_tsum hXm hXs hXmean hXsq_int hXmom_int
+    hc ht0 hct hXmom
   have hM_le (k : ℕ) : ∫ ω, (posPart (X ω)) ^ (k + 3) ∂μ ≤
       (((k + 3).factorial / 2 : ℝ) * c ^ (k + 1)) • (σ_sq • (1 : Matrix d d ℝ)) := by
     have hMpsd : (∫ ω, (posPart (X ω)) ^ (k + 3) ∂μ).PosSemidef :=
-      posSemidef_integral_mc2 (integrable_posPart_pow hXm hXs hXb (k + 3))
+      posSemidef_integral_mc2 (hXmom_int (k + 3) (by omega))
         (Filter.Eventually.of_forall fun ω ↦ (posPart_posSemidef (X ω)).pow (k + 3))
     have hMs : (∫ ω, (posPart (X ω)) ^ (k + 3) ∂μ).IsSymm :=
       Matrix.isHermitian_iff_isSymm.mp hMpsd.isHermitian
@@ -820,9 +940,9 @@ theorem bernstein_mgf_bound {X : Ω → Matrix d d ℝ} (hXm : AEMeasurable X μ
     · have : IsEmpty d := not_nonempty_iff.mp hd
       rw [Subsingleton.elim (∫ ω, (posPart (X ω)) ^ (k + 3) ∂μ) 0,
         Subsingleton.elim (_ • (1 : Matrix d d ℝ)) 0]
-  have htsum_le := tsum_posPart_le_of_le hXm hXs hc ht0 hct hXb (Matrix.isSymm_one.smul σ_sq) hM_le
+  have htsum_le := tsum_posPart_le_of_le hXmom_int hc ht0 hct (Matrix.isSymm_one.smul σ_sq) hM_le
   have hvar_le : (t ^ 2 / 2) • ∫ ω, (X ω) ^ 2 ∂μ ≤ ((t ^ 2 / 2) * σ_sq) • (1 : Matrix d d ℝ) := by
-    have hVpsd : (∫ ω, (X ω) ^ 2 ∂μ).PosSemidef := Matrix.posSemidef_integral_sq hXm hXs hXb
+    have hVpsd : (∫ ω, (X ω) ^ 2 ∂μ).PosSemidef := posSemidef_integral_sq_of_int hXs hXsq_int
     have hVs : (∫ ω, (X ω) ^ 2 ∂μ).IsSymm := Matrix.isHermitian_iff_isSymm.mp hVpsd.isHermitian
     have hV1 : ∫ ω, (X ω) ^ 2 ∂μ ≤ σ_sq • (1 : Matrix d d ℝ) := by
       by_cases hd : Nonempty d
@@ -851,11 +971,14 @@ theorem bernstein_mgf_bound {X : Ω → Matrix d d ℝ} (hXm : AEMeasurable X μ
   exact (hbase.trans hsum_all).trans (Matrix.one_add_le_exp_of_isHermitian h1_herm)
 
 /-- **Matrix Bernstein MGF Lemma (`lma:bernstein`, Loewner-variance form)**: if `∫ X = 0` and
-`∫ (posPart X) ^ q ≤ ((q! / 2) * c ^ (q - 2)) • ∫ X ^ 2` for every `q ≥ 3`, then for
-`0 < t < 1 / c`, `∫ exp (t • X) ≤ exp (((t ^ 2 / 2) / (1 - c * t)) • ∫ X ^ 2)`. -/
+`∫ (posPart X) ^ q ≤ ((q! / 2) * c ^ (q - 2)) • ∫ X ^ 2` for every `q ≥ 3` (with integrability
+of `X ^ 2` and `(posPart X) ^ q`), then for `0 < t < 1 / c`,
+`∫ exp (t • X) ≤ exp (((t ^ 2 / 2) / (1 - c * t)) • ∫ X ^ 2)`. -/
 theorem bernstein_mgf_bound_loewner {X : Ω → Matrix d d ℝ} (hXm : AEMeasurable X μ)
     (hXs : ∀ᵐ ω ∂μ, (X ω).IsSymm) (hXmean : ∫ ω, X ω ∂μ = 0)
-    {B c : ℝ} (hc : 0 < c) (hXb : ∀ᵐ ω ∂μ, ‖X ω‖ ≤ B)
+    {c : ℝ} (hc : 0 < c)
+    (hXsq_int : Integrable (fun ω ↦ (X ω) ^ 2) μ)
+    (hXmom_int : ∀ q ≥ 3, Integrable (fun ω ↦ (posPart (X ω)) ^ q) μ)
     (hXmom : ∀ q ≥ 3, ∫ ω, (posPart (X ω)) ^ q ∂μ ≤
       ((q.factorial / 2 : ℝ) * c ^ (q - 2)) • ∫ ω, (X ω) ^ 2 ∂μ)
     {t : ℝ} (ht0 : 0 < t) (hct : t < 1 / c) :
@@ -864,11 +987,34 @@ theorem bernstein_mgf_bound_loewner {X : Ω → Matrix d d ℝ} (hXm : AEMeasura
   have hct1 : c * t < 1 := by rw [mul_comm]; exact (lt_div_iff₀ hc).mp hct
   have h1ct : 0 < 1 - c * t := sub_pos.mpr hct1
   have h1tc : 1 - t * c ≠ 0 := by linarith
-  have hbase := integral_exp_smul_le_posPart_tsum hXm hXs hXmean hXb ht0.le
   set V : Matrix d d ℝ := ∫ ω, (X ω) ^ 2 ∂μ
-  have hVpsd : V.PosSemidef := Matrix.posSemidef_integral_sq hXm hXs hXb
+  have hVpsd : V.PosSemidef := posSemidef_integral_sq_of_int hXs hXsq_int
   have hVs : V.IsSymm := Matrix.isHermitian_iff_isSymm.mp hVpsd.isHermitian
-  have htsum_le := tsum_posPart_le_of_le hXm hXs hc ht0 hct hXb hVs fun k ↦ by
+  have hXmom_norm : ∀ q ≥ 3,
+      ‖∫ ω, (posPart (X ω)) ^ q ∂μ‖ ≤ (q.factorial / 2 : ℝ) * ‖V‖ * c ^ (q - 2) := by
+    intro q hq
+    have hMpsd : (∫ ω, (posPart (X ω)) ^ q ∂μ).PosSemidef :=
+      posSemidef_integral_mc2 (hXmom_int q hq)
+        (Filter.Eventually.of_forall fun ω ↦ (posPart_posSemidef (X ω)).pow q)
+    by_cases hd : Nonempty d
+    · rw [← hMpsd.lambdaMax_eq_norm]
+      have hle' : ∫ ω, (posPart (X ω)) ^ q ∂μ ≤
+          ((q.factorial / 2 : ℝ) * ‖V‖ * c ^ (q - 2)) • (1 : Matrix d d ℝ) := by
+        refine (hXmom q hq).trans ?_
+        rw [show ((q.factorial / 2 : ℝ) * ‖V‖ * c ^ (q - 2)) =
+            ((q.factorial / 2 : ℝ) * c ^ (q - 2)) * ‖V‖ by ring, Matrix.le_iff]
+        nth_rw 1 [mul_smul]
+        rw [← smul_sub]
+        have hV1 : V ≤ ‖V‖ • (1 : Matrix d d ℝ) :=
+          (hVs.lambdaMax_le_iff_le_smul_one ‖V‖).mp hVs.lambdaMax_le_norm
+        exact (Matrix.le_iff.mp hV1).smul (by positivity)
+      exact (hMpsd.isHermitian.isSymm.lambdaMax_le_iff_le_smul_one _).mpr hle'
+    · have : IsEmpty d := not_nonempty_iff.mp hd
+      rw [Subsingleton.elim (∫ ω, (posPart (X ω)) ^ q ∂μ) 0, norm_zero]
+      positivity
+  have hbase := integral_exp_smul_le_posPart_tsum hXm hXs hXmean hXsq_int hXmom_int
+    hc ht0 hct hXmom_norm
+  have htsum_le := tsum_posPart_le_of_le hXmom_int hc ht0 hct hVs fun k ↦ by
     have hle := hXmom (k + 3) (by omega)
     have hsub3 : k + 3 - 2 = k + 1 := by omega
     rwa [hsub3] at hle
@@ -1053,25 +1199,37 @@ section BernsteinTail
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
 
+private lemma integrable_exp_smul_of_moments_mc2
+    {X : Ω → Matrix d d ℝ} (hXm : AEMeasurable X μ) (hXs : ∀ᵐ ω ∂μ, (X ω).IsSymm)
+    (hXsq_int : Integrable (fun ω ↦ (X ω) ^ 2) μ)
+    (hXmom_int : ∀ q ≥ 3, Integrable (fun ω ↦ (posPart (X ω)) ^ q) μ)
+    {σ_sq c t : ℝ} (hc : 0 < c) (ht0 : 0 < t) (hct : t < 1 / c)
+    (hXmom : ∀ q ≥ 3, ‖∫ ω, (posPart (X ω)) ^ q ∂μ‖ ≤ (q.factorial / 2 : ℝ) * σ_sq * c ^ (q - 2)) :
+    Integrable (fun ω ↦ exp (t • X ω)) μ :=
+  (posPart_tsum_props_mc2 hXm hXs hXsq_int hXmom_int hc ht0 hct hXmom).2.2
+
 /-- **Matrix Bernstein one-sided upper-tail bound (`thm:bernstein`, `concentration.tex:368-379`)**:
 for independent centered symmetric random matrices `X : Fin n → Ω → Matrix d d ℝ` with
-`‖X i ω‖ ≤ B` a.e., `‖∫ (X i) ^ 2‖ ≤ σ_sq` (`σ_sq > 0`), and
-`‖∫ (posPart (X i)) ^ q‖ ≤ (q! / 2) * σ_sq * c ^ (q - 2)` for `q ≥ 3` (`c > 0`), for every `t > 0`,
-`μ.real {ω | √(2 * n * σ_sq * t) + 2 * c * t ≤ (∑ i, X i ω).lambdaMax} ≤ card d * exp (-t)`. -/
+`‖∫ (X i) ^ 2‖ ≤ σ_sq` (`σ_sq > 0`),
+`‖∫ (posPart (X i)) ^ q‖ ≤ (q! / 2) * σ_sq * c ^ (q - 2)` for `q ≥ 3` (`c > 0`), and
+integrability of `(X i) ^ 2` and `(posPart (X i)) ^ q` (`q ≥ 3`), for every `t > 0`,
+`μ.real {ω | √(2 * n * σ_sq * t) + c * t ≤ (∑ i, X i ω).lambdaMax} ≤ card d * exp (-t)`. -/
 theorem bernstein_matrix_lambdaMax [Nonempty d] {n : ℕ} {X : Fin n → Ω → Matrix d d ℝ}
     (hX_ind : iIndepFun X μ) (hX_meas : ∀ i, AEMeasurable (X i) μ)
     (hX_symm : ∀ i, ∀ᵐ ω ∂μ, (X i ω).IsSymm) (hX_mean : ∀ i, ∫ ω, X i ω ∂μ = 0)
-    {B σ_sq c : ℝ} (hσ : 0 < σ_sq) (hc : 0 < c) (hX_bdd : ∀ i, ∀ᵐ ω ∂μ, ‖X i ω‖ ≤ B)
+    {σ_sq c : ℝ} (hσ : 0 < σ_sq) (hc : 0 < c)
+    (hX_sq_int : ∀ i, Integrable (fun ω ↦ (X i ω) ^ 2) μ)
+    (hX_mom_int : ∀ i, ∀ q ≥ 3, Integrable (fun ω ↦ (posPart (X i ω)) ^ q) μ)
     (hX_var : ∀ i, ‖∫ ω, (X i ω) ^ 2 ∂μ‖ ≤ σ_sq)
     (hX_mom : ∀ i, ∀ q ≥ 3,
       ‖∫ ω, (posPart (X i ω)) ^ q ∂μ‖ ≤ (q.factorial / 2 : ℝ) * σ_sq * c ^ (q - 2))
     {t : ℝ} (ht : 0 < t) :
-    μ.real {ω | Real.sqrt (2 * (n : ℝ) * σ_sq * t) + 2 * c * t ≤
+    μ.real {ω | Real.sqrt (2 * (n : ℝ) * σ_sq * t) + c * t ≤
         (∑ i, X i ω).lambdaMax} ≤
       (Fintype.card d : ℝ) * Real.exp (-t) := by
   let _ : NormedAlgebra ℝ (Matrix d d ℝ) := Matrix.l2OpNormedAlgebraReal
   rcases Nat.eq_zero_or_pos n with rfl | hn
-  · have hemp : {ω | Real.sqrt (2 * (0 : ℕ) * σ_sq * t) + 2 * c * t ≤
+  · have hemp : {ω | Real.sqrt (2 * (0 : ℕ) * σ_sq * t) + c * t ≤
         (∑ i : Fin 0, X i ω).lambdaMax} = ∅ := by
       ext ω
       simp only [Nat.cast_zero, mul_zero, zero_mul, Real.sqrt_zero, zero_add,
@@ -1080,35 +1238,35 @@ theorem bernstein_matrix_lambdaMax [Nonempty d] {n : ℕ} {X : Fin n → Ω → 
       positivity
     rw [hemp, measureReal_empty]
     positivity
-  · set u : ℝ := Real.sqrt (2 * (n : ℝ) * σ_sq * t) + 2 * c * t
+  · set s : ℝ := Real.sqrt (2 * (n : ℝ) * σ_sq * t)
     have hn_pos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr hn
-    have hu : 0 < u := by positivity
-    set denom : ℝ := (n : ℝ) * σ_sq + c * u
+    have hs_pos : 0 < s := Real.sqrt_pos.mpr (by positivity)
+    have hs_sq : s ^ 2 = 2 * (n : ℝ) * σ_sq * t := Real.sq_sqrt (by positivity)
+    set u : ℝ := s + c * t
+    set denom : ℝ := (n : ℝ) * σ_sq + c * s
     have hdenom : 0 < denom := by positivity
-    set η : ℝ := u / denom
-    have hη0 : 0 < η := div_pos hu hdenom
+    set η : ℝ := s / denom
+    have hη0 : 0 < η := div_pos hs_pos hdenom
     have hcη_lt : c * η < 1 := by
-      rw [show c * η = c * u / denom by simp only [η]; ring, div_lt_iff₀ hdenom]
+      rw [show c * η = c * s / denom by simp only [η]; ring, div_lt_iff₀ hdenom]
       simp only [denom]
       linarith [mul_pos hn_pos hσ]
     have hη_lt : η < 1 / c := by
       rw [lt_div_iff₀ hc, mul_comm]
       exact hcη_lt
-    have hmaster := master_bound_lambdaMax_of_pos hX_ind hX_meas (s := Finset.univ)
-      (fun i _ ↦ hX_symm i) (fun i _ ↦ hX_bdd i) u hη0
+    have hexp_int (i : Fin n) : Integrable (fun ω ↦ exp (η • X i ω)) μ :=
+      integrable_exp_smul_of_moments_mc2 (hX_meas i) (hX_symm i) (hX_sq_int i)
+        (hX_mom_int i) hc hη0 hη_lt (hX_mom i)
+    have hmaster := master_bound_lambdaMax_of_pos_of_integrable hX_ind hX_meas (s := Finset.univ)
+      (fun i _ ↦ hX_symm i) hη0 (fun i _ ↦ hexp_int i) u
     have hlog_le (i : Fin n) :
         cfc Real.log (∫ ω, exp (η • X i ω) ∂μ) ≤
           (((η ^ 2 / 2) / (1 - c * η)) * σ_sq) • (1 : Matrix d d ℝ) := by
-      have hmgf := bernstein_mgf_bound (hX_meas i) (hX_symm i) (hX_mean i) hσ hc (hX_bdd i)
-        (hX_var i) (hX_mom i) hη0 hη_lt
-      have hηm : AEMeasurable (fun ω ↦ η • X i ω) μ := (hX_meas i).const_smul η
+      have hmgf := bernstein_mgf_bound (hX_meas i) (hX_symm i) (hX_mean i) hσ hc
+        (hX_sq_int i) (hX_mom_int i) (hX_var i) (hX_mom i) hη0 hη_lt
       have hηs : ∀ᵐ ω ∂μ, (η • X i ω).IsSymm := by
         filter_upwards [hX_symm i] with ω hω; exact hω.smul η
-      have hηb : ∀ᵐ ω ∂μ, ‖η • X i ω‖ ≤ η * B := by
-        filter_upwards [hX_bdd i] with ω hω
-        rw [norm_smul, Real.norm_of_nonneg hη0.le]
-        exact mul_le_mul_of_nonneg_left hω hη0.le
-      have hpd := Matrix.posDef_integral_exp_real hηm hηs hηb
+      have hpd := posDef_integral_exp_of_integrable hηs (hexp_int i)
       have h1h : ((((η ^ 2 / 2) / (1 - c * η)) * σ_sq) • (1 : Matrix d d ℝ)).IsHermitian :=
         Matrix.isHermitian_iff_isSymm.mpr (Matrix.isSymm_one.smul _)
       exact (log_mono_of_posDef_le hpd hmgf).trans_eq h1h.cfc_log_exp
@@ -1127,28 +1285,23 @@ theorem bernstein_matrix_lambdaMax [Nonempty d] {n : ℕ} {X : Fin n → Ω → 
     have htr : (exp (∑ i : Fin n, cfc Real.log (∫ ω, exp (η • X i ω) ∂μ))).trace ≤
         (Fintype.card d : ℝ) * Real.exp ((n : ℝ) * (((η ^ 2 / 2) / (1 - c * η)) * σ_sq)) :=
       (trace_exp_le_of_le hsum_s hsum_le).trans_eq (trace_exp_smul_one_eq_mc2 _)
-    have hexp_eq : -η * u + (n : ℝ) * (((η ^ 2 / 2) / (1 - c * η)) * σ_sq) =
-        -(u ^ 2 / 2) / denom := by
+    have hexp_eq : -η * u + (n : ℝ) * (((η ^ 2 / 2) / (1 - c * η)) * σ_sq) = -t := by
       have h1sub : 1 - c * η = ((n : ℝ) * σ_sq) / denom := by
         simp only [η, denom]; field_simp [hdenom.ne']; ring
       rw [h1sub]
-      simp only [η, denom]
-      field_simp [hdenom.ne', hn_pos.ne', hσ.ne']
-      ring
-    have hu_bound : t ≤ (u ^ 2 / 2) / denom := by
-      rw [le_div_iff₀ hdenom]
-      set s : ℝ := Real.sqrt (2 * (n : ℝ) * σ_sq * t)
-      have hs_sq : s ^ 2 = 2 * (n : ℝ) * σ_sq * t := Real.sq_sqrt (by positivity)
-      have hs_nn : 0 ≤ s := Real.sqrt_nonneg _
-      have hu_eq : u = s + 2 * c * t := rfl
-      have hdiff : (s + 2 * c * t) ^ 2 / 2 - t * ((n : ℝ) * σ_sq + c * (s + 2 * c * t)) =
-          s * c * t := by
-        calc (s + 2 * c * t) ^ 2 / 2 - t * ((n : ℝ) * σ_sq + c * (s + 2 * c * t))
-            = (s ^ 2 - 2 * (n : ℝ) * σ_sq * t) / 2 + s * c * t := by ring
-          _ = s * c * t := by rw [hs_sq]; field_simp; ring
-      have hnn : 0 ≤ s * c * t := by positivity
-      simp only [denom, hu_eq]
-      linarith
+      simp only [η, u]
+      have h2 : (n : ℝ) * (((s / denom) ^ 2 / 2) / (((n : ℝ) * σ_sq) / denom) * σ_sq) =
+          s ^ 2 / (2 * denom) := by
+        field_simp [hdenom.ne', hn_pos.ne', hσ.ne']
+      rw [h2]
+      calc -(s / denom) * (s + c * t) + s ^ 2 / (2 * denom)
+          = (-2 * (s * (s + c * t)) + s ^ 2) / (2 * denom) := by
+            field_simp [hdenom.ne']
+        _ = (-(s ^ 2) - 2 * c * s * t) / (2 * denom) := by
+            rw [show -2 * (s * (s + c * t)) + s ^ 2 = -(s ^ 2) - 2 * c * s * t by ring]
+        _ = (-(2 * (n : ℝ) * σ_sq * t) - 2 * c * s * t) / (2 * denom) := by rw [hs_sq]
+        _ = (-t * (2 * denom)) / (2 * denom) := by simp only [denom]; ring
+        _ = -t := by field_simp [hdenom.ne']
     calc μ.real {ω | u ≤ (∑ i, X i ω).lambdaMax}
         ≤ Real.exp (-η * u) *
             (exp (∑ i : Fin n, cfc Real.log (∫ ω, exp (η • X i ω) ∂μ))).trace := hmaster
@@ -1162,31 +1315,32 @@ theorem bernstein_matrix_lambdaMax [Nonempty d] {n : ℕ} {X : Fin n → Ω → 
       _ = (Fintype.card d : ℝ) *
             Real.exp (-η * u + (n : ℝ) * (((η ^ 2 / 2) / (1 - c * η)) * σ_sq)) := by
           rw [← Real.exp_add]
-      _ = (Fintype.card d : ℝ) * Real.exp (-(u ^ 2 / 2) / denom) := by rw [hexp_eq]
-      _ ≤ (Fintype.card d : ℝ) * Real.exp (-t) := by
-          refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) (Nat.cast_nonneg _)
-          rw [neg_div]
-          exact neg_le_neg hu_bound
+      _ = (Fintype.card d : ℝ) * Real.exp (-t) := by rw [hexp_eq]
 
 /-- **Matrix Bernstein two-sided norm bound (`thm:bernstein`, repaired with prefactor `2 * d`
-and threshold `√(2 n σ² t) + 2 c t`)**: for independent centered symmetric random matrices
-`X : Fin n → Ω → Matrix d d ℝ` with `‖X i ω‖ ≤ B` a.e., `‖∫ (X i) ^ 2‖ ≤ σ_sq` (`σ_sq > 0`),
-and `‖∫ (posPart (X i)) ^ q‖ ≤ (q! / 2) * σ_sq * c ^ (q - 2)` and
-`‖∫ (posPart (-X i)) ^ q‖ ≤ (q! / 2) * σ_sq * c ^ (q - 2)` for `q ≥ 3` (`c > 0`), for every `t > 0`,
-`μ.real {ω | √(2 * n * σ_sq * t) + 2 * c * t ≤ ‖∑ i, X i ω‖} ≤ 2 * card d * exp (-t)`. -/
+and sharp threshold `√(2 n σ² t) + c t`)**: for independent centered symmetric random matrices
+`X : Fin n → Ω → Matrix d d ℝ` with `‖∫ (X i) ^ 2‖ ≤ σ_sq` (`σ_sq > 0`),
+`‖∫ (posPart (X i)) ^ q‖ ≤ (q! / 2) * σ_sq * c ^ (q - 2)` and
+`‖∫ (posPart (-X i)) ^ q‖ ≤ (q! / 2) * σ_sq * c ^ (q - 2)` for `q ≥ 3` (`c > 0`), and
+integrability of `(X i) ^ 2`, `(posPart (X i)) ^ q`, and `(posPart (-X i)) ^ q` (`q ≥ 3`),
+for every `t > 0`,
+`μ.real {ω | √(2 * n * σ_sq * t) + c * t ≤ ‖∑ i, X i ω‖} ≤ 2 * card d * exp (-t)`. -/
 theorem bernstein_matrix_norm [Nonempty d] {n : ℕ} {X : Fin n → Ω → Matrix d d ℝ}
     (hX_ind : iIndepFun X μ) (hX_meas : ∀ i, AEMeasurable (X i) μ)
     (hX_symm : ∀ i, ∀ᵐ ω ∂μ, (X i ω).IsSymm) (hX_mean : ∀ i, ∫ ω, X i ω ∂μ = 0)
-    {B σ_sq c : ℝ} (hσ : 0 < σ_sq) (hc : 0 < c) (hX_bdd : ∀ i, ∀ᵐ ω ∂μ, ‖X i ω‖ ≤ B)
+    {σ_sq c : ℝ} (hσ : 0 < σ_sq) (hc : 0 < c)
+    (hX_sq_int : ∀ i, Integrable (fun ω ↦ (X i ω) ^ 2) μ)
+    (hX_mom_pos_int : ∀ i, ∀ q ≥ 3, Integrable (fun ω ↦ (posPart (X i ω)) ^ q) μ)
+    (hX_mom_neg_int : ∀ i, ∀ q ≥ 3, Integrable (fun ω ↦ (posPart (-X i ω)) ^ q) μ)
     (hX_var : ∀ i, ‖∫ ω, (X i ω) ^ 2 ∂μ‖ ≤ σ_sq)
     (hX_mom_pos : ∀ i, ∀ q ≥ 3,
       ‖∫ ω, (posPart (X i ω)) ^ q ∂μ‖ ≤ (q.factorial / 2 : ℝ) * σ_sq * c ^ (q - 2))
     (hX_mom_neg : ∀ i, ∀ q ≥ 3,
       ‖∫ ω, (posPart (-X i ω)) ^ q ∂μ‖ ≤ (q.factorial / 2 : ℝ) * σ_sq * c ^ (q - 2))
     {t : ℝ} (ht : 0 < t) :
-    μ.real {ω | Real.sqrt (2 * (n : ℝ) * σ_sq * t) + 2 * c * t ≤ ‖∑ i, X i ω‖} ≤
+    μ.real {ω | Real.sqrt (2 * (n : ℝ) * σ_sq * t) + c * t ≤ ‖∑ i, X i ω‖} ≤
       2 * (Fintype.card d : ℝ) * Real.exp (-t) := by
-  set u : ℝ := Real.sqrt (2 * (n : ℝ) * σ_sq * t) + 2 * c * t
+  set u : ℝ := Real.sqrt (2 * (n : ℝ) * σ_sq * t) + c * t
   have hS_symm : ∀ᵐ ω ∂μ, (∑ i, X i ω).IsSymm := by
     filter_upwards [(ae_ball_iff (Finset.univ : Finset (Fin n)).countable_toSet).mpr
       fun i _ ↦ hX_symm i] with ω hω
@@ -1206,14 +1360,15 @@ theorem bernstein_matrix_norm [Nonempty d] {n : ℕ} {X : Fin n → Ω → Matri
       μ.real {ω | u ≤ (∑ i, X i ω).lambdaMax} + μ.real {ω | u ≤ (∑ i, -X i ω).lambdaMax} :=
     (measureReal_mono hsub).trans ((measureReal_union_le _ _).trans
       ((by rw [hnull, add_zero] : _ = _).trans_le (measureReal_union_le _ _)))
-  have hpos := bernstein_matrix_lambdaMax hX_ind hX_meas hX_symm hX_mean hσ hc hX_bdd
-    hX_var hX_mom_pos ht
+  have hpos := bernstein_matrix_lambdaMax hX_ind hX_meas hX_symm hX_mean hσ hc
+    hX_sq_int hX_mom_pos_int hX_var hX_mom_pos ht
   have hneg := bernstein_matrix_lambdaMax (X := fun i ω ↦ -X i ω)
     (hX_ind.comp (fun _ A ↦ -A) (fun _ ↦ measurable_neg)) (fun i ↦ (hX_meas i).neg)
     (fun i ↦ by filter_upwards [hX_symm i] with ω hω; exact hω.neg)
     (fun i ↦ by rw [integral_neg, hX_mean i, neg_zero])
     hσ hc
-    (fun i ↦ by filter_upwards [hX_bdd i] with ω hω; simpa only [norm_neg] using hω)
+    (fun i ↦ by simpa only [neg_sq] using hX_sq_int i)
+    hX_mom_neg_int
     (fun i ↦ by simpa only [neg_sq] using hX_var i)
     hX_mom_neg ht
   linarith

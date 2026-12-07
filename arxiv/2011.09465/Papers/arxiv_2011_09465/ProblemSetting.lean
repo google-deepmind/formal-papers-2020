@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shintaro Fukushima, Kenji Yamanishi,
-   "Detecting Hierarchical Changes in Latent Variable Models", arXiv:2011.09465 (v1),
+   "Detecting Hierarchical Changes in Latent Variable Models", arXiv:2011.09465 (v3),
    https://arxiv.org/abs/2011.09465. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ public import PaperLib.Probability.ProbabilityMassFunction.Basic
 # Problem Setting, Prefix Code-Lengths, and MDL Change Statistics
 
 This module formalizes Section 2 and Section 3.1 of Shintaro Fukushima and Kenji Yamanishi,
-*Detecting Hierarchical Changes in Latent Variable Models* (`arXiv:2011.09465v1`), in Lean with
+*Detecting Hierarchical Changes in Latent Variable Models* (`arXiv:2011.09465v3`), in Lean with
 standard axioms:
 
 1. **Section 2 (`2_Problem_Setting.tex`)**:

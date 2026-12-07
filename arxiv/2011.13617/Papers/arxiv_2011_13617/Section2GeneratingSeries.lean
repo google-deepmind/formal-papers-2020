@@ -24,7 +24,7 @@ import Mathlib.NumberTheory.ZetaValues
 This module completes the formalization of the level-set natural densities $d_k$ and the
 three-way generating-function identity Eq. (7) (`main.tex:113-119`, Eqs. (7)–(9)) in the proof of
 Theorem 3 of Dmitry I. Khomovsky, *On natural densities of sets of some type integers*
-(`arXiv:2011.13617v1`):
+(`arXiv:2011.13617v2`):
 
 - `Papers.arxiv_2011_13617.exponentSetLevelDensity`: the natural asymptotic density $d_k$ of the
   level set $\{y \ge 1 \mid g(y) = k\}$ for $g = \text{exponentSum } (\text{exponentIndicator } I)$

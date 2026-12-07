@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Papers/arxiv_2012_11054"
-  description: "Lean 4 formalization of 'Invariant Conformal Killing-Yano 2-forms on five dimensional Lie Groups' (arXiv:2012.11054v1) in PaperLib."
+  description: "Lean 4 formalization of 'Invariant Conformal Killing-Yano 2-forms on five dimensional Lie Groups' (arXiv:2012.11054v2) in PaperLib."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2012.11054"
     source_category: "arxiv"
     arxiv: "2012.11054"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     language: "en"
 
 classification:

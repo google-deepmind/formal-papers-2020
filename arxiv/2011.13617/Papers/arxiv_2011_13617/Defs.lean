@@ -26,7 +26,7 @@ import Mathlib.Data.Nat.Factorization.PrimePow
 
 This module formalizes the core arithmetic functions, counting functions, interval-exponent
 structures, and Dirichlet generating series from Dmitry I. Khomovsky,
-*On natural densities of sets of some type integers* (`arXiv:2011.13617v1`).
+*On natural densities of sets of some type integers* (`arXiv:2011.13617v2`).
 
 ## Main declarations
 

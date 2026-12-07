@@ -20,7 +20,7 @@ import Mathlib.Analysis.SpecificLimits.Normed
 This module formalizes the infinite-horizon $\alpha$-discounted cost MDP for two-rate status
 updating, proving Proposition 1 (`DISC_EXIST`), Lemma 5 (`mono`), and Lemma 2 (`THRESHOLD`) of
 Guidan Yao, Ahmed M. Bedewy, and Ness B. Shroff, *"Battle between Rate and Error in Minimizing Age
-of Information"* (`arXiv:2012.09351v1`).
+of Information"* (`arXiv:2012.09351v2`).
 
 ## Main declarations
 

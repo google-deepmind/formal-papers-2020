@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Toufik Mansour, Reza Rastegar, "Fixed
-   points of a random restricted growth sequence", arXiv:2012.06891v1,
+   points of a random restricted growth sequence", arXiv:2012.06891v2,
    https://arxiv.org/abs/2012.06891. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2012_06891.Basic
 
 This module formalizes the combinatorial word decomposition of $\mathcal{R}_{n,k}$ according to
 the fixed-point count $\mathcal{F}_\pi = i$ ($1 \le i \le k$) from Section 2 of Toufik Mansour and
-Reza Rastegar, *Fixed points of a random restricted growth sequence* (`arXiv:2012.06891v1`),
+Reza Rastegar, *Fixed points of a random restricted growth sequence* (`arXiv:2012.06891v2`),
 together with the diagonal and block-insertion counting identities needed for the block generating
 functions $Q_k(X; q)$.
 
@@ -39,7 +39,7 @@ functions $Q_k(X; q)$.
 
 ## Source correspondence
 
-Source file: `main.tex` (`arXiv:2012.06891v1`):
+Source file: `main.tex` (`arXiv:2012.06891v2`):
 - Lines 318–326: case decomposition of $\mathcal{R}_{n,k}$ by $\mathcal{F}_\pi = i$, exact
   count $k^{n-k}$ for $\mathcal{F}_\pi = k$, and block-by-block word factorization for
   $1 \le i < k$.

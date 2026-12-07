@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: S. Ashwin Renganathan, Jeffrey Larson,
    Stefan Wild, "Recursive Two-Step Lookahead Expected Payoff for Time-Dependent Bayesian
-   Optimization", arXiv:2006.08037 (v1), https://arxiv.org/abs/2006.08037. Original paper
+   Optimization", arXiv:2006.08037 (v2), https://arxiv.org/abs/2006.08037. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -32,7 +32,7 @@ import TauCeti.Probability.Distributions.Gaussian.Affine
 This module formalizes the Monte Carlo gradient estimator for `twoStepLookaheadPayoff` and its
 unbiasedness, $1/M$ variance decay, and mean squared error convergence from Renganathan, Larson, and
 Wild (*Recursive Two-Step Lookahead Expected Payoff for Time-Dependent Bayesian Optimization*,
-`arXiv:2006.08037v1`, Section 2 Eq. 12, Algorithm 2, and Section 3 Theorem 3.1):
+`arXiv:2006.08037v2`, Section 2 Eq. 12, Algorithm 2, and Section 3 Theorem 3.1):
 
 1. **Monte Carlo gradient and joint value-gradient estimators**:
    * `Papers.arxiv_2006_08037.mcTwoStepLookaheadGrad`: $M$-sample Fréchet gradient average.

@@ -1,5 +1,7 @@
 # Neural Joint Entropy Estimation (`arXiv:2012.11197v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record three literal statement discrepancies identified during formalization of **Yuval Shalev, Amichai Painsky, and Irad Ben-Gal**, *"Neural Joint Entropy Estimation"* (`arXiv:2012.11197v1`, `main.tex`), together with Lean 4 counterexamples satisfying all standing assumptions of the paper (`Papers/arxiv_2012_11197/ErrataCounterexamples.lean`) and sharp amended formulations (`Papers/arxiv_2012_11197/Consistency.lean`).

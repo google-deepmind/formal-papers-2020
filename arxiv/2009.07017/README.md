@@ -1,6 +1,8 @@
-# Formalization of *The Smoluchowski Ensemble: Statistical Mechanics of Aggregation* (`arXiv:2009.07017v1`)
+# Formalization of *The Smoluchowski Ensemble: Statistical Mechanics of Aggregation* (`arXiv:2009.07017v2`)
 
-This directory contains a `sorry`-free Lean 4 formalization of Chapters 2–7 and Appendices A.1–A.3 of Themis Matsoukas, *The Smoluchowski Ensemble: Statistical Mechanics of Aggregation* (`arXiv:2009.07017v1`, *Entropy* 2020, 22(10), 1181), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with formal counterexamples and repairs for ten source discrepancies documented in [Formalization Notes](#formalization-notes).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+This directory contains a `sorry`-free Lean 4 formalization of Chapters 2–7 and Appendices A.1–A.3 of Themis Matsoukas, *The Smoluchowski Ensemble: Statistical Mechanics of Aggregation* (`arXiv:2009.07017v2`, *Entropy* 2020, 22(10), 1181), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with formal counterexamples and repairs for ten source discrepancies documented in [Formalization Notes](#formalization-notes).
 
 ## Module Map
 
@@ -19,26 +21,26 @@ All declarations live inside `namespace Papers.arxiv_2009_07017` across the foll
 
 ## Scope & Notes
 
-- Every mathematical definition, derivation, proposition, and theorem in Chapters 2–7 and Appendices A.1–A.3 of `arXiv:2009.07017v1` is formalized and proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Numerical Monte Carlo trajectory simulations discussed in §6.3 (Eq. (96)), Appendix A.4, and Figs. 2–3, 5–6, and SM1–SM2 are computational illustrations rather than mathematical theorems and are not formalized.
-- Ten typographical or algebraic discrepancies in `arXiv:2009.07017v1` (the sign of $+k\theta$ in the sum-kernel MPD exponential in Eq. (70) and Table 3, the upper product index $M - N + 1$ in the partition function product in Eq. (32), a duplicate $\langle K \rangle_{M,N+1}$ divisor in Eq. (29) and Appendix A.2 factor of $2$ in Eq. (A12), wrong exponents and factorial indices in the quasi-Gibbs product-kernel mean distribution in Eq. (78), $n_k^*/k$ instead of $n_k^*/N$ in the constant-kernel MPD in Eq. (62), the omitted logarithm in $\beta_{\mathrm{const}}$ in Eq. (60), the omitted mass factor $k$ in $\phi_{\mathrm{sol}}$ and $\phi_{\mathrm{gel}}$ in Eq. (89), the omitted $e^x$ factor from Stirling's approximation in the continuous sum- and product-kernel MPDs in Eqs. (71) and (82), treating the rate-weighted parent average as unweighted $\langle n'_k \rangle_{M,N+1}$ in the discrete Smoluchowski evolution in Eqs. (14), (16), and (A5)–(A6) for non-uniform kernels, and omitted logarithms / factor-of-two misplacement in the sum- and product-kernel $\beta$ ratio formulas in Eqs. (68) and (79)) are documented with formal counterexamples and repairs in [Formalization Notes](#formalization-notes).
+- Every mathematical definition, derivation, proposition, and theorem in Chapters 2–7 and Appendices A.1–A.3 of `arXiv:2009.07017v2` is formalized and proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Numerical Monte Carlo trajectory simulations discussed in §6.3 (Eq. (96)), Appendix A.4, and Figs. 2–3, 5–6, and SM1–SM2 are computational illustrations rather than mathematical theorems and are not formalized.
+- Ten typographical or algebraic discrepancies in `arXiv:2009.07017v2` (the sign of $+k\theta$ in the sum-kernel MPD exponential in Eq. (70) and Table 3, the upper product index $M - N + 1$ in the partition function product in Eq. (32), a duplicate $\langle K \rangle_{M,N+1}$ divisor in Eq. (29) and Appendix A.2 factor of $2$ in Eq. (A12), wrong exponents and factorial indices in the quasi-Gibbs product-kernel mean distribution in Eq. (78), $n_k^*/k$ instead of $n_k^*/N$ in the constant-kernel MPD in Eq. (62), the omitted logarithm in $\beta_{\mathrm{const}}$ in Eq. (60), the omitted mass factor $k$ in $\phi_{\mathrm{sol}}$ and $\phi_{\mathrm{gel}}$ in Eq. (89), the omitted $e^x$ factor from Stirling's approximation in the continuous sum- and product-kernel MPDs in Eqs. (71) and (82), treating the rate-weighted parent average as unweighted $\langle n'_k \rangle_{M,N+1}$ in the discrete Smoluchowski evolution in Eqs. (14), (16), and (A5)–(A6) for non-uniform kernels, and omitted logarithms / factor-of-two misplacement in the sum- and product-kernel $\beta$ ratio formulas in Eqs. (68) and (79)) are documented with formal counterexamples and repairs in [Formalization Notes](#formalization-notes).
 
 ## Source & Attribution
 
 - **Title**: *The Smoluchowski Ensemble: Statistical Mechanics of Aggregation*
 - **Author(s)**: Themis Matsoukas
 - **Copyright**: Copyright © 2020 Themis Matsoukas (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2009.07017 (`arXiv:2009.07017v1`); DOI: https://doi.org/10.3390/e22101181; Entropy 2020, 22(10), 1181
+- **Source**: https://arxiv.org/abs/2009.07017 (`arXiv:2009.07017v2`); DOI: https://doi.org/10.3390/e22101181; Entropy 2020, 22(10), 1181
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and the accompanying documentation (including [Formalization Notes](#formalization-notes)) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Formalization Notes
 
-This section records ten typographical or algebraic discrepancies identified in the compiled LaTeX source of Themis Matsoukas, *The Smoluchowski Ensemble: Statistical Mechanics of Aggregation* (`arXiv:2009.07017v1`, *Entropy* 2020, 22(10), 1181), together with their formal counterexamples and repairs in this package. All counterexample and repaired theorems are proved under standard Lean axioms.
+This section records ten typographical or algebraic discrepancies identified in the compiled LaTeX source of Themis Matsoukas, *The Smoluchowski Ensemble: Statistical Mechanics of Aggregation* (`arXiv:2009.07017v2`, *Entropy* 2020, 22(10), 1181), together with their formal counterexamples and repairs in this package. All counterexample and repaired theorems are proved under standard Lean axioms.
 
 ### 1. Sign Error in the Exponential of the Sum-Kernel Most Probable Distribution
 
-- **Location**: `arXiv:2009.07017v1` (`arxiv.tex`), Chapter 5, §5.2 (*Sum Kernel*), Eq. (70) (line 1068) and Table 3 (line 1133).
+- **Location**: `arXiv:2009.07017v2` (`arxiv.tex`), Chapter 5, §5.2 (*Sum Kernel*), Eq. (70) (line 1068) and Table 3 (line 1133).
 - **Statement in source**: The most probable distribution for the sum kernel $K_{i,j} = (i + j) / 2$ is printed with $+k\theta$ in the exponential:
   $$\frac{n_k^*}{N} = \frac{k^{k-1}}{k!} \theta^{k-1} e^{k\theta}, \qquad \theta = 1 - \frac{1}{\bar{x}} \in (0, 1).$$
 - **Discrepancy**: From the multipliers $\beta = \theta - \log \theta$ and $q = \theta$ (Eqs. (68)–(69), lines 1052–1059, and Table 3), the generalized canonical formula $p_k^* = w_k^* e^{-\beta k} / q$ with $w_k^* = k^{k-1}/k!$ evaluates to
@@ -50,7 +52,7 @@ This section records ten typographical or algebraic discrepancies identified in 
 
 ### 2. Upper Product Index in the Microcanonical Partition Function Formula
 
-- **Location**: `arXiv:2009.07017v1` (`arxiv.tex`), Chapter 3, §3.4 (*Propagation Equations*), Eq. (32) (line 597).
+- **Location**: `arXiv:2009.07017v2` (`arxiv.tex`), Chapter 3, §3.4 (*Propagation Equations*), Eq. (32) (line 597).
 - **Statement in source**:
   $$\Omega_{M,N} = \Omega_{M,N}^\circ \prod_{\gamma=0}^{M-N+1} \langle K_{M, M-\gamma} \rangle.$$
 - **Discrepancy**: Solving the one-step recursion $\frac{\Omega_{M,N+1}}{\Omega_{M,N}} = \frac{M-N}{N} \frac{1}{\langle K \rangle_{M,N+1}}$ (Eq. (30), line 572) downward from $N = M$ (generation $0$) to $N = M - g$ (generation $g = M - N$) yields $g = M - N$ factors indexed by $\gamma = 0, 1, \dots, M - N - 1$ (cluster counts $M, M-1, \dots, N+1$). The prose immediately following Eq. (32) (line 601) agrees: *"the product of all mean kernels from generation 0 up to the parent generation $g - 1$"*. With the printed upper limit $M - N + 1$, even at $M = 4, N = 3$—where every index $\gamma \in \{0, 1, 2\}$ keeps the cluster count $4 - \gamma \in \{4, 3, 2\}$ strictly inside the binary-collision domain $N' \ge 2$—the printed product has $3$ factors instead of $1$ and evaluates for `AggKernel.sum` to $3 \cdot (1 \cdot \frac{4}{3} \cdot 2) = 8 \ne 3 = \Omega_{4,3}$.
@@ -60,7 +62,7 @@ This section records ten typographical or algebraic discrepancies identified in 
 
 ### 3. Duplicate Mean-Kernel Factor and Spurious Factor of Two in the Selection Recursion
 
-- **Location**: `arXiv:2009.07017v1` (`arxiv.tex`), Chapter 3, §3.4 (*Propagation Equations*), Eq. (29) (lines 551–560), and Appendix A.2, Eq. (A12) (line 1958).
+- **Location**: `arXiv:2009.07017v2` (`arxiv.tex`), Chapter 3, §3.4 (*Propagation Equations*), Eq. (29) (lines 551–560), and Appendix A.2, Eq. (A12) (line 1958).
 - **Statement in source**:
   - Eq. (29) (lines 551–560) prints $\langle K \rangle_{M,N+1}$ inside both the outer prefactor and the inner summation:
     $$\frac{\Omega_{M,N+1}}{\Omega_{M,N}} = \left(\frac{M-N}{N} \frac{1}{\langle K \rangle_{M,N+1}}\right) \left(\sum_{i=2}^\infty \frac{n_i}{M-N} \sum_{j=1}^{i-1} \frac{K_{i-j,j}}{\langle K \rangle_{M,N+1}} \frac{W(\mathbf{n'})}{W(\mathbf{n})}\right).$$
@@ -73,7 +75,7 @@ This section records ten typographical or algebraic discrepancies identified in 
 
 ### 4. Exponents and Factorial Indices in the Quasi-Gibbs Product-Kernel Mean Distribution
 
-- **Location**: `arXiv:2009.07017v1` (`arxiv.tex`), Chapter 5, §5.3 (*Quasi-Gibbs Kernels -- The Product Kernel*), Eq. (78) (lines 1213–1228).
+- **Location**: `arXiv:2009.07017v2` (`arxiv.tex`), Chapter 5, §5.3 (*Quasi-Gibbs Kernels -- The Product Kernel*), Eq. (78) (lines 1213–1228).
 - **Statement in source**:
   $$\frac{\langle n_k \rangle}{N} = \frac{2^{k-1} k^{k-2}}{k!} \frac{(M-k)^{2(M-N-k+1)} M! (M-N)!}{N M^{2(M-N)} (M-1)! (M-N-k+1)!}.$$
 - **Discrepancy**: Substituting $w_k = \frac{2^{k-1} k^{k-2}}{k!}$ (Eq. (77), line 1204) and $\Omega_{M,N} = \left(N! \frac{M^{M-N}}{M!}\right)^2 \binom{M-1}{N-1}$ (Eq. (76), line 1195) into Eq. (52) ($\frac{\langle n_k \rangle}{N} = w_k \frac{\Omega_{M-k, N-1}}{\Omega_{M,N}}$, line 878) yields
@@ -85,7 +87,7 @@ This section records ten typographical or algebraic discrepancies identified in 
 
 ### 5. Denominator Variable in the Constant-Kernel Most Probable Distribution
 
-- **Location**: `arXiv:2009.07017v1` (`arxiv.tex`), Chapter 5, §5.1 (*Constant Kernel*), Eq. (62) (line 986).
+- **Location**: `arXiv:2009.07017v2` (`arxiv.tex`), Chapter 5, §5.1 (*Constant Kernel*), Eq. (62) (line 986).
 - **Statement in source**:
   $$\frac{n_k^*}{k} = \frac{1}{\bar{x}-1}\left(\frac{\bar{x}}{\bar{x}-1}\right)^{-k}.$$
 - **Discrepancy**: The left-hand side writes $n_k^* / k$ instead of $n_k^* / N$ (compare Eq. (39), line 685, and Table 3, line 1132). Treating $k \cdot (1-\theta)\theta^{k-1}$ as the probability distribution at $\theta = 1/2$ yields total probability $2 \ne 1$.
@@ -95,7 +97,7 @@ This section records ten typographical or algebraic discrepancies identified in 
 
 ### 6. Omitted Logarithm in the Constant-Kernel Multiplier $\beta$
 
-- **Location**: `arXiv:2009.07017v1` (`arxiv.tex`), Chapter 5, §5.1 (*Constant Kernel*), Eq. (60) (lines 971–974).
+- **Location**: `arXiv:2009.07017v2` (`arxiv.tex`), Chapter 5, §5.1 (*Constant Kernel*), Eq. (60) (lines 971–974).
 - **Statement in source**:
   $$\beta = \log \frac{\Omega_{M+1,N}}{\Omega_{M,N}} = \frac{M}{M-N+1} \to \frac{\bar{x}}{\bar{x}-1}.$$
 - **Discrepancy**: The logarithm is omitted in the middle and limiting expressions (using $\theta = 1 - 1/\bar{x}$, the printed limit is $1/\theta$). Table 3 (line 1120) and the power-law specialization $\nu = 0$ in Eq. (86) (line 1352) correctly give $\beta = -\log \theta$. At $\theta = 1/2$, $1/\theta = 2 \ne \log 2 = \beta_{\mathrm{const}}(1/2)$.
@@ -105,7 +107,7 @@ This section records ten typographical or algebraic discrepancies identified in 
 
 ### 7. Missing Cluster-Mass Factor $k$ in the Sol and Gel Mass Fractions
 
-- **Location**: `arXiv:2009.07017v1` (`arxiv.tex`), Chapter 6, §6.2 (*Phase Splitting -- The Sol-Gel Transition*), Eq. (89) (lines 1402–1413).
+- **Location**: `arXiv:2009.07017v2` (`arxiv.tex`), Chapter 6, §6.2 (*Phase Splitting -- The Sol-Gel Transition*), Eq. (89) (lines 1402–1413).
 - **Statement in source**:
   $$\phi_{\mathrm{sol}} = \frac{1}{M}\sum_{\mathbf{n}} P(\mathbf{n}) \sum_{k=1}^{k'} n_k, \qquad \phi_{\mathrm{gel}} = \frac{1}{M}\sum_{\mathbf{n}} P(\mathbf{n}) \sum_{k=k'+1}^{k_{\max}} n_k, \qquad \phi_{\mathrm{sol}} + \phi_{\mathrm{gel}} = 1.$$
 - **Discrepancy**: The inner sums omit the cluster mass factor $k$ inside $\sum_k k n_k$. Without $k$, the sum equals $N / M = 1 / \bar{x}$ rather than $1$; at $M = 3, N = 2$, the unweighted expressions sum to $2/3 \ne 1$.
@@ -115,7 +117,7 @@ This section records ten typographical or algebraic discrepancies identified in 
 
 ### 8. Omitted Exponential Factor $e^x$ in the Continuous Sum- and Product-Kernel MPDs
 
-- **Location**: `arXiv:2009.07017v1` (`arxiv.tex`), Chapter 5, §5.2, Eq. (71) (lines 1076–1080), and §5.3, Eq. (82) (lines 1273–1279).
+- **Location**: `arXiv:2009.07017v2` (`arxiv.tex`), Chapter 5, §5.2, Eq. (71) (lines 1076–1080), and §5.3, Eq. (82) (lines 1273–1279).
 - **Statement in source**:
   $$f_{\mathrm{sum,print}}(x) = \frac{\theta^{x-1}}{\sqrt{2\pi}} \frac{e^{-x\theta}}{x^{3/2}}, \qquad f_{\mathrm{prod,print}}(x) = \frac{2^x e^{-2\theta x} \theta^{x-1}}{\sqrt{8\pi}(1-\theta) x^{5/2}}.$$
 - **Discrepancy**: Stirling's approximation $k! \sim \sqrt{2\pi k}(k/e)^k$ contributes an extra factor of $e^k$ when expanding $1/k!$ in both discrete distributions. Omitting $e^x$ causes $p_k^* / f_{\mathrm{print}}(k) \sim e^k \to +\infty$ as $k \to \infty$. Multiplying each printed formula by $e^x$ gives $f_{\mathrm{sum}}(x) = \frac{\theta^{x-1}}{\sqrt{2\pi}} \frac{e^{x(1-\theta)}}{x^{3/2}}$ and $f_{\mathrm{prod}}(x) = \frac{2^x e^{x(1-2\theta)} \theta^{x-1}}{\sqrt{8\pi}(1-\theta) x^{5/2}}$, matching $p_k^* / f_{\mathrm{rep}}(k) \to 1$. (Separately, the caption of Fig. 3 on line 1238 cites Eq. (71) instead of Eq. (82).)
@@ -125,7 +127,7 @@ This section records ten typographical or algebraic discrepancies identified in 
 
 ### 9. Unweighted vs. Rate-Weighted Parent Average in the Discrete Smoluchowski Evolution
 
-- **Location**: `arXiv:2009.07017v1` (`arxiv.tex`), Chapter 2, §2.3, Eqs. (14) (lines 367–376) and (16) (lines 392–399), and Appendix A.1, Eqs. (A5)–(A6) (lines 1861–1884).
+- **Location**: `arXiv:2009.07017v2` (`arxiv.tex`), Chapter 2, §2.3, Eqs. (14) (lines 367–376) and (16) (lines 392–399), and Appendix A.1, Eqs. (A5)–(A6) (lines 1861–1884).
 - **Statement in source**: The generation-to-generation master-equation balance is written with the unweighted parent ensemble mean $\langle n'_k \rangle_{M,N+1}$:
   $$\langle n_k \rangle_{M,N} - \langle n'_k \rangle_{M,N+1} = \frac{2}{N(N+1)\langle K \rangle_{M,N+1}} \left\langle \frac{1}{2}\sum_{j=1}^{k-1} n_{k-j}(n_j - \delta_{k-j,j})K_{k-j,j} - \sum_{j=1}^\infty n_k (n_j - \delta_{k,j}) K_{k,j} \right\rangle_{M,N+1},$$
   obtained in Appendix A.1 (Eq. (A6)) by setting $\frac{2}{N(N+1)\langle K \rangle_{M,N+1}} \left\langle n_k \sum_{i=2}^\infty \sum_{j=1}^{i-1} t_{i-j,j} \right\rangle_{M,N+1} = \langle n_k \rangle_{M,N+1}$.
@@ -136,7 +138,7 @@ This section records ten typographical or algebraic discrepancies identified in 
 
 ### 10. Omitted Logarithms and Factor Misplacement in Sum- and Product-Kernel $\beta$ Ratio Formulas
 
-- **Location**: `arXiv:2009.07017v1` (`arxiv.tex`), Chapter 5, §5.2 (*Sum Kernel*), Eq. (68) (lines 1052–1055), and §5.3 (*Quasi-Gibbs Kernels -- The Product Kernel*), Eq. (79) (line 1249).
+- **Location**: `arXiv:2009.07017v2` (`arxiv.tex`), Chapter 5, §5.2 (*Sum Kernel*), Eq. (68) (lines 1052–1055), and §5.3 (*Quasi-Gibbs Kernels -- The Product Kernel*), Eq. (79) (line 1249).
 - **Statement in source**:
   $$\beta = \frac{\Omega_{M+1,N}}{\Omega_{M,N}} \to \frac{M-N}{M} - \log\frac{M-N}{M} \qquad\text{(sum kernel, Eq. (68), lines 1052–1055)},$$
   $$\beta = \frac{M-N}{M} - 2\log\frac{M-N}{M} \qquad\text{(product kernel, Eq. (79), line 1249)}.$$

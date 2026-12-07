@@ -1,16 +1,18 @@
-# Formalization of `arXiv:2012.02886v1` — *A category theory approach using preradicals to model information flows in networks*
+# Formalization of `arXiv:2012.02886v2` — *A category theory approach using preradicals to model information flows in networks*
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
 Formalized source: Sebastian Pardo G. and Gabriel A. Silva, *A category theory approach using
 preradicals to model information flows in networks*,
-[`arXiv:2012.02886v1`](https://arxiv.org/abs/2012.02886), `main.tex`.
+[`arXiv:2012.02886v2`](https://arxiv.org/abs/2012.02886), `main.tex`.
 
 ---
 
 ### Note 1: Empty-Subset Boundary (`l = 0`) in Corollary 4.4
 
-1. **Source location**: `main.tex` (`arXiv:2012.02886v1`),
+1. **Source location**: `main.tex` (`arXiv:2012.02886v2`),
    Section 4, Corollary 4.4, lines 411–418.
 2. **Mathematical issue**: Corollary 4.4 states that for a commutative $G$-module $M$ on a DAG
    with $n$ sources and $m$ sinks, the persistence of sources
@@ -38,7 +40,7 @@ preradicals to model information flows in networks*,
 
 ### Internal Notation and Implicit-Assumption Notes
 
-These minor typographical slips and tacit standing assumptions in `arXiv:2012.02886v1` do not
+These minor typographical slips and tacit standing assumptions in `arXiv:2012.02886v2` do not
 affect the intended mathematical statements and are resolved consistently across the formalization:
 
 - **Covariant arrow direction in Definition 2.3** (`main.tex`, line 121): writes
@@ -76,14 +78,14 @@ affect the intended mathematical statements and are resolved consistently across
 - **Title**: *A category theory approach using preradicals to model information flows in networks*
 - **Author(s)**: Sebastian Pardo G., Gabriel A. Silva
 - **Copyright**: Copyright © 2020 Sebastian Pardo G., Gabriel A. Silva (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.02886 (`arXiv:2012.02886v1`); arXiv math.CT (2020)
+- **Source**: https://arxiv.org/abs/2012.02886 (`arXiv:2012.02886v2`); arXiv math.CT (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Shared Foundations
 
-- **Source file**: `main.tex` (`arXiv:2012.02886v1`)
+- **Source file**: `main.tex` (`arXiv:2012.02886v2`)
 - **Root module**: `Papers.arxiv_2012_02886` ([`Papers/arxiv-2012.02886.lean`](Papers/arxiv_2012_02886/))
 - **Axiom profile**: Complete, `sorry`-free formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`); zero external axiomatized theorems and zero open-conjecture hypotheses.
 - **Reused upstream foundations**:

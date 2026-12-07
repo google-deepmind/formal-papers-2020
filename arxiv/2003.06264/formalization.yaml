@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2003.06264"
-  description: "Lean 4 formalization of \"A Non-Iterative Transformation Method for an Extended Blasius Problem\" (arXiv:2003.06264v1)."
+  description: "Lean 4 formalization of \"A Non-Iterative Transformation Method for an Extended Blasius Problem\" (arXiv:2003.06264v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -13,7 +13,7 @@ sources:
   - title: "A Non-Iterative Transformation Method for an Extended Blasius Problem"
     authors:
       - "Riccardo Fazio"
-    id: "https://arxiv.org/abs/2003.06264v1"
+    id: "https://arxiv.org/abs/2003.06264v2"
     type: "article"
     relationship: "formalizes"
     license: "CC-BY-4.0"
@@ -21,10 +21,10 @@ sources:
     author_endorsement: "not-contacted"
     year: 2020
     venue: "Mathematical Methods in the Applied Sciences"
-    url: "https://arxiv.org/abs/2003.06264v1"
+    url: "https://arxiv.org/abs/2003.06264v2"
     source_category: "arxiv"
     arxiv: "2003.06264"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2020-03-11"
     updated_date: "2020-03-22"
     doi: "10.1002/mma.6902"

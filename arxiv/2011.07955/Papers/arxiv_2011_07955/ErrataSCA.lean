@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hieu Tran-Dinh, Sumit Gautam, Symeon
    Chatzinotas, Bjorn Ottersten, "Throughput Maximization for Wireless Communication systems
-   with Backscatter- and Cache-assisted UAV Technology", arXiv:2011.07955 (v1),
+   with Backscatter- and Cache-assisted UAV Technology", arXiv:2011.07955 (v2),
    https://arxiv.org/abs/2011.07955. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 /-!
 # Errata Counterexamples for Theorem 2, Appendix C Case III, Trajectory SCA, and Proposition 1
 
-Formal counterexamples documenting Formalization Notes Items 3–4 of `arXiv:2011.07955v1`
+Formal counterexamples documenting Formalization Notes Items 3–4 of `arXiv:2011.07955v2`
 (`Main_Arxiv.tex`), proved under standard Lean axioms.
 
 ## Main declarations
@@ -34,7 +34,7 @@ Formal counterexamples documenting Formalization Notes Items 3–4 of `arXiv:201
 
 ## Source correspondence
 
-Anchored to `Main_Arxiv.tex` (`arXiv:2011.07955v1`):
+Anchored to `Main_Arxiv.tex` (`arXiv:2011.07955v2`):
 - Theorem 2 (Eq. (45), lines 477–487):
   `erratum2_theorem2_uniform_shift_suboptimal_two_slots`.
 - Appendix C Case III (lines 1020–1022):

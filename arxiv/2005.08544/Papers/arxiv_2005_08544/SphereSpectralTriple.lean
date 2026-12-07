@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Walter D. van Suijlekom, "Gromov-Hausdorff
-   convergence of state spaces for spectral truncations", arXiv:2005.08544v1,
-   https://arxiv.org/abs/2005.08544v1, DOI: https://doi.org/10.1016/j.geomphys.2020.104075.
+   convergence of state spaces for spectral truncations", arXiv:2005.08544v2,
+   https://arxiv.org/abs/2005.08544v2, DOI: https://doi.org/10.1016/j.geomphys.2020.104075.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import TauCeti.Analysis.Normed.Lp.Diagonal.Basic
 
 This module formalizes the round two-sphere spectral triple
 `(C^∞(S²), ℂ² ⊗ L²(S²), D_{S²})` from Section 3.3 (`L584-612, 715`) of Walter D. van Suijlekom,
-*Gromov--Hausdorff convergence of state spaces for spectral truncations* (`arXiv:2005.08544v1`):
+*Gromov--Hausdorff convergence of state spaces for spectral truncations* (`arXiv:2005.08544v2`):
 
 - Unbounded self-adjoint Dirac operator `sphereDirac : SphereSpinorH →ₗ.[ℂ] SphereSpinorH`,
   self-adjointness (`isSelfAdjoint_sphereDirac`), compact resolvent

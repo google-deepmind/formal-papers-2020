@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Anand Srinivasan, Naoya Takeishi, "An MCMC
-   Method for Uncertainty Set Generation via Operator-Theoretic Metrics", arXiv:2006.03795 (v1),
+   Method for Uncertainty Set Generation via Operator-Theoretic Metrics", arXiv:2006.03795 (v2),
    https://arxiv.org/abs/2006.03795, DOI: https://doi.org/10.1109/CDC42340.2020.9304222.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -22,7 +22,7 @@ import PaperLib.LinearAlgebra.Determinant.Compound
 
 This file formalizes the finite-horizon Koopman operator kernels and their principal-minor
 expansion from Srinivasan and Takeishi (*An MCMC Method for Uncertainty Set Generation via
-Operator-Theoretic Metrics*, `arXiv:2006.03795v1`, Section IV.A and Section IV.F Formulation 1).
+Operator-Theoretic Metrics*, `arXiv:2006.03795v2`, Section IV.A and Section IV.F Formulation 1).
 
 For finite-dimensional `d × d` real Koopman operator approximations `K₁` and `K₂`, horizon `T`,
 discount rate `lambda`, and exterior degree `m`, the discounted finite-horizon Koopman Gram matrix

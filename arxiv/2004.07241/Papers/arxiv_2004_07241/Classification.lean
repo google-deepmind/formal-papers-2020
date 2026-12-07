@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ziqi Liu, "Finite Hyperfields of Order
-   $n\leq 5$", arXiv:2004.07241 (v1), https://arxiv.org/abs/2004.07241v1. Original paper copyright
+   $n\leq 5$", arXiv:2004.07241 (v5), https://arxiv.org/abs/2004.07241v5. Original paper copyright
    (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Data.ZMod.Basic
 # Classification of Order-5 Finite Hyperfields, Cross-Order Diagrams, and Summary
 
 Completes the formalization of Ziqi Liu's *Finite Hyperfields of Order $n\leq 5$*
-(`arXiv:2004.07241v1`) under standard Lean axioms:
+(`arXiv:2004.07241v5`) under standard Lean axioms:
 
 1. **Liu's weak hyperfield existence (`exists_liu_weakHyperfield_card_eq`)**: constructs
    `WeakHyperfieldWithInv (Multiplicative (ZMod (n - 1))) 1` (`W(C_{n-1}, 1)`) of every

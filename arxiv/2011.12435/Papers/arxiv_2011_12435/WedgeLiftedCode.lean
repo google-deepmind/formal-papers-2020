@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jabari Hastings, Amy Kanne, Ray Li, Mary
-   Wootters, "Wedge-Lifted Codes", arXiv:2011.12435 (v1), https://arxiv.org/abs/2011.12435v1.
+   Wootters, "Wedge-Lifted Codes", arXiv:2011.12435 (v2), https://arxiv.org/abs/2011.12435v2.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import Mathlib.GroupTheory.SpecificGroups.Cyclic
 # Wedge-Lifted Codes and Coset Bad-Monomial Characterization
 
 This module formalizes Sections 3.1 and 3.2 of *Wedge-Lifted Codes* (Hastings, Kanne, Li, and
-Wootters, `arXiv:2011.12435v1`, `wedge.tex` and `cosets.tex` lines 1–60) under standard Lean
+Wootters, `arXiv:2011.12435v2`, `wedge.tex` and `cosets.tex` lines 1–60) under standard Lean
 axioms:
 
 1. **Wedges and wedge restrictions (Definitions 3.2 and 3.3)**:

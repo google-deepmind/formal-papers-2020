@@ -15,6 +15,8 @@ public import PaperLib.Optimization.NonlinearProgramming.KarushKuhnTucker
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 import Mathlib.Analysis.Calculus.ContDiff.Operations
+import Mathlib.Analysis.Calculus.ContDiff.RCLike
+import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.FDeriv.Pow
@@ -28,9 +30,10 @@ constraint* (`arXiv:2012.10327`), under standard Lean axioms.
 
 Throughout this formalization, `Matrix.inhomogQuad P p p₀ x = x ⬝ᵥ P *ᵥ x + 2 * (p ⬝ᵥ x) + p₀`
 (so `p` and `q` represent half the paper's linear vectors; accordingly the KKT stationarity
-equation `\eqref{35poiu}` reads `λ₁ (P x + p) + λ₂ (q - t* p) = 0` after dividing the Fréchet
-derivative by `2`). Notice that `aqpElimProgram` models `\eqref{ap:10000}` directly with objective
-`z₁²` (`w (Sum.inr ()) ^ 2`), whose derivative `-2 z₁` matches `\eqref{35poiu}` identically:
+equation (`Eq. (51)`, `main.tex:1380`) reads `λ₁ (P x + p) + λ₂ (q - t* p) = 0` after dividing
+the Fréchet derivative by `2`). Notice that `aqpElimProgram` models `Eq. (49)` (`main.tex:1370`)
+directly with objective `z₁²` (`w (Sum.inr ()) ^ 2`), whose derivative `-2 z₁` matches `Eq. (51)`
+identically:
 
 1. **Case 1 (`LinearIndependent ℝ ![P, Q]` / Convex Joint Range)**:
    - `aqp_case1_zero_soundness` and `aqp_case1_zero_qp1eqc_soundness`: when `γ* = v(AQP) = 0`
@@ -42,32 +45,33 @@ derivative by `2`). Notice that `aqpElimProgram` models `\eqref{ap:10000}` direc
    - `aqp_case1_pos_trichotomy`: when `0 < γ*` and `Convex ℝ (jointRange P p p₀ Q q q₀)`, either
      `√γ* ≤ f(x)` on `{x | g(x) ≤ 0}` (minimizing `f` solves `(AQP)`) or `f(x) ≤ -√γ*` on
      `{x | g(x) ≤ 0}` (minimizing `-f` solves `(AQP)`).
-2. **Case 2 (`Q = tStar • P`) Elimination and `NonlinearProgram` KKT System (`\eqref{35poiu}`)**:
-   - `aqp_case2_elim_equiv`: equivalence between `\eqref{ap:100}` and `\eqref{ap:10000}`.
-   - `aqpElimProgram`, `AQPKKTSystem`, `aqpElimProgram_isKKTPoint_iff`, and
+2. **Case 2 (`Q = tStar • P`) Elimination and `NonlinearProgram` KKT System (`Eq. (51)`)**:
+   - `aqp_case2_elim_equiv`: equivalence between `main.tex:1176` and `Eq. (49)` (`main.tex:1370`).
+   - `aqpElimProgram`, `AQPKKTSystem`, `HasKTCQ`, `aqpElimProgram_isKKTPoint_iff`,
+     `aqpElimProgram_kkt_of_isLocalMinOn_hasKTCQ`, `aqpElimProgram_hasKTCQ_of_hasLICQ`, and
      `aqpElimProgram_kkt_of_isLocalMinOn_hasLICQ`: smooth `NonlinearProgram` formulation on
-     `EuclideanSpace ℝ (Fin n ⊕ Unit)` and KKT necessity under `HasLICQ`.
-3. **Three-Branch KKT Classification, Sign-Erratum Witness, and Example `\label{khkh000000110}`**:
+     `EuclideanSpace ℝ (Fin n ⊕ Unit)` and KKT necessity under KTCQ (`main.tex:1369`) and LICQ.
+3. **Three-Branch KKT Classification, Sign-Erratum Witness, and Example 4 (`main.tex:1468-1520`)**:
    - `aqp_case2_kkt_branches` and `aqp_case2_branch2_globalMin`: 3-branch classification of
-     `\eqref{35poiu}` into Branch (i) (`0 < λ₂`), Branch (ii) (`λ₁ = λ₂ = 0`, `\eqref{37hgfd}`
-     with repaired `+` sign), and Branch (iii) (`λ₁ ≠ 0, λ₂ = 0`, `\eqref{39hgfd}`).
-   - `aqp_case2_sign_erratum_counterexample`: witness showing the printed `-` sign in
-     `\eqref{37hgfd}` / `\eqref{dfgh.0}` (`main.tex:1428, 1438`) produces infeasible points.
-   - `aqp_example_khkh000000110`: complete verification of Example `\label{khkh000000110}`
-     (`main.tex:1468-1520`).
+     `Eq. (51)` into Branch (i) (`0 < λ₂`), Branch (ii) (`λ₁ = λ₂ = 0`, `Eq. (64)` at
+     `main.tex:1425` with repaired `+` sign), and Branch (iii) (`λ₁ ≠ 0, λ₂ = 0`, `Eq. (72)` at
+     `main.tex:1456`).
+   - `aqp_case2_sign_erratum_counterexample`: witness showing the printed `-` sign in `Eq. (64)` /
+     `Eq. (66)` (`main.tex:1428, 1438`) produces infeasible points.
+   - `aqp_example_khkh000000110`: complete verification of Example 4 (`main.tex:1468-1520`).
 
 ## Formalization Notes
 
 - In Section 4.2, Case 1 (`main.tex:1344-1345`), `(QP1EQC)` minimizers solve `(AQP)` when
   `γ* = 0` only if `g(x*) ≤ 0` (`0` is attained); `aqp_case1_zero_counterexample` refutes the
   unqualified claim and `aqp_case1_zero_soundness` supplies the repaired statement.
-- In Section 4.2, Case 2 (`main.tex:1428, 1438`, `\eqref{37hgfd}` and `\eqref{dfgh.0}`), the
-  eliminated linear constraint at `z₁ = 0` has `+` (`2 * ((q - t* p) ⬝ᵥ x) + (q₀ - t* p₀) ≤ 0`)
-  rather than the printed `-`; `aqp_case2_sign_erratum_counterexample` exhibits an infeasible
-  minimizer for the printed sign.
+- In Section 4.2, Case 2 (`main.tex:1428, 1438`, `Eqs. (64)` and `(66)`), the eliminated linear
+  constraint at `z₁ = 0` has `+` (`2 * ((q - t* p) ⬝ᵥ x) + (q₀ - t* p₀) ≤ 0`) rather than the
+  printed `-`; `aqp_case2_sign_erratum_counterexample` exhibits an infeasible minimizer for the
+  printed sign.
 -/
 
-@[expose] public section
+public section
 
 open Set Matrix
 open scoped MatrixOrder
@@ -322,7 +326,7 @@ end AQPCase1
 
 section AQPCase2
 
-/-- **Section 4.2, Case 2 (`Q = tStar • P`) constraint elimination (`\eqref{ap:10000}`)**:
+/-- **Section 4.2, Case 2 (`Q = tStar • P`) constraint elimination (`Eq. (49)`, `main.tex:1370`)**:
 when `f(x) - z₁ = 0`, `g(x) ≤ 0` is equivalent to
 `2 * ((q - tStar • p) ⬝ᵥ x) + (q₀ - tStar * p₀) + tStar * z₁ ≤ 0`. -/
 theorem aqp_case2_elim_equiv {n : Type*} [Fintype n]
@@ -339,7 +343,9 @@ theorem aqp_case2_elim_equiv {n : Type*} [Fintype n]
       smul_dotProduct, smul_eq_mul]; ring
   rw [hz_eq, hid]
 
-/-- Smooth nonlinear program modeling `\eqref{ap:10000}` on `EuclideanSpace ℝ (Fin n ⊕ Unit)`. -/
+/-- Smooth nonlinear program modeling `Eq. (49)` (`main.tex:1370`) on
+`EuclideanSpace ℝ (Fin n ⊕ Unit)`. -/
+@[expose]
 noncomputable def aqpElimProgram {n : ℕ} (P : Matrix (Fin n) (Fin n) ℝ)
     (p q : Fin n → ℝ) (p₀ q₀ tStar : ℝ) :
     Optimization.NonlinearProgram (EuclideanSpace ℝ (Fin n ⊕ Unit)) Unit Unit where
@@ -378,7 +384,8 @@ lemma aqpElimProgram_ineqCon {n : ℕ} (P : Matrix (Fin n) (Fin n) ℝ)
       -(2 * ((q - tStar • p) ⬝ᵥ (w ∘ Sum.inl)) +
         (q₀ - tStar * p₀) + tStar * w (Sum.inr ())) := rfl
 
-/-- Explicit Karush–Kuhn–Tucker system `\eqref{35poiu}` for `\eqref{ap:10000}`. -/
+/-- Explicit Karush–Kuhn–Tucker system (`Eq. (51)`, `main.tex:1380`) for `Eq. (49)`. -/
+@[expose]
 def AQPKKTSystem {n : Type*} [Fintype n]
     (P : Matrix n n ℝ) (p q : n → ℝ) (p₀ q₀ tStar : ℝ)
     (x : n → ℝ) (z₁ lam₁ lam₂ : ℝ) : Prop :=
@@ -402,7 +409,7 @@ lemma AQPKKTSystem_def {n : Type*} [Fintype n]
       0 ≤ lam₂) := Iff.rfl
 
 /-- Characterization of `AQPKKTSystem`. -/
-@[simp, grind =]
+@[grind =]
 lemma AQPKKTSystem_iff {n : Type*} [Fintype n]
     (P : Matrix n n ℝ) (p q : n → ℝ) (p₀ q₀ tStar : ℝ)
     (x : n → ℝ) (z₁ lam₁ lam₂ : ℝ) :
@@ -566,9 +573,9 @@ private lemma aqpElimProgram_contDiffAt {n : ℕ} (P : Matrix (Fin n) (Fin n) �
         contDiff_const).add (contDiff_const.mul (hProj (Sum.inr ())))).neg
     exact (hCD.of_le le_top).contDiffAt
 
-/-- **KKT equivalence for `\eqref{ap:10000}`**: when `P.IsSymm`, `prog.IsKKTPoint w μ lam` is
-equivalent to the explicit KKT system `AQPKKTSystem` `\eqref{35poiu}` with `λ₁ = -μ ()` and
-`λ₂ = lam ()`. -/
+/-- **KKT equivalence for `Eq. (49)` (`main.tex:1370`)**: when `P.IsSymm`, `prog.IsKKTPoint w μ lam`
+is equivalent to the explicit KKT system `AQPKKTSystem` (`Eq. (51)`, `main.tex:1380`) with
+`λ₁ = -μ ()` and `λ₂ = lam ()`. -/
 theorem aqpElimProgram_isKKTPoint_iff {n : ℕ} {P : Matrix (Fin n) (Fin n) ℝ} (hP : P.IsSymm)
     (p q : Fin n → ℝ) (p₀ q₀ tStar : ℝ) (w : EuclideanSpace ℝ (Fin n ⊕ Unit))
     (μ lam : Unit → ℝ) :
@@ -614,9 +621,115 @@ theorem aqpElimProgram_isKKTPoint_iff {n : ℕ} {P : Matrix (Fin n) (Fin n) ℝ}
   rw [hInl_iff, hInr_iff, neg_nonneg, hCompl_iff]
   tauto
 
-/-- **KKT necessity under LICQ for `\eqref{ap:10000}`**: any local minimizer `w` of
-`aqpElimProgram P p q p₀ q₀ tStar` satisfying `HasLICQ w` admits multipliers `(λ₁, λ₂)` solving
-`AQPKKTSystem` `\eqref{35poiu}`. -/
+/-- Kuhn–Tucker constraint qualification (KTCQ) at `x`: every direction `d` in the linearized
+feasible cone `prog.linearizedFeasibleCone x` is tangent at `0` to a curve `γ : ℝ → E` remaining
+in `prog.feasibleSet` for all sufficiently small `t ≥ 0`. -/
+@[expose]
+def HasKTCQ {E ιEq ιIneq : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (prog : Optimization.NonlinearProgram E ιEq ιIneq) (x : E) : Prop :=
+  ∀ d ∈ prog.linearizedFeasibleCone x,
+    ∃ γ : ℝ → E, γ 0 = x ∧ HasDerivAt γ d 0 ∧
+      ∀ᶠ t in nhdsWithin (0 : ℝ) (Set.Ici 0), γ t ∈ prog.feasibleSet
+
+/-- Definitional expansion of `HasKTCQ`. -/
+lemma hasKTCQ_def {E ιEq ιIneq : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (prog : Optimization.NonlinearProgram E ιEq ιIneq) (x : E) :
+    HasKTCQ prog x ↔
+      ∀ d ∈ prog.linearizedFeasibleCone x,
+        ∃ γ : ℝ → E, γ 0 = x ∧ HasDerivAt γ d 0 ∧
+          ∀ᶠ t in nhdsWithin (0 : ℝ) (Set.Ici 0), γ t ∈ prog.feasibleSet := Iff.rfl
+
+/-- **KKT necessity under KTCQ for `Eq. (49)` (`main.tex:1369, 1377`)**: any local
+minimizer `w` of `aqpElimProgram P p q p₀ q₀ tStar` satisfying `HasKTCQ` admits multipliers
+`(λ₁, λ₂)` solving `AQPKKTSystem` (`Eq. (51)`, `main.tex:1380`). -/
+theorem aqpElimProgram_kkt_of_isLocalMinOn_hasKTCQ {n : ℕ}
+    {P : Matrix (Fin n) (Fin n) ℝ} (hP : P.IsSymm) (p q : Fin n → ℝ) (p₀ q₀ tStar : ℝ)
+    {w : EuclideanSpace ℝ (Fin n ⊕ Unit)}
+    (hx : (aqpElimProgram P p q p₀ q₀ tStar).IsFeasible w)
+    (hmin : IsLocalMinOn (aqpElimProgram P p q p₀ q₀ tStar).obj
+      (aqpElimProgram P p q p₀ q₀ tStar).feasibleSet w)
+    (hktcq : HasKTCQ (aqpElimProgram P p q p₀ q₀ tStar) w) :
+    ∃ lam₁ lam₂ : ℝ,
+      AQPKKTSystem P p q p₀ q₀ tStar (w ∘ Sum.inl) (w (Sum.inr ())) lam₁ lam₂ := by
+  let prog := aqpElimProgram P p q p₀ q₀ tStar
+  obtain ⟨hdObj, _, _⟩ := aqpElimProgram_hasFDerivAt hP p q p₀ q₀ tStar w
+  have hObj_nonneg : ∀ d ∈ prog.linearizedFeasibleCone w, 0 ≤ fderiv ℝ prog.obj w d := by
+    intro d hd
+    obtain ⟨γ, hγ0, hγ_deriv, hfeas⟩ := hktcq d hd
+    have hcomp_deriv : HasDerivAt (prog.obj ∘ γ) (fderiv ℝ prog.obj w d) 0 :=
+      (by rw [hγ0, hdObj.fderiv]; exact hdObj :
+        HasFDerivAt prog.obj (fderiv ℝ prog.obj w) (γ 0)).comp_hasDerivAt 0 hγ_deriv
+    have hslope : Filter.Tendsto (fun t : ℝ ↦ (prog.obj (γ t) - prog.obj w) / t)
+        (nhdsWithin (0 : ℝ) (Ioi 0)) (nhds (fderiv ℝ prog.obj w d)) := by
+      refine ((hasDerivAt_iff_tendsto_slope.1 hcomp_deriv).mono_left
+        (nhdsWithin_mono (0 : ℝ) (fun _ ht ↦ ne_of_gt ht : Ioi (0 : ℝ) ⊆ {(0 : ℝ)}ᶜ))).congr' ?_
+      filter_upwards [self_mem_nhdsWithin (s := Ioi (0 : ℝ))] with t _
+      simp [slope_def_field, hγ0]
+    have hcont : Filter.Tendsto γ (nhds (0 : ℝ)) (nhds w) := by
+      simpa [hγ0] using hγ_deriv.continuousAt.tendsto
+    have htend : Filter.Tendsto γ (nhdsWithin (0 : ℝ) (Ioi 0)) (nhdsWithin w prog.feasibleSet) :=
+      tendsto_nhdsWithin_iff.2
+        ⟨hcont.mono_left nhdsWithin_le_nhds,
+          hfeas.filter_mono (nhdsWithin_mono 0 Ioi_subset_Ici_self)⟩
+    refine ge_of_tendsto hslope ?_
+    filter_upwards [htend.eventually hmin, self_mem_nhdsWithin (s := Ioi (0 : ℝ))] with t ht ht0
+    exact div_nonneg (sub_nonneg.2 ht) ht0.le
+  let A := {j : Unit // prog.ineqCon j w = 0}
+  let f : (Unit ⊕ Unit) ⊕ A → StrongDual ℝ (EuclideanSpace ℝ (Fin n ⊕ Unit)) := Sum.elim
+    (Sum.elim (fun i ↦ fderiv ℝ (prog.eqCon i) w) (fun i ↦ -fderiv ℝ (prog.eqCon i) w))
+    (fun j ↦ fderiv ℝ (prog.ineqCon j.1) w)
+  obtain ⟨c, hc_nonneg, hcsum⟩ :=
+    Optimization.exists_nonneg_sum_smul_eq_of_forall_nonneg f (fderiv ℝ prog.obj w)
+      fun d hd ↦ hObj_nonneg d
+        ⟨fun i ↦ by linarith [show 0 ≤ fderiv ℝ (prog.eqCon i) w d from hd (Sum.inl (Sum.inl i)),
+            show 0 ≤ -(fderiv ℝ (prog.eqCon i) w d) from hd (Sum.inl (Sum.inr i))],
+          fun j hj ↦ hd (Sum.inr ⟨j, hj⟩)⟩
+  let μ : Unit → ℝ := fun i ↦ c (Sum.inl (Sum.inl i)) - c (Sum.inl (Sum.inr i))
+  let lam : Unit → ℝ := fun j ↦ if h : prog.ineqCon j w = 0 then c (Sum.inr ⟨j, h⟩) else 0
+  have hsum_lam : ∑ j : Unit, lam j • fderiv ℝ (prog.ineqCon j) w =
+      ∑ j : A, c (Sum.inr j) • fderiv ℝ (prog.ineqCon j.1) w := by
+    by_cases h0 : prog.ineqCon () w = 0
+    · rw [Finset.univ_unique, PUnit.default_eq_unit, Finset.sum_singleton]
+      have hA : (Finset.univ : Finset A) = {⟨(), h0⟩} := by
+        ext ⟨⟨⟩, _⟩; simp
+      rw [hA, Finset.sum_singleton]; simp [lam, h0]
+    · have hA : (Finset.univ : Finset A) = ∅ := by
+        ext ⟨⟨⟩, hu⟩; exact absurd hu h0
+      rw [hA, Finset.sum_empty, Finset.univ_unique, PUnit.default_eq_unit, Finset.sum_singleton]
+      simp [lam, h0]
+  have hsum_eq : ∑ i : Unit, μ i • fderiv ℝ (prog.eqCon i) w =
+      (∑ i : Unit, c (Sum.inl (Sum.inl i)) • fderiv ℝ (prog.eqCon i) w) +
+      (∑ i : Unit, c (Sum.inl (Sum.inr i)) • (-fderiv ℝ (prog.eqCon i) w)) := by
+    simp [μ, sub_eq_add_neg, add_smul, neg_smul, smul_neg]
+  have hsplit : (∑ i : Unit, μ i • fderiv ℝ (prog.eqCon i) w) +
+      (∑ j : Unit, lam j • fderiv ℝ (prog.ineqCon j) w) = fderiv ℝ prog.obj w := by
+    rw [hsum_eq, hsum_lam]
+    rw [Fintype.sum_sum_type, Fintype.sum_sum_type] at hcsum
+    simpa [f] using hcsum
+  have hkkt : prog.IsKKTPoint w μ lam := by
+    refine ⟨hx, fun j ↦ ?_, fun j ↦ by dsimp only [lam]; split_ifs with h <;> simp [h],
+      by rw [sub_sub, hsplit, sub_self]⟩
+    dsimp only [lam]; split_ifs with h
+    · exact hc_nonneg (Sum.inr ⟨j, h⟩)
+    · exact le_rfl
+  exact ⟨-μ (), lam (), (aqpElimProgram_isKKTPoint_iff hP p q p₀ q₀ tStar w μ lam).mp hkkt⟩
+
+/-- `HasLICQ` implies `HasKTCQ` for `aqpElimProgram`. -/
+theorem aqpElimProgram_hasKTCQ_of_hasLICQ {n : ℕ}
+    (P : Matrix (Fin n) (Fin n) ℝ) (p q : Fin n → ℝ) (p₀ q₀ tStar : ℝ)
+    {w : EuclideanSpace ℝ (Fin n ⊕ Unit)}
+    (hx : (aqpElimProgram P p q p₀ q₀ tStar).IsFeasible w)
+    (hlicq : (aqpElimProgram P p q p₀ q₀ tStar).HasLICQ w) :
+    HasKTCQ (aqpElimProgram P p q p₀ q₀ tStar) w := by
+  intro d hd
+  obtain ⟨hEqCD, hIneqCD⟩ := aqpElimProgram_contDiffAt P p q p₀ q₀ tStar w
+  exact (aqpElimProgram P p q p₀ q₀ tStar).exists_feasible_curve_of_hasLICQ hx
+    (fun i ↦ (hEqCD i).hasStrictFDerivAt_fderiv one_ne_zero)
+    (fun j ↦ (hIneqCD j).hasStrictFDerivAt_fderiv one_ne_zero) hlicq hd
+
+/-- **KKT necessity under LICQ for `Eq. (49)` (`main.tex:1483`)**: any local minimizer
+`w` of `aqpElimProgram P p q p₀ q₀ tStar` satisfying `HasLICQ w` admits multipliers `(λ₁, λ₂)`
+solving `AQPKKTSystem` (`Eq. (51)`, `main.tex:1380`). -/
 theorem aqpElimProgram_kkt_of_isLocalMinOn_hasLICQ {n : ℕ}
     {P : Matrix (Fin n) (Fin n) ℝ} (hP : P.IsSymm) (p q : Fin n → ℝ) (p₀ q₀ tStar : ℝ)
     {w : EuclideanSpace ℝ (Fin n ⊕ Unit)}
@@ -625,27 +738,22 @@ theorem aqpElimProgram_kkt_of_isLocalMinOn_hasLICQ {n : ℕ}
       (aqpElimProgram P p q p₀ q₀ tStar).feasibleSet w)
     (hlicq : (aqpElimProgram P p q p₀ q₀ tStar).HasLICQ w) :
     ∃ lam₁ lam₂ : ℝ,
-      AQPKKTSystem P p q p₀ q₀ tStar (w ∘ Sum.inl) (w (Sum.inr ())) lam₁ lam₂ := by
-  let prog := aqpElimProgram P p q p₀ q₀ tStar
-  obtain ⟨hdObj, _, _⟩ := aqpElimProgram_hasFDerivAt hP p q p₀ q₀ tStar w
-  obtain ⟨hEqCD, hIneqCD⟩ := aqpElimProgram_contDiffAt P p q p₀ q₀ tStar w
-  obtain ⟨μ, lam, hkkt⟩ :=
-    prog.exists_isKKTPoint_of_isLocalMinOn_contDiffAt_hasLICQ
-      hx hmin hdObj.differentiableAt hEqCD hIneqCD hlicq
-  exact ⟨-μ (), lam (), (aqpElimProgram_isKKTPoint_iff hP p q p₀ q₀ tStar w μ lam).mp hkkt⟩
+      AQPKKTSystem P p q p₀ q₀ tStar (w ∘ Sum.inl) (w (Sum.inr ())) lam₁ lam₂ :=
+  aqpElimProgram_kkt_of_isLocalMinOn_hasKTCQ hP p q p₀ q₀ tStar hx hmin
+    (aqpElimProgram_hasKTCQ_of_hasLICQ P p q p₀ q₀ tStar hx hlicq)
 
 end AQPCase2
 
-/-! ### Section 4.2, Case 2: Three-Branch KKT Classification & Example `\label{khkh000000110}` -/
+/-! ### Section 4.2, Case 2: Three-Branch KKT Classification & Example 4 (`main.tex:1468-1520`) -/
 
 section AQPCase2BranchesAndExample
 
-/-- **Three-branch classification of `\eqref{35poiu}`**: `AQPKKTSystem` splits into:
-- **Branch (i)** (`0 < λ₂`): active equality `\eqref{ap:10005}`;
+/-- **Three-branch classification of `Eq. (51)` (`main.tex:1380`)**: `AQPKKTSystem` splits into:
+- **Branch (i)** (`0 < λ₂`): active equality `Eq. (57)` (`main.tex:1393`);
 - **Branch (ii)** (`λ₁ = λ₂ = 0`): `z₁ = 0`, `f(x) = 0`, and `2((q - t* p) ⬝ᵥ x) + (q₀ - t* p₀) ≤ 0`
-  (repaired `+` sign in `\eqref{37hgfd}`);
+  (repaired `+` sign in `Eq. (64)`, `main.tex:1425`);
 - **Branch (iii)** (`λ₁ ≠ 0, λ₂ = 0`): linear system `2z₁ = λ₁, P x + p = 0, p ⬝ᵥ x + p₀ - z₁ = 0`
-  with `2((q - t* p) ⬝ᵥ x) + (q₀ - t* p₀) + t* z₁ ≤ 0` (`\eqref{39hgfd}`). -/
+  with `2((q - t* p) ⬝ᵥ x) + (q₀ - t* p₀) + t* z₁ ≤ 0` (`Eq. (72)`, `main.tex:1456`). -/
 theorem aqp_case2_kkt_branches {n : Type*} [Fintype n]
     (P : Matrix n n ℝ) (p q : n → ℝ) (p₀ q₀ tStar : ℝ)
     (x : n → ℝ) (z₁ lam₁ lam₂ : ℝ) :
@@ -691,7 +799,8 @@ theorem aqp_case2_kkt_branches {n : Type*} [Fintype n]
         by rw [hQuad_of_grad hgrad]; exact hlin, h4, by norm_num, le_rfl⟩
 
 /-- **Branch (ii) feasibility and global optimality**: any solution `(x, 0)` of Branch (ii)
-(`\eqref{37hgfd}` with repaired `+` sign) is feasible and a global minimizer of `(AQP)`. -/
+(`Eq. (64)`, `main.tex:1425`, with repaired `+` sign) is feasible and a global minimizer of
+`(AQP)`. -/
 theorem aqp_case2_branch2_globalMin {n : Type*} [Fintype n]
     {P : Matrix n n ℝ} (p q : n → ℝ) (p₀ q₀ tStar : ℝ) (x : n → ℝ)
     (hxEq : Matrix.inhomogQuad P p p₀ x = 0)
@@ -710,7 +819,7 @@ theorem aqp_case2_branch2_globalMin {n : Type*} [Fintype n]
 
 /-- **Sign erratum witness (`main.tex:1428, 1438`)**: for `P = Q = diagonal ![1, 1]`,
 `p = ![-1, 0]`, `p₀ = 0`, `q = 0`, `q₀ = 0`, `tStar = 1`, `xFake = ![2, 0]` satisfies
-`f(xFake) = 0` and the printed `\eqref{37hgfd}` inequality
+`f(xFake) = 0` and the printed `Eq. (64)` (`main.tex:1428`) inequality
 `-2((q - t* p) ⬝ᵥ x) + (q₀ - t* p₀) ≤ 0`, yet `g(xFake) = 4 > 0` (`xFake` infeasible),
 whereas the repaired `+` sign selects `x* = ![0, 0]`. -/
 theorem aqp_case2_sign_erratum_counterexample :
@@ -749,10 +858,10 @@ theorem aqp_case2_sign_erratum_counterexample :
   change |Matrix.inhomogQuad P p p₀ xStar| ≤ |Matrix.inhomogQuad P p p₀ x|
   rw [hf, hf]; norm_num [xStar]
 
-/-- **Complete formalization of Example `\label{khkh000000110}` (`main.tex:1468-1520`)**:
+/-- **Complete formalization of Example 4 (`main.tex:1468-1520`)**:
 for `\inf_{x ∈ ℝ²} |-x₀² + x₁² + x₀| s.t. -x₀² + x₁² + 1 ≤ 0`:
 1. `P` and `Q` are symmetric with `Q = 1 • P` (`t* = 1`);
-2. every feasible point of `\eqref{qwert3}` satisfies `HasLICQ`;
+2. every feasible point of `main.tex:1476` satisfies `HasLICQ`;
 3. Branch (i) (`0 < λ₂`) has no KKT point at `(![1, 0], 0)`;
 4. Branch (ii) (`λ₁ = λ₂ = 0`) yields KKT point `(![1, 0], 0)`, global minimizer `![1, 0]`,
    and optimal value `0`;

@@ -1,5 +1,7 @@
 # Continuation Newton Methods with the Residual Trust-Region Time-Stepping Scheme for Nonlinear Equations
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the definitions, algorithm, and convergence theory in Xin-long Luo, Hang Xiao, and Jia-hui Lv, *Continuation Newton methods with the residual trust-region time-stepping scheme for nonlinear equations* (`arXiv:2006.02634`).
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 formalization of the definitions, algorithm, and convergence theory in Xi
 - **Title**: *Continuation Newton methods with the residual trust-region time-stepping scheme for nonlinear equations*
 - **Author(s)**: Xin-long Luo, Hang Xiao, Jia-hui Lv
 - **Copyright**: Copyright © 2020 Xin-long Luo, Hang Xiao, Jia-hui Lv (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2006.02634 (`arXiv:2006.02634`); arXiv math.NA (2020; updated 2021-03-26)
+- **Source**: https://arxiv.org/abs/2006.02634 (`arXiv:2006.02634v3`); arXiv math.NA (2020; updated 2021-03-26)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

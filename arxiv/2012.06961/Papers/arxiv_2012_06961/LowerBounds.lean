@@ -17,7 +17,7 @@ import Mathlib.MeasureTheory.Integral.IntegrableOn
 import TauCeti.MeasureTheory.OptimalTransport.Coupling
 
 /-!
-# Minimax Lower Bounds (`worstCase`, `prop:infinitesupportlower`, `newlowertheorem`, `lowertheorem`)
+# Minimax Lower Bounds (Proposition 2, Proposition 3, Theorem 2, Theorem 4)
 
 Establishes the two-scenario linear minimax lower bounds under full adversity, prior-estimate
 Wasserstein deviation ambiguity (`ambiguitySetPrior`), and uninformative Wasserstein
@@ -40,18 +40,16 @@ minimax lower bounds for `arXiv:2012.06961`.
 
 ## Source correspondence
 
-Formalizes Proposition `\ref{worstCase}` (Section 5.1 / Appendix C, lines 728–731 and 1686–1711),
-Theorem `\ref{newlowertheorem}` (Section 4.1 / Appendix B, lines 586–589 and 1481–1512), and
-Theorem `\ref{lowertheorem}` (Section 5.1 / Appendix C, lines 756–759 and 1713–1715) of
-`arXiv:2012.06961`, re-exporting Proposition `\ref{prop:infinitesupportlower}` from
+Formalizes Proposition 3 (Section 5.1 / Appendix C, lines 728–731 and 1686–1711), Theorem 2
+(Section 4.1 / Appendix B, lines 586–589 and 1481–1512), and Theorem 4 (Section 5.1 / Appendix C,
+lines 756–759 and 1713–1715) of `arXiv:2012.06961`, re-exporting Proposition 2 from
 `Papers.arxiv_2012_06961.InfiniteSupportLower`.
 
 ## Formalization Notes
 
 Under Assumption 1 (`|f| ≤ 1`), every policy has expected regret at most `2 T`
-(`expectedRegret_le_two_mul`), so the `Ω(W_T)` lower bound in Theorems `\ref{newlowertheorem}` and
-`\ref{lowertheorem}` holds unconditionally with `min W_T T` (and hence with `W_T` whenever
-`W_T ≤ T`).
+(`expectedRegret_le_two_mul`), so the `Ω(W_T)` lower bound in Theorems 2 and 4 holds
+unconditionally with `min W_T T` (and hence with `W_T` whenever `W_T ≤ T`).
 -/
 
 public section
@@ -331,7 +329,7 @@ theorem scenarioTwo_mem_ambiguitySetUninf {T : ℕ} (hT : 2 ≤ T) {WT : ℝ} (h
   mem_ambiguitySetUninf_iff.mpr ⟨isProbabilityMeasure_scenarioTwo T WT,
     by rw [scenarioTwo_def]; exact wbnb_twoPhase_le hT hW (dist_thetaLo_thetaMid T WT)⟩
 
-/-! ### 2. Two-Scenario Causal Regret Lower Bound and Proposition `worstCase` -/
+/-! ### 2. Two-Scenario Causal Regret Lower Bound and Proposition 3 -/
 
 private lemma measure_pi_dirac {T : ℕ} {Θ : Type*} [MeasurableSpace Θ] (H : Fin T → Θ) :
     Measure.pi (fun t : Fin T ↦ Measure.dirac (H t)) = Measure.dirac H := by
@@ -559,9 +557,10 @@ lemma mem_allProbProfiles_iff {T : ℕ} {Θ : Type*} [MeasurableSpace Θ]
     {P : Fin T → Measure Θ} :
     P ∈ allProbProfiles T Θ ↔ ∀ t, IsProbabilityMeasure (P t) := Iff.rfl
 
-/-- **Proposition `worstCase`** (Section 5.1 / Appendix C): in the fully adversarial setting over
-all sequences of probability distributions, every causal online policy incurs worst-case regret
-at least `T / 12 = Ω(T)` on the 1-resource linear instance `(lowerX, lowerF, lowerG, halfCap T)`. -/
+/-- **Proposition 3** (label: `worstCase`, Section 5.1 / Appendix C): in the fully adversarial
+setting over all sequences of probability distributions, every causal online policy incurs
+worst-case regret at least `T / 12 = Ω(T)` on the 1-resource linear instance
+`(lowerX, lowerF, lowerG, halfCap T)`. -/
 theorem prop_worstCase {T : ℕ} (hT : 2 ≤ T)
     (π : CausalPolicy lowerX lowerG (halfCap T) (T := T)) :
     (T : ℝ) / 12 ≤
@@ -577,9 +576,9 @@ theorem prop_worstCase {T : ℕ} (hT : 2 ≤ T)
   rw [min_self] at hmax
   exact hmax.trans (max_le h1 h2)
 
-/-- Direct existential witness form of **Proposition `worstCase`**: for every `T ≥ 2` and every
-causal policy `π`, there exists a sequence of probability distributions `P` achieving expected
-regret at least `T / 12`. -/
+/-- Direct existential witness form of **Proposition 3** (label: `worstCase`): for every
+`T ≥ 2` and every causal policy `π`, there exists a sequence of probability distributions `P`
+achieving expected regret at least `T / 12`. -/
 theorem prop_worstCase_exists {T : ℕ} (hT : 2 ≤ T)
     (π : CausalPolicy lowerX lowerG (halfCap T) (T := T)) :
     ∃ P : Fin T → Measure (Set.Icc (0 : ℝ) 1),
@@ -591,7 +590,7 @@ theorem prop_worstCase_exists {T : ℕ} (hT : 2 ≤ T)
   · exact ⟨scenarioOne T (T : ℝ), isProbabilityMeasure_scenarioOne T (T : ℝ), h1⟩
   · exact ⟨scenarioTwo T (T : ℝ), isProbabilityMeasure_scenarioTwo T (T : ℝ), h2⟩
 
-/-! ### 3. Stationary Membership and Theorems `newlowertheorem` and `lowertheorem` -/
+/-! ### 3. Stationary Membership and Theorems 2 and 4 -/
 
 /-- Any stationary distribution profile `(Q, ..., Q)` belongs to `Ξ_P(W_T)` centered at itself for
 every `W_T ≥ 0`. -/
@@ -1223,10 +1222,10 @@ theorem exists_stationary_sqrt_lower :
     _ ≤ v * (α / 4) := mul_le_mul_of_nonneg_right hv_ge (by positivity)
     _ ≤ ∫ p, R (splitMerge hMN p) ∂(μ₁.prod μ₂) := hint_ge
 
-/-- **Theorem `newlowertheorem`** (Section 4.1 / Appendix B): under `AssumptionOne` (witnessed by
-`(lowerX, lowerF, lowerG, halfCap T)` with `q = 1`), for all sufficiently large `T` and every
-deviation budget `W_T ≥ 0`, there exists a prior estimate `P̂` such that every causal online policy
-incurs worst-case regret `Ω(max(√T, min(W_T, T)))` over `Ξ_P(W_T)`. -/
+/-- **Theorem 2** (label: `newlowertheorem`, Section 4.1 / Appendix B): under `AssumptionOne`
+(witnessed by `(lowerX, lowerF, lowerG, halfCap T)` with `q = 1`), for all sufficiently large `T`
+and every deviation budget `W_T ≥ 0`, there exists a prior estimate `P̂` such that every causal
+online policy incurs worst-case regret `Ω(max(√T, min(W_T, T)))` over `Ξ_P(W_T)`. -/
 theorem thm_newlowertheorem :
     ∃ C > 0, ∃ T₀ : ℕ, ∀ T ≥ T₀, ∀ WT ≥ 0,
       ∃ Phat : Fin T → Measure (Set.Icc (0 : ℝ) 1),
@@ -1262,8 +1261,8 @@ theorem thm_newlowertheorem :
             (ambiguitySetPrior (scenarioPrior T) WT) π :=
           worstCaseRegret_ambiguitySetPrior_ge_min hT₂ hW π
 
-/-- Corollary of **Theorem `newlowertheorem`** in the non-trivial regime `0 ≤ W_T ≤ T`, where
-`min(W_T, T) = W_T`. -/
+/-- Corollary of **Theorem 2** (label: `newlowertheorem`) in the non-trivial regime `0 ≤ W_T ≤ T`,
+where `min(W_T, T) = W_T`. -/
 theorem thm_newlowertheorem_of_le :
     ∃ C > 0, ∃ T₀ : ℕ, ∀ T ≥ T₀, ∀ WT ≥ 0, WT ≤ (T : ℝ) →
       ∃ Phat : Fin T → Measure (Set.Icc (0 : ℝ) 1),
@@ -1275,10 +1274,10 @@ theorem thm_newlowertheorem_of_le :
   refine ⟨C, hC, T₀, fun T hT WT hW hWT ↦ ?_⟩
   simpa [min_eq_left hWT] using hmain T hT WT hW
 
-/-- **Theorem `lowertheorem`** (Section 5.1 / Appendix C): under `AssumptionOne` (witnessed by
-the single instance `(lowerX, lowerF, lowerG, halfCap T)` with `q = 1`), for all sufficiently large
-`T` and every non-stationarity budget `W_T ≥ 0`, every causal online policy incurs worst-case
-regret `Ω(max(√T, min(W_T, T)))` over `Ξ_U(W_T)`. -/
+/-- **Theorem 4** (label: `lowertheorem`, Section 5.1 / Appendix C): under `AssumptionOne`
+(witnessed by the single instance `(lowerX, lowerF, lowerG, halfCap T)` with `q = 1`), for all
+sufficiently large `T` and every non-stationarity budget `W_T ≥ 0`, every causal online policy
+incurs worst-case regret `Ω(max(√T, min(W_T, T)))` over `Ξ_U(W_T)`. -/
 theorem thm_lowertheorem :
     ∃ C > 0, ∃ T₀ : ℕ, ∀ T ≥ T₀, ∀ WT ≥ 0,
       ∀ π : CausalPolicy lowerX lowerG (halfCap T) (T := T),
@@ -1314,8 +1313,8 @@ theorem thm_lowertheorem :
   · rwa [max_eq_left hle]
   · rwa [max_eq_right hge]
 
-/-- Corollary of **Theorem `lowertheorem`** in the non-trivial regime `0 ≤ W_T ≤ T`, where
-`min(W_T, T) = W_T`. -/
+/-- Corollary of **Theorem 4** (label: `lowertheorem`) in the non-trivial regime `0 ≤ W_T ≤ T`,
+where `min(W_T, T) = W_T`. -/
 theorem thm_lowertheorem_of_le :
     ∃ C > 0, ∃ T₀ : ℕ, ∀ T ≥ T₀, ∀ WT ≥ 0, WT ≤ (T : ℝ) →
       ∀ π : CausalPolicy lowerX lowerG (halfCap T) (T := T),
@@ -1325,9 +1324,9 @@ theorem thm_lowertheorem_of_le :
   refine ⟨C, hC, T₀, fun T hT WT hW hWT π ↦ ?_⟩
   simpa [min_eq_left hWT] using hmain T hT WT hW π
 
-/-- Existential-instance form of **Theorem `newlowertheorem`**: there exists an instance
-satisfying `AssumptionOne` and `ZeroActionNonneg` achieving the `Ω(max(√T, min(W_T, T)))`
-prior-deviation minimax lower bound. -/
+/-- Existential-instance form of **Theorem 2** (label: `newlowertheorem`): there exists an
+instance satisfying `AssumptionOne` and `ZeroActionNonneg` achieving the
+`Ω(max(√T, min(W_T, T)))` prior-deviation minimax lower bound. -/
 theorem thm_newlowertheorem_exists :
     ∃ (k m : ℕ) (Θ : Type) (_ : MetricSpace Θ) (_ : MeasurableSpace Θ) (_ : BorelSpace Θ)
       (X : Set (Fin k → ℝ)) (f : (Fin k → ℝ) → Θ → ℝ) (g : (Fin k → ℝ) → Θ → Fin m → ℝ)
@@ -1344,7 +1343,8 @@ theorem thm_newlowertheorem_exists :
     lowerBound_assumptionOne, lowerBound_zeroActionNonneg, halfCap_nonneg,
     thm_newlowertheorem⟩
 
-/-- Existential-instance form of **Theorem `newlowertheorem`** in the regime `0 ≤ W_T ≤ T`. -/
+/-- Existential-instance form of **Theorem 2** (label: `newlowertheorem`) in the regime
+`0 ≤ W_T ≤ T`. -/
 theorem thm_newlowertheorem_of_le_exists :
     ∃ (k m : ℕ) (Θ : Type) (_ : MetricSpace Θ) (_ : MeasurableSpace Θ) (_ : BorelSpace Θ)
       (X : Set (Fin k → ℝ)) (f : (Fin k → ℝ) → Θ → ℝ) (g : (Fin k → ℝ) → Θ → Fin m → ℝ)
@@ -1361,7 +1361,7 @@ theorem thm_newlowertheorem_of_le_exists :
     lowerBound_assumptionOne, lowerBound_zeroActionNonneg, halfCap_nonneg,
     thm_newlowertheorem_of_le⟩
 
-/-- Existential-instance form of **Theorem `lowertheorem`**: there exists an instance
+/-- Existential-instance form of **Theorem 4** (label: `lowertheorem`): there exists an instance
 satisfying `AssumptionOne` and `ZeroActionNonneg` achieving the `Ω(max(√T, min(W_T, T)))`
 uninformative Wasserstein minimax lower bound. -/
 theorem thm_lowertheorem_exists :
@@ -1378,7 +1378,8 @@ theorem thm_lowertheorem_exists :
     lowerBound_assumptionOne, lowerBound_zeroActionNonneg, halfCap_nonneg,
     thm_lowertheorem⟩
 
-/-- Existential-instance form of **Theorem `lowertheorem`** in the regime `0 ≤ W_T ≤ T`. -/
+/-- Existential-instance form of **Theorem 4** (label: `lowertheorem`) in the regime
+`0 ≤ W_T ≤ T`. -/
 theorem thm_lowertheorem_of_le_exists :
     ∃ (k m : ℕ) (Θ : Type) (_ : MetricSpace Θ) (_ : MeasurableSpace Θ) (_ : BorelSpace Θ)
       (X : Set (Fin k → ℝ)) (f : (Fin k → ℝ) → Θ → ℝ) (g : (Fin k → ℝ) → Θ → Fin m → ℝ)

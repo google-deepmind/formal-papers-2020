@@ -2,11 +2,10 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joseph Keller, Andrew Misseldine, Max
-   Sullivan, "Counting Schur Rings over Cyclic Groups of Semi-prime Order", arXiv:2005.06373,
-   https://arxiv.org/abs/2005.06373, DOI: https://doi.org/10.65908/gja.2026.8416.1028. Original
-   paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
-   (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
-   https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
+   Sullivan, "Counting Schur Rings over Cyclic Groups of Semiprime Order", arXiv:2005.06373v2,
+   https://arxiv.org/abs/2005.06373. Original paper copyright (c) 2020 the author(s), licensed
+   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
+   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
@@ -23,7 +22,7 @@ This module establishes the canonical bijection between Schur rings `SchurRing G
 Diaconis--Isaacs supercharacter theories `SupercharacterTheory G` over any finite
 commutative group `G`, together with compatibility for all basic operations and the prime-order
 enumeration $\Omega(p) = d(p - 1)$ from Section 2 of Keller, Misseldine, and Sullivan,
-*Counting Schur Rings over Cyclic Groups of Semi-prime Order* (`arXiv:2005.06373`).
+*Counting Schur Rings over Cyclic Groups of Semiprime Order* (`arXiv:2005.06373v2`).
 
 ## Main declarations
 
@@ -43,7 +42,7 @@ enumeration $\Omega(p) = d(p - 1)$ from Section 2 of Keller, Misseldine, and Sul
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2005.06373`):
+* `main.tex` (`arXiv:2005.06373v2`):
   - Section 1 & Section 2: correspondence between Schur rings and
     supercharacter theories over finite abelian groups, injectivity of
     $\mathcal{H} \mapsto \mathcal{Z}_n^{\mathcal{H}}$, and prime-order enumeration

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Darij Grinberg, "The Elser nuclei sum
-   revisited", arXiv:2009.11527 (v9), https://arxiv.org/abs/2009.11527v9, DOI:
+   revisited", arXiv:2009.11527 (v10), https://arxiv.org/abs/2009.11527v10, DOI:
    https://doi.org/10.46298/dmtcs.7012. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -30,11 +30,11 @@ import Mathlib.Data.Finset.Grade
 import Mathlib.Tactic.Ring
 
 /-!
-# Core Definitions and Shade Preliminaries (`arXiv:2009.11527v9`)
+# Core Definitions and Shade Preliminaries (`arXiv:2009.11527v10`)
 
 Foundational set-theoretic matchings, undirected multigraph infection, pandemic subsets, nuclei,
 edge shades, and abstract shade-map preliminaries for Darij Grinberg, *The Elser nuclei sum
-revisited* (`arXiv:2009.11527v9`), verified under standard Lean axioms.
+revisited* (`arXiv:2009.11527v10`), verified under standard Lean axioms.
 
 ## Main declarations
 

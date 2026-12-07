@@ -25,6 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2004.10685"
     source_category: "arxiv"
     arxiv: "2004.10685"
+    arxiv_version: "v2"
     submitted_date: "2020-04-22"
     updated_date: "2021-12-26"
     doi: "10.19086/aic.31079"

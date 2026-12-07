@@ -10,8 +10,10 @@ module
    authors is implied.
 -/
 
-public import Papers.arxiv_2003_08846.Prelims
+public import PaperLib.Analysis.Nevanlinna.LogDensity
+public import PaperLib.Analysis.Nevanlinna.Milloux
 
+import Papers.arxiv_2003_08846.Prelims
 import PaperLib.Analysis.Nevanlinna.Yamanoi
 
 /-!

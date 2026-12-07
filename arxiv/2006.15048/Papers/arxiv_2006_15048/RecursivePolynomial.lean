@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohammed Moucouf, "Arbitrary positive
-   powers of semicirculant and r-circulant matrices", arXiv:2006.15048 (v1),
+   powers of semicirculant and r-circulant matrices", arXiv:2006.15048 (v2),
    https://arxiv.org/abs/2006.15048. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -34,7 +34,7 @@ import Mathlib.Tactic.Ring
 
 Formalization of Section 2 (along with the partition-tuple notation of Section 1) of
 Mohammed Moucouf, *Arbitrary positive powers of semicirculant and r-circulant matrices*,
-`arXiv:2006.15048v1`.
+`arXiv:2006.15048v2`.
 
 Over an arbitrary commutative ring `R` with identity, this module develops:
 - the partition-tuple index sets `Δ(m, q, p)` (`deltaSet`) and `Δ(m, p)` (`deltaDiag`), their
@@ -73,7 +73,7 @@ Over an arbitrary commutative ring `R` with identity, this module develops:
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2006.15048v1`):
+- `main.tex` (`arXiv:2006.15048v2`):
   - Section 1 (lines 180–190): `Δ(m, q, p)` (`deltaSet`) and `Δ(m, p)` (`deltaDiag`).
   - Section 2 (lines 200–228): shift operator `∇` (`shiftOp`), recursive sequence `{a_m}`
     (Eq. (2.1), `recPoly` / `recModuleSeq`), and Theorem 2.1 (Eq. (2.2),
@@ -89,7 +89,7 @@ Over an arbitrary commutative ring `R` with identity, this module develops:
 ## Formalization notes
 
 Two minor index/truncation discrepancies appear in the proof of Lemma 2.2 in
-`main.tex` (`arXiv:2006.15048v1`, lines 308–310 and 327–331, 342);
+`main.tex` (`arXiv:2006.15048v2`, lines 308–310 and 327–331, 342);
 neither affects the validity of Lemma 2.2 or Theorem 2.1:
 
 1. In lines 308–310, subtracting `k_1 + ... + k_{m+1} = p` from

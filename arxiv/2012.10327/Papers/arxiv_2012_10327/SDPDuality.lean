@@ -20,9 +20,9 @@ This module formalizes Section 3.1 and Section 5 of Huu-Quang Nguyen, Ruey-Lin S
 *Solving a new type of quadratic optimization problem having a joint numerical range constraint*
 (`arXiv:2012.10327`), under standard Lean axioms:
 
-1. **SDP LMI Matrix (`\eqref{sigma.1}`)**: `po4SDPMatrix` and its entrywise block lemmas,
+1. **SDP LMI Matrix (`Eq. (20)`, `main.tex:447`)**: `po4SDPMatrix` and its entrywise block lemmas,
    `po4SDPMatrix_posSemidef_iff`, and `po4SDPMatrix_posSemidef_iff_sProcedureCondG2`.
-2. **Weak and Strong SDP Duality (`\label{thm3asdf}`, `\eqref{19aa}`) & Slater Sharpness**:
+2. **Weak and Strong SDP Duality (Theorem 3, `Eq. (18)`, `main.tex:439-440`) & Slater Sharpness**:
    `po4SDPOptEReal`, `po4SDPOptVal`, `po4SDP_weak_duality`, `po4SDP_strong_duality_of_slater`,
    `po4OptVal_eq_sdp_of_slater`, `po4SDP_strong_duality_unconstrained`,
    `po4OptVal_eq_sdp_unconstrained`, `po4SDP_no_slater_unattained_example`, and
@@ -36,7 +36,7 @@ This module formalizes Section 3.1 and Section 5 of Huu-Quang Nguyen, Ruey-Lin S
 
 ## Formalization Notes
 
-- Theorem 3 (`\label{thm3asdf}`, `arXiv:2012.10327v1`) relies on Theorem 1 and
+- Theorem 3 (`main.tex:439`, `arXiv:2012.10327v1`) relies on Theorem 1 and
   requires a constraint qualification (such as Slater strict feasibility) when linear constraints
   `z₁ a + z₂ b ≤ c` are present. `po4SDP_no_slater_unattained_example` shows that at the optimal
   value of `th1_counterexample_without_slater` the SDP is infeasible, and
@@ -44,7 +44,7 @@ This module formalizes Section 3.1 and Section 5 of Huu-Quang Nguyen, Ruey-Lin S
   `po4SDPOptEReal = 0 < 1 = po4OptEReal`.
 -/
 
-@[expose] public section
+public section
 
 open Set Matrix
 open scoped MatrixOrder
@@ -82,7 +82,7 @@ private lemma eReal_iInf_le_iSup_of_imp {Z M : Type*} (S : Set Z) (obj : Z → �
     have hle : (⊤ : EReal) ≤ (obj z₀ : EReal) := by rw [← hL]; exact iInf₂_le z₀ hz₀
     exact absurd (top_le_iff.mp hle) (EReal.coe_ne_top _)
 
-/-! ### Section 3.1: SDP LMI Matrix `po4SDPMatrix` (`\eqref{sigma.1}`) -/
+/-! ### Section 3.1: SDP LMI Matrix `po4SDPMatrix` (`Eq. (20)`, `main.tex:447`) -/
 
 section SDPMatrix
 
@@ -92,8 +92,9 @@ variable {n : Type*} {m : ℕ}
   (P : Matrix n n ℝ) (p : n → ℝ) (p₀ : ℝ) (Q : Matrix n n ℝ) (q : n → ℝ) (q₀ : ℝ)
   (θ₁ θ₂ θ₃ η₁ η₂ : ℝ) (a b c : Fin m → ℝ) (γ α β : ℝ) (μ : Fin m → ℝ)
 
-/-- The `(Fin 2 ⊕ n) ⊕ Unit` symmetric block matrix `M` in `\eqref{sigma.1}` (`main.tex:448-455`)
+/-- The `(Fin 2 ⊕ n) ⊕ Unit` symmetric block matrix `M` in `Eq. (20)` (`main.tex:447-455`)
 encoding the linear matrix inequality `M ⪰ 0` for `(G₂)`. -/
+@[expose]
 noncomputable def po4SDPMatrix : Matrix ((Fin 2 ⊕ n) ⊕ Unit) ((Fin 2 ⊕ n) ⊕ Unit) ℝ :=
   - Matrix.homogQuadMatrix
       (- Matrix.fromBlocks (bivarQuadMatrix θ₁ θ₂ θ₃) 0 0 (α • P + β • Q))
@@ -233,7 +234,8 @@ variable {n : Type*} {m : ℕ}
   (P : Matrix n n ℝ) (p : n → ℝ) (p₀ : ℝ) (Q : Matrix n n ℝ) (q : n → ℝ) (q₀ : ℝ)
   (θ₁ θ₂ θ₃ η₁ η₂ : ℝ) (a b c : Fin m → ℝ)
 
-/-- Extended-real optimal value `sup {γ | ∃ α β, μ ≥ 0, M(γ, α, β, μ) ⪰ 0}` of `\eqref{19aa}`. -/
+/-- Extended-real optimal value `sup {γ | ∃ α β, μ ≥ 0, M(γ, α, β, μ) ⪰ 0}` of `Eq. (18)`. -/
+@[expose]
 noncomputable def po4SDPOptEReal : EReal :=
   ⨆ (γ : ℝ) (α : ℝ) (β : ℝ) (μ : Fin m → ℝ)
     (_ : (∀ i, 0 ≤ μ i) ∧ 0 ≤ po4SDPMatrix P p p₀ Q q q₀ θ₁ θ₂ θ₃ η₁ η₂ a b c γ α β μ),
@@ -244,7 +246,8 @@ lemma po4SDPOptEReal_def : po4SDPOptEReal P p p₀ Q q q₀ θ₁ θ₂ θ₃ η
       (_ : (∀ i, 0 ≤ μ i) ∧ 0 ≤ po4SDPMatrix P p p₀ Q q q₀ θ₁ θ₂ θ₃ η₁ η₂ a b c γ α β μ),
       (γ : EReal) := rfl
 
-/-- Real-valued `sSup` optimal value of the SDP `\eqref{19aa}`. -/
+/-- Real-valued `sSup` optimal value of the SDP `Eq. (18)`. -/
+@[expose]
 noncomputable def po4SDPOptVal : ℝ :=
   sSup {γ : ℝ | ∃ (α β : ℝ) (μ : Fin m → ℝ),
     (∀ i, 0 ≤ μ i) ∧ 0 ≤ po4SDPMatrix P p p₀ Q q q₀ θ₁ θ₂ θ₃ η₁ η₂ a b c γ α β μ}
@@ -291,7 +294,7 @@ private lemma po4OptEReal_le_sdp_of_g1_imp {n : Type*} [Fintype n] {m : ℕ}
   exact le_trans hmain (iSup_le fun γ ↦ iSup_le fun ⟨⟨α, β⟩, μ⟩ ↦ iSup_le fun h ↦
     le_iSup_of_le γ (le_iSup_of_le α (le_iSup_of_le β (le_iSup_of_le μ (le_iSup_of_le h le_rfl)))))
 
-/-- **Theorem 3 (`\label{thm3asdf}`, `\eqref{19aa}`) under Slater's condition**: when `P, Q` are
+/-- **Theorem 3 (`Eq. (18)`, `main.tex:439-440`) under Slater's condition**: when `P, Q` are
 symmetric, `bivarQuadMatrix θ₁ θ₂ θ₃` is positive semidefinite, `jointRange P p p₀ Q q q₀` is
 convex, and Slater strict feasibility holds, `po4OptEReal = po4SDPOptEReal`. -/
 theorem po4SDP_strong_duality_of_slater {n : Type*} [Fintype n] {m : ℕ}
@@ -351,7 +354,7 @@ private lemma po4OptVal_eq_sdp_of_g1_iff {n : Type*} [Fintype n] {m : ℕ}
   · have hT_empty : T = ∅ := Set.eq_empty_iff_forall_notMem.mpr fun γ hγ ↦ hBdd ⟨γ, (hT γ).mp hγ⟩
     rw [Real.sInf_of_not_bddBelow hBdd, hT_empty, Real.sSup_empty]
 
-/-- Real-valued `sSup` strong duality (`\eqref{19aa}`) under Slater's condition. -/
+/-- Real-valued `sSup` strong duality (`Eq. (18)`, `main.tex:440`) under Slater's condition. -/
 theorem po4OptVal_eq_sdp_of_slater {n : Type*} [Fintype n] {m : ℕ}
     {P : Matrix n n ℝ} (p : n → ℝ) (p₀ : ℝ) {Q : Matrix n n ℝ} (q : n → ℝ) (q₀ : ℝ)
     (hP : P.IsSymm) (hQ : Q.IsSymm) {θ₁ θ₂ θ₃ : ℝ} (hΘ : (bivarQuadMatrix θ₁ θ₂ θ₃).PosSemidef)
@@ -366,7 +369,8 @@ theorem po4OptVal_eq_sdp_of_slater {n : Type*} [Fintype n] {m : ℕ}
       ⟨mem_jointRange_iff.mpr ⟨x₀, rfl, rfl⟩, fun i ↦ le_of_lt (hx₀ i)⟩⟩
     fun _ ↦ sProcedure_iff_of_slater hΘ hC ⟨x₀, hx₀⟩
 
-/-- Real-valued `sSup` strong duality (`\eqref{19aa}`) in the unconstrained case `a = b = c = 0`. -/
+/-- Real-valued `sSup` strong duality (`Eq. (18)`, `main.tex:440`) in the unconstrained case
+`a = b = c = 0`. -/
 theorem po4OptVal_eq_sdp_unconstrained {n : Type*} [Fintype n] {m : ℕ}
     {P : Matrix n n ℝ} (p : n → ℝ) (p₀ : ℝ) {Q : Matrix n n ℝ} (q : n → ℝ) (q₀ : ℝ)
     (hP : P.IsSymm) (hQ : Q.IsSymm) {θ₁ θ₂ θ₃ : ℝ} (hΘ : (bivarQuadMatrix θ₁ θ₂ θ₃).PosSemidef)
@@ -566,6 +570,7 @@ variable {n : Type*} {k m : ℕ}
 
 /-- The joint numerical range `{(f₁(x), ..., f_k(x)) | x ∈ ℝⁿ}` of `k` inhomogeneous quadratic
 functions `f_j(x) = Matrix.inhomogQuad (P j) (p j) (p₀ j) x` (`main.tex:1529`). -/
+@[expose]
 def kQuadJointRange [Fintype n] (k : ℕ)
     (P : Fin k → Matrix n n ℝ) (p : Fin k → n → ℝ) (p₀ : Fin k → ℝ) : Set (Fin k → ℝ) :=
   Set.range fun (x : n → ℝ) (j : Fin k) ↦ Matrix.inhomogQuad (P j) (p j) (p₀ j) x
@@ -583,6 +588,7 @@ lemma mem_kQuadJointRange_iff [Fintype n] {k : ℕ}
   simp [kQuadJointRange_def, funext_iff]
 
 /-- The $k$-variable quadratic objective `F(z) = zᵀ Θ z + ηᵀ z` (`main.tex:1532`). -/
+@[expose]
 def kQuadObj (z : Fin k → ℝ) : ℝ := z ⬝ᵥ Θ *ᵥ z + η ⬝ᵥ z
 /-- Definitional expansion of `kQuadObj`. -/
 lemma kQuadObj_def : kQuadObj Θ η = fun z : Fin k → ℝ ↦ z ⬝ᵥ Θ *ᵥ z + η ⬝ᵥ z := rfl
@@ -592,6 +598,7 @@ lemma kQuadObj_apply (z : Fin k → ℝ) : kQuadObj Θ η z = z ⬝ᵥ Θ *ᵥ z
 
 /-- Feasible set `kQuadJointRange k P p p₀ ∩ {z | ∀ i, A i ⬝ᵥ z ≤ c i}` of the $k$-quadratic
 problem. -/
+@[expose]
 def kQuadFeasibleSet [Fintype n] (A : Fin m → Fin k → ℝ) (c : Fin m → ℝ) : Set (Fin k → ℝ) :=
   kQuadJointRange k P p p₀ ∩ {z | ∀ i : Fin m, A i ⬝ᵥ z ≤ c i}
 /-- Definitional expansion of `kQuadFeasibleSet`. -/
@@ -606,6 +613,7 @@ lemma mem_kQuadFeasibleSet_iff [Fintype n] (A : Fin m → Fin k → ℝ) (c : Fi
       z ∈ kQuadJointRange k P p p₀ ∧ ∀ i : Fin m, A i ⬝ᵥ z ≤ c i := Iff.rfl
 
 /-- Condition `(G₁)` for `k` quadratic functions (`main.tex:1527`). -/
+@[expose]
 def kQuadSProcedureG1 [Fintype n] (γ : ℝ) (A : Fin m → Fin k → ℝ) (c : Fin m → ℝ) : Prop :=
   ∀ (x : n → ℝ) (z : Fin k → ℝ),
     (∀ j : Fin k, Matrix.inhomogQuad (P j) (p j) (p₀ j) x = z j) →
@@ -625,6 +633,7 @@ lemma kQuadSProcedureG1_iff [Fintype n] (γ : ℝ) (A : Fin m → Fin k → ℝ)
   exact ⟨fun h z ⟨⟨x, hx⟩, hlin⟩ ↦ h x z hx hlin, fun h x z hx hlin ↦ h z ⟨⟨x, hx⟩, hlin⟩⟩
 
 /-- Condition `(G₂)` for `k` quadratic functions (`main.tex:1527`). -/
+@[expose]
 def kQuadSProcedureG2 [Fintype n] (γ : ℝ) (A : Fin m → Fin k → ℝ) (c : Fin m → ℝ) : Prop :=
   ∃ (α : Fin k → ℝ) (μ : Fin m → ℝ), (∀ i : Fin m, 0 ≤ μ i) ∧
     ∀ (x : n → ℝ) (z : Fin k → ℝ),
@@ -641,6 +650,7 @@ lemma kQuadSProcedureG2_def [Fintype n] (γ : ℝ) (A : Fin m → Fin k → ℝ)
             ∑ i : Fin m, μ i * (A i ⬝ᵥ z - c i) := Iff.rfl
 
 /-- LMI matrix `((Fin k ⊕ n) ⊕ Unit)` for the $k$-quadratic $\mathcal{S}$-procedure. -/
+@[expose]
 noncomputable def kQuadSDPMatrix (A : Fin m → Fin k → ℝ) (c : Fin m → ℝ)
     (γ : ℝ) (α : Fin k → ℝ) (μ : Fin m → ℝ) :
     Matrix ((Fin k ⊕ n) ⊕ Unit) ((Fin k ⊕ n) ⊕ Unit) ℝ :=
@@ -670,6 +680,7 @@ lemma kQuadSDPMatrix_apply (A : Fin m → Fin k → ℝ) (c : Fin m → ℝ)
           (-(∑ j : Fin k, α j * p₀ j - ∑ i : Fin m, μ i * c i - γ))) i j := rfl
 
 /-- Extended-real infimum of the $k$-quadratic problem. -/
+@[expose]
 noncomputable def kQuadOptEReal [Fintype n] (A : Fin m → Fin k → ℝ) (c : Fin m → ℝ) : EReal :=
   ⨅ z ∈ kQuadFeasibleSet P p p₀ A c, (kQuadObj Θ η z : EReal)
 /-- Definitional expansion of `kQuadOptEReal`. -/
@@ -678,6 +689,7 @@ lemma kQuadOptEReal_def [Fintype n] (A : Fin m → Fin k → ℝ) (c : Fin m →
       ⨅ z ∈ kQuadFeasibleSet P p p₀ A c, (kQuadObj Θ η z : EReal) := rfl
 
 /-- Extended-real SDP supremum of the $k$-quadratic problem. -/
+@[expose]
 noncomputable def kQuadSDPOptEReal (A : Fin m → Fin k → ℝ) (c : Fin m → ℝ) : EReal :=
   ⨆ (γ : ℝ) (α : Fin k → ℝ) (μ : Fin m → ℝ)
     (_ : (∀ i, 0 ≤ μ i) ∧ 0 ≤ kQuadSDPMatrix P p p₀ Θ η A c γ α μ), (γ : EReal)

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Dirk Hennig, "Localised time-periodic
    solutions of discrete nonlinear Klein-Gordon systems with convex on-site potentials",
-   arXiv:2011.09738 (v1), https://arxiv.org/abs/2011.09738v1. Original paper copyright (c) 2020
+   arXiv:2011.09738 (v2), https://arxiv.org/abs/2011.09738v2. Original paper copyright (c) 2020
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -22,7 +22,7 @@ subtraction, and the composed fixed-point operator `S = M^{-1} ∘ N : X^0 → X
 `main.tex:302`) with `m^{-4}` Fourier mode decay (`eq:FcN`), Hamiltonian energy bound (`eq:NE`,
 `main.tex:322-327`), and fixed-point contraction uniqueness for `S(0) = 0` from Dirk Hennig,
 *Localised time-periodic solutions of discrete nonlinear Klein-Gordon systems with convex on-site
-potentials* (`arXiv:2011.09738v1`).
+potentials* (`arXiv:2011.09738v2`).
 
 All declarations live strictly inside `namespace Papers.arxiv_2011_09738`.
 -/

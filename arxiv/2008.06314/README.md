@@ -1,14 +1,16 @@
-# A Note on the Finite Convergence of Alternating Projections (`arXiv:2008.06314v1`)
+# A Note on the Finite Convergence of Alternating Projections (`arXiv:2008.06314v2`)
 
-Lean 4 formalization of Hoa T. Bui, Ryan Loxton, and Asghar Moeini, *A Note on the Finite Convergence of Alternating Projections* (`arXiv:2008.06314v1`, `APM_Hv9.tex`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Hoa T. Bui, Ryan Loxton, and Asghar Moeini, *A Note on the Finite Convergence of Alternating Projections* (`arXiv:2008.06314v2`, `APM_Hv9.tex`).
 
 ## Formalization Notes
 
-The following notes record statement discrepancies observed when formalizing `APM_Hv9.tex` (`arXiv:2008.06314v1`).
+The following notes record statement discrepancies observed when formalizing `APM_Hv9.tex` (`arXiv:2008.06314v2`).
 
 ### 1. Open Ball vs. Closed Ball in Theorem 2 (Eq. (1)) and Condition 2
 
-- **Source location**: `APM_Hv9.tex`, Theorem 2 and eq. (1) (lines 220–227) and Condition 2 (lines 714–722), in `arXiv:2008.06314v1`.
+- **Source location**: `APM_Hv9.tex`, Theorem 2 and eq. (1) (lines 220–227) and Condition 2 (lines 714–722), in `arXiv:2008.06314v2`.
 - **Note**:
   1. In Theorem 2 (eq. (1), `APM_Hv9.tex:220-227`), the hypothesis is stated as
      $$\inf\left\{d\left(\frac{b-x}{\|b-x\|}, N_A(x)\right) : x \in B_\rho(b) \cap B_\delta(a) \cap A\right\} \ge \alpha,$$
@@ -20,7 +22,7 @@ The following notes record statement discrepancies observed when formalizing `AP
 
 ### 2. Single-Generator Formula in Eq. (19) vs. Active-Cone Infimum in Section 4 (Proposition 17, Corollary 18, Remark 19(ii), and LP One-Step Optimality)
 
-- **Source location**: `APM_Hv9.tex`, Section 4, Proposition 17 and eq. (19) (lines 820–878), Corollary 18 (lines 880–902), Remark 19(ii) (lines 907–913), and the linear programming one-step optimality result (lines 915–923), in `arXiv:2008.06314v1`.
+- **Source location**: `APM_Hv9.tex`, Section 4, Proposition 17 and eq. (19) (lines 820–878), Corollary 18 (lines 880–902), Remark 19(ii) (lines 907–913), and the linear programming one-step optimality result (lines 915–923), in `arXiv:2008.06314v2`.
 - **Note**:
   1. In Proposition 17 (`APM_Hv9.tex:826-831`), eq. (19) defines the polyhedral transversality parameter via individual generators $a_i$ of $B = \{x \in \mathbb{R}^n : \mathbb{A}x \le b\}$:
      $$\alpha_{(19)} := \frac{1}{2} \min\left\{1,\ \min_{\substack{i=1,\ldots,m;\\ \langle a_i, c \rangle > -\|a_i\|\|c\|}} d\left(\frac{a_i}{\|a_i\|}, \mathbb{R}_+(-c)\right)\right\},$$
@@ -36,19 +38,19 @@ The following notes record statement discrepancies observed when formalizing `AP
 - **Title**: *A Note on the Finite Convergence of Alternating Projections*
 - **Author(s)**: Hoa T. Bui, Ryan Loxton, Asghar Moeini
 - **Copyright**: Copyright © 2020 Hoa T. Bui, Ryan Loxton, Asghar Moeini (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2008.06314 (`arXiv:2008.06314v1`); arXiv math.OC (2020)
+- **Source**: https://arxiv.org/abs/2008.06314 (`arXiv:2008.06314v2`); arXiv math.OC (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope
 
-- **Scope**: Formalizes all mathematical results across Sections 1–4 of `APM_Hv9.tex` (`arXiv:2008.06314v1`), including the proximal fuzzy sum rule (Lemma 1), the distance decrease theorem (Theorem 2), the proximal-normal characterization of minimum distance between convex sets (Proposition 3), intrinsic transversality and its inconsistent generalizations (Definition 4, Conditions 1, 1', 1'', and 2, Remarks 6, 14, and 16), global/local finite and linear convergence theorems (Theorems 5, 8, 13, and 15, Lemma 7), the two-dimensional geometric examples (Examples 9–12), and the polyhedron-halfspace and shifted-projection linear programming results (Proposition 17, Corollary 18, Remark 19, and Section 4 LP optimality).
+- **Scope**: Formalizes all mathematical results across Sections 1–4 of `APM_Hv9.tex` (`arXiv:2008.06314v2`), including the proximal fuzzy sum rule (Lemma 1), the distance decrease theorem (Theorem 2), the proximal-normal characterization of minimum distance between convex sets (Proposition 3), intrinsic transversality and its inconsistent generalizations (Definition 4, Conditions 1, 1', 1'', and 2, Remarks 6, 14, and 16), global/local finite and linear convergence theorems (Theorems 5, 8, 13, and 15, Lemma 7), the two-dimensional geometric examples (Examples 9–12), and the polyhedron-halfspace and shifted-projection linear programming results (Proposition 17, Corollary 18, Remark 19, and Section 4 LP optimality).
 - **Formalization notes**: See `## Formalization Notes` for (1) the open-ball vs. closed-ball formulation in Theorem 2 (eq. (1)) and Condition 2, and (2) the active-cone infimum `polyhedralAlpha` replacing eq. (19) across Section 4 (Proposition 17, Corollary 18, Remark 19(ii), and LP one-step optimality), together with the formal counterexamples and amended statements.
 
 ## Module Structure & Source Correspondence
 
-| Module | Source Section / Items (`APM_Hv9.tex`, `arXiv:2008.06314v1`) | Main Lean Declarations |
+| Module | Source Section / Items (`APM_Hv9.tex`, `arXiv:2008.06314v2`) | Main Lean Declarations |
 |:--- |:--- |:--- |
 | [`Preliminaries.lean`](Papers/arxiv_2008_06314/Preliminaries.lean) | Sections 1–2: rays, set distance, alternating projections, unit-ray distance identity, proximal normal cone & subdifferential | `rayCone`, `setDist`, `IsAlternatingProjSeq`, `infDist_unit_rayCone_sq`, `infDist_unit_rayCone_symm`, `proximalNormalCone`, `proximalSubdiff`, `indicatorEReal`, `proximalSubdiff_indicatorEReal_eq_proximalNormalCone`, `proximalNormalCone_eq_convexNormalCone_of_convex` |
 | [`FuzzySumRule.lean`](Papers/arxiv_2008_06314/FuzzySumRule.lean) | Section 2, Lemma 1: proximal fuzzy sum rule | `proximalSubdiff_fuzzy_sum_rule` |

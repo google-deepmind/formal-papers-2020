@@ -1,5 +1,7 @@
 # Huskysort (`arXiv:2012.00866`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of *Huskysort* by R C Hillyard, Yunlu Liaozheng, and
 Sai Vineeth K R (`arXiv:2012.00866v1`). Every algorithmic specification, sorting correctness
 and stability theorem, 64-bit bit-packing soundness result, combinatorial inversion and

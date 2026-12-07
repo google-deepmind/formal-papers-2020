@@ -1,5 +1,7 @@
 # Implicative Algebras II: Completeness w.r.t. Set-Based Triposes (`arXiv:2011.09085v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *Implicative algebras II: completeness w.r.t. Set-based triposes*

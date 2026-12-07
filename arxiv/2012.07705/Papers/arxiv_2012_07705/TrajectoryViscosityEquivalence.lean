@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Fabio Bagagiolo, Adriano Festa, Luciano
-   Marzufero, "A hybrid control framework for an optimal visiting problem", arXiv:2012.07705v1,
+   Marzufero, "A hybrid control framework for an optimal visiting problem", arXiv:2012.07705v5,
    https://arxiv.org/abs/2012.07705, DOI: https://doi.org/10.1016/j.ifacol.2021.08.505. Original
    paper copyright (c) 2020 Fabio Bagagiolo, Adriano Festa, Luciano Marzufero, licensed under CC BY
    4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -28,7 +28,7 @@ import TauCeti.Analysis.Calculus.Gradient
 
 Supersolution sufficiency `(iii) → (i)` and full three-way equivalence `[(i), (ii), (iii)].TFAE`
 for Lemma 2.2 (`\label{proput}`, lines 913–931) of Bagagiolo, Festa, and Marzufero
-(`arXiv:2012.07705v1`):
+(`arXiv:2012.07705v5`):
 1. **Viscosity supersolution sufficiency `(iii) → (i)`
    (`satisfiesDriftDPPOn_of_isDriftHJSupersolutionOn`)**:
    every `u \in \mathrm{BUC}(\Omega \times [0, T])` satisfying
@@ -51,7 +51,7 @@ for Lemma 2.2 (`\label{proput}`, lines 913–931) of Bagagiolo, Festa, and Marzu
 
 ## Source correspondence
 
-From `IFACProc_definitiva.tex` (`arXiv:2012.07705v1`, Section 2.3):
+From `IFACProc_definitiva.tex` (`arXiv:2012.07705v5`, Section 2.3):
 * Lemma 2.2 (`\label{proput}`, lines 913–931): `satisfiesDriftDPPOn_of_isDriftHJSupersolutionOn`,
   `tfae_dppInequalityOn_isDriftHJSubsolutionOn_isDriftHJSupersolutionOn`.
 * Initial-time boundary `t = 0` nuance: `not_isDriftHJSupersolutionOn_Ico_of_dppInequalityOn`.

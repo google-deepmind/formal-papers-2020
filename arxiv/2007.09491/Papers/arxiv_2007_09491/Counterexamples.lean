@@ -26,7 +26,7 @@ import Papers.arxiv_2007_09491.Curvature
 import Papers.arxiv_2007_09491.Theorem1
 
 /-!
-# Source Discrepancy Proofs and Counterexamples for arXiv:2007.09491v2
+# Source Discrepancy Proofs and Counterexamples for arXiv:2007.09491v1
 
 This module compiles machine-checked disproofs and discrepancy theorems on the paper's genuine
 carriers justifying the localized statement repairs documented in

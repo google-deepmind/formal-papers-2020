@@ -1,5 +1,7 @@
 # Travelling Waves in the Boussinesq Type Systems (`arXiv:2011.09543`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Evgueni Dinvay, *"Travelling waves in the Boussinesq type systems"* (`arXiv:2011.09543v2`, `draft_03.tex`), proved inside `namespace Papers.arxiv_2011_09543` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes

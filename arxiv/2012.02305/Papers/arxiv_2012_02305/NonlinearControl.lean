@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yizhe Huang, Boris Kramer, "Balanced
    Reduced-Order Models for Iterative Nonlinear Control of Large-Scale Systems",
-   arXiv:2012.02305 (v1), https://arxiv.org/abs/2012.02305, DOI:
+   arXiv:2012.02305 (v2), https://arxiv.org/abs/2012.02305, DOI:
    https://doi.org/10.1109/LCSYS.2020.3042835. Original paper copyright (c) 2020 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -28,7 +28,7 @@ import Mathlib.LinearAlgebra.Matrix.ToLin
 Formalizes the finite-horizon discrete-time nonlinear optimal control problem, quadratic
 target-state cost functional, local Fréchet Jacobian linearizations, backward Riccati and costate
 recursions, and forward trajectory update of the Iterative Linear Quadratic Regulator (iLQR) from
-Section II.A–B of Huang and Kramer (`arXiv:2012.02305v1`).
+Section II.A–B of Huang and Kramer (`arXiv:2012.02305v2`).
 
 ## Main declarations
 
@@ -49,14 +49,13 @@ Section II.A–B of Huang and Kramer (`arXiv:2012.02305v1`).
 ## Source correspondence
 
 Corresponds to `Yuang-Kramer-balanced-model-reduction-iterative-linear-quadratic-regulator-2020.tex`
-(`arXiv:2012.02305v1`):
-- Section II.A (`\label{sec:nonlinear_control_problem}`, `\eqref{eq:NonlProb}`, `\eqref{eq:cost}`).
-- Section II.B (`\label{sec:ILQR_alg}`, `\eqref{eq:state}`, `\eqref{eq:computedeltau}`,
-  Algorithm 1 `\label{alg:ILQR}`).
+(`arXiv:2012.02305v2`):
+- Section II.A (equations (1)–(2), lines 104–118).
+- Section II.B (equations (3)–(4), Algorithm 1, lines 123–179).
 
 ## Formalization Notes
 
-Algorithm 1 (`\label{alg:ILQR}`, lines 171–177) prints an index-shifted forward update
+Algorithm 1 (lines 171–177) prints an index-shifted forward update
 $u_{k+1} = u_k + \delta u_k$ (along with sign-reversed $\delta x_{k+1}$, shifted cost sum, and
 omitted target $x^*$), which contradicts the preceding Section II.B equations and Proposition 2
 (`alg1Literal_index_shift_counterexample`). The canonical iLQR forward update
@@ -618,23 +617,38 @@ $J_{\mathrm{old}}$ against $J_l = J(x^{(l)}, u^{(l)})$. -/
   | 0 => 1 + 2 * tol
   | l + 1 => ilqrCost f Q Qf R xStar N x₀ (ilqrIter f Q Qf R xStar N x₀ u₀ (l + 1))
 
-/-- Termination condition $|J_{\mathrm{old}} - J| / J_{\mathrm{old}} \le \texttt{tol}$ at step $l$
-of Algorithm 1. -/
+/-- Termination condition $0 < J_{\mathrm{old}}$ and
+$|J_{\mathrm{old}} - J| / J_{\mathrm{old}} \le \texttt{tol}$ at step $l$ of Algorithm 1
+(guarding against $0 / 0$ degeneracy). -/
 @[expose] def ilqrWhileConvergesAt (f : (n → ℝ) → (m → ℝ) → (n → ℝ))
     (Q Qf : Matrix n n ℝ) (R : Matrix m m ℝ) (xStar : n → ℝ) (N : ℕ)
     (x₀ : n → ℝ) (u₀ : ℕ → m → ℝ) (tol : ℝ) (l : ℕ) : Prop :=
-  |ilqrWhilePrevCost f Q Qf R xStar N x₀ u₀ tol l -
-      ilqrWhileCurrCost f Q Qf R xStar N x₀ u₀ tol l| /
-    ilqrWhilePrevCost f Q Qf R xStar N x₀ u₀ tol l ≤ tol
+  0 < ilqrWhilePrevCost f Q Qf R xStar N x₀ u₀ tol l ∧
+    |ilqrWhilePrevCost f Q Qf R xStar N x₀ u₀ tol l -
+        ilqrWhileCurrCost f Q Qf R xStar N x₀ u₀ tol l| /
+      ilqrWhilePrevCost f Q Qf R xStar N x₀ u₀ tol l ≤ tol
 
 /-- Definitional expansion of `ilqrWhileConvergesAt`. -/
 theorem ilqrWhileConvergesAt_def (f : (n → ℝ) → (m → ℝ) → (n → ℝ))
     (Q Qf : Matrix n n ℝ) (R : Matrix m m ℝ) (xStar : n → ℝ) (N : ℕ)
     (x₀ : n → ℝ) (u₀ : ℕ → m → ℝ) (tol : ℝ) (l : ℕ) :
     ilqrWhileConvergesAt f Q Qf R xStar N x₀ u₀ tol l =
-      (|ilqrWhilePrevCost f Q Qf R xStar N x₀ u₀ tol l -
-          ilqrWhileCurrCost f Q Qf R xStar N x₀ u₀ tol l| /
-        ilqrWhilePrevCost f Q Qf R xStar N x₀ u₀ tol l ≤ tol) := rfl
+      (0 < ilqrWhilePrevCost f Q Qf R xStar N x₀ u₀ tol l ∧
+        |ilqrWhilePrevCost f Q Qf R xStar N x₀ u₀ tol l -
+            ilqrWhileCurrCost f Q Qf R xStar N x₀ u₀ tol l| /
+          ilqrWhilePrevCost f Q Qf R xStar N x₀ u₀ tol l ≤ tol) := rfl
+
+/-- For any positive tolerance `tol > 0`, Algorithm 1 does not terminate at iteration `0`. -/
+theorem not_ilqrWhileConvergesAt_zero_of_pos (f : (n → ℝ) → (m → ℝ) → (n → ℝ))
+    (Q Qf : Matrix n n ℝ) (R : Matrix m m ℝ) (xStar : n → ℝ) (N : ℕ)
+    (x₀ : n → ℝ) (u₀ : ℕ → m → ℝ) {tol : ℝ} (htol : 0 < tol) :
+    ¬ ilqrWhileConvergesAt f Q Qf R xStar N x₀ u₀ tol 0 := by
+  rw [ilqrWhileConvergesAt_def]
+  change ¬ ((0 : ℝ) < 1 ∧ |(1 : ℝ) - (1 + 2 * tol)| / 1 ≤ tol)
+  intro ⟨_, h⟩
+  rw [div_one, show (1 : ℝ) - (1 + 2 * tol) = -(2 * tol) by ring, abs_neg,
+    abs_of_pos (by positivity)] at h
+  linarith
 
 end ForwardPass
 

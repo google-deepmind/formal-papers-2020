@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Themis Matsoukas, "The Smoluchowski
-   Ensemble: Statistical Mechanics of Aggregation", arXiv:2009.07017 (v1),
+   Ensemble: Statistical Mechanics of Aggregation", arXiv:2009.07017 (v2),
    https://arxiv.org/abs/2009.07017, DOI: https://doi.org/10.3390/e22101181. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -25,7 +25,7 @@ import Mathlib.Tactic.Ring
 This module formalizes the multinomial multiplicity $\mathbf{n}!$, its binary-merge stoichiometric
 ratio, and the stars-and-bars normalization of the unbiased partition function
 $\Omega^\circ_{M,N} = \binom{M - 1}{N - 1}$ for Themis Matsoukas, *The Smoluchowski Ensemble:
-Statistical Mechanics of Aggregation* (`arXiv:2009.07017v1`, *Entropy* 2020, 22(10), 1181) under
+Statistical Mechanics of Aggregation* (`arXiv:2009.07017v2`, *Entropy* 2020, 22(10), 1181) under
 standard Lean axioms.
 
 ## Main declarations
@@ -38,7 +38,7 @@ standard Lean axioms.
 
 ## Source correspondence
 
-All references are to `arXiv:2009.07017v1` (`arxiv.tex`):
+All references are to `arXiv:2009.07017v2` (`arxiv.tex`):
 - Chapter 3, §3.1, Eq. (19) (lines 437–441): `multiplicity`, `multiplicity_mul_prod_factorial`.
 - Chapter 3, §3.3, Eq. (27) (line 526): `unbiasedPartitionFn`,
   `sum_multiplicity_eq_unbiasedPartitionFn`.

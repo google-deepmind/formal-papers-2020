@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Darij Grinberg, "The Elser nuclei sum
-   revisited", arXiv:2009.11527 (v9), https://arxiv.org/abs/2009.11527v9, DOI:
+   revisited", arXiv:2009.11527 (v10), https://arxiv.org/abs/2009.11527v10, DOI:
    https://doi.org/10.46298/dmtcs.7012. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -22,10 +22,10 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-!
-# Abstract Shade Maps, Alternative Axioms, Duality, and Examples (`arXiv:2009.11527v9`)
+# Abstract Shade Maps, Alternative Axioms, Duality, and Examples (`arXiv:2009.11527v10`)
 
 This module formalizes Subsections 4.1 and 4.2 of Darij Grinberg, *The Elser nuclei sum
-revisited* (`arXiv:2009.11527v9`), under standard Lean axioms.
+revisited* (`arXiv:2009.11527v10`), under standard Lean axioms.
 
 ## Main declarations
 

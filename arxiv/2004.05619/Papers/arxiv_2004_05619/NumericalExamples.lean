@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mingwang Zhao, "Relations among Open-loop
    Control Ability, Control Strategy Space and Closed-loop Performance for Linear Discrte-time
-   Systems", arXiv:2004.05619 (v1), https://arxiv.org/abs/2004.05619v1. Original paper copyright
+   Systems", arXiv:2004.05619 (v3), https://arxiv.org/abs/2004.05619v3. Original paper copyright
    (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 This module formalizes the concrete numerical linear discrete-time (LDT) systems from Mingwang
 Zhao, *"Relations among Open-loop Control Ability, Control Strategy Space and Closed-loop
-Performance for Linear Discrte-time Systems"* (`arXiv:2004.05619v1`), under standard Lean axioms:
+Performance for Linear Discrte-time Systems"* (`arXiv:2004.05619v3`), under standard Lean axioms:
 
 1. **§4.1 Figure 1 two-dimensional LDT system**: exact rational definition of `fig1System`,
    nonsingularity of its state transition matrix (`isUnit_det_fig1System`), and full state

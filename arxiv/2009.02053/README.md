@@ -1,5 +1,7 @@
 # Asymmetric Information Acquisition Games (`arXiv:2009.02053v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Vartika Singh and Veeraruna Kavitha, *"Asymmetric Information Acquisition
 Games"* (`arXiv:2009.02053v1`, https://arxiv.org/abs/2009.02053), verified in `namespace
 Papers.arxiv_2009_02053` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`)

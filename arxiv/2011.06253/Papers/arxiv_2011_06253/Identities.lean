@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: A. N. Trahtman, "Precise estimation on the
-   order of local testability of deterministic finite automaton", arXiv:2011.06253,
+   order of local testability of deterministic finite automaton", arXiv:2011.06253v1,
    https://arxiv.org/abs/2011.06253. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,20 +16,16 @@ import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Data.List.TakeDrop
 
 /-!
-# Trahtman's Identity Basis for `k`-Testable Semigroups and KMM Necessity Lemmas
+# Trahtman's Identity Basis for `k`-Testable Semigroups
 
 This module proves unconditionally under standard Lean axioms:
 
 1. **Trahtman's basis of identities** (`isKTestableSemigroup_iff_identities`, Section 2,
-   equations `(1)` and `(2)` of `arXiv:2011.06253`, citing Trahtman 1983): a semigroup `S` is
+   equations `(1)` and `(2)` of `arXiv:2011.06253v1`, citing Trahtman 1983): a semigroup `S` is
    `k`-testable (`k ≥ 1`) if and only if it satisfies `α_1, …, α_k` and `β`.
 2. **Reduced automaton / transition semigroup equivalence** (`isKTestableAutomaton_iff_semigroup`):
    a reduced partial DFA is `k`-testable if and only if its transition semigroup is `k`-testable
    (and satisfies `α_1, …, α_k, β`).
-3. **Finite idempotent and local semilattice characterization** (`exists_idempotent_pow`,
-   `localSubsemigroup_idempotent`, `localSubsemigroup_comm`).
-4. **Lemma 3.1** (`lemma_3_1`, `main.tex:265-273`, Kim–McNaughton–McCloskey 1989) and
-   **Lemma 3.1a** (`lemma_3_1a`, `main.tex:275-282`, Kim–McNaughton–McCloskey 1991 Lemma 4).
 -/
 
 public section

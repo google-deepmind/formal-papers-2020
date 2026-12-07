@@ -1,8 +1,8 @@
 module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Pedro Felzenszwalb, Caroline Klivans, and
-Alice Paul, "Iterated Linear Optimization", arXiv:2012.02213 (v1),
-https://arxiv.org/abs/2012.02213v1. Original paper copyright (c) 2020 the author(s), licensed
+Alice Paul, "Iterated Linear Optimization", arXiv:2012.02213 (v2),
+https://arxiv.org/abs/2012.02213v2. Original paper copyright (c) 2020 the author(s), licensed
 under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
 statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -89,7 +89,7 @@ support maximization over compact sets in an arbitrary real inner product space 
 
 ## Source correspondence
 
-Corresponds to `iteration.tex` (`arXiv:2012.02213v1`), Sections 2–3:
+Corresponds to `iteration.tex` (`arXiv:2012.02213v2`), Sections 2–3:
 * Section 2 (lines 108–130): `Papers.arxiv_2012_02213.IsLinOptIterSeq`,
   `Papers.arxiv_2012_02213.isLinOptIterSeq_def`,
   `Papers.arxiv_2012_02213.isLinOptIterSeq_iff`, `Papers.arxiv_2012_02213.IsLinOptIterSeq.mem`,
@@ -160,7 +160,7 @@ Corresponds to `iteration.tex` (`arXiv:2012.02213v1`), Sections 2–3:
 
 * Statement discrepancy on the literal repelling fixed-point condition in Subsection
    (`iteration.tex`, lines 359–364,
-  `arXiv:2012.02213v1`): under the standing assumptions that `Δ` is convex and `0 ∈ Δ`, any
+  `arXiv:2012.02213v2`): under the standing assumptions that `Δ` is convex and `0 ∈ Δ`, any
   nonzero fixed point `x ≠ 0` with `linOptSet Δ x = {x}` cannot satisfy the literal condition
   `Papers.arxiv_2012_02213.IsRepellingLinOptFixedPt Δ x`
   (`not_isRepellingLinOptFixedPt_of_zero_mem_of_linOptSet_eq_singleton`),

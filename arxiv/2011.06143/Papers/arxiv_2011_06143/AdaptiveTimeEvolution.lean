@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yekaterina Epshteyn, Thuong Nguyen,
    "Adaptive Central-Upwind Scheme on Triangular Grids for the Saint-Venant System",
-   arXiv:2011.06143 (v1), https://arxiv.org/abs/2011.06143v1. Original paper copyright (c) 2020 the
+   arXiv:2011.06143 (v2), https://arxiv.org/abs/2011.06143v2. Original paper copyright (c) 2020 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Positivity
 Local time-stepping cell levels, CFL-preserving adaptive second-order strong stability preserving
 Runge-Kutta (SSPRK2) time integration, inter-level linear time interpolation, and conservative
 inter-mesh cell-average projection on unstructured triangular grids for the two-dimensional
-Saint-Venant system, formalized from Sections 3.1–3.3 of Epshteyn and Nguyen (`arXiv:2011.06143v1`,
+Saint-Venant system, formalized from Sections 3.1–3.3 of Epshteyn and Nguyen (`arXiv:2011.06143v2`,
 lines 761–1137) under standard Lean axioms.
 
 ## Main declarations
@@ -65,18 +65,18 @@ lines 761–1137) under standard Lean axioms.
   `projectRefineAffine_wetDryChild_conserves`.
 * Section 3.3, cell levels  `(3.1)`, global maximum wave speed
    `(3.2)`, reference time step  `(3.3)`, and local time
-  step  `(3.4)` (`arXiv:2011.06143v1`, lines 1041–1095): `cellLevel`,
+  step  `(3.4)` (`arXiv:2011.06143v2`, lines 1041–1095): `cellLevel`,
   `refTimeStep`, `speedRatioMu`, `localTimeStep`, `localTimeStep_satisfiesCellCFL`,
   `sum_localTimeStep_eq_dt_of_le_one`, `clippedLocalTimeStep`, `clippedTimeGrid`,
   `clippedTimeGrid_sync_exists`.
 * Section 3.3, adaptive SSPRK2 stages –
-  `(3.5a)`–`(3.5b)` and Remark 3.1 inter-level linear time interpolation (`arXiv:2011.06143v1`,
+  `(3.5a)`–`(3.5b)` and Remark 3.1 inter-level linear time interpolation (`arXiv:2011.06143v2`,
   lines 1096–1137): `adaptiveEulerStage`, `adaptiveSSPRK2Step`, `adaptiveSSPRK2Step_eq_heunStep`,
   `adaptiveSSPRK2_isOrderTwo`, `adaptiveSSPRK2Step_draining_depth_nonneg`,
   `adaptiveSSPRK2Step_centralUpwind_lakeAtRest`, `timeInterpState`.
 
 ## Formalization Notes
-* **Erratum 2 (Section 3.2, Case 2, lines 998–1001, `arXiv:2011.06143v1`)**: After evolving the
+* **Erratum 2 (Section 3.2, Case 2, lines 998–1001, `arXiv:2011.06143v2`)**: After evolving the
   solution from $t^n$ to $\bar{\bm{U}}^{n+1}$ on $\mathcal{T}^{n,\mathcal{M}_n}$ (lines 979–982),
   Case 2 writes $\bar{U}_j^{n+1} = \frac{1}{|T_j^{n+1,\mathcal{M}_{n+1}}|} \sum_{s=1}^S
   \bar{U}_{j_s}^n |T_{j_s}^{n,\mathcal{M}_n}|$ with time superscript $n$ instead of $n+1$. Using
@@ -84,7 +84,7 @@ lines 761–1137) under standard Lean axioms.
   nonzero boundary inflow (`erratum2_coarsen_oldTime_violates_conservation_evolved`,
   `erratum2_coarsen_oldTime_violates_conservation`); evaluating `projectCoarsen` on
   $\bar{U}_{j_s}^{n+1}$ restores exact conservation (`projectCoarsen_conserves`).
-* **Erratum 3 (Section 3.3, `(3.1)`, lines 1046–1051, `arXiv:2011.06143v1`)**: Line 1047 defines
+* **Erratum 3 (Section 3.3, `(3.1)`, lines 1046–1051, `arXiv:2011.06143v2`)**: Line 1047 defines
   a cell's level $l$ as "the smallest positive integer" satisfying
   $2^l \ge \max_j(\min_k r_{jk}) / \min_k r_{jk}$, whereas lines 772, 1043, and 1058 index cell
   levels by $l = 0, 1, \dots, L$ and define the reference step $\Delta t \equiv \Delta t_0^{n,0}$
@@ -93,7 +93,7 @@ lines 761–1137) under standard Lean axioms.
   cells in level $l = 1$ (`erratum3_coarsest_cell_gets_level_one`). Defining `cellLevel` over
   `l : ℕ` assigns coarsest cells to $l = 0$ (`cellLevel_eq_zero_iff`) while maintaining the sharp
   dyadic bound (`cellLevel_le_iff`).
-* **Erratum 4 (Section 3.3, `(3.4)`, lines 1079–1096, `arXiv:2011.06143v1`)**: Lines 1079–1086
+* **Erratum 4 (Section 3.3, `(3.4)`, lines 1079–1096, `arXiv:2011.06143v2`)**: Lines 1079–1086
   partition $[t^n, t^{n+1}] = [t^n, t^n + \Delta t]$ into $\mathcal{P}_l$ substeps of length
   $\Delta t_l^{n,p} = 2^{-l}\Delta t / \max(\mu_l^{n,p}, 1)$ with $t_l^{n,\mathcal{P}_l} =
   t^{n+1}$. While $\mathcal{P}_l = 2^l$ substeps sum to $\Delta t$ when $\mu_l^{n,p} \le 1$

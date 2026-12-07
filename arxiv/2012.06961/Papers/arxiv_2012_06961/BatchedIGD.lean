@@ -19,21 +19,19 @@ import Mathlib.MeasureTheory.Integral.Prod
 /-!
 # Infrequent-Update Batched IGD Algorithm (Section 6.5)
 
-Formalizes Theorem `\ref{thm:batch}`, Corollary `\ref{coro:batch}`, and the uninformative
-batched remark from Section 6.5 and Appendix D of `arXiv:2012.06961`, building on the
-`B-IGD(γ, K, α)` algorithm and bounds in `BatchedIGDBase` and `BatchedIGDBounds`.
+Formalizes Theorem 8, Corollary 2, and the uninformative batched remark from Section 6.5 and
+Appendix D of `arXiv:2012.06961`, building on the `B-IGD(γ, K, α)` algorithm and bounds in
+`BatchedIGDBase` and `BatchedIGDBounds`.
 
 ## Main declarations
 
-* Theorem `\ref{thm:batch}` and Corollary `\ref{coro:batch}`: `thm_batch`, `thm_batch_O`,
-  `thm_batch_sqrt_TK`, `coro_batch`, `coro_batch_O`, `coro_batch_optimal_step`, and
-  `coro_batch_ugd`.
+* Theorem 8 and Corollary 2: `thm_batch`, `thm_batch_O`, `thm_batch_sqrt_TK`, `coro_batch`,
+  `coro_batch_O`, `coro_batch_optimal_step`, and `coro_batch_ugd`.
 
 ## Source correspondence
 
-Formalizes Section 6.5 (Algorithm `\ref{alg:BatchSOA}`, `\eqref{batch003}`, Theorem
-`\ref{thm:batch}`, Corollary `\ref{coro:batch}`, and the uninformative remark) and Appendix D
-(Lemma `\ref{lem:batch}` and proof of Theorem `\ref{thm:batch}`) of `arXiv:2012.06961`.
+Formalizes Section 6.5 (Algorithm 4, Eq. (21), Theorem 8, Corollary 2, and the uninformative
+remark) and Appendix D (Lemma 7 and proof of Theorem 8) of `arXiv:2012.06961`.
 
 ## Formalization Notes
 
@@ -49,7 +47,7 @@ open scoped Topology
 
 namespace Papers.arxiv_2012_06961
 
-/-! ### Theorem `thm:batch`, Corollary `coro:batch`, and Uninformative Batched Remark -/
+/-! ### Theorem 8, Corollary 2, and Uninformative Batched Remark -/
 
 section BatchedMainTheorems
 
@@ -89,8 +87,8 @@ theorem expectedRegret_bigdPolicy_le_of_isOptimalAllocation
     (canonicalArgmaxSel_mem_X h) (canonicalArgmaxSel_opt h) hK hα
   linarith
 
-/-- **Theorem `thm:batch`** (Section 6.5, Appendix D): under known non-stationary distributions
-`P`, `B-IGD(γ, K, α)` achieves expected and singleton worst-case regret at most
+/-- **Theorem 8** (label: `thm:batch`, Section 6.5, Appendix D): under known non-stationary
+distributions `P`, `B-IGD(γ, K, α)` achieves expected and singleton worst-case regret at most
 `(m / 2) T K α + m q^2 / α + m q K + q m`. -/
 theorem thm_batch (h : AssumptionOne X f g q) (hf0 : ZeroActionNonneg f) (hc : ∀ i, 0 ≤ c i)
     (P : Fin T → Measure Θ) [∀ t, IsProbabilityMeasure (P t)]
@@ -117,7 +115,7 @@ theorem thm_batch (h : AssumptionOne X f g q) (hf0 : ZeroActionNonneg f) (hc : �
     exact hreg
   exact ⟨pStar, γ, hpStar_box, hmin, hγ, hreg, hwc⟩
 
-/-- Asymptotic `O(T K α + 1 / α + K)` form of **Theorem `thm:batch`**. -/
+/-- Asymptotic `O(T K α + 1 / α + K)` form of **Theorem 8** (label: `thm:batch`). -/
 theorem thm_batch_O (h : AssumptionOne X f g q) (hf0 : ZeroActionNonneg f) :
     ∃ C : ℝ, 0 < C ∧
       ∀ (T : ℕ), 1 ≤ T →
@@ -168,8 +166,8 @@ theorem thm_batch_O (h : AssumptionOne X f g q) (hf0 : ZeroActionNonneg f) :
     linarith
   exact ⟨pStar, γ, hγ, hreg.trans hbd, hwc.trans hbd⟩
 
-/-- Optimal step size `α = 1 / √(T K)` in **Theorem `thm:batch`** yields `O(√(T K))` regret for
-all `T ≥ 1` and `K ≥ 1`. -/
+/-- Optimal step size `α = 1 / √(T K)` in **Theorem 8** (label: `thm:batch`) yields
+`O(√(T K))` regret for all `T ≥ 1` and `K ≥ 1`. -/
 theorem thm_batch_sqrt_TK (h : AssumptionOne X f g q) (hf0 : ZeroActionNonneg f) :
     ∃ C : ℝ, 0 < C ∧
       ∀ (T : ℕ), 1 ≤ T →
@@ -328,9 +326,9 @@ private lemma expectedRegret_bigdPolicy_prior_le_of_mul_le_one
     (canonicalArgmaxSel_mem_X h) (canonicalArgmaxSel_opt h) hK hα
   linarith
 
-/-- **Corollary `coro:batch`** (explicit unconditional bound for all `T ≥ 1`, `K ≥ 1`, `α > 0`,
-`W_T ≥ 0`): given a prior estimate `Phat`, there exist `pHatStar ∈ [0, q]^m` and an optimal prior
-allocation `γHat` such that `B-IGD(γHat, K, α)` achieves worst-case regret over
+/-- **Corollary 2** (label: `coro:batch`, explicit unconditional bound for all `T ≥ 1`, `K ≥ 1`,
+`α > 0`, `W_T ≥ 0`): given a prior estimate `Phat`, there exist `pHatStar ∈ [0, q]^m` and an optimal
+prior allocation `γHat` such that `B-IGD(γHat, K, α)` achieves worst-case regret over
 `ambiguitySetPrior Phat W_T` at most
 `((m / 2) + 2) T K α + m q^2 / α + m q K + q m + 2 (q + 1) (m + 1) W_T`. -/
 theorem coro_batch (h : AssumptionOne X f g q) (hf0 : ZeroActionNonneg f) (hc : ∀ i, 0 ≤ c i)
@@ -371,7 +369,7 @@ theorem coro_batch (h : AssumptionOne X f g q) (hf0 : ZeroActionNonneg f) (hc : 
         (m : ℝ) * q * (K : ℝ) + q * (m : ℝ) + 2 * (q + 1) * ((m : ℝ) + 1) * WT := by positivity
     linarith
 
-/-- Asymptotic `O(T K α + 1 / α + K + W_T)` form of **Corollary `coro:batch`**. -/
+/-- Asymptotic `O(T K α + 1 / α + K + W_T)` form of **Corollary 2** (label: `coro:batch`). -/
 theorem coro_batch_O (h : AssumptionOne X f g q) (hf0 : ZeroActionNonneg f) :
     ∃ C : ℝ, 0 < C ∧
       ∀ (T : ℕ), 1 ≤ T →
@@ -413,9 +411,9 @@ theorem coro_batch_O (h : AssumptionOne X f g q) (hf0 : ZeroActionNonneg f) :
   rw [mul_one_div] at ht2
   exact (hwc hWT).trans (by linarith)
 
-/-- Optimal step size `α = 1 / √(T K)` in **Corollary `coro:batch`** achieves
-`O(max(√(T K), W_T))` worst-case regret over `ambiguitySetPrior Phat W_T` for all `T ≥ 1`,
-`K ≥ 1`, and `W_T ≥ 0`. -/
+/-- Optimal step size `α = 1 / √(T K)` in **Corollary 2** (label: `coro:batch`) achieves
+`O(max(√(T K), W_T))` worst-case regret over `ambiguitySetPrior Phat W_T` for all `T ≥ 1`, `K ≥ 1`,
+and `W_T ≥ 0`. -/
 theorem coro_batch_optimal_step (h : AssumptionOne X f g q) (hf0 : ZeroActionNonneg f) :
     ∃ C : ℝ, 0 < C ∧
       ∀ (T : ℕ), 1 ≤ T →

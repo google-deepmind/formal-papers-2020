@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yue Wu, "A randomised trapezoidal
-   quadrature", arXiv:2011.15086 (v3), https://arxiv.org/abs/2011.15086v3. Original paper
+   quadrature", arXiv:2011.15086 (v2), https://arxiv.org/abs/2011.15086v2. Original paper
    copyright (c)
    2020 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -28,7 +28,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 
 This module provides compiling counterexamples on genuine carriers backing the typographical and
 notational discrepancies recorded in `README.md ## Formalization Notes` for Yue Wu,
-*A randomised trapezoidal quadrature* (`arXiv:2011.15086v3`), all under standard Lean axioms.
+*A randomised trapezoidal quadrature* (`arXiv:2011.15086v2`), all under standard Lean axioms.
 
 ## Main declarations
 

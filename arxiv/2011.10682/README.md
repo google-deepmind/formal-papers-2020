@@ -1,5 +1,7 @@
 # Continuous-Time Convergence Rates in Potential and Monotone Games (`arXiv:2011.10682v3`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Bolin Gao** and **Lacra Pavel**, *"Continuous-Time Convergence Rates in Potential and Monotone Games"*, `arXiv:2011.10682v3`, DOI `https://doi.org/10.1137/20m1381873`, *SIAM Journal on Control and Optimization*, Vol. 60, No. 3, pp. 1712–1731 (2022).
 
 ## Formalization Notes

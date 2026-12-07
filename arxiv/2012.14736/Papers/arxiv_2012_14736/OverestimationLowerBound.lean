@@ -21,10 +21,9 @@ import Mathlib.Tactic.Ring
 /-!
 # Exponential Lower Bound for Maximization under Overestimation (`Theorem 6`)
 
-This module formalizes Theorem 6 (`\label{theo:lwbound}`, lines 594–628) from Section 3
-(`\label{sec:min2}`) of Fomin, Fraigniaud, and Golovach (`arXiv:2012.14736`), together with formal
-counterexamples to the intermediate biased-cost inequalities on `G_k` and the Section 3 knapsack
-instance:
+This module formalizes Theorem 6 (lines 594–628) from Section 3 of Fomin, Fraigniaud, and
+Golovach (`arXiv:2012.14736`), together with formal counterexamples to the intermediate biased-cost
+inequalities on `G_k` and the Section 3 knapsack instance:
 
 - **Counterexample to `G_k` (`paperGkGraph`, `paperGk_counterexample`)**: in the paper's graph
   `G_k` with clique weights `w(x_i) = β^i` and `w(y_i) = 1`, for `k ≥ 2` and `β ≥ 2`, the
@@ -56,22 +55,21 @@ instance:
 
 ## Source correspondence
 
-From `Procrastination-arxiv.tex`, Section 3 (`\label{sec:min2}`,
-lines 594–638):
+From `Procrastination-arxiv.tex`, Section 3 (lines 594–638):
 
 - Construction `G_k` (lines 599–626): `GkVertex`, `paperGkGraph`, `paperGkInstance`, `paperGkSk`,
   `paperGkSkPred`, `paperGk_counterexample`.
 - Knapsack remark (lines 630–638): `knapsackSize`, `knapsackValue`, `paperKnapsackInstance`,
   `paperKnapsackSk`, `paperKnapsackSkPred`, `knapsackRemark_counterexample`,
   `paperKnapsack_cost_gt_of_four_le`.
-- Theorem 6 (`\label{theo:lwbound}`, lines 594–628): `LowerBoundDAGVertex`, `lowerBoundDAG`,
+- Theorem 6 (lines 594–628): `LowerBoundDAGVertex`, `lowerBoundDAG`,
   `lowerBoundPolicy`, `exists_dag_overestimation_lower_bound`,
   `exists_maxProblem_overestimation_lower_bound_two`.
 
 ## Formalization notes
 
-In Theorem 6 (`\label{theo:lwbound}`, lines 622–625) and the subsequent knapsack remark (lines
-630–638), the proof evaluates the maximization biased cost of `S_{k-1}` as `1 + β^k > β^k`. Since
+In Theorem 6 (lines 622–625) and the subsequent knapsack remark (lines 630–638), the proof
+evaluates the maximization biased cost of `S_{k-1}` as `1 + β^k > β^k`. Since
 `w(x_{k-1}) = β^{k-1} > 1` for `k ≥ 2` and `β ≥ 2`, the heavier item attains the maximum weight
 in `S_{k-1}`, giving `maxBiasedCost` equal to `β^{k-1} + β ≤ β^k` (`paperGk_counterexample`,
 `knapsackRemark_counterexample`); indeed, by `maxPlan_overestimation_opt_le_mul_bias`, every
@@ -153,7 +151,7 @@ def paperGkSk (k : ℕ) : Finset (GkVertex k) :=
 def paperGkSkPred (k : ℕ) (hk : 2 ≤ k) : Finset (GkVertex k) :=
   {Sum.inl ⟨k - 1, by omega⟩, Sum.inr ⟨k - 1, by omega⟩}
 
-/-- **Counterexample to the `G_k` biased-cost inequality** (`\label{theo:lwbound}`, lines 622–625):
+/-- **Counterexample to the `G_k` biased-cost inequality** (Theorem 6, lines 622–625):
 for every `k ≥ 2` and `β ≥ 2`, both `S_k = {x_k}` and `S_{k-1} = {x_{k-1}, y_k}` are independent
 sets in `G_k`, `maxBiasedCost` of `S_{k-1}` equals `β ^ (k - 1) + β`, and
 `maxBiasedCost(S_{k-1}) ≤ maxBiasedCost(S_k)` (with strict inequality whenever `3 ≤ k` or `2 < β`),
@@ -230,7 +228,7 @@ end PaperGkCounterexample
 
 section LowerBoundConstruction
 
-/-- Vertex set of the `c`-step Kleinberg–Oren DAG construction (`\label{theo:lwbound}`) for
+/-- Vertex set of the `c`-step Kleinberg–Oren DAG construction (Theorem 6) for
 `c ≥ 2`: `some j` (`0 ≤ j < c`) represents state `v_j` (corresponding to residual graph `G_{c-1-j}`)
 and `none` is the target sink `t`. -/
 abbrev LowerBoundDAGVertex (c : ℕ) : Type :=
@@ -276,7 +274,7 @@ private lemma lowerBoundDigraph_isAcyclic (c : ℕ) : (lowerBoundDigraph c).IsAc
     | tail _ hadj ih => exact lt_trans ih (lowerBoundRank_lt_of_adj hadj)
   exact Nat.lt_irrefl _ (hlt htrans)
 
-/-- Weighted DAG instance `D(c, b)` (`b ≥ 2`, `c ≥ 2`) realizing Theorem 6 (`\label{theo:lwbound}`)
+/-- Weighted DAG instance `D(c, b)` (`b ≥ 2`, `c ≥ 2`) realizing Theorem 6
 in the Kleinberg–Oren graph-theoretic model of Section 3: from each `v_j` (`0 ≤ j < c`), a
 direct edge `v_j → t` has weight `b ^ (c - 1 - j)` while a step edge `v_j → v_{j+1}` (for
 `j + 1 < c`) has weight `1`. -/
@@ -479,7 +477,7 @@ private lemma lowerBoundDAG_biasedPathCost_some {c b : ℕ} (hb : 2 ≤ b) (hc :
     push_cast
     ring
 
-/-- **Theorem 6** (`\label{theo:lwbound}`, lines 594–628): for every integer bias `b ≥ 2` and
+/-- **Theorem 6** (lines 594–628): for every integer bias `b ≥ 2` and
 target solution cost `c ≥ 2`, there exists a weighted DAG instance (the Kleinberg–Oren
 graph-theoretic model of Section 3) and a present-biased maximization policy returning an `s`-`t`
 path of cost `c` while `opt = b ^ (c - 1)`, achieving cost ratio `(1 / c) * b ^ (c - 1)`. -/
@@ -509,7 +507,7 @@ theorem exists_dag_overestimation_lower_bound {b c : ℕ} (hb : 2 ≤ b) (hc : 2
     rw [hopt, hbiased, one_div, div_eq_inv_mul]
   exact ⟨LowerBoundDAGVertex c, inferInstance, G, pol, s, hreach, hbiased, hopt, hratio⟩
 
-/-- Downward-closed maximization witness for Theorem 6 (`\label{theo:lwbound}`) at `c = 2` via
+/-- Downward-closed maximization witness for Theorem 6 at `c = 2` via
 `paperGkInstance 1 b`. -/
 theorem exists_maxProblem_overestimation_lower_bound_two {b : ℕ} (hb : 2 ≤ b) :
     ∃ (V : Type) (_ : DecidableEq V) (I : MaximizationProblem V)

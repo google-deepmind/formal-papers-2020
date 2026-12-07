@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Gioele Zardini, David I. Spivak, Andrea
    Censi, Emilio Frazzoli, "A Compositional Sheaf-Theoretic Framework for Event-Based Systems
-   (Extended Version)", arXiv:2005.04715 (v1), https://arxiv.org/abs/2005.04715v1, DOI:
+   (Extended Version)", arXiv:2005.04715 (v4), https://arxiv.org/abs/2005.04715v4, DOI:
    https://doi.org/10.4204/EPTCS.333.10. Original paper copyright (c) 2020 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -30,7 +30,7 @@ $\mathrm{Ev} : (\mathsf{Set}, \odot, \varnothing) \to (\widetilde{\mathsf{Int}},
 the finite indexed monoidal product $\bigodot_{s \in \mathcal{S}} Q$ and product sheaf isomorphism
 from Sections 3 and 4.1–4.2 and the Appendix of G. Zardini, D. I. Spivak, A. Censi, and
 E. Frazzoli, *A Compositional Sheaf-Theoretic Framework for Event-Based Systems (Extended Version)*
-(`arXiv:2005.04715v1`), under standard Lean axioms.
+(`arXiv:2005.04715v4`), under standard Lean axioms.
 
 ## Main declarations
 

@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sandro Mattarei, "Constituents of graded
-   Lie algebras of maximal class and chain lengths of thin Lie algebras", arXiv:2011.04110 (v1),
-   https://arxiv.org/abs/2011.04110v1. Original paper copyright (c) 2020 the author(s), licensed
+   Lie algebras of maximal class and chain lengths of thin Lie algebras", arXiv:2011.04110 (v2),
+   https://arxiv.org/abs/2011.04110v2. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -21,7 +21,7 @@ import Mathlib.Order.Lattice.Nat
 # Degree of the Second Diamond in a Thin Lie Algebra
 
 Formalization of Section 4 (, lines 615–808) of
-`Chain_lengths.tex` (`arXiv:2011.04110v1`) under standard Lean
+`Chain_lengths.tex` (`arXiv:2011.04110v2`) under standard Lean
 axioms, classifying the degree $k$ of the second diamond $L_k$ of an infinite-dimensional thin
 Lie algebra $L$ with metabelian quotient $L / L^k$.
 
@@ -52,7 +52,7 @@ Lie algebra $L$ with metabelian quotient $L / L^k$.
 ## Source correspondence
 
 Formalizes Section 4 (, lines 615–808) of
-`Chain_lengths.tex` (`arXiv:2011.04110v1`):
+`Chain_lengths.tex` (`arXiv:2011.04110v2`):
 
 * Equations `\eqref{eq:yx..y}` and `\eqref{eq:yx..}`: `IsStandardThinBasis`,
   `exists_standardThinBasis`, `iterBracket_y_x_bracket_y_eq_zero_of_thin`, `secondDiamondPredElem`,

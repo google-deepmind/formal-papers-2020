@@ -10,13 +10,14 @@ module
    authors is implied. See README.md.
 -/
 
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Papers.arxiv_2004_09260.Geometry
-public import Papers.arxiv_2004_09260.DiracApproximation
 public import Papers.arxiv_2004_09260.TouchdownAndTurning
 public import TauCeti.GroupTheory.Amenable.Basic
 
 import Mathlib.Topology.Connected.Basic
 import Mathlib.Topology.Order.IntermediateValue
+import Papers.arxiv_2004_09260.DiracApproximation
 import TauCeti.GroupTheory.Amenable.Extension
 import TauCeti.GroupTheory.Amenable.Finite
 import TauCeti.GroupTheory.Amenable.Int

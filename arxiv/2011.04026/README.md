@@ -1,4 +1,6 @@
-# Pathwise Conditioning of Gaussian Processes (JMLR 2021; `arXiv:2011.04026v1`)
+# Pathwise Conditioning of Gaussian Processes (JMLR 2021; `arXiv:2011.04026v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of the mathematical theory of pathwise Gaussian process conditioning,
 weight-space and spectral prior approximations, pathwise update rules, $2$-Wasserstein and RKHS
@@ -6,14 +8,14 @@ contraction error bounds, and dynamical-system / optimization formulations devel
 
 > James T. Wilson, Viacheslav Borovitskiy, Alexander Terenin, Peter Mostowsky, and Marc Peter
 > Deisenroth, *Pathwise Conditioning of Gaussian Processes*, *Journal of Machine Learning Research*,
-> 22(105):1–47, 2021 (`arXiv:2011.04026v1`, source `20-1260.tex`, updated 2021-07-30).
+> 22(105):1–47, 2021 (`arXiv:2011.04026v3`, source `20-1260.tex`, updated 2021-07-30).
 
 ## Source & Attribution
 
 - **Title**: *Pathwise Conditioning of Gaussian Processes*
 - **Author(s)**: James T. Wilson, Viacheslav Borovitskiy, Alexander Terenin, Peter Mostowsky, Marc Peter Deisenroth
 - **Copyright**: Copyright © 2021 James T. Wilson, Viacheslav Borovitskiy, Alexander Terenin, Peter Mostowsky, Marc Peter Deisenroth (retained under CC BY 4.0).
-- **Source**: *Journal of Machine Learning Research*, 22(105):1–47, 2021 (http://jmlr.org/papers/v22/20-1260.html); https://arxiv.org/abs/2011.04026 (`arXiv:2011.04026v1`, updated 2021-07-30)
+- **Source**: *Journal of Machine Learning Research*, 22(105):1–47, 2021 (http://jmlr.org/papers/v22/20-1260.html); https://arxiv.org/abs/2011.04026 (`arXiv:2011.04026v3`, updated 2021-07-30)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source article. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -21,7 +23,7 @@ contraction error bounds, and dynamical-system / optimization formulations devel
 ## Formalization Notes
 
 The notes below record three minor statement discrepancies identified while formalizing the compiled
-JMLR 2021 LaTeX source (`20-1260.tex`, `arXiv:2011.04026v1`) of James T. Wilson, Viacheslav
+JMLR 2021 LaTeX source (`20-1260.tex`, `arXiv:2011.04026v3`) of James T. Wilson, Viacheslav
 Borovitskiy, Alexander Terenin, Peter Mostowsky, and Marc Peter Deisenroth, *Pathwise Conditioning
 of Gaussian Processes*.
 
@@ -113,7 +115,7 @@ Corollary 4, Proposition 5, Proposition 6, Proposition 7, Corollary 8, and Corol
   `Classical.choice`, `Quot.sound`), with zero `sorry`, `admit`, or custom axioms.
 - The formalization covers all formal mathematical definitions, propositions, theorems,
   corollaries, counterexamples, and mathematical application formulations across Sections 2–7 of
-  the JMLR 2021 manuscript (`20-1260.tex`, `arXiv:2011.04026v1`), including a self-contained proof
+  the JMLR 2021 manuscript (`20-1260.tex`, `arXiv:2011.04026v3`), including a self-contained proof
   of the uniform $O(\ell^{-1/2})$ random Fourier feature convergence bound cited from Sutherland
   and Schneider (2015). Empirical wall-clock timings, gradient-descent training heuristics, and
   numerical simulation plots in Sections 5.4 and 7 are experimental benchmarks rather than formal

@@ -1,10 +1,12 @@
-# Greedoids from Flames (`arXiv:2008.09107v1`)
+# Greedoids from Flames (`arXiv:2008.09107v3`)
 
-Lean 4 formalization of Attila Joó, *Greedoids from flames*, `arXiv:2008.09107v1`.
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Attila Joó, *Greedoids from flames*, `arXiv:2008.09107v3`.
 
 ## Formalization Notes
 
-Paper: Attila Joó, *Greedoids from flames*, `arXiv:2008.09107v1` (https://arxiv.org/abs/2008.09107).
+Paper: Attila Joó, *Greedoids from flames*, `arXiv:2008.09107v3` (https://arxiv.org/abs/2008.09107).
 
 ### 1. Boundary Case $x = \underline{0}$ for Continuous Strictly Increasing Curve Accessibility on $[0, 1]$
 
@@ -22,14 +24,14 @@ Paper: Attila Joó, *Greedoids from flames*, `arXiv:2008.09107v1` (https://arxiv
 - **Title**: *Greedoids from flames*
 - **Author(s)**: Attila Joó
 - **Copyright**: Copyright © 2020 Attila Joó (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2008.09107 (`arXiv:2008.09107v1`); arXiv math.CO (2020)
+- **Source**: https://arxiv.org/abs/2008.09107 (`arXiv:2008.09107v3`); arXiv math.CO (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-Every compiled mathematical definition, construction, lemma, theorem, corollary, and proof in `arXiv:2008.09107v1` (`main.tex`) is formalized in `namespace Papers.arxiv_2008_09107` under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero external megatheorems or conditional hypotheses:
+Every compiled mathematical definition, construction, lemma, theorem, corollary, and proof in `arXiv:2008.09107v3` (`main.tex`) is formalized in `namespace Papers.arxiv_2008_09107` under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero external megatheorems or conditional hypotheses:
 
 - **Sections 1–3 (Discrete Flames, Local Edge-Gammoids, and Greedoids)**: Proves the characterization of $r$-flames via free local edge-gammoids, the coloop augmentation lemma (`key_lemma`, including the path-splitting and splicing argument of Figure 1), the greedoid structure on both unrestricted and root-zero $r$-flames (`flame_greedoid`, `flame_greedoid_rootZero`), the characterization of greedoid bases as maximal connectivity-preserving flames, and Lovász's large-flame theorem (`lovasz_large_flame`, `lovasz_large_flame_card_eq`).
 - **Section 4 (Fractional Flames, Polygammoids, and Strongly Polynomial Algorithm)**: Formalizes directed $r \to v$ flows, flow-connectivity $\lambda_c(v)$, polygammoids $\mathcal{G}_c(v)$ and their polymatroid representation (`polygammoid_eq_polymatroid`), fractional flames, the fractional polygammoid augmentation lemma (`epsilon_lemma`), connectivity preservation under incoming-arc flow trimming (`side_key_lemma`, `keep_trim`), the fractional Lovász large-flame theorem with integrality preservation and explicit polynomial Edmonds–Karp `ShortestAugmentationStep` + `PathCycleDecomposition` step bounds (`exists_stronglyPoly_flameTrace`, `large_fractional_flame_alg`), and the corollary on deleting unused incoming edges of a maximal edge-disjoint path family (`unused_inArcs_deletion`).

@@ -1,4 +1,6 @@
-# Formalization of `arXiv:2010.08159v1`: Boundary Penalization in Isogeometric Analysis
+# Formalization of `arXiv:2010.08159v2`: Boundary Penalization in Isogeometric Analysis
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of the mathematical definitions, constructions, theorems, and spectral
 dispersion analyses in Quanling Deng and Victor M. Calo, *"A boundary penalization technique to
@@ -9,10 +11,10 @@ remove outliers from isogeometric analysis on tensor-product meshes"*.
 - **Title**: *A boundary penalization technique to remove outliers from isogeometric analysis on tensor-product meshes*
 - **Author(s)**: Quanling Deng, Victor Calo
 - **Copyright**: Copyright © 2020 Quanling Deng, Victor Calo (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2010.08159 (`arXiv:2010.08159v1`); DOI: https://doi.org/10.1016/j.cma.2021.113907
+- **Source**: https://arxiv.org/abs/2010.08159 (`arXiv:2010.08159v2`); DOI: https://doi.org/10.1016/j.cma.2021.113907
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
-- **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` file are an AI-generated mathematical formalization adapted from the source preprint (`or4IGArev.tex`, `arXiv:2010.08159v1`). No endorsement by or affiliation with the original authors or copyright holders is implied.
+- **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` file are an AI-generated mathematical formalization adapted from the source preprint (`or4IGArev.tex`, `arXiv:2010.08159v2`). No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope & Canonical Carriers
 
@@ -27,15 +29,15 @@ remove outliers from isogeometric analysis on tensor-product meshes"*.
   eigenmode identities, B-spline Galerkin equivalences, discrete-correction boundary penalizations,
   Toeplitz-plus-boundary eigenpair theorems, Bloch-wave dispersion equations, Taylor error
   asymptotics, 1D/2D/3D Kronecker analytical eigenpairs, and algebraic error/condition-number
-  definitions and identities from Sections 2–6 of `arXiv:2010.08159v1` are formalized. The
+  definitions and identities from Sections 2–6 of `arXiv:2010.08159v2` are formalized. The
   floating-point numerical experiments, plotted error curves (Figures 2–8), and benchmark tables
   (Tables 1–2) in Section 6 are empirical simulations and are not executed in Lean. Five localized
-  statement discrepancies in `arXiv:2010.08159v1` are documented with compiling counterexamples and
+  statement discrepancies in `arXiv:2010.08159v2` are documented with compiling counterexamples and
   repaired theorems under `## Formalization Notes` below.
 
 ## Formalization Notes
 
-All references below are to `or4IGArev.tex` (`arXiv:2010.08159v1`).
+All references below are to `or4IGArev.tex` (`arXiv:2010.08159v2`).
 
 1. **Unpenalized right-hand side printed in  (`or4IGArev.tex:269`) and  (`or4IGArev.tex:356`):**
    Both variational equations print the unpenalized $L^2$ form $b(w^h, u^h)$ on the right-hand side,
@@ -115,7 +117,7 @@ All references below are to `or4IGArev.tex` (`arXiv:2010.08159v1`).
 | [QuadraticNeumannSplines.lean](Papers/arxiv_2010_08159/QuadraticNeumannSplines.lean) | $C^1$ quadratic B-spline elementwise formulas, boundary first-derivative constraint, exact $K/M$ entries, congruence reduction, Theorem 4 |
 | [GalerkinApplications.lean](Papers/arxiv_2010_08159/GalerkinApplications.lean) | B-spline linear independence and `PosDef` mass matrices, concrete variational-to-matrix equivalences, constrained infinite-penalty variational eigenpairs, 2D consistency, 2D/3D Kronecker eigenpairs, Neumann row-swap counterexample, joint non-vacuity witness |
 
-## Paper-to-Lean Correspondence (`arXiv:2010.08159v1`)
+## Paper-to-Lean Correspondence (`arXiv:2010.08159v2`)
 
 | Source section / label | Lean declarations |
 | :--- | :--- |

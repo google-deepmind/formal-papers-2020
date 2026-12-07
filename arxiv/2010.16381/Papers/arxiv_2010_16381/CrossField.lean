@@ -33,27 +33,27 @@ placement of singularities in generated cross fields* (`arXiv:2010.16381`, Secti
 - `Papers.arxiv_2010_16381.crossBranches`, `Papers.arxiv_2010_16381.crossBranches_pow_four`,
   `Papers.arxiv_2010_16381.boundaryAlignment_iff_pow_four_eq`: the four orthogonal/opposite
   branches of a unit cross and the exact boundary-alignment equivalence
-  $c \cdot \mathbf{n} \in \{-1, 0, 1\} \iff c^4 = \mathbf{n}^4$ (`\eqref{eq:boundarycond}`).
+  $c \cdot \mathbf{n} \in \{-1, 0, 1\} \iff c^4 = \mathbf{n}^4$ (Eq. (7)).
 - `Papers.arxiv_2010_16381.loopBrouwerDegree`,
   `Papers.arxiv_2010_16381.loopBrouwerDegree_eq_integral_deriv_div_two_pi`,
   `Papers.arxiv_2010_16381.erratum_loopDegree_orientation_reversal`: Brouwer degree of a
   nowhere-vanishing field along a closed curve, smooth angle-integral formula
-  (`\eqref{eq:brouwerdeg}`), and counterexample to the Section 2.1 remark asserting orientation
+  (Eq. (1)), and counterexample to the Section 2.1 remark asserting orientation
   independence.
 - `Papers.arxiv_2010_16381.planarVectorFieldIndex`, `Papers.arxiv_2010_16381.source_index`,
   `Papers.arxiv_2010_16381.sink_index`, `Papers.arxiv_2010_16381.vortex_index`,
   `Papers.arxiv_2010_16381.saddle_index`: exact local indices (`+1` for source, sink, vortex;
   `-1` for saddle) verified via both `PoincareHopf.vectorFieldIndex` and `TauCeti.brouwerDegree`
-  (Fig. 2, `\eqref{eq:indexsing}`).
+  (Fig. 2, Eq. (2)).
 - `Papers.arxiv_2010_16381.surfaceEulerChar`, `Papers.arxiv_2010_16381.circleDegree_pow_four`,
   `Papers.arxiv_2010_16381.circleDegree_eq_sum_interior_index_add_sum_hole_circleDegree`,
   `Papers.arxiv_2010_16381.circleDegree_eq_sum_interior_index_sub_sum_cw_hole_circleDegree`,
   `Papers.arxiv_2010_16381.erratum_section24_clockwise_hole_sign`,
   `Papers.arxiv_2010_16381.crossField_total_index_eq_four_sub_four_mul`: Euler–Poincaré
-  characteristic (`\eqref{eq:EulerChar}`), fourth-power degree quadrupling
-  (`\eqref{eq:brouwer4}`), multi-boundary index conservation on perforated planar disks
-  (`\eqref{eq:IndexVecField}`) for both counterclockwise and clockwise internal holes, and the
-  cross-field total index identity (`\eqref{eq:fourSing}`).
+  characteristic (Eq. (4)), fourth-power degree quadrupling
+  (Eq. (8)), multi-boundary index conservation on perforated planar disks
+  (Eq. (6)) for both counterclockwise and clockwise internal holes, and the
+  cross-field total index identity (Eq. (10)).
 
 ## Formalization Notes
 
@@ -61,7 +61,7 @@ placement of singularities in generated cross fields* (`arXiv:2010.16381`, Secti
   on a closed curve $\gamma$ "is independent of the orientation of $\gamma$", whereas reversing
   orientation negates the Brouwer degree ($\deg(v, \gamma^{-1}) = -\deg(v, \gamma)$); see
   `erratum_loopDegree_orientation_reversal`.
-- Section 2.4 (`arXiv:2010.16381`, `\eqref{eq:IndexVecField}`): internal hole boundaries
+- Section 2.4 (`arXiv:2010.16381`, Eq. (6)): internal hole boundaries
   $\Gamma_k$ are oriented clockwise with $\deg(v, \Gamma_{\mathrm{ext}}) = 1$ and
   $\deg(v, \Gamma_k) = -1$, under which the conservation law carries a minus sign
   $\deg(v, \Gamma_{\mathrm{ext}}) = \sum_i \mathrm{index}(P_i) - \sum_k \deg(v, \Gamma_k)$

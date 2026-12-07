@@ -1,22 +1,24 @@
 # An MCMC Method for Uncertainty Set Generation via Operator-Theoretic Metrics
 
-Lean 4 formalization of Anand Srinivasan and Naoya Takeishi, *An MCMC Method for Uncertainty Set Generation via Operator-Theoretic Metrics* (`arXiv:2006.03795v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Anand Srinivasan and Naoya Takeishi, *An MCMC Method for Uncertainty Set Generation via Operator-Theoretic Metrics* (`arXiv:2006.03795v2`).
 
 ## Source & Attribution
 
 - **Title**: *An MCMC Method for Uncertainty Set Generation via Operator-Theoretic Metrics*
 - **Author(s)**: Anand Srinivasan, Naoya Takeishi
 - **Copyright**: Copyright © 2020 Anand Srinivasan, Naoya Takeishi (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2006.03795 (`arXiv:2006.03795v1`); DOI: https://doi.org/10.1109/CDC42340.2020.9304222; 2020 59th IEEE Conference on Decision and Control (CDC), 2020, pp. 2714-2719
+- **Source**: https://arxiv.org/abs/2006.03795 (`arXiv:2006.03795v2`); DOI: https://doi.org/10.1109/CDC42340.2020.9304222; 2020 59th IEEE Conference on Decision and Control (CDC), 2020, pp. 2714-2719
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Formalization Notes
 
-The notes below record formula discrepancies and statement clarifications identified during formalization of Anand Srinivasan and Naoya Takeishi, *An MCMC Method for Uncertainty Set Generation via Operator-Theoretic Metrics* (`arXiv:2006.03795v1`, `root.tex`).
+The notes below record formula discrepancies and statement clarifications identified during formalization of Anand Srinivasan and Naoya Takeishi, *An MCMC Method for Uncertainty Set Generation via Operator-Theoretic Metrics* (`arXiv:2006.03795v2`, `root.tex`).
 
-### 1. Order-2 Trajectory Kernel in Section IV.F, Formulation 2 (`arXiv:2006.03795v1`, `root.tex` lines 363–375)
+### 1. Order-2 Trajectory Kernel in Section IV.F, Formulation 2 (`arXiv:2006.03795v2`, `root.tex` lines 363–375)
 
 #### Note
 
@@ -39,7 +41,7 @@ Consistent with Formulation 1 (Eq. (10), `root.tex` lines 353–359) and the Bin
 $$\sum_{\{i, j\} \subseteq [T],\, |\{i, j\}| = 2} \det \begin{bmatrix} k(x_i, x_{0,i}) & k(x_i, x_{0,j}) \\ k(x_j, x_{0,i}) & k(x_j, x_{0,j}) \end{bmatrix}$$
 (`Papers.arxiv_2006_03795.bcTrajKernel_two_zero_eq_sum_det`). For any feature-map kernel $k(x, y) = \langle \Phi(x), \Phi(y) \rangle$, `bcTrajKernel_symm`, `bcTrajKernel_self_nonneg`, and `bcTrajKernel_sq_le` prove symmetry, self-kernel nonnegativity, and the Cauchy–Schwarz inequality $k_{\mathrm{BC}}^{m, T, \lambda}(X, X_0)^2 \le k_{\mathrm{BC}}^{m, T, \lambda}(X, X)\,k_{\mathrm{BC}}^{m, T, \lambda}(X_0, X_0)$.
 
-### 2. Infinite-Horizon Convergence Boundary and Gelfand Decay Bound in Section IV.A (`arXiv:2006.03795v1`, Eqs. (5)–(6), `root.tex` lines 245–265)
+### 2. Infinite-Horizon Convergence Boundary and Gelfand Decay Bound in Section IV.A (`arXiv:2006.03795v2`, Eqs. (5)–(6), `root.tex` lines 245–265)
 
 #### Note
 
@@ -57,7 +59,7 @@ In `Papers/arxiv_2006_03795/InfiniteHorizonConvergence.lean`:
 - `Papers.arxiv_2006_03795.matrixSpectralRadius_le_frobeniusNorm`, `tendsto_frobeniusNorm_pow_one_div`, `exists_frobeniusNorm_pow_le`, and `exists_discounted_pow_geom_bound` establish the rigorous Gelfand geometric decay bound under the unified condition `matrixSpectralRadius K = 0 ∨ 2 * Real.log (matrixSpectralRadius K) < lambda` (equivalent to $\rho(K) < e^{\lambda/2}$ by `matrixSpectralRadius_lt_exp_half_iff`).
 - `Papers.arxiv_2006_03795.summable_koopmanGramTerm` and `tendsto_koopmanKernel` prove absolute summability and full convergence of Eq. (6) as $T \to \infty$ for all $\lambda \in \mathbb{R}$ meeting this threshold.
 
-### 3. Reflective Leapfrog Step-Size Preservation and Momentum Updates in Section IV.E, Algorithm 1 (`arXiv:2006.03795v1`, `root.tex` lines 321–343)
+### 3. Reflective Leapfrog Step-Size Preservation and Momentum Updates in Section IV.E, Algorithm 1 (`arXiv:2006.03795v2`, `root.tex` lines 321–343)
 
 #### Note
 
@@ -67,7 +69,7 @@ In Algorithm 1 (`BoundedLeapfrog`, `root.tex` lines 321–331), the inner `while
 
 In `Papers/arxiv_2006_03795/ReflectiveHMC.lean`, the formalization keeps the outer step size $\epsilon$ separate from the inner remaining drift time (`Papers.arxiv_2006_03795.reflectiveStep` and `reflectiveDrift`), and defines `boundedLeapfrog` as the $L$-fold iterate of `boundedLeapfrogStep`, where each iteration performs a half-momentum kick, reflective position drift over the full step $\epsilon$, and a closing half-momentum kick. This matches standard Störmer–Verlet leapfrog in the interior (`boundedLeapfrogStep_eq_interior`, `boundedLeapfrogStep_eq_leapfrogStep_of_interior`) and satisfies specular time-reversal involutivity across boundary bounces (`reflectiveStep_boundary_involutive`).
 
-### 4. Perron–Frobenius Pushforward Variable and Eq. (2) Cross-Covariance Ordering in Section III.B (`arXiv:2006.03795v1`, Eqs. (1)–(3), `root.tex` lines 188–208 and 517)
+### 4. Perron–Frobenius Pushforward Variable and Eq. (2) Cross-Covariance Ordering in Section III.B (`arXiv:2006.03795v2`, Eqs. (1)–(3), `root.tex` lines 188–208 and 517)
 
 #### Note
 
@@ -87,7 +89,7 @@ In `Papers/arxiv_2006_03795/TransferOperators.lean`:
 
 All declarations live in `namespace Papers.arxiv_2006_03795` and are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), without external axioms or unproven conjecture hypotheses.
 
-The formalization covers Section III's deterministic Koopman operators, general measurable-space integral and Markov-kernel stochastic transfer operators (`Papers.arxiv_2006_03795.stochasticKoopmanInt`, `Papers.arxiv_2006_03795.perronFrobeniusInt`, `Papers.arxiv_2006_03795.stochasticKoopmanKernel`) alongside their finite-state matrix specializations, regularized DMD/EDMD estimators, and Section III.C's Perron–Frobenius Binet–Cauchy kernel on arbitrary (possibly infinite-dimensional) complex Hilbert spaces (`Papers.arxiv_2006_03795.pfBinetCauchyKernelOp`, witnessed on $\ell^2(\mathbb{N}, \mathbb{C})$) and finite-dimensional real matrices (`Papers.arxiv_2006_03795.pfBinetCauchyKernel`). Sections IV–V cover the discounted Koopman kernel and Gelfand infinite-horizon convergence theory, cosine-similarity pseudo-metric and rejection sampling, HMC and reflective HMC integrators, trajectory kernels, and analytical properties of the 2D LTI and Duffing oscillator test systems from `arXiv:2006.03795v1` (`root.tex`). Empirical Monte Carlo sample scatter plots (Figures 1–3) are represented by exact theorems proving the underlying dynamical classification, perturbation sensitivity, equilibrium structure, and Lyapunov energy dissipation laws rather than numerical pseudo-random trajectories.
+The formalization covers Section III's deterministic Koopman operators, general measurable-space integral and Markov-kernel stochastic transfer operators (`Papers.arxiv_2006_03795.stochasticKoopmanInt`, `Papers.arxiv_2006_03795.perronFrobeniusInt`, `Papers.arxiv_2006_03795.stochasticKoopmanKernel`) alongside their finite-state matrix specializations, regularized DMD/EDMD estimators, and Section III.C's Perron–Frobenius Binet–Cauchy kernel on arbitrary (possibly infinite-dimensional) complex Hilbert spaces (`Papers.arxiv_2006_03795.pfBinetCauchyKernelOp`, witnessed on $\ell^2(\mathbb{N}, \mathbb{C})$) and finite-dimensional real matrices (`Papers.arxiv_2006_03795.pfBinetCauchyKernel`). Sections IV–V cover the discounted Koopman kernel and Gelfand infinite-horizon convergence theory, cosine-similarity pseudo-metric and rejection sampling, HMC and reflective HMC integrators, trajectory kernels, and analytical properties of the 2D LTI and Duffing oscillator test systems from `arXiv:2006.03795v2` (`root.tex`). Empirical Monte Carlo sample scatter plots (Figures 1–3) are represented by exact theorems proving the underlying dynamical classification, perturbation sensitivity, equilibrium structure, and Lyapunov energy dissipation laws rather than numerical pseudo-random trajectories.
 
 ## Module Overview
 
@@ -103,7 +105,7 @@ The formalization covers Section III's deterministic Koopman operators, general 
 
 ## Source-to-Lean Correspondence
 
-Because `root.tex` (`arXiv:2006.03795v1`) uses IEEE conference prose without `theorem`/`definition` environments, every formal definition, equation, algorithm, and figure-backed analytical property maps 1:1 to compiled items as follows:
+Because `root.tex` (`arXiv:2006.03795v2`) uses IEEE conference prose without `theorem`/`definition` environments, every formal definition, equation, algorithm, and figure-backed analytical property maps 1:1 to compiled items as follows:
 
 | Paper Item | Source Span | Lean Declarations (`namespace Papers.arxiv_2006_03795`) |
 |:--- |:--- |:--- |

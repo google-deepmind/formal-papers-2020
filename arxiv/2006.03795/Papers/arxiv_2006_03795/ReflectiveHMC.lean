@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Anand Srinivasan, Naoya Takeishi, "An MCMC
-   Method for Uncertainty Set Generation via Operator-Theoretic Metrics", arXiv:2006.03795 (v1),
+   Method for Uncertainty Set Generation via Operator-Theoretic Metrics", arXiv:2006.03795 (v2),
    https://arxiv.org/abs/2006.03795, DOI: https://doi.org/10.1109/CDC42340.2020.9304222.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -20,7 +20,7 @@ import Mathlib.Topology.Order.IntermediateValue
 # Reflective Hamiltonian Monte Carlo with Spectral Constraints
 
 This module formalizes Section IV.E and Algorithm 1 of Srinivasan and Takeishi (*An MCMC Method for
-Uncertainty Set Generation via Operator-Theoretic Metrics*, `arXiv:2006.03795v1`, lines 310–346)
+Uncertainty Set Generation via Operator-Theoretic Metrics*, `arXiv:2006.03795v2`, lines 310–346)
 under standard Lean axioms:
 
 1. **Frobenius inner product, normal projection, and specular momentum reflection
@@ -79,7 +79,7 @@ under standard Lean axioms:
 
 ## Source correspondence
 
-* `root.tex` (`arXiv:2006.03795v1`, Section IV.E, lines 310–346):
+* `root.tex` (`arXiv:2006.03795v2`, Section IV.E, lines 310–346):
   * Lines 313, 315 ($\rho(K_0) - \epsilon \le \rho(K) \le \rho(K_0) + \epsilon$):
     `spectralConstraintSet`, `mem_spectralConstraintSet_self`, `spectralConstraintSet_mono`,
     `spectralConstraintSet_eq_empty_of_lt_zero`, `matrixSpectralRadius_conj`.

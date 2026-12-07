@@ -25,6 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2005.01136"
     source_category: "arxiv"
     arxiv: "2005.01136"
+    arxiv_version: "v5"
     submitted_date: "2020-05-03"
     updated_date: "2021-07-09"
 

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ziqi Liu, "Finite Hyperfields of Order
-   $n\leq 5$", arXiv:2004.07241 (v1), https://arxiv.org/abs/2004.07241v1. Original paper copyright
+   $n\leq 5$", arXiv:2004.07241 (v5), https://arxiv.org/abs/2004.07241v5. Original paper copyright
    (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import Mathlib.Data.ZMod.Basic
 # Order-5 Hyperfields on $C_{2,2} \cup \{0\}$ (Section 2.4)
 
 Formalization of Section 2.4 of Ziqi Liu's *Finite Hyperfields of Order $n \le 5$*
-(`arXiv:2004.07241v1`), under standard Lean axioms: Propositions `\ref{F5,3}` (`ab = -1`, `6`
+(`arXiv:2004.07241v5`), under standard Lean axioms: Propositions `\ref{F5,3}` (`ab = -1`, `6`
 classes) and `\ref{F5,4}` (`1 = -1`, `5` classes), Remark L1191–1194, invalidity of all
 non-hyperfield cases, literal-table errata disproofs (L1120, L1153/L1155, L1243/L1245,
 L1280/L1282), and Commutative Diagrams 5 (L1186) and 6 (L1310).

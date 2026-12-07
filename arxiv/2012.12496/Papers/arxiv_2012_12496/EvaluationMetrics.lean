@@ -20,54 +20,66 @@ Formalizes Section IV (`numerical_result.tex`) of Zichang He,
 Bo Zhao, and Zheng Zhang, *Active Sampling for Accelerated MRI with Low-Rank Tensors*
 (`arXiv:2012.12496v2`):
 
-1. **$k$-space and image-space quality metrics (commented-out `numerical_result.tex:30-35`,
-   not active `Eqs. (9)–(10)`)**:
-   - `kSpaceRelativeError` (`k-test`): relative Frobenius error `‖M_res - M_full‖_F / ‖M_full‖_F`.
+1. **$k$-space and image-space quality metrics (`numerical_result.tex:25-36`)**:
+   - `kSpaceRelativeError` (`k-test`, unsquared): relative Frobenius error
+     `‖M_res - M_full‖_F / ‖M_full‖_F` matching Table 1 and commented-out `SER`
+     (`numerical_result.tex:32`).
+   - `kSpaceRelativeMSE` (`k-test_MSE`, squared): literal relative mean square error
+     `‖M_res - M_full‖_F² / ‖M_full‖_F² = kSpaceRelativeError²` (`numerical_result.tex:27`).
    - `meanSquareError` (`MSE(I)`): grid-averaged squared Frobenius error
-     `‖I_res - I_full‖_F² / ∏_{j=1}^d n_j`.
-   - `signalToErrorRatio` (`SER`): `-10 * log₁₀(‖I_res - I_full‖_F / ‖I_full‖_F)`,
-     proved equal to `10 * log₁₀(‖I_full‖_F / ‖I_res - I_full‖_F)` and strictly decreasing in
+     `‖I_res - I_full‖_F² / ∏_{j=1}^d n_j` (commented-out `numerical_result.tex:36`).
+   - `signalToErrorRatio` (`SER`, commented-out `numerical_result.tex:32`):
+     `-10 * log₁₀(‖I_res - I_full‖_F / ‖I_full‖_F)`, proved equal to
+     `10 * log₁₀(‖I_full‖_F / ‖I_res - I_full‖_F)` and strictly decreasing in
      the reconstruction Frobenius error (`signalToErrorRatio_strictAnti_frobeniusNorm`).
-   - `peakSignalToNoiseRatio` (`PSNR`): `20 * log₁₀(max(I_res) / √MSE(I))`, proved
-     strictly decreasing in `MSE(I)` (`peakSignalToNoiseRatio_strictAnti_mse`).
-2. **Concrete `2 × 2 × 2` intended-domain witness (`witnessActiveTensorSampling222`)**:
-   jointly verifies Eq. (1)–(2) minimizer existence, Eq. (3)–(4) committee variance vanishing
-   on observed entries and strict positivity on unobserved entries, Lemma 1 (Eq. 5)
-   error–variance decomposition, QBC strategy bounds, Eq. (9) fiber pattern summation, and
-   `SER`/`PSNR` (from commented-out `numerical_result.tex:30-35`) metric monotonicity on concrete
-   `2 × 2 × 2` tensors.
+   - `peakSignalToNoiseRatio` (`PSNR`, commented-out `numerical_result.tex:33`):
+     `20 * log₁₀(max(I_res) / √MSE(I))`, proved strictly decreasing in `MSE(I)`
+     (`peakSignalToNoiseRatio_strictAnti_mse`).
+2. **Concrete `2 × 2 × 2` intended-domain witnesses (`witnessActiveTensorSampling222`,
+   `witnessEvaluationMetrics222`)**: jointly verify Eq. (1)–(2) minimizer existence, Eq. (3)–(4)
+   committee variance vanishing on observed entries and strict positivity on unobserved entries,
+   Lemma 1 (Eq. 5) error–variance decomposition, QBC strategy bounds, Eq. (9) fiber pattern
+   summation, and concrete $k$-space / image-space metric evaluations and strict improvements.
 
 ## Main declarations
 
 - `Papers.arxiv_2012_12496.kSpaceRelativeError`,
+  `Papers.arxiv_2012_12496.kSpaceRelativeMSE`,
+  `Papers.arxiv_2012_12496.kSpaceRelativeMSE_eq_sq_kSpaceRelativeError`,
+  `Papers.arxiv_2012_12496.kSpaceRelativeMSE_eq_div_meanSquareError`,
+  `Papers.arxiv_2012_12496.kSpaceRelativeError_strictMono_frobeniusNorm`,
+  `Papers.arxiv_2012_12496.kSpaceRelativeMSE_strictMono_frobeniusNorm`,
   `Papers.arxiv_2012_12496.meanSquareError`,
   `Papers.arxiv_2012_12496.signalToErrorRatio`,
   `Papers.arxiv_2012_12496.peakSignalToNoiseRatio`,
   `Papers.arxiv_2012_12496.signalToErrorRatio_eq_ten_mul_logb_inv`,
   `Papers.arxiv_2012_12496.signalToErrorRatio_strictAnti_frobeniusNorm`,
   `Papers.arxiv_2012_12496.peakSignalToNoiseRatio_strictAnti_mse`,
-  `Papers.arxiv_2012_12496.witnessActiveTensorSampling222`.
+  `Papers.arxiv_2012_12496.witnessActiveTensorSampling222`,
+  `Papers.arxiv_2012_12496.witnessEvaluationMetrics222`.
 
 ## Source correspondence
 
-- `numerical_result.tex`, Section `\label{sec:numerical_results}` (`256 × 256 × 256` brain MRI
-  evaluation): `k-test`, `MSE`, `SER`, and `PSNR` originate from commented-out
-  `numerical_result.tex:30-35` in `v2` rather than active `Eqs. (9)–(10)`.
+- `numerical_result.tex`, Section 4 ("Numerical results", `256 × 256 × 256` brain MRI
+  evaluation): `k-test` is introduced in active prose at `numerical_result.tex:27`; `SER`,
+  `PSNR`, and `MSE(I)` formulas originate from commented-out `numerical_result.tex:30-36` in `v2`
+  rather than active numbered equations.
 -/
 
 public section
 
 namespace Papers.arxiv_2012_12496
 
-/-! ### 1. $k$-space and image-space evaluation metrics (commented-out
-`numerical_result.tex:30-35`) -/
+/-! ### 1. $k$-space and image-space evaluation metrics (`numerical_result.tex:25-36`) -/
 
 section Metrics
 
 variable {d : ℕ} {n : Fin d → ℕ}
 
-/-- Relative Frobenius error in $k$-space: `k-test = ‖M_res - M_full‖_F / ‖M_full‖_F`
-(commented-out `numerical_result.tex:30-35`). -/
+/-- Relative Frobenius error in $k$-space (`numerical_result.tex:27`, Table 1):
+`k-test = ‖M_res - M_full‖_F / ‖M_full‖_F`, matching the unsquared Frobenius ratio used in Table 1
+and commented-out `SER` (`numerical_result.tex:32`). See `kSpaceRelativeMSE` for the literal
+squared relative mean square error. -/
 noncomputable def kSpaceRelativeError (M_res M_full : CoordTensor n) : ℝ :=
   tensorFrobeniusNorm (M_res - M_full) / tensorFrobeniusNorm M_full
 
@@ -81,6 +93,45 @@ theorem kSpaceRelativeError_nonneg (M_res M_full : CoordTensor n) :
     0 ≤ kSpaceRelativeError M_res M_full := by
   rw [kSpaceRelativeError_def, tensorFrobeniusNorm_def, tensorFrobeniusNorm_def]
   exact div_nonneg (Matrix.frobeniusNorm_nonneg _) (Matrix.frobeniusNorm_nonneg _)
+
+/-- Relative mean square error in $k$-space (`numerical_result.tex:27`):
+`k-test_MSE = ‖M_res - M_full‖_F² / ‖M_full‖_F²`, capturing the literal prose phrase
+"relative mean square error evaluated over the fully-sampled $k$-space data". -/
+noncomputable def kSpaceRelativeMSE (M_res M_full : CoordTensor n) : ℝ :=
+  tensorFrobeniusNorm (M_res - M_full) ^ 2 / tensorFrobeniusNorm M_full ^ 2
+
+/-- Definitional expansion of `kSpaceRelativeMSE`. -/
+theorem kSpaceRelativeMSE_def (M_res M_full : CoordTensor n) :
+    kSpaceRelativeMSE M_res M_full =
+      tensorFrobeniusNorm (M_res - M_full) ^ 2 / tensorFrobeniusNorm M_full ^ 2 := by rfl
+
+/-- Nonnegativity of `kSpaceRelativeMSE`. -/
+theorem kSpaceRelativeMSE_nonneg (M_res M_full : CoordTensor n) :
+    0 ≤ kSpaceRelativeMSE M_res M_full :=
+  div_nonneg (sq_nonneg _) (sq_nonneg _)
+
+/-- `kSpaceRelativeMSE` equals the square of `kSpaceRelativeError`. -/
+theorem kSpaceRelativeMSE_eq_sq_kSpaceRelativeError (M_res M_full : CoordTensor n) :
+    kSpaceRelativeMSE M_res M_full = kSpaceRelativeError M_res M_full ^ 2 := by
+  rw [kSpaceRelativeMSE_def, kSpaceRelativeError_def, div_pow]
+
+/-- Strictly smaller Frobenius reconstruction error yields strictly smaller
+`kSpaceRelativeError` when `0 < ‖M_full‖_F`. -/
+theorem kSpaceRelativeError_strictMono_frobeniusNorm {M_res₁ M_res₂ M_full : CoordTensor n}
+    (hlt : tensorFrobeniusNorm (M_res₁ - M_full) < tensorFrobeniusNorm (M_res₂ - M_full))
+    (hfull : 0 < tensorFrobeniusNorm M_full) :
+    kSpaceRelativeError M_res₁ M_full < kSpaceRelativeError M_res₂ M_full :=
+  div_lt_div_of_pos_right hlt hfull
+
+/-- Strictly smaller Frobenius reconstruction error yields strictly smaller
+`kSpaceRelativeMSE` when `0 < ‖M_full‖_F`. -/
+theorem kSpaceRelativeMSE_strictMono_frobeniusNorm {M_res₁ M_res₂ M_full : CoordTensor n}
+    (hlt : tensorFrobeniusNorm (M_res₁ - M_full) < tensorFrobeniusNorm (M_res₂ - M_full))
+    (hfull : 0 < tensorFrobeniusNorm M_full) :
+    kSpaceRelativeMSE M_res₁ M_full < kSpaceRelativeMSE M_res₂ M_full := by
+  rw [kSpaceRelativeMSE_eq_sq_kSpaceRelativeError, kSpaceRelativeMSE_eq_sq_kSpaceRelativeError]
+  exact pow_lt_pow_left₀ (kSpaceRelativeError_strictMono_frobeniusNorm hlt hfull)
+    (kSpaceRelativeError_nonneg M_res₁ M_full) (by norm_num)
 
 /-- Mean square error `MSE(I) = ‖I_res - I_full‖_F² / |I|`
 (commented-out `numerical_result.tex:30-35`). -/
@@ -98,6 +149,23 @@ theorem meanSquareError_def (I_res I_full : CoordTensor n) :
 theorem meanSquareError_nonneg (I_res I_full : CoordTensor n) :
     0 ≤ meanSquareError I_res I_full :=
   div_nonneg (sq_nonneg _) (Nat.cast_nonneg _)
+
+/-- On any nonempty tensor grid (`∀ j, 0 < n j`), `kSpaceRelativeMSE M_res M_full` equals the
+ratio `meanSquareError M_res M_full / meanSquareError 0 M_full` (`numerical_result.tex:27`). -/
+theorem kSpaceRelativeMSE_eq_div_meanSquareError (hpos : ∀ j : Fin d, 0 < n j)
+    (M_res M_full : CoordTensor n) :
+    kSpaceRelativeMSE M_res M_full =
+      meanSquareError M_res M_full / meanSquareError 0 M_full := by
+  have hcard_pos : (0 : ℝ) < (Fintype.card ((j : Fin d) → Fin (n j)) : ℝ) := by
+    exact_mod_cast Fintype.card_pos_iff.mpr ⟨fun j ↦ (⟨0, hpos j⟩ : Fin (n j))⟩
+  have hzero : tensorFrobeniusNorm (0 - M_full) ^ 2 = tensorFrobeniusNorm M_full ^ 2 := by
+    rw [zero_sub, tensorFrobeniusNorm_def, tensorFrobeniusNorm_def,
+      Matrix.sq_frobeniusNorm, Matrix.sq_frobeniusNorm, Matrix.frobeniusInner_def,
+      Matrix.frobeniusInner_def]
+    refine Finset.sum_congr rfl fun ξ _ ↦ ?_
+    simp
+  rw [kSpaceRelativeMSE_def, meanSquareError_def, meanSquareError_def, hzero,
+    div_div_div_cancel_right₀ hcard_pos.ne']
 
 /-- Signal-to-error ratio in decibels (commented-out `numerical_result.tex:30-35`, not active
 Eq. (9)): `SER = -10 * log₁₀(‖I_res - I_full‖_F / ‖I_full‖_F)`. -/
@@ -181,8 +249,7 @@ section ConcreteWitness
 /-- Concrete `2 × 2 × 2` (`d = 3`, `n = fun _ ↦ 2`) intended-domain verification jointly
 exercising Eq. (1)–(2) minimizer existence, Eq. (3)–(4) committee variance vanishing on the
 observed slice `ξ 0 = 0` and strict positivity on `ξ 0 = 1`, Lemma 1 (Eq. 5) error–variance
-identity, QBC utility bounds, Eq. (9) fiber summation, and `SER` improvement (from commented-out
-`numerical_result.tex:30-35`). -/
+identity, QBC utility bounds, and Eq. (9) fiber summation. -/
 theorem witnessActiveTensorSampling222 :
     let n : Fin 3 → ℕ := fun _ ↦ 2
     let w : Fin 3 → ℝ := uniformModeWeights 3
@@ -239,6 +306,69 @@ theorem witnessActiveTensorSampling222 :
   rw [sum_fiberPatternUtility_eq_sum]
   simp_rw [utilityVar_def]
   exact (totalPredictiveVariance_def w Ω₀ T X).symm
+
+/-- Concrete `2 × 2 × 2` intended-domain verification of the $k$-space and image-space evaluation
+metrics (`kSpaceRelativeError`, `kSpaceRelativeMSE`, `meanSquareError`, `signalToErrorRatio`,
+`peakSignalToNoiseRatio`) with strictly positive denominators and strict improvement under
+reduced reconstruction error. -/
+theorem witnessEvaluationMetrics222 :
+    let n : Fin 3 → ℕ := fun _ ↦ 2
+    let full : CoordTensor n := fun _ ↦ 2
+    let fullAlt : CoordTensor n := fun _ ↦ 3
+    let resFine : CoordTensor n := fun _ ↦ 1
+    let resCoarse : CoordTensor n := fun _ ↦ 0
+    0 < tensorFrobeniusNorm full ∧
+    0 < tensorFrobeniusNorm (resFine - full) ∧
+    0 < gridMaxValue resFine ∧
+    0 < meanSquareError resFine full ∧
+    kSpaceRelativeError resFine full < kSpaceRelativeError resCoarse full ∧
+    kSpaceRelativeMSE resFine full < kSpaceRelativeMSE resCoarse full ∧
+    signalToErrorRatio resCoarse full < signalToErrorRatio resFine full ∧
+    peakSignalToNoiseRatio resFine fullAlt < peakSignalToNoiseRatio resFine full := by
+  intro n full fullAlt resFine resCoarse
+  have hcard : Fintype.card ((j : Fin 3) → Fin (n j)) = 8 := by decide
+  have hsq_full : tensorFrobeniusNorm full ^ 2 = 32 := by
+    rw [tensorFrobeniusNorm_def, Matrix.sq_frobeniusNorm, Matrix.frobeniusInner_def]
+    simp [full, hcard]
+    norm_num
+  have hsq_fine : tensorFrobeniusNorm (resFine - full) ^ 2 = 8 := by
+    rw [tensorFrobeniusNorm_def, Matrix.sq_frobeniusNorm, Matrix.frobeniusInner_def]
+    simp [resFine, full, hcard]
+    norm_num
+  have hsq_coarse : tensorFrobeniusNorm (resCoarse - full) ^ 2 = 32 := by
+    rw [tensorFrobeniusNorm_def, Matrix.sq_frobeniusNorm, Matrix.frobeniusInner_def]
+    simp [resCoarse, full, hcard]
+    norm_num
+  have hsq_alt : tensorFrobeniusNorm (resFine - fullAlt) ^ 2 = 32 := by
+    rw [tensorFrobeniusNorm_def, Matrix.sq_frobeniusNorm, Matrix.frobeniusInner_def]
+    simp [resFine, fullAlt, hcard]
+    norm_num
+  have hfull_nn : 0 ≤ tensorFrobeniusNorm full := by
+    rw [tensorFrobeniusNorm_def]; exact Matrix.frobeniusNorm_nonneg _
+  have hfine_nn : 0 ≤ tensorFrobeniusNorm (resFine - full) := by
+    rw [tensorFrobeniusNorm_def]; exact Matrix.frobeniusNorm_nonneg _
+  have hcoarse_nn : 0 ≤ tensorFrobeniusNorm (resCoarse - full) := by
+    rw [tensorFrobeniusNorm_def]; exact Matrix.frobeniusNorm_nonneg _
+  have hfull_pos : 0 < tensorFrobeniusNorm full := by nlinarith
+  have hfine_pos : 0 < tensorFrobeniusNorm (resFine - full) := by nlinarith
+  have hfine_lt_coarse :
+      tensorFrobeniusNorm (resFine - full) < tensorFrobeniusNorm (resCoarse - full) := by
+    nlinarith
+  have hpeak : 0 < gridMaxValue resFine := by
+    have hle : resFine (fun _ ↦ 0) ≤ gridMaxValue resFine := le_gridMaxValue resFine (fun _ ↦ 0)
+    have hval : resFine (fun _ ↦ 0) = 1 := rfl
+    linarith
+  have hmse_pos : 0 < meanSquareError resFine full := by
+    rw [meanSquareError_def, hsq_fine, hcard]
+    norm_num
+  have hmse_lt : meanSquareError resFine full < meanSquareError resFine fullAlt := by
+    rw [meanSquareError_def, meanSquareError_def, hsq_fine, hsq_alt, hcard]
+    norm_num
+  exact ⟨hfull_pos, hfine_pos, hpeak, hmse_pos,
+    kSpaceRelativeError_strictMono_frobeniusNorm hfine_lt_coarse hfull_pos,
+    kSpaceRelativeMSE_strictMono_frobeniusNorm hfine_lt_coarse hfull_pos,
+    signalToErrorRatio_strictAnti_frobeniusNorm hfine_pos hfine_lt_coarse hfull_pos,
+    peakSignalToNoiseRatio_strictAnti_mse hpeak hmse_pos hmse_lt⟩
 
 end ConcreteWitness
 

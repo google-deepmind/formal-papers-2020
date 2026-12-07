@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Matthieu Rosenfeld, "Lower-bounds on the
-   growth of power-free languages over large alphabets", arXiv:2008.05192 (v1),
+   growth of power-free languages over large alphabets", arXiv:2008.05192 (v2),
    https://arxiv.org/abs/2008.05192. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -71,7 +71,7 @@ proved under standard Lean axioms:
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2008.05192v1`):
+Corresponds to `main.tex` (`arXiv:2008.05192v2`):
 - Abstract and Section 2 (Theorem 1, eqs. `(5)`–`(6)`) — `mainth`, `mainth_Icc`.
 - Section 2.1 (Lemma 2, eq. at line 169) —
   `firstRadicalBound_le_powerFreeGrowthRate`, `taylorexpansion`.
@@ -83,7 +83,7 @@ Corresponds to `main.tex` (`arXiv:2008.05192v1`):
 
 ## Formalization notes
 
-- Subsection 2.2 (`main.tex` lines 220–223, `arXiv:2008.05192v1`) states Lemma 4 (unlabelled in
+- Subsection 2.2 (`main.tex` lines 220–223, `arXiv:2008.05192v2`) states Lemma 4 (unlabelled in
   TeX) for `α(k, n / (n - 1))` without `^+` or standing `2 ≤ n`. Here `taylorexpansion_strict`
   formalizes the repaired `strictPowerFreeGrowthRate` statement under `2 ≤ n` (matching eq. `(6)`
   of Theorem 1), while `RadicalAsymptotics.not_powerFreeGrowthRate_ge_add_two` disproves the

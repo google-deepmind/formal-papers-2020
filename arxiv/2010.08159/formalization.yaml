@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2010.08159"
     source_category: "arxiv"
     arxiv: "2010.08159"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2020-10-16"
     updated_date: "2021-04-29"
     doi: "10.1016/j.cma.2021.113907"

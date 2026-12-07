@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Davod Khojasteh Salkuyeh, "A new iterative
-   method for solving a class of two-by-two block complex linear systems", arXiv:2011.06818v2,
+   method for solving a class of two-by-two block complex linear systems", arXiv:2011.06818v3,
    https://arxiv.org/abs/2011.06818. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ inner product `⟨X, Y⟩ = trace(Xᵀ Y)`), mutual Frobenius orthogonality, Fro
 optimality, bridge to `Matrix.cgIterate`, finite termination in at most `Fintype.card I` steps,
 Chebyshev convergence bound, and 4-RHS solver wrapper `globalCGSolve4` from Section 3 of
 Davod Khojasteh Salkuyeh, *"A new iterative method for solving a class of two-by-two block
-complex linear systems"* (`arXiv:2011.06818v2`, Calcolo 2021), proved under standard Lean axioms.
+complex linear systems"* (`arXiv:2011.06818v3`, Calcolo 2021), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -37,7 +37,7 @@ complex linear systems"* (`arXiv:2011.06818v2`, Calcolo 2021), proved under stan
 
 ## Source correspondence
 
-- `ASSS-Rev.tex` (`arXiv:2011.06818v2`), Section 3 (`ASSS-Rev.tex:569-597`): Algorithm 2
+- `ASSS-Rev.tex` (`arXiv:2011.06818v3`), Section 3 (`ASSS-Rev.tex:569-597`): Algorithm 2
   (Global CG), multi-RHS solver `globalCGSolve4`.
 -/
 

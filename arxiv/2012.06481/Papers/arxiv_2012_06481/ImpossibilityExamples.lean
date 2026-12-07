@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ram S. Dubey, Giorgio Laguzzi, "Equitable
-   preference relations on infinite utility streams", arXiv:2012.06481 (v1),
+   preference relations on infinite utility streams", arXiv:2012.06481 (v2),
    https://arxiv.org/abs/2012.06481. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ import Mathlib.Tactic.Ring
 Formalization of Examples 1 and 2, the Footnote 2 order-type witnesses, Remark 1, and the general
 order-theoretic impossibility theorems for generalized equity, generalized Pigou-Dalton, and weak
 equity from Ram S. Dubey and Giorgio Laguzzi, *"Equitable preference relations on infinite utility
-streams"* (`arXiv:2012.06481v1`).
+streams"* (`arXiv:2012.06481v2`).
 
 ## Main declarations
 
@@ -60,7 +60,7 @@ streams"* (`arXiv:2012.06481v1`).
 
 ## Source correspondence
 
-- `GSE-2021-02-02-2021.tex` (`arXiv:2012.06481v1`):
+- `GSE-2021-02-02-2021.tex` (`arXiv:2012.06481v2`):
   - Section 1.2, Footnote 2 (lines 350–352): order-type witnesses `Y` and `\textbf{Y}`.
   - Section 2.2.5, Remark 1 (`\label{R1}`, lines 499–508): compatibility of AN and M.
   - Section 3, Definitions (lines 528–534): unguarded empty-domain pairing subtlety for GE/GPD.
@@ -71,13 +71,13 @@ streams"* (`arXiv:2012.06481v1`).
 
 ## Formalization notes
 
-1. In Section 3 (`arXiv:2012.06481v1`, lines 528–534), Generalized Equity (GE) and Generalized
+1. In Section 3 (`arXiv:2012.06481v2`, lines 528–534), Generalized Equity (GE) and Generalized
    Pigou-Dalton (GPD) quantify over all `α ∈ Π` without explicitly requiring `dom(α) ≠ ∅`. Since
    `PairingFn.empty` (`dom(α) = ∅`) vacuously satisfies the transfer condition on `dom(α)` and
    `x_k = y_k` off `dom(α)` for `x = y`, unguarded GE and GPD force `x ≺ x` on every nonempty
    utility domain (`unguarded_ge_impossible`, `unguarded_gpd_impossible`). Requiring
    `α.Dom.Nonempty` repairs both axioms.
-2. In Footnote 2 (`arXiv:2012.06481v1`, lines 350–352), under 0-based `ℕ`, `n = 0` yields
+2. In Footnote 2 (`arXiv:2012.06481v2`, lines 350–352), under 0-based `ℕ`, `n = 0` yields
    `0 / (0 + 1) = 0` as a least element in `footnote2SetY`, whereas 1-based indexing (`n + 1`,
    formalized as `footnote2SetYPos`) yields an order isomorphism with `ℤ`. Similarly,
    `footnote2SetBoldYExact` formalizes `{1 / 2 - 1 / (n + 2), 1 / 2 + 1 / (n + 2) : n ∈ ℕ}` (the

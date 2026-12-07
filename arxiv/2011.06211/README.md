@@ -1,5 +1,7 @@
 # Fog based Secure Framework for Personal Health Records Systems (`arXiv:2011.06211v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of the bilinear-pairing, monotone access-tree, and fog-assisted
 ciphertext-policy attribute-based encryption (CP-ABE) protocol of Nkenyereye, Islam, Hossain,
 Abdullah-Al-Wadud, and Alamri, proved unconditionally under standard Lean axioms (`propext`,
@@ -33,8 +35,7 @@ literal algebraic and definitional discrepancies found in the source text (docum
 
 ## Module Structure
 
-All declarations live in `namespace Papers.arxiv_2011_06211` and are re-exported by
-`Papers/arxiv_2011_06211.lean`:
+All declarations live in `namespace Papers.arxiv_2011_06211` across five concrete leaf modules:
 
 - `Papers/arxiv_2011_06211/BilinearPairing.lean`: prime-order `ZMod p` exponentiation (`gpow`),
   symmetric bilinear pairings (`BilinearPairing`, §3.3.1), derived symmetry and bimultiplicativity,
@@ -50,9 +51,10 @@ All declarations live in `namespace Papers.arxiv_2011_06211` and are re-exported
 - `Papers/arxiv_2011_06211/Protocol.lean`: Algorithms 1–4 (`SetupSecrets`, `PublicKey`,
   `MasterKey`, `setup`, `setupLiteral`, `SecretKey`, `keyGen`, `keyGenLiteral`, `ShareTree`,
   `CiphertextTree`, `CiphertextBody`, `SignedCiphertext`, `encryptTree`, `encryptBody`,
-  `symmetricKey`, `computeFvk`, `lagrangeCombineShares`, `decryptNode`, `combineRootAndVK`,
-  `recoverKey`, `decrypt`) and §5.2 message-size formulas (`setupMessageSize_eq`,
-  `secretKeyMessageSize_eq`, `ciphertextMessageSize_eq`).
+  `symmetricKey`, `computeFvk`, `lagrangeCombineShares`, `decryptNode`,
+  `decryptNode_congr_attrs`, `combineRootAndVK`, `recoverKey`, `decrypt`, `decrypt_congr_attrs`)
+  and §5.2 message-size formulas (`setupMessageSize_eq`, `secretKeyMessageSize_eq`,
+  `ciphertextMessageSize_eq`).
 - `Papers/arxiv_2011_06211/Correctness.lean`: Equation (5) (`computeFvk_eq`), leaf and recursive
   `DecryptNode` completeness and soundness (`decryptNode_leaf_eq_some`,
   `decryptNode_eq_some_of_satisfies`, `decryptNode_eq_none_of_not_satisfies`,
@@ -65,9 +67,10 @@ All declarations live in `namespace Papers.arxiv_2011_06211` and are re-exported
   `recoverKey_literal_eq_symmetricKey_iff`, `counterexample_literal_eq6`,
   `computeFvk_literal_h2_eq`, `computeFvk_literal_h2_eq_target_iff`,
   `counterexample_literal_eq1_eq5`, `key_g2_eq_key_g1_iff`, `counterexample_literal_g2_key`,
-  `counterexample_downwardClosed_policy`), a pairing-based BLS signature scheme
-  (`blsSignatureScheme`, `blsSignatureScheme_correct`, `blsSignatureScheme_verify_iff`), and the
-  unconditional non-degenerate joint-hypothesis witness (`protocol_nonvacuity_witness`).
+  `counterexample_downwardClosed_policy`, `counterexample_zero_threshold_gate`), a pairing-based
+  BLS signature scheme (`blsSignatureScheme`, `blsSignatureScheme_correct`,
+  `blsSignatureScheme_verify_iff`), and the unconditional non-degenerate joint-hypothesis witness
+  (`protocol_nonvacuity_witness`).
 
 ## Upstream Declarations Reused
 
@@ -109,60 +112,69 @@ During formalization of `arXiv:2011.06211v1`, several literal statement discrepa
 identified and resolved with compiling counterexamples and sharp repairs under standard Lean
 axioms:
 
-1. **Algorithm 2 secret-key exponent `D` and Equation (6) (§4.2–4.3)**:
-   Algorithm 2 prints `D = g_1^{\alpha + r / \beta_1}`, and Equation (6) writes
-   `e(h_1^s, g_1^{\alpha + r/\beta_1}) / e(g_1, g_1)^{rs} = e(g_1, g_1)^{\alpha s}` with
-   `h_1 = g_1^{\beta_1}`. Expanding the bilinear pairing yields
-   `e(g_1, g_1)^{\beta_1 s (\alpha + r/\beta_1) - rs} = e(g_1, g_1)^{\beta_1 \alpha s}`
-   (`Papers.arxiv_2011_06211.recoverKey_literal_eq`), which equals `e(g_1, g_1)^{\alpha s}`
-   if and only if `\beta_1 = 1 \lor \alpha = 0 \lor s = 0`
+1. **Algorithm 2 secret-key exponent $D$ and Equation (6) (§4.2–4.3, `paper.md:154,229-235`)**:
+   Algorithm 2 prints $D = g_1^{\alpha + r / \beta_1}$, and Equation (6) writes
+   $e(h_1^s, g_1^{\alpha + r/\beta_1}) / e(g_1, g_1)^{rs} = e(g_1, g_1)^{\alpha s}$ with
+   $h_1 = g_1^{\beta_1}$. Expanding the bilinear pairing yields
+   $e(g_1, g_1)^{\beta_1 s (\alpha + r/\beta_1) - rs} = e(g_1, g_1)^{\beta_1 \alpha s}$
+   (`Papers.arxiv_2011_06211.recoverKey_literal_eq`), which equals $e(g_1, g_1)^{\alpha s}$
+   if and only if $\beta_1 = 1 \lor \alpha = 0 \lor s = 0$
    (`Papers.arxiv_2011_06211.recoverKey_literal_eq_symmetricKey_iff`). This literal formula is
-   refuted under all Algorithm 1 standing constraints (`\beta_1 \neq 0`, `\beta_2 \neq 0`,
-   `\beta_1 \neq \beta_2`) in `Papers.arxiv_2011_06211.counterexample_literal_eq6` (`p = 5`,
-   `\alpha = 1`, `\beta_1 = 2`, `\beta_2 = 3`, `r = 1`, `s = 1`). Using the standard
-   Bethencourt–Sahai–Waters exponent `D = (g_1^\alpha \cdot g_1^r)^{1/\beta_1} = g_1^{(\alpha + r)/\beta_1}`
+   refuted under all Algorithm 1 standing constraints ($\beta_1 \neq 0$, $\beta_2 \neq 0$,
+   $\beta_1 \neq \beta_2$) in `Papers.arxiv_2011_06211.counterexample_literal_eq6` ($p = 5$,
+   $\alpha = 1$, $\beta_1 = 2$, $\beta_2 = 3$, $r = 1$, $s = 1$). Using the standard
+   Bethencourt–Sahai–Waters exponent $D = (g_1^\alpha \cdot g_1^r)^{1/\beta_1} = g_1^{(\alpha + r)/\beta_1}$
    (`Papers.arxiv_2011_06211.keyGen`), Equation (6) and full decryption hold unconditionally
    (`Papers.arxiv_2011_06211.recoverKey_repaired_eq`,
    `Papers.arxiv_2011_06211.decrypt_eq_some_symmetricKey`).
 
-2. **Equation (1) public parameter `h_2` vs. Equation (5) (§4.1, §4.3)**:
-   Equation (1) prints `h_1 = g_1^{\beta_1}, h_2 = g_1^{\beta_1}`, whereas Equation (5)
-   substitutes `h_2 = g_1^{\beta_2}` to cancel `\beta_2` against `E = g_1^{r/\beta_2}`. Under
-   the literal Equation (1) definition `h_2 = g_1^{\beta_1}` (`setupLiteral`), `F_{v_k}`
-   evaluates to `e(g_1, g_1)^{r \cdot q_{v_k}(0) \cdot (\beta_1/\beta_2)}`
-   (`Papers.arxiv_2011_06211.computeFvk_literal_h2_eq`), which under `\beta_1 \neq \beta_2`
-   matches `e(g_1, g_1)^{r \cdot q_{v_k}(0)}` if and only if `r = 0 \lor q_{v_k}(0) = 0`
+2. **Equation (1) public parameter $h_2$ vs. Equation (5) (§4.1, §4.3, `paper.md:131,218-224`)**:
+   Equation (1) prints $h_1 = g_1^{\beta_1}, h_2 = g_1^{\beta_1}$, whereas Equation (5)
+   substitutes $h_2 = g_1^{\beta_2}$ to cancel $\beta_2$ against $E = g_1^{r/\beta_2}$. Under
+   the literal Equation (1) definition $h_2 = g_1^{\beta_1}$ (`setupLiteral`), $F_{v_k}$
+   evaluates to $e(g_1, g_1)^{r \cdot q_{v_k}(0) \cdot (\beta_1/\beta_2)}$
+   (`Papers.arxiv_2011_06211.computeFvk_literal_h2_eq`), which under $\beta_1 \neq \beta_2$
+   matches $e(g_1, g_1)^{r \cdot q_{v_k}(0)}$ if and only if $r = 0 \lor q_{v_k}(0) = 0$
    (`Papers.arxiv_2011_06211.computeFvk_literal_h2_eq_target_iff`), refuted in
-   `Papers.arxiv_2011_06211.counterexample_literal_eq1_eq5`. Setting `h_2 = g_1^{\beta_2}`
+   `Papers.arxiv_2011_06211.counterexample_literal_eq1_eq5`. Setting $h_2 = g_1^{\beta_2}$
    (`setup`) restores Equation (5) (`Papers.arxiv_2011_06211.computeFvk_eq`).
 
-3. **Section 3.3.2 monotonicity inclusion direction**:
-   Section 3.3.2 defines a collection `\mathbb{A}` to be monotone if
-   `B \in \mathbb{A}` and `C \subseteq B` implies `C \in \mathbb{A}` (downward closure),
-   reversing the standard upward-closure requirement `B \subseteq C \implies C \in \mathbb{A}`
+3. **Section 3.3.2 monotonicity inclusion direction (`paper.md:103`)**:
+   Section 3.3.2 defines a collection $\mathbb{A}$ to be monotone if
+   $B \in \mathbb{A}$ and $C \subseteq B$ implies $C \in \mathbb{A}$ (downward closure),
+   reversing the standard upward-closure requirement $B \subseteq C \implies C \in \mathbb{A}$
    used by threshold access trees. `Papers.arxiv_2011_06211.not_isDownwardClosed_of_wellFormed`
    and `Papers.arxiv_2011_06211.counterexample_downwardClosed_policy` prove that every
    satisfiable well-formed threshold access tree is upward-closed (`AccessTree.toAccessStructure`)
    and fails the literal downward-closed condition.
 
-4. **Additional minor notational clarifications**:
-   - **Hash codomain (Algorithm 1 step 3 vs. Algorithms 2–4 and Equation (5))**: Algorithm 1 step 3
-     lists `H_1 : \{0,1\}^* \to \mathbb{Z}_p`, while Algorithms 2–4 and Equation (5) apply `H` as a
-     group-valued hash into `G_1`. The formalization models `hashAttr : Attr → G₁` and
-     `hashVK : VK → G₁` directly into `G₁`.
-   - **Session key generator (Algorithm 3 vs. Equations (1) and (6))**: Algorithm 3 prints
-     `K = e(g_1, g_2)^{\alpha s}`, while Equation (1) publishes `e(g_1, g_1)^\alpha` and
-     Equation (6) recovers `K = e(g_1, g_1)^{\alpha s}`. For `g_2 = g_1^c`, these coincide iff
-     `c = 1 \lor \alpha = 0 \lor s = 0` (`Papers.arxiv_2011_06211.key_g2_eq_key_g1_iff`,
-     `counterexample_literal_g2_key`).
-   - **Threshold lower bound (§3.3.2 vs. Algorithm 3)**: Section 3.3.2 writes
-     `0 \le k_x \le \mathrm{num}_x`, while Algorithm 3 sets polynomial degree `d_x = k_x - 1`;
-     `AccessTree.WellFormed` enforces `1 \le k_x \le \mathrm{num}_x`.
-   - **Leaf `DecryptNode` formula and top-level `(R, v_k)` sharing (Algorithms 3–4)**:
-     Algorithm 4 omits the explicit leaf pairing formula
-     `e(D_j, C_y) / e(D_j', C_y')` and leaves the degree-1 sharing between `R` and `v_k` implicit
-     in Algorithm 3; both are made explicit in `decryptNode` and `encryptBody` /
-     `combineRootAndVK`.
-   - **Ciphertext size symbol (§5.2)**: Section 5.2 writes `|C_T| + |\alpha| = |C|`
-     where `\sigma` is the signature of `C = (CT, \sigma)`; formalized as
-     `ciphertextMessageSize_eq`.
+4. **Additional minor clarifications**:
+   - **Hash codomain (Algorithm 1 step 3 vs. Algorithms 2–4 and Equation (5), `paper.md:127,152,173-174,191`)**:
+     Algorithm 1 step 3 lists $H_1 : \{0,1\}^* \to \mathbb{Z}_p$, while Algorithms 2–4 and
+     Equation (5) apply $H$ as a group-valued hash into $G_1$. The formalization models
+     `hashAttr : Attr → G₁` and `hashVK : VK → G₁` directly into `G₁`.
+   - **Session key generator (Algorithm 3 vs. Equations (1) and (6), `paper.md:131,170,234`)**:
+     Algorithm 3 prints $K = e(g_1, g_2)^{\alpha s}$, while Equation (1) publishes
+     $e(g_1, g_1)^\alpha$ and Equation (6) recovers $K = e(g_1, g_1)^{\alpha s}$. For
+     $g_2 = g_1^c$, these coincide iff $c = 1 \lor \alpha = 0 \lor s = 0$
+     (`Papers.arxiv_2011_06211.key_g2_eq_key_g1_iff`, `counterexample_literal_g2_key`).
+   - **Threshold lower bound (§3.3.2 vs. Algorithm 3, `paper.md:105,109,165`)**:
+     Section 3.3.2 writes $0 \le k_x \le \mathrm{num}_x$, while requiring non-empty authorized
+     subsets (`paper.md:105`) and setting polynomial degree $d_x = k_x - 1$ (`paper.md:165`);
+     `Papers.arxiv_2011_06211.counterexample_zero_threshold_gate` shows that $k_x = 0$ admits
+     the empty set $\emptyset$ and outputs `some 1` rather than $e(g_1, g_1)^{r \cdot q_x(0)}$.
+     `AccessTree.WellFormed` enforces $1 \le k_x \le \mathrm{num}_x$.
+   - **Per-attribute secret-key family (Algorithm 2, `paper.md:154`)**:
+     `SecretKey.dAttr` and `SecretKey.dAttr'` have total function type `Attr → G₁` while
+     `decryptNode` explicitly guards attribute lookup by `attr ∈ sk.attrs`;
+     `decryptNode_congr_attrs` and `decrypt_congr_attrs` verify that decryption depends only on
+     keys for `j ∈ sk.attrs`.
+   - **Leaf `DecryptNode` formula and top-level `(R, v_k)` sharing (Algorithms 3–4, `paper.md:172-176,196-210`)**:
+     Algorithm 4 omits the explicit leaf pairing formula $e(D_j, C_y) / e(D_j', C_y')$ and leaves
+     the degree-1 sharing between $R$ and $v_k$ implicit in Algorithm 3; both are made explicit
+     in `decryptNode` and `encryptBody` / `combineRootAndVK`.
+   - **Message-size notation (§5.2, `paper.md:252`)**:
+     Section 5.2 lists $|G_1| + |G_2| + |g_1| + |g_1| + |p| + |H| + |h_1| + |h_2| + |e| + |\beta_1| + |\beta_2| + |g^\alpha| = 11|G_1| + |H|$
+     (with $|g_1| + |g_1|$ printed for $|g_1| + |g_2|$) and writes $|C_T| + |\alpha| = |C|$ where
+     $\sigma$ is the signature of $C = (CT, \sigma)$; formalized as `setupMessageSize_eq`,
+     `secretKeyMessageSize_eq`, and `ciphertextMessageSize_eq`.

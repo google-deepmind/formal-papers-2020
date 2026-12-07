@@ -1,5 +1,7 @@
 # Formalization of *Fibonacci along even powers is (almost) realizable* (`arXiv:2011.13068v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 Source formalized: Patrick Moss and Tom Ward, *"Fibonacci along even powers is (almost) realizable"*, `arXiv:2011.13068v1` (https://arxiv.org/abs/2011.13068; published in *Fibonacci Quarterly* 60, No. 1, 40–47, 2022).

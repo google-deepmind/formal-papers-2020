@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Anqi Dong, Amirhossein Taghvaei, Tryphon T.
-   Georgiou, "Lasso formulation of the shortest path problem", arXiv:2005.09152v1 (2020-05-18),
+   Georgiou, "Lasso formulation of the shortest path problem", arXiv:2005.09152v2 (2020-05-18),
    https://arxiv.org/abs/2005.09152. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -29,7 +29,7 @@ import Mathlib.Tactic.Ring
 This module formalizes the Least Angle Regression (LARS) piecewise-linear path quantities,
 joining and crossing time expressions, general active-set equicorrelation, and post-connection
 single-tree crossing and joining formulas in Dong, Taghvaei, and Georgiou (*Lasso formulation of
-the shortest path problem*, `arXiv:2005.09152v1`, Section 4.2 and Section 5(c)), proved under
+the shortest path problem*, `arXiv:2005.09152v2`, Section 4.2 and Section 5(c)), proved under
 standard Lean axioms.
 
 ## Main declarations

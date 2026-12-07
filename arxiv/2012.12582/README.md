@@ -1,5 +1,7 @@
 # Avoiding Monochromatic Rectangles Using Shift Patterns (`arXiv:2012.12582v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Zhenjun Liu, Leroy Chew, and Marijn J. H. Heule, *Avoiding Monochromatic Rectangles Using Shift Patterns* (`arXiv:2012.12582v1`), inside `namespace Papers.arxiv_2012_12582`.
 
 ## Source & Attribution
@@ -17,17 +19,16 @@ Formalization in Lean 4 of Zhenjun Liu, Leroy Chew, and Marijn J. H. Heule, *Avo
 - Every compiled definition, proposition, corollary, remark, and concrete grid construction from `main.tex` (`arXiv:2012.12582v1`) is formalized and machine-checked with zero `sorry`s and zero `native_decide`, alongside counterexamples and repaired formulations for six source discrepancies noted below under `## Formalization Notes`.
 - Conjecture 10 in Section 5.2.1 (`BothShiftsImpliesOneShiftConjecture`) is formulated as an explicit `Prop` predicate with its row-reversal equivalence (`bothShiftsImpliesOneShift_rightShift_equiv`).
 - Conjecture 11 in Section 5.2.2 (`PrimeGridBalancedShiftConjecture`) is formulated as a `Prop` predicate and proved unconditionally for all primes $k$ (`primeGridBalancedShiftConjecture_holds`, `isGridColorable_sq_add_of_prime`), alongside the unconditional extension theorem (`isGridColorable_sq_add_of_balanced`) and the verified explicit instances $k \in \{2, 3, 5\}$.
-- Empirical SAT/SMT solver runtimes, thread settings, and unsatisfied-clause counts (`CaDiCaL`, `YalSAT`/`PalSAT`, `Shatter`, `Bliss`, `Z3`) are experimental observations rather than mathematical theorems; for the $G_{26, 26}$ color-distribution search in Section 5.1.1, $z = 26$ and $z = 13$ impossibility are proved unconditionally in Lean (`no_shift_26_coloring_26_26`, `no_colorDist_2_2_5_13`, `no_singleShift_13_coloring_26_26`), and $z = 2$ structural bounds (`colorDist_13_13_5_2_bounds`) are established directly.
+- Empirical SAT/SMT solver runtimes, thread settings, and unsatisfied-clause counts (`CaDiCaL`, `YalSAT`/`PalSAT`, `Shatter`, `Bliss`, `Z3`) are experimental observations rather than mathematical theorems; for the $G_{26, 26}$ color-distribution search in Section 5.1.1, impossibility is proved unconditionally in Lean for all three divisors $z = 26$ (`no_shift_26_coloring_26_26`), $z = 13$ (`no_colorDist_2_2_5_13`, `no_singleShift_13_coloring_26_26`), and $z = 2$ (`colorDist_13_13_5_2_bounds`, `no_colorDist_13_13_5_2`, `no_singleShift_2_coloring_26_26`, `no_shift_2_coloring_26_26`).
 
 ## Conditional Hypotheses
 
-- **Explicit conjecture/preprint hypotheses**: `BothShiftsImpliesOneShiftConjecture` (Section 5.2.1 Conjecture 10, passed as a `Prop` hypothesis in `bothShiftsImpliesOneShift_rightShift_equiv`). Section 5.2.2 Conjecture 11 (`PrimeGridBalancedShiftConjecture`) is proved unconditionally (`primeGridBalancedShiftConjecture_holds`).
+- **Explicit conjecture/preprint hypotheses**: `BothShiftsImpliesOneShiftConjecture` (Section 5.2.1 Conjecture 10, formulated as an explicit `Prop` predicate with row-reversal equivalence `bothShiftsImpliesOneShift_rightShift_equiv`). Section 5.2.2 Conjecture 11 (`PrimeGridBalancedShiftConjecture`) is proved unconditionally (`primeGridBalancedShiftConjecture_holds`).
 
 ## Module Architecture
 
 | Module | Contents |
 | --- | --- |
-| [`Papers/arxiv_2012_12582.lean`](Papers/arxiv_2012_12582/) | Public entrypoint re-exporting all submodules |
 | [`Defs.lean`](Papers/arxiv_2012_12582/Defs.lean) | Grid colorings, `HasMonochromaticRect`, `IsRectFreeColoring`, `IsGridColorable`, symmetries, `GridIso`, shifts, midgrids, stripes |
 | [`GridSymmetries.lean`](Papers/arxiv_2012_12582/GridSymmetries.lean) | `Finset.IsRectFree` bridge, `rowColorPairs`, `GridIso` equivalence/normal form, `blockRowNegPerm`, transpose invariance, `topTwoRows`, matrix equiv |
 | [`GraphIsomorphism.lean`](Papers/arxiv_2012_12582/GraphIsomorphism.lean) | Rook graph $K_n \mathbin{\square} K_n$, chessboard bridge, Section 3 Propositions 2 & 3 |
@@ -49,7 +50,7 @@ Formalization in Lean 4 of Zhenjun Liu, Leroy Chew, and Marijn J. H. Heule, *Avo
 | Eqs. (1)–(2) (`L778-786`) | Preliminary CNF coloring encoding | `gridColoringCNF`, `satisfiable_gridColoringCNF_iff` |
 | Section 3 (`L808`) | Maximality of $G_{4, 4}$ (2 colors) and $G_{10, 10}$ (3 colors) | `not_isGridColorable_5_5_2`, `not_isGridColorable_11_11_3` |
 | Definition 1 (`L811-821`) | Symmetries (*) and isomorphism $E$ | `GridSymStep`, `GridIso`, `equivalence_gridIso`, `gridIso_iff_exists_perms` |
-| Propositions 2–3 (`L831-897`) | Rook-graph isomorphism characterization | `rookBoxGraph`, `rookGraphSquare_iso_rookBoxGraph`, `gridIso_of_coloredGraphIso`, `gridIso_iff_coloredGraphIsoUpToColorPerm` |
+| Propositions 2–3 (`L831-897`) | Rook-graph isomorphism characterization | `rookBoxGraph`, `rookGraphSquareIsoRookBoxGraph`, `gridIso_of_coloredGraphIso`, `gridIso_iff_coloredGraphIsoUpToColorPerm` |
 | Figure 2 (`L899-970`) | $Grid(4, 4, 2)$: 3 classes, 840 solutions | `grid442Rep1`, `grid442Rep2`, `grid442Rep3`, `grid442_classification`, `card_grid442_eq` |
 | Figure 4, Table 1 (`L972-1253`) | $Grid(10, 10, 3)$ isomorphism & 4-shift; row-reversal | `grid1010Rep`, `grid1010Shift`, `gridIso_grid1010`, `hasGridRightShift_grid1010Shift`, `hasGridLeftShift_iff_rowPerm_rightShift` |
 | Section 4.2 (`L1257-1272`) | Equality-clause, both-shift, and row-0 direct CNFs | `gridLeftShiftEqualCNF`, `satisfiable_gridLeftShiftEqualCNF_iff`, `gridBothShiftCNF`, `satisfiable_gridBothShiftCNF_iff`, `directLeftShiftCNF`, `satisfiable_directLeftShiftCNF_iff` |
@@ -60,7 +61,7 @@ Formalization in Lean 4 of Zhenjun Liu, Leroy Chew, and Marijn J. H. Heule, *Avo
 | Figure 6 (`L1716-2481`) | Printed diagram discrepancy vs Figure 9 | `figure30x25Errata`, `hasMonochromaticRect_figure30x25Errata`, `grid30x25` |
 | Figure 7 (`L2488-3075`) | $G_{24, 24}$ with 4-subgrids, 12-midgrids, diag/anti-diag | `grid24x24`, `hasGridLeftShift_grid24x24`, `hasGridMidgridBothShift_grid24x24`, `grid24x24_diag_equal`, `grid24x24_antiDiag_equal` |
 | Figure 8 (`L3077-4358`) | $G_{25, 25}$ with 6- and 8-subgrids | `grid25x25Sub6`, `grid25x25Sub6_diag_pair_equal`, `grid25x25Sub8` |
-| Section 5.1.1 (`L4361-4363`) | $G_{26, 26}$ shift partition impossibility/bounds | `no_shift_26_coloring_26_26`, `no_colorDist_2_2_5_13`, `no_singleShift_13_coloring_26_26`, `colorDist_13_13_5_2_bounds` |
+| Section 5.1.1 (`L4361-4363`) | $G_{26, 26}$ shift partition impossibility/bounds | `no_shift_26_coloring_26_26`, `no_colorDist_2_2_5_13`, `no_singleShift_13_coloring_26_26`, `colorDist_13_13_5_2_bounds`, `no_colorDist_13_13_5_2`, `no_singleShift_2_coloring_26_26`, `no_shift_2_coloring_26_26` |
 | Table 2 (`L4367-4441`) | Non-uniform color distribution solution for $G_{25, 25}$ | `table25ColorDist`, `isColorDistributionSolution_table25ColorDist` |
 | Section 5.1.3 (`L4450`) | Two-row completeness for $z = 3$ (fails $z \in \{4, 6\}$) | `rectFree_topTwoRows_iff_of_z3`, `subgrid2RowZ4`, `subgrid2RowZ6` |
 | Section 5.2.1 Conjecture 10 (`L4457-4459`) | Both-direction shifts imply one-direction shifts | `BothShiftsImpliesOneShiftConjecture`, `bothShiftsImpliesOneShift_rightShift_equiv` |
@@ -97,4 +98,4 @@ During formalization of `main.tex` (`arXiv:2012.12582v1`), six localized source 
 6. **Two-row partial-shift completeness fails for $z \in \{4, 6\}$ (`main.tex:4450`)**:
    - Section 5.1.3 (`main.tex:4450`) states that for subgrid sizes $z \in \{3, 4, 6\}$, any monochromatic rectangle in a complete $z \times z$ subgrid already appears in its first two rows.
    - While 2-row completeness holds for $z = 3$ (`rectFree_topTwoRows_iff_of_z3` in `OpenProblems.lean`), it fails for $z = 4$ (`subgrid2RowZ4`, rectangle-free top two rows in `isRectFreeColoring_topTwoRows_subgrid2RowZ4`, monochromatic rectangle at $(0, 0), (0, 2), (2, 0), (2, 2)$ in `hasMonochromaticRect_subgrid2RowZ4`) and for $z = 6$ (`subgrid2RowZ6`, rectangle-free top two rows in `isRectFreeColoring_topTwoRows_subgrid2RowZ6`, monochromatic rectangle at $(0, 0), (0, 3), (3, 0), (3, 3)$ in `hasMonochromaticRect_subgrid2RowZ6`).
-   - Repaired by restricting the 2-row partial-shift completeness statement to $z \le 3$ (`rectFree_topTwoRows_iff_of_z3`).
+   - Repaired by restricting the 2-row partial-shift completeness statement to $z = 3$ (`rectFree_topTwoRows_iff_of_z3`).

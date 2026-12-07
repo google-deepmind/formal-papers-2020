@@ -92,7 +92,7 @@ predictors* (`arXiv:2009.09304v2`, *Bernoulli* 29(1), 2023) in Lean 4 under stan
   (`## Formalization Notes`).
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -111,13 +111,13 @@ def popSecondMoment {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ)) 
 
 /-- Definitional expansion of `popSecondMoment`. -/
 theorem popSecondMoment_def {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ)) :
-    popSecondMoment P = Matrix.of fun j k ↦ ∫ z, z.1.ofLp j * z.1.ofLp k ∂P := rfl
+    popSecondMoment P = Matrix.of fun j k ↦ ∫ z, z.1.ofLp j * z.1.ofLp k ∂P := by rfl
 
 /-- Entrywise evaluation of `popSecondMoment`. -/
 @[simp, grind =]
 theorem popSecondMoment_apply {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ))
     (j k : Fin d) :
-    popSecondMoment P j k = ∫ z, z.1.ofLp j * z.1.ofLp k ∂P := rfl
+    popSecondMoment P j k = ∫ z, z.1.ofLp j * z.1.ofLp k ∂P := by rfl
 
 /-- Symmetry of `popSecondMoment P`. -/
 theorem isSymm_popSecondMoment {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ)) :
@@ -195,7 +195,7 @@ def effectiveDim {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ)) (n 
 /-- Definitional expansion of `effectiveDim`. -/
 theorem effectiveDim_def {d : ℕ} (P : Measure (EuclideanSpace ℝ (Fin d) × ℝ)) (n : ℕ) (lam : ℝ) :
     effectiveDim P n lam =
-      ((popSecondMoment P + (lam / (n : ℝ)) • 1)⁻¹ * popSecondMoment P).trace := rfl
+      ((popSecondMoment P + (lam / (n : ℝ)) • 1)⁻¹ * popSecondMoment P).trace := by rfl
 
 private lemma effectiveDim_eq_dim_sub_trace_inv {d n : ℕ}
     {P : Measure (EuclideanSpace ℝ (Fin d) × ℝ)} (hn : 0 < n) {lam : ℝ} (hlam : 0 < lam)
@@ -510,7 +510,7 @@ theorem integral_trace_inv_regSampleMoment_le_effectiveDim {d n : ℕ}
         ∑ i : Fin n, empiricalLeverage (fun k ↦ (s k).1) lam i := fun s ↦ by
     rw [inv_regSampleMoment hn, regSampleMoment_def, smul_mul_smul_comm, mul_inv_cancel₀ hn',
       one_smul, ← sum_inner_inv_unnormRegGram_eq_trace]
-    rfl
+    simp only [empiricalLeverage_def]
   simp_rw [hpt]
   exact integral_sum_empiricalLeverage_le_effectiveDim hn hlam hX
 
@@ -633,7 +633,7 @@ theorem multiplierTerm_eq_of_indepFun_noise {d n : ℕ}
         ∑ i : Fin n, empiricalLeverage (fun j ↦ (s j).1) lam i := fun s ↦ by
     rw [inv_regSampleMoment hn, regSampleMoment_def, smul_mul_smul_comm, mul_inv_cancel₀ hn',
       one_smul, ← sum_inner_inv_unnormRegGram_eq_trace]
-    rfl
+    simp only [empiricalLeverage_def]
   rw [multiplierTerm_def, integral_const_mul,
     integral_finsetSum Finset.univ fun i _ ↦
       integrable_noiseFunc_sq_mul_empiricalLeverage hX hY hlam ωStar i,
@@ -730,7 +730,7 @@ theorem multiplierTerm_le_ae_bound_mul_trace {d n : ℕ}
         ∑ i : Fin n, empiricalLeverage (fun j ↦ (s j).1) lam i := fun s ↦ by
     rw [inv_regSampleMoment hn, regSampleMoment_def, smul_mul_smul_comm, mul_inv_cancel₀ hn',
       one_smul, ← sum_inner_inv_unnormRegGram_eq_trace]
-    rfl
+    simp only [empiricalLeverage_def]
   rw [multiplierTerm_def]
   calc ∫ s, (n : ℝ)⁻¹ * ∑ i : Fin n,
         (noiseFunc ωStar (s i)) ^ 2 * empiricalLeverage (fun k ↦ (s k).1) lam i ∂μn

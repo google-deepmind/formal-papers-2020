@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mousumi Mandal, Dipak Kumar Pradhan,
-   "Symbolic powers in weighted oriented graphs", arXiv:2006.16748v1,
+   "Symbolic powers in weighted oriented graphs", arXiv:2006.16748v2,
    https://arxiv.org/abs/2006.16748. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -20,7 +20,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes the odd-cycle weight invariants, weighted cycle monomials, non-containment
 sharpness, and irrelevant-maximal-power annihilation theorems from the first half of Section 4 of
-`main.tex` (`arXiv:2006.16748v1`) under standard Lean axioms, for a
+`main.tex` (`arXiv:2006.16748v2`) under standard Lean axioms, for a
 weighted oriented odd cycle $D$ on $C_{2n+1}$ ($n \ge 1$) whose nontrivial-weight vertices
 $V^+ = \{x \mid w(x) \neq 1\}$ are sinks and $V^+ \neq \emptyset$.
 
@@ -54,18 +54,18 @@ $c = \bigl(\prod_{x \notin V^+} x\bigr)\bigl(\prod_{x \in V^+} x^{w(x)}\bigr)$, 
 ## Source correspondence
 
 Corresponds to Section 4 (lines 582–636) of `main.tex`
-(`arXiv:2006.16748v1`):
-- `\label{maximal.3}` (lines 584–603):
+(`arXiv:2006.16748v2`):
+- **Lemma 4.1** (`main.tex:584-603`):
   `pow_idealOfVars_mul_span_oddCycleWeightedMonomial_pow_not_le`,
   `pow_idealOfVars_mul_span_oddCycleWeightedMonomial_pow_not_le_of_add`.
-- `\label{maximal.1}` (lines 605–636):
+- **Lemma 4.2** (`main.tex:605-636`):
   `pow_idealOfVars_mul_span_oddCycleWeightedMonomial_pow_le`,
   `pow_idealOfVars_mul_symbolicPower_le_pow_of_ge`,
   `pow_idealOfVars_mul_symbolicPower_le_pow`,
   `pow_idealOfVars_mul_symbolicPower_le_pow_add`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2006_16748
 
@@ -82,7 +82,7 @@ noncomputable def maxNonTrivialWeight {V : Type*} [Fintype V] (w : V → ℕ) : 
 /-- Definitional unfolding of `maxNonTrivialWeight`. -/
 lemma maxNonTrivialWeight_def {V : Type*} [Fintype V] (w : V → ℕ) :
     maxNonTrivialWeight w = (@Finset.filter V (fun x ↦ x ∈ nonTrivialVertices w)
-      (Classical.decPred _) Finset.univ).sup w := rfl
+      (Classical.decPred _) Finset.univ).sup w := by rfl
 
 /-- Every vertex in `nonTrivialVertices w` has weight at most `maxNonTrivialWeight w`. -/
 theorem le_maxNonTrivialWeight_of_mem {V : Type*} [Fintype V] {w : V → ℕ} {x : V}
@@ -134,7 +134,7 @@ noncomputable def excessWeightSum {V : Type*} [Fintype V] (w : V → ℕ) : ℕ 
 /-- Definitional unfolding of `excessWeightSum`. -/
 lemma excessWeightSum_def {V : Type*} [Fintype V] (w : V → ℕ) :
     excessWeightSum w = ∑ x ∈ @Finset.filter V (fun x ↦ x ∈ nonTrivialVertices w)
-      (Classical.decPred _) Finset.univ, (w x - 1) := rfl
+      (Classical.decPred _) Finset.univ, (w x - 1) := by rfl
 
 /-- `excessWeightSum w` equals `∑ x : V, (w x - 1)`. -/
 theorem excessWeightSum_eq_univ_sum {V : Type*} [Fintype V] (w : V → ℕ) :
@@ -194,7 +194,7 @@ lemma oddCycleWeightedMonomial_def (R : Type*) [CommSemiring R] {m : ℕ} (w : F
       (∏ i ∈ @Finset.filter (Fin m) (fun i ↦ i ∉ nonTrivialVertices w)
           (Classical.decPred _) Finset.univ, X i) *
         (∏ i ∈ @Finset.filter (Fin m) (fun i ↦ i ∈ nonTrivialVertices w)
-          (Classical.decPred _) Finset.univ, X i ^ w i) := rfl
+          (Classical.decPred _) Finset.univ, X i ^ w i) := by rfl
 
 /-- `oddCycleWeightedMonomial R w` equals `∏ i : Fin m, X i ^ w i`. -/
 theorem oddCycleWeightedMonomial_eq_prod_X_pow (R : Type*) [CommSemiring R] {m : ℕ}
@@ -474,8 +474,9 @@ theorem sum_div_weight_le_of_mem_weightedEdgeIdeal_pow {K : Type*} [Field K] {m 
   exact hγ_deg ▸ (finsupp_degree_eq_sum γ).le.trans (Finset.sum_le_sum fun i _ ↦
     (Nat.le_div_iff_mul_le (hw i)).mpr (sinkWeightedExponent_apply_eq_mul w γ i ▸ hγ_sink_le i))
 
-/-- **Non-containment sharpness on weighted oriented odd cycles**: on `C_{2n+1}` (`1 ≤ n`) with
-positive weights where elements of `V^+` are sinks and `V^+ ≠ ∅`, for every `t ≥ 1`,
+/-- **Lemma 4.1** (`main.tex:584-588`): non-containment sharpness on weighted
+oriented odd cycles: on `C_{2n+1}` (`1 ≤ n`) with positive weights where elements of `V^+` are
+sinks and `V^+ ≠ ∅`, for every `t ≥ 1`,
 `𝔪 ^ ((t - 1) * maxNonTrivialWeight w + excessWeightSum w) * (span {c}) ^ t ≰ I ^ (t * (n + 1))`.
 -/
 theorem pow_idealOfVars_mul_span_oddCycleWeightedMonomial_pow_not_le {K : Type*} [Field K] {n : ℕ}
@@ -548,8 +549,9 @@ theorem pow_idealOfVars_mul_span_oddCycleWeightedMonomial_pow_not_le {K : Type*}
   have hmul2 : 2 * (t * (n + 1)) = 2 * t * (n + 1) := by ring
   omega
 
-/-- Euclidean-division form of `pow_idealOfVars_mul_span_oddCycleWeightedMonomial_pow_not_le` for
-$s = k(n + 1) + r$ ($0 \le r \le n$) and $1 \le t \le k$. -/
+/-- **Lemma 4.1** (`main.tex:584-588`): Euclidean-division form of
+`pow_idealOfVars_mul_span_oddCycleWeightedMonomial_pow_not_le` for $s = k(n + 1) + r$
+($0 \le r \le n$) and $1 \le t \le k$. -/
 theorem pow_idealOfVars_mul_span_oddCycleWeightedMonomial_pow_not_le_of_add {K : Type*} [Field K]
     {n : ℕ} (hn : 1 ≤ n) {D : Digraph (Fin (2 * n + 1))}
     (hDG : D.IsOrientationOf (cycleGraph (2 * n + 1))) {w : Fin (2 * n + 1) → ℕ}
@@ -696,10 +698,10 @@ private lemma pow_idealOfVars_mul_span_oddCycleWeightedMonomial_step_aux {K : Ty
       (monomial_one_mem_pow_idealOfVars (K := K) hdeg_rem))
       (cycle_edge_decomp_monomial_mem_pow hn hDG hsink j)
 
-/-- For `t ≥ 1` on a weighted oriented odd cycle `C_{2n+1}` (`1 ≤ n`) with positive weights where
-elements of `V^+` are sinks and `V^+ ≠ ∅`,
-`𝔪 ^ ((t - 1) * maxNonTrivialWeight w + excessWeightSum w + 1) * (span {c}) ^ t` is contained in
-`I ^ (t * (n + 1))`. -/
+/-- **Lemma 4.2** (`main.tex:605-609`): for `t ≥ 1` on a weighted oriented
+odd cycle `C_{2n+1}` (`1 ≤ n`) with positive weights where elements of `V^+` are sinks and
+`V^+ ≠ ∅`, `𝔪 ^ ((t - 1) * maxNonTrivialWeight w + excessWeightSum w + 1) * (span {c}) ^ t` is
+contained in `I ^ (t * (n + 1))`. -/
 theorem pow_idealOfVars_mul_span_oddCycleWeightedMonomial_pow_le {K : Type*} [Field K]
     {n : ℕ} (hn : 1 ≤ n) {D : Digraph (Fin (2 * n + 1))}
     (hDG : D.IsOrientationOf (cycleGraph (2 * n + 1))) {w : Fin (2 * n + 1) → ℕ}
@@ -743,8 +745,9 @@ theorem pow_idealOfVars_mul_span_oddCycleWeightedMonomial_pow_le {K : Type*} [Fi
             Ideal.mul_mono_left (ih hk)
         _ = _ := (pow_add _ _ _).symm
 
-/-- **Irrelevant-power annihilation for `s ≥ n + 1`**: on a weighted oriented odd cycle `C_{2n+1}`
-(`1 ≤ n`) with positive weights where elements of `V^+` are sinks and `V^+ ≠ ∅`, for `s ≥ n + 1`,
+/-- **Lemma 4.2** (`main.tex:605-609`): irrelevant-power annihilation for
+`s ≥ n + 1`: on a weighted oriented odd cycle `C_{2n+1}` (`1 ≤ n`) with positive weights where
+elements of `V^+` are sinks and `V^+ ≠ ∅`, for `s ≥ n + 1`,
 `𝔪 ^ ((s / (n + 1) - 1) * maxNonTrivialWeight w + excessWeightSum w + 1) * symbolicPower I s` is
 contained in `I ^ s`. -/
 theorem pow_idealOfVars_mul_symbolicPower_le_pow_of_ge {K : Type*} [Field K] {n : ℕ} (hn : 1 ≤ n)
@@ -792,9 +795,10 @@ theorem pow_idealOfVars_mul_symbolicPower_le_pow_of_ge {K : Type*} [Field K] {n 
       exact hmul_sub (Ideal.mul_mem_mul ha hx)
   exact hle_comap hb
 
-/-- **Irrelevant-power annihilation for all `s : ℕ`**: on a weighted oriented odd cycle `C_{2n+1}`
-(`1 ≤ n`) with positive weights where elements of `V^+` are sinks and `V^+ ≠ ∅`, for every
-`s : ℕ` (with `maxNonTrivialWeight w ≤ excessWeightSum w + 1` ensuring exact integer agreement with
+/-- **Lemma 4.2** (`main.tex:605-609`): irrelevant-power annihilation for all
+`s : ℕ`: on a weighted oriented odd cycle `C_{2n+1}` (`1 ≤ n`) with positive weights where
+elements of `V^+` are sinks and `V^+ ≠ ∅`, for every `s : ℕ` (with
+`maxNonTrivialWeight w ≤ excessWeightSum w + 1` ensuring exact integer agreement with
 `(k - 1) * w_v + w + 1` even when `k = s / (n + 1) = 0`),
 `𝔪 ^ ((s / (n + 1)) * maxNonTrivialWeight w + excessWeightSum w + 1 - maxNonTrivialWeight w) *
 symbolicPower I s ≤ I ^ s`. -/
@@ -824,8 +828,9 @@ theorem pow_idealOfVars_mul_symbolicPower_le_pow {K : Type*} [Field K] {n : ℕ}
     rw [hexp]
     exact pow_idealOfVars_mul_symbolicPower_le_pow_of_ge hn hDG hw hsink hne hs
 
-/-- Euclidean-division form of `pow_idealOfVars_mul_symbolicPower_le_pow_of_ge` for
-$s = k(n + 1) + r$ ($0 \le r \le n$, $k \ge 1$). -/
+/-- **Lemma 4.2** (`main.tex:605-609`): Euclidean-division form of
+`pow_idealOfVars_mul_symbolicPower_le_pow_of_ge` for $s = k(n + 1) + r$ ($0 \le r \le n$,
+$k \ge 1$). -/
 theorem pow_idealOfVars_mul_symbolicPower_le_pow_add {K : Type*} [Field K] {n : ℕ} (hn : 1 ≤ n)
     {D : Digraph (Fin (2 * n + 1))} (hDG : D.IsOrientationOf (cycleGraph (2 * n + 1)))
     {w : Fin (2 * n + 1) → ℕ} (hw : ∀ x, 1 ≤ w x)

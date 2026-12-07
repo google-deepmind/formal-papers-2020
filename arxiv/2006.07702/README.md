@@ -1,13 +1,15 @@
 # Low-Rank Factorization for Rank Minimization with Nonconvex Regularizers
 
-Lean 4 formalization of `arXiv:2006.07702v1` (*Low-Rank Factorization for Rank Minimization with
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of `arXiv:2006.07702v2` (*Low-Rank Factorization for Rank Minimization with
 Nonconvex Regularizers* by April Sagan and John E. Mitchell), proved under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`) with zero megatheorems and zero `sorry`s.
 
 ## Formalization Notes
 
 The notes below record the statement discrepancies and formalization adjustments identified when
-formalizing the compiled text of `arXiv:2006.07702v1` (*Low-Rank Factorization for Rank
+formalizing the compiled text of `arXiv:2006.07702v2` (*Low-Rank Factorization for Rank
 Minimization with Nonconvex Regularizers* by April Sagan and John E. Mitchell, `manuscript.tex`
 compiled with `\value{verbose} = 0`) in Lean 4 under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`). Each substantive discrepancy is accompanied by a verified
@@ -261,7 +263,7 @@ counterexample theorem and the amended formulation proved in `Papers/arxiv_2006_
 - **Title**: *Low-Rank Factorization for Rank Minimization with Nonconvex Regularizers*
 - **Author(s)**: April Sagan, John E. Mitchell
 - **Copyright**: Copyright © 2020 April Sagan, John E. Mitchell (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2006.07702 (`arXiv:2006.07702v1`); arXiv math.OC (2020-06-13)
+- **Source**: https://arxiv.org/abs/2006.07702 (`arXiv:2006.07702v2`); arXiv math.OC (2020-06-13)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0)
   (https://creativecommons.org/licenses/by/4.0/, legal code:
   https://creativecommons.org/licenses/by/4.0/legalcode)

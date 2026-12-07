@@ -27,12 +27,13 @@ Leroy Chew, and Marijn Heule), proved under standard Lean axioms.
 ## Main declarations
 
 - `no_shift_26_coloring_26_26`, `no_colorDist_2_2_5_13`, `no_singleShift_13_coloring_26_26`,
-  `colorDist_13_13_5_2_bounds`: Section 5.1.1 bounds and impossibility results for full-grid
+  `colorDist_13_13_5_2_bounds`, `no_colorDist_13_13_5_2`, `no_singleShift_2_coloring_26_26`,
+  `no_shift_2_coloring_26_26`: Section 5.1.1 bounds and impossibility results for full-grid
   shift partitions of $G_{26, 26}$ with $k = 5$ (`z = 26`, `z = 13`, `z = 2`).
 - `IsRectFreeColoring.topTwoRows`, `rectFree_topTwoRows_iff_of_z3`: Section 5.1.3 completeness
   of two-row partial shift subgrids (`topTwoRows` from `GridSymmetries`) for $z = 3$.
 - `BothShiftsImpliesOneShiftConjecture`, `bothShiftsImpliesOneShift_rightShift_equiv`:
-  Section 5.2.1 Conjecture 1 and its row-reversal equivalence to right shifts.
+  Section 5.2.1 Conjecture 10 and its row-reversal equivalence to right shifts.
 - `HasBalancedSquareBothShift`, `HasBalancedSquareShift`,
   `exists_balancedSquareShift_iff_singleDir`, `PrimeGridBalancedShiftConjecture`,
   `extendWithBottomStripes`, `extendWithBottomStripes_isRectFree`,
@@ -40,8 +41,8 @@ Leroy Chew, and Marijn Heule), proved under standard Lean axioms.
   `primeBalancedGrid`, `primeGridBalancedShift_of_prime`,
   `primeGridBalancedShiftConjecture_holds`, `isGridColorable_sq_add_of_prime`,
   `primeGridBalancedShift_2`, `primeGridBalancedShift_3`, `primeGridBalancedShift_5`:
-  Section 5.2.2 Conjecture 2, the unconditional `G_{k^2 + k, k^2}` extension theorem, the
-  unconditional algebraic proof of Conjecture 2 for all primes `k`, and verified instances
+  Section 5.2.2 Conjecture 11, the unconditional `G_{k^2 + k, k^2}` extension theorem, the
+  unconditional algebraic proof of Conjecture 11 for all primes `k`, and verified instances
   `k ∈ {2, 3, 5}`.
 -/
 
@@ -192,6 +193,315 @@ theorem colorDist_13_13_5_2_bounds {v : Fin 5 → Fin 13 → Fin 13 → ℕ}
   have he_z : (71 : ℤ) ≤ (e : ℤ) := by exact_mod_cast (show 71 ≤ e by omega)
   nlinarith
 
+private lemma no_dense_matrix_13_13 {M : Fin 13 → Fin 13 → ℕ}
+    (hM_le : ∀ i j : Fin 13, M i j ≤ 1)
+    (hM_sum : 68 ≤ ∑ i : Fin 13, ∑ j : Fin 13, M i j)
+    (hM_dotCol : ∀ {j₁ j₂ : Fin 13}, j₁ ≠ j₂ → ∑ i : Fin 13, M i j₁ * M i j₂ ≤ 2)
+    (hM_dotRow : ∀ {i₁ i₂ : Fin 13}, i₁ ≠ i₂ → ∑ j : Fin 13, M i₁ j * M i₂ j ≤ 2) :
+    False := by
+  obtain ⟨i₀, hi₀⟩ : ∃ i₀ : Fin 13, 6 ≤ ∑ j : Fin 13, M i₀ j := by
+    by_contra hlt
+    push Not at hlt
+    have hsum_le : ∑ i : Fin 13, ∑ j : Fin 13, M i j ≤ 65 := by
+      have h1 : ∀ i ∈ (Finset.univ : Finset (Fin 13)), ∑ j : Fin 13, M i j ≤ 5 :=
+        fun i _ ↦ Nat.lt_succ_iff.mp (hlt i)
+      simpa [Finset.sum_const, Finset.card_univ, Fintype.card_fin] using Finset.sum_le_sum h1
+    omega
+  let r₀ : ℕ := ∑ j : Fin 13, M i₀ j
+  let S : Finset (Fin 13) := Finset.univ.filter fun j ↦ M i₀ j = 1
+  let T : Finset (Fin 13) := Finset.univ.filter fun j ↦ M i₀ j = 0
+  let I' : Finset (Fin 13) := Finset.univ.erase i₀
+  have hI'_card : I'.card = 12 := by
+    rw [Finset.card_erase_of_mem (Finset.mem_univ i₀), Finset.card_univ, Fintype.card_fin]
+  have hST_disj : Disjoint S T := by
+    rw [Finset.disjoint_filter]
+    intro j _ h1 h0; omega
+  have hST_union : S ∪ T = Finset.univ := by
+    ext j
+    simp only [Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and, iff_true, S, T]
+    have hj := hM_le i₀ j
+    omega
+  have hS_sum : ∑ j ∈ S, M i₀ j = S.card := by
+    calc
+      ∑ j ∈ S, M i₀ j = ∑ _j ∈ S, 1 :=
+        Finset.sum_congr rfl fun j hj ↦ (Finset.mem_filter.mp hj).2
+      _ = S.card := by simp
+  have hT_sum0 : ∑ j ∈ T, M i₀ j = 0 := by
+    calc
+      ∑ j ∈ T, M i₀ j = ∑ _j ∈ T, 0 :=
+        Finset.sum_congr rfl fun j hj ↦ (Finset.mem_filter.mp hj).2
+      _ = 0 := by simp
+  have hS_card : S.card = r₀ := by
+    change S.card = ∑ j : Fin 13, M i₀ j
+    rw [← hST_union, Finset.sum_union hST_disj, hS_sum, hT_sum0, add_zero]
+  have h13 : S.card + T.card = 13 := by
+    rw [← Finset.card_union_of_disjoint hST_disj, hST_union, Finset.card_univ, Fintype.card_fin]
+  have hT_card : T.card = 13 - r₀ := by omega
+  have hS_row_le : ∀ i ∈ I', ∑ j ∈ S, M i j ≤ 2 := fun i hi ↦ by
+    have hne : i₀ ≠ i := (Finset.mem_erase.mp hi).1.symm
+    calc
+      ∑ j ∈ S, M i j = ∑ j ∈ S, M i₀ j * M i j := by
+        refine Finset.sum_congr rfl fun j hj ↦ ?_
+        rw [(Finset.mem_filter.mp hj).2, one_mul]
+      _ ≤ ∑ j : Fin 13, M i₀ j * M i j :=
+        Finset.sum_le_sum_of_subset (Finset.subset_univ S)
+      _ ≤ 2 := hM_dotRow hne
+  have heS_le : ∑ i ∈ I', ∑ j ∈ S, M i j ≤ 24 := by
+    calc
+      ∑ i ∈ I', ∑ j ∈ S, M i j ≤ ∑ _i ∈ I', 2 := Finset.sum_le_sum hS_row_le
+      _ = 24 := by rw [Finset.sum_const, hI'_card, smul_eq_mul]
+  let r' : Fin 13 → ℕ := fun i ↦ ∑ j ∈ T, M i j
+  let eT : ℕ := ∑ i ∈ I', r' i
+  have heT_lb : 31 + T.card ≤ eT := by
+    have hrow_split : ∀ i : Fin 13,
+        ∑ j : Fin 13, M i j = ∑ j ∈ S, M i j + ∑ j ∈ T, M i j := fun i ↦ by
+      rw [← hST_union, Finset.sum_union hST_disj]
+    have hsplit : ∑ i : Fin 13, ∑ j : Fin 13, M i j =
+        r₀ + 0 + (∑ i ∈ I', ∑ j ∈ S, M i j + eT) := by
+      rw [← Finset.add_sum_erase Finset.univ (fun i ↦ ∑ j : Fin 13, M i j) (Finset.mem_univ i₀),
+        hrow_split i₀, hS_sum, hT_sum0, hS_card]
+      congr 1
+      rw [Finset.sum_congr rfl fun i _ ↦ hrow_split i, Finset.sum_add_distrib]
+    omega
+  have hrow_sub : ∀ i : Fin 13,
+      r' i ^ 2 - r' i = ∑ p ∈ T.offDiag, M i p.1 * M i p.2 := fun i ↦ by
+    have hdiag_eq : ∑ j ∈ T, M i j * M i j = r' i := by
+      refine Finset.sum_congr rfl fun j _ ↦ ?_
+      have hj := hM_le i j
+      rcases (show M i j = 0 ∨ M i j = 1 by omega) with h | h <;> simp [h]
+    have hsq : r' i ^ 2 = r' i + ∑ p ∈ T.offDiag, M i p.1 * M i p.2 := by
+      calc
+        r' i ^ 2 = (∑ j ∈ T, M i j) * (∑ j ∈ T, M i j) := sq (r' i)
+        _ = ∑ p ∈ T ×ˢ T, M i p.1 * M i p.2 := by rw [Finset.sum_mul_sum, ← Finset.sum_product']
+        _ = (∑ p ∈ T.diag, M i p.1 * M i p.2) + ∑ p ∈ T.offDiag, M i p.1 * M i p.2 := by
+            rw [← Finset.diag_union_offDiag, Finset.sum_union (Finset.disjoint_diag_offDiag _)]
+        _ = r' i + ∑ p ∈ T.offDiag, M i p.1 * M i p.2 := by rw [Finset.sum_diag, hdiag_eq]
+    rw [hsq, Nat.add_sub_cancel_left]
+  have hoff_sum : ∑ i ∈ I', (r' i ^ 2 - r' i) =
+      ∑ p ∈ T.offDiag, ∑ i ∈ I', M i p.1 * M i p.2 := by
+    calc
+      ∑ i ∈ I', (r' i ^ 2 - r' i)
+        = ∑ i ∈ I', ∑ p ∈ T.offDiag, M i p.1 * M i p.2 :=
+          Finset.sum_congr rfl fun i _ ↦ hrow_sub i
+      _ = ∑ p ∈ T.offDiag, ∑ i ∈ I', M i p.1 * M i p.2 := Finset.sum_comm
+  have hcol_T_le : ∀ p ∈ T.offDiag, ∑ i ∈ I', M i p.1 * M i p.2 ≤ 2 := fun p hp ↦ by
+    calc
+      ∑ i ∈ I', M i p.1 * M i p.2 ≤ ∑ i : Fin 13, M i p.1 * M i p.2 :=
+        Finset.sum_le_sum_of_subset (Finset.erase_subset i₀ Finset.univ)
+      _ ≤ 2 := hM_dotCol (Finset.mem_offDiag.mp hp).2.2
+  have hsub_le_off : ∑ i ∈ I', (r' i ^ 2 - r' i) ≤ 2 * T.offDiag.card := by
+    rw [hoff_sum]
+    calc
+      ∑ p ∈ T.offDiag, ∑ i ∈ I', M i p.1 * M i p.2 ≤ ∑ _p ∈ T.offDiag, 2 :=
+        Finset.sum_le_sum hcol_T_le
+      _ = 2 * T.offDiag.card := by rw [Finset.sum_const, smul_eq_mul, mul_comm]
+  by_cases hr7 : 7 ≤ r₀
+  · have hT_le6 : T.card ≤ 6 := by omega
+    have hsq_le : ∑ i ∈ I', r' i ^ 2 ≤ eT + 2 * T.offDiag.card := by
+      have hsplit : ∑ i ∈ I', r' i ^ 2 = (∑ i ∈ I', (r' i ^ 2 - r' i)) + eT := by
+        rw [← Finset.sum_add_distrib]
+        refine Finset.sum_congr rfl fun i _ ↦ ?_
+        have hle_sq : r' i ≤ r' i ^ 2 := by nlinarith
+        omega
+      omega
+    have hcs : eT ^ 2 ≤ 12 * ∑ i ∈ I', r' i ^ 2 := by
+      have hcs_int : (∑ i ∈ I', (r' i : ℤ)) ^ 2 ≤ (12 : ℤ) * ∑ i ∈ I', (r' i : ℤ) ^ 2 := by
+        have h := Finset.sum_mul_sq_le_sq_mul_sq I' (fun _ : Fin 13 ↦ (1 : ℤ))
+          (fun i ↦ (r' i : ℤ))
+        simpa [hI'_card] using h
+      exact_mod_cast hcs_int
+    have hquad : eT ^ 2 ≤ 12 * (eT + 2 * T.offDiag.card) :=
+      hcs.trans (Nat.mul_le_mul_left 12 hsq_le)
+    have hoff_z : (T.offDiag.card : ℤ) = (T.card : ℤ) * ((T.card : ℤ) - 1) := by
+      rw [Finset.offDiag_card]
+      rcases Nat.eq_zero_or_pos T.card with h0 | hpos
+      · simp [h0]
+      · have hle : T.card ≤ T.card * T.card := Nat.le_mul_self T.card
+        zify [hle, hpos]
+        ring
+    have hquad_z : (eT : ℤ) ^ 2 ≤
+        12 * ((eT : ℤ) + 2 * ((T.card : ℤ) * ((T.card : ℤ) - 1))) := by
+      have h := (show (eT : ℤ) ^ 2 ≤ 12 * ((eT : ℤ) + 2 * (T.offDiag.card : ℤ)) by
+        exact_mod_cast hquad)
+      rwa [hoff_z] at h
+    have heT_z : 31 + (T.card : ℤ) ≤ (eT : ℤ) := by exact_mod_cast heT_lb
+    have hT0_z : (0 : ℤ) ≤ (T.card : ℤ) := Int.natCast_nonneg _
+    have hT6_z : (T.card : ℤ) ≤ 6 := by exact_mod_cast hT_le6
+    have hm1 : 0 ≤ ((eT : ℤ) - (31 + (T.card : ℤ))) * ((eT : ℤ) + (31 + (T.card : ℤ)) - 12) :=
+      mul_nonneg (by omega) (by omega)
+    have hm2 : 0 ≤ (T.card : ℤ) * (6 - (T.card : ℤ)) := mul_nonneg hT0_z (by omega)
+    nlinarith
+  · have hr0_eq6 : r₀ = 6 := by omega
+    have hT_card7 : T.card = 7 := by omega
+    have hoff_card42 : T.offDiag.card = 42 := by
+      rw [Finset.offDiag_card, hT_card7]
+    have hsub_le84 : ∑ i ∈ I', (r' i ^ 2 - r' i) ≤ 84 := by
+      simpa [hoff_card42] using hsub_le_off
+    have heT_ge38 : 38 ≤ eT := by omega
+    have hpoly_nonneg : ∀ i ∈ I', 0 ≤ ((r' i : ℤ) - 3) * ((r' i : ℤ) - 4) := fun i _ ↦ by
+      rcases le_or_gt (r' i) 3 with h | h <;> nlinarith
+    have hpoly_sum_eq : ∑ i ∈ I', ((r' i : ℤ) - 3) * ((r' i : ℤ) - 4) =
+        (∑ i ∈ I', ((r' i ^ 2 - r' i : ℕ) : ℤ)) - 6 * (eT : ℤ) + 144 := by
+      have hterm : ∀ i ∈ I', ((r' i : ℤ) - 3) * ((r' i : ℤ) - 4) =
+          ((r' i ^ 2 - r' i : ℕ) : ℤ) - 6 * (r' i : ℤ) + 12 := fun i _ ↦ by
+        have hle_sq : r' i ≤ r' i ^ 2 := by nlinarith
+        zify [hle_sq]
+        ring
+      rw [Finset.sum_congr rfl hterm, Finset.sum_add_distrib, Finset.sum_sub_distrib,
+        ← Finset.mul_sum, Finset.sum_const, hI'_card]
+      dsimp only [eT]
+      norm_num
+    have hsub_z : (∑ i ∈ I', ((r' i ^ 2 - r' i : ℕ) : ℤ)) ≤ 84 := by exact_mod_cast hsub_le84
+    have heT_z : (38 : ℤ) ≤ (eT : ℤ) := by exact_mod_cast heT_ge38
+    have hpoly_sum_nonneg : 0 ≤ ∑ i ∈ I', ((r' i : ℤ) - 3) * ((r' i : ℤ) - 4) :=
+      Finset.sum_nonneg hpoly_nonneg
+    have hpoly_sum_zero : ∑ i ∈ I', ((r' i : ℤ) - 3) * ((r' i : ℤ) - 4) = 0 := by omega
+    have heT_eq38 : eT = 38 := by omega
+    have hsub_z_eq84 : (∑ i ∈ I', ((r' i ^ 2 - r' i : ℕ) : ℤ)) = 84 := by omega
+    have hsub_eq84 : ∑ i ∈ I', (r' i ^ 2 - r' i) = 84 := by
+      rw [← Nat.cast_sum] at hsub_z_eq84
+      exact_mod_cast hsub_z_eq84
+    have hr'_34 : ∀ i ∈ I', r' i = 3 ∨ r' i = 4 := fun i hi ↦ by
+      have hz := (Finset.sum_eq_zero_iff_of_nonneg hpoly_nonneg).mp hpoly_sum_zero i hi
+      rcases mul_eq_zero.mp hz with h3 | h4 <;> omega
+    have hdot_T_eq2 : ∀ p ∈ T.offDiag, ∑ i ∈ I', M i p.1 * M i p.2 = 2 := by
+      have hdiff_zero :
+          ∑ p ∈ T.offDiag, ((2 : ℤ) - ((∑ i ∈ I', M i p.1 * M i p.2 : ℕ) : ℤ)) = 0 := by
+        rw [Finset.sum_sub_distrib, Finset.sum_const, hoff_card42]
+        have hsum_eq :
+            (∑ p ∈ T.offDiag, ((∑ i ∈ I', M i p.1 * M i p.2 : ℕ) : ℤ)) = 84 := by
+          rw [← Nat.cast_sum]
+          exact_mod_cast (hoff_sum.symm.trans hsub_eq84)
+        rw [hsum_eq]
+        norm_num
+      intro p hp
+      have hnn : ∀ q ∈ T.offDiag,
+          0 ≤ (2 : ℤ) - ((∑ i ∈ I', M i q.1 * M i q.2 : ℕ) : ℤ) := fun q hq ↦ by
+        have := hcol_T_le q hq
+        omega
+      have hz := (Finset.sum_eq_zero_iff_of_nonneg hnn).mp hdiff_zero p hp
+      omega
+    let B : Finset (Fin 13) := I'.filter fun i ↦ r' i = 4
+    have hB_sub : B ⊆ I' := Finset.filter_subset _ I'
+    have hIB_sum : ∑ i ∈ I' \ B, r' i = 3 * (I' \ B).card := by
+      calc
+        ∑ i ∈ I' \ B, r' i = ∑ _i ∈ I' \ B, 3 := by
+          refine Finset.sum_congr rfl fun i hi ↦ ?_
+          rw [Finset.mem_sdiff] at hi
+          have hne4 : r' i ≠ 4 := fun h4 ↦ hi.2 (Finset.mem_filter.mpr ⟨hi.1, h4⟩)
+          rcases hr'_34 i hi.1 with h3 | h4 <;> omega
+        _ = 3 * (I' \ B).card := by rw [Finset.sum_const, smul_eq_mul, mul_comm]
+    have hB_sum : ∑ i ∈ B, r' i = 4 * B.card := by
+      calc
+        ∑ i ∈ B, r' i = ∑ _i ∈ B, 4 :=
+          Finset.sum_congr rfl fun i hi ↦ (Finset.mem_filter.mp hi).2
+        _ = 4 * B.card := by rw [Finset.sum_const, smul_eq_mul, mul_comm]
+    have hB_card2 : B.card = 2 := by
+      have hcard_sdiff : (I' \ B).card + B.card = 12 := by
+        rw [Finset.card_sdiff_add_card_eq_card hB_sub, hI'_card]
+      have hsplit_eT : ∑ i ∈ I' \ B, r' i + ∑ i ∈ B, r' i = eT :=
+        Finset.sum_sdiff hB_sub
+      rw [hIB_sum, hB_sum, heT_eq38] at hsplit_eT
+      omega
+    obtain ⟨i₁, i₂, hi₁₂, hB_eq⟩ := Finset.card_eq_two.mp hB_card2
+    have hi₁_mem : i₁ ∈ B := by rw [hB_eq]; simp
+    have hi₂_mem : i₂ ∈ B := by rw [hB_eq]; simp
+    have hr'_i₁ : r' i₁ = 4 := (Finset.mem_filter.mp hi₁_mem).2
+    have hr'_i₂ : r' i₂ = 4 := (Finset.mem_filter.mp hi₂_mem).2
+    have hagree_T : ∀ t ∈ T, M i₁ t = M i₂ t := fun t ht ↦ by
+      have hT_erase_card : (T.erase t).card = 6 := by
+        rw [Finset.card_erase_of_mem ht, hT_card7]
+      have h12 : ∑ t' ∈ T.erase t, ∑ i ∈ I', M i t * M i t' = 12 := by
+        calc
+          ∑ t' ∈ T.erase t, ∑ i ∈ I', M i t * M i t' = ∑ _t' ∈ T.erase t, 2 := by
+            refine Finset.sum_congr rfl fun t' ht' ↦ ?_
+            have hmem : (t, t') ∈ T.offDiag :=
+              Finset.mem_offDiag.mpr ⟨ht, (Finset.mem_erase.mp ht').2,
+                (Finset.mem_erase.mp ht').1.symm⟩
+            exact hdot_T_eq2 (t, t') hmem
+          _ = 12 := by rw [Finset.sum_const, hT_erase_card, smul_eq_mul]
+      rw [Finset.sum_comm] at h12
+      have hterm_eq : ∀ i ∈ I',
+          (∑ t' ∈ T.erase t, M i t * M i t') = M i t * (r' i - 1) := fun i _ ↦ by
+        rw [← Finset.mul_sum]
+        have hMi := hM_le i t
+        rcases (show M i t = 0 ∨ M i t = 1 by omega) with h0 | h1
+        · simp [h0]
+        · have hsum_erase : ∑ t' ∈ T.erase t, M i t' = r' i - 1 := by
+            have hadd := Finset.add_sum_erase T (fun t' ↦ M i t') ht
+            change M i t + ∑ t' ∈ T.erase t, M i t' = r' i at hadd
+            omega
+          rw [h1, one_mul, hsum_erase, one_mul]
+      have hrest : ∑ i ∈ I' \ B, M i t * (r' i - 1) = 2 * ∑ i ∈ I' \ B, M i t := by
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl fun i hi ↦ ?_
+        rw [Finset.mem_sdiff] at hi
+        have hne4 : r' i ≠ 4 := fun h4 ↦ hi.2 (Finset.mem_filter.mpr ⟨hi.1, h4⟩)
+        have h3 : r' i = 3 := by rcases hr'_34 i hi.1 with h3 | h4 <;> omega
+        rw [h3]; ring
+      rw [Finset.sum_congr rfl hterm_eq, ← Finset.sum_sdiff hB_sub, hrest, hB_eq,
+        Finset.sum_pair hi₁₂, hr'_i₁, hr'_i₂] at h12
+      have h1 := hM_le i₁ t
+      have h2 := hM_le i₂ t
+      omega
+    have hdot_ge4 : 4 ≤ ∑ j : Fin 13, M i₁ j * M i₂ j := by
+      calc
+        4 = r' i₁ := hr'_i₁.symm
+        _ = ∑ t ∈ T, M i₁ t := rfl
+        _ = ∑ t ∈ T, M i₁ t * M i₂ t := by
+          refine Finset.sum_congr rfl fun t ht ↦ ?_
+          rw [← hagree_T t ht]
+          have h1 := hM_le i₁ t
+          rcases (show M i₁ t = 0 ∨ M i₁ t = 1 by omega) with h | h <;> simp [h]
+        _ ≤ ∑ j : Fin 13, M i₁ j * M i₂ j :=
+          Finset.sum_le_sum_of_subset (Finset.subset_univ T)
+    have hdot_le2 := hM_dotRow hi₁₂
+    omega
+
+/-- There is no valid `13 × 13` color distribution solution for $k = 5$ colors and subgrid size
+$z = 2$ (`main.tex:4362`). -/
+theorem no_colorDist_13_13_5_2 :
+    ∀ v : Fin 5 → Fin 13 → Fin 13 → ℕ, ¬ IsColorDistributionSolution 13 13 5 2 v := by
+  intro v hv
+  obtain ⟨hv_le, htot, _⟩ := colorDist_13_13_5_2_bounds hv
+  rcases (isColorDistributionSolution_iff 13 13 5 2 v).mp hv with
+    ⟨_, _, _, hdotCol, _, _, hdotRow⟩
+  obtain ⟨c₀, hc₀⟩ : ∃ c₀ : Fin 5, 68 ≤ ∑ i : Fin 13, ∑ j : Fin 13, v c₀ i j := by
+    by_contra hlt
+    push Not at hlt
+    have hsum_le : ∑ c : Fin 5, ∑ i : Fin 13, ∑ j : Fin 13, v c i j ≤ 335 := by
+      have h1 : ∀ c ∈ (Finset.univ : Finset (Fin 5)), ∑ i : Fin 13, ∑ j : Fin 13, v c i j ≤ 67 :=
+        fun c _ ↦ Nat.lt_succ_iff.mp (hlt c)
+      simpa [Finset.sum_const, Finset.card_univ, Fintype.card_fin] using Finset.sum_le_sum h1
+    omega
+  exact no_dense_matrix_13_13 (hv_le c₀) hc₀ (hdotCol c₀) (hdotRow c₀)
+
+/-- No rectangle-free 5-coloring of $G_{26, 26}$ admits a single-direction `2`-subgrid shift
+pattern (`main.tex:4362`). -/
+theorem no_singleShift_2_coloring_26_26 :
+    ¬ ∃ χ : GridColoring 26 26 5, IsRectFreeColoring χ ∧
+      (HasGridRightShift 2 χ ∨ HasGridLeftShift 2 χ) := by
+  rintro ⟨χ, hrect, hshift⟩
+  exact no_colorDist_13_13_5_2 (subgridFirstRowCount (x := 13) (y := 13) (z := 2) χ)
+    (isColorDistributionSolution_of_shift (x := 13) (y := 13) (z := 2) (k := 5) hrect hshift)
+
+/-- No rectangle-free 5-coloring of $G_{26, 26}$ admits a `2`-subgrid shift pattern in either
+direction (`main.tex:4362`), since left and right shifts coincide on $2 \times 2$ subgrids. -/
+theorem no_shift_2_coloring_26_26 :
+    ¬ ∃ χ : GridColoring 26 26 5, IsRectFreeColoring χ ∧ HasGridBothShift 2 χ := by
+  rintro ⟨χ, hrect, hboth⟩
+  have hleft : HasGridLeftShift 2 χ := by
+    rw [hasGridLeftShift_iff]
+    intro br bc
+    rcases (hasGridBothShift_iff 2 χ).mp hboth br bc with hl | hr
+    · exact hl
+    · rw [hasSubgridLeftShiftAt_iff]
+      intro hbr hbc r c
+      have heq := (hasSubgridRightShiftAt_iff 2 br bc χ).mp hr hbr hbc r c
+      have hrc : c + r = c - r := by fin_cases r <;> fin_cases c <;> decide
+      simpa [hrc] using heq
+  exact no_singleShift_2_coloring_26_26 ⟨χ, hrect, Or.inr hleft⟩
+
 /-! ### 2. Section 5.1.3: Positive two-row partial shift completeness for `z = 3` -/
 
 /-- Rectangle-freeness of `χ` implies rectangle-freeness of `topTwoRows hm χ`
@@ -252,9 +562,9 @@ theorem rectFree_topTwoRows_iff_of_z3 {k : ℕ} {χ : GridColoring 3 3 k}
   · exact rectFree_topTwoRows_step_z3 hshift htop ha hbd
       (h2.symm.trans h3) h2.symm (h2.symm.trans h1)
 
-/-! ### 3. Section 5.2.1: Conjecture 1 (`BothShiftsImpliesOneShiftConjecture`) -/
+/-! ### 3. Section 5.2.1: Conjecture 10 (`BothShiftsImpliesOneShiftConjecture`) -/
 
-/-- Conjecture 1 (`main.tex:4457-4459`): for all positive $m, n, k, z$, if $G_{m, n}$ has a
+/-- Conjecture 10 (`main.tex:4457-4459`): for all positive $m, n, k, z$, if $G_{m, n}$ has a
 rectangle-free $k$-coloring with `z`-subgrid shifts in both directions, then it has one with
 all `z`-subgrids shifted in the left direction. -/
 def BothShiftsImpliesOneShiftConjecture : Prop :=
@@ -263,7 +573,6 @@ def BothShiftsImpliesOneShiftConjecture : Prop :=
     (∃ χ : GridColoring m n k, IsRectFreeColoring χ ∧ HasGridLeftShift z χ)
 
 /-- Definitional unfolding of `BothShiftsImpliesOneShiftConjecture`. -/
-@[simp]
 theorem bothShiftsImpliesOneShiftConjecture_def :
     BothShiftsImpliesOneShiftConjecture =
       (∀ (m n k z : ℕ), 0 < m → 0 < n → 0 < k → 0 < z →
@@ -290,7 +599,7 @@ theorem exists_rectFree_leftShift_iff_rightShift (m n k z : ℕ) :
     rw [hasGridLeftShift_iff_rowPerm_rightShift z χ, hcomp]
     exact hright'
 
-/-- Equivalence between Conjecture 1 stated with `HasGridLeftShift` and with
+/-- Equivalence between Conjecture 10 stated with `HasGridLeftShift` and with
 `HasGridRightShift`. -/
 theorem bothShiftsImpliesOneShift_rightShift_equiv :
     BothShiftsImpliesOneShiftConjecture ↔
@@ -303,7 +612,7 @@ theorem bothShiftsImpliesOneShift_rightShift_equiv :
     fun h m n k z hm hn hk hz hex ↦
       (exists_rectFree_leftShift_iff_rightShift m n k z).mpr (h m n k z hm hn hk hz hex)⟩
 
-/-! ### 4. Section 5.2.2: Conjecture 2 and the `G_{k^2 + k, k^2}` extension theorem -/
+/-! ### 4. Section 5.2.2: Conjecture 11 and the `G_{k^2 + k, k^2}` extension theorem -/
 
 /-- A `k`-coloring of $G_{k^2, k^2}$ has a balanced square both-shift if it is rectangle-free,
 has `k`-subgrid shifts in either direction (`HasGridBothShift`), and every color occurs `k` times in
@@ -430,14 +739,13 @@ theorem exists_balancedSquareShift_iff_singleDir (k : ℕ) :
         ⟨isRectFreeColoring_rowPerm _ hrect, hasGridLeftShift_rowPerm_sqBlockRowNegPerm hright,
          fun c i j ↦ by rw [subgridColorCount_rowPerm_sqBlockRowNegPerm]; exact hcnt c i j⟩⟩
 
-/-- Conjecture 2 (`main.tex:4466-4469`): for every prime $k$, there exists a rectangle-free
+/-- Conjecture 11 (`main.tex:4466-4469`): for every prime $k$, there exists a rectangle-free
 $k$-coloring of $G_{k^2, k^2}$ with single-direction shifted $k$-subgrids and each color occurring
 $k$ times per subgrid. -/
 def PrimeGridBalancedShiftConjecture : Prop :=
   ∀ k : ℕ, Nat.Prime k → ∃ χ : GridColoring (k * k) (k * k) k, HasBalancedSquareShift k χ
 
 /-- Definitional unfolding of `PrimeGridBalancedShiftConjecture`. -/
-@[simp]
 theorem primeGridBalancedShiftConjecture_def :
     PrimeGridBalancedShiftConjecture =
       (∀ k : ℕ, Nat.Prime k →
@@ -612,7 +920,7 @@ theorem isGridColorable_sq_add_of_balanced {k : ℕ} {χ₀ : GridColoring (k * 
     hasMonochromaticBottomStripes_extendWithBottomStripes χ₀,
     topSquarePart_extendWithBottomStripes χ₀⟩
 
-/-- Conditional implication of Conjecture 2 (`main.tex:4466-4469`): for every prime $k$,
+/-- Conditional implication of Conjecture 11 (`main.tex:4466-4469`): for every prime $k$,
 $G_{k^2 + k, k^2}$ admits a rectangle-free $k$-coloring with left-shifted $k$-subgrids on its
 upper $k^2 \times k^2$ part and monochromatic stripes on its bottom $k$ rows. -/
 theorem isGridColorable_sq_add_of_primeGridConjecture
@@ -647,25 +955,25 @@ private lemma hasBalancedSquareShift_topSquarePart_of_leftShift {k : ℕ}
       Or.inl ((hasGridLeftShift_iff k (topSquarePart χ)).mp hleft i.1 j.1)
     rw [subgridColorCount_eq_mul_subgridFirstRowCount hsh, hfirst c i j, mul_one]
 
-/-- Unconditional verification of Conjecture 2 for $k = 2$ via `grid6x4` (`main.tex:4463`). -/
+/-- Unconditional verification of Conjecture 11 for $k = 2$ via `grid6x4` (`main.tex:4463`). -/
 theorem primeGridBalancedShift_2 :
     HasBalancedSquareShift 2 (topSquarePart (k := 2) grid6x4) :=
   hasBalancedSquareShift_topSquarePart_of_leftShift isRectFreeColoring_grid6x4
     hasGridLeftShift_topSquarePart_grid6x4 subgridFirstRowCount_topSquarePart_grid6x4
 
-/-- Unconditional verification of Conjecture 2 for $k = 3$ via `grid12x9` (`main.tex:4463`). -/
+/-- Unconditional verification of Conjecture 11 for $k = 3$ via `grid12x9` (`main.tex:4463`). -/
 theorem primeGridBalancedShift_3 :
     HasBalancedSquareShift 3 (topSquarePart (k := 3) grid12x9) :=
   hasBalancedSquareShift_topSquarePart_of_leftShift isRectFreeColoring_grid12x9
     hasGridLeftShift_topSquarePart_grid12x9 subgridFirstRowCount_topSquarePart_grid12x9
 
-/-- Unconditional verification of Conjecture 2 for $k = 5$ via `grid30x25` (`main.tex:4463`). -/
+/-- Unconditional verification of Conjecture 11 for $k = 5$ via `grid30x25` (`main.tex:4463`). -/
 theorem primeGridBalancedShift_5 :
     HasBalancedSquareShift 5 (topSquarePart (k := 5) grid30x25) :=
   hasBalancedSquareShift_topSquarePart_of_leftShift isRectFreeColoring_grid30x25
     hasGridLeftShift_topSquarePart_grid30x25 subgridFirstRowCount_topSquarePart_grid30x25
 
-/-! ### 5. Unconditional proof of Conjecture 2 for all primes `k` -/
+/-! ### 5. Unconditional proof of Conjecture 11 for all primes `k` -/
 
 /-- Explicit balanced $k$-coloring of $G_{k^2, k^2}$ (`main.tex:4466-4469`): cell $((i, r), (j, s))$
 in $\mathrm{Fin}\,k^2 \times \mathrm{Fin}\,k^2$ receives color $s + r + i \cdot j \pmod{k}$. -/
@@ -678,7 +986,6 @@ theorem primeBalancedGrid_def (k : ℕ) :
   rfl
 
 /-- Evaluation of `primeBalancedGrid`. -/
-@[simp]
 theorem primeBalancedGrid_apply (k : ℕ) (p : Fin (k * k) × Fin (k * k)) :
     primeBalancedGrid k p = p.2.modNat + p.1.modNat + p.1.divNat * p.2.divNat := by
   rfl
@@ -819,7 +1126,7 @@ theorem primeGridBalancedShift_of_prime {k : ℕ} (hk : Nat.Prime k) :
     ⟨isRectFreeColoring_primeBalancedGrid hk, hasGridLeftShift_primeBalancedGrid k,
       fun c i j ↦ subgridColorCount_primeBalancedGrid c i j⟩
 
-/-- Unconditional proof of Conjecture 2 (`main.tex:4466-4469`): for every prime $k$, there exists a
+/-- Unconditional proof of Conjecture 11 (`main.tex:4466-4469`): for every prime $k$, there exists a
 rectangle-free $k$-coloring of $G_{k^2, k^2}$ with single-direction shifted $k$-subgrids and each
 color occurring $k$ times per subgrid. -/
 theorem primeGridBalancedShiftConjecture_holds : PrimeGridBalancedShiftConjecture :=

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yekaterina Epshteyn, Thuong Nguyen,
    "Adaptive Central-Upwind Scheme on Triangular Grids for the Saint-Venant System",
-   arXiv:2011.06143 (v1), https://arxiv.org/abs/2011.06143v1. Original paper copyright (c) 2020 the
+   arXiv:2011.06143 (v2), https://arxiv.org/abs/2011.06143v2. Original paper copyright (c) 2020 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -26,7 +26,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 Geometric, measure-theoretic, topographic, and local mesh-refinement foundations on unstructured
 planar triangular cells `T : Affine.Triangle ℝ Vec2`, formalized from Sections 2 and 3.2 of
-Epshteyn and Nguyen (`arXiv:2011.06143v1`) under standard Lean axioms.
+Epshteyn and Nguyen (`arXiv:2011.06143v2`) under standard Lean axioms.
 
 ## Main declarations
 * `edgeStartIdx`, `edgeEndIdx`, `triSignedArea2D_ne_zero`, `triArea`, `triArea_pos`,
@@ -58,7 +58,7 @@ Epshteyn and Nguyen (`arXiv:2011.06143v1`) under standard Lean axioms.
 
 ## Source correspondence
 * Section 2, triangular cell geometry, outer unit normals, altitudes, and
-  piecewise linear bottom topography `\widetilde{B}` (`arXiv:2011.06143v1`, lines 526–560), together
+  piecewise linear bottom topography `\widetilde{B}` (`arXiv:2011.06143v2`, lines 526–560), together
   with barycentric basis gradient identities `(3.9)`–`(3.13)`:
   `triArea`, `triBarycenter`, `triEdgeLength`, `triEdgeMidpoint`, `triOuterNormal`, `triAltitude`,
   `triMinAltitude`, `baryCoord`, `baryCoordGradX`, `baryCoordGradY`, `baryCoord_eq_grad_form`,
@@ -66,7 +66,7 @@ Epshteyn and Nguyen (`arXiv:2011.06143v1`) under standard Lean axioms.
   `topographyDet_eq_zero_iff`, `piecewiseLinearBed_eq_on_shared_edge`.
 * Section 3.2, 1-to-4 regular midpoint refinement, 1-to-2 hanging-node
   bisection, and 1-to-3 wet/dry interface refinement with shape degeneration
-  (`arXiv:2011.06143v1`, lines 818–942, Figures 3.1, 3.4, and 3.5): `regularChild`, `bisectChild`,
+  (`arXiv:2011.06143v2`, lines 818–942, Figures 3.1, 3.4, and 3.5): `regularChild`, `bisectChild`,
   `wetDryPoint1`, `wetDryPoint2`, `wetDryChild`, `wetDryChild_shape_degeneration`.
 
 ## Formalization Notes

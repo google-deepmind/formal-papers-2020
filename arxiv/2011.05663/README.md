@@ -1,5 +1,7 @@
 # Optimal Synchronization Control for Heterogeneous Multi-Agent Systems (`arXiv:2011.05663v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical definitions, standing assumptions, lemmas, theorems, and numerical verification example from Yuanqiang Zhou, Dewei Li, and Furong Gao, *Optimal Synchronization Control for Heterogeneous Multi-Agent Systems: Online Adaptive Learning Solutions* (`arXiv:2011.05663v1`).
 
 ## Formalization Notes

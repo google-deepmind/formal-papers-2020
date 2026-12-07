@@ -1,10 +1,12 @@
-# The $\theta$-Congruent Numbers Elliptic Curves via a Fermat-Type Theorem (`arXiv:2012.13451`)
+# The $\theta$-Congruent Numbers Elliptic Curves via a Fermat-Type Theorem (`arXiv:2012.13451v1`)
 
-Lean 4 (`v4.36.0`) formalization of Sajad Salami and Arman Shamsi Zargar, *The $\theta$-congruent numbers elliptic curves via a Fermat-type theorem* (`arXiv:2012.13451`, `main.tex`), verified with zero `sorry`s under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) plus the `PaperLib` megatheorem `PaperLib.AlgebraicGeometry.AbelianVariety.mazur_torsion` (Mazur's 1977 rational torsion theorem, Theorem 2.1).
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 (`v4.36.0`) formalization of Sajad Salami and Arman Shamsi Zargar, *The $\theta$-congruent numbers elliptic curves via a Fermat-type theorem* (`arXiv:2012.13451v1`, `main.tex`), verified with zero `sorry`s under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) plus the `PaperLib` megatheorem `PaperLib.AlgebraicGeometry.AbelianVariety.mazur_torsion` (Mazur's 1977 rational torsion theorem, Theorem 2.1).
 
 ## Formalization Notes
 
-All notes below refer to the compiled LaTeX source `main.tex` (`arXiv:2012.13451`) of Sajad Salami and Arman Shamsi Zargar, *The $\theta$-congruent numbers elliptic curves via a Fermat-type theorem*. Items 1–3 and 5 are accompanied by compiling Lean 4 counterexamples in [`Errata.lean`](Papers/arxiv_2012_13451/Errata.lean) on genuine carriers satisfying all standing and local assumptions of the paper, and each item is accompanied by a sharp amended theorem.
+All notes below refer to the compiled LaTeX source `main.tex` (`arXiv:2012.13451v1`) of Sajad Salami and Arman Shamsi Zargar, *The $\theta$-congruent numbers elliptic curves via a Fermat-type theorem*. Items 1–3 and 5 are accompanied by compiling Lean 4 counterexamples in [`Errata.lean`](Papers/arxiv_2012_13451/Errata.lean) on genuine carriers satisfying all standing and local assumptions of the paper, and each item is accompanied by a sharp amended theorem.
 
 1. **Equal-leg characterization (Remark 2.4, `main.tex`, lines 351–369)**
    - **Note**: Remark 2.4 states that for a $\theta$-congruent number $N > 0$, there exists a rational $\theta$-triple $(a, b, c)$ with $|a| = |b|$ if and only if both $2r(r - s)$ and $2r(r + s)$ are rational squares, writing an $a = -b$ branch with $2rN = a^2$ and $2r(r + s) = (rc/a)^2$. However, for $N > 0$ and $r > 0$, the defining relation $ab = 2rN > 0$ forces $a$ and $b$ to have the same sign, so $a = -b$ cannot occur; consequently $2r(r + s)$ need not be a square, whereas $2rN$ itself must be a rational square.
@@ -37,7 +39,7 @@ All notes below refer to the compiled LaTeX source `main.tex` (`arXiv:2012.13451
 - **Title**: *The $\theta$-congruent numbers elliptic curves via a Fermat-type theorem*
 - **Author(s)**: Sajad Salami, Arman Shamsi Zargar
 - **Copyright**: Copyright © 2020 Sajad Salami, Arman Shamsi Zargar (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.13451 (`arXiv:2012.13451`); arXiv math.NT (2020)
+- **Source**: https://arxiv.org/abs/2012.13451v1 (`arXiv:2012.13451v1`); arXiv math.NT (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

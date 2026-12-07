@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: A. N. Trahtman, "Precise estimation on the
-   order of local testability of deterministic finite automaton", arXiv:2011.06253,
+   order of local testability of deterministic finite automaton", arXiv:2011.06253v1,
    https://arxiv.org/abs/2011.06253. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import Mathlib.Tactic.Ring
 # Sharpness of the Quadratic Upper Bound `(n^2 - n) / 2 + 1` (Section 6)
 
 This module formalizes Section 6 of A. N. Trahtman, *"Precise estimation on the order of local
-testability of deterministic finite automaton"* (`arXiv:2011.06253`, LNCS 1436, 1998):
+testability of deterministic finite automaton"* (`arXiv:2011.06253v1`, LNCS 1436, 1998):
 
 * `UpperBoundSymbol n` and `upperBoundAutomaton n hn` (`n > 2`): Trahtman's `n`-state partial DFA
   `M` with alphabet `{a, b_{i,j} | 1 ≤ i ≤ n - 2, i < j ≤ n}` (`main.tex:824-836`).

@@ -805,6 +805,104 @@ noncomputable def mkGridPartition {DS : Type} {dsSpec : List (Point2D × Point2D
       simp only [hk, ↓reduceDIte]
       exact ⟨hne0, fun r hr ↦ habove r.1 r.2 hr⟩
 
+/-- Construct the `GridPartition` corresponding to a nonempty valid `part2D` using the
+pre-materialized column-extrema array `extArr` returned by `buildGridDataM`. -/
+noncomputable def mkGridPartitionOfExt {DS : Type} {dsSpec : List (Point2D × Point2D) → DS → Prop}
+    {part2D : DynPartition2D} {cells : BTree PQKey (CellEntry DS)}
+    {colNonempty : BTree ℕ (BTree ℝ ℕ)}
+    (h : part2D.Valid) (ht : CellTableValid dsSpec part2D cells colNonempty)
+    (hne : part2D.pts.Nonempty) (extArr : Array (Option ℕ × Option ℕ)) : GridPartition :=
+  let G := mkGridPartition h ht hne
+  if hext : extArr.toList =
+      part2D.partX.blocks.map (fun b ↦ (colExtremaOneM part2D colNonempty b.2).ret) then
+    let toRow : Option ℕ → Option (Fin part2D.partY.blocks.length) := fun o ↦
+      match o with
+      | none => none
+      | some k => if hk : k < part2D.partY.blocks.length then some ⟨k, hk⟩ else none
+    have hget : ∀ c : Fin G.numCols,
+        extArr[c.1]'(by
+          have hlen := congrArg List.length hext
+          rw [Array.length_toList, List.length_map] at hlen
+          have hc : c.1 < part2D.partX.blocks.length := c.2
+          omega) = (colExtremaOneM part2D colNonempty part2D.partX.blocks[c.1].2).ret := by
+      intro c
+      have hc : c.1 < part2D.partX.blocks.length := c.2
+      have hlen : extArr.size = part2D.partX.blocks.length := by
+        simpa [Array.length_toList] using congrArg List.length hext
+      have h0 : extArr.toList[c.1]'(by
+          simpa [Array.length_toList] using (by omega : c.1 < extArr.size)) =
+          (part2D.partX.blocks.map (fun b ↦ (colExtremaOneM part2D colNonempty b.2).ret))[c.1]'(
+            by simp [hc]) := by
+        simp [hext]
+      simpa [List.getElem_map] using h0
+    { numCols := G.numCols
+      numRows := G.numRows
+      hCols := G.hCols
+      hRows := G.hRows
+      cellPoints := G.cellPoints
+      x_mono := G.x_mono
+      y_mono := G.y_mono
+      lowestCol := fun c ↦ toRow (extArr[c.1]'(by
+        have hlen := congrArg List.length hext
+        rw [Array.length_toList, List.length_map] at hlen
+        have hc : c.1 < part2D.partX.blocks.length := c.2
+        omega)).1
+      lowestCol_spec := fun c ↦ by rw [hget c]; exact G.lowestCol_spec c
+      highestCol := fun c ↦ toRow (extArr[c.1]'(by
+        have hlen := congrArg List.length hext
+        rw [Array.length_toList, List.length_map] at hlen
+        have hc : c.1 < part2D.partX.blocks.length := c.2
+        omega)).2
+      highestCol_spec := fun c ↦ by rw [hget c]; exact G.highestCol_spec c }
+  else G
+
+/-- `mkGridPartitionOfExt` agrees definitionally with `mkGridPartition`. -/
+theorem mkGridPartitionOfExt_eq {DS : Type} {dsSpec : List (Point2D × Point2D) → DS → Prop}
+    {part2D : DynPartition2D} {cells : BTree PQKey (CellEntry DS)}
+    {colNonempty : BTree ℕ (BTree ℝ ℕ)}
+    (h : part2D.Valid) (ht : CellTableValid dsSpec part2D cells colNonempty)
+    (hne : part2D.pts.Nonempty) (extArr : Array (Option ℕ × Option ℕ)) :
+    mkGridPartitionOfExt h ht hne extArr = mkGridPartition h ht hne := by
+  dsimp only [mkGridPartitionOfExt]
+  split_ifs with hext
+  · set G := mkGridPartition h ht hne
+    have hlen : extArr.size = part2D.partX.blocks.length := by
+      simpa [Array.length_toList] using congrArg List.length hext
+    have hget : ∀ c : Fin G.numCols,
+        extArr[c.1]'(by
+          have hc : c.1 < part2D.partX.blocks.length := c.2
+          omega) = (colExtremaOneM part2D colNonempty part2D.partX.blocks[c.1].2).ret := by
+      intro c
+      have hc : c.1 < part2D.partX.blocks.length := c.2
+      have h0 : extArr.toList[c.1]'(by
+          simpa [Array.length_toList] using (by omega : c.1 < extArr.size)) =
+          (part2D.partX.blocks.map (fun b ↦ (colExtremaOneM part2D colNonempty b.2).ret))[c.1]'(
+            by simp [hc]) := by
+        simp [hext]
+      simpa [List.getElem_map] using h0
+    have hlo : (fun c : Fin G.numCols ↦
+        (match (extArr[c.1]'(by have hc : c.1 < part2D.partX.blocks.length := c.2; omega)).1 with
+         | none => none
+         | some k => if hk : k < part2D.partY.blocks.length then some ⟨k, hk⟩ else none)) =
+        G.lowestCol := by
+      funext c; rw [hget c]; rfl
+    have hhi : (fun c : Fin G.numCols ↦
+        (match (extArr[c.1]'(by have hc : c.1 < part2D.partX.blocks.length := c.2; omega)).2 with
+         | none => none
+         | some k => if hk : k < part2D.partY.blocks.length then some ⟨k, hk⟩ else none)) =
+        G.highestCol := by
+      funext c; rw [hget c]; rfl
+    exact (by
+      have h1 : ∀ {G1 G2 : GridPartition},
+          G1.numCols = G2.numCols → G1.numRows = G2.numRows →
+          HEq G1.cellPoints G2.cellPoints →
+          HEq G1.lowestCol G2.lowestCol →
+          HEq G1.highestCol G2.highestCol → G1 = G2 := by
+        intro G1 G2 hc hr hcp hl hh
+        cases G1; cases G2; cases hc; cases hr; simp_all
+      exact h1 rfl rfl HEq.rfl (heq_of_eq hlo) (heq_of_eq hhi))
+  · rfl
+
 /-- Specification of `buildGridDataM` and `mkGridPartition`: exact `allPoints = part2D.pts`,
 exact `xArr`/`yArr` alignment with `partX.blocks`/`partY.blocks`, and `O((C + R) * log n)` time. -/
 theorem buildGridDataM_spec {DS : Type} {dsSpec : List (Point2D × Point2D) → DS → Prop}

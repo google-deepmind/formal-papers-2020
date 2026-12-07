@@ -74,26 +74,26 @@ non-degenerate strict-inequality witness in `EuclideanSpace ℂ (Fin 2)`.
 
 ## Source correspondence
 
-* `arXiv:2003.05230v2` (`main.tex`), Section 4 (lines 733–929):
+* `arXiv:2003.05230v2` (`main.tex`), Section 4 (label `sec4`, lines 733–929):
   * Definitions of $\Phi$ and $\Psi$, range bounds $0 \le \Phi \le \pi$, $0 \le \Psi \le \pi / 2$,
     comparison $\Psi \le \Phi$, and equality condition (lines 736–760): `realPartAngle`,
     `modulusAngle`, `realPartAngle_nonneg`, `realPartAngle_le_pi`, `modulusAngle_nonneg`,
     `modulusAngle_le_pi_div_two`, `modulusAngle_le_realPartAngle`,
     `realPartAngle_eq_modulusAngle_iff`, `realPartAngle_eq_modulusAngle_iff_exists_nonneg`.
-  * Unit-sphere phase minimization (Eq. (18), lines 763–766):
+  * Unit-sphere phase minimization (Eq. (18), label `eeq21`, lines 763–766):
     `isLeast_realPartAngle_smul_left`, `sInf_realPartAngle_smul_left`,
     `isLeast_realPartAngle_smul_right`, `sInf_realPartAngle_smul_right`,
     `isLeast_realPartAngle_smul_smul`, `sInf_realPartAngle_smul_smul`.
-  * Theorem 4.1 (Eqs. (19)–(20), lines 771–878):
-    `realPartAngle_le_add`, `modulusAngle_le_add`.
-  * Proposition 4.2 (lines 883–892):
+  * Theorem 4.1 (label `thm41`, Eqs. (19)–(20), label `eeq22`, label `eeq23`,
+    lines 771–878): `realPartAngle_le_add`, `modulusAngle_le_add`.
+  * Proposition 4.2 (label `prop42`, lines 883–892):
     `abs_realPartAngle_sub_le`, `realPartAngle_sum_nonneg`, `realPartAngle_sum_le_two_pi`,
     `realPartAngle_triangle_bounds`, `abs_modulusAngle_sub_le`, `modulusAngle_sum_nonneg`,
     `modulusAngle_sum_le_three_pi_div_two`, `modulusAngle_sum_le_two_pi`,
     `modulusAngle_triangle_bounds`.
-  * Corollary 4.3 (lines 902–928): `sin_modulusAngle_le_add`, `sin_realPartAngle_le_add`,
-    `wang_zhang_modulus_ineq`, `wang_zhang_realPart_ineq`, `wang_zhang_complex_modulus_ineq`,
-    `wang_zhang_complex_realPart_ineq`.
+  * Corollary 4.3 (unlabeled, lines 902–928): `sin_modulusAngle_le_add`,
+    `sin_realPartAngle_le_add`, `wang_zhang_modulus_ineq`, `wang_zhang_realPart_ineq`,
+    `wang_zhang_complex_modulus_ineq`, `wang_zhang_complex_realPart_ineq`.
 -/
 
 public section
@@ -388,8 +388,8 @@ theorem isLeast_realPartAngle_smul_left (u v : V) :
         = modulusAngle 𝕜 (p • u) v := (modulusAngle_smul_left_of_norm_eq_one hp u v).symm
       _ ≤ realPartAngle 𝕜 (p • u) v := modulusAngle_le_realPartAngle (p • u) v
 
-/-- Infimum formulation of first-slot unit-phase minimization:
-$\inf_{\|p\| = 1} \Phi(pu, v) = \Psi(u, v)$. -/
+/-- Infimum formulation of first-slot unit-phase minimization (Section 4, Eq. (18),
+label `eeq21`, `main.tex:763-766`): $\inf_{\|p\| = 1} \Phi(pu, v) = \Psi(u, v)$. -/
 theorem sInf_realPartAngle_smul_left (u v : V) :
     sInf ((fun p : 𝕜 ↦ realPartAngle 𝕜 (p • u) v) '' {p : 𝕜 | ‖p‖ = 1}) =
       modulusAngle 𝕜 u v :=
@@ -408,8 +408,8 @@ theorem isLeast_realPartAngle_smul_right (u v : V) :
         = modulusAngle 𝕜 u (q • v) := (modulusAngle_smul_right_of_norm_eq_one hq u v).symm
       _ ≤ realPartAngle 𝕜 u (q • v) := modulusAngle_le_realPartAngle u (q • v)
 
-/-- Infimum formulation of second-slot unit-phase minimization:
-$\inf_{\|q\| = 1} \Phi(u, qv) = \Psi(u, v)$. -/
+/-- Infimum formulation of second-slot unit-phase minimization (Section 4, Eq. (18),
+label `eeq21`, `main.tex:763-766`): $\inf_{\|q\| = 1} \Phi(u, qv) = \Psi(u, v)$. -/
 theorem sInf_realPartAngle_smul_right (u v : V) :
     sInf ((fun q : 𝕜 ↦ realPartAngle 𝕜 u (q • v)) '' {q : 𝕜 | ‖q‖ = 1}) =
       modulusAngle 𝕜 u v :=
@@ -432,8 +432,8 @@ theorem isLeast_realPartAngle_smul_smul (u v : V) :
           rw [modulusAngle_smul_left_of_norm_eq_one hp, modulusAngle_smul_right_of_norm_eq_one hq]
       _ ≤ realPartAngle 𝕜 (p • u) (q • v) := modulusAngle_le_realPartAngle (p • u) (q • v)
 
-/-- Infimum formulation of joint two-slot unit-phase minimization:
-$\inf_{\|p\| = \|q\| = 1} \Phi(pu, qv) = \Psi(u, v)$. -/
+/-- Infimum formulation of joint two-slot unit-phase minimization (Section 4, Eq. (18),
+label `eeq21`, `main.tex:763-766`): $\inf_{\|p\| = \|q\| = 1} \Phi(pu, qv) = \Psi(u, v)$. -/
 theorem sInf_realPartAngle_smul_smul (u v : V) :
     sInf
       ((fun pq : 𝕜 × 𝕜 ↦ realPartAngle 𝕜 (pq.1 • u) (pq.2 • v)) ''
@@ -443,14 +443,16 @@ theorem sInf_realPartAngle_smul_smul (u v : V) :
 
 /-! ### Krein's and Lin's angle triangle inequalities -/
 
-/-- **Krein's angle triangle inequality**: for all vectors `u`, `v`, `w` in an inner product space
-over `𝕜`, $\Phi(u, v) \le \Phi(u, w) + \Phi(w, v)$. -/
+/-- **Theorem 4.1 (Krein's angle triangle inequality, label `thm41`, Eq. (19), label `eeq22`,
+`main.tex:771-777`)**: for all vectors `u`, `v`, `w` in an inner product space over `𝕜`,
+$\Phi(u, v) \le \Phi(u, w) + \Phi(w, v)$. -/
 theorem realPartAngle_le_add (u v w : V) :
     realPartAngle 𝕜 u v ≤ realPartAngle 𝕜 u w + realPartAngle 𝕜 w v :=
   @InnerProductGeometry.angle_le_angle_add_angle V _ (InnerProductSpace.rclikeToReal 𝕜 V) u w v
 
-/-- **Lin's angle triangle inequality**: for all vectors `u`, `v`, `w` in an inner product space
-over `𝕜`, $\Psi(u, v) \le \Psi(u, w) + \Psi(w, v)$. -/
+/-- **Theorem 4.1 (Lin's angle triangle inequality, label `thm41`, Eq. (20), label `eeq23`,
+`main.tex:771-777`)**: for all vectors `u`, `v`, `w` in an inner product space over `𝕜`,
+$\Psi(u, v) \le \Psi(u, w) + \Psi(w, v)$. -/
 theorem modulusAngle_le_add (u v w : V) :
     modulusAngle 𝕜 u v ≤ modulusAngle 𝕜 u w + modulusAngle 𝕜 w v := by
   obtain ⟨p, hp, hpu⟩ := exists_norm_eq_one_realPartAngle_smul_left (𝕜 := 𝕜) u w
@@ -465,8 +467,8 @@ theorem modulusAngle_le_add (u v w : V) :
 
 /-! ### Reverse triangle and cyclic three-angle sum bounds -/
 
-/-- Reverse triangle inequality for `realPartAngle`:
-$|\Phi(u, v) - \Phi(v, w)| \le \Phi(u, w)$. -/
+/-- Reverse triangle inequality for `realPartAngle` (Proposition 4.2, label `prop42`,
+`main.tex:883-892`): $|\Phi(u, v) - \Phi(v, w)| \le \Phi(u, w)$. -/
 theorem abs_realPartAngle_sub_le (u v w : V) :
     |realPartAngle 𝕜 u v - realPartAngle 𝕜 v w| ≤ realPartAngle 𝕜 u w := by
   rw [abs_sub_le_iff]
@@ -485,8 +487,8 @@ theorem realPartAngle_sum_nonneg (u v w : V) :
   positivity [realPartAngle_nonneg (𝕜 := 𝕜) u v, realPartAngle_nonneg (𝕜 := 𝕜) v w,
     realPartAngle_nonneg (𝕜 := 𝕜) w u]
 
-/-- Cyclic three-angle upper bound for `realPartAngle`:
-$\Phi(u, v) + \Phi(v, w) + \Phi(w, u) \le 2\pi$. -/
+/-- Cyclic three-angle upper bound for `realPartAngle` (Proposition 4.2, label `prop42`,
+`main.tex:883-892`): $\Phi(u, v) + \Phi(v, w) + \Phi(w, u) \le 2\pi$. -/
 theorem realPartAngle_sum_le_two_pi (u v w : V) :
     realPartAngle 𝕜 u v + realPartAngle 𝕜 v w + realPartAngle 𝕜 w u ≤ 2 * Real.pi := by
   have h := realPartAngle_le_add (𝕜 := 𝕜) v w (-u)
@@ -494,7 +496,8 @@ theorem realPartAngle_sum_le_two_pi (u v w : V) :
     realPartAngle_comm u w] at h
   linarith
 
-/-- Combined two-sided difference and cyclic sum inequalities for `realPartAngle`:
+/-- **Proposition 4.2 (label `prop42`, `main.tex:883-892`)**: Combined two-sided difference and
+cyclic sum inequalities for `realPartAngle`:
 $|\Phi(u, v) - \Phi(v, w)| \le \Phi(u, w) \le \Phi(u, v) + \Phi(v, w)$ and
 $0 \le \Phi(u, v) + \Phi(v, w) + \Phi(w, u) \le 2\pi$. -/
 theorem realPartAngle_triangle_bounds (u v w : V) :
@@ -505,8 +508,8 @@ theorem realPartAngle_triangle_bounds (u v w : V) :
   ⟨⟨abs_realPartAngle_sub_le u v w, realPartAngle_le_add u w v⟩,
     ⟨realPartAngle_sum_nonneg u v w, realPartAngle_sum_le_two_pi u v w⟩⟩
 
-/-- Reverse triangle inequality for `modulusAngle`:
-$|\Psi(u, v) - \Psi(v, w)| \le \Psi(u, w)$. -/
+/-- Reverse triangle inequality for `modulusAngle` (Proposition 4.2, label `prop42`,
+`main.tex:883-892`): $|\Psi(u, v) - \Psi(v, w)| \le \Psi(u, w)$. -/
 theorem abs_modulusAngle_sub_le (u v w : V) :
     |modulusAngle 𝕜 u v - modulusAngle 𝕜 v w| ≤ modulusAngle 𝕜 u w := by
   rw [abs_sub_le_iff]
@@ -532,13 +535,14 @@ theorem modulusAngle_sum_le_three_pi_div_two (u v w : V) :
   linarith [modulusAngle_le_pi_div_two (𝕜 := 𝕜) u v, modulusAngle_le_pi_div_two (𝕜 := 𝕜) v w,
     modulusAngle_le_pi_div_two (𝕜 := 𝕜) w u]
 
-/-- Cyclic three-angle $2\pi$ bound for `modulusAngle`:
-$\Psi(u, v) + \Psi(v, w) + \Psi(w, u) \le 2\pi$. -/
+/-- Cyclic three-angle $2\pi$ bound for `modulusAngle` (Proposition 4.2, label `prop42`,
+`main.tex:883-892`): $\Psi(u, v) + \Psi(v, w) + \Psi(w, u) \le 2\pi$. -/
 theorem modulusAngle_sum_le_two_pi (u v w : V) :
     modulusAngle 𝕜 u v + modulusAngle 𝕜 v w + modulusAngle 𝕜 w u ≤ 2 * Real.pi := by
   linarith [modulusAngle_sum_le_three_pi_div_two (𝕜 := 𝕜) u v w, Real.pi_pos]
 
-/-- Combined two-sided difference and cyclic sum inequalities for `modulusAngle`:
+/-- **Proposition 4.2 (label `prop42`, `main.tex:883-892`)**: Combined two-sided difference and
+cyclic sum inequalities for `modulusAngle`:
 $|\Psi(u, v) - \Psi(v, w)| \le \Psi(u, w) \le \Psi(u, v) + \Psi(v, w)$ and
 $0 \le \Psi(u, v) + \Psi(v, w) + \Psi(w, u) \le 2\pi$. -/
 theorem modulusAngle_triangle_bounds (u v w : V) :
@@ -628,8 +632,9 @@ private lemma sin_realPartAngle_eq_sqrt_of_ne_zero {u v : V} (hu : u ≠ 0) (hv 
       (pow_ne_zero 2 (norm_ne_zero_iff.mpr hv))
   rw [sin_realPartAngle, div_pow, mul_pow, ← div_self hdenom, ← sub_div]
 
-/-- **Wang–Zhang modulus inner-product triangle inequality**: for nonzero vectors `u`, `v`, `w` in
-an inner product space over `𝕜`,
+/-- **Wang–Zhang modulus inner-product triangle inequality** (generalizing Corollary 4.3,
+`main.tex:902-908`, to `[RCLike 𝕜]`): for nonzero vectors `u`, `v`, `w` in an inner product space
+over `𝕜`,
 $$\sqrt{1 - \frac{\lVert\langle u, v\rangle\rVert^2}{\lVert u\rVert^2 \lVert v\rVert^2}}
 \le \sqrt{1 - \frac{\lVert\langle u, w\rangle\rVert^2}{\lVert u\rVert^2 \lVert w\rVert^2}} +
 \sqrt{1 - \frac{\lVert\langle w, v\rangle\rVert^2}{\lVert w\rVert^2 \lVert v\rVert^2}}.$$ -/
@@ -641,8 +646,9 @@ theorem wang_zhang_modulus_ineq {u v w : V} (hu : u ≠ 0) (hv : v ≠ 0) (hw : 
     ← sin_modulusAngle_eq_sqrt_of_ne_zero hw hv]
   exact sin_modulusAngle_le_add u v w
 
-/-- **Wang–Zhang real-part inner-product triangle inequality**: for nonzero vectors `u`, `v`, `w`
-in an inner product space over `𝕜`,
+/-- **Wang–Zhang real-part inner-product triangle inequality** (generalizing Corollary 4.3,
+`main.tex:902-908`, to `[RCLike 𝕜]`): for nonzero vectors `u`, `v`, `w` in an inner product space
+over `𝕜`,
 $$\sqrt{1 - \frac{(\mathrm{Re}\langle u, v\rangle)^2}{\lVert u\rVert^2 \lVert v\rVert^2}}
 \le \sqrt{1 - \frac{(\mathrm{Re}\langle u, w\rangle)^2}{\lVert u\rVert^2 \lVert w\rVert^2}} +
 \sqrt{1 - \frac{(\mathrm{Re}\langle w, v\rangle)^2}{\lVert w\rVert^2 \lVert v\rVert^2}}.$$ -/
@@ -662,16 +668,18 @@ section ComplexSpecialization
 
 variable {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℂ W]
 
-/-- Complex specialization of the Wang–Zhang modulus inner-product triangle inequality for nonzero
-vectors in a complex inner product space. -/
+/-- **Corollary 4.3 (`main.tex:902-908`, complex modulus case)**: Complex specialization of the
+Wang–Zhang modulus inner-product triangle inequality for nonzero vectors in a complex inner product
+space. -/
 theorem wang_zhang_complex_modulus_ineq {u v w : W} (hu : u ≠ 0) (hv : v ≠ 0) (hw : w ≠ 0) :
     Real.sqrt (1 - ‖⟪u, v⟫_ℂ‖ ^ 2 / (‖u‖ ^ 2 * ‖v‖ ^ 2)) ≤
       Real.sqrt (1 - ‖⟪u, w⟫_ℂ‖ ^ 2 / (‖u‖ ^ 2 * ‖w‖ ^ 2)) +
         Real.sqrt (1 - ‖⟪w, v⟫_ℂ‖ ^ 2 / (‖w‖ ^ 2 * ‖v‖ ^ 2)) :=
   wang_zhang_modulus_ineq hu hv hw
 
-/-- Complex specialization of the Wang–Zhang real-part inner-product triangle inequality for
-nonzero vectors in a complex inner product space. -/
+/-- **Corollary 4.3 (`main.tex:902-908`, complex real-part case)**: Complex specialization of the
+Wang–Zhang real-part inner-product triangle inequality for nonzero vectors in a complex inner
+product space. -/
 theorem wang_zhang_complex_realPart_ineq {u v w : W} (hu : u ≠ 0) (hv : v ≠ 0) (hw : w ≠ 0) :
     Real.sqrt (1 - (⟪u, v⟫_ℂ).re ^ 2 / (‖u‖ ^ 2 * ‖v‖ ^ 2)) ≤
       Real.sqrt (1 - (⟪u, w⟫_ℂ).re ^ 2 / (‖u‖ ^ 2 * ‖w‖ ^ 2)) +

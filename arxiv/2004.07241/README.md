@@ -1,7 +1,9 @@
-# Finite Hyperfields of Order $n \le 5$ (`arXiv:2004.07241v1`)
+# Finite Hyperfields of Order $n \le 5$ (`arXiv:2004.07241v5`)
+
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Formalization in Lean 4 of Ziqi Liu's paper *"Finite Hyperfields of Order $n\leq 5$"*
-(`arXiv:2004.07241v1`, `main.tex`), proved **under standard Lean
+(`arXiv:2004.07241v5`, `main.tex`), proved **under standard Lean
 axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero external
 `megatheorem` axioms.
 
@@ -20,7 +22,7 @@ the main classification hold in full (see `## Formalization Notes` below).
 - **Title**: *Finite Hyperfields of Order $n\leq 5$*
 - **Author(s)**: Ziqi Liu
 - **Copyright**: Copyright © 2020 Ziqi Liu (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2004.07241 (`arXiv:2004.07241v1`); arXiv math.RA (2020)
+- **Source**: https://arxiv.org/abs/2004.07241 (`arXiv:2004.07241v5`); arXiv math.RA (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` file are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -80,10 +82,10 @@ the main classification hold in full (see `## Formalization Notes` below).
 ## Formalization Notes
 
 Eight localized typographical or copy-paste discrepancies in `main.tex`
-(`arXiv:2004.07241v1`) are disproved under standard Lean axioms and cleanly repaired so that every
+(`arXiv:2004.07241v5`) are disproved under standard Lean axioms and cleanly repaired so that every
 downstream proposition and the main classification of the `27` hyperfields of order `5` hold in full:
 
-1. **Weak vs. strong hyperfield extension (`main.tex:221–223`, `arXiv:2004.07241v1`, Section 1.4)**:
+1. **Weak vs. strong hyperfield extension (`main.tex:221–223`, `arXiv:2004.07241v5`, Section 1.4)**:
    - The definition of a *(weak) hyperfield extension* $\mathbb{L}/\mathbb{F}$ copies the phrasing
      *"injective strong hyperfield homomorphism"* from the subsequent definition of strong extension
      (`main.tex:233–235`), whereas Examples at `main.tex:224–229` assert $W(C_2, 1)/\mathbb{K}$
@@ -95,7 +97,7 @@ downstream proposition and the main classification of the `27` hyperfields of or
      `HyperfieldHom`, under which `isWeakExtension_krasnerTwo_weakHyperfieldWithInv_c2` and
      `isWeakExtension_f2_krasnerTwo` hold, while `IsStrongExtension` models `main.tex:233–235`.
 
-2. **Order-4 Diagram 2 extension claim (`main.tex:493`, `arXiv:2004.07241v1`, Section 2.3)**:
+2. **Order-4 Diagram 2 extension claim (`main.tex:493`, `arXiv:2004.07241v5`, Section 2.3)**:
    - After Proposition `\ref{F4}` Case 7 (`main.tex:493`), the prose describes both
      $(\mathbb{F}_2)^{\uparrow^24}$ and $(\mathbb{F}_2)^{\uparrow^24}_\rightarrow$ as extensions of
      $(\mathbb{F}_2)^{\uparrow 4}$ (though Diagram 2 at `main.tex:529` draws only the arrow
@@ -106,7 +108,7 @@ downstream proposition and the main classification of the `27` hyperfields of or
    - Repair: `isWeakExtension_hyperF2Up4_hyperF2Up24Arrow` and
      `isWeakExtension_hyperF2Up24_hyperF2Up24Arrow` (`OrderTwoThreeFour.lean`) match Diagram 2.
 
-3. **Proposition `\ref{F5,2}` Case 11 hyperaddition table (`main.tex:853–867`, `arXiv:2004.07241v1`, Section 2.4)**:
+3. **Proposition `\ref{F5,2}` Case 11 hyperaddition table (`main.tex:853–867`, `arXiv:2004.07241v5`, Section 2.4)**:
    - Under Case 11 ($1 \boxplus 1 = \{a^2, a^3, 0\}$), the printed Cayley table
      (`main.tex:853–867`) repeats the Case 9 table ($1 \boxplus 1 = \{a, a^2, 0\}$).
    - Disproof: `Papers.arxiv_2004_07241.erratum_F5_2_case11_L853` proves that the literal Case 11
@@ -114,7 +116,7 @@ downstream proposition and the main classification of the `27` hyperfields of or
    - Repair: `tCase11Repaired` (`OrderFiveCyclic.lean`, applying $x \mapsto x^{-1}$ to Case 9)
      satisfies `ValidOnePlus` and is isomorphic to `HyperF2Up25` via `hyperF2Up25EquivCase11`.
 
-4. **Proposition `\ref{F5,2}` Case 14 hyperaddition table (`main.tex:905`, `arXiv:2004.07241v1`, Section 2.4)**:
+4. **Proposition `\ref{F5,2}` Case 14 hyperaddition table (`main.tex:905`, `arXiv:2004.07241v5`, Section 2.4)**:
    - In the Case 14 ($1 \boxplus 1 = \{1, a^2, a^3, 0\}$) table (`main.tex:893–907`), row $a^3$,
      column $a$ (`main.tex:905`) prints $\{1, a, a, a^3\}$ instead of $\{1, a, a^2, a^3\}$.
    - Disproofs: `Papers.arxiv_2004_07241.erratum_F5_2_case14_L905_not_comm` (failure of
@@ -125,7 +127,7 @@ downstream proposition and the main classification of the `27` hyperfields of or
    - Repair: `tCase14Repaired` (`OrderFiveCyclic.lean`, with $a^3 \boxplus a = \{1, a, a^2, a^3\}$)
      satisfies `ValidOnePlus` and is isomorphic to `HyperKUp25` via `hyperKUp25EquivCase14`.
 
-5. **Proposition `\ref{F5,3}` Case 11.2 hyperaddition table (`main.tex:1120`, `arXiv:2004.07241v1`, Section 2.4)**:
+5. **Proposition `\ref{F5,3}` Case 11.2 hyperaddition table (`main.tex:1120`, `arXiv:2004.07241v5`, Section 2.4)**:
    - In the Case 11.2 ($\mathbb{S}^{\Uparrow 5}_{\rightarrow^2}$) table (`main.tex:1108–1122`), the
      cell $(ab, ab)$ (`main.tex:1120`) prints $\{1, a, ab\}$ instead of $\{a, b, ab\}$ (since
      $ab \cdot (1 \boxplus 1) = ab \cdot \{1, a, b\} = \{a, b, ab\}$).
@@ -135,7 +137,7 @@ downstream proposition and the main classification of the `27` hyperfields of or
    - Repair: `tSUpV5Arrow2` / `HyperSUpV5Arrow2` (`OrderFiveKlein.lean`) sets $(ab, ab)$ to
      $\{a, b, ab\}$ and satisfies `ValidOnePlus`.
 
-6. **Proposition `\ref{F5,3}` Case 14.2 hyperaddition table (`main.tex:1153, 1155`, `arXiv:2004.07241v1`, Section 2.4)**:
+6. **Proposition `\ref{F5,3}` Case 14.2 hyperaddition table (`main.tex:1153, 1155`, `arXiv:2004.07241v5`, Section 2.4)**:
    - In the Case 14.2 ($\mathbb{X}$) table (`main.tex:1143–1157`), the diagonal cell $(b, b)$
      (`main.tex:1153`) prints $\{a, b, ab\}$ instead of $\{1, a, ab\}$ (since
      $b \cdot (1 \boxplus 1) = b \cdot \{a, b, ab\} = \{1, a, ab\}$), and $(ab, ab)$
@@ -146,7 +148,7 @@ downstream proposition and the main classification of the `27` hyperfields of or
    - Repair: `tX` / `HyperX` (`OrderFiveKlein.lean`) determines $(b, b)$ and $(ab, ab)$ from
      $1 \boxplus 1 = \{a, b, ab\}$ by distributivity and satisfies `ValidOnePlus`.
 
-7. **Proposition `\ref{F5,4}` Case 7.1 hyperaddition table (`main.tex:1243, 1245`, `arXiv:2004.07241v1`, Section 2.4)**:
+7. **Proposition `\ref{F5,4}` Case 7.1 hyperaddition table (`main.tex:1243, 1245`, `arXiv:2004.07241v5`, Section 2.4)**:
    - In the Case 7.1 ($(\mathbb{F}_2)^{\Uparrow 5}$) table (`main.tex:1235–1249`), the symmetric
      cells $(a, b)$ and $(b, a)$ (`main.tex:1243, 1245`) print $\{1, ab\}$ instead of $\{a, b\}$
      (whereas $a \cdot (1 \boxplus ab) = a \cdot \{1, ab\} = \{a, b\}$).
@@ -156,7 +158,7 @@ downstream proposition and the main classification of the `27` hyperfields of or
    - Repair: `tF2UpV5` / `HyperF2UpV5` (`OrderFiveKlein.lean`) satisfies `ValidOnePlus` and has
      $a \boxplus b = \{a, b\}$.
 
-8. **Proposition `\ref{F5,4}` Case 8.1 hyperaddition table (`main.tex:1280, 1282`, `arXiv:2004.07241v1`, Section 2.4)**:
+8. **Proposition `\ref{F5,4}` Case 8.1 hyperaddition table (`main.tex:1280, 1282`, `arXiv:2004.07241v5`, Section 2.4)**:
    - In the Case 8.1 ($(\mathbb{K})^{\Rsh 5}$) table (`main.tex:1272–1286`), the symmetric cells
      $(a, b)$ and $(b, a)$ (`main.tex:1280, 1282`) likewise print $\{1, ab\}$ instead of $\{a, b\}$.
    - Disproof: `Papers.arxiv_2004_07241.erratum_F5_4_case8_1_L1280` proves that no

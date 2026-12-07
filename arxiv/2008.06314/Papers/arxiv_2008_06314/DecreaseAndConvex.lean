@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hoa T. Bui, Ryan Loxton, Asghar Moeini, "A
-   Note on the Finite Convergence of Alternating Projections", arXiv:2008.06314 (v1),
+   Note on the Finite Convergence of Alternating Projections", arXiv:2008.06314 (v2),
    https://arxiv.org/abs/2008.06314. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import TauCeti.Topology.MetricSpace.Ekeland
 # Distance Decrease, Convex Set-Distance Characterization, and Transversality Conditions
 
 Formalization of Sections 2 and 3 results from Hoa T. Bui, Ryan Loxton, and Asghar Moeini,
-*A Note on the Finite Convergence of Alternating Projections* (`arXiv:2008.06314v1`,
+*A Note on the Finite Convergence of Alternating Projections* (`arXiv:2008.06314v2`,
 `APM_Hv9.tex`):
 
 1. **Open-ball counterexample and repaired distance decrease theorem** (Theorem 2, eq. (1)):

@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2005.05780v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Molla Basir Ahamed, *"On uniqueness of two meromorphic functions sharing three sets with finite weights"* (`arXiv:2005.05780v1`), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero external megatheorem axioms.
 
 ## Source & Attribution

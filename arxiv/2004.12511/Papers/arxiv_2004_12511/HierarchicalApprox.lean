@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohammad Motamed, "Hierarchical Low-Rank
-   Approximation of Regularized Wasserstein Distance", arXiv:2004.12511 (v1),
+   Approximation of Regularized Wasserstein Distance", arXiv:2004.12511 (v2),
    https://arxiv.org/abs/2004.12511. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 
 This module formalizes Section 3.2.2 (Parts I–III) and Section 3.2.3 (accuracy, global Frobenius
 error, and adaptive local rank selection) of Mohammad Motamed, *Hierarchical Low-Rank
-Approximation of Regularized Wasserstein Distance* (`arXiv:2004.12511v1`), all under standard
+Approximation of Regularized Wasserstein Distance* (`arXiv:2004.12511v2`), all under standard
 Lean axioms.
 
 ## Main declarations
@@ -54,7 +54,7 @@ Lean axioms.
 
 ## Formalization notes
 
-For `arXiv:2004.12511v1` Section 3.2.3 (`Fast_Sink.tex`, lines 1488–1504): (1) the Chebyshev
+For `arXiv:2004.12511v2` Section 3.2.3 (`Fast_Sink.tex`, lines 1488–1504): (1) the Chebyshev
 nodal polynomial bound carries a sharp factor of `2`
 (`eval_nodalPoly_affineChebyshevZeroNode_right`, `exists_mem_Icc_abs_nodalPoly_ge_two_mul`,
 `exists_asymptoticallySmooth_interpError_gt_paper_bound`, and the repaired bound

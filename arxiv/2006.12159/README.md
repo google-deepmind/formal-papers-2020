@@ -1,10 +1,12 @@
-# Covert Communications with Constrained Age of Information (`arXiv:2006.12159v1`)
+# Covert Communications with Constrained Age of Information (`arXiv:2006.12159v2`)
 
-Lean 4 formalization of Yida Wang, Shihao Yan, Weiwei Yang, and Yueming Cai, *Covert Communications with Constrained Age of Information* (`arXiv:2006.12159v1`, `cs.IT` / `eess.SP` / `math.IT`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Yida Wang, Shihao Yan, Weiwei Yang, and Yueming Cai, *Covert Communications with Constrained Age of Information* (`arXiv:2006.12159v2`, `cs.IT` / `eess.SP` / `math.IT`).
 
 ## Scope
 
-- **Source version**: `arXiv:2006.12159v1` (`creation1.tex`, together with diagrams `System_model2.eps` and `Table.eps`).
+- **Source version**: `arXiv:2006.12159v2` (`creation1.tex`, together with diagrams `System_model2.eps` and `Table.eps`).
 - **Mathematical scope**: All compiled definitions, intermediate derivations, Lemma 1, Theorems 1–4, Remarks 1–2, Appendix A, and Appendix B are formalized in full inside `namespace Papers.arxiv_2006_12159`. Where the literal text of `creation1.tex` contains algebraic slips—specifically the $p < 1/2$ branch of Theorem 3 (Eq. `(21)`, `creation1.tex:292`), the corresponding Eq. `(25)` optimization formula in Theorem 4 (`creation1.tex:375-377`, alongside Eq. `(26)`), and the boundary inequality in Remark 2—both the exact amended theorems and compiling rational-parameter counterexamples to the literal printed expressions are provided (see `## Formalization Notes`). Section V (*Numerical Results*, simulation plots `Simulation1.eps` and `Simulation2.eps`) consists of illustrative simulation figures rather than mathematical theorems.
 
 ## Module Overview
@@ -35,7 +37,7 @@ Lean 4 formalization of Yida Wang, Shihao Yan, Weiwei Yang, and Yueming Cai, *Co
 
 ## Formalization Notes
 
-The notes below record mathematical and notational discrepancies identified while formalizing Yida Wang, Shihao Yan, Weiwei Yang, and Yueming Cai, *Covert Communications with Constrained Age of Information* (`arXiv:2006.12159v1`, `creation1.tex`).
+The notes below record mathematical and notational discrepancies identified while formalizing Yida Wang, Shihao Yan, Weiwei Yang, and Yueming Cai, *Covert Communications with Constrained Age of Information* (`arXiv:2006.12159v2`, `creation1.tex`).
 
 ### 1. Expected Detection Error Probability for $p < 1/2$ in Theorem 3 (Eq. `(21)`, `creation1.tex:292`)
 
@@ -85,7 +87,7 @@ The notes below record mathematical and notational discrepancies identified whil
 - **Title**: *Covert Communications with Constrained Age of Information*
 - **Author(s)**: Yida Wang, Shihao Yan, Weiwei Yang, Yueming Cai
 - **Copyright**: Copyright © 2020 Yida Wang, Shihao Yan, Weiwei Yang, Yueming Cai (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2006.12159 (`arXiv:2006.12159v1`); arXiv cs.IT (2020)
+- **Source**: https://arxiv.org/abs/2006.12159 (`arXiv:2006.12159v2`); arXiv cs.IT (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

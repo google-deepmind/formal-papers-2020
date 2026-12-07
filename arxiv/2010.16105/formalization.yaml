@@ -27,6 +27,7 @@ sources:
     url: "https://arxiv.org/abs/2010.16105"
     source_category: "arxiv"
     arxiv: "2010.16105"
+    arxiv_version: "v4"
     submitted_date: "2020-10-30"
     updated_date: "2021-04-23"
 

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohamed Mahmoud Chems-Eddin, "The rank of
-   the 2-class group of some fields with large degree", arXiv:2001.00865 (v1),
+   the 2-class group of some fields with large degree", arXiv:2001.00865 (v3),
    https://arxiv.org/abs/2001.00865, DOI: https://doi.org/10.1142/S1005386722000141. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -34,12 +34,12 @@ import TauCeti.NumberTheory.NumberField.ClassGroupElementaryTwoQuotient
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 
 /-!
-# Definitions and Preliminary Cyclotomic/Class-Field Setup for `arXiv:2001.00865v1`
+# Definitions and Preliminary Cyclotomic/Class-Field Setup for `arXiv:2001.00865v3`
 
 Establishes the shared canonical carriers, cyclotomic units $\xi_{k,n}$, Hilbert norm residue
 symbols, quartic residue symbols $(2/p)_4$, Washington's unit generation (Lemma 2), and Gras's
 ambiguous class number formula (Lemma 3) for Chems-Eddin, *"The rank of the 2-class group of some
-fields with large degree"* (`arXiv:2001.00865v1`).
+fields with large degree"* (`arXiv:2001.00865v3`).
 
 - Main declarations: `KField`, `KPlus`, `LField`, `xiUnit`, `hilbertSym`, `quarticResidueTwo`,
   `lemma2_cyclotomicUnits`, `unitGroup_KField_eq_closure_of_le_five`, `lemma3_twoRank_LField`.

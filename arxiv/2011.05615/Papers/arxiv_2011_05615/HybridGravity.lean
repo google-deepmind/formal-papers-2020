@@ -34,9 +34,12 @@ import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
 /-!
 # Hybrid Metric-Palatini Cosmology and Minisuperspace Geometry
 
-This module formalizes the geometric and variational framework of Section 2 of
-*New cosmological solutions in hybrid metric-Palatini gravity from dynamical symmetries*
-(`arXiv:2011.05615v1`, `Eqs. (1)`–`(11)`), under standard Lean axioms.
+This module formalizes the flat-FLRW geometric and variational framework of Section 2 (`sec2`,
+`main.tex:169-301`, `Eqs. (3)`, `(6)`–`(11)`) of *New cosmological solutions in hybrid
+metric-Palatini gravity from dynamical symmetries* (`arXiv:2011.05615v2`), under standard Lean
+axioms. For the general curved 4D Lorentzian formulation of `Eqs. (1)`–`(6)`
+(`s.01`–`s.05`, `s.07`) with matter action `S_m` and stress-energy tensor `T_{μν}`, see
+`Papers.arxiv_2011_05615.BackgroundGeometry`.
 
 ## Main contents
 
@@ -68,8 +71,8 @@ open scoped ContDiff
 
 /-! ### 1. 4D Spatially Flat FLRW Spacetime -/
 
-/-- The 4D spatially flat FLRW metric `diag(-N(t)^2, a(t)^2, a(t)^2, a(t)^2)` in
-coordinates `(t, x, y, z) : Fin 4 → ℝ`. -/
+/-- The 4D spatially flat FLRW metric `diag(-N(t)^2, a(t)^2, a(t)^2, a(t)^2)` (`Eq. (7)`, `s.08`)
+in coordinates `(t, x, y, z) : Fin 4 → ℝ`. -/
 noncomputable def flrwMetric (N a : ℝ → ℝ) (x : Fin 4 → ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
   Matrix.diagonal ![-(N (x 0)) ^ 2, (a (x 0)) ^ 2, (a (x 0)) ^ 2, (a (x 0)) ^ 2]
 
@@ -527,8 +530,7 @@ theorem palatiniMetric_def (φ : ℝ → ℝ)
     (g : (Fin 4 → ℝ) → Matrix (Fin 4) (Fin 4) ℝ) (x : Fin 4 → ℝ) :
     palatiniMetric φ g x = φ (x 0) • g x := by rfl
 
-@[simp]
-theorem palatiniMetric_apply (φ : ℝ → ℝ)
+@[simp] theorem palatiniMetric_apply (φ : ℝ → ℝ)
     (g : (Fin 4 → ℝ) → Matrix (Fin 4) (Fin 4) ℝ) (x : Fin 4 → ℝ) (μ ν : Fin 4) :
     palatiniMetric φ g x μ ν = φ (x 0) * g x μ ν := by simp [palatiniMetric]
 
@@ -544,15 +546,23 @@ theorem palatiniMetric_flrw (φ N a : ℝ → ℝ) {x : Fin 4 → ℝ} (hφ : 0 
 /-- First derivative of the conformal lapse `N_h = √φ N`. -/
 noncomputable def palatiniLapseDeriv (N φ N' φ' : ℝ → ℝ) (t : ℝ) : ℝ :=
   φ' t / (2 * Real.sqrt (φ t)) * N t + Real.sqrt (φ t) * N' t
+theorem palatiniLapseDeriv_def (N φ N' φ' : ℝ → ℝ) (t : ℝ) : palatiniLapseDeriv N φ N' φ' t =
+    φ' t / (2 * Real.sqrt (φ t)) * N t + Real.sqrt (φ t) * N' t := by rfl
 
 /-- First derivative of the conformal scale factor `a_h = √φ a`. -/
 noncomputable def palatiniScaleDeriv (a φ a' φ' : ℝ → ℝ) (t : ℝ) : ℝ :=
   φ' t / (2 * Real.sqrt (φ t)) * a t + Real.sqrt (φ t) * a' t
+theorem palatiniScaleDeriv_def (a φ a' φ' : ℝ → ℝ) (t : ℝ) : palatiniScaleDeriv a φ a' φ' t =
+    φ' t / (2 * Real.sqrt (φ t)) * a t + Real.sqrt (φ t) * a' t := by rfl
 
 /-- Second derivative of the conformal scale factor `a_h = √φ a`. -/
 noncomputable def palatiniScaleSecondDeriv (a φ a' a'' φ' φ'' : ℝ → ℝ) (t : ℝ) : ℝ :=
   (φ'' t / (2 * Real.sqrt (φ t)) - (φ' t) ^ 2 / (4 * φ t * Real.sqrt (φ t))) * a t +
     φ' t / Real.sqrt (φ t) * a' t + Real.sqrt (φ t) * a'' t
+theorem palatiniScaleSecondDeriv_def (a φ a' a'' φ' φ'' : ℝ → ℝ) (t : ℝ) :
+    palatiniScaleSecondDeriv a φ a' a'' φ' φ'' t =
+      (φ'' t / (2 * Real.sqrt (φ t)) - (φ' t) ^ 2 / (4 * φ t * Real.sqrt (φ t))) * a t +
+        φ' t / Real.sqrt (φ t) * a' t + Real.sqrt (φ t) * a'' t := by rfl
 
 /-- Verification that `palatiniLapseDeriv` is the derivative of `s ↦ √(φ s) * N s`. -/
 theorem hasDerivAt_palatiniLapse {N φ N' φ' : ℝ → ℝ} {t : ℝ}
@@ -771,7 +781,7 @@ theorem palatiniActionDensity_sub_hybridActionDensity
 
 /-! ### 3. Point-Like Lagrangian and Field Equations -/
 
-/-- The point-like cosmological Lagrangian `Eq. (11)` in hybrid metric-Palatini gravity. -/
+/-- The point-like cosmological Lagrangian (`Eq. (11)`, `s.13`) in hybrid gravity. -/
 noncomputable def hybridLagrangian (V : ℝ → ℝ) (N a a' φ φ' : ℝ) : ℝ :=
   1 / N * (6 * a * a' ^ 2 * (1 + φ) + 6 * a ^ 2 * a' * φ' + 3 / (2 * φ) * a ^ 3 * φ' ^ 2) +
     N * a ^ 3 * V φ
@@ -805,7 +815,7 @@ theorem hybridActionDensity_add_hybridLagrangian_eq_deriv
   rw [hybridActionDensity, hybridLagrangian, flrwRicciScalar_eq N a N' a' a'' hN0 ha0]
   field_simp [hN0, ha0, hφ0]; ring
 
-/-- The Friedmann constraint equation `Eq. (8)` at lapse `N = 1`. -/
+/-- The Friedmann constraint equation (`Eq. (8)`, `s.10`) at lapse `N = 1`. -/
 def friedmannEq (V : ℝ → ℝ) (a a' φ φ' : ℝ) : Prop :=
   6 * a * a' ^ 2 * (1 + φ) + 6 * a ^ 2 * a' * φ' + 3 / (2 * φ) * a ^ 3 * φ' ^ 2 -
     a ^ 3 * V φ = 0
@@ -816,7 +826,7 @@ theorem friedmannEq_def (V : ℝ → ℝ) (a a' φ φ' : ℝ) :
       6 * a * a' ^ 2 * (1 + φ) + 6 * a ^ 2 * a' * φ' + 3 / (2 * φ) * a ^ 3 * φ' ^ 2 -
         a ^ 3 * V φ = 0 := by rfl
 
-/-- The Raychaudhuri / acceleration equation `Eq. (9)` at lapse `N = 1`. -/
+/-- The Raychaudhuri / acceleration equation (`Eq. (9)`, `s.11`) at lapse `N = 1`. -/
 def raychaudhuriEq (V : ℝ → ℝ) (H H' φ φ' φ'' : ℝ) : Prop :=
   4 * (1 + φ) * H' + 4 * H * φ' + 6 * (1 + φ) * H ^ 2 - 3 / 2 * (φ' ^ 2 / φ) +
     2 * φ'' - V φ = 0
@@ -827,7 +837,7 @@ theorem raychaudhuriEq_def (V : ℝ → ℝ) (H H' φ φ' φ'' : ℝ) :
       4 * (1 + φ) * H' + 4 * H * φ' + 6 * (1 + φ) * H ^ 2 - 3 / 2 * (φ' ^ 2 / φ) +
         2 * φ'' - V φ = 0 := by rfl
 
-/-- The Klein–Gordon equation `Eq. (10)` for the scalar field `φ` at lapse `N = 1`. -/
+/-- The Klein–Gordon equation (`Eq. (10)`, `s.12`) for `φ` at lapse `N = 1`. -/
 def kleinGordonEq (V' H H' φ φ' φ'' : ℝ) : Prop :=
   3 * (φ'' / φ) - 3 / 2 * (φ' / φ) ^ 2 + 9 * H * (φ' / φ) + 6 * H' + 12 * H ^ 2 -
     V' = 0
@@ -1464,9 +1474,8 @@ theorem hasDerivAt_linearLegendreMap_hybridGaugeLagrangian_iff
     (hg_diff.kineticLagrangian.sub hU_prod).congr_of_eventuallyEq
       (Eventually.of_forall fun _ ↦ rfl)
   have hinv := hybridMinisuperspaceMetric_isInvertible hq_dom
-  have hw : DifferentiableAt ℝ
-      (fun z : (Fin 2 → ℝ) × StrongDual ℝ (Fin 2 → ℝ) ↦
-        (hybridMinisuperspaceMetric z.1).inverse z.2)
+  have hw : DifferentiableAt ℝ (fun z : (Fin 2 → ℝ) × StrongDual ℝ (Fin 2 → ℝ) ↦
+      (hybridMinisuperspaceMetric z.1).inverse z.2)
       (TauCeti.linearLegendreMap (hybridGaugeLagrangian V) (q t, v t)) := by
     rw [linearLegendreMap_hybridGaugeLagrangian]
     have h1 : DifferentiableAt ℝ (hybridMinisuperspaceMetric ∘ Prod.fst)
@@ -1475,11 +1484,9 @@ theorem hasDerivAt_linearLegendreMap_hybridGaugeLagrangian_iff
     change DifferentiableAt ℝ
         (fun z : (Fin 2 → ℝ) × StrongDual ℝ (Fin 2 → ℝ) ↦ hybridMinisuperspaceMetric z.1)
         (q t, hybridMinisuperspaceMetric (q t) (v t)) at h1
-    have hi : DifferentiableAt ℝ ContinuousLinearMap.inverse
-        (hybridMinisuperspaceMetric (q t)) :=
+    have hi : DifferentiableAt ℝ ContinuousLinearMap.inverse (hybridMinisuperspaceMetric (q t)) :=
       (hinv.contDiffAt_map_inverse (n := 1)).differentiableAt one_ne_zero
-    exact (hi.comp (q t, hybridMinisuperspaceMetric (q t) (v t)) h1).clm_apply
-      differentiableAt_snd
+    exact (hi.comp (q t, hybridMinisuperspaceMetric (q t) (v t)) h1).clm_apply differentiableAt_snd
   have hwv : (hybridMinisuperspaceMetric
         (TauCeti.linearLegendreMap (hybridGaugeLagrangian V) (q t, v t)).1).inverse
       (TauCeti.linearLegendreMap (hybridGaugeLagrangian V) (q t, v t)).2 = v t := by

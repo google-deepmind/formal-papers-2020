@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Grigorii Trofimiuk, Peter Trifonov, "Window
-   Processing of Binary Polarization Kernels", arXiv:2010.07884 (v2),
+   Processing of Binary Polarization Kernels", arXiv:2010.07884 (v3),
    https://arxiv.org/abs/2010.07884. Original paper copyright (c) 2020-2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -24,7 +24,7 @@ import Mathlib.Tactic.Ring
 # Transition Matrix and Minimum-Span Form (Section III-A)
 
 Formalization of Section III-A of Grigorii Trofimiuk and Peter Trifonov, *"Window Processing of
-Binary Polarization Kernels"* (`arXiv:2010.07884v2`).
+Binary Polarization Kernels"* (`arXiv:2010.07884v3`).
 
 ## Main declarations
 
@@ -40,7 +40,7 @@ Binary Polarization Kernels"* (`arXiv:2010.07884v2`).
 
 ## Source correspondence
 
-In Section III-A of `arXiv:2010.07884v2`:
+In Section III-A of `arXiv:2010.07884v3`:
 - Eqs. (10)--(11): `transitionMatrix`, `lastNonzeroRow`,
   `inputSymbol_eq_sum_le_lastNonzeroRow`, `transitionVar_eq_sum_lt_lastNonzeroRow`.
 - Eqs. (12)--(13): `minSpanInitMatrix`, `IsMinSpanForm`,

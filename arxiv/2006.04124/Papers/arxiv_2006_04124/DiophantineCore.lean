@@ -52,7 +52,7 @@ This module formalizes Section 2.3 and Section 3 (before Section 3.1) of Dadush 
   - Section 3: Lemma 3.1 and Remark 3.2.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2006_04124
 
@@ -62,7 +62,7 @@ section SimultaneousDiophantine
 
 /-- Symmetric nearest-integer rounding of $x \in \mathbb{R}$, rounding half-integers away from
 zero so that $\mathrm{symRound}(-x) = -\mathrm{symRound}(x)$. -/
-noncomputable def symRound (x : ℝ) : ℤ :=
+@[expose] noncomputable def symRound (x : ℝ) : ℤ :=
   if 0 ≤ x then ⌊x + 1 / 2⌋ else -⌊-x + 1 / 2⌋
 
 /-- Definitional unfolding of `symRound`. -/
@@ -204,9 +204,9 @@ private lemma intLinfNorm_symRound_mul_eq {n : ℕ} {u : Fin n → ℝ} (hu : �
     rw [← hcoord_i₀]
     exact natAbs_le_intLinfNorm a' i₀
 
-/-- Dirichlet's simultaneous Diophantine approximation lemma: for $a \in \mathbb{R}^n$ with
-$\|a\|_\infty = 1$ and $N \ge 1$, there exists $1 \le l \le N^n$ such that
-$a' = \mathrm{symRound}(l a)$ satisfies $\|l a - a'\|_\infty < 1/N$ and $\|a'\|_\infty = l$. -/
+/-- Lemma 2.7: Dirichlet's simultaneous Diophantine approximation lemma:
+for $a \in \mathbb{R}^n$ with $\|a\|_\infty = 1$ and $N \ge 1$, there exists $1 \le l \le N^n$ such
+that $a' = \mathrm{symRound}(l a)$ satisfies $\|l a - a'\|_\infty < 1/N$ and $\|a'\|_\infty = l$. -/
 theorem exists_diophantineApprox {n : ℕ} (a : Fin n → ℝ) (ha : ‖a‖ = 1)
     (N : ℕ) (hN : 1 ≤ N) :
     ∃ l : ℕ, 1 ≤ l ∧ l ≤ N ^ n ∧
@@ -265,9 +265,9 @@ theorem exists_diophantineApprox {n : ℕ} (a : Fin n → ℝ) (ha : ‖a‖ = 1
       exact_mod_cast (Finset.sup_lt_iff hpos_nn).mpr fun i _ ↦
         Subtype.mk_lt_mk.mpr (by simpa [Real.norm_eq_abs, a'] using hcoord i)
 
-/-- Predicate expressing that `a' : Fin n → ℤ` is a precision-`N` Diophantine approximation of
-`a : Fin n → ℝ`. -/
-def IsDiophantineApprox {n : ℕ} (N : ℕ) (a : Fin n → ℝ) (a' : Fin n → ℤ) : Prop :=
+/-- Definition 2.9: predicate expressing that `a' : Fin n → ℤ` is a precision-`N` Diophantine
+approximation of `a : Fin n → ℝ`. -/
+@[expose] def IsDiophantineApprox {n : ℕ} (N : ℕ) (a : Fin n → ℝ) (a' : Fin n → ℤ) : Prop :=
   let l := intLinfNorm a'
   1 ≤ l ∧ l ≤ N ^ n ∧ (∀ i, a i = 0 → a' i = 0) ∧
     ‖((l : ℝ) / ‖a‖) • a - intToReal a'‖ < 1 / (N : ℝ)
@@ -317,7 +317,7 @@ lemma IsDiophantineApprox.ne_zero {n N : ℕ} {a : Fin n → ℝ} {a' : Fin n �
   linarith
 
 /-- Helper predicate for canonical minimal-norm Diophantine approximation. -/
-def diophApproxPred {n : ℕ} (N : ℕ) (a : Fin n → ℝ) (l : ℕ) : Prop :=
+@[expose] def diophApproxPred {n : ℕ} (N : ℕ) (a : Fin n → ℝ) (l : ℕ) : Prop :=
   1 ≤ l ∧ ‖(l : ℝ) • (‖a‖⁻¹ • a) -
     intToReal (fun i ↦ symRound ((l : ℝ) * (‖a‖⁻¹ * a i)))‖ < 1 / (N : ℝ)
 
@@ -346,7 +346,7 @@ lemma exists_diophApproxPred {n : ℕ} {N : ℕ} {a : Fin n → ℝ}
 /-- Canonical precision-`N` Diophantine approximation of `a : Fin n → ℝ`, choosing the minimal
 positive integer `l` such that `a' i = symRound (l * (‖a‖⁻¹ * a i))` satisfies
 `‖l • (‖a‖⁻¹ • a) - intToReal a'‖ < 1 / N` (and `0` when `a = 0` or `N = 0`). -/
-noncomputable def diophantineApprox {n : ℕ} (N : ℕ) (a : Fin n → ℝ) : Fin n → ℤ :=
+@[expose] noncomputable def diophantineApprox {n : ℕ} (N : ℕ) (a : Fin n → ℝ) : Fin n → ℤ :=
   if h : a = 0 ∨ N = 0 then 0
   else
     have ha : a ≠ 0 := fun h0 ↦ h (Or.inl h0)
@@ -439,7 +439,7 @@ section HyperplaneApprox
 
 /-- Scaling slope $\alpha = \|a\|_\infty / \|a'\|_\infty$ between `a : Fin n → ℝ` and its
 Diophantine approximation `a' : Fin n → ℤ`. -/
-noncomputable def approxSlope {n : ℕ} (a : Fin n → ℝ) (a' : Fin n → ℤ) : ℝ :=
+@[expose] noncomputable def approxSlope {n : ℕ} (a : Fin n → ℝ) (a' : Fin n → ℤ) : ℝ :=
   ‖a‖ / (intLinfNorm a' : ℝ)
 
 /-- Definitional unfolding of `approxSlope`. -/
@@ -518,7 +518,7 @@ theorem le_dotProduct_of_le {n : ℕ} {N R : ℕ} {a : Fin n → ℝ} {a' : Fin 
   linarith
 
 /-- Non-$R$-dominating condition between `(a', b')` and `(a, b)`. -/
-noncomputable def RNonDom {n : ℕ} (R N : ℕ) (a' : Fin n → ℤ) (b' : ℤ)
+@[expose] noncomputable def RNonDom {n : ℕ} (R N : ℕ) (a' : Fin n → ℤ) (b' : ℤ)
     (a : Fin n → ℝ) (b : ℝ) : Prop :=
   let α := approxSlope a a';
   let normA := ‖a‖;
@@ -528,7 +528,7 @@ noncomputable def RNonDom {n : ℕ} (R N : ℕ) (a' : Fin n → ℤ) (b' : ℤ)
       Set.Icc (α * ((b' : ℝ) - (R : ℝ) / N)) (α * ((b' : ℝ) + (R : ℝ) / N))).Nonempty
 
 /-- $R$-dominating condition between `(a', b')` and `(a, b)`. -/
-noncomputable def RDom {n : ℕ} (R N : ℕ) (a' : Fin n → ℤ) (b' : ℤ)
+@[expose] noncomputable def RDom {n : ℕ} (R N : ℕ) (a' : Fin n → ℤ) (b' : ℤ)
     (a : Fin n → ℝ) (b : ℝ) : Prop :=
   let α := approxSlope a a';
   let normA := ‖a‖;
@@ -559,7 +559,8 @@ lemma rDom_natAbs_le {n : ℕ} {R N : ℕ} {a' : Fin n → ℤ} {b' : ℤ}
   rcases hdom with ⟨_, ⟨h1, h2⟩, _⟩ | ⟨_, rfl⟩ | ⟨_, rfl⟩ <;> omega
 
 /-- Canonical choice of integer right-hand side `b'` for hyperplane approximation. -/
-noncomputable def approxRHS {n : ℕ} (R N : ℕ) (a' : Fin n → ℤ) (a : Fin n → ℝ) (b : ℝ) : ℤ :=
+@[expose] noncomputable def approxRHS {n : ℕ} (R N : ℕ) (a' : Fin n → ℤ) (a : Fin n → ℝ)
+    (b : ℝ) : ℤ :=
   let _ := Classical.propDecidable
   if h : ∃ b' : ℤ, RDom R N a' b' a b ∨ RNonDom R N a' b' a b then Classical.choose h else 0
 
@@ -673,7 +674,8 @@ theorem rNonDom_unique {n : ℕ} {R N : ℕ} {a' : Fin n → ℤ} {a : Fin n →
       mul_le_mul_of_nonneg_left (by linarith) (by linarith)
     linarith
 
-/-- Existence, case classification, and uniqueness for `approxRHS` (Lemma 3.1, part (ii)). -/
+/-- Lemma 3.1, part (ii): existence, case classification, and
+uniqueness for `approxRHS`. -/
 theorem approxRHS_spec {n : ℕ} {R N : ℕ} {a' : Fin n → ℤ} {a : Fin n → ℝ}
     (hN : 1 ≤ N) (hRN : 4 * R < N) (hα : 2 ≤ approxSlope a a')
     (happrox : IsDiophantineApprox N a a') (b : ℝ) :
@@ -893,7 +895,8 @@ theorem rDom_neg {n : ℕ} {R N : ℕ} {a' : Fin n → ℤ} {b' : ℤ}
   · exact Or.inr (Or.inr ⟨by linarith, by omega⟩)
   · exact Or.inr (Or.inl ⟨by linarith, by omega⟩)
 
-/-- Flip symmetry of `approxRHS` under the hypotheses of Lemma 3.1 part (ii). -/
+/-- Remark 3.2: flip symmetry of `approxRHS` under the hypotheses of
+Lemma 3.1 part (ii). -/
 theorem approxRHS_neg {n : ℕ} {R N : ℕ} {a' : Fin n → ℤ} {a : Fin n → ℝ}
     (hN : 1 ≤ N) (hRN : 4 * R < N) (hα : 2 ≤ approxSlope a a')
     (happrox : IsDiophantineApprox N a a') (b : ℝ) :

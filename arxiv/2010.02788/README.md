@@ -1,4 +1,6 @@
-# Counting the Parts Divisible by $k$ in Multiplicity-Restricted Partitions (`arXiv:2010.02788v1`)
+# Counting the Parts Divisible by $k$ in Multiplicity-Restricted Partitions (`arXiv:2010.02788v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of *Counting the parts divisible by $k$ in all the partitions of $n$ whose parts have multiplicity less than $k$*, proved unconditionally **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero external pillar axioms.
 
@@ -6,21 +8,21 @@ Lean 4 formalization of *Counting the parts divisible by $k$ in all the partitio
 
 None.
 
-All formalizable compiled definitions, theorems, and remarks in `main.tex` (`arXiv:2010.02788v1`) hold as stated and are formalized without statement modifications.
+All formalizable compiled definitions, theorems, and remarks in `main.tex` (`arXiv:2010.02788v2`) hold as stated and are formalized without statement modifications.
 
 ## Source & Attribution
 
 - **Title**: *Counting the parts divisible by k in all the partitions of n whose parts have multiplicity less than k*
 - **Author(s)**: Daniel Herden, Mark R. Sepanski, Jonathan Stanfill, Cordell C. Hammon, Joel Henningsen, Henry Ickes, Jorge Marchena Menendez, Taylor Poe, Indalecio Ruiz, Edward L. Smith
 - **Copyright**: Copyright © 2020 Daniel Herden, Mark R. Sepanski, Jonathan Stanfill, Cordell C. Hammon, Joel Henningsen, Henry Ickes, Jorge Marchena Menendez, Taylor Poe, Indalecio Ruiz, Edward L. Smith (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2010.02788 (`arXiv:2010.02788v1`); INTEGERS 22 (2022), Article A49
+- **Source**: https://arxiv.org/abs/2010.02788 (`arXiv:2010.02788v2`); INTEGERS 22 (2022), Article A49
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-Every formalizable compiled definition, theorem, proposition, and mathematical remark in `main.tex` (`arXiv:2010.02788v1`) is formalized inside `namespace Papers.arxiv_2010_02788` and built on canonical shared carriers (`Nat.Partition`, `Nat.Partition.countRestricted`, `Nat.Partition.distincts`, `Nat.Partition.oddDistincts`, `Nat.Partition.genFun`, `PowerSeries.pentagonalSeries`, `Nat.Partition.partitionSeries`, `Nat.Partition.oddDistinctsSeries`, `PowerSeries.ramanujanPhi`, `PowerSeries.signedTriangularSeries`).
+Every formalizable compiled definition, theorem, proposition, and mathematical remark in `main.tex` (`arXiv:2010.02788v2`) is formalized inside `namespace Papers.arxiv_2010_02788` and built on canonical shared carriers (`Nat.Partition`, `Nat.Partition.countRestricted`, `Nat.Partition.distincts`, `Nat.Partition.oddDistincts`, `Nat.Partition.genFun`, `PowerSeries.pentagonalSeries`, `Nat.Partition.partitionSeries`, `Nat.Partition.oddDistinctsSeries`, `PowerSeries.ramanujanPhi`, `PowerSeries.signedTriangularSeries`).
 
 - **Scope note on Concluding Remarks (Section 7)**: the general divisibility vanishing for `(-q^m; q^m)_∞` (`m ∣ k`), the equivalence between the two square-power recurrences for even `k`, and the `k = 2` missing-monomial characterization are formalized directly. The experimental Mathematica tables for `n ≤ 500` and the open questions in Section 7 are non-theorem remarks and are not stated as theorems.
 

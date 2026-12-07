@@ -1,19 +1,21 @@
 # Euler Sums of Generalized Harmonic Numbers and Connected Extensions
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Mümün Can, Levent Kargın, Ayhan Dil, and Gültekin Soylu**,
-*"Euler sums of generalized harmonic numbers and connected extensions"*, `arXiv:2006.00620v2`.
+*"Euler sums of generalized harmonic numbers and connected extensions"*, `arXiv:2006.00620v3`.
 
 ## Formalization Notes
 
 The notes below record minor typographical and arithmetic discrepancies, together with clarified
 domain hypotheses, encountered while formalizing the compiled LaTeX source `main.tex` of
 Mümün Can, Levent Kargın, Ayhan Dil, and Gültekin Soylu, *"Euler sums of generalized harmonic
-numbers and connected extensions"*, `arXiv:2006.00620v2` (revised March 17, 2021). Each item below
+numbers and connected extensions"*, `arXiv:2006.00620v3` (revised March 17, 2021). Each item below
 is accompanied by a compiling Lean 4 counterexample or divergence witness on the paper's canonical
 real/combinatorial carriers satisfying all standing hypotheses, together with the proved amended or
 extended statement (all inside `namespace Papers.arxiv_2006_00620`).
 
-### 1. Introductory Special Cases for $\zeta_{H^{(p, 2)}}(r)$ and $2\zeta_{H^{(p, 3)}}(r)$ (`arXiv:2006.00620v2`, Section 1, `main.tex` lines 239–247)
+### 1. Introductory Special Cases for $\zeta_{H^{(p, 2)}}(r)$ and $2\zeta_{H^{(p, 3)}}(r)$ (`arXiv:2006.00620v3`, Section 1, `main.tex` lines 239–247)
 
 - **Source statement**: Quoting low-order special cases from Dil, Mező, and Cenkci (`[21]`), the
   unnumbered display in Section 1 (`main.tex` lines 239–247) writes
@@ -34,7 +36,7 @@ extended statement (all inside `namespace Papers.arxiv_2006_00620`).
     ($\zeta_{H^{(p, 2)}}(r) = \zeta_{H^{(p)}}(r - 1) - \zeta_{H^{(p - 1)}}(r) + \zeta_{H^{(p)}}(r)$)
     and `two_mul_genHyperharmonicEulerSum_three`.
 
-### 2. Worked Demonstration $2\zeta_{H^{(6, 4 + 1)}}(6)$ (`arXiv:2006.00620v2`, Section 1, `main.tex` lines 275–285)
+### 2. Worked Demonstration $2\zeta_{H^{(6, 4 + 1)}}(6)$ (`arXiv:2006.00620v3`, Section 1, `main.tex` lines 275–285)
 
 - **Source statement**: As an illustration of Theorem 3 and Corollary 4 at $p = 6$, $q = 4$,
   $r = 6$, the unnumbered display in Section 1 (`main.tex` lines 275–285) prints
@@ -56,7 +58,7 @@ extended statement (all inside `namespace Papers.arxiv_2006_00620`).
     &\quad + \frac{\pi^6}{1134}\zeta(3) + \frac{31\pi^8}{680400} + \frac{\pi^{10}}{29160} + \frac{1406\pi^{12}}{638512875}.
     \end{aligned}$$
 
-### 3. Sign Exponent in Vieta's Identity (`arXiv:2006.00620v2`, Section 2, Eq. `(15)`, `main.tex` lines 417–420)
+### 3. Sign Exponent in Vieta's Identity (`arXiv:2006.00620v3`, Section 2, Eq. `(15)`, `main.tex` lines 417–420)
 
 - **Source statement**: Eq. `(15)` (`main.tex` lines 417–420) writes
   $$\prod_{j=1}^q (x - X_j) = \sum_{j=0}^q (-1)^{r - j} e_{q - j}(X_1, \dots, X_q)\,x^j.$$
@@ -68,7 +70,7 @@ extended statement (all inside `namespace Papers.arxiv_2006_00620`).
   - Counterexample: `vieta_r_exponent_counterexample`.
   - Amended statement: `prod_sub_eq_sum_esymm` (with $(-1)^{q - j}$).
 
-### 4. Concrete Evaluations of $\zeta_{H^{(1, 4)}}(5)$ and $\zeta_{H^{(4, 4)}}(5)$ (`arXiv:2006.00620v2`, Section 2, `main.tex` lines 574–577 and 590–596)
+### 4. Concrete Evaluations of $\zeta_{H^{(1, 4)}}(5)$ and $\zeta_{H^{(4, 4)}}(5)$ (`arXiv:2006.00620v3`, Section 2, `main.tex` lines 574–577 and 590–596)
 
 - **Source statements**: Among the five bulleted evaluations of $\zeta_{H^{(p, 4)}}(5)$ in Section 2
   (`main.tex` lines 574–604), bullets $p = 2$, $p = 3$, and $p = 5$ hold as printed, while:
@@ -88,7 +90,7 @@ extended statement (all inside `namespace Papers.arxiv_2006_00620`).
     `genHyperharmonicEulerSum_two_four_five`, `genHyperharmonicEulerSum_three_four_five`, and
     `genHyperharmonicEulerSum_five_four_five`).
 
-### 5. Free Summation Index $n$ in Corollary 7 and its $p = q = 1$ Specialization (`arXiv:2006.00620v2`, Section 3, `main.tex` lines 875–876 and 888–889)
+### 5. Free Summation Index $n$ in Corollary 7 and its $p = q = 1$ Specialization (`arXiv:2006.00620v3`, Section 3, `main.tex` lines 875–876 and 888–889)
 
 - **Source statements**:
   1. In Corollary 7 (`main.tex` lines 875–876), the first formula prints
@@ -109,7 +111,7 @@ extended statement (all inside `namespace Papers.arxiv_2006_00620`).
     $\binom{m + l - q}{l - q}$) and `tsum_harmonic_div_add_mul_choose` (with $m$ on the
     right-hand side).
 
-### 6. Domain Hypotheses and $p = 1$ Continuation in Corollary 9 (`arXiv:2006.00620v2`, Section 3, `main.tex` lines 984–994)
+### 6. Domain Hypotheses and $p = 1$ Continuation in Corollary 9 (`arXiv:2006.00620v3`, Section 3, `main.tex` lines 984–994)
 
 - **Source statement**: Corollary 9 (`main.tex` lines 984–994) states only `Let l > 1 be an integer`
   and writes
@@ -142,7 +144,7 @@ extended statement (all inside `namespace Papers.arxiv_2006_00620`).
   Akdeniz University, Antalya, Turkey)
 - **Copyright**: Copyright © 2020–2021 Mümün Can, Levent Kargın, Ayhan Dil, Gültekin Soylu
   (retained under the Creative Commons Attribution 4.0 International license)
-- **Source**: https://arxiv.org/abs/2006.00620 (`arXiv:2006.00620v2`, revised March 17, 2021)
+- **Source**: https://arxiv.org/abs/2006.00620 (`arXiv:2006.00620v3`, revised March 17, 2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`,
   https://creativecommons.org/licenses/by/4.0/; full legal code:
   https://creativecommons.org/licenses/by/4.0/legalcode)
@@ -150,7 +152,7 @@ extended statement (all inside `namespace Papers.arxiv_2006_00620`).
   set forth in Section 5 (Disclaimer of Warranties and Limitation of Liability) of the CC BY 4.0
   legal code (https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: The Lean 4 modules in `Papers/arxiv_2006_00620/` together
-  with `README.md` constitute an AI-generated formalization adapted from `arXiv:2006.00620v2`,
+  with `README.md` constitute an AI-generated formalization adapted from `arXiv:2006.00620v3`,
   translating and proving its mathematical definitions, lemmas, theorems, corollaries, and concrete
   evaluations in Lean 4 (with formal repairs, divergence witnesses, and counterexamples for minor
   typographical, domain, and arithmetic slips documented in `## Formalization Notes`). No
@@ -159,7 +161,7 @@ extended statement (all inside `namespace Papers.arxiv_2006_00620`).
 ## Mathematical Scope
 
 All formalizable definitions, lemmas, theorems, corollaries, tabulated classical evaluations, and
-concrete infinite-series evaluations in `arXiv:2006.00620v2` are proved unconditionally in Lean
+concrete infinite-series evaluations in `arXiv:2006.00620v3` are proved unconditionally in Lean
 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). No external `megatheorem`
 axioms and no open-conjecture hypotheses are used. All declarations live inside
 `namespace Papers.arxiv_2006_00620`.

@@ -1,5 +1,7 @@
 # The Endomorphism Semiring of a Commutative Inverse Semigroup (`arXiv:2009.08179v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of M. K. Sen, S. K. Maity, and Sumanta Das, *The endomorphism semiring of a commutative inverse semigroup* (`arXiv:2009.08179v1`, 2020-09-17).
 
 ## Formalization Notes

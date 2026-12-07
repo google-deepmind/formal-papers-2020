@@ -1,5 +1,7 @@
 # Formalization of *The Generalized Superfactorial, Hyperfactorial and Primorial Functions* (`arXiv:2012.00882v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record the compiled-source statement discrepancies and proof/display notes found in Vignesh Raman's *The Generalized Superfactorial, Hyperfactorial and Primorial Functions* (`AIOS.tex`, `arXiv:2012.00882v1`, compiled body lines `1–728`). Each item is paired with compiling Lean 4 counterexamples on `ℕ` or `ℚ` (satisfying the paper's standing assumptions) and repaired Lean 4 declarations in [Errata.lean](Papers/arxiv_2012_00882/Errata.lean) and the section modules.

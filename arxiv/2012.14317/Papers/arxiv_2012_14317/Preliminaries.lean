@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Title: Local-to-Global Contraction in Simplicial Complexes
    Authors: Heng Guo and Giorgos Mousa
-   Source: https://arxiv.org/abs/2012.14317 (arXiv:2012.14317v1, 28 Dec 2020)
+   Source: https://arxiv.org/abs/2012.14317 (arXiv:2012.14317v2, 28 Dec 2020)
    Copyright © 2020 Heng Guo and Giorgos Mousa
    License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/,
    legalcode: https://creativecommons.org/licenses/by/4.0/legalcode)

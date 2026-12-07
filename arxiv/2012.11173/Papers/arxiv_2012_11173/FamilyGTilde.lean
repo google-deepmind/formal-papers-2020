@@ -32,7 +32,7 @@ under standard Lean axioms:
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2012.11173v1`):
+* `main.tex` (`arXiv:2012.11173v2`):
   * `\label{proposition-3}`: `charSumA_eq`.
   * `\label{proposition-4}`: `charSumA_eq_mul_padicGTilde`.
   * `\label{special-value-2}`: `padicGTilde_eq`.

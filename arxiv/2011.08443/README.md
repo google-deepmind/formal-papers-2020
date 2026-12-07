@@ -1,12 +1,14 @@
 # Advanced Refinements of Numerical Radius Inequalities
 
-Lean 4 formalization of *Advanced Refinements of Numerical Radius Inequalities* (`arXiv:2011.08443v1`) by Farzaneh Pouladi Najafabadi and Hamid Reza Moradi.
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of *Advanced Refinements of Numerical Radius Inequalities* (`arXiv:2011.08443v4`) by Farzaneh Pouladi Najafabadi and Hamid Reza Moradi.
 
 ## Formalization Notes
 
 ### 1. Theorem 2.1 (eq. (2.1)): Infimum vs. Minimum Attainment over `[0, 1]`
 
-- **Source location**: `main.tex` (`arXiv:2011.08443v1`), Section 2, Theorem 2.1 (eq. (2.1)).
+- **Source location**: `main.tex` (`arXiv:2011.08443v4`), Section 2, Theorem 2.1 (eq. (2.1)).
 - **Note**: The source paper states
   $$\omega(A) \le \frac{1}{2} \min_{0 \le v \le 1} \left\| |A|^{2(1-v)} + |A^*|^{2v} \right\|$$
   for every bounded linear operator $A \in \mathbb{B}(\mathscr{H})$, obtaining the minimum over $v \in [0, 1]$ from the fixed-$v$ inequality eq. (2.2) without checking that the minimum is attained.
@@ -28,7 +30,7 @@ Lean 4 formalization of *Advanced Refinements of Numerical Radius Inequalities* 
 - **Title**: *Advanced Refinements of Numerical Radius Inequalities*
 - **Authors**: Farzaneh Pouladi Najafabadi and Hamid Reza Moradi
 - **Copyright**: Copyright © 2020 Farzaneh Pouladi Najafabadi and Hamid Reza Moradi (retained under the source license; no separate copyright string appears in `main.tex`).
-- **Source**: [https://arxiv.org/abs/2011.08443v1](https://arxiv.org/abs/2011.08443v1) (`arXiv:2011.08443v1`, submitted 2020-11-17)
+- **Source**: [https://arxiv.org/abs/2011.08443v4](https://arxiv.org/abs/2011.08443v4) (`arXiv:2011.08443v4`, submitted 2020-11-17)
 - **Source Paper License**: Creative Commons Attribution 4.0 International ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); legal code: [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode))
 - **Disclaimer of Warranties**: The source work and adaptations are provided without warranties of any kind (see Section 5 of the CC BY 4.0 license).
 - **Modifications / Adaptation Notice**: `Papers/arxiv_2011_08443.lean`, `Papers/arxiv_2011_08443/*.lean`, and `Papers/arxiv_2011_08443/README.md` are an AI-generated Lean 4 formalization adapted from the source preprint.
@@ -36,13 +38,13 @@ Lean 4 formalization of *Advanced Refinements of Numerical Radius Inequalities* 
 
 ## Scope
 
-- **Coverage**: All formalizable theorems, propositions, lemmas, corollaries, remarks, and numerical examples from Sections 1–2 of `main.tex` (`arXiv:2011.08443v1`) are formalized on genuine bounded Hilbert-space operators `H →L[ℂ] H` and `EuclideanSpace ℂ (Fin 3)` under standard Lean axioms.
+- **Coverage**: All formalizable theorems, propositions, lemmas, corollaries, remarks, and numerical examples from Sections 1–2 of `main.tex` (`arXiv:2011.08443v4`) are formalized on genuine bounded Hilbert-space operators `H →L[ℂ] H` and `EuclideanSpace ℂ (Fin 3)` under standard Lean axioms.
 - **Theorem 2.1 infimum repair**: In eq. (2.1), the paper writes $\min_{0 \le v \le 1} \||A|^{2(1-v)} + |A^*|^{2v}\|$, which is not always attained under unital functional calculus $|T|^0 = I$ for non-invertible operators (see `## Formalization Notes`). The formalization proves the sharp infimum statement using `sInf` over `Set.Icc 0 1`, together with attainment proofs for normal and invertible operators and a compiling `3 × 3` counterexample to general attainment.
 - **Routine explicit hypotheses**: The Section 1 monotone functional-calculus norm identity `ContinuousLinearMap.norm_cfc_modulus_of_monotoneOn` explicitly includes `[Nontrivial H]` and `ContinuousOn f (Set.Ici 0)` (needed when $f(0) > 0$ on $\{0\}$ and for continuous functional calculus). Theorem 2.2 (`Papers.arxiv_2011_08443.numericalRadius_sq_le_quarter_norm_cfc_pow_four_add`) omits the redundant nonnegativity condition on `f, g` since the squared functional-calculus terms are automatically positive.
 
 ## Section-to-Module Mapping
 
-| Source item (`arXiv:2011.08443v1`) | Lean declaration(s) | Module |
+| Source item (`arXiv:2011.08443v4`) | Lean declaration(s) | Module |
 |:--- |:--- |:--- |
 | Sec. 1 remark (`‖f(|A|)‖ = f(‖A‖)`) | `ContinuousLinearMap.norm_cfc_modulus_of_monotoneOn` | `PaperLib.Analysis.PositiveOperator.Basic` |
 | Sec. 1 eq. (1.1) norm equivalence & equalities | `ContinuousLinearMap.half_opNorm_le_numericalRadius`, `ContinuousLinearMap.numericalRadius_le_opNorm`, `Papers.arxiv_2011_08443.numericalRadius_eq_opNorm_of_isStarNormal`, `Papers.arxiv_2011_08443.numericalRadius_eq_half_opNorm_of_sq_eq_zero` | `PaperLib.Analysis.InnerProductSpace.NumericalRange`, `Papers.arxiv_2011_08443.Preliminaries` |

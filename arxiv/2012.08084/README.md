@@ -1,5 +1,7 @@
 # A Novel Sum-Product Detection Algorithm for Faster-than-Nyquist Signaling: A Deep Learning Approach (`arXiv:2012.08084v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 Paper: Bryan Liu, Shuangyang Li, Yixuan Xie, and Jinhong Yuan, *"A Novel Sum-Product Detection Algorithm for Faster-than-Nyquist Signaling: A Deep Learning Approach"*, `arXiv:2012.08084v1` (submitted December 14, 2020).

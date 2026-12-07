@@ -1,9 +1,11 @@
-# A Hybrid Control Framework for an Optimal Visiting Problem (`arXiv:2012.07705v1`)
+# A Hybrid Control Framework for an Optimal Visiting Problem (`arXiv:2012.07705v5`)
+
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) —
 with zero `sorry`s and zero custom axioms — of the mathematical definitions, lemmas, propositions,
 and theorems in Fabio Bagagiolo, Adriano Festa, and Luciano Marzufero, *"A hybrid control framework
-for an optimal visiting problem"*, `arXiv:2012.07705v1` (`2020-12-14`, *IFAC-PapersOnLine* 54(5),
+for an optimal visiting problem"*, `arXiv:2012.07705v5` (`2020-12-14`, *IFAC-PapersOnLine* 54(5),
 241–246 (2021), DOI `https://doi.org/10.1016/j.ifacol.2021.08.505`).
 
 In Section 2.1 (`IFACProc_definitiva.tex:267–273`), the switching cost `C(x, p, p')` is assumed
@@ -18,7 +20,7 @@ Theorems 2.4–2.5 under the sharp added spatial boundedness hypothesis `hC_bdd`
 
 ## Formalization Notes
 
-Reference source: LaTeX source (`IFACProc_definitiva.tex`) of `arXiv:2012.07705v1`
+Reference source: LaTeX source (`IFACProc_definitiva.tex`) of `arXiv:2012.07705v5`
 (`2020-12-14`, Fabio Bagagiolo, Adriano Festa, Luciano Marzufero, *"A hybrid control framework for
 an optimal visiting problem"*, *IFAC-PapersOnLine* 54(5), 241–246 (2021),
 DOI `https://doi.org/10.1016/j.ifacol.2021.08.505`).
@@ -28,7 +30,7 @@ DOI `https://doi.org/10.1016/j.ifacol.2021.08.505`).
 1. **Omitted spatial boundedness of the switching cost `C` in Proposition 3
    (`IFACProc_definitiva.tex:1026–1047`), Theorem 2.4 (Eq. (25),
    `IFACProc_definitiva.tex:1115–1128`), and Theorem 2.5 (Eq. (26),
-   `IFACProc_definitiva.tex:1130–1148`) (`arXiv:2012.07705v1`)**:
+   `IFACProc_definitiva.tex:1130–1148`) (`arXiv:2012.07705v5`)**:
    In Section 2.1 (`IFACProc_definitiva.tex:267–273`), the running cost
    `\ell : \mathbb{R}^d \times A \times \mathcal{I} \times [0, T] \to [0, +\infty[` is assumed
    bounded, continuous, and uniformly continuous in `x`, whereas the switching cost
@@ -104,7 +106,7 @@ DOI `https://doi.org/10.1016/j.ifacol.2021.08.505`).
 - **Title**: *A hybrid control framework for an optimal visiting problem*
 - **Authors**: Fabio Bagagiolo, Adriano Festa, Luciano Marzufero
 - **Copyright**: Copyright (c) 2020 Fabio Bagagiolo, Adriano Festa, Luciano Marzufero
-- **Archive & Publication**: `arXiv:2012.07705v1` (`2020-12-14`,
+- **Archive & Publication**: `arXiv:2012.07705v5` (`2020-12-14`,
   <https://arxiv.org/abs/2012.07705>); published in *IFAC-PapersOnLine*, 54(5), 241–246 (2021),
   DOI <https://doi.org/10.1016/j.ifacol.2021.08.505>
 - **Source License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`),
@@ -113,7 +115,7 @@ DOI `https://doi.org/10.1016/j.ifacol.2021.08.505`).
   forth in the CC BY 4.0 legal code.
 - **Adaptation Notice**: This Lean 4 formalization is an adapted work translating the mathematical
   definitions, statements, and proofs from the LaTeX source (`IFACProc_definitiva.tex`) of
-  `arXiv:2012.07705v1` into Lean 4 under `namespace Papers.arxiv_2012_07705`. No endorsement by
+  `arXiv:2012.07705v5` into Lean 4 under `namespace Papers.arxiv_2012_07705`. No endorsement by
   the original authors is implied.
 
 ## Formalized Results (`namespace Papers.arxiv_2012_07705`)

@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mathieu Chalvidal, Emilie Chouzenoux,
    "Block Distributed Majorize-Minimize Memory Gradient Algorithm and its application to 3D
-   image restoration", arXiv:2002.02328 (v1), https://arxiv.org/abs/2002.02328v1. Original paper
+   image restoration", arXiv:2002.02328 (v2), https://arxiv.org/abs/2002.02328v2. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -17,7 +17,7 @@ public import Papers.arxiv_2002_02328.ImageDeblurring
 
 This module provides a concrete $2 \times 2 \times 2$ 3D volume counterexample under standard Lean
 axioms showing that the unshifted (`μ = 0`) Chouzenoux et al. (2013) half-quadratic majorant for
-`deblurringObjective` (`Implementation.tex` §3.1, line 23 of `arXiv:2002.02328v1`) satisfies
+`deblurringObjective` (`Implementation.tex` §3.1, line 23 of `arXiv:2002.02328v2`) satisfies
 `IsBlockQuadraticMajorant` yet violates both `HasLiteralMajorantCurvature` and
 `HasMajorantCurvatureSqrt` whenever the asynchronous delay bound satisfies `τ ≥ 1`, for every valid
 gradient Lipschitz constant `L` of `deblurringObjective`.
@@ -39,7 +39,7 @@ gradient Lipschitz constant `L` of `deblurringObjective`.
 
 ## Formalization Notes
 
-Documents and verifies Item 5 of `README.md#formalization-notes` against `arXiv:2002.02328v1`,
+Documents and verifies Item 5 of `README.md#formalization-notes` against `arXiv:2002.02328v2`,
 justifying the positive damping shift `μ > 0` in `deblurringMajorantFull` and
 `deblurringBlockMajorant` for nonzero asynchronous latency `τ ≥ 1`.
 -/

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yizhe Huang, Boris Kramer, "Balanced
    Reduced-Order Models for Iterative Nonlinear Control of Large-Scale Systems",
-   arXiv:2012.02305 (v1), https://arxiv.org/abs/2012.02305, DOI:
+   arXiv:2012.02305 (v2), https://arxiv.org/abs/2012.02305, DOI:
    https://doi.org/10.1109/LCSYS.2020.3042835. Original paper copyright (c) 2020 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -24,7 +24,7 @@ import TauCeti.Analysis.Matrix.Sqrt
 /-!
 # System-Theoretic Model Reduction: Tustin, Balanced Truncation, and LQG-BT
 
-Formalizes Section III of Huang and Kramer (`arXiv:2012.02305v1`), covering the discrete-to-
+Formalizes Section III of Huang and Kramer (`arXiv:2012.02305v2`), covering the discrete-to-
 continuous bilinear Tustin transformation, continuous-time Lyapunov Gramians and state-space
 balancing, square-root balanced truncation (Algorithm 2), and Linear-Quadratic-Gaussian balanced
 truncation (LQG-BT) under standard Lean axioms.
@@ -69,20 +69,20 @@ truncation (LQG-BT) under standard Lean axioms.
 ## Source correspondence
 
 Corresponds to `Yuang-Kramer-balanced-model-reduction-iterative-linear-quadratic-regulator-2020.tex`
-(`arXiv:2012.02305v1`):
-- Section III intro (`\label{sec:ROM}`, line 240): bilinear Tustin discretization/conversion.
-- Section III.A (`\label{sec:BT}`, lines 248–279, Algorithm 2 `\label{alg:BT}`): Lyapunov
+(`arXiv:2012.02305v2`):
+- Section III intro (line 240): bilinear Tustin discretization/conversion.
+- Section III.A (lines 248–279, Algorithm 2): Lyapunov
   Gramians, state-space coordinate transformation, and square-root balanced truncation.
-- Section III.B (`\label{sec:LQGBT}`, lines 282–288): filter and control LQG algebraic Riccati
+- Section III.B (lines 282–288): filter and control LQG algebraic Riccati
   equations and LQG-balanced truncation.
 
 ## Formalization Notes
 
-1. Algorithm 2 (`\label{alg:BT}`, line 275) writes `svd(L[:, 1:r]ᵀ R[:, 1:r])`, slicing columns
+1. Algorithm 2 (line 275) writes `svd(L[:, 1:r]ᵀ R[:, 1:r])`, slicing columns
    before computing the SVD rather than computing the SVD of `Lᵀ R` and truncating to the leading
    `r` singular triplets. Formalized counterexample:
    `Papers.arxiv_2012_02305.alg2Literal_slice_before_svd_counterexample`.
-2. Section III.B (`\label{sec:LQGBT}`, line 283) states that stabilizability of `(A, B)` and
+2. Section III.B (line 283) states that stabilizability of `(A, B)` and
    detectability of `(A, C)` yield unique positive definite solutions `P, Q` to the LQG AREs. In
    fact, stabilizability and detectability guarantee unique positive semidefinite stabilizing
    solutions; strict positive definiteness requires controllability of `(A, B)` and observability
@@ -742,12 +742,12 @@ theorem alg2Literal_slice_before_svd_counterexample :
       Matrix.of fun i j ↦ if i = 0 ∧ j = 1 then (2 : ℝ) else if i = 1 ∧ j = 0 then 1 else 0
     let P : Matrix (Fin 2) (Fin 2) ℝ := R * Rᵀ
     let Q : Matrix (Fin 2) (Fin 2) ℝ := L * Lᵀ
-    let h1 : 1 ≤ 2 := by omega
-    let h1m : 1 ≤ min 2 2 := by omega
+    let h1 : 1 ≤ 2 := Nat.le_succ 1
+    let h1m : 1 ≤ min 2 2 := le_min (Nat.le_succ 1) (Nat.le_succ 1)
     A.IsHurwitzStable ∧ P.PosDef ∧ Q.PosDef ∧
       A * P + P * Aᵀ + B * Bᵀ = 0 ∧ Q * A + Aᵀ * Q + Cᵀ * C = 0 ∧
       alg2LiteralSVDProduct h1 h1 L R = 0 ∧
-      btHankelSingularValues L R ⟨0, by decide⟩ = 2 ∧
+      btHankelSingularValues L R ⟨0, lt_min (Nat.zero_lt_succ 1) (Nat.zero_lt_succ 1)⟩ = 2 ∧
       btTruncLeftProj L R h1m * btTruncRightProj L R h1m = 1 := by
   intro A B C L R P Q h1 h1m
   have hA : A.IsHurwitzStable := Matrix.isHurwitzStable_neg_one
@@ -994,54 +994,58 @@ biorthogonality `T_l * T_r = I_r` and balanced congruence
 theorem existsUnique_lqgBalancedTruncation [DecidableEq m] {d r : ℕ} (hr : r ≤ d)
     {A : Matrix (Fin d) (Fin d) ℝ} {B : Matrix (Fin d) m ℝ} {C : Matrix p (Fin d) ℝ}
     {R : Matrix m m ℝ} (hR : R.PosDef) (hctrl : IsControllable A B) (hobs : IsObservable A C) :
-    ∃ P Q R_lqg L_lqg : Matrix (Fin d) (Fin d) ℝ,
-      P.PosDef ∧ IsLQGFilterARE A B C P ∧ (A - P * Cᵀ * C).IsHurwitzStable ∧
-      Q.PosDef ∧ IsLQGControlARE A B C R Q ∧ (A - B * R⁻¹ * Bᵀ * Q).IsHurwitzStable ∧
-      R_lqg * R_lqgᵀ = P ∧ L_lqg * L_lqgᵀ = Q ∧
-      let hrm : r ≤ min d d := by simpa [min_self] using hr
-      let δ : Fin r → ℝ := btHankelSingularValues L_lqg R_lqg ∘ Fin.castLE hrm
-      let T_l : Matrix (Fin r) (Fin d) ℝ := btTruncLeftProj L_lqg R_lqg hrm
-      let T_r : Matrix (Fin d) (Fin r) ℝ := btTruncRightProj L_lqg R_lqg hrm
-      (∀ i : Fin r, 0 < δ i) ∧
-        T_l * T_r = 1 ∧ T_l * P * T_lᵀ = diagonal δ ∧ T_rᵀ * Q * T_r = diagonal δ := by
+    ∃! PQ : Matrix (Fin d) (Fin d) ℝ × Matrix (Fin d) (Fin d) ℝ,
+      PQ.1.PosDef ∧ IsLQGFilterARE A B C PQ.1 ∧ (A - PQ.1 * Cᵀ * C).IsHurwitzStable ∧
+      PQ.2.PosDef ∧ IsLQGControlARE A B C R PQ.2 ∧ (A - B * R⁻¹ * Bᵀ * PQ.2).IsHurwitzStable ∧
+      ∃ R_lqg L_lqg : Matrix (Fin d) (Fin d) ℝ,
+        R_lqg * R_lqgᵀ = PQ.1 ∧ L_lqg * L_lqgᵀ = PQ.2 ∧
+        let hrm : r ≤ min d d := le_min hr hr
+        let δ : Fin r → ℝ := btHankelSingularValues L_lqg R_lqg ∘ Fin.castLE hrm
+        let T_l : Matrix (Fin r) (Fin d) ℝ := btTruncLeftProj L_lqg R_lqg hrm
+        let T_r : Matrix (Fin d) (Fin r) ℝ := btTruncRightProj L_lqg R_lqg hrm
+        (∀ i : Fin r, 0 < δ i) ∧
+          T_l * T_r = 1 ∧ T_l * PQ.1 * T_lᵀ = diagonal δ ∧ T_rᵀ * PQ.2 * T_r = diagonal δ := by
   have hstab : IsContinuousStabilizable A B := hctrl.isContinuousStabilizable
   have hdet : IsContinuousDetectable A C := hobs.isContinuousDetectable
-  obtain ⟨⟨P, ⟨hP_pd, hP_are⟩, _⟩, hP_stab⟩ :=
+  obtain ⟨⟨P, ⟨hP_pd, hP_are⟩, hP_uniq⟩, hP_stab⟩ :=
     existsUnique_posDef_lqgFilterARE_of_isControllable hctrl hdet
-  obtain ⟨⟨Q, ⟨hQ_pd, hQ_are⟩, _⟩, hQ_stab⟩ :=
+  obtain ⟨⟨Q, ⟨hQ_pd, hQ_are⟩, hQ_uniq⟩, hQ_stab⟩ :=
     existsUnique_posDef_lqgControlARE_of_isObservable hR hstab hobs
   classical
   let R_lqg : Matrix (Fin d) (Fin d) ℝ := CFC.sqrt P
   let L_lqg : Matrix (Fin d) (Fin d) ℝ := CFC.sqrt Q
   have hR_fac : R_lqg * R_lqgᵀ = P := hP_pd.posSemidef.sqrt_mul_transpose_sqrt
   have hL_fac : L_lqg * L_lqgᵀ = Q := hQ_pd.posSemidef.sqrt_mul_transpose_sqrt
-  refine ⟨P, Q, R_lqg, L_lqg, hP_pd, hP_are, hP_stab P hP_pd hP_are,
-    hQ_pd, hQ_are, hQ_stab Q hQ_pd hQ_are, hR_fac, hL_fac, ?_⟩
-  intro hrm δ T_l T_r
-  have hR_det : R_lqg.det ≠ 0 := fun h0 ↦
-    ((Matrix.isUnit_iff_isUnit_det P).mp hP_pd.isUnit).ne_zero
-      (by rw [← hR_fac, Matrix.det_mul, h0, zero_mul])
-  have hL_det : L_lqg.det ≠ 0 := fun h0 ↦
-    ((Matrix.isUnit_iff_isUnit_det Q).mp hQ_pd.isUnit).ne_zero
-      (by rw [← hL_fac, Matrix.det_mul, h0, zero_mul])
-  have hLR_det : IsUnit (L_lqgᵀ * R_lqg).det := by
-    rw [isUnit_iff_ne_zero, Matrix.det_mul, Matrix.det_transpose]
-    exact mul_ne_zero hL_det hR_det
-  have hsurj : Function.Surjective (L_lqgᵀ * R_lqg).mulVecLin := fun y ↦
-    ⟨(L_lqgᵀ * R_lqg)⁻¹ *ᵥ y, by
-      change (L_lqgᵀ * R_lqg) *ᵥ ((L_lqgᵀ * R_lqg)⁻¹ *ᵥ y) = y
-      rw [Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv _ hLR_det, Matrix.one_mulVec]⟩
-  have hrank : (L_lqgᵀ * R_lqg).rank = d := by
-    rw [Matrix.rank, LinearMap.range_eq_top.mpr hsurj, finrank_top, Module.finrank_fin_fun]
-  have hpos : ∀ i : Fin r, 0 < btHankelSingularValues L_lqg R_lqg (Fin.castLE hrm i) := by
-    intro i
-    rw [btHankelSingularValues_apply,
-      (isOrderedThinSVD_canonicalThinSVD (L_lqgᵀ * R_lqg)).singularValues_pos_iff_lt_rank, hrank]
-    exact lt_of_lt_of_le i.isLt hr
-  have ⟨hST, hbalP, hbalQ⟩ := btTrunc_biorthogonal_and_balanced L_lqg R_lqg hrm hpos
-  rw [hR_fac] at hbalP
-  rw [hL_fac] at hbalQ
-  exact ⟨hpos, hST, hbalP, hbalQ⟩
+  refine ⟨(P, Q), ⟨hP_pd, hP_are, hP_stab P hP_pd hP_are, hQ_pd, hQ_are, hQ_stab Q hQ_pd hQ_are,
+    R_lqg, L_lqg, hR_fac, hL_fac, ?_⟩, ?_⟩
+  · intro hrm δ T_l T_r
+    have hR_det : R_lqg.det ≠ 0 := fun h0 ↦
+      ((Matrix.isUnit_iff_isUnit_det P).mp hP_pd.isUnit).ne_zero
+        (by rw [← hR_fac, Matrix.det_mul, h0, zero_mul])
+    have hL_det : L_lqg.det ≠ 0 := fun h0 ↦
+      ((Matrix.isUnit_iff_isUnit_det Q).mp hQ_pd.isUnit).ne_zero
+        (by rw [← hL_fac, Matrix.det_mul, h0, zero_mul])
+    have hLR_det : IsUnit (L_lqgᵀ * R_lqg).det := by
+      rw [isUnit_iff_ne_zero, Matrix.det_mul, Matrix.det_transpose]
+      exact mul_ne_zero hL_det hR_det
+    have hsurj : Function.Surjective (L_lqgᵀ * R_lqg).mulVecLin := fun y ↦
+      ⟨(L_lqgᵀ * R_lqg)⁻¹ *ᵥ y, by
+        change (L_lqgᵀ * R_lqg) *ᵥ ((L_lqgᵀ * R_lqg)⁻¹ *ᵥ y) = y
+        rw [Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv _ hLR_det, Matrix.one_mulVec]⟩
+    have hrank : (L_lqgᵀ * R_lqg).rank = d := by
+      rw [Matrix.rank, LinearMap.range_eq_top.mpr hsurj, finrank_top, Module.finrank_fin_fun]
+    have hpos : ∀ i : Fin r, 0 < btHankelSingularValues L_lqg R_lqg (Fin.castLE hrm i) := by
+      intro i
+      rw [btHankelSingularValues_apply,
+        (isOrderedThinSVD_canonicalThinSVD (L_lqgᵀ * R_lqg)).singularValues_pos_iff_lt_rank,
+        hrank]
+      exact lt_of_lt_of_le i.isLt hr
+    have ⟨hST, hbalP, hbalQ⟩ := btTrunc_biorthogonal_and_balanced L_lqg R_lqg hrm hpos
+    rw [hR_fac] at hbalP
+    rw [hL_fac] at hbalQ
+    exact ⟨hpos, hST, hbalP, hbalQ⟩
+  · rintro ⟨P', Q'⟩ ⟨hP'_pd, hP'_are, _, hQ'_pd, hQ'_are, _, _⟩
+    exact Prod.ext (hP_uniq P' ⟨hP'_pd, hP'_are⟩) (hQ_uniq Q' ⟨hQ'_pd, hQ'_are⟩)
 
 end LQGBalancedTruncation
 

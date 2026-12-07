@@ -1,13 +1,15 @@
-# Formalization of `arXiv:2012.11173v1`: *Zeros of hypergeometric functions in the $p$-adic setting*
+# Formalization of `arXiv:2012.11173v2`: *Zeros of hypergeometric functions in the $p$-adic setting*
 
-Complete Lean 4 formalization of Neelam Saikia, *Zeros of hypergeometric functions in the $p$-adic setting*, The Ramanujan Journal (2022), DOI `10.1007/s11139-022-00646-5`, [`arXiv:2012.11173v1`](https://arxiv.org/abs/2012.11173v1).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Complete Lean 4 formalization of Neelam Saikia, *Zeros of hypergeometric functions in the $p$-adic setting*, The Ramanujan Journal (2022), DOI `10.1007/s11139-022-00646-5`, [`arXiv:2012.11173v2`](https://arxiv.org/abs/2012.11173v2).
 
 ## Source & Attribution
 
 - **Title**: *Zeros of hypergeometric functions in the $p$-adic setting*
 - **Author(s)**: Neelam Saikia
 - **Copyright**: Copyright © 2022 Neelam Saikia (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.11173v1 (`arXiv:2012.11173v1`); DOI: https://doi.org/10.1007/s11139-022-00646-5; The Ramanujan Journal (2022)
+- **Source**: https://arxiv.org/abs/2012.11173v2 (`arXiv:2012.11173v2`); DOI: https://doi.org/10.1007/s11139-022-00646-5; The Ramanujan Journal (2022)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -16,7 +18,7 @@ Complete Lean 4 formalization of Neelam Saikia, *Zeros of hypergeometric functio
 
 All definitions, lemmas, propositions, theorems, and corollaries in this formalization are proved unconditionally inside `namespace Papers.arxiv_2012_11173` under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero custom axioms, zero megatheorems, and zero open-conjecture assumptions. In particular, the Gross–Koblitz formula (Theorem 4.6), Morita's multiplication formula (eq. `(4.10)`), and the Hasse–Davenport product relation (Theorem 4.4 / eq. `(4.7)`) are proved completely under standard Lean axioms.
 
-Every compiled definition, lemma, proposition, theorem, and corollary from `main.tex` (`arXiv:2012.11173v1`) is formalized. Remarks 2.4, 3.3, and 3.5 share the theorem counter in `main.tex` and consist of informal commentary (mentioning Artin's primitive root conjecture in Section 2, an open irreducibility question in Section 3, and a comparison between Corollary 3.4 and Corollary 2.9).
+Every compiled definition, lemma, proposition, theorem, and corollary from `main.tex` (`arXiv:2012.11173v2`) is formalized. Remarks 2.4, 3.3, and 3.5 share the theorem counter in `main.tex` and consist of informal commentary (mentioning Artin's primitive root conjecture in Section 2, an open irreducibility question in Section 3, and a comparison between Corollary 3.4 and Corollary 2.9).
 
 ## Module Map
 

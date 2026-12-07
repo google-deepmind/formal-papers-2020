@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 David Hruška, "A note on directional Lipschitz continuity in the Euclidean plane",
-arXiv:2012.00162 (v1), https://arxiv.org/abs/2012.00162 (Real Anal. Exchange 46(2): 441-450, 2021,
+arXiv:2012.00162 (v2), https://arxiv.org/abs/2012.00162 (Real Anal. Exchange 46(2): 441-450, 2021,
 DOI 10.14321/realanalexch.46.2.0441). Original paper copyright (c) 2020 the author, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -19,7 +19,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 # Negative Result: Almost Everywhere Directionally Differentiable Characteristic Function
 
 This module formalizes Steps 1–3 and the main statement of Theorem 2 (`\label{thm2}`) of Hruška's
-note (`arXiv:2012.00162v1`): iterating the dense non-touching disc packings from
+note (`arXiv:2012.00162v2`): iterating the dense non-touching disc packings from
 `Papers.arxiv_2012_00162.DiscPacking` yields subsets $Z, E \subseteq \mathbb{R}^2$ such that
 $|\mathbb{R}^2 \setminus E| = 0$, the characteristic function $\chi_Z$ is differentiable in
 $\mathcal{H}^1$-almost every direction at every point of $E$, and $\chi_Z$ is nowhere Lipschitz
@@ -28,12 +28,12 @@ $\mathcal{H}^1$-almost every direction at every point of $E$, and $\chi_Z$ is no
 ## Main declarations
 
 - `exists_charFun_ae_dirDiff_nowhere_lipschitzRel`: Theorem 2 (`\label{thm2}`) of
-  `arXiv:2012.00162v1`, together with the stronger conclusion that $\chi_Z$ is nowhere continuous
+  `arXiv:2012.00162v2`, together with the stronger conclusion that $\chi_Z$ is nowhere continuous
   relative to $E$.
 
 ## Source correspondence
 
-- Source file: `main.tex` (`arXiv:2012.00162v1`):
+- Source file: `main.tex` (`arXiv:2012.00162v2`):
   - Theorem `\label{thm2}`: `exists_charFun_ae_dirDiff_nowhere_lipschitzRel`.
 -/
 

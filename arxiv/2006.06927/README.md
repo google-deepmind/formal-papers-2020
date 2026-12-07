@@ -1,5 +1,7 @@
 # Classical Inequalities for Pseudo-Integral (`arXiv:2006.06927v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 A complete Lean 4 formalization of Pankaj Jain's preprint *"Classical inequalities for pseudo-integral"* (`arXiv:2006.06927v1`), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) across all compiled sections (`main.tex`, lines 1–913).
 
 ## Formalization Notes

@@ -155,8 +155,7 @@ noncomputable def CyclicTable.footPos (T : CyclicTable) (E : TableLeg)
 /-- Unfolding lemma for `CyclicTable.footPos`. -/
 theorem CyclicTable.footPos_def (T : CyclicTable) (E : TableLeg)
     (θ : AddCircle (2 * Real.pi)) :
-    T.footPos E θ = T.center + T.radius • unitCirclePoint (θ + T.initAngle E) := by
-  rw [CyclicTable.footPos]
+    T.footPos E θ = T.center + T.radius • unitCirclePoint (θ + T.initAngle E) := by rfl
 
 /-- Rotation of any leg `E` reduces to rotating leg `A` by `θ + T.initAngle E`. -/
 theorem CyclicTable.footPos_translation (T : CyclicTable) (E : TableLeg)
@@ -539,16 +538,15 @@ theorem DiagonalIntersection.coplanar_lifted_feet_iff {T : CyclicTable}
 
 /-! ### Diagonal Length and Rational Rotation Assumptions -/
 
-/-- Assumption `ass-len` (`§3.1`): the two diagonals `AC` and `BD` of the cyclic table have equal
-Euclidean length. -/
+/-- Equation (3.1) (`§3.1`): the two diagonals `AC` and `BD` of the cyclic table
+have equal Euclidean length. -/
 def HasEqualDiagonals (T : CyclicTable) : Prop :=
   dist (T.footPos .A 0) (T.footPos .C 0) = dist (T.footPos .B 0) (T.footPos .D 0)
 
 /-- Unfolding lemma for `HasEqualDiagonals`. -/
 theorem hasEqualDiagonals_def (T : CyclicTable) :
     HasEqualDiagonals T =
-      (dist (T.footPos .A 0) (T.footPos .C 0) = dist (T.footPos .B 0) (T.footPos .D 0)) := by
-  rw [HasEqualDiagonals]
+      (dist (T.footPos .A 0) (T.footPos .C 0) = dist (T.footPos .B 0) (T.footPos .D 0)) := by rfl
 
 /-- Equal diagonals persist at every rotation angle `θ`. -/
 theorem HasEqualDiagonals.dist_eq_at {T : CyclicTable} (h : HasEqualDiagonals T)
@@ -564,9 +562,9 @@ theorem HasEqualDiagonals.dist_eq_at {T : CyclicTable} (h : HasEqualDiagonals T)
   rw [hdist .A .C, hdist .B .D]
   exact h
 
-/-- Assumption 3.2 (`§3.1`, `wobbly28.tex`, lines 410–412): there exists a rotation of finite
-additive order in `ℝ / 2πℤ` bringing the diagonal chord `{A, C}` onto `{B, D}` in either cyclic
-orientation (`A ↦ B, C ↦ D` or `A ↦ D, C ↦ B`). -/
+/-- Assumption 3.2 (`§3.1`, `wobbly28.tex`, lines 410–412): there exists a
+rotation of finite additive order in `ℝ / 2πℤ` bringing the diagonal chord `{A, C}` onto `{B, D}`
+in either cyclic orientation (`A ↦ B, C ↦ D` or `A ↦ D, C ↦ B`). -/
 def HasRationalDiagonalRotation (T : CyclicTable) : Prop :=
   ∃ ψ : AddCircle (2 * Real.pi), IsOfFinAddOrder ψ ∧
     ((T.initAngle .A + ψ = T.initAngle .B ∧ T.initAngle .C + ψ = T.initAngle .D) ∨
@@ -577,11 +575,11 @@ theorem hasRationalDiagonalRotation_def (T : CyclicTable) :
     HasRationalDiagonalRotation T =
       (∃ ψ : AddCircle (2 * Real.pi), IsOfFinAddOrder ψ ∧
         ((T.initAngle .A + ψ = T.initAngle .B ∧ T.initAngle .C + ψ = T.initAngle .D) ∨
-         (T.initAngle .A + ψ = T.initAngle .D ∧ T.initAngle .C + ψ = T.initAngle .B))) := by
-  rw [HasRationalDiagonalRotation]
+         (T.initAngle .A + ψ = T.initAngle .D ∧ T.initAngle .C + ψ = T.initAngle .B))) := by rfl
 
-/-- Assumption 3.3 (`§3.1`, `wobbly28.tex`, lines 413–415): the rotations bringing one end of each
-diagonal onto its opposite end have finite additive order in `ℝ / 2πℤ`. -/
+/-- Assumption 3.3 (`§3.1`, `wobbly28.tex`, lines 413–415): the rotations
+bringing one end of each diagonal onto its opposite end have finite additive order in
+`ℝ / 2πℤ`. -/
 def HasRationalDiagonalEndRotation (T : CyclicTable) : Prop :=
   IsOfFinAddOrder (T.initAngle .C - T.initAngle .A) ∧
     IsOfFinAddOrder (T.initAngle .D - T.initAngle .B)
@@ -590,8 +588,7 @@ def HasRationalDiagonalEndRotation (T : CyclicTable) : Prop :=
 theorem hasRationalDiagonalEndRotation_def (T : CyclicTable) :
     HasRationalDiagonalEndRotation T =
       (IsOfFinAddOrder (T.initAngle .C - T.initAngle .A) ∧
-        IsOfFinAddOrder (T.initAngle .D - T.initAngle .B)) := by
-  rw [HasRationalDiagonalEndRotation]
+        IsOfFinAddOrder (T.initAngle .D - T.initAngle .B)) := by rfl
 
 /-- Under `HasRationalDiagonalRotation T` (Assumption 3.2) and
 `HasRationalDiagonalEndRotation T` (Assumption 3.3), each of `θ_B`, `θ_C`, `θ_D` has finite
@@ -778,7 +775,7 @@ theorem hexagonSymmetricTrapezoid_rational_rotations :
 
 /-- Explicit diagonal intersection `(τ = 1/3, μ = 2/3)` at `(0, √3 / 3)` for
 `hexagonSymmetricTrapezoid`. -/
-noncomputable def hexagonSymmetricTrapezoid_diagonalIntersection :
+noncomputable def hexagonSymmetricTrapezoidDiagonalIntersection :
     DiagonalIntersection hexagonSymmetricTrapezoid where
   τ := 1 / 3
   hτ := ⟨by norm_num, by norm_num⟩
@@ -791,17 +788,17 @@ noncomputable def hexagonSymmetricTrapezoid_diagonalIntersection :
 
 /-- The diagonal intersection point of `hexagonSymmetricTrapezoid` is `(0, √3 / 3)`. -/
 theorem hexagonSymmetricTrapezoid_diagonalIntersection_point :
-    hexagonSymmetricTrapezoid_diagonalIntersection.τ •
+    hexagonSymmetricTrapezoidDiagonalIntersection.τ •
         hexagonSymmetricTrapezoid.footPos .A 0 +
-      (1 - hexagonSymmetricTrapezoid_diagonalIntersection.τ) •
+      (1 - hexagonSymmetricTrapezoidDiagonalIntersection.τ) •
         hexagonSymmetricTrapezoid.footPos .C 0 =
       WithLp.toLp 2 ![0, Real.sqrt 3 / 3] := by
   obtain ⟨hA, _, hC, _⟩ := hexagonSymmetricTrapezoid_footPos_eq
-  simp only [hexagonSymmetricTrapezoid_diagonalIntersection, hA, hC]
+  simp only [hexagonSymmetricTrapezoidDiagonalIntersection, hA, hC]
   ext i; fin_cases i <;> simp <;> ring
 
 /-- A planar rectangle table with side lengths `a > 0` and `b > 0`, inscribed in a circle of
-radius `√(a² + b²) / 2` centered at `0` (`§3.2`). -/
+radius `√(a² + b²) / 2` centered at `0` (`§3.1`, `wobbly28.tex`, line 417). -/
 noncomputable def planarRectangleTable (a b : ℝ) (ha : 0 < a) (hb : 0 < b) : CyclicTable where
   center := 0
   radius := Real.sqrt (a ^ 2 + b ^ 2) / 2
@@ -813,8 +810,9 @@ noncomputable def planarRectangleTable (a b : ℝ) (ha : 0 < a) (hb : 0 < b) : C
     | .D => ((Real.pi + 2 * Real.arctan (b / a) : ℝ) : AddCircle (2 * Real.pi))
   initAngle_A := rfl
 
-/-- A planar rectangle table automatically satisfies `HasEqualDiagonals` (`ass-len`) and
-`HasRationalDiagonalEndRotation` (`ass-rot`, with half-turn `π` of order `2`) (`§3.2`). -/
+/-- A planar rectangle table automatically satisfies `HasEqualDiagonals` (Equation (3.1)) and
+`HasRationalDiagonalEndRotation` (Assumption 3.3, with half-turn `π` of order `2`) (`§3.1`,
+`wobbly28.tex`, line 417). -/
 theorem planarRectangleTable_assumptions (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
     HasEqualDiagonals (planarRectangleTable a b ha hb) ∧
       HasRationalDiagonalEndRotation (planarRectangleTable a b ha hb) := by
@@ -882,7 +880,8 @@ private theorem gauss34Pow_mod_five (n : ℕ) :
   | succ n ih => simp only [gauss34Pow]; omega
 
 /-- For side lengths `a = 2` and `b = 1`, the diagonal-rotation angle `2 arctan(1/2)` is not of
-finite additive order, so `HasRationalDiagonalRotation` (`ass-rot2`) fails (`§3.2`, line 464). -/
+finite additive order, so `HasRationalDiagonalRotation` (Assumption 3.2) fails (`§3.1`,
+`wobbly28.tex`, lines 410–418). -/
 theorem not_isOfFinAddOrder_planarRectangleTable_two_one :
     ¬ IsOfFinAddOrder
       ((planarRectangleTable 2 1 (by norm_num) (by norm_num)).initAngle .B) := by

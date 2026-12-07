@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sebastian Pardo G. and Gabriel A. Silva,
    "A category theory approach using preradicals to model information flows in networks",
-   arXiv:2012.02886 (v1), https://arxiv.org/abs/2012.02886. Original paper copyright (c) 2020
+   arXiv:2012.02886 (v2), https://arxiv.org/abs/2012.02886. Original paper copyright (c) 2020
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4
@@ -15,7 +15,7 @@ public import Papers.arxiv_2012_02886.Preradicals
 /-!
 # Multi-Source Multi-Sink Persistence, Corollary 4.4, and $\omega$ Indirect Information
 
-Formalization of Section 4 (lines 343–427) of Pardo G. and Silva (`arXiv:2012.02886v1`,
+Formalization of Section 4 (lines 343–427) of Pardo G. and Silva (`arXiv:2012.02886v2`,
 `main.tex`) under standard Lean axioms:
 1. **Cone/cocone factorization** (lines 343–368): `cone_factorizes_through_source`,
    `cone_source_factorizations_eq`, `cocone_factorizes_through_sink`,
@@ -36,7 +36,7 @@ Formalization of Section 4 (lines 343–427) of Pardo G. and Silva (`arXiv:2012.
    `extendedDiagram_omega_comm`, `extendedDiagram_omega_limNode_eq`.
 
 ## Formalization notes
-- **Corollary 4.4 boundary erratum (`arXiv:2012.02886v1`, lines 411–418)**: Corollary 4.4 allows
+- **Corollary 4.4 boundary erratum (`arXiv:2012.02886v2`, lines 411–418)**: Corollary 4.4 allows
   $l = 0$ ($T = \emptyset$), where restricted $\alpha$ is $\bot$
   (`sourceSubset_diagramAlphaRestricted_empty`), yet a 2-source 2-sink hourglass over $\mathbb{Q}$
   (`exists_multiSource_empty_subset_ne_persistence`) has $P(M) \neq \bot$; nonempty subsets

@@ -1,8 +1,8 @@
 module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Rui Xiong, "Schur Polynomials through Lindström Gessel Viennot Lemma", arXiv:2003.09215 (v1),
-https://arxiv.org/abs/2003.09215v1. Original paper copyright (c) 2020 Rui Xiong, licensed under
+Rui Xiong, "Schur Polynomials through Lindström Gessel Viennot Lemma", arXiv:2003.09215 (v2),
+https://arxiv.org/abs/2003.09215v2. Original paper copyright (c) 2020 Rui Xiong, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
 and proofs translated and formalized in Lean 4; no endorsement by the original author is
@@ -20,7 +20,7 @@ import TauCeti.GroupTheory.Perm.Inversion
 
 Formalization of the `(n + m) × (n + m)` matrix `(*)` in Section 5 (*Dual Cauchy identity*,
 lines 290–297) of Rui Xiong, *Schur Polynomials through Lindström Gessel Viennot Lemma*
-(`arXiv:2003.09215v1`, `SchurPolynomialsThroughLGVLemma.tex`),
+(`arXiv:2003.09215v2`, `SchurPolynomialsThroughLGVLemma.tex`),
 identifying the cutoff LGV matrix on `dualCauchyCutoffDigraph n m` with `(dualCauchyStarMatrix)ᵀ`
 and evaluating `(-1)^(m * n) * det(dualCauchyStarMatrix x y)`.
 
@@ -35,7 +35,7 @@ and evaluating `(-1)^(m * n) * det(dualCauchyStarMatrix x y)`.
 
 ## Formalization Notes
 
-* In `SchurPolynomialsThroughLGVLemma.tex` (`arXiv:2003.09215v1`),
+* In `SchurPolynomialsThroughLGVLemma.tex` (`arXiv:2003.09215v2`),
   line 293 writes `(-y_n)^{m+n-1}` instead of `(-y_1)^{m+n-1}` in the bottom-right entry of `(*)`,
   and lines 290–296 omit the sign factor `(-1)^{m n}` on `\det(*)`.
 -/
@@ -48,7 +48,7 @@ open Finset
 
 section DualCauchyMatrix
 
-/-- The `(n + m) × (n + m)` matrix `(*)` on lines 290–294 of `arXiv:2003.09215v1`, whose first
+/-- The `(n + m) × (n + m)` matrix `(*)` on lines 290–294 of `arXiv:2003.09215v2`, whose first
 `n` columns are `(x_j^{m + n - 1 - i})_{0 ≤ i < n + m}` and whose last `m` columns are
 `((-y_j)^i)_{0 ≤ i < n + m}`. -/
 @[expose] def dualCauchyStarMatrix {R : Type*} [Ring R] {n m : ℕ} (x : Fin n → R) (y : Fin m → R) :

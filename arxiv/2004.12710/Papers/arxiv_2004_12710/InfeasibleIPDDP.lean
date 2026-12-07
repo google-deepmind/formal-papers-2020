@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andrei Pavlov, Iman Shames, Chris Manzie,
-   "Interior Point Differential Dynamic Programming", arXiv:2004.12710 (v1),
-   https://arxiv.org/abs/2004.12710v1. Original paper copyright (c) 2020 the author(s), licensed
+   "Interior Point Differential Dynamic Programming", arXiv:2004.12710 (v2),
+   https://arxiv.org/abs/2004.12710v2. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -18,14 +18,14 @@ import Mathlib.Analysis.Normed.Field.Basic
 /-!
 # Primal-Dual Infeasible-Interior-Point Differential Dynamic Programming
 
-Formalization of Sections 3.C and 3.D (through Corollary 1, lines 515–625) of `arXiv:2004.12710v1`:
+Formalization of Sections 3.C and 3.D (through Corollary 1, lines 515–625) of `arXiv:2004.12710v2`:
 residuals and dual feasibility, backward pass and Assumption 2
-(`\eqref{infeas:sys}`, `\eqref{infeas:coefficients}`, `\eqref{hatQinfeas}`, ),
-Schur-complement elimination and Hessian symmetry, forward pass (`\eqref{infeas:iter}`),
+(Eq. (17), `ms.tex` lines 554–568, Eq. (18)),
+Schur-complement elimination and Hessian symmetry, forward pass (Eq. (19)),
 Lemma 2, and Corollary 1. Source discrepancies: None.
 -/
 
-@[expose] public section
+public section
 
 open Matrix Finset Filter Set
 open scoped BigOperators Topology ContDiff
@@ -38,6 +38,7 @@ variable {n m l N : ℕ}
 /-! ### 1. Infeasible Residuals and Dual Feasibility -/
 
 /-- Primal constraint-slack residual $r_t^p := c(x_t, u_t) + y_t \in \mathbb{R}^l$. -/
+@[expose]
 def primalResidual (P : OptimalControlProblem n m l N) (x : Fin n → ℝ) (u : Fin m → ℝ)
     (y : Fin l → ℝ) : Fin l → ℝ := P.c x u + y
 theorem primalResidual_def (P : OptimalControlProblem n m l N) (x u y) :
@@ -46,6 +47,7 @@ theorem primalResidual_def (P : OptimalControlProblem n m l N) (x u y) :
     P.primalResidual x u y i = P.c x u i + y i := rfl
 
 /-- Dual complementarity residual $r_t^d := S_t y_t - \bm{\mu} \in \mathbb{R}^l$. -/
+@[expose]
 def dualResidual (μ : ℝ) (s y : Fin l → ℝ) : Fin l → ℝ := diagMat s *ᵥ y - perturbationVec l μ
 theorem dualResidual_def (μ : ℝ) (s y : Fin l → ℝ) :
     dualResidual μ s y = diagMat s *ᵥ y - perturbationVec l μ := rfl
@@ -53,6 +55,7 @@ theorem dualResidual_def (μ : ℝ) (s y : Fin l → ℝ) :
     dualResidual μ s y i = s i * y i - μ := by simp [dualResidual_def]
 
 /-- Eliminated residual $\hat r_t := S_t r_t^p - r_t^d \in \mathbb{R}^l$. -/
+@[expose]
 def infeasElimResidual (s rp rd : Fin l → ℝ) : Fin l → ℝ := diagMat s *ᵥ rp - rd
 theorem infeasElimResidual_def (s rp rd : Fin l → ℝ) :
     infeasElimResidual s rp rd = diagMat s *ᵥ rp - rd := rfl
@@ -67,6 +70,7 @@ theorem infeasElimResidual_eq_compResidual (P : OptimalControlProblem n m l N) (
     compResidual_apply]; ring
 
 /-- Definition 2: $s_t \ge 0$, $y_t \ge 0$, and $x_{t+1} = f(x_t, u_t)$. -/
+@[expose]
 def IsDualFeasible (P : OptimalControlProblem n m l N) (w : InfeasTuple n m l N) : Prop :=
   (∀ t : Fin N, 0 ≤ w.s t) ∧ (∀ t : Fin N, 0 ≤ w.y t) ∧ P.IsDynamicallyFeasible w.x w.u
 theorem isDualFeasible_def (P : OptimalControlProblem n m l N) (w) : P.IsDualFeasible w =
@@ -75,7 +79,8 @@ theorem isDualFeasible_def (P : OptimalControlProblem n m l N) (w) : P.IsDualFea
     P.IsDualFeasible w ↔
       (∀ t, 0 ≤ w.s t) ∧ (∀ t, 0 ≤ w.y t) ∧ P.IsDynamicallyFeasible w.x w.u := Iff.rfl
 
-/-- Definition 2 (, strict): $s_t > 0$, $y_t > 0$, $x_{t+1} = f(x_t, u_t)$. -/
+/-- Definition 2 (strict): $s_t > 0$, $y_t > 0$, $x_{t+1} = f(x_t, u_t)$. -/
+@[expose]
 def IsStrictDualFeasible (P : OptimalControlProblem n m l N) (w : InfeasTuple n m l N) : Prop :=
   (∀ t : Fin N, VecLT 0 (w.s t)) ∧ (∀ t : Fin N, VecLT 0 (w.y t)) ∧
     P.IsDynamicallyFeasible w.x w.u
@@ -101,9 +106,10 @@ theorem isPrimalDualFeasible_of_primalResidual_zero {P : OptimalControlProblem n
     rw [primalResidual_apply, Pi.zero_apply] at hsum; change P.c _ _ i ≤ 0; linarith,
     hw.1, hw.2.2⟩
 
-/-! ### 2. Infeasible Backward Pass (`\eqref{infeas:sys}`, `\eqref{hatQinfeas}`) -/
+/-! ### 2. Infeasible Backward Pass (Eq. (17), Eq. (18)) -/
 
-/-- Stage $Q$-model `\eqref{dQ}` computed at $(x, u, s)$ from $(V_x', V_{xx}')$. -/
+/-- Stage $Q$-model Eq. (5) computed at $(x, u, s)$ from $(V_x', V_{xx}')$. -/
+@[expose]
 noncomputable def infeasStageQModel (P : OptimalControlProblem n m l N) (x : Fin n → ℝ)
     (u : Fin m → ℝ) (s : Fin l → ℝ) (Vx' : Fin n → ℝ) (Vxx' : Matrix (Fin n) (Fin n) ℝ) :
     StageQModel n m l where
@@ -117,30 +123,35 @@ noncomputable def infeasStageQModel (P : OptimalControlProblem n m l N) (x : Fin
   Qxu := P.stageLagrangianXU x u s + (jacobianX P.f x u)ᵀ * Vxx' * jacobianU P.f x u +
     tensorContract Vx' (tensorXU P.f x u)
 
-/-- Condensed $Q$-coefficients `\eqref{hatQinfeas}` built from $Q$, $(s, y)$, and $\hat r$. -/
+/-- Condensed $Q$-coefficients Eq. (18) built from $Q$, $(s, y)$, and $\hat r$. -/
+@[expose]
 noncomputable def infeasHatQOfQ (Q : StageQModel n m l) (s y rhat : Fin l → ℝ) : InfeasHatQ n m :=
   let Yinv := (diagMat y)⁻¹; let S := diagMat s
   { hatQx := Q.Qx + (Q.Qxs * Yinv) *ᵥ rhat, hatQu := Q.Qu + (Q.Qus * Yinv) *ᵥ rhat
     hatQxx := Q.Qxx + Q.Qxs * Yinv * S * Q.Qsx, hatQxu := Q.Qxu + Q.Qxs * Yinv * S * Q.Qsu
     hatQuu := Q.Quu + Q.Qus * Yinv * S * Q.Qsu }
 
-/-- Infeasible-IPDDP $3 \times 3$ block matrix from `\eqref{infeas:sys}`. -/
+/-- Infeasible-IPDDP $3 \times 3$ block matrix from Eq. (17). -/
+@[expose]
 def infeasSystemMatrix (Q : StageQModel n m l) (s y : Fin l → ℝ) :
     Matrix (Fin m ⊕ (Fin l ⊕ Fin l)) (Fin m ⊕ (Fin l ⊕ Fin l)) ℝ :=
   Matrix.fromBlocks Q.Quu (Matrix.fromCols Q.Qus 0)
     (Matrix.fromRows Q.Qsu 0) (Matrix.fromBlocks 0 1 (diagMat y) (diagMat s))
 
 /-- Reduced $2 \times 2$ block matrix $[Q_{uu}^t, Q_{us}^t; S_t Q_{su}^t, -Y_t]$. -/
+@[expose]
 def infeasReducedMatrix (Q : StageQModel n m l) (s y : Fin l → ℝ) :
     Matrix (Fin m ⊕ Fin l) (Fin m ⊕ Fin l) ℝ :=
   Matrix.fromBlocks Q.Quu Q.Qus (diagMat s * Q.Qsu) (-diagMat y)
 
 /-- Inverse KKT operator $P_t = (\mathrm{infeasSystemMatrix}\,Q\,s\,y)^{-1}$. -/
+@[expose]
 noncomputable def infeasInvOperator (Q : StageQModel n m l) (s y : Fin l → ℝ) :
     Matrix (Fin m ⊕ (Fin l ⊕ Fin l)) (Fin m ⊕ (Fin l ⊕ Fin l)) ℝ := (infeasSystemMatrix Q s y)⁻¹
 
 /-- Backward gains $(\alpha_t, \beta_t, \eta_t, \theta_t, \chi_t, \zeta_t)$ solving
-`\eqref{infeas:coefficients}`. -/
+`ms.tex` lines 554–568. -/
+@[expose]
 noncomputable def infeasCoeffsOfQ (Q : StageQModel n m l) (s y rp rd : Fin l → ℝ) :
     InfeasBackwardCoeffs n m l :=
   let P := infeasInvOperator Q s y; let v := -(P *ᵥ Sum.elim Q.Qu (Sum.elim rp rd))
@@ -150,6 +161,7 @@ noncomputable def infeasCoeffsOfQ (Q : StageQModel n m l) (s y rp rd : Fin l →
     chi := fun a ↦ v (.inr (.inr a)), zeta := Matrix.of fun a i ↦ M (.inr (.inr a)) i }
 
 /-- One backward-pass step $(V_x^{t+1}, V_{xx}^{t+1}) \mapsto (V_x^t, V_{xx}^t)$. -/
+@[expose]
 noncomputable def infeasValueStep (P : OptimalControlProblem n m l N) (μ : ℝ) (x : Fin n → ℝ)
     (u : Fin m → ℝ) (s y : Fin l → ℝ) (Vnext : ValueModel n) : ValueModel n :=
   let Q := P.infeasStageQModel x u s Vnext.1 Vnext.2
@@ -158,6 +170,7 @@ noncomputable def infeasValueStep (P : OptimalControlProblem n m l N) (μ : ℝ)
   (H.hatQx + H.hatQxu *ᵥ C.alpha, H.hatQxx + H.hatQxu * C.beta)
 
 /-- Backward value-function recursion $V^t(w) = (V_x^t, V_{xx}^t)$ across $t = N, \ldots, 0$. -/
+@[expose]
 noncomputable def infeasValueModel (P : OptimalControlProblem n m l N) (μ : ℝ)
     (w : InfeasTuple n m l N) : Fin (N + 1) → ValueModel n :=
   finBackwardRec (gradVec P.p (w.x (Fin.last N)), hessianMat P.p (w.x (Fin.last N)))
@@ -170,28 +183,33 @@ noncomputable def infeasValueModel (P : OptimalControlProblem n m l N) (μ : ℝ
       (w.y t) (P.infeasValueModel μ w t.succ) := finBackwardRec_castSucc _ _ t
 
 /-- Stage $Q$-model at step $t \in \{0, \ldots, N-1\}$ along $w$. -/
+@[expose]
 noncomputable def infeasQ (P : OptimalControlProblem n m l N) (μ : ℝ) (w : InfeasTuple n m l N)
     (t : Fin N) : StageQModel n m l := P.infeasStageQModel (w.x t.castSucc) (w.u t) (w.s t)
   (P.infeasValueModel μ w t.succ).1 (P.infeasValueModel μ w t.succ).2
 
-/-- Condensed $\hat Q^t$ along $w$ (`\eqref{hatQinfeas}`). -/
+/-- Condensed $\hat Q^t$ along $w$ (Eq. (18)). -/
+@[expose]
 noncomputable def infeasHatQ (P : OptimalControlProblem n m l N) (μ : ℝ) (w : InfeasTuple n m l N)
     (t : Fin N) : InfeasHatQ n m := infeasHatQOfQ (P.infeasQ μ w t) (w.s t) (w.y t)
   (infeasElimResidual (w.s t) (P.primalResidual (w.x t.castSucc) (w.u t) (w.y t))
     (dualResidual μ (w.s t) (w.y t)))
 
 /-- KKT inverse operator $P_t(w)$ from Lemma 2. -/
+@[expose]
 noncomputable def infeasOperator (P : OptimalControlProblem n m l N) (μ : ℝ)
     (w : InfeasTuple n m l N) (t : Fin N) :
     Matrix (Fin m ⊕ (Fin l ⊕ Fin l)) (Fin m ⊕ (Fin l ⊕ Fin l)) ℝ :=
   infeasInvOperator (P.infeasQ μ w t) (w.s t) (w.y t)
 
 /-- Backward feedback gains $(\alpha_t, \beta_t, \eta_t, \theta_t, \chi_t, \zeta_t)$ along $w$. -/
+@[expose]
 noncomputable def infeasCoeffs (P : OptimalControlProblem n m l N) (μ : ℝ) (w : InfeasTuple n m l N)
     (t : Fin N) : InfeasBackwardCoeffs n m l := infeasCoeffsOfQ (P.infeasQ μ w t) (w.s t) (w.y t)
   (P.primalResidual (w.x t.castSucc) (w.u t) (w.y t)) (dualResidual μ (w.s t) (w.y t))
 
-/-- Assumption 2 ( for Infeasible-IPDDP): $\hat Q_{uu}^t \succ 0$ for all $t$. -/
+/-- Assumption 2 (for Infeasible-IPDDP): $\hat Q_{uu}^t \succ 0$ for all $t$. -/
+@[expose]
 def SatisfiesAssumption2Infeas (P : OptimalControlProblem n m l N) (μ : ℝ)
     (w : InfeasTuple n m l N) : Prop := ∀ t : Fin N, (P.infeasHatQ μ w t).hatQuu.PosDef
 theorem satisfiesAssumption2Infeas_def (P : OptimalControlProblem n m l N) (μ w) :
@@ -284,7 +302,7 @@ private lemma infeasSystemMatrix_mul_fromRows (Q : StageQModel n m l) (s y : Fin
   ext (_ | (_ | _)) _ <;>
     simp [infeasSystemMatrix, Matrix.mul_apply, Fintype.sum_sum_type, Matrix.one_apply]
 
-/-- Equivalence between `\eqref{infeas:sys}` and the reduced $2 \times 2$ system after eliminating
+/-- Equivalence between Eq. (17) and the reduced $2 \times 2$ system after eliminating
 $\delta y = -r_t^p - Q_{su}\delta u - Q_{sx}\delta x$. -/
 theorem infeasSystemMatrix_mulVec_iff_reduced (Q : StageQModel n m l) (s y rp rd dx du ds dy) :
     infeasSystemMatrix Q s y *ᵥ Sum.elim du (Sum.elim ds dy) = -Sum.elim Q.Qu (Sum.elim rp rd) -
@@ -338,7 +356,7 @@ private lemma infeasCoeffsOfQ_mat_rows (Q : StageQModel n m l) (s y rp rd : Fin 
   rw [infeasSystemMatrix_mul_fromRows, Matrix.fromRows_neg, Matrix.fromRows_neg, neg_zero,
     Matrix.fromRows_ext_iff, Matrix.fromRows_ext_iff] at h; exact h
 
-/-- The backward-pass gains solve `\eqref{infeas:sys}` for every state perturbation $\delta x$.
+/-- The backward-pass gains solve Eq. (17) for every state perturbation $\delta x$.
 -/
 theorem infeasSystemMatrix_mulVec_coeffs (Q : StageQModel n m l) (s y rp rd : Fin l → ℝ)
     (hunit : IsUnit (infeasSystemMatrix Q s y)) (dx : Fin n → ℝ) :
@@ -484,19 +502,23 @@ theorem infeasValueModel_snd_isSymm (P : OptimalControlProblem n m l N) (μ : �
 
 end InfeasibleAlgebra
 
-/-! ### 4. Infeasible Forward Pass and Stationarity Map (`\eqref{infeas:iter}`) -/
+/-! ### 4. Infeasible Forward Pass and Stationarity Map (Eq. (19)) -/
 
 /-- Control update $\phi_t(x, \gamma) = u_t + \gamma \alpha_t + \beta_t (x - x_t)$. -/
+@[expose]
 def infeasControlPolicy (x_t : Fin n → ℝ) (u_t : Fin m → ℝ) (C : InfeasBackwardCoeffs n m l)
     (γ : ℝ) (x : Fin n → ℝ) : Fin m → ℝ := u_t + γ • C.alpha + C.beta *ᵥ (x - x_t)
 /-- Dual update $\psi_t(x, \gamma) = s_t + \gamma \eta_t + \theta_t (x - x_t)$. -/
+@[expose]
 def infeasDualPolicy (x_t : Fin n → ℝ) (s_t : Fin l → ℝ) (C : InfeasBackwardCoeffs n m l)
     (γ : ℝ) (x : Fin n → ℝ) : Fin l → ℝ := s_t + γ • C.eta + C.theta *ᵥ (x - x_t)
 /-- Slack update $\xi_t(x, \gamma) = y_t + \gamma \chi_t + \zeta_t (x - x_t)$. -/
+@[expose]
 def infeasSlackPolicy (x_t : Fin n → ℝ) (y_t : Fin l → ℝ) (C : InfeasBackwardCoeffs n m l)
     (γ : ℝ) (x : Fin n → ℝ) : Fin l → ℝ := y_t + γ • C.chi + C.zeta *ᵥ (x - x_t)
 
-/-- Forward-pass state rollout `\eqref{infeas:iter}` with step length $\gamma$. -/
+/-- Forward-pass state rollout Eq. (19) with step length $\gamma$. -/
+@[expose]
 noncomputable def infeasForwardStatesWithStep (P : OptimalControlProblem n m l N) (μ : ℝ)
     (w : InfeasTuple n m l N) (γ : ℝ) : Fin (N + 1) → Fin n → ℝ :=
   finForwardRec (w.x 0) fun t xplus ↦
@@ -510,6 +532,7 @@ noncomputable def infeasForwardStatesWithStep (P : OptimalControlProblem n m l N
   finForwardRec_succ _ _ t
 
 /-- Full Infeasible-IPDDP forward pass with step length $\gamma$. -/
+@[expose]
 noncomputable def infeasForwardPassWithStep (P : OptimalControlProblem n m l N) (μ : ℝ)
     (w : InfeasTuple n m l N) (γ : ℝ) : InfeasTuple n m l N :=
   let xp := P.infeasForwardStatesWithStep μ w γ; let C := fun t ↦ P.infeasCoeffs μ w t
@@ -517,11 +540,12 @@ noncomputable def infeasForwardPassWithStep (P : OptimalControlProblem n m l N) 
     fun t ↦ infeasDualPolicy (w.x t.castSucc) (w.s t) (C t) γ (xp t.castSucc),
     fun t ↦ infeasSlackPolicy (w.x t.castSucc) (w.y t) (C t) γ (xp t.castSucc))
 
-/-- Undamped ($\gamma = 1$) Infeasible-IPDDP forward pass `\eqref{infeas:iter}`. -/
+/-- Undamped ($\gamma = 1$) Infeasible-IPDDP forward pass Eq. (19). -/
+@[expose]
 noncomputable def infeasForwardPass (P : OptimalControlProblem n m l N) (μ : ℝ)
     (w : InfeasTuple n m l N) : InfeasTuple n m l N := P.infeasForwardPassWithStep μ w 1
 
-/-- Exact forward-pass equations `\eqref{infeas:iter}` at $\gamma = 1$. -/
+/-- Exact forward-pass equations Eq. (19) at $\gamma = 1$. -/
 theorem infeasForwardPass_eq (P : OptimalControlProblem n m l N) (μ w) :
     let wp := P.infeasForwardPass μ w; wp.x 0 = w.x 0 ∧
       (∀ t, wp.u t = infeasControlPolicy (w.x t.castSucc) (w.u t)
@@ -534,6 +558,7 @@ theorem infeasForwardPass_eq (P : OptimalControlProblem n m l N) (μ w) :
     fun t ↦ P.infeasForwardStatesWithStep_succ μ w 1 t⟩
 
 /-- Infeasible stationarity map $F(w, \mu) = (Q_u^0, \ldots, r_0^p, \ldots, r_0^d, \ldots)$. -/
+@[expose]
 noncomputable def infeasStationarityMap (P : OptimalControlProblem n m l N) (μ : ℝ)
     (w : InfeasTuple n m l N) : (Fin N → Fin m → ℝ) × (Fin N → Fin l → ℝ) × (Fin N → Fin l → ℝ) :=
   (fun t ↦ (P.infeasQ μ w t).Qu, fun t ↦ P.primalResidual (w.x t.castSucc) (w.u t) (w.y t),
@@ -722,7 +747,7 @@ theorem infeasValueModel_fst_eq_Qx_of_stationarity {P : OptimalControlProblem n 
     add_zero]; simp [infeasHatQOfQ, infeasElimResidual_def, hrp t, hrd t]
 
 /-- **Corollary 1**: Let $w = (\bm{x}, \bm{u}, \bm{s}, \bm{y})$ be dual feasible. If
-$F(w, \mu) = 0$, then setting $\lambda_t = V_x^t$ yields a perturbed KKT point `\eqref{KKT}` at
+$F(w, \mu) = 0$, then setting $\lambda_t = V_x^t$ yields a perturbed KKT point Eq. (2) at
 initial state $w.x_0$. -/
 theorem infeasible_stationary_isPerturbedKKT (P : OptimalControlProblem n m l N) (μ : ℝ)
     {w : InfeasTuple n m l N} (hw : P.IsDualFeasible w)

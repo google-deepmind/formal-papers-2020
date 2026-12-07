@@ -1,5 +1,7 @@
 # The SDP Value for Random Two-Eigenvalue CSPs
 
+> This formalization is of the published version of the paper (DOI `10.4230/LIPIcs.STACS.2020.50`) — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then, e.g. in a subsequent revision or extended publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *The SDP Value for Random Two-Eigenvalue CSPs* by Sidhanth Mohanty, Ryan O'Donnell, and Pedro Paredes (LIPIcs STACS 2020, Vol. 154, pp. 50:1–50:48, DOI: https://doi.org/10.4230/LIPIcs.STACS.2020.50).
 
 All results are proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and zero external `megatheorem` axioms, inside `namespace Papers.lipics_stacs_2020_50` and exported via `Papers/lipics_stacs_2020_50.lean`.

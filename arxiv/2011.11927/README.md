@@ -1,5 +1,7 @@
 # Acceleration of Cooperative Least Mean Square via Chebyshev Periodical Successive Over-Relaxation
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Tadashi Wadayama and Satoshi Takabe, *"Acceleration of Cooperative Least Mean Square via Chebyshev Periodical Successive Over-Relaxation"*, `arXiv:2011.11927v1`.
 
 ## Formalization Notes

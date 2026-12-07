@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2006.00620"
-  description: "Lean 4 formalization of \"Euler sums of generalized harmonic numbers and connected extensions\" (arXiv:2006.00620v2)."
+  description: "Lean 4 formalization of \"Euler sums of generalized harmonic numbers and connected extensions\" (arXiv:2006.00620v3)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -26,7 +26,7 @@ sources:
     url: "https://arxiv.org/abs/2006.00620"
     source_category: "arxiv"
     arxiv: "2006.00620"
-    arxiv_version: "v2"
+    arxiv_version: "v3"
     submitted_date: "2020-05-31"
     updated_date: "2021-03-17"
 

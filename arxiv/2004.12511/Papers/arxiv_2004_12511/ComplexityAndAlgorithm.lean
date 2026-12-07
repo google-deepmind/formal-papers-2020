@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohammad Motamed, "Hierarchical Low-Rank
-   Approximation of Regularized Wasserstein Distance", arXiv:2004.12511 (v1),
+   Approximation of Regularized Wasserstein Distance", arXiv:2004.12511 (v2),
    https://arxiv.org/abs/2004.12511. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ and near-linear complexity bounds), Section 3.3 (Algorithm 1 for hierarchical lo
 divergence computation and its exactness), Section 4 (the three-pulse signal model and
 sign-splitting Wasserstein and Sinkhorn loss functions), and a joint intended-domain 2D quadratic
 non-vacuity witness for Mohammad Motamed, *Hierarchical Low-Rank Approximation of Regularized
-Wasserstein Distance* (`arXiv:2004.12511v1`), all under standard Lean axioms.
+Wasserstein Distance* (`arXiv:2004.12511v2`), all under standard Lean axioms.
 
 ## Main declarations
 

@@ -3,8 +3,8 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Md. Shariful Islam, Md. Robiul Islam, Md.
    Shorif Hossan, Md. Hasan Kibria, "Binomial Coefficients in a Row of Pascal's Triangle from
-   Extension of Power of Eleven: Newton's Unfinished Work", arXiv:2005.14490 (v1),
-   https://arxiv.org/abs/2005.14490v1. Original paper copyright (c) 2020 the author(s), licensed
+   Extension of Power of Eleven: Newton's Unfinished Work", arXiv:2005.14490 (v4),
+   https://arxiv.org/abs/2005.14490v4. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -27,7 +27,7 @@ import Mathlib.Tactic
 Core definitions, decimal digit-block extraction, and central-binomial logarithmic inequalities
 from Md. Shariful Islam, Md. Robiul Islam, Md. Shorif Hossan, and Md. Hasan Kibria,
 *Binomial Coefficients in a Row of Pascal's Triangle from Extension of Power of Eleven:
-Newton's Unfinished Work* (`arXiv:2005.14490v1`).
+Newton's Unfinished Work* (`arXiv:2005.14490v4`).
 
 ## Main declarations
 

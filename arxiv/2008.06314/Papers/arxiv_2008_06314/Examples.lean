@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hoa T. Bui, Ryan Loxton, Asghar Moeini, "A
-   Note on the Finite Convergence of Alternating Projections", arXiv:2008.06314 (v1),
+   Note on the Finite Convergence of Alternating Projections", arXiv:2008.06314 (v2),
    https://arxiv.org/abs/2008.06314. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 Formalization of Examples 9, 10, 11, and 12 from Section 3 of Hoa T. Bui, Ryan Loxton, and
 Asghar Moeini, *A Note on the Finite Convergence of Alternating Projections*
-(`arXiv:2008.06314v1`, `APM_Hv9.tex:477-592`) on `EuclideanSpace ℝ (Fin 2)`:
+(`arXiv:2008.06314v2`, `APM_Hv9.tex:477-592`) on `EuclideanSpace ℝ (Fin 2)`:
 
 1. **Example 9** (eq. (12), `APM_Hv9.tex:477-532`): `A = {(u, v) | v ≤ 0}` and
    `B = {(u, v) | |u| ≤ v}` intersect at `(0, 0)`, satisfy Condition 1 with

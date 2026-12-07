@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sebastian Pardo G. and Gabriel A. Silva,
    "A category theory approach using preradicals to model information flows in networks",
-   arXiv:2012.02886 (v1), https://arxiv.org/abs/2012.02886. Original paper copyright (c) 2020
+   arXiv:2012.02886 (v2), https://arxiv.org/abs/2012.02886. Original paper copyright (c) 2020
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4
@@ -19,7 +19,7 @@ public import Papers.arxiv_2012_02886.DiagramPreradicals
 
 Formalization of Section 4 (lines 269–341, Propositions 4.1 and 4.2) of Sebastian Pardo G.
 and Gabriel A. Silva, *A category theory approach using preradicals to model information flows in
-networks* (`main.tex`, `arXiv:2012.02886v1`), over standard Lean
+networks* (`main.tex`, `arXiv:2012.02886v2`), over standard Lean
 axioms:
 1. **Finite DAG reachability and single-source/single-sink limits and colimits** (lines 271–284;
    Chambers–Letscher Lemma 3.3): `exists_source_path_of_isAcyclic`, `exists_sink_path_of_isAcyclic`,
@@ -38,7 +38,7 @@ axioms:
    `multidimRankInvariant_eq_diagramAlpha`), and concrete `ℚ` non-vacuity benchmarks.
 
 ## Formalization notes
-- **Standard persistence interval notation (`arXiv:2012.02886v1`, Section 4, line 323)**: Prop.
+- **Standard persistence interval notation (`arXiv:2012.02886v2`, Section 4, line 323)**: Prop.
   4.2(1) writes $\{X_i, \dots, X_p\}$ for the vertex set of $I_{i,p}$ while evaluating
   $H_k(X_{i+p})$ on lines 323, 330, 332 (and Appendix A line 617); `chainInterval n i p` formalizes
   the intended interval $\{j \mid i \le j \le i + p\}$.

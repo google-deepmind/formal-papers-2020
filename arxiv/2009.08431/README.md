@@ -1,5 +1,7 @@
 # Integrals of Functions Containing Parameters (`arXiv:2009.08431v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Robert M. Corless, David J. Jeffrey, and David R. Stoutemyer, *Integrals of functions containing parameters*, *The Mathematical Gazette* 104 (2020), 412–426 (`arXiv:2009.08431v1`).
 
 ## Source & Attribution

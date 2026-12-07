@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ranadip Gangopadhyay, Anjali Shriwastawa,
    Bankteshwar Tiwari, "On equivalence of two non-Riemannian curvatures in warped product
-   Finsler metrics", arXiv:2011.12045, https://arxiv.org/abs/2011.12045. Original paper
+   Finsler metrics", arXiv:2011.12045v1, https://arxiv.org/abs/2011.12045. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -11,7 +11,6 @@ module
    authors is implied. See README.md.
 -/
 
-public import PaperLib.Geometry.Finsler.AlphaBeta
 public import PaperLib.Geometry.Finsler.Cartan
 public import PaperLib.Geometry.Finsler.SCurvature
 
@@ -50,11 +49,11 @@ and first and second velocity derivatives of `ᾱ` and `s`.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2011.12045`):
-  - Equations `\eqref{eqn2}` and `\eqref{eqn1}`: `warpedFinslerOfW`, `warpedFinslerOfPhi`.
-  - Section 2 Lemma (`\eqref{eqn10.0}` and line 116): `warpedU`, `warpedV`, `warpedW`, `warpedX`,
+- `main.tex` (`arXiv:2011.12045v1`):
+  - Equations (1) and (2): `warpedFinslerOfW`, `warpedFinslerOfPhi`.
+  - Lemma 2.1 (Eq. (6) and Eq. (7), line 116): `warpedU`, `warpedV`, `warpedW`, `warpedX`,
     `warpedPhi`, `warpedPsi`.
-  - Equations `\eqref{eqn11}`, `\eqref{eqn11.0}`, and `\eqref{eqn12}`: `fderiv_sq_baseAlpha_single`,
+  - Eq. (14), Eq. (15), and Eq. (16): `fderiv_sq_baseAlpha_single`,
     `fderiv_baseAlpha_single_zero`, `fderiv_baseAlpha_single_succ`,
     `fderiv_warpedRatio_single_zero`, `fderiv_warpedRatio_single_succ`,
     `sum_succ_fderiv_warpedRatio_mul_coord`, `fderiv2_baseAlpha_single_zero`,
@@ -66,12 +65,12 @@ and first and second velocity derivatives of `ᾱ` and `s`.
 - In Section 2, line 116 of `main.tex`, `X = 2 w_s χ_s / (χ Λ)` is the exact Schur-complement
   inverse-metric rank-1 coefficient while `W = 2 / Λ` is a misprint for `W = 2 / χ`; Lean defines
   `warpedW = 2 / Λ` and `warpedX = 2 (w_{ss} - 1) / Λ` so that `W + X = 2 w_{ss} / Λ`.
-- In `\eqref{eqn11.0}` (line 169 of `main.tex`), `s_{v^j} v^j = 0` is stated for `j = 2, ..., n`;
+- In Eq. (15) (line 169 of `main.tex`), `s_{v^j} v^j = 0` is stated for `j = 2, ..., n`;
   the exact radial sum over `j = 2, ..., n` is `∑_{j=2}^n s_{v^j} v^j = -s`.
   See `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set Matrix FinslerGeometry
 open scoped Topology ContDiff RealInnerProductSpace
@@ -85,6 +84,7 @@ section CoordinateSplit
 variable {m : ℕ}
 
 /-- The base interval coordinate `r = x 0` (or radial velocity `v¹ = y 0`) on `ℝ^{m + 1}`. -/
+@[expose]
 def headCoord (x : EuclideanSpace ℝ (Fin (m + 1))) : ℝ := x 0
 
 /-- Definitional formula for `headCoord`. -/
@@ -95,6 +95,7 @@ theorem headCoord_def (x : EuclideanSpace ℝ (Fin (m + 1))) : headCoord x = x 0
 theorem headCoord_apply (x : EuclideanSpace ℝ (Fin (m + 1))) : headCoord x = x 0 := rfl
 
 /-- The fiber projection `x̄ = (x 1, ..., x m) ∈ ℝ^m` on `M = I × M̄`. -/
+@[expose]
 noncomputable def tailVec (x : EuclideanSpace ℝ (Fin (m + 1))) : EuclideanSpace ℝ (Fin m) :=
   WithLp.toLp 2 (fun j : Fin m ↦ x j.succ)
 
@@ -108,6 +109,7 @@ theorem tailVec_apply (x : EuclideanSpace ℝ (Fin (m + 1))) (j : Fin m) :
     tailVec x j = x j.succ := rfl
 
 /-- Recombine a scalar `r : ℝ` and fiber vector `v : ℝ^m` into `(r, v) ∈ ℝ^{m + 1}`. -/
+@[expose]
 noncomputable def joinVec (r : ℝ) (v : EuclideanSpace ℝ (Fin m)) :
     EuclideanSpace ℝ (Fin (m + 1)) :=
   WithLp.toLp 2 (Fin.cases r (fun j ↦ v j))
@@ -163,6 +165,7 @@ theorem tailVec_single_succ (j : Fin m) (c : ℝ) :
   ext k; simp [EuclideanSpace.single]
 
 /-- `tailVec` as a continuous `ℝ`-linear map `ℝ^{m + 1} →L[ℝ] ℝ^m`. -/
+@[expose]
 noncomputable def tailVecCLM : EuclideanSpace ℝ (Fin (m + 1)) →L[ℝ] EuclideanSpace ℝ (Fin m) :=
   LinearMap.toContinuousLinearMap
     { toFun := tailVec
@@ -175,6 +178,7 @@ theorem tailVecCLM_apply (x : EuclideanSpace ℝ (Fin (m + 1))) :
     tailVecCLM x = tailVec x := rfl
 
 /-- `joinVec` as a continuous `ℝ`-linear map `ℝ × ℝ^m →L[ℝ] ℝ^{m + 1}`. -/
+@[expose]
 noncomputable def joinVecCLM :
     (ℝ × EuclideanSpace ℝ (Fin m)) →L[ℝ] EuclideanSpace ℝ (Fin (m + 1)) :=
   LinearMap.toContinuousLinearMap
@@ -194,6 +198,7 @@ section WarpedMetricDefs
 variable {m : ℕ}
 
 /-- The fiber Riemannian norm `ᾱ(x̄, ȳ) = √(ȳᵀ Ā(x̄) ȳ)` on `(M̄, ᾱ)`. -/
+@[expose]
 noncomputable def baseAlpha (Abar : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ)
     (xbar ybar : EuclideanSpace ℝ (Fin m)) : ℝ :=
   riemannianNorm (Abar xbar) ybar
@@ -210,6 +215,7 @@ theorem baseAlpha_apply (Abar : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (F
     baseAlpha Abar xbar ybar = riemannianNorm (Abar xbar) ybar := rfl
 
 /-- The warped ratio `s = v¹ / ᾱ(x̄, v̄)` on `M = I × M̄`. -/
+@[expose]
 noncomputable def warpedRatio (Abar : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ)
     (x y : EuclideanSpace ℝ (Fin (m + 1))) : ℝ :=
   y 0 / baseAlpha Abar (tailVec x) (tailVec y)
@@ -219,9 +225,10 @@ theorem warpedRatio_def (Abar : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (F
     (x y : EuclideanSpace ℝ (Fin (m + 1))) :
     warpedRatio Abar x y = y 0 / baseAlpha Abar (tailVec x) (tailVec y) := rfl
 
-/-- Warped product Finsler metric `F(x, y) = ᾱ(x̄, ȳ) φ(x₀, s)` (`\eqref{eqn1}`), extended
+/-- Warped product Finsler metric `F(x, y) = ᾱ(x̄, ȳ) φ(x₀, s)` (Eq. (2)), extended
 radially along the vertical axis `{y | tailVec y = 0}` by its directional limits
 `y₀ · lim_{s → +∞} φ(x₀, s)/s` (`y₀ ≥ 0`) and `(-y₀) · lim_{s → -∞} φ(x₀, s)/(-s)` (`y₀ < 0`). -/
+@[expose]
 noncomputable def warpedFinslerOfPhi (Abar : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ)
     (phi : ℝ → ℝ → ℝ) (x y : EuclideanSpace ℝ (Fin (m + 1))) : ℝ :=
   if tailVec y = 0 then
@@ -252,8 +259,9 @@ theorem warpedFinslerOfPhi_of_tailVec_ne_zero
       baseAlpha Abar (tailVec x) (tailVec y) * phi (x 0) (warpedRatio Abar x y) := by
   simp only [warpedFinslerOfPhi_def, hy, ↓reduceIte]
 
-/-- Warped product Finsler metric `F(x, y) = ᾱ(x̄, ȳ) √(w(x₀, s))` (`\eqref{eqn2}`), defined as
+/-- Warped product Finsler metric `F(x, y) = ᾱ(x̄, ȳ) √(w(x₀, s))` (Eq. (1)), defined as
 `warpedFinslerOfPhi Abar (fun r s ↦ Real.sqrt (w r s))`. -/
+@[expose]
 noncomputable def warpedFinslerOfW (Abar : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ)
     (w : ℝ → ℝ → ℝ) (x y : EuclideanSpace ℝ (Fin (m + 1))) : ℝ :=
   warpedFinslerOfPhi Abar (fun r s ↦ Real.sqrt (w r s)) x y
@@ -291,11 +299,12 @@ theorem halfSq_warpedFinslerOfW {Abar : EuclideanSpace ℝ (Fin m) → Matrix (F
 
 end WarpedMetricDefs
 
-/-! ### 2. Warped Product Profile Auxiliary Functions (`\eqref{eqn10.0}`–`(116)`) -/
+/-! ### 2. Warped Product Profile Auxiliary Functions (Eq. (6)–(7)) -/
 
 section ProfileAux
 
 /-- `χ(r, s) = 2 w(r, s) - s w_s(r, s)` (Section 2). -/
+@[expose]
 def warpedChi (w ws : ℝ → ℝ → ℝ) (r s : ℝ) : ℝ :=
   2 * w r s - s * ws r s
 
@@ -304,6 +313,7 @@ theorem warpedChi_def (w ws : ℝ → ℝ → ℝ) (r s : ℝ) :
     warpedChi w ws r s = 2 * w r s - s * ws r s := rfl
 
 /-- `χ_s(r, s) = w_s(r, s) - s w_{ss}(r, s)` (Section 2). -/
+@[expose]
 def warpedChiS (ws wss : ℝ → ℝ → ℝ) (r s : ℝ) : ℝ :=
   ws r s - s * wss r s
 
@@ -312,6 +322,7 @@ theorem warpedChiS_def (ws wss : ℝ → ℝ → ℝ) (r s : ℝ) :
     warpedChiS ws wss r s = ws r s - s * wss r s := rfl
 
 /-- `Λ(r, s) = 2 w(r, s) w_{ss}(r, s) - w_s(r, s)²` (Section 2). -/
+@[expose]
 def warpedLambda (w ws wss : ℝ → ℝ → ℝ) (r s : ℝ) : ℝ :=
   2 * w r s * wss r s - (ws r s) ^ 2
 
@@ -320,6 +331,7 @@ theorem warpedLambda_def (w ws wss : ℝ → ℝ → ℝ) (r s : ℝ) :
     warpedLambda w ws wss r s = 2 * w r s * wss r s - (ws r s) ^ 2 := rfl
 
 /-- `U(r, s) = (2 χ - 2 s χ_s) / Λ` (Section 2, line 116). -/
+@[expose]
 noncomputable def warpedU (w ws wss : ℝ → ℝ → ℝ) (r s : ℝ) : ℝ :=
   (2 * warpedChi w ws r s - 2 * s * warpedChiS ws wss r s) / warpedLambda w ws wss r s
 
@@ -329,6 +341,7 @@ theorem warpedU_def (w ws wss : ℝ → ℝ → ℝ) (r s : ℝ) :
       (2 * warpedChi w ws r s - 2 * s * warpedChiS ws wss r s) / warpedLambda w ws wss r s := rfl
 
 /-- `V(r, s) = -2 χ_s / Λ` (Section 2, line 116). -/
+@[expose]
 noncomputable def warpedV (w ws wss : ℝ → ℝ → ℝ) (r s : ℝ) : ℝ :=
   -(2 * warpedChiS ws wss r s) / warpedLambda w ws wss r s
 
@@ -337,6 +350,7 @@ theorem warpedV_def (w ws wss : ℝ → ℝ → ℝ) (r s : ℝ) :
     warpedV w ws wss r s = -(2 * warpedChiS ws wss r s) / warpedLambda w ws wss r s := rfl
 
 /-- `W(r, s) = 2 / Λ` (Section 2, line 116). -/
+@[expose]
 noncomputable def warpedW (w ws wss : ℝ → ℝ → ℝ) (r s : ℝ) : ℝ :=
   2 / warpedLambda w ws wss r s
 
@@ -346,6 +360,7 @@ theorem warpedW_def (w ws wss : ℝ → ℝ → ℝ) (r s : ℝ) :
 
 /-- `X(r, s) = 2 (w_{ss} - 1) / Λ` (so that `warpedW + warpedX = 2 w_{ss} / Λ`, matching
 `2 / χ + 2 w_s χ_s / (χ Λ)` in Section 2, line 116). -/
+@[expose]
 noncomputable def warpedX (w ws wss : ℝ → ℝ → ℝ) (r s : ℝ) : ℝ :=
   2 * (wss r s - 1) / warpedLambda w ws wss r s
 
@@ -359,8 +374,9 @@ theorem warpedW_add_warpedX (w ws wss : ℝ → ℝ → ℝ) (r s : ℝ) :
       2 * wss r s / warpedLambda w ws wss r s := by
   simp only [warpedW_def, warpedX_def]; ring
 
-/-- `Φ(r, s) = (1 / 4) * ((w_r - χ_r) U + s χ_r V)` (`\eqref{eqn10.0}`), where
+/-- `Φ(r, s) = (1 / 4) * ((w_r - χ_r) U + s χ_r V)` (Eq. (6)), where
 `χ_r = 2 w_r - s w_{rs}` so `w_r - χ_r = s w_{rs} - w_r`. -/
+@[expose]
 noncomputable def warpedPhi (w ws wss wr wrs : ℝ → ℝ → ℝ) (r s : ℝ) : ℝ :=
   let chir := 2 * wr r s - s * wrs r s
   (1 / 4 : ℝ) * ((wr r s - chir) * warpedU w ws wss r s +
@@ -373,8 +389,9 @@ theorem warpedPhi_def (w ws wss wr wrs : ℝ → ℝ → ℝ) (r s : ℝ) :
       (1 / 4 : ℝ) * ((wr r s - chir) * warpedU w ws wss r s +
         s * chir * warpedV w ws wss r s) := rfl
 
-/-- `Ψ(r, s) = (1 / 4) * ((w_r - χ_r) V + s χ_r (W + X))` (`\eqref{eqn10.0}`), where
+/-- `Ψ(r, s) = (1 / 4) * ((w_r - χ_r) V + s χ_r (W + X))` (Eq. (6)), where
 `χ_r = 2 w_r - s w_{rs}`. -/
+@[expose]
 noncomputable def warpedPsi (w ws wss wr wrs : ℝ → ℝ → ℝ) (r s : ℝ) : ℝ :=
   let chir := 2 * wr r s - s * wrs r s
   (1 / 4 : ℝ) * ((wr r s - chir) * warpedV w ws wss r s +
@@ -388,7 +405,8 @@ theorem warpedPsi_def (w ws wss wr wrs : ℝ → ℝ → ℝ) (r s : ℝ) :
         s * chir * (warpedW w ws wss r s + warpedX w ws wss r s)) := rfl
 
 /-- Exact vertical spray-divergence profile `Q(r, s) = Φ_s(r, s) + (m + 1) Ψ(r, s) - s Ψ_s(r, s)`
-in dimension `n = m + 1` (correcting `\eqref{eqn15}`). -/
+in dimension `n = m + 1` (correcting Eq. (21)). -/
+@[expose]
 def warpedSprayDivProfile (m : ℕ) (Phis Psi Psis : ℝ → ℝ → ℝ) (r s : ℝ) : ℝ :=
   Phis r s + (m + 1 : ℝ) * Psi r s - s * Psis r s
 
@@ -398,6 +416,7 @@ theorem warpedSprayDivProfile_def (m : ℕ) (Phis Psi Psis : ℝ → ℝ → ℝ
       Phis r s + (m + 1 : ℝ) * Psi r s - s * Psis r s := rfl
 
 /-- First `s`-derivative `Q_s(r, s) = Φ_{ss} + m Ψ_s - s Ψ_{ss}` of `warpedSprayDivProfile`. -/
+@[expose]
 def warpedSprayDivProfileS (m : ℕ) (Phiss Psis Psiss : ℝ → ℝ → ℝ) (r s : ℝ) : ℝ :=
   Phiss r s + (m : ℝ) * Psis r s - s * Psiss r s
 
@@ -408,6 +427,7 @@ theorem warpedSprayDivProfileS_def (m : ℕ) (Phiss Psis Psiss : ℝ → ℝ →
 
 /-- Second `s`-derivative `Q_{ss}(r, s) = Φ_{sss} + (m - 1) Ψ_{ss} - s Ψ_{sss}` of
 `warpedSprayDivProfile`. -/
+@[expose]
 def warpedSprayDivProfileSS (m : ℕ) (Phisss Psiss Psisss : ℝ → ℝ → ℝ) (r s : ℝ) : ℝ :=
   Phisss r s + ((m : ℝ) - 1) * Psiss r s - s * Psisss r s
 
@@ -474,7 +494,7 @@ theorem warpedLambda_sq (phi phis phiss : ℝ → ℝ → ℝ) (r s : ℝ) :
       4 * (phi r s) ^ 3 * phiss r s := by
   simp only [warpedLambda_def]; ring
 
-/-- Transition between `w`-form and `φ`-form of the fundamental determinant (`\eqref{eqn18.5}`). -/
+/-- Transition between `w`-form and `φ`-form of the fundamental determinant (Eq. (3)). -/
 theorem det_prefactor_sq {m : ℕ} (hm : 1 ≤ m) (phi phis phiss : ℝ → ℝ → ℝ) (r s : ℝ) :
     (1 / 2 ^ (m + 1) : ℝ) *
       (warpedChi (fun r' s' ↦ (phi r' s') ^ 2)
@@ -498,8 +518,8 @@ theorem det_prefactor_sq {m : ℕ} (hm : 1 ≤ m) (phi phis phiss : ℝ → ℝ 
 
 end ProfileAux
 
-/-! ### 3. Velocity Derivatives of `ᾱ` and `s` (`\eqref{eqn11}`, `\eqref{eqn11.0}`,
-`\eqref{eqn12}`) -/
+/-! ### 3. Velocity Derivatives of `ᾱ` and `s` (Eq. (14), Eq. (15),
+Eq. (16)) -/
 
 section VelocityDerivatives
 
@@ -556,7 +576,7 @@ private lemma hasFDerivAt_sq_baseAlpha_vel {A : Matrix (Fin m) (Fin m) ℝ} (hA 
   refine h2.congr_fderiv (ContinuousLinearMap.ext fun v ↦ ?_)
   simp [quadBilin_symm hA, two_mul]
 
-/-- Coordinate derivative `∂(ᾱ²)/∂v^{j+1} = 2 (Ā ȳ)_j` (`\eqref{eqn11}`). -/
+/-- Coordinate derivative `∂(ᾱ²)/∂v^{j+1} = 2 (Ā ȳ)_j` (Eq. (14)). -/
 theorem fderiv_sq_baseAlpha_single {A : Matrix (Fin m) (Fin m) ℝ} (hA : A.PosDef)
     (ybar : EuclideanSpace ℝ (Fin m)) (j : Fin m) :
     fderiv ℝ (fun z ↦ (riemannianNorm A z) ^ 2) ybar (EuclideanSpace.single j 1) =
@@ -593,7 +613,7 @@ theorem fderiv_baseAlpha_vel_self {A : Matrix (Fin m) (Fin m) ℝ} (hA : A.PosDe
   rw [fderiv_baseAlpha_vel hA hy, ← sq_riemannianNorm hA.posSemidef ybar, sq,
     mul_div_cancel_right₀ _ hα_pos.ne']
 
-/-- Second velocity derivative of `ᾱ(x̄, ȳ)` at `ȳ ≠ 0` (`\eqref{eqn12}`). -/
+/-- Second velocity derivative of `ᾱ(x̄, ȳ)` at `ȳ ≠ 0` (Eq. (16)). -/
 theorem fderiv2_baseAlpha_vel {A : Matrix (Fin m) (Fin m) ℝ} (hA : A.PosDef)
     {ybar : EuclideanSpace ℝ (Fin m)} (hy : ybar ≠ 0)
     (ubar vbar : EuclideanSpace ℝ (Fin m)) :
@@ -618,7 +638,7 @@ theorem fderiv2_baseAlpha_vel {A : Matrix (Fin m) (Fin m) ℝ} (hA : A.PosDef)
     quadBilin_symm hA ybar ubar, quadBilin_symm hA ybar vbar, quadBilin_apply]
   field_simp [hα_pos.ne']; ring
 
-/-- First velocity derivative of `s = y₀ / ᾱ(x̄, ȳ)` at `tailVec y ≠ 0` (`\eqref{eqn11.0}`). -/
+/-- First velocity derivative of `s = y₀ / ᾱ(x̄, ȳ)` at `tailVec y ≠ 0` (Eq. (15)). -/
 theorem fderiv_warpedRatio_vel {Abar : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ}
     {x y : EuclideanSpace ℝ (Fin (m + 1))} (hA : (Abar (tailVec x)).PosDef)
     (hy : tailVec y ≠ 0) (u : EuclideanSpace ℝ (Fin (m + 1))) :
@@ -647,7 +667,7 @@ theorem fderiv_warpedRatio_vel {Abar : EuclideanSpace ℝ (Fin m) → Matrix (Fi
       (riemannianNorm (Abar (tailVec x)) (tailVec y))⁻¹ * u 0 = _
   field_simp [hα_pos.ne']; ring
 
-/-- Radial derivative `∂s/∂v¹ = 1 / ᾱ` (`\eqref{eqn11.0}`). -/
+/-- Radial derivative `∂s/∂v¹ = 1 / ᾱ` (Eq. (15)). -/
 theorem fderiv_warpedRatio_single_zero
     {Abar : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ}
     {x y : EuclideanSpace ℝ (Fin (m + 1))} (hA : (Abar (tailVec x)).PosDef)
@@ -657,7 +677,7 @@ theorem fderiv_warpedRatio_single_zero
   rw [fderiv_warpedRatio_vel hA hy]
   simp [EuclideanSpace.single]
 
-/-- Fiber coordinate derivative `∂s/∂v^{j+1} = -s v_{j+1} / ᾱ²` (`\eqref{eqn11.0}`). -/
+/-- Fiber coordinate derivative `∂s/∂v^{j+1} = -s v_{j+1} / ᾱ²` (Eq. (15)). -/
 theorem fderiv_warpedRatio_single_succ
     {Abar : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ}
     {x y : EuclideanSpace ℝ (Fin (m + 1))} (hA : (Abar (tailVec x)).PosDef)
@@ -669,7 +689,7 @@ theorem fderiv_warpedRatio_single_succ
   simp [EuclideanSpace.single, dotProduct]; ring
 
 /-- Exact radial fiber contraction `∑_{j=0}^{m-1} (∂s/∂v^{j+1}) v^{j+1} = -s`
-(correcting `\eqref{eqn11.0}`). -/
+(correcting Eq. (15)). -/
 theorem sum_succ_fderiv_warpedRatio_mul_coord
     {Abar : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ}
     {x y : EuclideanSpace ℝ (Fin (m + 1))} (hA : (Abar (tailVec x)).PosDef)
@@ -689,7 +709,7 @@ theorem sum_succ_fderiv_warpedRatio_mul_coord
   rw [hsum, ← sq_riemannianNorm hA.posSemidef (tailVec y), ← baseAlpha_apply]
   field_simp [hα_pos.ne']
 
-/-- Second velocity derivative of `s = y₀ / ᾱ(x̄, ȳ)` at `tailVec y ≠ 0` (`\eqref{eqn12}`). -/
+/-- Second velocity derivative of `s = y₀ / ᾱ(x̄, ȳ)` at `tailVec y ≠ 0` (Eq. (16)). -/
 theorem fderiv2_warpedRatio_vel
     {Abar : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ}
     {x y : EuclideanSpace ℝ (Fin (m + 1))} (hA : (Abar (tailVec x)).PosDef)
@@ -788,38 +808,20 @@ private lemma contDiffOn_riemannianNorm_compl {A : Matrix (Fin m) (Fin m) ℝ} (
   rw [← sq_riemannianNorm hA.posSemidef v]
   exact pow_ne_zero 2 (riemannianNorm_pos hA hv).ne'
 
-/-- Radial first derivative `∂ᾱ/∂v¹ = 0` (`\eqref{eqn11}`). -/
+/-- Radial first derivative `∂ᾱ/∂v¹ = 0` (Eq. (14)). -/
 theorem fderiv_baseAlpha_single_zero
     {Abar : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ}
-    {x y : EuclideanSpace ℝ (Fin (m + 1))} :
+    {x y : EuclideanSpace ℝ (Fin (m + 1))} (hA : (Abar (tailVec x)).PosDef)
+    (hy : tailVec y ≠ 0) :
     fderiv ℝ (fun z ↦ baseAlpha Abar (tailVec x) (tailVec z)) y
       (EuclideanSpace.single 0 1) = 0 := by
-  let g : EuclideanSpace ℝ (Fin m) → ℝ := riemannianNorm (Abar (tailVec x))
-  have heq : (fun z ↦ baseAlpha Abar (tailVec x) (tailVec z)) = g ∘ tailVec := rfl
-  rw [heq]
-  by_cases hd : DifferentiableAt ℝ g (tailVec y)
-  · rw [(hd.hasFDerivAt.comp y tailVecCLM.hasFDerivAt).fderiv,
-      ContinuousLinearMap.comp_apply, tailVecCLM_apply, tailVec_single_zero, map_zero]
-  · have hnd : ¬ DifferentiableAt ℝ (g ∘ tailVec) y := by
-      intro hcomp
-      let sec : EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin (m + 1)) :=
-        fun v ↦ y + joinVec 0 (v - tailVec y)
-      have hsec_at : sec (tailVec y) = y := by
-        ext i; refine Fin.cases ?_ ?_ i <;> simp [sec]
-      have hsec : (g ∘ tailVec) ∘ sec = g := by
-        ext v; simp [g, sec]
-      have hsec_d : DifferentiableAt ℝ sec (tailVec y) :=
-        differentiableAt_const y |>.add
-          (joinVecCLM.differentiableAt.comp (tailVec y)
-            ((differentiableAt_const (0 : ℝ)).prodMk
-              (differentiableAt_id.sub (differentiableAt_const (tailVec y)))))
-      have hdiff : DifferentiableAt ℝ ((g ∘ tailVec) ∘ sec) (tailVec y) :=
-        (hsec_at ▸ hcomp).comp (tailVec y) hsec_d
-      rw [hsec] at hdiff
-      exact hd hdiff
-    rw [fderiv_zero_of_not_differentiableAt hnd]; rfl
+  have hd : HasFDerivAt (fun z ↦ baseAlpha Abar (tailVec x) (tailVec z))
+      (((riemannianNorm (Abar (tailVec x)) (tailVec y))⁻¹ •
+        quadBilin (Abar (tailVec x)) (tailVec y)).comp tailVecCLM) y :=
+    (hasFDerivAt_baseAlpha_vel hA hy).comp y tailVecCLM.hasFDerivAt
+  rw [hd.fderiv, ContinuousLinearMap.comp_apply, tailVecCLM_apply, tailVec_single_zero, map_zero]
 
-/-- Fiber first derivative `∂ᾱ/∂v^{j+1} = v_{j+1} / ᾱ` (`\eqref{eqn11}`). -/
+/-- Fiber first derivative `∂ᾱ/∂v^{j+1} = v_{j+1} / ᾱ` (Eq. (14)). -/
 theorem fderiv_baseAlpha_single_succ
     {Abar : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ}
     {x y : EuclideanSpace ℝ (Fin (m + 1))} (hA : (Abar (tailVec x)).PosDef)
@@ -834,7 +836,7 @@ theorem fderiv_baseAlpha_single_succ
     smul_apply, smul_eq_mul, quadBilin_symm hA (tailVec y), quadBilin_apply, baseAlpha_apply]
   simp [EuclideanSpace.single, dotProduct, div_eq_inv_mul]
 
-/-- Mixed radial-velocity second derivative `∂²ᾱ/(∂v¹∂v^i) = 0` (`\eqref{eqn12}`). -/
+/-- Mixed radial-velocity second derivative `∂²ᾱ/(∂v¹∂v^i) = 0` (Eq. (16)). -/
 theorem fderiv2_baseAlpha_single_zero
     {Abar : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ}
     {x y : EuclideanSpace ℝ (Fin (m + 1))} (hA : (Abar (tailVec x)).PosDef)
@@ -845,8 +847,8 @@ theorem fderiv2_baseAlpha_single_zero
     tailVecCLM.continuous.isOpen_preimage _ isOpen_compl_singleton
   have heq : (fun z ↦ fderiv ℝ (fun w ↦ baseAlpha Abar (tailVec x) (tailVec w)) z
       (EuclideanSpace.single 0 1)) =ᶠ[𝓝 y] fun _ ↦ (0 : ℝ) := by
-    filter_upwards [hopen.mem_nhds hy] with z _
-    exact fderiv_baseAlpha_single_zero
+    filter_upwards [hopen.mem_nhds hy] with z hz
+    exact fderiv_baseAlpha_single_zero hA hz
   have hcomp : ContDiffOn ℝ ∞ (fun w ↦ baseAlpha Abar (tailVec x) (tailVec w))
       {z : EuclideanSpace ℝ (Fin (m + 1)) | tailVec z ≠ 0} :=
     (contDiffOn_riemannianNorm_compl hA).comp tailVecCLM.contDiff.contDiffOn fun _ hz ↦ hz
@@ -864,7 +866,7 @@ theorem fderiv2_baseAlpha_single_zero
   rw [hsymm.eq, ← h1, heq.fderiv_eq, fderiv_const_apply]; rfl
 
 /-- Fiber second derivative `∂²ᾱ/(∂v^{i+1}∂v^{j+1}) = (ᾱ² Ā_{ij} - v_{i+1} v_{j+1}) / ᾱ³`
-(`\eqref{eqn12}`). -/
+(Eq. (16)). -/
 theorem fderiv2_baseAlpha_single_succ_succ
     {Abar : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ}
     {x y : EuclideanSpace ℝ (Fin (m + 1))} (hA : (Abar (tailVec x)).PosDef)
@@ -903,7 +905,7 @@ theorem fderiv2_baseAlpha_single_succ_succ
     fderiv2_baseAlpha_vel hA hy, baseAlpha_apply]
   simp [EuclideanSpace.single, dotProduct, mulVec]; ring
 
-/-- Radial second derivative `∂²s/(∂v¹)² = 0` (`\eqref{eqn12}`). -/
+/-- Radial second derivative `∂²s/(∂v¹)² = 0` (Eq. (16)). -/
 theorem fderiv2_warpedRatio_single_zero_zero
     {Abar : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ}
     {x y : EuclideanSpace ℝ (Fin (m + 1))} (hA : (Abar (tailVec x)).PosDef)
@@ -912,7 +914,7 @@ theorem fderiv2_warpedRatio_single_zero_zero
       (EuclideanSpace.single 0 1) (EuclideanSpace.single 0 1) = 0 := by
   rw [fderiv2_warpedRatio_vel hA hy]; simp [EuclideanSpace.single]
 
-/-- Mixed second derivative `∂²s/(∂v¹∂v^{j+1}) = -v_{j+1} / ᾱ³` (`\eqref{eqn12}`). -/
+/-- Mixed second derivative `∂²s/(∂v¹∂v^{j+1}) = -v_{j+1} / ᾱ³` (Eq. (16)). -/
 theorem fderiv2_warpedRatio_single_zero_succ
     {Abar : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ}
     {x y : EuclideanSpace ℝ (Fin (m + 1))} (hA : (Abar (tailVec x)).PosDef)
@@ -927,7 +929,7 @@ theorem fderiv2_warpedRatio_single_zero_succ
   field_simp [hα_pos.ne']
 
 /-- Fiber second derivative `∂²s/(∂v^{i+1}∂v^{j+1}) = (3 s v_{i+1} v_{j+1} - s ᾱ² Ā_{ij}) / ᾱ⁴`
-(`\eqref{eqn12}`). -/
+(Eq. (16)). -/
 theorem fderiv2_warpedRatio_single_succ_succ
     {Abar : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ}
     {x y : EuclideanSpace ℝ (Fin (m + 1))} (hA : (Abar (tailVec x)).PosDef)

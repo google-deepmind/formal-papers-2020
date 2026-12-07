@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 David Hruška, "A note on directional Lipschitz continuity in the Euclidean plane",
-arXiv:2012.00162 (v1), https://arxiv.org/abs/2012.00162 (Real Anal. Exchange 46(2): 441-450, 2021,
+arXiv:2012.00162 (v2), https://arxiv.org/abs/2012.00162 (Real Anal. Exchange 46(2): 441-450, 2021,
 DOI 10.14321/realanalexch.46.2.0441). Original paper copyright (c) 2020 the author, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -18,7 +18,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 # Dense Non-Touching Disc Packings in Open Planar Domains
 
 This module formalizes Step 1 of the proof of Theorem 2 (`\label{thm2}`) in Hruška's note
-(`arXiv:2012.00162v1`): for every nonempty open subset $G \subseteq \mathbb{R}^2$, we construct a
+(`arXiv:2012.00162v2`): for every nonempty open subset $G \subseteq \mathbb{R}^2$, we construct a
 countable family $\mathcal{S}(G) = \{B_i : i \in \mathbb{N}\}$ of open discs contained in $G$
 whose closures are pairwise disjoint, whose union is dense in $G$, whose radii decay
 exponentially ($r_i \le \min(1, \tfrac{1}{2}\mathrm{diam}\,G) / 4^{i+1}$), whose enlarged closed
@@ -45,7 +45,7 @@ Lebesgue measure, and which cover strictly less than half the area of any open d
 
 ## Source correspondence
 
-- Source file: `main.tex` (`arXiv:2012.00162v1`):
+- Source file: `main.tex` (`arXiv:2012.00162v2`):
   - Step 1 of Theorem `\label{thm2}` (`\label{prvni_polomer}`–`\label{small_measure_cor}`).
 -/
 

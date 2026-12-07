@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yizhe Huang, Boris Kramer, "Balanced
    Reduced-Order Models for Iterative Nonlinear Control of Large-Scale Systems",
-   arXiv:2012.02305 (v1), https://arxiv.org/abs/2012.02305, DOI:
+   arXiv:2012.02305 (v2), https://arxiv.org/abs/2012.02305, DOI:
    https://doi.org/10.1109/LCSYS.2020.3042835. Original paper copyright (c) 2020 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -23,7 +23,7 @@ import Mathlib.Tactic.Positivity
 /-!
 # Computational Complexity of iLQR and One-Iteration Convergence on DT-LTI Systems
 
-Formalizes Section II.C of Huang and Kramer (`arXiv:2012.02305v1`), establishing:
+Formalizes Section II.C of Huang and Kramer (`arXiv:2012.02305v2`), establishing:
 
 1. **Per-iteration complexity (Proposition 1)**: Exact operation counts for the three portions of
    one iLQR iteration (linearization, backward Riccati/costate pass, and forward rollout/cost pass)
@@ -69,7 +69,7 @@ All proofs use standard Lean axioms only.
 ## Source correspondence
 
 Corresponds to `Yuang-Kramer-balanced-model-reduction-iterative-linear-quadratic-regulator-2020.tex`
-(`arXiv:2012.02305v1`):
+(`arXiv:2012.02305v2`):
 - Section II.C: linearization analysis, Proposition 1, and Proposition 2 (DT-LTI one-iteration
   convergence).
 -/
@@ -651,45 +651,55 @@ theorem ilqrCost_linear_zero_iter_one_eq_lqrOptimal (A : Matrix n n ℝ) (B : Ma
   rw [ilqrCost_linear_zero_eq_lqrFiniteCost,
     ilqrIter_linear_one_zero_eq_lqrOptimalControl A B hQ hQf hR N x₀ u₀]
 
-/-- For any tolerance $\mathrm{tol} \ge 0$, the relative-cost stopping condition
-$|J_{\mathrm{old}} - J| / J_{\mathrm{old}} \le \mathrm{tol}$ holds at $l = 2$ (where
-$J_{\mathrm{old}} = J_1$ and $J = J_2 = J_1$, since the control already reached the exact optimum
-at $l = 1$ while iteration $l = 1$ compares against the dummy initialization
+/-- For any tolerance $\mathrm{tol} \ge 0$ and non-degenerate positive optimal cost $J_1 > 0$, the
+relative-cost stopping condition $|J_{\mathrm{old}} - J| / J_{\mathrm{old}} \le \mathrm{tol}$ holds
+at $l = 2$ (where $J_{\mathrm{old}} = J_1$ and $J = J_2 = J_1$, since the control already reached
+the exact optimum at $l = 1$ while iteration $l = 1$ compares against the dummy initialization
 $J_{\mathrm{old}} = 1 + 2\,\mathrm{tol}$). -/
 theorem ilqrWhileConvergesAt_linear_two (A : Matrix n n ℝ) (B : Matrix n m ℝ)
     {Q Qf : Matrix n n ℝ} {R : Matrix m m ℝ} (hQ : Q.PosSemidef) (hQf : Qf.PosSemidef)
     (hR : R.PosDef) (xStar : n → ℝ) (N : ℕ) (x₀ : n → ℝ) (u₀ : ℕ → m → ℝ)
+    (hJ₁ : 0 < ilqrCost (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀
+      (ilqrIter (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀ u₀ 1))
     {tol : ℝ} (htol : 0 ≤ tol) :
     ilqrWhileConvergesAt (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀ u₀ tol 2 := by
   rw [ilqrWhileConvergesAt_def]
-  change |ilqrCost (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀
-      (ilqrIter (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀ u₀ 1) -
-    ilqrCost (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀
-      (ilqrIter (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀ u₀ 2)| /
-    ilqrCost (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀
-      (ilqrIter (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀ u₀ 1) ≤ tol
+  change 0 < ilqrCost (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀
+      (ilqrIter (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀ u₀ 1) ∧
+    |ilqrCost (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀
+        (ilqrIter (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀ u₀ 1) -
+      ilqrCost (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀
+        (ilqrIter (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀ u₀ 2)| /
+      ilqrCost (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀
+        (ilqrIter (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀ u₀ 1) ≤ tol
+  refine ⟨hJ₁, ?_⟩
   rw [ilqrIter_linear_succ_eq_one A B hQ hQf hR xStar N x₀ u₀ (by decide : 1 ≤ 2),
     sub_self, abs_zero, zero_div]
   exact htol
 
-/-- While-loop termination holds at every iteration $l \ge 2$ on a DT-LTI system. -/
+/-- While-loop termination holds at every iteration $l \ge 2$ on a DT-LTI system whenever
+$J_1 > 0$. -/
 theorem ilqrWhileConvergesAt_linear_of_ge_two (A : Matrix n n ℝ) (B : Matrix n m ℝ)
     {Q Qf : Matrix n n ℝ} {R : Matrix m m ℝ} (hQ : Q.PosSemidef) (hQf : Qf.PosSemidef)
     (hR : R.PosDef) (xStar : n → ℝ) (N : ℕ) (x₀ : n → ℝ) (u₀ : ℕ → m → ℝ)
+    (hJ₁ : 0 < ilqrCost (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀
+      (ilqrIter (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀ u₀ 1))
     {tol : ℝ} (htol : 0 ≤ tol) {l : ℕ} (hl : 2 ≤ l) :
     ilqrWhileConvergesAt (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀ u₀ tol l := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hl
   rw [ilqrWhileConvergesAt_def, show 2 + k = k + 2 by omega]
-  change |ilqrCost (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀
-      (ilqrIter (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀ u₀ (k + 1)) -
-    ilqrCost (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀
-      (ilqrIter (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀ u₀ (k + 2))| /
-    ilqrCost (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀
-      (ilqrIter (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀ u₀ (k + 1)) ≤ tol
+  change 0 < ilqrCost (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀
+      (ilqrIter (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀ u₀ (k + 1)) ∧
+    |ilqrCost (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀
+        (ilqrIter (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀ u₀ (k + 1)) -
+      ilqrCost (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀
+        (ilqrIter (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀ u₀ (k + 2))| /
+      ilqrCost (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀
+        (ilqrIter (fun x v ↦ A *ᵥ x + B *ᵥ v) Q Qf R xStar N x₀ u₀ (k + 1)) ≤ tol
   rw [ilqrIter_linear_succ_eq_one A B hQ hQf hR xStar N x₀ u₀ (by omega : 1 ≤ k + 1),
     ilqrIter_linear_succ_eq_one A B hQ hQf hR xStar N x₀ u₀ (by omega : 1 ≤ k + 2),
     sub_self, abs_zero, zero_div]
-  exact htol
+  exact ⟨hJ₁, htol⟩
 
 end LinearOneIterationConvergence
 
@@ -750,7 +760,7 @@ theorem dtLtiFinTwoNonvacuityWitness :
     fun k hk ↦ ilqrDeltaU_linear_iter_one_eq_zero A B hQ hQf hR 0 2 x₀ u₀ hk,
     fun u ↦ ilqrCost_linear_iter_one_le A B hQ hQf hR 0 2 x₀ u₀ u,
     hcost_pos,
-    fun tol htol ↦ ilqrWhileConvergesAt_linear_two A B hQ hQf hR 0 2 x₀ u₀ htol⟩
+    fun tol htol ↦ ilqrWhileConvergesAt_linear_two A B hQ hQf hR 0 2 x₀ u₀ hcost_pos htol⟩
 
 end NonVacuityWitness
 

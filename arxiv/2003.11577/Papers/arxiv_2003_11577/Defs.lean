@@ -22,7 +22,7 @@ public import Mathlib.Probability.Distributions.Poisson.Basic
 Definitions of plane-partition statistics (conjugate trace, trace, row-conjugation aspect,
 largest part, number of rows, level-filtered part counts $Y_{k,n}$, and large conjugate-trace
 part counts $X_{m,n}$), linear-partition large-part counts $\xi_{m,n}$, uniform probabilities
-on $\Omega(n)$ and $\Lambda(n)$, and the scaling thresholds of Mutafchiev (`arXiv:2003.11577v1`).
+on $\Omega(n)$ and $\Lambda(n)$, and the scaling thresholds of Mutafchiev (`arXiv:2003.11577v3`).
 -/
 
 namespace Papers.arxiv_2003_11577

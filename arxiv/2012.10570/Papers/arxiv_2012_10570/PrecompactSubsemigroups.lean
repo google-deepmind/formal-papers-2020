@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Julio César Hernández Arzusa,
-   "Pseudocompact and precompact subsemigroups of topological groups", arXiv:2012.10570v1,
+   "Pseudocompact and precompact subsemigroups of topological groups", arXiv:2012.10570v2,
    https://arxiv.org/abs/2012.10570 (2020-12-18).
    Original paper copyright (c) 2020 Julio César Hernández Arzusa, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -25,7 +25,7 @@ import Mathlib.Topology.Instances.AddCircle.Real
 
 This module formalizes the precompactness results of Section 2 of
 Julio César Hernández Arzusa, *Pseudocompact and precompact subsemigroups of topological groups*
-(`arXiv:2012.10570v1`).
+(`arXiv:2012.10570v2`).
 
 ## Main declarations
 
@@ -59,7 +59,7 @@ Julio César Hernández Arzusa, *Pseudocompact and precompact subsemigroups of t
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2012.10570v1`), Section 2:
+Corresponds to `main.tex` (`arXiv:2012.10570v2`), Section 2:
 - Lemma 2.2 (lines 88–92)
 - Lemma 2.3 (line 94)
 - Proposition 2.4 (lines 100–104) and line 106

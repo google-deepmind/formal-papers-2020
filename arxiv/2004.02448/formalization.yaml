@@ -22,7 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2004.02448"
     source_category: "arxiv"
     arxiv: "2004.02448"
-    arxiv_version: "v1"
+    arxiv_version: "v3"
     submitted_date: "2020-04-07"
     updated_date: "2020-08-12"
     doi: "10.23638/lmcs-16(3:9)2020"

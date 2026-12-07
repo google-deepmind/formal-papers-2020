@@ -1,8 +1,8 @@
 module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Melvyn B. Nathanson, "Convergent series of integers with missing digits", arXiv:2010.06719v2,
-https://arxiv.org/abs/2010.06719v2, DOI: https://doi.org/10.1007/s11139-021-00444-5. Original paper
+Melvyn B. Nathanson, "Convergent series of integers with missing digits", arXiv:2010.06719v3,
+https://arxiv.org/abs/2010.06719v3, DOI: https://doi.org/10.1007/s11139-021-00444-5. Original paper
 copyright (c) 2020 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -21,7 +21,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 This module formalizes Nathanson's convergence and divergence criteria for harmonic series of
 positive integers with missing $\mathcal{G}$-adic digits from Melvyn B. Nathanson,
-*Convergent series of integers with missing digits* (`arXiv:2010.06719v2`), on top of
+*Convergent series of integers with missing digits* (`arXiv:2010.06719v3`), on top of
 `PaperLib.NumberTheory.GAdic.Basic`.
 
 ## Main declarations
@@ -48,7 +48,7 @@ positive integers with missing $\mathcal{G}$-adic digits from Melvyn B. Nathanso
 
 ## Source correspondence
 
-- `arXiv:2010.06719v2` (`main.tex`), Section 1, Theorem 2 (Equations (4)–(5), lines 171–192):
+- `arXiv:2010.06719v3` (`main.tex`), Section 1, Theorem 2 (Equations (4)–(5), lines 171–192):
   `Papers.arxiv_2010_06719.countingFn`, `Papers.arxiv_2010_06719.gAdicMissingDigitSet`,
   `Papers.arxiv_2010_06719.gAdicMissingDigitSet_summable`,
   `Papers.arxiv_2010_06719.gAdicMissingDigitSet_not_summable`.

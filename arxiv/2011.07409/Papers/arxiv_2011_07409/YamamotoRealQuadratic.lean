@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohit Mishra, Rene Schoof, Lawrence C.
-   Washington, "Class groups of real cyclotomic fields", arXiv:2011.07409v1,
+   Washington, "Class groups of real cyclotomic fields", arXiv:2011.07409v3,
    https://arxiv.org/abs/2011.07409, DOI: https://doi.org/10.1007/s00605-020-01499-0. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -32,7 +32,7 @@ import TauCeti.NumberTheory.NumberField.Units.Torsion
 # Real Quadratic Fields with Prescribed Class-Group Element Order
 
 Formalizes the theorem of Yamamoto (1970) and Weinberger (1973) invoked in Section 3 of
-Mishra–Schoof–Washington (*Class groups of real cyclotomic fields*, `arXiv:2011.07409v1`): for every
+Mishra–Schoof–Washington (*Class groups of real cyclotomic fields*, `arXiv:2011.07409v3`): for every
 odd positive integer $r \ge 1$ and finite set $S$ of natural numbers, there exist a squarefree
 $d > 1$ with $d \equiv 1 \pmod{4}$, a fresh ramified prime $q \notin S$ dividing $d$ (with all
 primes in $S$ unramified in $\mathbb{Q}(\sqrt{d})$), and $c \in \mathrm{Cl}(\mathcal{O}_K)$ of

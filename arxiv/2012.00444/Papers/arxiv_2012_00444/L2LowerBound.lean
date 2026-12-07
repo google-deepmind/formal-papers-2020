@@ -23,7 +23,7 @@ Neighboring $\chi^2$-divergence bound via box/tail decomposition and the sharp m
 `R_n(𝓕_d, L²) ≥ c_d (log n)^{d/2} / n`, combined with `l2MinimaxRisk_le_rate` to establish the
 two-sided minimax rate `c_d (log n)^{d/2} / n ≤ R_n(𝓕_d, L²) ≤ C_d (log n)^{d/2} / n`, following
 Kim and Guntuboyina (*Minimax bounds for estimating multivariate Gaussian location mixtures*,
-`arXiv:2012.00444v1`).
+`arXiv:2012.00444v2`).
 
 ## Main declarations
 
@@ -36,7 +36,7 @@ Kim and Guntuboyina (*Minimax bounds for estimating multivariate Gaussian locati
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2012.00444v1`):
+Corresponds to `main.tex` (`arXiv:2012.00444v2`):
 - Section 2 (`\label{l2rate}`, `\eqref{l2rate.eq}`, lines 387–393) & Section 3.2 (lines 886–949):
   `l2MinimaxRisk_ge_rate`, `l2MinimaxRisk_rate`.
 -/

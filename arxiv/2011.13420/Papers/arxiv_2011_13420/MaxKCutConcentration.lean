@@ -20,10 +20,10 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.Positivity
 
 /-!
-# Random $d$-Regular MAX-$k$-CUT Concentration (Theorem 3.3 and Eq. (27))
+# Random $d$-Regular MAX-$k$-CUT Concentration (Theorem 3.3 and `main.tex:613-615`)
 
-Self-contained proofs of Theorem 3.3 (`thm:sdp`, Coja-Oghlan Theorem 19, `main.tex:605-611`) and
-Eq. (27) (`eq:kcut_bound`, `main.tex:614`) under standard Lean axioms:
+Self-contained proofs of Theorem 3.3 (Coja-Oghlan Theorem 19, `main.tex:605-611`) and
+the implied expectation bound (`main.tex:613-615`) under standard Lean axioms:
 
 - Exact Doob-potential inductive exponential-moment lower-tail bound
   `expect_exp_neg_monoPairsR_le` on uniform pairings `Pairing H`.
@@ -32,7 +32,7 @@ Eq. (27) (`eq:kcut_bound`, `main.tex:614`) under standard Lean axioms:
 - **Theorem 3.3 (`thm_sdp_maxKCut`, `thm_sdp_asymptotic`)**: for universal constants
   `λ = 800, ζ = 3`, all `k ≥ 2`, `d ≥ 3`, `48 * d ≤ n`, `d + d^2 ≤ 7 * n`, `2 ∣ n * d`,
   `Pr_{G ∈ G_{n,d}}[MC_k(G) ≤ (1 - 1/k)(nd/2) + λ n √d] ≥ 1 - exp (-2 n)`.
-- **Eq. (27) (`expect_maxKCut_le`)**:
+- **Expectation upper bound (`expect_maxKCut_le`, `main.tex:614`)**:
   `𝔼_{G ∈ G_{n,d}}[MC_k(G)] ≤ (1 - 1/k)(nd/2) + 800 n √d + 1`.
 -/
 
@@ -924,7 +924,7 @@ theorem expect_exp_neg_monoPairsR_le {k : ℕ} [NeZero k] {θ : ℝ}
             mul_one, hcard_ne, hN1_cast]
           linarith
 
-/-! ### Theorem 3.3 (`thm:sdp`) and Eq. (27) (`eq:kcut_bound`) -/
+/-! ### Theorem 3.3 and Expectation Upper Bound (`main.tex:605-615`) -/
 
 /-- Exact edge decomposition on a simple pairing:
 `kCutCost (pairingGraph P hP) k x + monoPairsR (fun p ↦ x p.1) P = (n * d) / 2`. -/
@@ -1035,7 +1035,7 @@ theorem monoPotential_lift_ge {n d k : ℕ} [NeZero k] (hnd : 2 ≤ n * d) (x : 
   rw [h1]
   linarith
 
-/-- **Theorem 3.3 (`thm:sdp`, Coja-Oghlan Theorem 19, `main.tex:605-611`)**:
+/-- **Theorem 3.3 (Coja-Oghlan Theorem 19, `main.tex:605-611`)**:
 with universal constants `λ = 800, ζ = 3`, for all `k ≥ 2`, `d ≥ 3`, `48 * d ≤ n`,
 `d + d^2 ≤ 7 * n`, and `2 ∣ n * d`,
 `Pr_{G ∈ G_{n,d}}[MC_k(G) ≤ (1 - 1/k)(nd/2) + 800 n √d] ≥ 1 - exp (-2 n)`. -/
@@ -1268,7 +1268,7 @@ theorem thm_sdp_maxKCut {n d k : ℕ} (hk : 2 ≤ k) (hd : 3 ≤ d) (hn : 48 * d
         apply Real.exp_le_exp.mpr
         nlinarith
 
-/-- **Theorem 3.3 (`thm:sdp`, asymptotic `d = o(√n)` form, `main.tex:605-611`)**:
+/-- **Theorem 3.3 (asymptotic `d = o(√n)` form, `main.tex:605-611`)**:
 there exist universal constants `λ, ζ > 0` (`λ = 800, ζ = 3`) such that for any degree sequence
 `d : ℕ → ℕ` with `d n ≥ ζ` eventually and `d n / √n → 0`, and any `k ≥ 2`, for all sufficiently
 large `n` with `2 ∣ n * d n`,
@@ -1306,8 +1306,8 @@ theorem thm_sdp_asymptotic :
     exact_mod_cast hR
   exact thm_sdp_maxKCut hk hd hn_48d hdn heven
 
-/-- **Eq. (27) (`eq:kcut_bound`, `main.tex:614`)**: expectation upper bound implied by
-Theorem 3.3 (`thm:sdp`): for all `k ≥ 2`, `d ≥ 3`, `48 * d ≤ n`, `d + d^2 ≤ 7 * n`, `2 ∣ n * d`,
+/-- Expectation upper bound (`main.tex:613-615`) implied by `thm_sdp_maxKCut`:
+for all `k ≥ 2`, `d ≥ 3`, `48 * d ≤ n`, `d + d^2 ≤ 7 * n`, `2 ∣ n * d`,
 `𝔼_{G ∈ G_{n,d}}[MC_k(G)] ≤ (1 - 1/k)(nd/2) + 800 n √d + 1`. -/
 theorem expect_maxKCut_le {n d k : ℕ} (hk : 2 ≤ k) (hd : 3 ≤ d) (hn : 48 * d ≤ n)
     (hdn : d + d ^ 2 ≤ 7 * n) (heven : 2 ∣ n * d) :

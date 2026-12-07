@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ram S. Dubey, Giorgio Laguzzi, "Equitable
-   preference relations on infinite utility streams", arXiv:2012.06481 (v1),
+   preference relations on infinite utility streams", arXiv:2012.06481 (v2),
    https://arxiv.org/abs/2012.06481. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Order
 
 Formalization of Propositions 1 and 2 (`\label{P1}` and `\label{P2}`) of Ram S. Dubey and
 Giorgio Laguzzi, *"Equitable preference relations on infinite utility streams"*
-(`arXiv:2012.06481v1`), establishing explicit discounted real-valued social welfare functions on
+(`arXiv:2012.06481v2`), establishing explicit discounted real-valued social welfare functions on
 utility domains of cardinalities 5 and 7 together with the sharp `0 ≤ c` repair for Proposition 1.
 
 ## Main declarations
@@ -44,13 +44,13 @@ utility domains of cardinalities 5 and 7 together with the sharp `0 ≤ c` repai
 
 ## Source correspondence
 
-- `GSE-2021-02-02-2021.tex` (`arXiv:2012.06481v1`):
+- `GSE-2021-02-02-2021.tex` (`arXiv:2012.06481v2`):
   - Section 4 (lines 661–676) & Appendix (lines 1129–1151): Proposition `\label{P1}`.
   - Section 4 (lines 679–694) & Appendix (lines 1157–1180): Proposition `\label{P2}`.
 
 ## Formalization notes
 
-- **Proposition `\label{P1}` (`arXiv:2012.06481v1`, lines 661–676)**: stated for arbitrary
+- **Proposition `\label{P1}` (`arXiv:2012.06481v2`, lines 661–676)**: stated for arbitrary
   `a < b < c < d < e` in `ℝ` without `0 ≤ c`. In the Appendix proof (line 1140), the case where
   `N(x) ∪ M(x)` is nonempty while `N(y) ∪ M(y)` is empty is overlooked. Whenever `c < 0`,
   `prop1SWF` fails both Monotonicity (`prop1_not_mono_of_c_lt_zero`) and Generalized Equity

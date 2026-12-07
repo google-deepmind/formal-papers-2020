@@ -1,10 +1,12 @@
-# Planted $k$-Densest Sub-Hypergraph Thresholds (`arXiv:2011.11500v1`)
+# Planted $k$-Densest Sub-Hypergraph Thresholds (`arXiv:2011.11500v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of:
 
 > Luca Corinzia, Paolo Penna, Wojciech Szpankowski, Joachim M. Buhmann,
 > *Statistical and computational thresholds for the planted $k$-densest sub-hypergraph problem*,
-> `arXiv:2011.11500v1` (2020), https://arxiv.org/abs/2011.11500.
+> `arXiv:2011.11500v2` (2020), https://arxiv.org/abs/2011.11500.
 
 ## Formalization Notes
 
@@ -13,7 +15,7 @@ notes identified during the Lean 4 formalization of:
 
 > Luca Corinzia, Paolo Penna, Wojciech Szpankowski, Joachim M. Buhmann,
 > *Statistical and computational thresholds for the planted $k$-densest sub-hypergraph problem*,
-> `arXiv:2011.11500v1` (2020), https://arxiv.org/abs/2011.11500.
+> `arXiv:2011.11500v2` (2020), https://arxiv.org/abs/2011.11500.
 
 All counterexamples, adjusted formulations, and supporting theorems below are verified in Lean 4
 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) inside
@@ -25,7 +27,7 @@ under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) inside
 
 #### 1.1 Sub-hypergraph score tensor contraction (Eq. (3), `sections/setting.tex:24`)
 
-- **Compiled claim (`arXiv:2011.11500v1`)**: In Eq. (3) (`sections/setting.tex:24`), the middle
+- **Compiled claim (`arXiv:2011.11500v2`)**: In Eq. (3) (`sections/setting.tex:24`), the middle
   equality writes
   $$S(\mathbf{x}) = \sum_{i=1}^p \mathbf{Y}\{\mathbf{x}\}_i = \langle \mathbf{Y}, \mathbf{x}^{\otimes d} \rangle.$$
 - **Note**: By Eq. (1) (`sections/setting.tex:13`), the tensor mapping
@@ -42,7 +44,7 @@ under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) inside
 
 #### 1.2 Unscaled Gaussian tail bounds (Lemma 9, `appendix/useful_lemmas.tex:1-7`)
 
-- **Compiled claim (`arXiv:2011.11500v1`)**: In Lemma 9 (`appendix/useful_lemmas.tex:1-7`), for
+- **Compiled claim (`arXiv:2011.11500v2`)**: In Lemma 9 (`appendix/useful_lemmas.tex:1-7`), for
   $X \sim \mathcal{N}(\mu, \sigma^2)$ and $c > 0$, the lemma states
   $$\left(\frac{1}{c} - \frac{1}{c^2}\right) \frac{1}{\sqrt{2\pi}} e^{-\frac{c^2}{2\sigma^2}}
     \le \mathbb{P}(X \ge \mu + c)
@@ -60,7 +62,7 @@ under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) inside
 
 #### 1.3 Unscaled `p(k', \Delta)` concentration bounds (Lemma 14, `appendix/useful_lemmas.tex:73-87`)
 
-- **Compiled claim (`arXiv:2011.11500v1`)**: In Lemma 14 (`appendix/useful_lemmas.tex:73-87`),
+- **Compiled claim (`arXiv:2011.11500v2`)**: In Lemma 14 (`appendix/useful_lemmas.tex:73-87`),
   propagating the omitted $\sigma = \sqrt{D(k')}$ factor omits $\sqrt{D(k')}$ from
   $p(k', \Delta) \coloneqq \frac{(1/p)^{\Delta / D(k')}}{\sqrt{4\pi \Delta \log p}}$
   in the upper-bound concentration inequalities Eq. (28), Eq. (29), and Eq. (30).
@@ -80,7 +82,7 @@ under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) inside
 
 #### 1.4 Subscript `\alpha_{k'}` vs. `\alpha_{k - k'}` in SNR constant bounds (Lemma 16, `appendix/useful_lemmas.tex:135-145`)
 
-- **Compiled claim (`arXiv:2011.11500v1`)**: In Lemma 16 (`appendix/useful_lemmas.tex:139-143`,
+- **Compiled claim (`arXiv:2011.11500v2`)**: In Lemma 16 (`appendix/useful_lemmas.tex:139-143`,
   Eq. (32) and Eq. (33)), the right-hand side is written with $\alpha_{k'}$ (`\rate{k}'`) in place
   of $\alpha_{k - k'}$ and omits the finite-$p$ $o(1)$ margin.
 - **Note**: In the proof (lines 147--170), the logarithm of $\binom{k}{k'} = \binom{k}{k - k'}$
@@ -102,7 +104,7 @@ under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) inside
 
 #### 1.5 Planted-score concentration threshold `\Delta = \Omega(\binom{k}{d} / \log p)` (Lemma 6, `appendix/postponed_proofs_reloaded.tex:121-128`)
 
-- **Compiled claim (`arXiv:2011.11500v1`)**: In Lemma 6 (`appendix/postponed_proofs_reloaded.tex:121-128`),
+- **Compiled claim (`arXiv:2011.11500v2`)**: In Lemma 6 (`appendix/postponed_proofs_reloaded.tex:121-128`),
   the hypothesis is stated as $\Delta = \Omega(\binom{k}{d} / \log p)$, claiming
   $\mathbb{P}_{\mathbf{x}}(S(\mathbf{x}) > \binom{k}{d}\beta + \sqrt{2\Delta \log p}) \to 0$.
 - **Note**: The upper-tail probability equals $Q(\sqrt{2\Delta \log p / \binom{k}{d}})$, which
@@ -119,7 +121,7 @@ under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) inside
 
 #### 1.6 Diverging coverage cardinality in Lemma 5 (`appendix/postponed_proofs_reloaded.tex:109-117`)
 
-- **Compiled claim (`arXiv:2011.11500v1`)**: Lemma 5 (`appendix/postponed_proofs_reloaded.tex:109-117`,
+- **Compiled claim (`arXiv:2011.11500v2`)**: Lemma 5 (`appendix/postponed_proofs_reloaded.tex:109-117`,
   Eq. (20) and Eq. (24)) states lower-tail vanishing of $\max_{\hat{\mathbf{x}} \in \mathcal{C}(r)}
   S(\hat{\mathbf{x}})$ for a coverage $\mathcal{C}(r)$ satisfying Definition 3 with vanishing score
   correlation $\rho(r) \to 0$, leaving the divergence $C(r) = |\mathcal{C}(r)| \to \infty$ implicit
@@ -182,7 +184,7 @@ corrected directly in the formalized modules:
 - **Title**: *Statistical and computational thresholds for the planted $k$-densest sub-hypergraph problem*
 - **Author(s)**: Luca Corinzia, Paolo Penna, Wojciech Szpankowski, Joachim M. Buhmann
 - **Copyright**: Copyright © 2020 Luca Corinzia, Paolo Penna, Wojciech Szpankowski, Joachim M. Buhmann (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2011.11500 (`arXiv:2011.11500v1`); arXiv cs.LG (2020)
+- **Source**: https://arxiv.org/abs/2011.11500 (`arXiv:2011.11500v2`); arXiv cs.LG (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and the accompanying [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -191,10 +193,10 @@ corrected directly in the formalized modules:
 
 ## Scope
 
-- **Target source version**: `arXiv:2011.11500v1` (compiled root `main_long.tex`, covering `main.tex`, `sections/*`, and `appendix/*`). The uncompiled orphan files (`sections/introduction.tex`, `sections/related_work.tex`, `appendix/appendix_postponed_proofs.tex`) are excluded.
+- **Target source version**: `arXiv:2011.11500v2` (compiled root `main_long.tex`, covering `main.tex`, `sections/*`, and `appendix/*`). The uncompiled orphan files (`sections/introduction.tex`, `sections/related_work.tex`, `appendix/appendix_postponed_proofs.tex`) are excluded.
 - **Namespace and axioms**: Every declaration for the paper lives in `namespace Papers.arxiv_2011_11500` (exported via [`Papers/arxiv_2011_11500.lean`](Papers/arxiv_2011_11500/)), with all paper-local typeclass instances scoped inside `namespace Papers.arxiv_2011_11500`, and is proved **unconditionally** under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with **zero** `megatheorem` axioms and **zero** external preprint `Prop` hypothesis binders in either `Papers/arxiv_2011_11500/` or the supporting `PaperLib` leaf modules.
 - **Dependent Gaussian maximum lower tail**: In the paper, Lemma 5, Lemma 7, and Theorem 2 cite Lopes' dependent Gaussian maximum tail bound (`arXiv:1809.08539`, restated in the paper as Lemma 10). Because the overlap-shell correlation vanishes ($\rho_p \to 0$), the Lean formalization proves `tendsto_prob_max_coverage_le_zero`, `tendsto_exactRecoveryProb_zero_of_coverage_rate`, `tendsto_exactRecoveryProb_zero_of_lt_sqrt_one_sub`, `tendsto_exactRecoveryProb_zero_of_lt_gammaLBG`, and `exists_nonvacuous_lowerBound_witness` **unconditionally** via Harper's normal comparison theorem ([`ProbabilityTheory.harper_normal_comparison`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Probability/GaussianTail/NormalComparison.lean) in `PaperLib.Probability.GaussianTail.NormalComparison`, proved from Slepian's inequality under standard Lean axioms). The Fano lower bound (Theorem 3: `limsup_exactRecoveryProb_le_of_nonneg` and `limsup_exactRecoveryProb_lt_one_of_lt_gammaLBF`) also holds unconditionally under standard Lean axioms.
-- **Source adjustments**: Six statement discrepancies and hypothesis clarifications in `arXiv:2011.11500v1` (unweighted tensor contraction middle equality in Eq. (3), unscaled $\sigma$ in Lemma 9 and Lemma 14, $\alpha_{k'}$ vs. $\alpha_{k-k'}$ rate subscript in Lemma 16, $\Delta = \Omega(\cdot)$ vs. $\omega(\cdot)$ in Lemma 6, and diverging coverage cardinality in Lemma 5) are documented with Lean counterexamples and adjusted formulations in [Formalization Notes](#formalization-notes). Every downstream theorem is proved on top of the adjusted formulations.
+- **Source adjustments**: Six statement discrepancies and hypothesis clarifications in `arXiv:2011.11500v2` (unweighted tensor contraction middle equality in Eq. (3), unscaled $\sigma$ in Lemma 9 and Lemma 14, $\alpha_{k'}$ vs. $\alpha_{k-k'}$ rate subscript in Lemma 16, $\Delta = \Omega(\cdot)$ vs. $\omega(\cdot)$ in Lemma 6, and diverging coverage cardinality in Lemma 5) are documented with Lean counterexamples and adjusted formulations in [Formalization Notes](#formalization-notes). Every downstream theorem is proved on top of the adjusted formulations.
 - **Figures**: Both source figures (`figures/amp.pdf`, Figure 1, and `figures/state_evolution.pdf`, Figure 2, in `sections/amp.tex:1-12`) are empirical simulation plots; no mathematical definition, construction, or theorem statement depends on any figure.
 
 ---

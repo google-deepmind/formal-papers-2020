@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sebastian Pardo G. and Gabriel A. Silva,
    "A category theory approach using preradicals to model information flows in networks",
-   arXiv:2012.02886 (v1), https://arxiv.org/abs/2012.02886. Original paper copyright (c) 2020
+   arXiv:2012.02886 (v2), https://arxiv.org/abs/2012.02886. Original paper copyright (c) 2020
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4
@@ -27,7 +27,7 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Maps
 
 Formalization of Section 2 and Appendix A of
 Sebastian Pardo G. and Gabriel A. Silva, *A category theory approach using preradicals to model
-information flows in networks* (`arXiv:2012.02886v1`):
+information flows in networks* (`arXiv:2012.02886v2`):
 
 1. **Quivers and commutative $G$-modules**: `IsCommutativeRep`, `DagVertex D`,
    `CommutativeGModule K D`, and `CommutativeGModule.ofEdgeMaps` via `CategoryTheory.Paths.lift`.
@@ -83,7 +83,7 @@ information flows in networks* (`arXiv:2012.02886v1`):
 
 ## Formalization notes
 
-- In Section 2 (`main.tex`, line 121, `arXiv:2012.02886v1`), the commutative $G$-module definition
+- In Section 2 (`main.tex`, line 121, `arXiv:2012.02886v2`), the commutative $G$-module definition
   writes $f_e : W_v \to W_u$ for $e = (u, v)$, whereas lines 111, 130, 139, 156, and Section 4 all
   use the covariant direction $f_e : W_u \to W_v$ formalized in `CommutativeGModule`.
 - In Section 2 (`main.tex`, lines 171–179), $\varphi_M : \lim(M) \to \mathrm{colim}(M)$ is induced
@@ -227,7 +227,7 @@ end EdgeMaps
 
 /-- A **commutative $G$-module** over `K` on `D : Digraph V`: a covariant quiver representation
 `CategoryTheory.Paths (DagVertex D) ⥤ ModuleCat K` ($f_e : W_u \to W_v$ for $e = (u, v)$, matching
-lines 111, 130, 139, 156, and Section 4 of `arXiv:2012.02886v1`, and correcting the swapped
+lines 111, 130, 139, 156, and Section 4 of `arXiv:2012.02886v2`, and correcting the swapped
 $W_v \to W_u$ typo on line 121) whose parallel directed paths induce equal morphisms. -/
 @[ext] structure CommutativeGModule (K : Type u) [Ring K] {V : Type v} (D : Digraph V) where
   /-- The underlying path-category representation into `ModuleCat K`. -/

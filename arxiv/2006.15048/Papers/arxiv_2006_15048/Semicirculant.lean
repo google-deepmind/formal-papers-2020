@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohammed Moucouf, "Arbitrary positive
-   powers of semicirculant and r-circulant matrices", arXiv:2006.15048 (v1),
+   powers of semicirculant and r-circulant matrices", arXiv:2006.15048 (v2),
    https://arxiv.org/abs/2006.15048. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ import Mathlib.Tactic.Ring
 # Semicirculant, r-Circulant, and Infinite Semicirculant Matrix Foundations
 
 Matrix and operator foundations for Mohammed Moucouf's *Arbitrary positive powers of
-semicirculant and r-circulant matrices* (`arXiv:2006.15048v1`):
+semicirculant and r-circulant matrices* (`arXiv:2006.15048v2`):
 
 * Finite `r`-circulant matrices `rCirculant`, sequence-indexed `rCirculantSeq`, circulant matrices
   `circulantMat` (bridged to `Matrix.circulant`), and first-row `strip` extraction.
@@ -55,7 +55,7 @@ semicirculant and r-circulant matrices* (`arXiv:2006.15048v1`):
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2006.15048v1`):
+* `main.tex` (`arXiv:2006.15048v2`):
   Section 1 (Eqs. (1.1), (1.3), and linear map `T_{n,r}`), Section 2, Section 3 (infinite
   semicirculant power bridge), and Section 4 (Eq. (4.1) and Remark 4.2(1)).
 -/

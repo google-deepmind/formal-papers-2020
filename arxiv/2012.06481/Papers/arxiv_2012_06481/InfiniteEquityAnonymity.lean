@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ram S. Dubey, Giorgio Laguzzi, "Equitable
-   preference relations on infinite utility streams", arXiv:2012.06481 (v1),
+   preference relations on infinite utility streams", arXiv:2012.06481 (v2),
    https://arxiv.org/abs/2012.06481. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Tactic.Positivity
 
 Formalization of Section 4.1 (`\label{T1}`), Question 1 (`\label{Q1}`), and the bounded-pairing
 half of Remark 2 (`\label{R2}`) of Ram S. Dubey and Giorgio Laguzzi, *"Equitable preference
-relations on infinite utility streams"* (`arXiv:2012.06481v1`).
+relations on infinite utility streams"* (`arXiv:2012.06481v2`).
 
 ## Main declarations
 
@@ -41,7 +41,7 @@ relations on infinite utility streams"* (`arXiv:2012.06481v1`).
 
 ## Source correspondence
 
-- `GSE-2021-02-02-2021.tex` (`arXiv:2012.06481v1`):
+- `GSE-2021-02-02-2021.tex` (`arXiv:2012.06481v2`):
   - Section 4 (lines 698–702): Question `\label{Q1}`.
   - Section 4.1 (lines 735–830): Theorem `\label{T1}`.
   - Section 4.2 & Section 5 (lines 876–880, 986–987): bounded pairing property of Remark
@@ -49,7 +49,7 @@ relations on infinite utility streams"* (`arXiv:2012.06481v1`).
 
 ## Formalization notes
 
-- **Zero-indexed parity convention**: the proof of `\label{T1}` in `arXiv:2012.06481v1` pairs
+- **Zero-indexed parity convention**: the proof of `\label{T1}` in `arXiv:2012.06481v2` pairs
   `1`-indexed coordinates `(2n - 1, 2n)`; under Lean's `0`-based `ℕ`, these correspond to
   `(2n, 2n + 1)` without changing any statement.
 - **Equal-step assumption for IPD**: `IsGPDPair` requires exact additive transfer steps

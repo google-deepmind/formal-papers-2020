@@ -47,12 +47,13 @@ product* (`arXiv:2003.05230v2`, 2022), covering:
    and determinant formula `(signedTriangleGram u v w).det = -4 * ⟪u, w⟫_ℝ * ⟪u, v⟫_ℝ * ⟪w, v⟫_ℝ`,
    yielding the necessary and sufficient condition
    `(signedTriangleGram u v w).PosSemidef ↔ ⟪u, w⟫_ℝ ≤ 0 ∧ 0 ≤ ⟪u, v⟫_ℝ ∧ 0 ≤ ⟪w, v⟫_ℝ`
-   along with a non-collinear planar counterexample (`prop43_counterexample_fin_two`) when
-   `⟪u, w⟫_ℝ > 0`.
+   along with a non-collinear planar counterexample (`prop43_counterexample_fin_two`,
+   `not_prop33_signedTriangleGram`) when `⟪u, w⟫_ℝ > 0`.
 4. **Dragomir's inner-product inequality (Theorem 3.4) and unit-vector equivalences**:
    `dragomir_ineq` in arbitrary real or complex inner product spaces (proving the stronger Remark
-   form), the unit-vector modulus inequality `unit_modulus_ineq` (Eq. (16)), Zhang's unit-vector
-   real-part inequality `zhang_unit_ineq` (Eq. (17)), and their mutual equivalence
+   form) and `dragomir_ineq_abs` (literal Eq. (15)), the unit-vector modulus inequality
+   `unit_modulus_ineq` (Eq. (16)), Zhang's unit-vector real-part inequality `zhang_unit_ineq`
+   (Eq. (17)), and their mutual equivalence
    (`unit_modulus_ineq_of_zhang_unit_ineq`, `zhang_unit_ineq_of_forall_unit_modulus_ineq`,
    `forall_unit_modulus_ineq_iff_forall_zhang_unit_ineq`).
 
@@ -87,36 +88,39 @@ product* (`arXiv:2003.05230v2`, 2022), covering:
   `Papers.arxiv_2003_05230.posSemidef_signedTriangleGram_iff`,
   `Papers.arxiv_2003_05230.signedTriangleGramFin`,
   `Papers.arxiv_2003_05230.posSemidef_signedTriangleGramFin_iff`,
-  `Papers.arxiv_2003_05230.prop43_counterexample_fin_two`
-* `Papers.arxiv_2003_05230.dragomir_ineq`, `Papers.arxiv_2003_05230.unit_modulus_ineq`,
-  `Papers.arxiv_2003_05230.zhang_unit_ineq`,
+  `Papers.arxiv_2003_05230.prop43_counterexample_fin_two`,
+  `Papers.arxiv_2003_05230.not_prop33_signedTriangleGram`
+* `Papers.arxiv_2003_05230.dragomir_ineq`, `Papers.arxiv_2003_05230.dragomir_ineq_abs`,
+  `Papers.arxiv_2003_05230.unit_modulus_ineq`, `Papers.arxiv_2003_05230.zhang_unit_ineq`,
   `Papers.arxiv_2003_05230.unit_modulus_ineq_of_zhang_unit_ineq`,
   `Papers.arxiv_2003_05230.zhang_unit_ineq_of_forall_unit_modulus_ineq`,
   `Papers.arxiv_2003_05230.forall_unit_modulus_ineq_iff_forall_zhang_unit_ineq`
 
 ## Source correspondence
 
-* `arXiv:2003.05230v2` (`main.tex`), Section 3 (lines 469–730):
-  - Eq. (12) (lines 477–482) -> `gramTraceMatrix3`, `posSemidef_gramTraceMatrix3`,
+* `arXiv:2003.05230v2` (`main.tex`), Section 3 (label `sec3`, lines 469–730):
+  - Eq. (12) (label `eeq9`, lines 477–482) -> `gramTraceMatrix3`, `posSemidef_gramTraceMatrix3`,
     `gramDetMatrix3`, `posSemidef_gramDetMatrix3`
-  - Eq. (13) (lines 493–499) -> `realPartGram3Vec`, `posSemidef_realPartGram3Vec`,
+  - Eq. (13) (label `eeq12`, lines 493–499) -> `realPartGram3Vec`, `posSemidef_realPartGram3Vec`,
     `realPartGram3`, `posSemidef_realPartGram3`, `realPartGram3Complex`,
     `posSemidef_realPartGram3Complex`
-  - Lemma 3.1 (Eq. (14), lines 518–571) -> `entrywiseNorm`, `entrywiseAbs`,
-    `posSemidef_entrywiseNorm_fin_three`, `posSemidef_entrywiseAbs_fin_three`
+  - Lemma 3.1 (label `lem1`, Eq. (14), label `eeq14`, lines 518–571) -> `entrywiseNorm`,
+    `entrywiseAbs`, `posSemidef_entrywiseNorm_fin_three`, `posSemidef_entrywiseAbs_fin_three`
   - Section 3 Remark (lines 574–587) -> `remarkMatrixB`, `posSemidef_entrywiseAbs_remarkMatrixB`,
     `det_remarkMatrixB`, `not_posSemidef_remarkMatrixB`, `remarkMatrixC`,
     `posSemidef_remarkMatrixC`, `det_entrywiseAbs_remarkMatrixC`,
     `not_posSemidef_entrywiseAbs_remarkMatrixC`
-  - Corollary 3.2 (lines 589–602) -> `modulusGram3Vec`, `posSemidef_modulusGram3Vec`,
-    `modulusGram3`, `posSemidef_modulusGram3`, `modulusGram3Complex`,
-    `posSemidef_modulusGram3Complex`
-  - Proposition 3.3 (lines 606–647) -> `signedTriangleGram`,
+  - Corollary 3.2 (label `coro32`, lines 589–602) -> `modulusGram3Vec`,
+    `posSemidef_modulusGram3Vec`, `modulusGram3`, `posSemidef_modulusGram3`,
+    `modulusGram3Complex`, `posSemidef_modulusGram3Complex`
+  - Proposition 3.3 (label `prop33`, lines 606–647) -> `signedTriangleGram`,
     `dotProduct_signedTriangleGram_mulVec_of_add_eq`, `det_signedTriangleGram_of_add_eq`,
     `posSemidef_signedTriangleGram_iff`, `signedTriangleGramFin`,
-    `posSemidef_signedTriangleGramFin_iff`, `prop43_counterexample_fin_two`
-  - Theorem 3.4 (Eqs. (15)–(16), lines 662–699) and Section 3 Remark (Eq. (17), lines 703–729) ->
-    `dragomir_ineq`, `unit_modulus_ineq`, `zhang_unit_ineq`,
+    `posSemidef_signedTriangleGramFin_iff`, `prop43_counterexample_fin_two`,
+    `not_prop33_signedTriangleGram`
+  - Theorem 3.4 (label `thm32`, Eqs. (15)–(16), label `eqeq14`, label `eq3`, lines 662–699)
+    and Section 3 Remark (Eq. (17), label `eqZhang`, lines 703–729) ->
+    `dragomir_ineq`, `dragomir_ineq_abs`, `unit_modulus_ineq`, `zhang_unit_ineq`,
     `unit_modulus_ineq_of_zhang_unit_ineq`, `zhang_unit_ineq_of_forall_unit_modulus_ineq`,
     `forall_unit_modulus_ineq_iff_forall_zhang_unit_ineq`
 
@@ -130,16 +134,17 @@ product* (`arXiv:2003.05230v2`, 2022), covering:
   `signedTriangleGram u v w` is positive semidefinite if and only if
   `⟪u, w⟫_ℝ ≤ 0 ∧ 0 ≤ ⟪u, v⟫_ℝ ∧ 0 ≤ ⟪w, v⟫_ℝ` (`posSemidef_signedTriangleGram_iff`). For the
   non-collinear planar triple `u = (1, 0)`, `w = (1, 1)`, `v = (2, 1)` in `ℝ²`, `u + w = v` holds
-  while `(signedTriangleGram u v w).det = -24 < 0` (`prop43_counterexample_fin_two`).
+  while `(signedTriangleGram u v w).det = -24 < 0` (`prop43_counterexample_fin_two`,
+  `not_prop33_signedTriangleGram`).
 * **Theorem 3.4 & Section 3 Remark (`main.tex:662-729`)**: `dragomir_ineq` proves the stronger
   Remark form `‖⟪u, w⟫_𝕜 * ⟪w, v⟫_𝕜 - ⟪u, v⟫_𝕜 * ⟪w, w⟫_𝕜‖ ^ 2 ≤ RHS` directly over any
-  `[RCLike 𝕜]`, which implies Eq. (15) via the reverse triangle inequality. The unit-vector
-  modulus inequality (Eq. (16), `unit_modulus_ineq`) and Zhang's real-part inequality (Eq. (17),
-  `zhang_unit_ineq`) are globally equivalent across all triples of unit vectors
-  (`forall_unit_modulus_ineq_iff_forall_zhang_unit_ineq`).
+  `[RCLike 𝕜]`, and `dragomir_ineq_abs` deduces the literal Eq. (15) inequality of Theorem 3.4 via
+  the reverse triangle inequality. The unit-vector modulus inequality (Eq. (16),
+  `unit_modulus_ineq`) and Zhang's real-part inequality (Eq. (17), `zhang_unit_ineq`) are globally
+  equivalent across all unit-vector triples (`forall_unit_modulus_ineq_iff_forall_zhang_unit_ineq`).
 -/
 
-@[expose] public section
+public section
 
 open Matrix
 open scoped InnerProductSpace ComplexOrder ComplexConjugate
@@ -210,18 +215,19 @@ noncomputable def gramTraceMatrix3 {κ ν : Type*} [Fintype κ] [Fintype ν]
 theorem gramTraceMatrix3_def {κ ν : Type*} [Fintype κ] [Fintype ν]
     (X Y Z : Matrix κ ν ℂ) :
     gramTraceMatrix3 X Y Z =
-      Matrix.of fun i j : Fin 3 ↦ ((![X, Y, Z] i)ᴴ * ![X, Y, Z] j).trace :=
+      Matrix.of fun i j : Fin 3 ↦ ((![X, Y, Z] i)ᴴ * ![X, Y, Z] j).trace := by
   rfl
 
 /-- Entrywise evaluation of `gramTraceMatrix3`. -/
 @[simp, grind =]
 theorem gramTraceMatrix3_apply {κ ν : Type*} [Fintype κ] [Fintype ν]
     (X Y Z : Matrix κ ν ℂ) (i j : Fin 3) :
-    gramTraceMatrix3 X Y Z i j = ((![X, Y, Z] i)ᴴ * ![X, Y, Z] j).trace :=
+    gramTraceMatrix3 X Y Z i j = ((![X, Y, Z] i)ᴴ * ![X, Y, Z] j).trace := by
   rfl
 
 /-- For any three rectangular complex matrices `X, Y, Z` of the same finite dimensions, the `3 × 3`
-trace Gram matrix `gramTraceMatrix3 X Y Z` is positive semidefinite. -/
+trace Gram matrix `gramTraceMatrix3 X Y Z` is positive semidefinite (Section 3, Eq. (12),
+label `eeq9`, `main.tex:477-482`). -/
 theorem posSemidef_gramTraceMatrix3 {κ ν : Type*} [Fintype κ] [Fintype ν]
     (X Y Z : Matrix κ ν ℂ) : (gramTraceMatrix3 X Y Z).PosSemidef := by
   have heq : gramTraceMatrix3 X Y Z = ∑ s : ν, ∑ r : κ,
@@ -241,17 +247,18 @@ noncomputable def gramDetMatrix3 {k l : ℕ}
 /-- Definitional equation for `gramDetMatrix3`. -/
 theorem gramDetMatrix3_def {k l : ℕ} (X Y Z : Matrix (Fin k) (Fin l) ℂ) :
     gramDetMatrix3 X Y Z =
-      Matrix.of fun i j : Fin 3 ↦ ((![X, Y, Z] i)ᴴ * ![X, Y, Z] j).det :=
+      Matrix.of fun i j : Fin 3 ↦ ((![X, Y, Z] i)ᴴ * ![X, Y, Z] j).det := by
   rfl
 
 /-- Entrywise evaluation of `gramDetMatrix3`. -/
 @[simp, grind =]
 theorem gramDetMatrix3_apply {k l : ℕ} (X Y Z : Matrix (Fin k) (Fin l) ℂ) (i j : Fin 3) :
-    gramDetMatrix3 X Y Z i j = ((![X, Y, Z] i)ᴴ * ![X, Y, Z] j).det :=
+    gramDetMatrix3 X Y Z i j = ((![X, Y, Z] i)ᴴ * ![X, Y, Z] j).det := by
   rfl
 
 /-- For all `k, l : ℕ` and any three `k × l` complex matrices `X, Y, Z`, the `3 × 3` determinant
-Gram matrix `gramDetMatrix3 X Y Z` is positive semidefinite. -/
+Gram matrix `gramDetMatrix3 X Y Z` is positive semidefinite (Section 3, Eq. (12), label `eeq9`,
+`main.tex:477-485`). -/
 theorem posSemidef_gramDetMatrix3 {k l : ℕ}
     (X Y Z : Matrix (Fin k) (Fin l) ℂ) : (gramDetMatrix3 X Y Z).PosSemidef := by
   have heq : gramDetMatrix3 X Y Z = ∑ e : Fin l ↪o Fin k, Matrix.of fun i j : Fin 3 ↦
@@ -275,17 +282,18 @@ noncomputable def realPartGram3Vec {n : Type*} [Fintype n]
 /-- Definitional equation for `realPartGram3Vec`. -/
 theorem realPartGram3Vec_def {n : Type*} [Fintype n] (u v w : n → ℂ) :
     realPartGram3Vec u v w =
-      Matrix.of fun i j : Fin 3 ↦ (star (![u, v, w] i) ⬝ᵥ ![u, v, w] j).re :=
+      Matrix.of fun i j : Fin 3 ↦ (star (![u, v, w] i) ⬝ᵥ ![u, v, w] j).re := by
   rfl
 
 /-- Entrywise evaluation of `realPartGram3Vec`. -/
 @[simp, grind =]
 theorem realPartGram3Vec_apply {n : Type*} [Fintype n] (u v w : n → ℂ) (i j : Fin 3) :
-    realPartGram3Vec u v w i j = (star (![u, v, w] i) ⬝ᵥ ![u, v, w] j).re :=
+    realPartGram3Vec u v w i j = (star (![u, v, w] i) ⬝ᵥ ![u, v, w] j).re := by
   rfl
 
 /-- For any three complex column vectors `u, v, w : n → ℂ` over a finite index type `n`, the `3 × 3`
-matrix of real parts `realPartGram3Vec u v w` is positive semidefinite. -/
+matrix of real parts `realPartGram3Vec u v w` is positive semidefinite (Section 3, Eq. (13),
+label `eeq12`, `main.tex:493-500`). -/
 theorem posSemidef_realPartGram3Vec {n : Type*} [Fintype n]
     (u v w : n → ℂ) : (realPartGram3Vec u v w).PosSemidef := by
   have heq : realPartGram3Vec u v w = ∑ k : n,
@@ -311,18 +319,19 @@ noncomputable def realPartGram3 (𝕜 : Type*) {V : Type*} [RCLike 𝕜]
 theorem realPartGram3_def (𝕜 : Type*) {V : Type*} [RCLike 𝕜]
     [SeminormedAddCommGroup V] [InnerProductSpace 𝕜 V] (u v w : V) :
     realPartGram3 𝕜 u v w =
-      Matrix.of fun i j : Fin 3 ↦ RCLike.re ⟪![u, v, w] i, ![u, v, w] j⟫_𝕜 :=
+      Matrix.of fun i j : Fin 3 ↦ RCLike.re ⟪![u, v, w] i, ![u, v, w] j⟫_𝕜 := by
   rfl
 
 /-- Entrywise evaluation of `realPartGram3`. -/
 @[simp, grind =]
 theorem realPartGram3_apply (𝕜 : Type*) {V : Type*} [RCLike 𝕜]
     [SeminormedAddCommGroup V] [InnerProductSpace 𝕜 V] (u v w : V) (i j : Fin 3) :
-    realPartGram3 𝕜 u v w i j = RCLike.re ⟪![u, v, w] i, ![u, v, w] j⟫_𝕜 :=
+    realPartGram3 𝕜 u v w i j = RCLike.re ⟪![u, v, w] i, ![u, v, w] j⟫_𝕜 := by
   rfl
 
 /-- For any three vectors `u, v, w` in an inner product space over `𝕜`, the real `3 × 3` matrix
-`realPartGram3 𝕜 u v w` of real parts of pairwise inner products is positive semidefinite. -/
+`realPartGram3 𝕜 u v w` of real parts of pairwise inner products is positive semidefinite
+(Section 3, Eq. (13), label `eeq12`, `main.tex:493-500`). -/
 theorem posSemidef_realPartGram3 (𝕜 : Type*) {V : Type*} [RCLike 𝕜]
     [SeminormedAddCommGroup V] [InnerProductSpace 𝕜 V] (u v w : V) :
     (realPartGram3 𝕜 u v w).PosSemidef := by
@@ -350,18 +359,18 @@ noncomputable def realPartGram3Complex (𝕜 : Type*) {V : Type*} [RCLike 𝕜]
 theorem realPartGram3Complex_def (𝕜 : Type*) {V : Type*} [RCLike 𝕜]
     [SeminormedAddCommGroup V] [InnerProductSpace 𝕜 V] (u v w : V) :
     realPartGram3Complex 𝕜 u v w =
-      Matrix.of fun i j : Fin 3 ↦ (RCLike.re ⟪![u, v, w] i, ![u, v, w] j⟫_𝕜 : ℂ) :=
+      Matrix.of fun i j : Fin 3 ↦ (RCLike.re ⟪![u, v, w] i, ![u, v, w] j⟫_𝕜 : ℂ) := by
   rfl
 
 /-- Entrywise evaluation of `realPartGram3Complex`. -/
 @[simp, grind =]
 theorem realPartGram3Complex_apply (𝕜 : Type*) {V : Type*} [RCLike 𝕜]
     [SeminormedAddCommGroup V] [InnerProductSpace 𝕜 V] (u v w : V) (i j : Fin 3) :
-    realPartGram3Complex 𝕜 u v w i j = (RCLike.re ⟪![u, v, w] i, ![u, v, w] j⟫_𝕜 : ℂ) :=
+    realPartGram3Complex 𝕜 u v w i j = (RCLike.re ⟪![u, v, w] i, ![u, v, w] j⟫_𝕜 : ℂ) := by
   rfl
 
 /-- Viewing `realPartGram3 𝕜 u v w` as a `3 × 3` complex matrix preserves positive
-semidefiniteness. -/
+semidefiniteness (Section 3, Eq. (13), label `eeq12`, `main.tex:493-500`). -/
 theorem posSemidef_realPartGram3Complex (𝕜 : Type*) {V : Type*} [RCLike 𝕜]
     [SeminormedAddCommGroup V] [InnerProductSpace 𝕜 V] (u v w : V) :
     (realPartGram3Complex 𝕜 u v w).PosSemidef := by
@@ -383,13 +392,13 @@ noncomputable def entrywiseNorm {m n : Type*} (A : Matrix m n ℂ) : Matrix m n 
 
 /-- Definitional equation for `entrywiseNorm`. -/
 theorem entrywiseNorm_def {m n : Type*} (A : Matrix m n ℂ) :
-    entrywiseNorm A = Matrix.of fun i j ↦ ‖A i j‖ :=
+    entrywiseNorm A = Matrix.of fun i j ↦ ‖A i j‖ := by
   rfl
 
 /-- Entrywise evaluation of `entrywiseNorm`. -/
 @[simp, grind =]
 theorem entrywiseNorm_apply {m n : Type*} (A : Matrix m n ℂ) (i : m) (j : n) :
-    entrywiseNorm A i j = ‖A i j‖ :=
+    entrywiseNorm A i j = ‖A i j‖ := by
   rfl
 
 /-- The complex matrix obtained from a complex matrix `A` by replacing each entry with its complex
@@ -399,13 +408,13 @@ noncomputable def entrywiseAbs {m n : Type*} (A : Matrix m n ℂ) : Matrix m n �
 
 /-- Definitional equation for `entrywiseAbs`. -/
 theorem entrywiseAbs_def {m n : Type*} (A : Matrix m n ℂ) :
-    entrywiseAbs A = Matrix.of fun i j ↦ (‖A i j‖ : ℂ) :=
+    entrywiseAbs A = Matrix.of fun i j ↦ (‖A i j‖ : ℂ) := by
   rfl
 
 /-- Entrywise evaluation of `entrywiseAbs`. -/
 @[simp, grind =]
 theorem entrywiseAbs_apply {m n : Type*} (A : Matrix m n ℂ) (i : m) (j : n) :
-    entrywiseAbs A i j = (‖A i j‖ : ℂ) :=
+    entrywiseAbs A i j = (‖A i j‖ : ℂ) := by
   rfl
 
 private noncomputable def unitPhase {𝕜 : Type*} [RCLike 𝕜] (w : 𝕜) : 𝕜 :=
@@ -546,14 +555,16 @@ private lemma posSemidef_entrywiseNorm_rclike_fin_three {𝕜 : Type*} [RCLike �
         (by simpa only [Function.comp_apply, show (Equiv.swap (0 : Fin 3) 2) 1 = 1 by decide,
           show (Equiv.swap (0 : Fin 3) 2) 2 = 0 by decide, mul_comm] using h01)
 
-/-- If `A` is a `3 × 3` positive semidefinite complex matrix, then its real entrywise norm matrix
-`entrywiseNorm A` is positive semidefinite. -/
+/-- **Lemma 3.1 (label `lem1`, Eq. (14), label `eeq14`, `main.tex:518-571`)**: If `A` is a
+`3 × 3` positive semidefinite complex matrix, then its real entrywise norm matrix `entrywiseNorm A`
+is positive semidefinite. -/
 theorem posSemidef_entrywiseNorm_fin_three {A : Matrix (Fin 3) (Fin 3) ℂ}
     (hA : A.PosSemidef) : (entrywiseNorm A).PosSemidef :=
   posSemidef_entrywiseNorm_rclike_fin_three hA
 
-/-- If `A` is a `3 × 3` positive semidefinite complex matrix, then its complex entrywise modulus
-matrix `entrywiseAbs A` is positive semidefinite. -/
+/-- **Lemma 3.1 (label `lem1`, Eq. (14), label `eeq14`, `main.tex:518-571`)**: If `A` is a
+`3 × 3` positive semidefinite complex matrix, then its complex entrywise modulus matrix
+`entrywiseAbs A` is positive semidefinite. -/
 theorem posSemidef_entrywiseAbs_fin_three {A : Matrix (Fin 3) (Fin 3) ℂ}
     (hA : A.PosSemidef) : (entrywiseAbs A).PosSemidef := by
   have heq : entrywiseAbs A = (entrywiseNorm A).map Complex.ofReal := by ext i j; rfl
@@ -568,13 +579,13 @@ def remarkMatrixB : Matrix (Fin 3) (Fin 3) ℂ :=
 
 /-- Definitional equation for `remarkMatrixB`. -/
 theorem remarkMatrixB_def :
-    remarkMatrixB = Matrix.of fun i j : Fin 3 ↦ if i = j then 1 else -1 :=
+    remarkMatrixB = Matrix.of fun i j : Fin 3 ↦ if i = j then 1 else -1 := by
   rfl
 
 /-- Entrywise evaluation of `remarkMatrixB`. -/
 @[simp, grind =]
 theorem remarkMatrixB_apply (i j : Fin 3) :
-    remarkMatrixB i j = if i = j then 1 else -1 :=
+    remarkMatrixB i j = if i = j then 1 else -1 := by
   rfl
 
 /-- The entrywise modulus of `remarkMatrixB` is the all-ones `3 × 3` matrix and is therefore
@@ -602,14 +613,14 @@ def remarkMatrixC : Matrix (Fin 4) (Fin 4) ℂ :=
 /-- Definitional equation for `remarkMatrixC`. -/
 theorem remarkMatrixC_def :
     remarkMatrixC = Matrix.of fun i j : Fin 4 ↦
-      ![![10, 3, -2, 1], ![3, 10, 0, 9], ![-2, 0, 10, 4], ![1, 9, 4, 10]] i j :=
+      ![![10, 3, -2, 1], ![3, 10, 0, 9], ![-2, 0, 10, 4], ![1, 9, 4, 10]] i j := by
   rfl
 
 /-- Entrywise evaluation of `remarkMatrixC`. -/
 @[simp, grind =]
 theorem remarkMatrixC_apply (i j : Fin 4) :
     remarkMatrixC i j =
-      ![![10, 3, -2, 1], ![3, 10, 0, 9], ![-2, 0, 10, 4], ![1, 9, 4, 10]] i j :=
+      ![![10, 3, -2, 1], ![3, 10, 0, 9], ![-2, 0, 10, 4], ![1, 9, 4, 10]] i j := by
   rfl
 
 /-- The `4 × 4` matrix `remarkMatrixC` is positive semidefinite. -/
@@ -661,17 +672,18 @@ noncomputable def modulusGram3Vec {n : Type*} [Fintype n]
 /-- Definitional equation for `modulusGram3Vec`. -/
 theorem modulusGram3Vec_def {n : Type*} [Fintype n] (u v w : n → ℂ) :
     modulusGram3Vec u v w =
-      Matrix.of fun i j : Fin 3 ↦ (‖star (![u, v, w] i) ⬝ᵥ ![u, v, w] j‖ : ℂ) :=
+      Matrix.of fun i j : Fin 3 ↦ (‖star (![u, v, w] i) ⬝ᵥ ![u, v, w] j‖ : ℂ) := by
   rfl
 
 /-- Entrywise evaluation of `modulusGram3Vec`. -/
 @[simp, grind =]
 theorem modulusGram3Vec_apply {n : Type*} [Fintype n] (u v w : n → ℂ) (i j : Fin 3) :
-    modulusGram3Vec u v w i j = (‖star (![u, v, w] i) ⬝ᵥ ![u, v, w] j‖ : ℂ) :=
+    modulusGram3Vec u v w i j = (‖star (![u, v, w] i) ⬝ᵥ ![u, v, w] j‖ : ℂ) := by
   rfl
 
-/-- For any three complex column vectors `u, v, w : n → ℂ` over a finite index type `n`, the `3 × 3`
-matrix of moduli `modulusGram3Vec u v w` is positive semidefinite. -/
+/-- **Corollary 3.2 (label `coro32`, `main.tex:589-602`)**: For any three complex column
+vectors `u, v, w : n → ℂ` over a finite index type `n`, the `3 × 3` matrix of moduli
+`modulusGram3Vec u v w` is positive semidefinite. -/
 theorem posSemidef_modulusGram3Vec {n : Type*} [Fintype n]
     (u v w : n → ℂ) : (modulusGram3Vec u v w).PosSemidef := by
   let G : Matrix (Fin 3) (Fin 3) ℂ :=
@@ -692,18 +704,19 @@ noncomputable def modulusGram3 (𝕜 : Type*) {V : Type*} [RCLike 𝕜]
 /-- Definitional equation for `modulusGram3`. -/
 theorem modulusGram3_def (𝕜 : Type*) {V : Type*} [RCLike 𝕜]
     [SeminormedAddCommGroup V] [InnerProductSpace 𝕜 V] (u v w : V) :
-    modulusGram3 𝕜 u v w = Matrix.of fun i j : Fin 3 ↦ ‖⟪![u, v, w] i, ![u, v, w] j⟫_𝕜‖ :=
+    modulusGram3 𝕜 u v w = Matrix.of fun i j : Fin 3 ↦ ‖⟪![u, v, w] i, ![u, v, w] j⟫_𝕜‖ := by
   rfl
 
 /-- Entrywise evaluation of `modulusGram3`. -/
 @[simp, grind =]
 theorem modulusGram3_apply (𝕜 : Type*) {V : Type*} [RCLike 𝕜]
     [SeminormedAddCommGroup V] [InnerProductSpace 𝕜 V] (u v w : V) (i j : Fin 3) :
-    modulusGram3 𝕜 u v w i j = ‖⟪![u, v, w] i, ![u, v, w] j⟫_𝕜‖ :=
+    modulusGram3 𝕜 u v w i j = ‖⟪![u, v, w] i, ![u, v, w] j⟫_𝕜‖ := by
   rfl
 
-/-- For any three vectors `u, v, w` in an inner product space over `𝕜`, the real `3 × 3` matrix of
-inner-product moduli `modulusGram3 𝕜 u v w` is positive semidefinite. -/
+/-- **Corollary 3.2 (label `coro32`, `main.tex:589-602`)**: For any three vectors `u, v, w` in
+an inner product space over `𝕜`, the real `3 × 3` matrix of inner-product moduli
+`modulusGram3 𝕜 u v w` is positive semidefinite. -/
 theorem posSemidef_modulusGram3 (𝕜 : Type*) {V : Type*} [RCLike 𝕜]
     [SeminormedAddCommGroup V] [InnerProductSpace 𝕜 V] (u v w : V) :
     (modulusGram3 𝕜 u v w).PosSemidef :=
@@ -720,18 +733,18 @@ noncomputable def modulusGram3Complex (𝕜 : Type*) {V : Type*} [RCLike 𝕜]
 theorem modulusGram3Complex_def (𝕜 : Type*) {V : Type*} [RCLike 𝕜]
     [SeminormedAddCommGroup V] [InnerProductSpace 𝕜 V] (u v w : V) :
     modulusGram3Complex 𝕜 u v w =
-      Matrix.of fun i j : Fin 3 ↦ (‖⟪![u, v, w] i, ![u, v, w] j⟫_𝕜‖ : ℂ) :=
+      Matrix.of fun i j : Fin 3 ↦ (‖⟪![u, v, w] i, ![u, v, w] j⟫_𝕜‖ : ℂ) := by
   rfl
 
 /-- Entrywise evaluation of `modulusGram3Complex`. -/
 @[simp, grind =]
 theorem modulusGram3Complex_apply (𝕜 : Type*) {V : Type*} [RCLike 𝕜]
     [SeminormedAddCommGroup V] [InnerProductSpace 𝕜 V] (u v w : V) (i j : Fin 3) :
-    modulusGram3Complex 𝕜 u v w i j = (‖⟪![u, v, w] i, ![u, v, w] j⟫_𝕜‖ : ℂ) :=
+    modulusGram3Complex 𝕜 u v w i j = (‖⟪![u, v, w] i, ![u, v, w] j⟫_𝕜‖ : ℂ) := by
   rfl
 
-/-- Viewing `modulusGram3 𝕜 u v w` as a `3 × 3` complex matrix preserves positive
-semidefiniteness. -/
+/-- **Corollary 3.2 (label `coro32`, `main.tex:589-602`, complex cast)**: Viewing
+`modulusGram3 𝕜 u v w` as a `3 × 3` complex matrix preserves positive semidefiniteness. -/
 theorem posSemidef_modulusGram3Complex (𝕜 : Type*) {V : Type*} [RCLike 𝕜]
     [SeminormedAddCommGroup V] [InnerProductSpace 𝕜 V] (u v w : V) :
     (modulusGram3Complex 𝕜 u v w).PosSemidef := by
@@ -760,7 +773,7 @@ theorem signedTriangleGram_def {V : Type*} [SeminormedAddCommGroup V] [InnerProd
     (u v w : V) :
     signedTriangleGram u v w = Matrix.of fun i j : Fin 3 ↦
       if (i = 0 ∧ j = 2) ∨ (i = 2 ∧ j = 0) then -⟪![u, v, w] i, ![u, v, w] j⟫_ℝ
-      else ⟪![u, v, w] i, ![u, v, w] j⟫_ℝ :=
+      else ⟪![u, v, w] i, ![u, v, w] j⟫_ℝ := by
   rfl
 
 /-- Entrywise evaluation of `signedTriangleGram`. -/
@@ -769,7 +782,7 @@ theorem signedTriangleGram_apply {V : Type*} [SeminormedAddCommGroup V] [InnerPr
     (u v w : V) (i j : Fin 3) :
     signedTriangleGram u v w i j =
       if (i = 0 ∧ j = 2) ∨ (i = 2 ∧ j = 0) then -⟪![u, v, w] i, ![u, v, w] j⟫_ℝ
-      else ⟪![u, v, w] i, ![u, v, w] j⟫_ℝ :=
+      else ⟪![u, v, w] i, ![u, v, w] j⟫_ℝ := by
   rfl
 
 private lemma isHermitian_signedTriangleGram {V : Type*} [SeminormedAddCommGroup V]
@@ -803,8 +816,9 @@ theorem det_signedTriangleGram_of_add_eq {V : Type*} [SeminormedAddCommGroup V]
     ↓reduceIte, inner_add_left, inner_add_right, real_inner_comm w u]
   ring
 
-/-- For vectors `u, v, w` in a real inner product space satisfying `u + w = v`, the signed `3 × 3`
-Gram matrix `signedTriangleGram u v w` is positive semidefinite if and only if
+/-- **Proposition 3.3 repair (label `prop33`, `main.tex:606-647`)**: For vectors `u, v, w` in
+a real inner product space satisfying `u + w = v`, the signed `3 × 3` Gram matrix
+`signedTriangleGram u v w` is positive semidefinite if and only if
 `⟪u, w⟫_ℝ ≤ 0 ∧ 0 ≤ ⟪u, v⟫_ℝ ∧ 0 ≤ ⟪w, v⟫_ℝ`. -/
 theorem posSemidef_signedTriangleGram_iff {V : Type*} [SeminormedAddCommGroup V]
     [InnerProductSpace ℝ V] {u v w : V} (h : u + w = v) :
@@ -830,7 +844,7 @@ def signedTriangleGramFin {n : ℕ} (u v w : Fin n → ℝ) : Matrix (Fin 3) (Fi
 theorem signedTriangleGramFin_def {n : ℕ} (u v w : Fin n → ℝ) :
     signedTriangleGramFin u v w = Matrix.of fun i j : Fin 3 ↦
       if (i = 0 ∧ j = 2) ∨ (i = 2 ∧ j = 0) then -(![u, v, w] i ⬝ᵥ ![u, v, w] j)
-      else ![u, v, w] i ⬝ᵥ ![u, v, w] j :=
+      else ![u, v, w] i ⬝ᵥ ![u, v, w] j := by
   rfl
 
 /-- Entrywise evaluation of `signedTriangleGramFin`. -/
@@ -838,12 +852,12 @@ theorem signedTriangleGramFin_def {n : ℕ} (u v w : Fin n → ℝ) :
 theorem signedTriangleGramFin_apply {n : ℕ} (u v w : Fin n → ℝ) (i j : Fin 3) :
     signedTriangleGramFin u v w i j =
       if (i = 0 ∧ j = 2) ∨ (i = 2 ∧ j = 0) then -(![u, v, w] i ⬝ᵥ ![u, v, w] j)
-      else ![u, v, w] i ⬝ᵥ ![u, v, w] j :=
+      else ![u, v, w] i ⬝ᵥ ![u, v, w] j := by
   rfl
 
 /-- For coordinate vectors `u, v, w : Fin n → ℝ` satisfying `u + w = v`, the signed `3 × 3` Gram
 matrix `signedTriangleGramFin u v w` is positive semidefinite if and only if
-`u ⬝ᵥ w ≤ 0 ∧ 0 ≤ u ⬝ᵥ v ∧ 0 ≤ w ⬝ᵥ v`. -/
+`u ⬝ᵥ w ≤ 0 ∧ 0 ≤ u ⬝ᵥ v ∧ 0 ≤ w ⬝ᵥ v` (label `prop33`). -/
 theorem posSemidef_signedTriangleGramFin_iff {n : ℕ} {u v w : Fin n → ℝ} (h : u + w = v) :
     (signedTriangleGramFin u v w).PosSemidef ↔
       u ⬝ᵥ w ≤ 0 ∧ 0 ≤ u ⬝ᵥ v ∧ 0 ≤ w ⬝ᵥ v := by
@@ -860,10 +874,10 @@ theorem posSemidef_signedTriangleGramFin_iff {n : ℕ} {u v w : Fin n → ℝ} (
     rw [signedTriangleGramFin_apply, signedTriangleGram_apply, hvec i, hvec j, hinner]
   rw [hmat, posSemidef_signedTriangleGram_iff hLP, hinner, hinner, hinner]
 
-/-- Concrete non-collinear planar counterexample on `EuclideanSpace ℝ (Fin 2)`: the vectors
-`u = !₂[1, 0]`, `w = !₂[1, 1]`, and `v = !₂[2, 1]` are linearly independent (`u, w`), satisfy
-`u + w = v`, and yield `(signedTriangleGram u v w).det = -24` and
-`¬ (signedTriangleGram u v w).PosSemidef`. -/
+/-- Concrete non-collinear planar counterexample to Proposition 3.3 (label `prop33`,
+`main.tex:606-647`) on `EuclideanSpace ℝ (Fin 2)`: the vectors `u = !₂[1, 0]`, `w = !₂[1, 1]`, and
+`v = !₂[2, 1]` are linearly independent (`u, w`), satisfy `u + w = v`, and yield
+`(signedTriangleGram u v w).det = -24` and `¬ (signedTriangleGram u v w).PosSemidef`. -/
 theorem prop43_counterexample_fin_two :
     let u : EuclideanSpace ℝ (Fin 2) := !₂[1, 0]
     let w : EuclideanSpace ℝ (Fin 2) := !₂[1, 1]
@@ -897,6 +911,15 @@ theorem prop43_counterexample_fin_two :
     have hd := hpsd.det_nonneg
     linarith
   exact ⟨hadd, hli, hdet, hnot⟩
+
+/-- Refutation of the universal claim of Proposition 3.3 (label `prop33`, `main.tex:606-615`):
+`u + w = v` in `EuclideanSpace ℝ (Fin 2)` does not guarantee
+`(signedTriangleGram u v w).PosSemidef`. -/
+theorem not_prop33_signedTriangleGram :
+    ¬ ∀ u v w : EuclideanSpace ℝ (Fin 2), u + w = v → (signedTriangleGram u v w).PosSemidef := by
+  intro hall
+  obtain ⟨hadd, _, _, hnot⟩ := prop43_counterexample_fin_two
+  exact hnot (hall _ _ _ hadd)
 
 end SignedTriangleGram
 
@@ -936,8 +959,8 @@ private lemma norm_sq_orthResidual_unit (𝕜 : Type*) {V : Type*} [RCLike 𝕜]
   rw [hww, one_smul, hx, hw] at h
   linarith
 
-/-- **Dragomir's inequality.** For any three vectors `u, v, w` in an inner product space over a real
-or complex scalar field `𝕜`,
+/-- **Dragomir's inequality (Section 3 Remark, `main.tex:719-725`)**: For any three vectors
+`u, v, w` in an inner product space over a real or complex scalar field `𝕜`,
 `‖⟪u, w⟫_𝕜 * ⟪w, v⟫_𝕜 - ⟪u, v⟫_𝕜 * ⟪w, w⟫_𝕜‖ ^ 2 ≤
   (‖u‖ ^ 2 * ‖w‖ ^ 2 - ‖⟪u, w⟫_𝕜‖ ^ 2) * (‖w‖ ^ 2 * ‖v‖ ^ 2 - ‖⟪w, v⟫_𝕜‖ ^ 2)`. -/
 theorem dragomir_ineq {𝕜 V : Type*} [RCLike 𝕜] [SeminormedAddCommGroup V]
@@ -977,7 +1000,24 @@ theorem dragomir_ineq {𝕜 V : Type*} [RCLike 𝕜] [SeminormedAddCommGroup V]
     rw [hlhs, hu₁_sq, hv₁_sq] at hcs
     exact le_of_mul_le_mul_left (by linarith) hw_pos
 
-/-- For unit vectors `u, v, w` in an inner product space over `𝕜`,
+/-- **Theorem 3.4 (label `thm32`, Eq. (15), label `eqeq14`, `main.tex:662-671`)**:
+For any three vectors `u, v, w` in an inner product space over `𝕜`,
+`(‖⟪u, w⟫_𝕜 * ⟪w, v⟫_𝕜‖ - ‖⟪u, v⟫_𝕜 * ⟪w, w⟫_𝕜‖) ^ 2 ≤
+  (‖u‖ ^ 2 * ‖w‖ ^ 2 - ‖⟪u, w⟫_𝕜‖ ^ 2) * (‖w‖ ^ 2 * ‖v‖ ^ 2 - ‖⟪w, v⟫_𝕜‖ ^ 2)`. -/
+theorem dragomir_ineq_abs {𝕜 V : Type*} [RCLike 𝕜] [SeminormedAddCommGroup V]
+    [InnerProductSpace 𝕜 V] (u v w : V) :
+    (‖⟪u, w⟫_𝕜 * ⟪w, v⟫_𝕜‖ - ‖⟪u, v⟫_𝕜 * ⟪w, w⟫_𝕜‖) ^ 2 ≤
+      (‖u‖ ^ 2 * ‖w‖ ^ 2 - ‖⟪u, w⟫_𝕜‖ ^ 2) * (‖w‖ ^ 2 * ‖v‖ ^ 2 - ‖⟪w, v⟫_𝕜‖ ^ 2) := by
+  have h1 : |‖⟪u, w⟫_𝕜 * ⟪w, v⟫_𝕜‖ - ‖⟪u, v⟫_𝕜 * ⟪w, w⟫_𝕜‖| ≤
+      ‖⟪u, w⟫_𝕜 * ⟪w, v⟫_𝕜 - ⟪u, v⟫_𝕜 * ⟪w, w⟫_𝕜‖ := abs_norm_sub_norm_le _ _
+  have h2 : (‖⟪u, w⟫_𝕜 * ⟪w, v⟫_𝕜‖ - ‖⟪u, v⟫_𝕜 * ⟪w, w⟫_𝕜‖) ^ 2 ≤
+      ‖⟪u, w⟫_𝕜 * ⟪w, v⟫_𝕜 - ⟪u, v⟫_𝕜 * ⟪w, w⟫_𝕜‖ ^ 2 := by
+    rw [← sq_abs]
+    exact pow_le_pow_left₀ (abs_nonneg _) h1 2
+  exact h2.trans (dragomir_ineq u v w)
+
+/-- Unit-vector modulus inequality (Theorem 3.4 proof, Eq. (16), label `eq3`,
+`main.tex:684-688`): for unit vectors `u, v, w` in an inner product space over `𝕜`,
 `‖⟪u, v⟫_𝕜‖ ^ 2 + ‖⟪v, w⟫_𝕜‖ ^ 2 + ‖⟪w, u⟫_𝕜‖ ^ 2 ≤
   1 + 2 * ‖⟪u, v⟫_𝕜‖ * ‖⟪v, w⟫_𝕜‖ * ‖⟪w, u⟫_𝕜‖`. -/
 theorem unit_modulus_ineq {𝕜 V : Type*} [RCLike 𝕜] [SeminormedAddCommGroup V]
@@ -994,8 +1034,8 @@ theorem unit_modulus_ineq {𝕜 V : Type*} [RCLike 𝕜] [SeminormedAddCommGroup
   rw [huu, hvv, hww, norm_inner_symm v u, norm_inner_symm u w, norm_inner_symm w v] at hdet
   nlinarith
 
-/-- **Zhang's unit-vector inequality.** For unit vectors `u, v, w` in an inner product space over
-`𝕜`,
+/-- **Zhang's unit-vector inequality (Section 3 Remark, Eq. (17), label `eqZhang`,
+`main.tex:711-714`)**: For unit vectors `u, v, w` in an inner product space over `𝕜`,
 `‖⟪u, v⟫_𝕜‖ ^ 2 + ‖⟪v, w⟫_𝕜‖ ^ 2 + ‖⟪w, u⟫_𝕜‖ ^ 2 ≤
   1 + 2 * RCLike.re (⟪u, v⟫_𝕜 * ⟪v, w⟫_𝕜 * ⟪w, u⟫_𝕜)`. -/
 theorem zhang_unit_ineq {𝕜 V : Type*} [RCLike 𝕜] [SeminormedAddCommGroup V]

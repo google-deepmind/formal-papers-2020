@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 David Conlon, Cosmin Pohoata, and Dmitriy Zakharov, "Random multilinear maps and the Erdős box
-problem", arXiv:2011.09024 (v3), https://arxiv.org/abs/2011.09024. Original paper copyright (c)
+problem", arXiv:2011.09024 (v2), https://arxiv.org/abs/2011.09024. Original paper copyright (c)
 2020 D. Conlon, C. Pohoata, and D. Zakharov, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,12 +20,12 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
 /-!
-# Expectation Asymptotics, `s = 1` Counterexample, and Witnesses (`arXiv:2011.09024v3`)
+# Expectation Asymptotics, `s = 1` Counterexample, and Witnesses (`arXiv:2011.09024v2`)
 
 Formalization of the asymptotic expectation ratios, `s = 1` counterexample for the box-tuple
 expectation asymptotic, and concrete finite-field witnesses for David Conlon, Cosmin Pohoata, and
 Dmitriy Zakharov, *Random multilinear maps and the Erdős box problem*
-(`pohoata2021_v3.tex`, `arXiv:2011.09024v3`):
+(`pohoata2021_v3.tex`, `arXiv:2011.09024v2`):
 
 1. **Asymptotic ratios (Claims 2–3, Lemma 1) and `s = 1` counterexample**:
    - `tendsto_expect_card_edgeTuples_ratio`, `tendsto_expect_card_boxTuples_ratio`,
@@ -51,7 +51,7 @@ Dmitriy Zakharov, *Random multilinear maps and the Erdős box problem*
 
 ## Source correspondence
 
-- `pohoata2021_v3.tex` (`arXiv:2011.09024v3`):
+- `pohoata2021_v3.tex` (`arXiv:2011.09024v2`):
   - Section 2.2 (`lines 256–258`, Claim 2): `tendsto_expect_card_edgeTuples_ratio`.
   - Section 2.2 (`lines 265–284`, Claim 3): `tendsto_expect_card_boxTuples_ratio`,
     `expect_card_boxTuples_s_eq_one`, `not_tendsto_expect_card_boxTuples_ratio_s_eq_one`,
@@ -60,7 +60,7 @@ Dmitriy Zakharov, *Random multilinear maps and the Erdős box problem*
 
 ## Formalization notes
 
-- Boundary case in Section 2.2 (`lines 265–284`, Claim 3, `arXiv:2011.09024v3`):
+- Boundary case in Section 2.2 (`lines 265–284`, Claim 3, `arXiv:2011.09024v2`):
   Section 2.2 fixes positive integers `d, r, s ≥ 1` and states `𝔼[|ℱ|] ~ q^(2ds - 2^d r)` as
   `q → ∞`. When `s = 1` (for `d ≥ 1` and `r ≥ 1`), the ambient space `V = 𝔽_q^1` is
   `1`-dimensional and contains no linearly independent pair, so `ℱ` is empty and `𝔼[|ℱ|] = 0`

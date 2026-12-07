@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2012.09280"
     source_category: "arxiv"
     arxiv: "2012.09280"
+    arxiv_version: "v1"
     doi: "10.1214/23-ejp1012"
 
 related_formalizations:

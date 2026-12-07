@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: S. Ashwin Renganathan, Jeffrey Larson,
    Stefan Wild, "Recursive Two-Step Lookahead Expected Payoff for Time-Dependent Bayesian
-   Optimization", arXiv:2006.08037 (v1), https://arxiv.org/abs/2006.08037. Original paper
+   Optimization", arXiv:2006.08037 (v2), https://arxiv.org/abs/2006.08037. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -31,7 +31,7 @@ This module formalizes the matrix inverse differentiation formulas and the gradi
 one-step augmented Gaussian process (GP) posterior horizon mean $\mu_{n+1}(\mathbf{x}_q, T \mid
 (\mathbf{x}_{\mathrm{next}}, t_{\mathrm{next}}), y_{\mathrm{next}})$ from Renganathan, Larson,
 and Wild (*Recursive Two-Step Lookahead Expected Payoff for Time-Dependent Bayesian Optimization*,
-`arXiv:2006.08037v1`, Sections 2–3 and Supplementary Material):
+`arXiv:2006.08037v2`, Sections 2–3 and Supplementary Material):
 
 1. **Matrix inverse derivative (`hasFDerivAt_matrix_inv_entry`, `hasDerivAt_matrix_inv_entry`)**:
    Fréchet and scalar derivatives of entrywise matrix inversion $x \mapsto (A(x)^{-1})_{i, j}$ at

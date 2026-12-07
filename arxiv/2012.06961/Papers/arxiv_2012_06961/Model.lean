@@ -13,12 +13,12 @@ module
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-public import Papers.arxiv_2012_06961.MeasurableSelection
 
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import Mathlib.MeasureTheory.Integral.IntegrableOn
 import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+import Papers.arxiv_2012_06961.MeasurableSelection
 
 /-!
 # Problem Formulation, Offline Benchmark, Causal Policies, and Regret
@@ -39,8 +39,7 @@ Shared model foundation for Jiashuo Jiang, Xiaocheng Li, and Jiawei Zhang,
 
 ## Source correspondence
 
-Formalizes Section 2 (`\eqref{rho_dist}`, , `\eqref{PCP}`, `\eqref{policy}`,
-`\eqref{regDef}`) of `arXiv:2012.06961`.
+Formalizes Section 2 (Eq. (2), `(CP)`, `(PCP)`, Eq. (1), Eq. (3)) of `arXiv:2012.06961`.
 
 ## Formalization Notes
 
@@ -90,8 +89,9 @@ lemma rhoDist_def {k m : ℕ} {Θ : Type*} (f : (Fin k → ℝ) → Θ → ℝ)
     (g : (Fin k → ℝ) → Θ → Fin m → ℝ) (X : Set (Fin k → ℝ)) (θ₁ θ₂ : Θ) :
     rhoDist f g X θ₁ θ₂ = sSup (pointSupDiff f g θ₁ θ₂ '' X) := by rfl
 
-/-- Standing structural, boundedness, ratio, and convexity assumptions on the action set `X`,
-reward function `f`, consumption functions `g`, and parameter metric space `Θ`. -/
+/-- **Assumption 1** (label: `assume`): standing structural, boundedness, ratio, and convexity
+assumptions on the action set `X`, reward function `f`, consumption functions `g`, and parameter
+metric space `Θ`. -/
 structure AssumptionOne {k m : ℕ} {Θ : Type*} [MetricSpace Θ]
     (X : Set (Fin k → ℝ)) (f : (Fin k → ℝ) → Θ → ℝ)
     (g : (Fin k → ℝ) → Θ → Fin m → ℝ) (q : ℝ) : Prop where

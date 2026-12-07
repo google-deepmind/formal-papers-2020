@@ -19,7 +19,7 @@ import Mathlib.Tactic.Linarith
 /-!
 # Grid Path Query for Minimal and Maximal Points (`arXiv:2007.08123`, Section 4)
 
-This module formalizes **Lemma 10 (`lem:gridmin`, `main.tex:257-274`)** and its dual remark for
+This module formalizes **Lemma 10 (`main.tex:257-274`)** and its dual remark for
 maximal points (`main.tex:276`) from David Eppstein's *Dynamic Products of Ranks*
 (`arXiv:2007.08123`).
 
@@ -57,7 +57,7 @@ open Cslib.Algorithms.Lean
 
 /-- A grid partition of a finite planar point set into `numCols × numRows` cells, equipped with
 the lowest and highest nonempty row in each column (representing the constant-time grid
-operations required by Lemma 10 `lem:gridmin`). -/
+operations required by Lemma 10). -/
 structure GridPartition where
   /-- Number of columns in the grid (`≥ 1`). -/
   numCols : ℕ
@@ -300,9 +300,9 @@ theorem ofAxisLines_allPoints (P : Finset Point2D) {kx ky : ℕ}
 
 end GridPartition
 
-/-! ### Minimal-point walk (`lem:gridmin`, `main.tex:257-274`) -/
+/-! ### Minimal-point walk (`main.tex:257-274`) -/
 
-/-- Recursive top-left to bottom-right grid walk for Lemma 10 (`lem:gridmin`), structurally
+/-- Recursive top-left to bottom-right grid walk for Lemma 10, structurally
 decreasing on the Manhattan distance `r + (C - 1 - c)` to the bottom-right corner. -/
 def gridMinWalkAux (G : GridPartition) :
     (fuel : ℕ) → (c : Fin G.numCols) → (r : Fin G.numRows) →
@@ -332,7 +332,7 @@ def gridMinWalkAux (G : GridPartition) :
         TimeM.tick 1
         pure [(c, r)]
 
-/-- Top-level grid walk of Lemma 10 (`lem:gridmin`) starting at the top-left cell
+/-- Top-level grid walk of Lemma 10 starting at the top-left cell
 `(0, numRows - 1)`. -/
 def gridMinWalkM (G : GridPartition) : TimeM ℕ (List (Fin G.numCols × Fin G.numRows)) :=
   gridMinWalkAux G G.numLines ⟨0, G.hCols⟩ ⟨G.numRows - 1, Nat.sub_lt G.hRows Nat.one_pos⟩ (by
@@ -480,7 +480,7 @@ private theorem gridMinWalkAux_cover (G : GridPartition) :
         have hrpos : 0 < r.1 := by omega
         exact hdown ⟨Or.inr hlast, hrpos⟩
 
-/-- **Lemma 10 (`lem:gridmin`, `main.tex:257-274`)**:
+/-- **Lemma 10 (`main.tex:257-274`)**:
 Given a grid partition of a finite point set by `k = G.numLines` axis-parallel lines,
 `gridMinWalkM G` runs in `≤ 3 * (k + 1)` ticks (`O(k)` time), identifies a path of exactly
 `k + 1` grid cells (`O(k)` cells), and every minimal point of `G.allPoints` belongs to at least

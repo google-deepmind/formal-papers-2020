@@ -19,9 +19,9 @@ import Mathlib.MeasureTheory.Integral.Prod
 /-!
 # Batched IGD Dual Price Boundedness and Master Regret Bound (Section 6.5)
 
-Formalizes Lemma `\ref{lem:batch}` (`lem_batch`, `norm_bigdPrice_le`), pointwise batched
-telescoping and consumption bounds, the Fubini identity `integral_dualLQ_bigdPrice_eq`, and the
-master expected-dual regret bound `bigd_expected_sub_dualLt_le`.
+Formalizes Lemma 7 (`lem_batch`, `norm_bigdPrice_le`), pointwise batched telescoping and
+consumption bounds, the Fubini identity `integral_dualLQ_bigdPrice_eq`, and the master
+expected-dual regret bound `bigd_expected_sub_dualLt_le`.
 
 ## Main declarations
 
@@ -32,8 +32,7 @@ master expected-dual regret bound `bigd_expected_sub_dualLt_le`.
 
 ## Source correspondence
 
-Supports Section 6.5 and Appendix D (Lemma `\ref{lem:batch}` and proof of Theorem
-`\ref{thm:batch}`) of `arXiv:2012.06961`.
+Supports Section 6.5 and Appendix D (Lemma 7 and proof of Theorem 8) of `arXiv:2012.06961`.
 -/
 
 public section
@@ -43,7 +42,7 @@ open scoped Topology
 
 namespace Papers.arxiv_2012_06961
 
-/-! ### 1. Lemma `lem:batch`: Batched Dual Price Boundedness -/
+/-! ### 1. Lemma 7: Batched Dual Price Boundedness -/
 
 section BIGDPriceBounds
 
@@ -80,8 +79,8 @@ theorem bigdPrice_le_step_sum (h : AssumptionOne X f g q) (γ : Fin T → Fin m 
     push_cast
     linarith
 
-/-- **Lemma `lem:batch`** (Appendix D): for every batch index `l : ℕ`, trajectory `H`, and resource
-`i : Fin m`, `bigdPrice g γ xSel K α l H i ≤ q + α * K`. -/
+/-- **Lemma 7** (label: `lem:batch`, Appendix D): for every batch index `l : ℕ`, trajectory `H`,
+and resource `i : Fin m`, `bigdPrice g γ xSel K α l H i ≤ q + α * K`. -/
 theorem lem_batch (h : AssumptionOne X f g q) (hf0 : ZeroActionNonneg f)
     {γ : Fin T → Fin m → ℝ} (hγ_nonneg : ∀ t i, 0 ≤ γ t i)
     {K : ℕ} (hK : 1 ≤ K) {α : ℝ} (hα : 0 ≤ α)
@@ -141,7 +140,8 @@ theorem lem_batch (h : AssumptionOne X f g q) (hf0 : ZeroActionNonneg f)
         (g (bigdVirtualAction g γ xSel K α H t) (H t) i - γ t i) ≤ q + α * (K : ℝ)
       linarith [ih i]
 
-/-- `ℓ_∞` norm form of **Lemma `lem:batch`**: `‖bigdPrice ... l H‖ ≤ q + α * K`. -/
+/-- `ℓ_∞` norm form of **Lemma 7** (label: `lem:batch`):
+`‖bigdPrice ... l H‖ ≤ q + α * K`. -/
 theorem norm_bigdPrice_le (h : AssumptionOne X f g q) (hf0 : ZeroActionNonneg f)
     {γ : Fin T → Fin m → ℝ} (hγ_nonneg : ∀ t i, 0 ≤ γ t i)
     {K : ℕ} (hK : 1 ≤ K) {α : ℝ} (hα : 0 ≤ α)

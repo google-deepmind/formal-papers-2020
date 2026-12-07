@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ofir Lindenbaum, Amir Sagiv, Gal Mishne,
    Ronen Talmon, "Kernel-based parameter estimation of dynamical systems with unknown
-   observation functions", arXiv:2009.04142 (v1), https://arxiv.org/abs/2009.04142v1, DOI:
+   observation functions", arXiv:2009.04142 (v3), https://arxiv.org/abs/2009.04142v3, DOI:
    https://doi.org/10.1063/5.0044529. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -58,7 +58,7 @@ discrepancies in `kernelScore`.
 ## Source correspondence
 
 Formalizes Section 4.3 (`sec:degen`, Lemma `lem:degeneracy`) and Appendix B (`ap:normpf`) of
-`main.tex` (`arXiv:2009.04142v1`).
+`main.tex` (`arXiv:2009.04142v3`).
 
 ## Formalization Notes
 

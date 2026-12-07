@@ -1,16 +1,18 @@
 # Block Distributed Majorize-Minimize Memory Gradient Algorithm and 3D Image Restoration
 
-Lean 4 formalization of the mathematical theory, algorithmic operators, convergence analysis, and 3D image-deblurring model of `arXiv:2002.02328v1` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of the mathematical theory, algorithmic operators, convergence analysis, and 3D image-deblurring model of `arXiv:2002.02328v2` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
-This document records mathematical statement discrepancies identified while formalizing Mathieu Chalvidal and Emilie Chouzenoux, *"Block Distributed Majorize-Minimize Memory Gradient Algorithm and its application to 3D image restoration"*, `arXiv:2002.02328v1` (2020-02-06, CC BY 4.0). Each item below cites the compiled TeX source location in `arXiv:2002.02328v1`, explains the discrepancy, points to a verified Lean counterexample in `Papers/arxiv_2002_02328/Counterexamples.lean` or `Papers/arxiv_2002_02328/DeblurringCounterexample.lean` satisfying the paper's standing assumptions, and lists the corresponding amended theorem(s).
+This document records mathematical statement discrepancies identified while formalizing Mathieu Chalvidal and Emilie Chouzenoux, *"Block Distributed Majorize-Minimize Memory Gradient Algorithm and its application to 3D image restoration"*, `arXiv:2002.02328v2` (2020-02-06, CC BY 4.0). Each item below cites the compiled TeX source location in `arXiv:2002.02328v2`, explains the discrepancy, points to a verified Lean counterexample in `Papers/arxiv_2002_02328/Counterexamples.lean` or `Papers/arxiv_2002_02328/DeblurringCounterexample.lean` satisfying the paper's standing assumptions, and lists the corresponding amended theorem(s).
 
 ---
 
 ### 1. $C$-Fold Block Intersection vs. Pairwise Worker Disjointness
 
-- **Compiled source location (`arXiv:2002.02328v1`)**: `main.tex`, §2.3, equation `\eqref{eq:disj}` (line 159) and the Master initialization/update loop  (lines 184, 201–203).
+- **Compiled source location (`arXiv:2002.02328v2`)**: `main.tex`, §2.3, equation `\eqref{eq:disj}` (line 159) and the Master initialization/update loop  (lines 184, 201–203).
 - **Note**: Prose on line 156 states *"there is no overlap in the coordinates updated by the workers at a given time"*, and Master Step (3) (line 201) selects $\mathcal{S}_c^{k+1} \subset [\![1,N]\!] \setminus (\mathbb{S}_k \setminus \mathcal{S}_c^k)$ and updates $\mathbb{S}_{k+1} = (\mathbb{S}_k \setminus \mathcal{S}_c^k) \cup \mathcal{S}_c^{k+1}$ (line 203). However, `\eqref{eq:disj}` and line 184 write the $C$-fold intersection $\bigcap_{c \in \{1,\ldots,C\}} \mathcal{S}_c^k = \emptyset$ (`CFoldDisjointBlocks`).
   - For $C = 1$, $\bigcap_{c=1}^1 \mathcal{S}_c^k = \mathcal{S}_1^k = \emptyset$, excluding nonempty blocks in the single-worker regime.
   - For $C \ge 3$, $\bigcap_{c=1}^C \mathcal{S}_c^k = \emptyset$ permits two workers to hold the same coordinate whenever a third worker holds $\emptyset$, breaking both non-overlapping booking and the active-union update identity $\mathbb{S}_{k+1} = (\mathbb{S}_k \setminus \mathcal{S}_c^k) \cup \mathcal{S}_c^{k+1}$.
@@ -23,7 +25,7 @@ This document records mathematical statement discrepancies identified while form
 
 ### 2. Missing Sign and Transpose in the Subspace Minimizer Formula
 
-- **Compiled source location (`arXiv:2002.02328v1`)**: `main.tex`, §2.3, equation `\eqref{eq:minimizer}` (line 170) and Worker loop  Steps (4) and (6) (lines 219–220).
+- **Compiled source location (`arXiv:2002.02328v2`)**: `main.tex`, §2.3, equation `\eqref{eq:minimizer}` (line 170) and Worker loop  Steps (4) and (6) (lines 219–220).
 - **Note**: Minimizing $u \mapsto Q_{(\mathcal{S})}(x_{(\mathcal{S})} + \mathcal{D}_{(\mathcal{S})}(x) u, x)$ for $\mathcal{D}_{(\mathcal{S})}(x) \in \mathbb{R}^{|\mathcal{S}| \times 2}$ requires the normal-equation solution $\widehat{u} = -(\mathcal{D}_{(\mathcal{S})}(x)^\top \mathcal{A}_{(\mathcal{S})}(x) \mathcal{D}_{(\mathcal{S})}(x))^\dagger \mathcal{D}_{(\mathcal{S})}(x)^\top \nabla_{(\mathcal{S})} f(x)$ and Worker increment $d'_{(\mathcal{S})} = \mathcal{D}_{(\mathcal{S})}(x) \widehat{u}$. Equation `\eqref{eq:minimizer}` writes $(\mathcal{D}^\top \mathcal{A} \mathcal{D})^\dagger \mathcal{D} \nabla_{(\mathcal{S})} f(x)$ (omitting the leading minus sign and the transpose on the right-hand $\mathcal{D}$, which is incompatible with dimensions whenever $|\mathcal{S}| \ne 2$), while Worker Steps (4) and (6) omit the transpose on $\mathcal{D}$ inside $\mathcal{B}_{(\mathcal{S})}(x)$ and on the rightmost $\mathcal{D}$.
 - **Lean counterexample**: `Papers.arxiv_2002_02328.counterexample_literalMinimizerCoeffFinTwo` (`Counterexamples.lean`): even when $|\mathcal{S}| = 2$ (where $\mathcal{D} \in \mathbb{R}^{2 \times 2}$ is square so `\eqref{eq:minimizer}` is dimensionally well-typed), for $f(z) = \frac{1}{2}\|z\|^2$, $\mathcal{A} = \mathrm{Id}_2$, $x = (1, 1)$, and $d = (1, 0)$, both `+literalMinimizerCoeffFinTwo` and `-literalMinimizerCoeffFinTwo` increase the majorant and objective from $f(x) = 1$ to $2$, whereas `bd3mgWorkerStep` attains the global minimum $0$.
 - **Formalized statement**: `subspaceMinimizerCoeff` and `bd3mgWorkerStep` (`QuadraticMajorant.lean`), proved to solve the normal equations and globally minimize `blockQuadMajorant` over $\mathbb{R}^2$ for arbitrary block sizes $|\mathcal{S}|$ (`subspaceMinimizerCoeff_normal_eq`, `isLeast_blockQuadMajorant_bd3mgWorkerStep`, `blockQuadMajorant_add_bd3mgWorkerStep`).
@@ -32,7 +34,7 @@ This document records mathematical statement discrepancies identified while form
 
 ### 3. Asynchronous Majorant Inequality: Coordinate Slice vs. Full Vector $f(x^{k+1})$
 
-- **Compiled source location (`arXiv:2002.02328v1`)**: `main.tex`, §2.4 , unnumbered display on line 249.
+- **Compiled source location (`arXiv:2002.02328v2`)**: `main.tex`, §2.4 , unnumbered display on line 249.
 - **Note**: Line 249 writes, for every $k \in \mathbb{N}$ and every $c \in [\![1, C]\!]$,
   $$f(x^{k+1}) \le Q_{(\mathcal{S}_c^k)}(x^{k+1}_{(\mathcal{S}_c^k)}, x^{k,\delta_k}) \le Q_{(\mathcal{S}_c^k)}(x^{k,\delta_k}_{(\mathcal{S}_c^k)}, x^{k,\delta_k}) = f(x^{k,\delta_k}).$$
   Because `\eqref{Eq_PropMaj}` majorizes the coordinate slice $v \mapsto f_{(\mathcal{S})}(v; \widetilde{x})$ with off-block coordinates fixed to $\widetilde{x} = x^{k,\delta_k}$ rather than $x^k$, when $\delta_k \ne 0$ the off-block coordinates of $x^{k+1}$ equal $x^k_{(\overline{\mathcal{S}})} \ne x^{k,\delta_k}_{(\overline{\mathcal{S}})}$, so $f(x^{k+1})$ can strictly exceed $Q_{(\mathcal{S}_c^k)}(x^{k+1}_{(\mathcal{S}_c^k)}, x^{k,\delta_k})$.
@@ -43,7 +45,7 @@ This document records mathematical statement discrepancies identified while form
 
 ### 4. Additional Hypotheses Needed for Global Convergence in Theorem 1
 
-- **Compiled source location (`arXiv:2002.02328v1`)**: `main.tex`, §2.5, Assumptions 1–3 (, , , lines 273–299) and Theorem 1 (, lines 369–379).
+- **Compiled source location (`arXiv:2002.02328v2`)**: `main.tex`, §2.5, Assumptions 1–3 (, , , lines 273–299) and Theorem 1 (, lines 369–379).
 - **Discrepancies**:
   1. **Iterate boundedness or coercivity**: Assumption 1 assumes $f$ is differentiable, bounded below, semialgebraic, and $\mathcal{L}$-Lipschitz, without coercivity of $f$ or boundedness of $(x^k)_{k \in \mathbb{N}}$. On non-coercive bounded-below semialgebraic functions with no critical points, `BD3MG` strictly decreases $f(x^k)$ while $\|x^k\| \to \infty$.
   2. **Updated-block cyclic progress and worker dispatch latency**: Assumption 2 bounds the active booked union $\bigcup_{i=k-\tau}^k \mathbb{S}_i = [\![1,N]\!]$ (`HasBoundedActiveUnionDelay`), and §2.4 defines $\delta_{k,n} = k - \max\{k' \le k \mid n \in \mathbb{S}_{k'}\}$ (`paperLatencyDelay`). Because non-reporting workers remain in $\mathbb{S}_k$ at every Master iteration (line 202), $\mathbb{S}_k = [\![1,N]\!]$ can hold for all $k$ ($\tau = 0$ and `paperLatencyDelay` $\equiv 0$) even when one worker never reports (leaving its coordinates untouched at non-stationary values) or when a reporting worker's snapshot `xSent` was dispatched earlier and carries nonzero staleness on other workers' coordinates.
@@ -58,7 +60,7 @@ This document records mathematical statement discrepancies identified while form
 
 ### 5. Curvature Damping for Asynchronous 3D Image Deblurring Majorants
 
-- **Compiled source location (`arXiv:2002.02328v1`)**: `Implementation.tex`, §3.1, line 23.
+- **Compiled source location (`arXiv:2002.02328v2`)**: `Implementation.tex`, §3.1, line 23.
 - **Note**: Line 23 states that constructing majorizing matrices for the 4-term 3D deblurring objective `\eqref{eq_crit}` following Chouzenoux et al. (2013) ensures Assumption 3 (`\ref{Ass:C}`). The unshifted half-quadratic majorant ($\mu = 0$) satisfies $\mathcal{A}(x) \succeq 2\eta\,\mathrm{Id}$, giving $\Gamma^k_c \succeq \eta\,\mathrm{Id}$ synchronously ($\tau = 0$), whereas for nonzero asynchronous delay $\tau \ge 1$ the condition $\Gamma^k_c \succeq (\mathcal{L}\sqrt{\tau} + \underline{\nu})\mathrm{Id}$ requires shifting $\mathcal{A}(x)$ by an explicit positive damping multiple $\mu\,\mathrm{Id}$ calibrated to $\tau$ and the operator norms of $H, V^{\mathsf{X}}, V^{\mathsf{Y}}, V^{\mathsf{Z}}$.
 - **Lean counterexample**: `Papers.arxiv_2002_02328.counterexample_deblurring_undamped_majorant_curvature` (`DeblurringCounterexample.lean`): on a $2 \times 2 \times 2$ volume ($N = 8, C = 2, \tau = 1$) with $H = 3\,\mathrm{Id}_8$, 3D discrete gradients $V^{\mathsf{X}}, V^{\mathsf{Y}}, V^{\mathsf{Z}}$, bounds $x_{\min} = 0 < 1 = x_{\max}$, positive weights $\eta = \lambda = \delta = \kappa = 1$, and Z-slice blocks `zSliceBlock 2 2 2`, the undamped ($\mu = 0$) Chouzenoux et al. (2013) majorant satisfies `IsBlockQuadraticMajorant` yet violates both `HasLiteralMajorantCurvature` and `HasMajorantCurvatureSqrt` for every valid gradient Lipschitz constant $\mathcal{L}$ satisfying `IsSmoothSemialgebraicObjective`.
 - **Formalized statement**: `deblurringMajorantFull` and `deblurringBlockMajorant` (`ImageDeblurring.lean`) incorporate the damping parameter $\mu \ge 0$: majorization holds for all $\mu \ge 0$ (`isBlockQuadraticMajorant_deblurringBlockMajorant`), `HasMajorantCurvatureSqrt` holds for all $\mu$ above the explicit threshold (`hasMajorantCurvatureSqrt_deblurringBlockMajorant`), coercivity holds automatically for every $\eta > 0$ (`tendsto_deblurringObjective_cobounded_atTop`), and end-to-end distributed `BD3MG` convergence is established in `deblurring_masterState_bd3mg_summable_and_tendsto_stationary` and instantiated at $2 \times 2 \times 2$ ($N = 8, C = 2, \tau = 1$) in `exists_concrete_3d_deblurring_bd3mg_convergence`.
@@ -68,24 +70,24 @@ This document records mathematical statement discrepancies identified while form
 - **Title**: *Block Distributed Majorize-Minimize Memory Gradient Algorithm and its application to 3D image restoration*
 - **Author(s)**: Mathieu Chalvidal, Emilie Chouzenoux
 - **Copyright**: Copyright © 2020 Mathieu Chalvidal, Emilie Chouzenoux (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2002.02328 (`arXiv:2002.02328v1`, 2020-02-06); arXiv math.OC (2020)
+- **Source**: https://arxiv.org/abs/2002.02328 (`arXiv:2002.02328v2`, 2020-02-06); arXiv math.OC (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-- **Formalized version**: `arXiv:2002.02328v1` (`main.tex` and `\input{Implementation.tex}`).
+- **Formalized version**: `arXiv:2002.02328v2` (`main.tex` and `\input{Implementation.tex}`).
 - **Mathematical vs. empirical scope**:
   - **Formalized**: All mathematical definitions, block coordinate and submatrix operators (§2.1), local and global quadratic majorant surrogates (§2.2), 2-column memory-gradient Ritz–Galerkin subspace minimization and the distributed Master/Worker state machine (§2.3), asynchronous slice descent and synchronous global descent (§2.4), Lyapunov decrease and finite-length global Kurdyka–Łojasiewicz (`KL`) convergence to stationary points for nonconvex smooth semialgebraic objectives (§2.5), the 3D depth-variant image-deblurring observation and 4-term composite objective with Chouzenoux et al. (2013) state-dependent half-quadratic majorants and sequential Z-slice convergence (§3.1), and the algebraic update operators of the §3.2 ablation methods (`Async-GD`, `Async-CG`, `Async-MM`, and synchronous `BP3MG`) together with an anisotropic memory-gain separation witness.
   - **Outside formal theorem scope**: Empirical Python 3 / Intel Xeon wall-clock runtime curves, SNR measurements, and dataset reconstructions on `FlyBrain` and `Aneurysm` in §3.2–§3.3 (`Fig. 1`–`Fig. 3`).
-  - **Statement repairs**: Several formulas and hypotheses in `arXiv:2002.02328v1` require minor mathematical refinements (pairwise vs. $C$-fold block disjointness, sign/transpose placement in the Moore–Penrose subspace step, slice vs. global majorization under nonzero delay, trajectory boundedness/coercivity, updated-block cyclic coverage with actual worker dispatch delays, upper curvature control on $\mathcal{A}_{(\mathcal{S})}(x^{k,\delta_k})$, and positive curvature damping for asynchronous 3D deblurring majorants). Both the literal expressions (with assumption-compliant counterexamples) and the amended theorems are formalized; see `## Formalization Notes` for details.
+  - **Statement repairs**: Several formulas and hypotheses in `arXiv:2002.02328v2` require minor mathematical refinements (pairwise vs. $C$-fold block disjointness, sign/transpose placement in the Moore–Penrose subspace step, slice vs. global majorization under nonzero delay, trajectory boundedness/coercivity, updated-block cyclic coverage with actual worker dispatch delays, upper curvature control on $\mathcal{A}_{(\mathcal{S})}(x^{k,\delta_k})$, and positive curvature damping for asynchronous 3D deblurring majorants). Both the literal expressions (with assumption-compliant counterexamples) and the amended theorems are formalized; see `## Formalization Notes` for details.
 
 ## Section-to-Module Mapping
 
 All declarations reside in `namespace Papers.arxiv_2002_02328` and are re-exported by `Papers/arxiv_2002_02328.lean`.
 
-| Paper section (`arXiv:2002.02328v1`) | Lean module | Key declarations |
+| Paper section (`arXiv:2002.02328v2`) | Lean module | Key declarations |
 |:--- |:--- |:--- |
 | §2.1 Notations (`main.tex:132–136`) | `QuadraticMajorant.lean` | `blockRestrict`, `blockEmbed`, `blockUpdate`, `blockSlice`, `blockGrad`, `principalSubmatrix`, `hasGradientAt_blockSlice_self`, `energyQuad_blockEmbed` |
 | §2.2 Block quadratic majorant (`main.tex:137–153`, `eq:maj`, `Eq_PropMaj`) | `QuadraticMajorant.lean` | `blockQuadMajorant`, `IsBlockQuadraticMajorant`, `IsGlobalQuadraticMajorant`, `IsGlobalQuadraticMajorant.isBlockQuadraticMajorant`, `isBlockQuadraticMajorant_smul_one_of_lipschitz` |

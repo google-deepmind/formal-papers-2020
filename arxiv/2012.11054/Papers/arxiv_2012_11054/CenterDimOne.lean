@@ -19,7 +19,7 @@ Formalizes Theorem 3.2, its $2$-form codifferential-in-dual-center
 formulation, its converse, the Table 1 corollary of Theorem 6.2,
 the Table 1 / Table 2 (`[AFV]`) correspondence across all eight $5$-dimensional metric Lie algebra
 families with $\dim \mathfrak{z} = 1$, and explicit non-uniqueness counterexamples for the raw
-printed parameter ranges of Table 1 Rows 7 and 8 in `arXiv:2012.11054v1` (Sections 3 and 6).
+printed parameter ranges of Table 1 Rows 7 and 8 in `arXiv:2012.11054v2` (Sections 3 and 6).
 
 ## Main declarations
 
@@ -45,7 +45,7 @@ printed parameter ranges of Table 1 Rows 7 and 8 in `arXiv:2012.11054v1` (Sectio
 
 ## Source correspondence
 
-In `main.tex` (`arXiv:2012.11054v1`):
+In `main.tex` (`arXiv:2012.11054v2`):
 * Section 3, Theorem 3.2, Table 1, and Table 2: `centerDimOne_classification_5d`,
   `centerDimOne_classification_5d_twoForm`, `centerDimOne_classification_5d_converse`,
   `table1_table2_correspondence`.

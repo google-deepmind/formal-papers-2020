@@ -1,26 +1,28 @@
-# Exact Models of Pure Radiation in $R^2$ Gravity for Spatially Homogeneous Wave-Like Shapovalov Spacetimes Type II (`arXiv:2012.08470v1`)
+# Exact Models of Pure Radiation in $R^2$ Gravity for Spatially Homogeneous Wave-Like Shapovalov Spacetimes Type II (`arXiv:2012.08470v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *Exact models of pure radiation in R2 gravity for spatially homogeneous wave-like Shapovalov spacetimes type II*
 - **Author(s)**: Konstantin Osetrin, Evgeny Osetrin, Altair Filippov
 - **Copyright**: Copyright © 2021 Konstantin Osetrin, Evgeny Osetrin, Altair Filippov (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.08470 (`arXiv:2012.08470v1`); DOI: https://doi.org/10.1063/5.0054684; Journal of Mathematical Physics (Rank #112)
+- **Source**: https://arxiv.org/abs/2012.08470 (`arXiv:2012.08470v2`); DOI: https://doi.org/10.1063/5.0054684; Journal of Mathematical Physics (Rank #112)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` documentation (including `## Formalization Notes`) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope & Overview
 
-This formalization covers all compiled mathematical definitions, metric and symmetry calculations, curvature tensors, Starobinsky $R^2$ pure-radiation field solutions, Hamilton–Jacobi and eikonal separation of variables, proper-time geodesics, turning-point analysis, curvature/determinant singularities, and synchronous coordinate transformations in Sections 1–4 of `main.tex` (`arXiv:2012.08470v1`).
+This formalization covers all compiled mathematical definitions, metric and symmetry calculations, curvature tensors, Starobinsky $R^2$ pure-radiation field solutions, Hamilton–Jacobi and eikonal separation of variables, proper-time geodesics, turning-point analysis, curvature/determinant singularities, and synchronous coordinate transformations in Sections 1–4 of `main.tex` (`arXiv:2012.08470v2`).
 
-Every declaration in `Papers.arxiv_2012_08470` (and its supporting `PaperLib.Geometry.PseudoRiemannian` modules) is proved strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry` and zero extra axioms. All printed formula discrepancies and misattributed turning-point or non-flatness statements in `arXiv:2012.08470v1` are paired with explicit genuine-carrier counterexamples on `b1Metric` and `b2Metric` together with their sharp repaired statements and full downstream proofs (detailed in `## Formalization Notes`).
+Every declaration in `Papers.arxiv_2012_08470` (and its supporting `PaperLib.Geometry.PseudoRiemannian` modules) is proved strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry` and zero extra axioms. All printed formula discrepancies and misattributed turning-point or non-flatness statements in `arXiv:2012.08470v2` are paired with explicit genuine-carrier counterexamples on `b1Metric` and `b2Metric` together with their sharp repaired statements and full downstream proofs (detailed in `## Formalization Notes`).
 
 ## Formalization Notes
 
-During formal verification of `main.tex` (`arXiv:2012.08470v1`) against the genuine Lorentzian metrics `Papers.arxiv_2012_08470.b1Metric` and `Papers.arxiv_2012_08470.b2Metric`, the following thirteen source discrepancies were identified and paired with explicit formal proofs, genuine-carrier counterexamples, and sharp repaired formulas across all downstream derivations:
+During formal verification of `main.tex` (`arXiv:2012.08470v2`) against the genuine Lorentzian metrics `Papers.arxiv_2012_08470.b1Metric` and `Papers.arxiv_2012_08470.b2Metric`, the following thirteen source discrepancies were identified and paired with explicit formal proofs, genuine-carrier counterexamples, and sharp repaired formulas across all downstream derivations:
 
-| Source location (`main.tex`, `arXiv:2012.08470v1`) | Printed statement | Formalized repair & counterexample |
+| Source location (`main.tex`, `arXiv:2012.08470v2`) | Printed statement | Formalized repair & counterexample |
 | :--- | :--- | :--- |
 | Section 2, Eq. (9) (`main.tex:162–171`) | Lists nonzero Riemann components of model B1 as $R_{0313}$, $R_{0212} = R_{2323}$, $R_{0202}$ (omitting $R_{0101}$). | $R_{0101} = 1 / (x^3)^4$ is nonzero everywhere on `b1Domain α` for all `α, β : ℝ` (`Papers.arxiv_2012_08470.b1RiemannComponent_0101`, `Papers.arxiv_2012_08470.b1RiemannComponent_0101_ne_zero` in [B1FieldSolution.lean](Papers/arxiv_2012_08470/B1FieldSolution.lean)). |
 | Subsection 2.1, Eq. (18) (`main.tex:239–251`) | Test-particle action $S$ writes $-\lambda_2^2 (x^0 - \alpha)^\beta (x^0 + \alpha)^{-\beta} / (2 \alpha \beta \lambda_1)$. | Integrating $1 / ((x^0 - \alpha)^{1-\beta}(x^0 + \alpha)^{1+\beta})$ gives denominator $4 \alpha \beta \lambda_1$. The printed expression (`b1PrintedAction`) has eikonal norm $m^2 - (x^3)^2 \lambda_2^2 / f(x^0) \ne m^2$ (`Papers.arxiv_2012_08470.b1_printed_eq18_counterexample`, repaired `Papers.arxiv_2012_08470.b1Action` in [B1HamiltonJacobi.lean](Papers/arxiv_2012_08470/B1HamiltonJacobi.lean)). |

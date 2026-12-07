@@ -3,8 +3,8 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yikun Mei, Zhen Gao, Yongpeng Wu, Wei Chen,
    Jun Zhang, Derrick Wing Kwan Ng, Marco Di Renzo, "Compressive Sensing Based Joint Activity
-   and Data Detection for Grant-Free Massive IoT Access", arXiv:2011.07928 (v1),
-   https://arxiv.org/abs/2011.07928v1. Public domain dedication under CC0 1.0
+   and Data Detection for Grant-Free Massive IoT Access", arXiv:2011.07928 (v3),
+   https://arxiv.org/abs/2011.07928v3. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
    Lean 4; no endorsement by the original authors is implied. See
@@ -33,7 +33,7 @@ Formalization under standard Lean axioms of the discrete constellation spike-and
 complex Gaussian AWGN posterior distribution, posterior mean and variance formulas, and Bayesian
 maximum-a-posteriori (MAP) activity detector from Mei, Gao, Wu, Chen, Zhang, Ng, and Di Renzo,
 "Compressive Sensing Based Joint Activity and Data Detection for Grant-Free Massive IoT Access"
-(`arXiv:2011.07928v1`).
+(`arXiv:2011.07928v3`).
 
 ## Main declarations
 
@@ -54,7 +54,7 @@ maximum-a-posteriori (MAP) activity detector from Mei, Gao, Wu, Chen, Zhang, Ng,
 
 ## Source correspondence
 
-- `massive_access_v4.tex` (`arXiv:2011.07928v1`):
+- `massive_access_v4.tex` (`arXiv:2011.07928v3`):
   - Section III-C-1: discrete constellation prior, posterior
     distribution, posterior mean and variance, and Bayesian activity detector.
   - Section V: genie-aided support boundary values `\lambda = 0` and `\lambda = 1`.

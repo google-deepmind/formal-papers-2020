@@ -25,7 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2012.10959"
     source_category: "arxiv"
     arxiv: "2012.10959"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2020-12-20"
     updated_date: "2021-12-02"
     doi: "10.22331/q-2021-12-07-600"

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Geovani Rizk, Igor Colin, Albert Thomas,
-   Moez Draief, "Refined bounds for randomized experimental design", arXiv:2012.15726,
+   Moez Draief, "Refined bounds for randomized experimental design", arXiv:2012.15726v1,
    https://arxiv.org/abs/2012.15726. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -10,18 +10,18 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2012_15726.MatrixLemmas
 public import PaperLib.Probability.Concentration.MatrixChernoff
-public import PaperLib.Probability.Concentration.MatrixBernstein.Classic
 
+import PaperLib.Probability.Concentration.MatrixBernstein.Classic
+import Papers.arxiv_2012_15726.MatrixLemmas
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
-# Matrix Chernoff, Bennett, and Bernstein Inequalities (`arxiv:2012.15726`)
+# Matrix Chernoff Inequalities (`arxiv:2012.15726`)
 
-Formalizes Appendix A.2.1–A.2.2 (`concentration.tex`, lines 159–399) from
+Formalizes Appendix A.2.1 (`concentration.tex`, lines 159–268) from
 Rizk–Colin–Thomas–Draief (`arXiv:2012.15726`), built on `Mathlib`, `TauCeti`, `PaperLib`,
-and `Papers.«arxiv-2012.15726».MatrixLemmas`:
+and `Papers.arxiv_2012_15726.MatrixLemmas`:
 
 1. **PSD Matrix MGF Bound (`lma:mgf-bound`)**: `mgf_bound_posSemidef`, bounding `∫ exp (t • X)`
    between `1 + ((exp (t * L) - 1) / L) • ∫ X` and `exp (((exp (t * L) - 1) / L) • ∫ X)`.
@@ -32,18 +32,6 @@ and `Papers.«arxiv-2012.15726».MatrixLemmas`:
 3. **Canonical Basis Tightness Remark (`concentration.tex:238-240`)**:
    `canonical_basis_norm_eq_card_mul_mean`, showing `‖X i‖ = 1 = d * ‖𝔼 X‖` for uniform
    diagonal basis matrices `Eᵢᵢ`.
-4. **Matrix Bennett MGF and Tail Bounds (`lma:bennett`, `thm:bennett`)**:
-   `bennett_mgf_bound` (one-sided Loewner upper bound `X ≤ L • 1`),
-   `bennett_mgf_bound_of_norm_le` (two-sided norm bound `‖X‖ ≤ L`),
-   one-sided `bennett_matrix_lambdaMax`, repaired two-sided `bennett_matrix_norm`
-   (prefactor `2 * d`),
-   and the 1×1 Rademacher counterexample `not_bennett_matrix_norm_prefactor_one` to prefactor `d`.
-5. **Matrix Bernstein MGF and Tail Bounds (`lma:bernstein`, `thm:bernstein`)**:
-   `bernstein_mgf_bound` (scalar-variance RHS `((t²/2)/(1 - c*t) * σ²) • 1`),
-   `bernstein_mgf_bound_loewner` (Loewner moment condition with matrix-variance RHS),
-   `not_bernstein_mgf_bound_matrix_var` (2×2 diagonal counterexample showing norm-only moment
-   bounds do not yield the matrix-variance exponent), `bernstein_matrix_lambdaMax`,
-   `bernstein_matrix_norm`, and `not_bernstein_matrix_norm_prefactor_one`.
 
 ## Source correspondence
 
@@ -53,13 +41,6 @@ and `Papers.«arxiv-2012.15726».MatrixLemmas`:
   - Corollary (`concentration.tex:184-190`): `chernoff_matrix_lambdaMin_exp`,
     `chernoff_matrix_lambdaMin_exp_weak`.
   - Remark (`concentration.tex:238-240`): `canonical_basis_norm_eq_card_mul_mean`.
-  - `lma:bennett`: `bennett_mgf_bound`, `bennett_mgf_bound_of_norm_le`.
-  - `thm:bennett`: `bennett_matrix_lambdaMax`, `bennett_matrix_norm`,
-    `not_bennett_matrix_norm_prefactor_one`.
-  - `lma:bernstein`: `bernstein_mgf_bound`, `bernstein_mgf_bound_loewner`,
-    `not_bernstein_mgf_bound_matrix_var`.
-  - `thm:bernstein`: `bernstein_matrix_lambdaMax`, `bernstein_matrix_norm`,
-    `not_bernstein_matrix_norm_prefactor_one`.
 -/
 
 public section

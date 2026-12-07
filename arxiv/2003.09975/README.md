@@ -1,8 +1,10 @@
-# The Distributive Full Lambek Calculus with Modal Operators (`arXiv:2003.09975v2`)
+# The Distributive Full Lambek Calculus with Modal Operators (`arXiv:2003.09975v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-The notes below record minor typographical and statement adjustments identified in the compiled LaTeX source (`Rogozin.tex`, `arXiv:2003.09975v2`, 2020-05-31) during formalization, together with concrete counterexamples on genuine structures and the amended formulations used in `Papers/arxiv_2003_09975/`. Under `aiml20.cls`, all theorem-like environments share a single per-section counter (`2.1`–`2.7`, `3.1`–`3.9`, `4.1`–`4.11`, `5.1`–`5.5`), and `\Appendix` resets the section counter to `0` so appendix items compile as `.1`–`.7` (cited below alongside Appendix A.1–A.7).
+The notes below record minor typographical and statement adjustments identified in the compiled LaTeX source (`Rogozin.tex`, `arXiv:2003.09975v3`, 2020-05-31) during formalization, together with concrete counterexamples on genuine structures and the amended formulations used in `Papers/arxiv_2003_09975/`. Under `aiml20.cls`, all theorem-like environments share a single per-section counter (`2.1`–`2.7`, `3.1`–`3.9`, `4.1`–`4.11`, `5.1`–`5.5`), and `\Appendix` resets the section counter to `0` so appendix items compile as `.1`–`.7` (cited below alongside Appendix A.1–A.7).
 
 ---
 
@@ -183,7 +185,7 @@ end Papers.arxiv_2003_09975.Counterexamples
 - **Title**: *The Distributive Full Lambek Calculus with Modal Operators*
 - **Author(s)**: Daniel Rogozin
 - **Copyright**: Copyright © 2020 Daniel Rogozin (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2003.09975v2 (`arXiv:2003.09975v2`, 2020-05-31; canonical landing page https://arxiv.org/abs/2003.09975); arXiv math.LO (2020)
+- **Source**: https://arxiv.org/abs/2003.09975v3 (`arXiv:2003.09975v3`, 2020-05-31; canonical landing page https://arxiv.org/abs/2003.09975); arXiv math.LO (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -192,7 +194,7 @@ end Papers.arxiv_2003_09975.Counterexamples
 
 ## Overview & Scope
 
-This formalization covers all definitions, lemmas, propositions, theorems, and corollaries in Sections 2–5 and the Appendix of Daniel Rogozin, *"The Distributive Full Lambek Calculus with Modal Operators"* (`arXiv:2003.09975v2`, 2020-05-31, `Rogozin.tex`). Every theorem is proved in Lean 4 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), building on Priestley spaces, residuated lattices, and complete-primeness structures from `Mathlib` and `PaperLib`.
+This formalization covers all definitions, lemmas, propositions, theorems, and corollaries in Sections 2–5 and the Appendix of Daniel Rogozin, *"The Distributive Full Lambek Calculus with Modal Operators"* (`arXiv:2003.09975v3`, 2020-05-31, `Rogozin.tex`). Every theorem is proved in Lean 4 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), building on Priestley spaces, residuated lattices, and complete-primeness structures from `Mathlib` and `PaperLib`.
 
 Minor typographical and statement adjustments in the compiled source text (and their amended formulations) are documented with verified counterexamples in `## Formalization Notes`.
 

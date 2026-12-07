@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2010.05109"
     source_category: "arxiv"
     arxiv: "2010.05109"
+    arxiv_version: "v2"
     submitted_date: "2020-10-10"
     updated_date: "2021-10-01"
 

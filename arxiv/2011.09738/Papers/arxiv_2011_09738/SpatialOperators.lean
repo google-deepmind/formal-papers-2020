@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Dirk Hennig, "Localised time-periodic
    solutions of discrete nonlinear Klein-Gordon systems with convex on-site potentials",
-   arXiv:2011.09738 (v1), https://arxiv.org/abs/2011.09738v1. Original paper copyright (c) 2020
+   arXiv:2011.09738 (v2), https://arxiv.org/abs/2011.09738v2. Original paper copyright (c) 2020
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,7 +21,7 @@ This module formalizes the linear phonon dispersion relation (`\omega^2(k)`), no
 condition (`eq:As`), spatial `ℓ^2(ℤ)` shift operators and mode-wise spectral inversion (`A_m^{-1}`),
 and the spatial Fourier transform and Plancherel identity (`eq:FTspatial`, `eq:norml2`) from Dirk
 Hennig, *Localised time-periodic solutions of discrete nonlinear Klein-Gordon systems with convex
-on-site potentials* (`arXiv:2011.09738v1`, lines 109–260).
+on-site potentials* (`arXiv:2011.09738v2`, lines 109–260).
 
 All declarations live strictly inside `namespace Papers.arxiv_2011_09738`.
 -/

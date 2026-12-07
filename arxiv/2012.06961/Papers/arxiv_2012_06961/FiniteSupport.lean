@@ -18,35 +18,33 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 /-!
 # Improved Regret Bound under Finite Support Assumption (Section 6.1 and Appendix D.1)
 
-Formalizes the online linear programming setup, fluid LP `\eqref{UBfinitesupport}`, Algorithm 3
-(`\ref{alg:Finitesupport}`, Re-solving with Prior Estimate), Bellman telescoping `\eqref{04}`–
-`\eqref{05}`, and Theorem `\ref{thm:finitesupport}` (both explicit non-asymptotic and
-`O((1 / p_min) * (1 + W_T))` worst-case regret forms) for Jiashuo Jiang, Xiaocheng Li, and Jiawei
-Zhang, *Online Stochastic Optimization with Wasserstein Based Non-stationarity*, `arXiv:2012.06961`.
+Formalizes the online linear programming setup, fluid LP Eq. (16), Algorithm 3 (Re-solving with
+Prior Estimate), Bellman telescoping Eqs. (41)–(42), and Theorem 6 (both explicit non-asymptotic
+and `O((1 / p_min) * (1 + W_T))` worst-case regret forms) for Jiashuo Jiang, Xiaocheng Li, and
+Jiawei Zhang, *Online Stochastic Optimization with Wasserstein Based Non-stationarity*,
+`arXiv:2012.06961`.
 
 ## Main declarations
 
 * Online LP setup and fluid LP: `lpX`, `lpF`, `lpG`, `lpMatrix`, `lpReward`, `suffixHindsightVal`,
   `fluidLPVal`, `offlineOptVal_eq_suffixHindsightVal`, `expected_suffixHindsightVal_le_fluidLPVal`.
-* Algorithm 3 (`\ref{alg:Finitesupport}`): `fluidLPArgmax`, `resolveStepAction`, `resolveCap`,
-  `resolveAct`, `resolvePolicy`.
-* Bellman optimality and telescoping (`\eqref{04}`–`\eqref{05}`): `boxMaxVal_eq_add_of_ge_one`,
+* Algorithm 3: `fluidLPArgmax`, `resolveStepAction`, `resolveCap`, `resolveAct`, `resolvePolicy`.
+* Bellman optimality and telescoping (Eqs. (41)–(42)): `boxMaxVal_eq_add_of_ge_one`,
   `boxMaxVal_eq_of_sub_ge_one`, `resolveStepLoss`, `resolveStepLoss_le_one_add_q_mul_m`,
   `expectedRegret_resolvePolicy_eq_sum`.
-* Main Theorem `\ref{thm:finitesupport}`: `ambiguitySetPriorFiniteSupport`, `thm_finitesupport`,
+* Main Theorem 6: `ambiguitySetPriorFiniteSupport`, `thm_finitesupport`,
   `thm_finitesupport_O_one_add_W`.
 
 ## Source correspondence
 
-Formalizes Section 6.1 (, `\eqref{UBfinitesupport}`, Algorithm 3
-, Theorem ) and Appendix D.1
-(, `\eqref{04}`, `\eqref{05}`) of `arXiv:2012.06961`. The finite-support
-assumption, Wasserstein count stability, Hoeffding concentration, and the Remark
-(`\eqref{eqn:concentration}`) non-example are imported from `FiniteSupportConcentration.lean`.
+Formalizes Section 6.1 (Eq. (16), Algorithm 3, Theorem 6) and Appendix D.1 (Eqs. (41)–(42)) of
+`arXiv:2012.06961`. The finite-support assumption, Wasserstein count stability, Hoeffding
+concentration, and the Remark (Eq. (43)) non-example are imported from
+`FiniteSupportConcentration.lean`.
 
 ## Formalization Notes
 
-1. Algorithm 3 (`\ref{alg:Finitesupport}`) checks only
+1. Algorithm 3 checks only
    `\hat{z}_{j_t}(c_t) ≥ (1/2) E_{\hat{P}}[H_{j_t}(t)]`, which near the end of the horizon (when
    `(1/2) E_{\hat{P}}[H_{j_t}(t)] < 1`) can attempt to accept even when remaining capacity is less
    than `a_{j_t}`. Adding the standard feasibility guard `∀ i, a_i(θ^{(j_t)}) ≤ c_{t,i}` ensures a
@@ -70,7 +68,7 @@ open scoped ENNReal NNReal Topology Matrix
 
 namespace Papers.arxiv_2012_06961
 
-/-! ### 1. Online LP Setup, Suffix Hindsight LP, and Fluid LP (`UBfinitesupport`) -/
+/-! ### 1. Online LP Setup, Suffix Hindsight LP, and Fluid LP Eq. (16) -/
 
 /-- Action set `X = [0, 1]` (embedded in `Fin 1 → ℝ`) for the online linear programming problem
 in Section 6.1. -/
@@ -184,8 +182,7 @@ lemma suffixHindsightVal_def {m n T : ℕ} {Θ : Type*}
       LinearProgramming.boxMaxVal (lpMatrix aFn support) (lpReward rFn support) c
         (suffixCount support t H) := by rfl
 
-/-- Fluid LP upper bound `R^{\mathrm{UB}}_t(\mathbf{c}_t, \mathcal{P})`
-(`\eqref{UBfinitesupport}`). -/
+/-- Fluid LP upper bound `R^{\mathrm{UB}}_t(\mathbf{c}_t, \mathcal{P})` (Eq. (16)). -/
 noncomputable def fluidLPVal {m n T : ℕ} {Θ : Type*} [MeasurableSpace Θ]
     (rFn : Θ → ℝ) (aFn : Θ → Fin m → ℝ) (support : Fin n → Θ)
     (t : ℕ) (c : Fin m → ℝ) (P : Fin T → Measure Θ) : ℝ :=
@@ -324,7 +321,7 @@ theorem offlineOptVal_eq_suffixHindsightVal {m n T : ℕ} {Θ : Type*} [MetricSp
     rw [← hrew]
     exact offlineOptVal_ge_of_feasible h hxs_feas
 
-/-- **Fluid LP upper bound (`\eqref{UBfinitesupport}`)**: for any nonnegative capacity `c`,
+/-- **Fluid LP upper bound (Eq. (16))**: for any nonnegative capacity `c`,
 `E_{H ~ P}[R^*_t(c, H(t))] ≤ R^{UB}_t(c, P)`. -/
 theorem expected_suffixHindsightVal_le_fluidLPVal {m n T : ℕ} {Θ : Type*}
     [MetricSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
@@ -404,11 +401,11 @@ theorem expected_suffixHindsightVal_le_fluidLPVal {m n T : ℕ} {Θ : Type*}
         rw [integral_mul_const, integral_suffixCount_eq_expSuffixCount]
     _ = fluidLPVal rFn aFn support t c P := hp_opt
 
-/-! ### 2. Algorithm 3 (`alg:Finitesupport`): Re-solving with Prior Estimate -/
+/-! ### 2. Algorithm 3: Re-solving with Prior Estimate -/
 
 /-- Optimal solution selector `\hat{z}(\mathbf{c}_t)` for the prior fluid LP
-`R^{\mathrm{UB}}_t(\mathbf{c}_t, \hat{\mathcal{P}})` in Algorithm 3 (`\ref{alg:Finitesupport}`).
-Returns `0` if the LP is infeasible (never reached when `c_t ≥ 0`). -/
+`R^{\mathrm{UB}}_t(\mathbf{c}_t, \hat{\mathcal{P}})` in Algorithm 3. Returns `0` if the LP is
+infeasible (never reached when `c_t ≥ 0`). -/
 noncomputable def fluidLPArgmax {m n T : ℕ} {Θ : Type*} [MeasurableSpace Θ]
     (rFn : Θ → ℝ) (aFn : Θ → Fin m → ℝ) (support : Fin n → Θ)
     (Phat : Fin T → Measure Θ) (t : ℕ) (c : Fin m → ℝ) : Fin n → ℝ := by
@@ -428,9 +425,9 @@ theorem fluidLPArgmax_optimal {m n T : ℕ} {Θ : Type*} [MeasurableSpace Θ]
   simp only [fluidLPArgmax, hex, ↓reduceDIte]
   exact hex.choose_spec
 
-/-- Single-period scalar decision of Algorithm 3 (`\ref{alg:Finitesupport}`): accepts (`1`) when
-`θ_t = θ^{(j)}`, remaining capacity covers `a(θ^{(j)})`, and
-`\hat{z}_j(c_t) ≥ (1/2) E_{\hat{P}}[H_j(t)]`; otherwise rejects (`0`). -/
+/-- Single-period scalar decision of Algorithm 3: accepts (`1`) when `θ_t = θ^{(j)}`, remaining
+capacity covers `a(θ^{(j)})`, and `\hat{z}_j(c_t) ≥ (1/2) E_{\hat{P}}[H_j(t)]`; otherwise rejects
+(`0`). -/
 noncomputable def resolveStepAction {m n T : ℕ} {Θ : Type*} [MeasurableSpace Θ]
     (rFn : Θ → ℝ) (aFn : Θ → Fin m → ℝ) (support : Fin n → Θ)
     (Phat : Fin T → Measure Θ) (t : ℕ) (c : Fin m → ℝ) (o : Option (Fin n)) : ℝ := by
@@ -542,7 +539,7 @@ private lemma resolveCap_add_sum_eq {m n T : ℕ} {Θ : Type*} [MeasurableSpace 
     rw [hstep]
     linarith [ih (Nat.le_of_succ_le ht)]
 
-/-- Realized action sequence of Algorithm 3 (`\ref{alg:Finitesupport}`) on trajectory `H`. -/
+/-- Realized action sequence of Algorithm 3 on trajectory `H`. -/
 noncomputable def resolveAct {m n T : ℕ} {Θ : Type*} [MeasurableSpace Θ]
     (rFn : Θ → ℝ) (aFn : Θ → Fin m → ℝ) (support : Fin n → Θ)
     (Phat : Fin T → Measure Θ) (c : Fin m → ℝ) (H : Fin T → Θ) (t : Fin T) : Fin 1 → ℝ :=
@@ -558,7 +555,7 @@ lemma resolveAct_def {m n T : ℕ} {Θ : Type*} [MeasurableSpace Θ]
         (resolveCap rFn aFn support Phat c (fun s ↦ typeOf support (H s)) t.1)
         (typeOf support (H t)) := by rfl
 
-/-- **Algorithm 3 (`\ref{alg:Finitesupport}`)**: Re-solving with Prior Estimate packaged as a
+/-- **Algorithm 3** (label: `alg:Finitesupport`): Re-solving with Prior Estimate packaged as a
 strictly feasible, Borel-measurable `CausalPolicy`. -/
 noncomputable def resolvePolicy {m n T : ℕ} {Θ : Type*}
     [MetricSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
@@ -609,9 +606,9 @@ lemma resolvePolicy_act_def {m n T : ℕ} {Θ : Type*}
     (Phat : Fin T → Measure Θ) (c : Fin m → ℝ) (hc : ∀ i, 0 ≤ c i) :
     (resolvePolicy rFn aFn support Phat c hc).act = resolveAct rFn aFn support Phat c := by rfl
 
-/-! ### 3. Bellman Optimality Identities (`05`), One-Step Loss Bound, and Telescoping (`04`) -/
+/-! ### 3. Bellman Optimality Identities (Eq. (42)), One-Step Loss Bound, and Eq. (41) -/
 
-/-- **Bellman identity `\eqref{05}`, accept branch**: if an optimal solution `zStar` of the
+/-- **Bellman identity Eq. (42), accept branch**: if an optimal solution `zStar` of the
 box-LP with upper bounds `h' + e_{j₀}` satisfies `1 ≤ zStar j₀`, then `A · j₀ ≤ c` and
 `boxMaxVal A r c (h' + e_{j₀}) = r j₀ + boxMaxVal A r (c - A · j₀) h'`. -/
 theorem boxMaxVal_eq_add_of_ge_one {m n : Type*} [Fintype n] [DecidableEq n]
@@ -699,7 +696,7 @@ theorem boxMaxVal_eq_add_of_ge_one {m n : Type*} [Fintype n] [DecidableEq n]
     rw [hdot, hw.dotProduct_eq_boxMaxVal] at hle
     exact hle
 
-/-- **Bellman identity `\eqref{05}`, reject branch**: if an optimal solution `zStar` of the
+/-- **Bellman identity Eq. (42), reject branch**: if an optimal solution `zStar` of the
 box-LP with upper bounds `h = h' + e_{j₀}` satisfies `1 ≤ h j₀ - zStar j₀`, then
 `boxMaxVal A r c (h' + e_{j₀}) = boxMaxVal A r c h'`. -/
 theorem boxMaxVal_eq_of_sub_ge_one {m n : Type*} [Fintype n] [DecidableEq n]
@@ -780,7 +777,7 @@ private lemma boxMaxVal_update_add_one_sub_le {m n : Type*} [Fintype n] [Decidab
 
 /-- One-period Bellman regret increment
 `R^*_t(\mathbf{c}_t, \mathcal{H}(t)) - R^*_{t+1}(\mathbf{c}_{t+1}, \mathcal{H}(t+1)) - r_t x_t`
-appearing as the integrand of `I_t` in `\eqref{04}`. -/
+appearing as the integrand of `I_t` in Eq. (41). -/
 noncomputable def resolveStepLoss {m n T : ℕ} {Θ : Type*} [MeasurableSpace Θ]
     (rFn : Θ → ℝ) (aFn : Θ → Fin m → ℝ) (support : Fin n → Θ)
     (Phat : Fin T → Measure Θ) (c : Fin m → ℝ) (t : Fin T) (H : Fin T → Θ) : ℝ :=
@@ -943,7 +940,7 @@ private lemma integrable_resolveStepLoss {m n T : ℕ} {Θ : Type*}
         add_le_add (abs_sub _ _) le_rfl
     _ ≤ 2 * ((n : ℝ) * (T : ℝ)) + 1 := by linarith
 
-/-- **Bellman telescoping identity (`\eqref{04}`)**: under finite support on `Set.range support`,
+/-- **Bellman telescoping identity (Eq. (41))**: under finite support on `Set.range support`,
 the expected regret of Algorithm 3 equals the sum of expected one-period Bellman losses `I_t`. -/
 theorem expectedRegret_resolvePolicy_eq_sum {m n T : ℕ} {Θ : Type*}
     [MetricSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
@@ -986,7 +983,7 @@ theorem expectedRegret_resolvePolicy_eq_sum {m n T : ℕ} {Θ : Type*}
       resolvePolicy_act_def]
   rw [hsum_loss, htele, hR0, hRT, sub_zero]
 
-/-! ### 4. Main Theorem (`thm:finitesupport`) and Worst-Case Regret Corollary -/
+/-! ### 4. Main Theorem (Theorem 6) and Worst-Case Regret Corollary -/
 
 private lemma expSuffixCount_T_eq_zero {n T : ℕ} {Θ : Type*} [MeasurableSpace Θ]
     (support : Fin n → Θ) (P : Fin T → Measure Θ) (j : Fin n) :
@@ -1274,7 +1271,7 @@ private lemma resolveStepLoss_eq_zero_of_good {m n T : ℕ} {Θ : Type*}
     rw [hact0, mul_zero, sub_zero]; simp only [mul_zero, sub_zero]; linarith
 
 /-- Finite-support data-driven ambiguity set: distribution profiles `P ∈ \Xi_P(W_T)` satisfying
-Assumption 2 (`\ref{assump:finitesupport}`) on `support` with minimum probability `pMin`. -/
+Assumption 2 on `support` with minimum probability `pMin`. -/
 def ambiguitySetPriorFiniteSupport {n T : ℕ} {Θ : Type*} [MetricSpace Θ] [MeasurableSpace Θ]
     (support : Fin n → Θ) (Phat : Fin T → Measure Θ) (pMin WT : ℝ) :
     Set (Fin T → Measure Θ) :=
@@ -1287,7 +1284,7 @@ lemma mem_ambiguitySetPriorFiniteSupport_iff {n T : ℕ} {Θ : Type*}
     P ∈ ambiguitySetPriorFiniteSupport support Phat pMin WT ↔
       P ∈ ambiguitySetPrior Phat WT ∧ FiniteSupportAssumption support P pMin := by rfl
 
-/-- **Theorem `\ref{thm:finitesupport}` (explicit non-asymptotic bound)**: for the online LP
+/-- **Theorem 6** (label: `thm:finitesupport`, explicit non-asymptotic bound): for the online LP
 under Assumption 1 (`AssumptionOne`) and Assumption 2 (`FiniteSupportAssumption`), there exists a
 constant `α > 0` depending only on `(support, rFn, aFn)` (from Mangasarian–Shiau sensitivity) such
 that for every horizon `T`, nonnegative capacity `c`, true profile `P ∈ \Xi_P(W_T)`, and prior
@@ -1445,8 +1442,8 @@ theorem thm_finitesupport {m n : ℕ} {Θ : Type*}
       _ = (1 + q * (m : ℝ)) / pMin * (16 * (n : ℝ) ^ 2 * (1 + α) ^ 2 +
             4 * (α + 3 / 2) / minSupportSep support * WT + 4 * (2 + α)) := by dsimp only [K₀]; ring
 
-/-- **Corollary of Theorem `\ref{thm:finitesupport}`**: for fixed finite-support LP parameters
-`(support, rFn, aFn)`, the worst-case regret of Algorithm 3 (`resolvePolicy`) over
+/-- **Corollary of Theorem 6** (label: `thm:finitesupport`): for fixed finite-support LP
+parameters `(support, rFn, aFn)`, the worst-case regret of Algorithm 3 (`resolvePolicy`) over
 `ambiguitySetPriorFiniteSupport support Phat pMin WT` is bounded by `C * ((1 / pMin) * (1 + WT))`
 uniformly in the horizon `T`, initial capacity `c ≥ 0`, prior estimate `Phat`, minimum probability
 `pMin > 0`, and deviation budget `WT ≥ 0`. -/

@@ -22,7 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2009.11527"
     source_category: "arxiv"
     arxiv: "2009.11527"
-    arxiv_version: "v9"
+    arxiv_version: "v10"
     doi: "10.46298/dmtcs.7012"
     venue: "Discrete Mathematics & Theoretical Computer Science, vol. 23 no. 1, Combinatorics (June 3, 2021) dmtcs:7012"
 

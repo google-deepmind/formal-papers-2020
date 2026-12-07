@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2012.11052"
     source_category: "arxiv"
     arxiv: "2012.11052"
+    arxiv_version: "v2"
     submitted_date: "2020-12-20"
     updated_date: "2022-03-09"
     doi: "10.26493/2590-9770.1398.fe9"

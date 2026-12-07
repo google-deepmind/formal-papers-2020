@@ -1,5 +1,7 @@
 # Ginzburg–Landau Energy and Placement of Singularities in Generated Cross Fields
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical definitions, analytical constructions, and theorems of
 *Ginzburg-Landau energy and placement of singularities in generated cross fields*
 (`arXiv:2010.16381`, submitted `2020-10-30`).
@@ -18,7 +20,7 @@ statement.
 
 - **Source location**: Section 2.1 (*Brouwer degree*), `plos_latex_template.tex`, line 661.
 - **Note**: After defining $\deg(v, \gamma) = \frac{1}{2\pi}\int_\gamma d\theta(v)$
-  (`\eqref{eq:brouwerdeg}`, line 652), the text remarks that the Brouwer degree "is independent of
+  (Eq. (1), line 652), the text remarks that the Brouwer degree "is independent of
   the orientation of $\gamma$." In fact, reversing the orientation of $\gamma$ negates the line
   integral and hence negates the degree: $\deg(v, \gamma^{-1}) = -\deg(v, \gamma)$.
 - **Formal counterexample**: `Papers.arxiv_2010_16381.erratum_loopDegree_orientation_reversal`
@@ -32,11 +34,11 @@ statement.
 ### 2. Sign of clockwise internal-hole degrees in planar index conservation
 
 - **Source location**: Section 2.4 (*The topological constraint for planar vector fields on smooth
-  domains*), `plos_latex_template.tex`, lines 1060–1090 (`\eqref{eq:IndexVecField}`).
+  domains*), `plos_latex_template.tex`, lines 1060–1090 (Eq. (6)).
 - **Note**: With $\Gamma_{\mathrm{ext}}$ oriented counterclockwise and internal holes
   $\Gamma_k$ oriented clockwise (lines 1060–1063), a field normal to $\partial G$ has
   $\deg(v, \Gamma_{\mathrm{ext}}) = 1$ and $\deg(v, \Gamma_k) = -1$ (lines 1082–1083). However,
-  `\eqref{eq:IndexVecField}` (lines 1086–1088) prints
+  Eq. (6) (lines 1086–1088) prints
   $\deg(v, \Gamma_{\mathrm{ext}}) = \sum_i \mathrm{index}(P_i) + \sum_{k=1}^{N_{\mathrm{int}}} \deg(v, \Gamma_k)$
   with a plus sign, which evaluates to $1 = (1 - N_{\mathrm{int}}) - N_{\mathrm{int}}$ instead of
   $1 = (1 - N_{\mathrm{int}}) + N_{\mathrm{int}}$. With clockwise internal holes, the identity has a
@@ -58,11 +60,11 @@ statement.
 ### 3. Extra Euler characteristic factor in the global perforation constraint
 
 - **Source location**: Section 3.1.3 (*Definition of the constraint for holed singularities*),
-  `plos_latex_template.tex`, lines 1596–1597 (`\eqref{eq:generalConstraint}`) and line 1612.
-- **Note**: Equation `\eqref{eq:generalConstraint}` writes
+  `plos_latex_template.tex`, lines 1596–1597 (Eq. (14)) and line 1612.
+- **Note**: Equation (14) writes
   $\sum_{j=1}^N \deg(u, \gamma_j) = \chi \deg(g, \partial G)$, inserting an extra factor of
   $\chi$ in front of the fourth-power boundary degree $\deg(g, \partial G)$. As established in
-  `\eqref{eq:fourSing}` (line 1181), $\deg(g, \partial G)$ already equals $4\chi = 4 - 4 N_{\mathrm{int}}$,
+  Eq. (10) (line 1181), $\deg(g, \partial G)$ already equals $4\chi = 4 - 4 N_{\mathrm{int}}$,
   so the sum of interior fourth-power degrees equals $\deg(g, \partial G)$ directly without an
   additional factor of $\chi$.
 - **Formal counterexample**: `Papers.arxiv_2010_16381.erratum_section313_constraint_chi_factor`
@@ -163,7 +165,7 @@ statement.
 
 ### 8. Reversed inequality direction in the Appendix Section 5.1.2 derivation
 
-- **Source location**: Appendix Section 5.1.2 (*Demonstration of Theorem 3.2.2*, ),
+- **Source location**: Appendix Section 5.1.2 (*Demonstration of Theorem 3.2.2*),
   `plos_latex_template.tex`, lines 2870–2903.
 - **Note**: The derivation writes the optimality comparison with $\le$ instead of $\ge$
   (comparing perturbed energy $\le$ optimal energy, lines 2871–2900), arriving at line 2902:
@@ -184,24 +186,34 @@ statement.
 - **Title**: *Ginzburg-Landau energy and placement of singularities in generated cross fields*
 - **Author(s)**: Alexis Macq, Maxence Reberol, François Henrotte, Pierre-Alexandre Beaufort, Alexandre Chemin, Jean-François Remacle, Jean Van Schaftingen
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2010.16381 (`arXiv:2010.16381`); arXiv math.NA (2020)
+- **Source**: https://arxiv.org/abs/2010.16381 (`arXiv:2010.16381v1`); arXiv math.NA (2020)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
-- **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
+- **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
 - **Formalized mathematical content**: All analytical definitions, formulas, constructions, and
   theorems in the compiled preprint `plos_latex_template.tex`
-  (Sections 2.1–2.6, 3.1.3, 3.2, 4.2, 4.3, and Appendix Section 5.1), including all three
-  numbered theorems:
-  - **Theorem 3.2.1**: `optimal_balanced_bounds`
-  - **Theorem 3.2.2**: `optimal_scarce_bounds`
-  - **Theorem 3.2.3**: `optimal_excess_bounds`
+  (Sections 2.1–2.6, 3.1.3, 3.2, 4.2, 4.3, and Appendix Section 5.1), proved under standard Lean
+  axioms (`propext`, `Classical.choice`, `Quot.sound`), including both the unit-disk baselines and
+  their full generalizations to arbitrary planar Jordan, piecewise-$C^2$ Jordan, $C^2$ Jordan, and
+  simply-connected proper domains, together with all three numbered core theorems:
+  - **Theorem 3.2.1** (`theo:balanced`): `optimal_balanced_bounds`
+  - **Theorem 3.2.2** (`theo:rare`): `optimal_scarce_bounds`
+  - **Theorem 3.2.3** (`theo:excess`): `optimal_excess_bounds`
 - **Out-of-scope empirical/background material**: Numerical finite-element discretizations,
   meshing experiments, and PDE solver plots (Sections 2.7–2.8, 3.1.2, and 4.1), together with the
   asymptotic $\varepsilon \to 0$ Ginzburg–Landau PDE convergence theorem cited as background from
   Bethuel–Brezis–Hélein, are not formalized.
+- **Conformal pullback convention (Section 2.6.1)**: `domainRenormalizedEnergy` in
+  `GeneralRenormalizedEnergy.lean` formalizes the Bethuel–Brezis–Hélein conformal pullback
+  $W_\Omega(p, d; g_D \circ \varphi) = W_D(\varphi \circ p, d) - \pi \sum_i d_i^2 \log |\varphi'(p_i)|$
+  under the boundary-data pullback $g_\Omega = g_D \circ \varphi$. Boundary repulsion
+  (`tendsto_domainRenormalizedEnergy_boundary`) assumes distinct fixed poles and derivative
+  control $(1 - |\varphi(z_n)|^2)|\varphi'(z_n)| \to 0$ (implied by bounded $|\varphi'(z_n)|$
+  in `tendsto_domainRenormalizedEnergy_boundary_of_bdd_deriv`), as general irregular domains such
+  as slit planes need not exhibit divergence to $+\infty$.
 - **Source discrepancies**: Eight sign, normalization, or algebraic discrepancies in the compiled
   source `arXiv:2010.16381` are documented with compiling Lean counterexamples and repaired
   statements in `## Formalization Notes`.
@@ -210,21 +222,25 @@ statement.
 
 | Paper Section | Lean Module | Key Declarations |
 |:--- |:--- |:--- |
-| Section 2.1–2.5 (Cross fields, Brouwer degree, singularity index, planar Poincaré–Hopf) | `Papers/arxiv_2010_16381/CrossField.lean` | `UnitCross`, `unitCrossMulEquivCircle`, `boundaryAlignment_iff_pow_four_eq`, `loopBrouwerDegree`, `loopBrouwerDegree_eq_integral_deriv_div_two_pi`, `circleDegree_pow_four`, `source_index`, `sink_index`, `vortex_index`, `saddle_index`, `surfaceEulerChar`, `circleDegree_eq_sum_interior_index_add_sum_hole_circleDegree`, `circleDegree_eq_sum_interior_index_sub_sum_cw_hole_circleDegree`, `crossField_total_index_eq_four_sub_four_mul` |
+| Section 2.1–2.5 (Cross fields, Brouwer degree, singularity index, planar Poincaré–Hopf on disks) | `Papers/arxiv_2010_16381/CrossField.lean` | `UnitCross`, `unitCrossMulEquivCircle`, `boundaryAlignment_iff_pow_four_eq`, `loopBrouwerDegree`, `loopBrouwerDegree_eq_integral_deriv_div_two_pi`, `circleDegree_pow_four`, `source_index`, `sink_index`, `vortex_index`, `saddle_index`, `surfaceEulerChar`, `circleDegree_eq_sum_interior_index_add_sum_hole_circleDegree`, `circleDegree_eq_sum_interior_index_sub_sum_cw_hole_circleDegree`, `crossField_total_index_eq_four_sub_four_mul` |
+| Section 2.4–2.5 (Multi-boundary index conservation & cross-field total index on general and perforated Jordan domains) | `Papers/arxiv_2010_16381/JordanCrossField.lean` | `IsPosJordanParam`, `sphereCircleEquiv`, `isPosJordanParam_sphere`, `jordanCircleDegree_eq_sum_vectorFieldIndex`, `jordanDomain_circleDegree_eq_sum_interior_index_add_sum_hole`, `jordanDomain_circleDegree_eq_sum_interior_index_sub_sum_cw_hole`, `jordanDomain_crossField_total_index_eq_four_sub_four_mul`, `ellipseLinEquiv`, `jordanDomain_ellipse_with_hole_witness` |
 | Section 3.1.3 (Perforation constraint, centered differences, symmetric matrix $M$, Newton–Raphson Hessian) | `Papers/arxiv_2010_16381/PerforationConstraint.lean` | `hasDerivAt_arctan_div_first`, `unitCircle_angleForm_eq_neg_deriv`, `centeredAngleStep`, `discreteHoleAngleSum`, `perforationMatrix`, `perforationMatrix_isSymm`, `dotProduct_perforationMatrix_mulVec_eq_two_mul`, `perforationMatrix_five_table_entries`, `tendsto_quadForm_perforationMatrix_uniformWinding`, `lagrangeConstraint`, `hasFDerivAt_lagrangeConstraint_x`, `hasFDerivAt_gradX_lagrangeConstraint_x`, `perforationLagrangian`, `perforationHessian`, `perforationHessianReg` |
 | Section 3.2 & Appendix Section 5.1 (Piecewise-smooth singular energy, Theorems 3.2.1–3.2.3, global existence & sufficiency) | `Papers/arxiv_2010_16381/BoundarySingularities.lean` | `IsQuarterInt`, `cornerSingularEnergy`, `boundarySingularEnergy`, `interiorSingularEnergy`, `quarter_pi_mul_abs_sum_le_interiorSingularEnergy`, `exists_minimal_interior_list`, `totalSingularEnergy`, `reducedSingularEnergy`, `IsOptimalSingularConfig`, `optimal_balanced_bounds`, `optimal_scarce_bounds`, `optimal_excess_bounds`, `exists_isOptimalSingularConfig`, `isOptimalSingularConfig_of_scarce_bounds`, `isOptimalSingularConfig_of_excess_bounds` |
 | Section 3.2 & Appendix Section 5.1 (Corner-angle ranges, partitions of $(0, 2\pi]$, regime monotonicity, polygon witnesses) | `Papers/arxiv_2010_16381/BoundaryRanges.lean` | `balanced_bounds_iff`, `scarce_bounds_iff`, `excess_bounds_iff`, `balanced_zero_iff`, `balanced_quarter_iff`, `scarce_partition_cover`, `scarce_partition_disjoint`, `excess_partition_cover`, `excess_partition_disjoint`, `scarce_bounds_imp_balanced_bounds`, `excess_bounds_imp_balanced_bounds`, `excess_le_scarce_of_quarterInt`, `regime_switch_moves_toward_chi`, `square_optimal_balanced_witness`, `triangle_optimal_scarce_witness`, `pentagon_optimal_excess_witness`, `hexagon_optimal_excess_witness` |
-| Section 4.2 (Generalized Poincaré–Hopf theorem for $M$-directional fields and boundary valence) | `Papers/arxiv_2010_16381/GeneralizedPoincareHopf.lean` | `MDirectionalUnit`, `mDirectionalMulEquivCircle`, `cornerSingularityMult`, `minimalTurnMod`, `boundaryValence`, `smoothTangentIntegral`, `boundaryValence_add_smoothTangentIntegral_eq`, `generalizedPoincareHopf_disk`, `exists_smoothedBoundaryMap_and_lift`, `generalizedPoincareHopf_perforated`, `generalizedPoincareHopf_perforated_circularHoles`, `threshold_three_pi_div_four_flat`, `threshold_three_pi_div_four_sharp`, `unitSquare_valence_and_index`, `equilateralTriangle_valence_and_index`, `regularPentagon_valence_and_index`, `regularHexagon_valence_and_index`, `fig16TopHexagon_valence_and_index`, `fig16BottomHexagon_valence_and_index`, `fig17PerforatedHexagon_valence_and_index`, `fig17PerforatedHexagon_witness` |
-| Sections 2.6.1 & 4.3 (Harmonic conjugates, unit-disk Neumann potential, renormalized Ginzburg–Landau energy) | `Papers/arxiv_2010_16381/HarmonicConjugate.lean` | `planarGrad`, `rotGrad`, `differentiableAt_complex_iff_cauchyRiemann`, `cauchyRiemann_grad_orthogonal_and_norm_eq`, `exists_harmonicConjugate_on_ball`, `diskNeumannAtom`, `diskNeumannPotential`, `harmonicOnNhd_diskNeumannPotential`, `harmonicAt_diskNeumannPotential_sub_log`, `diskNeumannPotential_neumann_eq_one_iff`, `exists_local_phase_of_diskNeumannPotential`, `diskRenormalizedEnergy`, `tendsto_diskRenormalizedEnergy_coalesce_same_sign`, `tendsto_diskRenormalizedEnergy_coalesce_opp_sign`, `tendsto_diskRenormalizedEnergy_boundary`, `fourSymmetricVortices`, `diskRenormalizedEnergy_fourSymmetricVortices` |
+| Section 4.2 (Generalized Poincaré–Hopf theorem for $M$-directional fields and boundary valence on disks) | `Papers/arxiv_2010_16381/GeneralizedPoincareHopf.lean` | `MDirectionalUnit`, `mDirectionalMulEquivCircle`, `cornerSingularityMult`, `minimalTurnMod`, `boundaryValence`, `smoothTangentIntegral`, `boundaryValence_add_smoothTangentIntegral_eq`, `generalizedPoincareHopf_disk`, `exists_smoothedBoundaryMap_and_lift`, `generalizedPoincareHopf_perforated`, `generalizedPoincareHopf_perforated_circularHoles`, `threshold_three_pi_div_four_flat`, `threshold_three_pi_div_four_sharp`, `unitSquare_valence_and_index`, `equilateralTriangle_valence_and_index`, `regularPentagon_valence_and_index`, `regularHexagon_valence_and_index`, `fig16TopHexagon_valence_and_index`, `fig16BottomHexagon_valence_and_index`, `fig17PerforatedHexagon_valence_and_index`, `fig17PerforatedHexagon_witness` |
+| Section 4.2 (Unconditional generalized Poincaré–Hopf theorem on general piecewise-$C^2$ Jordan and perforated domains) | `Papers/arxiv_2010_16381/PiecewiseC2PoincareHopf.lean` | `piecewiseC2CircleHomeomorph`, `isJordanCurve_piecewiseC2Loop`, `piecewiseC2_hopf_turning_identity`, `cornerSmoothedBoundaryMap`, `exists_cornerSmoothedBoundaryLift`, `generalizedPoincareHopf_piecewiseC2`, `generalizedPoincareHopf_perforated_piecewiseC2`, `unitSquarePiecewiseC2Loop`, `unitSquarePiecewiseC2Loop_invariants`, `unitSquarePiecewiseC2Loop_posParam` |
+| Sections 2.6.1 & 4.3 (Harmonic conjugates, unit-disk Neumann potential, unit-disk renormalized Ginzburg–Landau energy) | `Papers/arxiv_2010_16381/HarmonicConjugate.lean` | `planarGrad`, `rotGrad`, `differentiableAt_complex_iff_cauchyRiemann`, `cauchyRiemann_grad_orthogonal_and_norm_eq`, `exists_harmonicConjugate_on_ball`, `diskNeumannAtom`, `diskNeumannPotential`, `harmonicOnNhd_diskNeumannPotential`, `harmonicAt_diskNeumannPotential_sub_log`, `diskNeumannPotential_neumann_eq_one_iff`, `exists_local_phase_of_diskNeumannPotential`, `diskRenormalizedEnergy`, `tendsto_diskRenormalizedEnergy_coalesce_same_sign`, `tendsto_diskRenormalizedEnergy_coalesce_opp_sign`, `tendsto_diskRenormalizedEnergy_boundary`, `fourSymmetricVortices`, `diskRenormalizedEnergy_fourSymmetricVortices` |
+| Section 4.3 (Neumann cross-field potential and boundary-flux compatibility on general $C^2$ Jordan domains) | `Papers/arxiv_2010_16381/GeneralDomainNeumann.lean` | `jordanNeumannPotential`, `harmonicOnNhd_jordanNeumannPotential`, `harmonicAt_jordanNeumannPotential_sub_log`, `integral_normalDerivFlux_log_norm_sub_jordan`, `integral_normalDerivFlux_jordanNeumannPotential`, `sum_weights_eq_four_of_neumann_eq_curvature`, `exists_local_phase_of_jordanNeumannPotential`, `diskNeumannPotential_jordan_witness`, `ellipseCurve`, `ellipseCurve_neumann_flux_witness` |
+| Section 2.6.1 (BBH conformal pullback renormalized Ginzburg–Landau energy on general simply-connected proper domains) | `Papers/arxiv_2010_16381/GeneralRenormalizedEnergy.lean` | `domainRenormalizedEnergy`, `exists_conformalMap_to_ball`, `domainRenormalizedEnergy_conformalRadius_diag`, `domainRenormalizedEnergy_disk_scaling`, `tendsto_domainRenormalizedEnergy_coalesce_same_sign`, `tendsto_domainRenormalizedEnergy_coalesce_opp_sign`, `tendsto_domainRenormalizedEnergy_boundary`, `tendsto_domainRenormalizedEnergy_boundary_of_bdd_deriv`, `upperHalfPlaneSet`, `cayleyToBall`, `ballToUpperHalfPlane`, `upperHalfPlane_cayley_witness` |
 
-All declarations live in `namespace Papers.arxiv_2010_16381` and are re-exported by the root
-umbrella module `Papers/arxiv_2010_16381.lean`.
+All declarations live in `namespace Papers.arxiv_2010_16381` across the standalone modules under
+`Papers/arxiv_2010_16381/`.
 
 ## Verification
 
 ```bash
 lake build
 lake exe runLinter --no-build
-lake exe module-system 'Papers.arxiv_2010_16381'
-lake exe axioms --module 'Papers.arxiv_2010_16381'
+lake exe module-system
+lake exe axioms
 ```

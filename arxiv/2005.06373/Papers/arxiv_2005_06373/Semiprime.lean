@@ -2,11 +2,10 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joseph Keller, Andrew Misseldine, Max
-   Sullivan, "Counting Schur Rings over Cyclic Groups of Semi-prime Order", arXiv:2005.06373,
-   https://arxiv.org/abs/2005.06373, DOI: https://doi.org/10.65908/gja.2026.8416.1028. Original
-   paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
-   (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
-   https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
+   Sullivan, "Counting Schur Rings over Cyclic Groups of Semiprime Order", arXiv:2005.06373v2,
+   https://arxiv.org/abs/2005.06373. Original paper copyright (c) 2020 the author(s), licensed
+   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
+   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
@@ -20,14 +19,14 @@ import Papers.arxiv_2005_06373.SubgroupCounting
 # Enumeration of Schur Rings over Cyclic Groups of Semiprime Order
 
 This module formalizes Section 3 of Keller, Misseldine, and Sullivan,
-*Counting Schur Rings over Cyclic Groups of Semi-prime Order* (`arXiv:2005.06373`), proving
+*Counting Schur Rings over Cyclic Groups of Semiprime Order* (`arXiv:2005.06373v2`), proving
 Theorem 1.1 for $\Omega(pq)$ where $p \neq q$ are distinct primes.
 
 ## Main declarations
 
 * `schurRingCount_semiprime_intermediate`: intermediate decomposition
   $\Omega(pq) = |\mathcal{L}(\mathrm{Aut}(\mathcal{Z}_{pq}))| + 2 \Omega(p) \Omega(q) + 1$
-  (`\eqref{eq:mainalmost}`).
+  (Eq. (3.1)).
 * `schurRingCount_semiprime`: **Theorem 1.1**: for distinct primes
   $p = \prod_{i=1}^n r_i^{k_i} + 1$ and $q = \prod_{i=1}^n r_i^{\ell_i} + 1$ with distinct primes
   $r_1, \dots, r_n$,
@@ -37,9 +36,9 @@ Theorem 1.1 for $\Omega(pq)$ where $p \neq q$ are distinct primes.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2005.06373`):
-  - Section 3, `\eqref{eq:mainalmost}`, and Section 1 (`\label{thm:main}`,
-    Theorem 1.1): `schurRingCount_semiprime_intermediate`, `schurRingCount_semiprime`.
+* `main.tex` (`arXiv:2005.06373v2`):
+  - Section 3 (Eq. (3.1)) and Section 1 (Theorem 1.1):
+    `schurRingCount_semiprime_intermediate`, `schurRingCount_semiprime`.
 
 ## Formalization Notes
 

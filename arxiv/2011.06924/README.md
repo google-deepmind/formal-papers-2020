@@ -1,5 +1,7 @@
 # Formalization of *On a connection between fuzzy subgroups and $F$-inverse covers of inverse monoids* (`arXiv:2011.06924v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *On a connection between fuzzy subgroups and $F$-inverse covers of inverse monoids*
@@ -18,20 +20,25 @@ Specifically, the formalization covers:
 
 1. **Dual premorphisms and Petrich's Theorem VII.6.11 (Section 1)**:
    - Dual premorphisms $\psi : H \to M$ from a group $H$ to an inverse monoid $M$, together with automatic identity preservation $\psi(1_H) = 1_M$ under the covering hypothesis $\forall u \in M,\; \exists h \in H,\; u \le \psi(h)$.
-   - Both the forward and converse directions of Petrich's Theorem VII.6.11 (`Theorem 1.1`): the construction $F = \{(u, h) \in M \times H \mid u \le \psi(h)\}$ is an $F$-inverse monoid with $\sigma$-maxima $(\psi(h), h)$, maximal group quotient $F/\sigma \simeq^* H$, and surjective idempotent-separating projection $F \to^* M$; conversely, every $F$-inverse cover of $M$ over $H$ arises up to isomorphism in this way.
+   - Both the forward and converse directions of Petrich's Theorem VII.6.11 (`Theorem 1.1`, label: `R1`, `main.tex:74-78`): the construction $F = \{(u, h) \in M \times H \mid u \le \psi(h)\}$ is an $F$-inverse monoid with $\sigma$-maxima $(\psi(h), h)$, maximal group quotient $F/\sigma \simeq^* H$, and surjective idempotent-separating projection $F \to^* M$; conversely, every $F$-inverse cover of $M$ over $H$ arises up to isomorphism in this way.
 2. **The categories $\mathfrak{F}\mathfrak{G}$ and $\mathfrak{F}\mathfrak{C}$ (Section 2)**:
    - Rosenfeld's fuzzy subgroups $\mu : G \to [0, 1]$, their triple representation $(G, \mu, U)$ with $U \subseteq [0, 1]$ and surjective $\mu : G \to U$, the commutative idempotent inverse monoid structure on $(U, \wedge, \mu(1))$, and the equivalence between order-preserving top-preserving maps $U \to V$ and monoid homomorphisms $(U, \wedge) \to^* (V, \wedge)$.
    - Category instances (`CategoryTheory.Category`) for the category $\mathfrak{F}\mathfrak{G}$ of fuzzy subgroups and the category $\mathfrak{F}\mathfrak{C}$ of $F$-inverse covers of inverse monoids.
 3. **The covering inverse monoid $\mathfrak{C}(G, \mu, U)$, Clifford structure, and the embedding $\Omega : \mathfrak{F}\mathfrak{G} \to \mathfrak{F}\mathfrak{C}$ (Section 3)**:
    - Explicit characterizations of the idempotents $\{(u, 1)\}$, natural partial order, and $\sigma$-classes of $\mathfrak{C}(G, \mu, U)$.
    - Proof that $\mathfrak{C}(G, \mu, U)$ is a Clifford monoid, Green's $\mathcal{H}$ and $\mathcal{R}$ relations coincide, and each maximal subgroup $H_{(u, 1)}$ is group-isomorphic via $(u, h) \mapsto h$ to Das's level subgroup $\mu_u = \{h \in G \mid u \le \mu(h)\} \le G$.
-   - Construction of the functor $\Omega : \mathfrak{F}\mathfrak{G} \to \mathfrak{F}\mathfrak{C}$ and proof of the main theorem (`Theorem 3.1`): $\Omega$ is full and faithful (`CategoryTheory.Functor.Full`, `CategoryTheory.Functor.Faithful`, `CategoryTheory.Functor.FullyFaithful`), recovers isomorphism classes (`omegaFunctor_iso_iff`), and uniquely determines $\mu$ on fixed carriers.
+   - Construction of the functor $\Omega : \mathfrak{F}\mathfrak{G} \to \mathfrak{F}\mathfrak{C}$ and proof of the main theorem (`Theorem 3.1`, `main.tex:142-144`): $\Omega$ is full and faithful (`CategoryTheory.Functor.Full`, `CategoryTheory.Functor.Faithful`, `CategoryTheory.Functor.FullyFaithful`), with added corollaries recovering isomorphism classes (`omegaFunctor_iso_iff`) and $\mu_1 = \mu_2$ on fixed carriers from any $\mathfrak{F}\mathfrak{C}$-morphism acting as the identity on $U$ and $G \simeq^* \mathfrak{C}/\sigma$ (`omegaFunctor_obj_eq_imp_μ_eq`).
+
+## Formalization Notes
+
+- **Dual premorphisms on group domains (`main.tex:73`)**: In Section 1 prose (`main.tex:73`), dual premorphisms are introduced between arbitrary inverse monoids, whereas `Papers.arxiv_2011_06924.IsDualPremorphism` in `PetrichCover.lean` specializes the domain to `[Group H]`, matching the exact generality required by `Theorem 1.1` (label: `R1`, `main.tex:74-78`) and Section 3 (`main.tex:122`).
+- **Added corollaries of `Theorem 3.1` (`main.tex:142-144`)**: `Papers.arxiv_2011_06924.omegaFunctor_iso_iff` and `Papers.arxiv_2011_06924.omegaFunctor_obj_eq_imp_μ_eq` in `Embedding.lean` are direct corollaries of full faithfulness and Equation (1) (label: `mu`, `main.tex:199-201`) that are not separately stated in `main.tex`.
 
 ## Module Structure
 
 | Source Section | Lean Module | Key Declarations |
 |:--- |:--- |:--- |
-| Section 1 (`Theorem 1.1`) | `Papers.arxiv_2011_06924.PetrichCover` | `IsDualPremorphism`, `IsIdempotentSeparatingHom`, `PetrichCover`, `petrichCover_isFInverseCover`, `exists_dualPremorphism_mulEquiv_petrichCover` |
-| Section 1–2 ($\mathfrak{F}\mathfrak{G}$, $\mathfrak{F}\mathfrak{C}$) | `Papers.arxiv_2011_06924.Categories` | `IsFuzzySubgroup`, `FuzzySubgroupObj`, `FuzzySubgroupHom`, `fuzzyValHomEquivMonoidHom`, `IsSigmaMaxPreserving`, `FInverseCoverObj`, `FInverseCoverHom` |
-| Section 3 (Clifford & $\mu_u$) | `Papers.arxiv_2011_06924.CoveringMonoid` | `CoveringInverseMonoid`, `coveringCoverObj`, `isCliffordSemigroup_covering`, `greenH_iff_greenR_of_isCliffordSemigroup`, `levelSubgroup`, `maximalSubgroupMulEquivLevelSubgroup` |
-| Section 3 (`Theorem 3.1`) | `Papers.arxiv_2011_06924.Embedding` | `omegaFunctor`, `instFaithfulOmegaFunctor`, `instFullOmegaFunctor`, `omegaFullyFaithful`, `omegaFunctor_iso_iff`, `exampleFuzzySubgroupZMod4` |
+| Section 1 (`Theorem 1.1`, label: `R1`, `main.tex:74-78`) | `Papers.arxiv_2011_06924.PetrichCover` | `IsDualPremorphism`, `IsIdempotentSeparatingHom`, `PetrichCover`, `petrichCover_isFInverseCover`, `exists_dualPremorphism_mulEquiv_petrichCover` |
+| Section 1–2 ($\mathfrak{F}\mathfrak{G}$, $\mathfrak{F}\mathfrak{C}$, `main.tex:61-111`) | `Papers.arxiv_2011_06924.Categories` | `IsFuzzySubgroup`, `FuzzySubgroupObj`, `FuzzySubgroupHom`, `fuzzyValHomEquivMonoidHom`, `IsSigmaMaxPreserving`, `FInverseCoverObj`, `FInverseCoverHom` |
+| Section 3 (Clifford & $\mu_u$, `main.tex:122-136`) | `Papers.arxiv_2011_06924.CoveringMonoid` | `CoveringInverseMonoid`, `coveringCoverObj`, `isCliffordSemigroup_covering`, `greenH_iff_greenR_of_isCliffordSemigroup`, `levelSubgroup`, `maximalSubgroupMulEquivLevelSubgroup` |
+| Section 3 (`Theorem 3.1`, `main.tex:142-215`) | `Papers.arxiv_2011_06924.Embedding` | `omegaFunctor`, `instFaithfulOmegaFunctor`, `instFullOmegaFunctor`, `omegaFullyFaithful`, `omegaFunctor_iso_iff`, `omegaFunctor_obj_eq_imp_μ_eq`, `exampleFuzzySubgroupZMod4` |

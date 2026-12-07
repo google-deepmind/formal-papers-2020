@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2011.04026"
-  description: "Lean 4 formalization of \"Pathwise Conditioning of Gaussian Processes\" (JMLR 22(105):1-47, 2021; arXiv:2011.04026v1)."
+  description: "Lean 4 formalization of \"Pathwise Conditioning of Gaussian Processes\" (JMLR 22(105):1-47, 2021; arXiv:2011.04026v3)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -27,7 +27,7 @@ sources:
     url: "https://arxiv.org/abs/2011.04026"
     source_category: "arxiv"
     arxiv: "2011.04026"
-    arxiv_version: "v1"
+    arxiv_version: "v3"
     submitted_date: "2020-11-08"
     updated_date: "2021-07-30"
     venue: "Journal of Machine Learning Research, 22(105):1-47, 2021"

@@ -468,9 +468,9 @@ theorem RigidTable.five_mem_degenerateModes_iff (T : RigidTable) :
       ((5 : ℤ) ∈ T.degenerateModes →
         T.IsIsoscelesTrapezoid ∨
           ∃ (ω : ℂ) (χ : ℝ), ‖ω‖ = 1 ∧ χ ∈ Set.Ioc (0 : ℝ) (Real.pi / 4) ∧
-            ∀ E : TableLeg, ∃ θ : ℝ,
-              (ω * T.unitFoot E = rot θ ∨ ω * star (T.unitFoot E) = rot θ) ∧
-              familyG χ θ = 0) := by
+            ((∀ E : TableLeg, ∃ θ : ℝ, ω * T.unitFoot E = rot θ ∧ familyG χ θ = 0) ∨
+             (∀ E : TableLeg,
+               ∃ θ : ℝ, ω * star (T.unitFoot E) = rot θ ∧ familyG χ θ = 0))) := by
   have hiff : (5 : ℤ) ∈ T.degenerateModes ↔ T.symS3 = 2 * T.symS1 * T.symS2 - T.symS1 ^ 3 := by
     have h := T.mem_degenerateModes_iff_modByMonic 5
     norm_num at h
@@ -687,15 +687,15 @@ theorem RigidTable.five_mem_degenerateModes_iff (T : RigidTable) :
           rw [heq, hrm_rot, hrm2_cos, hrm_neg, hrm4] at h
           exact h
         by_cases hα_le : α ≤ Real.pi / 4
-        · refine ⟨rm * ω, α, by simp [hrm_norm, hω], ⟨hα_pos, hα_le⟩, fun E ↦ ?_⟩
+        · refine ⟨rm * ω, α, by simp [hrm_norm, hω], ⟨hα_pos, hα_le⟩, Or.inl fun E ↦ ?_⟩
           obtain ⟨θ, hθ, hG⟩ := hG_of_root (by simp [hrm_norm, hω]) (hroot_α E)
-          exact ⟨θ, Or.inl (by simpa [mul_assoc] using hθ), hG⟩
+          exact ⟨θ, by simpa [mul_assoc] using hθ, hG⟩
         · set χ := Real.pi / 2 - α
           have hχ_mem : χ ∈ Set.Ioc (0 : ℝ) (Real.pi / 4) :=
             ⟨by simp only [χ]; linarith, by simp only [χ]; linarith⟩
           let ω' : ℂ := Complex.I * star (rm * ω)
           have hω'_norm : ‖ω'‖ = 1 := by simp [ω', hrm_norm, hω]
-          refine ⟨ω', χ, hω'_norm, hχ_mem, fun E ↦ ?_⟩
+          refine ⟨ω', χ, hω'_norm, hχ_mem, Or.inr fun E ↦ ?_⟩
           have hconj := congrArg star (hroot_α E)
           simp only [star_zero, star_add, star_sub, star_mul', star_pow, star_one, ← rot_neg,
             neg_neg, Complex.star_def, Complex.conj_ofReal] at hconj
@@ -734,7 +734,7 @@ theorem RigidTable.five_mem_degenerateModes_iff (T : RigidTable) :
             rw [heq]
             simpa [Complex.star_def, mul_comm] using hconj
           obtain ⟨θ, hθ, hG⟩ := hG_of_root (by simp [w, hω'_norm]) hroot_w
-          exact ⟨θ, Or.inr hθ, hG⟩
+          exact ⟨θ, hθ, hG⟩
     · have hri : u1.im = 0 ∨ u1.re = 0 := by
         simp only [hu1_polar, rot_eq, Complex.mul_im, Complex.mul_re, Complex.ofReal_re,
           Complex.ofReal_im, zero_mul, add_zero, sub_zero, Complex.exp_ofReal_mul_I_re,

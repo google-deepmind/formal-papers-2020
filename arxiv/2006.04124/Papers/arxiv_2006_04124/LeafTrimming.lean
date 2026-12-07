@@ -379,7 +379,8 @@ noncomputable def genCGCutSteps {m n : ℕ} (K : Set (Fin n → ℝ))
     List (CutStep S) :=
   genCGCutStepsAux K A b S Set.univ ⊤ (fun _ _ _ _ ↦ Submodule.mem_top)
 
-/-- Ordered list $\mathcal{L} = (a_{j_1, p_1}, -a_{j_1, p_1}, \dots, a_{j_l, p_l}, -a_{j_l, p_l})$
+/-- Algorithm 2: ordered list
+$\mathcal{L} = (a_{j_1, p_1}, -a_{j_1, p_1}, \dots, a_{j_l, p_l}, -a_{j_l, p_l})$
 of paired Chvátal–Gomory cut normals generated from `S`. -/
 @[expose] noncomputable def genCGCuts {m n : ℕ} (K : Set (Fin n → ℝ))
     (A : Matrix (Fin m) (Fin n) ℤ) (b : Fin m → ℤ) (S : Fin m → SubSeq n) :
@@ -656,8 +657,8 @@ private lemma finRange_flatMap_getElem {α β : Type*} (xs : List α) (f : α �
     List.ext_getElem (by simp) (fun i h1 h2 ↦ by simp)
   rw [← List.flatMap_map (fun r : Fin xs.length ↦ xs[r]) f, hmap]
 
-/-- Existence of at most $2(n + 1)$ paired Chvátal–Gomory cuts from valid substitution sequences
-deriving `cgCutList (K ∩ P') L = ∅`. -/
+/-- Theorem 3.6: existence of at most $2(n + 1)$ paired Chvátal–Gomory cuts
+from valid substitution sequences deriving `cgCutList (K ∩ P') L = ∅`. -/
 theorem exists_cgCutList_subSeq_eq_empty {m n R N M : ℕ} {K : Set (Fin n → ℝ)}
     (hK_cpt : IsCompact K) (hK_conv : Convex ℝ K) (hK_ball : K ⊆ l1Ball n (R : ℝ))
     {A : Matrix (Fin m) (Fin n) ℤ} {b : Fin m → ℤ}

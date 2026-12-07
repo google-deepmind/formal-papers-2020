@@ -110,8 +110,8 @@ noncomputable def minPostRepartM (part2D' : DynPartition2D)
   @dite _ (part2D'.Valid ∧ CellTableValid dsMinSpec part2D' cells' col' ∧
       part2D'.pts.Nonempty) (Classical.propDecidable _)
     (fun hG ↦ do
-      let (xArr, yArr, _extArr) ← buildGridDataM part2D' col'
-      let G := mkGridPartition hG.1 hG.2.1 hG.2.2
+      let (xArr, yArr, extArr) ← buildGridDataM part2D' col'
+      let G := mkGridPartitionOfExt hG.1 hG.2.1 hG.2.2 extArr
       let walk ← gridMinWalkM G
       let best? ← evalWalkCellsM queryMinRigidM (fun s1 s2 ↦ decide (s1 < s2))
         part2D' cells' xArr yArr walk none
@@ -200,8 +200,8 @@ noncomputable def maxPostRepartM (part2D' : DynPartition2D)
   @dite _ (part2D'.Valid ∧ CellTableValid dsMaxSpec part2D' cells' col' ∧
       part2D'.pts.Nonempty) (Classical.propDecidable _)
     (fun hG ↦ do
-      let (xArr, yArr, _extArr) ← buildGridDataM part2D' col'
-      let G := mkGridPartition hG.1 hG.2.1 hG.2.2
+      let (xArr, yArr, extArr) ← buildGridDataM part2D' col'
+      let G := mkGridPartitionOfExt hG.1 hG.2.1 hG.2.2 extArr
       let walk ← gridMaxWalkM G
       let best? ← evalWalkCellsM queryMaxRigidM (fun s1 s2 ↦ decide (s2 < s1))
         part2D' cells' xArr yArr walk none
@@ -632,6 +632,7 @@ private theorem thm_dynamic_min_rank_prod :
   simp only [DynMinRankProdStruct.updateM, minPostRepartM, TimeM.ret_bind, TimeM.time_bind]
   split_ifs with hG
   · simp only [TimeM.ret_bind, TimeM.time_bind, TimeM.ret_pure, TimeM.time_pure, add_zero]
+    repeat rw [mkGridPartitionOfExt_eq]
     have hne' : part2D'.pts.Nonempty := hG.2.2
     have hgd := buildGridDataM_spec hG.1 hG.2.1 hG.2.2
     dsimp only at hgd
@@ -872,6 +873,7 @@ private theorem thm_dynamic_max_rank_prod :
             Nat.mul_le_mul_right _ (by rw [hbuilt_len]; exact hreblt.1)
     split_ifs with hG
     · simp only [TimeM.ret_bind, TimeM.time_bind, TimeM.ret_pure, TimeM.time_pure, add_zero]
+      repeat rw [mkGridPartitionOfExt_eq]
       have hne' : part2D'.pts.Nonempty := hG.2.2
       have hgd := buildGridDataM_spec hG.1 hG.2.1 hG.2.2
       dsimp only at hgd

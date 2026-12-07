@@ -18,10 +18,10 @@ import Mathlib.MeasureTheory.Integral.Prod
 /-!
 # Static Policy Minimax Lower Bound (Proposition 4, Section 6.2)
 
-Formalizes Proposition 4 (, `claim_staticpolicy` and
-`prop_staticpolicy`) from Section 6.2 and Appendix `\ref{pfprop:static}` of `arXiv:2012.06961`,
-showing that any randomized static policy achieving `O(√T)` regret on the prior distribution
-suffers linear `Ω(T)` regret under a `O(T^{3/4})` Wasserstein shift.
+Formalizes Proposition 4 (`claim_staticpolicy` and `prop_staticpolicy`) from Section 6.2 and
+Appendix D.2.1 of `arXiv:2012.06961`, showing that any randomized static policy achieving `O(√T)`
+regret on the prior distribution suffers linear `Ω(T)` regret under a `O(T^{3/4})` Wasserstein
+shift.
 
 ## Main declarations
 
@@ -30,8 +30,7 @@ suffers linear `Ω(T)` regret under a `O(T^{3/4})` Wasserstein shift.
 
 ## Source correspondence
 
-Formalizes Proposition `\ref{prop:staticpolicy}` (Section 6.2) and Appendix `\ref{pfprop:static}`
-of `arXiv:2012.06961`.
+Formalizes Proposition 4 (Section 6.2) and Appendix D.2.1 of `arXiv:2012.06961`.
 -/
 
 public section
@@ -291,11 +290,11 @@ theorem claim_staticpolicy {Ω : Type*} [MeasurableSpace Ω] {C₁ : ℝ} (hC₁
   have hpos : 0 < C₁ * Real.sqrt T := mul_pos hC₁ (Real.sqrt_pos.mpr hT_pos)
   linarith
 
-/-- **Proposition 4 (`prop:staticpolicy`)**: for every `C₁ > 0`, there is a horizon threshold `T₀`
-such that for all `T ≥ T₀` and every (possibly randomized) static policy `π` achieving
-`staticPubRegret ≤ C₁ √T` on the prior `staticPrior T`, there exists a true distribution profile
-`P ∈ ambiguitySetPrior (staticPrior T) (4 √C₁ · T^{3/4})` on which `π` suffers linear regret
-at least `(1 / 16) · T`. -/
+/-- **Proposition 4** (label: `prop:staticpolicy`): for every `C₁ > 0`, there is a horizon
+threshold `T₀` such that for all `T ≥ T₀` and every (possibly randomized) static policy `π`
+achieving `staticPubRegret ≤ C₁ √T` on the prior `staticPrior T`, there exists a true distribution
+profile `P ∈ ambiguitySetPrior (staticPrior T) (4 √C₁ · T^{3/4})` on which `π` suffers linear
+regret at least `(1 / 16) · T`. -/
 theorem prop_staticpolicy (C₁ : ℝ) (hC₁ : 0 < C₁) :
     ∃ T₀ : ℕ, ∀ T ≥ T₀, ∀ {Ω : Type*} [MeasurableSpace Ω]
       (ν : Measure Ω) [IsProbabilityMeasure ν]

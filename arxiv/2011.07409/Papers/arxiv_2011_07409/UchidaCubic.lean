@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohit Mishra, Rene Schoof, Lawrence C.
-   Washington, "Class groups of real cyclotomic fields", arXiv:2011.07409v1,
+   Washington, "Class groups of real cyclotomic fields", arXiv:2011.07409v3,
    https://arxiv.org/abs/2011.07409, DOI: https://doi.org/10.1007/s00605-020-01499-0. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -46,7 +46,7 @@ import TauCeti.NumberTheory.NumberField.Units.ElementaryTwoQuotient
 # Uchida's Theorem on $2^k$-Torsion in Cyclic Cubic Class Groups
 
 This module formalizes Uchida's theorem (1974), cited in Section 3 (`line 159`) of
-Mishra–Schoof–Washington (*Class groups of real cyclotomic fields*, `arXiv:2011.07409v1`): for every
+Mishra–Schoof–Washington (*Class groups of real cyclotomic fields*, `arXiv:2011.07409v3`): for every
 $k \ge 1$ and every finite set $S$ of primes, there exist a cyclic cubic number field $K /
 \mathbb{Q}$, a prime $q_{\mathrm{fresh}} \notin S$ ramified in $K$, and an ideal class $c \in
 \mathrm{Cl}(\mathcal{O}_K)$ of exact order $2^k$.

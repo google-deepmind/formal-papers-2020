@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohamed Mahmoud Chems-Eddin, "The rank of
-   the 2-class group of some fields with large degree", arXiv:2001.00865 (v1),
+   the 2-class group of some fields with large degree", arXiv:2001.00865 (v3),
    https://arxiv.org/abs/2001.00865, DOI: https://doi.org/10.1142/S1005386722000141. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -32,12 +32,12 @@ import TauCeti.NumberTheory.RamificationInertia.NumberField
 import TauCeti.RingTheory.Norm.Quadratic
 
 /-!
-# Prime Decomposition, Ramification Locus, and Local Norms for `arXiv:2001.00865v1`
+# Prime Decomposition, Ramification Locus, and Local Norms for `arXiv:2001.00865v3`
 
 Formalizes the two-power `ZMod` multiplicative order computations, Proposition 1, Remark 2,
 Proposition 2, Lemma 4 (ramified primes of `L_{n,d}/K_n`), `ramifiedPlaceCount` formulas, and
 Remark 1 (local-global unit norm criterion via Hilbert symbols) in Chems-Eddin
-(`arXiv:2001.00865v1`).
+(`arXiv:2001.00865v3`).
 
 - Main declarations: `prop1_primesOver_eq_four_iff`, `remark2_primesOver_K3_K4_of_mod16_nine`,
   `remark2_primesOver_K3_K4_of_mod16_seven`, `prop2_primesOver_eq_two_iff`,

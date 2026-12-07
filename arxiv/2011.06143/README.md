@@ -1,12 +1,14 @@
-# Adaptive Central-Upwind Scheme on Triangular Grids for the Saint-Venant System (`arXiv:2011.06143v1`)
+# Adaptive Central-Upwind Scheme on Triangular Grids for the Saint-Venant System (`arXiv:2011.06143v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of the mathematical theory, numerical scheme, weak local residual (WLR) a posteriori error estimator, and benchmark initial-boundary setups from:
 
-> Yekaterina Epshteyn and Thuong Nguyen, *"Adaptive Central-Upwind Scheme on Triangular Grids for the Saint-Venant System"*, `arXiv:2011.06143v1` (`arXiv:2011.06143v1`, submitted November 11, 2020).
+> Yekaterina Epshteyn and Thuong Nguyen, *"Adaptive Central-Upwind Scheme on Triangular Grids for the Saint-Venant System"*, `arXiv:2011.06143v2` (`arXiv:2011.06143v2`, submitted November 11, 2020).
 
 ## Formalization Notes
 
-Source: Yekaterina Epshteyn and Thuong Nguyen, *"Adaptive Central-Upwind Scheme on Triangular Grids for the Saint-Venant System"*, `arXiv:2011.06143v1` (`arXiv:2011.06143v1`, submitted November 11, 2020; compiled source `paper_Epshteyn_Nguyen.tex`).
+Source: Yekaterina Epshteyn and Thuong Nguyen, *"Adaptive Central-Upwind Scheme on Triangular Grids for the Saint-Venant System"*, `arXiv:2011.06143v2` (`arXiv:2011.06143v2`, submitted November 11, 2020; compiled source `paper_Epshteyn_Nguyen.tex`).
 
 Below we record four minor typographical and boundary-clipping discrepancies encountered when formalizing the compiled manuscript under standard Lean axioms, together with their mechanized counterexamples on genuine triangular-grid shallow-water carriers and their corresponding adjusted formulations in `namespace Papers.arxiv_2011_06143`.
 
@@ -49,7 +51,7 @@ Below we record four minor typographical and boundary-clipping discrepancies enc
 - **Title**: *Adaptive Central-Upwind Scheme on Triangular Grids for the Saint-Venant System*
 - **Author(s)**: Yekaterina Epshteyn, Thuong Nguyen
 - **Copyright**: Copyright © 2020 Yekaterina Epshteyn, Thuong Nguyen (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2011.06143 (`arXiv:2011.06143v1`, `arXiv:2011.06143v1`); arXiv math.NA (2020)
+- **Source**: https://arxiv.org/abs/2011.06143 (`arXiv:2011.06143v2`, `arXiv:2011.06143v2`); arXiv math.NA (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

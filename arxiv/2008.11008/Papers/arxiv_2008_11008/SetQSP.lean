@@ -3,8 +3,8 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Melanija Mitrovic, Mahouton Norbert
    Hounkonnou, Marian Alexandru Baroni, "Theory of constructive semigroups with apartness --
-   foundations, development and practice", arXiv:2008.11008 (v1),
-   https://arxiv.org/abs/2008.11008v1. Original paper copyright (c) 2020 the author(s), licensed
+   foundations, development and practice", arXiv:2008.11008 (v4),
+   https://arxiv.org/abs/2008.11008v4. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -22,7 +22,7 @@ import PaperLib.Meta.Linter.ForbidAxioms
 This module formalizes Section 3.1.3 (and the introductory statement of the quotient apartness
 theorem from Section 1) of Melanija Mitrović, Mahouton Norbert Hounkonnou, and Marian Alexandru
 Baroni, *Theory of Constructive Semigroups with Apartness -- Foundations, Development and
-Practice* (`arXiv:2008.11008v1`).
+Practice* (`arXiv:2008.11008v4`).
 
 Every theorem and lemma in this module is proved constructively without `Classical.choice`
 (`@[constructive_zf]`).

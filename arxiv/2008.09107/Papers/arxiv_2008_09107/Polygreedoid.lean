@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Attila Joó, "Greedoids from flames",
-   arXiv:2008.09107 (v1), https://arxiv.org/abs/2008.09107v1. Original paper copyright (c) 2020
+   arXiv:2008.09107 (v3), https://arxiv.org/abs/2008.09107v3. Original paper copyright (c) 2020
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -23,7 +23,7 @@ import Mathlib.Topology.Order.OrderClosed
 # Polygreedoids and Continuous Curve Accessibility
 
 Formalization of the polygreedoid results and continuous curve accessibility in Section 5 of
-Attila Joó's paper *Greedoids from flames* (`arXiv:2008.09107v1`):
+Attila Joó's paper *Greedoids from flames* (`arXiv:2008.09107v3`):
 * `IsPolygreedoid.isClosed`, `IsPolygreedoid.sum_nonneg`, `IsPolygreedoid.sum_pos_of_ne_zero`:
   basic topological and `ℓ₁`-sum properties of polygreedoids.
 * `isPolygreedoid_fractionalFlameSet` and `isPolygreedoid_rootZeroFractionalFlameSet`:
@@ -42,7 +42,7 @@ Attila Joó's paper *Greedoids from flames* (`arXiv:2008.09107v1`):
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2008.09107v1`), Section 5:
+Corresponds to `main.tex` (`arXiv:2008.09107v3`), Section 5:
 * Definition of polygreedoid (`[PG1]`, `[PG2]`, lines 477–484): `IsPolygreedoid` (`Defs.lean`)
   and `IsPolygreedoid.isClosed`, `IsPolygreedoid.sum_nonneg`,
   `IsPolygreedoid.sum_pos_of_ne_zero`.
@@ -54,7 +54,7 @@ Corresponds to `main.tex` (`arXiv:2008.09107v1`), Section 5:
 
 ## Formalization Notes
 
-In `arXiv:2008.09107v1`, Section 5 (lines 491–495 and Footnote 4) states that for every
+In `arXiv:2008.09107v3`, Section 5 (lines 491–495 and Footnote 4) states that for every
 `x ∈ P` there is a continuous coordinate-wise strictly increasing function `g : [0, 1] → P`
 with `g(0) = 0` and `g(1) = x`. At the boundary element `x = 0 ∈ P` (required by `[PG1]`), any
 function `g : [0, 1] → P` satisfying `g(0) = 0 = g(1)` has `g(0) = g(1)` despite `0 < 1`, so

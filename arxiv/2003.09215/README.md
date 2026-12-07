@@ -1,12 +1,14 @@
-# Schur Polynomials through Lindström Gessel Viennot Lemma (`arXiv:2003.09215v1`)
+# Schur Polynomials through Lindström Gessel Viennot Lemma (`arXiv:2003.09215v2`)
 
-Lean 4 formalization of Rui Xiong's preprint [*Schur Polynomials through Lindström Gessel Viennot Lemma*](https://arxiv.org/abs/2003.09215) (`arXiv:2003.09215v1`), proved completely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero extra axioms.
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Rui Xiong's preprint [*Schur Polynomials through Lindström Gessel Viennot Lemma*](https://arxiv.org/abs/2003.09215) (`arXiv:2003.09215v2`), proved completely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero extra axioms.
 
 ## Formalization Notes
 
 All line references below refer to the compiled source file
 `SchurPolynomialsThroughLGVLemma.tex` of Rui Xiong,
-*Schur Polynomials through Lindström Gessel Viennot Lemma* (`arXiv:2003.09215v1`).
+*Schur Polynomials through Lindström Gessel Viennot Lemma* (`arXiv:2003.09215v2`).
 Concrete machine-checked counterexamples on genuine carriers for each item are formalized in
 `Papers/arxiv_2003_09215/Errata.lean`.
 
@@ -89,14 +91,14 @@ Concrete machine-checked counterexamples on genuine carriers for each item are f
 - **Title**: *Schur Polynomials through Lindström Gessel Viennot Lemma*
 - **Author(s)**: Rui Xiong
 - **Copyright**: Copyright © 2020 Rui Xiong (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2003.09215 (`arXiv:2003.09215v1`, `SchurPolynomialsThroughLGVLemma.tex`); arXiv math.CO (2020)
+- **Source**: https://arxiv.org/abs/2003.09215 (`arXiv:2003.09215v2`, `SchurPolynomialsThroughLGVLemma.tex`); arXiv math.CO (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-- **Formalized version**: `arXiv:2003.09215v1` (`SchurPolynomialsThroughLGVLemma.tex`, lines 1–344).
+- **Formalized version**: `arXiv:2003.09215v2` (`SchurPolynomialsThroughLGVLemma.tex`, lines 1–344).
 - **Namespace & Carriers**: Every declaration sits inside `namespace Papers.arxiv_2003_09215`, stated directly on shared `Mathlib`, `TauCeti`, and `PaperLib` carriers (`Digraph`, `TauCeti.ArrowWalk`, `TauCeti.PathTuple`, `YoungDiagram`, `TauCeti.BoundedSSYT`, `TauCeti.diagramSchurPoly`, `TauCeti.schurPoly`, `TauCeti.hsymmInt`, `TauCeti.alternant`, `Matrix.vandermonde`, `Matrix.cauchySubMatrix`, `Finset.completeHomog`, `Finset.dividedDiffEval`, `PowerSeries`).
 - **Newton divided-difference scope (`SchurPolynomialsThroughLGVLemma.tex:326`)**: The lattice-path sum `e((i, j), (n + 1, n))` is identified via `Finset.completeHomog` for all `1 ≤ i ≤ n + 1`, `0 ≤ j ≤ n` (`latticePathWeightSum_mainWeight_eq_completeHomog`) and via `Finset.dividedDiffEval` throughout the non-confluent distinct-node range `i + j ≤ n + 1` (`1 ≤ i ≤ n + 1`, `0 ≤ j ≤ n`), while column `i = 0` vanishes identically (`latticePathWeightSum_mainWeight_zero_fst`) and `i + j ≥ n + 3` enters the tail `x_{n+1} = x_{n+2} = ⋯ = 0`.
 
@@ -128,4 +130,4 @@ Concrete machine-checked counterexamples on genuine carriers for each item are f
 | Section 5 (*Factorial Schur polynomials*, `SchurPolynomialsThroughLGVLemma.tex:262-268`) | Shifted falling factorials, diagonal-shift factorial Schur polynomials `S_λ(x \| a)`, bialternant quotient formula via LGV | [`FactorialSchur.lean`](Papers/arxiv_2003_09215/FactorialSchur.lean) |
 | Section 5 (*Dual Cauchy identity*, `SchurPolynomialsThroughLGVLemma.tex:272-303`) | Repaired `(n + m + 1)`-row dual Cauchy digraph, walk decompositions, `(n + m) × (n + m)` matrix `(*)` determinant, and LGV proof of `∏(1 + x_i y_j) = ∑ S_λ(x) S_{λ'}(y)` | [`DualCauchyGraph.lean`](Papers/arxiv_2003_09215/DualCauchyGraph.lean), [`DualCauchyMatrix.lean`](Papers/arxiv_2003_09215/DualCauchyMatrix.lean), [`DualCauchyLGV.lean`](Papers/arxiv_2003_09215/DualCauchyLGV.lean) |
 | Section 5 (*Newton interpolation formula*, `SchurPolynomialsThroughLGVLemma.tex:306-335`) | Row `y = 0 → 1` cut, `i = 0` vanishing, complete homogeneous / Lagrange divided-difference identification (`j = 0` and `j ≥ 1`), Newton divided-difference expansion for `x_0^n` | [`NewtonInterpolation.lean`](Papers/arxiv_2003_09215/NewtonInterpolation.lean) |
-| Formalization notes witnesses | Machine-checked counterexamples on genuine carriers for the seven source discrepancies in `arXiv:2003.09215v1` | [`Errata.lean`](Papers/arxiv_2003_09215/Errata.lean) & `## Formalization Notes` |
+| Formalization notes witnesses | Machine-checked counterexamples on genuine carriers for the seven source discrepancies in `arXiv:2003.09215v2` | [`Errata.lean`](Papers/arxiv_2003_09215/Errata.lean) & `## Formalization Notes` |

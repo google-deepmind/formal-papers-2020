@@ -1,5 +1,7 @@
 # Stochastic Volterra Integral Equations with Jumps and Non-Lipschitz Coefficients (`arXiv:2009.06449v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Anas Dheyab Khalaf and Xiangjun Wang, *Stochastic Volterra integral
 equations with jumps and non-Lipschitz coefficients* (`arXiv:2009.06449v1`).
 
@@ -13,26 +15,42 @@ in [`ErrataCounterexamples.lean`](Papers/arxiv_2009_06449/ErrataCounterexamples.
 
 ---
 
-### 1. Lemma 2.1 — Omitted Nonnegativity Hypotheses and Divergent Antiderivative (`main.tex` lines 243–259)
+### 1. Lemma 2.1 — Omitted Nonnegativity $z \ge 0$ and Divergent Antiderivative (`main.tex` lines 243–259)
 
-- **Source statement**: Lemma 2.1 assumes $y, z \in C([0, T]; \mathbb{R})$ and an Osgood
-  modulus $\alpha \colon \mathbb{R}_+ \to \mathbb{R}_+$ with $\int_{0^+} \frac{\mathrm{d}s}{\alpha(s)} = \infty$,
-  writing $G(v) = \int_0^v \frac{\mathrm{d}s}{\alpha(s)}$, and concludes from $y_0 = 0$ and
-  $y(t) \le y_0 + \int_0^t z(s) \alpha(y(s))\,\mathrm{d}s$ that $y(t) = 0$ on $[0, T]$.
+- **Source statement**: Lemma 2.1 assumes $T > 0$, $y_0 \ge 0$, $y, z \in C([0, T]; \mathbb{R})$, and
+  a concave continuous nondecreasing modulus $\alpha \colon \mathbb{R}_+ \to \mathbb{R}_+$ with
+  $\alpha(v) > 0$ for $v > 0$, writing $G(v) = \int_0^v \frac{\mathrm{d}s}{\alpha(s)}$ ($v > 0$),
+  and concludes from $y(t) \le y_0 + \int_0^t z(s) \alpha(y(s))\,\mathrm{d}s$ on $[0, T]$ that
+  $y(t) \le G^{-1}(G(y_0) + \int_0^t z(s)\,\mathrm{d}s)$ on $[0, T]$ (and $y(t) = 0$ when $y_0 = 0$
+  and $\int_{0^+} \frac{\mathrm{d}s}{\alpha(s)} = \infty$).
 - **Discrepancies**:
-  1. Neither $y(t) \ge 0$ nor $z(t) \ge 0$ is assumed. If $y(t)$ takes negative values, the
-     inequality gives no lower bound against $y(t) < 0$.
-  2. By the Osgood condition $\int_{0^+} \frac{\mathrm{d}s}{\alpha(s)} = \infty$, the integral
-     $\int_0^v \frac{\mathrm{d}s}{\alpha(s)}$ diverges at $0$, so $G(v)$ must be anchored at an
-     interior point $v_0 > 0$.
-- **Counterexample**: [`erratum_lemma_2_1_negative_y_counterexample`](Papers/arxiv_2009_06449/ErrataCounterexamples.lean)
-  shows that $y(t) = -t$, $z(t) = 1$, and $\alpha(r) = \max(r, 0)$ satisfy `IsOsgoodModulus α`,
-  $y(0) = 0$, $z \ge 0$ in $L^1([0, 1])$, and $y(t) \le \int_0^t z(s) \alpha(y(s))\,\mathrm{d}s$
-  for all $t \in [0, 1]$, yet $y(1) = -1 \ne 0$.
-- **Formalization**: [`bihari_osgood_uniqueness`](Papers/arxiv_2009_06449/Preparations.lean) and
-  [`bihari_osgood_outer_weight`](Papers/arxiv_2009_06449/Preparations.lean) explicitly assume $0 \le y(t)$ and $0 \le z(t)$
-  on $[0, T]$ (extending cleanly to $z, y \in L^1([0, T])$ with $y$ bounded) and integrate the
-  reciprocal Osgood weight from a strictly positive reference point.
+  1. $z(t) \ge 0$ is not assumed in `main.tex` line 244; without $z \ge 0$, the monotonicity of
+     $\alpha$ reverses sign on $\{z < 0\}$ and the $G^{-1}$ bound fails even when $y \ge 0$ and
+     $y_0 > 0$. Moreover, $\alpha \colon \mathbb{R}_+ \to \mathbb{R}_+$ (`main.tex` line 245)
+     tacitly restricts $y(t) \in \mathbb{R}_+$; when formalized on $\mathbb{R} \to \mathbb{R}$,
+     $0 \le y(t)$ must be stated explicitly.
+  2. When $\int_{0^+} \frac{\mathrm{d}s}{\alpha(s)} = \infty$ (the Osgood regime), the integral
+     $\int_0^v \frac{\mathrm{d}s}{\alpha(s)}$ diverges at $0$, so for $y_0 > 0$ the primitive
+     $G(v)$ must be anchored at an interior point $r_0 > 0$.
+- **Counterexamples**:
+  * [`erratum_lemma_2_1_negative_z_counterexample`](Papers/arxiv_2009_06449/ErrataCounterexamples.lean)
+    shows that on $[0, 1/2]$ with $y_0 = 1$, $y(t) = t \ge 0$, $z(t) = -1$, and
+    $\alpha(r) = 2\max(r, 0)$, all hypotheses of Lemma 2.1 except $z \ge 0$ hold, yet
+    $G^{-1}(G(1) + \int_0^{1/2} (-1)\,\mathrm{d}s) = e^{-1} < 1/2 = y(1/2)$.
+  * [`erratum_lemma_2_1_negative_y_counterexample`](Papers/arxiv_2009_06449/ErrataCounterexamples.lean)
+    shows that under the unguarded real extension $\alpha(r) = \max(r, 0)$ without $y \ge 0$,
+    $y(t) = -t$, $z(t) = 1$ satisfies $y(0) = 0$ and $y(t) \le \int_0^t z(s) \alpha(y(s))\,\mathrm{d}s$
+    on $[0, 1]$, yet $y(1) = -1 \ne 0$.
+- **Formalization**: [`bihari_inequality`](Papers/arxiv_2009_06449/Preparations.lean) proves the
+  general $y_0 > 0$ $G^{-1}$ bound with interior anchor $r_0 > 0$ (and proves membership in
+  $\mathrm{Dom}(G^{-1})$ automatically from concavity of $\alpha$),
+  [`bihari_inequality_of_integrable_inv`](Papers/arxiv_2009_06449/Preparations.lean) proves the
+  literal $0$-anchored $\int_0^v \frac{\mathrm{d}s}{\alpha(s)}$ bound for $y_0 \ge 0$ whenever
+  $1/\alpha$ is integrable near $0$, and
+  [`bihari_osgood_uniqueness`](Papers/arxiv_2009_06449/Preparations.lean) /
+  [`bihari_osgood_outer_weight`](Papers/arxiv_2009_06449/Preparations.lean) prove the $y_0 = 0$
+  Osgood uniqueness clause with explicit $0 \le y(t)$ and $0 \le z(t)$ (extending to
+  $z, y \in L^1([0, T])$ with $y$ bounded).
 
 ---
 
@@ -180,11 +198,28 @@ cutoff $v$ with linear overwrite of $\kappa$ by fixed-time Itô isometry and a g
 sequence $\psi_k \downarrow 0$ in Lemmas 3.3–3.4 and Theorem 3.1), the amended theorems are
 formalized directly alongside machine-checked counterexamples in `## Formalization Notes`.
 
+## Statement Correspondence
+
+| Source item | Location (`main.tex`) | Lean declaration(s) |
+| --- | --- | --- |
+| Eq. (1) (jump SVIE) | `main.tex:234-240` | `Papers.arxiv_2009_06449.JumpSpace`, `Papers.arxiv_2009_06449.SVIECoefficients`, `Papers.arxiv_2009_06449.IsVolterraJumpSDESolution` |
+| Lemma 2.1 (Bihari's inequality) | `main.tex:243-259` | `Papers.arxiv_2009_06449.bihari_inequality`, `Papers.arxiv_2009_06449.bihari_inequality_of_integrable_inv`, `Papers.arxiv_2009_06449.bihari_osgood_uniqueness`, `Papers.arxiv_2009_06449.bihari_osgood_outer_weight` |
+| Lemma 2.2 (Doob's inequality) | `main.tex:260-266` | `Papers.arxiv_2009_06449.doob_lp_submartingale_maximal`, `Papers.arxiv_2009_06449.doob_l2_martingale_maximal` |
+| Assumptions $H_1$–$H_2$ | `main.tex:272-293` | `Papers.arxiv_2009_06449.AssumptionsH1`, `Papers.arxiv_2009_06449.AssumptionsH2`, `Papers.arxiv_2009_06449.AssumptionsH1H2` |
+| Theorem 3.1 (existence & uniqueness) | `main.tex:297-298`, `main.tex:467-537` | `Papers.arxiv_2009_06449.theorem_3_1_existence`, `Papers.arxiv_2009_06449.theorem_3_1_uniqueness`, `Papers.arxiv_2009_06449.theorem_3_1_uniqueness_indist_of_rightContinuous`, `Papers.arxiv_2009_06449.theorem_3_1_existence_and_uniqueness`, `Papers.arxiv_2009_06449.theorem_3_1_of_norm_mono`, `Papers.arxiv_2009_06449.theorem_3_1_of_adapted_rightContinuous` |
+| Eq. (2) (Picard iterates) | `main.tex:300-304` | `Papers.arxiv_2009_06449.picardStep`, `Papers.arxiv_2009_06449.picardIterate`, `Papers.arxiv_2009_06449.picardIterate_succ_ae_eq` |
+| Lemma 3.2 & Eq. (3)–(4) | `main.tex:305-371` | `Papers.arxiv_2009_06449.picardIterate_norm_sq_series_le`, `Papers.arxiv_2009_06449.norm_add_four_sq_le`, `Papers.arxiv_2009_06449.norm_add_three_sq_le`, `Papers.arxiv_2009_06449.lemma_3_2_uniform_l2_bound`, `Papers.arxiv_2009_06449.lemma_3_2_uniform_l2_bound_of_norm_mono` |
+| Lemma 3.3 (Picard difference bound) | `main.tex:373-410` | `Papers.arxiv_2009_06449.volterra_diff_l2_le`, `Papers.arxiv_2009_06449.picardStep_diff_l2_le`, `Papers.arxiv_2009_06449.picardIterate_diff_l2_le`, `Papers.arxiv_2009_06449.solution_diff_l2_le` |
+| Lemma 3.4 & Eq. (9) | `main.tex:421-465` | `Papers.arxiv_2009_06449.dominatingPsi`, `Papers.arxiv_2009_06449.dominatingPsi_antitone`, `Papers.arxiv_2009_06449.picardIterate_diff_le_dominatingPsi`, `Papers.arxiv_2009_06449.tendsto_dominatingPsi_zero`, `Papers.arxiv_2009_06449.tendsto_integral_dominatingPsi_zero` |
+| Remark 3.5 (Lipschitz case) | `main.tex:539-540` | `Papers.arxiv_2009_06449.remark_3_5_lipschitz_special_case` |
+| Example 3.6 & Eq. (11) | `main.tex:541-551` | `Papers.arxiv_2009_06449.example36Density`, `Papers.arxiv_2009_06449.example36JumpMeasure`, `Papers.arxiv_2009_06449.example36Coefficients`, `Papers.arxiv_2009_06449.assumptionsH1_example36Coefficients`, `Papers.arxiv_2009_06449.example_3_6_svie_unique_solution` |
+
 ## Module Map
 
 - [`Preparations.lean`](Papers/arxiv_2009_06449/Preparations.lean): punctured jump space `JumpSpace`, Volterra kernels
   `SVIECoefficients`, Assumptions $H_1$–$H_2$ (`AssumptionsH1`, `AssumptionsH2`, `AssumptionsH1H2`),
-  Lemmas 2.1–2.2 (`bihari_osgood_uniqueness`, `bihari_osgood_outer_weight`,
+  Lemmas 2.1–2.2 (`bihari_inequality`, `bihari_inequality_of_integrable_inv`,
+  `bihari_osgood_uniqueness`, `bihari_osgood_outer_weight`,
   `doob_lp_submartingale_maximal`, `doob_l2_martingale_maximal`), and strong $L^2$-progressive
   solution structure `IsVolterraJumpSDESolution`.
 - [`PicardIterate.lean`](Papers/arxiv_2009_06449/PicardIterate.lean): Picard operator `picardStep` and successive
@@ -194,7 +229,7 @@ formalized directly alongside machine-checked counterexamples in `## Formalizati
   `lemma_3_2_uniform_l2_bound_of_norm_mono`) and amended Lemma 3.3 fixed-time `L²` Volterra
   difference estimates (`volterra_diff_l2_le`, `picardIterate_diff_l2_le`, `solution_diff_l2_le`).
 - [`DominatingSequence.lean`](Papers/arxiv_2009_06449/DominatingSequence.lean): repaired global monotone dominating sequence
-  `dominatingPsi` (`ψ_k ↓ 0` on `[0, T]`) for Lemma 3.4 (`picardIterate_diff_le_dominatingPsi`,
+  `dominatingPsi` (`ψ_k ↓ 0` on `[0, T]`) for Lemma 3.4 and compiled Eq. (9) (`picardIterate_diff_le_dominatingPsi`,
   `tendsto_dominatingPsi_zero`, `tendsto_integral_dominatingPsi_zero`).
 - [`MainTheorem.lean`](Papers/arxiv_2009_06449/MainTheorem.lean): Theorem 3.1 existence (`theorem_3_1_existence`),
   fixed-time and right-continuous uniqueness (`theorem_3_1_uniqueness`,
@@ -210,5 +245,5 @@ formalized directly alongside machine-checked counterexamples in `## Formalizati
   non-trivial solution (`example_3_6_svie_unique_solution`).
 - [`ErrataCounterexamples.lean`](Papers/arxiv_2009_06449/ErrataCounterexamples.lean): product Brownian–Poisson coupling
   utilities (`productFiltration`, `isFilteredPreBrownianReal_fst`,
-  `isFilteredPoissonRandomMeasure_snd`) and the five counterexamples documented in
+  `isFilteredPoissonRandomMeasure_snd`) and the six counterexamples documented in
   `## Formalization Notes`.

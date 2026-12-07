@@ -1,5 +1,7 @@
 # Interdicting Restructuring Networks with Applications in Illicit Trafficking (`arXiv:2011.07093v4`)
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical definitions, formulations, structural flow-preservation
 results, dual reformulations, per-plan and rational partial-information master problems,
 decision-dependent column-and-constraint generation (C&CG) algorithm, and illicit-network modeling

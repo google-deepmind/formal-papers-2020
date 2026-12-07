@@ -7,7 +7,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Swapnil Yadav, Kazi Alam, K. A. Muttalib,
    Dong Wang, "Nonmonotonic confining potential and eigenvalue density transition for
-   generalized random matrix model", arXiv:2010.08856 (v1), https://arxiv.org/abs/2010.08856v1,
+   generalized random matrix model", arXiv:2010.08856 (v3), https://arxiv.org/abs/2010.08856v3,
    DOI: https://doi.org/10.1103/PhysRevE.103.042137. Original paper copyright (c) 2020 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -29,7 +29,7 @@ import TauCeti.Analysis.SpecialFunctions.Sqrt
 /-!
 # Model Potentials, Phenomenological 3D Disordered Conductor Model, and Conductance Bounds
 
-Formalization of Sections 3--5 of Yadav--Alam--Muttalib--Wang (`arXiv:2010.08856v1`).
+Formalization of Sections 3--5 of Yadav--Alam--Muttalib--Wang (`arXiv:2010.08856v3`).
 
 ## Main declarations
 
@@ -49,7 +49,7 @@ Formalization of Sections 3--5 of Yadav--Alam--Muttalib--Wang (`arXiv:2010.08856
   `channelConductance_ge_of_mass_Ioo`: insulating gap upper bounds and metallic near-origin peak
   lower bounds for `channelConductance` (Eq. (1.2)).
 
-## Source correspondence (`betaensembles_version3.tex`, `arXiv:2010.08856v1`)
+## Source correspondence (`betaensembles_version3.tex`, `arXiv:2010.08856v3`)
 
 *  (lines 279, 352): `linearPotential`, `quadraticPotential`.
 *  (lines 310, 370): `claeysRomanoPotential`,

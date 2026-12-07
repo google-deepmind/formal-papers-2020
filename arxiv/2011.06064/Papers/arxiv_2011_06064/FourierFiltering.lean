@@ -25,7 +25,7 @@ import TauCeti.Analysis.SpecialFunctions.Exp.Deriv
 
 This module formalizes the distributional Fourier apparatus and scaled-translated Schwartz decay
 estimates from Section 5b of Nils Müller and Tobias Glasmachers, *Non-local Optimization:
-Imposing Structure on Optimization Problems by Relaxation* (`arXiv:2011.06064v1`), in Lean with
+Imposing Structure on Optimization Problems by Relaxation* (`arXiv:2011.06064v3`), in Lean with
 standard axioms.
 
 ## Main declarations
@@ -68,7 +68,7 @@ standard axioms.
 
 * Section 5b, Footnote 3 (`writing/theory.tex`, line 686): `HasSchwartzIntegrableMul`,
   `DefinesTemperedDistribution`, `HasTemperedL1Growth`, `temperedDistributionOfTemperedL1`.
-* Section 5b, Lemma 5.2 (`\label{lem:fourier1}`, `writing/theory.tex`, lines 682–740):
+* Section 5b, Lemma 5.2 (`writing/theory.tex`, lines 682–740):
   `isVanishingOn_fourier_ball_iff_testFunction`,
   `fourierInv_scaledTranslatedSchwartz_apply`,
   `tendstoUniformlyOn_integral_scaledTranslatedSchwartz_of_bounded`,

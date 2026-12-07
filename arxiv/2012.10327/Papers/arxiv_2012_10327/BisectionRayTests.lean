@@ -21,21 +21,21 @@ import Mathlib.Analysis.Convex.Segment
 Section 3.3 of Huu-Quang Nguyen, Ruey-Lin Sheu, and Yong Xia, *Solving a new type of quadratic
 optimization problem having a joint numerical range constraint* (`arXiv:2012.10327`), in Lean with
 standard axioms:
-- Ray intersection tests (`\eqref{Step2.5-i}`): `ray_segment_inter_empty_iff`,
+- Ray intersection tests (`Eq. (35)`, `main.tex:995-1003`): `ray_segment_inter_empty_iff`,
   `checkZ_segment_inter_empty_iff`, `hatZ_segment_inter_empty_iff`.
-- Theorem 4 (`\label{thm5n}`, unconstrained `(QP1EQC)` reduction):
+- Theorem 5 (`main.tex:1032-1038`, unconstrained `(QP1EQC)` reduction):
   `theorem4_unconstrained_approx_solution`.
 
 ## Formalization Notes
 
-- In Section 3.3 (`\eqref{Step2.5-i}`, `main.tex:996-1003`), the line criterion
+- In Section 3.3 (`Eq. (35)`, `main.tex:995-1003`), the line criterion
   `inf { z_1 z_1' + z_2 z_2' : z_2 z_1' - z_1 z_2' = 0, z' ∈ Ω₀ } > vbar` fails on the
   negative ray `t < 0` unless restricted to the nonnegative ray `0 ≤ w_1 z_1 + w_2 z_2` (which
   matches automatically when `z^* ∈ Ω₀ ∩ conv{O, checkZ, hatZ}` and `0 ∉ Ω₀`, as proven in
   `checkZ_segment_inter_empty_iff` and `hatZ_segment_inter_empty_iff`, whereas the general line
   criterion `ray_segment_inter_empty_iff` includes `0 ≤ w.1 * z.1 + w.2 * z.2`).
-- Theorem 4 (`\label{thm5n}`, `main.tex:1032-1038`) omits the boundedness/interior hypothesis of
-  Theorem 3 and the condition `0 < vOpt` (needed so `(0, 0) ∉ Ω₀` and
+- Theorem 5 (`main.tex:1032-1038`) omits the boundedness/interior hypothesis of
+  Theorem 4 (`main.tex:971-972`) and the condition `0 < vOpt` (needed so `(0, 0) ∉ Ω₀` and
   `checkZ ≠ 0`); `theorem4_unconstrained_approx_solution` adds the needed hypotheses and
   `bisection_nonclosed_counterexample` refutes the unqualified claim.
 - In `main.tex:1007, 1013, 1033`, the line minimizing `checkZ_2 z_1 - checkZ_1 z_2` matches
@@ -43,7 +43,7 @@ standard axioms:
   `[O, checkZ] ∩ Ω₀ = ∅` and `[O, hatZ] ∩ Ω₀ = ∅`. See `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 open Set Matrix
 open scoped MatrixOrder
@@ -76,7 +76,7 @@ private lemma mem_segment_zero_iff_dot {w z : ℝ × ℝ} (hw : w ≠ 0) :
     · rw [div_mul_eq_mul_div, eq_div_iff hw_sq.ne']; linear_combination w.2 * hdet
     · rw [div_mul_eq_mul_div, eq_div_iff hw_sq.ne']; linear_combination -w.1 * hdet
 
-/-- **Ray intersection criterion (`\eqref{Step2.5-i}`)**: for closed `Ω₀` and `w ≠ 0`,
+/-- **Ray intersection criterion (`Eq. (35)`, `main.tex:995-1003`)**: for closed `Ω₀` and `w ≠ 0`,
 `[O, w] ∩ Ω₀ = ∅` if and only if the `EReal` infimum of `w₁ z₁ + w₂ z₂` over the ray
 `Ω₀ ∩ {z | w₂ z₁ - w₁ z₂ = 0 ∧ 0 ≤ w₁ z₁ + w₂ z₂}` strictly exceeds `w₁² + w₂²`. -/
 theorem ray_segment_inter_empty_iff {Ω₀ : Set (ℝ × ℝ)} (hClosed : IsClosed Ω₀)
@@ -246,8 +246,8 @@ private lemma segment_inter_empty_iff_of_zero_mem {Ω₀ : Set (ℝ × ℝ)}
     linarith
   exact iff_of_false hL hR
 
-/-- **Line-based ray test for `checkZ` (`\eqref{Step2.5-i}`)**: when `Ω₀` is closed and convex,
-`zStar ∈ Ω₀ ∩ conv{O, checkZ, hatZ}` minimizes `z₁² + z₂²` on `Ω₀`, and `vbar > 0`,
+/-- **Line-based ray test for `checkZ` (`Eq. (35)`, `main.tex:995-1003`)**: when `Ω₀` is closed
+and convex, `zStar ∈ Ω₀ ∩ conv{O, checkZ, hatZ}` minimizes `z₁² + z₂²` on `Ω₀`, and `vbar > 0`,
 `[O, checkZ] ∩ Ω₀ = ∅` if and only if
 `(vbar : EReal) < ⨅ z ∈ Ω₀ ∩ {z | checkZ.2 * z.1 - checkZ.1 * z.2 = 0},`
 `((checkZ.1 * z.1 + checkZ.2 * z.2 : ℝ) : EReal)`. -/
@@ -275,8 +275,8 @@ theorem checkZ_segment_inter_empty_iff {Ω₀ : Set (ℝ × ℝ)}
   · rw [ray_line_inter_eq_of_cone hConv hvbar hε hMin hdiff h0 (Or.inl rfl)]
     exact ray_segment_inter_empty_iff hClosed hcz_ne
 
-/-- **Line-based ray test for `hatZ` (`\eqref{Step2.5-i}`)**: under the same assumptions as
-`checkZ_segment_inter_empty_iff`, `[O, hatZ] ∩ Ω₀ = ∅` if and only if
+/-- **Line-based ray test for `hatZ` (`Eq. (35)`, `main.tex:995-1003`)**: under the same
+assumptions as `checkZ_segment_inter_empty_iff`, `[O, hatZ] ∩ Ω₀ = ∅` if and only if
 `((hatZ.1 ^ 2 + hatZ.2 ^ 2 : ℝ) : EReal) < ⨅ z ∈ Ω₀ ∩ {z | hatZ.2 * z.1 - hatZ.1 * z.2 = 0},`
 `((hatZ.1 * z.1 + hatZ.2 * z.2 : ℝ) : EReal)`. -/
 theorem hatZ_segment_inter_empty_iff {Ω₀ : Set (ℝ × ℝ)}
@@ -406,11 +406,12 @@ private lemma line_inter_eq_segment_of_disjoint {Ω₀ : Set (ℝ × ℝ)} {k : 
       (by rwa [add_comm]) (by rwa [add_comm]) hDisj2
   exact ⟨y, hy_nn, by linarith, by rw [show x = 1 - y by linarith]⟩
 
-/-- **Theorem 4 (`\label{thm5n}`, unconstrained `(QP1EQC)` reduction)**:
+/-- **Theorem 5 (`main.tex:1032-1038`, unconstrained `(QP1EQC)` reduction)**:
 when `a = b = c = 0` (`m = 0`), `Ω₀ = jointRange P p p₀ Q q q₀` is convex and closed with
 positive optimal value `0 < vOpt`, `vOpt ≤ vbar ≤ vOpt + ε / 2` for `ε > 0`, and `Ω₀` is either
-unbounded or contains a ball `Metric.ball y' r` with `ε < r ^ 2`, all three branches of Step 2.5
-yield an optimal solution `xbar : n → ℝ` of the corresponding `(QP1EQC)` problem satisfying
+unbounded or contains an open Euclidean ball `B(y', r)` with `ε < r ^ 2`, each of the three
+branches of Step 2.5 admits an optimal solution `xbar : n → ℝ` of the corresponding `(QP1EQC)`
+problem and **every** `xbar` in that `argmin` set satisfies
 `vOpt ≤ f(xbar)² + g(xbar)² ≤ vOpt + ε`. -/
 theorem theorem4_unconstrained_approx_solution {n : Type*} [Fintype n]
     {P : Matrix n n ℝ} {p : n → ℝ} {p₀ : ℝ}
@@ -422,7 +423,8 @@ theorem theorem4_unconstrained_approx_solution {n : Type*} [Fintype n]
     (hvOpt_pos : 0 < vOpt) (hε : 0 < ε) (hle1 : vOpt ≤ vbar) (hle2 : vbar ≤ vOpt + ε / 2)
     (hReg : ¬ Bornology.IsBounded (jointRange P p p₀ Q q q₀) ∨
       ∃ (y' : ℝ × ℝ) (r : ℝ),
-        0 < r ∧ Metric.ball y' r ⊆ jointRange P p p₀ Q q q₀ ∧ ε < r ^ 2) :
+        0 < r ∧ {z : ℝ × ℝ | (z.1 - y'.1) ^ 2 + (z.2 - y'.2) ^ 2 < r ^ 2} ⊆
+          jointRange P p p₀ Q q q₀ ∧ ε < r ^ 2) :
     let f := Matrix.inhomogQuad P p p₀
     let g := Matrix.inhomogQuad Q q q₀
     let Ω₀ := po4FeasibleSet P p p₀ Q q q₀ (0 : Fin 0 → ℝ) 0 0
@@ -431,23 +433,35 @@ theorem theorem4_unconstrained_approx_solution {n : Type*} [Fintype n]
     let cz := checkZ vbar st.upper
     let hz := hatZ vbar k st.lower
     ((segment ℝ (0 : ℝ × ℝ) cz ∩ Ω₀).Nonempty →
-        ∃ xbar : n → ℝ,
+        (∃ xbar : n → ℝ,
           cz.2 * f xbar - cz.1 * g xbar = 0 ∧
           IsMinOn (fun x ↦ cz.1 * f x + cz.2 * g x)
-            {x : n → ℝ | cz.2 * f x - cz.1 * g x = 0} xbar ∧
-          vOpt ≤ f xbar ^ 2 + g xbar ^ 2 ∧ f xbar ^ 2 + g xbar ^ 2 ≤ vOpt + ε) ∧
+            {x : n → ℝ | cz.2 * f x - cz.1 * g x = 0} xbar) ∧
+        (∀ xbar : n → ℝ,
+          cz.2 * f xbar - cz.1 * g xbar = 0 →
+          IsMinOn (fun x ↦ cz.1 * f x + cz.2 * g x)
+            {x : n → ℝ | cz.2 * f x - cz.1 * g x = 0} xbar →
+          vOpt ≤ f xbar ^ 2 + g xbar ^ 2 ∧ f xbar ^ 2 + g xbar ^ 2 ≤ vOpt + ε)) ∧
       ((segment ℝ (0 : ℝ × ℝ) hz ∩ Ω₀).Nonempty →
-        ∃ xbar : n → ℝ,
+        (∃ xbar : n → ℝ,
           hz.2 * f xbar - hz.1 * g xbar = 0 ∧
           IsMinOn (fun x ↦ hz.1 * f x + hz.2 * g x)
-            {x : n → ℝ | hz.2 * f x - hz.1 * g x = 0} xbar ∧
-          vOpt ≤ f xbar ^ 2 + g xbar ^ 2 ∧ f xbar ^ 2 + g xbar ^ 2 ≤ vOpt + ε) ∧
+            {x : n → ℝ | hz.2 * f x - hz.1 * g x = 0} xbar) ∧
+        (∀ xbar : n → ℝ,
+          hz.2 * f xbar - hz.1 * g xbar = 0 →
+          IsMinOn (fun x ↦ hz.1 * f x + hz.2 * g x)
+            {x : n → ℝ | hz.2 * f x - hz.1 * g x = 0} xbar →
+          vOpt ≤ f xbar ^ 2 + g xbar ^ 2 ∧ f xbar ^ 2 + g xbar ^ 2 ≤ vOpt + ε)) ∧
       (segment ℝ (0 : ℝ × ℝ) cz ∩ Ω₀ = ∅ ∧ segment ℝ (0 : ℝ × ℝ) hz ∩ Ω₀ = ∅ →
-        ∃ xbar : n → ℝ,
+        (∃ xbar : n → ℝ,
           cz.1 * f xbar + cz.2 * g xbar = vbar ∧
           IsMinOn (fun x ↦ cz.2 * f x - cz.1 * g x)
-            {x : n → ℝ | cz.1 * f x + cz.2 * g x = vbar} xbar ∧
-          vOpt ≤ f xbar ^ 2 + g xbar ^ 2 ∧ f xbar ^ 2 + g xbar ^ 2 ≤ vOpt + ε) ∧
+            {x : n → ℝ | cz.1 * f x + cz.2 * g x = vbar} xbar) ∧
+        (∀ xbar : n → ℝ,
+          cz.1 * f xbar + cz.2 * g xbar = vbar →
+          IsMinOn (fun x ↦ cz.2 * f x - cz.1 * g x)
+            {x : n → ℝ | cz.1 * f x + cz.2 * g x = vbar} xbar →
+          vOpt ≤ f xbar ^ 2 + g xbar ^ 2 ∧ f xbar ^ 2 + g xbar ^ 2 ≤ vOpt + ε)) ∧
       ∃ xbar : n → ℝ, vOpt ≤ f xbar ^ 2 + g xbar ^ 2 ∧ f xbar ^ 2 + g xbar ^ 2 ≤ vOpt + ε := by
   intro f g Ω₀ k st cz hz
   have hΩ₀_eq : Ω₀ = jointRange P p p₀ Q q q₀ := by
@@ -456,7 +470,8 @@ theorem theorem4_unconstrained_approx_solution {n : Type*} [Fintype n]
   have hClosed' : IsClosed Ω₀ := by simpa [hΩ₀_eq] using hClosed
   have hNonempty : Ω₀.Nonempty := hΩ₀_eq ▸ ⟨(f 0, g 0), mem_jointRange_iff.mpr ⟨0, rfl, rfl⟩⟩
   have hReg' : ¬ Bornology.IsBounded Ω₀ ∨
-      ∃ (y' : ℝ × ℝ) (r : ℝ), 0 < r ∧ Metric.ball y' r ⊆ Ω₀ ∧ ε < r ^ 2 := by
+      ∃ (y' : ℝ × ℝ) (r : ℝ),
+        0 < r ∧ {z : ℝ × ℝ | (z.1 - y'.1) ^ 2 + (z.2 - y'.2) ^ 2 < r ^ 2} ⊆ Ω₀ ∧ ε < r ^ 2 := by
     simpa [hΩ₀_eq] using hReg
   have hvbar_pos : 0 < vbar := hvOpt_pos.trans_le hle1
   obtain ⟨hk3, _, hcos_pos, _⟩ := bisectionSteps_spec hvbar_pos.le hε
@@ -480,11 +495,15 @@ theorem theorem4_unconstrained_approx_solution {n : Type*} [Fintype n]
         (∀ z ∈ {z : ℝ × ℝ | w.2 * z.1 - w.1 * z.2 = 0} ∩ Ω₀,
           zbar.1 ^ 2 + zbar.2 ^ 2 ≤ z.1 ^ 2 + z.2 ^ 2) ∧
         vOpt ≤ zbar.1 ^ 2 + zbar.2 ^ 2 ∧ zbar.1 ^ 2 + zbar.2 ^ 2 ≤ vOpt + ε) →
-      ∃ xbar : n → ℝ, w.2 * f xbar - w.1 * g xbar = 0 ∧
-        IsMinOn (fun x ↦ w.1 * f x + w.2 * g x) {x : n → ℝ | w.2 * f x - w.1 * g x = 0} xbar ∧
-        vOpt ≤ f xbar ^ 2 + g xbar ^ 2 ∧ f xbar ^ 2 + g xbar ^ 2 ≤ vOpt + ε := by
+      (∃ xbar : n → ℝ, w.2 * f xbar - w.1 * g xbar = 0 ∧
+        IsMinOn (fun x ↦ w.1 * f x + w.2 * g x)
+          {x : n → ℝ | w.2 * f x - w.1 * g x = 0} xbar) ∧
+      (∀ xbar : n → ℝ, w.2 * f xbar - w.1 * g xbar = 0 →
+        IsMinOn (fun x ↦ w.1 * f x + w.2 * g x)
+          {x : n → ℝ | w.2 * f x - w.1 * g x = 0} xbar →
+        vOpt ≤ f xbar ^ 2 + g xbar ^ 2 ∧ f xbar ^ 2 + g xbar ^ 2 ≤ vOpt + ε) := by
     rintro w hw ⟨zbar, ⟨hzbar_line, hzbar_Ω₀⟩, hzbar_min, hlo, hhi⟩
-    obtain ⟨xbar, hx1, hx2⟩ := mem_jointRange_iff.mp (mem_po4FeasibleSet_iff.mp hzbar_Ω₀).1
+    obtain ⟨x₀, hx1, hx2⟩ := mem_jointRange_iff.mp (mem_po4FeasibleSet_iff.mp hzbar_Ω₀).1
     have hSet := ray_line_inter_eq_of_cone hC' hvbar_pos hε
       ⟨hsub hzStar_dom, fun z hz ↦ hzStar_val ▸ hΩ₀_lb z hz, hzStar_hull hk3⟩ hdiff h0_not hw
     have hw_sq : 0 < w.1 ^ 2 + w.2 ^ 2 := by
@@ -494,43 +513,62 @@ theorem theorem4_unconstrained_approx_solution {n : Type*} [Fintype n]
     have hRay_nn : ∀ z ∈ Ω₀ ∩ {y : ℝ × ℝ | w.2 * y.1 - w.1 * y.2 = 0},
         0 ≤ w.1 * z.1 + w.2 * z.2 := fun z hz ↦ by rw [hSet] at hz; exact hz.2.2
     have hzbar_ray : 0 ≤ w.1 * zbar.1 + w.2 * zbar.2 := hRay_nn zbar ⟨hzbar_Ω₀, hzbar_line⟩
-    refine ⟨xbar, by dsimp only [f, g]; rw [hx1, hx2]; exact hzbar_line, fun x hx ↦ ?_,
-      by dsimp only [f, g]; rw [hx1, hx2]; exact hlo,
-      by dsimp only [f, g]; rw [hx1, hx2]; exact hhi⟩
-    let z : ℝ × ℝ := (f x, g x)
-    have hz_Ω₀ : z ∈ Ω₀ := hΩ₀_eq ▸ mem_jointRange_iff.mpr ⟨x, rfl, rfl⟩
-    have hz_ray : 0 ≤ w.1 * z.1 + w.2 * z.2 := hRay_nn z ⟨hz_Ω₀, hx⟩
-    have hsq_le := hzbar_min z ⟨hx, hz_Ω₀⟩
     have hSq : ∀ y : ℝ × ℝ, w.2 * y.1 - w.1 * y.2 = 0 →
         y.1 ^ 2 + y.2 ^ 2 = (w.1 * y.1 + w.2 * y.2) ^ 2 / (w.1 ^ 2 + w.2 ^ 2) :=
       fun y hdet ↦ by
         rw [eq_div_iff hw_sq.ne']
         have h0 : (w.2 * y.1 - w.1 * y.2) ^ 2 = 0 := by rw [hdet]; ring
         linear_combination h0
-    rw [hSq zbar hzbar_line, hSq z hx, div_le_div_iff_of_pos_right hw_sq] at hsq_le
-    dsimp only [f, g]; rw [hx1, hx2]
-    change w.1 * zbar.1 + w.2 * zbar.2 ≤ w.1 * z.1 + w.2 * z.2
-    nlinarith
+    have hx₀_line : w.2 * f x₀ - w.1 * g x₀ = 0 := by
+      dsimp only [f, g]; rw [hx1, hx2]; exact hzbar_line
+    have hx₀_min : IsMinOn (fun x ↦ w.1 * f x + w.2 * g x)
+        {x : n → ℝ | w.2 * f x - w.1 * g x = 0} x₀ := by
+      intro x hx
+      let z : ℝ × ℝ := (f x, g x)
+      have hz_Ω₀ : z ∈ Ω₀ := hΩ₀_eq ▸ mem_jointRange_iff.mpr ⟨x, rfl, rfl⟩
+      have hz_ray : 0 ≤ w.1 * z.1 + w.2 * z.2 := hRay_nn z ⟨hz_Ω₀, hx⟩
+      have hsq_le := hzbar_min z ⟨hx, hz_Ω₀⟩
+      rw [hSq zbar hzbar_line, hSq z hx, div_le_div_iff_of_pos_right hw_sq] at hsq_le
+      dsimp only [f, g]; rw [hx1, hx2]
+      change w.1 * zbar.1 + w.2 * zbar.2 ≤ w.1 * z.1 + w.2 * z.2
+      nlinarith
+    refine ⟨⟨x₀, hx₀_line, hx₀_min⟩, fun xbar hxbar_line hxbar_min ↦ ?_⟩
+    have hle₁ : w.1 * f x₀ + w.2 * g x₀ ≤ w.1 * f xbar + w.2 * g xbar := hx₀_min hxbar_line
+    have hle₂ : w.1 * f xbar + w.2 * g xbar ≤ w.1 * f x₀ + w.2 * g x₀ := hxbar_min hx₀_line
+    have hdot_eq : w.1 * f xbar + w.2 * g xbar = w.1 * zbar.1 + w.2 * zbar.2 := by
+      dsimp only [f, g] at hle₁ hle₂ ⊢; rw [hx1, hx2] at hle₁ hle₂; linarith
+    have hnorm_eq : f xbar ^ 2 + g xbar ^ 2 = zbar.1 ^ 2 + zbar.2 ^ 2 := by
+      rw [hSq (f xbar, g xbar) hxbar_line, hSq zbar hzbar_line, hdot_eq]
+    exact ⟨hnorm_eq ▸ hlo, hnorm_eq ▸ hhi⟩
   have hB1 : (segment ℝ (0 : ℝ × ℝ) cz ∩ Ω₀).Nonempty →
-      ∃ xbar : n → ℝ, cz.2 * f xbar - cz.1 * g xbar = 0 ∧
+      (∃ xbar : n → ℝ, cz.2 * f xbar - cz.1 * g xbar = 0 ∧
         IsMinOn (fun x ↦ cz.1 * f x + cz.2 * g x)
-          {x : n → ℝ | cz.2 * f x - cz.1 * g x = 0} xbar ∧
-        vOpt ≤ f xbar ^ 2 + g xbar ^ 2 ∧ f xbar ^ 2 + g xbar ^ 2 ≤ vOpt + ε :=
+          {x : n → ℝ | cz.2 * f x - cz.1 * g x = 0} xbar) ∧
+      (∀ xbar : n → ℝ, cz.2 * f xbar - cz.1 * g xbar = 0 →
+        IsMinOn (fun x ↦ cz.1 * f x + cz.2 * g x)
+          {x : n → ℝ | cz.2 * f x - cz.1 * g x = 0} xbar →
+        vOpt ≤ f xbar ^ 2 + g xbar ^ 2 ∧ f xbar ^ 2 + g xbar ^ 2 ≤ vOpt + ε) :=
     fun hne ↦ hRayBranch cz (Or.inl rfl) (hT3_1 hne)
   have hB2 : (segment ℝ (0 : ℝ × ℝ) hz ∩ Ω₀).Nonempty →
-      ∃ xbar : n → ℝ, hz.2 * f xbar - hz.1 * g xbar = 0 ∧
+      (∃ xbar : n → ℝ, hz.2 * f xbar - hz.1 * g xbar = 0 ∧
         IsMinOn (fun x ↦ hz.1 * f x + hz.2 * g x)
-          {x : n → ℝ | hz.2 * f x - hz.1 * g x = 0} xbar ∧
-        vOpt ≤ f xbar ^ 2 + g xbar ^ 2 ∧ f xbar ^ 2 + g xbar ^ 2 ≤ vOpt + ε :=
+          {x : n → ℝ | hz.2 * f x - hz.1 * g x = 0} xbar) ∧
+      (∀ xbar : n → ℝ, hz.2 * f xbar - hz.1 * g xbar = 0 →
+        IsMinOn (fun x ↦ hz.1 * f x + hz.2 * g x)
+          {x : n → ℝ | hz.2 * f x - hz.1 * g x = 0} xbar →
+        vOpt ≤ f xbar ^ 2 + g xbar ^ 2 ∧ f xbar ^ 2 + g xbar ^ 2 ≤ vOpt + ε) :=
     fun hne ↦ hRayBranch hz (Or.inr rfl) (hT3_2 hne)
   have hB3 : segment ℝ (0 : ℝ × ℝ) cz ∩ Ω₀ = ∅ ∧ segment ℝ (0 : ℝ × ℝ) hz ∩ Ω₀ = ∅ →
-      ∃ xbar : n → ℝ, cz.1 * f xbar + cz.2 * g xbar = vbar ∧
+      (∃ xbar : n → ℝ, cz.1 * f xbar + cz.2 * g xbar = vbar ∧
         IsMinOn (fun x ↦ cz.2 * f x - cz.1 * g x)
-          {x : n → ℝ | cz.1 * f x + cz.2 * g x = vbar} xbar ∧
-        vOpt ≤ f xbar ^ 2 + g xbar ^ 2 ∧ f xbar ^ 2 + g xbar ^ 2 ≤ vOpt + ε := by
+          {x : n → ℝ | cz.1 * f x + cz.2 * g x = vbar} xbar) ∧
+      (∀ xbar : n → ℝ, cz.1 * f xbar + cz.2 * g xbar = vbar →
+        IsMinOn (fun x ↦ cz.2 * f x - cz.1 * g x)
+          {x : n → ℝ | cz.1 * f x + cz.2 * g x = vbar} xbar →
+        vOpt ≤ f xbar ^ 2 + g xbar ^ 2 ∧ f xbar ^ 2 + g xbar ^ 2 ≤ vOpt + ε) := by
     rintro ⟨hDisj1, hDisj2⟩
     obtain ⟨zbar, ⟨hzbar_line, hzbar_Ω₀⟩, hzbar_min, hlo, hhi⟩ := hT3_3 ⟨hDisj1, hDisj2⟩
-    obtain ⟨xbar, hx1, hx2⟩ := mem_jointRange_iff.mp (mem_po4FeasibleSet_iff.mp hzbar_Ω₀).1
+    obtain ⟨x₀, hx1, hx2⟩ := mem_jointRange_iff.mp (mem_po4FeasibleSet_iff.mp hzbar_Ω₀).1
     have hdet_neg := checkZ_hatZ_det_neg hvbar_pos hk3 hdiff
     have hdet : cz.1 * hz.2 - cz.2 * hz.1 ≠ 0 := hdet_neg.ne
     have hLineSub := line_inter_eq_segment_of_disjoint hC' hvOpt_pos hle1 hk3
@@ -545,37 +583,57 @@ theorem theorem4_unconstrained_approx_solution {n : Type*} [Fintype n]
       rcases hne with h1 | h2
       · linarith [sq_pos_of_ne_zero h1, sq_nonneg (hz.2 - cz.2)]
       · linarith [sq_pos_of_ne_zero h2, sq_nonneg (hz.1 - cz.1)]
-    refine ⟨xbar, by dsimp only [f, g]; rw [hx1, hx2]; exact hzbar_line, fun x hx ↦ ?_,
-      by dsimp only [f, g]; rw [hx1, hx2]; exact hlo,
-      by dsimp only [f, g]; rw [hx1, hx2]; exact hhi⟩
-    let z : ℝ × ℝ := (f x, g x)
-    have hz_Ω₀ : z ∈ Ω₀ := hΩ₀_eq ▸ mem_jointRange_iff.mpr ⟨x, rfl, rfl⟩
-    obtain ⟨t, ht0, _, hz_eq⟩ := hLineSub z ⟨hx, hz_Ω₀⟩
-    have hdist_le := hzbar_min z ⟨hx, hz_Ω₀⟩
     have hDist_eq : ∀ (w : ℝ × ℝ) (s : ℝ), w = (1 - s) • cz + s • hz →
         (w.1 - cz.1) ^ 2 + (w.2 - cz.2) ^ 2 = s ^ 2 * ((hz.1 - cz.1) ^ 2 + (hz.2 - cz.2) ^ 2) :=
       fun w s hw ↦ by
         rw [hw]; simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
         ring
-    rw [hDist_eq zbar t₀ hzbar_eq, hDist_eq z t hz_eq,
-      mul_le_mul_iff_left₀ hDiff_pos] at hdist_le
-    have ht₀_le_t : t₀ ≤ t := (sq_le_sq₀ ht₀0 ht0).mp hdist_le
     have hObj_eq : ∀ (w : ℝ × ℝ) (s : ℝ), w = (1 - s) • cz + s • hz →
         cz.2 * w.1 - cz.1 * w.2 = s * (cz.2 * hz.1 - cz.1 * hz.2) :=
       fun w s hw ↦ by
         rw [hw]; simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
         ring
-    dsimp only [f, g]; rw [hx1, hx2]
-    change cz.2 * zbar.1 - cz.1 * zbar.2 ≤ cz.2 * z.1 - cz.1 * z.2
-    rw [hObj_eq zbar t₀ hzbar_eq, hObj_eq z t hz_eq, mul_le_mul_iff_left₀ hCross_pos]
-    exact ht₀_le_t
+    have hx₀_line : cz.1 * f x₀ + cz.2 * g x₀ = vbar := by
+      dsimp only [f, g]; rw [hx1, hx2]; exact hzbar_line
+    have hx₀_min : IsMinOn (fun x ↦ cz.2 * f x - cz.1 * g x)
+        {x : n → ℝ | cz.1 * f x + cz.2 * g x = vbar} x₀ := by
+      intro x hx
+      let z : ℝ × ℝ := (f x, g x)
+      have hz_Ω₀ : z ∈ Ω₀ := hΩ₀_eq ▸ mem_jointRange_iff.mpr ⟨x, rfl, rfl⟩
+      obtain ⟨t, ht0, _, hz_eq⟩ := hLineSub z ⟨hx, hz_Ω₀⟩
+      have hdist_le := hzbar_min z ⟨hx, hz_Ω₀⟩
+      rw [hDist_eq zbar t₀ hzbar_eq, hDist_eq z t hz_eq,
+        mul_le_mul_iff_left₀ hDiff_pos] at hdist_le
+      have ht₀_le_t : t₀ ≤ t := (sq_le_sq₀ ht₀0 ht0).mp hdist_le
+      dsimp only [f, g]; rw [hx1, hx2]
+      change cz.2 * zbar.1 - cz.1 * zbar.2 ≤ cz.2 * z.1 - cz.1 * z.2
+      rw [hObj_eq zbar t₀ hzbar_eq, hObj_eq z t hz_eq, mul_le_mul_iff_left₀ hCross_pos]
+      exact ht₀_le_t
+    refine ⟨⟨x₀, hx₀_line, hx₀_min⟩, fun xbar hxbar_line hxbar_min ↦ ?_⟩
+    have hle₁ : cz.2 * f x₀ - cz.1 * g x₀ ≤ cz.2 * f xbar - cz.1 * g xbar := hx₀_min hxbar_line
+    have hle₂ : cz.2 * f xbar - cz.1 * g xbar ≤ cz.2 * f x₀ - cz.1 * g x₀ := hxbar_min hx₀_line
+    have hobj_eq_val : cz.2 * f xbar - cz.1 * g xbar = cz.2 * zbar.1 - cz.1 * zbar.2 := by
+      dsimp only [f, g] at hle₁ hle₂ ⊢; rw [hx1, hx2] at hle₁ hle₂; linarith
+    let z : ℝ × ℝ := (f xbar, g xbar)
+    have hz_Ω₀ : z ∈ Ω₀ := hΩ₀_eq ▸ mem_jointRange_iff.mpr ⟨xbar, rfl, rfl⟩
+    obtain ⟨t, _, _, hz_eq⟩ := hLineSub z ⟨hxbar_line, hz_Ω₀⟩
+    have ht_eq : t * (cz.2 * hz.1 - cz.1 * hz.2) = t₀ * (cz.2 * hz.1 - cz.1 * hz.2) := by
+      rw [← hObj_eq z t hz_eq, ← hObj_eq zbar t₀ hzbar_eq]; exact hobj_eq_val
+    have ht_val : t = t₀ := mul_right_cancel₀ hCross_pos.ne' ht_eq
+    have hz_eq_zbar : z = zbar := by rw [hz_eq, hzbar_eq, ht_val]
+    have hnorm_eq : f xbar ^ 2 + g xbar ^ 2 = zbar.1 ^ 2 + zbar.2 ^ 2 := by
+      change z.1 ^ 2 + z.2 ^ 2 = zbar.1 ^ 2 + zbar.2 ^ 2; rw [hz_eq_zbar]
+    exact ⟨hnorm_eq ▸ hlo, hnorm_eq ▸ hhi⟩
   refine ⟨hB1, hB2, hB3, ?_⟩
   by_cases h1 : (segment ℝ (0 : ℝ × ℝ) cz ∩ Ω₀).Nonempty
-  · obtain ⟨xbar, _, _, hlo, hhi⟩ := hB1 h1; exact ⟨xbar, hlo, hhi⟩
+  · obtain ⟨⟨xbar, hx_line, hx_min⟩, hAll⟩ := hB1 h1
+    exact ⟨xbar, hAll xbar hx_line hx_min⟩
   · by_cases h2 : (segment ℝ (0 : ℝ × ℝ) hz ∩ Ω₀).Nonempty
-    · obtain ⟨xbar, _, _, hlo, hhi⟩ := hB2 h2; exact ⟨xbar, hlo, hhi⟩
+    · obtain ⟨⟨xbar, hx_line, hx_min⟩, hAll⟩ := hB2 h2
+      exact ⟨xbar, hAll xbar hx_line hx_min⟩
     · rw [Set.not_nonempty_iff_eq_empty] at h1 h2
-      obtain ⟨xbar, _, _, hlo, hhi⟩ := hB3 ⟨h1, h2⟩; exact ⟨xbar, hlo, hhi⟩
+      obtain ⟨⟨xbar, hx_line, hx_min⟩, hAll⟩ := hB3 ⟨h1, h2⟩
+      exact ⟨xbar, hAll xbar hx_line hx_min⟩
 
 end Section33
 

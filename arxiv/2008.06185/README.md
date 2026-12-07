@@ -1,5 +1,7 @@
 # Wavelet Sets and Generalized Scaling Sets on Vilenkin Group
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Prasadini Mahapatra, Arpit Chandan Swain, and Divya Singh, *Wavelet Sets and Generalized Scaling Sets on Vilenkin Group* (`arXiv:2008.06185v1`, https://arxiv.org/abs/2008.06185).
 
 ## Scope & Summary

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Greg Markowsky and Dylan Phung,
    "Remarks on results by Müger and Tuset on the moments of polynomials",
-   arXiv:2011.06344 (v1), https://arxiv.org/abs/2011.06344. Original paper copyright (c) 2020
+   arXiv:2011.06344 (v2), https://arxiv.org/abs/2011.06344. Original paper copyright (c) 2020
    Greg Markowsky and Dylan Phung, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5
    of https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import TauCeti.Analysis.Contour.ArcFTC
 
 Formalization of the complex-coefficient quadratic counterexample
 $f(z) = 1 - (z + i/2)^2$ from Greg Markowsky and Dylan Phung, *Remarks on results by Müger and
-Tuset on the moments of polynomials*, `arXiv:2011.06344v1`, showing that for polynomials with
+Tuset on the moments of polynomials*, `arXiv:2011.06344v2`, showing that for polynomials with
 complex coefficients the asymptotic root-moment growth $L(f) = \limsup_{p \to \infty} |M_p|^{1/p}$
 can be strictly smaller than the uniform supremum norm on the integration interval.
 
@@ -83,7 +83,7 @@ affine reparametrization $2X - 1$ transports the strict inequality to $[0, 1]$.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2011.06344v1`, lines 106–140):
+- `main.tex` (`arXiv:2011.06344v2`, lines 106–140):
   - Line 106 (affine reduction to $[-1, 1]$, complex quadratic $f(x) = 1 - (x + i/2)^2$ with a
     non-real coefficient): `Papers.arxiv_2011_06344.markowskyPhungComplexPoly`,
     `Papers.arxiv_2011_06344.coeff_one_markowskyPhungComplexPoly_im_ne_zero`,

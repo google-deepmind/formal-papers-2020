@@ -26,11 +26,10 @@ import Mathlib.Probability.ConditionalExpectation
 /-!
 # General Growth Condition, Variance Bounds, and Robust Linear Convergence
 
-Formalization of the first half of Appendix `\label{appendix:variance-reduction}`
-(`lines 1544–1649`) of Chen–Kolar: the General Growth Condition (`SatisfiesGGC`),
-non-tautology witnesses, weighted variance unrolling bounds, counterexamples to printed variance
-and rate omissions, finite-sum component cocoercivity, and robust linear convergence under
-`SatisfiesGGC`.
+Formalization of the General Growth Condition (`SatisfiesGGC`), non-tautology witnesses,
+weighted variance unrolling bounds, counterexamples to printed variance and rate omissions,
+finite-sum component cocoercivity, and robust linear convergence under `SatisfiesGGC` (from the
+variance-reduction appendix of earlier pre-v4 versions of Chen–Na–Kolar).
 
 ## Main declarations
 
@@ -50,24 +49,21 @@ and rate omissions, finite-sum component cocoercivity, and robust linear converg
 
 ## Source correspondence
 
-Read against `main.tex`,
-Section `\label{appendix:variance-reduction}`:
-- `\eqref{eq:GGC-1}`, `\eqref{eq:GGC-2}` (`lines 1561–1576`): `SatisfiesGGC`,
-  `ggc_exists_nontrivial_satisfiesGGC`,
+Pre-v4 variance-reduction appendix (omitted from `arXiv:2006.06782v4`):
+- General Growth Condition: `SatisfiesGGC`, `ggc_exists_nontrivial_satisfiesGGC`,
   `ggc_exists_nontrivial_not_satisfiesGGC`.
-- `\label{prop:var-bound}`, `\eqref{eq:variance}` (`lines 1579–1599`):
-  `ggc_weighted_variance_le`, `ggc_weighted_variance_le_of_init_zero`,
-  `SatisfiesGGC.weighted_variance_le`,
+- Weighted variance bound (pre-v4 variance-bound proposition): `ggc_weighted_variance_le`,
+  `ggc_weighted_variance_le_of_init_zero`, `SatisfiesGGC.weighted_variance_le`,
   `ggc_exists_counterexample_omitted_init_table`,
   `ggc_exists_counterexample_unshifted_step_cond`.
-- `\label{thm:conv-ggc}`, `\eqref{eq:proof-fi}` (`lines 1603–1649`):
-  `ggc_finiteSum_grad_sub_sq_le`, `ggc_combined_lyapunov_step_le`,
-  `ggc_expected_energy_le`, `ggc_expected_energy_le_of_init_zero`.
+- Robust linear convergence under GGC (pre-v4 GGC convergence theorem):
+  `ggc_finiteSum_grad_sub_sq_le`, `ggc_combined_lyapunov_step_le`, `ggc_expected_energy_le`,
+  `ggc_expected_energy_le_of_init_zero`.
 
 ## Formalization notes
 
-1. **`main.tex` lines 1584, 1591, 1614 (`\label{prop:var-bound}`, `\label{thm:conv-ggc}`)**:
-   line 1584 omits `1 / n` before `∑_{i=1}^n`, and lines 1584, 1591, and 1614 omit the initial
+1. **Pre-v4 variance-reduction appendix**:
+   the pre-v4 variance bound omitted `1 / n` before `∑_{i=1}^n`, and omitted the initial
    auxiliary error `𝒱 0` (nonzero whenever the initial table or snapshot differs from `x_star`).
    Refuted by `ggc_exists_counterexample_omitted_init_table` and repaired in
    `ggc_weighted_variance_le` and `ggc_expected_energy_le`. In addition,
@@ -76,7 +72,7 @@ Section `\label{appendix:variance-reduction}`:
    `1 - r / 2 ≤ ρ` (implied by `(1 + r / 2)⁻¹ ≤ ρ`) gives the exact `2 * c_2 / r` bound.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -100,6 +96,7 @@ holds, and at every step `k : ℕ`, component gradient squared differences are i
 `∫ s, ‖ε k (ζ k s) s‖ ^ 2 ∂μ ≤
   (c_1 / n) * ∑ i, ∫ s, ‖g_comp i (ζ k s) - g_comp i x_star‖ ^ 2 ∂μ + 𝒱 k`, and
 `𝒱 (k + 1) ≤ (c_2 / n) * ∑ i, ∫ s, ‖g_comp i (ζ k s) - g_comp i x_star‖ ^ 2 ∂μ + (1 - r) * 𝒱 k`. -/
+@[expose]
 def SatisfiesGGC (μ : Measure Ω) (𝒢 : Filtration ℕ m0) {n : ℕ} (g_comp : Fin n → E → E)
     (x_star : E) (ζ : ℕ → Ω → E) (ε : ℕ → E → Ω → E) (𝒱 : ℕ → ℝ) (c_1 c_2 r : ℝ) : Prop :=
   0 < n ∧ 0 ≤ c_1 ∧ 0 ≤ c_2 ∧ 0 < r ∧ r ≤ 1 ∧
@@ -128,7 +125,7 @@ theorem satisfiesGGC_def (μ : Measure Ω) (𝒢 : Filtration ℕ m0) {n : ℕ} 
               𝒱 k ∧
           𝒱 (k + 1) ≤
             (c_2 / (n : ℝ)) * (∑ i : Fin n, ∫ s, ‖g_comp i (ζ k s) - g_comp i x_star‖ ^ 2 ∂μ) +
-              (1 - r) * 𝒱 k) := rfl
+              (1 - r) * 𝒱 k) := by rfl
 
 @[simp, grind =]
 theorem satisfiesGGC_iff {μ : Measure Ω} {𝒢 : Filtration ℕ m0} {n : ℕ} {g_comp : Fin n → E → E}
@@ -144,7 +141,7 @@ theorem satisfiesGGC_iff {μ : Measure Ω} {𝒢 : Filtration ℕ m0} {n : ℕ} 
               𝒱 k ∧
           𝒱 (k + 1) ≤
             (c_2 / (n : ℝ)) * (∑ i : Fin n, ∫ s, ‖g_comp i (ζ k s) - g_comp i x_star‖ ^ 2 ∂μ) +
-              (1 - r) * 𝒱 k := Iff.rfl
+              (1 - r) * 𝒱 k := by exact Iff.rfl
 
 namespace SatisfiesGGC
 
@@ -521,7 +518,7 @@ theorem ggc_weighted_variance_le_of_rho {c_1 c_2 r ρ : ℝ} {s E_var D 𝒱 : �
     exact Finset.sum_congr rfl fun t _ ↦ by ring
   linarith
 
-/-- Sharp repaired weighted variance bound (`\label{prop:var-bound}`, `\eqref{eq:variance}`):
+/-- Sharp repaired weighted variance bound (pre-v4 variance-reduction appendix):
 for `0 < r ≤ 1`, `0 ≤ c_2`, `0 ≤ 𝒱 0`, `0 ≤ D t`, and `0 ≤ s t` satisfying
 `s (t + 1) * (1 - r / 2) ≤ s t` (which holds whenever `(1 + r / 2)⁻¹ ≤ ρ` with `s t = ρ ^ (-t)`),
 `∑_{t < k} s t * E_var t ≤ (2 * s 0 / r) * 𝒱 0 + ∑_{t < k} (c_1 + 2 * c_2 / r) * s t * D t`. -/
@@ -652,11 +649,12 @@ private lemma unit_quad_setup :
       ext x; simp [TauCeti.finiteSumObj_def, div_eq_inv_mul]
     exact heq ▸ TauCeti.strongConvexOn_half_mul_norm_sq 1
 
-/-- Counterexample refuting both `\eqref{eq:variance}` and `\label{thm:conv-ggc}` when the initial
-table/snapshot term `𝒱 0` is omitted (`𝒱 0 > 0`): on `ℝ` with `n = 1`, `f_0(x) = x ^ 2 / 2`,
-`m = L_max = 1`, `x_star = 0`, `ζ_k = 0`, `V_0 = 0`, `𝒱 0 = 1`, `(c_1, c_2, r) = (2, 2, 1 / 2)`,
-`ρ = 4 / 5` (satisfying `(1 + r / 2)⁻¹ ≤ ρ` and `1 - r ≤ ρ * (1 - r / 2)`), `R = 1`, and
-`N = 1 / 20` (satisfying `L_max * N * (c_1 + 2 * c_2 / r) - m * R < 0`), all hypotheses hold yet
+/-- Counterexample refuting both the pre-v4 variance bound and Lyapunov rate when the initial
+table/snapshot term `𝒱 0` is omitted (`𝒱 0 > 0`): on `ℝ` with
+`n = 1`, `f_0(x) = x ^ 2 / 2`, `m = L_max = 1`, `x_star = 0`, `ζ_k = 0`, `V_0 = 0`, `𝒱 0 = 1`,
+`(c_1, c_2, r) = (2, 2, 1 / 2)`, `ρ = 4 / 5` (satisfying `(1 + r / 2)⁻¹ ≤ ρ` and
+`1 - r ≤ ρ * (1 - r / 2)`), `R = 1`, and `N = 1 / 20` (satisfying
+`L_max * N * (c_1 + 2 * c_2 / r) - m * R < 0`), all hypotheses hold yet
 `∑_{t < 1} s_t * E_t = 1 > 0` and `𝔼 V_1 = 1 / 20 > 0 = ρ ^ 1 * 𝔼 V_0`. -/
 theorem ggc_exists_counterexample_omitted_init_table :
     ∃ (μ : @Measure Bool ⊤) (_ : IsProbabilityMeasure μ)
@@ -744,8 +742,8 @@ theorem ggc_exists_counterexample_omitted_init_table :
 /-- Counterexample showing that even when `𝒱 0 = 0`, the weaker step-ratio condition
 `s (t + 1) * (1 - r) ≤ s t * (1 - r / 2)` (and `1 - r ≤ ρ * (1 - r / 2)`) is insufficient for the
 unshifted `(c_1 + 2 * c_2 / r)` constant without `ρ` in `2 * c_2 / (ρ * r)`: at `r = 19 / 20`,
-`c_1 = 0`, `c_2 = 1`, `ρ = 1 / 10`, `R = 1 / 20`, `N = 1 / 50`, and `𝒱 0 = 0`, both
-`\eqref{eq:variance}` (`s_t = ρ ^ (-t)`) and `\label{thm:conv-ggc}` fail at `k = 2`. -/
+`c_1 = 0`, `c_2 = 1`, `ρ = 1 / 10`, `R = 1 / 20`, `N = 1 / 50`, and `𝒱 0 = 0`, both the pre-v4
+variance bound (`s_t = ρ ^ (-t)`) and Lyapunov rate fail at `k = 2`. -/
 theorem ggc_exists_counterexample_unshifted_step_cond :
     ∃ (μ : @Measure Bool ⊤) (_ : IsProbabilityMeasure μ)
       (𝒢 : Filtration ℕ (⊤ : MeasurableSpace Bool))
@@ -878,9 +876,10 @@ section ConvergenceGGC
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- Finite-sum component cocoercivity inequality (`\eqref{eq:proof-fi}`): when `0 < n`, every
-component `(f_comp i, g_comp i)` is convex and `L_i i`-smooth (`0 ≤ L_i i ≤ L_max`), and `x_star`
-is a stationary point of the finite-sum average (`TauCeti.finiteSumGrad g_comp x_star = 0`),
+/-- Finite-sum component cocoercivity inequality (pre-v4 variance-reduction appendix): when
+`0 < n`, every component `(f_comp i, g_comp i)` is convex and `L_i i`-smooth (`0 ≤ L_i i ≤ L_max`),
+and `x_star` is a stationary point of the finite-sum average
+(`TauCeti.finiteSumGrad g_comp x_star = 0`),
 `(1 / n) * ∑ i, ‖g_comp i ζ - g_comp i x_star‖ ^ 2 ≤
   2 * L_max * (TauCeti.finiteSumObj f_comp ζ - TauCeti.finiteSumObj f_comp x_star)`. -/
 theorem ggc_finiteSum_grad_sub_sq_le {n : ℕ} (hn : 0 < n) {L_i : Fin n → ℝ} {L_max : ℝ}
@@ -1086,8 +1085,8 @@ theorem ggc_combined_lyapunov_step_le (hm : 0 < m)
     hcoeff_V (by linarith [show L_max * (N * c_1 + (2 * N / r) * c_2) =
       L_max * N * (c_1 + 2 * c_2 / r) by ring]) k
 
-/-- Repaired expected Lyapunov bound (`\label{thm:conv-ggc}`) under `1 - r / 2 ≤ ρ` and
-`L_max * N * (c_1 + 2 * c_2 / r) - m * R ≤ 0`:
+/-- Repaired expected Lyapunov bound (pre-v4 variance-reduction appendix) under `1 - r / 2 ≤ ρ`
+and `L_max * N * (c_1 + 2 * c_2 / r) - m * R ≤ 0`:
 `∫ ω, ℰ k ω ∂μ ≤ ρ ^ k * (∫ ω, ℰ 0 ω ∂μ + (2 * N / r) * 𝒱 0)` (and hence also bounded with
 `(2 * N / (ρ * r)) * 𝒱 0`). -/
 theorem ggc_expected_energy_le (hm : 0 < m)

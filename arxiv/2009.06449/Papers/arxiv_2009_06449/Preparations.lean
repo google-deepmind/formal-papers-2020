@@ -13,6 +13,7 @@ public import PaperLib.Analysis.ODE.BihariMeasurable
 public import PaperLib.Probability.Martingale.ContinuousLpDoob
 public import PaperLib.Probability.StochasticIntegration.VolterraStochasticIntegral
 
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
@@ -34,12 +35,14 @@ concept and stochastic Volterra kernel integrability for Anas Dheyab Khalaf and 
   `Papers.arxiv_2009_06449.AssumptionsH1H2`:
   the drift, diffusion, and jump Volterra kernels `(f, g, h)` together with the linear growth
   condition $H_1$ and the concave Osgood non-Lipschitz condition $H_2$.
-* `Papers.arxiv_2009_06449.bihari_osgood_uniqueness`,
+* `Papers.arxiv_2009_06449.bihari_inequality`,
+  `Papers.arxiv_2009_06449.bihari_inequality_of_integrable_inv`,
+  `Papers.arxiv_2009_06449.bihari_osgood_uniqueness`,
   `Papers.arxiv_2009_06449.bihari_osgood_outer_weight`,
   `Papers.arxiv_2009_06449.doob_lp_submartingale_maximal`,
   `Papers.arxiv_2009_06449.doob_l2_martingale_maximal`:
-  Lemma 2.1 (Bihari–Osgood uniqueness) and Lemma 2.2 (continuous-time Doob $L^p$ maximal
-  inequality).
+  Lemma 2.1 (Bihari's inequality and Bihari–Osgood uniqueness) and Lemma 2.2 (continuous-time
+  Doob $L^p$ maximal inequality).
 * `Papers.arxiv_2009_06449.IsVolterraJumpSDESolution`,
   `Papers.arxiv_2009_06449.isVolterraJumpSDESolution_of_predictable_ae`:
   strong $L^2$-progressive solution concept for the jump SVIE Eq. (1), independent of the choice
@@ -49,7 +52,8 @@ concept and stochastic Volterra kernel integrability for Anas Dheyab Khalaf and 
 
 * `main.tex` (`arXiv:2009.06449v1`):
   * Eq. (1) (lines 234–240): `JumpSpace`, `SVIECoefficients`, `IsVolterraJumpSDESolution`.
-  * Lemma 2.1 (lines 243–259): `bihari_osgood_uniqueness`, `bihari_osgood_outer_weight`.
+  * Lemma 2.1 (lines 243–259): `bihari_inequality`, `bihari_inequality_of_integrable_inv`,
+    `bihari_osgood_uniqueness`, `bihari_osgood_outer_weight`.
   * Lemma 2.2 (lines 260–266): `doob_lp_submartingale_maximal`, `doob_l2_martingale_maximal`.
   * Assumptions $H_1$–$H_2$ (lines 272–293): `AssumptionsH1`, `AssumptionsH2`, `AssumptionsH1H2`.
 
@@ -58,9 +62,13 @@ concept and stochastic Volterra kernel integrability for Anas Dheyab Khalaf and 
 * Coefficient-letter typographical mismatches in Eq. (1) line 240 and Assumptions $H_1$–$H_2$
   lines 276–283 (`a, b, c` vs. `f, g, h`): aligned consistently with `(f, g, h)` as in Eqs. (1),
   (2), and Example 3.6.
-* Lemma 2.1 omits `0 ≤ y(t)` and `0 ≤ z(t)` and writes `G(v) = ∫_0^v ds / α(s)` (divergent at `0`
-  under the Osgood hypothesis): repaired with explicit nonnegativity hypotheses in
-  `bihari_osgood_uniqueness` and `bihari_osgood_outer_weight`.
+* Lemma 2.1 omits `0 ≤ z(t)` (line 244), tacitly restricts `y(t) ≥ 0` via `α : ℝ₊ → ℝ₊` (line
+  245), and writes `G(v) = ∫_0^v ds / α(s)` (divergent at `0` under the Osgood hypothesis):
+  `bihari_inequality` formalizes the general `y₀ > 0` `G⁻¹` bound using an interior anchor
+  `r₀ > 0`, `bihari_inequality_of_integrable_inv` formalizes the `0`-anchored `∫_0^v ds / α(s)`
+  bound for `y₀ ≥ 0` whenever `(α ·)⁻¹` is integrable near `0`, and `bihari_osgood_uniqueness` /
+  `bihari_osgood_outer_weight` formalize the `y₀ = 0` Osgood uniqueness clause with explicit
+  nonnegativity hypotheses `0 ≤ y(t)` and `0 ≤ z(t)`.
 * Lemma 2.2 omits sample-path right-continuity of the nonnegative submartingale: repaired with
   almost-sure right-continuity in `doob_lp_submartingale_maximal`.
 See `README.md` (`## Formalization Notes`) for full details and counterexamples.
@@ -175,6 +183,239 @@ structure AssumptionsH1H2 {n : ℕ} (coef : SVIECoefficients n) (ν : Measure (J
 
 /-! ### Lemmas 2.1 and 2.2 (`main.tex` lines 243–266) -/
 
+private lemma intervalIntegrable_inv_pos {α : ℝ → ℝ}
+    (hα_cont : ContinuousOn α (Set.Ici (0 : ℝ))) (hα_pos : ∀ v > 0, 0 < α v)
+    {r₁ r₂ : ℝ} (hr₁ : 0 < r₁) (hr₂ : 0 < r₂) :
+    IntervalIntegrable (fun s ↦ (α s)⁻¹) volume r₁ r₂ := by
+  have hsub : Set.uIcc r₁ r₂ ⊆ Set.Ioi 0 := fun s hs ↦ (lt_min hr₁ hr₂).trans_le hs.1
+  exact (((hα_cont.mono Set.Ioi_subset_Ici_self).mono hsub).inv₀
+    fun s hs ↦ (hα_pos s (hsub hs)).ne').intervalIntegrable
+
+private lemma bihariPrimitive_exists_ge {α : ℝ → ℝ} {r₀ y₀ u : ℝ}
+    (hr₀ : 0 < r₀)
+    (hα_conc : ConcaveOn ℝ (Set.Ici (0 : ℝ)) α)
+    (hα_cont : ContinuousOn α (Set.Ici (0 : ℝ)))
+    (hα_pos : ∀ v > 0, 0 < α v) :
+    ∃ R ≥ y₀, u ≤ ODE.bihariPrimitive α r₀ R := by
+  have hα0 : 0 ≤ α 0 :=
+    ge_of_tendsto ((hα_cont 0 self_mem_Ici).mono Set.Ioi_subset_Ici_self)
+      (eventually_nhdsWithin_of_forall fun r hr ↦ (hα_pos r hr).le)
+  have hα_lin : ∀ s : ℝ, 1 ≤ s → α s ≤ α 1 * s := by
+    intro s hs
+    have hs_pos : 0 < s := zero_lt_one.trans_le hs
+    have h1s_le : 1 / s ≤ 1 := div_le_one_of_le₀ hs hs_pos.le
+    have hconc := hα_conc.2 self_mem_Ici hs_pos.le (sub_nonneg.mpr h1s_le)
+      (div_nonneg zero_le_one hs_pos.le) (sub_add_cancel (1 : ℝ) (1 / s))
+    have harg : (1 - 1 / s) • (0 : ℝ) + (1 / s) • s = 1 := by
+      simp only [smul_eq_mul, mul_zero, zero_add]
+      exact div_mul_cancel₀ 1 hs_pos.ne'
+    rw [harg, smul_eq_mul, smul_eq_mul] at hconc
+    have hprod_nonneg : 0 ≤ (1 - 1 / s) * α 0 := mul_nonneg (sub_nonneg.mpr h1s_le) hα0
+    have hinv_le : (1 / s) * α s ≤ α 1 := by linarith
+    calc
+      α s = s * ((1 / s) * α s) := by
+        rw [← mul_assoc, mul_one_div, div_self hs_pos.ne', one_mul]
+      _ ≤ s * α 1 := mul_le_mul_of_nonneg_left hinv_le hs_pos.le
+      _ = α 1 * s := mul_comm s (α 1)
+  let M : ℝ := max y₀ 1
+  have hM_ge_one : 1 ≤ M := le_max_right y₀ 1
+  have hM_pos : 0 < M := zero_lt_one.trans_le hM_ge_one
+  have hy₀M : y₀ ≤ M := le_max_left y₀ 1
+  let G : ℝ → ℝ := ODE.bihariPrimitive α r₀
+  let δ : ℝ := α 1 * (max (u - G M) 0 + 1)
+  have hα1_pos : 0 < α 1 := hα_pos 1 zero_lt_one
+  have hδ_pos : 0 < δ := mul_pos hα1_pos (by positivity)
+  let R : ℝ := M * Real.exp δ
+  have hMR : M ≤ R := le_mul_of_one_le_right hM_pos.le (Real.one_le_exp hδ_pos.le)
+  have hR_pos : 0 < R := hM_pos.trans_le hMR
+  refine ⟨R, hy₀M.trans hMR, ?_⟩
+  have hadd : G M + ∫ s in M..R, (α s)⁻¹ = G R :=
+    intervalIntegral.integral_add_adjacent_intervals
+      (intervalIntegrable_inv_pos hα_cont hα_pos hr₀ hM_pos)
+      (intervalIntegrable_inv_pos hα_cont hα_pos hM_pos hR_pos)
+  have hsub_MR : Set.uIcc M R ⊆ Set.Ioi 0 := fun s hs ↦ (lt_min hM_pos hR_pos).trans_le hs.1
+  have hint_inv_MR : IntervalIntegrable (fun s : ℝ ↦ s⁻¹) volume M R :=
+    (continuousOn_inv₀.mono fun s hs h0 ↦ (hsub_MR hs).ne' h0).intervalIntegrable
+  have hmono_int : (α 1)⁻¹ * ∫ s in M..R, s⁻¹ ≤ ∫ s in M..R, (α s)⁻¹ := by
+    rw [← intervalIntegral.integral_const_mul]
+    refine intervalIntegral.integral_mono_on hMR (hint_inv_MR.const_mul (α 1)⁻¹)
+      (intervalIntegrable_inv_pos hα_cont hα_pos hM_pos hR_pos) fun s hs ↦ ?_
+    have hs_one : 1 ≤ s := hM_ge_one.trans hs.1
+    have hs_pos : 0 < s := zero_lt_one.trans_le hs_one
+    have hαs_pos : 0 < α s := hα_pos s hs_pos
+    have hdiv : (α 1 * s)⁻¹ ≤ (α s)⁻¹ := inv_anti₀ hαs_pos (hα_lin s hs_one)
+    simpa [mul_inv_rev, mul_comm] using hdiv
+  have hlog : ∫ s in M..R, s⁻¹ = δ := by
+    have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt
+      (fun s hs ↦ Real.hasDerivAt_log (hsub_MR hs).ne') hint_inv_MR
+    rw [hftc, ← Real.log_div hR_pos.ne' hM_pos.ne']
+    simp [R, mul_div_cancel_left₀ _ hM_pos.ne']
+  rw [hlog] at hmono_int
+  have hmul : (α 1)⁻¹ * δ = max (u - G M) 0 + 1 := by
+    simp [δ, inv_mul_cancel_left₀ hα1_pos.ne']
+  rw [hmul] at hmono_int
+  linarith [le_max_left (u - G M) 0]
+
+/-- **Lemma 2.1 (Bihari's inequality, general `y₀ > 0` bound)** (`main.tex` lines 243–257):
+if `y, z` are continuous and nonnegative on `[0, T]`, `y₀ > 0`, `α` is concave, continuous, and
+nondecreasing on `[0, ∞)` with `α(v) > 0` for `v > 0`, and
+`y(t) ≤ y₀ + ∫_0^t z(s) α(y(s)) ds` for all `t ∈ [0, T]`, then for any anchor `r₀ > 0` and
+`G(v) = ∫_{r₀}^v ds / α(s)`, every `t ∈ [0, T]` satisfies
+`G(y₀) + ∫_0^t z(s) ds ∈ G((0, ∞))` and `y(t) ≤ G⁻¹(G(y₀) + ∫_0^t z(s) ds)`. -/
+theorem bihari_inequality {y z α : ℝ → ℝ} {T y₀ r₀ : ℝ}
+    (hy₀ : 0 < y₀) (hr₀ : 0 < r₀)
+    (hy : ContinuousOn y (Set.Icc 0 T)) (hy_nn : ∀ t ∈ Set.Icc 0 T, 0 ≤ y t)
+    (hz : ContinuousOn z (Set.Icc 0 T)) (hz_nn : ∀ t ∈ Set.Icc 0 T, 0 ≤ z t)
+    (hα_conc : ConcaveOn ℝ (Set.Ici (0 : ℝ)) α)
+    (hα_cont : ContinuousOn α (Set.Ici (0 : ℝ)))
+    (hα_mono : MonotoneOn α (Set.Ici (0 : ℝ)))
+    (hα_pos : ∀ v > 0, 0 < α v)
+    (hle : ∀ t ∈ Set.Icc 0 T, y t ≤ y₀ + ∫ s in (0 : ℝ)..t, z s * α (y s)) :
+    let G : ℝ → ℝ := ODE.bihariPrimitive α r₀
+    ∀ t ∈ Set.Icc 0 T,
+      (G y₀ + ∫ s in (0 : ℝ)..t, z s ∈ G '' Set.Ioi 0) ∧
+      y t ≤ Function.invFunOn G (Set.Ioi 0) (G y₀ + ∫ s in (0 : ℝ)..t, z s) := by
+  intro G t ht
+  let u : ℝ := G y₀ + ∫ s in (0 : ℝ)..t, z s
+  have hz_int_nn : 0 ≤ ∫ s in (0 : ℝ)..t, z s :=
+    intervalIntegral.integral_nonneg ht.1 fun s hs ↦ hz_nn s ⟨hs.1, hs.2.trans ht.2⟩
+  have hGu_lo : G y₀ ≤ u := le_add_of_nonneg_right hz_int_nn
+  obtain ⟨R, hy₀R, hGu_hi⟩ := bihariPrimitive_exists_ge hr₀ hα_conc hα_cont hα_pos (u := u)
+  have hαI : ContinuousOn α (Set.Ioi 0) := hα_cont.mono Set.Ioi_subset_Ici_self
+  have hG_cont : ContinuousOn G (Set.Icc y₀ R) := fun x hx ↦
+    (ODE.hasDerivAt_bihariPrimitive hr₀ (hy₀.trans_le hx.1) hαI hα_pos).continuousAt
+      |>.continuousWithinAt
+  obtain ⟨w0, hw0_mem, hw0_eq⟩ :=
+    intermediate_value_Icc hy₀R hG_cont ⟨hGu_lo, hGu_hi⟩
+  have hdom : u ∈ G '' Set.Ioi 0 := ⟨w0, hy₀.trans_le hw0_mem.1, hw0_eq⟩
+  refine ⟨hdom, ?_⟩
+  let w : ℝ := Function.invFunOn G (Set.Ioi 0) u
+  have hw_mem : w ∈ Set.Ioi 0 := Function.invFunOn_mem hdom
+  have hw_eq : G w = u := Function.invFunOn_eq hdom
+  rcases eq_or_lt_of_le (hy_nn t ht) with hyt0 | hyt_pos
+  · rw [← hyt0]
+    exact hw_mem.le
+  · have hblas : G (y t) ≤ u :=
+      ODE.bihari_lasalle hy hy_nn hz hz_nn hy₀ hr₀ hα_cont hα_mono hα_pos hle ht hyt_pos
+    rw [← hw_eq] at hblas
+    exact (ODE.strictMonoOn_bihariPrimitive hr₀ hαI hα_pos).le_iff_le hyt_pos hw_mem |>.mp hblas
+
+/-- **Lemma 2.1 (Bihari's inequality, `0`-anchored form for `y₀ ≥ 0`)** (`main.tex` lines
+243–257): when `1 / α` is integrable near `0` (so `G₀(v) = ∫_0^v ds / α(s)` converges), the
+Bihari `G₀⁻¹` bound holds for all `y₀ ≥ 0` on `[0, T]`. -/
+theorem bihari_inequality_of_integrable_inv {y z α : ℝ → ℝ} {T y₀ r₀ : ℝ}
+    (hy₀ : 0 ≤ y₀) (hr₀ : 0 < r₀)
+    (hint₀ : IntervalIntegrable (fun s ↦ (α s)⁻¹) volume 0 r₀)
+    (hy : ContinuousOn y (Set.Icc 0 T)) (hy_nn : ∀ t ∈ Set.Icc 0 T, 0 ≤ y t)
+    (hz : ContinuousOn z (Set.Icc 0 T)) (hz_nn : ∀ t ∈ Set.Icc 0 T, 0 ≤ z t)
+    (hα_conc : ConcaveOn ℝ (Set.Ici (0 : ℝ)) α)
+    (hα_cont : ContinuousOn α (Set.Ici (0 : ℝ)))
+    (hα_mono : MonotoneOn α (Set.Ici (0 : ℝ)))
+    (hα_pos : ∀ v > 0, 0 < α v)
+    (hle : ∀ t ∈ Set.Icc 0 T, y t ≤ y₀ + ∫ s in (0 : ℝ)..t, z s * α (y s)) :
+    let G₀ : ℝ → ℝ := fun v ↦ ∫ s in (0 : ℝ)..v, (α s)⁻¹
+    ∀ t ∈ Set.Icc 0 T,
+      (G₀ y₀ + ∫ s in (0 : ℝ)..t, z s ∈ G₀ '' Set.Ici 0) ∧
+      y t ≤ Function.invFunOn G₀ (Set.Ici 0) (G₀ y₀ + ∫ s in (0 : ℝ)..t, z s) := by
+  intro G₀ t ht
+  have hαI : ContinuousOn α (Set.Ioi 0) := hα_cont.mono Set.Ioi_subset_Ici_self
+  have hint_pos : ∀ {a b : ℝ}, 0 < a → 0 < b →
+      IntervalIntegrable (fun s ↦ (α s)⁻¹) volume a b :=
+    fun ha hb ↦ intervalIntegrable_inv_pos hα_cont hα_pos ha hb
+  have hint_zero : ∀ {v : ℝ}, 0 ≤ v → IntervalIntegrable (fun s ↦ (α s)⁻¹) volume 0 v := by
+    intro v hv
+    rcases le_total v r₀ with hvr | hrv
+    · exact hint₀.mono_set (by
+        rw [Set.uIcc_of_le hv, Set.uIcc_of_le hr₀.le]
+        exact Set.Icc_subset_Icc_right hvr)
+    · exact hint₀.trans (hint_pos hr₀ (hr₀.trans_le hrv))
+  have hG₀_eq : ∀ {v : ℝ}, 0 ≤ v → G₀ v = G₀ r₀ + ODE.bihariPrimitive α r₀ v := by
+    intro v hv
+    have hint_rv : IntervalIntegrable (fun s ↦ (α s)⁻¹) volume r₀ v := by
+      rcases eq_or_lt_of_le hv with rfl | hv_pos
+      · exact hint₀.symm
+      · exact hint_pos hr₀ hv_pos
+    exact (intervalIntegral.integral_add_adjacent_intervals hint₀ hint_rv).symm
+  have hG₀_strictMono : StrictMonoOn G₀ (Set.Ici 0) := by
+    intro a ha b hb hab
+    rcases eq_or_lt_of_le ha with rfl | ha_pos
+    · have hb2_pos : 0 < b / 2 := half_pos hab
+      have h0_eq : G₀ 0 = 0 := intervalIntegral.integral_same
+      have hsplit : G₀ (b / 2) + ∫ s in (b / 2)..b, (α s)⁻¹ = G₀ b :=
+        intervalIntegral.integral_add_adjacent_intervals (hint_zero hb2_pos.le)
+          (hint_pos hb2_pos hab)
+      have hnonneg : 0 ≤ G₀ (b / 2) := by
+        refine intervalIntegral.integral_nonneg hb2_pos.le fun s hs ↦ ?_
+        rcases eq_or_lt_of_le hs.1 with rfl | hs_pos
+        · have hα0 : 0 ≤ α 0 :=
+            ge_of_tendsto ((hα_cont 0 self_mem_Ici).mono Set.Ioi_subset_Ici_self)
+              (eventually_nhdsWithin_of_forall fun r hr ↦ (hα_pos r hr).le)
+          exact inv_nonneg.mpr hα0
+        · exact inv_nonneg.mpr (hα_pos s hs_pos).le
+      have hpos_tail : 0 < ∫ s in (b / 2)..b, (α s)⁻¹ :=
+        intervalIntegral.intervalIntegral_pos_of_pos_on (hint_pos hb2_pos hab)
+          (fun s hs ↦ inv_pos.mpr (hα_pos s (hb2_pos.trans hs.1))) (half_lt_self hab)
+      linarith
+    · rw [hG₀_eq ha, hG₀_eq hb]
+      linarith [ODE.strictMonoOn_bihariPrimitive hr₀ hαI hα_pos ha_pos (ha_pos.trans hab) hab]
+  let u : ℝ := G₀ y₀ + ∫ s in (0 : ℝ)..t, z s
+  have hz_int_nn : 0 ≤ ∫ s in (0 : ℝ)..t, z s :=
+    intervalIntegral.integral_nonneg ht.1 fun s hs ↦ hz_nn s ⟨hs.1, hs.2.trans ht.2⟩
+  have hGu_lo : G₀ y₀ ≤ u := le_add_of_nonneg_right hz_int_nn
+  obtain ⟨R, hy₀R, hR_ge⟩ := bihariPrimitive_exists_ge hr₀ hα_conc hα_cont hα_pos
+    (y₀ := y₀) (u := u - G₀ r₀)
+  have hR_nonneg : 0 ≤ R := hy₀.trans hy₀R
+  have hGu_hi : u ≤ G₀ R := by
+    rw [hG₀_eq hR_nonneg]
+    linarith
+  have hG₀_cont_Icc : ∀ {b : ℝ}, 0 ≤ b → ContinuousOn G₀ (Set.Icc 0 b) := by
+    intro b hb
+    have hint_on : IntegrableOn (fun s ↦ (α s)⁻¹) (Set.uIcc 0 b) :=
+      Set.uIcc_of_le hb ▸ ((intervalIntegrable_iff_integrableOn_Icc_of_le hb).mp (hint_zero hb))
+    have h := intervalIntegral.continuousOn_primitive_interval hint_on
+    simpa [G₀, Set.uIcc_of_le hb] using h
+  have hG₀_cont : ContinuousOn G₀ (Set.Icc 0 R) := hG₀_cont_Icc hR_nonneg
+  obtain ⟨w0, hw0_mem, hw0_eq⟩ := intermediate_value_Icc hy₀R
+    (hG₀_cont.mono (Set.Icc_subset_Icc_left hy₀)) ⟨hGu_lo, hGu_hi⟩
+  have hdom : u ∈ G₀ '' Set.Ici 0 := ⟨w0, hy₀.trans hw0_mem.1, hw0_eq⟩
+  refine ⟨hdom, ?_⟩
+  let w : ℝ := Function.invFunOn G₀ (Set.Ici 0) u
+  have hw_mem : w ∈ Set.Ici 0 := Function.invFunOn_mem hdom
+  have hw_eq : G₀ w = u := Function.invFunOn_eq hdom
+  rcases eq_or_lt_of_le (hy_nn t ht) with hyt0 | hyt_pos
+  · rw [← hyt0]
+    exact hw_mem
+  · have hbound_eps : ∀ ε ∈ Set.Ioo (0 : ℝ) 1,
+        G₀ (y t) ≤ G₀ (y₀ + ε) + ∫ s in (0 : ℝ)..t, z s := by
+      intro ε hε
+      have hle_eps : ∀ s ∈ Set.Icc 0 T,
+          y s ≤ (y₀ + ε) + ∫ r in (0 : ℝ)..s, z r * α (y r) :=
+        fun s hs ↦ (hle s hs).trans (by linarith [hε.1])
+      have hblas := ODE.bihari_lasalle hy hy_nn hz hz_nn (by linarith [hε.1]) hr₀
+        hα_cont hα_mono hα_pos hle_eps ht hyt_pos
+      have h1 := hG₀_eq (hy_nn t ht)
+      have h2 := hG₀_eq (by linarith [hε.1] : 0 ≤ y₀ + ε)
+      linarith
+    have hcont_y₀ : ContinuousOn G₀ (Set.Icc 0 (y₀ + 1)) := hG₀_cont_Icc (by linarith)
+    have htend : Tendsto (fun ε ↦ G₀ (y₀ + ε) + ∫ s in (0 : ℝ)..t, z s)
+        (𝓝[>] (0 : ℝ)) (𝓝 (G₀ y₀ + ∫ s in (0 : ℝ)..t, z s)) := by
+      have hy₀_mem : y₀ ∈ Set.Icc (0 : ℝ) (y₀ + 1) := ⟨hy₀, by linarith⟩
+      have hG_at : ContinuousWithinAt G₀ (Set.Icc 0 (y₀ + 1)) y₀ := hcont_y₀ y₀ hy₀_mem
+      have hmap : Tendsto (fun ε : ℝ ↦ y₀ + ε) (𝓝[>] 0) (𝓝[Set.Icc 0 (y₀ + 1)] y₀) := by
+        refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
+        · have hlim : Tendsto (fun ε : ℝ ↦ y₀ + ε) (𝓝 (0 : ℝ)) (𝓝 y₀) := by
+            simpa using (tendsto_const_nhds (x := y₀)).add (tendsto_id (x := 𝓝 (0 : ℝ)))
+          exact hlim.mono_left nhdsWithin_le_nhds
+        · filter_upwards [Ioo_mem_nhdsGT zero_lt_one] with ε hε
+          exact ⟨by linarith [hε.1], by linarith [hε.2]⟩
+      exact (hG_at.tendsto.comp hmap).add tendsto_const_nhds
+    have hG_le : G₀ (y t) ≤ G₀ w := by
+      rw [hw_eq]
+      refine ge_of_tendsto htend ?_
+      filter_upwards [Ioo_mem_nhdsGT zero_lt_one] with ε hε
+      exact hbound_eps ε hε
+    exact (hG₀_strictMono.le_iff_le (hy_nn t ht) hw_mem).mp hG_le
+
 /-- **Lemma 2.1 (Bihari–Osgood uniqueness, inner $L^1$ weight)** (`main.tex` lines 243–259):
 if `y` is strongly measurable with `0 ≤ y(t) ≤ M` on `[0, T]`, `z ∈ L¹([0, T])` is nonnegative,
 `α` is an Osgood modulus, and `y(t) ≤ ∫_0^t z(s) α(y(s)) ds` on `[0, T]`, then `y ≡ 0` on
@@ -219,7 +460,7 @@ theorem doob_lp_submartingale_maximal {Ω : Type*} {mΩ : MeasurableSpace Ω}
       (p / (p - 1)) ^ p * ∫ ω, X t ω ^ p ∂P :=
   hX.integral_rpow_iSup_Icc_le hX_nn hX_rc hp hXt
 
-/-- **$L^2$ Banach-martingale specialization of Lemma 2.2**:
+/-- **$L^2$ Banach-martingale specialization of Lemma 2.2** (`main.tex` lines 260–266):
 `E[(sup_{0 ≤ s ≤ t} ‖M(s)‖)^2] ≤ 4 E[‖M(t)‖^2]` for any right-continuous martingale `M`. -/
 theorem doob_l2_martingale_maximal {Ω E : Type*} {mΩ : MeasurableSpace Ω}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]

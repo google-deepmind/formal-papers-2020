@@ -22,11 +22,11 @@ import Mathlib.Probability.Independence.Basic
 import Mathlib.Probability.Independence.Integration
 
 /-!
-# Stationary Infinite-Support Lower Bound (`prop:infinitesupportlower`)
+# Stationary Infinite-Support Lower Bound (Proposition 2)
 
-Establishes the `Ω(√T / (log T)^2)` minimax lower bound (Proposition `prop:infinitesupportlower`)
-for `arXiv:2012.06961` on the horizon-independent infinite-support stationary distribution
-`infSuppMeasure` constructed in `Papers.arxiv_2012_06961.InfiniteSupportBase`.
+Establishes the `Ω(√T / (log T)^2)` minimax lower bound (Proposition 2) for `arXiv:2012.06961` on
+the horizon-independent infinite-support stationary distribution `infSuppMeasure` constructed in
+`Papers.arxiv_2012_06961.InfiniteSupportBase`.
 
 ## Main declarations
 
@@ -34,8 +34,7 @@ for `arXiv:2012.06961` on the horizon-independent infinite-support stationary di
 
 ## Source correspondence
 
-Formalizes Section 3.2 (Proposition `\ref{prop:infinitesupportlower}`) and Appendix A
-(proof of Proposition `\ref{prop:infinitesupportlower}`, lines 1399–1476) of
+Formalizes Section 3.2 (Proposition 2) and Appendix A (proof of Proposition 2, lines 1399–1476) of
 `arXiv:2012.06961`.
 
 ## Formalization Notes
@@ -151,7 +150,7 @@ private lemma infSuppMeasure_real_tierOne_union_tierTwo {k : ℕ} (hk : 2 ≤ k)
   rw [measureReal_union (disjoint_tierOne_tierTwo hk) (measurableSet_tierTwo k),
     infSuppMeasure_real_tierOne hk, infSuppMeasure_real_tierTwo hk]; ring
 
-/-! ### 2. Modular Helpers and Proposition `prop:infinitesupportlower` -/
+/-! ### 2. Modular Helpers and Proposition 2 -/
 
 private lemma exists_scale_index {T : ℕ} (hT : 64 ≤ T) :
     ∃ k : ℕ, 2 ≤ k ∧
@@ -696,8 +695,8 @@ private lemma regret_on_low_branch {T M N₂ k : ℕ} (hM_eq : M = T / 2) (hMN :
     _ ≤ offlineOptVal lowerX lowerF lowerG (fun _ ↦ (M : ℝ)) H -
           policyReward lowerF H (π.act H) := hex
 
-/-- **Proposition `prop:infinitesupportlower`** (Section 3.2 / Appendix A): on the stationary
-infinite-support 1-resource linear instance `(lowerX, lowerF, lowerG, halfCap T)` with
+/-- **Proposition 2** (label: `prop:infinitesupportlower`, Section 3.2 / Appendix A): on the
+stationary infinite-support 1-resource linear instance `(lowerX, lowerF, lowerG, halfCap T)` with
 horizon-independent distribution `infSuppMeasure`, every causal online policy incurs expected
 regret `Ω(√T / (log T)^2)`. -/
 theorem prop_infinitesupportlower :
@@ -846,9 +845,10 @@ theorem prop_infinitesupportlower :
       = (√(T : ℝ) / (48 * (Real.log (T : ℝ)) ^ 2)) * (α / 4) := by ring
     _ ≤ v * (α / 4) := mul_le_mul_of_nonneg_right hv_ge (by positivity)
 
-/-- Existential-instance form of **Proposition `prop:infinitesupportlower`**: there exists an
-instance satisfying `AssumptionOne` and `ZeroActionNonneg` together with an infinite-support
-stationary probability distribution achieving expected regret `Ω(√T / (log T)^2)`. -/
+/-- Existential-instance form of **Proposition 2** (label: `prop:infinitesupportlower`): there
+exists an instance satisfying `AssumptionOne` and `ZeroActionNonneg` together with an
+infinite-support stationary probability distribution achieving expected regret `Ω(√T / (log T)^2)`.
+-/
 theorem prop_infinitesupportlower_exists :
     ∃ (k m : ℕ) (Θ : Type) (_ : MetricSpace Θ) (_ : MeasurableSpace Θ) (_ : BorelSpace Θ)
       (X : Set (Fin k → ℝ)) (f : (Fin k → ℝ) → Θ → ℝ) (g : (Fin k → ℝ) → Θ → Fin m → ℝ)

@@ -27,7 +27,7 @@ This module formalizes uniform Lipschitz and growth bounds for the $\alpha$-disc
 function $V^\alpha(a)$, verifies Sennott's conditions A1 and A2 from Appendix E (`appendix3.tex`),
 and proves the constructive vanishing-discount optimality theorem and Lemma 3 (`CANDI` (i)–(ii)) of
 Guidan Yao, Ahmed M. Bedewy, and Ness B. Shroff, *"Battle between Rate and Error in Minimizing Age
-of Information"* (`arXiv:2012.09351v1`).
+of Information"* (`arXiv:2012.09351v2`).
 
 ## Main declarations
 

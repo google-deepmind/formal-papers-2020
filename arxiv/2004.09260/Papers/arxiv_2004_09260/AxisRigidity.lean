@@ -575,7 +575,7 @@ private theorem paraboloid_of_smooth_vanishOn_ge_two {r : ℝ} (hr : 0 < r) {v�
     intro v
     have hstarC : star (C v) = C v := by
       have h1 : dBarW (circleFourierCoeff r f 0) = fun z ↦ star (A z) :=
-        funext (dBarW_conj_of_real_valued hG0_real)
+        funext fun z ↦ dBarW_conj_of_real_valued hG0_real (hG0_cd.differentiable (by simp) z)
       have hfd_conj : ∀ w : ℂ, fderiv ℝ (fun z ↦ star (A z)) v w = star (fderiv ℝ A v w) := by
         intro w
         have h := ((Complex.conjCLE : ℂ →L[ℝ] ℂ).hasFDerivAt.comp v
@@ -598,7 +598,8 @@ private theorem paraboloid_of_smooth_vanishOn_ge_two {r : ℝ} (hr : 0 < r) {v�
       Filter.eventuallyEq_iff_exists_mem.mpr ⟨U, hU.mem_nhds hv, fun x hx ↦ h0_dW2 x hx⟩
     rw [dBarW_eq, hev.fderiv_eq, (hasFDerivAt_const (0 : ℂ) v).fderiv]; simp
   have hdBarW_C : ∀ v ∈ U, dBarW C v = 0 := fun v hv ↦ by
-    rw [dBarW_conj_of_real_valued hC_real v, hdW_C v hv, star_zero]
+    rw [dBarW_conj_of_real_valued hC_real (hC_cd.differentiable (by simp) v), hdW_C v hv,
+      star_zero]
   obtain ⟨cC, hcC⟩ := is_const_on_ball_of_dW_dBarW hC_cd hdW_C hdBarW_C
   let c : ℝ := cC.re
   have hc_eq : ∀ v ∈ U, C v = (c : ℂ) := by
@@ -698,7 +699,8 @@ private theorem paraboloid_of_smooth_vanishOn_ge_two {r : ℝ} (hr : 0 < r) {v�
       ring
     rw [this, hA_eq v hv, hqBase_dW v, sub_self]
   have hh₂_dBarW : ∀ v ∈ U, dBarW h₂ v = 0 := fun v hv ↦ by
-    rw [dBarW_conj_of_real_valued hh₂_real v, hh₂_dW v hv, star_zero]
+    rw [dBarW_conj_of_real_valued hh₂_real (hh₂_cd.differentiable (by simp) v), hh₂_dW v hv,
+      star_zero]
   obtain ⟨αC, hαC⟩ := is_const_on_ball_of_dW_dBarW hh₂_cd hh₂_dW hh₂_dBarW
   let α : ℝ := αC.re
   have hG0_eq : ∀ v ∈ U, circleFourierCoeff r f 0 v = (α : ℂ) + qBase v := by
@@ -969,9 +971,9 @@ private theorem paraboloid_coeffs_eq {p₀ : ℂ} {s : ℝ} (hs : 0 < s) {a c : 
   · field_simp [hs.ne']; linarith
   · rw [complex_inner_eq, complex_norm_sq_eq]; linarith
 
-/-- **Proposition 4.13(a)** (`wobbly28.tex`, lines 635–638): on an open disc `U = Metric.ball v₀ R₀`
-(`R₀ > 0`), a continuous terrain `g` on `sweptRegion U T.radius` satisfies `F_0^v ≡ 0` for all
-`v ∈ U` if and only if `g(x) = a + ⟨b, x⟩ + c ‖x‖²` on `sweptRegion U T.radius`. -/
+/-- **Proposition 4.13(a)** (`wobbly28.tex`, lines 635–638): on an open disc
+`U = Metric.ball v₀ R₀` (`R₀ > 0`), a continuous terrain `g` on `sweptRegion U T.radius` satisfies
+`F_0^v ≡ 0` for all `v ∈ U` iff `g(x) = a + ⟨b, x⟩ + c ‖x‖²` on `sweptRegion U T.radius`. -/
 theorem RigidTable.idealWobble_shifted_eq_zero_iff (T : RigidTable) {v₀ : ℂ} {R₀ : ℝ}
     (hR₀ : 0 < R₀) {g : ℂ → ℝ} (hg : ContinuousOn g (sweptRegion (Metric.ball v₀ R₀) T.radius)) :
     (∀ v ∈ Metric.ball v₀ R₀, ∀ θ : ℝ, T.idealWobble (fun x ↦ g (v + x)) θ = 0) ↔

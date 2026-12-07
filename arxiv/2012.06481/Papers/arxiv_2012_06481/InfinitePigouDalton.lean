@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ram S. Dubey, Giorgio Laguzzi, "Equitable
-   preference relations on infinite utility streams", arXiv:2012.06481 (v1),
+   preference relations on infinite utility streams", arXiv:2012.06481 (v2),
    https://arxiv.org/abs/2012.06481. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.Tactic.TFAE
 Formalization of the GPD/IPD cardinality-threshold counterexamples and equal-step repairs for
 Theorems 2 and 3, together with the unbounded-pairing half of Remark 2 (`\label{R2}`), from
 Ram S. Dubey and Giorgio Laguzzi, *"Equitable preference relations on infinite utility streams"*
-(`arXiv:2012.06481v1`).
+(`arXiv:2012.06481v2`).
 
 ## Main declarations
 
@@ -41,14 +41,14 @@ Ram S. Dubey and Giorgio Laguzzi, *"Equitable preference relations on infinite u
 
 ## Source correspondence
 
-- `GSE-2021-02-02-2021.tex` (`arXiv:2012.06481v1`):
+- `GSE-2021-02-02-2021.tex` (`arXiv:2012.06481v2`):
   - Section 4 (line 709): claimed analogy for GPD/IPD in Section 4.2.
   - Section 4.2 & Section 5 (lines 876–880, 984–988): Remark `\label{R2}` on unbounded pairing
     functions.
 
 ## Formalization notes
 
-- **GPD/IPD analogues of Theorems `\label{T2}` and `\label{T3}` (`arXiv:2012.06481v1`, line
+- **GPD/IPD analogues of Theorems `\label{T2}` and `\label{T3}` (`arXiv:2012.06481v2`, line
   709)**: Section 4 asserts that analogous results hold for `GPD` and `IPD` via monotone invariance
   (Lemma `\label{L1}`). Because `IsGPDPair` requires equal additive transfers
   `(y i : ℝ) + ε = x i` and `(x (α i) : ℝ) = y (α i) - ε`, it is not preserved by arbitrary

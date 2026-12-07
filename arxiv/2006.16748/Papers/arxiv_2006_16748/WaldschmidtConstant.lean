@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mousumi Mandal, Dipak Kumar Pradhan,
-   "Symbolic powers in weighted oriented graphs", arXiv:2006.16748v1,
+   "Symbolic powers in weighted oriented graphs", arXiv:2006.16748v2,
    https://arxiv.org/abs/2006.16748. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -20,7 +20,7 @@ public import Papers.arxiv_2006_16748.AssociatedSymbolicPower
 This module formalizes the initial degree $\alpha(I)$ and the Waldschmidt constant
 $\widehat{\alpha}(I) = \lim_{s \to \infty} \alpha(I^{(s)}) / s$ of ideals in multivariate
 polynomial rings, together with convergence of the defining limit for nonzero monomial ideals via
-Fekete's subadditivity lemma, for `arXiv:2006.16748v1` under standard Lean axioms.
+Fekete's subadditivity lemma, for `arXiv:2006.16748v2` under standard Lean axioms.
 
 ## Main declarations
 
@@ -40,26 +40,27 @@ Fekete's subadditivity lemma, for `arXiv:2006.16748v1` under standard Lean axiom
 ## Source correspondence
 
 Corresponds to Section 2 (`main.tex` line 303) of `main.tex`
-(`arXiv:2006.16748v1`): `initialDegree`, `waldschmidtConstant`, `waldschmidtConstant_eq_of_tendsto`,
+(`arXiv:2006.16748v2`): `initialDegree`, `waldschmidtConstant`, `waldschmidtConstant_eq_of_tendsto`,
 `tendsto_waldschmidtConstant`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2006_16748
 
 section WaldschmidtConstant
 
-/-- The initial degree $\alpha(I)$ of an ideal `I` in `MvPolynomial V R`, defined as the minimum
-total degree among all nonzero homogeneous elements `f ∈ I` (`sInf` over `{n | ∃ f ∈ I, f ≠ 0 ∧
-f.IsHomogeneous n}`, defaulting to `0` when `I = ⊥`). -/
+/-- Section 2 (`main.tex:303`): the initial degree $\alpha(I)$ of an ideal `I` in
+`MvPolynomial V R`, defined as the minimum total degree among all nonzero homogeneous elements
+`f ∈ I` (`sInf` over `{n | ∃ f ∈ I, f ≠ 0 ∧ f.IsHomogeneous n}`, defaulting to `0` when
+`I = ⊥`). -/
 noncomputable def initialDegree {V R : Type*} [CommSemiring R] (I : Ideal (MvPolynomial V R)) :
     ℕ :=
   sInf {n : ℕ | ∃ f ∈ I, f ≠ 0 ∧ f.IsHomogeneous n}
 
 /-- Definitional unfolding of `initialDegree`. -/
 theorem initialDegree_def {V R : Type*} [CommSemiring R] (I : Ideal (MvPolynomial V R)) :
-    initialDegree I = sInf {n : ℕ | ∃ f ∈ I, f ≠ 0 ∧ f.IsHomogeneous n} :=
+    initialDegree I = sInf {n : ℕ | ∃ f ∈ I, f ≠ 0 ∧ f.IsHomogeneous n} := by
   rfl
 
 /-- Initial degree of the unit ideal `⊤` over a nontrivial commutative semiring is `0`. -/
@@ -171,8 +172,9 @@ theorem initialDegree_anti_of_nonempty {V R : Type*} [CommSemiring R]
   obtain ⟨f, hfI, hf_ne, hfn⟩ := Nat.sInf_mem hI_set
   exact Nat.sInf_le ⟨f, hIJ hfI, hf_ne, hfn⟩
 
-/-- The **Waldschmidt constant** $\widehat{\alpha}(I) = \lim_{s \to \infty} \alpha(I^{(s)}) / s$ of
-an ideal `I` in `MvPolynomial V R`, defined as the limit along `Filter.atTop` of the sequence
+/-- Section 2 (`main.tex:303`): the **Waldschmidt constant**
+$\widehat{\alpha}(I) = \lim_{s \to \infty} \alpha(I^{(s)}) / s$ of an ideal `I` in
+`MvPolynomial V R`, defined as the limit along `Filter.atTop` of the sequence
 `fun s : ℕ ↦ (initialDegree (symbolicPower I s) : ℝ) / (s : ℝ)`. -/
 noncomputable def waldschmidtConstant {V R : Type*} [CommRing R]
     (I : Ideal (MvPolynomial V R)) : ℝ :=
@@ -181,7 +183,8 @@ noncomputable def waldschmidtConstant {V R : Type*} [CommRing R]
 /-- Definitional unfolding of `waldschmidtConstant`. -/
 theorem waldschmidtConstant_def {V R : Type*} [CommRing R] (I : Ideal (MvPolynomial V R)) :
     waldschmidtConstant I =
-      Filter.limUnder Filter.atTop fun s : ℕ ↦ (initialDegree (symbolicPower I s) : ℝ) / (s : ℝ) :=
+      Filter.limUnder Filter.atTop fun s : ℕ ↦
+        (initialDegree (symbolicPower I s) : ℝ) / (s : ℝ) := by
   rfl
 
 /-- If `(initialDegree (symbolicPower I s) : ℝ) / s` converges to `L` as `s → ∞`, then

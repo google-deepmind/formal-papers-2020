@@ -28,7 +28,7 @@ This module formalizes the deterministic cosine-series disturbance corollary, th
 weak-convexity recovery via Fourier high-pass filtering, the stochastic cosine-field disturbance
 corollary with subpolynomial `O(C ^ (1 / d))` threshold scaling, and multi-dimensional non-convex
 intended-domain witnesses from Section 5d of Nils Müller and Tobias Glasmachers, *Non-local
-Optimization: Imposing Structure on Optimization Problems by Relaxation* (`arXiv:2011.06064v1`),
+Optimization: Imposing Structure on Optimization Problems by Relaxation* (`arXiv:2011.06064v3`),
 under standard Lean axioms.
 
 ## Main declarations
@@ -64,7 +64,7 @@ under standard Lean axioms.
 
 ## Source correspondence
 
-* Section 5d, Deterministic Cosine Disturbance (`\label{cor:cosinedist}`, `writing/theory.tex`,
+* Section 5d, Deterministic Cosine Disturbance (Corollary 3, `writing/theory.tex`,
   lines 817–871): `cosineSeries`, `summable_cosineSeries_term`, `abs_cosineSeries_le`,
   `continuous_cosineSeries`, `fourier_cosineSeries_apply`, `isVanishingOn_fourier_cosineSeries`,
   `isStronglyWeaklyConvex_of_cosineSeries`, `isStronglyWeaklyConvex_add_cosineSeries`.
@@ -637,126 +637,131 @@ theorem strongConvexOn_of_mem_boundedAmplitudeEvent {n : ℕ} {Ω₀ : Type*}
     amplitudeFilteringThreshold_pos hmStar hε_div k C, hmain⟩
 
 /-- Stochastic cosine disturbance weak convexity: for a polynomially bounded `m`-strongly convex
-objective `r`, measurable random amplitudes `A : ℕ → Ω₀ → ℝ` on a probability space `(Ω₀, P)` such
-that `ENNReal.ofReal p ≤ P (boundedAmplitudeEvent A C)` with `p ∈ Set.Icc 0 1`, uniform frequency
-lower bound `0 < ε` and `∀ j, ε ≤ ‖ξ j‖`, probability measure `P_k` with Schwartz Lebesgue density
-`k`, and `mStar < m`, there exists a deterministic scaling threshold `σStar : ℝ → ℝ` (independent
-of `A`, `ψ`, and decay order `d`) that is strictly positive everywhere, certifies `mStar`-strong
-`P_k`-weak convexity on `boundedAmplitudeEvent A C` with probability at least `p` (and complementary
-failure probability at most `1 - p`), and satisfies `σStar(C') = O(C' ^ (1 / d))` as `C' → ∞` for
-every positive integer `d`. -/
+objective `r`, uniform frequency lower bound `0 < ε` and `∀ j, ε ≤ ‖ξ j‖`, probability measure
+`P_k` with Schwartz Lebesgue density `k`, `mStar < m`, and any probability space `(Ω₀, P)`, there
+exists a single deterministic scaling threshold `σStar : ℝ → ℝ` (independent of `A`, `ψ`, `C'`,
+`p`, and decay order `d`) that is strictly positive everywhere, certifies `mStar`-strong
+`P_k`-weak convexity on `boundedAmplitudeEvent A C'` with probability at least `p` (and
+complementary failure probability at most `1 - p`) for every measurable random-amplitude field `A`,
+every phase sequence `ψ`, every amplitude bound `C' : ℝ`, and every `p ∈ [0, 1]` satisfying
+`ENNReal.ofReal p ≤ P (boundedAmplitudeEvent A C')`, and satisfies `σStar(C') = O(C' ^ (1 / d))`
+as `C' → ∞` for every positive integer `d`. -/
 theorem stochastic_cosine_disturbance_weak_convexity {n : ℕ} {Ω₀ : Type*} [MeasurableSpace Ω₀]
     (P : Measure Ω₀) [IsProbabilityMeasure P]
-    {r : EuclideanSpace ℝ (Fin n) → ℝ} {A : ℕ → Ω₀ → ℝ}
-    {ξ : ℕ → EuclideanSpace ℝ (Fin n)} {ψ : ℕ → ℝ} {m mStar ε C p : ℝ}
+    {r : EuclideanSpace ℝ (Fin n) → ℝ}
+    {ξ : ℕ → EuclideanSpace ℝ (Fin n)} {m mStar ε : ℝ}
     {P_k : Measure (EuclideanSpace ℝ (Fin n))} [IsProbabilityMeasure P_k]
     {k : 𝓢(EuclideanSpace ℝ (Fin n), ℝ)}
     (hr_poly : HasPolyBound r) (hr_conv : StrongConvexOn Set.univ m r)
-    (hA : ∀ j : ℕ, Measurable (A j)) (hp : p ∈ Set.Icc (0 : ℝ) 1)
-    (hprob : ENNReal.ofReal p ≤ P (boundedAmplitudeEvent A C))
     (hε : 0 < ε) (hξ : ∀ j : ℕ, ε ≤ ‖ξ j‖)
     (hk : HasMeasureDensity P_k volume k) (hmStar : mStar < m) :
     ∃ σStar : ℝ → ℝ,
       (∀ C' : ℝ, 0 < σStar C') ∧
-      MeasurableSet (boundedAmplitudeEvent A C) ∧
-      (∀ ω ∈ boundedAmplitudeEvent A C,
-        (∀ σ > σStar C,
-          (∀ θ, Integrable (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x)
-            (scaledTranslatedMeasure P_k θ σ)) ∧
-          StrongConvexOn Set.univ mStar
-            (stochasticRelaxation (fun θ ↦ scaledTranslatedMeasure P_k θ σ)
-              (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x))) ∧
-        IsStronglyWeaklyConvex mStar P_k
-          (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x)) ∧
-      ENNReal.ofReal p ≤ P {ω : Ω₀ | ∀ σ > σStar C,
-        (∀ θ, Integrable (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x)
-          (scaledTranslatedMeasure P_k θ σ)) ∧
-        StrongConvexOn Set.univ mStar
-          (stochasticRelaxation (fun θ ↦ scaledTranslatedMeasure P_k θ σ)
-            (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x))} ∧
-      (P {ω : Ω₀ | ¬ ∀ σ > σStar C,
-        (∀ θ, Integrable (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x)
-          (scaledTranslatedMeasure P_k θ σ)) ∧
-        StrongConvexOn Set.univ mStar
-          (stochasticRelaxation (fun θ ↦ scaledTranslatedMeasure P_k θ σ)
-            (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x))}).toReal ≤ 1 - p ∧
+      (∀ (A : ℕ → Ω₀ → ℝ) (ψ : ℕ → ℝ), (∀ j : ℕ, Measurable (A j)) → ∀ (C' : ℝ),
+        MeasurableSet (boundedAmplitudeEvent A C') ∧
+        (∀ ω ∈ boundedAmplitudeEvent A C',
+          (∀ σ > σStar C',
+            (∀ θ, Integrable (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x)
+              (scaledTranslatedMeasure P_k θ σ)) ∧
+            StrongConvexOn Set.univ mStar
+              (stochasticRelaxation (fun θ ↦ scaledTranslatedMeasure P_k θ σ)
+                (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x))) ∧
+          IsStronglyWeaklyConvex mStar P_k
+            (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x)) ∧
+        (∀ {p : ℝ}, p ∈ Set.Icc (0 : ℝ) 1 →
+          ENNReal.ofReal p ≤ P (boundedAmplitudeEvent A C') →
+          ENNReal.ofReal p ≤ P {ω : Ω₀ | ∀ σ > σStar C',
+            (∀ θ, Integrable (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x)
+              (scaledTranslatedMeasure P_k θ σ)) ∧
+            StrongConvexOn Set.univ mStar
+              (stochasticRelaxation (fun θ ↦ scaledTranslatedMeasure P_k θ σ)
+                (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x))} ∧
+          (P {ω : Ω₀ | ¬ ∀ σ > σStar C',
+            (∀ θ, Integrable (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x)
+              (scaledTranslatedMeasure P_k θ σ)) ∧
+            StrongConvexOn Set.univ mStar
+              (stochasticRelaxation (fun θ ↦ scaledTranslatedMeasure P_k θ σ)
+                (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x))}).toReal ≤ 1 - p)) ∧
       (∀ d : ℕ, 0 < d →
         Asymptotics.IsBigO Filter.atTop σStar (fun C' : ℝ ↦ C' ^ ((1 : ℝ) / (d : ℝ)))) := by
   have hε_div : 0 < ε / (2 * Real.pi) := div_pos hε (mul_pos two_pos Real.pi_pos)
   let σStar : ℝ → ℝ := amplitudeFilteringThreshold m mStar (ε / (2 * Real.pi)) k
-  let S : Set Ω₀ := {ω : Ω₀ | ∀ σ > σStar C,
+  refine ⟨σStar, amplitudeFilteringThreshold_pos hmStar hε_div k, fun A ψ hA C' ↦ ?_,
+    fun _ hd ↦ isBigO_amplitudeFilteringThreshold_rpow hmStar hε_div k hd⟩
+  let S : Set Ω₀ := {ω : Ω₀ | ∀ σ > σStar C',
     (∀ θ, Integrable (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x)
       (scaledTranslatedMeasure P_k θ σ)) ∧
     StrongConvexOn Set.univ mStar
       (stochasticRelaxation (fun θ ↦ scaledTranslatedMeasure P_k θ σ)
         (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x))}
-  have hmeas_E : MeasurableSet (boundedAmplitudeEvent A C) :=
-    measurableSet_boundedAmplitudeEvent hA C
-  have hpt : ∀ ω ∈ boundedAmplitudeEvent A C,
+  have hmeas_E : MeasurableSet (boundedAmplitudeEvent A C') :=
+    measurableSet_boundedAmplitudeEvent hA C'
+  have hpt : ∀ ω ∈ boundedAmplitudeEvent A C',
       ω ∈ S ∧ IsStronglyWeaklyConvex mStar P_k
         (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x) := fun ω hω ↦
     strongConvexOn_of_mem_boundedAmplitudeEvent hk hr_poly hr_conv hε hξ hmStar hω
-  have hsub : boundedAmplitudeEvent A C ⊆ S := fun ω hω ↦ (hpt ω hω).1
-  have hcompl_le : (P Sᶜ).toReal ≤ 1 - p := by
-    have hmono_compl : P Sᶜ ≤ P (boundedAmplitudeEvent A C)ᶜ :=
-      measure_mono (compl_subset_compl.mpr hsub)
-    have hprob_compl : P (boundedAmplitudeEvent A C)ᶜ = 1 - P (boundedAmplitudeEvent A C) :=
-      prob_compl_eq_one_sub hmeas_E
-    have hsub_enn : 1 - P (boundedAmplitudeEvent A C) ≤ 1 - ENNReal.ofReal p :=
-      tsub_le_tsub_left hprob 1
-    have hrhs_ne_top : 1 - ENNReal.ofReal p ≠ ⊤ :=
-      ne_top_of_le_ne_top ENNReal.one_ne_top tsub_le_self
-    have htoReal_le : (P Sᶜ).toReal ≤ (1 - ENNReal.ofReal p).toReal :=
-      ENNReal.toReal_mono hrhs_ne_top ((hmono_compl.trans_eq hprob_compl).trans hsub_enn)
-    have hofReal_le_one : ENNReal.ofReal p ≤ 1 := ENNReal.ofReal_le_one.mpr hp.2
-    rw [ENNReal.toReal_sub_of_le hofReal_le_one ENNReal.one_ne_top, ENNReal.toReal_one,
-      ENNReal.toReal_ofReal hp.1] at htoReal_le
-    exact htoReal_le
-  exact ⟨σStar, amplitudeFilteringThreshold_pos hmStar hε_div k, hmeas_E, hpt,
-    hprob.trans (measure_mono hsub), hcompl_le,
-    fun _ hd ↦ isBigO_amplitudeFilteringThreshold_rpow hmStar hε_div k hd⟩
+  have hsub : boundedAmplitudeEvent A C' ⊆ S := fun ω hω ↦ (hpt ω hω).1
+  refine ⟨hmeas_E, hpt, fun {p} hp hprob ↦ ⟨hprob.trans (measure_mono hsub), ?_⟩⟩
+  have hmono_compl : P Sᶜ ≤ P (boundedAmplitudeEvent A C')ᶜ :=
+    measure_mono (compl_subset_compl.mpr hsub)
+  have hprob_compl : P (boundedAmplitudeEvent A C')ᶜ = 1 - P (boundedAmplitudeEvent A C') :=
+    prob_compl_eq_one_sub hmeas_E
+  have hsub_enn : 1 - P (boundedAmplitudeEvent A C') ≤ 1 - ENNReal.ofReal p :=
+    tsub_le_tsub_left hprob 1
+  have hrhs_ne_top : 1 - ENNReal.ofReal p ≠ ⊤ :=
+    ne_top_of_le_ne_top ENNReal.one_ne_top tsub_le_self
+  have htoReal_le : (P Sᶜ).toReal ≤ (1 - ENNReal.ofReal p).toReal :=
+    ENNReal.toReal_mono hrhs_ne_top ((hmono_compl.trans_eq hprob_compl).trans hsub_enn)
+  have hofReal_le_one : ENNReal.ofReal p ≤ 1 := ENNReal.ofReal_le_one.mpr hp.2
+  rw [ENNReal.toReal_sub_of_le hofReal_le_one ENNReal.one_ne_top, ENNReal.toReal_one,
+    ENNReal.toReal_ofReal hp.1] at htoReal_le
+  exact htoReal_le
 
 /-- Equality-probability specialization of `stochastic_cosine_disturbance_weak_convexity` when
-`P (boundedAmplitudeEvent A C) = ENNReal.ofReal p` with `p ∈ Set.Icc 0 1`. -/
+`P (boundedAmplitudeEvent A C') = ENNReal.ofReal p` with `p ∈ Set.Icc 0 1`. -/
 theorem stochastic_cosine_disturbance_weak_convexity_of_eq {n : ℕ} {Ω₀ : Type*}
     [MeasurableSpace Ω₀] (P : Measure Ω₀) [IsProbabilityMeasure P]
-    {r : EuclideanSpace ℝ (Fin n) → ℝ} {A : ℕ → Ω₀ → ℝ}
-    {ξ : ℕ → EuclideanSpace ℝ (Fin n)} {ψ : ℕ → ℝ} {m mStar ε C p : ℝ}
+    {r : EuclideanSpace ℝ (Fin n) → ℝ}
+    {ξ : ℕ → EuclideanSpace ℝ (Fin n)} {m mStar ε : ℝ}
     {P_k : Measure (EuclideanSpace ℝ (Fin n))} [IsProbabilityMeasure P_k]
     {k : 𝓢(EuclideanSpace ℝ (Fin n), ℝ)}
     (hr_poly : HasPolyBound r) (hr_conv : StrongConvexOn Set.univ m r)
-    (hA : ∀ j : ℕ, Measurable (A j)) (hp : p ∈ Set.Icc (0 : ℝ) 1)
-    (hprob : P (boundedAmplitudeEvent A C) = ENNReal.ofReal p)
     (hε : 0 < ε) (hξ : ∀ j : ℕ, ε ≤ ‖ξ j‖)
     (hk : HasMeasureDensity P_k volume k) (hmStar : mStar < m) :
     ∃ σStar : ℝ → ℝ,
       (∀ C' : ℝ, 0 < σStar C') ∧
-      MeasurableSet (boundedAmplitudeEvent A C) ∧
-      (∀ ω ∈ boundedAmplitudeEvent A C,
-        (∀ σ > σStar C,
+      (∀ (A : ℕ → Ω₀ → ℝ) (ψ : ℕ → ℝ), (∀ j : ℕ, Measurable (A j)) → ∀ (C' p : ℝ),
+        p ∈ Set.Icc (0 : ℝ) 1 →
+        P (boundedAmplitudeEvent A C') = ENNReal.ofReal p →
+        MeasurableSet (boundedAmplitudeEvent A C') ∧
+        (∀ ω ∈ boundedAmplitudeEvent A C',
+          (∀ σ > σStar C',
+            (∀ θ, Integrable (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x)
+              (scaledTranslatedMeasure P_k θ σ)) ∧
+            StrongConvexOn Set.univ mStar
+              (stochasticRelaxation (fun θ ↦ scaledTranslatedMeasure P_k θ σ)
+                (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x))) ∧
+          IsStronglyWeaklyConvex mStar P_k
+            (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x)) ∧
+        ENNReal.ofReal p ≤ P {ω : Ω₀ | ∀ σ > σStar C',
           (∀ θ, Integrable (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x)
             (scaledTranslatedMeasure P_k θ σ)) ∧
           StrongConvexOn Set.univ mStar
             (stochasticRelaxation (fun θ ↦ scaledTranslatedMeasure P_k θ σ)
-              (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x))) ∧
-        IsStronglyWeaklyConvex mStar P_k
-          (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x)) ∧
-      ENNReal.ofReal p ≤ P {ω : Ω₀ | ∀ σ > σStar C,
-        (∀ θ, Integrable (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x)
-          (scaledTranslatedMeasure P_k θ σ)) ∧
-        StrongConvexOn Set.univ mStar
-          (stochasticRelaxation (fun θ ↦ scaledTranslatedMeasure P_k θ σ)
-            (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x))} ∧
-      (P {ω : Ω₀ | ¬ ∀ σ > σStar C,
-        (∀ θ, Integrable (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x)
-          (scaledTranslatedMeasure P_k θ σ)) ∧
-        StrongConvexOn Set.univ mStar
-          (stochasticRelaxation (fun θ ↦ scaledTranslatedMeasure P_k θ σ)
-            (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x))}).toReal ≤ 1 - p ∧
+              (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x))} ∧
+        (P {ω : Ω₀ | ¬ ∀ σ > σStar C',
+          (∀ θ, Integrable (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x)
+            (scaledTranslatedMeasure P_k θ σ)) ∧
+          StrongConvexOn Set.univ mStar
+            (stochasticRelaxation (fun θ ↦ scaledTranslatedMeasure P_k θ σ)
+              (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ ψ x))}).toReal ≤ 1 - p) ∧
       (∀ d : ℕ, 0 < d →
-        Asymptotics.IsBigO Filter.atTop σStar (fun C' : ℝ ↦ C' ^ ((1 : ℝ) / (d : ℝ)))) :=
-  stochastic_cosine_disturbance_weak_convexity P hr_poly hr_conv hA hp hprob.symm.le
-    hε hξ hk hmStar
+        Asymptotics.IsBigO Filter.atTop σStar (fun C' : ℝ ↦ C' ^ ((1 : ℝ) / (d : ℝ)))) := by
+  obtain ⟨σStar, hpos, hmain, hbigO⟩ :=
+    stochastic_cosine_disturbance_weak_convexity P hr_poly hr_conv hε hξ hk hmStar
+  refine ⟨σStar, hpos, fun A ψ hA C' p hp hprob ↦ ?_, hbigO⟩
+  obtain ⟨hmeas, hpt, hprob_imp⟩ := hmain A ψ hA C'
+  exact ⟨hmeas, hpt, hprob_imp hp hprob.symm.le⟩
 
 end StochasticCosineDisturbance
 
@@ -938,6 +943,15 @@ theorem exists_nontrivial_stochastic_cosine_disturbance_witness :
       P (boundedAmplitudeEvent A 2) = ENNReal.ofReal p ∧
       ∃ σStar : ℝ → ℝ,
         (∀ C' : ℝ, 0 < σStar C') ∧
+        (∀ C' : ℝ, ∀ ω ∈ boundedAmplitudeEvent A C',
+          (∀ σ > σStar C',
+            (∀ θ, Integrable (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ (fun _ ↦ 0) x)
+              (scaledTranslatedMeasure P_k θ σ)) ∧
+            StrongConvexOn Set.univ 1
+              (stochasticRelaxation (fun θ ↦ scaledTranslatedMeasure P_k θ σ)
+                (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ (fun _ ↦ 0) x))) ∧
+          IsStronglyWeaklyConvex 1 P_k
+            (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ (fun _ ↦ 0) x)) ∧
         ENNReal.ofReal p ≤ P {ω | ∀ σ > σStar 2,
           (∀ θ, Integrable (fun x ↦ r x + cosineSeries (fun j ↦ A j ω) ξ (fun _ ↦ 0) x)
             (scaledTranslatedMeasure P_k θ σ)) ∧
@@ -1019,12 +1033,22 @@ theorem exists_nontrivial_stochastic_cosine_disturbance_witness :
     rw [norm_smul, PiLp.norm_single, norm_one, mul_one, Real.norm_eq_abs,
       abs_of_pos (zero_lt_two.trans_le hcoef_ge)]
     exact hcoef_ge
-  obtain ⟨σStar, hpos, _, _, hprob_ge, hcompl_le, hbigO⟩ :=
+  obtain ⟨σStar, hpos, hmain, hbigO⟩ :=
     stochastic_cosine_disturbance_weak_convexity_of_eq P
       (hasPolyBound_norm_sq_euclideanSpace 2) (strongConvexOn_norm_sq_euclideanSpace 2)
-      hA_meas hp_mem hp_eq two_pos hξ_ge (hasMeasureDensity_stdGaussian 2) one_lt_two
-      (ψ := fun _ ↦ 0)
-  exact ⟨p, hp_pos, hp_lt_one, hp_eq, σStar, hpos, hprob_ge, hcompl_le, hbigO⟩
+      two_pos hξ_ge (hasMeasureDensity_stdGaussian 2) one_lt_two
+  obtain ⟨_, _, hprob_ge, hcompl_le⟩ :=
+    hmain A (fun _ ↦ 0) hA_meas 2 p hp_mem hp_eq
+  refine ⟨p, hp_pos, hp_lt_one, hp_eq, σStar, hpos, fun C' ↦ ?_, hprob_ge, hcompl_le, hbigO⟩
+  have hprob0 : P (boundedAmplitudeEvent A C') =
+      ENNReal.ofReal (P (boundedAmplitudeEvent A C')).toReal :=
+    (ENNReal.ofReal_toReal (measure_ne_top P _)).symm
+  have hpC'_mem : (P (boundedAmplitudeEvent A C')).toReal ∈ Set.Icc (0 : ℝ) 1 :=
+    ⟨ENNReal.toReal_nonneg, by
+      simpa only [ENNReal.toReal_one] using
+        ENNReal.toReal_mono ENNReal.one_ne_top
+          ((measure_mono (Set.subset_univ _)).trans_eq measure_univ)⟩
+  exact (hmain A (fun _ ↦ 0) hA_meas C' _ hpC'_mem hprob0).2.1
 
 end IntendedDomainWitnesses
 

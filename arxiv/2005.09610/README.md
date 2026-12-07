@@ -1,8 +1,10 @@
 # Free2Shard: Adaptive-Adversary-Resistant Sharding via Dynamic Self Allocation (`arXiv:2005.09610v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Free2Shard: Adaptive-adversary-resistant sharding via Dynamic Self Allocation* (`arXiv:2005.09610v1`) under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`).
 
-All sound mathematical definitions, information-theoretic limits, baseline bounds (Proposition 3.1), deterministic Blackwell convergence (Theorem 3.2), distributed randomized `F2S-dist` guarantees (Theorem 3.3, `N < K`, minority-honest `γ = 0.1`), and asynchronous rotation bounds are formalized and proved in `Papers/arxiv_2005_09610/`. One compiled claim—Proposition 3.4 (`dynamicSA.tex:272-277`)—is **irreparably false** as stated and is formally **refuted** under standard Lean axioms (`Papers.arxiv_2005_09610.prop_advlatency_refuted`, `Papers.arxiv_2005_09610.prop_advlatency_not_O_log_div_K`); no downstream theorem in the paper depends on Proposition 3.4.
+All sound mathematical definitions, information-theoretic limits, baseline bounds (Proposition 3.1), deterministic Blackwell convergence (Theorem 3.2), distributed randomized `F2S-dist` guarantees (Theorem 3.3, `N < K`, minority-honest `γ = 0.1`), and asynchronous rotation bounds are formalized and proved in `Papers/arxiv_2005_09610/`. One compiled claim—Proposition 3.4 (`dynamicSA.tex:272-277`)—is **irreparably false** as stated and is formally **refuted** under standard Lean axioms (`Papers.arxiv_2005_09610.prop_advlatency_refuted`, `Papers.arxiv_2005_09610.prop_advlatency_not_O_log_div_K`); no downstream theorem in the paper depends on Proposition 3.4 (see [Formalization Notes](#formalization-notes)).
 
 ---
 
@@ -18,19 +20,11 @@ All sound mathematical definitions, information-theoretic limits, baseline bound
 
 ---
 
-## Refuted Key Results
-
-- **Proposition 3.4 (`dynamicSA.tex:272-277`)** (proof in `proofs.tex:220-235`, `arXiv:2005.09610v1`): formally refuted by `Papers.arxiv_2005_09610.prop_advlatency_refuted` (and companions `Papers.arxiv_2005_09610.prop_advlatency_not_O_log_div_K`, `Papers.arxiv_2005_09610.prop_advlatency_refuted_any_subset_adv`, `Papers.arxiv_2005_09610.prop_advlatency_refuted_scoreFn`, and `Papers.arxiv_2005_09610.prop_advlatency_refuted_avg_adv` in `LatencyAdversaryRefutation.lean`), paired with standing-hypothesis non-vacuity witness `Papers.arxiv_2005_09610.latencyAdversary_standing_nonempty`. At round $t = 1 \le \tau$ (0-indexed round `0`), the periodic latency-bounded adversary spreads budget $\beta$ uniformly over $\lfloor K / \log K \rfloor$ shards; under `staticUniformPolicy`, every shard receives honest fraction at least $\frac{\gamma}{\gamma + 2\beta \log K} = \Theta(1 / \log K)$, which strictly exceeds $C \frac{\log K}{K}$ for every $C > 0$ and all sufficiently large $K$ (see [Formalization Notes](#formalization-notes) below).
-
-Downstream dependents of refuted Proposition 3.4: None (every other compiled theorem and proposition in `arXiv:2005.09610v1` is independent of Proposition 3.4 and is proved in `Papers/arxiv_2005_09610/`).
-
----
-
 ## Formalization Notes
 
 This section documents verified mathematical discrepancies and typographical slips in the compiled LaTeX source of `arXiv:2005.09610v1` (*Free2Shard: Adaptive-adversary-resistant sharding via Dynamic Self Allocation*, Ranvir Rana, Sreeram Kannan, David Tse, and Pramod Viswanath), together with formal Lean 4 counterexamples, disproofs, and repaired statements in `Papers.arxiv_2005_09610` (all proved under standard Lean axioms).
 
-### 1. Refuted Claim: Proposition 3.4 (`dynamicSA.tex:272-277`, `proofs.tex:220-235`)
+### 1. Proposition 3.4 (`dynamicSA.tex:272-277`, `proofs.tex:220-235`)
 
 - **Compiled statement**: Consider a periodic adversary with period length $\tau = \frac{\log K}{\log \log K}$ that in each round $t \in \{1, \dots, \tau\}$ allocates its power $\beta$ uniformly over the $K (\frac{1}{\log K})^t$ worst-performing shards. Proposition 3.4 asserts that for *any* honest policy, the worst-case shard's honest node fraction is less than $O\left(\frac{\log K}{K}\right)$ for all rounds $t \le \tau$.
 - **Why it does not hold**: At round $t = 1 \le \tau$ (0-indexed round `0` in Lean), the adversary spreads its entire budget $\beta$ across $m = \lfloor K / \log K \rfloor$ shards, so each targeted shard receives adversarial power at most $\beta / \lfloor K / \log K \rfloor \le \frac{2\beta \log K}{K}$ (and untargeted shards receive $0$). Under the static uniform honest policy (`staticUniformPolicy`, $\gamma_i = \gamma / K$), *every* shard achieves honest fraction
@@ -41,11 +35,11 @@ This section documents verified mathematical discrepancies and typographical sli
   - `proofs.tex:230, 232` claims $\frac{K}{2 \log K} \le \frac{K}{(\log K)^2}$ for $K > e^2$. In fact, for $K > e^2$ we have $\log K > 2$, so $(\log K)^2 > 2 \log K$ and the inequality reverses: $\frac{K}{(\log K)^2} < \frac{K}{2 \log K}$.
 - **Formal Lean 4 verification (`LatencyAdversaryRefutation.lean`)**:
   - `Papers.arxiv_2005_09610.prop_advlatency_refuted`: for all standing parameters $0 < \gamma, \beta$ with $\gamma + \beta = 1$, every $C > 0$, and every $K_0$, there exists $K \ge K_0$ with $1 \le \tau = \max(1, \lfloor \log K / \log \log K \rfloor)$ where `staticUniformPolicy` beats $C \frac{\log K}{K}$ at round `1` (both time-averaged and instantaneous worst shard) against `latencyBoundedAdv`.
-  - `Papers.arxiv_2005_09610.prop_advlatency_refuted_any_subset_adv`, `prop_advlatency_refuted_scoreFn`, and `prop_advlatency_refuted_avg_adv`: extend the refutation uniformly across arbitrary tie-breaking / scoring rules and cumulative-average scoring.
+  - `Papers.arxiv_2005_09610.prop_advlatency_refuted_any_subset_adv`, `Papers.arxiv_2005_09610.prop_advlatency_refuted_scoreFn`, and `Papers.arxiv_2005_09610.prop_advlatency_refuted_avg_adv`: extend the refutation uniformly across arbitrary tie-breaking / scoring rules and cumulative-average scoring.
   - `Papers.arxiv_2005_09610.prop_advlatency_not_O_log_div_K`: explicit negation of the universal $O(\log K / K)$ bound over all honest policies and rounds $1 \le t \le \tau$.
   - `Papers.arxiv_2005_09610.erratum_proofs_log_sq_ineq_lt` and `erratum_proofs_log_sq_ineq_false`: formal proof that $K / (\log K)^2 < K / (2 \log K)$ for all $K > e^2$.
   - `Papers.arxiv_2005_09610.latencyAdversary_standing_nonempty`: standing-hypothesis non-vacuity witness at $(K = 16, \gamma = 1/2, \beta = 1/2, \tau = 2)$.
-- **Downstream impact**: None. No other theorem, proposition, or corollary in `arXiv:2005.09610v1` depends on Proposition 3.4.
+- **Downstream impact**: None. Every other compiled theorem, proposition, and corollary in `arXiv:2005.09610v1` is independent of Proposition 3.4 and is proved in `Papers/arxiv_2005_09610/`.
 
 ### 2. Repairable Discrepancies and Typos (Statements Proved via Repaired Bounds)
 

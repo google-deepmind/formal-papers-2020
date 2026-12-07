@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Surendra Nepal, Robert Meyer, Nils Hendrik
    Kröger, Toyohiko Aiki, Adrian Muntean, Yosief Wondmagegne, Ulrich Giese, "A moving boundary
    approach of capturing diffusants penetration into rubber: FEM approximation and comparison
-   with laboratory measurements", arXiv:2012.07591, https://arxiv.org/abs/2012.07591. Original
+   with laboratory measurements", arXiv:2012.07591v1, https://arxiv.org/abs/2012.07591. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,15 +28,18 @@ Formalization of the variational (weak) formulation of the Landau fixed-domain p
    into `TauCeti.IsInH1Interval 0 1`, together with real integration by parts
    `integral_secondDeriv_mul_add_deriv_mul` on `C²([0, 1]) × H¹(0, 1)` derived directly from
    `TauCeti.integral_deriv_mul_star_add_mul_deriv_star`.
-2. **Weak formulation**: `SolvesWeakLandauModel` capturing the integral equation over `(0, 1)` for
-   all test functions `φ ∈ H¹(0, 1)` incorporating the Robin boundary term at `y = 0` and the
-   Stefan boundary term at `y = 1`.
+2. **Weak formulation (Eq. (24)–(26), `template.tex:398-406`)**: `SolvesWeakLandauModel`
+   capturing the variational equation Eq. (25) (`template.tex:403-405`) over `(0, 1)` for all
+   test functions `φ ∈ H¹(0, 1)` incorporating the Robin boundary term at `y = 0` and the Stefan
+   boundary term at `y = 1`, together with the interface ODE Eq. (26) (`template.tex:406`) and
+   initial conditions Eq. (22)–(23) (`template.tex:389-391`).
 3. **Strong-weak equivalence**: `solvesWeakLandauModel_iff_solvesLandauModel` proving that for
    `C^{1,2}` solutions with `C²([0, 1])` spatial slices and continuous time derivatives, the
-   classical Landau PDE system holds if and only if the `H¹(0, 1)` weak formulation holds,
-   using `TauCeti.eq_zero_on_Ioo_of_integral_mul_star_h1Zero` (Du Bois–Reymond lemma) in the
-   interior and `TauCeti.leftAffineTest` / `TauCeti.rightAffineTest` for the Robin and Stefan
-   boundary conditions.
+   classical Landau PDE system Eq. (18)–(23) (`template.tex:371-391`) holds if and only if the
+   `H¹(0, 1)` weak formulation Eq. (25)–(26) holds, using
+   `TauCeti.eq_zero_on_Ioo_of_integral_mul_star_h1Zero` (Du Bois–Reymond lemma) in the interior
+   and `TauCeti.leftAffineTest` / `TauCeti.rightAffineTest` for the Robin and Stefan boundary
+   conditions.
 
 ## Main declarations
 - `Papers.arxiv_2012_07591.IsRealH1UnitInterval`
@@ -46,7 +49,7 @@ Formalization of the variational (weak) formulation of the Landau fixed-domain p
 - `Papers.arxiv_2012_07591.solvesWeakLandauModel_iff_solvesLandauModel`
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -63,13 +66,13 @@ def IsRealH1UnitInterval (φ : ℝ → ℝ) : Prop :=
 
 /-- Definitional expansion of `IsRealH1UnitInterval`. -/
 theorem isRealH1UnitInterval_def (φ : ℝ → ℝ) :
-    IsRealH1UnitInterval φ = TauCeti.IsInH1Interval 0 1 (fun y ↦ (φ y : ℂ)) :=
+    IsRealH1UnitInterval φ = TauCeti.IsInH1Interval 0 1 (fun y ↦ (φ y : ℂ)) := by
   rfl
 
 @[simp, grind =]
 theorem isRealH1UnitInterval_iff {φ : ℝ → ℝ} :
-    IsRealH1UnitInterval φ ↔ TauCeti.IsInH1Interval 0 1 (fun y ↦ (φ y : ℂ)) :=
-  Iff.rfl
+    IsRealH1UnitInterval φ ↔ TauCeti.IsInH1Interval 0 1 (fun y ↦ (φ y : ℂ)) := by
+  exact Iff.rfl
 
 private lemma deriv_ofReal_comp (φ : ℝ → ℝ) (y : ℝ) :
     deriv (fun t : ℝ ↦ ((φ t : ℝ) : ℂ)) y = ((deriv φ y : ℝ) : ℂ) := by
@@ -129,12 +132,17 @@ theorem integral_secondDeriv_mul_add_deriv_mul {f φ : ℝ → ℝ}
 
 /-! ### Weak Formulation Predicate -/
 
-/-- Weak formulation predicate for the Landau fixed-domain problem on `(0, 1)`:
-for every `τ ∈ (0, T*)` and every test function `φ ∈ H¹(0, 1)`,
+/-- Weak formulation predicate for the Landau fixed-domain problem on `(0, 1)`
+(Eq. (25)–(26), `template.tex:403-406`): for every `τ ∈ (0, T*)` and every test function
+`φ ∈ H¹(0, 1)`,
 `∫₀¹ ∂_τ w(τ, y) φ(y) dy - ∫₀¹ y (h'(τ)/h(τ)) ∂_y w(τ, y) φ(y) dy
   + h(τ)⁻² ∫₀¹ ∂_y w(τ, y) φ'(y) dy
-  - (Bi / h(τ)) (bDim(τ) - H w(τ, 0)) φ(0) + (h'(τ)/h(τ)) w(τ, 1) φ(1) = 0`,
-coupled with the interface ODE `h'(τ) = A₀ (w(τ, 1) - σDim(h(τ)))` and initial data. -/
+  - (Bi / h(τ)) (bDim(τ) - H w(τ, 0)) φ(0) + (h'(τ)/h(τ)) w(τ, 1) φ(1) = 0` (Eq. (25)),
+coupled with the interface ODE `h'(τ) = A₀ (w(τ, 1) - σDim(h(τ)))` (Eq. (26)) and initial
+data Eq. (22)–(23) (`template.tex:389-391`). Includes `ContinuousOn (uncurry w)
+(closedFixedDomain Tstar)`, classical time-differentiability on `(0, 1)`, and
+`ContinuousOn (fun y ↦ ∂_τ w(τ, y)) [0, 1]` so boundary traces are well-posed and the
+time-derivative integral in Eq. (25) is `IntervalIntegrable` (never totalized to `0`). -/
 def SolvesWeakLandauModel (Bi A₀ H h₀ Tstar : ℝ) (bDim σDim w₀ : ℝ → ℝ)
     (w : ℝ → ℝ → ℝ) (h : ℝ → ℝ) : Prop :=
   0 < h 0 ∧
@@ -144,6 +152,7 @@ def SolvesWeakLandauModel (Bi A₀ H h₀ Tstar : ℝ) (bDim σDim w₀ : ℝ �
   ContinuousOn (Function.uncurry w) (closedFixedDomain Tstar) ∧
   (∀ τ ∈ Set.Ioo 0 Tstar,
     IsRealH1UnitInterval (w τ) ∧
+    (∀ y ∈ Set.Ioo 0 1, DifferentiableAt ℝ (fun τ' ↦ w τ' y) τ) ∧
     ContinuousOn (fun y ↦ deriv (fun τ' ↦ w τ' y) τ) (Set.Icc 0 1)) ∧
   (∀ τ ∈ Set.Ioo 0 Tstar, ∀ φ : ℝ → ℝ, IsRealH1UnitInterval φ →
     (∫ y in (0 : ℝ)..1, deriv (fun τ' ↦ w τ' y) τ * φ y) -
@@ -167,6 +176,7 @@ theorem solvesWeakLandauModel_def (Bi A₀ H h₀ Tstar : ℝ) (bDim σDim w₀ 
       ContinuousOn (Function.uncurry w) (closedFixedDomain Tstar) ∧
       (∀ τ ∈ Set.Ioo 0 Tstar,
         IsRealH1UnitInterval (w τ) ∧
+        (∀ y ∈ Set.Ioo 0 1, DifferentiableAt ℝ (fun τ' ↦ w τ' y) τ) ∧
         ContinuousOn (fun y ↦ deriv (fun τ' ↦ w τ' y) τ) (Set.Icc 0 1)) ∧
       (∀ τ ∈ Set.Ioo 0 Tstar, ∀ φ : ℝ → ℝ, IsRealH1UnitInterval φ →
         (∫ y in (0 : ℝ)..1, deriv (fun τ' ↦ w τ' y) τ * φ y) -
@@ -179,7 +189,7 @@ theorem solvesWeakLandauModel_def (Bi A₀ H h₀ Tstar : ℝ) (bDim σDim w₀ 
       (∀ τ ∈ Set.Ioo 0 Tstar,
         deriv h τ = A₀ * (w τ 1 - σDim (h τ))) ∧
       (∀ y ∈ Set.Icc 0 1, w 0 y = w₀ y) ∧
-      h 0 = h₀) :=
+      h 0 = h₀) := by
   rfl
 
 /-! ### Private Helpers for Strong-Weak Equivalence -/
@@ -285,8 +295,9 @@ private lemma eq_zero_on_Ioo_of_real_integral {R : ℝ → ℝ} (hRCont : Contin
   exact Complex.ofReal_injective
     (TauCeti.eq_zero_on_Ioo_of_integral_mul_star_h1Zero hCR horth hy)
 
-/-- **Master Green identity** on `(0, 1)` for a `C²([0, 1])` spatial slice `u` with continuous
-time derivative `ut` against any `H¹(0, 1)` test function `φ`. -/
+/-- **Master Green identity** on `(0, 1)` connecting Eq. (24) and Eq. (25)
+(`template.tex:398-405`) for a `C²([0, 1])` spatial slice `u` with continuous time derivative `ut`
+against any `H¹(0, 1)` test function `φ`. -/
 private lemma integral_landauResidual_mul_eq {Bi bτ H hτ dhτ : ℝ}
     {u ut φ : ℝ → ℝ} (huC2 : ContDiffOn ℝ 2 u (Set.Icc 0 1))
     (hutCont : ContinuousOn ut (Set.Icc 0 1)) (hφ : IsRealH1UnitInterval φ) :
@@ -447,8 +458,12 @@ theorem solvesWeakLandauModel_iff_solvesLandauModel
       rw [halg, mul_zero, sub_eq_zero] at hMul
       exact hMul.symm
   · rintro ⟨h0pos, hLpos, hLcont, hLdiff, hwReg, hPDE, hBC0, hBC1, hODE, hInitW, hInitH⟩
+    rw [isFixedDomainRegular_def] at hwReg
     refine ⟨h0pos, hLpos, hLcont, hLdiff, hwReg.1,
-      fun τ hτ ↦ ⟨isRealH1UnitInterval_of_contDiffOn2 (hSmooth τ hτ).1, (hSmooth τ hτ).2⟩,
+      fun τ hτ ↦ ⟨isRealH1UnitInterval_of_contDiffOn2 (hSmooth τ hτ).1,
+        fun y hy ↦ ((hwReg.2.2 τ hτ y hy).1.comp (f := fun τ' : ℝ ↦ (τ', y)) τ
+          ((differentiableAt_id).prodMk (differentiableAt_const y))),
+        (hSmooth τ hτ).2⟩,
       ?_, hODE, hInitW, hInitH⟩
     intro τ hτ φ hφ
     obtain ⟨hwC2, hutCont⟩ := hSmooth τ hτ
@@ -461,7 +476,7 @@ theorem solvesWeakLandauModel_iff_solvesLandauModel
       refine (integral_congr_Ioo (g := fun _ ↦ 0) fun y hy ↦ ?_).trans
         intervalIntegral.integral_zero
       rw [derivWithin_eq_deriv_on_Ioo (derivWithin (w τ) (Set.Icc 0 1)) hy,
-        hPDE τ y ⟨hτ, hy⟩, zero_mul]
+        hPDE τ y (mem_fixedDomain_iff.mpr ⟨hτ, hy⟩), zero_mul]
     have hB0 : (1 / h τ) * Bi * (bDim τ - H * w τ 0) +
         (1 / h τ ^ 2) * derivWithin (w τ) (Set.Icc 0 1) 0 = 0 := by
       have hb := congrArg (fun x ↦ (1 / h τ) * x) (hBC0 τ hτ)

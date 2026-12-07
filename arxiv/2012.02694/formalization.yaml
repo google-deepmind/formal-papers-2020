@@ -22,6 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2012.02694"
     source_category: "arxiv"
     arxiv: "2012.02694"
+    arxiv_version: "v1"
     doi: "10.2140/pjm.2021.314.233"
 
 related_formalizations:

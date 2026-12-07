@@ -1,8 +1,8 @@
 module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Rui Xiong, "Schur Polynomials through Lindström Gessel Viennot Lemma", arXiv:2003.09215 (v1),
-https://arxiv.org/abs/2003.09215v1. Original paper copyright (c) 2020 Rui Xiong, licensed under
+Rui Xiong, "Schur Polynomials through Lindström Gessel Viennot Lemma", arXiv:2003.09215 (v2),
+https://arxiv.org/abs/2003.09215v2. Original paper copyright (c) 2020 Rui Xiong, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
 and proofs translated and formalized in Lean 4; no endorsement by the original author is
@@ -18,11 +18,11 @@ import Mathlib.Algebra.MvPolynomial.Eval
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Complete
 
 /-!
-# Concrete Counterexamples for Source Discrepancies (`arXiv:2003.09215v1`)
+# Concrete Counterexamples for Source Discrepancies (`arXiv:2003.09215v2`)
 
 Machine-checked counterexamples on genuine carriers for each mathematical discrepancy in the
 compiled source `SchurPolynomialsThroughLGVLemma.tex`
-(`arXiv:2003.09215v1`), documented in `README.md#formalization-notes`.
+(`arXiv:2003.09215v2`), documented in `README.md#formalization-notes`.
 
 ## Main declarations
 

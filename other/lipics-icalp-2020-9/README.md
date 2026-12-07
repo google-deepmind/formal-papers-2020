@@ -1,5 +1,7 @@
 # The Power of Many Samples in Query Complexity (`lipics-icalp-2020-9`)
 
+> This formalization is of the published version of the paper (DOI `10.4230/LIPIcs.ICALP.2020.9`) — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then, e.g. in a subsequent revision or extended publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *The Power of Many Samples in Query Complexity* (LIPIcs ICALP 2020),
 establishing the equivalence between correlated-samples query complexity `Corr(f)`, selection query
 complexity `Sel(f)`, and randomized query complexity `R(f)`, the distribution-specific separation

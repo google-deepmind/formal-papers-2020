@@ -6,7 +6,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jie Peng, Weiyu Li, Qing Ling,
    "Byzantine-Robust Decentralized Stochastic Optimization over Static and Time-Varying
-   Networks", arXiv:2005.06276, https://arxiv.org/abs/2005.06276. Original paper copyright
+   Networks", arXiv:2005.06276v2, https://arxiv.org/abs/2005.06276. Original paper copyright
    (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -34,7 +34,7 @@ import Mathlib.Topology.Order.LiminfLimsup
 # Step-Size Recurrence, Stochastic Disintegration, and Edge-Frequency Limits
 
 Reusable analytic and probabilistic machinery for the convergence theorems of Peng, Li, and Ling
-(`arXiv:2005.06276`), proved under standard Lean axioms.
+(`arXiv:2005.06276v2`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -55,7 +55,7 @@ Reusable analytic and probabilistic machinery for the convergence theorems of Pe
 
 ## Source correspondence
 
-From `desto-journal-submitted-revised-1013-black.tex` (`arXiv:2005.06276`, updated 2020-12-17):
+From `desto-journal-submitted-revised-1013-black.tex` (`arXiv:2005.06276v2`, updated 2020-12-17):
 
 * Section 2.2 (Remark 1 (i)–(iii) and Assumption 2): edge appearance frequency limits for random,
   periodic, quasi-periodic, and empirically convergent graph sequences.

@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Baruch Meerson, Pavel Sasorov, "Persistent
-   fluctuations of the swarm size of Brownian bees", arXiv:2012.12096 (v1),
-   https://arxiv.org/abs/2012.12096v1, DOI: https://doi.org/10.1103/PhysRevE.103.032140. Original
+   fluctuations of the swarm size of Brownian bees", arXiv:2012.12096 (v3),
+   https://arxiv.org/abs/2012.12096v3, DOI: https://doi.org/10.1103/PhysRevE.103.032140. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -12,44 +12,44 @@ module
 -/
 
 public import Papers.arxiv_2012_12096.Defs
-public import PaperLib.Analysis.HarmonicAnalysis.CliffordAnalysis.BallGaussGreen
-public import PaperLib.Analysis.ParabolicEllipticSchauder.NeumannSpaces
+import PaperLib.Analysis.HarmonicAnalysis.CliffordAnalysis.BallGaussGreen
+import PaperLib.Analysis.ParabolicEllipticSchauder.NeumannSpaces
 
 /-!
 # Governing OFM Equations, Cole--Hopf Equivalence, and Green's Identity Reduction
 
-Formalization of Section II (, Eqs. `\ref{conservq}`--`\ref{conslawlambdad}`)
+Formalization of Section II (Eqs. (12)--(37))
 of Baruch Meerson and Pavel Sasorov, *Persistent fluctuations of the swarm size of Brownian bees*
-(`arXiv:2012.12096v1`, Phys. Rev. E 103, 032140, 2021).
+(`arXiv:2012.12096v3`, Phys. Rev. E 103, 032140, 2021).
 
 ## Main results
 
 * `timeDepAction_integrand_eq`, `integral_timeDepAction_spatial_eq`,
   `integral_timeDepAction_spatial_eq_of_solution`: Elimination of the spatial divergence term in
   $p \partial_t q - \mathcal{H}_0(q, p)$ on $|\mathbf{x}| < L(t)$ under absorbing boundary
-  conditions $p(|\mathbf{x}| = L(t)) = 0$ (Eqs. `\ref{actionmostgeneral}` $\to$
-  `\ref{actionnonstat}`).
+  conditions $p(|\mathbf{x}| = L(t)) = 0$ (Eqs. (21) $\to$
+  (22)).
 * `coleHopfP_invColeHopfP`, `invColeHopfP_coleHopfP`, `coleHopfQ_invColeHopfQ`,
   `invColeHopfQ_coleHopfQ`, `invColeHopfQ_eq_q`: Exact algebraic inversion formulas for the
   Cole--Hopf canonical transformation $P = e^p - 1$, $Q = q e^{-p}$.
 * `coleHopfP_eqP2_iff_eqp1`, `coleHopfQ_eqQ2_eq_eqq1`,
   `isStationaryOFMSolution_iff_isStationaryColeHopfSolution`: Exact equivalence between the
-  stationary physical OFM PDE system (`\ref{eqq1}`--`\ref{eqp1}`) and the Cole--Hopf system
-  (`\ref{eqQ2}`--`\ref{eqP2}`).
+  stationary physical OFM PDE system (Eqs. (23)--(24)) and the Cole--Hopf system
+  (Eqs. (27)--(28)).
 * `rateActionOriginal_eq_rateActionColeHopf`, `rateActionColeHopf_eq_lam_mul_integral`,
   `rateActionColeHopf_eq_lam`, `lam_nonneg_of_isStationaryColeHopfSolution`: Equivalence of the
-  rate functionals (Eqs. `\ref{action}`, `\ref{snewvar}`), Green's first identity reduction
+  rate functionals (Eqs. (26), (31)), Green's first identity reduction
   $R_d(\ell) = \lambda \int_{|\mathbf{x}|<\ell} Q(P+1)\,d\mathbf{x} = \lambda$ (Eqs.
-  `\ref{actionrate}`, `\ref{action3}`), and nonnegativity $\lambda \ge 0$.
+  (32), (33)), and nonnegativity $\lambda \ge 0$.
 * `radial_conservation_law`: Radial energy--momentum conservation law
-  $[Q'P' + Q(P+1)(P+\lambda)]' + \frac{2(d-1)}{r} Q'P' = 0$ (Eq. `\ref{conslawlambdad}`).
+  $[Q'P' + Q(P+1)(P+\lambda)]' + \frac{2(d-1)}{r} Q'P' = 0$ (Eq. (37)).
 * `exists_stationaryColeHopfSolution_unperturbed`: Joint non-vacuity witness in $d = 1$ at
   $\lambda = 0$, $\ell = \pi / 2$.
 
 ## Source correspondence
 
 * `BrownianBees_revision_3.tex`, Sec. II,
-  Eqs. (`\ref{conservq}`)--(`\ref{conslawlambdad}`).
+  Eqs. (12)--(37).
 
 ## Formalization Notes
 
@@ -170,16 +170,55 @@ private lemma integral_fderivDivergence_smul_ball_eq_zero {d : ℕ} (hd : 1 ≤ 
   refine setIntegral_eq_zero_of_forall_eq_zero fun y hy ↦ ?_
   simp [hbd y hy]
 
+private lemma gradient_eq_of_eventuallyEq {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [CompleteSpace E] {f g : E → ℝ} {x : E}
+    (h : f =ᶠ[𝓝 x] g) : gradient f x = gradient g x := by
+  change (InnerProductSpace.toDual ℝ E).symm (fderiv ℝ f x) =
+    (InnerProductSpace.toDual ℝ E).symm (fderiv ℝ g x)
+  rw [h.fderiv_eq]
+
+private lemma gradient_eventuallyEq_of_eventuallyEq {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [CompleteSpace E] {f g : E → ℝ} {x : E}
+    (h : f =ᶠ[𝓝 x] g) : gradient f =ᶠ[𝓝 x] gradient g := by
+  rcases _root_.eventually_nhds_iff.mp h with ⟨U, hU_eq, hU_open, hxU⟩
+  refine eventually_of_mem (hU_open.mem_nhds hxU) fun y hy ↦ ?_
+  exact gradient_eq_of_eventuallyEq (eventually_of_mem (hU_open.mem_nhds hy) hU_eq)
+
+private lemma fderivDivergence_eq_of_eventuallyEq {d : ℕ}
+    {F G : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)}
+    {x : EuclideanSpace ℝ (Fin d)} (h : F =ᶠ[𝓝 x] G) :
+    fderivDivergence F x = fderivDivergence G x := by
+  simp only [fderivDivergence_apply]
+  refine Finset.sum_congr rfl fun j _ ↦ ?_
+  have hj : (fun y ↦ F y j) =ᶠ[𝓝 x] (fun y ↦ G y j) := h.mono fun y hy ↦ by dsimp only; rw [hy]
+  rw [hj.fderiv_eq]
+
+private lemma laplacianWithin_univ_eq_of_eventuallyEq {d : ℕ}
+    {f g : EuclideanSpace ℝ (Fin d) → ℝ} {x : EuclideanSpace ℝ (Fin d)}
+    (h : f =ᶠ[𝓝 x] g) :
+    laplacianWithin f Set.univ x = laplacianWithin g Set.univ x := by
+  rw [laplacianWithin_univ, laplacianWithin_univ]
+  exact (laplacian_congr_nhds h).self_of_nhds
+
+private lemma exists_global_contDiff_of_contDiffAt {d : ℕ}
+    {f : EuclideanSpace ℝ (Fin d) → ℝ} {x : EuclideanSpace ℝ (Fin d)}
+    (hf : ContDiffAt ℝ 2 f x) :
+    ∃ g : EuclideanSpace ℝ (Fin d) → ℝ, ContDiff ℝ 2 g ∧ g =ᶠ[𝓝 x] f := by
+  obtain ⟨U, hxU, hU⟩ := hf.contDiffOn (m := 2) le_rfl (by simp)
+  obtain ⟨V, hVx, hV_open, hxV⟩ := _root_.mem_nhds_iff.mp hxU
+  obtain ⟨g, hg_cd, -, -, W, hW_open, hxW, -, hgf⟩ :=
+    PaperLib.MeasureTheory.exists_contDiff_eqOn_nhds_of_isCompact (k := 2)
+      isCompact_singleton hV_open (Set.singleton_subset_iff.mpr hxV) (hU.mono hVx)
+  exact ⟨g, hg_cd, eventually_of_mem (hW_open.mem_nhds (hxW rfl)) hgf⟩
+
 end Helpers
 
-/-! ### Time-Dependent Action Reduction (Eqs. `\ref{actionmostgeneral}` $\to$ `\ref{actionnonstat}`)
+/-! ### Time-Dependent Action Reduction (Eqs. (21) $\to$ (22))
 -/
 
 section TimeDependentAction
 
-/-- Pointwise divergence identity rewriting the time-dependent action integrand
-$p \partial_t q - \mathcal{H}_0(q, p)$ along solutions of Eq. (`\ref{q1}`). -/
-theorem timeDepAction_integrand_eq {d : ℕ}
+private lemma timeDepAction_integrand_eq_global {d : ℕ}
     {q p : ℝ → EuclideanSpace ℝ (Fin d) → ℝ} {t : ℝ} {x : EuclideanSpace ℝ (Fin d)}
     (hqt : ContDiff ℝ 2 (q t)) (hpt : ContDiff ℝ 2 (p t))
     (heq : deriv (fun s ↦ q s x) t =
@@ -200,10 +239,57 @@ theorem timeDepAction_integrand_eq {d : ℕ}
     real_inner_self_eq_norm_sq]
   ring
 
-/-- Spatial reduction of the time-dependent action integrand (Eqs. `\ref{actionmostgeneral}`
-$\to$ `\ref{actionnonstat}`): on $B(0, L(t))$ with $p(|\mathbf{x}| = L(t)) = 0$, the divergence
-term integrates to zero by the ball Gauss--Green theorem. -/
-theorem integral_timeDepAction_spatial_eq {d : ℕ} (hd : 1 ≤ d)
+/-- Pointwise divergence identity rewriting the time-dependent action integrand
+$p \partial_t q - \mathcal{H}_0(q, p)$ along solutions of Eq. (14). -/
+theorem timeDepAction_integrand_eq {d : ℕ}
+    {q p : ℝ → EuclideanSpace ℝ (Fin d) → ℝ} {t : ℝ} {x : EuclideanSpace ℝ (Fin d)}
+    (hqt : ContDiffAt ℝ 2 (q t) x) (hpt : ContDiffAt ℝ 2 (p t) x)
+    (heq : deriv (fun s ↦ q s x) t =
+      q t x * Real.exp (p t x) +
+        fderivDivergence (fun y ↦ gradient (q t) y - (2 * q t y) • gradient (p t) y) x) :
+    p t x * deriv (fun s ↦ q s x) t - unconstrainedHamiltonianDensity (q t) (p t) x =
+      (q t x * (p t x * Real.exp (p t x) - Real.exp (p t x) + 1) +
+        q t x * ‖gradient (p t) x‖ ^ 2) +
+        fderivDivergence
+          (fun y ↦ p t y • (gradient (q t) y - (2 * q t y) • gradient (p t) y)) x := by
+  obtain ⟨qt', hqt'_cd, hqt'_eq⟩ := exists_global_contDiff_of_contDiffAt hqt
+  obtain ⟨pt', hpt'_cd, hpt'_eq⟩ := exists_global_contDiff_of_contDiffAt hpt
+  have hgq : gradient qt' =ᶠ[𝓝 x] gradient (q t) := gradient_eventuallyEq_of_eventuallyEq hqt'_eq
+  have hgp : gradient pt' =ᶠ[𝓝 x] gradient (p t) := gradient_eventuallyEq_of_eventuallyEq hpt'_eq
+  have hflux : (fun y ↦ gradient qt' y - (2 * qt' y) • gradient pt' y) =ᶠ[𝓝 x]
+      fun y ↦ gradient (q t) y - (2 * q t y) • gradient (p t) y :=
+    (hgq.and (hqt'_eq.and hgp)).mono fun y ⟨hqy, hqvy, hpy⟩ ↦ by
+      dsimp only; rw [hqy, hqvy, hpy]
+  have hsflux : (fun y ↦ pt' y • (gradient qt' y - (2 * qt' y) • gradient pt' y)) =ᶠ[𝓝 x]
+      fun y ↦ p t y • (gradient (q t) y - (2 * q t y) • gradient (p t) y) :=
+    (hpt'_eq.and hflux).mono fun y ⟨hpy, hfy⟩ ↦ by
+      dsimp only at hfy ⊢; rw [hpy, hfy]
+  have heq' : deriv (fun s ↦ (Function.update q t qt') s x) t =
+      qt' x * Real.exp (pt' x) +
+        fderivDivergence (fun y ↦ gradient qt' y - (2 * qt' y) • gradient pt' y) x := by
+    have hfun : (fun s ↦ Function.update q t qt' s x) = fun s ↦ q s x := by
+      funext s
+      by_cases hs : s = t
+      · subst hs; simp [hqt'_eq.self_of_nhds]
+      · simp [Function.update_of_ne hs]
+    rw [hfun, heq, hqt'_eq.self_of_nhds, hpt'_eq.self_of_nhds,
+      fderivDivergence_eq_of_eventuallyEq hflux]
+  have hid := timeDepAction_integrand_eq_global (q := Function.update q t qt')
+    (p := Function.update p t pt') (t := t) (x := x)
+    (by simpa using hqt'_cd) (by simpa using hpt'_cd) (by simpa using heq')
+  simp only [Function.update_self] at hid
+  have hdrv : deriv (fun s ↦ Function.update q t qt' s x) t = deriv (fun s ↦ q s x) t := by
+    congr 1; funext s
+    by_cases hs : s = t
+    · subst hs; simp [hqt'_eq.self_of_nhds]
+    · simp [Function.update_of_ne hs]
+  rw [hdrv, unconstrainedHamiltonianDensity_def] at hid
+  rw [unconstrainedHamiltonianDensity_def]
+  rw [hqt'_eq.self_of_nhds, hpt'_eq.self_of_nhds, hgq.self_of_nhds, hgp.self_of_nhds,
+    fderivDivergence_eq_of_eventuallyEq hsflux] at hid
+  exact hid
+
+private lemma integral_timeDepAction_spatial_eq_global {d : ℕ} (hd : 1 ≤ d)
     {q p : ℝ → EuclideanSpace ℝ (Fin d) → ℝ} {L : ℝ → ℝ} {t : ℝ}
     (hL : 0 < L t) (hqt : ContDiff ℝ 2 (q t)) (hpt : ContDiff ℝ 2 (p t))
     (heq : ∀ x ∈ ball (0 : EuclideanSpace ℝ (Fin d)) (L t),
@@ -239,23 +325,109 @@ theorem integral_timeDepAction_spatial_eq {d : ℕ} (hd : 1 ≤ d)
         (p t x * deriv (fun s ↦ q s x) t - unconstrainedHamiltonianDensity (q t) (p t) x)) =
       ∫ x in B, (mainTerm x + fderivDivergence (fun y ↦ p t y • flux y) x) :=
     setIntegral_congr_fun measurableSet_ball fun x hx ↦
-      timeDepAction_integrand_eq hqt hpt (heq x hx)
+      timeDepAction_integrand_eq hqt.contDiffAt hpt.contDiffAt (heq x hx)
   rw [hcongr, integral_add hint_main hint_div,
     integral_fderivDivergence_smul_ball_eq_zero hd hL hp1 hflux1 hbd, add_zero]
 
-/-- Spatial action reduction evaluated directly on a $C^2$ `IsTimeDepOFMSolution` at time
-$t \in [0, T]$. -/
-theorem integral_timeDepAction_spatial_eq_of_solution {d : ℕ} (hd : 1 ≤ d)
-    {q p : ℝ → EuclideanSpace ℝ (Fin d) → ℝ} {lam L : ℝ → ℝ} {T t : ℝ}
-    (hsol : IsTimeDepOFMSolution d q p lam L T) (ht : t ∈ Set.Icc (0 : ℝ) T)
-    (hqt : ContDiff ℝ 2 (q t)) (hpt : ContDiff ℝ 2 (p t)) :
+/-- Spatial reduction of the time-dependent action integrand (Eqs. (21)
+$\to$ (22)): on $B(0, L(t))$ with $p(|\mathbf{x}| = L(t)) = 0$ and $C^2$ fields
+on an open neighborhood $W \supseteq \overline{B}(0, L(t))$, the divergence term integrates to zero
+by the ball Gauss--Green theorem. -/
+theorem integral_timeDepAction_spatial_eq {d : ℕ} (hd : 1 ≤ d)
+    {q p : ℝ → EuclideanSpace ℝ (Fin d) → ℝ} {L : ℝ → ℝ}
+    {W : Set (EuclideanSpace ℝ (Fin d))} {t : ℝ}
+    (hL : 0 < L t) (hW : IsOpen W)
+    (hball : closedBall (0 : EuclideanSpace ℝ (Fin d)) (L t) ⊆ W)
+    (hqt : ContDiffOn ℝ 2 (q t) W) (hpt : ContDiffOn ℝ 2 (p t) W)
+    (heq : ∀ x ∈ ball (0 : EuclideanSpace ℝ (Fin d)) (L t),
+      deriv (fun s ↦ q s x) t =
+        q t x * Real.exp (p t x) +
+          fderivDivergence (fun y ↦ gradient (q t) y - (2 * q t y) • gradient (p t) y) x)
+    (hbd : ∀ x ∈ sphere (0 : EuclideanSpace ℝ (Fin d)) (L t), p t x = 0) :
     (∫ x in ball (0 : EuclideanSpace ℝ (Fin d)) (L t),
         (p t x * deriv (fun s ↦ q s x) t - unconstrainedHamiltonianDensity (q t) (p t) x)) =
       ∫ x in ball (0 : EuclideanSpace ℝ (Fin d)) (L t),
         (q t x * (p t x * Real.exp (p t x) - Real.exp (p t x) + 1) +
-          q t x * ‖gradient (p t) x‖ ^ 2) :=
-  integral_timeDepAction_spatial_eq hd (hsol.1 t ht) hqt hpt (hsol.2.1 t ht)
-    fun x hx ↦ (hsol.2.2.2.1 t ht x hx).2
+          q t x * ‖gradient (p t) x‖ ^ 2) := by
+  obtain ⟨qt', hqt'_cd, -, -, Vq, hVq_open, hKVq, -, hqVq⟩ :=
+    PaperLib.MeasureTheory.exists_contDiff_eqOn_nhds_of_isCompact (k := 2)
+      (isCompact_closedBall 0 (L t)) hW hball hqt
+  obtain ⟨pt', hpt'_cd, -, -, Vp, hVp_open, hKVp, -, hpVp⟩ :=
+    PaperLib.MeasureTheory.exists_contDiff_eqOn_nhds_of_isCompact (k := 2)
+      (isCompact_closedBall 0 (L t)) hW hball hpt
+  have hq_nhds : ∀ x ∈ closedBall (0 : EuclideanSpace ℝ (Fin d)) (L t), qt' =ᶠ[𝓝 x] q t :=
+    fun x hx ↦ eventually_of_mem (hVq_open.mem_nhds (hKVq hx)) hqVq
+  have hp_nhds : ∀ x ∈ closedBall (0 : EuclideanSpace ℝ (Fin d)) (L t), pt' =ᶠ[𝓝 x] p t :=
+    fun x hx ↦ eventually_of_mem (hVp_open.mem_nhds (hKVp hx)) hpVp
+  have hL_eq : (∫ x in ball (0 : EuclideanSpace ℝ (Fin d)) (L t),
+        (pt' x * deriv (fun s ↦ Function.update q t qt' s x) t -
+          unconstrainedHamiltonianDensity qt' pt' x)) =
+      ∫ x in ball (0 : EuclideanSpace ℝ (Fin d)) (L t),
+        (p t x * deriv (fun s ↦ q s x) t - unconstrainedHamiltonianDensity (q t) (p t) x) := by
+    refine setIntegral_congr_fun measurableSet_ball fun x hx ↦ ?_
+    have hxc := ball_subset_closedBall hx
+    have hdrv : deriv (fun s ↦ Function.update q t qt' s x) t = deriv (fun s ↦ q s x) t := by
+      congr 1; funext s
+      by_cases hs : s = t
+      · subst hs; simp [(hq_nhds x hxc).self_of_nhds]
+      · simp [Function.update_of_ne hs]
+    rw [hdrv, unconstrainedHamiltonianDensity_def, unconstrainedHamiltonianDensity_def,
+      (hq_nhds x hxc).self_of_nhds, (hp_nhds x hxc).self_of_nhds,
+      gradient_eq_of_eventuallyEq (hq_nhds x hxc),
+      gradient_eq_of_eventuallyEq (hp_nhds x hxc)]
+  have hR_eq : (∫ x in ball (0 : EuclideanSpace ℝ (Fin d)) (L t),
+        (qt' x * (pt' x * Real.exp (pt' x) - Real.exp (pt' x) + 1) +
+          qt' x * ‖gradient pt' x‖ ^ 2)) =
+      ∫ x in ball (0 : EuclideanSpace ℝ (Fin d)) (L t),
+        (q t x * (p t x * Real.exp (p t x) - Real.exp (p t x) + 1) +
+          q t x * ‖gradient (p t) x‖ ^ 2) := by
+    refine setIntegral_congr_fun measurableSet_ball fun x hx ↦ ?_
+    have hxc := ball_subset_closedBall hx
+    rw [(hq_nhds x hxc).self_of_nhds, (hp_nhds x hxc).self_of_nhds,
+      gradient_eq_of_eventuallyEq (hp_nhds x hxc)]
+  rw [← hL_eq, ← hR_eq]
+  have hglob := integral_timeDepAction_spatial_eq_global hd (q := Function.update q t qt')
+    (p := Function.update p t pt') hL (by simpa using hqt'_cd) (by simpa using hpt'_cd)
+    (fun x hx ↦ ?_) (fun x hx ↦ ?_)
+  · simpa only [Function.update_self] using hglob
+  · have hxc := ball_subset_closedBall hx
+    have hgq : gradient qt' =ᶠ[𝓝 x] gradient (q t) :=
+      gradient_eventuallyEq_of_eventuallyEq (hq_nhds x hxc)
+    have hgp : gradient pt' =ᶠ[𝓝 x] gradient (p t) :=
+      gradient_eventuallyEq_of_eventuallyEq (hp_nhds x hxc)
+    have hflux : (fun y ↦ gradient qt' y - (2 * qt' y) • gradient pt' y) =ᶠ[𝓝 x]
+        fun y ↦ gradient (q t) y - (2 * q t y) • gradient (p t) y :=
+      (hgq.and ((hq_nhds x hxc).and hgp)).mono fun y ⟨hqy, hqvy, hpy⟩ ↦ by
+        dsimp only; rw [hqy, hqvy, hpy]
+    have hdrv : deriv (fun s ↦ Function.update q t qt' s x) t = deriv (fun s ↦ q s x) t := by
+      congr 1; funext s
+      by_cases hs : s = t
+      · subst hs; simp [(hq_nhds x hxc).self_of_nhds]
+      · simp [Function.update_of_ne hs]
+    simp only [Function.update_self]
+    rw [hdrv, heq x hx, (hq_nhds x hxc).self_of_nhds, (hp_nhds x hxc).self_of_nhds,
+      fderivDivergence_eq_of_eventuallyEq hflux]
+  · simp only [Function.update_self]
+    rw [(hp_nhds x (sphere_subset_closedBall hx)).self_of_nhds]
+    exact hbd x hx
+
+/-- Spatial action reduction evaluated directly on an `IsTimeDepOFMSolution` at time
+$t \in [0, T]$ with $C^2$ fields on an open neighborhood $W \supseteq \overline{B}(0, L(t))$. -/
+theorem integral_timeDepAction_spatial_eq_of_solution {d : ℕ} (hd : 1 ≤ d)
+    {q p : ℝ → EuclideanSpace ℝ (Fin d) → ℝ} {lam L : ℝ → ℝ}
+    {W : Set (EuclideanSpace ℝ (Fin d))} {T t : ℝ}
+    (hsol : IsTimeDepOFMSolution d q p lam L T) (ht : t ∈ Set.Icc (0 : ℝ) T)
+    (hW : IsOpen W) (hball : closedBall (0 : EuclideanSpace ℝ (Fin d)) (L t) ⊆ W)
+    (hqt : ContDiffOn ℝ 2 (q t) W) (hpt : ContDiffOn ℝ 2 (p t) W) :
+    (∫ x in ball (0 : EuclideanSpace ℝ (Fin d)) (L t),
+        (p t x * deriv (fun s ↦ q s x) t - unconstrainedHamiltonianDensity (q t) (p t) x)) =
+      ∫ x in ball (0 : EuclideanSpace ℝ (Fin d)) (L t),
+        (q t x * (p t x * Real.exp (p t x) - Real.exp (p t x) + 1) +
+          q t x * ‖gradient (p t) x‖ ^ 2) := by
+  rw [isTimeDepOFMSolution_def] at hsol
+  obtain ⟨_, hL, _, _, _, _, _, heq, _, hbd, _⟩ := hsol
+  exact integral_timeDepAction_spatial_eq hd (hL t ht) hW hball hqt hpt (heq t ht)
+    fun x hx ↦ (hbd t ht x hx).2
 
 end TimeDependentAction
 
@@ -293,9 +465,7 @@ lemma invColeHopfQ_eq_q {q p Q P : ℝ} (hQ : Q = coleHopfQ q p) (hP : P = coleH
     invColeHopfQ Q P = q := by
   rw [hQ, hP]; exact invColeHopfQ_coleHopfQ q p
 
-/-- Algebraic identity relating the $P$-equation (Eq. `\ref{eqP2}`) to the $p$-equation
-(Eq. `\ref{eqp1}`) for $C^2$ fields with $P = e^p - 1$. -/
-theorem laplacianWithin_coleHopfP_add {d : ℕ} {p : EuclideanSpace ℝ (Fin d) → ℝ}
+private lemma laplacianWithin_coleHopfP_add_global {d : ℕ} {p : EuclideanSpace ℝ (Fin d) → ℝ}
     (hp : ContDiff ℝ 2 p) (lam : ℝ) (x : EuclideanSpace ℝ (Fin d)) :
     laplacianWithin (fun y ↦ coleHopfP (p y)) Set.univ x +
         (coleHopfP (p x) + 1) * (coleHopfP (p x) + lam) =
@@ -303,8 +473,9 @@ theorem laplacianWithin_coleHopfP_add {d : ℕ} {p : EuclideanSpace ℝ (Fin d) 
         (-(Real.exp (p x) - 1) - laplacianWithin p Set.univ x - ‖gradient p x‖ ^ 2 - lam) := by
   have hp1 : ContDiff ℝ 1 p := hp.of_le (by norm_num)
   have hexp1 : ContDiff ℝ 1 (fun y ↦ Real.exp (p y)) := Real.contDiff_exp.comp hp1
-  have hP_cd : ContDiff ℝ 2 (fun y ↦ coleHopfP (p y)) :=
-    (Real.contDiff_exp.comp hp).sub contDiff_const
+  have hP_cd : ContDiff ℝ 2 (fun y ↦ coleHopfP (p y)) := by
+    simp only [coleHopfP_def]
+    exact (Real.contDiff_exp.comp hp).sub contDiff_const
   have hgradP : gradient (fun y ↦ coleHopfP (p y)) = fun y ↦ Real.exp (p y) • gradient p y :=
     funext fun y ↦ gradient_coleHopfP (hp1.differentiable one_ne_zero y)
   rw [laplacianWithin_univ, ← TauCeti.PDE.fderivDivergence_gradient_eq_laplacian hP_cd x,
@@ -316,18 +487,32 @@ theorem laplacianWithin_coleHopfP_add {d : ℕ} {p : EuclideanSpace ℝ (Fin d) 
   simp only [coleHopfP_def, conj_trivial]
   ring
 
-/-- Equivalence between Eq. (`\ref{eqP2}`) for $P = e^p - 1$ and Eq. (`\ref{eqp1}`) for $p$. -/
+/-- Algebraic identity relating the $P$-equation (Eq. (28)) to the $p$-equation
+(Eq. (24)) for locally $C^2$ fields with $P = e^p - 1$. -/
+theorem laplacianWithin_coleHopfP_add {d : ℕ} {p : EuclideanSpace ℝ (Fin d) → ℝ}
+    {x : EuclideanSpace ℝ (Fin d)} (hp : ContDiffAt ℝ 2 p x) (lam : ℝ) :
+    laplacianWithin (fun y ↦ coleHopfP (p y)) Set.univ x +
+        (coleHopfP (p x) + 1) * (coleHopfP (p x) + lam) =
+      -Real.exp (p x) *
+        (-(Real.exp (p x) - 1) - laplacianWithin p Set.univ x - ‖gradient p x‖ ^ 2 - lam) := by
+  obtain ⟨p', hp'_cd, hp'_eq⟩ := exists_global_contDiff_of_contDiffAt hp
+  have hP_eq : (fun y ↦ coleHopfP (p' y)) =ᶠ[𝓝 x] fun y ↦ coleHopfP (p y) :=
+    hp'_eq.mono fun y hy ↦ by dsimp only; rw [hy]
+  rw [← laplacianWithin_univ_eq_of_eventuallyEq hP_eq,
+    ← laplacianWithin_univ_eq_of_eventuallyEq hp'_eq,
+    ← gradient_eq_of_eventuallyEq hp'_eq, ← hp'_eq.self_of_nhds]
+  exact laplacianWithin_coleHopfP_add_global hp'_cd lam x
+
+/-- Equivalence between Eq. (28) for $P = e^p - 1$ and Eq. (24) for $p$. -/
 theorem coleHopfP_eqP2_iff_eqp1 {d : ℕ} {p : EuclideanSpace ℝ (Fin d) → ℝ}
-    (hp : ContDiff ℝ 2 p) (lam : ℝ) (x : EuclideanSpace ℝ (Fin d)) :
+    {x : EuclideanSpace ℝ (Fin d)} (hp : ContDiffAt ℝ 2 p x) (lam : ℝ) :
     laplacianWithin (fun y ↦ coleHopfP (p y)) Set.univ x +
         (coleHopfP (p x) + 1) * (coleHopfP (p x) + lam) = 0 ↔
       -(Real.exp (p x) - 1) - laplacianWithin p Set.univ x - ‖gradient p x‖ ^ 2 = lam := by
-  rw [laplacianWithin_coleHopfP_add hp lam x, mul_eq_zero, neg_eq_zero,
+  rw [laplacianWithin_coleHopfP_add hp lam, mul_eq_zero, neg_eq_zero,
     or_iff_right (Real.exp_ne_zero _), sub_eq_zero]
 
-/-- Unconditional differential identity relating the physical $q$-operator (Eq. `\ref{eqq1}`)
-and the Cole--Hopf $(Q, P)$-operators (Eqs. `\ref{eqQ2}`, `\ref{eqP2}`). -/
-theorem coleHopfQ_eqQ2_identity {d : ℕ} {q p Q P : EuclideanSpace ℝ (Fin d) → ℝ}
+private lemma coleHopfQ_eqQ2_identity_global {d : ℕ} {q p Q P : EuclideanSpace ℝ (Fin d) → ℝ}
     (hq : ContDiff ℝ 2 q) (hp : ContDiff ℝ 2 p)
     (hQ : ContDiff ℝ 2 Q) (hP : ContDiff ℝ 2 P)
     (hP_eq : ∀ y, P y = coleHopfP (p y))
@@ -372,87 +557,220 @@ theorem coleHopfQ_eqQ2_identity {d : ℕ} {q p Q P : EuclideanSpace ℝ (Fin d) 
   rw [hgradP1, TauCeti.PDE.fderivDivergence_gradient_eq_laplacian hQ x,
     TauCeti.PDE.fderivDivergence_gradient_eq_laplacian hP x, ← laplacianWithin_univ,
     ← laplacianWithin_univ, real_inner_comm (gradient P x) (gradient Q x)]
-  have hq_rec : q x = Q x * (P x + 1) := (invColeHopfQ_eq_q (hQ_eq x) (hP_eq x)).symm
+  have hq_rec : q x = Q x * (P x + 1) := by
+    have h := invColeHopfQ_eq_q (hQ_eq x) (hP_eq x)
+    rw [invColeHopfQ_def] at h
+    exact h.symm
   have hexp_p : Real.exp (p x) = P x + 1 := by rw [hP_eq x, coleHopfP_def, sub_add_cancel]
   dsimp only [P1]
   rw [hq_rec, hexp_p]
   ring
 
-/-- Differential transformation of Eq. (`\ref{eqQ2}`) into Eq. (`\ref{eqq1}`) assuming $P$
-solves Eq. (`\ref{eqP2}`). -/
+/-- Unconditional differential identity relating the physical $q$-operator (Eq. (23))
+and the Cole--Hopf $(Q, P)$-operators (Eqs. (27), (28)) on a neighborhood of $x$. -/
+theorem coleHopfQ_eqQ2_identity {d : ℕ} {q p Q P : EuclideanSpace ℝ (Fin d) → ℝ}
+    {x : EuclideanSpace ℝ (Fin d)}
+    (hq : ContDiffAt ℝ 2 q x) (hp : ContDiffAt ℝ 2 p x)
+    (hP_eq : P =ᶠ[𝓝 x] fun y ↦ coleHopfP (p y))
+    (hQ_eq : Q =ᶠ[𝓝 x] fun y ↦ coleHopfQ (q y) (p y))
+    (lam : ℝ) :
+    q x * Real.exp (p x) +
+        fderivDivergence (fun y ↦ gradient q y - (2 * q y) • gradient p y) x =
+      (P x + 1) * (laplacianWithin Q Set.univ x + (2 * P x + 1 + lam) * Q x) -
+        Q x * (laplacianWithin P Set.univ x + (P x + 1) * (P x + lam)) := by
+  obtain ⟨q', hq'_cd, hq'_eq⟩ := exists_global_contDiff_of_contDiffAt hq
+  obtain ⟨p', hp'_cd, hp'_eq⟩ := exists_global_contDiff_of_contDiffAt hp
+  let Q' : EuclideanSpace ℝ (Fin d) → ℝ := fun y ↦ coleHopfQ (q' y) (p' y)
+  let P' : EuclideanSpace ℝ (Fin d) → ℝ := fun y ↦ coleHopfP (p' y)
+  have hQ'_cd : ContDiff ℝ 2 Q' := by
+    simp only [Q', coleHopfQ_def]
+    exact hq'_cd.mul (Real.contDiff_exp.comp hp'_cd.neg)
+  have hP'_cd : ContDiff ℝ 2 P' := by
+    simp only [P', coleHopfP_def]
+    exact (Real.contDiff_exp.comp hp'_cd).sub contDiff_const
+  have hP'_eq : P' =ᶠ[𝓝 x] P :=
+    (hp'_eq.and hP_eq).mono fun y ⟨hpy, hPy⟩ ↦ by dsimp [P']; rw [hpy, hPy]
+  have hQ'_eq : Q' =ᶠ[𝓝 x] Q :=
+    (hq'_eq.and (hp'_eq.and hQ_eq)).mono fun y ⟨hqy, hpy, hQy⟩ ↦ by dsimp [Q']; rw [hqy, hpy, hQy]
+  have hflux : (fun y ↦ gradient q' y - (2 * q' y) • gradient p' y) =ᶠ[𝓝 x]
+      fun y ↦ gradient q y - (2 * q y) • gradient p y :=
+    ((gradient_eventuallyEq_of_eventuallyEq hq'_eq).and
+      (hq'_eq.and (gradient_eventuallyEq_of_eventuallyEq hp'_eq))).mono
+        fun y ⟨hgqy, hqy, hgpy⟩ ↦ by dsimp only; rw [hgqy, hqy, hgpy]
+  have hid := coleHopfQ_eqQ2_identity_global hq'_cd hp'_cd hQ'_cd hP'_cd
+    (fun _ ↦ rfl) (fun _ ↦ rfl) lam x
+  rw [hq'_eq.self_of_nhds, hp'_eq.self_of_nhds, hP'_eq.self_of_nhds, hQ'_eq.self_of_nhds,
+    fderivDivergence_eq_of_eventuallyEq hflux,
+    laplacianWithin_univ_eq_of_eventuallyEq hQ'_eq,
+    laplacianWithin_univ_eq_of_eventuallyEq hP'_eq] at hid
+  exact hid
+
+/-- Differential transformation of Eq. (27) into Eq. (23) assuming $P$
+solves Eq. (28) on a neighborhood of $x$. -/
 theorem coleHopfQ_eqQ2_eq_eqq1 {d : ℕ} {q p Q P : EuclideanSpace ℝ (Fin d) → ℝ}
-    (hq : ContDiff ℝ 2 q) (hp : ContDiff ℝ 2 p)
-    (hQ : ContDiff ℝ 2 Q) (hP : ContDiff ℝ 2 P)
-    (hP_eq : ∀ y, P y = coleHopfP (p y))
-    (hQ_eq : ∀ y, Q y = coleHopfQ (q y) (p y))
     {lam : ℝ} {x : EuclideanSpace ℝ (Fin d)}
+    (hq : ContDiffAt ℝ 2 q x) (hp : ContDiffAt ℝ 2 p x)
+    (hP_eq : P =ᶠ[𝓝 x] fun y ↦ coleHopfP (p y))
+    (hQ_eq : Q =ᶠ[𝓝 x] fun y ↦ coleHopfQ (q y) (p y))
     (heqP : laplacianWithin P Set.univ x + (P x + 1) * (P x + lam) = 0) :
     (P x + 1) * (laplacianWithin Q Set.univ x + (2 * P x + 1 + lam) * Q x) =
       q x * Real.exp (p x) +
         fderivDivergence (fun y ↦ gradient q y - (2 * q y) • gradient p y) x := by
-  rw [coleHopfQ_eqQ2_identity hq hp hQ hP hP_eq hQ_eq lam x, heqP, mul_zero, sub_zero]
+  rw [coleHopfQ_eqQ2_identity hq hp hP_eq hQ_eq lam, heqP, mul_zero, sub_zero]
 
 /-- Full bidirectional equivalence between stationary OFM solutions in physical variables $(q, p)$
-and in Cole--Hopf variables $(Q, P)$ (Eqs. `\ref{eqq1}`--`\ref{eqp1}` $\leftrightarrow$
-`\ref{eqQ2}`--`\ref{eqP2}`). -/
+and in Cole--Hopf variables $(Q, P)$ on an open neighborhood $W \supseteq \overline{B}(0, \ell)$
+(Eqs. (23)--(24) $\leftrightarrow$ (27)--(28)). -/
 theorem isStationaryOFMSolution_iff_isStationaryColeHopfSolution {d : ℕ}
-    {q p Q P : EuclideanSpace ℝ (Fin d) → ℝ} {lam ell : ℝ}
-    (hq : ContDiff ℝ 2 q) (hp : ContDiff ℝ 2 p)
-    (hQ : ContDiff ℝ 2 Q) (hP : ContDiff ℝ 2 P)
-    (hP_eq : ∀ x, P x = coleHopfP (p x))
-    (hQ_eq : ∀ x, Q x = coleHopfQ (q x) (p x)) :
+    {q p Q P : EuclideanSpace ℝ (Fin d) → ℝ} {W : Set (EuclideanSpace ℝ (Fin d))} {lam ell : ℝ}
+    (hW : IsOpen W) (hball : closedBall (0 : EuclideanSpace ℝ (Fin d)) ell ⊆ W)
+    (hq : ContDiffOn ℝ 2 q W) (hp : ContDiffOn ℝ 2 p W)
+    (hQ : ContDiffOn ℝ 2 Q W) (hP : ContDiffOn ℝ 2 P W)
+    (hP_eq : ∀ x ∈ W, P x = coleHopfP (p x))
+    (hQ_eq : ∀ x ∈ W, Q x = coleHopfQ (q x) (p x)) :
     IsStationaryOFMSolution d q p lam ell ↔ IsStationaryColeHopfSolution d Q P lam ell := by
-  have hP_fun : (fun y ↦ coleHopfP (p y)) = P := funext fun y ↦ (hP_eq y).symm
-  have hP_pos : ∀ x, 0 < P x + 1 := fun x ↦ by
-    rw [hP_eq x, coleHopfP_def, sub_add_cancel]; exact Real.exp_pos (p x)
-  have hq_rec : ∀ x, q x = Q x * (P x + 1) := fun x ↦ (invColeHopfQ_eq_q (hQ_eq x) (hP_eq x)).symm
+  let _ := hQ
+  let _ := hP
+  have hP_pos : ∀ x ∈ W, 0 < P x + 1 := fun x hxW ↦ by
+    rw [hP_eq x hxW, coleHopfP_def, sub_add_cancel]; exact Real.exp_pos (p x)
+  have hq_rec : ∀ x ∈ W, q x = Q x * (P x + 1) := fun x hxW ↦ by
+    have h := invColeHopfQ_eq_q (hQ_eq x hxW) (hP_eq x hxW)
+    rw [invColeHopfQ_def] at h
+    exact h.symm
+  have hq_cd_ball : ContDiffOn ℝ 2 q (ball (0 : EuclideanSpace ℝ (Fin d)) ell) :=
+    hq.mono (ball_subset_closedBall.trans hball)
+  have hp_cd_ball : ContDiffOn ℝ 2 p (ball (0 : EuclideanSpace ℝ (Fin d)) ell) :=
+    hp.mono (ball_subset_closedBall.trans hball)
+  have hQ_cd_ball : ContDiffOn ℝ 2 Q (ball (0 : EuclideanSpace ℝ (Fin d)) ell) :=
+    hQ.mono (ball_subset_closedBall.trans hball)
+  have hP_cd_ball : ContDiffOn ℝ 2 P (ball (0 : EuclideanSpace ℝ (Fin d)) ell) :=
+    hP.mono (ball_subset_closedBall.trans hball)
+  have hq_c_cb : ContinuousOn q (closedBall (0 : EuclideanSpace ℝ (Fin d)) ell) :=
+    hq.continuousOn.mono hball
+  have hp_c_cb : ContinuousOn p (closedBall (0 : EuclideanSpace ℝ (Fin d)) ell) :=
+    hp.continuousOn.mono hball
+  have hQ_c_cb : ContinuousOn Q (closedBall (0 : EuclideanSpace ℝ (Fin d)) ell) :=
+    hQ.continuousOn.mono hball
+  have hP_c_cb : ContinuousOn P (closedBall (0 : EuclideanSpace ℝ (Fin d)) ell) :=
+    hP.continuousOn.mono hball
   rw [isStationaryOFMSolution_def, isStationaryColeHopfSolution_def]
   refine and_congr_right fun _ ↦ ?_
-  refine ⟨fun ⟨heqq, heqp, hbd, hmass⟩ ↦ ?_, fun ⟨heqQ, heqP, hbd, hmass⟩ ↦ ?_⟩
-  · have heqP' : ∀ x ∈ ball (0 : EuclideanSpace ℝ (Fin d)) ell,
+  refine ⟨fun ⟨_, _, _, _, heqq, heqp, hbd, hmass⟩ ↦ ?_,
+    fun ⟨_, _, _, _, heqQ, heqP, hbd, hmass⟩ ↦ ?_⟩
+  · have hP_nhds : ∀ x ∈ ball (0 : EuclideanSpace ℝ (Fin d)) ell,
+        P =ᶠ[𝓝 x] fun y ↦ coleHopfP (p y) := fun x hx ↦
+      eventually_of_mem (hW.mem_nhds (hball (ball_subset_closedBall hx))) hP_eq
+    have hQ_nhds : ∀ x ∈ ball (0 : EuclideanSpace ℝ (Fin d)) ell,
+        Q =ᶠ[𝓝 x] fun y ↦ coleHopfQ (q y) (p y) := fun x hx ↦
+      eventually_of_mem (hW.mem_nhds (hball (ball_subset_closedBall hx))) hQ_eq
+    have heqP' : ∀ x ∈ ball (0 : EuclideanSpace ℝ (Fin d)) ell,
         laplacianWithin P Set.univ x + (P x + 1) * (P x + lam) = 0 := fun x hx ↦ by
-      rw [← hP_fun]; exact (coleHopfP_eqP2_iff_eqp1 hp lam x).mpr (heqp x hx)
-    refine ⟨fun x hx ↦ ?_, heqP', fun x hx ↦ ?_, ?_⟩
-    · have hmul := coleHopfQ_eqQ2_eq_eqq1 hq hp hQ hP hP_eq hQ_eq (heqP' x hx)
+      have hxW : x ∈ W := hball (ball_subset_closedBall hx)
+      have hp_at : ContDiffAt ℝ 2 p x := hp.contDiffAt (hW.mem_nhds hxW)
+      rw [laplacianWithin_univ_eq_of_eventuallyEq (hP_nhds x hx), hP_eq x hxW]
+      exact (coleHopfP_eqP2_iff_eqp1 hp_at lam).mpr (heqp x hx)
+    refine ⟨hQ_cd_ball, hP_cd_ball, hQ_c_cb, hP_c_cb, fun x hx ↦ ?_, heqP', fun x hx ↦ ?_, ?_⟩
+    · have hxW : x ∈ W := hball (ball_subset_closedBall hx)
+      have hmul := coleHopfQ_eqQ2_eq_eqq1 (hq.contDiffAt (hW.mem_nhds hxW))
+        (hp.contDiffAt (hW.mem_nhds hxW)) (hP_nhds x hx) (hQ_nhds x hx) (heqP' x hx)
       rw [heqq x hx, mul_eq_zero] at hmul
-      exact hmul.resolve_left (hP_pos x).ne'
-    · obtain ⟨hqx, hpx⟩ := hbd x hx
-      rw [hQ_eq x, hP_eq x, hqx, hpx]; simp [coleHopfQ_def, coleHopfP_def]
-    · simpa only [hq_rec] using hmass
-  · refine ⟨fun x hx ↦ ?_, fun x hx ↦ ?_, fun x hx ↦ ?_, ?_⟩
-    · rw [← coleHopfQ_eqQ2_eq_eqq1 hq hp hQ hP hP_eq hQ_eq (heqP x hx), heqQ x hx, mul_zero]
-    · have hPx := heqP x hx; rw [← hP_fun] at hPx
-      exact (coleHopfP_eqP2_iff_eqp1 hp lam x).mp hPx
-    · obtain ⟨hQx, hPx⟩ := hbd x hx
+      exact hmul.resolve_left (hP_pos x hxW).ne'
+    · have hxW : x ∈ W := hball (sphere_subset_closedBall hx)
+      obtain ⟨hqx, hpx⟩ := hbd x hx
+      rw [hQ_eq x hxW, hP_eq x hxW, hqx, hpx]; simp [coleHopfQ_def, coleHopfP_def]
+    · have hcongr : (∫ x in ball (0 : EuclideanSpace ℝ (Fin d)) ell, Q x * (P x + 1)) =
+          ∫ x in ball (0 : EuclideanSpace ℝ (Fin d)) ell, q x :=
+        setIntegral_congr_fun measurableSet_ball fun x hx ↦
+          (hq_rec x (hball (ball_subset_closedBall hx))).symm
+      rw [hcongr]; exact hmass
+  · have hP_nhds : ∀ x ∈ ball (0 : EuclideanSpace ℝ (Fin d)) ell,
+        P =ᶠ[𝓝 x] fun y ↦ coleHopfP (p y) := fun x hx ↦
+      eventually_of_mem (hW.mem_nhds (hball (ball_subset_closedBall hx))) hP_eq
+    have hQ_nhds : ∀ x ∈ ball (0 : EuclideanSpace ℝ (Fin d)) ell,
+        Q =ᶠ[𝓝 x] fun y ↦ coleHopfQ (q y) (p y) := fun x hx ↦
+      eventually_of_mem (hW.mem_nhds (hball (ball_subset_closedBall hx))) hQ_eq
+    refine ⟨hq_cd_ball, hp_cd_ball, hq_c_cb, hp_c_cb,
+        fun x hx ↦ ?_, fun x hx ↦ ?_, fun x hx ↦ ?_, ?_⟩
+    · have hxW : x ∈ W := hball (ball_subset_closedBall hx)
+      rw [← coleHopfQ_eqQ2_eq_eqq1 (hq.contDiffAt (hW.mem_nhds hxW))
+        (hp.contDiffAt (hW.mem_nhds hxW)) (hP_nhds x hx) (hQ_nhds x hx) (heqP x hx),
+        heqQ x hx, mul_zero]
+    · have hxW : x ∈ W := hball (ball_subset_closedBall hx)
+      have hp_at : ContDiffAt ℝ 2 p x := hp.contDiffAt (hW.mem_nhds hxW)
+      have hPx := heqP x hx
+      rw [laplacianWithin_univ_eq_of_eventuallyEq (hP_nhds x hx), hP_eq x hxW] at hPx
+      exact (coleHopfP_eqP2_iff_eqp1 hp_at lam).mp hPx
+    · have hxW : x ∈ W := hball (sphere_subset_closedBall hx)
+      obtain ⟨hQx, hPx⟩ := hbd x hx
       have hpx : p x = 0 := by
-        rw [← invColeHopfP_coleHopfP (p x), ← hP_eq x, hPx]; simp [invColeHopfP_def]
-      rw [hq_rec x, hQx, hPx]; exact ⟨by ring, hpx⟩
-    · simpa only [hq_rec] using hmass
+        rw [← invColeHopfP_coleHopfP (p x), ← hP_eq x hxW, hPx]; simp [invColeHopfP_def]
+      rw [hq_rec x hxW, hQx, hPx]; exact ⟨by ring, hpx⟩
+    · have hcongr : (∫ x in ball (0 : EuclideanSpace ℝ (Fin d)) ell, q x) =
+          ∫ x in ball (0 : EuclideanSpace ℝ (Fin d)) ell, Q x * (P x + 1) :=
+        setIntegral_congr_fun measurableSet_ball fun x hx ↦
+          hq_rec x (hball (ball_subset_closedBall hx))
+      rw [hcongr]; exact hmass
 
-/-- Forward Cole--Hopf transformation mapping a $C^2$ stationary OFM solution $(q, p)$ to a
-stationary Cole--Hopf solution $(Q, P)$. -/
+/-- Forward Cole--Hopf transformation mapping a stationary OFM solution $(q, p)$ that is $C^2$ on
+an open neighborhood $W \supseteq \overline{B}(0, \ell)$ to a stationary Cole--Hopf solution
+$(Q, P)$. -/
 theorem isStationaryOFMSolution_to_coleHopf {d : ℕ}
-    {q p : EuclideanSpace ℝ (Fin d) → ℝ} {lam ell : ℝ}
-    (hq : ContDiff ℝ 2 q) (hp : ContDiff ℝ 2 p)
+    {q p : EuclideanSpace ℝ (Fin d) → ℝ} {W : Set (EuclideanSpace ℝ (Fin d))} {lam ell : ℝ}
+    (hW : IsOpen W) (hball : closedBall (0 : EuclideanSpace ℝ (Fin d)) ell ⊆ W)
+    (hq : ContDiffOn ℝ 2 q W) (hp : ContDiffOn ℝ 2 p W)
     (hsol : IsStationaryOFMSolution d q p lam ell) :
     IsStationaryColeHopfSolution d
-      (fun x ↦ coleHopfQ (q x) (p x)) (fun x ↦ coleHopfP (p x)) lam ell :=
-  (isStationaryOFMSolution_iff_isStationaryColeHopfSolution hq hp
-    (hq.mul (Real.contDiff_exp.comp hp.neg)) ((Real.contDiff_exp.comp hp).sub contDiff_const)
-    (fun _ ↦ rfl) (fun _ ↦ rfl)).mp hsol
+      (fun x ↦ coleHopfQ (q x) (p x)) (fun x ↦ coleHopfP (p x)) lam ell := by
+  have hQ : ContDiffOn ℝ 2 (fun x ↦ coleHopfQ (q x) (p x)) W := by
+    simp only [coleHopfQ_def]
+    exact hq.mul (Real.contDiff_exp.comp_contDiffOn hp.neg)
+  have hP : ContDiffOn ℝ 2 (fun x ↦ coleHopfP (p x)) W := by
+    simp only [coleHopfP_def]
+    exact (Real.contDiff_exp.comp_contDiffOn hp).sub contDiffOn_const
+  exact (isStationaryOFMSolution_iff_isStationaryColeHopfSolution hW hball hq hp hQ hP
+    (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)).mp hsol
 
-/-- Inverse Cole--Hopf transformation mapping a $C^2$ stationary Cole--Hopf solution $(Q, P)$
-with $P > -1$ to a stationary physical OFM solution $(q, p)$. -/
+private lemma closedBall_neg_one_lt_of_ball_and_sphere {d : ℕ} {Q P : EuclideanSpace ℝ (Fin d) → ℝ}
+    {lam ell : ℝ} (hP_gt : ∀ x ∈ ball (0 : EuclideanSpace ℝ (Fin d)) ell, -1 < P x)
+    (hsol : IsStationaryColeHopfSolution d Q P lam ell) :
+    ∀ x ∈ closedBall (0 : EuclideanSpace ℝ (Fin d)) ell, -1 < P x := by
+  rw [isStationaryColeHopfSolution_def] at hsol
+  obtain ⟨_, _, _, _, _, _, _, hbd, _⟩ := hsol
+  intro x hx
+  rcases lt_or_eq_of_le (mem_closedBall.mp hx) with hlt | heq
+  · exact hP_gt x (mem_ball.mpr hlt)
+  · have hPx : P x = 0 := (hbd x (mem_sphere.mpr heq)).2
+    linarith
+
+/-- Inverse Cole--Hopf transformation mapping a stationary Cole--Hopf solution $(Q, P)$ that is
+$C^2$ on an open neighborhood $W \supseteq \overline{B}(0, \ell)$ with $P > -1$ on $B(0, \ell)$ to
+a stationary physical OFM solution $(q, p)$. -/
 theorem isStationaryColeHopfSolution_to_ofm {d : ℕ}
-    {Q P : EuclideanSpace ℝ (Fin d) → ℝ} {lam ell : ℝ}
-    (hQ : ContDiff ℝ 2 Q) (hP : ContDiff ℝ 2 P) (hP_gt : ∀ x, -1 < P x)
+    {Q P : EuclideanSpace ℝ (Fin d) → ℝ} {W : Set (EuclideanSpace ℝ (Fin d))} {lam ell : ℝ}
+    (hW : IsOpen W) (hball : closedBall (0 : EuclideanSpace ℝ (Fin d)) ell ⊆ W)
+    (hQ : ContDiffOn ℝ 2 Q W) (hP : ContDiffOn ℝ 2 P W)
+    (hP_gt : ∀ x ∈ ball (0 : EuclideanSpace ℝ (Fin d)) ell, -1 < P x)
     (hsol : IsStationaryColeHopfSolution d Q P lam ell) :
     IsStationaryOFMSolution d
-      (fun x ↦ invColeHopfQ (Q x) (P x)) (fun x ↦ invColeHopfP (P x)) lam ell :=
-  (isStationaryOFMSolution_iff_isStationaryColeHopfSolution
-    (hQ.mul (hP.add contDiff_const)) ((hP.add contDiff_const).log fun x ↦ by linarith [hP_gt x])
-    hQ hP (fun x ↦ (coleHopfP_invColeHopfP (hP_gt x)).symm)
-    (fun x ↦ (coleHopfQ_invColeHopfQ (hP_gt x)).symm)).mpr hsol
+      (fun x ↦ invColeHopfQ (Q x) (P x)) (fun x ↦ invColeHopfP (P x)) lam ell := by
+  have hP_cb := closedBall_neg_one_lt_of_ball_and_sphere hP_gt hsol
+  let W' : Set (EuclideanSpace ℝ (Fin d)) := W ∩ P ⁻¹' Set.Ioi (-1)
+  have hW' : IsOpen W' := hP.continuousOn.isOpen_inter_preimage hW isOpen_Ioi
+  have hball' : closedBall (0 : EuclideanSpace ℝ (Fin d)) ell ⊆ W' := fun x hx ↦
+    ⟨hball hx, hP_cb x hx⟩
+  have hQ' : ContDiffOn ℝ 2 Q W' := hQ.mono Set.inter_subset_left
+  have hP' : ContDiffOn ℝ 2 P W' := hP.mono Set.inter_subset_left
+  have hq' : ContDiffOn ℝ 2 (fun x ↦ invColeHopfQ (Q x) (P x)) W' := by
+    simp only [invColeHopfQ_def]
+    exact hQ'.mul (hP'.add contDiffOn_const)
+  have hp' : ContDiffOn ℝ 2 (fun x ↦ invColeHopfP (P x)) W' := by
+    simp only [invColeHopfP_def]
+    exact (hP'.add contDiffOn_const).log fun x hx ↦ by
+      have : -1 < P x := hx.2
+      linarith
+  exact (isStationaryOFMSolution_iff_isStationaryColeHopfSolution hW' hball' hq' hp' hQ' hP'
+    (fun x hx ↦ (coleHopfP_invColeHopfP hx.2).symm)
+    (fun x hx ↦ (coleHopfQ_invColeHopfQ hx.2).symm)).mpr hsol
 
 end ColeHopfTransformation
 
@@ -460,17 +778,15 @@ end ColeHopfTransformation
 
 section RateFunctionReduction
 
-/-- Equality of the stationary large-deviation rate functionals `rateActionOriginal d q p ell`
-and `rateActionColeHopf d Q P ell` on $C^2$ stationary OFM solutions (Eqs. `\ref{action}`,
-`\ref{snewvar}`). -/
-theorem rateActionOriginal_eq_rateActionColeHopf {d : ℕ} (hd : 1 ≤ d)
+private lemma rateActionOriginal_eq_rateActionColeHopf_global {d : ℕ} (hd : 1 ≤ d)
     {q p Q P : EuclideanSpace ℝ (Fin d) → ℝ} {lam ell : ℝ}
     (hq : ContDiff ℝ 2 q) (hp : ContDiff ℝ 2 p)
     (hP_eq : ∀ x, P x = coleHopfP (p x))
     (hQ_eq : ∀ x, Q x = coleHopfQ (q x) (p x))
     (hsol : IsStationaryOFMSolution d q p lam ell) :
     rateActionOriginal d q p ell = rateActionColeHopf d Q P ell := by
-  obtain ⟨hell, heqq, _, hbd, _⟩ := hsol
+  rw [isStationaryOFMSolution_def] at hsol
+  obtain ⟨hell, _, _, _, _, heqq, _, hbd, _⟩ := hsol
   let B := ball (0 : EuclideanSpace ℝ (Fin d)) ell
   let orig : EuclideanSpace ℝ (Fin d) → ℝ := fun x ↦
     q x * (p x * Real.exp (p x) - Real.exp (p x) + 1) + q x * ‖gradient p x‖ ^ 2
@@ -482,10 +798,10 @@ theorem rateActionOriginal_eq_rateActionColeHopf {d : ℕ} (hd : 1 ≤ d)
   have hp1 : ContDiff ℝ 1 p := hp.of_le (by norm_num)
   have hQ : ContDiff ℝ 2 Q := by
     have hfun : Q = fun x ↦ coleHopfQ (q x) (p x) := funext hQ_eq
-    rw [hfun]; exact hq.mul (Real.contDiff_exp.comp hp.neg)
+    rw [hfun]; simp only [coleHopfQ_def]; exact hq.mul (Real.contDiff_exp.comp hp.neg)
   have hP : ContDiff ℝ 2 P := by
     have hfun : P = fun x ↦ coleHopfP (p x) := funext hP_eq
-    rw [hfun]; exact (Real.contDiff_exp.comp hp).sub contDiff_const
+    rw [hfun]; simp only [coleHopfP_def]; exact (Real.contDiff_exp.comp hp).sub contDiff_const
   have hflux1 : ContDiff ℝ 1 flux :=
     (TauCeti.PDE.contDiff_gradient (k := 1) hq).sub
       ((contDiff_const.mul hq1).smul (TauCeti.PDE.contDiff_gradient (k := 1) hp))
@@ -541,6 +857,80 @@ theorem rateActionOriginal_eq_rateActionColeHopf {d : ℕ} (hd : 1 ≤ d)
     integral_fderivDivergence_smul_ball_eq_zero hd hell hp1 hflux1 fun x hx ↦ (hbd x hx).2,
     sub_zero]
 
+/-- Equality of the stationary large-deviation rate functionals `rateActionOriginal d q p ell`
+and `rateActionColeHopf d Q P ell` on stationary OFM solutions that are $C^2$ on an open
+neighborhood $W \supseteq \overline{B}(0, \ell)$ (Eqs. (26), (31)). -/
+theorem rateActionOriginal_eq_rateActionColeHopf {d : ℕ} (hd : 1 ≤ d)
+    {q p Q P : EuclideanSpace ℝ (Fin d) → ℝ} {W : Set (EuclideanSpace ℝ (Fin d))}
+    {lam ell : ℝ} (hW : IsOpen W)
+    (hball : closedBall (0 : EuclideanSpace ℝ (Fin d)) ell ⊆ W)
+    (hq : ContDiffOn ℝ 2 q W) (hp : ContDiffOn ℝ 2 p W)
+    (hP_eq : ∀ x ∈ W, P x = coleHopfP (p x))
+    (hQ_eq : ∀ x ∈ W, Q x = coleHopfQ (q x) (p x))
+    (hsol : IsStationaryOFMSolution d q p lam ell) :
+    rateActionOriginal d q p ell = rateActionColeHopf d Q P ell := by
+  obtain ⟨q', hq'_cd, -, -, Vq, hVq_open, hKVq, -, hqVq⟩ :=
+    PaperLib.MeasureTheory.exists_contDiff_eqOn_nhds_of_isCompact (k := 2)
+      (isCompact_closedBall 0 ell) hW hball hq
+  obtain ⟨p', hp'_cd, -, -, Vp, hVp_open, hKVp, -, hpVp⟩ :=
+    PaperLib.MeasureTheory.exists_contDiff_eqOn_nhds_of_isCompact (k := 2)
+      (isCompact_closedBall 0 ell) hW hball hp
+  let Q' : EuclideanSpace ℝ (Fin d) → ℝ := fun x ↦ coleHopfQ (q' x) (p' x)
+  let P' : EuclideanSpace ℝ (Fin d) → ℝ := fun x ↦ coleHopfP (p' x)
+  have hq_nhds : ∀ x ∈ closedBall (0 : EuclideanSpace ℝ (Fin d)) ell, q' =ᶠ[𝓝 x] q := fun x hx ↦
+    eventually_of_mem (hVq_open.mem_nhds (hKVq hx)) hqVq
+  have hp_nhds : ∀ x ∈ closedBall (0 : EuclideanSpace ℝ (Fin d)) ell, p' =ᶠ[𝓝 x] p := fun x hx ↦
+    eventually_of_mem (hVp_open.mem_nhds (hKVp hx)) hpVp
+  have hQ_nhds : ∀ x ∈ closedBall (0 : EuclideanSpace ℝ (Fin d)) ell, Q' =ᶠ[𝓝 x] Q := fun x hx ↦
+    ((hq_nhds x hx).and ((hp_nhds x hx).and
+      (eventually_of_mem (hW.mem_nhds (hball hx)) hQ_eq))).mono fun y ⟨hqy, hpy, hQy⟩ ↦ by
+      dsimp [Q']; rw [hqy, hpy, hQy]
+  have hP_nhds : ∀ x ∈ closedBall (0 : EuclideanSpace ℝ (Fin d)) ell, P' =ᶠ[𝓝 x] P := fun x hx ↦
+    ((hp_nhds x hx).and (eventually_of_mem (hW.mem_nhds (hball hx)) hP_eq)).mono
+      fun y ⟨hpy, hPy⟩ ↦ by dsimp [P']; rw [hpy, hPy]
+  have hsol' : IsStationaryOFMSolution d q' p' lam ell := by
+    rw [isStationaryOFMSolution_def] at hsol ⊢
+    obtain ⟨hell, _, _, _, _, heqq, heqp, hbd, hmass⟩ := hsol
+    refine ⟨hell, hq'_cd.contDiffOn, hp'_cd.contDiffOn, hq'_cd.continuous.continuousOn,
+      hp'_cd.continuous.continuousOn, fun x hx ↦ ?_, fun x hx ↦ ?_, fun x hx ↦ ?_, ?_⟩
+    · have hxc := ball_subset_closedBall hx
+      have hflux : (fun y ↦ gradient q' y - (2 * q' y) • gradient p' y) =ᶠ[𝓝 x]
+          fun y ↦ gradient q y - (2 * q y) • gradient p y :=
+        ((gradient_eventuallyEq_of_eventuallyEq (hq_nhds x hxc)).and
+          ((hq_nhds x hxc).and (gradient_eventuallyEq_of_eventuallyEq (hp_nhds x hxc)))).mono
+            fun y ⟨hgqy, hqy, hgpy⟩ ↦ by dsimp only; rw [hgqy, hqy, hgpy]
+      rw [(hq_nhds x hxc).self_of_nhds, (hp_nhds x hxc).self_of_nhds,
+        fderivDivergence_eq_of_eventuallyEq hflux]
+      exact heqq x hx
+    · have hxc := ball_subset_closedBall hx
+      rw [(hp_nhds x hxc).self_of_nhds,
+        laplacianWithin_univ_eq_of_eventuallyEq (hp_nhds x hxc),
+        gradient_eq_of_eventuallyEq (hp_nhds x hxc)]
+      exact heqp x hx
+    · have hxc := sphere_subset_closedBall hx
+      rw [(hq_nhds x hxc).self_of_nhds, (hp_nhds x hxc).self_of_nhds]
+      exact hbd x hx
+    · rw [setIntegral_congr_fun measurableSet_ball fun x hx ↦
+        (hq_nhds x (ball_subset_closedBall hx)).self_of_nhds]
+      exact hmass
+  have horig_eq : rateActionOriginal d q' p' ell = rateActionOriginal d q p ell := by
+    rw [rateActionOriginal_def, rateActionOriginal_def]
+    refine setIntegral_congr_fun measurableSet_ball fun x hx ↦ ?_
+    have hxc := ball_subset_closedBall hx
+    rw [(hq_nhds x hxc).self_of_nhds, (hp_nhds x hxc).self_of_nhds,
+      gradient_eq_of_eventuallyEq (hp_nhds x hxc)]
+  have hch_eq : rateActionColeHopf d Q' P' ell = rateActionColeHopf d Q P ell := by
+    rw [rateActionColeHopf_def, rateActionColeHopf_def]
+    congr 1
+    refine setIntegral_congr_fun measurableSet_ball fun x hx ↦ ?_
+    have hxc := ball_subset_closedBall hx
+    rw [(hQ_nhds x hxc).self_of_nhds, (hP_nhds x hxc).self_of_nhds,
+      gradient_eq_of_eventuallyEq (hP_nhds x hxc),
+      gradient_eq_of_eventuallyEq (hQ_nhds x hxc)]
+  rw [← horig_eq, ← hch_eq]
+  exact rateActionOriginal_eq_rateActionColeHopf_global hd hq'_cd hp'_cd
+    (fun _ ↦ rfl) (fun _ ↦ rfl) hsol'
+
 private lemma rateActionColeHopf_eq_lam_mul_integral_global {d : ℕ} (hd : 1 ≤ d)
     {Q P : EuclideanSpace ℝ (Fin d) → ℝ} {lam ell : ℝ}
     (hell : 0 < ell) (hQ : ContDiff ℝ 2 Q) (hP : ContDiff ℝ 2 P)
@@ -582,7 +972,7 @@ private lemma rateActionColeHopf_eq_lam_mul_integral_global {d : ℕ} (hd : 1 �
   dsimp only [massTerm]
   rw [integral_neg, integral_const_mul, neg_neg]
 
-/-- Green's first identity reduction of the Cole--Hopf rate functional (Eq. `\ref{actionrate}`):
+/-- Green's first identity reduction of the Cole--Hopf rate functional (Eq. (32)):
 for $C^2$ fields $(Q, P)$ on an open neighborhood $W \supseteq \overline{B}(0, \ell)$ with
 $Q(|\mathbf{x}| = \ell) = 0$ and $\Delta P + (P + 1)(P + \lambda) = 0$ on $B(0, \ell)$,
 $R_d(\ell) = \lambda \int_{|\mathbf{x}| < \ell} Q(\mathbf{x})(P(\mathbf{x}) + 1)\,d\mathbf{x}$. -/
@@ -637,7 +1027,7 @@ theorem rateActionColeHopf_eq_lam_mul_integral {d : ℕ} (hd : 1 ≤ d)
     rw [hlap, (hP_nhds x hxc).self_of_nhds]; exact heqP x hx
 
 /-- Rate function identity $R_d(\ell) = \lambda$ for any stationary Cole--Hopf solution
-normalized to unit total mass (Eq. `\ref{action3}`). -/
+normalized to unit total mass (Eq. (33)). -/
 theorem rateActionColeHopf_eq_lam {d : ℕ} (hd : 1 ≤ d)
     {Q P : EuclideanSpace ℝ (Fin d) → ℝ} {W : Set (EuclideanSpace ℝ (Fin d))}
     {lam ell : ℝ} (hW : IsOpen W)
@@ -645,7 +1035,8 @@ theorem rateActionColeHopf_eq_lam {d : ℕ} (hd : 1 ≤ d)
     (hQ : ContDiffOn ℝ 2 Q W) (hP : ContDiffOn ℝ 2 P W)
     (hsol : IsStationaryColeHopfSolution d Q P lam ell) :
     rateActionColeHopf d Q P ell = lam := by
-  obtain ⟨hell, _, heqP, hbd, hmass⟩ := hsol
+  rw [isStationaryColeHopfSolution_def] at hsol
+  obtain ⟨hell, _, _, _, _, _, heqP, hbd, hmass⟩ := hsol
   rw [rateActionColeHopf_eq_lam_mul_integral hd hell hW hball hQ hP
     (fun x hx ↦ (hbd x hx).1) heqP, hmass, mul_one]
 
@@ -669,39 +1060,55 @@ theorem rateActionOriginal_nonneg {d : ℕ} {q p : EuclideanSpace ℝ (Fin d) �
   linarith
 
 /-- Nonnegativity of the Lagrange multiplier $\lambda \ge 0$ for physical stationary Cole--Hopf
-solutions ($Q \ge 0$, $P > -1$; Sec. II). -/
+solutions that are $C^2$ on an open neighborhood $W \supseteq \overline{B}(0, \ell)$ with
+$Q \ge 0$ and $P > -1$ on $B(0, \ell)$ (Sec. II). -/
 theorem lam_nonneg_of_isStationaryColeHopfSolution {d : ℕ} (hd : 1 ≤ d)
-    {Q P : EuclideanSpace ℝ (Fin d) → ℝ} {lam ell : ℝ}
-    (hQ : ContDiff ℝ 2 Q) (hP : ContDiff ℝ 2 P)
-    (hP_gt : ∀ x, -1 < P x)
+    {Q P : EuclideanSpace ℝ (Fin d) → ℝ} {W : Set (EuclideanSpace ℝ (Fin d))} {lam ell : ℝ}
+    (hW : IsOpen W) (hball : closedBall (0 : EuclideanSpace ℝ (Fin d)) ell ⊆ W)
+    (hQ : ContDiffOn ℝ 2 Q W) (hP : ContDiffOn ℝ 2 P W)
+    (hP_gt : ∀ x ∈ ball (0 : EuclideanSpace ℝ (Fin d)) ell, -1 < P x)
     (hQ_nonneg : ∀ x ∈ ball (0 : EuclideanSpace ℝ (Fin d)) ell, 0 ≤ Q x)
     (hsol : IsStationaryColeHopfSolution d Q P lam ell) :
     0 ≤ lam := by
-  have hofm := isStationaryColeHopfSolution_to_ofm hQ hP hP_gt hsol
-  have hrate1 := rateActionOriginal_eq_rateActionColeHopf hd
-    (hQ.mul (hP.add contDiff_const)) ((hP.add contDiff_const).log fun x ↦ by linarith [hP_gt x])
-    (fun x ↦ (coleHopfP_invColeHopfP (hP_gt x)).symm)
-    (fun x ↦ (coleHopfQ_invColeHopfQ (hP_gt x)).symm) hofm
-  have hrate2 := rateActionColeHopf_eq_lam hd isOpen_univ (Set.subset_univ _)
-    hQ.contDiffOn hP.contDiffOn hsol
+  have hP_cb := closedBall_neg_one_lt_of_ball_and_sphere hP_gt hsol
+  let W' : Set (EuclideanSpace ℝ (Fin d)) := W ∩ P ⁻¹' Set.Ioi (-1)
+  have hW' : IsOpen W' := hP.continuousOn.isOpen_inter_preimage hW isOpen_Ioi
+  have hball' : closedBall (0 : EuclideanSpace ℝ (Fin d)) ell ⊆ W' := fun x hx ↦
+    ⟨hball hx, hP_cb x hx⟩
+  have hQ' : ContDiffOn ℝ 2 Q W' := hQ.mono Set.inter_subset_left
+  have hP' : ContDiffOn ℝ 2 P W' := hP.mono Set.inter_subset_left
+  have hq' : ContDiffOn ℝ 2 (fun x ↦ invColeHopfQ (Q x) (P x)) W' := by
+    simp only [invColeHopfQ_def]
+    exact hQ'.mul (hP'.add contDiffOn_const)
+  have hp' : ContDiffOn ℝ 2 (fun x ↦ invColeHopfP (P x)) W' := by
+    simp only [invColeHopfP_def]
+    exact (hP'.add contDiffOn_const).log fun x hx ↦ by
+      have : -1 < P x := hx.2
+      linarith
+  have hofm := isStationaryColeHopfSolution_to_ofm hW hball hQ hP hP_gt hsol
+  have hrate1 := rateActionOriginal_eq_rateActionColeHopf hd hW' hball' hq' hp'
+    (fun x hx ↦ (coleHopfP_invColeHopfP hx.2).symm)
+    (fun x hx ↦ (coleHopfQ_invColeHopfQ hx.2).symm) hofm
+  have hrate2 := rateActionColeHopf_eq_lam hd hW hball hQ hP hsol
   have hnonneg : 0 ≤ rateActionOriginal d
       (fun x ↦ invColeHopfQ (Q x) (P x)) (fun x ↦ invColeHopfP (P x)) ell :=
-    rateActionOriginal_nonneg fun x hx ↦
-      mul_nonneg (hQ_nonneg x hx) (by linarith [hP_gt x])
-  simp only [invColeHopfQ_def, invColeHopfP_def] at hnonneg
+    rateActionOriginal_nonneg fun x hx ↦ by
+      rw [invColeHopfQ_def]
+      exact mul_nonneg (hQ_nonneg x hx) (by linarith [hP_gt x hx])
+  simp only [invColeHopfQ_def, invColeHopfP_def] at hrate1 hnonneg
   linarith
 
 end RateFunctionReduction
 
-/-! ### Radial Energy--Momentum Conservation Law (Eq. `\ref{conslawlambdad}`) -/
+/-! ### Radial Energy--Momentum Conservation Law (Eq. (37)) -/
 
 section RadialConservationLaw
 
 /-- Radial energy--momentum conservation law for the spherically symmetric Cole--Hopf system
-(Eq. `\ref{conslawlambdad}`):
+(Eq. (37)):
 $[Q'P' + Q(P+1)(P+\lambda)]' + \frac{2(d-1)}{r} Q'P' = 0$. -/
 theorem radial_conservation_law {d : ℕ} {Q P : ℝ → ℝ} {lam r : ℝ} (hr : r ≠ 0)
-    (hQ : ContDiffAt ℝ 3 Q r) (hP : ContDiffAt ℝ 3 P r)
+    (hQ : ContDiffAt ℝ 2 Q r) (hP : ContDiffAt ℝ 2 P r)
     (heqQ : radialLaplacian d Q r + (2 * P r + 1 + lam) * Q r = 0)
     (heqP : radialLaplacian d P r + (P r + 1) * (P r + lam) = 0) :
     deriv (fun s ↦ deriv Q s * deriv P s + Q s * (P s + 1) * (P s + lam)) r +
@@ -709,10 +1116,10 @@ theorem radial_conservation_law {d : ℕ} {Q P : ℝ → ℝ} {lam r : ℝ} (hr 
   have _ := hr
   have hQ1 : DifferentiableAt ℝ Q r := hQ.differentiableAt (by norm_num)
   have hP1 : DifferentiableAt ℝ P r := hP.differentiableAt (by norm_num)
-  have hdQ : ContDiffAt ℝ 2 (deriv Q) r :=
-    (hQ.fderiv_right (m := 2) (by norm_num)).clm_apply contDiffAt_const
-  have hdP : ContDiffAt ℝ 2 (deriv P) r :=
-    (hP.fderiv_right (m := 2) (by norm_num)).clm_apply contDiffAt_const
+  have hdQ : ContDiffAt ℝ 1 (deriv Q) r :=
+    (hQ.fderiv_right (m := 1) (by norm_num)).clm_apply contDiffAt_const
+  have hdP : ContDiffAt ℝ 1 (deriv P) r :=
+    (hP.fderiv_right (m := 1) (by norm_num)).clm_apply contDiffAt_const
   have hd_prod : HasDerivAt (fun s ↦ deriv Q s * deriv P s)
       (deriv (deriv Q) r * deriv P r + deriv Q r * deriv (deriv P) r) r :=
     (hdQ.differentiableAt (by norm_num)).hasDerivAt.mul
@@ -733,9 +1140,9 @@ theorem radial_conservation_law {d : ℕ} {Q P : ℝ → ℝ} {lam r : ℝ} (hr 
   ring
 
 /-- One-dimensional ($d = 1$) specialization of the radial conservation law
-(Eq. `\ref{conslawlambda}`): $\frac{d}{dr}[Q'P' + Q(P+1)(P+\lambda)] = 0$. -/
+(Eq. (38)): $\frac{d}{dr}[Q'P' + Q(P+1)(P+\lambda)] = 0$. -/
 theorem radial_conservation_law_one_dim {Q P : ℝ → ℝ} {lam r : ℝ} (hr : r ≠ 0)
-    (hQ : ContDiffAt ℝ 3 Q r) (hP : ContDiffAt ℝ 3 P r)
+    (hQ : ContDiffAt ℝ 2 Q r) (hP : ContDiffAt ℝ 2 P r)
     (heqQ : radialLaplacian 1 Q r + (2 * P r + 1 + lam) * Q r = 0)
     (heqP : radialLaplacian 1 P r + (P r + 1) * (P r + lam) = 0) :
     deriv (fun s ↦ deriv Q s * deriv P s + Q s * (P s + 1) * (P s + lam)) r = 0 := by
@@ -781,7 +1188,11 @@ theorem stationaryColeHopfSolution_unperturbed :
     change (InnerProductSpace.toDual ℝ E1).symm (fderiv ℝ Q y) = _
     rw [hfd.fderiv, map_smul, hdual]
     ring_nf
-  refine ⟨by positivity, fun x _ ↦ ?_, fun x _ ↦ ?_, fun x hx ↦ ?_, ?_⟩
+  change IsStationaryColeHopfSolution 1 Q P 0 (Real.pi / 2)
+  rw [isStationaryColeHopfSolution_def]
+  have hP_cd : ContDiff ℝ 2 P := contDiff_const
+  refine ⟨by positivity, hQ_cd.contDiffOn, hP_cd.contDiffOn, hQ_cd.continuous.continuousOn,
+    hP_cd.continuous.continuousOn, fun x _ ↦ ?_, fun x _ ↦ ?_, fun x hx ↦ ?_, ?_⟩
   · have hlapQ : laplacianWithin Q Set.univ x = -(1 / 2 : ℝ) * Real.cos (x 0) := by
       rw [laplacianWithin_univ, ← TauCeti.PDE.fderivDivergence_gradient_eq_laplacian hQ_cd x,
         fderivDivergence_apply, Fin.sum_univ_one]
@@ -843,6 +1254,80 @@ theorem exists_stationaryColeHopfSolution_unperturbed :
   rw [mem_ball_zero_iff, EuclideanSpace.norm_eq, Fin.sum_univ_one,
     Real.sqrt_sq (norm_nonneg _), Real.norm_eq_abs, abs_lt] at hx
   exact mul_pos (by norm_num) (Real.cos_pos_of_mem_Ioo hx)
+
+example :
+    IsTimeDepOFMSolution 1
+      (fun _ (x : EuclideanSpace ℝ (Fin 1)) ↦ (1 / 2 : ℝ) * Real.cos (x 0))
+      (fun _ _ ↦ 0) (fun _ ↦ 0) (fun _ ↦ Real.pi / 2) 1 := by
+  have hunp := stationaryColeHopfSolution_unperturbed
+  rw [isStationaryColeHopfSolution_def] at hunp
+  obtain ⟨_, hQ_cd, hP_cd, hQ_c, hP_c, heqQ, _, hbd, hmass⟩ := hunp
+  let E1 := EuclideanSpace ℝ (Fin 1)
+  let Q : E1 → ℝ := fun x ↦ (1 / 2 : ℝ) * Real.cos (x 0)
+  let P0 : E1 → ℝ := fun _ ↦ 0
+  let p0 : E1 →L[ℝ] ℝ := EuclideanSpace.proj (0 : Fin 1)
+  have hQ_glob : ContDiff ℝ 2 Q :=
+    contDiff_const.mul (Real.contDiff_cos.comp p0.contDiff)
+  have hgrad_P0 : ∀ y : E1, gradient P0 y = 0 := fun y ↦ by simp [gradient, P0]
+  have hlap_P0 : ∀ x : E1, laplacianWithin P0 Set.univ x = 0 := fun x ↦ by
+    simp [laplacianWithin_univ, P0]
+  have hflux : (fun y : E1 ↦ gradient Q y - (2 * Q y) • gradient P0 y) = gradient Q := by
+    funext y; simp [hgrad_P0 y]
+  have hmass' : ∫ x in ball (0 : E1) (Real.pi / 2), Q x = 1 := by
+    simpa [Q] using hmass
+  change IsTimeDepOFMSolution 1 (fun _ ↦ Q) (fun _ ↦ P0) (fun _ ↦ 0) (fun _ ↦ Real.pi / 2) 1
+  rw [isTimeDepOFMSolution_def]
+  refine ⟨one_pos, fun _ _ ↦ by positivity, fun _ _ ↦ hQ_cd, fun _ _ ↦ hP_cd,
+    fun _ _ ↦ hQ_c, fun _ _ ↦ hP_c,
+    fun _ _ _ _ ↦ ⟨differentiableAt_const _, differentiableAt_const _⟩,
+    fun _ _ x hx ↦ ?_, fun _ _ x _ ↦ ?_, fun _ _ x hx ↦ hbd x hx, fun _ _ ↦ hmass'⟩
+  · have hdiv : fderivDivergence (fun y ↦ gradient Q y - (2 * Q y) • gradient P0 y) x =
+        laplacianWithin Q Set.univ x := by
+      rw [hflux, laplacianWithin_univ]
+      exact TauCeti.PDE.fderivDivergence_gradient_eq_laplacian hQ_glob x
+    have hq0 : laplacianWithin Q Set.univ x + Q x = 0 := by simpa [Q] using heqQ x hx
+    rw [deriv_const, hdiv, show P0 x = 0 from rfl, Real.exp_zero, mul_one]
+    linarith [hq0]
+  · rw [deriv_const, show P0 x = 0 from rfl, Real.exp_zero, sub_self, neg_zero, hlap_P0 x,
+      hgrad_P0 x, norm_zero]
+    norm_num
+
+example :
+    IsRadialColeHopfSolution 1
+      (fun r ↦ (1 / 2 : ℝ) * Real.cos r) (fun _ ↦ 0) 0 (Real.pi / 2) := by
+  let Q : ℝ → ℝ := fun r ↦ (1 / 2 : ℝ) * Real.cos r
+  have hQ_cd : ContDiff ℝ 2 Q := contDiff_const.mul Real.contDiff_cos
+  have hP_cd : ContDiff ℝ 2 (fun _ : ℝ ↦ (0 : ℝ)) := contDiff_const
+  have hQ_d0 : HasDerivWithinAt Q 0 (Set.Ici (0 : ℝ)) 0 := by
+    simpa [Q] using ((Real.hasDerivAt_cos 0).const_mul (1 / 2 : ℝ)).hasDerivWithinAt
+  have hP_d0 : HasDerivWithinAt (fun _ : ℝ ↦ (0 : ℝ)) 0 (Set.Ici (0 : ℝ)) 0 :=
+    (hasDerivAt_const (0 : ℝ) (0 : ℝ)).hasDerivWithinAt
+  rw [isRadialColeHopfSolution_def]
+  refine ⟨by positivity, hQ_cd.contDiffOn, hP_cd.contDiffOn,
+    hQ_cd.continuous.continuousOn, hP_cd.continuous.continuousOn, hQ_d0, hP_d0,
+    fun r _ ↦ ?_, fun r _ ↦ ?_, ?_, rfl, ?_⟩
+  · rw [radialLaplacian_def]
+    have hd1 : deriv Q = fun y : ℝ ↦ -(1 / 2 : ℝ) * Real.sin y := by
+      funext y; rw [((Real.hasDerivAt_cos y).const_mul (1 / 2 : ℝ)).deriv]; ring
+    rw [hd1, ((Real.hasDerivAt_sin r).const_mul (-(1 / 2 : ℝ))).deriv]
+    dsimp only [Q]
+    norm_num
+  · rw [radialLaplacian_def]; simp
+  · simp [Real.cos_pi_div_two]
+  · have hOmega : sphereSurfaceArea 1 = 2 := by
+      rw [sphereSurfaceArea_def]
+      norm_num only [Nat.cast_one]
+      rw [← Real.sqrt_eq_rpow, Real.Gamma_one_half_eq]
+      field_simp
+    have hftc : ∫ r in (0 : ℝ)..(Real.pi / 2), r ^ (1 - 1) * Q r * (0 + 1) = 1 / 2 := by
+      have hcongr : (fun r : ℝ ↦ r ^ (1 - 1) * Q r * (0 + 1)) = Q := by
+        funext r; simp [Q]
+      rw [hcongr, intervalIntegral.integral_eq_sub_of_hasDerivAt
+        (fun r _ ↦ (Real.hasDerivAt_sin r).const_mul (1 / 2 : ℝ))
+        ((continuous_const.mul Real.continuous_cos).intervalIntegrable _ _),
+        Real.sin_pi_div_two, Real.sin_zero]
+      ring
+    rw [hOmega, hftc]; norm_num
 
 end NonVacuity
 

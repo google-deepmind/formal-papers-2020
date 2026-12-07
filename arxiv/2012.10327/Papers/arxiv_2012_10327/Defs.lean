@@ -21,10 +21,10 @@ and the new $\mathcal{S}$-procedure from Sections 1 and 2 of Huu-Quang Nguyen, R
 Yong Xia, *Solving a new type of quadratic optimization problem having a joint numerical range
 constraint* (`arXiv:2012.10327`), under standard Lean axioms:
 
-1. **Bivariate quadratic objective (`\eqref{F-function}`)**: `bivarQuad`, `bivarQuadMatrix`,
+1. **Bivariate quadratic objective (`Eq. (1)`, `main.tex:170`)**: `bivarQuad`, `bivarQuadMatrix`,
    `isSymm_bivarQuadMatrix`, `bivarQuad_eq_dotProduct_mulVec`, `bivarQuad_sub_eq_inhomogQuad`,
    and `convexOn_bivarQuad_of_posSemidef` when `bivarQuadMatrix θ₁ θ₂ θ₃` is positive semidefinite.
-2. **Joint numerical range and Problem `(Po4)` (`\eqref{C-set}`, `\eqref{nls:0}`)**:
+2. **Joint numerical range and Problem `(Po4)` (`Eq. (2)`, `Eq. (3)`, `main.tex:177-182`)**:
    `jointRange`, bridge `jointRange_eq_jointQuadRange` to `Matrix.jointQuadRange`, `z`-space
    feasible set `po4FeasibleSet`, `convex_po4FeasibleSet`, lifted `(x, z)` QCQP feasible set
    `po4LiftedFeasible`, real infimum `po4OptVal`, extended-real infimum `po4OptEReal`, and
@@ -50,7 +50,7 @@ None in the definitions and unconditional `(G₂) → (G₁)` implication; see
 Slater constraint qualification required for the converse `(G₁) → (G₂)`.
 -/
 
-@[expose] public section
+public section
 
 open Set Matrix
 open scoped MatrixOrder
@@ -63,6 +63,7 @@ section ProblemPo4
 
 /-- The bivariate quadratic objective function
 `F(z) = θ₁ z₁² + 2 θ₂ z₁ z₂ + θ₃ z₂² + η₁ z₁ + η₂ z₂` of Problem `(Po4)`. -/
+@[expose]
 def bivarQuad (θ₁ θ₂ θ₃ η₁ η₂ : ℝ) (z : ℝ × ℝ) : ℝ :=
   θ₁ * z.1 ^ 2 + 2 * θ₂ * z.1 * z.2 + θ₃ * z.2 ^ 2 + η₁ * z.1 + η₂ * z.2
 
@@ -77,6 +78,7 @@ lemma bivarQuad_apply (θ₁ θ₂ θ₃ η₁ η₂ : ℝ) (z : ℝ × ℝ) : b
 
 /-- The `2 × 2` symmetric quadratic matrix `Θ = ![![θ₁, θ₂], ![θ₂, θ₃]]` associated with
 `bivarQuad`. -/
+@[expose]
 def bivarQuadMatrix (θ₁ θ₂ θ₃ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := ![![θ₁, θ₂], ![θ₂, θ₃]]
 
 /-- Definitional expansion of `bivarQuadMatrix`. -/
@@ -129,6 +131,7 @@ theorem convexOn_bivarQuad_of_posSemidef {θ₁ θ₂ θ₃ : ℝ}
 
 /-- The joint numerical range `C = {(f(x), g(x)) | x ∈ ℝⁿ}` of two inhomogeneous quadratic
 functions `f(x) = Matrix.inhomogQuad P p p₀ x` and `g(x) = Matrix.inhomogQuad Q q q₀ x`. -/
+@[expose]
 def jointRange {n : Type*} [Fintype n] (P : Matrix n n ℝ) (p : n → ℝ) (p₀ : ℝ)
     (Q : Matrix n n ℝ) (q : n → ℝ) (q₀ : ℝ) : Set (ℝ × ℝ) :=
   Set.range fun x : n → ℝ ↦ (Matrix.inhomogQuad P p p₀ x, Matrix.inhomogQuad Q q q₀ x)
@@ -152,6 +155,7 @@ lemma mem_jointRange_iff {n : Type*} [Fintype n] {P : Matrix n n ℝ} {p : n →
   simp [jointRange_def, Prod.ext_iff]
 
 /-- The `z`-space feasible set `C ∩ {z | ∀ i, z.1 * a i + z.2 * b i ≤ c i}` of Problem `(Po4)`. -/
+@[expose]
 def po4FeasibleSet {n : Type*} [Fintype n] {m : ℕ}
     (P : Matrix n n ℝ) (p : n → ℝ) (p₀ : ℝ)
     (Q : Matrix n n ℝ) (q : n → ℝ) (q₀ : ℝ) (a b c : Fin m → ℝ) : Set (ℝ × ℝ) :=
@@ -189,6 +193,7 @@ theorem convex_po4FeasibleSet {n : Type*} [Fintype n] {m : ℕ}
 
 /-- The lifted `(x, z)` feasible set of Problem `(Po4)` in its explicit QCQP reformulation:
 `f x = z.1 ∧ g x = z.2 ∧ ∀ i, f x * a i + g x * b i ≤ c i`. -/
+@[expose]
 def po4LiftedFeasible {n : Type*} [Fintype n] {m : ℕ}
     (P : Matrix n n ℝ) (p : n → ℝ) (p₀ : ℝ)
     (Q : Matrix n n ℝ) (q : n → ℝ) (q₀ : ℝ) (a b c : Fin m → ℝ) :
@@ -220,6 +225,7 @@ lemma mem_po4LiftedFeasible_iff {n : Type*} [Fintype n] {m : ℕ}
           Matrix.inhomogQuad Q q q₀ xz.1 * b i ≤ c i := Iff.rfl
 
 /-- Real-valued infimum `sInf` of `bivarQuad θ₁ θ₂ θ₃ η₁ η₂` over `po4FeasibleSet`. -/
+@[expose]
 noncomputable def po4OptVal {n : Type*} [Fintype n] {m : ℕ}
     (P : Matrix n n ℝ) (p : n → ℝ) (p₀ : ℝ)
     (Q : Matrix n n ℝ) (q : n → ℝ) (q₀ : ℝ)
@@ -235,6 +241,7 @@ lemma po4OptVal_def {n : Type*} [Fintype n] {m : ℕ}
       sInf (bivarQuad θ₁ θ₂ θ₃ η₁ η₂ '' po4FeasibleSet P p p₀ Q q q₀ a b c) := rfl
 
 /-- Extended-real optimal value `v(Po4) : EReal` of Problem `(Po4)`. -/
+@[expose]
 noncomputable def po4OptEReal {n : Type*} [Fintype n] {m : ℕ}
     (P : Matrix n n ℝ) (p : n → ℝ) (p₀ : ℝ)
     (Q : Matrix n n ℝ) (q : n → ℝ) (q₀ : ℝ)
@@ -306,6 +313,7 @@ section SProcedureDefs
 
 /-- Statement `(G₁)` of the new $\mathcal{S}$-procedure: for all `(x, z)` with
 `f(x) = z₁`, `g(x) = z₂`, and `z₁ a + z₂ b ≤ c`, we have `F(z) - γ ≥ 0`. -/
+@[expose]
 def SProcedureCondG1 {n : Type*} [Fintype n] {m : ℕ}
     (P : Matrix n n ℝ) (p : n → ℝ) (p₀ : ℝ)
     (Q : Matrix n n ℝ) (q : n → ℝ) (q₀ : ℝ)
@@ -348,6 +356,7 @@ lemma SProcedureCondG1_iff {n : Type*} [Fintype n] {m : ℕ}
 `μ : Fin m → ℝ` with `μ ≥ 0` such that
 `F(z) - γ + α (f(x) - z₁) + β (g(x) - z₂) + ∑ i, μ i (z₁ a i + z₂ b i - c i) ≥ 0`
 for all `(x, z) ∈ ℝⁿ × ℝ²`. -/
+@[expose]
 def SProcedureCondG2 {n : Type*} [Fintype n] {m : ℕ}
     (P : Matrix n n ℝ) (p : n → ℝ) (p₀ : ℝ)
     (Q : Matrix n n ℝ) (q : n → ℝ) (q₀ : ℝ)

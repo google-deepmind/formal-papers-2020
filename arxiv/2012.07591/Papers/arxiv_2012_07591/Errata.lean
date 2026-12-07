@@ -4,7 +4,7 @@ module
    Adapted (AI-generated Lean 4 formalization) from: Surendra Nepal, Robert Meyer, Nils Hendrik
    Kröger, Toyohiko Aiki, Adrian Muntean, Yosief Wondmagegne, Ulrich Giese, "A moving boundary
    approach of capturing diffusants penetration into rubber: FEM approximation and comparison
-   with laboratory measurements", arXiv:2012.07591, https://arxiv.org/abs/2012.07591. Original
+   with laboratory measurements", arXiv:2012.07591v1, https://arxiv.org/abs/2012.07591. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -35,9 +35,9 @@ verifying two typographical discrepancies in Section 4 of `arXiv:2012.07591v1`:
      counterexample `femAdvectionMatrix 1 2 1 = -5 / 12 ≠ 1 / 12 = displayedAdvectionMatrix 1 2 1`
      and failure of the discrete integration-by-parts identity `K + Kᵀ = e_{n+1}e_{n+1}ᵀ - M`
      (`displayedAdvectionMatrix_fails_integration_by_parts`).
-2. **Explicit semi-discrete ODE inflow vector index in Eq. `\eqref{a49}`**:
-   - Multiplying `\eqref{a48}` on the left by `M⁻¹` yields the inflow source term
-     `(Bi / h(τ)) (b(τ)/m₀ - H α₀(τ)) M⁻¹ e₀` (`e₀ = Pi.single 0 1`), whereas Eq. `\eqref{a49}`
+2. **Explicit semi-discrete ODE inflow vector index in Eq. (37) (`template.tex:551-555`)**:
+   - Multiplying Eq. (36) (`template.tex:487-490`) on the left by `M⁻¹` yields the inflow term
+     `(Bi / h(τ)) (b(τ)/m₀ - H α₀(τ)) M⁻¹ e₀` (`e₀ = Pi.single 0 1`), whereas Eq. (37)
      prints `M⁻¹ e₁` (`e₁ = Pi.single 1 1`).
    - We prove `inv_femMassMatrix_mulVec_single_zero_ne_one` for every `n : ℕ` (`N = n + 2 ≥ 2`) and
      compute the explicit `n = 0` (`2 × 2`) action `M⁻¹ e₀ = (4, -2)ᵀ ≠ (-2, 4)ᵀ = M⁻¹ e₁`.
@@ -54,7 +54,7 @@ verifying two typographical discrepancies in Section 4 of `arXiv:2012.07591v1`:
 - `Papers.arxiv_2012_07591.femMassMatrix_zero_inv_e1`
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -125,7 +125,7 @@ theorem displayedAdvectionMatrix_def (n : ℕ) :
           else if j.val = i.val + 1 then
             -((2 * meshStep n - 3 * unitUniformGrid n
               ⟨min (i.val + 1) (n + 1), Nat.lt_succ_of_le (min_le_right _ _)⟩) / 6)
-          else 0) :=
+          else 0) := by
   rfl
 
 /-- For the coarsest 2-node mesh (`N = 2`, `n = 0`), `y_{N-2} = y₀ = 0`, so the printed `2 × 2`
@@ -191,7 +191,7 @@ theorem displayedAdvectionMatrix_fails_integration_by_parts {n : ℕ} (hn : 1 �
     exact mul_pos (Nat.cast_pos.mpr hn) (meshStep_pos n)
   linarith
 
-/-! ### 2. Explicit Semi-Discrete ODE Inflow Vector Index in Eq. `\eqref{a49}` -/
+/-! ### 2. Explicit Semi-Discrete ODE Inflow Vector Index in Eq. (37) (`template.tex:551-555`) -/
 
 /-- For every uniform mesh `N = n + 2 ≥ 2` (`n : ℕ`), multiplying the unit basis vectors
 `e₀ = Pi.single 0 1` and `e₁ = Pi.single 1 1` by `(femMassMatrix n)⁻¹` produces distinct vectors,
@@ -233,7 +233,7 @@ theorem femMassMatrix_zero_inv_e0 :
   exact hmul.symm
 
 /-- Explicit action of `(femMassMatrix 0)⁻¹` on `e₁ = (0, 1)ᵀ`
-(`(femMassMatrix 0)⁻¹ *ᵥ e₁ = (-2, 4)ᵀ`), showing that Eq. `\eqref{a49}`'s printed
+(`(femMassMatrix 0)⁻¹ *ᵥ e₁ = (-2, 4)ᵀ`), showing that Eq. (37)'s printed (`template.tex:554`)
 `M⁻¹ e₁` swaps the weights `(4, -2)ᵀ` and `(-2, 4)ᵀ`. -/
 theorem femMassMatrix_zero_inv_e1 :
     Matrix.mulVec (femMassMatrix 0)⁻¹ (Pi.single 1 1 : Fin 2 → ℝ) = ![-2, 4] := by

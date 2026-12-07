@@ -1,5 +1,7 @@
 # Uncertainty Preferences in Robust Mixed-Integer Linear Optimization with Endogenous Uncertainty
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Immanuel Bomze and Markus Gabl, *Uncertainty Preferences
 in Robust Mixed-Integer Linear Optimization with Endogenous Uncertainty* (`arXiv:2011.14875`;
 published in *SIAM Journal on Optimization*, 2022, DOI `10.1137/20m1355422`).
@@ -134,7 +136,7 @@ all standing hypotheses, and states the corresponding amended theorem proved in 
 - **Title**: Uncertainty Preferences in Robust Mixed-Integer Linear Optimization with Endogenous
   Uncertainty
 - **Authors**: Immanuel Bomze, Markus Gabl
-- **Source**: [https://arxiv.org/abs/2011.14875](https://arxiv.org/abs/2011.14875) (`arXiv:2011.14875`,
+- **Source**: [https://arxiv.org/abs/2011.14875](https://arxiv.org/abs/2011.14875) (`arXiv:2011.14875v2`,
   compiled from `SIOPT-final-arXiv.tex`), published in *SIAM Journal on Optimization* (2022), DOI
   [https://doi.org/10.1137/20m1355422](https://doi.org/10.1137/20m1355422)
 - **Copyright**: Copyright © 2022 the authors (retained under the source license; no separate

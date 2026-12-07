@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Arnab Das, Ian Briggs, Ganesh
    Gopalakrishnan, Pavel Panchekha, Sriram Krishnamoorthy, "An Abstraction-guided Approach to
-   Scalable and Rigorous Floating-Point Error Analysis", arXiv:2004.11960 (v1),
+   Scalable and Rigorous Floating-Point Error Analysis", arXiv:2004.11960 (v3),
    https://arxiv.org/abs/2004.11960. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -30,7 +30,7 @@ import Mathlib.Tactic.Ring
 # Floating-Point Rounding Model, Affine Forms, and Path-Strength Factorization
 
 This module formalizes the foundational arithmetic and symbolic-affine building blocks of
-Satire (`arXiv:2004.11960v1`, Section 2):
+Satire (`arXiv:2004.11960v3`, Section 2):
 
 1. **Binary floating-point representation & unit round-off**: canonical radix-2 grid
    `IsBinaryFloat p` and finite IEEE-754 value predicate `IsFiniteBinaryFloat fmt` characterized

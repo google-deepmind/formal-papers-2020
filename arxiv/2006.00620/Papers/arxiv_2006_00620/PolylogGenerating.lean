@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Mümün Can, Levent Kargın, Ayhan Dil, Gültekin Soylu, "Euler sums of generalized harmonic numbers
-and connected extensions", arXiv:2006.00620v2 (revised March 17, 2021),
+and connected extensions", arXiv:2006.00620v3 (revised March 17, 2021),
 https://arxiv.org/abs/2006.00620. Original paper copyright (c) 2020-2021 the author(s), licensed
 under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import PaperLib.NumberTheory.MultipleZeta.MultiplePolylog
 This module formalizes the polylogarithm generating functions, generating polynomials, and
 order-reduction relation of Section 2 (through Lemma 1) of Mümün Can, Levent Kargın, Ayhan Dil,
 and Gültekin Soylu, *"Euler sums of generalized harmonic numbers and connected extensions"*
-(`arXiv:2006.00620v2`):
+(`arXiv:2006.00620v3`):
 * integer-weight polylogarithm power series on $|t| < 1$ (`hasSum_polylog_int`,
   `hasSum_polylog_int_ofReal`) and closed-unit-disc convergence for $p > 1$;
 * ordinary generating functions for $H_n^{(p, q)}$ across all $p, q \in \mathbb{Z}$ (Eq. `(9)`,
@@ -50,11 +50,11 @@ and Gültekin Soylu, *"Euler sums of generalized harmonic numbers and connected 
 
 ## Source correspondence
 
-- `arXiv:2006.00620v2`, Section 2, Preliminaries & Eq. `(9)` (`main.tex` lines 314–326):
+- `arXiv:2006.00620v3`, Section 2, Preliminaries & Eq. `(9)` (`main.tex` lines 314–326):
   `hasSum_polylog_int`, `hasSum_polylog_int_ofReal`, `summable_pow_div_zpow_of_abs_le_one`,
   `hasSum_genHyperharmonic_mul_cpow`, `tsum_genHyperharmonic_mul_cpow`,
   `hasSum_genHyperharmonic_mul_pow`, `tsum_genHyperharmonic_mul_pow`.
-- `arXiv:2006.00620v2`, Section 2, Lemma 1 (Eq. `(10)`) and Eqs. `(11)`–`(13)` (`main.tex` lines
+- `arXiv:2006.00620v3`, Section 2, Lemma 1 (Eq. `(10)`) and Eqs. `(11)`–`(13)` (`main.tex` lines
   332–378): `genHyperharmonicPoly`, `hasSum_eval_genHyperharmonicPoly_mul_cpow`,
   `hasSum_eval_genHyperharmonicPoly_mul_pow`, `genHyperharmonic_reduction`,
   `X_mul_derivative_genHyperharmonicPoly`, `eval_one_derivative_genHyperharmonicPoly`,

@@ -1,5 +1,7 @@
 # Two-Sided Inequalities for the Density Function's Maximum of Weighted Sum of Chi-Square Variables (`arXiv:2012.10747v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Sergey G. Bobkov, Alexey A. Naumov, and Vladimir V. Ulyanov, *"Two-sided inequalities for the density function's maximum of weighted sum of chi-square variables"* (`arXiv:2012.10747v1`, 2020-12-19, `BNU_Arxiv_2020.tex`).
 
 ## Formalization Notes

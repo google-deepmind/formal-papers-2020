@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Thomas O'Leary-Roseberry, Umberto Villa,
    Peng Chen, and Omar Ghattas, "Derivative-Informed Projected Neural Networks for
-   High-Dimensional Parametric Maps Governed by PDEs", arXiv:2011.15110 (v1),
+   High-Dimensional Parametric Maps Governed by PDEs", arXiv:2011.15110 (v2),
    https://arxiv.org/abs/2011.15110. Original paper copyright (c) 2020 Thomas O'Leary-Roseberry,
    Umberto Villa, Peng Chen, and Omar Ghattas, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -25,7 +25,7 @@ import TauCeti.Probability.Moments.Covariance
 /-!
 # Input, Output, and Input-Output Ridge Surrogate Error Bounds
 
-Formalization of Section 2 of O'Leary-Roseberry, Villa, Chen, and Ghattas (`arXiv:2011.15110v1`)
+Formalization of Section 2 of O'Leary-Roseberry, Villa, Chen, and Ghattas (`arXiv:2011.15110v2`)
 under standard Lean axioms: Ky Fan variational trace bounds, Karhunen-Loève expansion (KLE)
 projection optimality and the repaired linear-eigenvalue tail formula, active-subspace (AS)
 conditional-expectation error bounds, KLE Lipschitz ridge bounds and spectral domination of AS
@@ -71,7 +71,7 @@ input-output ridge error bounds (Proposition 2.2), and an implicit elliptic PDE 
 
 ## Formalization Notes
 
-- Section 2.1, Eq. (2.3) (`dim_reduced_nn.tex`, line 389, `arXiv:2011.15110v1`): prints
+- Section 2.1, Eq. (2.3) (`dim_reduced_nn.tex`, line 389, `arXiv:2011.15110v2`): prints
   $\sum_{i=r+1}^{d_M} c_i^2$ for $\min_{V_r} \mathbb{E}_{m \sim \mathcal{N}(m_0, C)}[\lVert (I -
   V_r V_r^{\mathsf{T}})(m - m_0) \rVert_2^2]$ where $C = \Psi \mathrm{diag}(c) \Psi^{\mathsf{T}}$.
   Because $c_i$ are already the eigenvalues of $C$, the true minimum error is

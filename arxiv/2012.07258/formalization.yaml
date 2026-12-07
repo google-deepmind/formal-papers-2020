@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2012.07258"
     source_category: "arxiv"
     arxiv: "2012.07258"
+    arxiv_version: "v1"
     submitted_date: "2020-12-14"
 
 classification:

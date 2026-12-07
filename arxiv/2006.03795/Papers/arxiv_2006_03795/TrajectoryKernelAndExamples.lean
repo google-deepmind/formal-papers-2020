@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Anand Srinivasan, Naoya Takeishi, "An MCMC
-   Method for Uncertainty Set Generation via Operator-Theoretic Metrics", arXiv:2006.03795 (v1),
+   Method for Uncertainty Set Generation via Operator-Theoretic Metrics", arXiv:2006.03795 (v2),
    https://arxiv.org/abs/2006.03795, DOI: https://doi.org/10.1109/CDC42340.2020.9304222.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -32,7 +32,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 This module formalizes Section IV.F Formulation 2 and Section V of Srinivasan and Takeishi
 (*An MCMC Method for Uncertainty Set Generation via Operator-Theoretic Metrics*,
-`arXiv:2006.03795v1`) under standard Lean axioms:
+`arXiv:2006.03795v2`) under standard Lean axioms:
 
 1. **Trajectory kernel Formulation 2 (`paperTrajKernel2` counterexample & `bcTrajKernel`)**:
    - The literal $m = 2$ trajectory kernel `paperTrajKernel2` summing $2 \times 2$ determinants
@@ -81,7 +81,7 @@ This module formalizes Section IV.F Formulation 2 and Section V of Srinivasan an
 
 ## Source correspondence
 
-* `root.tex` (`arXiv:2006.03795v1`):
+* `root.tex` (`arXiv:2006.03795v2`):
   - Section IV.F Formulation 2 (lines 363–379): `paperTrajKernel2` through `bcTrajKernel_sq_le`.
   - Section V.A (Eq. (11), lines 457–480): `ltiDiscretize` through
     `tendsto_kernelPseudoMetric_traceKernel_spiralMat2D`.
@@ -89,7 +89,7 @@ This module formalizes Section IV.F Formulation 2 and Section V of Srinivasan an
 
 ## Formalization notes
 
-* Section IV.F Formulation 2 (`arXiv:2006.03795v1`, `root.tex` lines 371–374): the displayed
+* Section IV.F Formulation 2 (`arXiv:2006.03795v2`, `root.tex` lines 371–374): the displayed
   $m = 2$ trajectory kernel formula sums $\det \begin{bmatrix} k(x_i, x_j) & k(x_i, x_{0,j}) \\
   k(x_{0,i}, x_j) & k(x_{0,i}, x_{0,j}) \end{bmatrix}$ over all $i, j \in [1, T]$, which vanishes
   identically whenever $X = X_0$ (`paperTrajKernel2_self_eq_zero`) and fails Cauchy–Schwarz

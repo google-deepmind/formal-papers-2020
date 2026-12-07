@@ -1,5 +1,7 @@
 # Almost Kenmotsu Metric as Quasi-Yamabe Soliton (`arXiv:2005.01552v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Dibakar Dey and Pradip Majhi, *"Almost Kenmotsu metric as quasi Yamabe
 soliton"* (`arXiv:2005.01552v1`).
 
@@ -7,7 +9,7 @@ All formalized proofs and disproofs in `Papers/arxiv_2005_01552/` compile with z
 strictly under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`). Notice
 however that several claims in the source preprint are mathematically false and are refuted
 explicitly by standard-Lean-axioms theorems rather than proved verbatim; see
-`## Refuted Key Results` below and [Formalization Notes](#formalization-notes).
+[Formalization Notes](#formalization-notes).
 
 ## Source & Attribution
 
@@ -34,49 +36,6 @@ explicitly by standard-Lean-axioms theorems rather than proved verbatim; see
   hypotheses and conclusions of Theorem 3.2 and Remarks 3.3–3.4 on the explicit `5`-dimensional
   `(-2, -2)'`-almost Kenmotsu manifold `(M₅, g₅, S₅)` with `h' ≠ 0`, `V = 0`, `λ = -24 < 0`,
   and `α = 0`.
-
-## Refuted Key Results
-
-Detailed mathematical derivations and counterexamples are documented in [Formalization Notes](#formalization-notes). Every
-refutation below is proved under **standard Lean axioms** with all standing hypotheses intact:
-
-- **Nonvanishing collinear factor `b ≠ 0` (`main.tex:170`, `arXiv:2005.01552v1`)**: In the proof of
-  Theorem 3.2, the paper assumes `V = b ξ` for a nonzero smooth function `b`. In fact, equations
-  `(3.1)`–`(3.7)` force `V = 0` (`b = 0`) identically and `λ = 2n(k - 2n) < 0`
-  (`Papers.arxiv_2005_01552.eq_zero_of_isQuasiYamabeSoliton_collinear`), refuting any
-  nonvanishing `ξ`-collinear quasi-Yamabe soliton
-  (`Papers.arxiv_2005_01552.not_isQuasiYamabeSoliton_of_collinear_ne_zero`). Because
-  Theorem 3.2 (`main.tex:161–168`) does not itself assert `b ≠ 0`, Theorem 3.2
-  (`Papers.arxiv_2005_01552.theorem_3_2`) is proved faithfully without `b ≠ 0`.
-- **Constancy of weight `α` (`main.tex:199`, `arXiv:2005.01552v1`)**: Because `b = 0`, equation
-  `(3.6)` reduces to `0 = 0` and does not force `α` to be constant; nonconstant smooth weights
-  `α : M₅ → ℝ` satisfy the quasi-Yamabe soliton equation with `V = 0` and `λ = -24`
-  (`Papers.arxiv_2005_01552.exists_nonconst_alpha_isQuasiYamabeSoliton_5d`,
-  `Papers.arxiv_2005_01552.not_const_alpha_of_isQuasiYamabeSoliton_5d`).
-- **Remark 3.3 converse (`main.tex:264–265`, `arXiv:2005.01552v1`)**: While `0 < b → λ < 0`,
-  `b = r ↔ λ = 0`, and `b < r ↔ 0 < λ` hold (`Papers.arxiv_2005_01552.remark_3_3_trichotomy`),
-  shrinking (`λ < 0`) occurs at `b = 0` (`Papers.arxiv_2005_01552.remark_3_3_shrinking_counterexample`,
-  `Papers.arxiv_2005_01552.not_pos_of_isShrinkingQuasiYamabeSoliton_collinear_5d`),
-  and steady/expanding collinear solitons cannot occur
-  (`Papers.arxiv_2005_01552.not_isSteadyQuasiYamabeSoliton_of_collinear`,
-  `Papers.arxiv_2005_01552.not_isExpandingQuasiYamabeSoliton_of_collinear`).
-- **Section 4 scalar curvature (`main.tex:282`, `arXiv:2005.01552v1`)**: On `(M₅, g₅)` (`n = 2`,
-  `k = -2`), the scalar curvature is identically `r = -24`
-  (`Papers.arxiv_2005_01552.scalarCurvature_eq_neg_24`), refuting the printed `r = -80`
-  (`Papers.arxiv_2005_01552.scalarCurvature_ne_neg_80`).
-- **Section 4 quasi-Yamabe soliton claim `(g₅, ξ, -41, 121)` / `λ = -49` (`main.tex:285`,
-  `arXiv:2005.01552v1`)**: Because `(𝓛_ξ g₅)(e₂, e₂) = 4 ≠ 0 = (𝓛_ξ g₅)(e₄, e₄)` while `e₂, e₄ ∈ ker η`,
-  no `b ≠ 0`, `λ`, and `α` make `(g₅, b ξ, λ, α)` a quasi-Yamabe soliton
-  (`Papers.arxiv_2005_01552.not_isQuasiYamabeSoliton_const_smul_xi`,
-  `Papers.arxiv_2005_01552.not_isQuasiYamabeSoliton_xi`,
-  `Papers.arxiv_2005_01552.not_isQuasiYamabeSoliton_xi_paper_constants`).
-
-**Downstream results not formalized (depend on refuted `main.tex:170`, `main.tex:199`,
-`main.tex:264–265`, `main.tex:282`, and `main.tex:285`)**: none — all sound Section 1–4
-definitions, intermediate equations, Theorem 3.2, Remarks 3.3–3.4, the true Section 4 identities
-(`h'`, `(k, μ)'`-nullity, `r = -24`, `𝓛_ξ η = 0`, `𝓛_ξ h' = 0`), and the corrected shrinking
-soliton `(g₅, 0, -24, α)` (`Papers.arxiv_2005_01552.isQuasiYamabeSoliton_zero_neg_24`) are
-formalized directly.
 
 ## Module Map
 
@@ -131,3 +90,5 @@ canonical carriers satisfying all standing hypotheses.
    - *Source text*: Section 4 claims: *"Now, it can be easily verified from (1.3) that $(g, V, \lambda, \alpha) = (g, \xi, -41, 121)$ is a shrinking quasi Yamabe soliton, where $\lambda = -49 < 0$ and $b = 1 > 0$."*
    - *Discrepancy*: Using `(𝓛_ξ g₅)(e₂, e₂) = 4` and `(𝓛_ξ g₅)(e₄, e₄) = 0` together with `η(e₂) = η(e₄) = 0` and `g₅(e₂, e₂) = g₅(e₄, e₄) = 1`, the quasi-Yamabe soliton equation for `V = b ξ` on `(e₂, e₂)` and `(e₄, e₄)` gives `2b = r - λ` and `0 = r - λ`, forcing `b = 0`. In particular, neither `(g₅, ξ, -41, 121)` nor `(g₅, ξ, -49, 121)` nor any `(g₅, b ξ, λ, α)` with `b ≠ 0` is a quasi-Yamabe soliton.
    - *Formalization*: `Papers.arxiv_2005_01552.not_isQuasiYamabeSoliton_const_smul_xi`, `Papers.arxiv_2005_01552.not_isQuasiYamabeSoliton_xi`, and `Papers.arxiv_2005_01552.not_isQuasiYamabeSoliton_xi_paper_constants` refute these claims; `Papers.arxiv_2005_01552.isQuasiYamabeSoliton_zero_neg_24` establishes the valid zero-field shrinking quasi-Yamabe soliton `(g₅, 0, -24, α)`.
+
+**Downstream results not formalized (depend on `main.tex:170`, `main.tex:199`, `main.tex:264–265`, `main.tex:282`, and `main.tex:285`)**: none — all sound Section 1–4 definitions, intermediate equations, Theorem 3.2, Remarks 3.3–3.4, the true Section 4 identities (`h'`, `(k, μ)'`-nullity, `r = -24`, `𝓛_ξ η = 0`, `𝓛_ξ h' = 0`), and the corrected shrinking soliton `(g₅, 0, -24, α)` (`Papers.arxiv_2005_01552.isQuasiYamabeSoliton_zero_neg_24`) are formalized directly.

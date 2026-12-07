@@ -25,8 +25,8 @@ import Mathlib.Tactic.Positivity
 /-!
 # Typicality, QAOA Obstruction (Lemma 3.4 & Theorem 3.1), and Non-Degenerate Witnesses
 
-Self-contained proofs of Lemma 3.4 (`lem:typical_kcut`, `main.tex:617-649`) and Theorem 3.1
-(`thm:kcut_bound`, `main.tex:532-538`), together with non-degenerate joint-hypothesis witnesses,
+Self-contained proofs of Lemma 3.4 (`main.tex:617-649`) and Theorem 3.1
+(`main.tex:532-538`), together with non-degenerate joint-hypothesis witnesses,
 all unconditionally under standard Lean axioms:
 
 - **Lemma 3.4 (`lem_typical_kcut`)**: existence of a $T$-typical $d$-regular graph `G` with
@@ -34,7 +34,7 @@ all unconditionally under standard Lean axioms:
 - **Theorem 3.1 (`thm_kcut_bound`)**: for fixed `d ≥ 3`, `k ≥ 2`, and `p < (1/2) log_d (2m)`,
   almost every `G ∈ G^{bi}_{2m,d}` satisfies `α_p^{MC_k}(G) < (1 - 1/k) + o_d(1) + o_n(1)`.
 - Concrete non-degenerate joint-hypothesis witnesses (`K_{3,3}` in `BipartiteRegularGraph 6 3`,
-  nonempty ensembles satisfying Theorem 3.3, and a degree-4 `anglePoly` witness).
+  nonempty ensembles satisfying `thm_sdp_maxKCut`, and a degree-4 `anglePoly` witness).
 -/
 
 public section
@@ -44,13 +44,14 @@ namespace Papers.arxiv_2011_13420
 open SimpleGraph Filter Topology
 open scoped BigOperators
 
-/-! ### Lemma 3.4 (`lem:typical_kcut`) and Theorem 3.1 (`thm:kcut_bound`) -/
+/-! ### Lemma 3.4 (`lem_typical_kcut`) and Theorem 3.1 (`thm_kcut_bound`) -/
 
-/-- **Lemma 3.4 (`lem:typical_kcut`, `main.tex:617-649`)**:
-for any fixed degree `d ≥ 3`, `k : ℕ`, `A ∈ (0, 1)`, let `A' ∈ (A, 1)` be given by Lemma 3.2;
-then for every `B ∈ (A', 1)` and `B' ∈ (1 - B + A', 1)`, for all sufficiently large `n` with
-`2 ∣ n * d` and all `p` with `(d - 1)^(2p) < n^A`, there exists a $T$-typical $d$-regular graph
-`G : RegularGraph n d` with `MC_k(G) < 𝔼_{H ∈ G_{n,d}}[MC_k(H)] + n^{B'}`. -/
+/-- **Lemma 3.4 (`main.tex:617-649`)**:
+for any fixed degree `d ≥ 3`, `k : ℕ`, `A ∈ (0, 1)`, let `A' ∈ (A, 1)` be given by
+`lem_tree_regular`; then for every `B ∈ (A', 1)` and `B' ∈ (1 - B + A', 1)`, for all
+sufficiently large `n` with `2 ∣ n * d` and all `p` with `(d - 1)^(2p) < n^A`, there exists a
+$T$-typical $d$-regular graph `G : RegularGraph n d` with
+`MC_k(G) < 𝔼_{H ∈ G_{n,d}}[MC_k(H)] + n^{B'}`. -/
 theorem lem_typical_kcut {d k : ℕ} (hd : 3 ≤ d) {A : ℝ}
     (hA0 : 0 < A) (hA1 : A < 1) :
     ∃ A' ∈ Set.Ioo A 1,
@@ -180,7 +181,7 @@ private theorem pow_pred_lt_rpow_of_lt_half_log {d n p : ℕ} (hd : 3 ≤ d) (hn
     rw [← Real.exp_log (show (0 : ℝ) < ((d - 1 : ℕ) : ℝ) by linarith), ← Real.exp_nat_mul]
   exact Real.exp_lt_exp.mpr h2
 
-/-- **Theorem 3.1 (`thm:kcut_bound`, `main.tex:532-538`)**:
+/-- **Theorem 3.1 (`main.tex:532-538`)**:
 there exist a universal degree threshold `ζ = 3` and a vanishing function `f(d) = 1600 / √d`
 (`f(d) → 0` as `d → ∞`, representing `o_d(1)`) such that for every fixed degree `d ≥ ζ`, every
 `k ≥ 2`, and every error tolerances `ε > 0` (`o_n(1)`) and `δ > 0` (`o(1)`), there exists `M₀`

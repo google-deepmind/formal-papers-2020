@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yida Wang, Shihao Yan, Weiwei Yang, Yueming
-   Cai, "Covert Communications with Constrained Age of Information", arXiv:2006.12159 (v1),
+   Cai, "Covert Communications with Constrained Age of Information", arXiv:2006.12159 (v2),
    https://arxiv.org/abs/2006.12159. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ import TauCeti.Probability.Distributions.NegativeBinomial.Transforms
 This module formalizes Section III, Lemma 1 (Eqs. `(10)`–`(11)`),
 Appendix A (Eq. `(27)`, `creation1.tex:420-431`), and Theorem 1 (Eqs. `(12)`–`(15)`,
 `creation1.tex:203-225`) of Yida Wang, Shihao Yan, Weiwei Yang, and Yueming Cai,
-*Covert Communications with Constrained Age of Information* (`arXiv:2006.12159v1`).
+*Covert Communications with Constrained Age of Information* (`arXiv:2006.12159v2`).
 
 ## Main declarations
 

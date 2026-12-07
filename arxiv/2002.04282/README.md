@@ -1,10 +1,12 @@
 # Theories of Real Addition with and without a Predicate for Integers
 
-Lean 4 formalization of Alexis Bès and Christian Choffrut, *"Theories of real addition with and without a predicate for integers"* (`arXiv:2002.04282v1`).
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Alexis Bès and Christian Choffrut, *"Theories of real addition with and without a predicate for integers"* (`arXiv:2002.04282v4`).
 
 ## Formalization Notes
 
-All notes below refer to the compiled LaTeX source of `arXiv:2002.04282v1` (`Bes-Choffrut-LMCS7341-09-05-2021.tex`, *Logical Methods in Computer Science* 17(2:18), 2021).
+All notes below refer to the compiled LaTeX source of `arXiv:2002.04282v4` (`Bes-Choffrut-LMCS7341-09-05-2021.tex`, *Logical Methods in Computer Science* 17(2:18), 2021).
 
 1. **Sign reversal in Lemma 6.4 item 1 (Section 6.1, page 22, line 1404)**
 
@@ -29,14 +31,14 @@ All notes below refer to the compiled LaTeX source of `arXiv:2002.04282v1` (`Bes
 - **Title**: *Theories of real addition with and without a predicate for integers*
 - **Author(s)**: Alexis Bès, Christian Choffrut
 - **Copyright**: Copyright © 2020 Alexis Bès, Christian Choffrut (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2002.04282 (`arXiv:2002.04282v1`); DOI: https://doi.org/10.23638/LMCS-17(2:18)2021; Logical Methods in Computer Science, Volume 17, Issue 2 (May 26, 2021) lmcs:6094
+- **Source**: https://arxiv.org/abs/2002.04282 (`arXiv:2002.04282v4`); DOI: https://doi.org/10.23638/LMCS-17(2:18)2021; Logical Methods in Computer Science, Volume 17, Issue 2 (May 26, 2021) lmcs:6094
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-All mathematical definitions, lemmas, propositions, theorems, corollaries, and illustrative examples in Sections 2 through 8 of `arXiv:2002.04282v1` (`Bes-Choffrut-LMCS7341-09-05-2021.tex`) are formalized in `Papers/arxiv_2002_04282/` inside `namespace Papers.arxiv_2002_04282` under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and zero external axioms.
+All mathematical definitions, lemmas, propositions, theorems, corollaries, and illustrative examples in Sections 2 through 8 of `arXiv:2002.04282v4` (`Bes-Choffrut-LMCS7341-09-05-2021.tex`) are formalized in `Papers/arxiv_2002_04282/` inside `namespace Papers.arxiv_2002_04282` under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and zero external axioms.
 
 Three source-formula discrepancies in Section 6 (a sign typo in Lemma 6.4 item 1, an omitted $v \in Q_I$ filter in the descent formula $\chi(x)$, and unguarded bounds in equation `(6.4)` for $\mathrm{sing}_{n, I}$) are documented with machine-checked counterexamples and verified repairs in `## Formalization Notes`. The concluding prose remarks in Section 6.2 (triply-exponential deterministic time complexity) and Section 9 (open problems on removing $\langle \mathbb{R}, +, <, \mathbb{Z} \rangle$-definability via later work and decidability over $\langle \mathbb{R}, +, \mathbb{Z} \rangle$) are not formal theorem claims of the paper and lie outside the formal statements.
 

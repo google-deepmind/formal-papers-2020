@@ -1,5 +1,7 @@
 # Towards a Theoretical Foundation of PID Control for Uncertain Nonlinear Systems
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Authors**: Cheng Zhao, Lei Guo
 - **Source**: `arXiv:2010.06864v2` (*Automatica* 142 (2022), 110360; DOI: `10.1016/j.automatica.2022.110360`)
 - **Lean Namespace**: `Papers.arxiv_2010_06864` (`Papers/arxiv_2010_06864/*.lean`)

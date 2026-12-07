@@ -25,7 +25,7 @@ import TauCeti.Analysis.InnerProductSpace.SingularValues
 This module formalizes the discrete-time linear time-invariant stochastic filtering equations,
 Discrete Algebraic Riccati Equation (DARE) reduction, and Hermitian/singular-value Loewner
 order inequalities from Niladri Das and Raktim Bhattacharya, *Eigen Value Analysis in Lower
-Bounding Uncertainty of Kalman Filter Estimates* (`arXiv:2003.06029v1`).
+Bounding Uncertainty of Kalman Filter Estimates* (`arXiv:2003.06029v2`).
 
 ## Main declarations
 

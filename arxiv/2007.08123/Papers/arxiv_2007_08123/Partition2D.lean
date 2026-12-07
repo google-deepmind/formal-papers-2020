@@ -21,9 +21,9 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 /-!
-# Dynamic Two-Dimensional Grid Partition (Lemma 9 / `lem:2d`)
+# Dynamic Two-Dimensional Grid Partition (Lemma 9)
 
-This module formalizes Section 3.2 (**Lemma 9 / `lem:2d`**, `main.tex:222-241`) of David
+This module formalizes Section 3.2 (**Lemma 9**, `main.tex:222-241`) of David
 Eppstein's *Dynamic Products of Ranks* (`arXiv:2007.08123`).
 
 We instantiate Lemma 8 (`lem_1d`) on both the `x`- and `y`-coordinates with the positive concave
@@ -42,7 +42,7 @@ all `n ≥ 1`. Each 2D subset `S_{idX, idY}` consists of the active points belon
 
 * `f2D_concave`, `f2D_zero`, `f2D_pos`: analytic concavity of `√(x * log (x + 2))` on `[0, ∞)`.
 * `DynPartition2D.insertM_spec`, `DynPartition2D.deleteM_spec`
-* `lem_2d`: **Lemma 9 (`lem:2d`, `main.tex:226-234`)** — all three bullets (`O(n / log n)` cells,
+* `lem_2d`: **Lemma 9 (`main.tex:226-234`)** — all three bullets (`O(n / log n)` cells,
   `O(√(n / log n))` non-rigid cells of total size `O(√(n log n))`, and `O(√(n / log n))` replaced
   cells of total size `O(√(n log n))`).
 -/
@@ -693,7 +693,7 @@ theorem DynPartition2D.deleteM_spec {st : DynPartition2D} (h : st.Valid) {p : Po
     have t1 := hdx.2.2.2.2.2; have t2 := hdy.2.2.2.2.2
     rw [hsz.1] at t1; rw [hsz.2] at t2; omega
 
-/-! ### Lemma 9 (`lem:2d`, `main.tex:226-234`) -/
+/-! ### Lemma 9 (`main.tex:226-234`) -/
 
 /-- Helper: algebraic identity `(n : ℝ) / f2D n = √(n / log (n + 2))` for `n ≥ 1`. -/
 theorem div_f2D_eq_sqrt {n : ℕ} (hn : 1 ≤ n) :
@@ -734,22 +734,22 @@ private theorem cell_eq_of_notMem_replaced {st st' : DynPartition2D} {tx ty : Li
             blockElems_eq_nil_of_notMem h2n, blockElems_eq_nil_of_notMem h2o, List.not_mem_nil,
             and_false]
   · by_cases h2 : c.2 ∈ ty
-    · by_cases h1o : c.1 ∈ st.partX.activeIds
+    · by_cases hx1 : c.1 ∈ st.partX.activeIds
       · exact (hnotOld (Finset.mem_union_right _ (Finset.mem_product.mpr
-          ⟨List.mem_toFinset.mpr h1o, List.mem_toFinset.mpr h2⟩))).elim
-      · by_cases h1n : c.1 ∈ st'.partX.activeIds
+          ⟨List.mem_toFinset.mpr hx1, List.mem_toFinset.mpr h2⟩))).elim
+      · by_cases hx2 : c.1 ∈ st'.partX.activeIds
         · exact (hnotNew (Finset.mem_union_right _ (Finset.mem_product.mpr
-            ⟨List.mem_toFinset.mpr h1n, List.mem_toFinset.mpr h2⟩))).elim
+            ⟨List.mem_toFinset.mpr hx2, List.mem_toFinset.mpr h2⟩))).elim
         · constructor
           · simp only [DynPartition2D.activeCells, Finset.mem_product, List.mem_toFinset]
             tauto
           · ext q
             simp only [DynPartition2D.cell, Finset.mem_filter,
-              blockElems_eq_nil_of_notMem h1n, blockElems_eq_nil_of_notMem h1o, List.not_mem_nil,
+              blockElems_eq_nil_of_notMem hx2, blockElems_eq_nil_of_notMem hx1, List.not_mem_nil,
               false_and, and_false]
     · exact hunt c.1 c.2 h1 h2
 
-/-- **Lemma 9 (`lem:2d`, `main.tex:226-234`)**:
+/-- **Lemma 9 (`main.tex:226-234`)**:
 The two-dimensional grid partition `DynPartition2D` built from two Lemma 8 one-dimensional
 partitions with parameter `f2D n = √(n log (n + 2))` satisfies all three properties:
 1. There are `O(n / log (n + 2))` active cells.

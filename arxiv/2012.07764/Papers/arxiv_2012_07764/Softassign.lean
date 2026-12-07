@@ -28,10 +28,10 @@ import TauCeti.MeasureTheory.Measure.PiWithDensity
 
 Formalization of Sinkhorn–Knopp alternating row/column normalization equivalence and convergence,
 the Softassign operator $\mathcal{S}_\tau(X) = \mathrm{SK}(\exp(X / \tau))$, entropy and
-quadratic binary regularizers, the entropy-regularized variational characterization and its sign
-erratum, the $O(\tau)$ zero-temperature optimality gap, almost-sure convergence under independent
-Lebesgue-absolutely-continuous weights, and the invalid row-argmax clean-up counterexample for
-`arXiv:2012.07764v1`.
+quadratic binary regularizers, the entropy-regularized variational characterization and its
+sign discrepancy, the $O(\tau)$ zero-temperature optimality gap, almost-sure convergence under
+independent Lebesgue-absolutely-continuous weights, and the invalid row-argmax clean-up
+counterexample for `arXiv:2012.07764v1`.
 
 ## Main declarations
 * `skStep`, `skStepAlt`, `skStepAlt_iterate_eq_sinkhornPlan`, `skStep_iterate_eq_transpose`,
@@ -45,7 +45,8 @@ Lebesgue-absolutely-continuous weights, and the invalid row-argmax clean-up coun
 * `trace_transpose_mul_eq_sum_sum`, `permMatrix_apply`, `sum_sum_permMatrix_mul`,
   `trace_transpose_permMatrix_mul`, `softassign_wrong_entropy_sign_counterexample`,
   `softassign_objective_gap_eq_relEntropy`, `softassign_eq_unique_maximizer`,
-  `softassign_eq_unique_maximizer_trace`: trace bridge, sign erratum, and variational uniqueness.
+  `softassign_eq_unique_maximizer_trace`: trace bridge, sign discrepancy, and variational
+  uniqueness.
 * `permMatrixWeight`, `maxPermWeight`, `assignmentValue_eq_maxPermWeight`,
   `sum_sum_mul_le_maxPermWeight`, `softassign_optimality_gap_le`,
   `tendsto_softassign_zero_of_unique_opt`, `ae_unique_maxPermWeight_and_tendsto_softassign_zero`,
@@ -379,7 +380,7 @@ theorem trace_transpose_permMatrix_mul {ι : Type*} [Fintype ι] [DecidableEq ι
     Matrix.trace ((σ.permMatrix ℝ)ᵀ * X) = ∑ i : ι, X i (σ i) := by
   rw [trace_transpose_mul_eq_sum_sum, sum_sum_permMatrix_mul]
 
-/-- Sign erratum counterexample: subtracting the entropy (`Tr(D^T X) - h(D) / τ`) strictly
+/-- Sign discrepancy counterexample: subtracting the entropy (`Tr(D^T X) - h(D) / τ`) strictly
 favors the identity matrix over `softassign 1 X` for `X = 1 : Matrix (Fin 2) (Fin 2) ℝ` and
 `τ = 1`. -/
 theorem softassign_wrong_entropy_sign_counterexample :

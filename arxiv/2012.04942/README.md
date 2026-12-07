@@ -1,5 +1,7 @@
 # `arXiv:2012.04942v1`: Normal Cones to Supremum Domains and Subdifferential Calculus
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of R. Correa, A. Hantoute, and M. A. López, *"Alternative representations of the normal cone to the domain of supremum functions and subdifferential calculus"*, [`arXiv:2012.04942`](https://arxiv.org/abs/2012.04942) (`arXiv:2012.04942v1`, 2020-12-09).
 
 ## Formalization Notes

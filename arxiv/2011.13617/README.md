@@ -1,5 +1,7 @@
 # On Natural Densities of Sets of Some Type Integers (`arXiv:2011.13617`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *On natural densities of sets of some type integers*
@@ -15,14 +17,14 @@ Adapted (AI-generated Lean 4 formalization) from:
 
 - **Author:** Dmitry I. Khomovsky
 - **Title:** *On natural densities of sets of some type integers*
-- **Source:** `arXiv:2011.13617v1` (2020), <https://arxiv.org/abs/2011.13617>
+- **Source:** `arXiv:2011.13617v2` (2020), <https://arxiv.org/abs/2011.13617>
 - **Copyright:** Copyright (c) 2020 the author(s)
 - **License:** Creative Commons Attribution 4.0 International (`CC BY 4.0`, <https://creativecommons.org/licenses/by/4.0/>; legal code: <https://creativecommons.org/licenses/by/4.0/legalcode>), provided without warranties.
 - **Modifications:** Mathematical definitions, theorems, proof steps, examples, and shared-carrier counterexamples for intermediate display discrepancies have been translated and formalized in Lean 4; no endorsement by the original authors is implied.
 
 ## Overview
 
-This directory contains a complete, self-contained Lean 4 formalization of Dmitry I. Khomovsky's paper *On natural densities of sets of some type integers* (`arXiv:2011.13617v1`). Every theorem, corollary, proof step, remark, and worked example in `main.tex` (Equations (1)–(23)) is formalized in its full mathematical generality using `Mathlib` and `PaperLib` analytic number theory infrastructure (multiplicative arithmetic functions, Wintner's mean-value theorem, Euler products, `riemannZeta`, and `ProbabilityTheory.HasAsymptoticDensity`) under standard Lean axioms with zero megatheorems.
+This directory contains a complete, self-contained Lean 4 formalization of Dmitry I. Khomovsky's paper *On natural densities of sets of some type integers* (`arXiv:2011.13617v2`). Every theorem, corollary, proof step, remark, and worked example in `main.tex` (Equations (1)–(23)) is formalized in its full mathematical generality using `Mathlib` and `PaperLib` analytic number theory infrastructure (multiplicative arithmetic functions, Wintner's mean-value theorem, Euler products, `riemannZeta`, and `ProbabilityTheory.HasAsymptoticDensity`) under standard Lean axioms with zero megatheorems.
 
 ## Module Structure
 

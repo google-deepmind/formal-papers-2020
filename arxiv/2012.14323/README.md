@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2012.14323v1`: Freshness-Optimal Caching for Information Updating Systems with Limited Cache Storage Capacity
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record mathematical statement discrepancies identified in compiled `arXiv:2012.14323v1` (`Freshness-2020-12-25.tex`), the amended formulations proved in Lean 4, and the corresponding machine-checked counterexamples in [`Counterexamples.lean`](Papers/arxiv_2012_14323/Counterexamples.lean).

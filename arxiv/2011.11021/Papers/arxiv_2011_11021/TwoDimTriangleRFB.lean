@@ -26,7 +26,7 @@ import Mathlib.Tactic
 This module formalizes the two-dimensional centroid pyramid pseudo-bubble, the Galerkin formula
 for the bubble height $\alpha_2$, and the genuine six-triangle 2D Lebesgue variational assembly of
 the 7-point hexagonal stencil from Adem Kaya, *Application of adapted-bubbles to the Helmholtz
-equation with large wave numbers in 2d* (`arXiv:2011.11021v2`), under standard Lean axioms.
+equation with large wave numbers in 2d* (`arXiv:2011.11021v3`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -54,7 +54,7 @@ equation with large wave numbers in 2d* (`arXiv:2011.11021v2`), under standard L
 
 ## Formalization notes
 
-- **Galerkin projection right-hand side (`arXiv:2011.11021v2`, Section 4, Eq. (20), line 588)**:
+- **Galerkin projection right-hand side (`arXiv:2011.11021v3`, Section 4, Eq. (20), line 588)**:
   The displayed scalar Galerkin equation omits the factor $c^2$ from the right-hand side of
   Eq. (18), writing $\alpha_2 \int_K \psi_i b^T\,\mathrm{d}S$ instead of
   $\alpha_2 c^2 \int_K \psi_i b^T\,\mathrm{d}S$. Including $c^2$ yields

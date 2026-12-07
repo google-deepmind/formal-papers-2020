@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2011.06344"
-  description: "Lean 4 formalization of \"Remarks on results by Müger and Tuset on the moments of polynomials\" (arXiv:2011.06344v1)."
+  description: "Lean 4 formalization of \"Remarks on results by Müger and Tuset on the moments of polynomials\" (arXiv:2011.06344v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2011.06344"
     source_category: "arxiv"
     arxiv: "2011.06344"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2020-11-12"
     updated_date: "2020-11-17"
 

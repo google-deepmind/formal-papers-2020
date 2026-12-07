@@ -1,8 +1,10 @@
-# Formalization of *An ${}^{\ast}\mathbb{R}$-Based Perspective on Solving Ordinary Differential Equations* (`arXiv:2006.08395v2`)
+# Formalization of *An ${}^{\ast}\mathbb{R}$-Based Perspective on Solving Ordinary Differential Equations* (`arXiv:2006.08395v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 This directory contains a Lean 4 formalization of Marcus Weber's preprint *"An
 ${}^{\ast}\mathbb{R}$-based perspective on solving ordinary differential equations"*,
-`arXiv:2006.08395v2` (a conceptual and mathematical revision of `v1`, *"A novel \*R-based
+`arXiv:2006.08395v3` (a conceptual and mathematical revision of `v1`, *"A novel \*R-based
 perspective on solving ordinary differential equations"*). Every theorem, proposition, definition,
 and concrete example in the compiled LaTeX source (`mycitations.tex`) is formalized in Lean with
 standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero custom axioms and zero
@@ -10,10 +12,10 @@ imported megatheorems.
 
 ## Source & Attribution
 
-- **Title**: *An ${}^{\ast}\mathbb{R}$-based perspective on solving ordinary differential equations* (`arXiv:2006.08395v2`; originally submitted in `v1` as *A novel \*R-based perspective on solving ordinary differential equations*)
+- **Title**: *An ${}^{\ast}\mathbb{R}$-based perspective on solving ordinary differential equations* (`arXiv:2006.08395v3`; originally submitted in `v1` as *A novel \*R-based perspective on solving ordinary differential equations*)
 - **Author(s)**: Marcus Weber
 - **Copyright**: Copyright © 2020 Marcus Weber (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2006.08395 (`arXiv:2006.08395v2`); arXiv math.CA (2020)
+- **Source**: https://arxiv.org/abs/2006.08395 (`arXiv:2006.08395v3`); arXiv math.CA (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -22,7 +24,7 @@ imported megatheorems.
 
 The notes below record minor statement discrepancies encountered while formalizing the compiled LaTeX
 source `mycitations.tex` of Marcus Weber, *"An ${}^{\ast}\mathbb{R}$-based perspective on solving
-ordinary differential equations"*, `arXiv:2006.08395v2` (a revision of `v1`, *"A novel \*R-based
+ordinary differential equations"*, `arXiv:2006.08395v3` (a revision of `v1`, *"A novel \*R-based
 perspective on solving ordinary differential equations"*, `arXiv:2006.08395`). Every item below
 refers to compiled text prior to `\end{document}` in `mycitations.tex` and is accompanied in
 `Papers/arxiv_2006_08395/` by both a compiling counterexample satisfying all standing assumptions of
@@ -30,7 +32,7 @@ the paper and the corresponding amended statement proved under standard Lean axi
 
 ---
 
-### 1. Theorem 1(iv), Second Claim (`mycitations.tex`, Section 2, line 171, `arXiv:2006.08395v2`)
+### 1. Theorem 1(iv), Second Claim (`mycitations.tex`, Section 2, line 171, `arXiv:2006.08395v3`)
 
 - **Source statement**: Theorem 1(iv) asserts: *"Every hyper-solution of $F$ is also a hyper Taylor
   approximation. Every hyper Taylor approximation is also a hyper local approximation."*
@@ -64,7 +66,7 @@ the paper and the corresponding amended statement proved under standard Lean axi
 
 ---
 
-### 2. Center-Shift Remark Before Definition 6 (`mycitations.tex`, Section 3, line 202, `arXiv:2006.08395v2`)
+### 2. Center-Shift Remark Before Definition 6 (`mycitations.tex`, Section 3, line 202, `arXiv:2006.08395v3`)
 
 - **Source statement**: In motivating Definition 6, Section 3 (line 202) remarks: *"if a hyper
   Taylor approximation $f$ leads to the polynomial $F(f', f, x) = r x^n + \alpha G$, then a
@@ -90,7 +92,7 @@ the paper and the corresponding amended statement proved under standard Lean axi
 
 ---
 
-### 3. Good Example Transported Initial Value Typo (`mycitations.tex`, Section 4, lines 262 & 264, `arXiv:2006.08395v2`)
+### 3. Good Example Transported Initial Value Typo (`mycitations.tex`, Section 4, lines 262 & 264, `arXiv:2006.08395v3`)
 
 - **Source statement**: For the initial value problem $F = f' - 2x$ with initial condition
   $f(0) = 0$ (line 260), the third bullet (line 262) writes *"we need a polynomial $f_2$ with
@@ -107,7 +109,7 @@ the paper and the corresponding amended statement proved under standard Lean axi
 
 ---
 
-### 4. Finiteness of Infinitesimal Root Sets $T_f(F)$ (`mycitations.tex`, Section 5, line 307, `arXiv:2006.08395v2`)
+### 4. Finiteness of Infinitesimal Root Sets $T_f(F)$ (`mycitations.tex`, Section 5, line 307, `arXiv:2006.08395v3`)
 
 - **Source statement**: Section 5 (line 307) writes: *"If we insert one hyper-solution $f$ in
   $D = {}^{\ast}\mathbb{R}_i[\mathrm{i}]$, then the corresponding polynomial $F(f', f, x)$ only has

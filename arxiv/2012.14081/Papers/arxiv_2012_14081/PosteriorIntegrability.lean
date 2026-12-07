@@ -28,7 +28,7 @@ import TauCeti.MeasureTheory.Integral.RpowLaplace
 This module formalizes the main Bayesian posterior theorems of Section 3 and the empirical
 dataset application of Section 5.2 in Eduardo Ramos, Osafu A. Egbon, Pedro L. Ramos, Francisco A.
 Rodrigues, and Francisco Louzada, *Objective Bayesian analysis for the differential entropy of the
-Gamma distribution* (`arXiv:2012.14081v1`).
+Gamma distribution* (`arXiv:2012.14081v2`).
 
 We construct the genuine `Measure (ℝ × ℝ)` posterior probability distributions induced by the four
 objective priors (`π₁`, `π₂`, `π₃`, `π₄`), establish Fubini reductions between 2D joint posterior
@@ -73,7 +73,7 @@ theorems on the `n = 21` sugarcane harvester failure-time dataset from Section 5
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2012.14081v1`, Sections 3 and 5.2):
+- `main.tex` (`arXiv:2012.14081v2`, Sections 3 and 5.2):
   - `\label{theo33}`: `integrable_jeffreysPostDensity`,
     `isProbabilityMeasure_jeffreysPosteriorMeasure`.
   - `\label{theo34}`: `integrable_snd_mul_jeffreysPostDensity`,

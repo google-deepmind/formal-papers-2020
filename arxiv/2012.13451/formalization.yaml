@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-2012.13451"
-  description: "Lean 4 formalization of \"The $\\theta$-congruent numbers elliptic curves via a Fermat-type theorem\" (arXiv:2012.13451)."
+  description: "Lean 4 formalization of \"The $\\theta$-congruent numbers elliptic curves via a Fermat-type theorem\" (arXiv:2012.13451v1)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2012.13451"
     source_category: "arxiv"
     arxiv: "2012.13451"
+    arxiv_version: "v1"
     submitted_date: "2020-12-24"
 
 classification:

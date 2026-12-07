@@ -21,19 +21,18 @@ import Mathlib.Tactic.NormNum
 # Staircase Minor Theorem for Present-Biased Minimization
 
 This module formalizes the minor relation, the canonical `n`-step staircase family `J^{(n)}`, and
-Theorem 2 (`\label{theo:minor}`) from Section 2.2 (`\label{subsec:worst_case}`) of Fomin,
-Fraigniaud, and Golovach (`arXiv:2012.14736`), together with a counterexample showing why the
-minor feasibility condition must be one-way (`→`) rather than literal `↔`; see
-`StaircaseSetCover.lean` for the explicit set-cover family `I_{SC}^{(n)}`.
+Theorem 2 from Section 2.2 of Fomin, Fraigniaud, and Golovach (`arXiv:2012.14736`), together with
+a counterexample showing why the minor feasibility condition must be one-way (`→`) rather than
+literal `↔`; see `StaircaseSetCover.lean` for the explicit set-cover family `I_{SC}^{(n)}`.
 
 ## Main declarations
 
 - `IsMinor`, `IsStaircaseFamily`: minor containment and canonical `n`-step staircase family
   `J^{(n)}`.
-- `minorStaircaseInstance`, `exists_staircase_minor_of_cost_ratio` (**Theorem 2**,
-  `\label{theo:minor}`): any minimization instance on which a present-biased agent (`0 < β < 1`)
-  incurs cost `ratio * opt(I)` (`ratio > 1`) contains a staircase minor `J^{(n)}` with `n ≥ ratio`
-  on which the agent incurs the same cost ratio `ratio`.
+- `minorStaircaseInstance`, `exists_staircase_minor_of_cost_ratio` (**Theorem 2**): any
+  minimization instance on which a present-biased agent (`0 < β < 1`) incurs cost `ratio * opt(I)`
+  (`ratio > 1`) contains a staircase minor `J^{(n)}` with `n ≥ ratio` on which the agent incurs the
+  same cost ratio `ratio`.
 - `exists_staircase_minor_trace_witness`: unconditional non-vacuity witness instantiating the
   hypotheses of `exists_staircase_minor_of_cost_ratio` on `I_{SC}^{(3)}` (`c = 2`, `β = 1 / 4`).
 - `minorStaircase_iff_counterexample`: refutes the literal `↔` feasibility condition on
@@ -41,13 +40,11 @@ minor feasibility condition must be one-way (`→`) rather than literal `↔`; s
 
 ## Source correspondence
 
-From `Procrastination-arxiv.tex`, Section 2.2
-(`\label{subsec:worst_case}`):
+From `Procrastination-arxiv.tex`, Section 2.2:
 
 - Minor definition and `J^{(n)}` (lines 357–380): `IsMinor`, `IsStaircaseFamily`,
   `minorStaircase_iff_counterexample`.
-- Theorem 2 (`\label{theo:minor}`, lines 384–425): `minorStaircaseInstance`,
-  `exists_staircase_minor_of_cost_ratio`.
+- Theorem 2 (lines 384–425): `minorStaircaseInstance`, `exists_staircase_minor_of_cost_ratio`.
 
 ## Formalization notes
 
@@ -65,7 +62,7 @@ section StaircaseDefinitions
 
 variable {α : Type*} [DecidableEq α]
 
-/-- Minor relation (`\label{subsec:worst_case}`, lines 357–373): `J` on `Finset α` is a minor of
+/-- Minor relation (Section 2.2, lines 357–373): `J` on `Finset α` is a minor of
 `I` on `α` if every element `A ∈ J.ground` is a subset of `I.ground` with induced weight
 `J.weight A = cost I A`, and every feasible solution of `J` expands to a feasible solution of
 `I`. -/
@@ -90,7 +87,7 @@ def IsStaircaseFamily {γ : Type*} [DecidableEq γ] (n : ℕ) (J : OptInstance �
     {Finset.univ.image x}
 
 /-- Build the staircase minor `J^{(n)}` from an `n`-step trace `tr` on `I : MinimizationProblem α`
-(proof of Theorem 2, `\label{theo:minor}`, lines 390–405). -/
+(proof of Theorem 2, lines 390–405). -/
 noncomputable def minorStaircaseInstance (I : MinimizationProblem α) {β approx : ℝ} {av co : Bool}
     (tr : MinPlanTrace I.toOptInstance β approx av co)
     (ybar : Fin tr.steps → Finset α)
@@ -634,7 +631,7 @@ private lemma minorStaircase_step_choice (I : MinimizationProblem α) {β : ℝ}
         exact h
       exact hcandk_bound.trans (hca.trans (hbiUnion_bias Sbar hSbar_ne hSbar_disj hU_sub))
 
-/-- **Theorem 2** (`\label{theo:minor}`): if a present-biased agent with parameter `β ∈ (0, 1)`
+/-- **Theorem 2**: if a present-biased agent with parameter `β ∈ (0, 1)`
 computes a solution for a minimization instance `I` with cost `ratio * opt(I)` (`1 < ratio`),
 then `I` contains a staircase minor `J^{(n)}` with `n ≥ ratio` on which the present-biased agent
 with parameter `β` computes a solution of cost `ratio * opt(J^{(n)})`. -/
@@ -858,7 +855,7 @@ theorem exists_staircase_minor_of_cost_ratio (I : MinimizationProblem α) {β ra
     rw [hcost_eq, hcost, hoptJ]
   exact ⟨tr.steps, J, xbar, ybar, trJ, hn_ge, hminor, hstair, hcostJ⟩
 
-/-- **Counterexample to the literal `↔` minor condition** (`\label{subsec:worst_case}`,
+/-- **Counterexample to the literal `↔` minor condition** (Section 2.2,
 lines 361–368): on `I = staircaseSetCover 3 2 _` (natural-number weights `1, 2 ∈ ℕ` satisfying
 §2.1(iii)), a `β = 1 / 4` minimal-solution-avoiding agent constructs a `3`-step trace `tr` with
 cost `3` and optimal cost `2`, and for every choice of optimal residual completions `ybar` in

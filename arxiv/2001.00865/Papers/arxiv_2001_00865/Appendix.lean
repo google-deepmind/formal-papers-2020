@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohamed Mahmoud Chems-Eddin, "The rank of
-   the 2-class group of some fields with large degree", arXiv:2001.00865 (v1),
+   the 2-class group of some fields with large degree", arXiv:2001.00865 (v3),
    https://arxiv.org/abs/2001.00865, DOI: https://doi.org/10.1142/S1005386722000141. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -23,10 +23,10 @@ import TauCeti.RingTheory.Ideal.LiesOver
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
 
 /-!
-# Appendix: Hilbert Symbols for $p \equiv 7 \pmod{16}$ and Stabilization (`arXiv:2001.00865v1`)
+# Appendix: Hilbert Symbols for $p \equiv 7 \pmod{16}$ and Stabilization (`arXiv:2001.00865v3`)
 
 Formalizes the Appendix of Chems-Eddin, *"The rank of the 2-class group of some fields with large
-degree"* (`arXiv:2001.00865v1`):
+degree"* (`arXiv:2001.00865v3`):
 
 - Main declarations: `lemma7_hilbertSym_mod16_seven_repaired`, `lemma7_k9_counterexample`,
   `thm_appendix`.

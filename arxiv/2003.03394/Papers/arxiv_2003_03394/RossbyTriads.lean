@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ikram Ullah, Umar Hayat, Miguel D.
    Bustamante, "Image Encryption Using Elliptic Curves and Rossby/Drift Wave Triads",
-   arXiv:2003.03394 (v1), https://arxiv.org/abs/2003.03394v1, DOI:
+   arXiv:2003.03394 (v2), https://arxiv.org/abs/2003.03394v2, DOI:
    https://doi.org/10.3390/e22040454. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -60,13 +60,13 @@ the two-parameter rational triad parameterizations, proved under standard Lean a
 ## Source correspondence
 
 - Barotropic vorticity / Charney–Hasegawa–Mima PDE and Rossby harmonic wave
-  solutions (`entropy-750414-english.tex:179-183`, `arXiv:2003.03394v1`).
+  solutions (`entropy-750414-english.tex:179-183`, `arXiv:2003.03394v2`).
 - Resonant and quasi-resonant wavevector triads (,
-  `entropy-750414-english.tex:184-194`, `arXiv:2003.03394v1`).
+  `entropy-750414-english.tex:184-194`, `arXiv:2003.03394v2`).
 - Bijective rational transformation between $(k_1/k_3, l_1/k_3, l_3/k_3)$ and $(X, Y, D)$
-  (, , `entropy-750414-english.tex:196-208`, `arXiv:2003.03394v1`).
+  (, , `entropy-750414-english.tex:196-208`, `arXiv:2003.03394v2`).
 - Kopp $(t, u)$ and Hayat et al. $(a, b)$ rational parameterizations of resonant triads
-  (–, `entropy-750414-english.tex:210-224`, `arXiv:2003.03394v1`).
+  (–, `entropy-750414-english.tex:210-224`, `arXiv:2003.03394v2`).
 
 ## Formalization Notes
 

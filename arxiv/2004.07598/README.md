@@ -1,5 +1,7 @@
 # A Uniform Set with Fewer Than Expected Arithmetic Progressions of Length 4
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of W. T. Gowers, *A uniform set with fewer than expected arithmetic
 progressions of length 4* (`arXiv:2004.07598v2`, *Acta Mathematica Hungarica* 161 (2020), 756–765),
 verified strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with no

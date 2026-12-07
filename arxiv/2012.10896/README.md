@@ -1,5 +1,7 @@
 # Recursive Methods for Some Problems in Coding and Random Permutations
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Ghurumuruhan Ganesan, *"Recursive methods for some problems in coding and
 random permutations"*, `arXiv:2012.10896v1` (`arXiv:2012.10896v1`, 2020-12-20).
 

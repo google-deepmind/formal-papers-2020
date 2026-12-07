@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Kai Wan, Hua Sun, Mingyue Ji, Daniela
    Tuninetti, Giuseppe Caire, "Cache-aided General Linear Function Retrieval", arXiv:2012.14394
-   (v1), https://arxiv.org/abs/2012.14394v1, DOI: https://doi.org/10.3390/e23010025. Original
+   (v1), https://arxiv.org/abs/2012.14394v2, DOI: https://doi.org/10.3390/e23010025. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ Lifts the finite-length caching protocols from `GroupingAndDivision` to exact ra
 memory-load achievability (`IsNormalizedAchievable`) and arbitrary real asymptotic normalized
 memory-load achievability (`IsAsymptoticNormalizedAchievable`) for both memory regimes of Theorem 1
 in Kai Wan, Hua Sun, Mingyue Ji, Daniela Tuninetti, and Giuseppe Caire, *Cache-aided General Linear
-Function Retrieval* (`arXiv:2012.14394v1`), and verifies joint non-vacuity on the binary field
+Function Retrieval* (`arXiv:2012.14394v2`), and verifies joint non-vacuity on the binary field
 `ZMod 2`.
 
 ## Main declarations

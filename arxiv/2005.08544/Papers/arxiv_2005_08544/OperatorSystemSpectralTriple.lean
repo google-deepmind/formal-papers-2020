@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Walter D. van Suijlekom, "Gromov-Hausdorff
-   convergence of state spaces for spectral truncations", arXiv:2005.08544v1,
-   https://arxiv.org/abs/2005.08544v1, DOI: https://doi.org/10.1016/j.geomphys.2020.104075.
+   convergence of state spaces for spectral truncations", arXiv:2005.08544v2,
+   https://arxiv.org/abs/2005.08544v2, DOI: https://doi.org/10.1016/j.geomphys.2020.104075.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import TauCeti.Analysis.Normed.Operator.Compact.Finite.Rank
 # Operator System Spectral Triples and Gromov–Hausdorff Convergence of State Spaces
 
 This module formalizes Section 1 and Section 2 of Walter D. van Suijlekom,
-*Gromov--Hausdorff convergence of state spaces for spectral truncations* (`arXiv:2005.08544v1`):
+*Gromov--Hausdorff convergence of state spaces for spectral truncations* (`arXiv:2005.08544v2`):
 
 - **Definition 1**: `OperatorSystemSpectralTriple`, packaging a Hilbert space `H`, an operator
   subsystem `opSys : OperatorSubsystem (H →L[ℂ] H)`, a dense subspace `denseSubspace` of `opSys`

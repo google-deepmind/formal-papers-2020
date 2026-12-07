@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2011.13970"
     source_category: "arxiv"
     arxiv: "2011.13970"
+    arxiv_version: "v3"
     doi: "10.46298/dmtcs.6956"
     venue: "Discrete Mathematics & Theoretical Computer Science, vol. 23 no. 1, Graph Theory (June 3, 2021) dmtcs:6956"
 

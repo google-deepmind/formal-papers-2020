@@ -22,7 +22,7 @@ Pairwise squared Hellinger separation $h^2(f_{\bm\alpha}, f_{\bm\beta}) \ge \Ups
 \bm\beta) / (40 n)$, neighboring $\chi^2$-divergence bound $\chi^2(f_{\bm\alpha} \|
 f_{\bm\beta}) \le n^{-1}$ when $\Upsilon(\bm\alpha, \bm\beta) = 1$, and Theorem 2.3
 (`hellingerMinimaxRisk_moment_ge_rate`), following Kim and Guntuboyina (*Minimax bounds for
-estimating multivariate Gaussian location mixtures*, `arXiv:2012.00444v1`).
+estimating multivariate Gaussian location mixtures*, `arXiv:2012.00444v2`).
 
 ## Main declarations
 
@@ -34,7 +34,7 @@ estimating multivariate Gaussian location mixtures*, `arXiv:2012.00444v1`).
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2012.00444v1`):
+Corresponds to `main.tex` (`arXiv:2012.00444v2`):
 - Section 2, Theorem 2.3 (`\label{lb_pth}`, lines 460–467) and Section 3.4 (lines 1148–1322):
   `hellingerMinimaxRisk_moment_ge_rate`.
 

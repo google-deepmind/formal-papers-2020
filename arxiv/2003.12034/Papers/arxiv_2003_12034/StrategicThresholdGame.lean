@@ -40,8 +40,8 @@ C_K(p, \underline{\gamma}, p_{\text{th}}))$.
   proving that $\hat{\mathcal{G}}$ has infinitely many Stackelberg equilibria
   $\{(P, (\Gamma, \dots, \Gamma), \epsilon) \mid \epsilon \in [0, P)\}$.
 - `Papers.arxiv_2003_12034.strategicJammerGain`: relative jammer gain $E$ from Eq. (37),
-  together with nonnegativity, strict positivity when
-  $0 < p_{\text{th}}$, $0 < P < p_{\text{th}}(\sigma_J^2 \Gamma + 1)$,
+  together with nonnegativity, strict positivity when $0 < P \le p_{\text{th}}$ or
+  $0 < p_{\text{th}} < P < p_{\text{th}}(\sigma_J^2 \Gamma + 1)$,
   and concrete narrowband IoT parameter instantiations (`main.tex:350, 411, 436`).
 
 ## Source correspondence
@@ -52,14 +52,16 @@ lines 371–437):
 - Eq. (29) (`main.tex:374-379`): `strategicJammerActionSet`,
   `mem_strategicJammerActionSet_iff_jammerActionSet`.
 - Eq. (30) (`main.tex:381-383`): `IsStrategicJammerBestResponse`.
-- Lemma 3 & Eq. (31) (`main.tex:384-407`): `isStrategicJammerBestResponse_iff`,
+- Lemma 3 & Eq. (31) (label: `BRj2`, `main.tex:384-407`): `isStrategicJammerBestResponse_iff`,
   `isStrategicJammerBestResponse_zero_iff`.
-- Theorem 2 & Eq. (34) (`main.tex:414-430`, proof Eqs. (35)–(36)):
+- Theorem 2 (`main.tex:414-430`, unlabeled in `main.tex`, Eq. (34), proof Eqs. (35)–(36)):
   `IsStrategicThresholdStackelbergEq`, `isStrategicThresholdStackelbergEq_iff`,
   `strategicThresholdStackelbergEqSet_infinite`.
-- Eq. (37) (`main.tex:433-437`): `strategicThresholdEqRate`,
+- Eq. (37) (label: `eq:E`, `main.tex:433-437`): `strategicThresholdEqRate`,
   `strategicJammerGain`, `strategicJammerGain_nonneg`, `strategicJammerGain_lt_one`,
-  `strategicJammerGain_pos_of_lt_threshold`, `strategicJammerGain_eq_zero_of_threshold_le`.
+  `strategicJammerGain_nonneg_of_le_threshold`, `strategicJammerGain_lt_one_of_le_threshold`,
+  `strategicJammerGain_pos_of_le_threshold`, `strategicJammerGain_pos_of_lt_threshold`,
+  `strategicJammerGain_eq_zero_of_threshold_le`.
 -/
 
 public section
@@ -101,8 +103,8 @@ theorem mem_strategicJammerActionSet_iff_jammerActionSet {N : ℕ} {Γ p : ℝ} 
     ∀ γ' pTh', (γ', pTh') ∈ strategicJammerActionSet N Γ p →
       sumKeyRate σSq σJSq p γ ≤ sumKeyRate σSq σJSq p γ'
 
-/-- Boundary case $p = 0$ of Lemma 3 (Eq. (31)): when the leader transmits zero power,
-every threshold $p_{\text{th}} \ge 0$ leaves the jammer silent at $\underline{\gamma} = 0$
+/-- Boundary case $p = 0$ of Lemma 3 (label: `BRj2`, Eq. (31)): when the leader transmits zero
+power, every threshold $p_{\text{th}} \ge 0$ leaves the jammer silent at $\underline{\gamma} = 0$
 with zero sum-rate. -/
 theorem isStrategicJammerBestResponse_zero_iff {N : ℕ} (σSq σJSq Γ : ℝ)
     {γ : Fin N → ℝ} {pTh : ℝ} :
@@ -117,9 +119,9 @@ theorem isStrategicJammerBestResponse_zero_iff {N : ℕ} (σSq σJSq Γ : ℝ)
       ⟨hpTh0, (mem_jammerActionSet_of_le hpTh0).mpr rfl⟩, fun γ' pTh' _ ↦ ?_⟩
     simp [sumKeyRate_def]
 
-/-- **Lemma 3 (Eq. (31)) — Jammer best response with strategic $p_{\text{th}}$**:
-for $N \ge 1$, $\sigma^2 > 0$, $\sigma_J^2 > 0$, $\Gamma > 0$, and $p > 0$, the best response set of
-player $J$ in $\hat{\mathcal{G}}$ is precisely
+/-- **Lemma 3 (label: `BRj2`, Eq. (31), `main.tex:384-407`) — Jammer best response with strategic
+$p_{\text{th}}$**: for $N \ge 1$, $\sigma^2 > 0$, $\sigma_J^2 > 0$, $\Gamma > 0$, and $p > 0$, the
+best response set of player $J$ in $\hat{\mathcal{G}}$ is precisely
 $\{((\Gamma, \dots, \Gamma), \epsilon) \mid \epsilon \in [0, p)\}$. -/
 theorem isStrategicJammerBestResponse_iff {N : ℕ} (hN : 0 < N)
     {σSq σJSq Γ p : ℝ} (hσ : 0 < σSq) (hσJ : 0 < σJSq) (hΓ : 0 < Γ) (hp : 0 < p)
@@ -187,10 +189,10 @@ theorem sumKeyRate_of_isStrategicJammerBestResponse {N : ℕ} (hN : 0 < N)
       IsStrategicJammerBestResponse σSq σJSq Γ p' γ' pTh' →
         sumKeyRate σSq σJSq p' γ' ≤ sumKeyRate σSq σJSq p γ
 
-/-- **Theorem 2 (`main.tex:414-430`, Eq. (34)) — Stackelberg equilibria with strategic
-$p_{\text{th}}$**: for $N \ge 1$, $\sigma^2 > 0$, $\sigma_J^2 > 0$, $\Gamma > 0$, and $P > 0$,
-the Stackelberg equilibria of $\hat{\mathcal{G}}$ are precisely the profiles
-$(P, (\Gamma, \dots, \Gamma), \epsilon)$ with $\epsilon \in [0, P)$. -/
+/-- **Theorem 2 (`main.tex:414-430`, Section IV-B, unlabeled in `main.tex`, Eq. (34)) —
+Stackelberg equilibria with strategic $p_{\text{th}}$**: for $N \ge 1$, $\sigma^2 > 0$,
+$\sigma_J^2 > 0$, $\Gamma > 0$, and $P > 0$, the Stackelberg equilibria of $\hat{\mathcal{G}}$
+are precisely the profiles $(P, (\Gamma, \dots, \Gamma), \epsilon)$ with $\epsilon \in [0, P)$. -/
 theorem isStrategicThresholdStackelbergEq_iff {N : ℕ} (hN : 0 < N)
     {σSq σJSq P Γ : ℝ} (hσ : 0 < σSq) (hσJ : 0 < σJSq) (hΓ : 0 < Γ) (hP : 0 < P)
     {p : ℝ} {γ : Fin N → ℝ} {pTh : ℝ} :
@@ -245,7 +247,8 @@ $E = \bigl(C_K(p^{\text{SE}}, \underline{\gamma}^{\text{SE}}) -
 C_K(\widehat{p}^{\text{SE}}, \widehat{\underline{\gamma}}^{\text{SE}},
 \widehat{p_{\text{th}}}^{\text{SE}})\bigr) /
 C_K(p^{\text{SE}}, \underline{\gamma}^{\text{SE}})$
-when $p_{\text{th}}$ becomes strategic (Eq. (37) of `arXiv:2003.12034v1`). -/
+when $p_{\text{th}}$ becomes strategic
+(Eq. (37), label: `eq:E`, `main.tex:433-437` of `arXiv:2003.12034v1`). -/
 @[expose] noncomputable def strategicJammerGain (N : ℕ) (σSq σJSq P Γ pTh : ℝ) : ℝ :=
   let eqFixed : ℝ := fixedThresholdEqRate N σSq σJSq P Γ pTh
   let eqStrat : ℝ := strategicThresholdEqRate N σSq σJSq P Γ
@@ -259,7 +262,7 @@ theorem strategicJammerGain_nonneg {N : ℕ} (hN : 0 < N)
   have hP : 0 < P := lt_of_le_of_lt hpTh hThP
   have hNpos : (0 : ℝ) < N := Nat.cast_pos.mpr hN
   simp only [strategicJammerGain, strategicThresholdEqRate]
-  rw [fixedThresholdEqRate_def]
+  rw [fixedThresholdEqRate_of_threshold_lt hThP]
   split_ifs with hlt
   · have hr_lt := (subcarrierRate_full_lt_threshold_iff hσ hσJ hΓ hpTh hP).mpr hlt
     have hpTh_pos : 0 < pTh := by
@@ -282,7 +285,7 @@ theorem strategicJammerGain_lt_one {N : ℕ} (hN : 0 < N)
   have hnum_pos : 0 < (N : ℝ) * subcarrierRate σSq σJSq P Γ :=
     mul_pos hNpos (subcarrierRate_pos hσ hσJ.le hP hΓ.le)
   simp only [strategicJammerGain, strategicThresholdEqRate]
-  rw [fixedThresholdEqRate_def]
+  rw [fixedThresholdEqRate_of_threshold_lt hThP]
   split_ifs with hlt
   · have hpTh_pos : 0 < pTh := by
       by_contra h0
@@ -295,28 +298,81 @@ theorem strategicJammerGain_lt_one {N : ℕ} (hN : 0 < N)
     linarith
   · simp
 
-/-- When $p_{\text{th}}(\sigma_J^2 \Gamma + 1) \le P$, the fixed-threshold equilibrium already
-induces full-power jamming, so making $p_{\text{th}}$ strategic yields $E = 0$. -/
-theorem strategicJammerGain_eq_zero_of_threshold_le (N : ℕ) (σSq σJSq P Γ pTh : ℝ)
-    (hge : pTh * (σJSq * Γ + 1) ≤ P) :
+/-- In the low-power regime $0 < P \le p_{\text{th}}$, the relative strategic gain $E$ is
+strictly positive. -/
+theorem strategicJammerGain_pos_of_le_threshold {N : ℕ} (hN : 0 < N)
+    {σSq σJSq P Γ pTh : ℝ} (hσ : 0 < σSq) (hσJ : 0 < σJSq) (hΓ : 0 < Γ)
+    (hP : 0 < P) (hPTh : P ≤ pTh) :
+    0 < strategicJammerGain N σSq σJSq P Γ pTh := by
+  have hNpos : (0 : ℝ) < N := Nat.cast_pos.mpr hN
+  have hr_lt : subcarrierRate σSq σJSq P Γ < subcarrierRate σSq σJSq P 0 :=
+    subcarrierRate_strictAntiOn_gamma hσ hσJ hP le_rfl hΓ.le hΓ
+  have hden : 0 < (N : ℝ) * subcarrierRate σSq σJSq P 0 :=
+    mul_pos hNpos (subcarrierRate_pos hσ hσJ.le hP le_rfl)
+  simp only [strategicJammerGain, strategicThresholdEqRate,
+    fixedThresholdEqRate_of_le_threshold hPTh]
+  exact div_pos (by nlinarith) hden
+
+/-- In the low-power regime $0 < P \le p_{\text{th}}$, the relative strategic gain $E$ is
+nonnegative. -/
+theorem strategicJammerGain_nonneg_of_le_threshold {N : ℕ} (hN : 0 < N)
+    {σSq σJSq P Γ pTh : ℝ} (hσ : 0 < σSq) (hσJ : 0 < σJSq) (hΓ : 0 < Γ)
+    (hP : 0 < P) (hPTh : P ≤ pTh) :
+    0 ≤ strategicJammerGain N σSq σJSq P Γ pTh :=
+  (strategicJammerGain_pos_of_le_threshold hN hσ hσJ hΓ hP hPTh).le
+
+/-- In the low-power regime $0 < P \le p_{\text{th}}$, the relative strategic gain $E$ is
+strictly less than $1$. -/
+theorem strategicJammerGain_lt_one_of_le_threshold {N : ℕ} (hN : 0 < N)
+    {σSq σJSq P Γ pTh : ℝ} (hσ : 0 < σSq) (hσJ : 0 < σJSq) (hΓ : 0 < Γ)
+    (hP : 0 < P) (hPTh : P ≤ pTh) :
+    strategicJammerGain N σSq σJSq P Γ pTh < 1 := by
+  have hNpos : (0 : ℝ) < N := Nat.cast_pos.mpr hN
+  have hnum_pos : 0 < (N : ℝ) * subcarrierRate σSq σJSq P Γ :=
+    mul_pos hNpos (subcarrierRate_pos hσ hσJ.le hP hΓ.le)
+  have hden : 0 < (N : ℝ) * subcarrierRate σSq σJSq P 0 :=
+    mul_pos hNpos (subcarrierRate_pos hσ hσJ.le hP le_rfl)
+  simp only [strategicJammerGain, strategicThresholdEqRate,
+    fixedThresholdEqRate_of_le_threshold hPTh]
+  rw [div_lt_one hden]
+  linarith
+
+/-- When $p_{\text{th}}(\sigma_J^2 \Gamma + 1) \le P$ (under nonnegative physical parameters
+$\sigma_J^2, \Gamma, p_{\text{th}} \ge 0$), the fixed-threshold equilibrium already induces
+full-power jamming (or zero jamming power when $\sigma_J^2 \Gamma = 0$ or $P = p_{\text{th}} = 0$),
+so making $p_{\text{th}}$ strategic yields $E = 0$. -/
+theorem strategicJammerGain_eq_zero_of_threshold_le (N : ℕ) {σSq σJSq P Γ pTh : ℝ}
+    (hσJ : 0 ≤ σJSq) (hΓ : 0 ≤ Γ) (hpTh : 0 ≤ pTh) (hge : pTh * (σJSq * Γ + 1) ≤ P) :
     strategicJammerGain N σSq σJSq P Γ pTh = 0 := by
   simp only [strategicJammerGain, strategicThresholdEqRate]
-  rw [fixedThresholdEqRate_def]
-  simp [not_lt.mpr hge]
+  by_cases hPTh : P ≤ pTh
+  · rw [fixedThresholdEqRate_of_le_threshold hPTh]
+    have hpTh_le : pTh ≤ pTh * (σJSq * Γ + 1) :=
+      le_mul_of_one_le_right hpTh (by nlinarith)
+    have hP_eq : P = pTh := le_antisymm hPTh (le_trans hpTh_le hge)
+    have hprod_zero : pTh * (σJSq * Γ) = 0 := by nlinarith
+    rcases mul_eq_zero.mp hprod_zero with rfl | hJ0
+    · simp [hP_eq]
+    · have hr : subcarrierRate σSq σJSq P Γ = subcarrierRate σSq σJSq P 0 := by
+        simp only [subcarrierRate_def, mul_comm Γ σJSq, hJ0, zero_mul]
+      simp [hr]
+  · have hThP : pTh < P := not_le.mp hPTh
+    simp [fixedThresholdEqRate_of_threshold_lt hThP, not_lt.mpr hge]
 
-/-- When $0 < p_{\text{th}}$, $0 < P$, and $P < p_{\text{th}}(\sigma_J^2 \Gamma + 1)$, making
+/-- When $0 < p_{\text{th}} < P$ and $P < p_{\text{th}}(\sigma_J^2 \Gamma + 1)$, making
 $p_{\text{th}}$ strategic forces the legitimate users out of the silent threshold regime and
 yields strictly positive jammer gain $0 < E$. -/
 theorem strategicJammerGain_pos_of_lt_threshold {N : ℕ} (hN : 0 < N)
     {σSq σJSq P Γ pTh : ℝ} (hσ : 0 < σSq) (hσJ : 0 < σJSq) (hΓ : 0 < Γ)
-    (hpTh : 0 < pTh) (hP : 0 < P) (hlt : P < pTh * (σJSq * Γ + 1)) :
+    (hpTh : 0 < pTh) (hThP : pTh < P) (hlt : P < pTh * (σJSq * Γ + 1)) :
     0 < strategicJammerGain N σSq σJSq P Γ pTh := by
+  have hP : 0 < P := lt_trans hpTh hThP
   have hNpos : (0 : ℝ) < N := Nat.cast_pos.mpr hN
   have hr_lt := (subcarrierRate_full_lt_threshold_iff hσ hσJ hΓ hpTh.le hP).mpr hlt
   have hden : 0 < (N : ℝ) * subcarrierRate σSq σJSq pTh 0 :=
     mul_pos hNpos (subcarrierRate_pos hσ hσJ.le hpTh le_rfl)
-  simp only [strategicJammerGain, strategicThresholdEqRate, fixedThresholdEqRate_def, hlt,
-    ↓reduceIte]
+  simp only [strategicJammerGain, strategicThresholdEqRate,
+    fixedThresholdEqRate_of_threshold_lt hThP, hlt, ↓reduceIte]
   exact div_pos (by nlinarith) hden
 
 /-- Concrete narrowband IoT parameter instantiation (`main.tex:350, 362, 411, 436`):

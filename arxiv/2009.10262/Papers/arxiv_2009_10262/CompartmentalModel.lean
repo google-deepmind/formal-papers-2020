@@ -44,7 +44,7 @@ SIHRD (Example 3, Eq. (4)) epidemiological models with population conservation l
 - `arXiv:2009.10262v2` (`lcss_acc.tex`), Section IV: Eq. (31).
 -/
 
-@[expose] public section
+public section
 
 open Filter Set
 
@@ -71,18 +71,18 @@ namespace CompartmentalSystem
 variable {n m : ℕ} (sys : CompartmentalSystem n m)
 
 /-- Open-loop vector field `(w, z) ↦ (f w + u • g w, q w + r z)` for constant input `u : ℝ`. -/
-def openLoopField (u : ℝ) (x : (Fin n → ℝ) × (Fin m → ℝ)) : (Fin n → ℝ) × (Fin m → ℝ) :=
+@[expose] def openLoopField (u : ℝ) (x : (Fin n → ℝ) × (Fin m → ℝ)) : (Fin n → ℝ) × (Fin m → ℝ) :=
   (sys.f x.1 + u • sys.g x.1, sys.q x.1 + sys.r x.2)
 
 /-- Closed-loop vector field `(w, z) ↦ (f w + A (w, z) • g w, q w + r z)` under state-feedback
 controller `A : (Fin n → ℝ) × (Fin m → ℝ) → ℝ`. -/
-def closedLoopField (A : (Fin n → ℝ) × (Fin m → ℝ) → ℝ) (x : (Fin n → ℝ) × (Fin m → ℝ)) :
-    (Fin n → ℝ) × (Fin m → ℝ) :=
+@[expose] def closedLoopField (A : (Fin n → ℝ) × (Fin m → ℝ) → ℝ)
+    (x : (Fin n → ℝ) × (Fin m → ℝ)) : (Fin n → ℝ) × (Fin m → ℝ) :=
   (sys.f x.1 + A x • sys.g x.1, sys.q x.1 + sys.r x.2)
 
 /-- Time-dependent disturbed closed-loop vector field
 `(t, (w, z)) ↦ (f w + (u t + d t) • g w, q w + r z)` (Eq. (31)). -/
-def disturbedField (u d : ℝ → ℝ) (t : ℝ) (x : (Fin n → ℝ) × (Fin m → ℝ)) :
+@[expose] def disturbedField (u d : ℝ → ℝ) (t : ℝ) (x : (Fin n → ℝ) × (Fin m → ℝ)) :
     (Fin n → ℝ) × (Fin m → ℝ) :=
   (sys.f x.1 + (u t + d t) • sys.g x.1, sys.q x.1 + sys.r x.2)
 
@@ -127,7 +127,7 @@ end CompartmentalSystem
 
 /-- The 0-superlevel safe set `{x | 0 ≤ h x}` associated to a barrier function `h : E → ℝ`
 (Eq. (5)). -/
-def safeSet {E : Type*} (h : E → ℝ) : Set E :=
+@[expose] def safeSet {E : Type*} (h : E → ℝ) : Set E :=
   {x | 0 ≤ h x}
 
 theorem safeSet_def {E : Type*} (h : E → ℝ) : safeSet h = {x | 0 ≤ h x} := rfl
@@ -143,7 +143,8 @@ theorem safeSet_eq_barrierSafeSet {E : Type*} (h : E → ℝ) :
 
 /-- Barrier function `h(w, z) = C - w_i` keeping the `i`-th multiplicative compartment below `C`
 (Eq. (7)). -/
-def multiplicativeBarrier {n m : ℕ} (i : Fin n) (C : ℝ) (x : (Fin n → ℝ) × (Fin m → ℝ)) : ℝ :=
+@[expose] def multiplicativeBarrier {n m : ℕ} (i : Fin n) (C : ℝ)
+    (x : (Fin n → ℝ) × (Fin m → ℝ)) : ℝ :=
   C - x.1 i
 
 theorem multiplicativeBarrier_def {n m : ℕ} (i : Fin n) (C : ℝ)
@@ -157,7 +158,7 @@ theorem multiplicativeBarrier_apply {n m : ℕ} (i : Fin n) (C : ℝ)
 
 /-- Barrier function `h(w, z) = C - z_j` keeping the `j`-th outlet compartment below `C`
 (Eq. (15)). -/
-def outletBarrier {n m : ℕ} (j : Fin m) (C : ℝ) (x : (Fin n → ℝ) × (Fin m → ℝ)) : ℝ :=
+@[expose] def outletBarrier {n m : ℕ} (j : Fin m) (C : ℝ) (x : (Fin n → ℝ) × (Fin m → ℝ)) : ℝ :=
   C - x.2 j
 
 theorem outletBarrier_def {n m : ℕ} (j : Fin m) (C : ℝ) (x : (Fin n → ℝ) × (Fin m → ℝ)) :
@@ -187,7 +188,7 @@ structure SIRParams where
 
 /-- SIR compartmental model (`n = 2` multiplicative compartments `w = (S, I)`, `m = 1` outlet
 compartment `z = (R)`) (Example 1, Eq. (2)). -/
-noncomputable def sirSystem (p : SIRParams) : CompartmentalSystem 2 1 where
+@[expose] noncomputable def sirSystem (p : SIRParams) : CompartmentalSystem 2 1 where
   f w := ![-(p.β₀ / p.N) * w 0 * w 1, (p.β₀ / p.N) * w 0 * w 1 - p.γ * w 1]
   g w := ![(p.β₀ / p.N) * w 0 * w 1, -(p.β₀ / p.N) * w 0 * w 1]
   q w := ![p.γ * w 1]
@@ -218,7 +219,7 @@ theorem sirSystem_r_zero (p : SIRParams) (z : Fin 1 → ℝ) :
     (sirSystem p).r z 0 = 0 := rfl
 
 /-- Total population `S + I + R` of the SIR state `(w, z)`. -/
-def sirTotalPop (x : (Fin 2 → ℝ) × (Fin 1 → ℝ)) : ℝ :=
+@[expose] def sirTotalPop (x : (Fin 2 → ℝ) × (Fin 1 → ℝ)) : ℝ :=
   x.1 0 + x.1 1 + x.2 0
 
 private lemma hasDerivWithinAt_coord_fst {n m : ℕ}
@@ -256,8 +257,8 @@ theorem sir_closedLoop_totalPop_const (p : SIRParams)
       (hasDerivWithinAt_coord_snd hx 0 hs) using 1
     · rfl
     · rw [CompartmentalSystem.closedLoopField_fst, CompartmentalSystem.closedLoopField_snd]
-      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, sirSystem_f_zero, sirSystem_f_one,
-        sirSystem_g_zero, sirSystem_g_one, sirSystem_q_zero, sirSystem_r_zero]
+      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, sirSystem_f_zero p, sirSystem_f_one p,
+        sirSystem_g_zero p, sirSystem_g_one p, sirSystem_q_zero p, sirSystem_r_zero p]
       ring
   have hcont : Continuous sirTotalPop :=
     (((continuous_apply (0 : Fin 2)).comp continuous_fst).add
@@ -289,7 +290,7 @@ structure SEIRParams where
 
 /-- SEIR compartmental model (`n = 3` multiplicative compartments `w = (S, E, I)`, `m = 1` outlet
 compartment `z = (R)`) (Example 2, Eq. (3)). -/
-noncomputable def seirSystem (p : SEIRParams) : CompartmentalSystem 3 1 where
+@[expose] noncomputable def seirSystem (p : SEIRParams) : CompartmentalSystem 3 1 where
   f w := ![-(p.β₀ / p.N) * w 0 * w 2,
            (p.β₀ / p.N) * w 0 * w 2 - p.σ * w 1,
            p.σ * w 1 - p.γ * w 2]
@@ -330,7 +331,7 @@ theorem seirSystem_r_zero (p : SEIRParams) (z : Fin 1 → ℝ) :
     (seirSystem p).r z 0 = 0 := rfl
 
 /-- Total population `S + E + I + R` of the SEIR state `(w, z)`. -/
-def seirTotalPop (x : (Fin 3 → ℝ) × (Fin 1 → ℝ)) : ℝ :=
+@[expose] def seirTotalPop (x : (Fin 3 → ℝ) × (Fin 1 → ℝ)) : ℝ :=
   x.1 0 + x.1 1 + x.1 2 + x.2 0
 
 /-- Along any closed-loop solution of the SEIR model, `S(t) + E(t) + I(t) + R(t)` is constant
@@ -348,9 +349,9 @@ theorem seir_closedLoop_totalPop_const (p : SEIRParams)
       (hasDerivWithinAt_coord_fst hx 2 hs)).add (hasDerivWithinAt_coord_snd hx 0 hs) using 1
     · rfl
     · rw [CompartmentalSystem.closedLoopField_fst, CompartmentalSystem.closedLoopField_snd]
-      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, seirSystem_f_zero, seirSystem_f_one,
-        seirSystem_f_two, seirSystem_g_zero, seirSystem_g_one, seirSystem_g_two,
-        seirSystem_q_zero, seirSystem_r_zero]
+      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, seirSystem_f_zero p, seirSystem_f_one p,
+        seirSystem_f_two p, seirSystem_g_zero p, seirSystem_g_one p, seirSystem_g_two p,
+        seirSystem_q_zero p, seirSystem_r_zero p]
       ring
   have hcont : Continuous seirTotalPop :=
     ((((continuous_apply (0 : Fin 3)).comp continuous_fst).add
@@ -392,7 +393,7 @@ structure SIHRDParams where
 
 /-- SIHRD compartmental model (`n = 2` multiplicative compartments `w = (S, I)`, `m = 3` outlet
 compartments `z = (H, R, D)`) (Example 3, Eq. (4)). -/
-noncomputable def sihrdSystem (p : SIHRDParams) : CompartmentalSystem 2 3 where
+@[expose] noncomputable def sihrdSystem (p : SIHRDParams) : CompartmentalSystem 2 3 where
   f w := ![-(p.β₀ / p.N) * w 0 * w 1,
            (p.β₀ / p.N) * w 0 * w 1 - (p.γ + p.lam + p.μ) * w 1]
   g w := ![(p.β₀ / p.N) * w 0 * w 1, -(p.β₀ / p.N) * w 0 * w 1]
@@ -440,7 +441,7 @@ theorem sihrdSystem_r_two (p : SIHRDParams) (z : Fin 3 → ℝ) :
     (sihrdSystem p).r z 2 = 0 := rfl
 
 /-- Total population `S + I + H + R + D` of the SIHRD state `(w, z)`. -/
-def sihrdTotalPop (x : (Fin 2 → ℝ) × (Fin 3 → ℝ)) : ℝ :=
+@[expose] def sihrdTotalPop (x : (Fin 2 → ℝ) × (Fin 3 → ℝ)) : ℝ :=
   x.1 0 + x.1 1 + x.2 0 + x.2 1 + x.2 2
 
 /-- Along any closed-loop solution of the SIHRD model, `S(t) + I(t) + H(t) + R(t) + D(t)` is
@@ -459,9 +460,10 @@ theorem sihrd_closedLoop_totalPop_const (p : SIHRDParams)
       (hasDerivWithinAt_coord_snd hx 2 hs) using 1
     · rfl
     · rw [CompartmentalSystem.closedLoopField_fst, CompartmentalSystem.closedLoopField_snd]
-      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, sihrdSystem_f_zero, sihrdSystem_f_one,
-        sihrdSystem_g_zero, sihrdSystem_g_one, sihrdSystem_q_zero, sihrdSystem_q_one,
-        sihrdSystem_q_two, sihrdSystem_r_zero, sihrdSystem_r_one, sihrdSystem_r_two]
+      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, sihrdSystem_f_zero p,
+        sihrdSystem_f_one p, sihrdSystem_g_zero p, sihrdSystem_g_one p, sihrdSystem_q_zero p,
+        sihrdSystem_q_one p, sihrdSystem_q_two p, sihrdSystem_r_zero p, sihrdSystem_r_one p,
+        sihrdSystem_r_two p]
       ring
   have hcont : Continuous sihrdTotalPop :=
     (((((continuous_apply (0 : Fin 2)).comp continuous_fst).add
@@ -475,7 +477,7 @@ theorem sihrd_closedLoop_totalPop_const (p : SIHRDParams)
 
 /-- Fitted US COVID-19 SIR parameters from Section II: $\beta_0 = 0.33\ \mathrm{day}^{-1}$,
 $\gamma = 0.2\ \mathrm{day}^{-1}$, $N = 33 \times 10^6$. -/
-noncomputable def usCovidSIRParams : SIRParams where
+@[expose] noncomputable def usCovidSIRParams : SIRParams where
   β₀ := 33 / 100
   γ := 1 / 5
   N := 33 * 10 ^ 6
@@ -486,7 +488,7 @@ noncomputable def usCovidSIRParams : SIRParams where
 /-- Fitted US COVID-19 SIHRD parameters from Section III-C: $\beta_0 = 0.53\ \mathrm{day}^{-1}$,
 $\gamma = 0.14\ \mathrm{day}^{-1}$, $\lambda = 0.03\ \mathrm{day}^{-1}$,
 $\nu = 0.14\ \mathrm{day}^{-1}$, $\mu = 0.01\ \mathrm{day}^{-1}$, $N = 15 \times 10^6$. -/
-noncomputable def usCovidSIHRDParams : SIHRDParams where
+@[expose] noncomputable def usCovidSIHRDParams : SIHRDParams where
   β₀ := 53 / 100
   γ := 14 / 100
   lam := 3 / 100

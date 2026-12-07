@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Thomas C. Martinez, Steven J. Miller,
    Clayton Mizgerd, Chenyang Sun, "Generalizing Zeckendorf's Theorem to Homogeneous Linear
-   Recurrences, I", arXiv:2001.08455v2, https://arxiv.org/abs/2001.08455. Original paper copyright
+   Recurrences, I", arXiv:2001.08455v6, https://arxiv.org/abs/2001.08455. Original paper copyright
    (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes the loss-of-uniqueness theory for $s$-deep Zero Linear Recurrence Sequences
 from Thomas C. Martinez, Steven J. Miller, Clayton Mizgerd, and Chenyang Sun, *Generalizing
-Zeckendorf's Theorem to Homogeneous Linear Recurrences, I* (`arXiv:2001.08455v2`,
+Zeckendorf's Theorem to Homogeneous Linear Recurrences, I* (`arXiv:2001.08455v6`,
 `main.tex`, Sections 1.2 and 2.2), together with a genuine-carrier
 $s = 0$ counterexample demonstrating the necessity of positive depth $1 \le s$, proved under
 standard Lean axioms.
@@ -56,7 +56,7 @@ standard Lean axioms.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2001.08455v2`):
+* `main.tex` (`arXiv:2001.08455v6`):
   * Theorem 1.8 and Section 2.2 (`main.tex:672-674`, `main.tex:867-903`) —
     `Papers.arxiv_2001_08455.IsZLRS.three_le_min_succ_diff`,
     `Papers.arxiv_2001_08455.IsZLRS.one_lt_min_succ_diff`,
@@ -71,7 +71,7 @@ standard Lean axioms.
 ## Implementation notes
 
 In Theorem 1.8 (`main.tex`,
-`arXiv:2001.08455v2`, Sections 1.2 and 2.2), the hypothesis $s \ge 1$ is omitted. At $s = 0$
+`arXiv:2001.08455v6`, Sections 1.2 and 2.2), the hypothesis $s \ge 1$ is omitted. At $s = 0$
 (permitted by Definition 1.4 via $s \ge 0$), the $0$-deep ZLRR
 $G_{n+1} = G_n + 2 G_{n-1}$ (`Papers.arxiv_2001_08455.binaryZeroDeepRec`) satisfies
 $c_{s+1} = 1 > 0 = s$, $c_{s+2} = 2 > 0$, and $c_L = 2 > 1$, yet generates $G_n = 2^{n-1}$

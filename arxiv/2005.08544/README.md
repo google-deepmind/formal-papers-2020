@@ -1,14 +1,16 @@
-# Formalization of `arXiv:2005.08544v1`
+# Formalization of `arXiv:2005.08544v2`
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
 This file records discrepancies identified in the compiled LaTeX source
-`OpSystGHconvV6.tex` (`arXiv:2005.08544v1`) during formalization,
+`OpSystGHconvV6.tex` (`arXiv:2005.08544v2`) during formalization,
 together with their formalized counterexamples and repairs under standard Lean axioms. All
 proposition, theorem, lemma, remark, and equation numbers below follow the compiled numbering of
 `OpSystGHconvV6.tex` (where all theorem-like environments share a single counter).
 
-1. **Proof of Theorem 5 (`OpSystGHconvV6.tex:311`, , `arXiv:2005.08544v1`):
+1. **Proof of Theorem 5 (`OpSystGHconvV6.tex:311`, , `arXiv:2005.08544v2`):
    intersection vs. union correspondence and missing pullback star**
    - *Source statement*: In the proof of Theorem 5, the correspondence
      $\mathfrak{R}_n \subset \mathcal{S}(E_n) \times \mathcal{S}(E)$ is written as
@@ -34,7 +36,7 @@ proposition, theorem, lemma, remark, and equation numbers below follow the compi
      and `tendsto_ghDist_stateSpace` in
      `Papers/arxiv_2005_08544/OperatorSystemSpectralTriple.lean`.
 
-2. **Equation (7) (`OpSystGHconvV6.tex:607-610`, , `arXiv:2005.08544v1`):
+2. **Equation (7) (`OpSystGHconvV6.tex:607-610`, , `arXiv:2005.08544v2`):
    omitted zero-order shift and factor of $i$ in the round two-sphere Dirac operator**
    - *Source statement*: Equation (7) writes the Dirac operator on the round
      two-sphere $S^2$ (citing Trautman [Tra92]) as
@@ -61,7 +63,7 @@ proposition, theorem, lemma, remark, and equation numbers below follow the compi
      unitary), so all downstream commutator norms and Gromov–Hausdorff results in Section 3.3 hold
      unchanged.
 
-3. **Proof of Lemma 21 (`OpSystGHconvV6.tex:715`, `arXiv:2005.08544v1`): equality
+3. **Proof of Lemma 21 (`OpSystGHconvV6.tex:715`, `arXiv:2005.08544v2`): equality
    $\|f\|_{\mathrm{Lip}} = \|[D_{S^2}, f]\|$ fails for complex-valued smooth functions**
    - *Source statement*: In the proof of Lemma 21 (`OpSystGHconvV6.tex:701-716`, the second lemma
      of Section 3.3.2), for an arbitrary $f \in C^\infty(S^2)$ (which is complex-valued throughout
@@ -89,7 +91,7 @@ proposition, theorem, lemma, remark, and equation numbers below follow the compi
 - **Title**: *Gromov–Hausdorff convergence of state spaces for spectral truncations*
 - **Author(s)**: Walter D. van Suijlekom
 - **Copyright**: Copyright © 2020 Walter D. van Suijlekom (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2005.08544 (`arXiv:2005.08544v1`); DOI: https://doi.org/10.1016/j.geomphys.2020.104075; Journal of Geometry and Physics 162 (2021) 104075
+- **Source**: https://arxiv.org/abs/2005.08544 (`arXiv:2005.08544v2`); DOI: https://doi.org/10.1016/j.geomphys.2020.104075; Journal of Geometry and Physics 162 (2021) 104075
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -97,7 +99,7 @@ proposition, theorem, lemma, remark, and equation numbers below follow the compi
 ## Overview
 
 This directory formalizes Walter D. van Suijlekom's paper *Gromov–Hausdorff convergence of state
-spaces for spectral truncations* (`arXiv:2005.08544v1`, compiled source
+spaces for spectral truncations* (`arXiv:2005.08544v2`, compiled source
 `OpSystGHconvV6.tex`) in Lean 4 inside
 `namespace Papers.arxiv_2005_08544`, exported via `Papers/arxiv_2005_08544.lean`.
 

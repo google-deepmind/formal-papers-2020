@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yida Wang, Shihao Yan, Weiwei Yang, Yueming
-   Cai, "Covert Communications with Constrained Age of Information", arXiv:2006.12159 (v1),
+   Cai, "Covert Communications with Constrained Age of Information", arXiv:2006.12159 (v2),
    https://arxiv.org/abs/2006.12159. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ This module formalizes Section IV-C, Optimization Problem P1 (Eq. `(24)`),
 the transmit power thresholds $\rho_1, \rho_2$, Theorem 4 (Eqs. `(25)`–`(26)`,
 `creation1.tex:349-387`, and Table 1 / `Table.eps`), Remark 2 (`creation1.tex:391`), and
 the Eq. `(25)` discrepancy with a concrete counterexample from Yida Wang, Shihao Yan, Weiwei Yang,
-and Yueming Cai, *Covert Communications with Constrained Age of Information* (`arXiv:2006.12159v1`).
+and Yueming Cai, *Covert Communications with Constrained Age of Information* (`arXiv:2006.12159v2`).
 
 ## Main declarations
 

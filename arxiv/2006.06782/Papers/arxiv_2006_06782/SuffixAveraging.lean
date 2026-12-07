@@ -15,14 +15,15 @@ module
    original authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2006_06782.Recurrence
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
+import Papers.arxiv_2006_06782.Recurrence
 import Mathlib.Tactic.Positivity
 
 /-!
 # Horizon-Free Tail Averaging for Stochastic Optimization Recurrences
 
-Horizon-free two-phase stepsize schedule and tail-averaging weights (`Proposition 5.1`, eq. (5.5))
+Horizon-free two-phase stepsize schedule and tail-averaging weights (`Proposition 5.1`, Eq. (5.4))
 for scalar descent-and-noise recurrences
 `e (k + 1) ≤ (1 - γ₁ * r k) * e k - γ₂ * r k * s k + γ₃ * (r k) ^ 2`.
 
@@ -50,7 +51,7 @@ Read against `main.tex` (`arXiv:2006.06782v4`):
   `horizonFree_averaging_noiseless`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -115,11 +116,11 @@ theorem sum_inv_Icc_le_one_add_log {k : ℕ} (hk : 1 ≤ k) :
       rw [hcast] at hsum
       linarith
 
-/-! ### Section 1: Horizon-Free Schedule and Tail-Averaging Weights (eq. (5.5)) -/
+/-! ### Section 1: Horizon-Free Schedule and Tail-Averaging Weights (Eq. (5.4)) -/
 
-/-- Horizon-free stepsize `r_k` (eq. (5.5)): `1 / γ₄` while `α * k < γ₄`, and
-`1 / (γ₁ * k)` once `α * k ≥ γ₄`. -/
-def horizonFreeStep (α γ₁ γ₄ : ℝ) (k : ℕ) : ℝ :=
+/-- Horizon-free stepsize `r_k` (`Eq. (5.4)`): `1 / γ₄` while
+`α * k < γ₄`, and `1 / (γ₁ * k)` once `α * k ≥ γ₄`. -/
+@[expose] def horizonFreeStep (α γ₁ γ₄ : ℝ) (k : ℕ) : ℝ :=
   if α * (k : ℝ) < γ₄ then 1 / γ₄ else 1 / (γ₁ * (k : ℝ))
 
 theorem horizonFreeStep_def (α γ₁ γ₄ : ℝ) (k : ℕ) :
@@ -168,8 +169,8 @@ theorem mul_horizonFreeStep_le_one {α γ₁ γ₄ : ℝ} (hαγ₁ : α ≤ γ�
     _ = γ₁ / γ₄ := mul_one_div γ₁ γ₄
     _ ≤ 1 := (div_le_one hγ₄).mpr hγ₁₄
 
-/-- Boundary witness showing that if `α > γ₁`, the horizon-free schedule eq. (5.5) can exceed the
-standing stepsize cap `1 / γ₄` of eq. (5.2) at the phase transition (`γ₁ = 1 / 2`, `γ₄ = 2`,
+/-- Boundary witness showing that if `α > γ₁`, the horizon-free schedule Eq. (5.4) can exceed the
+standing stepsize cap `1 / γ₄` of Eq. (5.2) at the phase transition (`γ₁ = 1 / 2`, `γ₄ = 2`,
 `α = 1`, `k = 2` gives `r_2 = 1 > 1 / 2 = 1 / γ₄`). Thus `α ≤ γ₁` (for example the paper's natural
 choice `α = γ₁`) is needed for `r_k ≤ 1 / γ₄` to hold for all `k ≥ 1`. -/
 theorem exists_alpha_gt_gamma1_violates_step_cap :
@@ -179,10 +180,10 @@ theorem exists_alpha_gt_gamma1_violates_step_cap :
   rw [horizonFreeStep_of_ge (by norm_num)]
   norm_num
 
-/-- Horizon-free tail-averaging weight `w_{k, t}` (eq. (5.5)):
+/-- Horizon-free tail-averaging weight `w_{k, t}` (`Eq. (5.4)`):
 - if `α * k < γ₄` (Phase 1): `1` at `t = k` and `0` for `t ≠ k`;
 - if `α * k ≥ γ₄` (Phase 2): `1` when `α * t ≥ γ₄` and `0` when `α * t < γ₄`. -/
-def horizonFreeWeight (α γ₄ : ℝ) (k t : ℕ) : ℝ :=
+@[expose] def horizonFreeWeight (α γ₄ : ℝ) (k t : ℕ) : ℝ :=
   if α * (k : ℝ) < γ₄ then
     if t = k then 1 else 0
   else
@@ -223,7 +224,7 @@ theorem horizonFreeWeight_nonneg (α γ₄ : ℝ) (k t : ℕ) :
   split_ifs <;> norm_num
 
 /-- Cumulative tail-averaging weight `W_k = ∑ t ∈ Finset.Icc 1 k, horizonFreeWeight α γ₄ k t`. -/
-def horizonFreeWeightSum (α γ₄ : ℝ) (k : ℕ) : ℝ :=
+@[expose] def horizonFreeWeightSum (α γ₄ : ℝ) (k : ℕ) : ℝ :=
   ∑ t ∈ Finset.Icc 1 k, horizonFreeWeight α γ₄ k t
 
 theorem horizonFreeWeightSum_def (α γ₄ : ℝ) (k : ℕ) :
@@ -302,7 +303,8 @@ theorem horizonFreeWeightSum_pos {α γ₄ : ℝ} (hα : 0 ≤ α) (hγ₄ : 0 <
 
 /-! ### Section 2: Proposition 5.1 (Horizon-Free Tail-Averaging Convergence) -/
 
-/-- **Proposition 5.1 (Explicit Non-Asymptotic Two-Phase Bound, eq. (5.9) & (5.12))**:
+/-- **Proposition 5.1 (`main.tex` lines 1228–1233, Explicit Non-Asymptotic Two-Phase Bound,
+eqs. (5.9) & (5.12))**:
 for any `α > 0`, `0 < γ₁ ≤ γ₄`, `γ₂ > 0`, `γ₃ ≥ 0`, and non-negative sequences `e, s` obeying
 eq. (5.2) under `r_k = horizonFreeStep α γ₁ γ₄ k`, letting `k₀ = ⌈γ₄ / α⌉`:
 - **Phase 1 (`α * k < γ₄`)**:
@@ -475,8 +477,9 @@ theorem horizonFree_averaging_nonasymptotic {e s : ℕ → ℝ} {α γ₁ γ₂ 
       field_simp [hγ₂.ne', hW_pos.ne']
     linarith
 
-/-- **Proposition 5.1 (Big-O Form, eq. (5.6))**: for every `α > 0`, `0 < γ₁ ≤ γ₄`, `γ₂ > 0`, and
-`γ₃ > 0`, there exists `C > 0` such that simultaneously for ALL `k ≥ 1`,
+/-- **Proposition 5.1 (Big-O Form, Eq. (5.5), `main.tex` lines 1228–1233)**:
+for every `α > 0`, `0 < γ₁ ≤ γ₄`, `γ₂ > 0`, and `γ₃ > 0`, there exists `C > 0` such that
+simultaneously for ALL `k ≥ 1`,
 `(1 / W_k) ∑_{t=1}^k w_{k,t} s_t ≤ C * (exp(-γ₁ k / γ₄) + γ₃ * log k / k)`. -/
 theorem horizonFree_averaging_bound {e s : ℕ → ℝ} {α γ₁ γ₂ γ₃ γ₄ : ℝ}
     (hα : 0 < α) (hγ₁ : 0 < γ₁) (hγ₁₄ : γ₁ ≤ γ₄) (hγ₂ : 0 < γ₂) (hγ₃ : 0 < γ₃)
@@ -623,8 +626,203 @@ theorem horizonFree_averaging_bound {e s : ℕ → ℝ} {α γ₁ γ₂ γ₃ γ
       dsimp only [B_ph2] at hstep1
       linarith
 
-/-- **Proposition 5.1 (Noiseless / Over-Parameterized Regime, `α = 0, γ₃ = 0`)**:
-when `γ₃ = 0` (`σ² = 0`), choosing `α = 0` keeps eq. (5.5) in Phase 1 (`r_k = 1 / γ₄`,
+/-- Eventual big-O form of Proposition 5.1 (Eq. (5.5), `main.tex` lines 1228–1233):
+if the descent-and-noise recursion holds for all `j ≥ j₁` (where `1 ≤ j₁` and `γ₄ ≤ α * j₁`),
+and `e j ≥ 0`, `s j ≥ 0` for all `j ≥ 1`, then the same global `O(exp(-γ₁ k / γ₄) + γ₃ log k / k)`
+bound holds simultaneously for all `k ≥ 1`, with no `α ≤ γ₁` restriction. -/
+theorem horizonFree_averaging_bound_of_eventually {e s : ℕ → ℝ} {α γ₁ γ₂ γ₃ γ₄ : ℝ}
+    {j₁ : ℕ} (hj₁ : 1 ≤ j₁) (hj₁_α : γ₄ ≤ α * (j₁ : ℝ))
+    (hα : 0 < α) (hγ₁ : 0 < γ₁) (hγ₁₄ : γ₁ ≤ γ₄) (hγ₂ : 0 < γ₂) (hγ₃ : 0 < γ₃)
+    (he : ∀ k ≥ 1, 0 ≤ e k) (hs : ∀ k ≥ 1, 0 ≤ s k)
+    (hstep : ∀ j ≥ j₁,
+      e (j + 1) ≤ (1 - γ₁ * horizonFreeStep α γ₁ γ₄ j) * e j -
+        γ₂ * horizonFreeStep α γ₁ γ₄ j * s j + γ₃ * (horizonFreeStep α γ₁ γ₄ j) ^ 2) :
+    ∃ C > 0, ∀ k ≥ 1,
+      (1 / horizonFreeWeightSum α γ₄ k) *
+          ∑ t ∈ Finset.Icc 1 k, horizonFreeWeight α γ₄ k t * s t ≤
+        C * (Real.exp (-γ₁ * (k : ℝ) / γ₄) + γ₃ * Real.log (k : ℝ) / (k : ℝ)) := by
+  have hγ₄ : 0 < γ₄ := hγ₁.trans_le hγ₁₄
+  set k₀ := Nat.ceil (γ₄ / α)
+  have hk₀_pos : 1 ≤ k₀ := Nat.ceil_pos.mpr (div_pos hγ₄ hα)
+  have hk₀_le_j₁ : k₀ ≤ j₁ := (ge_mul_iff_ceil_le hα j₁).mp hj₁_α
+  have hlog2 : 0 < Real.log 2 := Real.log_pos one_lt_two
+  set N := max 2 j₁
+  set avg : ℕ → ℝ := fun k ↦
+    (1 / horizonFreeWeightSum α γ₄ k) *
+      ∑ t ∈ Finset.Icc 1 k, horizonFreeWeight α γ₄ k t * s t
+  set C_head : ℝ := ∑ k ∈ Finset.Icc 1 N, avg k / Real.exp (-γ₁ * (k : ℝ) / γ₄)
+  set B_init : ℝ := ∑ t ∈ Finset.Icc k₀ (j₁ - 1), s t
+  set B_tail : ℝ := B_init +
+    (γ₁ * ((j₁ : ℝ) - 1) * e j₁ + (γ₃ / γ₁)) / γ₂
+  set C_tail : ℝ := ((j₁ : ℝ)) *
+    (B_tail / (γ₃ * Real.log 2) + (γ₃ / (γ₁ * γ₂)) * (1 + 1 / Real.log 2) / γ₃)
+  set C := max 1 (max C_head C_tail)
+  have hC_pos : 0 < C := lt_of_lt_of_le zero_lt_one (le_max_left _ _)
+  have hC_head : C_head ≤ C := (le_max_left _ _).trans (le_max_right _ _)
+  have hC_tail : C_tail ≤ C := (le_max_right _ _).trans (le_max_right _ _)
+  refine ⟨C, hC_pos, fun k hk1 ↦ ?_⟩
+  by_cases hkN : k ≤ N
+  · have hterm_nn : ∀ t ∈ Finset.Icc 1 N, 0 ≤ avg t / Real.exp (-γ₁ * (t : ℝ) / γ₄) := by
+      intro t ht
+      have ht1 : 1 ≤ t := (Finset.mem_Icc.mp ht).1
+      have hW_pos : 0 < horizonFreeWeightSum α γ₄ t := horizonFreeWeightSum_pos hα.le hγ₄ ht1
+      have hsum_nn : 0 ≤ ∑ j ∈ Finset.Icc 1 t, horizonFreeWeight α γ₄ t j * s j :=
+        Finset.sum_nonneg fun j hj ↦ mul_nonneg (horizonFreeWeight_nonneg _ _ _ _)
+          (hs j (Finset.mem_Icc.mp hj).1)
+      have havg_nn : 0 ≤ avg t := mul_nonneg (one_div_nonneg.mpr hW_pos.le) hsum_nn
+      exact div_nonneg havg_nn (Real.exp_pos _).le
+    have hmem : k ∈ Finset.Icc 1 N := Finset.mem_Icc.mpr ⟨hk1, hkN⟩
+    have hle_sum : avg k / Real.exp (-γ₁ * (k : ℝ) / γ₄) ≤ C_head :=
+      Finset.single_le_sum hterm_nn hmem
+    have hexp_pos : 0 < Real.exp (-γ₁ * (k : ℝ) / γ₄) := Real.exp_pos _
+    have havg_le : avg k ≤ C * Real.exp (-γ₁ * (k : ℝ) / γ₄) := by
+      have h1 := mul_le_mul_of_nonneg_right (hle_sum.trans hC_head) hexp_pos.le
+      rwa [div_mul_cancel₀ _ hexp_pos.ne'] at h1
+    have hlog_nn : 0 ≤ Real.log (k : ℝ) := Real.log_nonneg (by exact_mod_cast hk1)
+    have hterm2_nn : 0 ≤ C * (γ₃ * Real.log (k : ℝ) / (k : ℝ)) := by positivity
+    linarith
+  · have hk_gt_N : N < k := lt_of_not_ge hkN
+    have hk_ge2 : (2 : ℝ) ≤ (k : ℝ) := by exact_mod_cast (show 2 ≤ k by omega)
+    have hk_j₁ : j₁ ≤ k := by omega
+    have hk_ge : γ₄ ≤ α * (k : ℝ) := (ge_mul_iff_ceil_le hα k).mpr (hk₀_le_j₁.trans hk_j₁)
+    have hk_pos : (0 : ℝ) < (k : ℝ) := by linarith
+    have hlogk_ge : Real.log 2 ≤ Real.log (k : ℝ) := Real.log_le_log zero_lt_two hk_ge2
+    change avg k ≤ C * (Real.exp (-γ₁ * (k : ℝ) / γ₄) + γ₃ * Real.log (k : ℝ) / (k : ℝ))
+    dsimp only [avg]
+    rw [horizonFreeWeightSum_phase2 hα hγ₄ hk_ge, sum_horizonFreeWeight_phase2 hα hγ₄ hk_ge]
+    have hsplit : ∑ t ∈ Finset.Icc k₀ k, s t = B_init + ∑ t ∈ Finset.Icc j₁ k, s t := by
+      dsimp only [B_init]
+      have hunion : Finset.Icc k₀ k = Finset.Icc k₀ (j₁ - 1) ∪ Finset.Icc j₁ k := by
+        ext t; simp only [Finset.mem_Icc, Finset.mem_union]; omega
+      have hdisj : Disjoint (Finset.Icc k₀ (j₁ - 1)) (Finset.Icc j₁ k) := by
+        rw [Finset.disjoint_left]
+        intro t ht1 ht2
+        simp only [Finset.mem_Icc] at ht1 ht2
+        omega
+      rw [hunion, Finset.sum_union hdisj]
+    let F : ℕ → ℝ := fun t ↦ γ₁ * ((t : ℝ) - 1) * e t
+    have hphase2_step : ∀ t ∈ Finset.Icc j₁ k,
+        γ₂ * s t ≤ (F t - F (t + 1)) + (γ₃ / γ₁) * (1 / (t : ℝ)) := by
+      intro t ht
+      have ht_j₁ : j₁ ≤ t := (Finset.mem_Icc.mp ht).1
+      have ht_ge : γ₄ ≤ α * (t : ℝ) :=
+        (ge_mul_iff_ceil_le hα t).mpr (hk₀_le_j₁.trans ht_j₁)
+      have hraw := hstep t ht_j₁
+      rw [horizonFreeStep_of_ge ht_ge] at hraw
+      have htpos : (0 : ℝ) < (t : ℝ) := Nat.cast_pos.mpr (by omega)
+      have hden_pos : 0 < γ₁ * (t : ℝ) := mul_pos hγ₁ htpos
+      have hmul := mul_le_mul_of_nonneg_left hraw hden_pos.le
+      have hFt : γ₁ * (t : ℝ) * ((1 - γ₁ * (1 / (γ₁ * (t : ℝ)))) * e t) = F t := by
+        dsimp only [F]; field_simp [hγ₁.ne', htpos.ne']
+      have hFt1 : γ₁ * (t : ℝ) * e (t + 1) = F (t + 1) := by
+        dsimp only [F]; push_cast; ring
+      have hst : γ₁ * (t : ℝ) * (γ₂ * (1 / (γ₁ * (t : ℝ))) * s t) = γ₂ * s t := by
+        field_simp [hγ₁.ne', htpos.ne']
+      have hnt : γ₁ * (t : ℝ) * (γ₃ * (1 / (γ₁ * (t : ℝ))) ^ 2) = (γ₃ / γ₁) * (1 / (t : ℝ)) := by
+        field_simp [hγ₁.ne', htpos.ne']
+      linarith
+    have hsum := Finset.sum_le_sum hphase2_step
+    rw [← Finset.mul_sum, Finset.sum_add_distrib, ← Finset.mul_sum,
+      sum_Icc_sub_succ F j₁ k (by omega)] at hsum
+    have hFk1_nn : 0 ≤ F (k + 1) := by
+      dsimp only [F]; push_cast
+      have hek1_nn : 0 ≤ e (k + 1) := he (k + 1) (by omega)
+      have : ((k : ℝ) + 1 - 1) = (k : ℝ) := by ring
+      rw [this]; positivity
+    have hharm : ∑ t ∈ Finset.Icc j₁ k, (1 : ℝ) / (t : ℝ) ≤ 1 + Real.log (k : ℝ) := by
+      have hsub : Finset.Icc j₁ k ⊆ Finset.Icc 1 k := Finset.Icc_subset_Icc_left hj₁
+      have hmono : ∑ t ∈ Finset.Icc j₁ k, (1 : ℝ) / (t : ℝ) ≤
+          ∑ t ∈ Finset.Icc 1 k, (1 : ℝ) / (t : ℝ) :=
+        Finset.sum_le_sum_of_subset_of_nonneg hsub fun t _ _ ↦ by positivity
+      exact hmono.trans (sum_inv_Icc_le_one_add_log hk1)
+    have htail_sum : ∑ t ∈ Finset.Icc j₁ k, s t ≤
+        (γ₁ * ((j₁ : ℝ) - 1) * e j₁ + (γ₃ / γ₁)) / γ₂ +
+          (γ₃ / (γ₁ * γ₂)) * Real.log (k : ℝ) := by
+      have hch := mul_le_mul_of_nonneg_left hharm (div_nonneg hγ₃.le hγ₁.le)
+      have hmul := mul_le_mul_of_nonneg_left (show γ₂ * ∑ t ∈ Finset.Icc j₁ k, s t ≤
+          γ₁ * ((j₁ : ℝ) - 1) * e j₁ + (γ₃ / γ₁) * (1 + Real.log (k : ℝ)) by
+          dsimp only [F] at hsum; linarith) (one_div_nonneg.mpr hγ₂.le)
+      have hlhs : 1 / γ₂ * (γ₂ * ∑ t ∈ Finset.Icc j₁ k, s t) =
+          ∑ t ∈ Finset.Icc j₁ k, s t := by field_simp [hγ₂.ne']
+      have hrhs : 1 / γ₂ * (γ₁ * ((j₁ : ℝ) - 1) * e j₁ + (γ₃ / γ₁) * (1 + Real.log (k : ℝ))) =
+          (γ₁ * ((j₁ : ℝ) - 1) * e j₁ + (γ₃ / γ₁)) / γ₂ +
+            (γ₃ / (γ₁ * γ₂)) * Real.log (k : ℝ) := by ring
+      linarith
+    have hW_pos : (0 : ℝ) < ((k - k₀ + 1 : ℕ) : ℝ) := Nat.cast_pos.mpr (by omega)
+    have hW_ratio : 1 / ((k - k₀ + 1 : ℕ) : ℝ) ≤ (j₁ : ℝ) / (k : ℝ) := by
+      rw [div_le_div_iff₀ hW_pos hk_pos, one_mul]
+      have hnat : k ≤ j₁ * (k - k₀ + 1) := by
+        have hle : k - j₁ + 1 ≤ k - k₀ + 1 := by omega
+        have hk_eq : k = j₁ + (k - j₁) := by omega
+        have h1 : k ≤ j₁ * (k - j₁ + 1) := by nlinarith
+        exact h1.trans (Nat.mul_le_mul_left j₁ hle)
+      exact_mod_cast hnat
+    have hB_init_nn : 0 ≤ B_init :=
+      Finset.sum_nonneg fun t ht ↦ hs t (hk₀_pos.trans (Finset.mem_Icc.mp ht).1)
+    have hB_tail_nn : 0 ≤ B_tail := by
+      dsimp only [B_tail]
+      have hj1_ge : (0 : ℝ) ≤ (j₁ : ℝ) - 1 := by
+        have : (1 : ℝ) ≤ (j₁ : ℝ) := by exact_mod_cast hj₁
+        linarith
+      have hej1 := he j₁ hj₁
+      positivity
+    have hlogk_nn : 0 ≤ Real.log (k : ℝ) := Real.log_nonneg (by exact_mod_cast hk1)
+    have htot_nn : 0 ≤ B_tail + (γ₃ / (γ₁ * γ₂)) * Real.log (k : ℝ) := by positivity
+    have h1 : 1 / ((k - k₀ + 1 : ℕ) : ℝ) * ∑ t ∈ Finset.Icc k₀ k, s t ≤
+        (j₁ : ℝ) / (k : ℝ) * (B_tail + (γ₃ / (γ₁ * γ₂)) * Real.log (k : ℝ)) := by
+      have hsum_le : ∑ t ∈ Finset.Icc k₀ k, s t ≤
+          B_tail + (γ₃ / (γ₁ * γ₂)) * Real.log (k : ℝ) := by
+        dsimp only [B_tail]; linarith
+      have hmul1 := mul_le_mul_of_nonneg_left hsum_le (one_div_nonneg.mpr hW_pos.le)
+      have hmul2 := mul_le_mul_of_nonneg_right hW_ratio htot_nn
+      exact hmul1.trans hmul2
+    have hinv_le : 1 / (k : ℝ) ≤ (1 / Real.log 2) * (Real.log (k : ℝ) / (k : ℝ)) := by
+      have hlog1 : 1 ≤ (1 / Real.log 2) * Real.log (k : ℝ) := by
+        rw [one_div_mul_eq_div, one_le_div hlog2]; exact hlogk_ge
+      have := mul_le_mul_of_nonneg_right hlog1 (inv_nonneg.mpr hk_pos.le)
+      linarith [show (1 / Real.log 2) * Real.log (k : ℝ) * (k : ℝ)⁻¹ =
+          (1 / Real.log 2) * (Real.log (k : ℝ) / (k : ℝ)) by ring,
+        show (1 : ℝ) * (k : ℝ)⁻¹ = 1 / (k : ℝ) by ring]
+    have h2 : (j₁ : ℝ) / (k : ℝ) * (B_tail + (γ₃ / (γ₁ * γ₂)) * Real.log (k : ℝ)) ≤
+        C_tail * (γ₃ * Real.log (k : ℝ) / (k : ℝ)) := by
+      have hB : B_tail / (k : ℝ) ≤
+          (B_tail / (γ₃ * Real.log 2)) * (γ₃ * Real.log (k : ℝ) / (k : ℝ)) := by
+        have hmul := mul_le_mul_of_nonneg_left hinv_le hB_tail_nn
+        have hr1 : B_tail * (1 / (k : ℝ)) = B_tail / (k : ℝ) := by ring
+        have hr2 : B_tail * ((1 / Real.log 2) * (Real.log (k : ℝ) / (k : ℝ))) =
+            (B_tail / (γ₃ * Real.log 2)) * (γ₃ * Real.log (k : ℝ) / (k : ℝ)) := by
+          field_simp [hγ₃.ne', hlog2.ne', hk_pos.ne']
+        linarith
+      have hL : (γ₃ / (γ₁ * γ₂)) * (Real.log (k : ℝ) / (k : ℝ)) ≤
+          ((γ₃ / (γ₁ * γ₂)) * (1 + 1 / Real.log 2) / γ₃) *
+            (γ₃ * Real.log (k : ℝ) / (k : ℝ)) := by
+        have h1le : 1 ≤ 1 + 1 / Real.log 2 := le_add_of_nonneg_right (one_div_nonneg.mpr hlog2.le)
+        have hmul := mul_le_mul_of_nonneg_right h1le
+          (show 0 ≤ (γ₃ / (γ₁ * γ₂)) * (Real.log (k : ℝ) / (k : ℝ)) by positivity)
+        have hr : (1 + 1 / Real.log 2) * ((γ₃ / (γ₁ * γ₂)) * (Real.log (k : ℝ) / (k : ℝ))) =
+            ((γ₃ / (γ₁ * γ₂)) * (1 + 1 / Real.log 2) / γ₃) *
+              (γ₃ * Real.log (k : ℝ) / (k : ℝ)) := by
+          field_simp [hγ₁.ne', hγ₂.ne', hγ₃.ne', hk_pos.ne']
+        linarith
+      have hj1_nn : (0 : ℝ) ≤ (j₁ : ℝ) := Nat.cast_nonneg j₁
+      have hmul := mul_le_mul_of_nonneg_left (add_le_add hB hL) hj1_nn
+      have hlhs_eq : (j₁ : ℝ) * (B_tail / (k : ℝ) +
+            (γ₃ / (γ₁ * γ₂)) * (Real.log (k : ℝ) / (k : ℝ))) =
+          (j₁ : ℝ) / (k : ℝ) * (B_tail + (γ₃ / (γ₁ * γ₂)) * Real.log (k : ℝ)) := by ring
+      dsimp only [C_tail]
+      linarith
+    have h3 : C_tail * (γ₃ * Real.log (k : ℝ) / (k : ℝ)) ≤
+        C * (Real.exp (-γ₁ * (k : ℝ) / γ₄) + γ₃ * Real.log (k : ℝ) / (k : ℝ)) := by
+      have hterm1 : 0 ≤ C * Real.exp (-γ₁ * (k : ℝ) / γ₄) :=
+        mul_nonneg hC_pos.le (Real.exp_pos _).le
+      have hterm2 := mul_le_mul_of_nonneg_right hC_tail
+        (show 0 ≤ γ₃ * Real.log (k : ℝ) / (k : ℝ) by positivity)
+      linarith
+    linarith
+
+/-- **Proposition 5.1 (`main.tex` lines 1228–1233, Noiseless / Over-Parameterized Regime,
+`α = 0, γ₃ = 0`)**:
+when `γ₃ = 0` (`σ² = 0`), choosing `α = 0` keeps Eq. (5.4) in Phase 1 (`r_k = 1 / γ₄`,
 `w_{k,t} = δ_{t,k}`) for all `k ≥ 1` and recovers pure exponential convergence
 `(1 / W_k) ∑ w_{k,t} s_t ≤ (γ₄ / γ₂) * e 1 * exp(-γ₁ k / γ₄)`. -/
 theorem horizonFree_averaging_noiseless {e s : ℕ → ℝ} {γ₁ γ₂ γ₄ : ℝ}

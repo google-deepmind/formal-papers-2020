@@ -23,8 +23,8 @@ import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.KantorovichRubinstein
 # Finite Support Assumption, Suffix Count Concentration, and Remark Non-Example
 
 Foundational finite-support definitions, Wasserstein expected-count stability, Hoeffding suffix
-concentration, and the Remark (`\eqref{eqn:concentration}`) non-example for Section 6.1 and
-Appendix D.1 of Jiashuo Jiang, Xiaocheng Li, and Jiawei Zhang,
+concentration, and the Remark (Eq. (43)) non-example for Section 6.1 and Appendix D.1 of
+Jiashuo Jiang, Xiaocheng Li, and Jiawei Zhang,
 *Online Stochastic Optimization with Wasserstein Based Non-stationarity*, `arXiv:2012.06961`.
 
 ## Main declarations
@@ -38,20 +38,19 @@ Appendix D.1 of Jiashuo Jiang, Xiaocheng Li, and Jiawei Zhang,
   `abs_expSuffixCount_sub_le_wbdb`.
 * Hoeffding concentration for suffix counts: `hoeffding_suffixCount_coord`,
   `hoeffding_suffixCount_sup`.
-* Remark (`\eqref{eqn:concentration}`) non-example: `ConcentrationCondition`, `remarkSupport`,
-  `twoPointMeasure`, `remarkP1`, `remarkP2`, `remarkProfile`, `wbnb_remarkProfile_le_sqrt`,
+* Remark (Eq. (43)) non-example: `ConcentrationCondition`, `remarkSupport`, `twoPointMeasure`,
+  `remarkP1`, `remarkP2`, `remarkProfile`, `wbnb_remarkProfile_le_sqrt`,
   `expSuffixCount_remarkProfile_eq_zero`, `not_finiteSupportAssumption_remarkProfile`,
   `not_concentrationCondition_remarkProfile`.
 
 ## Source correspondence
 
-Formalizes Assumption 2, the Wasserstein expected-count bound and
-Hoeffding concentration steps of Appendix D.1, and the Remark
-(`\eqref{eqn:concentration}`, lines 1875–1882) of `arXiv:2012.06961`.
+Formalizes Assumption 2, the Wasserstein expected-count bound and Hoeffding concentration steps of
+Appendix D.1, and the Remark (Eq. (43), lines 1875–1882) of `arXiv:2012.06961`.
 
 ## Formalization Notes
 
-In Appendix D.1, the Remark's concentration condition `\eqref{eqn:concentration}` is formulated for
+In Appendix D.1, the Remark's concentration condition Eq. (43) is formulated for
 an arbitrary fixed tuple of constants `(\kappa^1_j, \kappa^2_j, c_j)` with denominator `(T - t)^2`
 (where 1-indexed `T - t` corresponds to 0-indexed `T - t - 1` with `t + 1 < T`).
 -/
@@ -63,7 +62,7 @@ open scoped ENNReal NNReal Topology
 
 namespace Papers.arxiv_2012_06961
 
-/-! ### 1. Finite Support Assumption (`assump:finitesupport`) and Type Classifier -/
+/-! ### 1. Finite Support Assumption (Assumption 2) and Type Classifier -/
 
 /-- Minimum pairwise separation `δ_min = min_{j ≠ j'} dist(θ^{(j)}, θ^{(j')})` of a finite type
 support (defaulting to `1` when `n ≤ 1`, so `0 < minSupportSep support` whenever `support` is
@@ -101,7 +100,7 @@ theorem minSupportSep_le_dist {n : ℕ} {Θ : Type*} [MetricSpace Θ] {support :
   split_ifs
   exact Finset.min'_le _ _ (Finset.mem_image.mpr ⟨(j, j'), hmem, rfl⟩)
 
-/-- **Assumption 2**: for each period `t`, `P t` is supported on
+/-- **Assumption 2** (label: `assump:finitesupport`): for each period `t`, `P t` is supported on
 the injective finite type set `{θ^{(1)}, ..., θ^{(n)}}` and assigns probability at least
 `pMin > 0` to every type `θ^{(j)}`. -/
 def FiniteSupportAssumption {n T : ℕ} {Θ : Type*} [MeasurableSpace Θ]
@@ -581,9 +580,9 @@ theorem hoeffding_suffixCount_sup {n T : ℕ} {Θ : Type*}
     _ = 2 * (n : ℝ) * Real.exp (-2 * ε ^ 2 / ((T - t.1 : ℕ) : ℝ)) := by
         simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; ring
 
-/-! ### 5. Remark (`eqn:concentration`) Non-Example: Sublinear WBNB Without Concentration -/
+/-! ### 5. Remark (Eq. (43)) Non-Example: Sublinear WBNB Without Concentration -/
 
-/-- Concentration condition `\eqref{eqn:concentration}` from the Remark in Appendix D.1 (L1877),
+/-- Concentration condition Eq. (43) from the Remark in Appendix D.1 (L1877),
 written in 0-indexed coordinates (so 1-indexed `T - t` is `T - t.1 - 1` for `t.1 + 1 < T`). -/
 def ConcentrationCondition {n T : ℕ} {Θ : Type*} [MeasurableSpace Θ]
     (support : Fin n → Θ) (P : Fin T → Measure Θ)
@@ -608,8 +607,7 @@ lemma concentrationCondition_iff {n T : ℕ} {Θ : Type*} [MeasurableSpace Θ]
                 ‖suffixCount support t.1 H j' - expSuffixCount support P t.1 j'‖₊ : ℝ≥0) : ℝ)} ≤
           cBound j / ((T : ℝ) - (t.1 : ℝ) - 1) ^ 2 := by rfl
 
-/-- Two-point support `{0, 1} ⊆ [0, 1]` for the Remark (`\eqref{eqn:concentration}`)
-non-example. -/
+/-- Two-point support `{0, 1} ⊆ [0, 1]` for the Remark (Eq. (43)) non-example. -/
 def remarkSupport : Fin 2 → Set.Icc (0 : ℝ) 1 :=
   ![⟨0, by norm_num⟩, ⟨1, by norm_num⟩]
 
@@ -887,8 +885,7 @@ theorem not_finiteSupportAssumption_remarkProfile {T : ℕ} (hT : 1 ≤ T) (pMin
   linarith [hfs.2.1]
 
 /-- **Remark (L1881), part 2b**: no fixed tuple of constants `(κ₁, κ₂, cBound)` satisfies the
-concentration condition `\eqref{eqn:concentration}` for `remarkProfile T` across all horizons
-`T : ℕ`. -/
+concentration condition Eq. (43) for `remarkProfile T` across all horizons `T : ℕ`. -/
 theorem not_concentrationCondition_remarkProfile (κ₁ κ₂ cBound : Fin 2 → ℝ) :
     ∃ T : ℕ, ¬ ConcentrationCondition remarkSupport (remarkProfile T) κ₁ κ₂ cBound := by
   let M : ℕ := max 2 (max (Nat.ceil (κ₂ 1) + 1) (Nat.ceil (Real.sqrt (max 0 (cBound 1))) + 2))

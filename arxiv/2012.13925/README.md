@@ -1,5 +1,7 @@
 # Certified Quantum Computation in Isabelle/HOL (`arXiv:2012.13925`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of **Anthony Bordg, Hanna Lachnitt, and Yijun He**,
 *"Certified Quantum Computation in Isabelle/HOL"* (`arXiv:2012.13925`, published in
 *Journal of Automated Reasoning*, DOI `10.1007/s10817-020-09584-7`), proved unconditionally

@@ -1,5 +1,7 @@
 # Asymptotically Optimal Load Balancing in Large-scale Heterogeneous Systems with Multiple Dispatchers
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Xingyu Zhou, Ness Shroff, and Adam Wierman,
 *Asymptotically Optimal Load Balancing in Large-scale Heterogeneous Systems with Multiple Dispatchers* (`arXiv:2002.08908v1`).
 

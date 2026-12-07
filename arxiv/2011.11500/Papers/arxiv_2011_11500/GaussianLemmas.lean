@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Luca Corinzia, Paolo Penna, Wojciech
    Szpankowski, Joachim M. Buhmann, "Statistical and computational thresholds for the planted
-   $k$-densest sub-hypergraph problem", arXiv:2011.11500 (v1), https://arxiv.org/abs/2011.11500.
+   $k$-densest sub-hypergraph problem", arXiv:2011.11500 (v2), https://arxiv.org/abs/2011.11500.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ import TauCeti.Probability.Distributions.Gaussian.Cdf
 
 This module formalizes the Gaussian probabilistic lemmas of Luca Corinzia, Paolo Penna, Wojciech
 Szpankowski, and Joachim M. Buhmann, *Statistical and computational thresholds for the planted
-$k$-densest sub-hypergraph problem* (`arXiv:2011.11500v1`): Gaussian tail bounds (including
+$k$-densest sub-hypergraph problem* (`arXiv:2011.11500v2`): Gaussian tail bounds (including
 explicit counterexamples to the unscaled forms and their repaired sharp forms), threshold splitting,
 exact Gaussian laws and zero-tie probability for `subhypergraphScore` and `reducedScore`,
 concentration bounds for fixed-overlap shells, Kullback–Leibler divergence between observation laws,
@@ -87,7 +87,7 @@ and the MLE failure-probability union-bound decomposition.
 
 ## Formalization notes
 
-* In `appendix/useful_lemmas.tex` (Lemma 9, lines 1–7) of `arXiv:2011.11500v1`,
+* In `appendix/useful_lemmas.tex` (Lemma 9, lines 1–7) of `arXiv:2011.11500v2`,
   both sides of the Gaussian tail bound omit the standard deviation factor $\sigma = \sqrt{v}$
   (and write $1/c^2$ rather than $(\sqrt{v}/c)^3$ on the left). Both unscaled inequalities fail
   (`exists_gaussianReal_upper_tail_gt_unscaled` at $v = 100, c = 2$, and

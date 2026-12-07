@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Darij Grinberg, "The Elser nuclei sum
-   revisited", arXiv:2009.11527 (v9), https://arxiv.org/abs/2009.11527v9, DOI:
+   revisited", arXiv:2009.11527 (v10), https://arxiv.org/abs/2009.11527v10, DOI:
    https://doi.org/10.46298/dmtcs.7012. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -16,12 +16,12 @@ public import Papers.arxiv_2009_11527.ElserSum
 import Mathlib.Algebra.Ring.Parity
 
 /-!
-# Vertex Infection, Directed/Hybrid Graphs, and Variants (`arXiv:2009.11527v9`)
+# Vertex Infection, Directed/Hybrid Graphs, and Variants (`arXiv:2009.11527v10`)
 
 This module formalizes the vertex-infection counterpart of Elser's alternating-sum theorem, the
 4-cycle vertex-infection example, and the directed, hybrid, source-infection, and
 target-infection-counterexample variants from Darij Grinberg, *The Elser nuclei sum revisited*
-(`arXiv:2009.11527v9`), under standard Lean axioms.
+(`arXiv:2009.11527v10`), under standard Lean axioms.
 
 ## Main declarations
 

@@ -19,7 +19,7 @@ import Mathlib.Tactic.FieldSimp
 
 This module develops the geometric cavity engine and exact `ArcTri` insertion primitives
 underlying the deterministic linear-time convex-polygon 3D lower-hull algorithm of
-Aggarwal–Guibas–Saxe–Shor (1989) used in Lemma 3 (`lem:linmin`) of Eppstein (2020).
+Aggarwal–Guibas–Saxe–Shor (1989) used in Lemma 3 of Eppstein (2020).
 
 ## Main definitions
 * `inCavity`, `lexPosBool`: perturbed lower-hull cavity predicate.

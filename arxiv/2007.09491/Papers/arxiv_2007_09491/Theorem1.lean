@@ -28,7 +28,7 @@ import TauCeti.Analysis.Complex.Wirtinger.Basic
 /-!
 # Proof of Theorem 1.1: Holomorphic Sectional Curvature of the Grauert Metric on `(ℂⁿ)*`
 
-This module formalizes Section 2 of Gehlawat–Verma (arXiv:2007.09491v2), establishing:
+This module formalizes Section 2 of Gehlawat–Verma (arXiv:2007.09491v1), establishing:
 1. The general radial-pullback Gaussian curvature formula at points where the tangent vector is
    orthogonal to the radial direction, unifying the leaf curvature formulas of Sections 2 and 3.
 2. Equations (2.1)–(2.6): the Gaussian curvature `κ(z) = -2 (A(z) + B(z)) / D(z)` of the Grauert

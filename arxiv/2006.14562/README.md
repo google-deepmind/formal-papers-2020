@@ -1,11 +1,13 @@
-# A New Class of Minimal Asymptotic Bases (`arXiv:2006.14562v1`)
+# A New Class of Minimal Asymptotic Bases (`arXiv:2006.14562v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *A new class of minimal asymptotic bases*
 - **Author(s)**: Melvyn B. Nathanson
 - **Copyright**: Copyright © 2020 Melvyn B. Nathanson (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2006.14562 (`arXiv:2006.14562v1`); Combinatorial and Additive Number Theory V, Springer, New York, 2022
+- **Source**: https://arxiv.org/abs/2006.14562 (`arXiv:2006.14562v2`); Combinatorial and Additive Number Theory V, Springer, New York, 2022
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -13,14 +15,14 @@
 ## Overview
 
 This directory contains a Lean 4 formalization of Melvyn B. Nathanson's paper
-*A new class of minimal asymptotic bases* (`arXiv:2006.14562v1`), developing
+*A new class of minimal asymptotic bases* (`arXiv:2006.14562v2`), developing
 $\mathcal{G}$-adic numeration partition bases $A_{\mathcal{G}}(\mathcal{W})$ and proving
 explicit interval-density criteria under which $A_{\mathcal{G}}(\mathcal{W})$ is a minimal
 asymptotic additive basis of order $h \ge 2$.
 
 ## Scope
 
-- **Source text formalized**: `main.tex` (`arXiv:2006.14562v1`),
+- **Source text formalized**: `main.tex` (`arXiv:2006.14562v2`),
   lines 1–831 stopping at `\end{document}`.
 - **Coverage**: Formalizes every mathematical definition, equation, lemma, theorem, and corollary
   of Sections 1–2, together with the $\{2, 3\}$-quotient $\mathcal{G}$-adic family property

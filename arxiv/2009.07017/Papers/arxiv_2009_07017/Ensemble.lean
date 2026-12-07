@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Themis Matsoukas, "The Smoluchowski
-   Ensemble: Statistical Mechanics of Aggregation", arXiv:2009.07017 (v1),
+   Ensemble: Statistical Mechanics of Aggregation", arXiv:2009.07017 (v2),
    https://arxiv.org/abs/2009.07017, DOI: https://doi.org/10.3390/e22101181. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -25,7 +25,7 @@ import Mathlib.Tactic.Ring
 This module formalizes the microcanonical cluster-distribution ensemble $\mathcal{E}_{M,N}$, its
 bijection with `Nat.Partition M`, exact $M = 7$ aggregation-graph layer cardinalities, positive
 symmetric aggregation kernels `AggKernel`, and binary merge stoichiometry of Themis Matsoukas,
-*The Smoluchowski Ensemble: Statistical Mechanics of Aggregation* (`arXiv:2009.07017v1`, *Entropy*
+*The Smoluchowski Ensemble: Statistical Mechanics of Aggregation* (`arXiv:2009.07017v2`, *Entropy*
 2020, 22(10), 1181) under standard Lean axioms.
 
 ## Main declarations
@@ -41,7 +41,7 @@ symmetric aggregation kernels `AggKernel`, and binary merge stoichiometry of The
 
 ## Source correspondence
 
-All references are to `arXiv:2009.07017v1` (`arxiv.tex`):
+All references are to `arXiv:2009.07017v2` (`arxiv.tex`):
 - Chapter 2 (line 144), constraints Eq. (3) (lines 160–163): `FeasibleDist`,
   `FeasibleDist.support_subset_Icc`, `mem_ensembleFinset_iff`.
 - Figure 1 (lines 177–182): `ensembleFinset_seven_cards`.

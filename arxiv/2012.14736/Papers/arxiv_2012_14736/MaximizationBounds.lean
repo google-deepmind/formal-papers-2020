@@ -20,17 +20,16 @@ import Mathlib.Tactic.Ring
 /-!
 # Maximization Problems and Logarithmic Overestimation Bounds
 
-This module formalizes Theorem 5 (`\label{thm:min-max-beta}`) on downward-closed maximization
-problems and Corollary 1 (`\label{cor:upper}`) from Section 3 (`\label{sec:min2}`) of Fomin,
-Fraigniaud, and Golovach (`arXiv:2012.14736`), together with the linear upper bound `opt ≤ β * c`
-for combinatorial `MaxCompletionPlanTrace` when `β ≥ 1`:
+This module formalizes Theorem 5 on downward-closed maximization problems and Corollary 1 from
+Section 3 of Fomin, Fraigniaud, and Golovach (`arXiv:2012.14736`), together with the linear upper
+bound `opt ≤ β * c` for combinatorial `MaxCompletionPlanTrace` when `β ≥ 1`:
 
-- **Theorem 5 (`\label{thm:min-max-beta}`)**: `maxPlan_underestimation_cost_ge` and
+- **Theorem 5**: `maxPlan_underestimation_cost_ge` and
   `maxPlan_underestimation_ratio_le` (ratio at most `1 / β` when `0 < β ≤ 1`),
   `maxPlan_overestimation_opt_le` (`opt ≤ c * β ^ c` when `β ≥ 1` and weights are positive
   integers), and the stronger linear bound `maxPlan_overestimation_opt_le_mul_bias` /
   `maxPlan_overestimation_ratio_le_mul_bias` (`opt ≤ β * c` for all `β ≥ 1`).
-- **Corollary 1 (`\label{cor:upper}`)**: `dag_max_overestimation_ratio_le_log` and
+- **Corollary 1**: `dag_max_overestimation_ratio_le_log` and
   `maxPlan_overestimation_ratio_le_log`, showing
   `opt / c ≤ (1 + Real.log β) * (opt / Real.log opt)` for `β > 1` and `opt > 1`.
 
@@ -44,11 +43,11 @@ for combinatorial `MaxCompletionPlanTrace` when `β ≥ 1`:
 
 ## Source correspondence
 
-From `Procrastination-arxiv.tex`, Section 3 (`\label{sec:min2}`):
+From `Procrastination-arxiv.tex`, Section 3:
 
-- Theorem 5 (`\label{thm:min-max-beta}`, lines 504–574): `maxPlan_underestimation_cost_ge`,
+- Theorem 5 (lines 504–574): `maxPlan_underestimation_cost_ge`,
   `maxPlan_underestimation_ratio_le`, `maxPlan_overestimation_opt_le`.
-- Corollary 1 (`\label{cor:upper}`, lines 578–587): `dag_max_overestimation_ratio_le_log`,
+- Corollary 1 (lines 578–587): `dag_max_overestimation_ratio_le_log`,
   `maxPlan_overestimation_ratio_le_log`.
 
 ## Formalization notes
@@ -567,7 +566,7 @@ private theorem optMax_eq_zero_of_isMaximalFeasible_empty (I : MaximizationProbl
     exact ((isMaximalFeasible_def _ _).mp hmax).2 x hx_ground (by simpa using hx_sing)
   rw [← hopt_eq, hS_empty, cost_empty]
 
-/-- **Theorem 5(i)** (`\label{thm:min-max-beta}`, cost form): on any downward-closed maximization
+/-- **Theorem 5(i)** (cost form): on any downward-closed maximization
 problem `I`, a present-biased agent with `β ≤ 1` constructs a maximal feasible solution `S` of
 cost at least `β * opt(I)`. -/
 theorem maxPlan_underestimation_cost_ge {n : ℕ} (I : MaximizationProblem α) {β : ℝ}
@@ -624,7 +623,7 @@ theorem maxPlan_underestimation_cost_ge {n : ℕ} (I : MaximizationProblem α) {
         nlinarith
       _ = cost I.toOptInstance tr.solution := hcost_split.symm
 
-/-- **Theorem 5(i)** (`\label{thm:min-max-beta}`, ratio form): for `0 < β ≤ 1` and
+/-- **Theorem 5(i)** (ratio form): for `0 < β ≤ 1` and
 `0 < cost(S)`, the cost ratio satisfies `opt(I) / cost(S) ≤ 1 / β`. -/
 theorem maxPlan_underestimation_ratio_le (I : MaximizationProblem α) {β : ℝ}
     (hβ0 : 0 < β) (hβ1 : β ≤ 1) (tr : MaxCompletionPlanTrace I β)
@@ -633,7 +632,7 @@ theorem maxPlan_underestimation_ratio_le (I : MaximizationProblem α) {β : ℝ}
   rw [div_le_div_iff₀ hc hβ0, one_mul]
   linarith [maxPlan_underestimation_cost_ge I hβ1 tr rfl]
 
-/-- **Theorem 5(ii)** (`\label{thm:min-max-beta}`): on any downward-closed maximization problem
+/-- **Theorem 5(ii)**: on any downward-closed maximization problem
 `I` with positive integer weights `w_nat`, for `β ≥ 1`, `opt(I) ≤ c * β ^ c` where `c` is the
 total weight of the solution returned by a present-biased agent. -/
 theorem maxPlan_overestimation_opt_le {n : ℕ} (I : MaximizationProblem α) (w_nat : α → ℕ)
@@ -714,7 +713,7 @@ theorem maxPlan_overestimation_opt_le {n : ℕ} (I : MaximizationProblem α) (w_
     rw [hcost_split, hsum_nat]
     linarith
 
-/-- **Corollary 1** (`\label{cor:upper}`, algebraic form): if `1 < β`, `1 ≤ c`, `1 < opt`, and
+/-- **Corollary 1** (algebraic form): if `1 < β`, `1 ≤ c`, `1 < opt`, and
 `opt ≤ c * β ^ c`, then `opt / c ≤ (1 + Real.log β) * (opt / Real.log opt)`. -/
 private theorem overestimation_ratio_le_log {β c opt : ℝ}
     (hβ : 1 < β) (hc : 1 ≤ c) (hopt : 1 < opt) (hle : opt ≤ c * β ^ c) :
@@ -734,7 +733,7 @@ private theorem overestimation_ratio_le_log {β c opt : ℝ}
   rw [div_le_iff₀ hc0, mul_div_assoc', div_mul_eq_mul_div, le_div_iff₀ hlog_opt_pos]
   nlinarith
 
-/-- **Corollary 1 on DAGs** (`\label{cor:upper}`): in a weighted DAG with positive integer edge
+/-- **Corollary 1 on DAGs**: in a weighted DAG with positive integer edge
 weights, `β > 1`, and `1 < dagMaxCost G s`, the cost ratio is at most
 `(1 + Real.log β) * (dagMaxCost G s / Real.log (dagMaxCost G s))`. -/
 theorem dag_max_overestimation_ratio_le_log {V : Type*} [Fintype V] (G : WeightedDAG V)
@@ -766,7 +765,7 @@ theorem dag_max_overestimation_ratio_le_log {V : Type*} [Fintype V] (G : Weighte
         rw [hc_eq, Real.rpow_natCast]
   exact overestimation_ratio_le_log hβ hc_ge1 hopt hle
 
-/-- **Corollary 1** (`\label{cor:upper}`): on any downward-closed maximization problem `I` with
+/-- **Corollary 1**: on any downward-closed maximization problem `I` with
 positive integer weights, `β > 1`, and `1 < opt(I)`, the cost ratio satisfies
 `opt(I) / cost(S) ≤ (1 + Real.log β) * (opt(I) / Real.log (opt(I)))`. -/
 theorem maxPlan_overestimation_ratio_le_log (I : MaximizationProblem α) (w_nat : α → ℕ)

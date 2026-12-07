@@ -67,12 +67,12 @@ From `main.tex` (arXiv:2006.06782v4):
   `mul_integral_quadraticStorage_le_of_weighted_block_lmi`,
   `tiltedSubopt`, `iqcResidual`, `iqcResidual_nonneg`,
   `iqc_pointwise_lower_bound`, `iqc_two_point_lower_bound`.
-* Section 8 (RMM matrix identity, eq. (8.5)):
+* Appendix A (`Lemma 8.1`, RMM matrix identity, Eq. (A.1)):
   `rmmLambda_mul_eta_div_sq`, `rmmState_eq_sub_of_eq_sub`, `rmm_diff_identity`,
   `rmm_one_step_lme`, `rmm_two_step_lme`, `rmm_trajectory_lme`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -94,10 +94,10 @@ def sectorIQC (m L : ℝ) (x_star x gx : E) : ℝ :=
 
 theorem sectorIQC_def (m L : ℝ) :
     sectorIQC m L = fun (x_star x gx : E) ↦
-      2 * m * L * ‖x - x_star‖ ^ 2 - 2 * (m + L) * ⟪x - x_star, gx⟫_ℝ + 2 * ‖gx‖ ^ 2 := rfl
+      2 * m * L * ‖x - x_star‖ ^ 2 - 2 * (m + L) * ⟪x - x_star, gx⟫_ℝ + 2 * ‖gx‖ ^ 2 := by rfl
 @[simp, grind =] theorem sectorIQC_apply (m L : ℝ) (x_star x gx : E) :
     sectorIQC m L x_star x gx =
-      2 * m * L * ‖x - x_star‖ ^ 2 - 2 * (m + L) * ⟪x - x_star, gx⟫_ℝ + 2 * ‖gx‖ ^ 2 := rfl
+      2 * m * L * ‖x - x_star‖ ^ 2 - 2 * (m + L) * ⟪x - x_star, gx⟫_ℝ + 2 * ‖gx‖ ^ 2 := by rfl
 
 /-- Exact inner-product factorization of `sectorIQC`:
 `sectorIQC m L x_star x gx = 2 * ⟪gx - m • (x - x_star), gx - L • (x - x_star)⟫_ℝ`. -/
@@ -142,9 +142,9 @@ variable {E_ξ : Type*} [NormedAddCommGroup E_ξ] [InnerProductSpace ℝ E_ξ]
 `P : E_ξ →L[ℝ] E_ξ` on a real inner product space. -/
 def quadraticStorage (P : E_ξ →L[ℝ] E_ξ) (ξ : E_ξ) : ℝ := ⟪ξ, P ξ⟫_ℝ
 
-theorem quadraticStorage_def (P : E_ξ →L[ℝ] E_ξ) : quadraticStorage P = fun ξ ↦ ⟪ξ, P ξ⟫_ℝ := rfl
+theorem quadraticStorage_def (P : E_ξ →L[ℝ] E_ξ) : quadraticStorage P = fun ξ ↦ ⟪ξ, P ξ⟫_ℝ := by rfl
 @[simp, grind =] theorem quadraticStorage_apply (P : E_ξ →L[ℝ] E_ξ) (ξ : E_ξ) :
-    quadraticStorage P ξ = ⟪ξ, P ξ⟫_ℝ := rfl
+    quadraticStorage P ξ = ⟪ξ, P ξ⟫_ℝ := by rfl
 /-- `quadraticStorage` vanishes at `0`. -/
 @[grind =] theorem quadraticStorage_zero (P : E_ξ →L[ℝ] E_ξ) : quadraticStorage P 0 = 0 := by
   simp
@@ -168,10 +168,10 @@ def quadraticSupply (X_ξξ : E_ξ →L[ℝ] E_ξ) (X_ξω : E_ω →L[ℝ] E_ξ
 
 theorem quadraticSupply_def (X_ξξ : E_ξ →L[ℝ] E_ξ) (X_ξω : E_ω →L[ℝ] E_ξ) (X_ωω : E_ω →L[ℝ] E_ω) :
     quadraticSupply X_ξξ X_ξω X_ωω =
-      fun ξ ω ↦ ⟪ξ, X_ξξ ξ⟫_ℝ + 2 * ⟪ξ, X_ξω ω⟫_ℝ + ⟪ω, X_ωω ω⟫_ℝ := rfl
+      fun ξ ω ↦ ⟪ξ, X_ξξ ξ⟫_ℝ + 2 * ⟪ξ, X_ξω ω⟫_ℝ + ⟪ω, X_ωω ω⟫_ℝ := by rfl
 @[simp, grind =] theorem quadraticSupply_apply (X_ξξ : E_ξ →L[ℝ] E_ξ) (X_ξω : E_ω →L[ℝ] E_ξ)
     (X_ωω : E_ω →L[ℝ] E_ω) (ξ : E_ξ) (ω : E_ω) : quadraticSupply X_ξξ X_ξω X_ωω ξ ω =
-      ⟪ξ, X_ξξ ξ⟫_ℝ + 2 * ⟪ξ, X_ξω ω⟫_ℝ + ⟪ω, X_ωω ω⟫_ℝ := rfl
+      ⟪ξ, X_ξξ ξ⟫_ℝ + 2 * ⟪ξ, X_ξω ω⟫_ℝ + ⟪ω, X_ωω ω⟫_ℝ := by rfl
 /-- `quadraticSupply` vanishes at `(0, 0)`. -/
 @[grind =] theorem quadraticSupply_zero (X_ξξ : E_ξ →L[ℝ] E_ξ) (X_ξω : E_ω →L[ℝ] E_ξ)
     (X_ωω : E_ω →L[ℝ] E_ω) : quadraticSupply X_ξξ X_ξω X_ωω 0 0 = 0 := by simp
@@ -336,9 +336,9 @@ def tiltedSubopt (f : E → ℝ) (x_star : E) (θ m : ℝ) (y : E) : ℝ :=
   f y - f x_star - (θ * m / 2) * ‖y - x_star‖ ^ 2
 
 theorem tiltedSubopt_def (f : E → ℝ) (x_star : E) (θ m : ℝ) :
-    tiltedSubopt f x_star θ m = fun y ↦ f y - f x_star - (θ * m / 2) * ‖y - x_star‖ ^ 2 := rfl
+    tiltedSubopt f x_star θ m = fun y ↦ f y - f x_star - (θ * m / 2) * ‖y - x_star‖ ^ 2 := by rfl
 @[simp, grind =] theorem tiltedSubopt_apply (f : E → ℝ) (x_star : E) (θ m : ℝ) (y : E) :
-    tiltedSubopt f x_star θ m y = f y - f x_star - (θ * m / 2) * ‖y - x_star‖ ^ 2 := rfl
+    tiltedSubopt f x_star θ m y = f y - f x_star - (θ * m / 2) * ‖y - x_star‖ ^ 2 := by rfl
 /-- `tiltedSubopt` vanishes at `x_star`. -/
 @[grind =] theorem tiltedSubopt_self (f : E → ℝ) (x_star : E) (θ m : ℝ) :
     tiltedSubopt f x_star θ m x_star = 0 := by simp
@@ -354,10 +354,10 @@ def iqcResidual (f : E → ℝ) (g : E → E) (x_star : E) (θ m L : ℝ) (y : E
 
 theorem iqcResidual_def (f : E → ℝ) (g : E → E) (x_star : E) (θ m L : ℝ) :
     iqcResidual f g x_star θ m L = fun y ↦
-      (L - θ * m) * tiltedSubopt f x_star θ m y - ‖g y - (θ * m) • (y - x_star)‖ ^ 2 / 2 := rfl
+      (L - θ * m) * tiltedSubopt f x_star θ m y - ‖g y - (θ * m) • (y - x_star)‖ ^ 2 / 2 := by rfl
 @[simp, grind =] theorem iqcResidual_apply (f : E → ℝ) (g : E → E) (x_star : E) (θ m L : ℝ)
     (y : E) : iqcResidual f g x_star θ m L y =
-      (L - θ * m) * tiltedSubopt f x_star θ m y - ‖g y - (θ * m) • (y - x_star)‖ ^ 2 / 2 := rfl
+      (L - θ * m) * tiltedSubopt f x_star θ m y - ‖g y - (θ * m) • (y - x_star)‖ ^ 2 / 2 := by rfl
 
 /-- At a stationary point `x_star` (`g x_star = 0`), `iqcResidual` vanishes. -/
 theorem iqcResidual_self {f : E → ℝ} {g : E → E} {x_star : E} (hstar : g x_star = 0)
@@ -511,9 +511,10 @@ theorem iqc_pointwise_lower_bound {f : E → ℝ} {g : E → E} {x_star : E} {θ
   rw [hin_neg] at hb
   rw [iqcResidual_apply, show g y - (θ * m) • (y - x_star) = gh from rfl, hin_rhs]; linarith
 
-/-- **Two-point `ρ`-dissipative lower bound by `iqcResidual`:** under `StrongConvexOn univ m f`,
-`TauCeti.HasLipschitzGrad L f g`, `g x_star = 0`, `0 ≤ m`, `m ≤ L`, `θ ≤ 1`, and `0 ≤ ρ ≤ 1`,
-every pair of points `y, y_prev : E` satisfies
+/-- **Lemma 8.1 (`main.tex` lines 1455–1463, two-point `ρ`-dissipative lower bound by
+`iqcResidual`):**
+under `StrongConvexOn univ m f`, `TauCeti.HasLipschitzGrad L f g`, `g x_star = 0`, `0 ≤ m`, `m ≤ L`,
+`θ ≤ 1`, and `0 ≤ ρ ≤ 1`, every pair of points `y, y_prev : E` satisfies
 `iqcResidual f g x_star θ m L y - ρ ^ 2 * iqcResidual f g x_star θ m L y_prev ≤
   ⟪g y - (θ * m) • (y - x_star),
     L • ((y - x_star) - ρ ^ 2 • (y_prev - x_star)) - (g y - ρ ^ 2 • g y_prev)⟫_ℝ`. -/
@@ -565,25 +566,25 @@ section RobustMomentumLME
 Method. -/
 def rmmEta (θ m L ρ : ℝ) : ℝ := (L / (θ * m)) * (1 - ρ) * (1 - ρ ^ 2)
 
-theorem rmmEta_def : rmmEta = fun θ m L ρ ↦ (L / (θ * m)) * (1 - ρ) * (1 - ρ ^ 2) := rfl
+theorem rmmEta_def : rmmEta = fun θ m L ρ ↦ (L / (θ * m)) * (1 - ρ) * (1 - ρ ^ 2) := by rfl
 @[simp, grind =] theorem rmmEta_apply (θ m L ρ : ℝ) :
-    rmmEta θ m L ρ = (L / (θ * m)) * (1 - ρ) * (1 - ρ ^ 2) := rfl
+    rmmEta θ m L ρ = (L / (θ * m)) * (1 - ρ) * (1 - ρ ^ 2) := by rfl
 
 /-- Momentum parameter `β = (L / (θ * m)) * ρ ^ 3 / (L / (θ * m) - 1)` of the Robust Momentum
 Method. -/
 def rmmBeta (θ m L ρ : ℝ) : ℝ := (L / (θ * m)) * ρ ^ 3 / (L / (θ * m) - 1)
 
-theorem rmmBeta_def : rmmBeta = fun θ m L ρ ↦ (L / (θ * m)) * ρ ^ 3 / (L / (θ * m) - 1) := rfl
+theorem rmmBeta_def : rmmBeta = fun θ m L ρ ↦ (L / (θ * m)) * ρ ^ 3 / (L / (θ * m) - 1) := by rfl
 @[simp, grind =] theorem rmmBeta_apply (θ m L ρ : ℝ) :
-    rmmBeta θ m L ρ = (L / (θ * m)) * ρ ^ 3 / (L / (θ * m) - 1) := rfl
+    rmmBeta θ m L ρ = (L / (θ * m)) * ρ ^ 3 / (L / (θ * m) - 1) := by rfl
 
 /-- Extrapolation ratio `α = rmmBeta θ m L ρ / rmmEta θ m L ρ` in `y_k = x_k + α • z_k` for the
 Robust Momentum Method. -/
 def rmmAlpha (θ m L ρ : ℝ) : ℝ := rmmBeta θ m L ρ / rmmEta θ m L ρ
 
-theorem rmmAlpha_def : rmmAlpha = fun θ m L ρ ↦ rmmBeta θ m L ρ / rmmEta θ m L ρ := rfl
+theorem rmmAlpha_def : rmmAlpha = fun θ m L ρ ↦ rmmBeta θ m L ρ / rmmEta θ m L ρ := by rfl
 @[simp, grind =] theorem rmmAlpha_apply (θ m L ρ : ℝ) :
-    rmmAlpha θ m L ρ = rmmBeta θ m L ρ / rmmEta θ m L ρ := rfl
+    rmmAlpha θ m L ρ = rmmBeta θ m L ρ / rmmEta θ m L ρ := by rfl
 
 /-- Lyapunov storage weight
 `λ = (θ * m) ^ 2 * (L / (θ * m) - L / (θ * m) * ρ ^ 2 - 1) /
@@ -593,10 +594,10 @@ def rmmLambda (θ m L ρ : ℝ) : ℝ :=
 
 theorem rmmLambda_def : rmmLambda = fun θ m L ρ ↦
     (θ * m) ^ 2 * (L / (θ * m) - L / (θ * m) * ρ ^ 2 - 1) / (2 * ρ * (1 - ρ) * (1 - ρ ^ 2) ^ 2) :=
-  rfl
+  by rfl
 @[simp, grind =] theorem rmmLambda_apply (θ m L ρ : ℝ) : rmmLambda θ m L ρ =
     (θ * m) ^ 2 * (L / (θ * m) - L / (θ * m) * ρ ^ 2 - 1) / (2 * ρ * (1 - ρ) * (1 - ρ ^ 2) ^ 2) :=
-  rfl
+  by rfl
 
 /-- Dissipation margin weight
 `ν = (1 + ρ) * (1 - L / (θ * m) + 2 * (L / (θ * m)) * ρ - (L / (θ * m)) * ρ ^ 2) / (2 * ρ)` of
@@ -605,9 +606,9 @@ def rmmNu (θ m L ρ : ℝ) : ℝ :=
   (1 + ρ) * (1 - L / (θ * m) + 2 * (L / (θ * m)) * ρ - (L / (θ * m)) * ρ ^ 2) / (2 * ρ)
 
 theorem rmmNu_def : rmmNu = fun θ m L ρ ↦
-    (1 + ρ) * (1 - L / (θ * m) + 2 * (L / (θ * m)) * ρ - (L / (θ * m)) * ρ ^ 2) / (2 * ρ) := rfl
+    (1 + ρ) * (1 - L / (θ * m) + 2 * (L / (θ * m)) * ρ - (L / (θ * m)) * ρ ^ 2) / (2 * ρ) := by rfl
 @[simp, grind =] theorem rmmNu_apply (θ m L ρ : ℝ) : rmmNu θ m L ρ =
-    (1 + ρ) * (1 - L / (θ * m) + 2 * (L / (θ * m)) * ρ - (L / (θ * m)) * ρ ^ 2) / (2 * ρ) := rfl
+    (1 + ρ) * (1 - L / (θ * m) + 2 * (L / (θ * m)) * ρ - (L / (θ * m)) * ρ ^ 2) / (2 * ρ) := by rfl
 
 /-- Strict positivity of `rmmEta θ m L ρ` for `0 < θ`, `0 < m`, `0 < L`, and `0 < ρ < 1`. -/
 theorem rmmEta_pos {θ m L ρ : ℝ} (hθ : 0 < θ) (hm : 0 < m) (hL : 0 < L)
@@ -635,9 +636,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 def rmmState (ρ : ℝ) (x_star x z : E) : E := (1 - ρ ^ 2) • (x - x_star) + ρ ^ 2 • z
 
 theorem rmmState_def (ρ : ℝ) :
-    rmmState ρ = fun (x_star x z : E) ↦ (1 - ρ ^ 2) • (x - x_star) + ρ ^ 2 • z := rfl
+    rmmState ρ = fun (x_star x z : E) ↦ (1 - ρ ^ 2) • (x - x_star) + ρ ^ 2 • z := by rfl
 @[simp, grind =] theorem rmmState_apply (ρ : ℝ) (x_star x z : E) :
-    rmmState ρ x_star x z = (1 - ρ ^ 2) • (x - x_star) + ρ ^ 2 • z := rfl
+    rmmState ρ x_star x z = (1 - ρ ^ 2) • (x - x_star) + ρ ^ 2 • z := by rfl
 /-- `rmmState` vanishes at `(x_star, 0)`. -/
 @[grind =] theorem rmmState_self_zero (ρ : ℝ) (x_star : E) :
     rmmState ρ x_star x_star 0 = 0 := by simp
@@ -671,7 +672,7 @@ theorem rmm_diff_identity {θ m L ρ : ℝ} (hθ : 0 < θ) (hm : 0 < m) (hL : 0 
   have hy_diff : (y - x_star) - (y_prev - x_star) = (1 + β / η) • z - (β / η) • z_prev := by
     dsimp only [y, x, y_prev, α]; rw [rmmAlpha_apply]; module
   have hω_prev : ω_prev = (L * β / η) • z_prev - (L / η) • z := by
-    have hz_def : z = β • z_prev - (η / L) • ω_prev := rfl
+    have hz_def : z = β • z_prev - (η / L) • ω_prev := by rfl
     have hsmul : (L / η) • (β • z_prev - z) = ω_prev := by
       rw [hz_def, sub_sub_cancel, smul_smul, show L / η * (η / L) = 1 by field_simp, one_smul]
     rw [← hsmul, smul_sub, smul_smul, mul_div_right_comm]

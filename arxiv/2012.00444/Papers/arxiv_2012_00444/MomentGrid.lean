@@ -23,7 +23,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 Construction and moment/normalization analysis of the discrete lattice mixing measure `G` on
 `EuclideanSpace ℝ (Fin d)` used in the Assouad minimax lower bound over the $p$-th moment
-mixing-measure class $\mathcal{G}_2(p, K)$ (`arXiv:2012.00444v1`, Section 3.4).
+mixing-measure class $\mathcal{G}_2(p, K)$ (`arXiv:2012.00444v2`, Section 3.4).
 
 ## Main declarations
 
@@ -47,7 +47,7 @@ mixing-measure class $\mathcal{G}_2(p, K)$ (`arXiv:2012.00444v1`, Section 3.4).
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2012.00444v1`, Section 3.4,
+Corresponds to `main.tex` (`arXiv:2012.00444v2`, Section 3.4,
 lines 1099–1155 and 1250–1323):
 - Grid definitions (`S`, `M`, `C_{d,p}`, `k_0`, `a_i`, `G`, `C_{n,d,p}`, `\eqref{Gdef}`,
   `\eqref{cdp}`): `momentGridC`, `momentGridM`, `momentGridK0`, `momentGridCoord`,

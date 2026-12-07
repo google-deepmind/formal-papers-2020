@@ -34,7 +34,7 @@ import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
 This module formalizes the analytical identities, fractional Sobolev regularity verifications,
 quadrature expansions, Brownian motion / bridge decompositions, and coarse-grid uniform resampling
 construction in Section 3.3 (Examples 1 and 2) of Yue Wu, *A randomised trapezoidal quadrature*
-(`arXiv:2011.15086v3`), together with weak-derivative compatibility under standard Lean axioms.
+(`arXiv:2011.15086v2`), together with weak-derivative compatibility under standard Lean axioms.
 
 ## Main declarations
 

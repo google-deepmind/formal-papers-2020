@@ -20,7 +20,7 @@ This module formalizes the Unified Algebraic Riccati Equation (`UARE`), the para
 Unified Algebraic Riccati Equation (`UARE-R`), its specializations to continuous-time (`CARE`)
 and discrete-time (`DARE`) algebraic Riccati equations, and Theorem 1
 of Niladri Das and Raktim Bhattacharya, *Eigen Value Analysis in Lower Bounding Uncertainty of
-Kalman Filter Estimates* (`arXiv:2003.06029v1`).
+Kalman Filter Estimates* (`arXiv:2003.06029v2`).
 
 ## Main declarations
 

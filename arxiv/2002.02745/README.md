@@ -1,5 +1,7 @@
 # Maximal Lie Subalgebras of Locally Nilpotent Derivations (`arXiv:2002.02745v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Author**: Alexander Skutin
 - **Title**: *Maximal Lie subalgebras of locally nilpotent derivations* (*Максимальные подалгебры Ли среди локально нильпотентных дифференцирований*)
 - **Source**: `arXiv:2002.02745v1` (`main.tex`, containing the English Section 1 summary and the complete Russian article; published in English translation in *Sbornik: Mathematics* **212**(2) (2021), 241–249, DOI `10.1070/sm9360`)
@@ -19,7 +21,7 @@
   $$\mathcal{A} = \mathbb{Q}[x_1]\,\partial x_2 = \left\{\, f(x_1)\,\frac{\partial}{\partial x_2} \;\middle|\; f \in \mathbb{Q}[x_1] \,\right\} \subseteq \mathrm{LND}(\mathbb{Q}[x_1, x_2])$$
   (an instance of the abelian subalgebra $(\ker D) D$ studied in Section 3, Theorem 2) satisfies every standing assumption of `arXiv:2002.02745v1`, yet is infinite-dimensional over $\mathbb{Q}$, and its finite-dimensional Lie subalgebra $\mathrm{span}_{\mathbb{Q}}\{\partial x_2,\, x_1 \partial x_2,\, x_1^2 \partial x_2\}$ has dimension $3 > 2 = \mathrm{tr.deg}_{\mathbb{Q}}(\mathbb{Q}[x_1, x_2])$.
 - **Impact on downstream results**: None. Lemma 6 is used once in `arXiv:2002.02745v1`, near the end of the proof of Theorem 4 (`main.tex`, line 274), after localizing at $\ker \mathcal{A} \setminus \{0\}$ so that $\ker \mathcal{A} = \mathbb{K}$. There Lemma 6 is applied to the restricted abelian Lie algebra $\mathcal{A}|_{\ker \mathcal{A}^{(1)}} \subseteq \mathrm{LND}(\ker \mathcal{A}^{(1)})$, whose joint kernel in $\ker \mathcal{A}^{(1)}$ is $\ker \mathcal{A}^{(1)} \cap \ker \mathcal{A} = \mathbb{K}$. Consequently, Theorem 4 and all subsequent results in Sections 4–6 hold unconditionally as stated.
-- **Lean counterexamples and amended theorem** (`Papers/arxiv-2002.02745/AbelianBound.lean`):
+- **Lean counterexamples and amended theorem** (`Papers/arxiv_2002_02745/AbelianBound.lean`):
   - Infinite-dimensional counterexample on `MvPolynomial (Fin 2) ℚ`: `Derivation.x0PolyPderivX1LieSubalgebra`, `Derivation.not_finite_x0PolyPderivX1LieSubalgebra`, and `LieSubalgebra.exists_abelian_isLND_not_finite_and_trdeg_lt_aleph0`.
   - Finite-dimensional dimension-exceeding counterexample on `MvPolynomial (Fin 2) ℚ`: `Derivation.x0QuadraticPderivX1LieSubalgebra`, `Derivation.trdeg_lt_finrank_x0QuadraticPderivX1LieSubalgebra`, and `LieSubalgebra.exists_abelian_isLND_finite_and_trdeg_lt_finrank`.
   - Amended Lemma 6 under $\ker \mathcal{A} = \mathbb{K}$ (`Derivation.setKerSubalgebra (𝒜 : Set _) = ⊥`): `LieSubalgebra.finite_and_finrank_le_trdeg_of_isLieAbelian` (`Module.Finite K 𝒜 ∧ Module.finrank K 𝒜 ≤ (Algebra.trdeg K B).toNat`), accompanied by unconditional set-level local nilpotency `LieSubalgebra.isLocallyNilpotentSet_of_isLieAbelian`.

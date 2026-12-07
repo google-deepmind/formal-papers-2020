@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Maxwell Cairns, Luke Prendergast, "On ratio
-   measures of population heterogeneity for meta-analyses", arXiv:2009.10332 (v1),
+   measures of population heterogeneity for meta-analyses", arXiv:2009.10332 (v3),
    https://arxiv.org/abs/2009.10332. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 # Ratio Measures of Population Heterogeneity for Meta-Analyses
 
 Defines the meta-analysis heterogeneity statistics and population heterogeneity ratio measures
-introduced and compared in Sections 1 and 2 of Cairns and Prendergast (`arXiv:2009.10332v1`),
+introduced and compared in Sections 1 and 2 of Cairns and Prendergast (`arXiv:2009.10332v3`),
 and establishes their algebraic bounds, reciprocal identities, logit-scale transformations, and
 moderator dependence in meta-regression.
 

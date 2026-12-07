@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohammad Motamed, "Hierarchical Low-Rank
-   Approximation of Regularized Wasserstein Distance", arXiv:2004.12511 (v1),
+   Approximation of Regularized Wasserstein Distance", arXiv:2004.12511 (v2),
    https://arxiv.org/abs/2004.12511. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -29,7 +29,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 This module formalizes Section 3.1 (Definition 2, Assumption A2, and the $L^p$ and Gaussian
 kernel asymptotic smoothness analysis) of Mohammad Motamed, *Hierarchical Low-Rank Approximation
-of Regularized Wasserstein Distance* (`arXiv:2004.12511v1`), entirely under standard Lean
+of Regularized Wasserstein Distance* (`arXiv:2004.12511v2`), entirely under standard Lean
 axioms.
 
 ## Main declarations
@@ -69,7 +69,7 @@ axioms.
 
 ## Formalization notes
 
-In `arXiv:2004.12511v1`, Section 3.1 asserts $\exp(-z^2 / 2) \le |z|^{-m}$ for all $z \neq 0$
+In `arXiv:2004.12511v2`, Section 3.1 asserts $\exp(-z^2 / 2) \le |z|^{-m}$ for all $z \neq 0$
 and $m \in \mathbb{N}$ (refuted at $m = 4, z = 2$ by `not_exp_neg_half_sq_le_abs_inv_pow`) and
 claims that $\hat{\kappa}(x, y) = (x - y)^2 \exp(-\lambda (x - y)^2)$ satisfies Definition 2
 (Eq. (15)) with $(c_0, \alpha, \beta, s) = (1, 2, 0, 0)$ without restricting $\lambda$ (refuted

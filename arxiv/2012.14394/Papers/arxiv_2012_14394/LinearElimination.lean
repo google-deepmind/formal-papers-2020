@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Kai Wan, Hua Sun, Mingyue Ji, Daniela
    Tuninetti, Giuseppe Caire, "Cache-aided General Linear Function Retrieval", arXiv:2012.14394
-   (v1), https://arxiv.org/abs/2012.14394v1, DOI: https://doi.org/10.3390/e23010025. Original
+   (v1), https://arxiv.org/abs/2012.14394v2, DOI: https://doi.org/10.3390/e23010025. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -32,7 +32,7 @@ import TauCeti.LinearAlgebra.Basis.SumExtend
 
 Formalizes the linear-algebraic elimination tools and baseline achievability remarks from Kai Wan,
 Hua Sun, Mingyue Ji, Daniela Tuninetti, and Giuseppe Caire, *Cache-aided General Linear Function
-Retrieval* (`arXiv:2012.14394v1`).
+Retrieval* (`arXiv:2012.14394v2`).
 
 ## Main declarations
 

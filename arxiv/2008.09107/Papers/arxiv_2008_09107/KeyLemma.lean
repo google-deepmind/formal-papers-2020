@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Attila Joó, "Greedoids from flames",
-   arXiv:2008.09107 (v1), https://arxiv.org/abs/2008.09107v1. Original paper copyright (c) 2020
+   arXiv:2008.09107 (v3), https://arxiv.org/abs/2008.09107v3. Original paper copyright (c) 2020
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -18,7 +18,7 @@ public import Mathlib.Combinatorics.Matroid.Loop
 
 Formalization of Section 2 (flame-gammoid characterization) and Section 3 (the coloop augmentation
 lemma and Figure 1 path-splicing construction) of Attila Joó's paper *Greedoids from flames*
-(`arXiv:2008.09107v1`).
+(`arXiv:2008.09107v3`).
 
 ## Main declarations
 
@@ -31,7 +31,7 @@ lemma and Figure 1 path-splicing construction) of Attila Joó's paper *Greedoids
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2008.09107v1`):
+Corresponds to `main.tex` (`arXiv:2008.09107v3`):
 * Section 2 (`Notation`, lines 184–187): `isFlame_iff_localGammoid_eq_freeOn`.
 * Section 3 (, lines 191–291, and , lines 221–290): `key_lemma`.
 

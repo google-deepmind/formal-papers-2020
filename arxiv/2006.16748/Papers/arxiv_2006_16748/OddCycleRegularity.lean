@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mousumi Mandal, Dipak Kumar Pradhan,
-   "Symbolic powers in weighted oriented graphs", arXiv:2006.16748v1,
+   "Symbolic powers in weighted oriented graphs", arXiv:2006.16748v2,
    https://arxiv.org/abs/2006.16748. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -26,7 +26,7 @@ This module formalizes the Castelnuovo–Mumford regularity theorems on symbolic
 of the weighted edge ideal $\tilde{I} = I(D) \subseteq R = K[x_0, \dots, x_{2n}]$ of a weighted
 oriented odd cycle $D$ on $C_{2n+1}$ ($n \ge 1$) whose nontrivial-weight vertices
 $V^+ = \{x \mid w(x) \neq 1\}$ are sinks and $V^+ \neq \emptyset$, from Section 4 of
-`main.tex` (`arXiv:2006.16748v1`) under standard Lean axioms.
+`main.tex` (`arXiv:2006.16748v2`) under standard Lean axioms.
 
 Setting $w_v = \max \{w(x) \mid x \in V^+\}$ and $w = \sum_{x \in V^+} (w(x) - 1)$, we establish:
 1. Graded ideal subquotients $\tilde{I}^{(s)} / \tilde{I}^s$ in `TauCeti.GradedModuleCat`,
@@ -57,13 +57,13 @@ Setting $w_v = \max \{w(x) \mid x \in V^+\}$ and $w = \sum_{x \in V^+} (w(x) - 1
 ## Source correspondence
 
 Corresponds to Section 4 (lines 639–717) of `main.tex`
-(`arXiv:2006.16748v1`):
-- `\label{maximal.2}` (lines 639–653): `reg_symbolicPower_le_reg_pow_of_oddCycle`.
-- `\label{maximal.4}` (lines 656–683): `reg_idealSubquotient_symbolicPower_pow_of_oddCycle`.
-- `\label{maximal.5}` (lines 688–717): `reg_symbolicPower_eq_reg_pow_of_oddCycle_singleton`.
+(`arXiv:2006.16748v2`):
+- **Theorem 4.3** (`main.tex:639-653`): `reg_symbolicPower_le_reg_pow_of_oddCycle`.
+- **Theorem 4.4** (`main.tex:656-683`): `reg_idealSubquotient_symbolicPower_pow_of_oddCycle`.
+- **Corollary 4.5** (`main.tex:688-717`): `reg_symbolicPower_eq_reg_pow_of_oddCycle_singleton`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2006_16748
 
@@ -202,11 +202,11 @@ lemma idealQuotientFactorHom_def {K : Type u} [Field K] {m : ℕ}
     idealQuotientFactorHom hI hJ hJI = TauCeti.GradedModuleCat.ofHom (Submodule.factor hJI)
       (TauCeti.LinearMap.isHomogeneous_def.mpr fun _ _ hy ↦ by
         rw [add_zero]; obtain ⟨a, ha, rfl⟩ := (Ideal.mem_quotientObj_piece_iff J hJ).mp hy
-        exact (Ideal.mem_quotientObj_piece_iff I hI).mpr ⟨a, ha, rfl⟩) := rfl
+        exact (Ideal.mem_quotientObj_piece_iff I hI).mpr ⟨a, ha, rfl⟩) := by rfl
 
 /-- Graded subquotient `I ⧸ J` (`J ≤ I`), realized as the graded kernel of
 `idealQuotientFactorHom : R ⧸ J ⟶ R ⧸ I`. -/
-noncomputable def idealSubquotientObj {K : Type u} [Field K] {m : ℕ}
+@[expose] noncomputable def idealSubquotientObj {K : Type u} [Field K] {m : ℕ}
     (I J : Ideal (MvPolynomial (Fin m) K))
     (hI : I.IsHomogeneous (TauCeti.mvPolynomialIntegerGrade K m))
     (hJ : J.IsHomogeneous (TauCeti.mvPolynomialIntegerGrade K m)) (hJI : J ≤ I) :
@@ -219,7 +219,7 @@ lemma idealSubquotientObj_def {K : Type u} [Field K] {m : ℕ}
     (hI : I.IsHomogeneous (TauCeti.mvPolynomialIntegerGrade K m))
     (hJ : J.IsHomogeneous (TauCeti.mvPolynomialIntegerGrade K m)) (hJI : J ≤ I) :
     idealSubquotientObj I J hI hJ hJI =
-      TauCeti.GradedModuleCat.kernelObj (idealQuotientFactorHom hI hJ hJI) := rfl
+      TauCeti.GradedModuleCat.kernelObj (idealQuotientFactorHom hI hJ hJI) := by rfl
 
 /-- Canonical short complex `0 ⟶ I ⧸ J ⟶ R ⧸ J ⟶ R ⧸ I ⟶ 0` in `GradedModuleCat`. -/
 noncomputable def shortComplexOfIdealPair {K : Type u} [Field K] {m : ℕ}
@@ -241,7 +241,7 @@ lemma shortComplexOfIdealPair_def {K : Type u} [Field K] {m : ℕ}
     shortComplexOfIdealPair I J hI hJ hJI = CategoryTheory.ShortComplex.mk
       (TauCeti.GradedModuleCat.kernelι (idealQuotientFactorHom hI hJ hJI))
       (idealQuotientFactorHom hI hJ hJI)
-      (TauCeti.GradedModuleCat.kernelι_comp (idealQuotientFactorHom hI hJ hJI)) := rfl
+      (TauCeti.GradedModuleCat.kernelι_comp (idealQuotientFactorHom hI hJ hJI)) := by rfl
 
 /-- `shortComplexOfIdealPair` is a short exact sequence in `GradedModuleCat`. -/
 theorem shortExact_shortComplexOfIdealPair {K : Type u} [Field K] {m : ℕ}
@@ -264,8 +264,8 @@ theorem mem_idealSubquotientObj_piece_iff {K : Type u} [Field K] {m : ℕ}
     {hJ : J.IsHomogeneous (TauCeti.mvPolynomialIntegerGrade K m)}
     {hJI : J ≤ I} {p : ℤ} {x : idealSubquotientObj I J hI hJ hJI} :
     x ∈ (idealSubquotientObj I J hI hJ hJI).grading.piece p ↔
-      ∃ a ∈ TauCeti.mvPolynomialIntegerGrade K m p, Ideal.Quotient.mk J a = x.1 :=
-  (TauCeti.GradedModuleCat.mem_kernelCone_pt_piece_iff _).trans
+      ∃ a ∈ TauCeti.mvPolynomialIntegerGrade K m p, Ideal.Quotient.mk J a = x.1 := by
+  exact (TauCeti.GradedModuleCat.mem_kernelCone_pt_piece_iff _).trans
     (Ideal.mem_quotientObj_piece_iff J hJ)
 
 /-- A degree-`p` element `a ∈ I \ J` witnesses
@@ -514,9 +514,9 @@ theorem le_castelnuovoMumfordReg_of_mem_minimalMonomialExponents {K : Type u} [F
   rw [Ideal.castelnuovoMumfordReg_def]
   simpa using TauCeti.le_castelnuovoMumfordReg_of_not_subsingleton hns
 
-/-- **Symbolic regularity inequality on weighted oriented odd cycles**: on `C_{2n+1}` (`1 ≤ n`)
-with positive weights where elements of `V^+` are sinks and `V^+ ≠ ∅`,
-`reg (I(D)^(s)) ≤ reg (I(D)^s)` for all `s : ℕ`. -/
+/-- **Theorem 4.3** (`main.tex:639-642`): symbolic regularity inequality on
+weighted oriented odd cycles: on `C_{2n+1}` (`1 ≤ n`) with positive weights where elements of `V^+`
+are sinks and `V^+ ≠ ∅`, `reg (I(D)^(s)) ≤ reg (I(D)^s)` for all `s : ℕ`. -/
 theorem reg_symbolicPower_le_reg_pow_of_oddCycle {K : Type u} [Field K] {n : ℕ} (hn : 1 ≤ n)
     {D : Digraph (Fin (2 * n + 1))} (hDG : D.IsOrientationOf (cycleGraph (2 * n + 1)))
     {w : Fin (2 * n + 1) → ℕ} (hw : ∀ x, 1 ≤ w x)
@@ -769,8 +769,9 @@ private lemma oddCycle_monomial_mem_pow_of_gt {K : Type*} [Field K] {n : ℕ} (h
         add_assoc], ← Nat.sub_add_cancel htn_le, pow_add]
     exact Ideal.mul_mem_mul hμ₀_mem htail_mem
 
-/-- **Exact subquotient regularity on weighted oriented odd cycles**: on `C_{2n+1}` (`1 ≤ n`) with
-positive weights where elements of `V^+` are sinks and `V^+ ≠ ∅`, for every `s ≥ n + 1`,
+/-- **Theorem 4.4** (`main.tex:656-659`): exact subquotient regularity on
+weighted oriented odd cycles: on `C_{2n+1}` (`1 ≤ n`) with positive weights where elements of `V^+`
+are sinks and `V^+ ≠ ∅`, for every `s ≥ n + 1`,
 `reg (I(D)^(s) / I(D)^s) = (s - (n + 1)) * (1 + w_v) + 2 * w + 2 * n + 1`. -/
 theorem reg_idealSubquotient_symbolicPower_pow_of_oddCycle {K : Type u} [Field K] {n : ℕ}
     (hn : 1 ≤ n) {D : Digraph (Fin (2 * n + 1))} (hDG : D.IsOrientationOf (cycleGraph (2 * n + 1)))
@@ -912,9 +913,9 @@ private lemma minimal_edge_exponent_symbolicPower_of_oddCycle {K : Type*} [Field
     · subst hxv1; exact ha_v1 ▸ ha'_v1
     · rw [ha_other hxv hxv1]; exact Nat.zero_le _
 
-/-- **Single-sink regularity equality on weighted oriented odd cycles**: on `C_{2n+1}` (`1 ≤ n`)
-with positive weights where `V^+ = {v}` is a singleton sink,
-`reg (I(D)^(s)) = reg (I(D)^s)` for all `s : ℕ`. -/
+/-- **Corollary 4.5** (`main.tex:688-694`): single-sink regularity equality on
+weighted oriented odd cycles: on `C_{2n+1}` (`1 ≤ n`) with positive weights where `V^+ = {v}` is a
+singleton sink, `reg (I(D)^(s)) = reg (I(D)^s)` for all `s : ℕ`. -/
 theorem reg_symbolicPower_eq_reg_pow_of_oddCycle_singleton {K : Type u} [Field K] {n : ℕ}
     (hn : 1 ≤ n) {D : Digraph (Fin (2 * n + 1))} (hDG : D.IsOrientationOf (cycleGraph (2 * n + 1)))
     {w : Fin (2 * n + 1) → ℕ} (hw : ∀ x, 1 ≤ w x)
@@ -1009,7 +1010,7 @@ def c5TwoSinkDigraph : Digraph (Fin 5) where
 lemma c5TwoSinkDigraph_def :
     c5TwoSinkDigraph = ⟨fun u v : Fin 5 ↦
       (u = 0 ∧ v = 1) ∨ (u = 2 ∧ v = 1) ∨ (u = 2 ∧ v = 3) ∨
-      (u = 4 ∧ v = 3) ∨ (u = 0 ∧ v = 4)⟩ := rfl
+      (u = 4 ∧ v = 3) ∨ (u = 0 ∧ v = 4)⟩ := by rfl
 
 /-- Adjacency characterization of `c5TwoSinkDigraph`. -/
 @[simp, grind =]
@@ -1022,7 +1023,7 @@ theorem c5TwoSinkDigraph_adj (u v : Fin 5) :
 def c5TwoSinkWeights : Fin 5 → ℕ := ![1, 3, 1, 2, 1]
 
 /-- Definitional unfolding of `c5TwoSinkWeights`. -/
-lemma c5TwoSinkWeights_def : c5TwoSinkWeights = ![1, 3, 1, 2, 1] := rfl
+lemma c5TwoSinkWeights_def : c5TwoSinkWeights = ![1, 3, 1, 2, 1] := by rfl
 
 /-- `c5TwoSinkDigraph` is an orientation of `cycleGraph 5`. -/
 theorem isOrientationOf_c5TwoSinkDigraph : c5TwoSinkDigraph.IsOrientationOf (cycleGraph 5) := by
@@ -1082,7 +1083,7 @@ def c3SingleSinkDigraph : Digraph (Fin 3) where
 /-- Definitional unfolding of `c3SingleSinkDigraph`. -/
 lemma c3SingleSinkDigraph_def :
     c3SingleSinkDigraph =
-      ⟨fun u v : Fin 3 ↦ (u = 1 ∧ v = 0) ∨ (u = 2 ∧ v = 0) ∨ (u = 1 ∧ v = 2)⟩ := rfl
+      ⟨fun u v : Fin 3 ↦ (u = 1 ∧ v = 0) ∨ (u = 2 ∧ v = 0) ∨ (u = 1 ∧ v = 2)⟩ := by rfl
 
 /-- Adjacency characterization of `c3SingleSinkDigraph`. -/
 @[simp, grind =]
@@ -1094,7 +1095,7 @@ theorem c3SingleSinkDigraph_adj (u v : Fin 3) :
 def c3SingleSinkWeights : Fin 3 → ℕ := ![2, 1, 1]
 
 /-- Definitional unfolding of `c3SingleSinkWeights`. -/
-lemma c3SingleSinkWeights_def : c3SingleSinkWeights = ![2, 1, 1] := rfl
+lemma c3SingleSinkWeights_def : c3SingleSinkWeights = ![2, 1, 1] := by rfl
 
 /-- `c3SingleSinkDigraph` is an orientation of `cycleGraph 3`. -/
 theorem isOrientationOf_c3SingleSinkDigraph :

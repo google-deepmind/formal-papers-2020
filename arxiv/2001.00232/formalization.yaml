@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2001.00232"
     source_category: "arxiv"
     arxiv: "2001.00232"
-    arxiv_version: "2021-10-14"
+    arxiv_version: "v2"
     submitted_date: "2020-01-01"
     updated_date: "2021-10-14"
     venue: "Logics 2024"

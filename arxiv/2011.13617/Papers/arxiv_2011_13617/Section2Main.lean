@@ -22,7 +22,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Real
 # Section 2 Main Theorems: Theorems 3 and 4 of `arXiv:2011.13617`
 
 This module formalizes the main theorems and proof steps of Section 2 from Dmitry I. Khomovsky,
-*On natural densities of sets of some type integers* (`arXiv:2011.13617v1`, `main.tex:93-120,
+*On natural densities of sets of some type integers* (`arXiv:2011.13617v2`, `main.tex:93-120,
 134-148`):
 
 - `Papers.arxiv_2011_13617.primeExponentEulerFactor`: the local Euler factor

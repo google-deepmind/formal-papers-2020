@@ -1,12 +1,14 @@
 # Alternating Linear Scheme in a Bayesian Framework for Low-Rank Tensor Approximation (`arXiv:2012.11228`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Clara Menzen, Manon Kok, and Kim Batselier, *"Alternating Linear Scheme in a Bayesian Framework for Low-Rank Tensor Approximation"*, verified under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) in `namespace Papers.arxiv_2012_11228`.
 
 ## Formalization Notes
 
 * **Title**: *Alternating Linear Scheme in a Bayesian Framework for Low-Rank Tensor Approximation*
 * **Authors**: Clara Menzen, Manon Kok, Kim Batselier
-* **Source**: `arXiv:2012.11228` (https://arxiv.org/abs/2012.11228; DOI: https://doi.org/10.1137/20m1386414)
+* **Source**: `arXiv:2012.11228v2` (https://arxiv.org/abs/2012.11228; DOI: https://doi.org/10.1137/20m1386414)
 
 None.
 

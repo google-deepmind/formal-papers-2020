@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pouya Agheli, Mohammad Javad Emadi, Hamzeh
    Beyranvand, "Designing Cost- and Energy-Efficient Cell-Free Massive MIMO Network with Fiber
-   and FSO Fronthaul Links", arXiv:2011.08511 (v1), https://arxiv.org/abs/2011.08511. Original
+   and FSO Fronthaul Links", arXiv:2011.08511 (v4), https://arxiv.org/abs/2011.08511. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -107,7 +107,7 @@ Footnote 2; `Manuscript.tex:183-189`) under standard Lean axioms.
 ## Source notes
 
 * Section II-C, Equation (3) (`\label{Eq:Eq8}`) and Footnote 2 (`Manuscript.tex:184-187`,
-  `arXiv:2011.08511v1`): after defining $R^*(D)$ as the minimum mutual information $I(\hat{X}; X)$
+  `arXiv:2011.08511v4`): after defining $R^*(D)$ as the minimum mutual information $I(\hat{X}; X)$
   over conditional laws satisfying $\mathbb{E}[|\hat{X} - X|^2] \le D$, `Manuscript.tex:187`
   states that the forward test channel $\hat{X} = X + Z$ ($Z \sim \mathcal{CN}(0, D)$
   independent of $X$) achieves $R(D) = \log_2(1 + \sigma^2 / D)$, and Footnote 2 treats the

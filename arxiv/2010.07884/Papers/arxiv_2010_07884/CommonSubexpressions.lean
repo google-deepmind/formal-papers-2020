@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Grigorii Trofimiuk, Peter Trifonov, "Window
-   Processing of Binary Polarization Kernels", arXiv:2010.07884 (v2),
+   Processing of Binary Polarization Kernels", arXiv:2010.07884 (v3),
    https://arxiv.org/abs/2010.07884. Original paper copyright (c) 2020-2021 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -28,7 +28,7 @@ import Mathlib.Tactic.Ring
 # Common Subexpressions Identification and Reuse in Window Processing
 
 Formalization of Section IV (*Common Subexpressions Identification*) of Grigorii Trofimiuk and
-Peter Trifonov, *"Window Processing of Binary Polarization Kernels"* (`arXiv:2010.07884v2`).
+Peter Trifonov, *"Window Processing of Binary Polarization Kernels"* (`arXiv:2010.07884v3`).
 
 ## Main declarations
 
@@ -76,13 +76,13 @@ Peter Trifonov, *"Window Processing of Binary Polarization Kernels"* (`arXiv:201
 
 ## Source correspondence
 
-In Section IV of `arXiv:2010.07884v2`:
+In Section IV of `arXiv:2010.07884v3`:
 - Section IV-A (Eqs. (18)--(19)), Section IV-B (Algorithm 1), Section IV-C (Algorithm 2,
   Figure 2, Example 2), and Section IV-D (CSE reuse, Example 3, complexity bound).
 
 ## Formalization notes
 
-Four discrepancies in Section IV of `arXiv:2010.07884v2` are formalized with concrete
+Four discrepancies in Section IV of `arXiv:2010.07884v3` are formalized with concrete
 counterexamples and repaired theorems:
 1. The recursive formula for $S_\ell^{(j)}[\beta]$ in Section IV-A writes right-child offset
    $\beta + N$ ($N = 2^\ell$), whereas the subvector stride at layer $\ell$ is $M = 2^{t - \ell}$.

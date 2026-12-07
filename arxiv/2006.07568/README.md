@@ -1,5 +1,7 @@
 # Primal-Dual Path-Following Methods and the Trust-Region Updating Strategy for Linear Programming with Noisy Data (`arXiv:2006.07568`)
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the continuous Newton flow analysis, rank-revealing column-pivoted QR preprocessing, primal–dual path-following trust-region algorithm (`PFMTRLP`), and global convergence theory from Xin-long Luo and Yi-yan Yao, *"Primal-dual path-following methods and the trust-region updating strategy for linear programming with noisy data"* (`arXiv:2006.07568`).
 
 ## Formalization Notes
@@ -39,7 +41,7 @@ Source inspected: `ptctrlp_jcm.tex` (Xin-long Luo and Yi-yan Yao, *"Primal-dual 
 - **Title**: *Primal-dual path-following methods and the trust-region updating strategy for linear programming with noisy data*
 - **Author(s)**: Xin-long Luo, Yi-yan Yao
 - **Copyright**: Copyright © 2020 Xin-long Luo, Yi-yan Yao (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2006.07568 (`arXiv:2006.07568`); arXiv math.OC (submitted 2020-06-13, updated 2021-02-22)
+- **Source**: https://arxiv.org/abs/2006.07568 (`arXiv:2006.07568v4`); arXiv math.OC (submitted 2020-06-13, updated 2021-02-22)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

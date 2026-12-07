@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andrei Pavlov, Iman Shames, Chris Manzie,
-   "Interior Point Differential Dynamic Programming", arXiv:2004.12710 (v1),
-   https://arxiv.org/abs/2004.12710v1. Original paper copyright (c) 2020 the author(s), licensed
+   "Interior Point Differential Dynamic Programming", arXiv:2004.12710 (v2),
+   https://arxiv.org/abs/2004.12710v2. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -25,13 +25,13 @@ import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 Exact calculus bridges verifying that the closed-form gradient, Hessian, and stage-model formulas
 in `Preliminaries.lean` and `FeasibleIPDDP.lean` coincide with the true Fréchet derivatives of
 `OptimalControlProblem.lagrangian` and
-`OptimalControlProblem.feasQFun` (`\eqref{dQ}`) under $C^2$ regularity:
+`OptimalControlProblem.feasQFun` (Eq. (5)) under $C^2$ regularity:
 
 1. **Full Lagrangian Fréchet gradient & perturbed KKT equivalence**: `fderiv_lagrangian_eq` and
 `isPerturbedKKT_iff_fderiv_lagrangian`.
 2. **Full Lagrangian second Fréchet derivative**:
    `snd_fderiv_lagrangian_eq_lagrangianQuadForm`.
-3. **Stage $Q$-function derivatives (`\eqref{dQ}`)**: `partialGradX_feasQFun_eq`,
+3. **Stage $Q$-function derivatives (Eq. (5))**: `partialGradX_feasQFun_eq`,
    `partialGradU_feasQFun_eq`, `partialHessXX_feasQFun_eq`, `partialHessXU_feasQFun_eq`, and
    `partialHessUU_feasQFun_eq`.
 
@@ -49,10 +49,10 @@ in `Preliminaries.lean` and `FeasibleIPDDP.lean` coincide with the true Fréchet
 ## Source correspondence
 
 In `ms.tex`:
-- Section 2 (, , , lines 193–218):
+- Section 2 (Eq. (2), Assumption 1, lines 193–218):
   `fderiv_lagrangian_eq`, `isPerturbedKKT_iff_fderiv_lagrangian`,
   `snd_fderiv_lagrangian_eq_lagrangianQuadForm`.
-- Section 3.A (`\eqref{dQ}`, lines 261–282): `partialGradX_feasQFun_eq`,
+- Section 3.A (Eq. (5), lines 261–282): `partialGradX_feasQFun_eq`,
   `partialGradU_feasQFun_eq`, `partialHessXX_feasQFun_eq`, `partialHessXU_feasQFun_eq`,
   `partialHessUU_feasQFun_eq`.
 -/
@@ -760,7 +760,7 @@ theorem snd_fderiv_lagrangian_eq_lagrangianQuadForm (P : OptimalControlProblem n
   simp_rw [hterm]
   rw [dotProduct_comm _ (dx (Fin.last N))]
 
-/-! ### 3. Stage $Q$-Function Derivatives (`\eqref{dQ}`) -/
+/-! ### 3. Stage $Q$-Function Derivatives (Eq. (5)) -/
 
 private lemma hasFDerivAt_feasValueQuad (x_next : Fin n → ℝ) (V : ValueModel n)
     (hV : V.2.IsSymm) (y : Fin n → ℝ) :
@@ -836,7 +836,7 @@ private lemma fderiv_feasQFun_eq (P : OptimalControlProblem n m l N) (hP : P.IsC
         (feasValueQuad x_next V ∘ Function.uncurry P.f) q from rfl, hsum.fderiv]
   rfl
 
-/-- **Stage $Q$-function state gradient (`\eqref{dQ}`)**: at $(x, u)$ with $x_{\mathrm{next}} =
+/-- **Stage $Q$-function state gradient (Eq. (5))**: at $(x, u)$ with $x_{\mathrm{next}} =
 f(x, u)$ and symmetric $V_{xx}'$, $\nabla_x Q^t(x, u, s) = Q_x^t = \ell_x + f_x^T V_x'$. -/
 theorem partialGradX_feasQFun_eq (P : OptimalControlProblem n m l N) (hP : P.IsC2)
     (V : ValueModel n) (hV : V.2.IsSymm) (x : Fin n → ℝ) (u : Fin m → ℝ) (s : Fin l → ℝ) :
@@ -847,7 +847,7 @@ theorem partialGradX_feasQFun_eq (P : OptimalControlProblem n m l N) (hP : P.IsC
     sub_self, Matrix.mulVec_zero, add_zero, stageQModel_Qx]
   simp [stageLagrangianX_def, partialGradX_apply, mulVec, dotProduct, jacobianX_apply, mul_comm]
 
-/-- **Stage $Q$-function control gradient (`\eqref{dQ}`)**: at $(x, u)$ with $x_{\mathrm{next}} =
+/-- **Stage $Q$-function control gradient (Eq. (5))**: at $(x, u)$ with $x_{\mathrm{next}} =
 f(x, u)$ and symmetric $V_{xx}'$, $\nabla_u Q^t(x, u, s) = Q_u^t = \ell_u + f_u^T V_x'$. -/
 theorem partialGradU_feasQFun_eq (P : OptimalControlProblem n m l N) (hP : P.IsC2)
     (V : ValueModel n) (hV : V.2.IsSymm) (x : Fin n → ℝ) (u : Fin m → ℝ) (s : Fin l → ℝ) :
@@ -985,7 +985,7 @@ private lemma snd_fderiv_feasQFun_eq (P : OptimalControlProblem n m l N) (hP : P
   congr 1
   simp only [dotProduct, mul_comm]
 
-/-- **Stage $Q$-function state-state Hessian (`\eqref{dQ}`)**: at $(x, u)$ with
+/-- **Stage $Q$-function state-state Hessian (Eq. (5))**: at $(x, u)$ with
 $x_{\mathrm{next}} = f(x, u)$ and symmetric $V_{xx}'$,
 $\nabla_{xx}^2 Q^t(x, u, s) = Q_{xx}^t = \ell_{xx} + f_x^T V_{xx}' f_x + V_x' \cdot f_{xx}$. -/
 theorem partialHessXX_feasQFun_eq (P : OptimalControlProblem n m l N) (hP : P.IsC2)
@@ -1010,7 +1010,7 @@ theorem partialHessXX_feasQFun_eq (P : OptimalControlProblem n m l N) (hP : P.Is
     tensorXX_apply]
   ring
 
-/-- **Stage $Q$-function state-control Hessian (`\eqref{dQ}`)**: at $(x, u)$ with
+/-- **Stage $Q$-function state-control Hessian (Eq. (5))**: at $(x, u)$ with
 $x_{\mathrm{next}} = f(x, u)$ and symmetric $V_{xx}'$,
 $\nabla_{xu}^2 Q^t(x, u, s) = Q_{xu}^t = \ell_{xu} + f_x^T V_{xx}' f_u + V_x' \cdot f_{xu}$. -/
 theorem partialHessXU_feasQFun_eq (P : OptimalControlProblem n m l N) (hP : P.IsC2)
@@ -1035,7 +1035,7 @@ theorem partialHessXU_feasQFun_eq (P : OptimalControlProblem n m l N) (hP : P.Is
     tensorXU_apply]
   ring
 
-/-- **Stage $Q$-function control-control Hessian (`\eqref{dQ}`)**: at $(x, u)$ with
+/-- **Stage $Q$-function control-control Hessian (Eq. (5))**: at $(x, u)$ with
 $x_{\mathrm{next}} = f(x, u)$ and symmetric $V_{xx}'$,
 $\nabla_{uu}^2 Q^t(x, u, s) = Q_{uu}^t = \ell_{uu} + f_u^T V_{xx}' f_u + V_x' \cdot f_{uu}$. -/
 theorem partialHessUU_feasQFun_eq (P : OptimalControlProblem n m l N) (hP : P.IsC2)

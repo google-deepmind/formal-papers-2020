@@ -18,7 +18,7 @@ public import Mathlib.Probability.ProductMeasure
 
 Core probability models and mixing-measure classes for multivariate Gaussian location mixture
 density estimation on `EuclideanSpace ℝ (Fin d)`, following Kim and Guntuboyina (*Minimax bounds
-for estimating multivariate Gaussian location mixtures*, `arXiv:2012.00444v1`).
+for estimating multivariate Gaussian location mixtures*, `arXiv:2012.00444v2`).
 
 ## Main declarations
 
@@ -41,7 +41,7 @@ for estimating multivariate Gaussian location mixtures*, `arXiv:2012.00444v1`).
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2012.00444v1`):
+Corresponds to `main.tex` (`arXiv:2012.00444v2`):
 - Section 1 (`\eqref{class}`, lines 245–255):
   `mvNormalDensity`, `gaussianLocationMixturePDF`, `gaussianLocationMixtureMeasure`,
   `densitySampleMeasure`, `gaussianLocationMixtures`.

@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2005.08493"
     source_category: "arxiv"
     arxiv: "2005.08493"
+    arxiv_version: "v2"
     submitted_date: "2020-05-18"
     updated_date: "2020-06-08"
 

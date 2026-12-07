@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Luca Corinzia, Paolo Penna, Wojciech
    Szpankowski, Joachim M. Buhmann, "Statistical and computational thresholds for the planted
-   $k$-densest sub-hypergraph problem", arXiv:2011.11500 (v1), https://arxiv.org/abs/2011.11500.
+   $k$-densest sub-hypergraph problem", arXiv:2011.11500 (v2), https://arxiv.org/abs/2011.11500.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ This module formalizes the symmetric tensor-PCA embedding, distinct-index reduct
 rescaling equivalences, literature statistical/algorithmic thresholds, threshold comparisons, and
 non-vacuity witnesses of Luca Corinzia, Paolo Penna, Wojciech Szpankowski, and Joachim M. Buhmann,
 *Statistical and computational thresholds for the planted $k$-densest sub-hypergraph problem*
-(`arXiv:2011.11500v1`), proved under standard Lean axioms.
+(`arXiv:2011.11500v2`), proved under standard Lean axioms.
 
 ## Main declarations
 

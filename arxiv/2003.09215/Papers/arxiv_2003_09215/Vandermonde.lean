@@ -1,8 +1,8 @@
 module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Rui Xiong, "Schur Polynomials through Lindström Gessel Viennot Lemma", arXiv:2003.09215 (v1),
-https://arxiv.org/abs/2003.09215v1. Original paper copyright (c) 2020 Rui Xiong, licensed under
+Rui Xiong, "Schur Polynomials through Lindström Gessel Viennot Lemma", arXiv:2003.09215 (v2),
+https://arxiv.org/abs/2003.09215v2. Original paper copyright (c) 2020 Rui Xiong, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
 and proofs translated and formalized in Lean 4; no endorsement by the original author is
@@ -17,7 +17,7 @@ import TauCeti.GroupTheory.Perm.Inversion
 
 Formalization of Section 2 Theorem 5 (`Vandermondedet`, lines 155–171) and Section 3 Step 2
 (lines 193–200, equation `(3)`) of Rui Xiong, *Schur Polynomials through Lindström Gessel Viennot
-Lemma* (`arXiv:2003.09215v1`, `SchurPolynomialsThroughLGVLemma.tex`).
+Lemma* (`arXiv:2003.09215v2`, `SchurPolynomialsThroughLGVLemma.tex`).
 
 ## Main declarations
 

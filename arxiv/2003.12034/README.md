@@ -1,5 +1,7 @@
 # Man-in-the-Middle and Denial of Service Attacks in Wireless Secret Key Generation
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Miroslav Mitev, Arsenia Chorti, E. Veronica Belmega, and Martin Reed**, *"Man-in-the-Middle and Denial of Service Attacks in Wireless Secret Key Generation"*, [`arXiv:2003.12034v1`](https://arxiv.org/abs/2003.12034) (`cs.CR`, `cs.IT`, `math.IT`, 2020), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
@@ -35,6 +37,27 @@ Lean 4 formalization of **Miroslav Mitev, Arsenia Chorti, E. Veronica Belmega, a
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
+## Correspondence
+
+| Paper Result | Section / `main.tex` Span | Lean Declaration(s) (`Papers.arxiv_2003_12034`) |
+| --- | --- | --- |
+| Fig. 1 & Eq. (1) | Section II, `main.tex:115-142` | `injectedSignal`, `injectionPrecoding_eq_iff` |
+| Eq. (2) (repaired + counterexample) | Section II, `main.tex:144-147` | `precodingNormSq`, `injectionPrecoding_normSq_le_iff`, `canonicalInjectionPrecoder_spec`, `errata_eq2_power_bound_violates_budget` |
+| Eqs. (3)–(4) & (6)–(8) (label: `eq:Za`, label: `eq:Zb`) | Section II, `main.tex:152-173` | `unrandomizedObsAlice`, `unrandomizedObsBob`, `randomizedObsAlice`, `localObsAlice`, `localObsBob`, `localObsAlice_expand`, `localObsBob_expand` |
+| **Lemma 1** ($X Y H \sim \mathcal{CN}(0, P^2\sigma^2)$, unlabeled) | Section II, `main.tex:175-193` | `lemma1_sharedRandomness_cnLaw` |
+| Eq. (13) (refutation) | Section II, `main.tex:196-198` | `qpsk_mul_injected_joint_ne_prod`, `qpsk_mul_injected_not_indep`, `localObsAlice_not_indep_injected`, `localObs_not_indep_injected`, `eq13_mutualInfo_pos` |
+| Eqs. (17)–(18) ($R(p, \gamma_i)$, $C_K$, label: `W-SKGjamm`) | Section III, `main.tex:223-230` | `subcarrierRate`, `subcarrierRate_eq_logb_div`, `sumKeyRate` |
+| Eqs. (19)–(21) ($\mathcal{A}_L, \mathcal{A}_J(p)$, SE, BR; label: `51`, label: `BRj1`) | Section IV-A, `main.tex:234-252` | `leaderActionSet`, `jammerActionSet`, `IsFixedThresholdStackelbergEq`, `IsJammerBestResponse` |
+| **Lemma 2** & Eq. (22) (label: `lemma1`, label: `19`; uniform jamming BR) | Section IV-A, `main.tex:260-286` | `jammerBestResponseFn_isBestResponse`, `isJammerBestResponse_iff_eq`, `jammerBestResponseFn` |
+| Eq. (24) ($C_K(p, \underline{\gamma}^*(p))$, label: `CKsimplification`) | Section IV-A, `main.tex:289-294` | `sumKeyRate_jammerBestResponseFn` |
+| Low-power regime ($P \le p_{\text{th}}$) | Section IV-A, `main.tex:258` | `isFixedThresholdStackelbergEq_of_le_threshold`, `fixedThresholdEqRate_of_le_threshold` |
+| **Theorem 1** & Eq. (25) (label: `th3`; fixed-$p_{\text{th}}$ SE) | Section IV-A, `main.tex:297-345` | `isFixedThresholdStackelbergEq_iff_of_threshold_lt`, `sumKeyRate_eq_fixedThresholdEqRate_of_isFixedThresholdStackelbergEq` |
+| Eqs. (27)–(28) (deviation losses $F, D$) | Section IV-A, `main.tex:363-366` | `deviationLossFullPower`, `deviationLossThreshold` |
+| Eqs. (29)–(30) ($\hat{\mathcal{A}}_J(p)$, strategic BR) | Section IV-B, `main.tex:374-383` | `strategicJammerActionSet`, `IsStrategicJammerBestResponse` |
+| **Lemma 3** & Eq. (31) (label: `BRj2`; strategic jammer BR) | Section IV-B, `main.tex:384-407` | `isStrategicJammerBestResponse_iff`, `isStrategicJammerBestResponse_zero_iff` |
+| **Theorem 2** & Eq. (34) (strategic-$p_{\text{th}}$ SE, unlabeled) | Section IV-B, `main.tex:414-430` | `IsStrategicThresholdStackelbergEq`, `isStrategicThresholdStackelbergEq_iff`, `strategicThresholdStackelbergEqSet_infinite` |
+| Eq. (37) (relative jammer gain $E$, label: `eq:E`) | Section IV-B, `main.tex:433-437` | `strategicJammerGain`, `strategicJammerGain_nonneg`, `strategicJammerGain_lt_one`, `strategicJammerGain_pos_of_lt_threshold`, `strategicJammerGain_pos_of_le_threshold`, `strategicJammerGain_eq_zero_of_threshold_le` |
+
 ## Module Map
 
 All declarations live in `namespace Papers.arxiv_2003_12034`:
@@ -49,11 +72,11 @@ All declarations live in `namespace Papers.arxiv_2003_12034`:
 - [`Papers/arxiv_2003_12034/FixedThresholdGame.lean`](Papers/arxiv_2003_12034/FixedThresholdGame.lean) — **Section IV-A (Fixed Sensing Threshold $p_{\text{th}}$)**:
   - Leader and follower action sets $\mathcal{A}_L = [0, P]$ and $\mathcal{A}_J(p)$ (`leaderActionSet`, `jammerActionSet`, Eq. (19)), Stackelberg equilibrium and best-response predicates (`IsFixedThresholdStackelbergEq`, `IsJammerBestResponse`, Eqs. (20)–(21)).
   - **Lemma 2**: optimality and uniqueness of uniform jamming power allocation across all $N$ subcarriers (`jammerBestResponseFn_isBestResponse`, `isJammerBestResponse_iff_eq`, Eq. (22)) and simplified sum-rate (`sumKeyRate_jammerBestResponseFn`, Eq. (24)).
-  - **Theorem 1**: complete Stackelberg equilibrium characterization (`isFixedThresholdStackelbergEq_iff_of_threshold_lt`, Eq. (25)) across $P \lesseqqgtr p_{\text{th}}(\sigma_J^2 \Gamma + 1)$, the low-power regime $P \le p_{\text{th}}$ (`isFixedThresholdStackelbergEq_of_le_threshold`), and relative deviation losses $F, D$ (`deviationLossFullPower`, `deviationLossThreshold`, Eqs. (27)–(28)).
+  - **Theorem 1**: complete Stackelberg equilibrium characterization (`isFixedThresholdStackelbergEq_iff_of_threshold_lt`, Eq. (25)) across $P \lesseqqgtr p_{\text{th}}(\sigma_J^2 \Gamma + 1)$, the low-power regime $P \le p_{\text{th}}$ (`isFixedThresholdStackelbergEq_of_le_threshold`), the unified equilibrium sum-rate $C_K^{\text{SE}}$ (`fixedThresholdEqRate`, `sumKeyRate_eq_fixedThresholdEqRate_of_isFixedThresholdStackelbergEq`), and relative deviation losses $F, D$ (`deviationLossFullPower`, `deviationLossThreshold`, `deviationLossFullPower_pos`, `deviationLossThreshold_pos`, Eqs. (27)–(28)).
 - [`Papers/arxiv_2003_12034/StrategicThresholdGame.lean`](Papers/arxiv_2003_12034/StrategicThresholdGame.lean) — **Section IV-B (Strategic Sensing Threshold $p_{\text{th}}$)**:
   - Joint jammer action set $\hat{\mathcal{A}}_J(p)$ (`strategicJammerActionSet`, Eq. (29)) and best-response relation (`IsStrategicJammerBestResponse`, Eq. (30)).
   - **Lemma 3**: exact characterization of the jammer best-response set $\{((\Gamma, \dots, \Gamma), \epsilon) \mid \epsilon \in [0, p)\}$ for $p > 0$ (`isStrategicJammerBestResponse_iff`, Eq. (31)) and the $p = 0$ boundary (`isStrategicJammerBestResponse_zero_iff`).
-  - **Theorem 2**: characterization and infinitude of Stackelberg equilibria $\{(P, (\Gamma, \dots, \Gamma), \epsilon) \mid \epsilon \in [0, P)\}$ (`isStrategicThresholdStackelbergEq_iff`, `strategicThresholdStackelbergEqSet_infinite`, Eq. (34)), relative jammer gain $E$ (`strategicJammerGain`, Eq. (37)), and concrete narrowband IoT parameter instantiation (`iot_benchmark_instantiation`).
+  - **Theorem 2**: characterization and infinitude of Stackelberg equilibria $\{(P, (\Gamma, \dots, \Gamma), \epsilon) \mid \epsilon \in [0, P)\}$ (`isStrategicThresholdStackelbergEq_iff`, `strategicThresholdStackelbergEqSet_infinite`, Eq. (34)), relative jammer gain $E$ (`strategicJammerGain`, `strategicJammerGain_pos_of_lt_threshold`, `strategicJammerGain_pos_of_le_threshold`, Eq. (37)), and concrete narrowband IoT parameter instantiation (`iot_benchmark_instantiation`).
 
 ## Scope Notes
 

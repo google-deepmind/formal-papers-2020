@@ -1,20 +1,22 @@
 # Wilker and Huygens Type Inequalities for Mixed Trigonometric-Hyperbolic Functions
 
-Lean 4 formalization of `arXiv:2009.10527v1`, proved completely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) inside `namespace Papers.arxiv_2009_10527`.
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of `arXiv:2009.10527v2`, proved completely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) inside `namespace Papers.arxiv_2009_10527`.
 
 ## Source & Attribution
 
 - **Title**: *Wilker and Huygens type inequalities for mixed trigonometric-hyperbolic functions*
 - **Author(s)**: Yogesh J. Bagul, Ramkrishna M. Dhaigude, Barkat A. Bhayo, Vinay M. Raut
 - **Copyright**: Copyright © 2020 Yogesh J. Bagul, Ramkrishna M. Dhaigude, Barkat A. Bhayo, Vinay M. Raut (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2009.10527 (`arXiv:2009.10527v1`); DOI: https://doi.org/10.32513/tmj/19322008134; *Tbilisi Math. J.*, 14(2), (2021), 207–220
+- **Source**: https://arxiv.org/abs/2009.10527 (`arXiv:2009.10527v2`); DOI: https://doi.org/10.32513/tmj/19322008134; *Tbilisi Math. J.*, 14(2), (2021), 207–220
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope & Overview
 
-This formalization covers all compiled mathematical definitions, series expansions, preliminary lemmas, main theorems, remarks, and corollaries in `Wilker_Huygens-30092020.tex` (`arXiv:2009.10527v1`):
+This formalization covers all compiled mathematical definitions, series expansions, preliminary lemmas, main theorems, remarks, and corollaries in `Wilker_Huygens-30092020.tex` (`arXiv:2009.10527v2`):
 
 - **Section 1 & Section 3 (Main Wilker-Type Results)**: Theorems 1 and 2, the arbitrary odd-order partial-sum truncation remark after Theorem 1 (and its $n = 1$ specialization), the factored remark after Theorem 2, and Corollaries 1 and 2.
 - **Section 1 & Section 3 (Main Huygens-Type Results)**: Theorems 3 and 4, the arbitrary even-order partial-sum truncation remark after Theorem 4, and the concluding upper bounds for $\sin x / x$ and $\sinh x / x$.

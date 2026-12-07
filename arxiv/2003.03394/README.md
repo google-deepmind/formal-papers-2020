@@ -1,18 +1,20 @@
-# Image Encryption Using Elliptic Curves and Rossby/Drift Wave Triads (`arXiv:2003.03394v1`)
+# Image Encryption Using Elliptic Curves and Rossby/Drift Wave Triads (`arXiv:2003.03394v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of the mathematical foundations, algorithms, lemmas, worked example, and
 security-metric properties of *Image Encryption Using Elliptic Curves and Rossby/Drift Wave Triads*
-by Ikram Ullah, Umar Hayat, and Miguel D. Bustamante (`arXiv:2003.03394v1`; *Entropy* **2020**,
+by Ikram Ullah, Umar Hayat, and Miguel D. Bustamante (`arXiv:2003.03394v2`; *Entropy* **2020**,
 *22*, 454).
 
 ## Formalization Notes
 
 Source paper: Ikram Ullah, Umar Hayat, and Miguel D. Bustamante, *Image Encryption Using Elliptic
-Curves and Rossby/Drift Wave Triads*, `arXiv:2003.03394v1` (*Entropy* **2020**, *22*, 454; DOI:
+Curves and Rossby/Drift Wave Triads*, `arXiv:2003.03394v2` (*Entropy* **2020**, *22*, 454; DOI:
 `10.3390/e22040454`).
 
 All notes below refer to the compiled LaTeX file `entropy-750414-english.tex` of
-`arXiv:2003.03394v1`. Each discrepancy is accompanied by a compiling counterexample on canonical
+`arXiv:2003.03394v2`. Each discrepancy is accompanied by a compiling counterexample on canonical
 carriers alongside the amended statement proved under standard Lean axioms.
 
 ---
@@ -166,7 +168,7 @@ carriers alongside the amended statement proved under standard Lean axioms.
 - **Title**: *Image Encryption Using Elliptic Curves and Rossby/Drift Wave Triads*
 - **Author(s)**: Ikram Ullah, Umar Hayat, Miguel D. Bustamante
 - **Copyright**: Copyright © 2020 Ikram Ullah, Umar Hayat, Miguel D. Bustamante
-- **Source**: https://arxiv.org/abs/2003.03394 (`arXiv:2003.03394v1`); DOI:
+- **Source**: https://arxiv.org/abs/2003.03394 (`arXiv:2003.03394v2`); DOI:
   https://doi.org/10.3390/e22040454; *Entropy* **2020**, *22*, 454
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0)
   (https://creativecommons.org/licenses/by/4.0/, legal code:
@@ -238,4 +240,4 @@ megatheorems or conditional conjecture hypotheses.
   key space.
 - `## Formalization Notes`: Collegial notes and compiling Lean counterexamples/repairs
   for minor sign, typesetting, affine-vs.-projective, and pseudocode loop-termination discrepancies
-  in `arXiv:2003.03394v1`.
+  in `arXiv:2003.03394v2`.

@@ -2,12 +2,12 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zichang He, Bo Zhao, Zheng Zhang, "Active
-   Sampling for Accelerated MRI with Low-Rank Tensors", arXiv:2012.12496 (v1),
-   https://arxiv.org/abs/2012.12496. Original paper copyright (c) 2020 the author(s), licensed
-   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
-   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
-   statements and proofs translated and formalized in Lean 4; no endorsement by the original
-   authors is implied. See README.md.
+   Sampling for Accelerated MRI with Low-Rank Tensors", arXiv:2012.12496 (v2, updated
+   2021-05-22), https://arxiv.org/abs/2012.12496. Original paper copyright (c) 2020 the author(s),
+   licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
+   warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
+   mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
+   original authors is implied. See README.md.
 -/
 
 public import PaperLib.LinearAlgebra.TensorProduct.OverlappedTraceNorm
@@ -16,7 +16,8 @@ public import PaperLib.LinearAlgebra.TensorProduct.OverlappedTraceNorm
 # Tensor-Format MRI Reconstruction and Overlapped Nuclear Norm Splitting
 
 Formalizes Section II (`preliminary.tex`) of Zichang He, Bo Zhao,
-and Zheng Zhang, *Active Sampling for Accelerated MRI with Low-Rank Tensors* (`arXiv:2012.12496v1`):
+and Zheng Zhang, *Active Sampling for Accelerated MRI with Low-Rank Tensors*
+(`arXiv:2012.12496v2`):
 
 1. **Multilinear notation (`preliminary.tex:4-13`)**: real `d`-way tensors
    `CoordTensor n := ((j : Fin d) → Fin (n j)) → ℝ`, Frobenius norm `tensorFrobeniusNorm`, mode-`k`
@@ -62,13 +63,15 @@ and Zheng Zhang, *Active Sampling for Accelerated MRI with Low-Rank Tensors* (`a
 
 ## Source correspondence
 
-- `preliminary.tex`, Section `\label{sec:preliminaries}`,
-  Eq. (1), Eq. (2), and Figure 1
-  (`\label{fig:whole_framework}`, `Figure/framework.png`).
+- `preliminary.tex`, Section 2 ("Background"),
+  Eq. (1), Eq. (2), and Fig. 1 (`Figure/framework.png`).
 
 ## Formalization Notes
 
-None.
+- In `v2` (`preliminary.tex:23-57`), Eqs. (1)–(2) are written in unweighted form (`α_n = 1`);
+  `overlappedTensorNuclearNorm` and `splitTensorCompletionObj` parameterize the mode weights by an
+  arbitrary positive vector `α : Fin d → ℝ` (specializing to `α = fun _ ↦ 1` as well as the
+  commented-out simplex-weighted formulation at `preliminary.tex:26`).
 -/
 
 public section
@@ -310,8 +313,9 @@ theorem activeFrameworkStep_estimate {d : ℕ} {n : Fin d → ℕ} (s : ActiveFr
 /-- The observation set grows monotonically across every active sampling iteration. -/
 theorem obsMask_subset_activeFrameworkStep {d : ℕ} {n : Fin d → ℕ} (s : ActiveFrameworkState n)
     (newSamples : Finset ((j : Fin d) → Fin (n j))) (nextEstimate : CoordTensor n) :
-    s.obsMask ⊆ (activeFrameworkStep s newSamples nextEstimate).obsMask :=
-  Finset.subset_union_left
+    s.obsMask ⊆ (activeFrameworkStep s newSamples nextEstimate).obsMask := by
+  rw [activeFrameworkStep_obsMask]
+  exact (Finset.subset_union_left : s.obsMask ⊆ s.obsMask ∪ newSamples)
 
 /-- Number of unobserved $k$-space entries remaining in `s`. -/
 def unobservedCard {d : ℕ} {n : Fin d → ℕ} (s : ActiveFrameworkState n) : ℕ :=

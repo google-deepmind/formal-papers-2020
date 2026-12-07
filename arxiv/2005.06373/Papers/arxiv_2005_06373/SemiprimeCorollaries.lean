@@ -2,11 +2,10 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joseph Keller, Andrew Misseldine, Max
-   Sullivan, "Counting Schur Rings over Cyclic Groups of Semi-prime Order", arXiv:2005.06373,
-   https://arxiv.org/abs/2005.06373, DOI: https://doi.org/10.65908/gja.2026.8416.1028. Original
-   paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
-   (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
-   https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
+   Sullivan, "Counting Schur Rings over Cyclic Groups of Semiprime Order", arXiv:2005.06373v2,
+   https://arxiv.org/abs/2005.06373. Original paper copyright (c) 2020 the author(s), licensed
+   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
+   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
@@ -30,11 +29,11 @@ import Papers.arxiv_2005_06373.SubgroupCounting
 import Papers.arxiv_2005_06373.ZMod15Bound
 
 /-!
-# Semiprime Corollaries, Safe Primes, and Table 1.1 for `arXiv:2005.06373`
+# Semiprime Corollaries, Safe Primes, and Table 1.1 for `arXiv:2005.06373v2`
 
 This module formalizes the Section 1 corollaries of Theorem 1.1, the safe-prime specializations,
 and all 30 entries of Table 1.1 from Keller, Misseldine, and Sullivan, *Counting Schur Rings over
-Cyclic Groups of Semi-prime Order* (`arXiv:2005.06373`). The positive `schurRingCount` formulas are
+Cyclic Groups of Semiprime Order* (`arXiv:2005.06373v2`). The positive `schurRingCount` formulas are
 derived from Theorem 1.1 (`Papers.arxiv_2005_06373.Semiprime`) via the Leung--Man--Hendrickson
 cyclic classification theorem (proved in `PaperLib` under standard Lean axioms); both errata
 counterexamples (`cor_main_two_pow_j_counterexample` and `cor_five_mul_prime_two_counterexample`)
@@ -61,7 +60,7 @@ are proved directly without invoking the cyclic classification theorem.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2005.06373`):
+* `main.tex` (`arXiv:2005.06373v2`):
   - Section 1, Corollary 1.2, Corollary 1.3,
     Corollary 1.4, Corollary 1.5, safe-prime prose and
     footnote 2, and Table 1.1.

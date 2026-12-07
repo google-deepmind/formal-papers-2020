@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tobias Friedrich, Andreas Göbel, Martin S.
    Krejca, Marcus Pappik, "Polymer Dynamics via Cliques: New Conditions for Approximations",
-   arXiv:2007.08293, https://arxiv.org/abs/2007.08293, DOI:
+   arXiv:2007.08293v4, https://arxiv.org/abs/2007.08293, DOI:
    https://doi.org/10.1016/j.tcs.2022.11.035. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -25,24 +25,24 @@ import Papers.arxiv_2007_08293.Truncation
 /-!
 # Gibbs Sampling and Clique Self-Reducibility Identities
 
-Formalization of `thm:sampling` (`introduction.tex:143-157`, `appendix.tex:517-546`) and the
-clique-based self-reducibility identities (`algorithmic.tex:121-158`) of *Polymer Dynamics via
-Cliques: New Conditions for Approximations* (`arXiv:2007.08293`), proved under standard Lean
-axioms.
+Formalization of Theorem 2 (`content/introduction.tex:143-157`, `content/appendix.tex:517-546`)
+and the clique-based self-reducibility identities (`content/algorithmic.tex:121-158`) of *Polymer
+Dynamics via Cliques: New Conditions for Approximations* (`arXiv:2007.08293v4`), proved under
+standard Lean axioms.
 
 ## Main declarations
 
-- Gibbs sampling (`thm:sampling`): `cliqueAlgStep`, `cliqueDynamicsStepCount`,
+- Gibbs sampling (Theorem 2): `cliqueAlgStep`, `cliqueDynamicsStepCount`,
   `cliqueDynamicsAlg`, `measurable_cliqueDynamicsAlg_out`, `cliqueDynamicsAlg_map_eq`,
   `aemeasurable_cliqueDynamicsAlg_out`, `sampling_from_gibbs_explicit`, `gibbsSamplerAlg`,
   `sampling_from_gibbs`.
-- Self-reducibility identities (`algorithmic.tex:121-158`): `selfReducibility_prod_eq`,
+- Self-reducibility identities (`content/algorithmic.tex:121-158`): `selfReducibility_prod_eq`,
   `selfReducibilityRatio_bounds`, `measureReal_restricted_prefix_eq`, `prefixIndicator`,
   `hatSigma`, `approxPartitionEstimator`.
 
 ## Source correspondence
 
-- `content/introduction.tex`: lines 143–157 (`thm:sampling`).
+- `content/introduction.tex`: lines 143–157 (Theorem 2).
 - `content/algorithmic.tex`: lines 121–158.
 - `content/appendix.tex`: lines 517–546.
 
@@ -161,7 +161,7 @@ private lemma ae_all_lt_iff {Ω : Type*} [MeasurableSpace Ω] {n : ℕ} {μ : Me
 
 end Helpers
 
-/-! ### 1. Sampling from the Gibbs Distribution (`thm:sampling`) -/
+/-! ### 1. Sampling from the Gibbs Distribution (Theorem 2) -/
 
 section GibbsSampling
 
@@ -268,6 +268,7 @@ theorem measurable_cliqueDynamicsAlg_out (P : PolymerModel C) {m : ℕ} (Λ : Cl
     (steps : {ε : ℝ // 0 < ε ∧ ε ≤ 1} → ℕ) (stepTime : ℕ)
     (ε : {ε : ℝ // 0 < ε ∧ ε ≤ 1}) :
     Measurable ((cliqueDynamicsAlg P Λ ops innerSampler steps stepTime).out ε) := by
+  let _ := ops.stepMeasure
   refine (measurable_pi_apply (steps ε)).comp ?_
   exact measurable_randomizedChain measurable_const
     (measurable_uncurry_cliqueAlgStep P Λ hdraw hinner)
@@ -590,7 +591,7 @@ lemma cliqueDynamicsStepCount_le_poly (pz pf : Polynomial ℕ) :
     Polynomial.eval_X, Polynomial.eval_add]
   gcongr
 
-/-- Parameterized Gibbs sampling theorem (`thm:sampling`): any `steps : {ε // 0 < ε ≤ 1} → ℕ`
+/-- Parameterized Gibbs sampling theorem (Theorem 2): any `steps : {ε // 0 < ε ≤ 1} → ℕ`
 above `cliqueDynamicsStepCount` produces an `ε`-approximate sample of `gibbsMeasure P` in time
 `steps ε * stepTime`. -/
 theorem sampling_from_gibbs_explicit (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
@@ -614,7 +615,7 @@ theorem sampling_from_gibbs_explicit (P : PolymerModel C) {m : ℕ} (Λ : Clique
     (markov_chain_mixing_isEpsApproxDist P Λ hf (Real.exp_pos (-(A : ℝ))) hf_bnd ε.2
       ((cliqueDynamicsStepCount_ge_mixing_bound P Λ hz ε.2).trans (hsteps ε)) ∅)
 
-/-- Canonical Gibbs sampling algorithm (`thm:sampling`) running `kernelMixingTime` steps of
+/-- Canonical Gibbs sampling algorithm (Theorem 2) running `kernelMixingTime` steps of
 polymer clique dynamics from `∅`. -/
 noncomputable def gibbsSamplerAlg (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
     {ΩStep : Type*} [MeasurableSpace ΩStep] (ops : PolymerOracleAlg P Λ ΩStep)
@@ -629,7 +630,10 @@ lemma gibbsSamplerAlg_def (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
     (innerSampler : ∀ i : Fin m, ΩStep → RestrictedFamily P (Λ.clique i)) (stepTime : ℕ) :
     gibbsSamplerAlg P Λ ops innerSampler stepTime =
       cliqueDynamicsAlg P Λ ops innerSampler
-        (fun ε ↦ kernelMixingTime (cliqueDynamicsKernel P Λ) (gibbsMeasure P) ε.1) stepTime := by
+        (fun ε ↦ kernelMixingTime (cliqueDynamicsKernel P Λ) (gibbsMeasure P) ε.1)
+          stepTime := by
+  let _ := P.graph
+  let _ := ops.stepMeasure
   rfl
 
 @[simp]
@@ -650,11 +654,11 @@ lemma gibbsSamplerAlg_time (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
     (gibbsSamplerAlg P Λ ops innerSampler stepTime).time ε ω =
       kernelMixingTime (cliqueDynamicsKernel P Λ) (gibbsMeasure P) ε.1 * stepTime := by rfl
 
-/-- Uniform approximate Gibbs sampling theorem (`thm:sampling`, `introduction.tex:143-157`,
-`appendix.tex:517-546`): given polynomial bounds `pf, pz, pi, po`, there exists a single polynomial
-`q` such that for every polymer model `P`, clique cover `Λ`, bounded `SatisfiesPMC` potential `f`,
-oracle `ops`, and exact clique sampler `innerSampler` meeting those bounds, `gibbsSamplerAlg`
-produces an `ε`-approximate sample of `gibbsMeasure P` in time at most
+/-- Uniform approximate Gibbs sampling theorem (Theorem 2, `content/introduction.tex:143-157`,
+`content/appendix.tex:517-546`): given polynomial bounds `pf, pz, pi, po`, there exists a single
+polynomial `q` such that for every polymer model `P`, clique cover `Λ`, bounded `SatisfiesPMC`
+potential `f`, oracle `ops`, and exact clique sampler `innerSampler` meeting those bounds,
+`gibbsSamplerAlg` produces an `ε`-approximate sample of `gibbsMeasure P` in time at most
 `q.eval (m * ⌈1 / ε⌉)`. -/
 theorem sampling_from_gibbs (pf pz pi po : Polynomial ℕ) :
     ∃ q : Polynomial ℕ, ∀ {C : Type*} (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
@@ -770,8 +774,8 @@ theorem selfReducibilityRatio_bounds (P : PolymerModel C) {m : ℕ} (Λ : Clique
   rw [div_le_div_iff₀ hzM hZ1, one_mul]
   exact hunion
 
-/-- Expectation identity (`eq:expectationOfIndicatorFunctionForApproximation`,
-`algorithmic.tex:137-144`): the restricted Gibbs probability of landing in the previous prefix
+/-- Expectation identity (Eq. (6), `content/algorithmic.tex:137-144`):
+the restricted Gibbs probability of landing in the previous prefix
 `K_{i}` equals `selfReducibilityRatio P Λ i`. -/
 theorem measureReal_restricted_prefix_eq (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
     (i : Fin m) :
@@ -886,7 +890,7 @@ lemma hatSigma_def (P : PolymerModel C) {m s : ℕ} (Λ : CliqueCover P m) {Ω :
     hatSigma P Λ X i ω = (s : ℝ)⁻¹ * ∑ j : Fin s, prefixIndicator P Λ i (X i j ω) := by rfl
 
 /-- Self-reducibility partition function estimator `(∏ i : Fin m, hatSigma i)⁻¹`
-(`algo:appx_prt`, `algorithmic.tex:151-158`). -/
+(Algorithm 1, `content/algorithmic.tex:151-158`). -/
 noncomputable def approxPartitionEstimator (P : PolymerModel C) {m s : ℕ} (Λ : CliqueCover P m)
     {Ω : Type*}
     (X : ∀ i : Fin m, Fin s → Ω → RestrictedFamily P (selfReducibilityPrefix Λ (i.1 + 1)))

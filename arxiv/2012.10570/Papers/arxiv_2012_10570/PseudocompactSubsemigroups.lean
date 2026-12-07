@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Julio César Hernández Arzusa,
-   "Pseudocompact and precompact subsemigroups of topological groups", arXiv:2012.10570v1,
+   "Pseudocompact and precompact subsemigroups of topological groups", arXiv:2012.10570v2,
    https://arxiv.org/abs/2012.10570 (2020-12-18).
    Original paper copyright (c) 2020 Julio César Hernández Arzusa, licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -21,7 +21,7 @@ import Mathlib.Topology.Algebra.FilterBasis
 
 This module formalizes the pseudocompactness results and Rothman's embedding application from
 Section 2 of Julio César Hernández Arzusa,
-*Pseudocompact and precompact subsemigroups of topological groups* (`arXiv:2012.10570v1`).
+*Pseudocompact and precompact subsemigroups of topological groups* (`arXiv:2012.10570v2`).
 
 ## Main declarations
 
@@ -47,7 +47,7 @@ Section 2 of Julio César Hernández Arzusa,
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2012.10570v1`), Section 2:
+Corresponds to `main.tex` (`arXiv:2012.10570v2`), Section 2:
 - Theorem 2.5 (lines 109–113)
 - Proposition 2.6 (lines 116–121)
 - Theorem 2.7 (lines 125–130)

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 David Hruška, "A note on directional Lipschitz continuity in the Euclidean plane",
-arXiv:2012.00162 (v1), https://arxiv.org/abs/2012.00162 (Real Anal. Exchange 46(2): 441-450, 2021,
+arXiv:2012.00162 (v2), https://arxiv.org/abs/2012.00162 (Real Anal. Exchange 46(2): 441-450, 2021,
 DOI 10.14321/realanalexch.46.2.0441). Original paper copyright (c) 2020 the author, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -19,7 +19,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 # Subtended-Angle Bound and Borel--Cantelli Lemma for Planar Discs
 
 This module formalizes the subtended-angle bound and Borel--Cantelli lemma from
-Hruška's note (`arXiv:2012.00162v1`):
+Hruška's note (`arXiv:2012.00162v2`):
 1. **Subtended angle of a planar disc** (`Papers.arxiv_2012_00162.subtendedDirections`,
    `Papers.arxiv_2012_00162.subtendedAngle`, `Papers.arxiv_2012_00162.subtendedAngle_lt_pi_mul_div`,
    `Papers.arxiv_2012_00162.hausdorffMeasure_one_subtendedDirections_le`): for an open disc
@@ -45,7 +45,7 @@ Hruška's note (`arXiv:2012.00162v1`):
 
 ## Source correspondence
 
-- Source file: `main.tex` (`arXiv:2012.00162v1`):
+- Source file: `main.tex` (`arXiv:2012.00162v2`):
   - Proposition `\label{uhel_kruhu}`: `Papers.arxiv_2012_00162.subtendedAngle_lt_pi_mul_div`.
   - Proposition `\label{bc}`: `Papers.arxiv_2012_00162.measure_limsup_atTop_eq_zero_of_tsum_lt_top`.
 -/

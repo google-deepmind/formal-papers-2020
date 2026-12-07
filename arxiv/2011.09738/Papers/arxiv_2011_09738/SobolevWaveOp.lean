@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Dirk Hennig, "Localised time-periodic
    solutions of discrete nonlinear Klein-Gordon systems with convex on-site potentials",
-   arXiv:2011.09738 (v1), https://arxiv.org/abs/2011.09738v1. Original paper copyright (c) 2020
+   arXiv:2011.09738 (v2), https://arxiv.org/abs/2011.09738v2. Original paper copyright (c) 2020
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -22,7 +22,7 @@ embedding `‖q‖_{X^0}^2 ≤ ‖q‖_{X^2}^2`, the linear discrete Klein-Gordo
 `M : X^2 →L[ℝ] X^0` (`linearWaveOp`, `main.tex:212-215`), and its bounded two-sided inverse
 `M^{-1} : X^0 →L[ℝ] X^2` (`linearWaveOpInv`) with operator norm bound `eq:boundL`
 (`main.tex:233-257`) from Dirk Hennig, *Localised time-periodic solutions of discrete nonlinear
-Klein-Gordon systems with convex on-site potentials* (`arXiv:2011.09738v1`).
+Klein-Gordon systems with convex on-site potentials* (`arXiv:2011.09738v2`).
 
 All declarations live strictly inside `namespace Papers.arxiv_2011_09738`.
 -/

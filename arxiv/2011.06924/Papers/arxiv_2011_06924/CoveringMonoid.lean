@@ -62,13 +62,13 @@ open InverseSemigroup
 
 universe u
 
-@[expose] public section
+public section
 
 section CoveringMonoid
 
 /-- The $F$-inverse cover carrier $\mathfrak{C}(G, \mu, U) = \{(u, x) \in U \times G \mid
 u \le \mu(x)\}$ associated with a fuzzy subgroup $F = (G, \mu, U)$. -/
-def CoveringInverseMonoid (F : FuzzySubgroupObj.{u}) : Type u :=
+@[expose] def CoveringInverseMonoid (F : FuzzySubgroupObj.{u}) : Type u :=
   PetrichCover F.μ
 
 /-- Definitional equality between `CoveringInverseMonoid F` and `PetrichCover F.μ`. -/
@@ -115,7 +115,7 @@ lemma covering_star_snd {F : FuzzySubgroupObj.{u}} (a : CoveringInverseMonoid F)
     (star a).snd = a.snd⁻¹ := rfl
 
 /-- The idempotent $(u, 1) \in \mathfrak{C}(G, \mu, U)$ associated with $u \in U$. -/
-def coveringIdem (F : FuzzySubgroupObj.{u}) (u : F.U) : CoveringInverseMonoid F where
+@[expose] def coveringIdem (F : FuzzySubgroupObj.{u}) (u : F.U) : CoveringInverseMonoid F where
   fst := u
   snd := 1
   le_map := F.naturalLE_val_iff.mpr (F.le_μ_one u)
@@ -136,7 +136,7 @@ theorem coveringIdem_mem_idempotents (F : FuzzySubgroupObj.{u}) (u : F.U) :
   PetrichCover.ext (min_self u) (mul_one (1 : F.G))
 
 /-- The $\sigma$-class maximum element $(\mu(x), x) \in \mathfrak{C}(G, \mu, U)$ for $x \in G$. -/
-def coveringTop (F : FuzzySubgroupObj.{u}) (x : F.G) : CoveringInverseMonoid F where
+@[expose] def coveringTop (F : FuzzySubgroupObj.{u}) (x : F.G) : CoveringInverseMonoid F where
   fst := F.μ x
   snd := x
   le_map := NaturalLE.refl (F.μ x)
@@ -183,7 +183,7 @@ theorem sigmaMax_covering_eq (F : FuzzySubgroupObj.{u}) (p : CoveringInverseMono
   PetrichCover.sigmaMax_eq F.isDualPremorphism_μ p
 
 /-- First-coordinate projection $\varphi : \mathfrak{C}(G, \mu, U) \to^* U$, $(u, x) \mapsto u$. -/
-def coveringProj (F : FuzzySubgroupObj.{u}) : CoveringInverseMonoid F →* F.U :=
+@[expose] def coveringProj (F : FuzzySubgroupObj.{u}) : CoveringInverseMonoid F →* F.U :=
   PetrichCover.projHom F.isDualPremorphism_μ F.covering_μ
 
 /-- Evaluation of `coveringProj F`. -/
@@ -193,7 +193,7 @@ lemma coveringProj_apply (F : FuzzySubgroupObj.{u}) (p : CoveringInverseMonoid F
 
 /-- The $F$-inverse cover object $(\mathfrak{C}(G, \mu, U), U, \varphi) \in
 \mathfrak{F}\mathfrak{C}$ associated with $F = (G, \mu, U)$. -/
-def coveringCoverObj (F : FuzzySubgroupObj.{u}) : FInverseCoverObj.{u, 0} where
+@[expose] def coveringCoverObj (F : FuzzySubgroupObj.{u}) : FInverseCoverObj.{u, 0} where
   T := CoveringInverseMonoid F
   isFInverse := isFInverse_covering F
   M := F.U
@@ -242,7 +242,7 @@ theorem greenH_coveringIdem_iff (F : FuzzySubgroupObj.{u}) (u : F.U)
 
 /-- The *level subgroup* $\mu_u = \{h \in G \mid u \le \mu(h)\} \le G$ associated with
 $u \in U$ (Das 1981, Theorem 2.1). -/
-def levelSubgroup (F : FuzzySubgroupObj.{u}) (u : F.U) : Subgroup F.G where
+@[expose] def levelSubgroup (F : FuzzySubgroupObj.{u}) (u : F.U) : Subgroup F.G where
   carrier := {h : F.G | u ≤ F.μ h}
   mul_mem' {a b} ha hb := (le_min ha hb).trans (F.mul_ge_min a b)
   one_mem' := F.le_μ_one u
@@ -253,10 +253,10 @@ def levelSubgroup (F : FuzzySubgroupObj.{u}) (u : F.U) : Subgroup F.G where
 /-- Membership criterion for `levelSubgroup F u`. -/
 @[simp, grind =]
 lemma mem_levelSubgroup_iff (F : FuzzySubgroupObj.{u}) (u : F.U) (h : F.G) :
-    h ∈ levelSubgroup F u ↔ u ≤ F.μ h := Iff.rfl
+    h ∈ levelSubgroup F u ↔ u ≤ F.μ h := by rfl
 
 /-- The idempotent $(u, 1)$ bundled in `Semigroup.IdempotentPoset (CoveringInverseMonoid F)`. -/
-def coveringIdemPoset (F : FuzzySubgroupObj.{u}) (u : F.U) :
+@[expose] def coveringIdemPoset (F : FuzzySubgroupObj.{u}) (u : F.U) :
     Semigroup.IdempotentPoset (CoveringInverseMonoid F) :=
   ⟨coveringIdem F u, coveringIdem_mem_idempotents F u⟩
 
@@ -265,12 +265,12 @@ theorem maximalSubgroup_coe_fst (F : FuzzySubgroupObj.{u}) (u : F.U)
     (x : MaximalSubgroup (coveringIdemPoset F u)) :
     (x : CoveringInverseMonoid F).fst = u := by
   have h := congrArg PetrichCover.fst (MaximalSubgroup.mul_star_coe x)
-  simpa only [covering_mul_fst, covering_star_fst, min_self,
-    coveringIdemPoset, coveringIdem_fst] using h
+  simpa only [covering_mul_fst (F := F), covering_star_fst (F := F), min_self,
+    coveringIdemPoset, coveringIdem_fst F u] using h
 
 /-- Group isomorphism $(u, h) \mapsto h$ between the $\mathcal{H}$-class $H_{(u, 1)}$
 (`MaximalSubgroup`) in $\mathfrak{C}(G, \mu, U)$ and the level subgroup $\mu_u \le G$. -/
-def maximalSubgroupMulEquivLevelSubgroup (F : FuzzySubgroupObj.{u}) (u : F.U) :
+@[expose] def maximalSubgroupMulEquivLevelSubgroup (F : FuzzySubgroupObj.{u}) (u : F.U) :
     MaximalSubgroup (coveringIdemPoset F u) ≃* levelSubgroup F u where
   toFun x :=
     ⟨(x : CoveringInverseMonoid F).snd, by

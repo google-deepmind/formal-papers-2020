@@ -1,5 +1,7 @@
 # Learning Recurrent Neural Net Models of Nonlinear Systems (`arXiv:2011.09573v4`)
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the sound definitions, examples, and technical lemmas of Joshua Hanson,
 Maxim Raginsky, and Eduardo Sontag, *Learning Recurrent Neural Net Models of Nonlinear Systems*
 (`arXiv:2011.09573v4`), together with formal disproofs of Theorem 3.1 (`thm:riskbound`),
@@ -17,8 +19,7 @@ All results in this formalization are proved under standard Lean axioms (`propex
 > on the empirical loss $g_{\Sigma,\xi}$. All sound definitions, Section 2 input/system examples,
 > Lemmas 4.1–4.4, the `v4` Taylor $k$-jet identity and grid discretization bound, a repaired
 > Theorem 3.1 risk bound with $T$ restored, joint non-vacuity witnesses, and explicit disproofs
-> of Theorems 3.1 and 3.2 are formalized below; see `## Refuted Key Results` and
-> `## Formalization Notes`.
+> of Theorems 3.1 and 3.2 are formalized below; see `## Formalization Notes`.
 
 ## Formalization Notes
 
@@ -129,6 +130,11 @@ non-vacuity witnesses below are formally verified in Lean 4 under standard Lean 
   `Papers.arxiv_2011_09573.rademacherAverage_sample_one_counterexample`, and
   `Papers.arxiv_2011_09573.lemma_Rademacher`.
 
+**Downstream claims:** `arXiv:2011.09573v4` contains no further theorems or corollaries
+depending on Theorem 3.1 (`thm:riskbound`) or Theorem 3.2 (`thm:main`), and no conditional
+`(hFalse : ...) → ...` wrappers are included; every compiled assumption, lemma, example,
+and refuted claim in the paper is formalized.
+
 ## Source & Attribution
 
 - **Title**: *Learning Recurrent Neural Net Models of Nonlinear Systems*
@@ -138,30 +144,6 @@ non-vacuity witnesses below are formally verified in Lean 4 under standard Lean 
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
-
-## Refuted Key Results
-
-All refutations below are proved under standard Lean axioms under every standing and local
-hypothesis of the paper; joint non-vacuity of the standing hypotheses is verified by
-`Papers.arxiv_2011_09573.exists_standing_assumptions_witness`. See `## Formalization Notes`
-for full mathematical details.
-
-- **Theorem 3.1 (`thm:riskbound`)** (`RNN_PAC_arxiv_corr.tex:223-231`, `arXiv:2011.09573v4`):
-  formally disproved by `Papers.arxiv_2011_09573.refute_thm_riskbound` (see `## Formalization Notes`).
-  A repaired analogue with the factor $T$ restored is proved as
-  `Papers.arxiv_2011_09573.sound_thm_riskbound`.
-- **Theorem 3.2 (`thm:main`)** (`RNN_PAC_arxiv_corr.tex:241-254`, `arXiv:2011.09573v4`):
-  formally disproved by `Papers.arxiv_2011_09573.refute_thm_main` (see `## Formalization Notes`).
-- **Proof Lipschitz bound without $T$** (`RNN_PAC_arxiv_corr.tex:451`, `arXiv:2011.09573v4`):
-  formally disproved by `Papers.arxiv_2011_09573.refute_rnn_lip_without_T`
-  (see `## Formalization Notes`).
-- **Claimed ERM loss range bound** (`RNN_PAC_arxiv_corr.tex:489-497`, `arXiv:2011.09573v4`):
-  formally disproved by `Papers.arxiv_2011_09573.refute_erm_loss_range_bound`
-  (see `## Formalization Notes`).
-**Downstream claims:** `arXiv:2011.09573v4` contains no further theorems or corollaries
-depending on Theorem 3.1 (`thm:riskbound`) or Theorem 3.2 (`thm:main`), and no conditional
-`(hFalse : ...) → ...` wrappers are included; every compiled assumption, lemma, example,
-and refuted claim in the paper is formalized.
 
 ## Module Map
 

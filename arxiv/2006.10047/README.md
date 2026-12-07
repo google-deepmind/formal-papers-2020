@@ -1,7 +1,9 @@
-# Formalization of "A bijection proof of the Capelli's identity" (`arXiv:2006.10047v1`)
+# Formalization of "A bijection proof of the Capelli's identity" (`arXiv:2006.10047v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Complete, self-contained Lean 4 formalization of *A bijection proof of the Capelli's identity* by
-Rui Xiong (`arXiv:2006.10047v1`), covering all sections (Sections 1--6), combinatorial algorithms,
+Rui Xiong (`arXiv:2006.10047v2`), covering all sections (Sections 1--6), combinatorial algorithms,
 operator identities, worked examples, concrete joint witnesses, and verified counterexamples for
 display typos in the preprint.
 
@@ -9,7 +11,7 @@ display typos in the preprint.
 
 - **Title**: A bijection proof of the Capelli's identity
 - **Author & Copyright**: Rui Xiong; original paper copyright (c) 2020 Rui Xiong
-- **Source**: `arXiv:2006.10047v1` (<https://arxiv.org/abs/2006.10047>), `math.CO` / `math.RT` (2020)
+- **Source**: `arXiv:2006.10047v2` (<https://arxiv.org/abs/2006.10047>), `math.CO` / `math.RT` (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC-BY-4.0`,
   <https://creativecommons.org/licenses/by/4.0/>; legal code:
   <https://creativecommons.org/licenses/by/4.0/legalcode>), provided without warranties (see

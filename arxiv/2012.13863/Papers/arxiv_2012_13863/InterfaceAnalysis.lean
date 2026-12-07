@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Longfei Gao, Omar Ghattas, and David Keyes, "Nonuniform 3D finite difference elastic wave
-simulation on staggered grids", arXiv:2012.13863 (v1), https://arxiv.org/abs/2012.13863v1.
+simulation on staggered grids", arXiv:2012.13863 (v3), https://arxiv.org/abs/2012.13863v3.
 Original paper copyright (c) 2020 the authors, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 Formalization of the remaining analytical results and boundary-superscript errata in Section 2.5
 of Longfei Gao, Omar Ghattas, and David Keyes,
 *"Nonuniform 3D finite difference elastic wave simulation on staggered grids"*,
-`arXiv:2012.13863v1`, proved under standard Lean axioms.
+`arXiv:2012.13863v3`, proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -44,7 +44,7 @@ of Longfei Gao, Omar Ghattas, and David Keyes,
 
 ## Source correspondence
 
-Anchored to `main.tex` (`arXiv:2012.13863v1`), Section 2.5:
+Anchored to `main.tex` (`arXiv:2012.13863v3`), Section 2.5:
 
 * Practical 5-step columnwise implementation for
   `\eqref{3D_modified_spatial_derivative_approximations_minus_Vz}` (lines 1366–1381):

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Thomas C. Martinez, Steven J. Miller,
    Clayton Mizgerd, Chenyang Sun, "Generalizing Zeckendorf's Theorem to Homogeneous Linear
-   Recurrences, I", arXiv:2001.08455v2, https://arxiv.org/abs/2001.08455. Original paper copyright
+   Recurrences, I", arXiv:2001.08455v6, https://arxiv.org/abs/2001.08455. Original paper copyright
    (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ This module formalizes the background Positive Linear Recurrence Sequence (PLRS)
 examples, the degenerate recurrence remark, and the greedy strong-induction existence proof of
 legal decompositions for $s$-deep Zero Linear Recurrence Sequences (ZLRSes) from Thomas C.
 Martinez, Steven J. Miller, Clayton Mizgerd, and Chenyang Sun, *Generalizing Zeckendorf's Theorem
-to Homogeneous Linear Recurrences, I* (`arXiv:2001.08455v2`,
+to Homogeneous Linear Recurrences, I* (`arXiv:2001.08455v6`,
 `main.tex`), proved under standard Lean axioms.
 
 ## Main declarations
@@ -54,7 +54,7 @@ to Homogeneous Linear Recurrences, I* (`arXiv:2001.08455v2`,
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:2001.08455v2`):
+* `main.tex` (`arXiv:2001.08455v6`):
   * Section 1.1 PLRS remark (`main.tex:582-584`) — `Papers.arxiv_2001_08455.remarkPLRSRec`,
     `Papers.arxiv_2001_08455.remarkPLRS_legal`,
     `Papers.arxiv_2001_08455.remarkPLRS_illegal_rec`,

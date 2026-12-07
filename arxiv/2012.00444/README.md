@@ -1,14 +1,16 @@
-# Minimax Bounds for Estimating Multivariate Gaussian Location Mixtures (`arXiv:2012.00444v1`)
+# Minimax Bounds for Estimating Multivariate Gaussian Location Mixtures (`arXiv:2012.00444v2`)
 
-Lean 4 formalization of Arlene K. H. Kim and Adityanand Guntuboyina, *Minimax bounds for estimating multivariate Gaussian location mixtures*, pinned to [`arXiv:2012.00444v1`](https://arxiv.org/abs/2012.00444) (`main.tex`, English, 0 figures, 0 appendices).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Arlene K. H. Kim and Adityanand Guntuboyina, *Minimax bounds for estimating multivariate Gaussian location mixtures*, pinned to [`arXiv:2012.00444v2`](https://arxiv.org/abs/2012.00444) (`main.tex`, English, 0 figures, 0 appendices).
 
 ## Formalization Notes
 
-The notes below record three localized mathematical discrepancies encountered while formalizing Arlene K. H. Kim and Adityanand Guntuboyina, *Minimax bounds for estimating multivariate Gaussian location mixtures* (`main.tex`, `arXiv:2012.00444v1`). None of the formalization notes invalidate the four headline statements (`assouad`, `l2rate`, `lb_subgaussian`, `lb_pth`); each is amended in the formalization and formally illustrated under standard Lean axioms in `Papers/arxiv-2012.00444/ErrataCounterexamples.lean`.
+The notes below record three localized mathematical discrepancies encountered while formalizing Arlene K. H. Kim and Adityanand Guntuboyina, *Minimax bounds for estimating multivariate Gaussian location mixtures* (`main.tex`, `arXiv:2012.00444v2`). None of the formalization notes invalidate the four headline statements (`assouad`, `l2rate`, `lb_subgaussian`, `lb_pth`); each is amended in the formalization and formally illustrated under standard Lean axioms in `Papers/arxiv-2012.00444/ErrataCounterexamples.lean`.
 
 ### 1. Missing `(2π)^{d/2}` Normalization Factor in Convolution–Fourier Identities
 
-- **Location**: `main.tex`, `arXiv:2012.00444v1`, lines 511, 846, 860, 879, 884, 1059, 1071, and 1075.
+- **Location**: `main.tex`, `arXiv:2012.00444v2`, lines 511, 846, 860, 879, 884, 1059, 1071, and 1075.
 - **Note**: With the unitary Fourier transform normalization defined at `main.tex:495–497`,
   $$\mathcal{T}(f)(\bm t) = (2\pi)^{-d/2} \int_{\mathbb{R}^d} e^{-i \langle \bm x, \bm t\rangle} f(\bm x)\,d\bm x,$$
   Section 3.1 (`main.tex:511`) writes $\mathcal{T}(f * g)(\bm t) = \mathcal{T}(f)(\bm t)\,\mathcal{T}(g)(\bm t)$, omitting the normalization factor $(2\pi)^{d/2}$. The correct identity is $\mathcal{T}(f * g)(\bm t) = (2\pi)^{d/2}\,\mathcal{T}(f)(\bm t)\,\mathcal{T}(g)(\bm t)$ (which the authors derive directly at `main.tex:645, 652–655` when proving the upper bound of Theorem 2.1). Applying the unscaled formula at `main.tex:846` and `main.tex:1059` omits $(2\pi)^{d/2}$ in $\mathcal{T}(\Gamma_{\bm j})$ and $\mathcal{T}(\Lambda_{\bm j}/\sqrt{f_0})$, and hence omits $(2\pi)^d$ in the $L^2$ separation at `main.tex:879, 884` and in the weighted $L^2(f_0^{-1})$ separation at `main.tex:1075`.
@@ -20,7 +22,7 @@ The notes below record three localized mathematical discrepancies encountered wh
 
 ### 2. Unjustified WLOG Reduction to `p ≥ 1` for the Discrete Moment Grid
 
-- **Location**: `main.tex`, `arXiv:2012.00444v1`, line 1274 (Section 3.4, proof of Eq. (3.18)).
+- **Location**: `main.tex`, `arXiv:2012.00444v2`, line 1274 (Section 3.4, proof of Eq. (3.18)).
 - **Note**: To prove $\int \|\bm u\|^p\,dG(\bm u) \le K$ for all $p > 0$, the proof writes: *"If $p < 1$, then $\int \|u\|^p\,dG \le \int \|u\|\,dG$. Thus without loss of generality, we let $p \ge 1$."* Two issues arise here:
   1. On $\|\bm u\| \ge 1$ (`u_i \ge 1`), the pointwise inequality $\|\bm u\|^p \le \|\bm u\|$ holds for $0 < p < 1$, so knowing $\int \|\bm u\|\,dG^{(p)} \le K$ for the $p$-dependent measure $G^{(p)}$ (whose weights decay as $(\sum u_j - d + 1)^{-(p+d)}$) would yield $\int \|\bm u\|^p\,dG^{(p)} \le K$; however, substituting $p = 1$ changes the measure from $G^{(p)}$ to $G^{(1)}$.
   2. In fact, for the actual $p$-dependent measure $G^{(p)}$ when $0 < p < 1$, $\int \|\bm u\|\,dG^{(p)}$ is not uniformly bounded as $n \to \infty$ (the coordinate sum $\sum_{u_1 \in S} u_1^{1-p-1} = \sum_{u_1 \in S} u_1^{-p}$ diverges).
@@ -32,7 +34,7 @@ The notes below record three localized mathematical discrepancies encountered wh
 
 ### 3. Divergent Left Endpoint in `∫_1^{k_0} (x M log x)⁻¹ dx`
 
-- **Location**: `main.tex`, `arXiv:2012.00444v1`, line 1292 (Section 3.4, bounding $\sum_{u_1 \in S} u_1^{-1}$).
+- **Location**: `main.tex`, `arXiv:2012.00444v2`, line 1292 (Section 3.4, bounding $\sum_{u_1 \in S} u_1^{-1}$).
 - **Note**: The display at `main.tex:1292` bounds the discrete sum $\sum_{\ell=1}^{k_0-1} (1 + \ell M \log(\ell e))^{-1}$ from above by
   $$1 + (1 + M)^{-1} + \int_1^{k_0} \frac{dx}{x M \log x} \le 2 + \frac{\log\log(k_0)}{M} \le 3.$$
   Because $\log x \sim x - 1$ as $x \to 1^+$, the integrand $(x M \log x)^{-1}$ is not Lebesgue/interval integrable on $[1, k_0]$.
@@ -45,20 +47,20 @@ The notes below record three localized mathematical discrepancies encountered wh
 - **Title**: *Minimax bounds for estimating multivariate Gaussian location mixtures*
 - **Author(s)**: Arlene K. H. Kim, Adityanand Guntuboyina
 - **Copyright**: Copyright © 2020 Arlene K. H. Kim, Adityanand Guntuboyina (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.00444 (`arXiv:2012.00444v1`); arXiv math.ST (2020)
+- **Source**: https://arxiv.org/abs/2012.00444 (`arXiv:2012.00444v2`); arXiv math.ST (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-Every compiled definition, construction, intermediate lemma, and theorem in `main.tex` (`arXiv:2012.00444v1`) is formalized inside `namespace Papers.arxiv_2012_00444` on `EuclideanSpace ℝ (Fin d)` under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with no external axioms or conjecture hypotheses.
+Every compiled definition, construction, intermediate lemma, and theorem in `main.tex` (`arXiv:2012.00444v2`) is formalized inside `namespace Papers.arxiv_2012_00444` on `EuclideanSpace ℝ (Fin d)` under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with no external axioms or conjecture hypotheses.
 
 Three localized discrepancies in intermediate informal proof arguments (`main.tex:511, 846, 860, 879, 884, 1059, 1071, 1075`; `main.tex:1274`; `main.tex:1292`) are documented in `## Formalization Notes` with formal standard-Lean-axioms counterexamples in `Papers/arxiv-2012.00444/ErrataCounterexamples.lean` and sharp formal repairs in the corresponding proof modules; all four main results (`assouad`, `l2rate`, `lb_subgaussian`, `lb_pth`) hold unconditionally as stated.
 
 ## Source Correspondence
 
-| Source Reference (`main.tex`, `arXiv:2012.00444v1`) | Lean Declaration(s) in `Papers.arxiv_2012_00444` | Module |
+| Source Reference (`main.tex`, `arXiv:2012.00444v2`) | Lean Declaration(s) in `Papers.arxiv_2012_00444` | Module |
 | --- | --- | --- |
 | Eq. (1.1), `G₁(Γ)`, `G₂(p, K)`, `F_d`, `F_G` (`§1`, lines 245–319) | `mvNormalDensity`, `gaussianLocationMixturePDF`, `gaussianLocationMixtureMeasure`, `densitySampleMeasure`, `gaussianLocationMixtures`, `gaussianLocationMixturesOf`, `subGaussianMixingMeasures`, `momentMixingMeasures` | `Defs.lean` |
 | Eq. (1.2), Eq. (1.3), `R_n`, Eq. (2.2), `H_{\bm j}` (`§1–§3.1`, lines 257–319, 399–405, 515–563) | `l2SqLoss`, `hellingerSqLoss`, `l2EstimatorRisk`, `l2MinimaxRisk`, `hellingerEstimatorRisk`, `hellingerMinimaxRisk`, `sincKernel`, `mvSincKernel`, `sincKDE`, `mvHermite` | `RisksAndKernels.lean` |

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohsen Soltanifar, "A Generalization of the
-   Hausdorff Dimension Theorem for Fractals", arXiv:2007.07991v1 (submitted 2020-07-15, updated
+   Hausdorff Dimension Theorem for Fractals", arXiv:2007.07991v8 (submitted 2020-07-15, updated
    2021-06-05), https://arxiv.org/abs/2007.07991, DOI: https://doi.org/10.3390/math9131546.
    Original paper copyright (c) 2020-2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -30,7 +30,7 @@ import Mathlib.Topology.MetricSpace.Isometry
 
 Formalization of Sections 2.2, 2.3 (`Definition 2.4`–`Notation 2.6`, `Definition 2.8`), and 2.4
 of Mohsen Soltanifar, *A Generalization of the Hausdorff Dimension Theorem for Fractals*
-(`arXiv:2007.07991v1`).
+(`arXiv:2007.07991v8`).
 
 ## Main declarations
 

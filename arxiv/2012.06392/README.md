@@ -1,5 +1,7 @@
 # Hierarchical Coupled Driving-and-Charging Model of Electric Vehicles, Stations and Grid Operators
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 This section documents mathematical statements in Benoît Sohet, Yezekael Hayel, Olivier Beaude, and
@@ -20,7 +22,7 @@ and sharp amended theorems in `Papers/arxiv-2012.06392/`.
   minimizer of the printed potential `beckmannPrinted` fails to satisfy the Wardrop equilibrium
   conditions. Formalized on a concrete two-hub, single-arc `CoupledModel` in
   `Papers.arxiv_2012_06392.printed_beckmann_minimizer_not_wardrop`
-  (`Papers/arxiv-2012.06392/Counterexamples.lean`), where routing all EV demand to CSO hub $0$
+  (`Papers/arxiv_2012_06392/Counterexamples.lean`), where routing all EV demand to CSO hub $0$
   with $t_0 = 10$ globally minimizes `beckmannPrinted (1 / 10)` yet is neither a Wardrop
   equilibrium nor a minimizer of the repaired potential.
 - **Formalization**: Include the public-transport fare sum $\sum_{(s,r)} x_{s,r}\, t_{i_r}$ over
@@ -44,10 +46,10 @@ and sharp amended theorems in `Papers/arxiv-2012.06392/`.
      $L_i(\bm{x}) = L_i(\bm{y})$ for every CSO hub $i \in \mathcal{H}_{\text{cso}}$.
 - **Counterexamples**: At $\alpha = 0 \in \mathcal{A}$, $\lambda_i^0 \equiv 0$ is identically zero
   and therefore not strictly increasing (`Papers.arxiv_2012_06392.not_strictMonoOn_lmpPrice_zero`
-  in `Papers/arxiv-2012.06392/WaterFilling.lean`). Consequently, EVs face zero charging price at
+  in `Papers/arxiv_2012_06392/WaterFilling.lean`). Consequently, EVs face zero charging price at
   every CSO hub regardless of load, and equilibrium charging needs at CSO hubs are not unique:
   `Papers.arxiv_2012_06392.prop2_counterexample_at_alpha_zero`
-  (`Papers/arxiv-2012.06392/Counterexamples.lean`) exhibits a concrete two-CSO-hub `CoupledModel`
+  (`Papers/arxiv_2012_06392/Counterexamples.lean`) exhibits a concrete two-CSO-hub `CoupledModel`
   with two Wardrop equilibria at $\alpha = 0$ having distinct hub-$0$ charging needs ($1$ vs. $0$).
 - **Adjusted formulations**:
   1. `lmpPrice_monotoneOn` (monotone for all $\alpha \ge 0$), `lmpPrice_strictMonoOn` (strictly
@@ -68,7 +70,7 @@ Algorithm 1:
    a Wardrop equilibrium selector on $[0, \overline{\alpha}]$ can jump discontinuously at
    $\alpha = 0$. Formalized in
    `Papers.arxiv_2012_06392.we_selector_discontinuous_at_alpha_zero`
-   (`Papers/arxiv-2012.06392/Counterexamples.lean`), where $L_0^*(\alpha) = 1$ for every
+   (`Papers/arxiv_2012_06392/Counterexamples.lean`), where $L_0^*(\alpha) = 1$ for every
    $\alpha > 0$ while $L_0^*(0) = 0$ is realized by a Wardrop equilibrium at $\alpha = 0$.
    - **Formalization**: Restrict the CSO domain to a compact positive interval
      $[\alpha_{\min}, \overline{\alpha}]$ with $0 < \alpha_{\min} \le \overline{\alpha}$, on which
@@ -81,9 +83,9 @@ Algorithm 1:
    - \varepsilon_{\text{mid}}$, the loop body never executes and Algorithm 1 outputs the
    unoptimized initial point $(P_0, \alpha_0)$, which need not maximize $\Pi_{\text{up}}$.
    Formalized in `Papers.arxiv_2012_06392.mitsos_zero_stop_not_isBilevelEpsSol`
-   (`Papers/arxiv-2012.06392/MitsosAbstract.lean`) and on a coupled model in
+   (`Papers/arxiv_2012_06392/MitsosAbstract.lean`) and on a coupled model in
    `Papers.arxiv_2012_06392.mitsos_immediate_stop_not_sol`
-   (`Papers/arxiv-2012.06392/Counterexamples.lean`).
+   (`Papers/arxiv_2012_06392/Counterexamples.lean`).
    - **Formalization**: Require at least one relaxation step ($K \ge 1$), as established in
      `mitsos_finite_termination` and `CoupledModel.trilevel_mitsos_convergence`.
 3. **Cut-tolerance gap ($\varepsilon_{\text{mid}}/3$ vs. $\varepsilon_{\text{mid}}$, `Main.tex` lines 678–684, 719, 733–734, 763)**:
@@ -96,9 +98,9 @@ Algorithm 1:
    $K \ge 1$ can be strictly suboptimal over the full $\varepsilon_{\text{mid}}$-feasible set of
    (20), even when the algorithm does not stop at $K = 0$. Formalized abstractly in
    `Papers.arxiv_2012_06392.mitsos_pos_stop_not_isBilevelEpsSol`
-   (`Papers/arxiv-2012.06392/MitsosAbstract.lean`) and on `epsGapModel` in
+   (`Papers/arxiv_2012_06392/MitsosAbstract.lean`) and on `epsGapModel` in
    `Papers.arxiv_2012_06392.mitsos_eps_third_not_eps_sol_model`
-   (`Papers/arxiv-2012.06392/Counterexamples.lean`): on `epsGapModel` with $\alpha_{\min} = 5$,
+   (`Papers/arxiv_2012_06392/Counterexamples.lean`): on `epsGapModel` with $\alpha_{\min} = 5$,
    $\overline{\alpha} = 10$, $\varepsilon_{\text{mid}} = 3$, and $P_0 = 2$, every iterate $K \ge 1$
    attains $\Pi_{\text{up}} \le 96/7$, whereas the $3$-feasible point $(2, 7)$ attains $120/7$.
    - **Formalization**: At any stopping iteration $K \ge 1$, the output $(P_K, \alpha_K)$ is
@@ -141,12 +143,12 @@ Sohet, Hayel, Beaude, and Jeandin (`arXiv:2012.06392v2`) in Lean 4 inside
 | Module | Contents |
 |:--- |:--- |
 | `Papers/arxiv-2012.06392.lean` | Umbrella export importing all six leaf modules |
-| `Papers/arxiv-2012.06392/WaterFilling.lean` | Water-filling charging optimization (eqs. (6)–(9)), exact derivative of $G_i^*$, LMP continuity/monotonicity, strict monotonicity for $\alpha > 0$ (Lemma 1 repaired), and counterexample at $\alpha = 0$ |
-| `Papers/arxiv-2012.06392/MitsosAbstract.lean` | Abstract iterative bounding algorithm (Algorithm 1), Berge continuity of $\Pi_{\mathrm{mid}}^*$, finite termination, dominance over $(\varepsilon/3)$-feasible and exact solutions, and simulated-annealing acceptance probability (eq. (23)) |
-| `Papers/arxiv-2012.06392/Model.lean` | Multiclass coupled routing-charging-grid model (`CoupledModel`), BPR latency, feasible flow polytope, Wardrop equilibrium (Definition 1), pro-rata supply cost $C_{i,t}$ (eq. (10)), Bus Injection Model (eq. (11)), ENO objective (eq. (12)), and CSO revenue/objective (eqs. (15)–(16)) |
-| `Papers/arxiv-2012.06392/Beckmann.lean` | Variational inequality (Definition 2) and Smith equivalence, repaired and printed Beckmann potentials (eq. (13)), KKT/convexity characterization and existence of Wardrop equilibria (Proposition 1), and uniqueness of arc flows and CSO hub charging needs (Proposition 2) |
-| `Papers/arxiv-2012.06392/TrilevelConvergence.lean` | Berge continuity of equilibrium arc flows ($\alpha \ge 0$) and CSO charging needs ($\alpha > 0$), continuity of equilibrium CSO/ENO objectives, existence of $\varepsilon$-optimal bilevel solutions, and finite-step convergence of Algorithm 1 (Proposition 3 repaired) |
-| `Papers/arxiv-2012.06392/Counterexamples.lean` | Full multiclass non-vacuity witness (`nonvacuity_trilevel_witness`) and concrete `CoupledModel` counterexamples certifying the sharpness of each repair in `## Formalization Notes` |
+| `Papers/arxiv_2012_06392/WaterFilling.lean` | Water-filling charging optimization (eqs. (6)–(9)), exact derivative of $G_i^*$, LMP continuity/monotonicity, strict monotonicity for $\alpha > 0$ (Lemma 1 repaired), and counterexample at $\alpha = 0$ |
+| `Papers/arxiv_2012_06392/MitsosAbstract.lean` | Abstract iterative bounding algorithm (Algorithm 1), Berge continuity of $\Pi_{\mathrm{mid}}^*$, finite termination, dominance over $(\varepsilon/3)$-feasible and exact solutions, and simulated-annealing acceptance probability (eq. (23)) |
+| `Papers/arxiv_2012_06392/Model.lean` | Multiclass coupled routing-charging-grid model (`CoupledModel`), BPR latency, feasible flow polytope, Wardrop equilibrium (Definition 1), pro-rata supply cost $C_{i,t}$ (eq. (10)), Bus Injection Model (eq. (11)), ENO objective (eq. (12)), and CSO revenue/objective (eqs. (15)–(16)) |
+| `Papers/arxiv_2012_06392/Beckmann.lean` | Variational inequality (Definition 2) and Smith equivalence, repaired and printed Beckmann potentials (eq. (13)), KKT/convexity characterization and existence of Wardrop equilibria (Proposition 1), and uniqueness of arc flows and CSO hub charging needs (Proposition 2) |
+| `Papers/arxiv_2012_06392/TrilevelConvergence.lean` | Berge continuity of equilibrium arc flows ($\alpha \ge 0$) and CSO charging needs ($\alpha > 0$), continuity of equilibrium CSO/ENO objectives, existence of $\varepsilon$-optimal bilevel solutions, and finite-step convergence of Algorithm 1 (Proposition 3 repaired) |
+| `Papers/arxiv_2012_06392/Counterexamples.lean` | Full multiclass non-vacuity witness (`nonvacuity_trilevel_witness`) and concrete `CoupledModel` counterexamples certifying the sharpness of each repair in `## Formalization Notes` |
 
 ## Summary of Main Formalized Results
 

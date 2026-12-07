@@ -29,7 +29,7 @@ non-rectangular tables* (`arXiv:2004.09260v3`):
 1. `sweptRegion` and `circleFourierCoeff`, Fourier uniqueness on the circle, and the identity
    relating `F_0^v` to `m(k) * G_k[g](v)`.
 2. Complex Wirtinger operators `dW` (`∂`) and `dBarW` (`∂̄`), commutation on smooth functions,
-   differentiation under the integral sign, and Equation (4.6) (`circleFourierCoeff_rec`).
+   differentiation under the integral sign, and Equation (4.4) (`circleFourierCoeff_rec`).
 
 ## Main declarations
 
@@ -37,7 +37,7 @@ non-rectangular tables* (`arXiv:2004.09260v3`):
 * `Papers.arxiv_2004_09260.circleFourierCoeff`
 * `Papers.arxiv_2004_09260.dW`
 * `Papers.arxiv_2004_09260.dBarW`
-* `Papers.arxiv_2004_09260.circleFourierCoeff_rec` (Equation (4.6))
+* `Papers.arxiv_2004_09260.circleFourierCoeff_rec` (Equation (4.4))
 -/
 
 public section
@@ -291,7 +291,7 @@ theorem circleFourierCoeff_eq_zero_of_idealWobble_zero (T : RigidTable) {U : Set
     (mul_eq_zero.mp hF_int).resolve_left (neg_ne_zero.mpr hmk)
   rw [circleFourierCoeff, hint0, smul_zero]
 
-/-! ### 2. Wirtinger Operators and Recurrence (4.6) on Globally Smooth Functions -/
+/-! ### 2. Wirtinger Operators and Recurrence (4.4) on Globally Smooth Functions -/
 
 /-- Complex Wirtinger derivative `∂ f = (1/2)(∂_x f - i ∂_y f)`. -/
 @[expose]
@@ -376,19 +376,18 @@ theorem dW_dBarW_comm {f : ℂ → ℂ} (hf : ContDiff ℝ (⊤ : ℕ∞) f) (z 
   rw [dW, dBarW, hd_bar 1, hd_bar Complex.I, hd_w 1, hd_w Complex.I, hsym]
   ring
 
-theorem dBarW_conj_of_real_valued {f : ℂ → ℂ} (hreal : ∀ z, (f z).im = 0) (z : ℂ) :
+theorem dBarW_conj_of_real_valued {f : ℂ → ℂ} (hreal : ∀ z, (f z).im = 0) {z : ℂ}
+    (hdiff : DifferentiableAt ℝ f z) :
     dBarW f z = star (dW f z) := by
   have hfd_real : ∀ w : ℂ, (fderiv ℝ f z w).im = 0 := by
     intro w
-    by_cases hdiff : DifferentiableAt ℝ f z
-    · have him0 : (fun x : ℂ ↦ (f x).im) = fun _ ↦ (0 : ℝ) := funext hreal
-      have h1 : HasFDerivAt (fun x : ℂ ↦ (f x).im) (Complex.imCLM.comp (fderiv ℝ f z)) z :=
-        Complex.imCLM.hasFDerivAt.comp z hdiff.hasFDerivAt
-      have h2 := h1.fderiv
-      rw [him0, (hasFDerivAt_const (0 : ℝ) z).fderiv] at h2
-      have := congrArg (fun L : ℂ →L[ℝ] ℝ ↦ L w) h2
-      simpa using this.symm
-    · simp [fderiv_zero_of_not_differentiableAt hdiff]
+    have him0 : (fun x : ℂ ↦ (f x).im) = fun _ ↦ (0 : ℝ) := funext hreal
+    have h1 : HasFDerivAt (fun x : ℂ ↦ (f x).im) (Complex.imCLM.comp (fderiv ℝ f z)) z :=
+      Complex.imCLM.hasFDerivAt.comp z hdiff.hasFDerivAt
+    have h2 := h1.fderiv
+    rw [him0, (hasFDerivAt_const (0 : ℝ) z).fderiv] at h2
+    have := congrArg (fun L : ℂ →L[ℝ] ℝ ↦ L w) h2
+    simpa using this.symm
   have hstar_eq : ∀ c : ℂ, c.im = 0 → star c = c := fun c hc ↦ by
     apply Complex.ext <;> simp [hc]
   have hhalf : (starRingEnd ℂ) (1 / 2 : ℂ) = 1 / 2 := by
@@ -595,7 +594,7 @@ theorem contDiff_circleFourierCoeff (r : ℝ) {f : ℂ → ℂ}
   exact (hunc.parametric_integral (k := Set.Icc 0 (2 * Real.pi)) (s₀ := Set.Ioc 0 (2 * Real.pi))
     isCompact_Icc Set.Ioc_subset_Icc_self hvol_lt).const_smul (2 * Real.pi)⁻¹
 
-/-- **Equation (4.6)** (`wobbly28.tex`, line 660): for any smooth `f : ℂ → ℂ`,
+/-- **Equation (4.4)** (`wobbly28.tex`, line 660): for any smooth `f : ℂ → ℂ`,
 `k * G_k[f](v) = r * (G_{k-1}[∂ f](v) - G_{k+1}[∂̄ f](v))`. -/
 theorem circleFourierCoeff_rec (r : ℝ) {f : ℂ → ℂ} (hf : ContDiff ℝ (⊤ : ℕ∞) f)
     (k : ℤ) (v : ℂ) :

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Attila Joó, "Greedoids from flames",
-   arXiv:2008.09107 (v1), https://arxiv.org/abs/2008.09107v1. Original paper copyright (c) 2020
+   arXiv:2008.09107 (v3), https://arxiv.org/abs/2008.09107v3. Original paper copyright (c) 2020
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,7 +21,7 @@ import TauCeti.Combinatorics.Network.ShortestAugmentation
 # Fractional Flows, Max-Flow Min-Cut, and Cut Submodularity
 
 Formalization of the Section 4 flow, minimum-cut, integrality, and tight-cut foundations of
-Attila Joó's paper *Greedoids from flames* (`arXiv:2008.09107v1`):
+Attila Joó's paper *Greedoids from flames* (`arXiv:2008.09107v3`):
 * Flow-cut and flow-conservation identities (`flowAmount_eq_cutInSum_sub_cutOutSum`,
   `inSum_eq_flowAmount_of_isDirectedFlow`, `IsDirectedFlow.flowAmount_le_cutInSum`,
   `IsDirectedFlow.flowAmount_le_flowConn`, `isDirectedFlow_sum_weightedWalk`,
@@ -35,7 +35,7 @@ Attila Joó's paper *Greedoids from flames* (`arXiv:2008.09107v1`):
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2008.09107v1`), Section 4
+Corresponds to `main.tex` (`arXiv:2008.09107v3`), Section 4
 (lines 321–349 and lines 372–375).
 
 ## Formalization Notes

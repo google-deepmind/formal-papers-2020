@@ -1,19 +1,23 @@
 # Precise Estimation on the Order of Local Testability of Deterministic Finite Automaton
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Unconditional Lean 4 formalization under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`) of A. N. Trahtman, *"Precise estimation on the order of local testability of
-deterministic finite automaton"* (`arXiv:2011.06253`, LNCS 1436, 1998, pp. 198–212).
+deterministic finite automaton"* (`arXiv:2011.06253v1`, LNCS 1436, 1998, pp. 198–212).
 
-All compiled definitions, lemmas, corollaries, and theorems of `arXiv:2011.06253` are formalized
+All compiled definitions, lemmas, corollaries, and theorems of `arXiv:2011.06253v1` are formalized
 inside `namespace Papers.arxiv_2011_06253` — including an unconditional proof of Trahtman's 1983
 equational basis theorem for `k`-testable semigroups (`Identities.lean`), the polynomial-time
-algorithm of Theorem 3.12 formalized in `Turing.MultiTapeTM.ComputableInPolyTime` and
-`Cslib.Complexity.P` (`PolyTimeOrder.lean`), the exact quadratic upper bound `(n^2 - n) / 2 + 1`
-and its sharpness family for all `n ≥ 1` (`UpperBoundExample.lean`), and the binary-alphabet
-`(5n + 8)`-state family with order `Θ(N^2)` refuting the `O(N^{1.5})` conjecture
-(`BinaryExample.lean`). One minor strict-inequality phrasing in the Section 2 definition of
-`SCC`-semirestricted paths (`main.tex:240-241`) is sharpened and documented with compiling
-counterexamples in [Formalization Notes](#formalization-notes).
+algorithm of compiled Theorem 3.13 (author-numbered Theorem 3.12) formalized in
+`Turing.MultiTapeTM.ComputableInPolyTime` and `Cslib.Complexity.P` (`PolyTimeOrder.lean`), the
+exact quadratic upper bound `(n^2 - n) / 2 + 1` and its sharpness family for all `n ≥ 1`
+(`UpperBoundExample.lean`), and the binary-alphabet `(5n + 8)`-state family with order `Θ(N^2)`
+refuting the `O(N^{1.5})` conjecture (`BinaryExample.lean`). Minor formalization adjustments—the
+sharpened reachability inequalities for `SCC`-semirestricted paths (`main.tex:240-241`, witnessed
+by compiling counterexamples), the right-zero semigroup realization for `n = 2` in Theorem 6.4
+(`main.tex:927-928`), and the Section 3 compiled LaTeX counter offset (`main.tex:275-662`)—are
+documented in [Formalization Notes](#formalization-notes).
 
 ## Source & Attribution
 
@@ -27,50 +31,52 @@ counterexamples in [Formalization Notes](#formalization-notes).
 
 ## Module Structure
 
-Root export: [`Papers/arxiv_2011_06253.lean`](Papers/arxiv_2011_06253/).
+Modules directory: [`Papers/arxiv_2011_06253/`](Papers/arxiv_2011_06253/).
 
 | Module | Contents |
 | :--- | :--- |
 | `Papers.arxiv_2011_06253.Words` | Free-semigroup words, `k`-local equivalence (`LocallyEquiv`), `k`-testable languages and semigroups, semigroup powers (`InSemigroupPower`), and Trahtman's identities `SatisfiesAlpha`, `SatisfiesAlphaAll`, `SatisfiesBeta`, and `SatisfiesXYX`. |
 | `Papers.arxiv_2011_06253.Defs` | Partial DFAs (`PartialDFA`), transition semigroups (`TransitionSemigroup`), `k`-testability and exact order (`IsKTestableAutomaton`, `IsPreciselyKTestable`), reachability and `SCC`s on `Γ`, the 2-tuple graph `ΓΓ` (`TwoTupleNode`, `TwoTuplePath`), and simple, strongly simple, `SCC`-restricted, `SCC`-semirestricted, and `r`-periodic paths. |
 | `Papers.arxiv_2011_06253.Identities` | Unconditional proof of Trahtman's 1983 equational characterization of `k`-testable semigroups and reduced automata (`isKTestableSemigroup_iff_identities`, `isKTestableAutomaton_iff_identities`, `isKTestableAutomaton_iff_semigroup`). |
-| `Papers.arxiv_2011_06253.KMM` | Kim–McNaughton–McCloskey structural conditions (**Lemma 3.1**, **Lemma 3.1a**, `SatisfiesKMM`). |
-| `Papers.arxiv_2011_06253.AlphaBounds` | Lower bounds on `α_r` and `β` from `r`-periodic, `SCC`-restricted, and `SCC`-semirestricted paths (**Lemmas 3.2–3.6**). |
-| `Papers.arxiv_2011_06253.BetaBounds` | Upper bounds via simple paths, strongly connected exact characterization, KMM sufficiency converse, and the quadratic upper bound (**Lemmas 3.7–3.8**, **Corollary 3.7**, **Theorems 3.9–3.11**, **Lemma 5.1**, **Theorem 5.2**). |
+| `Papers.arxiv_2011_06253.KMM` | Kim–McNaughton–McCloskey structural conditions (**Lemma 3.1**, **Lemma 3.2** / source label `3.1a`, `SatisfiesKMM`). |
+| `Papers.arxiv_2011_06253.AlphaBounds` | Lower bounds on `α_r` and `β` from `r`-periodic, `SCC`-restricted, and `SCC`-semirestricted paths (**Lemmas 3.3–3.7** / source labels `3.2`–`3.6`). |
+| `Papers.arxiv_2011_06253.BetaBounds` | Upper bounds via simple paths, strongly connected exact characterization, KMM sufficiency converse, and the quadratic upper bound (**Lemmas 3.8–3.9** and **Corollary**, **Theorems 3.10–3.12**, **Lemma 5.1**, **Theorem 5.2**). |
 | `Papers.arxiv_2011_06253.NecessarySufficient` | Complete-DFA converse and exact necessary-and-sufficient characterization (**Lemmas 4.1–4.2**, **Theorem 4.3**). |
 | `Papers.arxiv_2011_06253.FormalizationNotes` | Public, compiling counterexamples witnessing the sharpened `SCC`-semirestricted reachability inequalities (`main.tex:240-241`). |
-| `Papers.arxiv_2011_06253.PolyTimeOrder` | Explicit Bellman–Ford longest-path algorithm (`orderOfTable`) proving **Theorem 3.12** in `Turing.MultiTapeTM.ComputableInPolyTime` and `Cslib.Complexity.P`. |
+| `Papers.arxiv_2011_06253.PolyTimeOrder` | Explicit Bellman–Ford longest-path algorithm (`orderOfTable`) proving compiled **Theorem 3.13** (author-numbered Theorem 3.12) in `Turing.MultiTapeTM.ComputableInPolyTime` and `Cslib.Complexity.P`. |
 | `Papers.arxiv_2011_06253.UpperBoundExample` | Sharpness family `upperBoundAutomaton n hn` (`n > 2`) and small cases `n = 1, 2` establishing the exact upper bound `(n^2 - n) / 2 + 1` (**Lemmas 6.1–6.2**, **Theorems 6.3–6.4**). |
 | `Papers.arxiv_2011_06253.BinaryExample` | Binary-alphabet `(5n + 8)`-state family `binaryAutomaton n` with order `Θ(N^2)`, disproving the `O(N^{1.5})` conjecture (**Lemmas 7.1–7.3**, **Theorem 7.4**). |
 
 ## Upstream Dependencies
 
 - **Mathlib**: `DFA`, `Language` (`Mathlib.Computability.DFA`), `FreeSemigroup` (`Mathlib.Algebra.Free`), `Asymptotics.IsTheta` / `Asymptotics.IsBigO` (`Mathlib.Analysis.Asymptotics.Defs`), `Real.sqrt` (`Mathlib.Analysis.Real.Sqrt`), and `Fintype` / `Finset` combinatorics.
-- **Cslib / CslibFrontier**: `Cslib.Complexity.P` (`CslibFrontier.Computability.Complexity.Classes.P`) and `Turing.MultiTapeTM.ComputableInPolyTime` (`CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Plain`) for Theorem 3.12.
+- **Cslib / CslibFrontier**: `Cslib.Complexity.P` (`CslibFrontier.Computability.Complexity.Classes.P`) and `Turing.MultiTapeTM.ComputableInPolyTime` (`CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Plain`) for compiled Theorem 3.13 (author-numbered Theorem 3.12).
 
 ## Theorem Correspondence
 
-All Lean identifiers below are in `namespace Papers.arxiv_2011_06253`.
+All Lean identifiers below are in `namespace Papers.arxiv_2011_06253`. In Section 3, both the
+compiled LaTeX counter and the author's source label are shown (see
+[Section 3 Compiled TeX Numbering](#section-3-compiled-tex-numbering-maintex275-662)).
 
 | Source item (`main.tex`) | Lean declaration(s) | Module |
 | :--- | :--- | :--- |
 | Section 2, Trahtman (1983) basis `(1)`–`(2)` (`main.tex:190-217`) | `isKTestableSemigroup_iff_identities`, `isKTestableAutomaton_iff_identities`, `isKTestableAutomaton_iff_semigroup` | `Identities` |
-| Lemma 3.1 (`main.tex:265-272`) | `lemma_3_1` | `KMM` |
-| Lemma 3.1a (`main.tex:275-285`) | `lemma_3_1a` | `KMM` |
-| Lemma 3.2 (`main.tex:288-347`) | `lemma_3_2_path`, `lemma_3_2_alpha` | `AlphaBounds` |
-| Lemma 3.3 (`main.tex:349-371`) | `lemma_3_3`, `lemma_3_3_automaton` | `AlphaBounds` |
-| Lemma 3.4 (`main.tex:373-427`) | `lemma_3_4`, `lemma_3_4_automaton` | `AlphaBounds` |
-| Lemma 3.5 (`main.tex:429-451`)\* | `lemma_3_5`, `lemma_3_5_of_satisfiesKMM` | `AlphaBounds` |
-| Lemma 3.6 (`main.tex:453-487`)\* | `lemma_3_6`, `lemma_3_6_automaton` | `AlphaBounds` |
-| Lemma 3.7 (`main.tex:489-556`) | `lemma_3_7`, `lemma_3_7_of_satisfiesKMM` | `BetaBounds` |
-| Corollary to Lemma 3.7 (`main.tex:558-566`) | `corollary_3_7`, `corollary_3_7_of_satisfiesKMM` | `BetaBounds` |
-| Lemma 3.8 (`main.tex:568-597`) | `lemma_3_8` | `BetaBounds` |
-| Theorem 3.9 (`main.tex:599-617`) | `theorem_3_9`, `theorem_3_9_of_satisfiesKMM` | `BetaBounds` |
-| Theorem 3.10 (`main.tex:619-632`)\* | `theorem_3_10` | `BetaBounds` |
-| Theorem 3.11 (`main.tex:634-642`) | `theorem_3_11` | `BetaBounds` |
-| Theorem 3.12 (`main.tex:652-657`) | `theorem_3_12`, `theorem_3_12_mem_P`, `theorem_3_12_exact_mem_P` | `PolyTimeOrder` |
+| Lemma 3.1 (`main.tex:265-273`) | `lemma_3_1` | `KMM` |
+| Lemma 3.2 (source label `3.1a`, `main.tex:275-282`) | `lemma_3_1a` | `KMM` |
+| Lemma 3.3 (source label `3.2`, `main.tex:288-347`) | `lemma_3_2_path`, `lemma_3_2_alpha` | `AlphaBounds` |
+| Lemma 3.4 (source label `3.3`, `main.tex:349-371`) | `lemma_3_3`, `lemma_3_3_automaton` | `AlphaBounds` |
+| Lemma 3.5 (source label `3.4`, `main.tex:373-427`) | `lemma_3_4`, `lemma_3_4_automaton` | `AlphaBounds` |
+| Lemma 3.6 (source label `3.5`, `main.tex:429-451`)\* | `lemma_3_5`, `lemma_3_5_of_satisfiesKMM` | `AlphaBounds` |
+| Lemma 3.7 (source label `3.6`, `main.tex:453-487`)\* | `lemma_3_6`, `lemma_3_6_automaton` | `AlphaBounds` |
+| Lemma 3.8 (source label `3.7`, `main.tex:489-556`) | `lemma_3_7`, `lemma_3_7_of_satisfiesKMM` | `BetaBounds` |
+| Corollary (`main.tex:558-566`, after Lemma 3.8 / source `3.7`) | `corollary_3_7`, `corollary_3_7_of_satisfiesKMM` | `BetaBounds` |
+| Lemma 3.9 (source label `3.8`, `main.tex:568-597`) | `lemma_3_8` | `BetaBounds` |
+| Theorem 3.10 (source label `3.9`, `main.tex:599-617`) | `theorem_3_9`, `theorem_3_9_of_satisfiesKMM` | `BetaBounds` |
+| Theorem 3.11 (source label `3.10`, `main.tex:619-632`)\* | `theorem_3_10` | `BetaBounds` |
+| Theorem 3.12 (source label `3.11`, `main.tex:634-642`) | `theorem_3_11` | `BetaBounds` |
+| Theorem 3.13 (author-numbered Theorem 3.12, `main.tex:652-662`) | `theorem_3_12`, `theorem_3_12_mem_P`, `theorem_3_12_exact_mem_P` | `PolyTimeOrder` |
 | Lemma 4.1 (`main.tex:674-736`)\* | `lemma_4_1`, `lemma_4_1_of_satisfiesKMM` | `NecessarySufficient` |
-| Lemma 4.2 (`main.tex:738-772`)\* | `lemma_4_2`, `lemma_4_2_max` | `NecessarySufficient` |
+| Lemma 4.2 (`main.tex:738-748`)\* | `lemma_4_2`, `lemma_4_2_max` | `NecessarySufficient` |
 | Theorem 4.3 (`main.tex:774-784`)\* | `theorem_4_3`, `theorem_4_3_exact` | `NecessarySufficient` |
 | Lemma 5.1 (`main.tex:788-810`) | `lemma_5_1`, `lemma_5_1_le` | `BetaBounds` |
 | Theorem 5.2 (`main.tex:812-817`) | `theorem_5_2`, `theorem_5_2_automaton` | `BetaBounds` |
@@ -87,9 +93,9 @@ All Lean identifiers below are in `namespace Papers.arxiv_2011_06253`.
 
 ## Formalization Notes
 
-### Sharpened Reachability Inequalities in `SCC`-Semirestricted Paths (`main.tex:240-241`, `arXiv:2011.06253`)
+### Sharpened Reachability Inequalities in `SCC`-Semirestricted Paths (`main.tex:240-241`, `arXiv:2011.06253v1`)
 
-In Section 2 of `arXiv:2011.06253` (`main.tex`, lines 240–241), a
+In Section 2 of `arXiv:2011.06253v1` (`main.tex`, lines 240–241), a
 path $(p_1, q_1) \to \dots \to (p_k, q_k)$ on $\Gamma\Gamma$ is called **$SCC$-semirestricted** if
 there exists a symbol $\sigma$ such that $p_k \sigma \not\succ q_k \sigma$ and $q_k \sigma \succ q_1$,
 where $\succ$ denotes strict reachability (existence of a path between distinct states,
@@ -103,8 +109,8 @@ strict reachability $\succ$ differs from reflexive-transitive reachability $\suc
    $p_k \sigma \not\succ q_k \sigma$ holds even though $p_k \sigma \succeq q_k \sigma$. On a
    complete, reduced, 2-testable 3-state DFA (`literalSemirestrictedCounterexampleA`), a
    non-trivial `SCC` of $\Gamma\Gamma$ therefore contains literal `SCC`-semirestricted paths of
-   arbitrarily large length, contradicting the literal forms of Lemmas 3.5 and 3.6. This is
-   formally witnessed under standard Lean axioms by
+   arbitrarily large length, contradicting the literal forms of compiled Lemmas 3.6 and 3.7
+   (source labels `3.5` and `3.6`). This is formally witnessed under standard Lean axioms by
    `Papers.arxiv_2011_06253.refute_literal_lemma_3_5_and_3_6`.
 2. **Self-return boundary ($q_k \sigma = q_1$):** In the proof of Lemma 4.1 (`main.tex:674-736`),
    the exit transition $\sigma$ can return directly to $q_1$ (giving $q_k \sigma = q_1$, hence
@@ -120,6 +126,30 @@ reachability $\succeq$ — i.e., requiring a symbol $\sigma$ with
 `¬ A.OptReaches (A.step Φ.finish.fst σ) (A.step Φ.finish.snd σ)` and
 `A.OptReaches (A.step Φ.finish.snd σ) (some Φ.start.snd)`
 (`PartialDFA.TwoTuplePath.IsSCCSemirestrictedPath`) — resolves both boundary cases simultaneously.
-With this definition, Lemmas 3.5, 3.6, 4.1, 4.2, and Theorems 3.10 and 4.3 all hold unconditionally,
-and on `literalSemirestrictedCounterexampleB` the unique repaired `SCC`-semirestricted path
+With this definition, compiled Lemmas 3.6, 3.7, 4.1, 4.2 and Theorems 3.11 and 4.3 (source labels
+`3.5`, `3.6`, `4.1`, `4.2`, `3.10`, `4.3`) all hold unconditionally, and on
+`literalSemirestrictedCounterexampleB` the unique repaired `SCC`-semirestricted path
 `(0, 2) --a--> (1, 2)` has length `1`, matching exact 3-testability (`1 + 2 = 3`).
+
+### Left/Right-Acting Convention for `n = 2` (Theorem 6.4, `main.tex:927-928`)
+
+In the proof of Theorem 6.4 (`main.tex:927-928`), the `n = 2` sharpness case refers to "the
+semigroup of left zeroes." Because deterministic finite automata act on states on the right
+($q \mapsto q \cdot \sigma$, so semigroup multiplication in `TransitionSemigroup` is diagrammatic
+composition `(s * t).toFun q = (s.toFun q).bind t.toFun`), constant reset maps $q \mapsto a$
+satisfy $s \cdot t = t$ and form a **right-zero** semigroup rather than a left-zero semigroup
+(whereas under left-acting function composition they form a left-zero semigroup). The Lean proof
+constructs `twoStateRightZeroAutomaton` (`UpperBoundExample.lean:492-495`), a 2-state complete,
+reduced, precisely 2-testable DFA attaining the `(2^2 - 2)/2 + 1 = 2` bound.
+
+### Section 3 Compiled TeX Numbering (`main.tex:275-662`)
+
+In Section 3 of `main.tex`, the second lemma (`main.tex:275-282`) carries the TeX source label
+`3.1a` inside math mode without modifying the shared `defn` theorem counter, and similarly the
+equation at `main.tex:502-506` carries source label `(3)` after an unlabeled equation at
+`main.tex:388-390`. When `main.tex` is compiled, Section 3 statements from `main.tex:275` onward
+therefore increment sequentially from `Lemma 3.2` through `Theorem 3.13` (plus the unnumbered
+`Corollary` at `main.tex:558-566`), and `main.tex:502-506` compiles as equation `(4)`. Lean
+declaration names (`lemma_3_1a`, `lemma_3_2_path`, …, `theorem_3_12`) follow the author's source
+labels, while the Theorem Correspondence table above lists both the compiled LaTeX counters and
+the source labels.

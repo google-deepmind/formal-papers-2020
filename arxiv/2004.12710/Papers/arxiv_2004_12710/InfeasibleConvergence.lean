@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andrei Pavlov, Iman Shames, Chris Manzie,
-   "Interior Point Differential Dynamic Programming", arXiv:2004.12710 (v1),
-   https://arxiv.org/abs/2004.12710v1. Original paper copyright (c) 2020 the author(s), licensed
+   "Interior Point Differential Dynamic Programming", arXiv:2004.12710 (v2),
+   https://arxiv.org/abs/2004.12710v2. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -19,8 +19,8 @@ import Mathlib.Topology.MetricSpace.ProperSpace
 /-!
 # Local Quadratic Convergence of Infeasible-IPDDP
 
-Formalization of Theorem 3 (`\eqref{lem1:eq}`, `\eqref{inf:taylor}`, lines 626–672 of
-`ms.tex`, `arXiv:2004.12710v1`): local quadratic convergence and
+Formalization of Theorem 3 (Eq. (20), lines 626–672 of
+`ms.tex`, `arXiv:2004.12710v2`): local quadratic convergence and
 strict contraction of `infeasForwardPass` near a dual-feasible stationary point $w^\star$
 ($F(w^\star, \mu) = 0$, $\mu > 0$) satisfying Assumption 2.
 
@@ -31,7 +31,7 @@ strict contraction of `infeasForwardPass` near a dual-feasible stationary point 
 - `Papers.arxiv_2004_12710.OptimalControlProblem.infeasible_local_quadratic_convergence_l2`
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2004_12710
 
@@ -404,7 +404,7 @@ private lemma infeas_stage_grad_taylor {d : ℕ} {gq gqS : Fin d → ℝ}
       ‖Jfᵀ *ᵥ r_v‖ := by grw [norm_add_le, norm_add_le, norm_add_le, norm_add_le, norm_add_le]
   linarith [hq.trans (by gcongr : _ ≤ Lq * e ^ 2), hc_q.trans (by gcongr : _ ≤ Lc * B * e ^ 2),
     hf_q.trans (by gcongr : _ ≤ Lf * B * e ^ 2)]
-private lemma infeas_stage_step_bounds (P : OptimalControlProblem n m l N) (μ : ℝ) (hP : P.IsC3)
+private lemma infeas_stage_step_bounds (P : OptimalControlProblem n m l N) (μ : ℝ) (hP : P.IsC2Lip)
     {wStar : InfeasTuple n m l N} (hdynStar : P.IsDynamicallyFeasible wStar.x wStar.u)
     (hF : P.infeasStationarityMap μ wStar = 0)
     {εbar B : ℝ} (hε0 : 0 < εbar) (hε1 : εbar ≤ 1) (hB0 : 0 ≤ B)
@@ -420,12 +420,22 @@ private lemma infeas_stage_step_bounds (P : OptimalControlProblem n m l N) (μ :
         (P.infeasValueModel μ w t.castSucc).2 *ᵥ dx‖ ≤ C_t * ‖w - wStar‖ ^ 2 := by
   let p₀ := (wStar.x t.castSucc, wStar.u t)
   have hp₀ : p₀ ∈ Metric.closedBall p₀ εbar := Metric.mem_closedBall_self hε0.le
-  obtain ⟨Lqx, hLqx0, hLqx⟩ := partialGradX_quad_taylor_bound hP.2.2.1 p₀ εbar
-  obtain ⟨Lqu, hLqu0, hLqu⟩ := partialGradU_quad_taylor_bound hP.2.2.1 p₀ εbar
-  obtain ⟨Lcx, hLcx0, hLcx⟩ := jacobianX_transpose_mulVec_fixed_quad_taylor_bound hP.2.1 p₀ εbar
-  obtain ⟨Lcu, hLcu0, hLcu⟩ := jacobianU_transpose_mulVec_fixed_quad_taylor_bound hP.2.1 p₀ εbar
-  obtain ⟨Lfx, hLfx0, hLfx⟩ := jacobianX_transpose_mulVec_fixed_quad_taylor_bound hP.1 p₀ εbar
-  obtain ⟨Lfu, hLfu0, hLfu⟩ := jacobianU_transpose_mulVec_fixed_quad_taylor_bound hP.1 p₀ εbar
+  obtain ⟨Lqx, hLqx0, hLqx⟩ :=
+    partialGradX_quad_taylor_bound_of_locallyLipschitz hP.isC2.2.2.1 hP.2.2.2.1 p₀ εbar
+  obtain ⟨Lqu, hLqu0, hLqu⟩ :=
+    partialGradU_quad_taylor_bound_of_locallyLipschitz hP.isC2.2.2.1 hP.2.2.2.1 p₀ εbar
+  obtain ⟨Lcx, hLcx0, hLcx⟩ :=
+    jacobianX_transpose_mulVec_fixed_quad_taylor_bound_of_locallyLipschitz
+      hP.isC2.2.1 hP.2.2.1 p₀ εbar
+  obtain ⟨Lcu, hLcu0, hLcu⟩ :=
+    jacobianU_transpose_mulVec_fixed_quad_taylor_bound_of_locallyLipschitz
+      hP.isC2.2.1 hP.2.2.1 p₀ εbar
+  obtain ⟨Lfx, hLfx0, hLfx⟩ :=
+    jacobianX_transpose_mulVec_fixed_quad_taylor_bound_of_locallyLipschitz
+      hP.isC2.1 hP.2.1 p₀ εbar
+  obtain ⟨Lfu, hLfu0, hLfu⟩ :=
+    jacobianU_transpose_mulVec_fixed_quad_taylor_bound_of_locallyLipschitz
+      hP.isC2.1 hP.2.1 p₀ εbar
   obtain ⟨Lc, hLc0, hLc⟩ := vec_quad_taylor_bound hP.isC2.2.1 p₀ εbar
   obtain ⟨Lf, hLf0, hLf⟩ := vec_quad_taylor_bound hP.isC2.1 p₀ εbar
   let K_v := (n : ℝ) * B * Lf + C_next
@@ -549,8 +559,9 @@ private lemma infeas_stage_step_bounds (P : OptimalControlProblem n m l N) (μ :
       Matrix.mulVec_add, Matrix.mulVec_mulVec]; abel]
   grw [norm_add_le, norm_add_le, hCqx, norm_mulVec_le, norm_mulVec_le, hQxuB, hQxsB, hdu, hds']
   exact le_of_eq (by ring)
-private lemma infeas_backward_quad_bounds (P : OptimalControlProblem n m l N) (μ : ℝ) (hP : P.IsC3)
-    {wStar : InfeasTuple n m l N} (hdynStar : P.IsDynamicallyFeasible wStar.x wStar.u)
+private lemma infeas_backward_quad_bounds (P : OptimalControlProblem n m l N) (μ : ℝ)
+    (hP : P.IsC2Lip) {wStar : InfeasTuple n m l N}
+    (hdynStar : P.IsDynamicallyFeasible wStar.x wStar.u)
     (hF : P.infeasStationarityMap μ wStar = 0) {εbar B : ℝ} (hε0 : 0 < εbar) (hε1 : εbar ≤ 1)
     (hB0 : 0 ≤ B) (henv : P.InfeasBallEnv μ wStar εbar B) :
     ∃ D ≥ 0, ∀ (t : Fin N) (w : InfeasTuple n m l N), P.IsDynamicallyFeasible w.x w.u →
@@ -561,7 +572,9 @@ private lemma infeas_backward_quad_bounds (P : OptimalControlProblem n m l N) (�
       ‖(wStar.y t - w.y t) - (C.chi + C.zeta *ᵥ dx)‖ ≤ D * ‖w - wStar‖ ^ 2 := by
   have hV_all : ∀ t : Fin (N + 1), ∃ C_t ≥ 0, P.InfeasValueQuadBound μ wStar εbar t C_t :=
     fin_backward_induction (N := N) (by
-      obtain ⟨Lp, hLp0, hLp⟩ := gradVec_quad_taylor_bound hP.2.2.2 (wStar.x (Fin.last N)) εbar
+      obtain ⟨Lp, hLp0, hLp⟩ :=
+        gradVec_quad_taylor_bound_of_locallyLipschitz hP.isC2.2.2.2 hP.2.2.2.2
+          (wStar.x (Fin.last N)) εbar
       refine ⟨Lp, hLp0, fun w _ hw ↦ ?_⟩; rw [infeasValueModel_last, infeasValueModel_last]
       have hxN := (infeas_coord_norms_le w wStar).1 (Fin.last N)
       exact (hLp _ _ (Metric.mem_closedBall.2 (hxN.trans (Metric.mem_closedBall.1 hw)))
@@ -590,7 +603,7 @@ private lemma infeas_policy_diff_bound {d : ℕ} {vS v vp a : Fin d → ℝ}
     rw [hvp, one_smul]; simp only [Matrix.mulVec_sub]; abel]
   grw [norm_add_le, htilde, norm_mulVec_le, hG, hx]
   exact (le_of_eq (by ring)).trans (mul_le_mul_of_nonneg_right hM (sq_nonneg _))
-private lemma infeas_forward_state_bound (P : OptimalControlProblem n m l N) (μ : ℝ) (hP : P.IsC3)
+private lemma infeas_forward_state_bound (P : OptimalControlProblem n m l N) (μ : ℝ) (hP : P.IsC2)
     {wStar : InfeasTuple n m l N} (hdynStar : P.IsDynamicallyFeasible wStar.x wStar.u)
     {εbar B D : ℝ} (hεbar_pos : 0 < εbar) (hεbar_le : εbar ≤ 1) (hB0 : 0 ≤ B)
     (hbeta : ∀ t : Fin N, ∀ w ∈ Metric.closedBall wStar εbar, ‖(P.infeasCoeffs μ w t).beta‖ ≤ B)
@@ -607,7 +620,7 @@ private lemma infeas_forward_state_bound (P : OptimalControlProblem n m l N) (μ
     refine fin_forward_induction (N := N) (⟨εbar, hεbar_pos, le_rfl, 0, le_rfl, fun w _ hx0 _ ↦
       by rw [(P.infeasForwardPass_eq μ w).1, hx0, sub_self, norm_zero, zero_mul]⟩) fun t ih ↦ ?_
     rcases ih with ⟨ε_t, hεt0, hεtbar, K_t, hKt0, hih⟩; let p₀ := (wStar.x t.castSucc, wStar.u t)
-    obtain ⟨Lf, hLf0, hLf⟩ := vec_quad_taylor_bound hP.isC2.1 p₀ 1
+    obtain ⟨Lf, hLf0, hLf⟩ := vec_quad_taylor_bound hP.1 p₀ 1
     let M_xu : ℝ := max K_t (D + (n : ℝ) * B * K_t)
     have hMxu0 : 0 ≤ M_xu := le_trans hKt0 (le_max_left _ _)
     refine ⟨min ε_t (1 / (M_xu + 1)), lt_min hεt0 (by positivity),
@@ -640,15 +653,16 @@ private lemma infeas_forward_state_bound (P : OptimalControlProblem n m l N) (μ
       (hKx t w hdyn hx0 (hw_norm.trans (Finset.inf'_le ε_x (Finset.mem_univ t)))).trans <| by
         gcongr; exact Finset.single_le_sum (fun s _ ↦ hKx0 s) (Finset.mem_univ t)⟩
 
-/-- **Theorem 3 (Local quadratic convergence of Infeasible-IPDDP, `\eqref{lem1:eq}`)**:
-For $\mu > 0$, a $C^3$ optimal control problem, and a dual-feasible stationary point $w^\star$
-($F(w^\star, \mu) = 0$) satisfying Assumption 2 (`SatisfiesAssumption2Infeas`), there exist
-$M \ge 0$ and $\varepsilon > 0$ such that every dynamically feasible $w$ with $x_0 = x_0^\star$
-and $\|w - w^\star\| \le \varepsilon$ produces a strictly dual feasible undamped iterate
-$w^+ = \mathrm{infeasForwardPass}(P, \mu, w)$ satisfying $\|w^+ - w^\star\| \le M \|w - w^\star\|^2$
-and strict contraction $\|w^+ - w^\star\| < \|w - w^\star\|$ whenever $w \ne w^\star$. -/
+/-- **Theorem 3 (Local quadratic convergence of Infeasible-IPDDP)**:
+For $\mu > 0$, a $C^{2,1}$ optimal control problem (`IsC2Lip`), and a dual-feasible stationary
+point $w^\star$ ($F(w^\star, \mu) = 0$) satisfying Assumption 2 (`SatisfiesAssumption2Infeas`),
+there exist $M \ge 0$ and $\varepsilon > 0$ such that every dynamically feasible $w$ with
+$x_0 = x_0^\star$ and $\|w - w^\star\| \le \varepsilon$ produces a strictly dual feasible undamped
+iterate $w^+ = \mathrm{infeasForwardPass}(P, \mu, w)$ satisfying
+$\|w^+ - w^\star\| \le M \|w - w^\star\|^2$ and strict contraction
+$\|w^+ - w^\star\| < \|w - w^\star\|$ whenever $w \ne w^\star$. -/
 theorem infeasible_local_quadratic_convergence (P : OptimalControlProblem n m l N)
-    {μ : ℝ} (hμ : 0 < μ) (hP : P.IsC3) {wStar : InfeasTuple n m l N}
+    {μ : ℝ} (hμ : 0 < μ) (hP : P.IsC2Lip) {wStar : InfeasTuple n m l N}
     (hwStar : P.IsDualFeasible wStar)
     (hF : P.infeasStationarityMap μ wStar = 0)
     (has : P.SatisfiesAssumption2Infeas μ wStar) :
@@ -664,7 +678,7 @@ theorem infeasible_local_quadratic_convergence (P : OptimalControlProblem n m l 
     infeas_closedBall_env P μ hP.isC2 (P.isStrictDualFeasible_of_stationarity hμ hwStar hF) has
   obtain ⟨D, _, htilde⟩ := infeas_backward_quad_bounds P μ hP hwStar.2.2 hF hεbar_pos hεbar_le
     hB henv
-  obtain ⟨K, hK, ε₀, hε₀_pos, hε₀_le, hfx⟩ := infeas_forward_state_bound P μ hP hwStar.2.2
+  obtain ⟨K, hK, ε₀, hε₀_pos, hε₀_le, hfx⟩ := infeas_forward_state_bound P μ hP.isC2 hwStar.2.2
     hεbar_pos hεbar_le hB (fun t w hw ↦ ((henv w hw).2.2.2.2 t).2.2.2.1)
     (fun t w hdyn hw ↦ (htilde t w hdyn hw).1)
   let M : ℝ := max K (D + (n : ℝ) * B * K); have hM : 0 ≤ M := le_trans hK (le_max_left _ _)
@@ -698,11 +712,11 @@ theorem infeasible_local_quadratic_convergence (P : OptimalControlProblem n m l 
     hquad (mul_le_mul_of_nonneg_left (hw_norm.trans ((min_le_right _ _).trans (min_le_right _ _)))
       hM)⟩
 
-/-- **Theorem 3 (Strictly dual feasible iterate specialization, `\eqref{lem1:eq}`)**:
+/-- **Theorem 3 (Strictly dual feasible iterate specialization)**:
 Specialization of `infeasible_local_quadratic_convergence` matching the paper statement for
 strictly dual feasible iterates $w$ with $x_0 = x_0^\star$. -/
 theorem infeasible_local_quadratic_convergence_of_strict (P : OptimalControlProblem n m l N)
-    {μ : ℝ} (hμ : 0 < μ) (hP : P.IsC3) {wStar : InfeasTuple n m l N}
+    {μ : ℝ} (hμ : 0 < μ) (hP : P.IsC2Lip) {wStar : InfeasTuple n m l N}
     (hwStar : P.IsDualFeasible wStar)
     (hF : P.infeasStationarityMap μ wStar = 0)
     (has : P.SatisfiesAssumption2Infeas μ wStar) :
@@ -721,7 +735,7 @@ theorem infeasible_local_quadratic_convergence_of_strict (P : OptimalControlProb
 Local quadratic convergence and strict contraction of `infeasForwardPass` in the Euclidean $L^2$
 norm induced by `infeasToEuclidean n m l N`. -/
 theorem infeasible_local_quadratic_convergence_l2 (P : OptimalControlProblem n m l N)
-    {μ : ℝ} (hμ : 0 < μ) (hP : P.IsC3) {wStar : InfeasTuple n m l N}
+    {μ : ℝ} (hμ : 0 < μ) (hP : P.IsC2Lip) {wStar : InfeasTuple n m l N}
     (hwStar : P.IsDualFeasible wStar)
     (hF : P.infeasStationarityMap μ wStar = 0)
     (has : P.SatisfiesAssumption2Infeas μ wStar) :

@@ -22,7 +22,7 @@ import Mathlib.Algebra.Ring.GeomSum
 /-!
 # Projective Codes, Column Multisets, and Cyclic Evaluation Generator Matrices
 
-Projective coding theory foundations for `arXiv:2012.09399v1` (`main.tex` L159–175,
+Projective coding theory foundations for `arXiv:2012.09399v2` (`main.tex` L159–175,
 `sec-prelim`/`sec-hyperovals`/`sec-arcs`/`sec-ovoids`) under standard Lean axioms:
 `pointSetMultiset`/`pointSetCode` API, Lemma `\label{main}` (`lemma_main_multiset`,
 `isArc_of_isPointSetCode`), dual distance

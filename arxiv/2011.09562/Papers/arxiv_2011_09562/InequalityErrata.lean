@@ -19,55 +19,55 @@ import Mathlib.Analysis.SpecialFunctions.NonIntegrable
 # Standing-Assumption Counterexamples for Section 3 Boundary Guards (`arXiv:2011.09562v1`)
 
 Formalizes compiling counterexamples showing that the positivity and range/divergence guards
-explicitly added in `Papers/arxiv-2011.09562/Inequalities.lean` for Lemma 3.1 (`\label{lem:3.1.1}`,
-lines 420–448) and Lemma 3.5 (`\label{lem:res1}`, lines 497–518) are mathematically necessary:
+explicitly added in `Papers/arxiv_2011_09562/Inequalities.lean` for Lemma 3.1 (lines 420–448)
+and Lemma 3.5 (lines 497–518) are mathematically necessary:
 
-1. **Lemma 3.1 (`\label{lem:3.1.1}`, zero-initial-sum boundary $c_1 = c_2 = 0$)**:
+1. **Lemma 3.1 (zero-initial-sum boundary $c_1 = c_2 = 0$)**:
    - `bihariRpowGrowth_zero_init_not_integrable`: for $\varphi(s) = s \in \Phi$,
      $1 / \varphi(s) = s^{-1}$ is not interval-integrable on $[0, 1]$, so
      $E(|c_1| + |c_2|) = E(0) = \int_1^0 s^{-1}\,\mathrm{d}s$ diverges when $c_1 = c_2 = 0$.
    - `bihariRpowGrowth_zero_init_peano_counterexample`: even when $1 / \varphi$ is integrable near
      $0^+$, taking $\varphi(s) = 2\sqrt{s} \in \Phi$, $\xi_0 = 1$, $c_1 = c_2 = 0$, $c_3 = 1$,
-     $\gamma = 0$, $g \equiv 1$, and $z(\tau) = \tau^2$ satisfies every literal hypothesis of
+     $\gamma = 0$, $g(s) = 1$, and $z(\tau) = \tau^2$ satisfies every literal hypothesis of
      Lemma 3.1, yet $z(\tau) = \tau^2 > 0$ on $(0, \infty)$ while
      $E(|c_1| + |c_2|) = E(0) = -1 \notin E((0, \infty)) = (-1, \infty)$ (exiting the domain of
      $E^{-1}$).
-2. **Lemma 3.5 (`\label{lem:res1}`, zero-$K_1$ and superlinear non-explosion guards)**:
+2. **Lemma 3.5 (zero-$K_1$ and superlinear non-explosion guards)**:
    - `bihariRpowProd_zero_K1_not_integrable`: for $q = 2$ and
      $\varphi_1(r) = \varphi_2(r) = r^{1/2}$, $\varphi_1^2(s^{1/2})\varphi_2^2(s^{1/2}) = s$ on
      $[0, \infty)$, so at $K_1 = 0$ the integrand $s^{-1}$ is not interval-integrable on $[0, 1]$.
    - `bihariRpowProd_superlinear_out_of_range`: for $q = 2$, $\xi_0 = 1$, $K_1 = 1$, $K_2 = 1$,
-     $h \equiv 1$, and superlinear $\varphi_1(r) = \varphi_2(r) = \sqrt{1 + r^2}$, $E(\xi) =
+     $h(s) = 1$, and superlinear $\varphi_1(r) = \varphi_2(r) = \sqrt{1 + r^2}$, $E(\xi) =
      \int_1^\xi (1 + s)^{-2}\,\mathrm{d}s < 1/2$ for all $\xi > 0$, whereas at $\tau = 1$ the
      shifted argument $E(2) + 2 = 13/6$ exits $E((0, \infty))$ (so the totalized inverse
-     evaluates to $0 < 1 = z(1)$ for $z \equiv 1$).
+     evaluates to $0 < 1 = z(1)$ for constant $z(s) = 1$).
 
 ## Main declarations
 
-- `Papers.«arxiv-2011.09562».bihariRpowGrowth_zero_init_not_integrable`,
-  `Papers.«arxiv-2011.09562».bihariRpowGrowth_zero_init_peano_counterexample`.
-- `Papers.«arxiv-2011.09562».bihariRpowProd_zero_K1_not_integrable`,
-  `Papers.«arxiv-2011.09562».bihariRpowProd_superlinear_out_of_range`.
+- `Papers.arxiv_2011_09562.bihariRpowGrowth_zero_init_not_integrable`,
+  `Papers.arxiv_2011_09562.bihariRpowGrowth_zero_init_peano_counterexample`.
+- `Papers.arxiv_2011_09562.bihariRpowProd_zero_K1_not_integrable`,
+  `Papers.arxiv_2011_09562.bihariRpowProd_superlinear_out_of_range`.
 
 ## Source correspondence
 
 - `kassim.tex`:
-  - `\label{lem:3.1.1}` (lines 420–448): `bihariRpowGrowth_zero_init_not_integrable`,
+  - Lemma 3.1 (lines 420–448): `bihariRpowGrowth_zero_init_not_integrable`,
     `bihariRpowGrowth_zero_init_peano_counterexample`.
-  - `\label{lem:res1}` (lines 497–518): `bihariRpowProd_zero_K1_not_integrable`,
+  - Lemma 3.5 (lines 497–518): `bihariRpowProd_zero_K1_not_integrable`,
     `bihariRpowProd_superlinear_out_of_range`.
 
 See `README.md#formalization-notes` Sections 4–5 for discussion of these boundary guards.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set
 open scoped Interval Topology
 
 namespace Papers.arxiv_2011_09562
 
-/-! ### 1. Lemma 3.1 (`\label{lem:3.1.1}`) Zero-Initial-Sum Boundary -/
+/-! ### 1. Lemma 3.1 Zero-Initial-Sum Boundary -/
 
 section Lemma31Boundary
 
@@ -152,7 +152,7 @@ theorem bihariRpowGrowth_zero_init_peano_counterexample :
 
 end Lemma31Boundary
 
-/-! ### 2. Lemma 3.5 (`\label{lem:res1}`) Zero-$K_1$ and Superlinear Range Guards -/
+/-! ### 2. Lemma 3.5 Zero-$K_1$ and Superlinear Range Guards -/
 
 section Lemma35Boundary
 
@@ -187,11 +187,11 @@ theorem bihariRpowProd_zero_K1_not_integrable :
   rw [hprod s hs.1.le]
 
 /-- Necessity of the range / non-explosion hypothesis for Bihari product power inequalities: for
-$q = 2$, $\xi_0 = 1$, $K_1 = 1$, $K_2 = 1$, $h \equiv 1$, and superlinear
+$q = 2$, $\xi_0 = 1$, $K_1 = 1$, $K_2 = 1$, $h(s) = 1$, and superlinear
 $\varphi_1(r) = \varphi_2(r) = \sqrt{1 + r^2}$, we have $E(\xi) = \int_1^\xi (1 + s)^{-2}\,
 \mathrm{d}s < 1 / 2$ for every $\xi > 0$, whereas at $\tau = 1$ the shifted argument
 $E(2^{2 - 1} \cdot 1^2) + 2^{2 - 1} \cdot 1^2 \int_0^1 1^2\,\mathrm{d}s = 13 / 6$ exits
-$E((0, \infty))$ (so the totalized inverse evaluates to $0 < 1 = z(1)$ for $z \equiv 1$). -/
+$E((0, \infty))$ (so the totalized inverse evaluates to $0 < 1 = z(1)$ for constant $z(s) = 1$). -/
 theorem bihariRpowProd_superlinear_out_of_range :
     let φ₁ : ℝ → ℝ := fun r ↦ Real.sqrt (1 + r ^ 2)
     let φ₂ : ℝ → ℝ := fun r ↦ Real.sqrt (1 + r ^ 2)

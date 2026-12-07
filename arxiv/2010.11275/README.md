@@ -1,18 +1,20 @@
-# Formalization of *Determinant of $\mathbb{F}_p$-hypergeometric solutions under ample reduction* (`arXiv:2010.11275v1`)
+# Formalization of *Determinant of $\mathbb{F}_p$-hypergeometric solutions under ample reduction* (`arXiv:2010.11275v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *Determinant of $\mathbb F_p$-hypergeometric solutions under ample reduction*
 - **Author(s)**: Alexander Varchenko
 - **Copyright**: Copyright © 2020 Alexander Varchenko (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2010.11275 (`arXiv:2010.11275v1`); arXiv math.AG (2020)
+- **Source**: https://arxiv.org/abs/2010.11275 (`arXiv:2010.11275v2`); arXiv math.AG (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-This package formalizes Sections 2–8 of `arXiv:2010.11275v1` (`main.tex`, terminating at `\end{document}` on line 2528; uncompiled trailing draft material after `\end{document}` is excluded) inside `namespace Papers.arxiv_2010_11275`. Every compiled theorem in the paper — including the Section 7.1 complex hypergeometric arrangement determinant (`complex_hypergeom_det_repaired`, `complex_hypergeom_det_nonresonant`, proved via `Complex.varchenko_arrangement_beta_determinant` in `PaperLib.Analysis.SpecialFunctions.SimplexBeta.VarchenkoDeterminant`), the KZ differential equations for $I^{[l]}(z)$, $\mathfrak{sl}_2$ tensor representation and Casimir intertwining, $\Gamma_{\mathbb{F}_p}$ via Morita's $p$-adic Gamma function, the $n = 2$ complex and $\mathbb{F}_p$ beta formulas, leading-term classification under $>_\sigma$, linear independence over $\mathbb{F}_p(z)$ and $\mathbb{F}_p[z^p]$, the repaired $\mathbb{F}_p$-hypergeometric determinant formulas (`det_hypergeomCoordMatrix_repaired`, `det_hypergeomCoordMatrix_factorial`), the trivial-bundle isomorphism over $(\mathbb{F}_p^n)^o$ (`singTrivialBundleEquiv`), uniqueness (`eq_hypergeomSol_of_idLead_of_degreeOf_lt`), $L$-admissible filtration (`lAdmissibleModule_exponentM_eq_hypergeomModule`), completeness under ample reduction (`kzSolutionModule_eq_hypergeomModule_of_ampleReduction`), and every discrepancy counterexample under [Formalization Notes](#formalization-notes) — is proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+This package formalizes Sections 2–8 of `arXiv:2010.11275v2` (`main.tex`, terminating at `\end{document}` on line 2528; uncompiled trailing draft material after `\end{document}` is excluded) inside `namespace Papers.arxiv_2010_11275`. Every compiled theorem in the paper — including the Section 7.1 complex hypergeometric arrangement determinant (`complex_hypergeom_det_repaired`, `complex_hypergeom_det_nonresonant`, proved via `Complex.varchenko_arrangement_beta_determinant` in `PaperLib.Analysis.SpecialFunctions.SimplexBeta.VarchenkoDeterminant`), the KZ differential equations for $I^{[l]}(z)$, $\mathfrak{sl}_2$ tensor representation and Casimir intertwining, $\Gamma_{\mathbb{F}_p}$ via Morita's $p$-adic Gamma function, the $n = 2$ complex and $\mathbb{F}_p$ beta formulas, leading-term classification under $>_\sigma$, linear independence over $\mathbb{F}_p(z)$ and $\mathbb{F}_p[z^p]$, the repaired $\mathbb{F}_p$-hypergeometric determinant formulas (`det_hypergeomCoordMatrix_repaired`, `det_hypergeomCoordMatrix_factorial`), the trivial-bundle isomorphism over $(\mathbb{F}_p^n)^o$ (`singTrivialBundleEquiv`), uniqueness (`eq_hypergeomSol_of_idLead_of_degreeOf_lt`), $L$-admissible filtration (`lAdmissibleModule_exponentM_eq_hypergeomModule`), completeness under ample reduction (`kzSolutionModule_eq_hypergeomModule_of_ampleReduction`), and every discrepancy counterexample under [Formalization Notes](#formalization-notes) — is proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Module Map
 
@@ -38,7 +40,7 @@ This package formalizes Sections 2–8 of `arXiv:2010.11275v1` (`main.tex`, term
 
 ## Formalization Notes
 
-Several formulas in `arXiv:2010.11275v1` (`main.tex`, stopping at `\end{document}` on line 2528) require sign, exponent, degree-bound, or regularization adjustments under the paper's standing assumptions; each is accompanied by an explicit Lean counterexample theorem and a proved repaired formulation inside `namespace Papers.arxiv_2010_11275`.
+Several formulas in `arXiv:2010.11275v2` (`main.tex`, stopping at `\end{document}` on line 2528) require sign, exponent, degree-bound, or regularization adjustments under the paper's standing assumptions; each is accompanied by an explicit Lean counterexample theorem and a proved repaired formulation inside `namespace Papers.arxiv_2010_11275`.
 
 ### 1. Typo in Two-Point Complex Hypergeometric Formula (Eq. (4.3), Section 4.1)
 

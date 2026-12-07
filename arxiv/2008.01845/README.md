@@ -1,14 +1,16 @@
 # M-current Induced Bogdanov–Takens Bifurcation and Switching of Neuron Excitability Class
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
-The following three statement discrepancies were identified while formalizing the compiled source `AC_II__R1.tex` of Isam Al-Darabsah and Sue Ann Campbell, *M-current Induced Bogdanov-Takens Bifurcation and Switching of Neuron Excitability Class* (`arXiv:2008.01845v1`). Each item below is accompanied by a compiling counterexample built from a positive-conductance, smooth, strictly monotonic logistic neuron model satisfying all standing assumptions of Section 2, together with the sharp amended theorem.
+The following three statement discrepancies were identified while formalizing the compiled source `AC_II__R1.tex` of Isam Al-Darabsah and Sue Ann Campbell, *M-current Induced Bogdanov-Takens Bifurcation and Switching of Neuron Excitability Class* (`arXiv:2008.01845v3`). Each item below is accompanied by a compiling counterexample built from a positive-conductance, smooth, strictly monotonic logistic neuron model satisfying all standing assumptions of Section 2, together with the sharp amended theorem.
 
 ---
 
 ### 1. Theorem 3.1 (Section 3, lines 365–377 and proof lines 419–484)
 
-- **Source statement (`arXiv:2008.01845v1`, Theorem 3.1)**: Assuming an equilibrium $E^* = (V^*, w_\infty(V^*), a_\infty(V^*))$ satisfies Eq. (6) ($I_\infty'(V^*) = 0$) and Eq. (7)
+- **Source statement (`arXiv:2008.01845v3`, Theorem 3.1)**: Assuming an equilibrium $E^* = (V^*, w_\infty(V^*), a_\infty(V^*))$ satisfies Eq. (6) ($I_\infty'(V^*) = 0$) and Eq. (7)
   $$1 + \frac{r^2}{C_M^2} \frac{\partial f_1}{\partial w} \frac{\partial f_2}{\partial V} + \frac{1}{C_M^2} (\partial_a^{f_1})^T \tau^2 (\partial_V^{f_3}) = 0,$$
   the theorem concludes that $E^*$ is an ordinary Bogdanov–Takens point of codimension 2 (defined on line 361 as an equilibrium whose zero eigenvalue has algebraic multiplicity 2 and geometric multiplicity 1).
 - **Note**: Equations (6) and (7) are necessary and sufficient for $\Delta(0) = \Delta'(0) = 0$ and $\dim \ker A = 1$, which implies that $\lambda = 0$ has geometric multiplicity 1 and algebraic multiplicity **at least 2**, and that a length-2 Jordan chain $(q_0, q_1, p_0, p_1)$ exists. However, for $N \ge 4$ (at least two ionic gating variables alongside $w$), these two equations do not rule out $\Delta''(0) = 0$, in which case $\lambda = 0$ has algebraic multiplicity $\ge 3$ and no biorthogonal length-2 Jordan quadruple exists (because $p_1^T q_1 = 0$ identically).
@@ -22,7 +24,7 @@ The following three statement discrepancies were identified while formalizing th
 
 ### 2. Remark 3.1 (Section 3, lines 487–494)
 
-- **Source statement (`arXiv:2008.01845v1`, Remark 3.1)**: The remark states that adding the biorthogonality condition $p_i^T q_j = \delta_{ij}$ ($i, j \in \{0, 1\}$) guarantees the uniqueness of the generalized eigenvectors $q_0, q_1, p_0, p_1$ of $A$.
+- **Source statement (`arXiv:2008.01845v3`, Remark 3.1)**: The remark states that adding the biorthogonality condition $p_i^T q_j = \delta_{ij}$ ($i, j \in \{0, 1\}$) guarantees the uniqueness of the generalized eigenvectors $q_0, q_1, p_0, p_1$ of $A$.
 - **Note**: First, existence of a biorthogonal quadruple requires the non-degeneracy condition $\Delta_2''(0) \ne 0$ from Item 1 (`exists_biorthogonal_jordanQuadruple_arrowMatrix_iff`). Second, even at an ordinary BT point where $\Delta_2''(0) \ne 0$, the equations $A q_0 = 0$, $A q_1 = q_0$, $A^T p_1 = 0$, $A^T p_0 = p_1$, and $p_i^T q_j = \delta_{ij}$ do not determine $(q_0, q_1, p_0, p_1)$ uniquely: for any nonzero scalar $c \in \mathbb{R}^\times$ and any $s \in \mathbb{R}$, the two-parameter transformation
   $$(q_0, q_1, p_0, p_1) \longmapsto \bigl(c q_0,\; c(q_1 + s q_0),\; c^{-1}(p_0 - s p_1),\; c^{-1} p_1\bigr)$$
   preserves all Jordan-chain equations and all four biorthogonality equations (`isJordanQuadruple_isBiorthogonal_symmetry`).
@@ -33,7 +35,7 @@ The following three statement discrepancies were identified while formalizing th
 
 ### 3. Theorem 3.2 (Section 3.1, lines 545–588)
 
-- **Source statement (`arXiv:2008.01845v1`, Theorem 3.2)**: Assuming $V^*$ is an ordinary BT point and Eq. (20) holds ($I_\infty''(V^*) = 0$), the theorem concludes that $\alpha_2 = 0$ **and $\beta_2 \ne 0$**. In the proof (lines 585–587), the authors note that $A h_{20} = -G(q_0, q_0)$ is consistent by Fredholm solvability and has infinitely many solutions, and conclude that $h_{20}$ can be chosen so that $\beta_2 = p_1^T G(q_0, q_1) - p_1^T h_{20} \ne 0$.
+- **Source statement (`arXiv:2008.01845v3`, Theorem 3.2)**: Assuming $V^*$ is an ordinary BT point and Eq. (20) holds ($I_\infty''(V^*) = 0$), the theorem concludes that $\alpha_2 = 0$ **and $\beta_2 \ne 0$**. In the proof (lines 585–587), the authors note that $A h_{20} = -G(q_0, q_0)$ is consistent by Fredholm solvability and has infinitely many solutions, and conclude that $h_{20}$ can be chosen so that $\beta_2 = p_1^T G(q_0, q_1) - p_1^T h_{20} \ne 0$.
 - **Note**: While $\alpha_2 = \frac{1}{2} p_{11} q_{01}^2 I_\infty''(V^*)$ indeed gives the exact equivalence $\alpha_2 = 0 \iff I_\infty''(V^*) = 0$ (`ConductanceModel.alpha2_eq_zero_iff`), the scalar $p_1^T h_{20}$ is **invariant** across all solutions $h_{20}$ of Eq. (19): because $A^T p_0 = p_1$,
   $$p_1^T h_{20} = p_0^T A h_{20} = 2 \alpha_2 (p_0^T q_1) - p_0^T G(q_0, q_0)$$
   (`ConductanceModel.dotProduct_p1_h20_eq`). Equivalently, any two solutions of $A h_{20} = -G(q_0, q_0)$ differ by a multiple of $q_0 \in \ker A$, and $p_1^T q_0 = 0$. Consequently, $\beta_2 = p_1^T G(q_0, q_1) + p_0^T G(q_0, q_0)$ is independent of $h_{20}$ (`ConductanceModel.beta2_eq_kuznetsov`, `beta2_invariant_under_h20`), and its vanishing or non-vanishing is independent of the choice of biorthogonal Jordan quadruple as well (`beta2_covariant_of_biorthogonal_jordanQuadruple`). Therefore, $I_\infty''(V^*) = 0$ does not imply $\beta_2 \ne 0$; rather, $\beta_2 \ne 0$ is an independent non-degeneracy condition (when both $\alpha_2 = 0$ and $\beta_2 = 0$, a higher-codimension degeneracy occurs).
@@ -56,14 +58,14 @@ For completeness, several minor typographical slips in intermediate display line
 - **Title**: *M-current Induced Bogdanov-Takens Bifurcation and Switching of Neuron Excitability Class*
 - **Author(s)**: Isam Al-Darabsah, Sue Ann Campbell
 - **Copyright**: Copyright © 2020 Isam Al-Darabsah, Sue Ann Campbell (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2008.01845 (`arXiv:2008.01845v1`); arXiv math.DS (2020)
+- **Source**: https://arxiv.org/abs/2008.01845 (`arXiv:2008.01845v3`); arXiv math.DS (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Scope
 
-This directory contains a Lean 4 formalization of the analytical dynamical-systems results in `arXiv:2008.01845v1` (`AC_II__R1.tex`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+This directory contains a Lean 4 formalization of the analytical dynamical-systems results in `arXiv:2008.01845v3` (`AC_II__R1.tex`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 - **Formalized analytical scope**: All mathematical definitions, derivations, theorems, and remarks in Sections 2, 3, 3.1, and 4 — namely the general conductance-based neuron ODE with M-current and its capacitance time-rescaling, steady-state $I\text{--}V$ curve and existence of equilibria, Jacobian and Schur-complement characteristic polynomial analysis, necessary and sufficient conditions for an ordinary Bogdanov–Takens (BT) point (Theorem 3.1, with sharp non-degeneracy repair), generalized eigenvector Jordan chains and biorthogonality analysis (Remark 3.1), normal form quadratic coefficients $\alpha_2, \beta_2$ and Fredholm solvability/invariance of $h_{20}$ (Theorem 3.2, with sharp non-degeneracy repair), explicit algebraic parameterizations for BT, Cusp (CP), and Bogdanov–Takens–Cusp (BTC) bifurcations in $(I_{\mathrm{app}}, g_M, g_L)$ as well as Remark 4.1 ($g_L = 0$ and varying $C_M$), and the general downward monotonicity of the first-condition curve in $g_L$ discussed in Sections 5 and 7.
 - **Concrete models & intended-domain verification**: Exact Appendix definitions of the Wang–Buzsáki (Example 1), Stiefel (Example 2), and Reduced Traub–Miles (Example 3) models; formal proof of regularity, equilibrium existence, and strict downward $g_L$-monotonicity for the Stiefel model; closed-form positive-conductance logistic neuron models witnessing non-degenerate ordinary BT ($\alpha_2 \ne 0, \beta_2 \ne 0$) and genuine Case-1 BTC ($\alpha_2 = 0, \beta_2 \ne 0$); and compiling positive-conductance counterexamples for the three statement discrepancies documented in `## Formalization Notes`.
@@ -71,7 +73,7 @@ This directory contains a Lean 4 formalization of the analytical dynamical-syste
 
 ## Section-to-Module Mapping
 
-| Source Section (`arXiv:2008.01845v1`) | Lean Module | Key Declarations |
+| Source Section (`arXiv:2008.01845v3`) | Lean Module | Key Declarations |
 |:--- |:--- |:--- |
 | Sec. 2 (Eqs. (1)–(4)) | `Defs.lean` | `IonicChannel`, `ionicCurrentOfChannels`, `ConductanceModel`, `vectorField`, `unscaledVectorField`, `hasDerivAt_time_rescale`, `I_inf`, `U_func`, `vectorField_eq_zero_iff` |
 | Sec. 2.1 (Equilibria, $\lim_{V \to \pm\infty} U(V) = \pm\infty$, existence) | `Equilibria.lean` | `U_func_channel_decomp`, `tendsto_U_func_atTop`, `tendsto_U_func_atBot`, `exists_I_inf_eq_zero`, `exists_equilibrium`, `exists_equilibrium_positive_conductances` |

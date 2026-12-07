@@ -25,6 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2011.14191"
     source_category: "arxiv"
     arxiv: "2011.14191"
+    arxiv_version: "v4"
     submitted_date: "2020-11-28"
     updated_date: "2021-09-12"
     doi: "10.1016/j.jpaa.2021.106962"

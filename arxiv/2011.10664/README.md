@@ -1,5 +1,7 @@
 # An Accurate Numerical Method and Algorithm for Constructing Solutions of Chaotic Systems (`arXiv:2011.10664v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 Source file: `Pchelintsev_article_2020.tex` (Alexander N. Pchelintsev, *An Accurate Numerical Method and Algorithm for Constructing Solutions of Chaotic Systems*, `arXiv:2011.10664v1`, 2020-11-21; *Journal of Applied Nonlinear Dynamics* 9(2) (2020) 207–221, DOI `10.5890/JAND.2020.06.004`).
@@ -19,10 +21,10 @@ Source file: `Pchelintsev_article_2020.tex` (Alexander N. Pchelintsev, *An Accur
    - Line 708 uses column $6$'s sum $0.5 H + 0.002$ and omits column $5$'s sum $0.5 H + 0.28$, which strictly exceeds $0.5 H + 0.002$ for all $H \ge 0$ (and exceeds $1$ whenever $H > 1.44$). In particular, at the paper's parameter $H = 3$, $\|Q_5\|_1 = 1.78 \neq 1.502$.
    - Because $\|Q_4\|_1 = H + 2 > \max\{0.5 H + 0.28, 1\}$ for all $H \ge 0$, the downstream constant $\mu = 6 \max_{p=1,\dots,6} \|Q_p\|_1 = 6(H + 2)$ (line 711) and step-length formula $\Delta t$ remain completely unaffected.
 
-3. **Compiling Lean counterexample (`Papers/arxiv-2011.10664/ExtendedVariational.lean`)**:
+3. **Compiling Lean counterexample (`Papers/arxiv_2011_10664/ExtendedVariational.lean`)**:
    - `Papers.arxiv_2011_10664.extTumorQuad5_paper_formula_counterexample`: proves under the standing parameter assumptions $(0 \le 0.7,\ 1 < 3,\ 0 < 5)$ that `l1MatrixNorm (extTumorQuad5 3) = 1.78`, `max (0.5 * 3 + 0.002) 1 = 1.502`, hence `l1MatrixNorm (extTumorQuad5 3) ≠ max (0.5 * 3 + 0.002) 1`, and universally `∀ H > 1.44, max (0.5 * H + 0.002) 1 < l1MatrixNorm (extTumorQuad5 H)`.
 
-4. **Amended statements (`Papers/arxiv-2011.10664/ExtendedVariational.lean`)**:
+4. **Amended statements (`Papers/arxiv_2011_10664/ExtendedVariational.lean`)**:
    - `Papers.arxiv_2011_10664.l1MatrixNorm_extTumorQuad5`: proves `l1MatrixNorm (extTumorQuad5 H) = max (0.5 * H + 0.28) 1` for all $0 \le H$.
    - `Papers.arxiv_2011_10664.extTumorODE_mu_eq`: confirms `(extTumorODE N H I).mu = 6 * (H + 2)` holds unchanged for all $0 \le H$.
 
@@ -40,10 +42,10 @@ Source file: `Pchelintsev_article_2020.tex` (Alexander N. Pchelintsev, *An Accur
    - Whenever two vectors of $Z^{(k)}$ have a nonzero inner product (as occurs generically after evolving an orthonormal frame under a non-scalar linearized flow), accumulating $\ln |Z^{(k)}_{(m)}|$ before Steps 7 and 9 strictly overestimates the Liouville volume-expansion rate $\frac{1}{T}\int_0^T \mathrm{tr}\, DF(Y(t))\,\mathrm{d}t$.
    - Accumulating $\ln \|u^{(k)}_m\|$ *after* the orthogonal projections of Steps 7 and 9 and immediately before normalizing each vector restores exact agreement with Liouville's trace identity $\lambda_1 + \lambda_2 + \lambda_3 = \frac{1}{T}\int_0^T \mathrm{tr}\, DF(Y(t))\,\mathrm{d}t$ (and matches the numerical exponent sums in Tables 5 and 6 to six significant digits).
 
-3. **Compiling Lean counterexample (`Papers/arxiv-2011.10664/ModifiedBenettin.lean`)**:
+3. **Compiling Lean counterexample (`Papers/arxiv_2011_10664/ModifiedBenettin.lean`)**:
    - `Papers.arxiv_2011_10664.sum_benettinExponentsPrintedRaw_gt_trace_counterexample`: constructs an explicit run on the paper's exact parameters $N = 5,\ H = 3,\ I = 0.7$ ($0 \le I,\ 1 < H,\ 0 < N$), equilibrium trajectory $Y(t) = 0$ inside $B_a(R)$, $T = 1$, $M = 1$, and Table 4 Group I initial frame `table4GroupI`, proving that the evolved frame `Z₁` is linearly independent with `inner ℝ (Z₁ 0) (Z₁ 1) ≠ 0`, so the literal printed Step 5 sum strictly exceeds the exact Jacobian trace $2N + 4 - 2I = 12.6$, whereas `benettinExponentsGS` equals $12.6$ identically.
 
-4. **Amended theorems (`Papers/arxiv-2011.10664/BenettinGramSchmidt.lean` and `Papers/arxiv-2011.10664/ModifiedBenettin.lean`)**:
+4. **Amended theorems (`Papers/arxiv_2011_10664/BenettinGramSchmidt.lean` and `Papers/arxiv_2011_10664/ModifiedBenettin.lean`)**:
    - `Papers.arxiv_2011_10664.sum_gsOrthLogStretch_lt_sum_rawLogStretch_iff`: exact Hadamard strictness characterization for 3D frames.
    - `Papers.arxiv_2011_10664.sum_benettinExponentsGS_eq_mean_trace` and `Papers.arxiv_2011_10664.fgbfiVariationalStep_sum_benettinExponentsGS_eq_mean_trace`: proves that post-orthogonalization accumulation preserves linear independence at every step and satisfies $\sum_{m=1}^3 \lambda_m = T^{-1} \int_0^T \mathrm{tr}\, DF(Y(s))\,\mathrm{d}s$ unconditionally for every solution $Y$ on $[0, T]$ and every linearly independent initial frame $Z^{(0)}$.
 

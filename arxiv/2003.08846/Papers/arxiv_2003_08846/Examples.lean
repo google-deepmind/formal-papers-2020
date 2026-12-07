@@ -10,8 +10,9 @@ module
    authors is implied.
 -/
 
-public import Papers.arxiv_2003_08846.Prelims
+public import PaperLib.Analysis.Nevanlinna.Counting
 
+import Papers.arxiv_2003_08846.Prelims
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Analysis.Complex.ValueDistribution.FirstMainTheorem

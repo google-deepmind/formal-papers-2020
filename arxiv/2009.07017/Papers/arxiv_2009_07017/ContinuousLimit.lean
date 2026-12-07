@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Themis Matsoukas, "The Smoluchowski
-   Ensemble: Statistical Mechanics of Aggregation", arXiv:2009.07017 (v1),
+   Ensemble: Statistical Mechanics of Aggregation", arXiv:2009.07017 (v2),
    https://arxiv.org/abs/2009.07017, DOI: https://doi.org/10.3390/e22101181. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -29,7 +29,7 @@ import Mathlib.Tactic.Ring
 This module formalizes the continuous-mass thermodynamic limit, continuous Second Law and
 Smoluchowski operator evaluation, continuous sum- and product-kernel Stirling asymptotics, and
 formal counterexamples and repairs for Themis Matsoukas, *The Smoluchowski Ensemble: Statistical
-Mechanics of Aggregation* (`arXiv:2009.07017v1`, *Entropy* 2020, 22(10), 1181) under standard Lean
+Mechanics of Aggregation* (`arXiv:2009.07017v2`, *Entropy* 2020, 22(10), 1181) under standard Lean
 axioms.
 
 ## Main declarations
@@ -54,7 +54,7 @@ axioms.
 
 ## Source correspondence
 
-All references are to `arXiv:2009.07017v1` (`arxiv.tex`):
+All references are to `arXiv:2009.07017v2` (`arxiv.tex`):
 - Chapter 7 (line 1568): Eq. (97) (line 1587), Eq. (100) (line 1618), Eq. (101) (line 1630),
   Eq. (102) (line 1639), Eq. (103) (line 1648), Eq. (104) (line 1659), Eq. (105) (line 1662),
   repaired Eq. (107) ($1/x \mapsto 1/\bar{x}$, lines 1684–1691), Eq. (108) (line 1697),

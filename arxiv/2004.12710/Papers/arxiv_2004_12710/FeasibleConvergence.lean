@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andrei Pavlov, Iman Shames, Chris Manzie,
-   "Interior Point Differential Dynamic Programming", arXiv:2004.12710 (v1),
-   https://arxiv.org/abs/2004.12710v1. Original paper copyright (c) 2020 the author(s), licensed
+   "Interior Point Differential Dynamic Programming", arXiv:2004.12710 (v2),
+   https://arxiv.org/abs/2004.12710v2. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -19,13 +19,13 @@ import Mathlib.Topology.MetricSpace.ProperSpace
 /-!
 # Local Quadratic Convergence of Feasible-IPDDP
 
-Formalization of Theorem 2 (, `\eqref{thm1:eq}`, `\eqref{taylor}`, lines 449–513
-of `ms.tex`, `arXiv:2004.12710v1`): local positive definiteness,
+Formalization of Theorem 2 (Eq. (15), Eq. (16), lines 449–513
+of `ms.tex`, `arXiv:2004.12710v2`): local positive definiteness,
 backward quadratic value/policy Taylor bounds, and `feasible_local_quadratic_convergence` (with
 strict-iterate and `feasToEuclidean` $L^2$ corollaries).
 -/
 
-@[expose] public section
+public section
 
 open Matrix Finset Filter Set
 open scoped BigOperators Topology ContDiff Matrix.Norms.Elementwise
@@ -232,30 +232,30 @@ private abbrev LocalFeasBall (P : OptimalControlProblem n m l N) (μ : ℝ)
       ‖jacobianU P.f (w.x t.castSucc) (w.u t)‖ ≤ B)
 
 private lemma exists_local_feas_ball (P : OptimalControlProblem n m l N) {μ : ℝ} (hμ : 0 < μ)
-    (hP : P.IsC3) {wStar : FeasTuple n m l N} (hwStar : P.IsPrimalDualFeasible wStar)
+    (hP : P.IsC2) {wStar : FeasTuple n m l N} (hwStar : P.IsPrimalDualFeasible wStar)
     (hF : P.feasStationarityMap μ wStar = 0) (has : P.SatisfiesAssumption2Feas μ wStar) :
     ∃ εbar > 0, εbar ≤ 1 ∧ ∃ B ≥ 0, P.LocalFeasBall μ wStar εbar B := by
   have hwS := P.isStrictPrimalDualFeasible_of_stationarity hμ hwStar hF
   have hc_ev : ∀ t : Fin N, ∀ᶠ w in 𝓝 wStar, VecLT (P.c (w.x t.castSucc) (w.u t)) 0 := fun t ↦ by
     simp_rw [vecLT_iff, eventually_all]; exact fun i ↦ ((continuous_apply i).continuousAt.comp
-      (hP.isC2.2.1.continuous.continuousAt.comp (cAt_xu wStar t))).eventually_lt
+      (hP.2.1.continuous.continuousAt.comp (cAt_xu wStar t))).eventually_lt
       continuousAt_const (hwS.1 t i)
   have hs_ev : ∀ t : Fin N, ∀ᶠ w in 𝓝 wStar, VecLT 0 (w.s t) := fun t ↦ by
     simp_rw [vecLT_iff, eventually_all]; exact fun i ↦ continuousAt_const.eventually_lt
       ((continuous_apply i).continuousAt.comp (cAt_s wStar t)) (hwS.2.1 t i)
   have hhat_of : ∀ (t : Fin N), (∀ᶠ w in 𝓝 wStar, (P.feasValueModel μ w t.succ).2.IsSymm) →
       ∀ᶠ w in 𝓝 wStar, (P.feasHatQ μ w t).hatQuu.PosDef := fun t hV ↦
-    eventually_posDef_of_symm_of_continuousAt (cAt_hatQuu P μ hP.isC2 hwS has t) (has t)
+    eventually_posDef_of_symm_of_continuousAt (cAt_hatQuu P μ hP hwS has t) (has t)
       (hV.mono fun w hwV ↦ by
         rw [feasHatQ_def]
-        exact feasHatQOfQ_hatQuu_isSymm (P.stageQModel_Quu_isSymm hP.isC2 _ _ _ _ hwV) _ _)
+        exact feasHatQOfQ_hatQuu_isSymm (P.stageQModel_Quu_isSymm hP _ _ _ _ hwV) _ _)
   have hsymm_all : ∀ t : Fin (N + 1), ∀ᶠ w in 𝓝 wStar, (P.feasValueModel μ w t).2.IsSymm :=
     fin_backward_induction (N := N) (by
       filter_upwards with w; rw [feasValueModel_last]
-      exact hessianMat_isSymm hP.isC2.2.2.2.contDiffAt) fun t hVsucc ↦ by
+      exact hessianMat_isSymm hP.2.2.2.contDiffAt) fun t hVsucc ↦ by
         filter_upwards [hVsucc, hc_ev t, hhat_of t hVsucc] with w hwV hwc hwH
         rw [feasValueModel_castSucc]
-        exact P.feasValueStep_snd_isSymm μ hP.isC2 _ _ _ hwV hwc.isUnit_diagMat_of_neg
+        exact P.feasValueStep_snd_isSymm μ hP _ _ _ hwV hwc.isUnit_diagMat_of_neg
           (by simpa only [feasHatQ_def, feasQ_def] using hwH)
   have hev : ∀ᶠ w in 𝓝 wStar,
       (∀ t, VecLT (P.c (w.x t.castSucc) (w.u t)) 0) ∧ (∀ t, VecLT 0 (w.s t)) ∧
@@ -276,15 +276,15 @@ private lemma exists_local_feas_ball (P : OptimalControlProblem n m l N) {μ : �
     | .inr (t, 7), w => ‖jacobianU P.f (w.x t.castSucc) (w.u t)‖
   have hg : ∀ p, ContinuousAt (g p) wStar := by
     rintro (⟨t, i⟩ | ⟨t, i⟩)
-    · have hV := P.continuousAt_feasBackward μ hP.isC2 hwS has t
+    · have hV := P.continuousAt_feasBackward μ hP hwS has t
       fin_cases i <;> [exact (continuous_fst.continuousAt.comp hV).norm;
         exact cAt_mNorm (continuous_snd.continuousAt.comp hV)]
-    · obtain ⟨hQs, hQsx, hQsu, _, hQxu⟩ := cAt_feasQ_parts P μ hP.isC2 hwS has t
+    · obtain ⟨hQs, hQsx, hQsu, _, hQxu⟩ := cAt_feasQ_parts P μ hP hwS has t
       have hQxs : ContinuousAt (fun w ↦ (P.feasQ μ w t).Qxs) wStar := by
         simp_rw [StageQModel.Qxs_def]; exact cAt_mTrans hQsx
       have hS := cAt_diag (cAt_s wStar t)
       have hCinv := ContinuousAt.matrix_inv (cAt_diag hQs) (isUnit_diagC_of_strictFeas hwS t)
-      have hHinv := ContinuousAt.matrix_inv (cAt_hatQuu P μ hP.isC2 hwS has t) (has t).isUnit
+      have hHinv := ContinuousAt.matrix_inv (cAt_hatQuu P μ hP hwS has t) (has t).isUnit
       have hbeta : ContinuousAt (fun w ↦ (P.feasCoeffs μ w t).beta) wStar := by
         have hhatQux : ContinuousAt (fun w ↦ (P.feasHatQ μ w t).hatQux) wStar := by
           simp_rw [FeasHatQ.hatQux_def, feasHatQ_def, feasHatQOfQ_def]
@@ -301,10 +301,10 @@ private lemma exists_local_feas_ball (P : OptimalControlProblem n m l N) {μ : �
           (by simpa [feasHatQ_def] using (hasw t).isUnit), ← feasCoeffs_def]
       fin_cases i <;> [exact cAt_mNorm hQxu; exact cAt_mNorm hQxs; exact cAt_mNorm hbeta;
         exact cAt_mNorm htheta;
-        exact cAt_mNorm (P.feasible_backward_continuity μ hP.isC2 hwS has t).2;
+        exact cAt_mNorm (P.feasible_backward_continuity μ hP hwS has t).2;
         exact (cAt_s wStar t).norm;
-        exact cAt_mNorm ((continuous_jacobianX hP.isC2.1).continuousAt.comp (cAt_xu wStar t));
-        exact cAt_mNorm ((continuous_jacobianU hP.isC2.1).continuousAt.comp (cAt_xu wStar t))]
+        exact cAt_mNorm ((continuous_jacobianX hP.1).continuousAt.comp (cAt_xu wStar t));
+        exact cAt_mNorm ((continuous_jacobianU hP.1).continuousAt.comp (cAt_xu wStar t))]
   obtain ⟨ε₁, hε₁, hε₁1, B, hB0, hB⟩ := exists_closedBall_bound_of_continuousAt_family hg
   refine ⟨min ε₁ (δ₀ / 2), lt_min hε₁ (half_pos hδ₀), (min_le_left _ _).trans hε₁1, B, hB0,
     fun w hw ↦ ?_⟩
@@ -376,7 +376,7 @@ private lemma stage_grad_taylor_core {d : ℕ} {gq gqS : Fin d → ℝ}
     hc_q.trans (mul_le_mul (mul_le_mul_of_nonneg_left hBs hLc) hsq (sq_nonneg _) (by positivity)),
     hf_q.trans (mul_le_mul (mul_le_mul_of_nonneg_left hBV1 hLf) hsq (sq_nonneg _) (by positivity))]
 
-private lemma stage_coeff_step_bounds (P : OptimalControlProblem n m l N) {μ : ℝ} (hP : P.IsC3)
+private lemma stage_coeff_step_bounds (P : OptimalControlProblem n m l N) {μ : ℝ} (hP : P.IsC2Lip)
     {wStar : FeasTuple n m l N} (hwStar : P.IsPrimalDualFeasible wStar)
     (hF : P.feasStationarityMap μ wStar = 0)
     {εbar B : ℝ} (hε0 : 0 < εbar) (hε1 : εbar ≤ 1) (hB0 : 0 ≤ B)
@@ -392,12 +392,22 @@ private lemma stage_coeff_step_bounds (P : OptimalControlProblem n m l N) {μ : 
           (P.feasValueModel μ w t.castSucc).2 *ᵥ dx‖ ≤ C_t * ‖w - wStar‖ ^ 2 := by
   let p₀ := (wStar.x t.castSucc, wStar.u t)
   have hp₀ : p₀ ∈ Metric.closedBall p₀ εbar := Metric.mem_closedBall_self hε0.le
-  obtain ⟨Lqx, hLqx0, hLqx⟩ := partialGradX_quad_taylor_bound hP.2.2.1 p₀ εbar
-  obtain ⟨Lqu, hLqu0, hLqu⟩ := partialGradU_quad_taylor_bound hP.2.2.1 p₀ εbar
-  obtain ⟨Lcx, hLcx0, hLcx⟩ := jacobianX_transpose_mulVec_fixed_quad_taylor_bound hP.2.1 p₀ εbar
-  obtain ⟨Lcu, hLcu0, hLcu⟩ := jacobianU_transpose_mulVec_fixed_quad_taylor_bound hP.2.1 p₀ εbar
-  obtain ⟨Lfx, hLfx0, hLfx⟩ := jacobianX_transpose_mulVec_fixed_quad_taylor_bound hP.1 p₀ εbar
-  obtain ⟨Lfu, hLfu0, hLfu⟩ := jacobianU_transpose_mulVec_fixed_quad_taylor_bound hP.1 p₀ εbar
+  obtain ⟨Lqx, hLqx0, hLqx⟩ :=
+    partialGradX_quad_taylor_bound_of_locallyLipschitz hP.isC2.2.2.1 hP.2.2.2.1 p₀ εbar
+  obtain ⟨Lqu, hLqu0, hLqu⟩ :=
+    partialGradU_quad_taylor_bound_of_locallyLipschitz hP.isC2.2.2.1 hP.2.2.2.1 p₀ εbar
+  obtain ⟨Lcx, hLcx0, hLcx⟩ :=
+    jacobianX_transpose_mulVec_fixed_quad_taylor_bound_of_locallyLipschitz
+      hP.isC2.2.1 hP.2.2.1 p₀ εbar
+  obtain ⟨Lcu, hLcu0, hLcu⟩ :=
+    jacobianU_transpose_mulVec_fixed_quad_taylor_bound_of_locallyLipschitz
+      hP.isC2.2.1 hP.2.2.1 p₀ εbar
+  obtain ⟨Lfx, hLfx0, hLfx⟩ :=
+    jacobianX_transpose_mulVec_fixed_quad_taylor_bound_of_locallyLipschitz
+      hP.isC2.1 hP.2.1 p₀ εbar
+  obtain ⟨Lfu, hLfu0, hLfu⟩ :=
+    jacobianU_transpose_mulVec_fixed_quad_taylor_bound_of_locallyLipschitz
+      hP.isC2.1 hP.2.1 p₀ εbar
   obtain ⟨Lc, hLc0, hLc⟩ := vec_quad_taylor_bound hP.isC2.2.1 p₀ εbar
   obtain ⟨Lf, hLf0, hLf⟩ := vec_quad_taylor_bound hP.isC2.1 p₀ εbar
   let K_v := (n : ℝ) * B * Lf + Cnext
@@ -533,7 +543,7 @@ private lemma stage_coeff_step_bounds (P : OptimalControlProblem n m l N) {μ : 
       (mul_le_mul (mul_le_mul_of_nonneg_left hBQxs (Nat.cast_nonneg _)) hds' (norm_nonneg _)
         (by positivity))))).trans_eq (by dsimp [C_t]; ring))
 
-private lemma feas_backward_quad_bounds (P : OptimalControlProblem n m l N) {μ : ℝ} (hP : P.IsC3)
+private lemma feas_backward_quad_bounds (P : OptimalControlProblem n m l N) {μ : ℝ} (hP : P.IsC2Lip)
     {wStar : FeasTuple n m l N} (hwStar : P.IsPrimalDualFeasible wStar)
     (hF : P.feasStationarityMap μ wStar = 0)
     {εbar B : ℝ} (hε0 : 0 < εbar) (hε1 : εbar ≤ 1) (hB0 : 0 ≤ B)
@@ -546,7 +556,9 @@ private lemma feas_backward_quad_bounds (P : OptimalControlProblem n m l N) {μ 
   classical
   have hV_all : ∀ t : Fin (N + 1), ∃ C_t ≥ 0, P.ValueQuadBound μ wStar εbar t C_t := by
     refine fin_backward_induction (N := N) ?_ fun t ⟨Cnext, hCnext0, hIH⟩ ↦ ?_
-    · obtain ⟨Lp, hLp0, hLp⟩ := gradVec_quad_taylor_bound hP.2.2.2 (wStar.x (Fin.last N)) εbar
+    · obtain ⟨Lp, hLp0, hLp⟩ :=
+        gradVec_quad_taylor_bound_of_locallyLipschitz hP.isC2.2.2.2 hP.2.2.2.2
+          (wStar.x (Fin.last N)) εbar
       refine ⟨Lp, hLp0, fun w _ hw ↦ ?_⟩
       rw [feasValueModel_last, feasValueModel_last]
       have hx := norm_x_sub_le w wStar (Fin.last N)
@@ -579,7 +591,7 @@ private lemma forward_affine_bound {d : ℕ} {x xS xP : Fin n → ℝ} {z zS zP 
     (by positivity)))).trans_eq (by ring))
 
 private lemma feas_forward_state_quad_bounds (P : OptimalControlProblem n m l N) {μ : ℝ}
-    (hP : P.IsC3) {wStar : FeasTuple n m l N} (hwStar : P.IsPrimalDualFeasible wStar)
+    (hP : P.IsC2) {wStar : FeasTuple n m l N} (hwStar : P.IsPrimalDualFeasible wStar)
     {εbar B K_res : ℝ} (hε0 : 0 < εbar) (hε1 : εbar ≤ 1) (hB0 : 0 ≤ B)
     (hball : P.LocalFeasBall μ wStar εbar B)
     (hres : ∀ t : Fin N, ∀ w : FeasTuple n m l N, P.IsDynamicallyFeasible w.x w.u →
@@ -593,7 +605,7 @@ private lemma feas_forward_state_quad_bounds (P : OptimalControlProblem n m l N)
   · refine ⟨εbar, hε0, le_rfl, 0, le_rfl, fun w _ hx0 _ ↦ ?_⟩
     rw [(P.feasForwardPass_eq μ w).1, hx0, sub_self, norm_zero, zero_mul]
   · let p₀ := (wStar.x t.castSucc, wStar.u t)
-    obtain ⟨Lf, hLf0, hLf⟩ := vec_quad_taylor_bound hP.isC2.1 p₀ 1
+    obtain ⟨Lf, hLf0, hLf⟩ := vec_quad_taylor_bound hP.1 p₀ 1
     let M_xu : ℝ := max K_t (K_res + (n : ℝ) * B * K_t)
     refine ⟨min ε_t (1 / (M_xu + 1)), lt_min hεt0 (by positivity), (min_le_left _ _).trans hεtbar,
       Lf * M_xu, by positivity, fun w hdyn hx0 hnorm ↦ ?_⟩
@@ -624,14 +636,14 @@ private lemma feas_forward_state_quad_bounds (P : OptimalControlProblem n m l N)
       -((wStar.x t.castSucc - wPlus.x t.castSucc, wStar.u t - wPlus.u t)) from by ext <;> simp,
       norm_neg]; exact (mul_le_mul_of_nonneg_left hxu_bound hLf0).trans_eq (by ring)
 
-/-- **Theorem 2**: Under $C^3$ regularity, $\mu > 0$, primal-dual feasibility
+/-- **Theorem 2**: Under $C^{2,1}$ regularity (`IsC2Lip`), $\mu > 0$, primal-dual feasibility
 and stationarity $F(w^\star, \mu) = 0$, and Assumption 2 at $w^\star$, there exist
 $M \ge 0$ and $\varepsilon > 0$ such that every dynamically feasible $w$ with $x_0 = x_0^\star$ and
 $\|w - w^\star\| \le \varepsilon$ produces a strictly primal-dual feasible undamped forward iterate
 $w^+ = \mathrm{feasForwardPass}(P, \mu, w)$ satisfying $\|w^+ - w^\star\| \le M \|w - w^\star\|^2$
 and $\|w^+ - w^\star\| < \|w - w^\star\|$ whenever $w \ne w^\star$. -/
 theorem feasible_local_quadratic_convergence (P : OptimalControlProblem n m l N)
-    {μ : ℝ} (hμ : 0 < μ) (hP : P.IsC3) {wStar : FeasTuple n m l N}
+    {μ : ℝ} (hμ : 0 < μ) (hP : P.IsC2Lip) {wStar : FeasTuple n m l N}
     (hwStar : P.IsPrimalDualFeasible wStar)
     (hF : P.feasStationarityMap μ wStar = 0)
     (has : P.SatisfiesAssumption2Feas μ wStar) :
@@ -644,10 +656,10 @@ theorem feasible_local_quadratic_convergence (P : OptimalControlProblem n m l N)
         ‖wPlus - wStar‖ ≤ M * ‖w - wStar‖ ^ 2 ∧
         (w ≠ wStar → ‖wPlus - wStar‖ < ‖w - wStar‖) := by
   classical
-  obtain ⟨εbar, hε0, hε1, B, hB0, hball⟩ := P.exists_local_feas_ball hμ hP hwStar hF has
+  obtain ⟨εbar, hε0, hε1, B, hB0, hball⟩ := P.exists_local_feas_ball hμ hP.isC2 hwStar hF has
   obtain ⟨K_res, _, hres⟩ := P.feas_backward_quad_bounds hP hwStar hF hε0 hε1 hB0 hball
-  choose ε_x hεx0 hεxbar K_x hKx0 hKx using P.feas_forward_state_quad_bounds hP hwStar hε0 hε1
-    hB0 hball (fun t w hdyn hw ↦ (hres t w hdyn hw).1)
+  choose ε_x hεx0 hεxbar K_x hKx0 hKx using P.feas_forward_state_quad_bounds hP.isC2 hwStar hε0
+    hε1 hB0 hball (fun t w hdyn hw ↦ (hres t w hdyn hw).1)
   let ε_min : ℝ := Finset.univ.inf' Finset.univ_nonempty ε_x
   have hεmin_bar : ε_min ≤ εbar := (Finset.inf'_le ε_x (Finset.mem_univ 0)).trans (hεxbar 0)
   let K_state : ℝ := ∑ t : Fin (N + 1), K_x t
@@ -700,7 +712,7 @@ theorem feasible_local_quadratic_convergence (P : OptimalControlProblem n m l N)
 
 /-- Strict primal-dual feasible version of `feasible_local_quadratic_convergence`. -/
 theorem feasible_local_quadratic_convergence_of_strict (P : OptimalControlProblem n m l N)
-    {μ : ℝ} (hμ : 0 < μ) (hP : P.IsC3) {wStar : FeasTuple n m l N}
+    {μ : ℝ} (hμ : 0 < μ) (hP : P.IsC2Lip) {wStar : FeasTuple n m l N}
     (hwStar : P.IsPrimalDualFeasible wStar)
     (hF : P.feasStationarityMap μ wStar = 0)
     (has : P.SatisfiesAssumption2Feas μ wStar) :
@@ -718,7 +730,7 @@ theorem feasible_local_quadratic_convergence_of_strict (P : OptimalControlProble
 /-- Euclidean $L^2$-norm corollary of `feasible_local_quadratic_convergence` via
 `feasToEuclidean n m l N`, matching Theorem 2. -/
 theorem feasible_local_quadratic_convergence_l2 (P : OptimalControlProblem n m l N)
-    {μ : ℝ} (hμ : 0 < μ) (hP : P.IsC3) {wStar : FeasTuple n m l N}
+    {μ : ℝ} (hμ : 0 < μ) (hP : P.IsC2Lip) {wStar : FeasTuple n m l N}
     (hwStar : P.IsPrimalDualFeasible wStar)
     (hF : P.feasStationarityMap μ wStar = 0)
     (has : P.SatisfiesAssumption2Feas μ wStar) :

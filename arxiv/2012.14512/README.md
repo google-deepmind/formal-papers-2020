@@ -1,5 +1,7 @@
 # No-substitution k-means Clustering with Adversarial Order
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Robi Bhattacharjee and Michal Moshkovitz, *No-substitution k-means Clustering with Adversarial Order* (`arXiv:2012.14512v1`, 2020). All 28 compiled definitions, algorithms, lemmas, and theorems in `arXiv:2012.14512v1` are formalized unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) inside `namespace Papers.arxiv_2012_14512`. Three intermediate lemmas (Lemmas 19, 22, and 25) require modest quantitative adjustments relative to their literal statements in `arXiv:2012.14512v1`, while every headline theorem (Theorems 2, 3, 4, 11, 14, 17, 20, and 23, as well as Lemma 24) holds verbatim; see [Formalization Notes](#formalization-notes) for exact details and compiled counterexamples.
 
 ## Source & Attribution

@@ -24,37 +24,41 @@ paper (`arXiv:2001.04022v1`).
 
 ## Main declarations
 
-* `Papers.«arxiv-2001.04022».evenMinimalCosetCard` (`P_J`),
-  `Papers.«arxiv-2001.04022».oddMinimalCosetCard` (`N_J`),
-  `Papers.«arxiv-2001.04022».parabolicSignedCount` (`D_J := P_J - N_J`): cardinality and
+* `Papers.arxiv_2001_04022.evenMinimalCosetCard` (`P_J`),
+  `Papers.arxiv_2001_04022.oddMinimalCosetCard` (`N_J`),
+  `Papers.arxiv_2001_04022.parabolicSignedCount` (`D_J := P_J - N_J`): cardinality and
   signed-count invariants on minimal left coset representatives `X_J`.
-* `Papers.«arxiv-2001.04022».parabolicSignedCount_eq_sum`: Tan's relation
+* `Papers.arxiv_2001_04022.parabolicSignedCount_eq_sum`: Tan's relation
   `D_J = ∑_{w ∈ X_J} (-1)^{ℓ(w)}`.
-* `Papers.«arxiv-2001.04022».parabolicSignedCount_eq_solomonHom_longestElement`:
+* `Papers.arxiv_2001_04022.parabolicSignedCount_eq_solomonHom_longestElement`:
   `D_J = Φ(x_J)(w_0)`.
-* `Papers.«arxiv-2001.04022».eng_theorem`: Theorem 1.1, proving
+* `Papers.arxiv_2001_04022.eng_theorem`: Theorem 1.1, proving
   `∑_{w ∈ X_J} (-1)^{ℓ(w)} = |{w ∈ X_J : w_0 w W_J = w W_J}|`.
-* `Papers.«arxiv-2001.04022».parabolicSignedCount_eq_of_isParabolicConj`: Corollary 2.1,
+* `Papers.arxiv_2001_04022.parabolicSignedCount_eq_of_isParabolicConj`: Corollary 2.1,
   `I ∼_W J → D_I = D_J`.
-* `Papers.«arxiv-2001.04022».sum_neg_one_pow_card_mul_signedCount`: Corollary 2.2, proving
+* `Papers.arxiv_2001_04022.sum_neg_one_pow_card_mul_signedCount`: Corollary 2.2, proving
   `∑_{J ⊆ S} (-1)^{|J|} D_J = (-1)^{|T|}` where `T` is the set of reflections of `W`.
 
 ## Source correspondence
 
 * `main.tex` (`arXiv:2001.04022v1`):
-  * Section 1 (`main.tex:62--72`): `evenMinimalCosetCard`, `oddMinimalCosetCard`,
+  * Section 1 (`main.tex:62-72`): `evenMinimalCosetCard`, `oddMinimalCosetCard`,
     `parabolicSignedCount`, `parabolicSignedCount_eq_sum`.
-  * Eq. (`main.tex:85`): `sum_neg_one_pow_indTrivialCharacter_eq_signCharacter`.
-  * Theorem 1.1 (`main.tex:65--71`, proof `main.tex:96--102`): `eng_theorem`,
+  * Steinberg-character identity (`main.tex:85`):
+    `sum_neg_one_pow_indTrivialCharacter_eq_signCharacter`.
+  * Theorem 1.1 and Eq. (1.1) (`main.tex:65-71`, label: `Eng`, Eq. label: `-1 phnmn`;
+    proof `main.tex:96-102`): `eng_theorem`,
     `parabolicSignedCount_eq_solomonHom_longestElement`,
     `parabolicSignedCount_eq_card_fixedMinimalCosetRep`.
-  * Corollary 2.1 (`main.tex:103--111`): `parabolicSignedCount_eq_of_isParabolicConj`.
-  * Corollary 2.2 (`main.tex:113--123`): `sum_neg_one_pow_card_mul_signedCount`.
+  * Corollary 2.1 (`main.tex:103-105`, proof `main.tex:106-111`):
+    `parabolicSignedCount_eq_of_isParabolicConj`.
+  * Corollary 2.2 (`main.tex:113-117`, label: `sum`; proof `main.tex:119-123`):
+    `sum_neg_one_pow_card_mul_signedCount`.
 
 ## Formalization Notes
 
 None in this module (the non-membership `x_I^J ∉ Σ(W)` in the proof of Tan's lemma is
-isolated in `Papers/arxiv-2001.04022/Applications.lean` and recorded in
+isolated in `Papers/arxiv_2001_04022/Applications.lean` and recorded in
 `README.md#formalization-notes`).
 -/
 
@@ -232,7 +236,8 @@ theorem fixedQuotient_mk_iff [Finite W] (J : Set B) (w : W) :
       _ = w⁻¹ * cs.longestElement * w := by rw [hlong_inv]
   rw [heq]
 
-/-- **Eng's Theorem**: for any finite Coxeter system `(W, B)` and any `J ⊆ B`,
+/-- **Theorem 1.1 (Eng's Theorem)** (`main.tex:65-71`, label: `Eng`; Eq. (1.1),
+label: `-1 phnmn`): for any finite Coxeter system `(W, B)` and any `J ⊆ B`,
 `∑_{w ∈ X_J} (-1)^{ℓ(w)} = |{w ∈ X_J : w_0 w W_J = w W_J}|`.
 Proved via Solomon's homomorphism `Φ`, `Φ(w_0) = ε`, and the Blessenohl--Hohlweg--Schocker
 symmetry identity `Φ(w_0)(x_J) = Φ(x_J)(w_0)`. -/
@@ -252,7 +257,8 @@ theorem eng_theorem [Finite W] (J : Set B) :
       ← Nat.card_congr (fixedMinimalCosetEquivFixedQuotient cs J), Int.cast_natCast]
   exact Int.cast_injective (α := ℚ) hrat
 
-/-- Reformulation of Eng's theorem for `D_J`: `D_J = |{w ∈ X_J : w_0 w W_J = w W_J}|`. -/
+/-- Reformulation of Theorem 1.1 (`main.tex:65-71`, `main.tex:102`, label: `Eng`) for `D_J`:
+`D_J = |{w ∈ X_J : w_0 w W_J = w W_J}|`. -/
 theorem parabolicSignedCount_eq_card_fixedMinimalCosetRep [Finite W] (J : Set B) :
     parabolicSignedCount cs J =
       (Nat.card {w : W // cs.IsMinimalCosetRep J w ∧
@@ -261,9 +267,9 @@ theorem parabolicSignedCount_eq_card_fixedMinimalCosetRep [Finite W] (J : Set B)
   rw [parabolicSignedCount_eq_sum]
   exact eng_theorem cs J
 
-/-- Parabolic-conjugacy invariance of signed minimal coset counts: if `I, J ⊆ B` are
-`W`-conjugate (`I ∼_W J`), then `D_I = D_J`, proved via `Φ(x_I) = Φ(x_J)` and
-`D_J = Φ(x_J)(w_0)`. -/
+/-- **Corollary 2.1** (`main.tex:103-105`): parabolic-conjugacy invariance of signed minimal
+coset counts: if `I, J ⊆ B` are `W`-conjugate (`I ∼_W J`), then `D_I = D_J`, proved via
+`Φ(x_I) = Φ(x_J)` and `D_J = Φ(x_J)(w_0)`. -/
 theorem parabolicSignedCount_eq_of_isParabolicConj [Finite W] {I J : Set B}
     (h : cs.IsParabolicConj I J) :
     parabolicSignedCount cs I = parabolicSignedCount cs J := by
@@ -273,10 +279,11 @@ theorem parabolicSignedCount_eq_of_isParabolicConj [Finite W] {I J : Set B}
       cs.solomonHom_minimalCosetSum_eq_of_isParabolicConj ℚ h]
   exact Int.cast_injective (α := ℚ) hrat
 
-/-- Alternating sum of signed minimal coset counts over parabolic subsets: for any finite
-Coxeter system `(W, B)`, `∑_{J ⊆ B} (-1)^{|J|} D_J = (-1)^{|T|}`, where
-`T = {t : W | cs.IsReflection t}` is the set of reflections of `W`. Proved via
-`w_0 = ∑_{J ⊆ B} (-1)^{|J|} x_J`, `ε(w_0) = (-1)^{|T|}`, and `ε(x_J) = D_J`. -/
+/-- **Corollary 2.2** (`main.tex:113-117`, label: `sum`): alternating sum of signed minimal coset
+counts over parabolic subsets: for any finite Coxeter system `(W, B)`,
+`∑_{J ⊆ B} (-1)^{|J|} D_J = (-1)^{|T|}`, where `T = {t : W | cs.IsReflection t}` is the set
+of reflections of `W`. Proved via `w_0 = ∑_{J ⊆ B} (-1)^{|J|} x_J`, `ε(w_0) = (-1)^{|T|}`, and
+`ε(x_J) = D_J`. -/
 theorem sum_neg_one_pow_card_mul_signedCount [Finite W] :
     ∑ J ∈ cs.supersetFinset ∅, (-1 : ℤ) ^ J.ncard * parabolicSignedCount cs J =
       (-1 : ℤ) ^ {t : W | cs.IsReflection t}.ncard := by

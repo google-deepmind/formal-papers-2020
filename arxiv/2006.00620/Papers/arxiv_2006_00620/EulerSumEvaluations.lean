@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Mümün Can, Levent Kargın, Ayhan Dil, Gültekin Soylu, "Euler sums of generalized harmonic numbers
-and connected extensions", arXiv:2006.00620v2 (revised March 17, 2021),
+and connected extensions", arXiv:2006.00620v3 (revised March 17, 2021),
 https://arxiv.org/abs/2006.00620. Original paper copyright (c) 2020-2021 the author(s), licensed
 under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import PaperLib.NumberTheory.Harmonic.OddZetaBound
 This module formalizes the concrete evaluations of $\zeta_{H^{(p, 4)}}(5)$ ($1 \le p \le 5$), the
 reflection formula Corollary 4, and the worked demonstration $2\zeta_{H^{(6, 5)}}(6)$ from
 Sections 1 and 2 of Mümün Can, Levent Kargın, Ayhan Dil, and Gültekin Soylu, *Euler sums of
-generalized harmonic numbers and connected extensions* (`arXiv:2006.00620v2`).
+generalized harmonic numbers and connected extensions* (`arXiv:2006.00620v3`).
 
 ## Main declarations
 
@@ -41,29 +41,29 @@ generalized harmonic numbers and connected extensions* (`arXiv:2006.00620v2`).
 
 ## Source correspondence
 
-- `arXiv:2006.00620v2`, Section 2 (`main.tex` lines 574–604):
+- `arXiv:2006.00620v3`, Section 2 (`main.tex` lines 574–604):
   `genHyperharmonicEulerSum_one_four_five`, `genHyperharmonicEulerSum_one_four_five_ne_paper_rhs`,
   `genHyperharmonicEulerSum_two_four_five`, `genHyperharmonicEulerSum_three_four_five`,
   `genHyperharmonicEulerSum_four_four_five`,
   `genHyperharmonicEulerSum_four_four_five_ne_paper_rhs`,
   `genHyperharmonicEulerSum_five_four_five`.
-- `arXiv:2006.00620v2`, Section 2, Corollary 4 (`main.tex` lines 608–635) and Section 1
+- `arXiv:2006.00620v3`, Section 2, Corollary 4 (`main.tex` lines 608–635) and Section 1
   (`main.tex` lines 275–285): `genHyperharmonicEulerSum_reflection`,
   `genHyperharmonicEulerSum_reflection_even`, `two_mul_genHyperharmonicEulerSum_six_five_six`,
   `two_mul_genHyperharmonicEulerSum_six_five_six_ne_paper_rhs`.
 
 ## Formalization notes
 
-- In `arXiv:2006.00620v2`, Section 2 (`main.tex` lines 574–577), the evaluation of
+- In `arXiv:2006.00620v3`, Section 2 (`main.tex` lines 574–577), the evaluation of
   $\zeta_{H^{(1, 4)}}(5)$ prints $-\bigl(1 - \frac{11}{36}\pi^2\bigr)\zeta(3)$ instead of
   $-\bigl(1 + \frac{11}{36}\pi^2\bigr)\zeta(3)$, differing by $-\frac{11}{18}\pi^2 \zeta(3) < 0$
   (`genHyperharmonicEulerSum_one_four_five`, `genHyperharmonicEulerSum_one_four_five_ne_paper_rhs`).
-- In `arXiv:2006.00620v2`, Section 2 (`main.tex` lines 590–596), the evaluation of
+- In `arXiv:2006.00620v3`, Section 2 (`main.tex` lines 590–596), the evaluation of
   $\zeta_{H^{(4, 4)}}(5)$ omits $+\frac{1}{6}(\zeta(3))^2$ and prints $-\frac{\pi^6}{1944}$ in
   place of $-\frac{\pi^6}{4860}$, differing by $\frac{1}{6}(\zeta(3))^2 + \frac{\pi^6}{3240} > 0$
   (`genHyperharmonicEulerSum_four_four_five`,
   `genHyperharmonicEulerSum_four_four_five_ne_paper_rhs`).
-- In `arXiv:2006.00620v2`, Section 1 (`main.tex` lines 275–285), the worked example for
+- In `arXiv:2006.00620v3`, Section 1 (`main.tex` lines 275–285), the worked example for
   $2\zeta_{H^{(6, 4 + 1)}}(6)$ contains discrepant coefficients on $\zeta(9)$, $\zeta(7)$, and
   $\zeta(5)$ and omits $+\frac{31 \pi^8}{680400}$
   (`two_mul_genHyperharmonicEulerSum_six_five_six`,

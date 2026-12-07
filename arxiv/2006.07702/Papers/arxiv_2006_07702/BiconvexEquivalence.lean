@@ -22,7 +22,7 @@ Matrix Fenchel--Young duality, global minimization equivalence between the nonco
 relaxation (`\label{eqn:generalizedRelaxation}`) and the biconvex semidefinite program
 (`\label{eqn:linearizedinX}`), full KKT point correspondence (`\label{prop:linearizeInX}`),
 and SDP with complementarity constraints (`\label{eqn:SDPCC}`, `\label{eqn:SDPCC_penalty}`) for
-`arXiv:2006.07702v1`, proved under standard Lean axioms.
+`arXiv:2006.07702v2`, proved under standard Lean axioms.
 
 ## Main declarations
 

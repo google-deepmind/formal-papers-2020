@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andrei Pavlov, Iman Shames, Chris Manzie,
-   "Interior Point Differential Dynamic Programming", arXiv:2004.12710 (v1),
-   https://arxiv.org/abs/2004.12710v1. Original paper copyright (c) 2020 the author(s), licensed
+   "Interior Point Differential Dynamic Programming", arXiv:2004.12710 (v2),
+   https://arxiv.org/abs/2004.12710v2. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -21,12 +21,11 @@ import Mathlib.Topology.Instances.Matrix
 # Feasible-Interior-Point Differential Dynamic Programming
 
 Sections 3.A–3.B (`ms.tex`, lines 251–447): feasibility, backward pass
-(`\eqref{dQ}`–`\eqref{updateV}`), Schur elimination
-(`\ref{rem:alternative}`), Assumption 2, forward pass (`\eqref{newiter}`),
+(Eq. (5)–Eq. (12)), Schur elimination (Remark 2), Assumption 2, forward pass (Eq. (14)),
 Lemma 1, and Theorem 1. Errata: none in Sections 3.A–3.B.
 -/
 
-@[expose] public section
+public section
 
 open Matrix Finset Filter Set
 open scoped BigOperators Topology ContDiff
@@ -39,6 +38,7 @@ variable {n m l N : ℕ}
 
 /-- Definition 1: $w = (\bm{x}, \bm{u}, \bm{s})$ is *primal-dual feasible*
 if $c(x_t, u_t) \le 0$, $s_t \ge 0$, and $x_{t+1} = f(x_t, u_t)$ for all $t$. -/
+@[expose]
 def IsPrimalDualFeasible (P : OptimalControlProblem n m l N) (w : FeasTuple n m l N) : Prop :=
   (∀ t : Fin N, P.c (w.x t.castSucc) (w.u t) ≤ 0) ∧
     (∀ t : Fin N, 0 ≤ w.s t) ∧ P.IsDynamicallyFeasible w.x w.u
@@ -49,8 +49,9 @@ theorem isPrimalDualFeasible_def (P : OptimalControlProblem n m l N) (w : FeasTu
     P.IsPrimalDualFeasible w ↔ ((∀ t : Fin N, P.c (w.x t.castSucc) (w.u t) ≤ 0) ∧
       (∀ t : Fin N, 0 ≤ w.s t) ∧ P.IsDynamicallyFeasible w.x w.u) := Iff.rfl
 
-/-- Definition 1 (, strict): $w = (\bm{x}, \bm{u}, \bm{s})$ is *strictly
+/-- Definition 1 (strict): $w = (\bm{x}, \bm{u}, \bm{s})$ is *strictly
 primal-dual feasible* if $c(x_t, u_t) < 0$, $s_t > 0$, and $x_{t+1} = f(x_t, u_t)$ for all $t$. -/
+@[expose]
 def IsStrictPrimalDualFeasible (P : OptimalControlProblem n m l N) (w : FeasTuple n m l N) : Prop :=
   (∀ t : Fin N, VecLT (P.c (w.x t.castSucc) (w.u t)) 0) ∧
     (∀ t : Fin N, VecLT 0 (w.s t)) ∧ P.IsDynamicallyFeasible w.x w.u
@@ -65,10 +66,10 @@ theorem IsStrictPrimalDualFeasible.isPrimalDualFeasible {P : OptimalControlProbl
     {w : FeasTuple n m l N} (h : P.IsStrictPrimalDualFeasible w) : P.IsPrimalDualFeasible w :=
   ⟨fun t ↦ (h.1 t).le, fun t ↦ (h.2.1 t).le, h.2.2⟩
 
-/-! ### 2. Quadratic Models, Backward Pass, and Assumption 2 (`\eqref{dQ}`–) -/
+/-! ### 2. Quadratic Models, Backward Pass, and Assumption 2 (Eq. (5)–Eq. (12)) -/
 
-/-- Stage $Q$-model coefficients `\eqref{dQ}` computed at $(x, u, s)$ from $(V_x', V_{xx}')$. -/
-@[simps] noncomputable def stageQModel (P : OptimalControlProblem n m l N) (x : Fin n → ℝ)
+/-- Stage $Q$-model coefficients Eq. (5) computed at $(x, u, s)$ from $(V_x', V_{xx}')$. -/
+@[expose, simps] noncomputable def stageQModel (P : OptimalControlProblem n m l N) (x : Fin n → ℝ)
     (u : Fin m → ℝ) (s : Fin l → ℝ) (Vx' : Fin n → ℝ) (Vxx' : Matrix (Fin n) (Fin n) ℝ) :
     StageQModel n m l where
   Qs := P.c x u; Qsx := jacobianX P.c x u; Qsu := jacobianU P.c x u
@@ -83,17 +84,20 @@ theorem IsStrictPrimalDualFeasible.isPrimalDualFeasible {P : OptimalControlProbl
 
 /-- Quadratic stage value model
 $V^t(x) := (V_x^t)^T (x - x_t) + \frac{1}{2} (x - x_t)^T V_{xx}^t (x - x_t)$. -/
+@[expose]
 noncomputable def feasValueQuad (x_t : Fin n → ℝ) (V : ValueModel n) (x : Fin n → ℝ) : ℝ :=
   V.1 ⬝ᵥ (x - x_t) + (1 / 2 : ℝ) * ((x - x_t) ⬝ᵥ (V.2 *ᵥ (x - x_t)))
 @[simp] theorem feasValueQuad_self (x_t : Fin n → ℝ) (V : ValueModel n) :
     feasValueQuad x_t V x_t = 0 := by simp [feasValueQuad]
 
 /-- Stage $Q$-function $Q^t(x, u, s) := \ell(x, u, s) + V^{t+1}(f(x, u))$. -/
+@[expose]
 noncomputable def feasQFun (P : OptimalControlProblem n m l N) (x_next : Fin n → ℝ)
     (V_next : ValueModel n) (x : Fin n → ℝ) (u : Fin m → ℝ) (s : Fin l → ℝ) : ℝ :=
   P.stageLagrangian x u s + feasValueQuad x_next V_next (P.f x u)
 
 /-- Second-order variation $\delta Q^t(\delta x, \delta u, \delta s)$ with $Q_{ss}^t = 0$. -/
+@[expose]
 noncomputable def feasDeltaQ (Q : StageQModel n m l) (dx : Fin n → ℝ) (du : Fin m → ℝ)
     (ds : Fin l → ℝ) : ℝ :=
   (Q.Qx ⬝ᵥ dx + Q.Qu ⬝ᵥ du + Q.Qs ⬝ᵥ ds) + (1 / 2 : ℝ) *
@@ -148,12 +152,12 @@ theorem gradVec_feasDeltaQ_u (Q : StageQModel n m l) (hQuu : Q.Quu.IsSymm) (dx :
   ext v; simp only [dotCLM, add_apply, smul_apply, ContinuousLinearMap.coe_mk',
     LinearMap.coe_mk, AddHom.coe_mk, zero_add, smul_eq_mul, hQuu.eq, add_dotProduct]; ring
 
-/-- Stationarity equivalence for `\eqref{eq:deltau}` when $Q_{uu}^t$ is symmetric. -/
+/-- Stationarity equivalence for Eq. (7) when $Q_{uu}^t$ is symmetric. -/
 theorem feasDeltaQ_stationary_u_iff (Q : StageQModel n m l) (hQuu : Q.Quu.IsSymm) (dx du ds) :
     gradVec (fun du' ↦ feasDeltaQ Q dx du' ds) du = 0 ↔
       Q.Qu + Q.Qux *ᵥ dx + Q.Quu *ᵥ du + Q.Qus *ᵥ ds = 0 := by rw [gradVec_feasDeltaQ_u Q hQuu]
 
-/-- Dual gradient $\nabla_s Q^t(x, u, s) = c(x, u)$ matching $Q_s^t$ in `\eqref{dQ}`. -/
+/-- Dual gradient $\nabla_s Q^t(x, u, s) = c(x, u)$ matching $Q_s^t$ in Eq. (5). -/
 theorem gradVec_feasQFun_s (P : OptimalControlProblem n m l N) (x_next V_next x u s) :
     gradVec (fun s' ↦ P.feasQFun x_next V_next x u s') s = P.c x u := by
   rw [show (fun s' ↦ P.feasQFun x_next V_next x u s') = fun s' ↦ (P.q x u +
@@ -163,7 +167,8 @@ theorem gradVec_feasQFun_s (P : OptimalControlProblem n m l N) (x_next V_next x 
     ((dotCLM (P.c x u)).hasFDerivAt (x := s))
   rw [zero_add] at h; exact gradVec_of_hasFDerivAt_dotCLM h
 
-/-- Condensed $Q$-coefficients `\eqref{hatQ}` built from $Q$, dual $s$, and residual $r$. -/
+/-- Condensed $Q$-coefficients Eq. (12) built from $Q$, dual $s$, and residual $r$. -/
+@[expose]
 noncomputable def feasHatQOfQ (Q : StageQModel n m l) (s r : Fin l → ℝ) : FeasHatQ n m where
   hatQx := Q.Qx - (Q.Qxs * (diagMat Q.Qs)⁻¹) *ᵥ r; hatQu := Q.Qu - (Q.Qus * (diagMat Q.Qs)⁻¹) *ᵥ r
   hatQxx := Q.Qxx - Q.Qxs * (diagMat Q.Qs)⁻¹ * diagMat s * Q.Qsx
@@ -175,7 +180,8 @@ theorem feasHatQOfQ_def (Q : StageQModel n m l) (s r : Fin l → ℝ) : feasHatQ
       Q.Qxu - Q.Qxs * (diagMat Q.Qs)⁻¹ * diagMat s * Q.Qsu,
       Q.Quu - Q.Qus * (diagMat Q.Qs)⁻¹ * diagMat s * Q.Qsu⟩ := rfl
 
-/-- Feasible-IPDDP KKT block matrix from `\eqref{eqnsys}`. -/
+/-- Feasible-IPDDP KKT block matrix from Eq. (9). -/
+@[expose]
 def feasSystemMatrix (Q : StageQModel n m l) (s : Fin l → ℝ) :
     Matrix (Fin m ⊕ Fin l) (Fin m ⊕ Fin l) ℝ :=
   Matrix.fromBlocks Q.Quu Q.Qus (diagMat s * Q.Qsu) (diagMat Q.Qs)
@@ -183,12 +189,14 @@ theorem feasSystemMatrix_def (Q : StageQModel n m l) (s : Fin l → ℝ) :
     feasSystemMatrix Q s = Matrix.fromBlocks Q.Quu Q.Qus (diagMat s * Q.Qsu) (diagMat Q.Qs) := rfl
 
 /-- Inverse operator $P_t$ from Lemma 1, i.e., `feasSystemMatrix⁻¹`. -/
+@[expose]
 noncomputable def feasInvOperator (Q : StageQModel n m l) (s : Fin l → ℝ) :
     Matrix (Fin m ⊕ Fin l) (Fin m ⊕ Fin l) ℝ := (feasSystemMatrix Q s)⁻¹
 theorem feasInvOperator_def (Q : StageQModel n m l) (s : Fin l → ℝ) :
     feasInvOperator Q s = (feasSystemMatrix Q s)⁻¹ := rfl
 
-/-- Solve `\eqref{coefficients}` using `feasInvOperator`. -/
+/-- Solve Eq. (11) using `feasInvOperator`. -/
+@[expose]
 noncomputable def feasCoeffsOfQ (Q : StageQModel n m l) (s r : Fin l → ℝ) :
     FeasBackwardCoeffs n m l :=
   let P := feasInvOperator Q s; let solVec := -(P *ᵥ Sum.elim Q.Qu r)
@@ -196,7 +204,8 @@ noncomputable def feasCoeffsOfQ (Q : StageQModel n m l) (s r : Fin l → ℝ) :
   { alpha := fun j ↦ solVec (.inl j), beta := Matrix.of fun j i ↦ solMat (.inl j) i
     eta := fun a ↦ solVec (.inr a), theta := Matrix.of fun a i ↦ solMat (.inr a) i }
 
-/-- Backward value-function update $(V_x^t, V_{xx}^t)$ from `\eqref{updateV}`. -/
+/-- Backward value-function update $(V_x^t, V_{xx}^t)$ from `ms.tex` lines 345–351. -/
+@[expose]
 noncomputable def feasValueStep (P : OptimalControlProblem n m l N) (μ : ℝ)
     (x : Fin n → ℝ) (u : Fin m → ℝ) (s : Fin l → ℝ) (Vnext : ValueModel n) : ValueModel n :=
   let Q := P.stageQModel x u s Vnext.1 Vnext.2; let r := P.compResidual μ x u s
@@ -209,6 +218,7 @@ theorem feasValueStep_def (P : OptimalControlProblem n m l N) (μ x u s Vnext) :
         (feasHatQOfQ Q s r).hatQxx + (feasHatQOfQ Q s r).hatQxu * (feasCoeffsOfQ Q s r).beta) := rfl
 
 /-- Backward pass recursion producing $V^t(w) = (V_x^t, V_{xx}^t)$ for $0 \le t \le N$. -/
+@[expose]
 noncomputable def feasValueModel (P : OptimalControlProblem n m l N) (μ : ℝ)
     (w : FeasTuple n m l N) : Fin (N + 1) → ValueModel n :=
   finBackwardRec (gradVec P.p (w.x (Fin.last N)), hessianMat P.p (w.x (Fin.last N)))
@@ -221,6 +231,7 @@ noncomputable def feasValueModel (P : OptimalControlProblem n m l N) (μ : ℝ)
       (P.feasValueModel μ w t.succ) := finBackwardRec_castSucc _ _ t
 
 /-- Stage $Q$-model at step $t$ along trajectory $w$ for Feasible-IPDDP. -/
+@[expose]
 noncomputable def feasQ (P : OptimalControlProblem n m l N) (μ : ℝ) (w : FeasTuple n m l N)
     (t : Fin N) : StageQModel n m l := P.stageQModel (w.x t.castSucc) (w.u t) (w.s t)
   (P.feasValueModel μ w t.succ).1 (P.feasValueModel μ w t.succ).2
@@ -228,7 +239,8 @@ theorem feasQ_def (P : OptimalControlProblem n m l N) (μ w t) : P.feasQ μ w t 
     (w.x t.castSucc) (w.u t) (w.s t) (P.feasValueModel μ w t.succ).1
     (P.feasValueModel μ w t.succ).2 := rfl
 
-/-- Condensed $\hat Q^t$ along trajectory $w$ for Feasible-IPDDP (`\eqref{hatQ}`). -/
+/-- Condensed $\hat Q^t$ along trajectory $w$ for Feasible-IPDDP (Eq. (12)). -/
+@[expose]
 noncomputable def feasHatQ (P : OptimalControlProblem n m l N) (μ : ℝ) (w : FeasTuple n m l N)
     (t : Fin N) : FeasHatQ n m := feasHatQOfQ (P.feasQ μ w t) (w.s t)
   (P.compResidual μ (w.x t.castSucc) (w.u t) (w.s t))
@@ -237,6 +249,7 @@ theorem feasHatQ_def (P : OptimalControlProblem n m l N) (μ w t) : P.feasHatQ �
       (P.compResidual μ (w.x t.castSucc) (w.u t) (w.s t)) := rfl
 
 /-- KKT operator $P_t(w)$ from Lemma 1. -/
+@[expose]
 noncomputable def feasOperator (P : OptimalControlProblem n m l N) (μ : ℝ) (w : FeasTuple n m l N)
     (t : Fin N) : Matrix (Fin m ⊕ Fin l) (Fin m ⊕ Fin l) ℝ :=
   feasInvOperator (P.feasQ μ w t) (w.s t)
@@ -244,6 +257,7 @@ theorem feasOperator_def (P : OptimalControlProblem n m l N) (μ w t) :
     P.feasOperator μ w t = feasInvOperator (P.feasQ μ w t) (w.s t) := rfl
 
 /-- Backward pass feedback gains $(\alpha_t, \beta_t, \eta_t, \theta_t)$ along trajectory $w$. -/
+@[expose]
 noncomputable def feasCoeffs (P : OptimalControlProblem n m l N) (μ : ℝ) (w : FeasTuple n m l N)
     (t : Fin N) : FeasBackwardCoeffs n m l := feasCoeffsOfQ (P.feasQ μ w t) (w.s t)
   (P.compResidual μ (w.x t.castSucc) (w.u t) (w.s t))
@@ -251,8 +265,9 @@ theorem feasCoeffs_def (P : OptimalControlProblem n m l N) (μ w t) : P.feasCoef
     feasCoeffsOfQ (P.feasQ μ w t) (w.s t)
       (P.compResidual μ (w.x t.castSucc) (w.u t) (w.s t)) := rfl
 
-/-- Assumption 2 ( for Feasible-IPDDP): $\hat Q_{uu}^t$ (`Matrix.PosDef`) for all
+/-- Assumption 2 (for Feasible-IPDDP): $\hat Q_{uu}^t$ (`Matrix.PosDef`) for all
 $t \in \{0, \ldots, N-1\}$. -/
+@[expose]
 def SatisfiesAssumption2Feas (P : OptimalControlProblem n m l N) (μ : ℝ)
     (w : FeasTuple n m l N) : Prop := ∀ t : Fin N, (P.feasHatQ μ w t).hatQuu.PosDef
 theorem satisfiesAssumption2Feas_def (P : OptimalControlProblem n m l N) (μ w) :
@@ -261,7 +276,7 @@ theorem satisfiesAssumption2Feas_def (P : OptimalControlProblem n m l N) (μ w) 
     (μ w) : P.SatisfiesAssumption2Feas μ w ↔ ∀ t : Fin N, (P.feasHatQ μ w t).hatQuu.PosDef :=
   Iff.rfl
 
-/-! ### 3. Schur-Complement Elimination and Symmetry (Remark `\ref{rem:alternative}`) -/
+/-! ### 3. Schur-Complement Elimination and Symmetry (Remark 2) -/
 
 private lemma inv_diagMat_mul_diagMat {d : ℕ} (v s : Fin d → ℝ) :
     (diagMat v)⁻¹ * diagMat s = diagMat s * (diagMat v)⁻¹ := by
@@ -356,7 +371,7 @@ theorem feasCoeffsOfQ_theta_eq {Q : StageQModel n m l} {s r : Fin l → ℝ}
     feasHatQOfQ_hatQux_eq, Matrix.neg_mul, Matrix.mul_neg, Matrix.mul_add, Matrix.mul_sub,
     Matrix.add_mul, Matrix.mul_assoc, Matrix.add_apply, Matrix.sub_apply]; ring
 
-/-- Parametric system `\eqref{eqnsys}` satisfied by `\eqref{updatelaws}` for every $\delta x$. -/
+/-- Parametric system Eq. (9) satisfied by Eq. (10) for every $\delta x$. -/
 theorem feasSystemMatrix_mulVec_coeffs {Q : StageQModel n m l} {s r : Fin l → ℝ}
     (hunit : IsUnit (feasSystemMatrix Q s)) (dx : Fin n → ℝ) :
     let C := feasCoeffsOfQ Q s r
@@ -407,7 +422,7 @@ private lemma hatQux_add_hatQuu_mul_beta_eq_zero {Q : StageQModel n m l} {s r : 
     Matrix.mul_nonsing_inv _ ((Matrix.isUnit_iff_isUnit_det _).1 hH), Matrix.one_mul,
     add_neg_cancel]
 
-/-- Symmetry simplification in `\eqref{updateV}` for $V_x^t$. -/
+/-- Symmetry simplification in `ms.tex` lines 345–351 for $V_x^t$. -/
 theorem feasValueStep_fst_symm_eq {Q : StageQModel n m l} {s r : Fin l → ℝ}
     (hC : IsUnit (diagMat Q.Qs)) (hH : IsUnit (feasHatQOfQ Q s r).hatQuu)
     (hSymm : (feasHatQOfQ Q s r).hatQuu.IsSymm) :
@@ -421,7 +436,7 @@ theorem feasValueStep_fst_symm_eq {Q : StageQModel n m l} {s r : Fin l → ℝ}
     Matrix.transpose_nonsing_inv, hSymm.eq]
   simp only [Matrix.neg_mulVec, Matrix.mulVec_neg, Matrix.mulVec_mulVec]; rfl
 
-/-- Symmetry simplification in `\eqref{updateV}` for $V_{xx}^t$. -/
+/-- Symmetry simplification in `ms.tex` lines 345–351 for $V_{xx}^t$. -/
 theorem feasValueStep_snd_symm_eq {Q : StageQModel n m l} {s r : Fin l → ℝ}
     (hC : IsUnit (diagMat Q.Qs)) (hH : IsUnit (feasHatQOfQ Q s r).hatQuu) :
     let H := feasHatQOfQ Q s r; let C := feasCoeffsOfQ Q s r
@@ -501,21 +516,24 @@ theorem feasValueModel_snd_isSymm (P : OptimalControlProblem n m l N) (μ : ℝ)
         (A := (P.feasHatQ μ w t).hatQxuᵀ) (show ((P.feasHatQ μ w t).hatQuu⁻¹).IsSymm from by
           change ((P.feasHatQ μ w t).hatQuu⁻¹)ᵀ = _; rw [Matrix.transpose_nonsing_inv, hH_symm.eq]))
 
-/-! ### 5. Forward Pass and Stationarity Map (`\eqref{updateguess}`, `\eqref{newiter}`) -/
+/-! ### 5. Forward Pass and Stationarity Map (Eq. (13), Eq. (14)) -/
 
 /-- Line-search control update $\phi_t(x, \gamma) = u_t + \gamma \alpha_t + \beta_t (x - x_t)$. -/
+@[expose]
 def feasControlPolicy (x_t : Fin n → ℝ) (u_t : Fin m → ℝ) (C : FeasBackwardCoeffs n m l)
     (γ : ℝ) (x : Fin n → ℝ) : Fin m → ℝ := u_t + γ • C.alpha + C.beta *ᵥ (x - x_t)
 theorem feasControlPolicy_def (x_t u_t C γ x) :
     @feasControlPolicy n m l x_t u_t C γ x = u_t + γ • C.alpha + C.beta *ᵥ (x - x_t) := rfl
 
 /-- Line-search dual update $\psi_t(x, \gamma) = s_t + \gamma \eta_t + \theta_t (x - x_t)$. -/
+@[expose]
 def feasDualPolicy (x_t : Fin n → ℝ) (s_t : Fin l → ℝ) (C : FeasBackwardCoeffs n m l)
     (γ : ℝ) (x : Fin n → ℝ) : Fin l → ℝ := s_t + γ • C.eta + C.theta *ᵥ (x - x_t)
 theorem feasDualPolicy_def (x_t s_t C γ x) :
     @feasDualPolicy n l m x_t s_t C γ x = s_t + γ • C.eta + C.theta *ᵥ (x - x_t) := rfl
 
-/-- Forward-pass state rollout `\eqref{newiter}` with step length $\gamma$. -/
+/-- Forward-pass state rollout Eq. (14) with step length $\gamma$. -/
+@[expose]
 noncomputable def feasForwardStatesWithStep (P : OptimalControlProblem n m l N) (μ : ℝ)
     (w : FeasTuple n m l N) (γ : ℝ) : Fin (N + 1) → Fin n → ℝ :=
   finForwardRec (w.x 0) fun t xplus ↦
@@ -528,20 +546,22 @@ noncomputable def feasForwardStatesWithStep (P : OptimalControlProblem n m l N) 
         (P.feasCoeffs μ w t) γ (P.feasForwardStatesWithStep μ w γ t.castSucc)) :=
   finForwardRec_succ _ _ t
 
-/-- Full Feasible-IPDDP forward pass with step length $\gamma \in [0, 1]$ (`\ref{linesearch}`). -/
+/-- Full Feasible-IPDDP forward pass with step length $\gamma \in [0, 1]$ (Remark 3). -/
+@[expose]
 noncomputable def feasForwardPassWithStep (P : OptimalControlProblem n m l N) (μ : ℝ)
     (w : FeasTuple n m l N) (γ : ℝ) : FeasTuple n m l N :=
   let xp := P.feasForwardStatesWithStep μ w γ; let C := fun t ↦ P.feasCoeffs μ w t
   (xp, fun t ↦ feasControlPolicy (w.x t.castSucc) (w.u t) (C t) γ (xp t.castSucc),
     fun t ↦ feasDualPolicy (w.x t.castSucc) (w.s t) (C t) γ (xp t.castSucc))
 
-/-- Undamped ($\gamma = 1$) Feasible-IPDDP forward pass `\eqref{newiter}`. -/
+/-- Undamped ($\gamma = 1$) Feasible-IPDDP forward pass Eq. (14). -/
+@[expose]
 noncomputable def feasForwardPass (P : OptimalControlProblem n m l N) (μ : ℝ)
     (w : FeasTuple n m l N) : FeasTuple n m l N := P.feasForwardPassWithStep μ w 1
 theorem feasForwardPass_def (P : OptimalControlProblem n m l N) (μ w) :
     P.feasForwardPass μ w = P.feasForwardPassWithStep μ w 1 := rfl
 
-/-- Exact forward-pass step equations `\eqref{newiter}` at $\gamma = 1$. -/
+/-- Exact forward-pass step equations Eq. (14) at $\gamma = 1$. -/
 theorem feasForwardPass_eq (P : OptimalControlProblem n m l N) (μ w) :
     let wp := P.feasForwardPass μ w; wp.x 0 = w.x 0 ∧ (∀ t : Fin N, wp.u t = feasControlPolicy
         (w.x t.castSucc) (w.u t) (P.feasCoeffs μ w t) 1 (wp.x t.castSucc)) ∧ (∀ t : Fin N, wp.s t
@@ -551,6 +571,7 @@ theorem feasForwardPass_eq (P : OptimalControlProblem n m l N) (μ w) :
     fun t ↦ P.feasForwardStatesWithStep_succ μ w 1 t⟩
 
 /-- Stationarity residual map $F(w, \mu) = (Q_u^0, \ldots, Q_u^{N-1}, r_0, \ldots, r_{N-1})$. -/
+@[expose]
 noncomputable def feasStationarityMap (P : OptimalControlProblem n m l N) (μ : ℝ)
     (w : FeasTuple n m l N) : (Fin N → Fin m → ℝ) × (Fin N → Fin l → ℝ) :=
   (fun t ↦ (P.feasQ μ w t).Qu, fun t ↦ P.compResidual μ (w.x t.castSucc) (w.u t) (w.s t))
@@ -722,7 +743,7 @@ theorem feasValueModel_fst_eq_Qx_of_stationarity {P : OptimalControlProblem n m 
     feasHatQ_def, feasHatQOfQ_def]; simp [hr]
 
 /-- **Theorem 1**: If $w = (\bm{x}, \bm{u}, \bm{s})$ is primal-dual feasible and
-$F(w, \mu) = 0$, then setting $\lambda_t = V_x^t$ yields a perturbed KKT point (`\eqref{KKT}`)
+$F(w, \mu) = 0$, then setting $\lambda_t = V_x^t$ yields a perturbed KKT point (Eq. (2))
 at $x_0 = w.x_0$. -/
 theorem feasible_stationary_isPerturbedKKT (P : OptimalControlProblem n m l N) (μ : ℝ)
     {w : FeasTuple n m l N} (hw : P.IsPrimalDualFeasible w)

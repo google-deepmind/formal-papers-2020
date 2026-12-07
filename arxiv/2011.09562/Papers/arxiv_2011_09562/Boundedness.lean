@@ -11,12 +11,12 @@ module
 -/
 
 public import Papers.arxiv_2011_09562.Preliminaries
-public import Papers.arxiv_2011_09562.Inequalities
+import Papers.arxiv_2011_09562.Inequalities
 
 /-!
 # Boundedness of Solutions for Fractional Differential Equations (`arXiv:2011.09562v1`, Section 6)
 
-Formalizes the main Section 6 (`\label{sec6}`, lines 876–1043) boundedness theory of Kassim and
+Formalizes the main Section 6 (lines 876–1043) boundedness theory of Kassim and
 Tatar (`arXiv:2011.09562v1`) under standard Lean axioms:
 
 1. **Ambient regularity space $C^\alpha[0, \infty)$ and initial value problem**:
@@ -34,7 +34,7 @@ Tatar (`arXiv:2011.09562v1`) under standard Lean axioms:
    - `IsBoundedCaputoIVP`, `isBoundedCaputoIVP_def`, `isBoundedCaputoIVP_iff`,
      `isBoundedCaputoIVP_x_eq`, `isBoundedCaputoIVP_caputoDeriv_lower_eq`: the Caputo initial
      value problem for $0 \le \beta < \alpha < 1$ (via `caputoDerivUnitOrder β 0 x`) and its
-     equivalent Volterra integral representations.
+     corresponding Volterra integral representations.
 2. **Continuity and growth conditions `(C5)` and `(C6)`**:
    - `CondC5`, `condC5_def`, `condC5_iff`: continuity of Nemytskii compositions
      $\tau \mapsto f(\tau, v(\tau), w(\tau))$ on $[0, \infty)$.
@@ -42,7 +42,7 @@ Tatar (`arXiv:2011.09562v1`) under standard Lean axioms:
      $|f(\tau, u, v)| \le \tau^{1/q - \alpha} h(\tau) \varphi_1(|u|) \varphi_2(|v|)$ with
      $q > 1 / (\alpha - \beta)$ and $h \in L^q(0, \infty)$.
 3. **A priori Hölder–Beta envelope lemma**:
-   - `K_beta`, `K_beta_def`, `boundedEnvelopeConst`, `boundedEnvelopeConst_def`,
+   - `kBeta`, `kBeta_def`, `boundedEnvelopeConst`, `boundedEnvelopeConst_def`,
      `boundedEnvelope`, `boundedEnvelope_def`, `boundedCaputoIVP_envelope_without_C5`,
      `boundedCaputoIVP_envelope`: a priori envelope bound on
      $\max\{|x(\tau)|, |{}^C \mathfrak{D}_{0^+}^\beta x(\tau)|\}$ for $0 \le \beta < \alpha < 1$
@@ -52,34 +52,34 @@ Tatar (`arXiv:2011.09562v1`) under standard Lean axioms:
      solutions and their $\beta$-order Caputo derivatives ($0 \le \beta < \alpha < 1$) under
      Bihari reciprocal divergence.
 
-See `Papers/arxiv-2011.09562/PowerCosineExample.lean` for Example 6.3 (`\label{exsc3}`) and the
+See `Papers/arxiv_2011_09562/PowerCosineExample.lean` for Example 6.3 and the
 Section 6 non-vacuity witness.
 
 ## Main declarations
 
-- `Papers.«arxiv-2011.09562».MemCaputoContinuousHalfLine`,
-  `Papers.«arxiv-2011.09562».memCaputoContinuousHalfLine_rpow`,
-  `Papers.«arxiv-2011.09562».IsBoundedCaputoIVP`.
-- `Papers.«arxiv-2011.09562».CondC5`, `Papers.«arxiv-2011.09562».CondC6`.
-- `Papers.«arxiv-2011.09562».K_beta`, `Papers.«arxiv-2011.09562».boundedEnvelopeConst`,
-  `Papers.«arxiv-2011.09562».boundedEnvelope`,
-  `Papers.«arxiv-2011.09562».boundedCaputoIVP_envelope_without_C5`,
-  `Papers.«arxiv-2011.09562».boundedCaputoIVP_envelope`.
-- `Papers.«arxiv-2011.09562».bounded_of_boundedCaputoIVP_without_C5`,
-  `Papers.«arxiv-2011.09562».bounded_of_boundedCaputoIVP`.
+- `Papers.arxiv_2011_09562.MemCaputoContinuousHalfLine`,
+  `Papers.arxiv_2011_09562.memCaputoContinuousHalfLine_rpow`,
+  `Papers.arxiv_2011_09562.IsBoundedCaputoIVP`.
+- `Papers.arxiv_2011_09562.CondC5`, `Papers.arxiv_2011_09562.CondC6`.
+- `Papers.arxiv_2011_09562.kBeta`, `Papers.arxiv_2011_09562.boundedEnvelopeConst`,
+  `Papers.arxiv_2011_09562.boundedEnvelope`,
+  `Papers.arxiv_2011_09562.boundedCaputoIVP_envelope_without_C5`,
+  `Papers.arxiv_2011_09562.boundedCaputoIVP_envelope`.
+- `Papers.arxiv_2011_09562.bounded_of_boundedCaputoIVP_without_C5`,
+  `Papers.arxiv_2011_09562.bounded_of_boundedCaputoIVP`.
 
 ## Source correspondence
 
-- `kassim.tex` (Section 6, `\label{sec6}`, lines 876–1043):
-  - `\label{space decay C}`: `MemCaputoContinuousHalfLine`.
-  - `\label{sc1}`: `IsBoundedCaputoIVP`.
-  - `\label{sc2}`: `CondC5`, `CondC6`.
-  - `\label{lem:esc}` (`\eqref{4.35}`–`\eqref{4.36}`): `boundedEnvelopeConst`, `boundedEnvelope`,
+- `kassim.tex` (Section 6, lines 876–1043):
+  - Eq. (6.1): `MemCaputoContinuousHalfLine`.
+  - Eq. (1.2): `IsBoundedCaputoIVP`.
+  - Eq. (6.2): `CondC5`, `CondC6`.
+  - Lemma 6.1 (Eqs. (6.3)–(6.4)): `boundedEnvelopeConst`, `boundedEnvelope`,
     `boundedCaputoIVP_envelope_without_C5`, `boundedCaputoIVP_envelope`.
-  - `\label{thm:sc}`: `bounded_of_boundedCaputoIVP_without_C5`, `bounded_of_boundedCaputoIVP`.
+  - Theorem 6.2: `bounded_of_boundedCaputoIVP_without_C5`, `bounded_of_boundedCaputoIVP`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set
 open scoped Interval Topology
@@ -90,11 +90,11 @@ namespace Papers.arxiv_2011_09562
 
 section AmbientAndIVP
 
-/-- The space $C^\alpha[0, \infty)$ of locally absolutely continuous functions on $[0, \infty)$
-whose Caputo fractional derivative of order $\alpha$ exists pointwise on $(0, \infty)$ and
-admits a continuous extension to $[0, \infty)$ (explicitly guarding empty-interval totalization at
-$\tau = 0$). -/
-def MemCaputoContinuousHalfLine (α : ℝ) (x : ℝ → ℝ) : Prop :=
+/-- The space $C^\alpha[0, \infty)$ (Section 6, Eq. (6.1), `kassim.tex:879-882`) of locally
+absolutely continuous functions on $[0, \infty)$ whose Caputo fractional derivative of order
+$\alpha$ exists pointwise on $(0, \infty)$ and admits a continuous extension to $[0, \infty)$
+(explicitly guarding empty-interval totalization at $\tau = 0$). -/
+@[expose] def MemCaputoContinuousHalfLine (α : ℝ) (x : ℝ → ℝ) : Prop :=
   LocallyAbsCont x ∧
     (∀ τ > 0, RiemannLiouvilleIntegrable (1 - α) 0 (deriv x) τ) ∧
     ∃ c₀ : ℝ, ContinuousOn (Function.update (caputoDeriv α 0 x) 0 c₀) (Ici 0)
@@ -107,7 +107,7 @@ lemma memCaputoContinuousHalfLine_def (α : ℝ) (x : ℝ → ℝ) :
         ∃ c₀ : ℝ, ContinuousOn (Function.update (caputoDeriv α 0 x) 0 c₀) (Ici 0)) := rfl
 
 /-- Characterization of membership in `MemCaputoContinuousHalfLine`. -/
-@[simp, grind =]
+@[grind =]
 theorem memCaputoContinuousHalfLine_iff {α : ℝ} {x : ℝ → ℝ} :
     MemCaputoContinuousHalfLine α x ↔
       LocallyAbsCont x ∧
@@ -202,12 +202,12 @@ theorem continuousOn_caputoDerivUnitOrder_lower_of_memCaputoContinuousHalfLine
     exact continuousOn_caputoDeriv_lower_of_memCaputoContinuousHalfLine hβ_pos hβα hα hx
 
 /-- Caputo fractional initial value problem on $[0, \infty)$ in $C^\alpha[0, \infty)$ for
-$0 \le \beta < \alpha < 1$:
+$0 \le \beta < \alpha < 1$ (Section 6, Eq. (1.2)):
 $({}^C \mathfrak{D}_{0^+}^\alpha x)(\tau) =
 f(\tau, x(\tau), ({}^C \mathfrak{D}_{0^+}^\beta x)(\tau))$ for $\tau > 0$ and $x(0) = b$
 (using `caputoDerivUnitOrder β 0 x`, which reduces to $x$ at $\beta = 0$ and to
 `caputoDeriv β 0 x` for $0 < \beta < 1$). -/
-def IsBoundedCaputoIVP (α β b : ℝ) (f : ℝ → ℝ → ℝ → ℝ) (x : ℝ → ℝ) : Prop :=
+@[expose] def IsBoundedCaputoIVP (α β b : ℝ) (f : ℝ → ℝ → ℝ → ℝ) (x : ℝ → ℝ) : Prop :=
   MemCaputoContinuousHalfLine α x ∧
     (∀ τ > 0, caputoDeriv α 0 x τ = f τ (x τ) (caputoDerivUnitOrder β 0 x τ)) ∧
     x 0 = b
@@ -220,7 +220,7 @@ lemma isBoundedCaputoIVP_def (α β b : ℝ) (f : ℝ → ℝ → ℝ → ℝ) (
         x 0 = b) := rfl
 
 /-- Characterization of `IsBoundedCaputoIVP`. -/
-@[simp, grind =]
+@[grind =]
 theorem isBoundedCaputoIVP_iff {α β b : ℝ} {f : ℝ → ℝ → ℝ → ℝ} {x : ℝ → ℝ} :
     IsBoundedCaputoIVP α β b f x ↔
       MemCaputoContinuousHalfLine α x ∧
@@ -270,10 +270,10 @@ end AmbientAndIVP
 
 section Conditions
 
-/-- Continuity condition `(C5)` on the nonlinearity $f : [0, \infty) \times \mathbb{R}^2 \to
-\mathbb{R}$: for all $v, w \in C[0, \infty)$, $\tau \mapsto f(\tau, v(\tau), w(\tau))$ is
-continuous on $[0, \infty)$. -/
-def CondC5 (f : ℝ → ℝ → ℝ → ℝ) : Prop :=
+/-- Continuity condition `(C5)` (Section 6, Eq. (6.2)) on the nonlinearity
+$f : [0, \infty) \times \mathbb{R}^2 \to \mathbb{R}$: for all $v, w \in C[0, \infty)$,
+$\tau \mapsto f(\tau, v(\tau), w(\tau))$ is continuous on $[0, \infty)$. -/
+@[expose] def CondC5 (f : ℝ → ℝ → ℝ → ℝ) : Prop :=
   ∀ v w : ℝ → ℝ, ContinuousOn v (Ici 0) → ContinuousOn w (Ici 0) →
     ContinuousOn (fun τ ↦ f τ (v τ) (w τ)) (Ici 0)
 
@@ -283,17 +283,18 @@ lemma condC5_def (f : ℝ → ℝ → ℝ → ℝ) :
       ContinuousOn (fun τ ↦ f τ (v τ) (w τ)) (Ici 0)) := rfl
 
 /-- Characterization of `CondC5`. -/
-@[simp, grind =]
+@[grind =]
 theorem condC5_iff {f : ℝ → ℝ → ℝ → ℝ} :
     CondC5 f ↔ ∀ v w : ℝ → ℝ, ContinuousOn v (Ici 0) → ContinuousOn w (Ici 0) →
       ContinuousOn (fun τ ↦ f τ (v τ) (w τ)) (Ici 0) := Iff.rfl
 
-/-- Growth condition `(C6)` on $f : [0, \infty) \times \mathbb{R}^2 \to \mathbb{R}$: there exist
-$q > 1 / (\alpha - \beta)$, $h \in C[0, \infty) \cap L^q(0, \infty)$ nonnegative, and continuous
-nondecreasing nonnegative $\varphi_1, \varphi_2$ on $[0, \infty)$ such that
+/-- Growth condition `(C6)` (Section 6, Eq. (6.2)) on
+$f : [0, \infty) \times \mathbb{R}^2 \to \mathbb{R}$:
+there exist $q > 1 / (\alpha - \beta)$, $h \in C[0, \infty) \cap L^q(0, \infty)$ nonnegative, and
+continuous nondecreasing nonnegative $\varphi_1, \varphi_2$ on $[0, \infty)$ such that
 $|f(\tau, u, v)| \le \tau^{1/q - \alpha} h(\tau) \varphi_1(|u|) \varphi_2(|v|)$ for all
 $\tau > 0$ and $u, v \in \mathbb{R}$. -/
-def CondC6 (α β : ℝ) (f : ℝ → ℝ → ℝ → ℝ) : Prop :=
+@[expose] def CondC6 (α β : ℝ) (f : ℝ → ℝ → ℝ → ℝ) : Prop :=
   ∃ (q : ℝ) (h φ₁ φ₂ : ℝ → ℝ),
     1 / (α - β) < q ∧ ContinuousOn h (Ici 0) ∧ (∀ τ ≥ 0, 0 ≤ h τ) ∧
       IntegrableOn (fun τ : ℝ ↦ h τ ^ q) (Ioi 0) ∧
@@ -311,7 +312,7 @@ lemma condC6_def (α β : ℝ) (f : ℝ → ℝ → ℝ → ℝ) :
         ∀ τ > 0, ∀ u v : ℝ, |f τ u v| ≤ τ ^ (1 / q - α) * h τ * φ₁ |u| * φ₂ |v| := rfl
 
 /-- Characterization of `CondC6`. -/
-@[simp, grind =]
+@[grind =]
 theorem condC6_iff {α β : ℝ} {f : ℝ → ℝ → ℝ → ℝ} :
     CondC6 α β f ↔ ∃ (q : ℝ) (h φ₁ φ₂ : ℝ → ℝ),
       1 / (α - β) < q ∧ ContinuousOn h (Ici 0) ∧ (∀ τ ≥ 0, 0 ≤ h τ) ∧
@@ -327,19 +328,19 @@ end Conditions
 section Envelope
 
 /-- Euler Beta ratio $K_{u, v} = \frac{\Gamma(v + 1) \Gamma(u)}{\Gamma(u + v + 1)}$. -/
-noncomputable def K_beta (u v : ℝ) : ℝ :=
+@[expose] noncomputable def kBeta (u v : ℝ) : ℝ :=
   (Real.Gamma (v + 1) * Real.Gamma u) / Real.Gamma (u + v + 1)
 
-/-- Definitional unfolding of `K_beta`. -/
-lemma K_beta_def (u v : ℝ) :
-    K_beta u v = (Real.Gamma (v + 1) * Real.Gamma u) / Real.Gamma (u + v + 1) := rfl
+/-- Definitional unfolding of `kBeta`. -/
+lemma kBeta_def (u v : ℝ) :
+    kBeta u v = (Real.Gamma (v + 1) * Real.Gamma u) / Real.Gamma (u + v + 1) := rfl
 
 /-- Envelope prefactor $K_1(\alpha, \beta, \tau_0, q)$ for the Hölder–Beta estimate. -/
-noncomputable def boundedEnvelopeConst (α β τ₀ q : ℝ) : ℝ :=
+@[expose] noncomputable def boundedEnvelopeConst (α β τ₀ q : ℝ) : ℝ :=
   let p : ℝ := q / (q - 1)
   max
-    ((K_beta (1 + p * (α - 1)) (p * (1 / q - α))) ^ (1 / p) / Real.Gamma α)
-    ((K_beta (1 + p * (α - β - 1)) (p * (1 / q - α))) ^ (1 / p) /
+    ((kBeta (1 + p * (α - 1)) (p * (1 / q - α))) ^ (1 / p) / Real.Gamma α)
+    ((kBeta (1 + p * (α - β - 1)) (p * (1 / q - α))) ^ (1 / p) /
       (Real.Gamma (α - β) * τ₀ ^ β))
 
 /-- Definitional unfolding of `boundedEnvelopeConst`. -/
@@ -347,12 +348,12 @@ lemma boundedEnvelopeConst_def (α β τ₀ q : ℝ) :
     boundedEnvelopeConst α β τ₀ q =
       let p : ℝ := q / (q - 1)
       max
-        ((K_beta (1 + p * (α - 1)) (p * (1 / q - α))) ^ (1 / p) / Real.Gamma α)
-        ((K_beta (1 + p * (α - β - 1)) (p * (1 / q - α))) ^ (1 / p) /
+        ((kBeta (1 + p * (α - 1)) (p * (1 / q - α))) ^ (1 / p) / Real.Gamma α)
+        ((kBeta (1 + p * (α - β - 1)) (p * (1 / q - α))) ^ (1 / p) /
           (Real.Gamma (α - β) * τ₀ ^ β)) := rfl
 
 /-- A priori Hölder–Beta integral envelope function $z(\tau)$ for Section 6. -/
-noncomputable def boundedEnvelope (α β b τ₀ q : ℝ) (x h φ₁ φ₂ : ℝ → ℝ) (τ : ℝ) : ℝ :=
+@[expose] noncomputable def boundedEnvelope (α β b τ₀ q : ℝ) (x h φ₁ φ₂ : ℝ → ℝ) (τ : ℝ) : ℝ :=
   |b| + boundedEnvelopeConst α β τ₀ q *
     (∫ s in (0 : ℝ)..τ, h s ^ q * φ₁ |x s| ^ q * φ₂ |caputoDerivUnitOrder β 0 x s| ^ q) ^
       (1 / q)
@@ -386,7 +387,7 @@ private lemma envelope_kernel_integral_le
       (volume.restrict (Ioo 0 τ))) :
     let p : ℝ := q / (q - 1)
     |∫ s in (0 : ℝ)..τ, (τ - s) ^ (υ - 1) * f s (x s) (caputoDerivUnitOrder β 0 x s)| ≤
-      (K_beta (1 + p * (υ - 1)) (p * (1 / q - α))) ^ (1 / p) *
+      (kBeta (1 + p * (υ - 1)) (p * (1 / q - α))) ^ (1 / p) *
         τ ^ (υ + (1 / q - α) - 1 / q) *
         (∫ s in (0 : ℝ)..τ, h s ^ q * φ₁ |x s| ^ q * φ₂ |caputoDerivUnitOrder β 0 x s| ^ q) ^
           (1 / q) := by
@@ -459,8 +460,8 @@ private lemma envelope_kernel_integral_le
     hq1 hpq hυ hlam hg_cont hg_nn hτ
   have hK_eq : (Real.Gamma (p * (1 / q - α) + 1) * Real.Gamma (p * (υ - 1) + 1)) /
       Real.Gamma (p * (1 / q - α) + p * (υ - 1) + 2) =
-      K_beta (1 + p * (υ - 1)) (p * (1 / q - α)) := by
-    rw [K_beta_def, add_comm 1 (p * (υ - 1)), show p * (1 / q - α) + p * (υ - 1) + 2 =
+      kBeta (1 + p * (υ - 1)) (p * (1 / q - α)) := by
+    rw [kBeta_def, add_comm 1 (p * (υ - 1)), show p * (1 / q - α) + p * (υ - 1) + 2 =
       p * (υ - 1) + 1 + p * (1 / q - α) + 1 by ring]
   have hgq_congr : (∫ s in (0 : ℝ)..τ, g s ^ q) =
       ∫ s in (0 : ℝ)..τ, h s ^ q * φ₁ |x s| ^ q * φ₂ |caputoDerivUnitOrder β 0 x s| ^ q := by
@@ -476,7 +477,7 @@ private lemma envelope_kernel_integral_le
 private lemma k_beta_rpow_nonneg {α υ q : ℝ}
     (hα : α < 1) (hq1 : 1 < q) (hυ : 1 / q < υ) :
     let p : ℝ := q / (q - 1)
-    0 ≤ (K_beta (1 + p * (υ - 1)) (p * (1 / q - α))) ^ (1 / p) := by
+    0 ≤ (kBeta (1 + p * (υ - 1)) (p * (1 / q - α))) ^ (1 / p) := by
   intro p
   have hq_pos : 0 < q := zero_lt_one.trans hq1
   have hqm1 : 0 < q - 1 := sub_pos.mpr hq1
@@ -497,7 +498,7 @@ private lemma k_beta_rpow_nonneg {α υ q : ℝ}
       rw [this, mul_sub, mul_one, mul_one_div_cancel hp_pos.ne']
     calc 0 < p * (1 - α) := mul_pos hp_pos (sub_pos.mpr hα)
       _ = p * (1 / q - α) + 1 := by linear_combination -hp_inv
-  rw [K_beta_def]
+  rw [kBeta_def]
   exact Real.rpow_nonneg (div_nonneg (mul_nonneg (Real.Gamma_pos_of_pos hv).le
     (Real.Gamma_pos_of_pos hu).le) (Real.Gamma_pos_of_pos (by linarith)).le) (1 / p)
 
@@ -515,7 +516,7 @@ private lemma envelope_term_le
     let p : ℝ := q / (q - 1)
     (Real.Gamma υ)⁻¹ *
         |∫ s in (0 : ℝ)..τ, (τ - s) ^ (υ - 1) * f s (x s) (caputoDerivUnitOrder β 0 x s)| ≤
-      ((K_beta (1 + p * (υ - 1)) (p * (1 / q - α))) ^ (1 / p) / Real.Gamma υ) *
+      ((kBeta (1 + p * (υ - 1)) (p * (1 / q - α))) ^ (1 / p) / Real.Gamma υ) *
         τ ^ (υ + (1 / q - α) - 1 / q) *
         (∫ s in (0 : ℝ)..τ, h s ^ q * φ₁ |x s| ^ q * φ₂ |caputoDerivUnitOrder β 0 x s| ^ q) ^
           (1 / q) := by
@@ -528,11 +529,11 @@ private lemma envelope_term_le
   calc (Real.Gamma υ)⁻¹ *
         |∫ s in (0 : ℝ)..τ, (τ - s) ^ (υ - 1) * f s (x s) (caputoDerivUnitOrder β 0 x s)|
       ≤ (Real.Gamma υ)⁻¹ *
-          ((K_beta (1 + p * (υ - 1)) (p * (1 / q - α))) ^ (1 / p) *
+          ((kBeta (1 + p * (υ - 1)) (p * (1 / q - α))) ^ (1 / p) *
             τ ^ (υ + (1 / q - α) - 1 / q) *
             (∫ s in (0 : ℝ)..τ, h s ^ q * φ₁ |x s| ^ q * φ₂ |caputoDerivUnitOrder β 0 x s| ^ q) ^
               (1 / q)) := by gcongr
-    _ = ((K_beta (1 + p * (υ - 1)) (p * (1 / q - α))) ^ (1 / p) / Real.Gamma υ) *
+    _ = ((kBeta (1 + p * (υ - 1)) (p * (1 / q - α))) ^ (1 / p) / Real.Gamma υ) *
           τ ^ (υ + (1 / q - α) - 1 / q) *
           (∫ s in (0 : ℝ)..τ, h s ^ q * φ₁ |x s| ^ q * φ₂ |caputoDerivUnitOrder β 0 x s| ^ q) ^
             (1 / q) := by rw [div_eq_inv_mul]; ring
@@ -572,7 +573,7 @@ private lemma boundedCaputoIVP_envelope_aux
     rw [show α + (1 / q - α) - 1 / q = 0 by ring, Real.rpow_zero] at hterm
     simp only [mul_one] at hterm
     have hK₁_left :
-        (K_beta (1 + p * (α - 1)) (p * (1 / q - α))) ^ (1 / p) / Real.Gamma α ≤ K₁ :=
+        (kBeta (1 + p * (α - 1)) (p * (1 / q - α))) ^ (1 / p) / Real.Gamma α ≤ K₁ :=
       le_max_left _ _
     rw [isBoundedCaputoIVP_x_eq hβ hβα hα hx hτ_pos.le, boundedEnvelope_def]
     calc |b + (Real.Gamma α)⁻¹ *
@@ -583,7 +584,7 @@ private lemma boundedCaputoIVP_envelope_aux
       _ = |b| + (Real.Gamma α)⁻¹ *
             |∫ s in (0 : ℝ)..τ, (τ - s) ^ (α - 1) * f s (x s) (caputoDerivUnitOrder β 0 x s)| := by
           rw [abs_mul, abs_of_pos (inv_pos.mpr (Real.Gamma_pos_of_pos (hβ.trans_lt hβα)))]
-      _ ≤ |b| + ((K_beta (1 + p * (α - 1)) (p * (1 / q - α))) ^ (1 / p) /
+      _ ≤ |b| + ((kBeta (1 + p * (α - 1)) (p * (1 / q - α))) ^ (1 / p) /
             Real.Gamma α) * I := by gcongr
       _ ≤ |b| + K₁ * I := by gcongr
   have hd_bound : |caputoDerivUnitOrder β 0 x τ| ≤ boundedEnvelope α β b τ₀ q x h φ₁ φ₂ τ := by
@@ -597,10 +598,10 @@ private lemma boundedCaputoIVP_envelope_aux
       have hτ_rpow : τ ^ (-β) ≤ (τ₀ ^ β)⁻¹ := by
         rw [← Real.rpow_neg hτ₀.le]
         exact Real.rpow_le_rpow_of_nonpos hτ₀ hτ (neg_nonpos.mpr hβ)
-      have hK₁_right : (K_beta (1 + p * (α - β - 1)) (p * (1 / q - α))) ^ (1 / p) /
+      have hK₁_right : (kBeta (1 + p * (α - β - 1)) (p * (1 / q - α))) ^ (1 / p) /
           (Real.Gamma (α - β) * τ₀ ^ β) ≤ K₁ :=
         le_max_right _ _
-      have hK_nn : 0 ≤ (K_beta (1 + p * (α - β - 1)) (p * (1 / q - α))) ^ (1 / p) /
+      have hK_nn : 0 ≤ (kBeta (1 + p * (α - β - 1)) (p * (1 / q - α))) ^ (1 / p) /
           Real.Gamma (α - β) :=
         div_nonneg (k_beta_rpow_nonneg hα hq1 hυ_αβ) (Real.Gamma_pos_of_pos hαβ).le
       rw [isBoundedCaputoIVP_caputoDeriv_lower_eq hβ_pos hβα hα hx hτ_pos.le, boundedEnvelope_def,
@@ -608,19 +609,19 @@ private lemma boundedCaputoIVP_envelope_aux
       calc (Real.Gamma (α - β))⁻¹ *
             |∫ s in (0 : ℝ)..τ, (τ - s) ^ (α - β - 1) *
               f s (x s) (caputoDerivUnitOrder β 0 x s)|
-          ≤ ((K_beta (1 + p * (α - β - 1)) (p * (1 / q - α))) ^ (1 / p) / Real.Gamma (α - β)) *
+          ≤ ((kBeta (1 + p * (α - β - 1)) (p * (1 / q - α))) ^ (1 / p) / Real.Gamma (α - β)) *
               τ ^ (-β) * I := hterm
-        _ ≤ ((K_beta (1 + p * (α - β - 1)) (p * (1 / q - α))) ^ (1 / p) / Real.Gamma (α - β)) *
+        _ ≤ ((kBeta (1 + p * (α - β - 1)) (p * (1 / q - α))) ^ (1 / p) / Real.Gamma (α - β)) *
               (τ₀ ^ β)⁻¹ * I := by gcongr
-        _ = ((K_beta (1 + p * (α - β - 1)) (p * (1 / q - α))) ^ (1 / p) /
+        _ = ((kBeta (1 + p * (α - β - 1)) (p * (1 / q - α))) ^ (1 / p) /
               (Real.Gamma (α - β) * τ₀ ^ β)) * I := by field_simp
         _ ≤ K₁ * I := by gcongr
         _ ≤ |b| + K₁ * I := le_add_of_nonneg_left (abs_nonneg b)
   exact max_le hx_bound hd_bound
 
-/-- A priori Hölder–Beta envelope lemma without continuity condition `(C5)`: for any solution
-$x \in C^\alpha[0, \infty)$ of the Caputo initial value problem satisfying the `(C6)` growth data
-and $\tau \ge \tau_0 > 0$,
+/-- A priori Hölder–Beta envelope lemma without continuity condition `(C5)` (Lemma 6.1,
+`kassim.tex:899-924`): for any solution $x \in C^\alpha[0, \infty)$ of the Caputo initial value
+problem satisfying the `(C6)` growth data and $\tau \ge \tau_0 > 0$,
 $\max\{|x(\tau)|, |{}^C \mathfrak{D}_{0^+}^\beta x(\tau)|\} \le
 \mathrm{boundedEnvelope}(\alpha, \beta, b, \tau_0, q, x, h, \varphi_1, \varphi_2, \tau)$. -/
 theorem boundedCaputoIVP_envelope_without_C5
@@ -642,8 +643,9 @@ theorem boundedCaputoIVP_envelope_without_C5
   filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs
   rw [Function.update_of_ne hs.1.ne', hx.2.1 s hs.1]
 
-/-- A priori Hölder–Beta envelope lemma under `(C5)` and `(C6)` data: for any solution
-$x \in C^\alpha[0, \infty)$ of the Caputo initial value problem and $\tau \ge \tau_0 > 0$,
+/-- A priori Hölder–Beta envelope lemma under `(C5)` and `(C6)` data (Lemma 6.1,
+`kassim.tex:899-924`): for any solution $x \in C^\alpha[0, \infty)$ of the Caputo initial value
+problem and $\tau \ge \tau_0 > 0$,
 $\max\{|x(\tau)|, |{}^C \mathfrak{D}_{0^+}^\beta x(\tau)|\} \le
 \mathrm{boundedEnvelope}(\alpha, \beta, b, \tau_0, q, x, h, \varphi_1, \varphi_2, \tau)$. -/
 theorem boundedCaputoIVP_envelope
@@ -862,12 +864,13 @@ private lemma bounded_of_boundedCaputoIVP_core
   exact ⟨(hxτ.trans (hw_le_M₁ τ hτ)).trans hM₁_lt.le,
     (hdτ.trans (hw_le_M₁ τ hτ)).trans_lt hM₁_lt⟩
 
-/-- Main global boundedness theorem without continuity condition `(C5)`: if $f$ satisfies the `(C6)`
-growth data with $\varphi_1, \varphi_2 > 0$ on $(0, \infty)$ and divergent Bihari reciprocal
-integral $\int_{\xi_0}^\infty \frac{\mathrm{d}s}{\varphi_1^q(s^{1/q})\varphi_2^q(s^{1/q})} =
-\infty$, then every solution $x \in C^\alpha[0, \infty)$ of the Caputo initial value problem
-satisfies $|x(\tau)| \le C$ and $|{}^C \mathfrak{D}_{0^+}^\beta x(\tau)| < C$ for all $\tau > 0$
-and some constant $C > 0$. -/
+/-- Main global boundedness theorem without continuity condition `(C5)` (Theorem 6.2,
+`kassim.tex:1005-1019`): if $f$ satisfies the `(C6)` growth data with $\varphi_1, \varphi_2 > 0$ on
+$(0, \infty)$ and divergent Bihari reciprocal integral
+$\int_{\xi_0}^\infty \frac{\mathrm{d}s}{\varphi_1^q(s^{1/q})\varphi_2^q(s^{1/q})} = \infty$,
+then every solution $x \in C^\alpha[0, \infty)$ of the Caputo initial value problem satisfies
+$|x(\tau)| \le C$ and $|{}^C \mathfrak{D}_{0^+}^\beta x(\tau)| < C$ for all $\tau > 0$ and some
+constant $C > 0$. -/
 theorem bounded_of_boundedCaputoIVP_without_C5
     {α β b ξ₀ q : ℝ} {f : ℝ → ℝ → ℝ → ℝ} {x h φ₁ φ₂ : ℝ → ℝ}
     (hβ : 0 ≤ β) (hβα : β < α) (hα : α < 1)
@@ -963,8 +966,9 @@ private lemma exists_pos_witness_of_tendsto_bihariPrimitive
   rw [ODE.bihariPrimitive_def] at hMK hKX
   linarith
 
-/-- Main global boundedness theorem under `(C5)` and `(C6)` data: if $f$ satisfies `(C5)` and the
-`(C6)` growth data with divergent Bihari reciprocal integral
+/-- Main global boundedness theorem under `(C5)` and `(C6)` data (Theorem 6.2,
+`kassim.tex:1005-1019`): if $f$ satisfies `(C5)` and the `(C6)` growth data with divergent Bihari
+reciprocal integral
 $\int_{\xi_0}^\infty \frac{\mathrm{d}s}{\varphi_1^q(s^{1/q})\varphi_2^q(s^{1/q})} = \infty$ for
 some $\xi_0 > 0$, then every solution $x \in C^\alpha[0, \infty)$ of the Caputo initial value
 problem satisfies $|x(\tau)| \le C$ and $|{}^C \mathfrak{D}_{0^+}^\beta x(\tau)| < C$ for all

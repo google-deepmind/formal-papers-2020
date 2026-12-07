@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shelly Garion, Andrew W. Cross, "Synthesis
-   of CNOT-Dihedral circuits with optimal number of two qubit gates", arXiv:2006.12042 (v1),
-   https://arxiv.org/abs/2006.12042v1, DOI: https://doi.org/10.22331/q-2020-12-07-369. Original
+   of CNOT-Dihedral circuits with optimal number of two qubit gates", arXiv:2006.12042 (v2),
+   https://arxiv.org/abs/2006.12042v2, DOI: https://doi.org/10.22331/q-2020-12-07-369. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -36,7 +36,7 @@ Foundational gate infrastructure for $n$-qubit CNOT-Dihedral circuits:
 ## Source correspondence
 
 Corresponds to `CNOT_Dihedral_CS_general_paper_final.tex`
-(`arXiv:2006.12042v1`), Section 1 (lines 117–169, ) and Section 2 (line 375).
+(`arXiv:2006.12042v2`), Section 1 (lines 117–169, ) and Section 2 (line 375).
 
 ## Formalization Notes
 

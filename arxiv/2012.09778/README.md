@@ -1,12 +1,14 @@
 # Interval Propagation through the Discrete Fourier Transform
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
-The notes below record mathematical discrepancies and typographical notes identified in `arXiv:2012.09778v1` during formalization.
+The notes below record mathematical discrepancies and typographical notes identified in `arXiv:2012.09778v2` during formalization.
 
 ### 1. Minimum Amplitude When the Origin Lies Outside the Convex Hull (Section 7, Listing 6)
 
-- **Source location**: Section 7 (lines 335–336) and Listing 6 (`AmplitudeBounds`, lines 360–364) of `arXiv:2012.09778v1`.
+- **Source location**: Section 7 (lines 335–336) and Listing 6 (`AmplitudeBounds`, lines 360–364) of `arXiv:2012.09778v2`.
 - **Source statement**: Section 7 states that the minimum and maximum DFT amplitudes correspond to the endpoints on the convex hull that are nearest and furthest from the origin whenever the convex hull does not enclose the origin, and Listing 6 computes the lower amplitude bound in that branch via `numpy.argmin([abs(h) for h in convhull])` (the minimum modulus among the convex-hull vertices).
 - **Note**: While the *maximum* of the Euclidean norm $z \mapsto |z|$ over a compact convex polygon $\operatorname{conv}(H_N) \subset \mathbb{C}$ is always attained at an extreme vertex in $H_N$ (by convexity of $|\cdot|$), the *minimum* of $|z|$ over $\operatorname{conv}(H_N)$ when $0 \notin \operatorname{conv}(H_N)$ can be attained at an interior point of an edge (the orthogonal projection of $0$ onto a bounding line segment) rather than at a vertex. Thus $\min_{z \in \operatorname{conv}(H_N)} |z| \le \min_{v \in H_N} |v|$, and the inequality can be strict.
 - **Concrete counterexample (`errata_vertex_min_counterexample` in `Papers/arxiv_2012_09778/AmplitudeBounds.lean`)**:
@@ -19,7 +21,7 @@ The notes below record mathematical discrepancies and typographical notes identi
 
 ### 2. Typographical Indices in Code Listings 4 and 5 (Sections 5 and 6)
 
-- **Source location**: Section 5, Listing 4 (`Selective`, line 275), and Section 6, Listing 5 (`RigorousBox`, line 300) of `arXiv:2012.09778v1`.
+- **Source location**: Section 5, Listing 4 (`Selective`, line 275), and Section 6, Listing 5 (`RigorousBox`, line 300) of `arXiv:2012.09778v2`.
 - **Formalization note**: In Listing 4 (`Selective`), the loop over `n` writes `exp(-2*pi*1j*k*0/N)` instead of `exp(-2*pi*1j*k*n/N)`; in Listing 5 (`RigorousBox`), the loop over `n` writes `intervalsignal[k]` instead of `intervalsignal[n]`. Following Equation (1), the mathematical recurrences in `Papers/arxiv_2012_09778/Defs.lean` (`bruteForceEndpointsPrefix`, `IsSelectiveTrace`, `boundingBoxPrefix`) use the sample index $n$.
 
 ## Source & Attribution
@@ -27,14 +29,14 @@ The notes below record mathematical discrepancies and typographical notes identi
 - **Title**: *Interval propagation through the discrete Fourier transform*
 - **Author(s)**: Marco De Angelis, Marco Behrendt, Liam Comerford, Yuanjin Zhang, Michael Beer
 - **Copyright**: Copyright © 2020 Marco De Angelis, Marco Behrendt, Liam Comerford, Yuanjin Zhang, Michael Beer (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.09778 (`arXiv:2012.09778v1`); arXiv eess.SP (2020)
+- **Source**: https://arxiv.org/abs/2012.09778 (`arXiv:2012.09778v2`); arXiv eess.SP (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Mathematical Scope
 
-This directory formalizes the mathematical definitions, propagation methods, and amplitude-bound theorems of Marco De Angelis, Marco Behrendt, Liam Comerford, Yuanjin Zhang, and Michael Beer, *"Interval propagation through the discrete Fourier transform"* (`arXiv:2012.09778v1`). All results are proved unconditionally **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) on top of `Mathlib` and `PaperLib` real and complex interval arithmetic (`NumericalAnalysis.RealInterval`, `NumericalAnalysis.ComplexRectInterval`) and real convex hulls (`convexHull ℝ`).
+This directory formalizes the mathematical definitions, propagation methods, and amplitude-bound theorems of Marco De Angelis, Marco Behrendt, Liam Comerford, Yuanjin Zhang, and Michael Beer, *"Interval propagation through the discrete Fourier transform"* (`arXiv:2012.09778v2`). All results are proved unconditionally **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) on top of `Mathlib` and `PaperLib` real and complex interval arithmetic (`NumericalAnalysis.RealInterval`, `NumericalAnalysis.ComplexRectInterval`) and real convex hulls (`convexHull ℝ`).
 
 ### Main Formalized Results
 
@@ -60,4 +62,4 @@ This directory formalizes the mathematical definitions, propagation methods, and
 - [`Papers/arxiv_2012_09778/IntervalBox.lean`](Papers/arxiv_2012_09778/IntervalBox.lean): Interval arithmetic rules, tight rectangular bounding box, and interval-arithmetic amplitude enclosure.
 - [`Papers/arxiv_2012_09778/SelectiveHull.lean`](Papers/arxiv_2012_09778/SelectiveHull.lean): Brute-force endpoint characterization and selective convex-hull pruning invariance.
 - [`Papers/arxiv_2012_09778/AmplitudeBounds.lean`](Papers/arxiv_2012_09778/AmplitudeBounds.lean): Exact maximum/minimum amplitude theorems, enclosure comparisons, and counterexample.
-- `## Formalization Notes`: Statement discrepancies and formalization notes relative to `arXiv:2012.09778v1`.
+- `## Formalization Notes`: Statement discrepancies and formalization notes relative to `arXiv:2012.09778v2`.

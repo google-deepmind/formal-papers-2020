@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Walter D. van Suijlekom, "Gromov-Hausdorff
-   convergence of state spaces for spectral truncations", arXiv:2005.08544v1,
-   https://arxiv.org/abs/2005.08544v1, DOI: https://doi.org/10.1016/j.geomphys.2020.104075.
+   convergence of state spaces for spectral truncations", arXiv:2005.08544v2,
+   https://arxiv.org/abs/2005.08544v2, DOI: https://doi.org/10.1016/j.geomphys.2020.104075.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import TauCeti.RepresentationTheory.Compact.Haar
 # Fuzzy-Sphere Approximation Estimate and Gromov–Hausdorff Convergence
 
 This module completes Section 3.3 of Walter D. van Suijlekom, *Gromov--Hausdorff convergence of
-state spaces for spectral truncations* (`arXiv:2005.08544v1`):
+state spaces for spectral truncations* (`arXiv:2005.08544v2`):
 
 - **Section 1 (Berezin transform & isotypic eigenvalues)**: Defines the operator-level Berezin
   transform `fuzzyBerezinTransform d T = berezinQuantOp d (berezinSymbolFun d T)`, extracts its

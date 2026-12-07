@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2009.07205"
     source_category: "arxiv"
     arxiv: "2009.07205"
+    arxiv_version: "v3"
     submitted_date: "2020-09-15"
     updated_date: "2021-06-10"
     doi: "10.1016/j.disc.2021.112514"

@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Walter D. van Suijlekom, "Gromov-Hausdorff
-   convergence of state spaces for spectral truncations", arXiv:2005.08544v1,
-   https://arxiv.org/abs/2005.08544v1, DOI: https://doi.org/10.1016/j.geomphys.2020.104075.
+   convergence of state spaces for spectral truncations", arXiv:2005.08544v2,
+   https://arxiv.org/abs/2005.08544v2, DOI: https://doi.org/10.1016/j.geomphys.2020.104075.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import TauCeti.RepresentationTheory.SU2.Adjoint
 # Fuzzy-Sphere `C¹`-Contractivity and Berezin Approximation Estimates
 
 This module formalizes Section 3.3.2 (`L685-737`) of Walter D. van Suijlekom,
-*Gromov--Hausdorff convergence of state spaces for spectral truncations* (`arXiv:2005.08544v1`):
+*Gromov--Hausdorff convergence of state spaces for spectral truncations* (`arXiv:2005.08544v2`):
 
 - Compatibility of the `SU(2)` one-parameter rotation subgroups with the round-sphere rotation flows
   (`su2SphereAct_su2RotSubgroup_inv`), smoothness of Berezin symbols

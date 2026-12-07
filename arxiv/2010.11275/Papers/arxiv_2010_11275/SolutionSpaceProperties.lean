@@ -30,7 +30,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes Section 8 of Alexander Varchenko, *Determinant of
 $\mathbb{F}_p$-hypergeometric solutions under ample reduction*
-(`main.tex`, `arXiv:2010.11275v1`), under standard Lean axioms.
+(`main.tex`, `arXiv:2010.11275v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -80,13 +80,13 @@ $\mathbb{F}_p$-hypergeometric solutions under ample reduction*
 
 ## Formalization notes
 
-- In Eq. (8.1) and Theorem 8.1 (`arXiv:2010.11275v1`, Section 8.1,
+- In Eq. (8.1) and Theorem 8.1 (`arXiv:2010.11275v2`, Section 8.1,
   lines 2174–2195), writing $(-1)^{M_{i(l)} + 1}$ before
   $\frac{f^{(i(l))}v}{M_{i(l)}} - \frac{\sum_{j > i(l)} f^{(j)}v}{\sum_{j > i(l)} M_j}$ differs by
   $(-1)^{1 + \sum_{j < i(l)} M_j}$ from the true $\mathrm{id}$-leading coefficient of $I^{[l]}(z)$
   (counterexample at $n = 3, p = 7, q = 3, m = (2, 2, 2), l = 1$ in
   `le_ter_paper_sign_counterexample`).
-- In Theorem 8.1 (`arXiv:2010.11275v1`, Section 8.1, lines 2191–2228), when $l < r$,
+- In Theorem 8.1 (`arXiv:2010.11275v2`, Section 8.1, lines 2191–2228), when $l < r$,
   a homogeneous polynomial KZ solution with the same $\mathrm{id}$-leading term as $I^{[l]}(z)$
   need not equal $I^{[l]}(z)$ without bounding individual variable degrees below $p$, since adding
   $z_n^{(l' - l)p} I^{[l']}(z)$ ($l' > l$) preserves total degree $\delta_l$ and has a
@@ -94,9 +94,9 @@ $\mathbb{F}_p$-hypergeometric solutions under ample reduction*
   m = (2, 2, 2, 1, 1, 1), l = 1$ in `thm_uniq_unbounded_deg_counterexample`; repaired under
   $\deg_{z_j} I_a < p$ in `eq_hypergeomSol_of_idLead_of_degreeOf_lt` and unconditionally at $l = r$
   in `eq_hypergeomSol_rank_of_idLead`).
-- In Eq. (8.6) (`arXiv:2010.11275v1`, Section 8.2, line 2248), the denominator displays
+- In Eq. (8.6) (`arXiv:2010.11275v2`, Section 8.2, line 2248), the denominator displays
   $\partial z_i^{L_j + 1}$ for $\partial z_j^{L_j + 1}$; and in Theorem 8.2
-  (`arXiv:2010.11275v1`, Section 8.2, line 2276), $L = (M_1 + 1, \dots, M_n + 1)$ shifts the bound
+  (`arXiv:2010.11275v2`, Section 8.2, line 2276), $L = (M_1 + 1, \dots, M_n + 1)$ shifts the bound
   by $+1$ relative to line 2294 of the proof ($r_j \le M_j$), failing at $n = 2, p = 5, q = 3,
   m = (2, 2)$ (`thm_L_adm_plus_one_counterexample`) and holding for $L = (M_1, \dots, M_n)$
   (`lAdmissibleModule_exponentM_eq_hypergeomModule`).

@@ -1,5 +1,7 @@
 # Polar Coded Diversity on Block Fading Channels via Polar Spectrum
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Kai Niu and Yan Li, *"Polar Coded Diversity on Block Fading Channels via Polar Spectrum"*, corresponding to `TSP_Block_Fading_Polar_Spectrum.tex` (`arXiv:2003.13320v1`).
 
 ## Formalization Notes

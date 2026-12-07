@@ -25,6 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2012.04551"
     source_category: "arxiv"
     arxiv: "2012.04551"
+    arxiv_version: "v2"
     submitted_date: "2020-12-08"
     updated_date: "2020-12-13"
     doi: "10.1088/1361-6420/ac1776"

@@ -25,7 +25,7 @@ import TauCeti.Analysis.Matrix.HoffmanWielandt
 
 Spectral identities, simultaneous diagonalization (`\label{lem:simDiag}`), eigenvalue cluster
 derivatives (`\label{lemma:derivatives}`), smooth spectral trace calculus, and spectral
-subdifferentials for `arXiv:2006.07702v1`, proved under standard Lean axioms.
+subdifferentials for `arXiv:2006.07702v2`, proved under standard Lean axioms.
 
 ## Main declarations
 * `Papers.arxiv_2006_07702.mul_transpose_self_of_transpose_mul_self`,

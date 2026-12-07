@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Luca Corinzia, Paolo Penna, Wojciech
    Szpankowski, Joachim M. Buhmann, "Statistical and computational thresholds for the planted
-   $k$-densest sub-hypergraph problem", arXiv:2011.11500 (v1), https://arxiv.org/abs/2011.11500.
+   $k$-densest sub-hypergraph problem", arXiv:2011.11500 (v2), https://arxiv.org/abs/2011.11500.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ secant-slope inequalities, threshold separation lemmas, SNR constant bounds (inc
 literal-subscript erratum and finite-$p$/asymptotic repairs), and Gilbert--Varshamov coverage
 rate lower bounds for Luca Corinzia, Paolo Penna, Wojciech Szpankowski, and Joachim M. Buhmann,
 *Statistical and computational thresholds for the planted $k$-densest sub-hypergraph problem*
-(`arXiv:2011.11500v1`).
+(`arXiv:2011.11500v2`).
 
 ## Main declarations
 
@@ -70,7 +70,7 @@ rate lower bounds for Luca Corinzia, Paolo Penna, Wojciech Szpankowski, and Joac
 ## Formalization notes
 
 * In `appendix/useful_lemmas.tex` (Lemma 16, lines 139--143) of
-  `arXiv:2011.11500v1`, the literal statement writes $\alpha_{k'}$ (`\rate{k}'`) in place of
+  `arXiv:2011.11500v2`, the literal statement writes $\alpha_{k'}$ (`\rate{k}'`) in place of
   $\alpha_{k - k'}$ (`\rate{k - k'}`) and omits the finite-$p$ $o(1)$ margin. Choosing $d_p = 1$,
   $k_p = \lfloor \sqrt{p} \rfloor$, $k'_p = \lfloor \sqrt{p} \rfloor - 1$, and $\varepsilon =
   1/100$ gives $\alpha_k = \alpha_{k'} = 1/2$ while $\gamma_{\mathrm{UB}_\varepsilon}^{(k')}$

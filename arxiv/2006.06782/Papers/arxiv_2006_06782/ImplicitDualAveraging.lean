@@ -19,6 +19,7 @@ public import Papers.arxiv_2006_06782.DualAveraging
 public import Papers.arxiv_2006_06782.GrowthConvergence
 public import Papers.arxiv_2006_06782.SuffixAveraging
 
+import Papers.arxiv_2006_06782.Recurrence
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-!
@@ -34,7 +35,8 @@ including:
 - **Corollary 4.2**: accelerated convergence under the growth condition for `δ ∈ [0, 1)`
   (`iada_cor_growth_rate`).
 - **Theorem 5.2**: horizon-free tail averaging (`iadaScheduleWeight_horizonFree`,
-  `iada_v4_recurrence`, `iada_tail_averaging_nonasymptotic`, `iada_tail_averaging`,
+  `iada_v4_recurrence`, `iada_tail_averaging_nonasymptotic`, `iada_tail_averaging` for all
+  `0 < α < √((1 + δ) * (L / m) / (1 - δ)) / 2`, `exists_alpha_ge_half_gamma4_iada_inconsistent`,
   `iada_tail_averaging_noiseless`).
 -/
 
@@ -83,7 +85,8 @@ theorem iadaYStep_sub_eq {m m0 : ℝ} {a : ℕ → ℝ} {x0 ω : E} {x y z : ℕ
     by rw [hy, hx, iadaYStep_apply, smul_sub]; abel
   refine ⟨hd, ?_⟩; rw [hd, adaConjGrad_sub_eq, show z k - z (k - 1) = -(a k • ω) by rw [hz]; abel,
     smul_neg, smul_smul, smul_neg, smul_smul, ← neg_smul]; congr 1; ring
-/-- Repaired primal-regularizer conjugate-gradient barycenter recursion (`\eqref{eq:phik}`). -/
+/-- Repaired primal-regularizer conjugate-gradient barycenter recursion (`Eq. (B.2)`,
+`main.tex` line 1764). -/
 theorem adaConjGrad_step_eq {m m0 : ℝ} {a : ℕ → ℝ} (x0 : E) (x : ℕ → E) {k : ℕ} (hk : 1 ≤ k)
     (hMk : adaModulus m m0 a k ≠ 0) (hMk1 : adaModulus m m0 a (k - 1) ≠ 0) (z : E) :
     adaConjGrad m m0 a x0 x k z = (adaModulus m m0 a (k - 1) / adaModulus m m0 a k) •
@@ -112,7 +115,7 @@ theorem iadaNoiseSens_def (m L : ℝ) (a : ℕ → ℝ) (k : ℕ) : iadaNoiseSen
 @[simp, grind =] theorem iadaNoiseSens_apply (m L : ℝ) (a : ℕ → ℝ) (k : ℕ) : iadaNoiseSens m L a k =
     (a k / adaWeightSum a k) ^ 2 / m - (m / 2 - (a k / adaWeightSum a k) ^ 2 * L / 2) *
       (a k / adaWeightSum a k) ^ 2 / m ^ 2 := by rfl
-/-- Accelerated contraction rate `√(m * (1 - δ) / (L * (1 + δ)))` (`\eqref{eq:rate-ADA-iADA}`). -/
+/-- Accelerated contraction rate `√(m * (1 - δ) / (L * (1 + δ)))` (`Eq. (4.19)`). -/
 def iadaGrowthRate (m L δ : ℝ) : ℝ := Real.sqrt (m * (1 - δ) / (L * (1 + δ)))
 theorem iadaGrowthRate_def (m L δ : ℝ) :
     iadaGrowthRate m L δ = Real.sqrt (m * (1 - δ) / (L * (1 + δ))) := by rfl
@@ -136,7 +139,8 @@ private lemma iada_breg_eq {m m0 : ℝ} {g : E → E} {a : ℕ → ℝ} {x_star 
     inner_add_left] at hb; dsimp only [v]; rw [inner_sub_right, inner_sub_right]
   linarith [hb, show (a k) ^ 2 * ‖g (x k) + ξ k‖ ^ 2 / (2 * MD m m0 a k) =
     (a k) ^ 2 / (2 * MD m m0 a k) * ‖g (x k) + ξ k‖ ^ 2 by ring]
-/-- Pathwise iADA lower-bound step inequality (`\eqref{eq:lb-iADA}`, `2 ≤ k`). -/
+/-- **Lemma 9.1 (`main.tex` lines 1747–1753)**: pathwise iADA lower-bound step inequality
+(`2 ≤ k`). -/
 theorem iadaLowerBound_step_ge {m m0 : ℝ} (f : E → ℝ) (g : E → E) {a : ℕ → ℝ} (x_star x0 : E)
     (x ξ : ℕ → E) {k : ℕ} (hk : 2 ≤ k) (hm : 0 ≤ m) (hAk1 : 0 < adaWeightSum a (k - 1))
     (hak : 0 ≤ a k) (hMk1 : 0 < adaModulus m m0 a (k - 1)) (hMk : 0 < adaModulus m m0 a k) :
@@ -187,7 +191,7 @@ theorem iadaGap_one_le {m L m0 : ℝ} {f : E → ℝ} {g : E → E} {a : ℕ →
   have hc := iada_sm_comb le_rfl hsmooth hA1 hM1 hx1 hy1
   simp only [Nat.sub_self, adaWeightSum_zero, zero_mul, sub_zero, adaDualPoint_zero] at *
   rw [adaGap_apply, mul_sub]; linarith
-/-- Pathwise one-step iADA gap inequality (`\eqref{eq:up-iDAA}`, `main.tex` line 1140, `2 ≤ k`). -/
+/-- Pathwise one-step iADA gap inequality (`main.tex` line 1794, proof of Theorem 4.2, `2 ≤ k`). -/
 theorem iadaGap_step_le {m L m0 : ℝ} {f : E → ℝ} {g : E → E} {a : ℕ → ℝ} (x_star x0 : E)
     {x y ξ : ℕ → E} {k : ℕ} (hk : 2 ≤ k) (hm : 0 ≤ m) (hf : StrongConvexOn univ m f)
     (hsmooth : TauCeti.HasLipschitzGrad L f g) (hAk1 : 0 < adaWeightSum a (k - 1))
@@ -305,7 +309,7 @@ theorem iada_memLp_and_gap_integrable (hAk : ∀ j ∈ Finset.Icc 1 k, adaWeight
   obtain ⟨gm, gi⟩ := stronglyMeasurable_and_integrable_adaStochGap (x_star := x_star) (x0 := x0) hm
     hf hsmooth hnoise (hMk j hj) (fun i hi ↦ let h := hall i (iccR (iccB hj).2 hi); ⟨h.1, h.2.1⟩)
     ym yl zm zl; exact ⟨xm, xl, ym, yl, zm, zl, gm, gi⟩
-/-- General `m_0 ≥ 0` expected one-step iADA gap inequality (`main.tex` lines 1165–1166). -/
+/-- General `m_0 ≥ 0` expected one-step iADA gap inequality (`main.tex` lines 1793–1821). -/
 theorem iada_expected_gap_step_le_general [CompleteSpace E] (hk : 2 ≤ k)
     (hAk : ∀ j ∈ Finset.Icc 1 k, 0 < adaWeightSum a j) (hak : 0 ≤ a k)
     (hMk : ∀ j ∈ Finset.Icc 1 k, 0 < adaModulus m m0 a j)
@@ -407,7 +411,7 @@ private lemma iada_exp_step0 [CompleteSpace E] {k : ℕ} (hk : 2 ≤ k) (hm : 0 
   simp only [adaModulus_apply, add_zero] at hst
   rw [iada_ratio_sub (by omega) hAne, hm_eq, hn_eq] at hst
   exact hst
-/-- **Repaired Theorem 2 (`\label{thm:iADA-robust}`, `main.tex` lines 416–423, 1165–1169).** -/
+/-- **Theorem 4.2 (`main.tex` lines 1108–1113, 1793–1821).** -/
 theorem iada_hasRobustConvergence [CompleteSpace E] (hm : 0 < m) (hmL : m ≤ L)
     (hf : StrongConvexOn univ m f) (hsmooth : TauCeti.HasLipschitzGrad L f g)
     (hmin : IsMinOn f univ x_star)
@@ -459,7 +463,8 @@ theorem iada_hasRobustConvergence [CompleteSpace E] (hm : 0 < m) (hmL : m ≤ L)
     exact div_pos (mul_pos (by linarith) (sq_pos_of_pos hγp)) (sq_pos_of_pos hm)
   · rw [iadaNoiseSens_apply, hn_id]; positivity
 end StochasticRegularity
-/-- Deterministic (`ξ = 0`, `m_0 = 0`) accelerated rate `1 - √(m / L)` (`main.tex` line 425). -/
+/-- Deterministic (`ξ = 0`, `m_0 = 0`) accelerated rate `1 - √(m / L)`
+(`main.tex` lines 1143–1144). -/
 theorem iada_deterministic_accelerated_rate {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] {m L : ℝ} {f : E → ℝ} {g : E → E} {x_star x0 : E} {x y : ℕ → E}
     (hm : 0 < m) (hmL : m < L) (hf : StrongConvexOn univ m f)
@@ -669,7 +674,7 @@ private lemma iada_d_props (hm : 0 < m) (hmL : m ≤ L) (hδ0 : 0 ≤ δ) (hδ1 
       ((mul_le_mul_of_nonneg_right hmL (sub_nonneg.mpr hδ1.le)).trans
         (mul_le_mul_of_nonneg_left (by linarith) (hm.trans_le hmL).le)))
   exact ⟨by linarith, by linarith, hg1, by rw [iadaGrowthRate_apply, ← Real.sqrt_inv, inv_div]⟩
-/-- **Corollary 4 for iADA (`\label{cor:ADA-iADA-RMM}`, `main.tex` lines 524–529, 1421–1428).** -/
+/-- **Corollary 4.2 (`Eq. (4.19)`, `main.tex` lines 1127–1132, 1824–1831).** -/
 theorem iada_cor_growth_rate (hm : 0 < m) (hδ0 : 0 ≤ δ) (hδ1 : δ < 1)
     (hstrict : m * (1 - δ) < L * (1 + δ)) (hσ : 0 ≤ σ_sq) (hf : StrongConvexOn univ m f)
     (hsmooth : TauCeti.HasLipschitzGrad L f g)
@@ -724,9 +729,10 @@ section Theorem52
 /-- Global constructive realization of the horizon-free iDAM+ weight ratio
 `a (j + 1) / adaWeightSum a (j + 1) = horizonFreeStep α (1 / 2) γ₄ j` for all `j ≥ 1`,
 where `γ₄ = √((1 + δ) * (L / m) / (1 - δ)) > 1` (using `m * (1 - δ) < L * (1 + δ)`) and
-`0 ≤ α ≤ 1 / 2`. -/
+`α < γ₄ / 2`. -/
 theorem iadaScheduleWeight_horizonFree {m L δ α : ℝ} (hm : 0 < m) (hδ0 : 0 ≤ δ) (hδ1 : δ < 1)
-    (hstrict : m * (1 - δ) < L * (1 + δ)) (hα_le : α ≤ 1 / 2) :
+    (hstrict : m * (1 - δ) < L * (1 + δ))
+    (hα_lt : α < Real.sqrt ((1 + δ) * (L / m) / (1 - δ)) / 2) :
     let γ₄ := Real.sqrt ((1 + δ) * (L / m) / (1 - δ))
     let a := adaScheduleWeight (fun j ↦ horizonFreeStep α (1 / 2) γ₄ (j - 1))
     0 < a 1 ∧ (∀ j ≥ 1, 0 < a (j + 1)) ∧ (∀ i ≥ 1, 0 < a i) ∧
@@ -747,10 +753,27 @@ theorem iadaScheduleWeight_horizonFree {m L δ α : ℝ} (hm : 0 < m) (hδ0 : 0 
   have hr_bounds : ∀ i ≥ 2,
       0 < horizonFreeStep α (1 / 2) γ₄ (i - 1) ∧ horizonFreeStep α (1 / 2) γ₄ (i - 1) < 1 := by
     intro i hi
-    have hpos := horizonFreeStep_pos (α := α) (by norm_num : (0 : ℝ) < 1 / 2) hγ₄_pos
-      (show 1 ≤ i - 1 by omega)
-    have hle := horizonFreeStep_le_inv (γ₁ := 1 / 2) hα_le hγ₄_pos (i - 1)
-    exact ⟨hpos, hle.trans_lt ((div_lt_one hγ₄_pos).mpr hγ₄_gt1)⟩
+    have hj : 1 ≤ i - 1 := by omega
+    have hpos := horizonFreeStep_pos (α := α) (by norm_num : (0 : ℝ) < 1 / 2) hγ₄_pos hj
+    refine ⟨hpos, ?_⟩
+    by_cases hlt : α * ((i - 1 : ℕ) : ℝ) < γ₄
+    · rw [horizonFreeStep_of_lt hlt]
+      exact (div_lt_one hγ₄_pos).mpr hγ₄_gt1
+    · have hge : γ₄ ≤ α * ((i - 1 : ℕ) : ℝ) := not_lt.mp hlt
+      have hj3 : 3 ≤ i - 1 := by
+        by_contra hlt3
+        have hcases : i - 1 = 1 ∨ i - 1 = 2 := by omega
+        rcases hcases with h1 | h2
+        · rw [h1, Nat.cast_one, mul_one] at hge
+          dsimp only [γ₄] at hge
+          linarith
+        · rw [h2, Nat.cast_ofNat] at hge
+          dsimp only [γ₄] at hge
+          linarith
+      rw [horizonFreeStep_of_ge hge]
+      have hj3r : (3 : ℝ) ≤ ((i - 1 : ℕ) : ℝ) := by exact_mod_cast hj3
+      have hden : 1 < (1 / 2 : ℝ) * ((i - 1 : ℕ) : ℝ) := by linarith
+      exact (div_lt_one (by linarith)).mpr hden
   have ha1 : 0 < a 1 := by simp [a]
   have ha_pos : ∀ j ≥ 1, 0 < a (j + 1) := fun j hj ↦ by
     obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le hj
@@ -767,7 +790,7 @@ theorem iadaScheduleWeight_horizonFree {m L δ α : ℝ} (hm : 0 < m) (hδ0 : 0 
     (n := n) fun i hi ↦ (hr_bounds i (Finset.mem_Icc.mp hi).1).2.ne
   simpa only [show 1 + n + 1 = n + 2 by omega, show n + 2 - 1 = 1 + n by omega] using hrat
 
-/-- **Theorem 5.2 one-step recurrence (`main.tex` eq. (5.17)–(5.18))**:
+/-- **Theorem 5.2 one-step recurrence (`main.tex` lines 1343–1353)**:
 when `γ = a (k + 1) / A (k + 1)` satisfies `γ ^ 2 ≤ (1 - δ) * m / ((1 + δ) * L)`,
 `e (k + 1) ≤ (1 - (1 / 2) * γ) * e k - (1 / 2) * γ * e k + (σ_sq / ((1 + δ) * m)) * γ ^ 2`. -/
 theorem iada_v4_recurrence {k : ℕ} (hk : 1 ≤ k) (hm : 0 < m) (hmL : m ≤ L)
@@ -855,9 +878,13 @@ private lemma iada_gamma4_props {m L δ : ℝ} (hm : 0 < m) (hδ0 : 0 ≤ δ) (h
     dsimp only [γ₄]; rw [one_div, ← Real.sqrt_inv, inv_div]
   exact ⟨hL, hγ₄_gt1, hγ₄_pos, by linarith, hinv_sq, by rw [div_eq_mul_one_div, hinv]⟩
 
-private lemma iada_horizonFree_bridge {α : ℝ} (hm : 0 < m) (hmL : m ≤ L)
+private lemma iada_horizonFree_bridge {α : ℝ} {j₁ : ℕ} (hj₁ : 1 ≤ j₁)
+    (hj₁_le : ∀ j ≥ j₁,
+      horizonFreeStep α (1 / 2) (Real.sqrt ((1 + δ) * (L / m) / (1 - δ))) j ≤
+        1 / Real.sqrt ((1 + δ) * (L / m) / (1 - δ)))
+    (hm : 0 < m) (hmL : m ≤ L)
     (hδ0 : 0 ≤ δ) (hδ1 : δ < 1) (hstrict : m * (1 - δ) < L * (1 + δ)) (hσ : 0 ≤ σ_sq)
-    (hα0 : 0 ≤ α) (hα_le : α ≤ 1 / 2)
+    (hα0 : 0 ≤ α) (hα_lt : α < Real.sqrt ((1 + δ) * (L / m) / (1 - δ)) / 2)
     (hf : StrongConvexOn univ m f) (hsmooth : TauCeti.HasLipschitzGrad L f g)
     (hmin : IsMinOn f univ x_star)
     (hnoise : IsFilteredZeroMeanNoise μ 𝒢 (fun j ↦ x (j + 1)) (fun j ↦ ε (j + 1)))
@@ -875,7 +902,7 @@ private lemma iada_horizonFree_bridge {α : ℝ} (hm : 0 < m) (hmL : m ≤ L)
     let γ₄ := Real.sqrt ((1 + δ) * (L / m) / (1 - δ))
     let e := fun j ↦ ∫ s, adaStochGap m 0 f g a x_star x0 x y ε j s ∂μ
     (∀ j ≥ 1, 0 ≤ e j) ∧
-    (∀ j ≥ 1,
+    (∀ j ≥ j₁,
       e (j + 1) ≤ (1 - (1 / 2) * horizonFreeStep α (1 / 2) γ₄ j) * e j -
         (1 / 2) * horizonFreeStep α (1 / 2) γ₄ j * e j +
         (σ_sq / ((1 + δ) * m)) * (horizonFreeStep α (1 / 2) γ₄ j) ^ 2) ∧
@@ -888,18 +915,30 @@ private lemma iada_horizonFree_bridge {α : ℝ} (hm : 0 < m) (hmL : m ≤ L)
           ∑ t ∈ Finset.Icc 1 k, horizonFreeWeight α γ₄ k t * e t) := by
   intro γ₄ e
   obtain ⟨hL, hγ₄_gt1, hγ₄_pos, -, hinv_sq, -⟩ := iada_gamma4_props hm hδ0 hδ1 hstrict
-  have hr_bd : ∀ j ≥ 1, 0 < a (j + 1) / WS a (j + 1) ∧
-      a (j + 1) / WS a (j + 1) ≤ 1 / γ₄ ∧ a (j + 1) / WS a (j + 1) < 1 := fun j hj ↦ by
+  have hr_bd : ∀ j ≥ 1, 0 < a (j + 1) / WS a (j + 1) ∧ a (j + 1) / WS a (j + 1) < 1 := fun j hj ↦ by
     rw [hr j hj]
     have hpos := horizonFreeStep_pos (α := α) (by norm_num : (0 : ℝ) < 1 / 2) hγ₄_pos hj
-    have hle := horizonFreeStep_le_inv (γ₁ := 1 / 2) hα_le hγ₄_pos j
-    exact ⟨hpos, hle, hle.trans_lt ((div_lt_one hγ₄_pos).mpr hγ₄_gt1)⟩
+    refine ⟨hpos, ?_⟩
+    by_cases hlt : α * (j : ℝ) < γ₄
+    · rw [horizonFreeStep_of_lt hlt]
+      exact (div_lt_one hγ₄_pos).mpr hγ₄_gt1
+    · have hge : γ₄ ≤ α * (j : ℝ) := not_lt.mp hlt
+      have hj3 : 3 ≤ j := by
+        by_contra hlt3
+        have hcases : j = 1 ∨ j = 2 := by omega
+        rcases hcases with rfl | rfl
+        · norm_num at hge; dsimp only [γ₄] at hge; linarith
+        · norm_num at hge; dsimp only [γ₄] at hge; linarith
+      rw [horizonFreeStep_of_ge hge]
+      have hj3r : (3 : ℝ) ≤ (j : ℝ) := by exact_mod_cast hj3
+      have hden : 1 < (1 / 2 : ℝ) * (j : ℝ) := by linarith
+      exact (div_lt_one (by linarith)).mpr hden
   have hap : ∀ n : ℕ, 0 < a (n + 1) ∧ 0 < WS a (n + 1) := by
     intro n
     induction n with
     | zero => exact ⟨ha1, by simpa using ha1⟩
     | succ m' ih =>
-      obtain ⟨hr0, -, hr1⟩ := hr_bd (m' + 1) (by omega)
+      obtain ⟨hr0, hr1⟩ := hr_bd (m' + 1) (by omega)
       have hAeq := adaWeightSum_eq_add_of_one_le a (k := m' + 2) (by omega)
       simp only [show m' + 2 - 1 = m' + 1 by omega] at hAeq
       have hne : WS a (m' + 2) ≠ 0 := fun h0 ↦ by rw [h0, div_zero] at hr0; linarith
@@ -930,17 +969,20 @@ private lemma iada_horizonFree_bridge {α : ℝ} (hm : 0 < m) (hmL : m ≤ L)
     have hle := integral_mono hij hGi fun s ↦ (hp s).2
     exact ⟨hij, hnn, hle, hnn.trans hle⟩
   have he_nn : ∀ j ≥ 1, 0 ≤ e j := fun j hj ↦ (hys j hj j (memI hj le_rfl)).2.2.2
-  have hrec : ∀ j ≥ 1,
+  have hrec : ∀ j ≥ j₁,
       e (j + 1) ≤ (1 - (1 / 2) * horizonFreeStep α (1 / 2) γ₄ j) * e j -
         (1 / 2) * horizonFreeStep α (1 / 2) γ₄ j * e j +
         (σ_sq / ((1 + δ) * m)) * (horizonFreeStep α (1 / 2) γ₄ j) ^ 2 := fun j hj ↦ by
+    have hj1 : 1 ≤ j := hj₁.trans hj
+    have hpos := (hr_bd j hj1).1
+    have hle : a (j + 1) / WS a (j + 1) ≤ 1 / γ₄ := by rw [hr j hj1]; exact hj₁_le j hj
     have hsq : (a (j + 1) / WS a (j + 1)) ^ 2 ≤ (1 - δ) * m / ((1 + δ) * L) :=
-      (pow_le_pow_left₀ (hr_bd j hj).1.le (hr_bd j hj).2.1 2).trans_eq hinv_sq
-    have hraw := iada_v4_recurrence (x_star := x_star) (x0 := x0) hj hm hmL hδ0 hδ1 hσ hf hsmooth
+      (pow_le_pow_left₀ hpos.le hle 2).trans_eq hinv_sq
+    have hraw := iada_v4_recurrence (x_star := x_star) (x0 := x0) hj1 hm hmL hδ0 hδ1 hσ hf hsmooth
       hnoise hgc hx1_mem ha1 (fun i hi ↦ ha_pos i (iccB hi).1)
       (fun i hi ↦ hx_step i (iccB hi).1) (fun i hi ↦ hy_step i (iccB hi).1) hsq
     dsimp only at hraw
-    simpa only [hr j hj] using hraw
+    simpa only [hr j hj1] using hraw
   refine ⟨he_nn, hrec, fun k hk ↦ ?_⟩
   obtain ⟨hAk, hMk, hD⟩ := iada_pos_wts hm ha1 (K := k) fun i hi ↦ ha_pos i (iccB hi).1
   have hall := iada_memLp_and_gap_integrable (x_star := x_star) (k := k) hm.le hf hsmooth hnoise
@@ -960,7 +1002,7 @@ private lemma iada_horizonFree_bridge {α : ℝ} (hm : 0 < m) (hmL : m ≤ L)
   rw [← horizonFreeWeightSum_def, one_div]
 
 /-- **Theorem 5.2 (Explicit Non-Asymptotic Two-Phase Bound for iDAM+, `σ_sq ≥ 0`)**:
-under the horizon-free schedule eq. (5.5) with `γ₁ = 1 / 2`, `γ₄ = √((1 + δ) * (L / m) / (1 - δ))`,
+under the horizon-free schedule Eq. (5.4) with `γ₁ = 1 / 2`, `γ₄ = √((1 + δ) * (L / m) / (1 - δ))`,
 and `0 < α ≤ 1 / 2`, letting `k₀ = ⌈γ₄ / α⌉`, every horizon `k ≥ 1` simultaneously obeys explicit
 Phase-1 and Phase-2 suboptimality bounds. -/
 theorem iada_tail_averaging_nonasymptotic {α : ℝ} (hm : 0 < m) (hmL : m ≤ L)
@@ -998,9 +1040,11 @@ theorem iada_tail_averaging_nonasymptotic {α : ℝ} (hm : 0 < m) (hmL : m ≤ L
                 2 * σ_sq / ((1 + δ) * m * γ₄)) +
             (2 * σ_sq / ((1 + δ) * m)) * (1 + Real.log (k : ℝ)))) := by
   intro γ₄ e1 k₀
-  obtain ⟨-, -, hγ₄_pos, hγ₁₄, -, hratio⟩ := iada_gamma4_props hm hδ0 hδ1 hstrict
+  obtain ⟨-, hγ₄_gt1, hγ₄_pos, hγ₁₄, -, hratio⟩ := iada_gamma4_props hm hδ0 hδ1 hstrict
   have h1pδ : 0 < 1 + δ := by linarith
-  obtain ⟨he_nn, hrec, hjensen⟩ := iada_horizonFree_bridge hm hmL hδ0 hδ1 hstrict hσ hα0.le hα_le
+  have hα_lt : α < γ₄ / 2 := by linarith
+  obtain ⟨he_nn, hrec, hjensen⟩ := iada_horizonFree_bridge le_rfl
+    (fun j _ ↦ horizonFreeStep_le_inv hα_le hγ₄_pos j) hm hmL hδ0 hδ1 hstrict hσ hα0.le hα_lt
     hf hsmooth hmin hnoise hgc hx1_mem ha1 hr hx_step hy_step
   obtain ⟨hph1, hph2⟩ := horizonFree_averaging_nonasymptotic hα0 (by norm_num : (0 : ℝ) < 1 / 2)
     hγ₁₄ (by norm_num : (0 : ℝ) < 1 / 2) (by positivity) he_nn he_nn hrec
@@ -1025,16 +1069,16 @@ theorem iada_tail_averaging_nonasymptotic {α : ℝ} (hm : 0 < m) (hmL : m ≤ L
     dsimp only [γ₄, e1, k₀] at hW_pos ⊢
     field_simp [hm.ne', h1pδ.ne', hα0.ne', hγ₄_pos.ne', hW_pos.ne']
 
-/-- **Theorem 5.2 (`\label{thm:iADA-suffix-averaging}`, eq. (5.16))**:
+/-- **Theorem 5.2 (`Eq. (5.14)`, `main.tex` lines 1332–1339)**:
 for iDAM+ under the growth condition with `δ ∈ [0, 1)`, `m * (1 - δ) < L * (1 + δ)`, `σ_sq > 0`,
-and the horizon-free schedule eq. (5.5) with `γ₁ = 1 / 2`,
-`γ₄ = √((1 + δ) * (L / m) / (1 - δ))`, and any `0 < α ≤ 1 / 2`, there exists `C > 0` such that
-simultaneously for ALL `k ≥ 1`,
+and the horizon-free schedule `Eq. (5.4)` with `γ₁ = 1 / 2`,
+`γ₄ = √((1 + δ) * (L / m) / (1 - δ))`, and any `0 < α < γ₄ / 2` (the full range for which
+positive weights realize `r_j`), there exists `C > 0` such that simultaneously for ALL `k ≥ 1`,
 `𝔼[f(ȳ_k) - f(x_star)] ≤ C * (exp(-(k / 2) * √((1 - δ) / ((1 + δ) * (L / m)))) +`
 `(log k / k) * σ_sq)`. -/
 theorem iada_tail_averaging {α : ℝ} (hm : 0 < m) (hmL : m ≤ L)
     (hδ0 : 0 ≤ δ) (hδ1 : δ < 1) (hstrict : m * (1 - δ) < L * (1 + δ)) (hσ : 0 < σ_sq)
-    (hα0 : 0 < α) (hα_le : α ≤ 1 / 2)
+    (hα0 : 0 < α) (hα_lt : α < Real.sqrt ((1 + δ) * (L / m) / (1 - δ)) / 2)
     (hf : StrongConvexOn univ m f) (hsmooth : TauCeti.HasLipschitzGrad L f g)
     (hmin : IsMinOn f univ x_star)
     (hnoise : IsFilteredZeroMeanNoise μ 𝒢 (fun j ↦ x (j + 1)) (fun j ↦ ε (j + 1)))
@@ -1056,16 +1100,45 @@ theorem iada_tail_averaging {α : ℝ} (hm : 0 < m) (hmL : m ≤ L)
         C * (Real.exp (-(k : ℝ) / 2 * Real.sqrt ((1 - δ) / ((1 + δ) * (L / m)))) +
           (Real.log (k : ℝ) / (k : ℝ)) * σ_sq) := by
   intro γ₄
-  obtain ⟨-, -, -, hγ₁₄, -, hratio⟩ := iada_gamma4_props hm hδ0 hδ1 hstrict
+  obtain ⟨-, hγ₄_gt1, hγ₄_pos, hγ₁₄, -, hratio⟩ := iada_gamma4_props hm hδ0 hδ1 hstrict
   have h1pδ : 0 < 1 + δ := by linarith
-  obtain ⟨he_nn, hrec, hjensen⟩ := iada_horizonFree_bridge hm hmL hδ0 hδ1 hstrict hσ.le
-    hα0.le hα_le hf hsmooth hmin hnoise hgc hx1_mem ha1 hr hx_step hy_step
-  obtain ⟨C0, hC0_pos, hC0⟩ := horizonFree_averaging_bound hα0 (by norm_num : (0 : ℝ) < 1 / 2)
-    hγ₁₄ (by norm_num : (0 : ℝ) < 1 / 2) (by positivity) he_nn he_nn hrec
+  have hC0_exists : ∃ C0 > 0, ∀ k ≥ 1,
+      ∫ s, (f (weightedIterateAvg (horizonFreeWeight α γ₄ k) (fun t ↦ y t s) k) - f x_star) ∂μ ≤
+        C0 * (Real.exp (-(1 / 2 : ℝ) * (k : ℝ) / γ₄) +
+          (σ_sq / ((1 + δ) * m)) * Real.log (k : ℝ) / (k : ℝ)) := by
+    by_cases hα_le : α ≤ 1 / 2
+    · obtain ⟨he_nn, hrec, hjensen⟩ := iada_horizonFree_bridge le_rfl
+        (fun j _ ↦ horizonFreeStep_le_inv hα_le hγ₄_pos j) hm hmL hδ0 hδ1 hstrict hσ.le
+        hα0.le hα_lt hf hsmooth hmin hnoise hgc hx1_mem ha1 hr hx_step hy_step
+      obtain ⟨C0, hC0_pos, hC0⟩ := horizonFree_averaging_bound hα0 (by norm_num : (0 : ℝ) < 1 / 2)
+        hγ₁₄ (by norm_num : (0 : ℝ) < 1 / 2) (by positivity) he_nn he_nn hrec
+      exact ⟨C0, hC0_pos, fun k hk ↦ (hjensen k hk).2.trans (hC0 k hk)⟩
+    · have hα_gt : (1 / 2 : ℝ) < α := lt_of_not_ge hα_le
+      set j₁ := Nat.ceil (2 * γ₄)
+      have hj₁ : 1 ≤ j₁ := Nat.ceil_pos.mpr (by positivity)
+      have hj₁_half : γ₄ ≤ (1 / 2 : ℝ) * (j₁ : ℝ) := by
+        have hceil : 2 * γ₄ ≤ (j₁ : ℝ) := Nat.le_ceil _
+        linarith
+      have hj₁_α : γ₄ ≤ α * (j₁ : ℝ) :=
+        hj₁_half.trans (mul_le_mul_of_nonneg_right hα_gt.le (Nat.cast_nonneg _))
+      have hj₁_le : ∀ j ≥ j₁, horizonFreeStep α (1 / 2) γ₄ j ≤ 1 / γ₄ := fun j hj ↦ by
+        have hhalf_j : γ₄ ≤ (1 / 2 : ℝ) * (j : ℝ) :=
+          hj₁_half.trans (mul_le_mul_of_nonneg_left (by exact_mod_cast hj) (by norm_num))
+        have hα_j : γ₄ ≤ α * (j : ℝ) :=
+          hhalf_j.trans (mul_le_mul_of_nonneg_right hα_gt.le (Nat.cast_nonneg _))
+        rw [horizonFreeStep_of_ge hα_j]
+        exact one_div_le_one_div_of_le hγ₄_pos hhalf_j
+      obtain ⟨he_nn, hrec, hjensen⟩ := iada_horizonFree_bridge hj₁ hj₁_le hm hmL hδ0 hδ1 hstrict
+        hσ.le hα0.le hα_lt hf hsmooth hmin hnoise hgc hx1_mem ha1 hr hx_step hy_step
+      obtain ⟨C0, hC0_pos, hC0⟩ := horizonFree_averaging_bound_of_eventually hj₁ hj₁_α hα0
+        (by norm_num : (0 : ℝ) < 1 / 2) hγ₁₄ (by norm_num : (0 : ℝ) < 1 / 2) (by positivity)
+        he_nn he_nn hrec
+      exact ⟨C0, hC0_pos, fun k hk ↦ (hjensen k hk).2.trans (hC0 k hk)⟩
+  obtain ⟨C0, hC0_pos, hC0⟩ := hC0_exists
   set scale := max 1 (1 / ((1 + δ) * m))
   have hscale_pos : 0 < scale := lt_of_lt_of_le zero_lt_one (le_max_left _ _)
   refine ⟨C0 * scale, mul_pos hC0_pos hscale_pos, fun k hk ↦ ?_⟩
-  have h1 := (hjensen k hk).2.trans (hC0 k hk)
+  have h1 := hC0 k hk
   have hexp_eq : -(1 / 2 : ℝ) * (k : ℝ) / γ₄ =
       -(k : ℝ) / 2 * Real.sqrt ((1 - δ) / ((1 + δ) * (L / m))) := by
     have h0 : -(1 / 2 : ℝ) * (k : ℝ) / γ₄ = -(k : ℝ) * ((1 / 2 : ℝ) / γ₄) := by ring
@@ -1087,6 +1160,30 @@ theorem iada_tail_averaging {α : ℝ} (hm : 0 < m) (hmL : m ≤ L)
       scale * ((Real.log (k : ℝ) / (k : ℝ)) * σ_sq)) =
     C0 * scale * (Real.exp (-(k : ℝ) / 2 * Real.sqrt ((1 - δ) / ((1 + δ) * (L / m)))) +
       (Real.log (k : ℝ) / (k : ℝ)) * σ_sq) by ring]
+
+/-- Sharpness of `α < γ₄ / 2` in Theorem 5.2: whenever
+`α ≥ √((1 + δ) * (L / m) / (1 - δ)) / 2`, `horizonFreeStep α (1 / 2) γ₄ 2 = 1`, forcing
+`a 3 / (a 1 + a 2 + a 3) = 1`, which is impossible for any weight sequence with `0 < a 1`,
+`0 ≤ a 2`, and `0 ≤ a 3`. -/
+theorem exists_alpha_ge_half_gamma4_iada_inconsistent {m L δ α : ℝ}
+    (hα : Real.sqrt ((1 + δ) * (L / m) / (1 - δ)) / 2 ≤ α) {a : ℕ → ℝ}
+    (ha1 : 0 < a 1) (ha2 : 0 ≤ a 2) (ha3 : 0 ≤ a 3)
+    (hr2 : a 3 / adaWeightSum a 3 =
+      horizonFreeStep α (1 / 2) (Real.sqrt ((1 + δ) * (L / m) / (1 - δ))) 2) : False := by
+  have hge : Real.sqrt ((1 + δ) * (L / m) / (1 - δ)) ≤ α * ((2 : ℕ) : ℝ) := by
+    push_cast; linarith
+  rw [horizonFreeStep_of_ge hge] at hr2
+  have hrhs : (1 : ℝ) / ((1 / 2 : ℝ) * ((2 : ℕ) : ℝ)) = 1 := by norm_num
+  rw [hrhs] at hr2
+  have hA2 : adaWeightSum a 2 = a 1 + a 2 := by
+    rw [adaWeightSum_eq_add_of_one_le a (k := 2) (by omega), show (2 - 1 : ℕ) = 1 by rfl,
+      adaWeightSum_one]
+  have hA3 : adaWeightSum a 3 = a 1 + a 2 + a 3 := by
+    rw [adaWeightSum_eq_add_of_one_le a (k := 3) (by omega), show (3 - 1 : ℕ) = 2 by rfl, hA2]
+  rw [hA3] at hr2
+  have hpos : 0 < a 1 + a 2 + a 3 := by linarith
+  have hlt : a 3 / (a 1 + a 2 + a 3) < 1 := (div_lt_one hpos).mpr (by linarith)
+  linarith
 
 /-- **Theorem 5.2 (Noiseless / Over-Parameterized Regime, `α = 0, σ_sq = 0`)**:
 choosing `α = 0` recovers the pure exponential rate
@@ -1114,9 +1211,11 @@ theorem iada_tail_averaging_noiseless (hm : 0 < m) (hmL : m ≤ L)
           (fun t ↦ y t s) k) - f x_star) ∂μ ≤
         (2 * γ₄) * e1 * Real.exp (-(k : ℝ) / 2 * Real.sqrt ((1 - δ) / ((1 + δ) * (L / m)))) := by
   intro γ₄ e1 k hk
-  obtain ⟨-, -, -, hγ₁₄, -, hratio⟩ := iada_gamma4_props hm hδ0 hδ1 hstrict
-  obtain ⟨he_nn, hrec, hjensen⟩ := iada_horizonFree_bridge hm hmL hδ0 hδ1 hstrict le_rfl
-    le_rfl (by norm_num) hf hsmooth hmin hnoise hgc hx1_mem ha1 hr hx_step hy_step
+  obtain ⟨-, -, hγ₄_pos, hγ₁₄, -, hratio⟩ := iada_gamma4_props hm hδ0 hδ1 hstrict
+  obtain ⟨he_nn, hrec, hjensen⟩ := iada_horizonFree_bridge le_rfl
+    (fun j _ ↦ horizonFreeStep_le_inv (by norm_num) hγ₄_pos j) hm hmL hδ0 hδ1 hstrict le_rfl
+    le_rfl (div_pos hγ₄_pos zero_lt_two) hf hsmooth hmin hnoise hgc hx1_mem ha1 hr hx_step
+    hy_step
   have hrec0 : ∀ j ≥ 1,
       ∫ s, adaStochGap m 0 f g a x_star x0 x y ε (j + 1) s ∂μ ≤
         (1 - (1 / 2) * horizonFreeStep 0 (1 / 2) γ₄ j) *

@@ -19,6 +19,7 @@ public import Papers.arxiv_2006_06782.DualAveraging
 public import Papers.arxiv_2006_06782.GrowthConvergence
 public import Papers.arxiv_2006_06782.RobustMomentum
 
+import Papers.arxiv_2006_06782.Recurrence
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 
 /-!
@@ -47,9 +48,9 @@ squared iterate convergence.
 
 Read against `main.tex` (arXiv:2006.06782v4):
 
-- Section 3.2 & Appendix A (`Theorem 3.2`, eqs. (3.13) and (3.15)):
+- Section 3.2 & Appendix A (`Theorem 3.2`, Eqs. (3.15) and (3.17)):
   `rmmV4Potential`, `norm_grad_sub_tilted_sq_ge_v4`, `rmm_v4_potential_step_le`.
-- Section 3.2 & Appendix A (`Corollary 3.2`, eq. (3.16) and iterate rate `O(ρ ^ (2 * k) + σ ^ 2)`):
+- Section 3.2 & Appendix A (`Corollary 3.2`, Eq. (3.18) and iterate rate `O(ρ ^ (2 * k) + σ ^ 2)`):
   `rmmEta_le_one_add`, `rmmBeta_le`, `rmm_v4_noise_le_three_sq_add_one`,
   `rmm_expected_norm_sub_sq_le_rho_sq`, `rmm_cor_case_a`, `rmm_cor_case_b`.
 -/
@@ -192,7 +193,8 @@ theorem rmmDetLyapunov_nonneg (hf : StrongConvexOn univ m f) (hsmooth : HasLipsc
     (x y_prev z : E) : 0 ≤ rmmDetLyapunov f g x_star θ m L ρ x y_prev z := by
   rw [rmmDetLyapunov_apply]; exact add_nonneg (mul_nonneg (rmm_win hθ0 hm hθmL hlo hhi).2.2.2.2
     (sq_nonneg _)) (iqcResidual_nonneg hf hsmooth hstar hm.le hmL hθ1 y_prev)
-/-- **One-step deterministic RMM Lyapunov contraction (`main.tex` lines 474–476).** -/
+/-- **One-step deterministic RMM Lyapunov contraction (`Theorem 3.2` at `δ = 0, σ² = 0`,
+`main.tex` lines 698–701).** -/
 theorem rmmDetLyapunov_step_le {x z y : ℕ → E} (hf : StrongConvexOn univ m f)
     (hsmooth : HasLipschitzGrad L f g) (hstar : g x_star = 0) (hm : 0 < m) (hmL : m ≤ L)
     (hθ0 : 0 < θ) (hθ1 : θ ≤ 1) (hθmL : θ * m < L) (hlo : 1 - sqrt (θ * m / L) ≤ ρ)
@@ -209,7 +211,8 @@ theorem rmmDetLyapunov_step_le {x z y : ℕ → E} (hf : StrongConvexOn univ m f
     iqc_two_point_lower_bound hf hsmooth hstar hm.le hmL hθ1 hρ0.le hρ1.le (y (k + 1)) (y k),
     mul_le_mul_of_nonneg_left (norm_grad_sub_tilted_sq_ge hf hsmooth.hasFDerivAt hstar hm.le hθ0.le
       hθ1 (y (k + 1))) hnu]
-/-- **Accelerated deterministic RMM convergence at `θ = 1` (`main.tex` lines 474–476).** -/
+/-- **Accelerated deterministic RMM convergence at `θ = 1` (`Corollary 3.2(a)` at `σ² = 0`,
+`main.tex` lines 712–727).** -/
 theorem rmmDetLyapunov_accelerated_le {x z y : ℕ → E} (hf : StrongConvexOn univ m f)
     (hsmooth : HasLipschitzGrad L f g) (hstar : g x_star = 0) (hm : 0 < m) (hmL : m < L)
     (hlo : 1 - sqrt (m / L) ≤ ρ) (hhi : ρ ≤ 1 - m / L) (hz : ∀ j, z (j + 1) =
@@ -509,8 +512,8 @@ private lemma stochLyap_step_le [CompleteSpace E] [IsFiniteMeasure μ] (hf : Str
     (he1p.integrable_norm_pow two_ne_zero), int_lin3 hw12 hiqcni he2, rmmNoiseSens_apply]
   dsimp only [e1, en, w1, lam, mrg] at hw2_eq hdet_i hcr_le ⊢
   rw [hw2_eq]; linarith [mul_le_mul_of_nonneg_left hcr_le (sq_nonneg ρ)]
-/-- **Repaired Theorem 3 (`\label{thm:conv-gc}`, `main.tex` lines 448–470):** RMM satisfies
-`HasRobustConvergence` on `adaShiftFiltration 𝒢 1` at both `1 - ρ ^ 2` and `1 - ρ`. -/
+/-- **RMM Robust Convergence (Eq. (2.4), `main.tex` lines 348–351, supporting Theorem 3.2):** RMM
+satisfies `HasRobustConvergence` on `adaShiftFiltration 𝒢 1` at both `1 - ρ ^ 2` and `1 - ρ`. -/
 theorem rmm_hasRobustConvergence [CompleteSpace E] [IsFiniteMeasure μ]
     (hf : StrongConvexOn univ m f) (hsmooth : HasLipschitzGrad L f g) (hstar : g x_star = 0)
     (hm : 0 < m) (hmL : m ≤ L) (hθ0 : 0 < θ) (hθ1 : θ < 1) (hlo : 1 - sqrt (θ * m / L) < ρ)
@@ -603,7 +606,7 @@ end StochasticRMM
 
 section IterateUnrolling
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-/-- **Exact pathwise Lyapunov-to-iterate unrolling (`main.tex` line 1389).** -/
+/-- **Exact pathwise Lyapunov-to-iterate unrolling (`main.tex` line 1721).** -/
 theorem rmm_iterate_unroll_eq (ρ : ℝ) (x_star : E) {x z : ℕ → E} {k : ℕ}
     (hz : ∀ t ∈ Finset.Icc 1 k, z t = x t - x (t - 1)) : x k - x_star = (ρ ^ 2) ^ k •
       (x 0 - x_star) + ∑ t ∈ Finset.Icc 1 k, (ρ ^ 2) ^ (k - t) • rmmState ρ x_star (x t) (z t) := by
@@ -658,7 +661,7 @@ section V4TheoremAndCorollary
 
 variable {Ω E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- **v4 RMM potential function (`Theorem 3.2`, eq. (3.13))**:
+/-- **v4 RMM potential function (`Theorem 3.2`, `Eq. (3.15)`)**:
 `V_k = λ * ‖rmmState ρ x_star (x k) (z k)‖ ^ 2 + h_θ(y (k - 1)) +
   δ * ((L - θ * m) / L) * (η + β) * ‖g (y (k - 1))‖ ^ 2`. -/
 def rmmV4Potential (f : E → ℝ) (g : E → E) (x_star : E) (θ m L ρ δ : ℝ)
@@ -697,7 +700,7 @@ theorem rmmV4Potential_nonneg {f : E → ℝ} {g : E → E} {x_star : E} {θ m L
     (mul_nonneg (mul_nonneg hδ (memGain_pos hθ0 hm hθmL hρ0 hρ1).le) (sq_nonneg _))
 
 /-- Parameter upper bound `rmmEta θ m L ρ ≤ 1 + ρ` on `1 - √(θ * m / L) ≤ ρ < 1`
-(eq. (A.10) of `main.tex`). -/
+(Eq. (A.9) of `main.tex`). -/
 theorem rmmEta_le_one_add {θ m L ρ : ℝ} (hθ : 0 < θ) (hm : 0 < m) (hθmL : θ * m < L)
     (hlo : 1 - sqrt (θ * m / L) ≤ ρ) (hρ1 : ρ < 1) :
     rmmEta θ m L ρ ≤ 1 + ρ := by
@@ -714,7 +717,7 @@ theorem rmmEta_le_one_add {θ m L ρ : ℝ} (hθ : 0 < θ) (hm : 0 < m) (hθmL :
   nlinarith [show 0 < 1 + ρ by linarith]
 
 /-- Parameter upper bound `rmmBeta θ m L ρ ≤ ρ` on `0 < ρ ≤ √(1 - θ * m / L)`
-(eq. (A.10) of `main.tex`). -/
+(Eq. (A.9) of `main.tex`). -/
 theorem rmmBeta_le {θ m L ρ : ℝ} (hθ : 0 < θ) (hm : 0 < m) (hθmL : θ * m < L)
     (hρ0 : 0 < ρ) (hhi : ρ ≤ sqrt (1 - θ * m / L)) :
     rmmBeta θ m L ρ ≤ ρ := by
@@ -735,7 +738,7 @@ theorem rmmBeta_le {θ m L ρ : ℝ} (hθ : 0 < θ) (hm : 0 < m) (hθmL : θ * m
   exact mul_le_mul_of_nonneg_right h1 hρ0.le
 
 /-- Noise-coefficient simplification `ρ ^ 2 * (η + β) + (1 - ν) ≤ 3 * ρ ^ 2 + 1` on the closed RMM
-window (`Corollary 3.2`, eq. (A.11)). -/
+window (`Corollary 3.2`, Eq. (A.10)). -/
 theorem rmm_v4_noise_le_three_sq_add_one {θ m L ρ : ℝ} (hθ : 0 < θ) (hm : 0 < m)
     (hθmL : θ * m < L) (hlo : 1 - sqrt (θ * m / L) ≤ ρ) (hhi : ρ ≤ sqrt (1 - θ * m / L)) :
     ρ ^ 2 * (rmmEta θ m L ρ + rmmBeta θ m L ρ) + (1 - rmmNu θ m L ρ) ≤ 3 * ρ ^ 2 + 1 := by
@@ -746,8 +749,9 @@ theorem rmm_v4_noise_le_three_sq_add_one {θ m L ρ : ℝ} (hθ : 0 < θ) (hm : 
   have hmul := mul_le_mul_of_nonneg_left hsum (sq_nonneg ρ)
   linarith
 
-/-- **Theorem 3.2 (`\label{thm:rmm}`, eq. (3.15))**: expected v4 potential recursion for RMM on the
-full closed regime `0 < θ ≤ 1`, `1 - 1 / √κ̃ ≤ ρ ≤ √(1 - 1 / κ̃)`, valid for all `k ≥ 1`. -/
+/-- **Theorem 3.2 (`Eq. (3.17)`, `main.tex` lines 677–702)**: expected v4 potential recursion for
+RMM on the full closed regime `0 < θ ≤ 1`, `1 - 1 / √κ̃ ≤ ρ ≤ √(1 - 1 / κ̃)`, valid for all
+`k ≥ 1`. -/
 theorem rmm_v4_potential_step_le [m0 : MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
     [CompleteSpace E] {𝒢 : Filtration ℕ m0} {f : E → ℝ} {g : E → E} {x_star : E}
     {θ m L ρ δ σ_sq : ℝ} {x z y : ℕ → Ω → E} {ε : ℕ → E → Ω → E}
@@ -1080,7 +1084,7 @@ theorem rmm_expected_norm_sub_sq_le_rho_sq [MeasurableSpace Ω] {μ : Measure Ω
   dsimp only [C1] at h1
   linarith
 
-/-- **Corollary 3.2(a) (`\label{cor:rmm}`, `δ = 0`)**:
+/-- **Corollary 3.2(a) (`main.tex` lines 712–727, `δ = 0`)**:
 when `δ = 0` and `0 < m < L`, setting `θ = 1` and `ρ = 1 - 1 / √(L / m)` gives
 `∫ V_{k+1} ≤ ρ ^ 2 * ∫ V_k + (3 * ρ ^ 2 + 1) * σ_sq` for all `k ≥ 1`, and
 `∃ C > 0, ∀ k : ℕ, ∫ ‖x k - x_star‖ ^ 2 ≤ C * (ρ ^ (2 * k) + σ_sq)`. -/
@@ -1176,7 +1180,7 @@ theorem rmm_cor_case_a [m0 : MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeas
       simpa only [ht_eq] using (hreg (t - 1)).2.2.2.2.2.2.2.1)
     (fun n hn ↦ (hstep_all n hn).1) hV_unroll
 
-/-- **Corollary 3.2(b) (`\label{cor:rmm}`, `δ ∈ (0, 1 / 4)`)**:
+/-- **Corollary 3.2(b) (`main.tex` lines 712–727, `δ ∈ (0, 1 / 4)`)**:
 for any `0 < δ < 1 / 4` and any `0 < m ≤ L`, setting `θ = 1 / 2 - √δ` and
 `ρ = 1 - √2 * θ / √(L / m)` automatically satisfies `1 - 1 / √κ̃ ≤ ρ < √(1 - 1 / κ̃)` and yields
 `∫ V_{k+1} ≤ ρ ^ 2 * ∫ V_k + (3 * ρ ^ 2 + 1) * σ_sq` for all `k ≥ 1`, and

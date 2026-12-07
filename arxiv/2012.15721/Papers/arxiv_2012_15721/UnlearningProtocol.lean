@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Nasser Aldaghri, Hessam Mahdavifar, Ahmad
-   Beirami, "Coded Machine Unlearning", arXiv:2012.15721 (v1), https://arxiv.org/abs/2012.15721,
+   Beirami, "Coded Machine Unlearning", arXiv:2012.15721 (v2), https://arxiv.org/abs/2012.15721,
    DOI: https://doi.org/10.1109/ACCESS.2021.3090019. Original paper copyright (c) 2020 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -20,7 +20,7 @@ This module formalizes Definition 1 (`def:perfect-machine-unlearning`, Section I
 selective weak-learner retraining and master-node re-aggregation steps of Algorithm 3 (`Unlearn`,
 Section II-B.2, lines 19–25), Lemma 1 (perfect machine unlearning guarantee for both unnormalized
 and sample-normalized ridge/OLS objectives), and the data-independent random encoder invariance
-remark (Section II-B.2, line 611) of `arXiv:2012.15721v1` under standard Lean axioms.
+remark (Section II-B.2, line 611) of `arXiv:2012.15721v2` under standard Lean axioms.
 
 ## Main declarations
 

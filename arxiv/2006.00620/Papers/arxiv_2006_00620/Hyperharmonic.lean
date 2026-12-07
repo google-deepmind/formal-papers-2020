@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Mümün Can, Levent Kargın, Ayhan Dil, Gültekin Soylu, "Euler sums of generalized harmonic numbers
-and connected extensions", arXiv:2006.00620v2 (revised March 17, 2021),
+and connected extensions", arXiv:2006.00620v3 (revised March 17, 2021),
 https://arxiv.org/abs/2006.00620. Original paper copyright (c) 2020-2021 the author(s), licensed
 under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,7 +16,7 @@ public import PaperLib.NumberTheory.Harmonic.Defs
 
 This module formalizes the recursive sequence definitions and fundamental combinatorial properties
 from Section 1 of Mümün Can, Levent Kargın, Ayhan Dil, and Gültekin Soylu, *"Euler sums of
-generalized harmonic numbers and connected extensions"* (`arXiv:2006.00620v2`):
+generalized harmonic numbers and connected extensions"* (`arXiv:2006.00620v3`):
 * integer-exponent specialization of `Harmonic.genHarmonic` (`genHarmonic_intCast`);
 * generalized hyperharmonic numbers $H_n^{(p, q)}$ (`genHyperharmonic`) across all integer weights
   $p \in \mathbb{Z}$, integer orders $q \in \mathbb{Z}$, and indices $n \in \mathbb{N}$
@@ -42,7 +42,7 @@ generalized harmonic numbers and connected extensions"* (`arXiv:2006.00620v2`):
 
 ## Source correspondence
 
-- `arXiv:2006.00620v2`, Section 1 (Eq. `(8)`, `main.tex` lines 157–163, 214–225):
+- `arXiv:2006.00620v3`, Section 1 (Eq. `(8)`, `main.tex` lines 157–163, 214–225):
   `genHarmonic_intCast`, `hyperharmonic`, `hyperharmonic_succ_left`,
   `hyperharmonic_eq_choose_mul_sub`, `genHyperharmonic`, `genHyperharmonic_add_one_mid`,
   `genHyperharmonic_one_mid`, `genHyperharmonic_one_left`.

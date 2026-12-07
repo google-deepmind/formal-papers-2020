@@ -47,7 +47,7 @@ and Tiwari, *"On the Complexity of Branching Proofs"* (`arXiv:2006.04124v1`):
     (`LongToShort`), and Lemma 3.5.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2006_04124
 
@@ -55,8 +55,8 @@ namespace Papers.arxiv_2006_04124
 
 section SubstitutionSequences
 
-/-- A substitution sequence `(a', b', k, a₁, b₁, γ₁, ..., aₖ, bₖ, γₖ)` approximating an
-integer inequality `a · x ≤ b`. -/
+/-- Definition 3.3: a substitution sequence
+`(a', b', k, a₁, b₁, γ₁, ..., aₖ, bₖ, γₖ)` approximating an integer inequality `a · x ≤ b`. -/
 structure SubSeq (n : ℕ) where
   /-- Replacement normal vector `a' ∈ ℤ^n`. -/
   a' : Fin n → ℤ
@@ -89,7 +89,7 @@ lemma SubSeq.ext_of_k {n : ℕ} {S₁ S₂ : SubSeq n} (ha' : S₁.a' = S₂.a')
 /-- Flipped substitution sequence
 `(-a', -b' - 1, k, -a₁, -b₁, γ₁, ..., -a_{k-1}, -b_{k-1}, γ_{k-1}, -aₖ, -bₖ - 1, γₖ)`
 used to approximate the right branch `-a · x ≤ -b - 1` of an integer disjunction. -/
-def flipSubSeq {n : ℕ} (S : SubSeq n) : SubSeq n where
+@[expose] def flipSubSeq {n : ℕ} (S : SubSeq n) : SubSeq n where
   a' := -S.a'
   b' := -S.b' - 1
   k := S.k
@@ -107,9 +107,9 @@ lemma flipSubSeq_flipSubSeq {n : ℕ} (S : SubSeq n) : flipSubSeq (flipSubSeq S)
   · funext i; exact neg_neg (aSeq i)
   · funext i; split_ifs <;> omega
 
-/-- Validity predicate for a substitution sequence `S` of `a · x ≤ b` with precision parameters
-`(R, N, M)`. -/
-def IsValidSubSeq {n : ℕ} (R N M : ℕ) (a : Fin n → ℤ) (b : ℤ) (S : SubSeq n) : Prop :=
+/-- Definition 3.3: validity predicate for a substitution sequence `S` of
+`a · x ≤ b` with precision parameters `(R, N, M)`. -/
+@[expose] def IsValidSubSeq {n : ℕ} (R N M : ℕ) (a : Fin n → ℤ) (b : ℤ) (S : SubSeq n) : Prop :=
   1 ≤ S.k ∧
   S.k ≤ n + 1 ∧
   (∀ i : Fin S.k, 0 ≤ S.gamma i) ∧
@@ -134,9 +134,9 @@ def IsValidSubSeq {n : ℕ} (R N M : ℕ) (a : Fin n → ℤ) (b : ℤ) (S : Sub
       (∀ i : Fin S.k, i.1 < l.1 → intToReal (S.aSeq i) ⬝ᵥ x = (S.bSeq i : ℝ)) →
       intToReal a ⬝ᵥ x ≤ (b : ℝ) - (n : ℝ) * S.gamma l)
 
-/-- Prefix-minimum error regularization replacing each `S.gamma i` with
+/-- Remark 3.4: prefix-minimum error regularization replacing each `S.gamma i` with
 $\min_{j \le i} \gamma_j$. -/
-noncomputable def monotoneGammaSubSeq {n : ℕ} (S : SubSeq n) : SubSeq n where
+@[expose] noncomputable def monotoneGammaSubSeq {n : ℕ} (S : SubSeq n) : SubSeq n where
   a' := S.a'
   b' := S.b'
   k := S.k
@@ -202,7 +202,7 @@ theorem isValidSubSeq_monotoneGammaSubSeq {n R N M : ℕ} {a : Fin n → ℤ} {b
     linarith
 
 /-- Final right-hand side clamping for `longToShort` on the scaled $\ell_1$ ball of radius `R`. -/
-def clampFinalRHS {n : ℕ} (R : ℕ) (a_k : Fin n → ℤ) (tildeB : ℤ) : ℤ :=
+@[expose] def clampFinalRHS {n : ℕ} (R : ℕ) (a_k : Fin n → ℤ) (tildeB : ℤ) : ℤ :=
   let bound : ℤ := (R * intLinfNorm a_k : ℤ)
   if bound ≤ tildeB then bound
   else if tildeB ≤ -bound - 1 then -bound - 1
@@ -224,7 +224,7 @@ lemma natAbs_clampFinalRHS_le {n : ℕ} (R : ℕ) (a_k : Fin n → ℤ) (tildeB 
   split_ifs <;> omega
 
 /-- Assemble a `SubSeq n` from a list of `(a_i, b_i, γ_i)` triples using base `M`. -/
-def mkSubSeq {n : ℕ} (M : ℕ) (entries : List ((Fin n → ℤ) × ℤ × ℝ)) : SubSeq n where
+@[expose] def mkSubSeq {n : ℕ} (M : ℕ) (entries : List ((Fin n → ℤ) × ℤ × ℝ)) : SubSeq n where
   a' := ∑ i : Fin entries.length, (M ^ (entries.length - 1 - i.1) : ℤ) • entries[i].1
   b' := ∑ i : Fin entries.length, (M ^ (entries.length - 1 - i.1) : ℤ) * entries[i].2.1
   k := entries.length
@@ -314,7 +314,7 @@ lemma mkSubSeq_flip {n : ℕ} (M : ℕ) (acc : List ((Fin n → ℤ) × ℤ × �
   exact SubSeq.ext_of_k ha' hb' hlen haSeq hbSeq hgamma
 
 /-- Number of nonzero coordinates of a real vector `v : Fin n → ℝ`. -/
-noncomputable def nnzReal {n : ℕ} (v : Fin n → ℝ) : ℕ :=
+@[expose] noncomputable def nnzReal {n : ℕ} (v : Fin n → ℝ) : ℕ :=
   let _ := Classical.propDecidable
   (Finset.univ.filter (fun i : Fin n ↦ v i ≠ 0)).card
 
@@ -382,7 +382,7 @@ lemma nnzReal_next_lt {n N : ℕ} {hatA : Fin n → ℝ}
 
 /-- Recursive worker for `longToShort`, terminating in at most `n + 1` steps by strict decrease
 of `nnzReal hatA`. -/
-noncomputable def longToShortAux {n : ℕ} (R N M : ℕ)
+@[expose] noncomputable def longToShortAux {n : ℕ} (R N M : ℕ)
     (hatA : Fin n → ℝ) (hatB : ℝ) (remA : Fin n → ℤ) (remB : ℤ)
     (acc : List ((Fin n → ℤ) × ℤ × ℝ)) : SubSeq n :=
   let _ := Classical.propDecidable
@@ -405,9 +405,10 @@ noncomputable def longToShortAux {n : ℕ} (R N M : ℕ)
 termination_by nnzReal hatA
 decreasing_by exact nnzReal_next_lt hloop.1 hloop.2
 
-/-- Constructs a valid substitution sequence of precision `(R, N, M)` for `a · x ≤ b` via
-iterative simultaneous Diophantine approximation. -/
-noncomputable def longToShort {n : ℕ} (R N M : ℕ) (a : Fin n → ℤ) (b : ℤ) : SubSeq n :=
+/-- Algorithm 1: constructs a valid substitution sequence of precision
+`(R, N, M)` for `a · x ≤ b` via iterative simultaneous Diophantine approximation. -/
+@[expose] noncomputable def longToShort {n : ℕ} (R N M : ℕ) (a : Fin n → ℤ) (b : ℤ) :
+    SubSeq n :=
   longToShortAux R N M (intToReal a) (b : ℝ) a b []
 
 private lemma two_le_approxSlope {n N : ℕ} {hatA : Fin n → ℝ}
@@ -1274,8 +1275,9 @@ private lemma mkSubSeq_prop3_lt {n R N M : ℕ} (hn : 1 ≤ n) (hR : 1 ≤ R)
               (hdivM 5 (acc.length - l'.1) (by norm_num) (by omega))
           exact finish_from 10 5 hc10 hs (by norm_num)
 
-/-- For `1 ≤ n`, `1 ≤ R`, `N = 10 * n * R`, and `M = (10 * n * R) ^ (n + 2)`, `longToShort`
-outputs a valid substitution sequence for `a · x ≤ b`. -/
+/-- Lemma 3.5: for `1 ≤ n`, `1 ≤ R`, `N = 10 * n * R`, and
+`M = (10 * n * R) ^ (n + 2)`, `longToShort` outputs a valid substitution sequence for
+`a · x ≤ b`. -/
 theorem isValidSubSeq_longToShort {n R N M : ℕ} (hn : 1 ≤ n) (hR : 1 ≤ R)
     (hN : N = 10 * n * R) (hM : M = (10 * n * R) ^ (n + 2)) (a : Fin n → ℤ) (b : ℤ) :
     IsValidSubSeq R N M a b (longToShort R N M a b) := by
@@ -1462,8 +1464,8 @@ theorem longToShort_k_le {n R N M : ℕ} (hn : 1 ≤ n) (hR : 1 ≤ R)
     1 ≤ (longToShort R N M a b).k ∧ (longToShort R N M a b).k ≤ n + 1 :=
   let h := isValidSubSeq_longToShort hn hR hN hM a b; ⟨h.1, h.2.1⟩
 
-/-- Flip validity for `longToShort`: flipping `longToShort R N M a b` yields a valid substitution
-sequence for the complementary branch `-a · x ≤ -b - 1`. -/
+/-- Flip validity for `longToShort` (Lemma 3.5): flipping `longToShort R N M a b` yields a
+valid substitution sequence for the complementary branch `-a · x ≤ -b - 1`. -/
 theorem isValidSubSeq_flipSubSeq_longToShort {n R N M : ℕ} (hn : 1 ≤ n) (hR : 1 ≤ R)
     (hN : N = 10 * n * R) (hM : M = (10 * n * R) ^ (n + 2)) (a : Fin n → ℤ) (b : ℤ) :
     IsValidSubSeq R N M (-a) (-b - 1) (flipSubSeq (longToShort R N M a b)) :=

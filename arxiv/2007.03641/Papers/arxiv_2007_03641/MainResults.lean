@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jie Shen, "One-Bit Compressed Sensing via
-   One-Shot Hard Thresholding", arXiv:2007.03641 (v1), https://arxiv.org/abs/2007.03641v1.
+   One-Shot Hard Thresholding", arXiv:2007.03641 (v2), https://arxiv.org/abs/2007.03641v2.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Probability.ConditionalExpectation
 # Main Sparse Approximation, Sample Complexity, and Support Recovery Theorems
 
 This module proves the main statistical guarantees of Jie Shen,
-*One-Bit Compressed Sensing via One-Shot Hard Thresholding* (`arXiv:2007.03641v1`):
+*One-Bit Compressed Sensing via One-Shot Hard Thresholding* (`arXiv:2007.03641v2`):
 
 1. Theorem 3.1 (`main_sparse_approx`): high-probability $\ell_2$-error bound for the one-shot hard
    thresholding estimator under the general 1-bit observation model.

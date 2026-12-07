@@ -41,7 +41,7 @@ import Mathlib.Tactic
 
 This module formalizes the bivariate Taylor truncation error expansion of the 7-point hexagonal
 stencil operator `hexStencil2D` from Adem Kaya, *Application of adapted-bubbles to the Helmholtz
-equation with large wave numbers in 2d* (`arXiv:2011.11021v2`), under standard Lean axioms.
+equation with large wave numbers in 2d* (`arXiv:2011.11021v3`), under standard Lean axioms.
 
 ## Main declarations
 

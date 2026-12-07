@@ -1,16 +1,18 @@
-# Nonuniform 3D Finite Difference Elastic Wave Simulation on Staggered Grids (`arXiv:2012.13863v1`)
+# Nonuniform 3D Finite Difference Elastic Wave Simulation on Staggered Grids (`arXiv:2012.13863v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of the mathematical derivations, continuous and semi-discrete energy analyses,
 staggered summation-by-parts (SBP) finite difference operators, rational-ratio norm-compatible
 interpolation stencils, simultaneous approximation term (SAT) nonconforming interface couplings,
 and multi-layer discretization cost ratios from Longfei Gao, Omar Ghattas, and David Keyes,
-*"Nonuniform 3D finite difference elastic wave simulation on staggered grids"* (`arXiv:2012.13863v1`).
+*"Nonuniform 3D finite difference elastic wave simulation on staggered grids"* (`arXiv:2012.13863v3`).
 
 ## Formalization Notes
 
-**Paper**: Longfei Gao, Omar Ghattas, and David Keyes, *"Nonuniform 3D finite difference elastic wave simulation on staggered grids"*, `arXiv:2012.13863v1` (`https://arxiv.org/abs/2012.13863`).
+**Paper**: Longfei Gao, Omar Ghattas, and David Keyes, *"Nonuniform 3D finite difference elastic wave simulation on staggered grids"*, `arXiv:2012.13863v3` (`https://arxiv.org/abs/2012.13863`).
 
-The mathematical derivations, staggered summation-by-parts (SBP) finite difference operators, compatible rational-ratio interpolation stencils, and simultaneous approximation term (SAT) interface couplings of `arXiv:2012.13863v1` are sound and yield exact discrete energy conservation under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). During formalization against the compiled LaTeX source (`main.tex`), two localized typographical sign/superscript discrepancies in intermediate display formulas were identified, verified by counterexample on the paper's explicit fourth-order staggered SBP operators, and repaired.
+The mathematical derivations, staggered summation-by-parts (SBP) finite difference operators, compatible rational-ratio interpolation stencils, and simultaneous approximation term (SAT) interface couplings of `arXiv:2012.13863v3` are sound and yield exact discrete energy conservation under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). During formalization against the compiled LaTeX source (`main.tex`), two localized typographical sign/superscript discrepancies in intermediate display formulas were identified, verified by counterexample on the paper's explicit fourth-order staggered SBP operators, and repaired.
 
 ---
 
@@ -37,7 +39,7 @@ The mathematical derivations, staggered summation-by-parts (SBP) finite differen
 - **Title**: *Nonuniform 3D finite difference elastic wave simulation on staggered grids*
 - **Author(s)**: Longfei Gao, Omar Ghattas, David Keyes
 - **Copyright**: Copyright © 2020 Longfei Gao, Omar Ghattas, David Keyes (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.13863 (`arXiv:2012.13863v1`); arXiv math.NA (2020)
+- **Source**: https://arxiv.org/abs/2012.13863 (`arXiv:2012.13863v3`); arXiv math.NA (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

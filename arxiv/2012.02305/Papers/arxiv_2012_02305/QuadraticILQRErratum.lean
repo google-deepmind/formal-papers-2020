@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yizhe Huang, Boris Kramer, "Balanced
    Reduced-Order Models for Iterative Nonlinear Control of Large-Scale Systems",
-   arXiv:2012.02305 (v1), https://arxiv.org/abs/2012.02305, DOI:
+   arXiv:2012.02305 (v2), https://arxiv.org/abs/2012.02305, DOI:
    https://doi.org/10.1109/LCSYS.2020.3042835. Original paper copyright (c) 2020 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -23,7 +23,7 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 # Quadratic-in-State iLQR Dynamics and Refutation of the Section II.D Convergence Lower Bound
 
 Formalizes the quadratic-in-state discrete-time dynamical system $x_{k+1} = G(x_k \otimes x_k) +
-B u_k$ and its exact Fréchet Jacobians from Section II.D of Huang and Kramer (`arXiv:2012.02305v1`),
+B u_k$ and its exact Fréchet Jacobians from Section II.D of Huang and Kramer (`arXiv:2012.02305v2`),
 and provides a complete standard-Lean-axioms refutation of the Section II.D proposition asserting
 that iLQR takes at least $N$ iterations to converge when $Q = 0$, $x_0 = 0$, and $u^{(0)} = 0$.
 
@@ -44,7 +44,7 @@ $Q_f \succeq 0$, $R \succ 0$, $x_0 = 0$, and $u^{(0)} = 0$ on horizon $N \ge 1$:
    identically zero in iteration 2 and all subsequent iterations, so the iLQR iterates are
    stationary: $u^{(l+1)} = u^{(1)}$ for all $l \in \mathbb{N}$. In particular, neither $u_{N-2}$
    nor $u_0$ is ever updated, and the relative-cost stopping criterion holds at iteration
-   $l = 2 < N$ for every $N \ge 3$ and $\mathrm{tol} \ge 0$.
+   $l = 2 < N$ for every $N \ge 3$, $Q_f x^* \ne 0$, and $\mathrm{tol} > 0$.
 
 ## Main declarations
 
@@ -56,7 +56,7 @@ $Q_f \succeq 0$, $R \succ 0$, $x_0 = 0$, and $u^{(0)} = 0$ on horizon $N \ge 1$:
 - `Papers.arxiv_2012_02305.ilqrIter_quad_zero_stationary`: stationarity $u^{(l+1)} = u^{(1)}$
   for all $l \in \mathbb{N}$ under $Q = 0$, $x_0 = 0$, $u^{(0)} = 0$.
 - `Papers.arxiv_2012_02305.prop3_quad_ilqr_universal_refutation`: universal refutation of the
-  Section II.D proposition for all $N \ge 3$ and $\mathrm{tol} \ge 0$.
+  Section II.D proposition for all $N \ge 3$, $Q_f x^* \ne 0$, and $\mathrm{tol} > 0$.
 - `Papers.arxiv_2012_02305.prop3_quad_ilqr_nonvacuous_witness`: explicit non-degenerate witness
   on $\mathbb{R}^2$ with $N = 3$, $G \ne 0$, $B = I_2$, $Q_f = R = I_2$, $x^* = (1, 0)^\top$,
   $\mathrm{tol} = 1/10$.
@@ -64,8 +64,7 @@ $Q_f \succeq 0$, $R \succ 0$, $x_0 = 0$, and $u^{(0)} = 0$ on horizon $N \ge 1$:
 ## Source correspondence
 
 Corresponds to `Yuang-Kramer-balanced-model-reduction-iterative-linear-quadratic-regulator-2020.tex`
-(`arXiv:2012.02305v1`), Section II.D (`\label{sec:ILQR_quadraticSystems}`, `\eqref{eq:quadraticEq}`,
-lines 202–220).
+(`arXiv:2012.02305v2`), Section II.D (equation (5), lines 202–220).
 -/
 
 public section
@@ -452,40 +451,147 @@ theorem ilqrLinA_ilqrIter_quad_zero_eq_zero (G : Matrix (Fin n) (Fin (n * n)) �
   rw [ilqrLinA_def, nlTrajectory_ilqrIter_quad_zero_eq_zero G B hQf hR xStar hN l hk,
     jacX_quadDynamics_zero]
 
+private lemma posSemidef_mulVec_eq_zero_of_dotProduct_eq_zero {n : ℕ}
+    {M : Matrix (Fin n) (Fin n) ℝ} (hM : M.PosSemidef) {x : Fin n → ℝ}
+    (hx : x ⬝ᵥ (M *ᵥ x) = 0) : M *ᵥ x = 0 := by
+  by_contra hne
+  set y : Fin n → ℝ := M *ᵥ x
+  have hy_pos : 0 < y ⬝ᵥ y := by
+    refine lt_of_le_of_ne (dotProduct_self_star_nonneg y) ?_
+    intro h0
+    exact hne (dotProduct_self_eq_zero.mp h0.symm)
+  have ha_nonneg : 0 ≤ y ⬝ᵥ (M *ᵥ y) := by
+    simpa only [star_trivial] using hM.dotProduct_mulVec_nonneg y
+  set a : ℝ := y ⬝ᵥ (M *ᵥ y)
+  set b : ℝ := y ⬝ᵥ y
+  set t : ℝ := -b / (a + 1)
+  have hquad_nonneg : 0 ≤ (x + t • y) ⬝ᵥ (M *ᵥ (x + t • y)) := by
+    simpa only [star_trivial] using hM.dotProduct_mulVec_nonneg (x + t • y)
+  have hxy : x ⬝ᵥ (M *ᵥ y) = y ⬝ᵥ (M *ᵥ x) := by
+    rw [Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose, hM.isHermitian.isSymm.eq,
+      dotProduct_comm]
+  have hexpand :
+      (x + t • y) ⬝ᵥ (M *ᵥ (x + t • y)) =
+        x ⬝ᵥ (M *ᵥ x) + 2 * t * b + t ^ 2 * a := by
+    simp only [Matrix.mulVec_add, Matrix.mulVec_smul, dotProduct_add, add_dotProduct,
+      dotProduct_smul, smul_dotProduct, smul_eq_mul, hxy]
+    dsimp only [b, a]
+    ring
+  rw [hexpand, hx, zero_add] at hquad_nonneg
+  have hden : (0 : ℝ) < a + 1 := by positivity
+  have hneg : 2 * t * b + t ^ 2 * a = -(b ^ 2 * (a + 2)) / (a + 1) ^ 2 := by
+    dsimp only [t]
+    field_simp
+    ring
+  rw [hneg] at hquad_nonneg
+  have hnum_pos : 0 < b ^ 2 * (a + 2) := by positivity
+  have hden_pos : 0 < (a + 1) ^ 2 := by positivity
+  have hlt : -(b ^ 2 * (a + 2)) / (a + 1) ^ 2 < 0 :=
+    div_neg_of_neg_of_pos (neg_lt_zero.mpr hnum_pos) hden_pos
+  linarith
+
+/-- Whenever $Q_f x^* \ne 0$, the first iLQR iterate on `quadDynamics` with $Q = 0, x_0 = 0,
+u^{(0)} = 0$ has strictly positive cost $J_1 > 0$. -/
+theorem ilqrCost_quad_zero_iter_one_pos (G : Matrix (Fin n) (Fin (n * n)) ℝ)
+    (B : Matrix (Fin n) (Fin m) ℝ) {Qf : Matrix (Fin n) (Fin n) ℝ}
+    {R : Matrix (Fin m) (Fin m) ℝ} (hQf : Qf.PosSemidef) (hR : R.PosDef)
+    (xStar : Fin n → ℝ) {N : ℕ} (hN : 1 ≤ N) (hxStar : Qf *ᵥ xStar ≠ 0) :
+    0 < ilqrCost (quadDynamics G B) 0 Qf R xStar N 0
+      (ilqrIter (quadDynamics G B) 0 Qf R xStar N 0 0 1) := by
+  set u₁ := ilqrIter (quadDynamics G B) 0 Qf R xStar N 0 0 1
+  have hnonneg : 0 ≤ ilqrCost (quadDynamics G B) 0 Qf R xStar N 0 u₁ :=
+    ilqrCost_nonneg (quadDynamics G B) Matrix.PosSemidef.zero hQf hR.posSemidef xStar N 0 u₁
+  refine lt_of_le_of_ne hnonneg ?_
+  intro h0
+  rw [ilqrCost_def] at h0
+  have hterm_nonneg :
+      0 ≤ (nlTrajectory (quadDynamics G B) 0 u₁ N - xStar) ⬝ᵥ
+        (Qf *ᵥ (nlTrajectory (quadDynamics G B) 0 u₁ N - xStar)) := by
+    simpa only [star_trivial] using hQf.dotProduct_mulVec_nonneg _
+  have hsum_nonneg :
+      0 ≤ ∑ k ∈ Finset.range N,
+        (nlTrajectory (quadDynamics G B) 0 u₁ k ⬝ᵥ
+            ((0 : Matrix (Fin n) (Fin n) ℝ) *ᵥ nlTrajectory (quadDynamics G B) 0 u₁ k) +
+          u₁ k ⬝ᵥ (R *ᵥ u₁ k)) := by
+    refine Finset.sum_nonneg fun k _ ↦ add_nonneg (by simp) ?_
+    simpa only [star_trivial] using hR.posSemidef.dotProduct_mulVec_nonneg _
+  have hterm_zero :
+      (nlTrajectory (quadDynamics G B) 0 u₁ N - xStar) ⬝ᵥ
+        (Qf *ᵥ (nlTrajectory (quadDynamics G B) 0 u₁ N - xStar)) = 0 := by
+    linarith
+  have hsum_zero :
+      ∑ k ∈ Finset.range N,
+        (nlTrajectory (quadDynamics G B) 0 u₁ k ⬝ᵥ
+            ((0 : Matrix (Fin n) (Fin n) ℝ) *ᵥ nlTrajectory (quadDynamics G B) 0 u₁ k) +
+          u₁ k ⬝ᵥ (R *ᵥ u₁ k)) = 0 := by
+    linarith
+  have hmem : N - 1 ∈ Finset.range N := Finset.mem_range.mpr (by omega)
+  have heach := (Finset.sum_eq_zero_iff_of_nonneg fun k _ ↦ add_nonneg (by simp)
+    (by simpa only [star_trivial] using hR.posSemidef.dotProduct_mulVec_nonneg (u₁ k))).mp
+    hsum_zero
+  have hu_last_quad : u₁ (N - 1) ⬝ᵥ (R *ᵥ u₁ (N - 1)) = 0 := by
+    simpa only [Matrix.zero_mulVec, dotProduct_zero, zero_add] using heach (N - 1) hmem
+  have hu_last_zero : u₁ (N - 1) = 0 := by
+    by_contra hne
+    have hpos : 0 < u₁ (N - 1) ⬝ᵥ (R *ᵥ u₁ (N - 1)) := by
+      simpa only [star_trivial] using hR.dotProduct_mulVec_pos hne
+    linarith
+  have hpref : ∀ k < N - 1, u₁ k = 0 := fun k hk ↦
+    ilqrIter_quad_zero_iter_one_of_lt G B hQf hR xStar hN hk
+  have hx_term : nlTrajectory (quadDynamics G B) 0 u₁ N = 0 := by
+    rw [nlTrajectory_quad_zero_terminal_of_prefix_zero G B hN hpref, hu_last_zero,
+      Matrix.mulVec_zero]
+  rw [hx_term, zero_sub, Matrix.mulVec_neg, dotProduct_neg, neg_dotProduct, neg_neg] at hterm_zero
+  exact hxStar (posSemidef_mulVec_eq_zero_of_dotProduct_eq_zero hQf hterm_zero)
+
 /-- Universal refutation of the lower bound asserting that iLQR on a quadratic-in-state system
 with $Q = 0$, $x_0 = 0$, and $u^{(0)} = 0$ takes at least $N$ iterations to converge: for every
-horizon $N \ge 3$ and every tolerance $\mathrm{tol} \ge 0$, (1) neither $u_0$ nor $u_{N-2}$ is
-ever updated at any iteration $l \in \mathbb{N}$, (2) the cost is identical at iterations $1$ and
-$2$, and (3) the relative-cost stopping condition holds at iteration $l = 2 < N$. -/
+horizon $N \ge 3$, every non-degenerate target $Q_f x^* \ne 0$, and every positive tolerance
+$\mathrm{tol} > 0$, (1) neither $u_0$ nor $u_{N-2}$ is ever updated at any iteration
+$l \in \mathbb{N}$, (2) the cost is identical at iterations $1$ and $2$ and strictly positive
+($J_1 > 0$), (3) the while-loop does not exit at $l = 0$, and (4) the relative-cost stopping
+condition holds at iteration $l = 2 < N$. -/
 theorem prop3_quad_ilqr_universal_refutation (G : Matrix (Fin n) (Fin (n * n)) ℝ)
-    (B : Matrix (Fin n) (Fin m) ℝ) {Qf : Matrix (Fin n) (Fin n) ℝ} {R : Matrix (Fin m) (Fin m) ℝ}
-    (hQf : Qf.PosSemidef) (hR : R.PosDef) (xStar : Fin n → ℝ) {N : ℕ} (hN : 3 ≤ N)
-    {tol : ℝ} (htol : 0 ≤ tol) :
+    (B : Matrix (Fin n) (Fin m) ℝ) {Qf : Matrix (Fin n) (Fin n) ℝ}
+    {R : Matrix (Fin m) (Fin m) ℝ} (hQf : Qf.PosSemidef) (hR : R.PosDef)
+    {xStar : Fin n → ℝ} (hxStar : Qf *ᵥ xStar ≠ 0) {N : ℕ} (hN : 3 ≤ N)
+    {tol : ℝ} (htol : 0 < tol) :
     (∀ l : ℕ, ilqrIter (quadDynamics G B) 0 Qf R xStar N 0 0 l 0 = 0 ∧
         ilqrIter (quadDynamics G B) 0 Qf R xStar N 0 0 l (N - 2) = 0) ∧
       ilqrCost (quadDynamics G B) 0 Qf R xStar N 0
           (ilqrIter (quadDynamics G B) 0 Qf R xStar N 0 0 2) =
         ilqrCost (quadDynamics G B) 0 Qf R xStar N 0
           (ilqrIter (quadDynamics G B) 0 Qf R xStar N 0 0 1) ∧
+      0 < ilqrCost (quadDynamics G B) 0 Qf R xStar N 0
+          (ilqrIter (quadDynamics G B) 0 Qf R xStar N 0 0 1) ∧
+      ¬ ilqrWhileConvergesAt (quadDynamics G B) 0 Qf R xStar N 0 0 tol 0 ∧
       ilqrWhileConvergesAt (quadDynamics G B) 0 Qf R xStar N 0 0 tol 2 ∧
       ¬ ∀ l < N, ¬ ilqrWhileConvergesAt (quadDynamics G B) 0 Qf R xStar N 0 0 tol l := by
   have hN1 : 1 ≤ N := by omega
   have hstat : ilqrIter (quadDynamics G B) 0 Qf R xStar N 0 0 2 =
       ilqrIter (quadDynamics G B) 0 Qf R xStar N 0 0 1 :=
     ilqrIter_quad_zero_stationary G B hQf hR xStar hN1 1
+  have hJ1_pos :
+      0 < ilqrCost (quadDynamics G B) 0 Qf R xStar N 0
+        (ilqrIter (quadDynamics G B) 0 Qf R xStar N 0 0 1) :=
+    ilqrCost_quad_zero_iter_one_pos G B hQf hR xStar hN1 hxStar
+  have hnot0 : ¬ ilqrWhileConvergesAt (quadDynamics G B) 0 Qf R xStar N 0 0 tol 0 :=
+    not_ilqrWhileConvergesAt_zero_of_pos (quadDynamics G B) 0 Qf R xStar N 0 0 htol
   have hconv2 : ilqrWhileConvergesAt (quadDynamics G B) 0 Qf R xStar N 0 0 tol 2 := by
     rw [ilqrWhileConvergesAt_def]
-    change |ilqrCost (quadDynamics G B) 0 Qf R xStar N 0
-        (ilqrIter (quadDynamics G B) 0 Qf R xStar N 0 0 1) -
-      ilqrCost (quadDynamics G B) 0 Qf R xStar N 0
-        (ilqrIter (quadDynamics G B) 0 Qf R xStar N 0 0 2)| /
-      ilqrCost (quadDynamics G B) 0 Qf R xStar N 0
-        (ilqrIter (quadDynamics G B) 0 Qf R xStar N 0 0 1) ≤ tol
+    change 0 < ilqrCost (quadDynamics G B) 0 Qf R xStar N 0
+          (ilqrIter (quadDynamics G B) 0 Qf R xStar N 0 0 1) ∧
+      |ilqrCost (quadDynamics G B) 0 Qf R xStar N 0
+          (ilqrIter (quadDynamics G B) 0 Qf R xStar N 0 0 1) -
+        ilqrCost (quadDynamics G B) 0 Qf R xStar N 0
+          (ilqrIter (quadDynamics G B) 0 Qf R xStar N 0 0 2)| /
+        ilqrCost (quadDynamics G B) 0 Qf R xStar N 0
+          (ilqrIter (quadDynamics G B) 0 Qf R xStar N 0 0 1) ≤ tol
     rw [hstat, sub_self, abs_zero, zero_div]
-    exact htol
+    exact ⟨hJ1_pos, htol.le⟩
   exact ⟨fun l ↦ ⟨ilqrIter_quad_zero_eq_zero_of_lt G B hQf hR xStar hN1 l (by omega),
       ilqrIter_quad_zero_eq_zero_of_lt G B hQf hR xStar hN1 l (by omega)⟩,
-    congrArg (ilqrCost (quadDynamics G B) 0 Qf R xStar N 0) hstat, hconv2,
+    congrArg (ilqrCost (quadDynamics G B) 0 Qf R xStar N 0) hstat, hJ1_pos, hnot0, hconv2,
     fun h ↦ h 2 (by omega) hconv2⟩
 
 end StationaryAnalysis
@@ -543,6 +649,10 @@ theorem prop3_quad_ilqr_nonvacuous_witness :
     simp [B] at h0
   have hQf : Qf.PosSemidef := Matrix.PosSemidef.one
   have hR : R.PosDef := Matrix.PosDef.one
+  have hxStar : Qf *ᵥ xStar ≠ 0 := by
+    intro h
+    have h0 := congr_fun h 0
+    simp [Qf, xStar] at h0
   have hSctrl : Bᵀ * Qf * B + R = (2 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℝ) := by
     ext i j
     simp only [B, Qf, R, Matrix.transpose_one, Matrix.one_mul, Matrix.add_apply,
@@ -585,21 +695,21 @@ theorem prop3_quad_ilqr_nonvacuous_witness :
   have hJ1_pos : 0 < ilqrCost (quadDynamics G B) 0 Qf R xStar 3 0 (uSeq 1) := by
     rw [hJ1]
     norm_num
-  have hnot0 : ¬ ilqrWhileConvergesAt (quadDynamics G B) 0 Qf R xStar 3 0 0 tol 0 := by
-    rw [ilqrWhileConvergesAt_def]
-    change ¬ (|(1 : ℝ) - (1 + 2 * tol)| / 1 ≤ tol)
-    dsimp only [tol]
-    norm_num
+  have hnot0 : ¬ ilqrWhileConvergesAt (quadDynamics G B) 0 Qf R xStar 3 0 0 tol 0 :=
+    not_ilqrWhileConvergesAt_zero_of_pos (quadDynamics G B) 0 Qf R xStar 3 0 0
+      (by dsimp only [tol]; norm_num)
   have hnot1 : ¬ ilqrWhileConvergesAt (quadDynamics G B) 0 Qf R xStar 3 0 0 tol 1 := by
     rw [ilqrWhileConvergesAt_def]
-    change ¬ (|(1 + 2 * tol) - ilqrCost (quadDynamics G B) 0 Qf R xStar 3 0 (uSeq 1)| /
-      (1 + 2 * tol) ≤ tol)
+    change ¬ ((0 : ℝ) < 1 + 2 * tol ∧
+      |(1 + 2 * tol) - ilqrCost (quadDynamics G B) 0 Qf R xStar 3 0 (uSeq 1)| /
+        (1 + 2 * tol) ≤ tol)
     rw [hJ1]
-    dsimp only [tol]
-    norm_num
-  have href := prop3_quad_ilqr_universal_refutation G B hQf hR xStar (N := 3) (by decide)
+    intro ⟨_, h⟩
+    dsimp only [tol] at h
+    norm_num at h
+  have href := prop3_quad_ilqr_universal_refutation G B hQf hR hxStar (N := 3) (by decide)
     (tol := tol) (by dsimp only [tol]; norm_num)
-  exact ⟨hGne, hBne, hQf, hR, hu1_2_ne, hx1_3_ne, hJ1_pos, hnot0, hnot1, href.2.2.1, href.1⟩
+  exact ⟨hGne, hBne, hQf, hR, hu1_2_ne, hx1_3_ne, hJ1_pos, hnot0, hnot1, href.2.2.2.2.1, href.1⟩
 
 end NonVacuousWitness
 

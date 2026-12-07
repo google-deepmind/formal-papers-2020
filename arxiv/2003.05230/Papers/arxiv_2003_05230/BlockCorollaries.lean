@@ -23,16 +23,18 @@ import TauCeti.Analysis.Matrix.PosSemidef.Basic
 /-!
 # Block Superadditivity, Two-Term Corollaries, and Classical Specializations
 
-This module formalizes the Section 2 Remark specializations (`main.tex:419-440`), Lin–Sra block
-determinantal superadditivity (Eq. (7)), and the classical scalar matrix-inequality
+This module formalizes the Section 2 Remark specializations (`main.tex:419-440`), Lin–Sra and Choi
+block determinantal superadditivity (Eqs. (7)–(8)), and the classical scalar matrix-inequality
 specializations in Section 1 (Eqs. (1)–(4)) of Yang Huang, Yongtao Li, Lihua Feng, and Weijun
 Liu, *Inequalities for generalized matrix function and inner product* (`arXiv:2003.05230v2`,
 2022), together with additional supporting two-term block Loewner inequalities:
 
-1. **Lin–Sra block determinantal superadditivity (Eq. (7), `main.tex:266-268`, Remark
-   `main.tex:439`)**:
+1. **Lin–Sra and Choi block determinantal superadditivity (Eqs. (7)–(8), label `eqls16`,
+   label `eqchoi17`, `main.tex:266-274`, Remark `main.tex:439`)**:
    - `secondPartialDet_add_ge`: $\det_2(A + B) \ge \det_2(A) + \det_2(B)$ for positive
      semidefinite block matrices $A, B \in \mathbb{M}_m(\mathbb{M}_n)$ (`1 ≤ n`).
+   - `firstPartialDet_add_ge`: $\det_1(A + B) \ge \det_1(A) + \det_1(B)$ for positive
+     semidefinite block matrices $A, B \in \mathbb{M}_m(\mathbb{M}_n)$ (`1 ≤ m`).
 2. **Section 2 Remark two-term block determinantal inequality (`main.tex:436`) & supporting
    two-term block Loewner inequalities**:
    - `secondPartialFun_two_ineq_det` (Section 2 Remark, $\Gamma = \det$, second partial function),
@@ -42,16 +44,17 @@ Liu, *Inequalities for generalized matrix function and inner product* (`arXiv:20
      `firstPartialFun_two_ineq_*`.
 3. **Scalar specializations at $m = 1$ (Section 1, Eqs. (1)–(4); Section 2 Remark,
    `main.tex:424-432`) & strictness witness**:
-   - `genMatrixFun_triple_four_ge` (Chang–Paksoy–Zhang, Eq. (4)),
-     `genMatrixFun_triple_two_ge` (Paksoy–Turkmen–Zhang, Eq. (3)),
-     `genMatrixFun_add_ge` (Merris, Eq. (2)),
+   - `genMatrixFun_triple_four_ge` (Chang–Paksoy–Zhang, Eq. (4), label `eeq3`),
+     `genMatrixFun_triple_two_ge` (Paksoy–Turkmen–Zhang, Eq. (3), label `eeq2`),
+     `genMatrixFun_add_ge` (Merris, Eq. (2), label `eeq1`),
      `det_triple_four_ge`, `det_triple_two_ge` (Section 2 Remark),
-     `det_add_ge` (Minkowski–Loewner, Eq. (1)),
+     `det_add_ge` (Minkowski–Loewner, Eq. (1), label `eeq0`),
      and `partialDet_strict_witness_fin_two`.
 
 ## Main declarations
 
 * `Papers.arxiv_2003_05230.secondPartialDet_add_ge`
+* `Papers.arxiv_2003_05230.firstPartialDet_add_ge`
 * `Papers.arxiv_2003_05230.secondPartialFun_two_ineq_trace`
 * `Papers.arxiv_2003_05230.firstPartialFun_two_ineq_trace`
 * `Papers.arxiv_2003_05230.secondPartialFun_two_ineq_det`
@@ -78,14 +81,16 @@ Liu, *Inequalities for generalized matrix function and inner product* (`arXiv:20
 
 * `arXiv:2003.05230v2` (`main.tex`), Section 1 (lines 95–140) & Section 2 (lines 264–275,
   419–440):
-  - Eq. (7) (lines 266–268) & Section 2 Remark (line 439) -> `secondPartialDet_add_ge`
+  - Eq. (7) (label `eqls16`, lines 266–268) & Section 2 Remark (line 439) ->
+    `secondPartialDet_add_ge`
+  - Eq. (8) (label `eqchoi17`, lines 272–274) -> `firstPartialDet_add_ge`
   - Section 2 Remark (lines 424–440) -> `det_triple_four_ge`, `det_triple_two_ge`,
     `secondPartialFun_two_ineq_det` (plus supporting two-term block corollaries for
     $\det_1, \mathrm{tr}, \mathrm{per}, \mathrm{d}_\chi^G, p_r, e_r, s_r$)
-  - Eq. (4) (lines 125–131) -> `genMatrixFun_triple_four_ge`
-  - Eq. (3) (lines 113–117) -> `genMatrixFun_triple_two_ge`
-  - Eq. (2) (lines 103–106) -> `genMatrixFun_add_ge`
-  - Eq. (1) (lines 97–99) -> `det_add_ge`
+  - Eq. (4) (label `eeq3`, lines 125–131) -> `genMatrixFun_triple_four_ge`
+  - Eq. (3) (label `eeq2`, lines 113–117) -> `genMatrixFun_triple_two_ge`
+  - Eq. (2) (label `eeq1`, lines 103–106) -> `genMatrixFun_add_ge`
+  - Eq. (1) (label `eeq0`, lines 97–99) -> `det_add_ge`
 -/
 
 public section
@@ -207,9 +212,10 @@ private lemma secondPartialFun_add_of_quadratic {m n r : ℕ} {ι : Type*} [Fint
     exact (Matrix.posSemidef_iff_dotProduct_mulVec.mp hblk).2
       (fun p : Fin m × (Fin r → Fin n) ↦ x p.1 * W α p.2)
 
-/-- **Lin–Sra block determinantal superadditivity (Section 2, Eq. (7) and Remark,
-`main.tex:439`)**: $\det_2(A + B) \ge \det_2(A) + \det_2(B)$ for positive semidefinite block
-matrices $A, B \in \mathbb{M}_m(\mathbb{M}_n)$ (`1 ≤ n`). -/
+/-- **Lin–Sra block determinantal superadditivity (Section 2, Eq. (7), label `eqls16`,
+`main.tex:266-268`, and Remark, `main.tex:439`)**:
+$\det_2(A + B) \ge \det_2(A) + \det_2(B)$ for positive semidefinite block matrices
+$A, B \in \mathbb{M}_m(\mathbb{M}_n)$ (`1 ≤ n`). -/
 theorem secondPartialDet_add_ge {m n : ℕ} (hn : 1 ≤ n)
     {A B : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ}
     (hA : A.PosSemidef) (hB : B.PosSemidef) :
@@ -226,6 +232,18 @@ theorem secondPartialDet_add_ge {m n : ℕ} (hn : 1 ≤ n)
     exact elemSymmTrace_eq_quadratic n (blockEntry X i j)
   rw [heq A, heq B, heq (A + B)]
   exact secondPartialFun_add_of_quadratic hn (fun I v ↦ antisymmIsoEmbed n n v I) hA hB
+
+/-- **Choi's first partial determinantal superadditivity (Section 2, Eq. (8), label `eqchoi17`,
+`main.tex:272-274`)**: $\det_1(A + B) \ge \det_1(A) + \det_1(B)$ for positive semidefinite block
+matrices $A, B \in \mathbb{M}_m(\mathbb{M}_n)$ (`1 ≤ m`). -/
+theorem firstPartialDet_add_ge {m n : ℕ} (hm : 1 ≤ m)
+    {A B : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ}
+    (hA : A.PosSemidef) (hB : B.PosSemidef) :
+    firstPartialFun Matrix.det A + firstPartialFun Matrix.det B ≤
+      firstPartialFun Matrix.det (A + B) := by
+  simp only [firstPartialFun_eq_secondPartialFun_blockTranspose, blockTranspose_add]
+  exact secondPartialDet_add_ge hm
+    (posSemidef_blockTranspose_iff.mpr hA) (posSemidef_blockTranspose_iff.mpr hB)
 
 private lemma blockEntry_add {m n : ℕ}
     (X Y : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ) (i j : Fin m) :
@@ -543,8 +561,8 @@ private lemma finOne_entry_le {L R : Matrix (Fin 1) (Fin 1) ℂ} (hLR : L ≤ R)
     Matrix.sub_apply] at h00
   exact sub_nonneg.mp h00
 
-/-- **Chang–Paksoy–Zhang generalized matrix function inequality (Section 1, Eq. (4))**:
-for positive semidefinite $n \times n$ matrices $A, B, C$,
+/-- **Chang–Paksoy–Zhang generalized matrix function inequality (Section 1, Eq. (4),
+label `eeq3`, `main.tex:125-131`)**: for positive semidefinite $n \times n$ matrices $A, B, C$,
 $\mathrm{d}_\chi^G(A+B) + \mathrm{d}_\chi^G(A+C) + \mathrm{d}_\chi^G(B+C) \le
 \mathrm{d}_\chi^G(A+B+C) + \mathrm{d}_\chi^G(A) + \mathrm{d}_\chi^G(B) + \mathrm{d}_\chi^G(C)$. -/
 theorem genMatrixFun_triple_four_ge {n : ℕ}
@@ -568,8 +586,8 @@ theorem genMatrixFun_triple_four_ge {n : ℕ}
     blockEntry_uniqueProd_zero] using
     finOne_entry_le (secondPartialFun_three_ineq_genMatrixFun G ρ hAr hBr hCr)
 
-/-- **Paksoy–Turkmen–Zhang generalized matrix function inequality (Section 1, Eq. (3))**:
-$\mathrm{d}_\chi^G(A + C) + \mathrm{d}_\chi^G(B + C) \le
+/-- **Paksoy–Turkmen–Zhang generalized matrix function inequality (Section 1, Eq. (3),
+label `eeq2`, `main.tex:113-117`)**: $\mathrm{d}_\chi^G(A + C) + \mathrm{d}_\chi^G(B + C) \le
 \mathrm{d}_\chi^G(A + B + C) + \mathrm{d}_\chi^G(C)$. -/
 theorem genMatrixFun_triple_two_ge {n : ℕ}
     (G : Subgroup (Equiv.Perm (Fin n))) [Fintype G]
@@ -588,7 +606,8 @@ theorem genMatrixFun_triple_two_ge {n : ℕ}
       ((posSemidef_reindex e.symm).mpr hA) ((posSemidef_reindex e.symm).mpr hB)
       ((posSemidef_reindex e.symm).mpr hC))
 
-/-- **Merris superadditivity of generalized matrix functions (Section 1, Eq. (2))**:
+/-- **Merris superadditivity of generalized matrix functions (Section 1, Eq. (2), label `eeq1`,
+`main.tex:103-106`)**:
 $\mathrm{d}_\chi^G(A + B) \ge \mathrm{d}_\chi^G(A) + \mathrm{d}_\chi^G(B)$ (`1 ≤ n`). -/
 theorem genMatrixFun_add_ge {n : ℕ} (hn : 1 ≤ n)
     (G : Subgroup (Equiv.Perm (Fin n))) [Fintype G]
@@ -631,8 +650,8 @@ theorem det_triple_two_ge {n : ℕ} {A B C : Matrix (Fin n) (Fin n) ℂ}
       ((posSemidef_reindex e.symm).mpr hA) ((posSemidef_reindex e.symm).mpr hB)
       ((posSemidef_reindex e.symm).mpr hC))
 
-/-- **Minkowski–Loewner determinant superadditivity (Section 1, Eq. (1))**:
-$\det(A + B) \ge \det(A) + \det(B)$ (`1 ≤ n`). -/
+/-- **Minkowski–Loewner determinant superadditivity (Section 1, Eq. (1), label `eeq0`,
+`main.tex:97-99`)**: $\det(A + B) \ge \det(A) + \det(B)$ (`1 ≤ n`). -/
 theorem det_add_ge {n : ℕ} (hn : 1 ≤ n) {A B : Matrix (Fin n) (Fin n) ℂ}
     (hA : A.PosSemidef) (hB : B.PosSemidef) :
     A.det + B.det ≤ (A + B).det := by

@@ -1,5 +1,7 @@
 # Utility and Privacy in Object Tracking from Video Stream using Kalman Filter
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Niladri Das and Raktim Bhattacharya, *Utility and Privacy in Object Tracking from Video Stream using Kalman Filter* (`arXiv:2006.08098v1`, submitted 2020-06-14; compiled LaTeX source `conference_101719.tex`).
 
 ## Formalization Notes

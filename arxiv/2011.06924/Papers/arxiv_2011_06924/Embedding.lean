@@ -10,17 +10,18 @@ module
    authors is implied. See README.md.
 -/
 
-public import Mathlib.Algebra.Group.Subgroup.Finite
+import Mathlib.Algebra.Group.Subgroup.Finite
 public import Mathlib.CategoryTheory.Functor.FullyFaithful
 public import Mathlib.Data.ZMod.Basic
-public import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum
 public import Papers.arxiv_2011_06924.CoveringMonoid
 
 /-!
 # Full and Faithful Embedding $\Omega : \mathfrak{F}\mathfrak{G} \to \mathfrak{F}\mathfrak{C}$
 
-This module formalizes the main theorem (Theorem 3.1) of Elton Pasku, *On a connection between
-fuzzy subgroups and $F$-inverse covers of inverse monoids* (`arXiv:2011.06924v1`):
+This module formalizes the main theorem (Theorem 3.1, `main.tex:142-144`) of Elton Pasku,
+*On a connection between fuzzy subgroups and $F$-inverse covers of inverse monoids*
+(`arXiv:2011.06924v1`):
 
 1. **Action of $\Omega$ on morphisms (`inducedCoverMonoidHom`, `inducedCoverHom`)**: for a
    morphism $(f, \lambda) : (G, \mu_1, U) \to (H, \mu_2, V)$ in $\mathfrak{F}\mathfrak{G}$, the
@@ -32,8 +33,8 @@ fuzzy subgroups and $F$-inverse covers of inverse monoids* (`arXiv:2011.06924v1`
    (`omegaFunctor`)**: functoriality on identities and compositions.
 3. **Faithfulness and fullness (`instFaithfulOmegaFunctor`, `instFullOmegaFunctor`,
    `omegaFullyFaithful`)**: $\Omega$ is full and faithful (`CategoryTheory.Functor.FullyFaithful`),
-   inducing bijections on isomorphism classes (`omegaFunctor_iso_iff`) and recovering $\mu$ on
-   identical group/value carriers (`omegaFunctor_obj_eq_imp_μ_eq`).
+   with added corollaries inducing bijections on isomorphism classes (`omegaFunctor_iso_iff`) and
+   recovering $\mu_1 = \mu_2$ on identical group/value carriers (`omegaFunctor_obj_eq_imp_μ_eq`).
 4. **Intended-domain concrete verification (`exampleFuzzySubgroupZMod4`)**: an explicit
    three-valued fuzzy subgroup on `Multiplicative (ZMod 4)` taking values in $\{1/4, 1/2, 1\}$
    whose level subgroups have orders $1, 2, 4$, confirming joint consistency of all definitions.
@@ -52,7 +53,8 @@ fuzzy subgroups and $F$-inverse covers of inverse monoids* (`arXiv:2011.06924v1`
   - Section 3 (`main.tex:146-190`): `inducedCoverMonoidHom`, `inducedCoverHom`, `omegaFunctor`.
   - Theorem 3.1 (`main.tex:142-144`, proof `main.tex:191-215`): `instFaithfulOmegaFunctor`,
     `groupMulEquivMaxGroupQuotient`, `inducedQuotientHom`, `preimageHom`, `instFullOmegaFunctor`,
-    `omegaFullyFaithful`, `omegaFunctor_iso_iff`, `omegaFunctor_obj_eq_imp_μ_eq`.
+    `omegaFullyFaithful` (with added corollaries `omegaFunctor_iso_iff`,
+    `omegaFunctor_obj_eq_imp_μ_eq`).
 -/
 
 namespace Papers.arxiv_2011_06924
@@ -61,14 +63,14 @@ open CategoryTheory InverseSemigroup
 
 universe u
 
-@[expose] public section
+public section
 
 section EmbeddingFunctor
 
 /-- The induced monoid homomorphism $f_* : \mathfrak{C}(G, \mu_1, U) \to^*
 \mathfrak{C}(H, \mu_2, V)$ given by $f_*(u, x) = (\lambda(u), f(x))$ for a morphism
 $(f, \lambda)$ in $\mathfrak{F}\mathfrak{G}$. -/
-def inducedCoverMonoidHom {X Y : FuzzySubgroupObj.{u}} (h : X ⟶ Y) :
+@[expose] def inducedCoverMonoidHom {X Y : FuzzySubgroupObj.{u}} (h : X ⟶ Y) :
     CoveringInverseMonoid X →* CoveringInverseMonoid Y where
   toFun p :=
     { fst := h.mapVal p.fst
@@ -101,7 +103,7 @@ theorem isSigmaMaxPreserving_inducedCoverMonoidHom {X Y : FuzzySubgroupObj.{u}} 
 
 /-- The morphism $\Omega(f, \lambda) = (f_*, \lambda)$ in $\mathfrak{F}\mathfrak{C}$ induced by
 a morphism $(f, \lambda)$ in $\mathfrak{F}\mathfrak{G}$. -/
-def inducedCoverHom {X Y : FuzzySubgroupObj.{u}} (h : X ⟶ Y) :
+@[expose] def inducedCoverHom {X Y : FuzzySubgroupObj.{u}} (h : X ⟶ Y) :
     coveringCoverObj X ⟶ coveringCoverObj Y where
   fStar := inducedCoverMonoidHom h
   lam := h.mapValMonoidHom
@@ -122,7 +124,7 @@ lemma inducedCoverHom_lam {X Y : FuzzySubgroupObj.{u}} (h : X ⟶ Y) :
 /-- **The embedding functor $\Omega : \mathfrak{F}\mathfrak{G} \to \mathfrak{F}\mathfrak{C}$**
 sending each fuzzy subgroup $(G, \mu, U)$ to $(\mathfrak{C}(G, \mu, U), U, \varphi)$ and each
 morphism $(f, \lambda)$ to $(f_*, \lambda)$. -/
-def omegaFunctor : FuzzySubgroupObj.{u} ⥤ FInverseCoverObj.{u, 0} where
+@[expose] def omegaFunctor : FuzzySubgroupObj.{u} ⥤ FInverseCoverObj.{u, 0} where
   obj := coveringCoverObj
   map := inducedCoverHom
   map_id _ :=
@@ -142,8 +144,8 @@ lemma omegaFunctor_obj (F : FuzzySubgroupObj.{u}) :
 lemma omegaFunctor_map {X Y : FuzzySubgroupObj.{u}} (h : X ⟶ Y) :
     omegaFunctor.map h = inducedCoverHom h := rfl
 
-/-- **Faithfulness of $\Omega$**: if $\Omega(f, \lambda) = \Omega(f', \lambda')$, then
-$(f, \lambda) = (f', \lambda')$. -/
+/-- **Faithfulness of $\Omega$ (Theorem 3.1, `main.tex:142-144`, proof `main.tex:191-194`)**:
+if $\Omega(f, \lambda) = \Omega(f', \lambda')$, then $(f, \lambda) = (f', \lambda')$. -/
 instance instFaithfulOmegaFunctor : omegaFunctor.{u}.Faithful where
   map_injective {X Y} h₁ h₂ heq := by
     have hlam : h₁.mapVal = h₂.mapVal := funext fun u ↦
@@ -155,7 +157,7 @@ instance instFaithfulOmegaFunctor : omegaFunctor.{u}.Faithful where
 
 /-- Canonical group isomorphism $\gamma : G \simeq^* \mathfrak{C}(G, \mu, U)/\sigma$ given by
 $x \mapsto [(\mu(x), x)]_\sigma$. -/
-noncomputable def groupMulEquivMaxGroupQuotient (F : FuzzySubgroupObj.{u}) :
+@[expose] noncomputable def groupMulEquivMaxGroupQuotient (F : FuzzySubgroupObj.{u}) :
     F.G ≃* MaxGroupQuotient (CoveringInverseMonoid F) :=
   (PetrichCover.maxGroupQuotientMulEquiv F.isDualPremorphism_μ F.covering_μ).symm
 
@@ -173,7 +175,7 @@ lemma groupMulEquivMaxGroupQuotient_symm_mk (F : FuzzySubgroupObj.{u})
 /-- The group homomorphism $\tilde{f} : \mathfrak{C}(G, \mu_1, U)/\sigma \to^*
 \mathfrak{C}(H, \mu_2, V)/\sigma$ induced on maximal group quotients by $g : \Omega(X) \to
 \Omega(Y)$. -/
-noncomputable def inducedQuotientHom {X Y : FuzzySubgroupObj.{u}}
+@[expose] noncomputable def inducedQuotientHom {X Y : FuzzySubgroupObj.{u}}
     (g : coveringCoverObj X ⟶ coveringCoverObj Y) :
     MaxGroupQuotient (CoveringInverseMonoid X) →* MaxGroupQuotient (CoveringInverseMonoid Y) :=
   let fStar' : CoveringInverseMonoid X →* CoveringInverseMonoid Y := g.fStar
@@ -197,7 +199,7 @@ lemma inducedQuotientHom_mk {X Y : FuzzySubgroupObj.{u}}
 
 /-- The group homomorphism $f = \kappa^{-1} \circ \tilde{f} \circ \gamma : X.G \to^* Y.G$
 reconstructed from a morphism $g : \Omega(X) \to \Omega(Y)$ in $\mathfrak{F}\mathfrak{C}$. -/
-noncomputable def preimageHom {X Y : FuzzySubgroupObj.{u}}
+@[expose] noncomputable def preimageHom {X Y : FuzzySubgroupObj.{u}}
     (g : coveringCoverObj X ⟶ coveringCoverObj Y) : X.G →* Y.G :=
   ((groupMulEquivMaxGroupQuotient Y).symm.toMonoidHom.comp (inducedQuotientHom g)).comp
     (groupMulEquivMaxGroupQuotient X).toMonoidHom
@@ -224,7 +226,7 @@ theorem fStar_sigmaTop_eq {X Y : FuzzySubgroupObj.{u}}
   rw [hmax, sigmaMax_covering_eq Y (g.fStar (coveringTop X x))]
   rfl
 
-/-- Equation (1) of Pasku (`main.tex:199-201`): $\mu_2(f(x)) = \lambda(\mu_1(x))$. -/
+/-- Equation (1) of Pasku (label: `mu`, `main.tex:199-201`): $\mu_2(f(x)) = \lambda(\mu_1(x))$. -/
 theorem preimageHom_comm {X Y : FuzzySubgroupObj.{u}}
     (g : coveringCoverObj X ⟶ coveringCoverObj Y) (x : X.G) :
     Y.μ (preimageHom g x) = g.lam (X.μ x) := by
@@ -234,9 +236,9 @@ theorem preimageHom_comm {X Y : FuzzySubgroupObj.{u}}
   rw [fStar_sigmaTop_eq g x] at h1
   exact h1
 
-/-- **Fullness of $\Omega$**: every morphism $g : \Omega(X) \to \Omega(Y)$ in
-$\mathfrak{F}\mathfrak{C}$ is of the form $\Omega(f, \lambda)$ for a morphism $(f, \lambda) :
-X \to Y$ in $\mathfrak{F}\mathfrak{G}$. -/
+/-- **Fullness of $\Omega$ (Theorem 3.1, `main.tex:142-144`, proof `main.tex:196-215`)**:
+every morphism $g : \Omega(X) \to \Omega(Y)$ in $\mathfrak{F}\mathfrak{C}$ is of the form
+$\Omega(f, \lambda)$ for a morphism $(f, \lambda) : X \to Y$ in $\mathfrak{F}\mathfrak{G}$. -/
 noncomputable instance instFullOmegaFunctor : omegaFunctor.{u}.Full where
   map_surjective {X Y} g := by
     let valPair := (fuzzyValHomEquivMonoidHom X Y).symm g.lam
@@ -270,32 +272,38 @@ noncomputable instance instFullOmegaFunctor : omegaFunctor.{u}.Full where
     have hfst : (fStar' p).fst = g.lam p.fst := g.comm p
     exact PetrichCover.ext hfst.symm hsnd.symm
 
-/-- **Main Theorem (Theorem 3.1 of Pasku `arXiv:2011.06924v1`)**: $\Omega :
-\mathfrak{F}\mathfrak{G} \to \mathfrak{F}\mathfrak{C}$ is a full and faithful functor. -/
+/-- **Main Theorem (Theorem 3.1 of Pasku `arXiv:2011.06924v1`, `main.tex:142-144`)**:
+$\Omega : \mathfrak{F}\mathfrak{G} \to \mathfrak{F}\mathfrak{C}$ is a full and faithful
+functor. -/
 noncomputable def omegaFullyFaithful : omegaFunctor.{u}.FullyFaithful :=
   Functor.FullyFaithful.ofFullyFaithful omegaFunctor
 
-/-- Essential injectivity / isomorphism recovery: two fuzzy subgroups $X, Y$ have isomorphic
-$F$-inverse covers in $\mathfrak{F}\mathfrak{C}$ if and only if they are isomorphic in
-$\mathfrak{F}\mathfrak{G}$. -/
+/-- Essential injectivity / isomorphism recovery (added corollary of Theorem 3.1,
+`main.tex:142-144`): two fuzzy subgroups $X, Y$ have isomorphic $F$-inverse covers in
+$\mathfrak{F}\mathfrak{C}$ if and only if they are isomorphic in $\mathfrak{F}\mathfrak{G}$. -/
 theorem omegaFunctor_iso_iff (X Y : FuzzySubgroupObj.{u}) :
     Nonempty (omegaFunctor.obj X ≅ omegaFunctor.obj Y) ↔ Nonempty (X ≅ Y) :=
   ⟨fun ⟨e⟩ ↦ ⟨omegaFullyFaithful.preimageIso e⟩, fun ⟨e⟩ ↦ ⟨omegaFunctor.mapIso e⟩⟩
 
-/-- On fixed group `(G, [Group G])` and truth-value set $U$, $\Omega$ uniquely determines the
-membership function $\mu$. -/
+/-- Added corollary of Theorem 3.1 (`main.tex:142-144`) and Equation (1) (label: `mu`,
+`main.tex:199-201`): on fixed group `(G, [Group G])` and truth-value set $U$, any
+$\mathfrak{F}\mathfrak{C}$-morphism $g : \Omega(F_1) \to \Omega(F_2)$ acting as the identity on
+$U$ and inducing the identity on $G \simeq^* \mathfrak{C}/\sigma$ forces $\mu_1 = \mu_2$. -/
 theorem omegaFunctor_obj_eq_imp_μ_eq {G : Type u} [Group G] {U : Set ℝ}
     {hsub : U ⊆ Set.Icc (0 : ℝ) 1} {μ₁ μ₂ : G → U}
     {hsurj₁ : Function.Surjective μ₁} {hmul₁ : ∀ x y : G, min (μ₁ x) (μ₁ y) ≤ μ₁ (x * y)}
     {hinv₁ : ∀ x : G, μ₁ x⁻¹ = μ₁ x}
     {hsurj₂ : Function.Surjective μ₂} {hmul₂ : ∀ x y : G, min (μ₂ x) (μ₂ y) ≤ μ₂ (x * y)}
     {hinv₂ : ∀ x : G, μ₂ x⁻¹ = μ₂ x}
-    (heq : ∀ x : G,
-      let F₁ : FuzzySubgroupObj.{u} := ⟨G, U, hsub, μ₁, hsurj₁, hmul₁, hinv₁⟩
-      let F₂ : FuzzySubgroupObj.{u} := ⟨G, U, hsub, μ₂, hsurj₂, hmul₂, hinv₂⟩
-      coveringProj F₁ (coveringTop F₁ x) = coveringProj F₂ (coveringTop F₂ x)) :
-    μ₁ = μ₂ :=
-  funext heq
+    (g : omegaFunctor.obj ⟨G, U, hsub, μ₁, hsurj₁, hmul₁, hinv₁⟩ ⟶
+      omegaFunctor.obj ⟨G, U, hsub, μ₂, hsurj₂, hmul₂, hinv₂⟩)
+    (hlam : ∀ u : U, g.lam u = u)
+    (hquot : preimageHom g = MonoidHom.id G) :
+    μ₁ = μ₂ := by
+  funext x
+  have hcomm := preimageHom_comm g x
+  rw [hquot, MonoidHom.id_apply] at hcomm
+  exact (hlam (μ₁ x)).symm.trans hcomm.symm
 
 end EmbeddingFunctor
 
@@ -303,7 +311,7 @@ section NonVacuityWitness
 
 /-- Three-element truth-value set $\{1/4, 1/2, 1\} \subseteq [0, 1]$ for the concrete
 $\mathbb{Z}/4\mathbb{Z}$ witness. -/
-noncomputable def exampleZMod4ValSet : Set ℝ :=
+@[expose] noncomputable def exampleZMod4ValSet : Set ℝ :=
   {(1 / 4 : ℝ), 1 / 2, 1}
 
 /-- Membership values on $\mathbb{Z}/4\mathbb{Z}$: $0 \mapsto 1$, $2 \mapsto 1/2$,
@@ -397,6 +405,7 @@ lemma exampleZMod4Map_inv_eq (a : Multiplicative (ZMod 4)) :
 
 /-- Concrete non-degenerate three-valued fuzzy subgroup on `Multiplicative (ZMod 4)` taking
 values in $\{1/4, 1/2, 1\} \subseteq [0, 1]$. -/
+@[expose]
 noncomputable def exampleFuzzySubgroupZMod4 : FuzzySubgroupObj.{0} where
   G := Multiplicative (ZMod 4)
   U := exampleZMod4ValSet

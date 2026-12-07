@@ -1,5 +1,7 @@
 # CoShaRP: A Convex Program for Single-Shot Tomographic Shape Sensing (`arXiv:2012.04551`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical definitions, geometric characterizations, proximal
 operators, primal–dual optimization algorithm, and greedy image-formation guarantees of
 *"CoShaRP: A Convex Program for Single-shot Tomographic Shape Sensing"* (`arXiv:2012.04551`),
@@ -140,7 +142,7 @@ Lean axioms.
 - **Author(s)**: Ajinkya Kadu, Tristan van Leeuwen, K Joost Batenburg
 - **Copyright**: Copyright © 2021 Ajinkya Kadu, Tristan van Leeuwen, K Joost Batenburg (retained
   under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.04551 (`arXiv:2012.04551`); DOI:
+- **Source**: https://arxiv.org/abs/2012.04551 (`arXiv:2012.04551v2`); DOI:
   https://doi.org/10.1088/1361-6420/ac1776; *Inverse Problems*
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0)
   (https://creativecommons.org/licenses/by/4.0/, legal code:

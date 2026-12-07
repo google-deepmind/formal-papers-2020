@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Geovani Rizk, Igor Colin, Albert Thomas,
-   Moez Draief, "Refined bounds for randomized experimental design", arXiv:2012.15726,
+   Moez Draief, "Refined bounds for randomized experimental design", arXiv:2012.15726v1,
    https://arxiv.org/abs/2012.15726. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -11,10 +11,10 @@ module
 -/
 
 public import Papers.arxiv_2012_15726.OptimalDesign
-public import Papers.arxiv_2012_15726.MatrixChernoff
 public import Papers.arxiv_2012_15726.MatrixBernstein
 public import Papers.arxiv_2012_15726.IntrinsicDimension
 
+import Papers.arxiv_2012_15726.MatrixChernoff
 import Mathlib.Analysis.Asymptotics.Defs
 import Mathlib.Analysis.Asymptotics.Lemmas
 

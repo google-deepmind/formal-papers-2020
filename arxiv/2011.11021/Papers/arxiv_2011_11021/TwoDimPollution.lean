@@ -37,7 +37,7 @@ repaired dimensionless pollution coefficients $C_1$ and $C_2$, the pseudo-adapti
 method ($\mu = 1, 27/4, 6.8, 5.4$), hexagonal $6\theta$ directional symmetry, and the
 fourth-order 7-point plane-wave finite difference scheme ($\alpha_2 = c^2 h^2 / 16$) from
 Adem Kaya, *Application of adapted-bubbles to the Helmholtz equation with large wave numbers
-in 2d* (`arXiv:2011.11021v2`), under standard Lean axioms.
+in 2d* (`arXiv:2011.11021v3`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -72,7 +72,7 @@ in 2d* (`arXiv:2011.11021v2`), under standard Lean axioms.
 
 ## Formalization notes
 
-- **Denominator of $C_2$ (`arXiv:2011.11021v2`, Section 4, Eq. (26), line 669)**: The numerator
+- **Denominator of $C_2$ (`arXiv:2011.11021v3`, Section 4, Eq. (26), line 669)**: The numerator
   of the last six terms in Eq. (25) contains
   $-80640 \alpha_2 c^2 h^2 \sin(\dots) = -80640 \alpha_2 c^2 h^2 u(x,y)$. Factoring out
   $c^2 \cdot c^4 h^4 = c^6 h^4$ (with outer factor $c^2$) gives $c^6 h^4 u(x,y)$ and therefore

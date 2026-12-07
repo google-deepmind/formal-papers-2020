@@ -69,14 +69,14 @@ open CategoryTheory InverseSemigroup
 
 universe u v
 
-@[expose] public section
+public section
 
 section FuzzySubgroups
 
 /-- Rosenfeld's definition of a *fuzzy subgroup* of a group $G$: a function $\mu : G \to \mathbb{R}$
 taking values in $[0, 1]$ such that $\min\{\mu(x), \mu(y)\} \le \mu(x y)$ and
 $\mu(x) \le \mu(x^{-1})$ for all $x, y \in G$. -/
-def IsFuzzySubgroup {G : Type*} [Group G] (μ : G → ℝ) : Prop :=
+@[expose] def IsFuzzySubgroup {G : Type*} [Group G] (μ : G → ℝ) : Prop :=
   (∀ x : G, μ x ∈ Set.Icc (0 : ℝ) 1) ∧
     (∀ x y : G, min (μ x) (μ y) ≤ μ (x * y)) ∧
     (∀ x : G, μ x ≤ μ x⁻¹)
@@ -185,13 +185,13 @@ lemma val_star_eq (F : FuzzySubgroupObj.{u}) (u : F.U) : star u = u := rfl
 $[0, 1]$. -/
 theorem naturalLE_val_iff (F : FuzzySubgroupObj.{u}) {u v : F.U} :
     NaturalLE u v ↔ u ≤ v := by
-  rw [InverseSemigroup.naturalLE_iff]
-  change u = min (min v u) u ↔ u ≤ v
-  rw [min_assoc, min_self, eq_comm, min_eq_right_iff]
+  rw [InverseSemigroup.naturalLE_iff, F.val_mul_eq_min, F.val_mul_eq_min, F.val_star_eq,
+    min_assoc, min_self, eq_comm, min_eq_right_iff]
 
 /-- Every element of `F.U` is an idempotent in `(F.U, ∧)`. -/
-theorem mem_idempotents_val (F : FuzzySubgroupObj.{u}) (u : F.U) : u ∈ idempotents F.U :=
-  min_self u
+theorem mem_idempotents_val (F : FuzzySubgroupObj.{u}) (u : F.U) : u ∈ idempotents F.U := by
+  rw [InverseSemigroup.mem_idempotents_iff, F.val_mul_eq_min]
+  exact min_self u
 
 /-- Any two elements of `F.U` are related by `minGroupCon F.U`. -/
 theorem minGroupCon_val (F : FuzzySubgroupObj.{u}) (u v : F.U) : minGroupCon F.U u v :=
@@ -240,6 +240,7 @@ theorem mapVal_sSup {X Y : FuzzySubgroupObj.{u}} (h : FuzzySubgroupHom X Y) :
   rw [htop, h.mapVal_top, Y.sSup_U_eq]
 
 /-- Viewing `h.mapVal : X.U → Y.U` as a monoid homomorphism $(X.U, \wedge) \to^* (Y.U, \wedge)$. -/
+@[expose]
 def mapValMonoidHom {X Y : FuzzySubgroupObj.{u}} (h : FuzzySubgroupHom X Y) : X.U →* Y.U where
   toFun := h.mapVal
   map_one' := h.mapVal_top
@@ -258,6 +259,7 @@ end FuzzySubgroupHom
 
 /-- Bijection (`main.tex:93-103`) between order-preserving top-preserving maps $U \to V$ and
 monoid homomorphisms $(U, \wedge) \to^* (V, \wedge)$. -/
+@[expose]
 def fuzzyValHomEquivMonoidHom (X Y : FuzzySubgroupObj.{u}) :
     {lam : X.U → Y.U // Monotone lam ∧ lam (X.μ 1) = Y.μ 1} ≃ (X.U →* Y.U) where
   toFun p :=
@@ -326,7 +328,7 @@ section FInverseCovers
 /-- A map $f : S \to T$ between inverse semigroups *preserves $\sigma$-class greatest elements*
 if whenever $m \in S$ is the greatest element of its $\sigma_S$-class under `NaturalLE`, $f(m)$
 is the greatest element of its $\sigma_T$-class under `NaturalLE`. -/
-def IsSigmaMaxPreserving {S : Type*} {T : Type*} [InverseSemigroup S] [InverseSemigroup T]
+@[expose] def IsSigmaMaxPreserving {S : Type*} {T : Type*} [InverseSemigroup S] [InverseSemigroup T]
     (f : S → T) : Prop :=
   ∀ m : S, (∀ y : S, minGroupCon S y m → NaturalLE y m) →
     ∀ z : T, minGroupCon T z (f m) → NaturalLE z (f m)

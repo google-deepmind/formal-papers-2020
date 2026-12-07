@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Sandro Mattarei, "Constituents of graded
-   Lie algebras of maximal class and chain lengths of thin Lie algebras", arXiv:2011.04110 (v1),
-   https://arxiv.org/abs/2011.04110v1. Original paper copyright (c) 2020 the author(s), licensed
+   Lie algebras of maximal class and chain lengths of thin Lie algebras", arXiv:2011.04110 (v2),
+   https://arxiv.org/abs/2011.04110v2. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -26,7 +26,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 # Graded Lie Algebras of Maximal Class and Thin Lie Algebras
 
 Foundational definitions and structural lemmas for infinite-dimensional positively graded Lie
-algebras of maximal class and thin Lie algebras, formalized from `arXiv:2011.04110v1`
+algebras of maximal class and thin Lie algebras, formalized from `arXiv:2011.04110v2`
 under standard Lean axioms.
 
 ## Main declarations

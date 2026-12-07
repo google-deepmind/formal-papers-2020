@@ -111,7 +111,7 @@ $p_j \le P_j$.
 None.
 -/
 
-@[expose] public section
+public section
 
 open scoped ArithmeticFunction.sigma
 
@@ -122,7 +122,7 @@ namespace Papers.arxiv_2002_08022
 /-- Robin's inequality at a natural number $n$:
 $\sigma_1(n) < e^\gamma n \log(\log n)$, where $\gamma$ is the Euler–Mascheroni constant and
 $\sigma_1(n)$ is the sum of positive divisors of $n$. -/
-def RobinsInequality (n : ℕ) : Prop :=
+@[expose] def RobinsInequality (n : ℕ) : Prop :=
   (σ 1 n : ℝ) < Real.exp Real.eulerMascheroniConstant * (n : ℝ) * Real.log (Real.log (n : ℝ))
 
 /-- Definitional unfolding equality for `RobinsInequality`. -/
@@ -513,7 +513,7 @@ theorem robinsInequality_of_eq_prime_pow {n p k : ℕ} (hn : 5040 < n) (hp : p.P
 
 /-- The normalized real prime-power factor $f_k(x) = \frac{x^{k + 1} - 1}{x^k (x - 1)}$, which
 evaluates to the abundancy index $I(p^k)$ when $x = p$ is prime. -/
-noncomputable def primePowFactor (k : ℕ) (x : ℝ) : ℝ :=
+@[expose] noncomputable def primePowFactor (k : ℕ) (x : ℝ) : ℝ :=
   (x ^ (k + 1) - 1) / (x ^ k * (x - 1))
 
 /-- Definitional unfolding of `primePowFactor`. -/

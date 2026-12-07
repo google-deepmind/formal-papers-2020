@@ -35,7 +35,7 @@ $10 \times 10$ monotonicity counterexample) for `arXiv:2012.07764v1`.
 
 ## Main declarations
 * `softmax`, `tendsto_softmax_zero_of_unique_max`: Softmax and zero-temperature limit (§4).
-* `lineDualGraph`, `lineDualGraph_iso_lineGraph`, `assignmentValue`,
+* `lineDualGraph`, `lineDualGraphIsoLineGraph`, `assignmentValue`,
   `assignmentValue_eq_mwisValue`, `maximal_isIndepSet_lineDualGraph_iff_perm`,
   `isBinaryMatrix_matching_iff`, `isPerfectMatching_iff_permMatrix`,
   `assignmentValue_eq_sup_perm`, `zeroPadCols`, `assignmentValue_zeroPadCols`,
@@ -194,7 +194,7 @@ private lemma edgeToPair_isSome {V₁ V₂ : Type*} {e : Sym2 (V₁ ⊕ V₂)}
 
 /-- Canonical graph isomorphism between `lineDualGraph V₁ V₂` and Mathlib's line graph
 `(completeBipartiteGraph V₁ V₂).lineGraph`. -/
-def lineDualGraph_iso_lineGraph (V₁ V₂ : Type*) :
+def lineDualGraphIsoLineGraph (V₁ V₂ : Type*) :
     lineDualGraph V₁ V₂ ≃g (completeBipartiteGraph V₁ V₂).lineGraph where
   toFun p := ⟨s(.inl p.1, .inr p.2), Or.inl ⟨rfl, rfl⟩⟩
   invFun e := (edgeToPair e.1).get (edgeToPair_isSome e.2)
@@ -235,9 +235,9 @@ def lineDualGraph_iso_lineGraph (V₁ V₂ : Type*) :
 
 @[simp]
 theorem lineDualGraph_iso_lineGraph_apply {V₁ V₂ : Type*} (p : V₁ × V₂) :
-    ((lineDualGraph_iso_lineGraph V₁ V₂ p : (completeBipartiteGraph V₁ V₂).edgeSet) :
+    ((lineDualGraphIsoLineGraph V₁ V₂ p : (completeBipartiteGraph V₁ V₂).edgeSet) :
         Sym2 (V₁ ⊕ V₂)) = s(.inl p.1, .inr p.2) := by
-  unfold lineDualGraph_iso_lineGraph; rfl
+  unfold lineDualGraphIsoLineGraph; rfl
 
 /-- Characterization of independent sets of `lineDualGraph V₁ V₂` as edge sets without shared
 endpoints. -/
@@ -1033,7 +1033,7 @@ end CrossNormalizationAndKronecker
 section AssignmentSpecializations
 
 /-- Any pair of permutations `(σ, τ)` induces a graph automorphism of `lineDualGraph ι ι`. -/
-def lineDualGraph_permAut {ι : Type*} (σ τ : Equiv.Perm ι) :
+def lineDualGraphPermAut {ι : Type*} (σ τ : Equiv.Perm ι) :
     lineDualGraph ι ι ≃g lineDualGraph ι ι where
   toEquiv := Equiv.prodCongr τ σ⁻¹
   map_rel_iff' := by
@@ -1056,7 +1056,7 @@ private lemma permMatrix_mul_apply {ι : Type*} [Fintype ι] [DecidableEq ι]
 private lemma matVec_permMatrix_mul {ι : Type*} [Fintype ι] [DecidableEq ι]
     (σ τ : Equiv.Perm ι) (A : Matrix ι ι ℝ) :
     matVec (σ.permMatrix ℝ * A * τ.permMatrix ℝ) =
-      matVec A ∘ (lineDualGraph_permAut σ τ).symm := by
+      matVec A ∘ (lineDualGraphPermAut σ τ).symm := by
   ext ⟨j, i⟩
   change (σ.permMatrix ℝ * A * τ.permMatrix ℝ) i j = A ((σ⁻¹).symm i) (τ.symm j)
   rw [permMatrix_mul_apply, show (σ⁻¹).symm = σ from rfl]
@@ -1219,9 +1219,11 @@ private lemma supp_matVec_permMatrix_eq_univ {ι : Type*} [Fintype ι] [Decidabl
   simp [supp_matVec_permMatrix, Subsingleton.elim j (σ i)]
 
 /-- Every permutation matrix is locally attractive under activated cross normalization whenever
-`h'(0) < 2` (or `Fintype.card ι ≤ 1`). -/
+`h'(0) < 2` (or `Fintype.card ι ≤ 1`), for any `h : [0, 1] → [0, 1]` with `h 0 = 0`, `h 1 = 1`
+(including both `IsActivationFun h` and linear `h = id`). -/
 theorem crossNorm_permMatrix_attractive {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (σ : Equiv.Perm ι) {h : ℝ → ℝ} (hh : IsActivationFun h)
+    (σ : Equiv.Perm ι) {h : ℝ → ℝ}
+    (hmaps : Set.MapsTo h (Set.Icc 0 1) (Set.Icc 0 1)) (h0_eq : h 0 = 0) (h1_eq : h 1 = 1)
     (hc1 : ContinuousWithinAt h (Set.Iic 1) 1) {h0 : ℝ}
     (hd0 : HasDerivWithinAt h h0 (Set.Ici 0) 0)
     (hcond : Fintype.card ι ≤ 1 ∨ h0 < 2) :
@@ -1236,7 +1238,7 @@ theorem crossNorm_permMatrix_attractive {ι : Type*} [Fintype ι] [DecidableEq �
     · have h2 : 2 ≤ Fintype.card ι := by omega
       right; rw [subsetDensity_lineDualGraph_perm h2 σ]; norm_num; exact hcond.resolve_left h1
   obtain ⟨δ, hδ, hbasin⟩ := mis_attractive_of_deriv_zero_lt_density (lineDualGraph ι ι)
-    (maximal_isIndepSet_supp_matVec_permMatrix σ) hh hc1 hd0 hcond'
+    (maximal_isIndepSet_supp_matVec_permMatrix σ) hmaps h0_eq h1_eq hc1 hd0 hcond'
   refine ⟨δ, hδ, fun X hX_nn hX_close ↦ ?_⟩
   have hnorm : ‖matVec X - indVec (supp (matVec (σ.permMatrix ℝ)))‖ < δ := by
     rw [indVec_supp_matVec_permMatrix, pi_norm_lt_iff hδ]

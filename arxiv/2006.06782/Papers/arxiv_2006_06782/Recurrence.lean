@@ -46,7 +46,7 @@ for stochastic first-order optimization under the growth condition (`arXiv:2006.
 
 Read against `main.tex` (arXiv:2006.06782v4):
 
-- Sections 3, 4, and 5 (constant-rate geometric unrolling and eq. (5.4) phase-1 exponential
+- Sections 3, 4, and 5 (constant-rate geometric unrolling and Eq. (5.3) phase-1 exponential
   contraction): `pow_one_sub_le_exp_neg_mul`, `sum_Icc_sub_succ`, `sum_Icc_of_eq_zero_of_le`,
   `rec_const_rate_exact_bound_zero`, `rec_const_rate_bound_zero`,
   `rec_neighborhood_bound_zero`, `rec_neighborhood_bound_zero_exp`,
@@ -54,7 +54,7 @@ Read against `main.tex` (arXiv:2006.06782v4):
   `rec_neighborhood_bound_one_exp`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 

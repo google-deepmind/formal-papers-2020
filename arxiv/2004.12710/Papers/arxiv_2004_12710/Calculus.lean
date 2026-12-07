@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Andrei Pavlov, Iman Shames, Chris Manzie,
-   "Interior Point Differential Dynamic Programming", arXiv:2004.12710 (v1),
-   https://arxiv.org/abs/2004.12710v1. Original paper copyright (c) 2020 the author(s), licensed
+   "Interior Point Differential Dynamic Programming", arXiv:2004.12710 (v2),
+   https://arxiv.org/abs/2004.12710v2. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -11,6 +11,7 @@ module
 -/
 
 public import Papers.arxiv_2004_12710.Preliminaries
+public import Mathlib.Topology.EMetricSpace.Lipschitz
 
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Analysis.Calculus.ContDiff.Operations
@@ -28,7 +29,7 @@ import Mathlib.Topology.MetricSpace.ProperSpace
 # Coordinate Fréchet Calculus, Stage Lagrangian Derivatives, and Quadratic Taylor Bounds
 
 Calculus infrastructure supporting the continuity proofs (Lemma 1 and Lemma 2) and the local
-quadratic convergence proofs (Theorem 2 and Theorem 3) of `arXiv:2004.12710v1`:
+quadratic convergence proofs (Theorem 2 and Theorem 3) of `arXiv:2004.12710v2`:
 
 1. **Continuity and Fréchet derivatives of coordinate gradients, Jacobians, Hessians, and tensors**:
    continuity of `gradVec`, `hessianMat`, `partialGradX`, `partialGradU`, `jacobianX`, `jacobianU`,
@@ -42,8 +43,9 @@ quadratic convergence proofs (Theorem 2 and Theorem 3) of `arXiv:2004.12710v1`:
    `eventually_isUnit_matrix` and closed-ball norm bounds `exists_closedBall_bound_of_continuousAt`
    for matrix- and vector-valued functions continuous at a point.
 4. **Compact closed-ball Lipschitz and quadratic Taylor remainder bounds**:
-   `exists_quad_taylor_bound_on_closedBall` and coordinate specializations for $C^2$ and $C^3$
-   maps.
+   `exists_quad_taylor_bound_on_closedBall_of_locallyLipschitz_fderiv`,
+   `exists_quad_taylor_bound_on_closedBall`, and coordinate specializations for $C^2$, $C^{2,1}$,
+   and $C^3$ maps.
 
 ## Main declarations
 
@@ -67,26 +69,31 @@ quadratic convergence proofs (Theorem 2 and Theorem 3) of `arXiv:2004.12710v1`:
   `Papers.arxiv_2004_12710.OptimalControlProblem.stageLagrangianXU_eq`,
   `Papers.arxiv_2004_12710.OptimalControlProblem.stageLagrangianUX_eq`.
 - `Papers.arxiv_2004_12710.eventually_isUnit_matrix`,
+  `Papers.arxiv_2004_12710.exists_quad_taylor_bound_on_closedBall_of_locallyLipschitz_fderiv`,
   `Papers.arxiv_2004_12710.exists_quad_taylor_bound_on_closedBall`,
+  `Papers.arxiv_2004_12710.partialGradX_quad_taylor_bound_of_locallyLipschitz`,
+  `Papers.arxiv_2004_12710.partialGradU_quad_taylor_bound_of_locallyLipschitz`,
   `Papers.arxiv_2004_12710.partialGradX_quad_taylor_bound`,
   `Papers.arxiv_2004_12710.partialGradU_quad_taylor_bound`,
   `Papers.arxiv_2004_12710.vec_quad_taylor_bound`,
+  `Papers.arxiv_2004_12710.gradVec_quad_taylor_bound_of_locallyLipschitz`,
   `Papers.arxiv_2004_12710.gradVec_quad_taylor_bound`,
+  `Papers.arxiv_2004_12710.jacobianX_transpose_mulVec_fixed_quad_taylor_bound_of_locallyLipschitz`,
+  `Papers.arxiv_2004_12710.jacobianU_transpose_mulVec_fixed_quad_taylor_bound_of_locallyLipschitz`,
   `Papers.arxiv_2004_12710.jacobianX_transpose_mulVec_fixed_quad_taylor_bound`,
   `Papers.arxiv_2004_12710.jacobianU_transpose_mulVec_fixed_quad_taylor_bound`.
 
 ## Source correspondence
 
-Supports  (lines 399–413),  and `\eqref{taylor}` (lines 449–513),
- (lines 607–619), and Theorem 3 (lines 626–672) of
-`ms.tex`.
+Supports Lemma 1 (lines 399–413), Theorem 2 and Eq. (16) (lines 449–513),
+Lemma 2 (lines 607–619), and Theorem 3 (lines 626–672) of `ms.tex`.
 
 ## Formalization Notes
 
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2004_12710
 
@@ -545,6 +552,132 @@ theorem exists_closedBall_bound_of_continuousAt_family {E F ι : Type*} [Finite 
         _ ≤ δ / 2 := min_le_left _ _
         _ < δ := half_lt_self hδ_pos
 
+private lemma locallyLipschitz_of_contDiff_one {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {Φ : E → F} (hΦ : ContDiff ℝ 1 Φ) : LocallyLipschitz Φ := by
+  intro x
+  have hcont : Continuous (fderiv ℝ Φ) := hΦ.continuous_fderiv one_ne_zero
+  obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp
+    (hcont.continuousAt.preimage_mem_nhds (Metric.ball_mem_nhds (fderiv ℝ Φ x) zero_lt_one))
+  refine ⟨‖fderiv ℝ Φ x‖₊ + 1, Metric.ball x r, Metric.ball_mem_nhds x hr, ?_⟩
+  rw [lipschitzOnWith_iff_norm_sub_le]
+  intro y hy z hz
+  refine (convex_ball x r).norm_image_sub_le_of_norm_fderiv_le
+    (fun w _ ↦ hΦ.differentiable one_ne_zero w) (fun w hw ↦ ?_) hz hy
+  have hw' : ‖fderiv ℝ Φ w - fderiv ℝ Φ x‖ < 1 := by
+    simpa [Metric.mem_ball, dist_eq_norm] using hball hw
+  calc ‖fderiv ℝ Φ w‖ = ‖fderiv ℝ Φ x + (fderiv ℝ Φ w - fderiv ℝ Φ x)‖ := by abel_nf
+    _ ≤ ‖fderiv ℝ Φ x‖ + ‖fderiv ℝ Φ w - fderiv ℝ Φ x‖ := norm_add_le _ _
+    _ ≤ ‖fderiv ℝ Φ x‖ + 1 := by linarith
+    _ = ↑(‖fderiv ℝ Φ x‖₊ + 1) := by simp [NNReal.coe_add]
+
+private lemma exists_lipschitz_on_isCompact {E F : Type*}
+    [NormedAddCommGroup E] [NormedAddCommGroup F]
+    {f : E → F} (hf : LocallyLipschitz f) {S : Set E} (hS : IsCompact S) :
+    ∃ L ≥ 0, ∀ y ∈ S, ∀ z ∈ S, ‖f y - f z‖ ≤ L * ‖y - z‖ := by
+  classical
+  rcases S.eq_empty_or_nonempty with rfl | hne
+  · exact ⟨0, le_rfl, by simp⟩
+  have hcov : ∀ x : E, ∃ K : NNReal, ∃ r > 0, LipschitzOnWith K f (Metric.ball x (2 * r)) := by
+    intro x
+    obtain ⟨K, s, hs, hlip⟩ := hf x
+    obtain ⟨δ, hδ, hsub⟩ := Metric.mem_nhds_iff.mp hs
+    exact ⟨K, δ / 2, half_pos hδ, hlip.mono (by simpa [mul_div_cancel₀] using hsub)⟩
+  choose K r hr hlip using hcov
+  obtain ⟨t, ht⟩ := hS.elim_finite_subcover (fun x ↦ Metric.ball x (r x))
+    (fun x ↦ Metric.isOpen_ball) (fun x _ ↦ Set.mem_iUnion.2 ⟨x, Metric.mem_ball_self (hr x)⟩)
+  have htne : t.Nonempty := by
+    rcases hne with ⟨x₀, hx₀⟩
+    obtain ⟨x, hx, _⟩ := Set.mem_iUnion₂.1 (ht hx₀)
+    exact ⟨x, hx⟩
+  let r_min : ℝ := t.inf' htne r
+  have hr_min : 0 < r_min := (Finset.lt_inf'_iff htne).2 fun x _ ↦ hr x
+  let K_max : ℝ := t.sup' htne (fun x ↦ (K x : ℝ))
+  have hK_max : 0 ≤ K_max :=
+    (NNReal.coe_nonneg _).trans (Finset.le_sup' (fun x ↦ (K x : ℝ)) htne.choose_spec)
+  obtain ⟨M, hM⟩ := hS.exists_bound_of_continuousOn hf.continuous.continuousOn
+  let L : ℝ := max K_max (2 * max M 0 / r_min)
+  refine ⟨L, le_max_of_le_left hK_max, fun y hy z hz ↦ ?_⟩
+  by_cases hyz : ‖y - z‖ < r_min
+  · obtain ⟨x, hxt, hyx⟩ := Set.mem_iUnion₂.1 (ht hy)
+    have hzx : z ∈ Metric.ball x (2 * r x) := by
+      rw [Metric.mem_ball, dist_eq_norm] at hyx ⊢
+      have hrx : r_min ≤ r x := Finset.inf'_le r hxt
+      calc ‖z - x‖ = ‖(y - x) - (y - z)‖ := by abel_nf
+        _ ≤ ‖y - x‖ + ‖y - z‖ := norm_sub_le _ _
+        _ < r x + r_min := add_lt_add hyx hyz
+        _ ≤ 2 * r x := by linarith
+    have hyx2' : y ∈ Metric.ball x (2 * r x) := by
+      rw [Metric.mem_ball] at hyx ⊢; linarith [hr x]
+    have hle := (lipschitzOnWith_iff_norm_sub_le.1 (hlip x)) hyx2' hzx
+    exact hle.trans (mul_le_mul_of_nonneg_right
+      ((Finset.le_sup' (fun u ↦ (K u : ℝ)) hxt).trans (le_max_left _ _)) (norm_nonneg _))
+  · have hyz' : r_min ≤ ‖y - z‖ := not_lt.1 hyz
+    have hMy : ‖f y‖ ≤ max M 0 := (hM y hy).trans (le_max_left _ _)
+    have hMz : ‖f z‖ ≤ max M 0 := (hM z hz).trans (le_max_left _ _)
+    have hM0 : 0 ≤ max M 0 := le_max_right _ _
+    calc ‖f y - f z‖ ≤ ‖f y‖ + ‖f z‖ := norm_sub_le _ _
+      _ ≤ 2 * max M 0 := by linarith
+      _ = (2 * max M 0 / r_min) * r_min := by field_simp
+      _ ≤ L * ‖y - z‖ := mul_le_mul (le_max_right _ _) hyz' hr_min.le (by positivity)
+
+private lemma locallyLipschitz_fderiv_comp_clm {E F G : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G]
+    (L : F →L[ℝ] G) {Φ : E → F} (hΦ : Differentiable ℝ Φ)
+    (hlip : LocallyLipschitz (fderiv ℝ Φ)) :
+    LocallyLipschitz (fderiv ℝ (L ∘ Φ)) := by
+  have heq : fderiv ℝ (L ∘ Φ) = fun x ↦ L.comp (fderiv ℝ Φ x) :=
+    funext fun x ↦ (L.hasFDerivAt.comp x (hΦ x).hasFDerivAt).fderiv
+  rw [heq]
+  exact ((ContinuousLinearMap.compL ℝ E F G L).lipschitzWith.locallyLipschitz).comp hlip
+
+/-- **Closed-ball Lipschitz and quadratic Taylor remainder theorem for $C^{1,1}$ maps**: on any
+closed ball $\overline{B}(z_0, R)$ in a finite-dimensional real normed space $E$, a differentiable
+map $\Phi : E \to F$ with locally Lipschitz derivative $D\Phi$ admits a uniform constant $L \ge 0$
+such that for all $y, z \in \overline{B}(z_0, R)$, $\|\Phi(y) - \Phi(z)\| \le L \|y - z\|$ and
+$\|\Phi(y) - \Phi(z) - D\Phi(z)(y - z)\| \le L \|y - z\|^2$. -/
+theorem exists_quad_taylor_bound_on_closedBall_of_locallyLipschitz_fderiv {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {Φ : E → F} (hdiff : Differentiable ℝ Φ) (hlip : LocallyLipschitz (fderiv ℝ Φ))
+    (z₀ : E) (R : ℝ) :
+    ∃ L ≥ 0, ∀ y ∈ Metric.closedBall z₀ R, ∀ z ∈ Metric.closedBall z₀ R,
+      ‖Φ y - Φ z‖ ≤ L * ‖y - z‖ ∧
+        ‖Φ y - Φ z - fderiv ℝ Φ z (y - z)‖ ≤ L * ‖y - z‖ ^ 2 := by
+  let S := Metric.closedBall z₀ R
+  have hcomp : IsCompact S := isCompact_closedBall z₀ R
+  have hconv : Convex ℝ S := convex_closedBall z₀ R
+  obtain ⟨M₁, hM₁⟩ := hcomp.exists_bound_of_continuousOn hlip.continuous.continuousOn
+  obtain ⟨M₂, hM₂0, hM₂⟩ := exists_lipschitz_on_isCompact hlip hcomp
+  let L := max 0 (max M₁ M₂)
+  have hL0 : 0 ≤ L := le_max_left 0 _
+  have hLM₁ : M₁ ≤ L := (le_max_left M₁ M₂).trans (le_max_right 0 _)
+  have hLM₂ : M₂ ≤ L := (le_max_right M₁ M₂).trans (le_max_right 0 _)
+  refine ⟨L, hL0, fun y hy z hz ↦ ⟨?_, ?_⟩⟩
+  · exact hconv.norm_image_sub_le_of_norm_fderiv_le (fun w _ ↦ hdiff w)
+      (fun w hw ↦ (hM₁ w hw).trans hLM₁) hz hy
+  · have hseg_sub : segment ℝ z y ⊆ S := hconv.segment_subset hz hy
+    have hseg_conv : Convex ℝ (segment ℝ z y) := convex_segment z y
+    have hbound : ∀ w ∈ segment ℝ z y, ‖fderiv ℝ Φ w - fderiv ℝ Φ z‖ ≤ L * ‖y - z‖ := by
+      intro w hw
+      have h1 : ‖fderiv ℝ Φ w - fderiv ℝ Φ z‖ ≤ L * ‖w - z‖ :=
+        (hM₂ w (hseg_sub hw) z hz).trans (mul_le_mul_of_nonneg_right hLM₂ (norm_nonneg _))
+      have h2 : ‖w - z‖ ≤ ‖y - z‖ := by
+        rcases hw with ⟨a, b, _, hb, hab, rfl⟩
+        have hwz : a • z + b • y - z = b • (y - z) := by
+          calc a • z + b • y - z
+            _ = a • z + b • y - (a + b) • z := by rw [hab, one_smul]
+            _ = b • (y - z) := by rw [add_smul, smul_sub]; abel
+        rw [hwz, norm_smul, Real.norm_of_nonneg hb]
+        have hb1 : b ≤ 1 := by linarith
+        simpa using mul_le_mul_of_nonneg_right hb1 (norm_nonneg (y - z))
+      exact h1.trans (mul_le_mul_of_nonneg_left h2 hL0)
+    have hres := hseg_conv.norm_image_sub_le_of_norm_fderiv_le'
+      (fun w _ ↦ hdiff w) hbound (left_mem_segment ℝ z y) (right_mem_segment ℝ z y)
+    simpa [sq, mul_assoc] using hres
+
 /-- **Closed-ball Lipschitz and quadratic Taylor remainder theorem for $C^2$ maps**: on any closed
 ball $\overline{B}(z_0, R)$ in a finite-dimensional real normed space $E$, a $C^2$ map
 $\Phi : E \to F$ admits a uniform constant $L \ge 0$ such that for all $y, z \in
@@ -557,47 +690,10 @@ theorem exists_quad_taylor_bound_on_closedBall {E F : Type*}
     {Φ : E → F} (hΦ : ContDiff ℝ 2 Φ) (z₀ : E) (R : ℝ) :
     ∃ L ≥ 0, ∀ y ∈ Metric.closedBall z₀ R, ∀ z ∈ Metric.closedBall z₀ R,
       ‖Φ y - Φ z‖ ≤ L * ‖y - z‖ ∧
-        ‖Φ y - Φ z - fderiv ℝ Φ z (y - z)‖ ≤ L * ‖y - z‖ ^ 2 := by
-  let S := Metric.closedBall z₀ R
-  have hcomp : IsCompact S := isCompact_closedBall z₀ R
-  have hconv : Convex ℝ S := convex_closedBall z₀ R
-  have hcont1 : ContinuousOn (fderiv ℝ Φ) S :=
-    (continuous_fderiv_of_contDiff_two hΦ).continuousOn
-  have hcont2 : ContinuousOn (fderiv ℝ (fderiv ℝ Φ)) S :=
-    (continuous_snd_fderiv_of_contDiff_two hΦ).continuousOn
-  obtain ⟨M₁, hM₁⟩ := hcomp.exists_bound_of_continuousOn hcont1
-  obtain ⟨M₂, hM₂⟩ := hcomp.exists_bound_of_continuousOn hcont2
-  let L := max 0 (max M₁ M₂)
-  have hL0 : 0 ≤ L := le_max_left 0 _
-  have hLM₁ : M₁ ≤ L := (le_max_left M₁ M₂).trans (le_max_right 0 _)
-  have hLM₂ : M₂ ≤ L := (le_max_right M₁ M₂).trans (le_max_right 0 _)
-  have hdiff1 : ∀ w ∈ S, DifferentiableAt ℝ Φ w :=
-    fun w _ ↦ (hΦ.of_le one_le_two).differentiable one_ne_zero w
-  have hdiff2 : ∀ w ∈ S, DifferentiableAt ℝ (fderiv ℝ Φ) w :=
-    fun w _ ↦ (contDiff_one_fderiv_of_contDiff_two hΦ).differentiable one_ne_zero w
-  refine ⟨L, hL0, fun y hy z hz ↦ ⟨?_, ?_⟩⟩
-  · exact hconv.norm_image_sub_le_of_norm_fderiv_le hdiff1
-      (fun w hw ↦ (hM₁ w hw).trans hLM₁) hz hy
-  · have hseg_sub : segment ℝ z y ⊆ S := hconv.segment_subset hz hy
-    have hseg_conv : Convex ℝ (segment ℝ z y) := convex_segment z y
-    have hbound : ∀ w ∈ segment ℝ z y, ‖fderiv ℝ Φ w - fderiv ℝ Φ z‖ ≤ L * ‖y - z‖ := by
-      intro w hw
-      have h1 : ‖fderiv ℝ Φ w - fderiv ℝ Φ z‖ ≤ L * ‖w - z‖ :=
-        hconv.norm_image_sub_le_of_norm_fderiv_le hdiff2
-          (fun u hu ↦ (hM₂ u hu).trans hLM₂) hz (hseg_sub hw)
-      have h2 : ‖w - z‖ ≤ ‖y - z‖ := by
-        rcases hw with ⟨a, b, _, hb, hab, rfl⟩
-        have hwz : a • z + b • y - z = b • (y - z) := by
-          calc a • z + b • y - z
-            _ = a • z + b • y - (a + b) • z := by rw [hab, one_smul]
-            _ = b • (y - z) := by rw [add_smul, smul_sub]; abel
-        rw [hwz, norm_smul, Real.norm_of_nonneg hb]
-        have hb1 : b ≤ 1 := by linarith
-        simpa using mul_le_mul_of_nonneg_right hb1 (norm_nonneg (y - z))
-      exact h1.trans (mul_le_mul_of_nonneg_left h2 hL0)
-    have hres := hseg_conv.norm_image_sub_le_of_norm_fderiv_le'
-      (fun w hw ↦ hdiff1 w (hseg_sub hw)) hbound (left_mem_segment ℝ z y) (right_mem_segment ℝ z y)
-    simpa [sq, mul_assoc] using hres
+        ‖Φ y - Φ z - fderiv ℝ Φ z (y - z)‖ ≤ L * ‖y - z‖ ^ 2 :=
+  exists_quad_taylor_bound_on_closedBall_of_locallyLipschitz_fderiv
+    ((hΦ.of_le one_le_two).differentiable one_ne_zero)
+    (locallyLipschitz_of_contDiff_one (contDiff_one_fderiv_of_contDiff_two hΦ)) z₀ R
 
 end TaylorBounds
 
@@ -605,6 +701,40 @@ end TaylorBounds
 
 section QuadTaylorHelpers
 variable {n m : ℕ}
+
+/-- Closed-ball bound and quadratic Taylor remainder for the state gradient of a $C^{2,1}$ scalar
+function $g : \mathbb{R}^n \times \mathbb{R}^m \to \mathbb{R}$. -/
+theorem partialGradX_quad_taylor_bound_of_locallyLipschitz {g : (Fin n → ℝ) → (Fin m → ℝ) → ℝ}
+    (hg : ContDiff ℝ 2 (Function.uncurry g))
+    (hlip : LocallyLipschitz (fderiv ℝ (fderiv ℝ (Function.uncurry g))))
+    (p₀ : (Fin n → ℝ) × (Fin m → ℝ)) (R : ℝ) :
+    ∃ L ≥ 0, ∀ x y : Fin n → ℝ, ∀ u v : Fin m → ℝ,
+      (x, u) ∈ Metric.closedBall p₀ R → (y, v) ∈ Metric.closedBall p₀ R →
+      ‖partialGradX g y v - partialGradX g x u‖ ≤ L * ‖(y - x, v - u)‖ ∧
+        ‖partialGradX g y v - partialGradX g x u -
+            (partialHessXX g x u *ᵥ (y - x) + partialHessXU g x u *ᵥ (v - u))‖ ≤
+          L * ‖(y - x, v - u)‖ ^ 2 := by
+  let Lx : (((Fin n → ℝ) × (Fin m → ℝ)) →L[ℝ] ℝ) →L[ℝ] (Fin n → ℝ) :=
+    ContinuousLinearMap.pi fun i ↦
+      ContinuousLinearMap.apply ℝ ℝ ((Pi.single i (1 : ℝ) : Fin n → ℝ), (0 : Fin m → ℝ))
+  have hfun : (fun p : (Fin n → ℝ) × (Fin m → ℝ) ↦ partialGradX g p.1 p.2) =
+      Lx ∘ fderiv ℝ (Function.uncurry g) := by
+    ext p i; rfl
+  have hdiff_f : Differentiable ℝ (fderiv ℝ (Function.uncurry g)) :=
+    (contDiff_one_fderiv_of_contDiff_two hg).differentiable one_ne_zero
+  have hdiff : Differentiable ℝ (fun p : (Fin n → ℝ) × (Fin m → ℝ) ↦ partialGradX g p.1 p.2) := by
+    rw [hfun]; exact Lx.differentiable.comp hdiff_f
+  have hlip' : LocallyLipschitz
+      (fderiv ℝ (fun p : (Fin n → ℝ) × (Fin m → ℝ) ↦ partialGradX g p.1 p.2)) := by
+    rw [hfun]; exact locallyLipschitz_fderiv_comp_clm Lx hdiff_f hlip
+  obtain ⟨L, hL0, hL⟩ :=
+    exists_quad_taylor_bound_on_closedBall_of_locallyLipschitz_fderiv hdiff hlip' p₀ R
+  refine ⟨L, hL0, fun x y u v hxu hyv ↦ ?_⟩
+  obtain ⟨hLip, hTay⟩ := hL (y, v) hyv (x, u) hxu
+  have hsub : (y, v) - (x, u) = (y - x, v - u) := rfl
+  rw [hsub] at hLip hTay
+  have hfd := fderiv_partialGradX_eq_partialHess hg x (y - x) u (v - u)
+  exact ⟨hLip, by simpa [hfd] using hTay⟩
 
 /-- Closed-ball bound and quadratic Taylor remainder for the state gradient of a $C^3$ scalar
 function $g : \mathbb{R}^n \times \mathbb{R}^m \to \mathbb{R}$. -/
@@ -615,14 +745,43 @@ theorem partialGradX_quad_taylor_bound {g : (Fin n → ℝ) → (Fin m → ℝ) 
       ‖partialGradX g y v - partialGradX g x u‖ ≤ L * ‖(y - x, v - u)‖ ∧
         ‖partialGradX g y v - partialGradX g x u -
             (partialHessXX g x u *ᵥ (y - x) + partialHessXU g x u *ᵥ (v - u))‖ ≤
+          L * ‖(y - x, v - u)‖ ^ 2 :=
+  partialGradX_quad_taylor_bound_of_locallyLipschitz (hg.of_le (by norm_num))
+    (locallyLipschitz_of_contDiff_one
+      ((contDiff_succ_iff_fderiv.1 ((contDiff_succ_iff_fderiv.1 hg).2.2)).2.2)) p₀ R
+
+/-- Closed-ball bound and quadratic Taylor remainder for the control gradient of a $C^{2,1}$ scalar
+function $g : \mathbb{R}^n \times \mathbb{R}^m \to \mathbb{R}$. -/
+theorem partialGradU_quad_taylor_bound_of_locallyLipschitz {g : (Fin n → ℝ) → (Fin m → ℝ) → ℝ}
+    (hg : ContDiff ℝ 2 (Function.uncurry g))
+    (hlip : LocallyLipschitz (fderiv ℝ (fderiv ℝ (Function.uncurry g))))
+    (p₀ : (Fin n → ℝ) × (Fin m → ℝ)) (R : ℝ) :
+    ∃ L ≥ 0, ∀ x y : Fin n → ℝ, ∀ u v : Fin m → ℝ,
+      (x, u) ∈ Metric.closedBall p₀ R → (y, v) ∈ Metric.closedBall p₀ R →
+      ‖partialGradU g y v - partialGradU g x u‖ ≤ L * ‖(y - x, v - u)‖ ∧
+        ‖partialGradU g y v - partialGradU g x u -
+            (partialHessUX g x u *ᵥ (y - x) + partialHessUU g x u *ᵥ (v - u))‖ ≤
           L * ‖(y - x, v - u)‖ ^ 2 := by
-  have h2 := contDiff_two_partialGradX hg
-  obtain ⟨L, hL0, hL⟩ := exists_quad_taylor_bound_on_closedBall h2 p₀ R
+  let Lu : (((Fin n → ℝ) × (Fin m → ℝ)) →L[ℝ] ℝ) →L[ℝ] (Fin m → ℝ) :=
+    ContinuousLinearMap.pi fun j ↦
+      ContinuousLinearMap.apply ℝ ℝ ((0 : Fin n → ℝ), (Pi.single j (1 : ℝ) : Fin m → ℝ))
+  have hfun : (fun p : (Fin n → ℝ) × (Fin m → ℝ) ↦ partialGradU g p.1 p.2) =
+      Lu ∘ fderiv ℝ (Function.uncurry g) := by
+    ext p j; rfl
+  have hdiff_f : Differentiable ℝ (fderiv ℝ (Function.uncurry g)) :=
+    (contDiff_one_fderiv_of_contDiff_two hg).differentiable one_ne_zero
+  have hdiff : Differentiable ℝ (fun p : (Fin n → ℝ) × (Fin m → ℝ) ↦ partialGradU g p.1 p.2) := by
+    rw [hfun]; exact Lu.differentiable.comp hdiff_f
+  have hlip' : LocallyLipschitz
+      (fderiv ℝ (fun p : (Fin n → ℝ) × (Fin m → ℝ) ↦ partialGradU g p.1 p.2)) := by
+    rw [hfun]; exact locallyLipschitz_fderiv_comp_clm Lu hdiff_f hlip
+  obtain ⟨L, hL0, hL⟩ :=
+    exists_quad_taylor_bound_on_closedBall_of_locallyLipschitz_fderiv hdiff hlip' p₀ R
   refine ⟨L, hL0, fun x y u v hxu hyv ↦ ?_⟩
   obtain ⟨hLip, hTay⟩ := hL (y, v) hyv (x, u) hxu
   have hsub : (y, v) - (x, u) = (y - x, v - u) := rfl
   rw [hsub] at hLip hTay
-  have hfd := fderiv_partialGradX_eq_partialHess (hg.of_le (by norm_num)) x (y - x) u (v - u)
+  have hfd := fderiv_partialGradU_eq_partialHess hg x (y - x) u (v - u)
   exact ⟨hLip, by simpa [hfd] using hTay⟩
 
 /-- Closed-ball bound and quadratic Taylor remainder for the control gradient of a $C^3$ scalar
@@ -634,15 +793,10 @@ theorem partialGradU_quad_taylor_bound {g : (Fin n → ℝ) → (Fin m → ℝ) 
       ‖partialGradU g y v - partialGradU g x u‖ ≤ L * ‖(y - x, v - u)‖ ∧
         ‖partialGradU g y v - partialGradU g x u -
             (partialHessUX g x u *ᵥ (y - x) + partialHessUU g x u *ᵥ (v - u))‖ ≤
-          L * ‖(y - x, v - u)‖ ^ 2 := by
-  have h2 := contDiff_two_partialGradU hg
-  obtain ⟨L, hL0, hL⟩ := exists_quad_taylor_bound_on_closedBall h2 p₀ R
-  refine ⟨L, hL0, fun x y u v hxu hyv ↦ ?_⟩
-  obtain ⟨hLip, hTay⟩ := hL (y, v) hyv (x, u) hxu
-  have hsub : (y, v) - (x, u) = (y - x, v - u) := rfl
-  rw [hsub] at hLip hTay
-  have hfd := fderiv_partialGradU_eq_partialHess (hg.of_le (by norm_num)) x (y - x) u (v - u)
-  exact ⟨hLip, by simpa [hfd] using hTay⟩
+          L * ‖(y - x, v - u)‖ ^ 2 :=
+  partialGradU_quad_taylor_bound_of_locallyLipschitz (hg.of_le (by norm_num))
+    (locallyLipschitz_of_contDiff_one
+      ((contDiff_succ_iff_fderiv.1 ((contDiff_succ_iff_fderiv.1 hg).2.2)).2.2)) p₀ R
 
 /-- Closed-ball bound and quadratic Taylor remainder for a vector-valued $C^2$ map
 $F : \mathbb{R}^n \times \mathbb{R}^m \to \mathbb{R}^k$. -/
@@ -661,6 +815,31 @@ theorem vec_quad_taylor_bound {k : ℕ} {F : (Fin n → ℝ) → (Fin m → ℝ)
   have hfd := fderiv_vec_uncurry_eq_jacobian F x (y - x) u (v - u)
   exact ⟨hLip, by simpa [Function.uncurry, hfd] using hTay⟩
 
+/-- Closed-ball bound and quadratic Taylor remainder for `gradVec φ` of a $C^{2,1}$ terminal cost
+$\varphi : \mathbb{R}^n \to \mathbb{R}$. -/
+theorem gradVec_quad_taylor_bound_of_locallyLipschitz {φ : (Fin n → ℝ) → ℝ} (hφ : ContDiff ℝ 2 φ)
+    (hlip : LocallyLipschitz (fderiv ℝ (fderiv ℝ φ))) (x₀ : Fin n → ℝ) (R : ℝ) :
+    ∃ L ≥ 0, ∀ x y : Fin n → ℝ,
+      x ∈ Metric.closedBall x₀ R → y ∈ Metric.closedBall x₀ R →
+      ‖gradVec φ y - gradVec φ x‖ ≤ L * ‖y - x‖ ∧
+        ‖gradVec φ y - gradVec φ x - hessianMat φ x *ᵥ (y - x)‖ ≤ L * ‖y - x‖ ^ 2 := by
+  let Lg : ((Fin n → ℝ) →L[ℝ] ℝ) →L[ℝ] (Fin n → ℝ) :=
+    ContinuousLinearMap.pi fun i ↦
+      ContinuousLinearMap.apply ℝ ℝ (Pi.single i (1 : ℝ) : Fin n → ℝ)
+  have hfun : gradVec φ = Lg ∘ fderiv ℝ φ := by ext x i; rfl
+  have hdiff_f : Differentiable ℝ (fderiv ℝ φ) :=
+    (contDiff_one_fderiv_of_contDiff_two hφ).differentiable one_ne_zero
+  have hdiff : Differentiable ℝ (gradVec φ) := by
+    rw [hfun]; exact Lg.differentiable.comp hdiff_f
+  have hlip' : LocallyLipschitz (fderiv ℝ (gradVec φ)) := by
+    rw [hfun]; exact locallyLipschitz_fderiv_comp_clm Lg hdiff_f hlip
+  obtain ⟨L, hL0, hL⟩ :=
+    exists_quad_taylor_bound_on_closedBall_of_locallyLipschitz_fderiv hdiff hlip' x₀ R
+  refine ⟨L, hL0, fun x y hx hy ↦ ?_⟩
+  obtain ⟨hLip, hTay⟩ := hL y hy x hx
+  have hfd := fderiv_gradVec_eq_hessianMat_mulVec hφ x (y - x)
+  exact ⟨hLip, by simpa [hfd] using hTay⟩
+
 /-- Closed-ball bound and quadratic Taylor remainder for `gradVec φ` of a $C^3$ terminal cost
 $\varphi : \mathbb{R}^n \to \mathbb{R}$. -/
 theorem gradVec_quad_taylor_bound {φ : (Fin n → ℝ) → ℝ} (hφ : ContDiff ℝ 3 φ)
@@ -668,16 +847,14 @@ theorem gradVec_quad_taylor_bound {φ : (Fin n → ℝ) → ℝ} (hφ : ContDiff
     ∃ L ≥ 0, ∀ x y : Fin n → ℝ,
       x ∈ Metric.closedBall x₀ R → y ∈ Metric.closedBall x₀ R →
       ‖gradVec φ y - gradVec φ x‖ ≤ L * ‖y - x‖ ∧
-        ‖gradVec φ y - gradVec φ x - hessianMat φ x *ᵥ (y - x)‖ ≤ L * ‖y - x‖ ^ 2 := by
-  obtain ⟨L, hL0, hL⟩ := exists_quad_taylor_bound_on_closedBall (contDiff_two_gradVec hφ) x₀ R
-  refine ⟨L, hL0, fun x y hx hy ↦ ?_⟩
-  obtain ⟨hLip, hTay⟩ := hL y hy x hx
-  have hfd := fderiv_gradVec_eq_hessianMat_mulVec (hφ.of_le (by norm_num)) x (y - x)
-  exact ⟨hLip, by simpa [hfd] using hTay⟩
+        ‖gradVec φ y - gradVec φ x - hessianMat φ x *ᵥ (y - x)‖ ≤ L * ‖y - x‖ ^ 2 :=
+  gradVec_quad_taylor_bound_of_locallyLipschitz (hφ.of_le (by norm_num))
+    (locallyLipschitz_of_contDiff_one
+      ((contDiff_succ_iff_fderiv.1 ((contDiff_succ_iff_fderiv.1 hφ).2.2)).2.2)) x₀ R
 
 private lemma jacobianX_transpose_mulVec_single_eq {k : ℕ}
     {F : (Fin n → ℝ) → (Fin m → ℝ) → (Fin k → ℝ)}
-    (hF : ContDiff ℝ 3 (Function.uncurry F)) (a : Fin k) (x : Fin n → ℝ) (u : Fin m → ℝ) :
+    (hF : ContDiff ℝ 2 (Function.uncurry F)) (a : Fin k) (x : Fin n → ℝ) (u : Fin m → ℝ) :
     (jacobianX F x u)ᵀ *ᵥ (Pi.single a (1 : ℝ)) =
       partialGradX (fun x' u' ↦ F x' u' a) x u := by
   ext i
@@ -685,7 +862,7 @@ private lemma jacobianX_transpose_mulVec_single_eq {k : ℕ}
       (ContinuousLinearMap.proj (R := ℝ) a) ∘ Function.uncurry F := by
     ext p; rfl
   have hdiff : DifferentiableAt ℝ (Function.uncurry F) (x, u) :=
-    (hF.of_le (by norm_num)).differentiable one_ne_zero (x, u)
+    (hF.of_le one_le_two).differentiable one_ne_zero (x, u)
   have hcomp_f : fderiv ℝ (Function.uncurry fun x'' u'' ↦ F x'' u'' a) (x, u) =
       (ContinuousLinearMap.proj (R := ℝ) a).comp (fderiv ℝ (Function.uncurry F) (x, u)) := by
     rw [hc]
@@ -697,7 +874,7 @@ private lemma jacobianX_transpose_mulVec_single_eq {k : ℕ}
 
 private lemma jacobianU_transpose_mulVec_single_eq {k : ℕ}
     {F : (Fin n → ℝ) → (Fin m → ℝ) → (Fin k → ℝ)}
-    (hF : ContDiff ℝ 3 (Function.uncurry F)) (a : Fin k) (x : Fin n → ℝ) (u : Fin m → ℝ) :
+    (hF : ContDiff ℝ 2 (Function.uncurry F)) (a : Fin k) (x : Fin n → ℝ) (u : Fin m → ℝ) :
     (jacobianU F x u)ᵀ *ᵥ (Pi.single a (1 : ℝ)) =
       partialGradU (fun x' u' ↦ F x' u' a) x u := by
   ext j
@@ -705,7 +882,7 @@ private lemma jacobianU_transpose_mulVec_single_eq {k : ℕ}
       (ContinuousLinearMap.proj (R := ℝ) a) ∘ Function.uncurry F := by
     ext p; rfl
   have hdiff : DifferentiableAt ℝ (Function.uncurry F) (x, u) :=
-    (hF.of_le (by norm_num)).differentiable one_ne_zero (x, u)
+    (hF.of_le one_le_two).differentiable one_ne_zero (x, u)
   have hcomp_f : fderiv ℝ (Function.uncurry fun x'' u'' ↦ F x'' u'' a) (x, u) =
       (ContinuousLinearMap.proj (R := ℝ) a).comp (fderiv ℝ (Function.uncurry F) (x, u)) := by
     rw [hc]
@@ -715,11 +892,35 @@ private lemma jacobianU_transpose_mulVec_single_eq {k : ℕ}
     Pi.single_apply, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte,
     hcomp_f, ContinuousLinearMap.comp_apply, ContinuousLinearMap.proj_apply]
 
-/-- Closed-ball quadratic Taylor remainder for `(x, u) ↦ (jacobianX F x u)ᵀ *ᵥ w` with fixed
-multiplier vector `w : Fin k → ℝ` when `F` is $C^3$. -/
-theorem jacobianX_transpose_mulVec_fixed_quad_taylor_bound {k : ℕ}
+private lemma locallyLipschitz_snd_fderiv_component {k : ℕ}
     {F : (Fin n → ℝ) → (Fin m → ℝ) → (Fin k → ℝ)}
-    (hF : ContDiff ℝ 3 (Function.uncurry F)) (p₀ : (Fin n → ℝ) × (Fin m → ℝ)) (R : ℝ) :
+    (hF : ContDiff ℝ 2 (Function.uncurry F))
+    (hlip : LocallyLipschitz (fderiv ℝ (fderiv ℝ (Function.uncurry F)))) (a : Fin k) :
+    LocallyLipschitz (fderiv ℝ (fderiv ℝ (Function.uncurry fun x u ↦ F x u a))) := by
+  let π : (Fin k → ℝ) →L[ℝ] ℝ := ContinuousLinearMap.proj (R := ℝ) a
+  let C : (((Fin n → ℝ) × (Fin m → ℝ)) →L[ℝ] (Fin k → ℝ)) →L[ℝ]
+      (((Fin n → ℝ) × (Fin m → ℝ)) →L[ℝ] ℝ) :=
+    ContinuousLinearMap.compL ℝ ((Fin n → ℝ) × (Fin m → ℝ)) (Fin k → ℝ) ℝ π
+  have hdiffF : Differentiable ℝ (Function.uncurry F) :=
+    (hF.of_le one_le_two).differentiable one_ne_zero
+  have hdiff_f : Differentiable ℝ (fderiv ℝ (Function.uncurry F)) :=
+    (contDiff_one_fderiv_of_contDiff_two hF).differentiable one_ne_zero
+  have hfun : fderiv ℝ (Function.uncurry fun x u ↦ F x u a) =
+      C ∘ fderiv ℝ (Function.uncurry F) := by
+    funext p
+    have hc : (Function.uncurry fun x u ↦ F x u a) = π ∘ Function.uncurry F := by ext q; rfl
+    rw [hc, (π.hasFDerivAt.comp p (hdiffF p).hasFDerivAt).fderiv]
+    rfl
+  rw [hfun]
+  exact locallyLipschitz_fderiv_comp_clm C hdiff_f hlip
+
+/-- Closed-ball quadratic Taylor remainder for `(x, u) ↦ (jacobianX F x u)ᵀ *ᵥ w` with fixed
+multiplier vector `w : Fin k → ℝ` when `F` is $C^{2,1}$. -/
+theorem jacobianX_transpose_mulVec_fixed_quad_taylor_bound_of_locallyLipschitz {k : ℕ}
+    {F : (Fin n → ℝ) → (Fin m → ℝ) → (Fin k → ℝ)}
+    (hF : ContDiff ℝ 2 (Function.uncurry F))
+    (hlip : LocallyLipschitz (fderiv ℝ (fderiv ℝ (Function.uncurry F))))
+    (p₀ : (Fin n → ℝ) × (Fin m → ℝ)) (R : ℝ) :
     ∃ L ≥ 0, ∀ (w_vec : Fin k → ℝ) (x y : Fin n → ℝ) (u v : Fin m → ℝ),
       (x, u) ∈ Metric.closedBall p₀ R → (y, v) ∈ Metric.closedBall p₀ R →
       ‖(jacobianX F y v)ᵀ *ᵥ w_vec - (jacobianX F x u)ᵀ *ᵥ w_vec‖ ≤
@@ -737,7 +938,8 @@ theorem jacobianX_transpose_mulVec_fixed_quad_taylor_bound {k : ℕ}
             partialGradX (fun x' u' ↦ F x' u' a) x u -
             (tensorXX F x u a *ᵥ (y - x) + tensorXU F x u a *ᵥ (v - u))‖ ≤
           L_a * ‖(y - x, v - u)‖ ^ 2 := fun a ↦
-    partialGradX_quad_taylor_bound (contDiff_component hF a) p₀ R
+    partialGradX_quad_taylor_bound_of_locallyLipschitz (contDiff_component hF a)
+      (locallyLipschitz_snd_fderiv_component hF hlip a) p₀ R
   choose L_a hL_a0 hL_a using hcomp
   let L₀ : ℝ := ∑ a : Fin k, L_a a
   have hL₀ : 0 ≤ L₀ := Finset.sum_nonneg fun a _ ↦ hL_a0 a
@@ -814,11 +1016,30 @@ theorem jacobianX_transpose_mulVec_fixed_quad_taylor_bound {k : ℕ}
       _ = (k : ℝ) * L₀ * ‖w_vec‖ * ‖(y - x, v - u)‖ ^ 2 := by
           simp [Finset.sum_const, nsmul_eq_mul]; ring
 
-/-- Closed-ball quadratic Taylor remainder for `(x, u) ↦ (jacobianU F x u)ᵀ *ᵥ w` with fixed
+/-- Closed-ball quadratic Taylor remainder for `(x, u) ↦ (jacobianX F x u)ᵀ *ᵥ w` with fixed
 multiplier vector `w : Fin k → ℝ` when `F` is $C^3$. -/
-theorem jacobianU_transpose_mulVec_fixed_quad_taylor_bound {k : ℕ}
+theorem jacobianX_transpose_mulVec_fixed_quad_taylor_bound {k : ℕ}
     {F : (Fin n → ℝ) → (Fin m → ℝ) → (Fin k → ℝ)}
     (hF : ContDiff ℝ 3 (Function.uncurry F)) (p₀ : (Fin n → ℝ) × (Fin m → ℝ)) (R : ℝ) :
+    ∃ L ≥ 0, ∀ (w_vec : Fin k → ℝ) (x y : Fin n → ℝ) (u v : Fin m → ℝ),
+      (x, u) ∈ Metric.closedBall p₀ R → (y, v) ∈ Metric.closedBall p₀ R →
+      ‖(jacobianX F y v)ᵀ *ᵥ w_vec - (jacobianX F x u)ᵀ *ᵥ w_vec‖ ≤
+          L * ‖w_vec‖ * ‖(y - x, v - u)‖ ∧
+        ‖(jacobianX F y v)ᵀ *ᵥ w_vec - (jacobianX F x u)ᵀ *ᵥ w_vec -
+            (tensorContract w_vec (tensorXX F x u) *ᵥ (y - x) +
+              tensorContract w_vec (tensorXU F x u) *ᵥ (v - u))‖ ≤
+          L * ‖w_vec‖ * ‖(y - x, v - u)‖ ^ 2 :=
+  jacobianX_transpose_mulVec_fixed_quad_taylor_bound_of_locallyLipschitz (hF.of_le (by norm_num))
+    (locallyLipschitz_of_contDiff_one
+      ((contDiff_succ_iff_fderiv.1 ((contDiff_succ_iff_fderiv.1 hF).2.2)).2.2)) p₀ R
+
+/-- Closed-ball quadratic Taylor remainder for `(x, u) ↦ (jacobianU F x u)ᵀ *ᵥ w` with fixed
+multiplier vector `w : Fin k → ℝ` when `F` is $C^{2,1}$. -/
+theorem jacobianU_transpose_mulVec_fixed_quad_taylor_bound_of_locallyLipschitz {k : ℕ}
+    {F : (Fin n → ℝ) → (Fin m → ℝ) → (Fin k → ℝ)}
+    (hF : ContDiff ℝ 2 (Function.uncurry F))
+    (hlip : LocallyLipschitz (fderiv ℝ (fderiv ℝ (Function.uncurry F))))
+    (p₀ : (Fin n → ℝ) × (Fin m → ℝ)) (R : ℝ) :
     ∃ L ≥ 0, ∀ (w_vec : Fin k → ℝ) (x y : Fin n → ℝ) (u v : Fin m → ℝ),
       (x, u) ∈ Metric.closedBall p₀ R → (y, v) ∈ Metric.closedBall p₀ R →
       ‖(jacobianU F y v)ᵀ *ᵥ w_vec - (jacobianU F x u)ᵀ *ᵥ w_vec‖ ≤
@@ -836,7 +1057,8 @@ theorem jacobianU_transpose_mulVec_fixed_quad_taylor_bound {k : ℕ}
             partialGradU (fun x' u' ↦ F x' u' a) x u -
             (tensorUX F x u a *ᵥ (y - x) + tensorUU F x u a *ᵥ (v - u))‖ ≤
           L_a * ‖(y - x, v - u)‖ ^ 2 := fun a ↦
-    partialGradU_quad_taylor_bound (contDiff_component hF a) p₀ R
+    partialGradU_quad_taylor_bound_of_locallyLipschitz (contDiff_component hF a)
+      (locallyLipschitz_snd_fderiv_component hF hlip a) p₀ R
   choose L_a hL_a0 hL_a using hcomp
   let L₀ : ℝ := ∑ a : Fin k, L_a a
   have hL₀ : 0 ≤ L₀ := Finset.sum_nonneg fun a _ ↦ hL_a0 a
@@ -912,6 +1134,23 @@ theorem jacobianU_transpose_mulVec_fixed_quad_taylor_bound {k : ℕ}
             (hbound a).2 (norm_nonneg _) (norm_nonneg _)
       _ = (k : ℝ) * L₀ * ‖w_vec‖ * ‖(y - x, v - u)‖ ^ 2 := by
           simp [Finset.sum_const, nsmul_eq_mul]; ring
+
+/-- Closed-ball quadratic Taylor remainder for `(x, u) ↦ (jacobianU F x u)ᵀ *ᵥ w` with fixed
+multiplier vector `w : Fin k → ℝ` when `F` is $C^3$. -/
+theorem jacobianU_transpose_mulVec_fixed_quad_taylor_bound {k : ℕ}
+    {F : (Fin n → ℝ) → (Fin m → ℝ) → (Fin k → ℝ)}
+    (hF : ContDiff ℝ 3 (Function.uncurry F)) (p₀ : (Fin n → ℝ) × (Fin m → ℝ)) (R : ℝ) :
+    ∃ L ≥ 0, ∀ (w_vec : Fin k → ℝ) (x y : Fin n → ℝ) (u v : Fin m → ℝ),
+      (x, u) ∈ Metric.closedBall p₀ R → (y, v) ∈ Metric.closedBall p₀ R →
+      ‖(jacobianU F y v)ᵀ *ᵥ w_vec - (jacobianU F x u)ᵀ *ᵥ w_vec‖ ≤
+          L * ‖w_vec‖ * ‖(y - x, v - u)‖ ∧
+        ‖(jacobianU F y v)ᵀ *ᵥ w_vec - (jacobianU F x u)ᵀ *ᵥ w_vec -
+            (tensorContract w_vec (tensorUX F x u) *ᵥ (y - x) +
+              tensorContract w_vec (tensorUU F x u) *ᵥ (v - u))‖ ≤
+          L * ‖w_vec‖ * ‖(y - x, v - u)‖ ^ 2 :=
+  jacobianU_transpose_mulVec_fixed_quad_taylor_bound_of_locallyLipschitz (hF.of_le (by norm_num))
+    (locallyLipschitz_of_contDiff_one
+      ((contDiff_succ_iff_fderiv.1 ((contDiff_succ_iff_fderiv.1 hF).2.2)).2.2)) p₀ R
 
 end QuadTaylorHelpers
 

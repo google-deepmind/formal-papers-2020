@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Claude-Alexandre Simonetti, "A new
-   mathematical symbol : the termirial", arXiv:2005.00348 (v1),
+   mathematical symbol : the termirial", arXiv:2005.00348 (v6),
    https://arxiv.org/abs/2005.00348, DOI: https://doi.org/10.13140/RG.2.2.11756.31363. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 # Termirials: Basic Definitions and Low-Order Identities
 
 This module formalizes Section I of Claude-Alexandre Simonetti's paper *A new mathematical symbol :
-the termirial* (`arXiv:2005.00348v1`), defining the first termirial (triangular numbers), the
+the termirial* (`arXiv:2005.00348v6`), defining the first termirial (triangular numbers), the
 second termirial (tetrahedral numbers), and the general $p$-th iterated termirial, and establishing
 their closed-form formulas and additive identities under standard Lean axioms.
 

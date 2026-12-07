@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2008.03568"
     source_category: "arxiv"
     arxiv: "2008.03568"
+    arxiv_version: "v2"
     doi: "10.1016/j.disc.2021.112362"
 
 related_formalizations:

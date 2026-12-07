@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2003.02596v1`: Diminished Fermat-type arrangements and unexpected curves
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Jakub Kabat and Beata Strycharz-Szemberg, *Diminished Fermat-type
 arrangements and unexpected curves* (`arXiv:2003.02596v1`, 2020-03-05; published in *Comptes
 Rendus. Mathématique*, DOI `10.5802/crmath.77`, 2020-09-14), formalized from

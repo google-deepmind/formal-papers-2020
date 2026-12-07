@@ -1,29 +1,22 @@
-# Formalization of `arXiv:2010.05548v1`
+# Formalization of `arXiv:2010.05548v2`
 
-Formalization in Lean 4 (`v4.36.0`) of Punam Gupta and Sanjay Kumar Singh, *"Second Order parallel tensor on generalized f.pk-space form and hypersurfaces of generalized f.pk-space form"* (`arXiv:2010.05548v1`), built on canonical carriers from `Mathlib`, `TauCeti`, and `PaperLib`.
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Formalization in Lean 4 (`v4.36.0`) of Punam Gupta and Sanjay Kumar Singh, *"Second Order parallel tensor on generalized f.pk-space form and hypersurfaces of generalized f.pk-space form"* (`arXiv:2010.05548v2`), built on canonical carriers from `Mathlib`, `TauCeti`, and `PaperLib`.
 
 All verified theorems, repaired statements, counterexamples, and disproofs depend solely on **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`).
 
-> **Scope & Refutations Notice**: All sound definitions, structural identities, and true theorems (Theorem 3.4, Remarks 3.5–3.7, Corollary 3.11, Theorem 3.13 in rank `s = 1`, and Remark 4.2) are formalized, together with sharp repairs and explicit counterexamples for Corollary 3.12 (`HasHarmonicCurvature` / `div R = 0` omitted) and Theorem 4.1 (`1 < n` omitted). Two key claims in the paper are irreparably false as stated and are formally **refuted** rather than proved: **Theorem 3.13** (`s ≥ 2`) and **Theorem 4.3** (with **Remark 4.4**). See [Refuted Key Results](#refuted-key-results) and [Formalization Notes](#formalization-notes).
+> **Scope & Refutations Notice**: All sound definitions, structural identities, and true theorems (Theorem 3.4, Remarks 3.5–3.7, Corollary 3.11, Theorem 3.13 in rank `s = 1`, and Remark 4.2) are formalized, together with sharp repairs and explicit counterexamples for Corollary 3.12 (`HasHarmonicCurvature` / `div R = 0` omitted) and Theorem 4.1 (`1 < n` omitted). Two key claims in the paper are irreparably false as stated and are formally **refuted** rather than proved: **Theorem 3.13** (`s ≥ 2`) and **Theorem 4.3** (with **Remark 4.4**). See [Formalization Notes](#formalization-notes).
 
 ## Source & Attribution
 
 - **Title**: *Second Order parallel tensor on generalized f.pk-space form and hypersurfaces of generalized f.pk-space form*
 - **Author(s)**: Punam Gupta, Sanjay Kumar Singh
 - **Copyright**: Copyright © 2020 Punam Gupta, Sanjay Kumar Singh (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2010.05548 (`arXiv:2010.05548v1`); arXiv math.DG (2020)
+- **Source**: https://arxiv.org/abs/2010.05548 (`arXiv:2010.05548v2`); arXiv math.DG (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
-
-## Refuted Key Results
-
-Two key claims in `arXiv:2010.05548v1` are false as stated under all standing assumptions and are refuted in Lean 4 using only standard Lean axioms (see [Formalization Notes](#formalization-notes)):
-
-- **Theorem 3.13 (`s ≥ 2`)** (`main.tex:320-324`, `arXiv:2010.05548v1`): formally refuted by `Papers.arxiv_2010_05548.thm_3_13_disproof` (with full joint non-vacuity witness `Papers.arxiv_2010_05548.witness_thm_3_13_disproof_stdSphere3ProdR2`). On the smooth connected `5`-dimensional `K`-manifold `S³ × ℝ²` (`s = 3, n = 1`, `F₁ = 1`, `F₂ = 0`, `F 0 0 = 1 ≠ 0`), the skew-symmetric `2`-form `skewWitnessH = η₁ ∧ η₂` is parallel (`∇ skewWitnessH = 0`) and nowhere zero. (The `s = 1` case with `F 0 0 ≠ 0` is true and proved in `Papers.arxiv_2010_05548.thm_3_13_rank_one_pointwise` and `Papers.arxiv_2010_05548.thm_3_13_rank_one_true`, witnessed on `S⁵` by `Papers.arxiv_2010_05548.witness_thm_3_13_rank_one_stdSphere5`.)
-- **Theorem 4.3 & Remark 4.4** (`main.tex:426-451`, `arXiv:2010.05548v1`): formally refuted on `S⁵` by `Papers.arxiv_2010_05548.sphere5_not_exists_semiParallel_tangential_hypersurface` (`s = 1, F 0 0 = 1 ≠ 0`) and on `S⁵ × ℝ` by `Papers.arxiv_2010_05548.sphere5ProdR_not_exists_semiParallel_tangential_hypersurface` (`s = 2, F 0 0 = 1 ≠ 0`), derived from the general obstruction `Papers.arxiv_2010_05548.not_isSemiParallelHypersurface_of_covDeriv_xi`. Non-vacuity of smooth tangential hypersurfaces is established via the Clifford torus `S¹(1/√2) × S³(1/√2) ↪ S⁵` (`Papers.arxiv_2010_05548.exists_tangentialHypersurface_sphere5`) and `(S¹(1/√2) × S³(1/√2)) × ℝ ↪ S⁵ × ℝ` (`Papers.arxiv_2010_05548.exists_tangentialHypersurface_sphere5ProdR`). Under Eq. `(4.1)` (`R̃.h = 0`), no nonempty tangential hypersurface in `(S⁵, stdSphereFPK 2)` or `(S⁵ × ℝ, stdSphere5ProdRFPK)` is semi-parallel, refuting both Theorem 4.3 and Remark 4.4.
-
-Downstream results not formalized (depend on refuted Theorem 3.13 (`s ≥ 2`) and Theorem 4.3 / Remark 4.4): None — no subsequent theorem in `arXiv:2010.05548v1` depends on them.
 
 ## Module Map
 
@@ -42,7 +35,9 @@ Downstream results not formalized (depend on refuted Theorem 3.13 (`s ≥ 2`) an
 
 ## Formalization Notes
 
-This document records compiled mathematical discrepancies found in Punam Gupta and Sanjay Kumar Singh, *"Second Order parallel tensor on generalized f.pk-space form and hypersurfaces of generalized f.pk-space form"* (`arXiv:2010.05548v1`, `main.tex`). All counterexamples, sharp repairs, and refutations in `Papers/arxiv_2010_05548/` are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+This document records compiled mathematical discrepancies found in Punam Gupta and Sanjay Kumar Singh, *"Second Order parallel tensor on generalized f.pk-space form and hypersurfaces of generalized f.pk-space form"* (`arXiv:2010.05548v2`, `main.tex`). All counterexamples, sharp repairs, and refutations in `Papers/arxiv_2010_05548/` are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+
+Downstream results not formalized (depend on Theorem 3.13 (`s ≥ 2`) and Theorem 4.3 / Remark 4.4): None — no subsequent theorem in `arXiv:2010.05548v2` depends on them.
 
 ---
 
@@ -71,9 +66,9 @@ This document records compiled mathematical discrepancies found in Punam Gupta a
 
 - **Location**: `main.tex:320-344`.
 - **Discrepancy**:
-  1. **Statement false for `s ≥ 2`**: Theorem 3.13 asserts that no nonzero second-order parallel skew-symmetric tensor exists on a generalized `f.pk`-space form whose matrix `F` has at least one nonzero function. In fact, on the smooth connected `5`-dimensional `K`-manifold `S³ × ℝ²` (`s = 3, n = 1`, `stdSphere3ProdR2FPK`, with `F₁ = 1`, `F₂ = 0`, `F 0 0 = 1 ≠ 0`, and remaining entries `0`), the skew-symmetric `(0, 2)`-tensor `skewWitnessH = η₁ ∧ η₂` is parallel (`∇ skewWitnessH = 0`) and nonzero at every point. Formally refuted in `Papers.arxiv_2010_05548.thm_3_13_disproof`, with joint witness `witness_thm_3_13_disproof_stdSphere3ProdR2` (`ParallelTensors.lean`).
+  1. **Statement false for `s ≥ 2`**: Theorem 3.13 asserts that no nonzero second-order parallel skew-symmetric tensor exists on a generalized `f.pk`-space form whose matrix `F` has at least one nonzero function. In fact, on the smooth connected `5`-dimensional `K`-manifold `S³ × ℝ²` (`s = 3, n = 1`, `stdSphere3ProdR2FPK`, with `F₁ = 1`, `F₂ = 0`, `F 0 0 = 1 ≠ 0`, and remaining entries `0`), the skew-symmetric `(0, 2)`-tensor `skewWitnessH = η₁ ∧ η₂` is parallel (`∇ skewWitnessH = 0`) and nonzero at every point. Formally refuted in `Papers.arxiv_2010_05548.thm_3_13_disproof`, with joint witness `Papers.arxiv_2010_05548.witness_thm_3_13_disproof_stdSphere3ProdR2` (`ParallelTensors.lean`).
   2. **Proof Eq. `(3.6)` sign typo** (`main.tex:330-332`): Eq. `(3.6)` writes `H(Z, X) = η^k(Z) H(X, ξ_k) + η^k(X) H(Z, ξ_k)`, whereas skew-symmetry `H(Z, ξ_k) = -H(ξ_k, Z)` gives `H(Z, X) = η^k(Z) H(X, ξ_k) - η^k(X) H(Z, ξ_k)`. (And on the right-hand side of Eqs. `(3.6)` and `(3.7)`, the index `k` is not summed over `1, ..., s`, which breaks down when `s ≥ 2` and `F_{rk} = 0` for `k ≥ 1`.)
-- **Valid `s = 1` case**: When `s = 1` and `F 0 0 ≠ 0`, every parallel skew-symmetric `(0, 2)`-tensor vanishes (`Papers.arxiv_2010_05548.thm_3_13_rank_one_pointwise`, `thm_3_13_rank_one_true`), witnessed non-vacuously on `S⁵` (`witness_thm_3_13_rank_one_stdSphere5`).
+- **Valid `s = 1` case**: When `s = 1` and `F 0 0 ≠ 0`, every parallel skew-symmetric `(0, 2)`-tensor vanishes (`Papers.arxiv_2010_05548.thm_3_13_rank_one_pointwise`, `Papers.arxiv_2010_05548.thm_3_13_rank_one_true`), witnessed non-vacuously on `S⁵` (`Papers.arxiv_2010_05548.witness_thm_3_13_rank_one_stdSphere5`).
 
 ---
 
@@ -93,4 +88,4 @@ This document records compiled mathematical discrepancies found in Punam Gupta a
 - **Refutation**: Whenever `F_{kk}(φ x) ≠ 0` and `∇_v ξ_k = -φ v` at `φ x`, any tangential hypersurface `φ : M → N` satisfying Eq. `(4.1)` (`IsSemiParallelHypersurface`) leads to a contradiction (`Papers.arxiv_2010_05548.not_isSemiParallelHypersurface_of_covDeriv_xi`). In particular:
   - On the `S`-space form `(S⁵, stdSphereFPK 2)` (`s = 1, F₁ = 1, F₂ = 0, F 0 0 = 1`), no nonempty smooth tangential hypersurface is semi-parallel (`Papers.arxiv_2010_05548.sphere5_not_exists_semiParallel_tangential_hypersurface`).
   - On `(S⁵ × ℝ, stdSphere5ProdRFPK)` (`s = 2, F₁ = 1, F₂ = 0, F 0 0 = 1`), no nonempty smooth tangential hypersurface is semi-parallel (`Papers.arxiv_2010_05548.sphere5ProdR_not_exists_semiParallel_tangential_hypersurface`).
-  - Both ambient spaces do admit smooth nonempty tangential hypersurfaces (`exists_tangentialHypersurface_sphere5` and `exists_tangentialHypersurface_sphere5ProdR` via the Clifford torus `S¹(1/√2) × S³(1/√2)`), so the hypotheses are non-vacuous. (Note that under the standard intrinsic definition `R^G . h = 0` using the hypersurface curvature `R^G` rather than the ambient `R̃` in Eq. `(4.1)`, the Clifford torus is in fact intrinsically parallel and hence semi-parallel.)
+  - Both ambient spaces do admit smooth nonempty tangential hypersurfaces (`Papers.arxiv_2010_05548.exists_tangentialHypersurface_sphere5` and `Papers.arxiv_2010_05548.exists_tangentialHypersurface_sphere5ProdR` via the Clifford torus `S¹(1/√2) × S³(1/√2) ↪ S⁵` and `(S¹(1/√2) × S³(1/√2)) × ℝ ↪ S⁵ × ℝ`), so the hypotheses are non-vacuous. (Note that under the standard intrinsic definition `R^G . h = 0` using the hypersurface curvature `R^G` rather than the ambient `R̃` in Eq. `(4.1)`, the Clifford torus is in fact intrinsically parallel and hence semi-parallel.)

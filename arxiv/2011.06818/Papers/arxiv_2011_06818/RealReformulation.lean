@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Davod Khojasteh Salkuyeh, "A new iterative
-   method for solving a class of two-by-two block complex linear systems", arXiv:2011.06818v2,
+   method for solving a class of two-by-two block complex linear systems", arXiv:2011.06818v3,
    https://arxiv.org/abs/2011.06818. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import TauCeti.LinearAlgebra.Eigenspace.Matrix
 Formalization of the real 2x2-block saddle-point reformulation, the PRESB preconditioner and its
 `[1 / 2, 1]` spectral inclusion, the equivalent 4x4 real block reformulation, and the Galerkin
 finite element specializations and concrete witness from
-`ASSS-Rev.tex` (`arXiv:2011.06818v2`), proved under standard Lean axioms.
+`ASSS-Rev.tex` (`arXiv:2011.06818v3`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -41,7 +41,7 @@ finite element specializations and concrete witness from
 
 ## Source correspondence
 
-- `ASSS-Rev.tex` (`arXiv:2011.06818v2`), Section 1 (Eqs. (6)–(8)) and Section 2 (Eq. (9)).
+- `ASSS-Rev.tex` (`arXiv:2011.06818v3`), Section 1 (Eqs. (6)–(8)) and Section 2 (Eq. (9)).
 -/
 
 @[expose] public section

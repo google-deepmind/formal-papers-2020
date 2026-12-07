@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ram S. Dubey, Giorgio Laguzzi, "Equitable
-   preference relations on infinite utility streams", arXiv:2012.06481 (v1),
+   preference relations on infinite utility streams", arXiv:2012.06481 (v2),
    https://arxiv.org/abs/2012.06481. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Positivity
 # Prefix-Lexicographic Social Welfare Relations and Orders on Well-Ordered Domains
 
 Formalization of Lemma 2 of Ram S. Dubey and Giorgio Laguzzi, *"Equitable
-preference relations on infinite utility streams"* (`arXiv:2012.06481v1`), constructing social
+preference relations on infinite utility streams"* (`arXiv:2012.06481v2`), constructing social
 welfare relations and ultrafilter social welfare orders satisfying Generalized Equity, Finite
 Anonymity, and Monotonicity on well-ordered utility domains.
 
@@ -38,7 +38,7 @@ Anonymity, and Monotonicity on well-ordered utility domains.
 
 ## Source correspondence
 
-- `GSE-2021-02-02-2021.tex` (`arXiv:2012.06481v1`):
+- `GSE-2021-02-02-2021.tex` (`arXiv:2012.06481v2`):
   - Section 4.3 (lines 888–891) & Appendix (lines 1073–1122): Lemma 2.
 
 ## Formalization notes

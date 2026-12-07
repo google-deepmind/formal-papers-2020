@@ -22,7 +22,7 @@ sources:
     url: "https://arxiv.org/abs/2005.08544"
     source_category: "arxiv"
     arxiv: "2005.08544"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     doi: "10.1016/j.geomphys.2020.104075"
 
 related_formalizations:

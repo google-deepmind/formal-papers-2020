@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Anqi Dong, Amirhossein Taghvaei, Tryphon T.
-   Georgiou, "Lasso formulation of the shortest path problem", arXiv:2005.09152v1 (2020-05-18),
+   Georgiou, "Lasso formulation of the shortest path problem", arXiv:2005.09152v2 (2020-05-18),
    https://arxiv.org/abs/2005.09152. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -28,7 +28,7 @@ import Mathlib.Tactic.Ring
 This module establishes the linear programming relaxation of the shortest path problem, its exact
 integrality under unique shortest paths, the first-order KKT characterization of Lasso minimizers,
 and the equicorrelation uniqueness criterion (Tibshirani 2013, Lemma 2) used in Dong, Taghvaei,
-and Georgiou (*Lasso formulation of the shortest path problem*, `arXiv:2005.09152v1`, Sections
+and Georgiou (*Lasso formulation of the shortest path problem*, `arXiv:2005.09152v2`, Sections
 3.1, 3.3, 4.1, and Appendix C), proved completely under standard Lean axioms.
 
 ## Main declarations

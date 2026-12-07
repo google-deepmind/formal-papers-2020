@@ -23,7 +23,7 @@ import Mathlib.Probability.Distributions.Gaussian.Fernique
 
 This module develops the shared measure-theoretic, affine-translation, density, and Gaussian
 benchmark carriers for the formalization of Nils Müller and Tobias Glasmachers, *Non-local
-Optimization: Imposing Structure on Optimization Problems by Relaxation* (`arXiv:2011.06064v1`),
+Optimization: Imposing Structure on Optimization Problems by Relaxation* (`arXiv:2011.06064v3`),
 under standard Lean axioms.
 
 ## Main declarations
@@ -47,11 +47,11 @@ under standard Lean axioms.
 
 ## Source correspondence
 
-* Section 2, Example 2.1 (`\label{ex:Rastrigin}`): `rastrigin`, `rastrigin_zero`,
+* Section 2, Example 2.1 (`writing/theory.tex`, lines 12–98): `rastrigin`, `rastrigin_zero`,
   `rastrigin_zero_le`, `rastrigin_zero_lt_of_ne_zero`, `contDiff_rastrigin`, `isotropicGaussian`,
   `isotropicGaussian_eq_scaledTranslatedMeasure`,
   `isStochasticRelaxation_isotropicGaussian_rastrigin`.
-* Section 2, Definition 2.1 (`\label{def:relProb}`): `IsStochasticRelaxation`,
+* Section 2, Definition 2.1 (`writing/theory.tex`, lines 104–126): `IsStochasticRelaxation`,
   `stochasticRelaxation`, and algebraic/order API lemmas.
 * Section 4 (`writing/theory.tex`, lines 343–346, 428) and Section 5 (`writing/theory.tex`,
   lines 575–584): `IsTranslationFamily`, `translatedMeasure`, `scaledTranslatedMeasure`, and

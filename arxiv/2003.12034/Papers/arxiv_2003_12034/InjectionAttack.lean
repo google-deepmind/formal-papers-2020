@@ -46,9 +46,10 @@ secret key generation (W-SKG) and randomized QPSK pilot probing.
 - `Papers.arxiv_2003_12034.qpskSymbol`, `Papers.arxiv_2003_12034.qpskLaw`: discrete uniform
   QPSK pilot constellation $\{\pm r \pm j r\}$ ($r = \sqrt{P/2}$) and its moments
   $\mathbb{E}[X] = 0$, $\mathbb{E}[\|X\|^2] = P$.
-- `Papers.arxiv_2003_12034.lemma1_sharedRandomness_cnLaw`: Lemma 1 (`main.tex:175-193`),
-  proving that the post-multiplied shared randomness $X Y H$ follows $\mathcal{CN}(0, P^2 \sigma^2)$
-  when $X, Y$ are independent uniform QPSK pilots and $H \sim \mathcal{CN}(0, \sigma^2)$.
+- `Papers.arxiv_2003_12034.lemma1_sharedRandomness_cnLaw`: Lemma 1 (`main.tex:175-193`,
+  unlabeled in `main.tex`), proving that the post-multiplied shared randomness $X Y H$ follows
+  $\mathcal{CN}(0, P^2 \sigma^2)$ when $X, Y$ are independent uniform QPSK pilots and
+  $H \sim \mathcal{CN}(0, \sigma^2)$.
 - `Papers.arxiv_2003_12034.qpsk_mul_injected_joint_ne_prod`,
   `Papers.arxiv_2003_12034.qpsk_mul_injected_not_indep`,
   `Papers.arxiv_2003_12034.localObsAlice_not_indep_injected`,
@@ -68,12 +69,12 @@ lines 109–199):
   `injectedSignal`, `injectionPrecoding_eq_iff`.
 - Eq. (2) (`main.tex:144-147`): `precodingNormSq`, `injectionPrecoding_normSq_le_iff`,
   `canonicalInjectionPrecoder`, `errata_eq2_power_bound_violates_budget`.
-- Eqs. (3)–(4) (`main.tex:153-154`) & Eqs. (6)–(8) (`main.tex:166-173`):
-  `unrandomizedObsAlice`, `unrandomizedObsBob`, `randomizedObsAlice`,
-  `localObsAlice`, `localObsBob`, `localObsAlice_expand`, `localObsBob_expand`.
+- Eqs. (3)–(4) (`main.tex:153-154`) & Eqs. (6)–(8) (`main.tex:166-173`): `unrandomizedObsAlice`,
+  `unrandomizedObsBob`, `randomizedObsAlice`, `localObsAlice`, `localObsBob`,
+  `localObsAlice_expand`, `localObsBob_expand`.
 - QPSK pilot moments (`main.tex:164`): `qpskSymbol`, `qpskLaw`, `qpskSymbol_normSq`,
   `integral_qpskLaw`, `integral_normSq_qpskLaw`.
-- Lemma 1 (`main.tex:175-193`, proof Eqs. (9)–(12)): `qpsk_mul_cnLaw`,
+- Lemma 1 (`main.tex:175-193`, unlabeled in `main.tex`, proof Eqs. (9)–(12)): `qpsk_mul_cnLaw`,
   `lemma1_sharedRandomness_cnLaw`.
 - Marginal laws and Eq. (13) refutation (`main.tex:196-198`):
   `qpsk_mul_injected_cnLaw`, `qpsk_mul_noise_cnLaw`, `qpsk_mul_injected_joint_ne_prod`,
@@ -205,11 +206,12 @@ theorem errata_eq2_power_bound_violates_budget :
 
 /-! ### Unrandomized and Randomized Observations (Eqs. (3)–(4), (6)–(8)) -/
 
-/-- Alice's unrandomized observation $Z_A = X H + W + N_A$ (Eq. (3)). -/
+/-- Alice's unrandomized observation $Z_A = X H + W + N_A$
+(Eq. (3), label: `eq:Za`, `main.tex:153`). -/
 @[expose] def unrandomizedObsAlice (x h w nA : ℂ) : ℂ :=
   x * h + w + nA
 
-/-- Bob's observation $Z_B = X H + W + N_B$ (Eq. (4)). -/
+/-- Bob's observation $Z_B = X H + W + N_B$ (Eq. (4), label: `eq:Zb`, `main.tex:154`). -/
 @[expose] def unrandomizedObsBob (x h w nB : ℂ) : ℂ :=
   x * h + w + nB
 
@@ -416,10 +418,10 @@ theorem qpsk_mul_cnLaw {P v : ℝ} (hP : 0 ≤ P) (hv : 0 ≤ v) :
   rw [mul_comm ((4 : ℕ) : ℝ≥0∞), mul_assoc, Nat.cast_ofNat,
     ENNReal.inv_mul_cancel (by norm_num) (by norm_num), mul_one]
 
-/-- **Lemma 1 (`main.tex:175-193`)**: when Alice's and Bob's pilots $X, Y$ are independent uniform
-QPSK symbols with power $P \ge 0$ and the channel realization is $H \sim \mathcal{CN}(0, \sigma^2)$
-($\sigma^2 \ge 0$), the post-multiplied source of shared randomness satisfies
-$X Y H \sim \mathcal{CN}(0, P^2 \sigma^2)$. -/
+/-- **Lemma 1 (`main.tex:175-193`, Section II, unlabeled in `main.tex`)**: when Alice's and
+Bob's pilots $X, Y$ are independent uniform QPSK symbols with power $P \ge 0$ and the channel
+realization is $H \sim \mathcal{CN}(0, \sigma^2)$ ($\sigma^2 \ge 0$), the post-multiplied source
+of shared randomness satisfies $X Y H \sim \mathcal{CN}(0, P^2 \sigma^2)$. -/
 theorem lemma1_sharedRandomness_cnLaw {P σSq : ℝ} (hP : 0 ≤ P) (hσ : 0 ≤ σSq) :
     (((qpskLaw P).prod (qpskLaw P)).prod (cnLaw σSq)).map
         (fun q : (ℂ × ℂ) × ℂ ↦ q.1.1 * q.1.2 * q.2) =

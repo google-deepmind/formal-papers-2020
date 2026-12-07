@@ -236,8 +236,7 @@ theorem isBalancedAt_def (T : CyclicTable) (h : TableLeg → AddCircle (2 * Real
       Coplanar ℝ
         ({lift3D (T.footPos .A θ) (h .A θ), lift3D (T.footPos .B θ) (h .B θ),
           lift3D (T.footPos .C θ) (h .C θ), lift3D (T.footPos .D θ) (h .D θ)} :
-          Set (EuclideanSpace ℝ (Fin 3))) := by
-  ext θ; rw [IsBalancedAt]
+          Set (EuclideanSpace ℝ (Fin 3))) := by rfl
 
 /-- Logical characterization of `IsBalancedAt`. -/
 @[simp]
@@ -247,8 +246,7 @@ theorem isBalancedAt_iff (T : CyclicTable) (h : TableLeg → AddCircle (2 * Real
       Coplanar ℝ
         ({lift3D (T.footPos .A θ) (h .A θ), lift3D (T.footPos .B θ) (h .B θ),
           lift3D (T.footPos .C θ) (h .C θ), lift3D (T.footPos .D θ) (h .D θ)} :
-          Set (EuclideanSpace ℝ (Fin 3))) :=
-  Iff.rfl
+          Set (EuclideanSpace ℝ (Fin 3))) := by rfl
 
 /-- A cyclic table `T` with leg touchdown heights `h` wobbles at rotation angle `θ` when its four
 lifted foot positions are not coplanar in `ℝ³` (`§2.2`). -/
@@ -258,15 +256,13 @@ def WobblesAt (T : CyclicTable) (h : TableLeg → AddCircle (2 * Real.pi) → �
 
 /-- Unapplied unfolding lemma for `WobblesAt`. -/
 theorem wobblesAt_def (T : CyclicTable) (h : TableLeg → AddCircle (2 * Real.pi) → ℝ) :
-    WobblesAt T h = fun θ ↦ ¬ IsBalancedAt T h θ := by
-  ext θ; rw [WobblesAt]
+    WobblesAt T h = fun θ ↦ ¬ IsBalancedAt T h θ := by rfl
 
 /-- Logical characterization of `WobblesAt`. -/
 @[simp]
 theorem wobblesAt_iff (T : CyclicTable) (h : TableLeg → AddCircle (2 * Real.pi) → ℝ)
     (θ : AddCircle (2 * Real.pi)) :
-    WobblesAt T h θ ↔ ¬ IsBalancedAt T h θ :=
-  Iff.rfl
+    WobblesAt T h θ ↔ ¬ IsBalancedAt T h θ := by rfl
 
 /-- At any rotation angle `θ`, the table `T` is balanced if and only if the two diagonal
 intersection heights `diagHeightBD d h θ` and `diagHeightAC d h θ` agree (`§2.2`). -/
@@ -277,9 +273,9 @@ theorem isBalancedAt_iff_diagHeight_eq {T : CyclicTable} (hinj : Function.Inject
   rw [isBalancedAt_iff, d.coplanar_lifted_feet_at_iff hinj θ, diagHeightAC_apply,
     diagHeightBD_apply, eq_comm]
 
-/-- **Touchdown Lemma** (Lemma 2.1, `§2.2`, `wobbly28.tex`, lines 287–292): if the table wobbles
-at rotation angle `θ`, then the diagonal intersection heights `h_{BD}(θ)` and `h_{AC}(θ)` are
-distinct. -/
+/-- **Touchdown Lemma** (Lemma 2.1, `§2.2`, `wobbly28.tex`, lines 287–292): if
+the table wobbles at rotation angle `θ`, then the diagonal intersection heights `h_{BD}(θ)` and
+`h_{AC}(θ)` are distinct. -/
 theorem wobblesAt_imp_diagHeight_ne {T : CyclicTable} (hinj : Function.Injective T.initAngle)
     (d : DiagonalIntersection T) (h : TableLeg → AddCircle (2 * Real.pi) → ℝ)
     (θ : AddCircle (2 * Real.pi)) (hwob : WobblesAt T h θ) :
@@ -416,10 +412,10 @@ private lemma integral_diagHeight_diff_eq_zero {T : CyclicTable}
     (continuous_diagHeightAC d hcont |>.integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)), hint_BD, hint_AC, sub_self]
 
-/-- **Table-Turning Theorem** (Theorem 2.2, `§2.3`, `wobbly28.tex`, lines 313–367): if the leg
-touchdown height functions `h_E` are continuous and satisfy rotational translation equivariance
-`h_E(θ) = h_A(θ + θ_E)`, then there exists a rotation angle `θ : ℝ / 2πℤ` at which the table does
-not wobble (`¬ WobblesAt T h θ` and `diagHeightBD d h θ = diagHeightAC d h θ`). -/
+/-- **Table-Turning Theorem** (Theorem 2.2, `§2.3`, `wobbly28.tex`, lines 313–367):
+if the leg touchdown height functions `h_E` are continuous and satisfy rotational translation
+equivariance `h_E(θ) = h_A(θ + θ_E)`, then there exists a rotation angle `θ : ℝ / 2πℤ` at which
+the table does not wobble (`¬ WobblesAt T h θ` and `diagHeightBD d h θ = diagHeightAC d h θ`). -/
 theorem exists_not_wobblesAt_of_continuous {T : CyclicTable}
     (hinj : Function.Injective T.initAngle) (d : DiagonalIntersection T)
     (h : TableLeg → AddCircle (2 * Real.pi) → ℝ)
@@ -492,15 +488,13 @@ def IsIdealisedBalanced (T : CyclicTable) (f : EuclideanSpace ℝ (Fin 2) → �
 
 /-- Unapplied unfolding lemma for `IsIdealisedBalanced`. -/
 theorem isIdealisedBalanced_def (T : CyclicTable) (f : EuclideanSpace ℝ (Fin 2) → ℝ) :
-    IsIdealisedBalanced T f = fun θ ↦ IsBalancedAt T (fun E φ ↦ f (T.footPos E φ)) θ := by
-  ext θ; rw [IsIdealisedBalanced]
+    IsIdealisedBalanced T f = fun θ ↦ IsBalancedAt T (fun E φ ↦ f (T.footPos E φ)) θ := by rfl
 
 /-- Logical characterization of `IsIdealisedBalanced`. -/
 @[simp]
 theorem isIdealisedBalanced_iff (T : CyclicTable) (f : EuclideanSpace ℝ (Fin 2) → ℝ)
     (θ : AddCircle (2 * Real.pi)) :
-    IsIdealisedBalanced T f θ ↔ IsBalancedAt T (fun E φ ↦ f (T.footPos E φ)) θ :=
-  Iff.rfl
+    IsIdealisedBalanced T f θ ↔ IsBalancedAt T (fun E φ ↦ f (T.footPos E φ)) θ := by rfl
 
 private theorem continuous_unitCirclePoint : Continuous unitCirclePoint := by
   have : Fact (0 < 2 * Real.pi) := ⟨by positivity⟩
@@ -531,10 +525,10 @@ private theorem continuous_footPos (T : CyclicTable) (E : TableLeg) :
   rw [heq]
   exact continuous_const.add hsmul
 
-/-- **Idealised Vertical-Drop Balancing** (Theorem 2.2 and Remark 2.3(b), `wobbly28.tex`, lines
-313–375): for any cyclic table `T` with injective leg angles, interior diagonal intersection `d`,
-and continuous terrain `f : ℝ² → ℝ`, there exists a rotation angle `θ` at which the vertically
-lifted terrain contact points are coplanar. -/
+/-- **Idealised Vertical-Drop Balancing** (Theorem 2.2 and Remark 2.3(b),
+`wobbly28.tex`, lines 313–375): for any cyclic table `T` with injective leg angles, interior
+diagonal intersection `d`, and continuous terrain `f : ℝ² → ℝ`, there exists a rotation angle `θ`
+at which the vertically lifted terrain contact points are coplanar. -/
 theorem exists_idealisedBalanced_of_continuous {T : CyclicTable}
     (hinj : Function.Injective T.initAngle) (d : DiagonalIntersection T)
     {f : EuclideanSpace ℝ (Fin 2) → ℝ} (hf : Continuous f) :

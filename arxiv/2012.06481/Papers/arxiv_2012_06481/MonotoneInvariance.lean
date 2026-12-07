@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ram S. Dubey, Giorgio Laguzzi, "Equitable
-   preference relations on infinite utility streams", arXiv:2012.06481 (v1),
+   preference relations on infinite utility streams", arXiv:2012.06481 (v2),
    https://arxiv.org/abs/2012.06481. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Tactic.NormNum
 # Monotone Invariance and General Finite-Domain Representations
 
 Formalization of Lemma 1 (`\label{L1}`) of Ram S. Dubey and Giorgio Laguzzi, *"Equitable
-preference relations on infinite utility streams"* (`arXiv:2012.06481v1`), together with general
+preference relations on infinite utility streams"* (`arXiv:2012.06481v2`), together with general
 existence theorems for social welfare functions on arbitrary finite utility domains of cardinality
 at most 5 or 7 and sharp counterexamples to weak-monotone invariance and GPD invariance.
 
@@ -48,13 +48,13 @@ at most 5 or 7 and sharp counterexamples to weak-monotone invariance and GPD inv
 
 ## Source correspondence
 
-- `GSE-2021-02-02-2021.tex` (`arXiv:2012.06481v1`):
+- `GSE-2021-02-02-2021.tex` (`arXiv:2012.06481v2`):
   - Section 4 (lines 709–721) & Appendix (lines 1005–1067): Lemma `\label{L1}` and affine
     invariance for `GPD`, `IPD`, `WPD`.
 
 ## Formalization notes
 
-- **Lemma `\label{L1}` (`arXiv:2012.06481v1`, lines 714–721)**: stated for a "monotone (increasing
+- **Lemma `\label{L1}` (`arXiv:2012.06481v2`, lines 714–721)**: stated for a "monotone (increasing
   or decreasing)" function `f : I → Y`, whereas the proof uses strict inequality preservation. Under
   literal weak monotonicity (`Monotone f ∨ Antitone f`), constant maps from `ℤ` to `{0}` violate
   the conclusion (`lemma1_counterexample_weak_mono`). Requiring `StrictMono f ∨ StrictAnti f`

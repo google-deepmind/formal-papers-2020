@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Punam Gupta, Sanjay Kumar Singh, "Second
    Order parallel tensor on generalized f.pk-space form and hypersurfaces of generalized
-   f.pk-space form", arXiv:2010.05548 (v1), https://arxiv.org/abs/2010.05548. Original paper
+   f.pk-space form", arXiv:2010.05548 (v2), https://arxiv.org/abs/2010.05548. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -31,11 +31,11 @@ import TauCeti.Geometry.Manifold.VectorField.Prod
 import TauCeti.Geometry.Sphere.Connected
 
 /-!
-# Second-Order Parallel Tensors on Generalized `f.pk`-Space Forms (`arXiv:2010.05548v1`)
+# Second-Order Parallel Tensors on Generalized `f.pk`-Space Forms (`arXiv:2010.05548v2`)
 
 Formalizes Section 3 (`Theorem 3.4`, `Remarks 3.5-3.7`, `Corollary 3.11`, repaired
 `Corollary 3.12`, and `Theorem 3.13` — rank-`1` vanishing and disproof on `S³ × ℝ²`)
-of Gupta & Singh (`arXiv:2010.05548v1`, `main.tex:221-344`) under standard Lean axioms.
+of Gupta & Singh (`arXiv:2010.05548v2`, `main.tex:221-344`) under standard Lean axioms.
 See `README.md#formalization-notes` for source discrepancies.
 -/
 

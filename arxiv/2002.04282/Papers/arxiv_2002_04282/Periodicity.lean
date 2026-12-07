@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alexis Bès, Christian Choffrut, "Theories
-   of real addition with and without a predicate for integers", arXiv:2002.04282 (v1),
+   of real addition with and without a predicate for integers", arXiv:2002.04282 (v4),
    https://arxiv.org/abs/2002.04282, DOI: https://doi.org/10.23638/LMCS-17(2:18)2021. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -23,7 +23,7 @@ subgroups of $\mathbb{R}$, rational periodic tilings $p\mathbb{Z} + B$, transfer
 periodicity along periodic tails, discreteness and rationality of periods of nontrivial rational
 tilings, and characterization of integer multiples of a minimal ultimate period for Alexis Bès and
 Christian Choffrut, *"Theories of real addition with and without a predicate for integers"*
-(`arXiv:2002.04282v1`), under standard Lean axioms.
+(`arXiv:2002.04282v4`), under standard Lean axioms.
 
 ## Main declarations
 

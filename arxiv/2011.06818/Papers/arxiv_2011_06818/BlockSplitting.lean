@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Davod Khojasteh Salkuyeh, "A new iterative
-   method for solving a class of two-by-two block complex linear systems", arXiv:2011.06818v2,
+   method for solving a class of two-by-two block complex linear systems", arXiv:2011.06818v3,
    https://arxiv.org/abs/2011.06818. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import TauCeti.LinearAlgebra.Matrix.PosDef.Kronecker
 Formalization of the 4-by-4 Kronecker block transformation, alternating-splitting system
 reformulations, and two-half-step ASSS iteration operator from Section 2 of Davod Khojasteh
 Salkuyeh, *"A new iterative method for solving a class of two-by-two block complex linear
-systems"* (`arXiv:2011.06818v2`, Calcolo 2021), proved under standard Lean axioms:
+systems"* (`arXiv:2011.06818v3`, Calcolo 2021), proved under standard Lean axioms:
 
 1. **4-by-4 equivalent real system and Kronecker structure**: constructs the scalar parameter
    `etaParam`, the `4 × 4` structural matrices `scalarG1`, `scalarG2`, `scalarG`, and their
@@ -59,7 +59,7 @@ systems"* (`arXiv:2011.06818v2`, Calcolo 2021), proved under standard Lean axiom
 
 ## Source correspondence
 
-- `ASSS-Rev.tex` (`arXiv:2011.06818v2`), Section 2:
+- `ASSS-Rev.tex` (`arXiv:2011.06818v3`), Section 2:
   - Eqs. (9)–(10): `asssRealMatrix`, `matG1`, `matG2`, `matM`, `matKHat`,
     `etaParam`, `matG1_mul_matM_add_matG2_mul_matKHat`.
   - Lemma 1 (`ASSS-Rev.tex:374-399`): `isUnit_matG1`, `inv_matG1`, `inv_matG1_mul_matG2`,

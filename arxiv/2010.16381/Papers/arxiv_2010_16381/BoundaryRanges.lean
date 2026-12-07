@@ -49,15 +49,15 @@ singular energy model of Macq, Reberol, Henrotte, Beaufort, Chemin, Remacle, and
 
 ## Formalization Notes
 
-1. Section 3.2 (, `arXiv:2010.16381`) prints interior energy
+1. Section 3.2 (`arXiv:2010.16381`) prints interior energy
    $(1/(2\pi))\sum_j (2\pi|l_j|)^2$, missing the factor $1/2$ relative to Appendix Section 5.1;
    under that printed formula, $\alpha = 9\pi/10$, $\chi = 1$, $k = 1/4$, $l = [1/4, 1/4, 1/4]$
    is globally optimal with $\sum k_i < \chi$ yet violates Theorem 3.2.2
    (`erratum_section32_interior_factor_two`).
-2. Section 3.2 (, after Theorem 3.2.3, `arXiv:2010.16381`) states that
+2. Section 3.2 (after Theorem 3.2.3, `arXiv:2010.16381`) states that
    $3\pi/4$ belongs to $[2\pi/9, 2\pi/3]$, whereas $3\pi/4 \in (2\pi/3, 10\pi/9)$
    (`erratum_excess_three_pi_div_four_not_mem`).
-3. Appendix Section 5.1.2 (, `arXiv:2010.16381`) reverses $\ge$ to $\le$,
+3. Appendix Section 5.1.2 (`arXiv:2010.16381`) reverses $\ge$ to $\le$,
    yielding the unsatisfiable pair $1/8 \le \pm(1/2 + (\alpha_f/(2\pi))(1/8 - 1) - k_f)$, both
    branches failing on $\alpha = \pi/3$, $k = 1/4$ (`erratum_demo_rare_reversed_inequality`).
 -/

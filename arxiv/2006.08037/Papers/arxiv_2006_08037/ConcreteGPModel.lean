@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: S. Ashwin Renganathan, Jeffrey Larson,
    Stefan Wild, "Recursive Two-Step Lookahead Expected Payoff for Time-Dependent Bayesian
-   Optimization", arXiv:2006.08037 (v1), https://arxiv.org/abs/2006.08037. Original paper
+   Optimization", arXiv:2006.08037 (v2), https://arxiv.org/abs/2006.08037. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -40,7 +40,7 @@ import TauCeti.Probability.Distributions.Gaussian.Moments
 This module constructs a concrete non-degenerate two-observation spatiotemporal Gaussian process
 instantiation verifying joint intended-domain non-vacuity of the main theorems across the
 `arxiv-2006.08037` formalization for Renganathan, Larson, and Wild (*Recursive Two-Step Lookahead
-Expected Payoff for Time-Dependent Bayesian Optimization*, `arXiv:2006.08037v1`,
+Expected Payoff for Time-Dependent Bayesian Optimization*, `arXiv:2006.08037v2`,
 `neurips_2020.tex`):
 
 * Spatial kernel $k_{\mathbf{x}}(x, x') = 1 + x x'$, time-forgetting kernel

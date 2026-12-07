@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mingwang Zhao, "Analytical Expression and
-   Deconstruction of the Volume of the Controllability Ellipsoid", arXiv:2004.05528 (v1),
+   Deconstruction of the Volume of the Controllability Ellipsoid", arXiv:2004.05528 (v2),
    https://arxiv.org/abs/2004.05528. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Module
 /-!
 # Complex-Eigenvalue Volume Formula, Counterexample, and Repaired Theorem 3
 
-This module formalizes Section 4 (Theorem 3, Eqs. (27)–(32)) of `arXiv:2004.05528v1`
+This module formalizes Section 4 (Theorem 3, Eqs. (27)–(32)) of `arXiv:2004.05528v2`
 (`paper02v2.tex`), including both the exact Hermitian repair of Theorem 3 and an explicit
 compiling counterexample showing why the literal un-conjugated formula Eq. (27) fails for
 non-real eigenvalues:
@@ -69,7 +69,7 @@ non-real eigenvalues:
 
 ## Source correspondence
 
-* `paper02v2.tex` (`arXiv:2004.05528v1`):
+* `paper02v2.tex` (`arXiv:2004.05528v2`):
   - Theorem 3, Eqs. (27)–(28) -> `theorem3_complex_det_infiniteControllabilityGramian`,
     `theorem3_real_system_complex_eigenvalues`, `complex_eigenvalue_formula_counterexample`
   - Eqs. (29)–(30) -> `complexEllipsoidShapeFactor`, `complexDirectionalSizeFactor`

@@ -24,7 +24,7 @@ import Mathlib.Probability.ProbabilityMassFunction.Integrals
 This module formalizes the two-rate status update system model, continuous-time Age of Information
 (AoI) evolution, and controlled MDP trajectory probability space for Guidan Yao, Ahmed M. Bedewy,
 and Ness B. Shroff, *"Battle between Rate and Error in Minimizing Age of Information"*
-(`arXiv:2012.09351v1`).
+(`arXiv:2012.09351v2`).
 
 ## Main declarations
 

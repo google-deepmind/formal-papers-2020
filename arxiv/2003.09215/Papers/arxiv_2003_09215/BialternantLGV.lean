@@ -1,8 +1,8 @@
 module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Rui Xiong, "Schur Polynomials through Lindström Gessel Viennot Lemma", arXiv:2003.09215 (v1),
-https://arxiv.org/abs/2003.09215v1. Original paper copyright (c) 2020 Rui Xiong, licensed under
+Rui Xiong, "Schur Polynomials through Lindström Gessel Viennot Lemma", arXiv:2003.09215 (v2),
+https://arxiv.org/abs/2003.09215v2. Original paper copyright (c) 2020 Rui Xiong, licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
 and proofs translated and formalized in Lean 4; no endorsement by the original author is
@@ -16,7 +16,7 @@ public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Bialternant
 # Jacobi Bialternant Formula via LGV (`arXiv:2003.09215`)
 
 Formalization of Section 3 Theorem 6 (`SchurPolynomialsThroughLGVLemma.tex:175–219`) of Rui Xiong,
-*Schur Polynomials through Lindström Gessel Viennot Lemma* (`arXiv:2003.09215v1`,
+*Schur Polynomials through Lindström Gessel Viennot Lemma* (`arXiv:2003.09215v2`,
 `SchurPolynomialsThroughLGVLemma.tex`), proving Jacobi's bialternant formula
 `S_λ = det(x_i^{λ_j + n - j}) / det(x_i^{n - j})`
 by combining Steps 1, 2, and 3 via the antidiagonal cut formula and the LGV lemma.

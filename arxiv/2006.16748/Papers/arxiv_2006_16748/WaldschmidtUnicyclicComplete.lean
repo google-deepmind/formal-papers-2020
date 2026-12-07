@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mousumi Mandal, Dipak Kumar Pradhan,
-   "Symbolic powers in weighted oriented graphs", arXiv:2006.16748v1,
+   "Symbolic powers in weighted oriented graphs", arXiv:2006.16748v2,
    https://arxiv.org/abs/2006.16748. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Abel
 
 This module formalizes the bipartite, unicyclic, and complete-graph symbolic power decompositions,
 initial degrees $\alpha(I(D)^{(s)})$, and Waldschmidt constants $\widehat{\alpha}(I(D))$ from
-Section 3 of `main.tex` (`arXiv:2006.16748v1`) under standard Lean
+Section 3 of `main.tex` (`arXiv:2006.16748v2`) under standard Lean
 axioms, when all nontrivial-weight vertices $V^+ = \{x \mid w(x) \neq 1\}$ are sinks of $D$:
 
 1. **Bipartite graphs**: $I(D)^{(k)} = I(D)^k$ for all $k \in \mathbb{N}$.
@@ -59,11 +59,11 @@ axioms, when all nontrivial-weight vertices $V^+ = \{x \mid w(x) \neq 1\}$ are s
 ## Source correspondence
 
 Corresponds to Section 3 (lines 380–466) of `main.tex`
-(`arXiv:2006.16748v1`): lines 381–390 (bipartite corollary), `\label{uni-sym}` (lines 393–420), and
-`\label{com-sym}` (lines 422–466).
+(`arXiv:2006.16748v2`): **Corollary 3.8** (`main.tex:381-390`), **Proposition 3.9**
+(`main.tex:393-420`), and **Proposition 3.10** (`main.tex:422-466`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_2006_16748
 
@@ -78,7 +78,7 @@ noncomputable def weightedCycleExponent {V : Type*} (w : V → ℕ) {m : ℕ}
 
 /-- Definitional unfolding of `weightedCycleExponent`. -/
 lemma weightedCycleExponent_def {V : Type*} (w : V → ℕ) {m : ℕ} (c : Fin m ↪ V) :
-    weightedCycleExponent w c = ∑ i : Fin m, Finsupp.single (c i) (w (c i)) := rfl
+    weightedCycleExponent w c = ∑ i : Fin m, Finsupp.single (c i) (w (c i)) := by rfl
 
 /-- Total degree of `weightedCycleExponent w c` equals `∑ i : Fin m, w (c i)`. -/
 @[simp, grind =]
@@ -95,7 +95,7 @@ noncomputable def weightedCycleMonomial (R : Type*) [CommSemiring R] {V : Type*}
 /-- Definitional unfolding of `weightedCycleMonomial`. -/
 lemma weightedCycleMonomial_def (R : Type*) [CommSemiring R] {V : Type*} (w : V → ℕ) {m : ℕ}
     (c : Fin m ↪ V) :
-    weightedCycleMonomial R w c = ∏ i : Fin m, MvPolynomial.X (c i) ^ w (c i) := rfl
+    weightedCycleMonomial R w c = ∏ i : Fin m, MvPolynomial.X (c i) ^ w (c i) := by rfl
 
 /-- `weightedCycleMonomial R w c` equals `monomial (weightedCycleExponent w c) 1`. -/
 theorem weightedCycleMonomial_eq_monomial (R : Type*) [CommSemiring R] {V : Type*} (w : V → ℕ)
@@ -425,9 +425,9 @@ end Helpers
 
 section Bipartite
 
-/-- If `D` is an orientation of a bipartite graph `G` with positive weights `1 ≤ w x` whose
-nontrivial-weight vertices are sinks of `D`, then `symbolicPower (weightedEdgeIdeal K D w) k =
-(weightedEdgeIdeal K D w) ^ k` for all `k : ℕ`. -/
+/-- **Corollary 3.8** (`main.tex:381-385`): if `D` is an orientation of a bipartite graph `G` with
+positive weights `1 ≤ w x` whose nontrivial-weight vertices are sinks of `D`, then
+`symbolicPower (weightedEdgeIdeal K D w) k = (weightedEdgeIdeal K D w) ^ k` for all `k : ℕ`. -/
 theorem symbolicPower_weightedEdgeIdeal_eq_pow_of_isBipartite {V K : Type*} [Field K] [Finite V]
     {D : Digraph V} {G : SimpleGraph V} (hDG : D.IsOrientationOf G) (hG : G.IsBipartite)
     {w : V → ℕ} (hw : ∀ x, 1 ≤ w x) (hsink : ∀ x ∈ nonTrivialVertices w, D.IsSink x) (k : ℕ) :
@@ -443,8 +443,9 @@ end Bipartite
 
 section UnicyclicOddCycle
 
-/-- For a weighted orientation `D` of a unicyclic graph `G` with odd cycle `C_{2n+1}` (`1 ≤ n`),
-positive weights `1 ≤ w x`, and sinks in `V^+`, $I(D)^{(k)} = I(D)^k$ for all $k \le n$. -/
+/-- **Proposition 3.9(1)** (`main.tex:393-408`): for a weighted orientation `D`
+of a unicyclic graph `G` with odd cycle `C_{2n+1}` (`1 ≤ n`), positive weights `1 ≤ w x`, and
+sinks in `V^+`, $I(D)^{(k)} = I(D)^k$ for all $k \le n$. -/
 theorem symbolicPower_weightedEdgeIdeal_eq_pow_of_unicyclic_le {V K : Type*} [Field K] [Finite V]
     {D : Digraph V} {G : SimpleGraph V} (hDG : D.IsOrientationOf G) {n : ℕ}
     {c : Fin (2 * n + 1) ↪ V} (hG : IsUnicyclicWithOddCycle G n c) {w : V → ℕ}
@@ -456,8 +457,9 @@ theorem symbolicPower_weightedEdgeIdeal_eq_pow_of_unicyclic_le {V K : Type*} [Fi
     ← map_weightSubstitutionAlgHom_edgeIdeal_pow K hDG hsink k,
     symbolicPower_edgeIdeal_eq_pow_of_unicyclic_le hG hk]
 
-/-- For a weighted orientation `D` of a unicyclic graph `G` with odd cycle `C_{2n+1}` (`1 ≤ n`),
-positive weights `1 ≤ w x`, and sinks in `V^+`, $I(D)^{(n + 1)} = I(D)^{n + 1} + (c_w)$. -/
+/-- **Proposition 3.9(1)** (`main.tex:393-408`): for a weighted orientation
+`D` of a unicyclic graph `G` with odd cycle `C_{2n+1}` (`1 ≤ n`), positive weights `1 ≤ w x`, and
+sinks in `V^+`, $I(D)^{(n + 1)} = I(D)^{n + 1} + (c_w)$. -/
 theorem symbolicPower_weightedEdgeIdeal_succ_of_unicyclic {V K : Type*} [Field K] [Finite V]
     {D : Digraph V} {G : SimpleGraph V} (hDG : D.IsOrientationOf G) {n : ℕ}
     {c : Fin (2 * n + 1) ↪ V} (hG : IsUnicyclicWithOddCycle G n c) {w : V → ℕ}
@@ -470,7 +472,8 @@ theorem symbolicPower_weightedEdgeIdeal_succ_of_unicyclic {V K : Type*} [Field K
     map_weightSubstitutionAlgHom_edgeIdeal_pow K hDG hsink (n + 1),
     map_weightSubstitutionAlgHom_span_prod_X]
 
-/-- **Symbolic power decomposition for weighted oriented unicyclic graphs with an odd cycle.** -/
+/-- **Proposition 3.9(2)** (`main.tex:393-408`): symbolic power decomposition
+for weighted oriented unicyclic graphs with an odd cycle. -/
 theorem symbolicPower_weightedEdgeIdeal_eq_iSup_of_unicyclic {V K : Type*} [Field K] [Finite V]
     {D : Digraph V} {G : SimpleGraph V} (hDG : D.IsOrientationOf G) {n : ℕ}
     {c : Fin (2 * n + 1) ↪ V} (hG : IsUnicyclicWithOddCycle G n c) {w : V → ℕ}
@@ -527,8 +530,9 @@ private lemma unicyclic_degree_lower_bound {V K : Type*} [Field K] [Finite V]
       (le_degree_of_mem_monomialUpperSet_span_weightedCycle w c t hα₂))).trans
     ((map_add Finsupp.degree α₁ α₂) ▸ finsupp_degree_mono hle)⟩
 
-/-- **Initial degree of `symbolicPower (weightedEdgeIdeal K D w) s` (odd cycle disjoint from
-`V^+`)**: $\alpha(I(D)^{(s)}) = 2s - \lfloor s / (n + 1) \rfloor$ for all $s \in \mathbb{N}$. -/
+/-- **Proposition 3.9(3)** (`main.tex:393-408`): initial degree of
+`symbolicPower (weightedEdgeIdeal K D w) s` (odd cycle disjoint from `V^+`):
+$\alpha(I(D)^{(s)}) = 2s - \lfloor s / (n + 1) \rfloor$ for all $s \in \mathbb{N}$. -/
 theorem initialDegree_symbolicPower_weightedEdgeIdeal_of_unicyclic_disjoint {V K : Type*}
     [Field K] [Finite V] {D : Digraph V} {G : SimpleGraph V} (hDG : D.IsOrientationOf G)
     {n : ℕ} {c : Fin (2 * n + 1) ↪ V} (hG : IsUnicyclicWithOddCycle G n c) {w : V → ℕ}
@@ -543,9 +547,10 @@ theorem initialDegree_symbolicPower_weightedEdgeIdeal_of_unicyclic_disjoint {V K
   refine initialDegree_eq_iff hsym_mon ?_ ?_
   · let q := s / (n + 1); let r := s - q * (n + 1)
     have hq_mul : q * (n + 1) ≤ s := Nat.div_mul_le_self s (n + 1)
+    have hG' := isUnicyclicWithOddCycle_iff.mp hG
     have hedge_mem : MvPolynomial.X (c 0) * MvPolynomial.X (c 1) ∈ I :=
       mem_weightedEdgeIdeal_of_adj_notMem hDG
-        (hG.2.1 0 1 (by simpa using cycleGraph_adj_add_one hG.1 0))
+        (hG'.2.1 0 1 (by simpa using cycleGraph_adj_add_one hG'.1 0))
         (Set.disjoint_left.mp hdisj (Set.mem_range_self 0))
         (Set.disjoint_left.mp hdisj (Set.mem_range_self 1))
     obtain ⟨β, hβ_eq, hβ_deg⟩ :=
@@ -563,7 +568,8 @@ theorem initialDegree_symbolicPower_weightedEdgeIdeal_of_unicyclic_disjoint {V K
     rw [sub_mul_add_mul_odd ((Nat.le_div_iff_mul_le (Nat.succ_pos n)).mp ht_le)] at hdeg_le
     have hle : t ≤ s / (n + 1) := ht_le; omega
 
-/-- **Waldschmidt constant of a weighted oriented unicyclic graph (odd cycle disjoint from `V^+`)**:
+/-- **Proposition 3.9(3)** (`main.tex:393-408`): Waldschmidt constant of a
+weighted oriented unicyclic graph (odd cycle disjoint from `V^+`):
 $\widehat{\alpha}(I(D)) = (2n + 1) / (n + 1)$. -/
 theorem waldschmidtConstant_weightedEdgeIdeal_of_unicyclic_disjoint {V K : Type*} [Field K]
     [Finite V] {D : Digraph V} {G : SimpleGraph V} (hDG : D.IsOrientationOf G) {n : ℕ}
@@ -577,7 +583,8 @@ theorem waldschmidtConstant_weightedEdgeIdeal_of_unicyclic_disjoint {V K : Type*
     (K := K) hDG hG hw hsink hdisj
   simp_rw [hinit]; exact tendsto_two_mul_sub_div_atTop
 
-/-- **Initial degree of `symbolicPower (weightedEdgeIdeal K D w) s` (odd cycle meeting `V^+`)**:
+/-- **Proposition 3.9(4)** (`main.tex:393-408`): initial degree of
+`symbolicPower (weightedEdgeIdeal K D w) s` (odd cycle meeting `V^+`):
 $\alpha(I(D)^{(s)}) = 2s$ for all $s \in \mathbb{N}$. -/
 theorem initialDegree_symbolicPower_weightedEdgeIdeal_of_unicyclic_inter {V K : Type*} [Field K]
     [Finite V] {D : Digraph V} {G : SimpleGraph V} (hDG : D.IsOrientationOf G) {n : ℕ}
@@ -590,18 +597,20 @@ theorem initialDegree_symbolicPower_weightedEdgeIdeal_of_unicyclic_inter {V K : 
     isMonomialIdeal_symbolicPower (MvPolynomial.isMonomialIdeal_weightedEdgeIdeal K D w) s
   have hc_deg := two_mul_succ_le_weightedCycleExponent_degree_of_inter hw hinter
   refine initialDegree_eq_iff hsym_mon ?_ ?_
-  · obtain ⟨i₀, hi₀_not, hi₀1_not⟩ := exists_non_nonTrivial_adj_cycle hDG hsink hG.1 c hG.2.1
+  · have hG' := isUnicyclicWithOddCycle_iff.mp hG
+    obtain ⟨i₀, hi₀_not, hi₀1_not⟩ := exists_non_nonTrivial_adj_cycle hDG hsink hG'.1 c hG'.2.1
     have hedge_mem : MvPolynomial.X (c i₀) * MvPolynomial.X (c (i₀ + 1)) ∈ I :=
       mem_weightedEdgeIdeal_of_adj_notMem hDG
-        (hG.2.1 i₀ (i₀ + 1) (cycleGraph_adj_add_one hG.1 i₀)) hi₀_not hi₀1_not
+        (hG'.2.1 i₀ (i₀ + 1) (cycleGraph_adj_add_one hG'.1 i₀)) hi₀_not hi₀1_not
     obtain ⟨β, hβ_eq, hβ_deg⟩ := degree_edge_pow_witness (K := K) (c i₀) (c (i₀ + 1)) s
     exact ⟨β, MvPolynomial.mem_monomialUpperSet_iff.mpr
       (pow_le_symbolicPower I s (hβ_eq ▸ Ideal.pow_mem_pow hedge_mem s)), hβ_deg⟩
   · intro β hβ
-    obtain ⟨t, ht_le, hdeg_le⟩ := unicyclic_degree_lower_bound hDG hG hw hsink hc_deg s hβ
+    obtain ⟨t, ht_le, hdeg_le⟩ := unicyclic_degree_lower_bound hDG hG hw hsink hc_deg.ge s hβ
     rwa [sub_mul_add_mul_even ((Nat.le_div_iff_mul_le (Nat.succ_pos n)).mp ht_le)] at hdeg_le
 
-/-- **Waldschmidt constant of a weighted oriented unicyclic graph (odd cycle meeting `V^+`)**:
+/-- **Proposition 3.9(4)** (`main.tex:393-408`): Waldschmidt constant of a
+weighted oriented unicyclic graph (odd cycle meeting `V^+`):
 $\widehat{\alpha}(I(D)) = 2$. -/
 theorem waldschmidtConstant_weightedEdgeIdeal_of_unicyclic_inter {V K : Type*} [Field K] [Finite V]
     {D : Digraph V} {G : SimpleGraph V} (hDG : D.IsOrientationOf G) {n : ℕ}
@@ -620,8 +629,9 @@ end UnicyclicOddCycle
 
 section CompleteGraph
 
-/-- **Symbolic power decomposition for weighted oriented complete graphs.** For an orientation `D`
-of `⊤ : SimpleGraph V` (`Fintype.card V = n ≥ 2`) with `1 ≤ w x` and sinks in `V^+`, for `s ≥ n`,
+/-- **Proposition 3.10(1)** (`main.tex:422-433`): symbolic power decomposition
+for weighted oriented complete graphs. For an orientation `D` of `⊤ : SimpleGraph V`
+(`Fintype.card V = n ≥ 2`) with `1 ≤ w x` and sinks in `V^+`, for `s ≥ n`,
 $I(D)^{(s)} = \sum_{\sum_{j=1}^{n-1} j r_j = s} \prod_{j=1}^{n-1} (I(D)^{(j)})^{r_j}$. -/
 theorem symbolicPower_weightedEdgeIdeal_complete_eq_iSup {V K : Type*} [Field K] [Fintype V]
     {n : ℕ} (hcard : Fintype.card V = n) (hn : 2 ≤ n) {D : Digraph V}
@@ -669,8 +679,9 @@ private lemma isMinimalVertexCover_complete_erase {V : Type*} [Fintype V] [Decid
     · exact hzD
     · exfalso; have := hsub huD; rw [Finset.mem_coe, Finset.mem_erase] at this; exact this.1 rfl
 
-/-- **Initial degree of `symbolicPower (weightedEdgeIdeal K D w) s` for weighted oriented complete
-graphs**: when `3 ≤ n`, `1 ≤ w x`, and `nonTrivialVertices w` is nonempty and consists of sinks,
+/-- **Proposition 3.10(2)** (`main.tex:422-433`): initial degree of
+`symbolicPower (weightedEdgeIdeal K D w) s` for weighted oriented complete graphs: when `3 ≤ n`,
+`1 ≤ w x`, and `nonTrivialVertices w` is nonempty and consists of sinks,
 $\alpha(I(D)^{(s)}) = s + \lceil s / (n - 2) \rceil$ for all $s \in \mathbb{N}$. -/
 theorem initialDegree_symbolicPower_weightedEdgeIdeal_complete {V K : Type*} [Field K] [Fintype V]
     {n : ℕ} (hcard : Fintype.card V = n) (hn : 3 ≤ n) {D : Digraph V}
@@ -806,8 +817,8 @@ theorem initialDegree_symbolicPower_weightedEdgeIdeal_complete {V K : Type*} [Fi
         omega : s ≤ (n - 2) * (β.degree - s)))
     omega
 
-/-- **Waldschmidt constant of a weighted oriented complete graph**:
-$\widehat{\alpha}(I(D)) = (n - 1) / (n - 2)$. -/
+/-- **Proposition 3.10(2)** (`main.tex:422-433`): Waldschmidt constant of a
+weighted oriented complete graph: $\widehat{\alpha}(I(D)) = (n - 1) / (n - 2)$. -/
 theorem waldschmidtConstant_weightedEdgeIdeal_complete {V K : Type*} [Field K] [Fintype V]
     {n : ℕ} (hcard : Fintype.card V = n) (hn : 3 ≤ n) {D : Digraph V}
     (hDG : D.IsOrientationOf (⊤ : SimpleGraph V)) {w : V → ℕ} (hw : ∀ x, 1 ≤ w x)
@@ -860,7 +871,7 @@ def witnessUniDigraph : Digraph (Fin 4) where
 /-- Definitional unfolding of `witnessUniDigraph`. -/
 lemma witnessUniDigraph_def :
     witnessUniDigraph = ⟨fun u v : Fin 4 ↦
-      (u = 0 ∧ v = 1) ∨ (u = 1 ∧ v = 2) ∨ (u = 0 ∧ v = 2) ∨ (u = 0 ∧ v = 3)⟩ := rfl
+      (u = 0 ∧ v = 1) ∨ (u = 1 ∧ v = 2) ∨ (u = 0 ∧ v = 2) ∨ (u = 0 ∧ v = 3)⟩ := by rfl
 
 /-- Adjacency characterization of `witnessUniDigraph`. -/
 @[simp, grind =]
@@ -872,7 +883,7 @@ theorem witnessUniDigraph_adj (u v : Fin 4) :
 def witnessUniWeight : Fin 4 → ℕ := ![1, 1, 1, 2]
 
 /-- Definitional unfolding of `witnessUniWeight`. -/
-lemma witnessUniWeight_def : witnessUniWeight = ![1, 1, 1, 2] := rfl
+lemma witnessUniWeight_def : witnessUniWeight = ![1, 1, 1, 2] := by rfl
 
 /-- Joint non-vacuity benchmark over `ℚ` on a unicyclic 4-vertex oriented graph whose 3-cycle
 avoids the unique nontrivial sink vertex `3`. -/
@@ -896,10 +907,11 @@ theorem witness_unicyclic_disjoint_initialDegree_and_waldschmidt (s : ℕ) :
             Digraph.toSimpleGraphInclusive, SimpleGraph.fromRel_adj, Set.mem_singleton_iff,
             witnessUniDigraph_adj, c]; fin_cases i <;> fin_cases j <;> decide }
     exact iso.isTree_iff.mp (SimpleGraph.isTree_pathGraph_add_one 3)
-  have hG_uni : IsUnicyclicWithOddCycle G 1 c := ⟨le_rfl, fun i j h ↦ by
-    simp only [G, Digraph.toSimpleGraphInclusive, SimpleGraph.fromRel_adj,
-      SimpleGraph.cycleGraph_adj', witnessUniDigraph_adj] at h ⊢
-    fin_cases i <;> fin_cases j <;> simp_all [c], htree⟩
+  have hG_uni : IsUnicyclicWithOddCycle G 1 c :=
+    isUnicyclicWithOddCycle_iff.mpr ⟨le_rfl, fun i j h ↦ by
+      simp only [G, Digraph.toSimpleGraphInclusive, SimpleGraph.fromRel_adj,
+        SimpleGraph.cycleGraph_adj', witnessUniDigraph_adj] at h ⊢
+      fin_cases i <;> fin_cases j <;> simp_all [c], htree⟩
   have hw : ∀ x : Fin 4, 1 ≤ witnessUniWeight x := fun x ↦ by
     rw [witnessUniWeight_def]; fin_cases x <;> decide
   have hsink : ∀ x ∈ nonTrivialVertices witnessUniWeight, witnessUniDigraph.IsSink x :=
@@ -915,11 +927,11 @@ theorem witness_unicyclic_disjoint_initialDegree_and_waldschmidt (s : ℕ) :
   exact ⟨initialDegree_symbolicPower_weightedEdgeIdeal_of_unicyclic_disjoint
     hDG hG_uni hw hsink hdisj s, hwald⟩
 
-/-- Transitive tournament orientation `u < v` on `K₄`. -/
+/-- Acyclic orientation `u < v` on `K₄`. -/
 def witnessK4Digraph : Digraph (Fin 4) where Adj u v := u < v
 
 /-- Definitional unfolding of `witnessK4Digraph`. -/
-lemma witnessK4Digraph_def : witnessK4Digraph = ⟨fun u v : Fin 4 ↦ u < v⟩ := rfl
+lemma witnessK4Digraph_def : witnessK4Digraph = ⟨fun u v : Fin 4 ↦ u < v⟩ := by rfl
 
 /-- Adjacency characterization of `witnessK4Digraph`. -/
 @[simp, grind =]
@@ -929,7 +941,7 @@ theorem witnessK4Digraph_adj (u v : Fin 4) : witnessK4Digraph.Adj u v ↔ u < v 
 def witnessK4Weight : Fin 4 → ℕ := ![1, 1, 1, 2]
 
 /-- Definitional unfolding of `witnessK4Weight`. -/
-lemma witnessK4Weight_def : witnessK4Weight = ![1, 1, 1, 2] := rfl
+lemma witnessK4Weight_def : witnessK4Weight = ![1, 1, 1, 2] := by rfl
 
 /-- Joint non-vacuity benchmark over `ℚ` on an orientation of `K_4` with a unique nontrivial
 sink vertex `3`, yielding initial degree `s + ⌈s / 2⌉` and Waldschmidt constant `3 / 2`. -/
@@ -958,6 +970,91 @@ theorem witness_complete_initialDegree_and_waldschmidt (s : ℕ) :
   have hwald := waldschmidtConstant_weightedEdgeIdeal_complete (K := ℚ)
     (Fintype.card_fin 4) (by decide : 3 ≤ 4) hDG hw hsink hne
   norm_num at hinit hwald; exact ⟨hinit, hwald⟩
+
+/-- Counterexample showing that Proposition 3.10(2) (`main.tex:422-433`)
+fails for `n = 2` (so `hn : 3 ≤ n` is sharp): on `K₂` (`Fin 2`) with orientation `0 → 1` and
+weights `w = ![1, 2]`, `nonTrivialVertices w = {1}` is nonempty and consists of sinks, the printed
+denominator `(2 : ℤ) - 2` vanishes, `initialDegree (symbolicPower I s) = 3 * s` for every `s`,
+and `waldschmidtConstant I = 3`. -/
+theorem counterexample_prop_3_10_two_vertices :
+    let D : Digraph (Fin 2) := ⟨fun u v ↦ u = 0 ∧ v = 1⟩
+    let w : Fin 2 → ℕ := ![1, 2]
+    D.IsOrientationOf (⊤ : SimpleGraph (Fin 2)) ∧
+      (∀ x, 1 ≤ w x) ∧
+      (∀ x ∈ nonTrivialVertices w, D.IsSink x) ∧
+      (nonTrivialVertices w).Nonempty ∧
+      ((2 : ℤ) - 2 = 0) ∧
+      (∀ s : ℕ,
+        initialDegree (symbolicPower (MvPolynomial.weightedEdgeIdeal ℚ D w) s) = 3 * s) ∧
+      waldschmidtConstant (MvPolynomial.weightedEdgeIdeal ℚ D w) = 3 := by
+  intro D w
+  have hDG : D.IsOrientationOf (⊤ : SimpleGraph (Fin 2)) := by
+    rw [Digraph.isOrientationOf_iff]
+    refine ⟨fun u v huv hvu ↦ by fin_cases u <;> fin_cases v <;> simp_all [D], ?_⟩
+    ext u v
+    simp only [Digraph.toSimpleGraphInclusive, SimpleGraph.fromRel_adj, SimpleGraph.top_adj, D]
+    fin_cases u <;> fin_cases v <;> decide
+  have hw : ∀ x : Fin 2, 1 ≤ w x := fun x ↦ by fin_cases x <;> decide
+  have hsink : ∀ x ∈ nonTrivialVertices w, D.IsSink x := fun x hx v ↦ by
+    rw [mem_nonTrivialVertices_iff] at hx
+    fin_cases x <;> fin_cases v <;> simp_all [D, w]
+  have hne : (nonTrivialVertices w).Nonempty :=
+    ⟨1, mem_nonTrivialVertices_iff.mpr (by decide)⟩
+  have hinit : ∀ s : ℕ,
+      initialDegree (symbolicPower (MvPolynomial.weightedEdgeIdeal ℚ D w) s) = 3 * s := by
+    intro s
+    let I := MvPolynomial.weightedEdgeIdeal ℚ D w
+    have hsym_mon :=
+      isMonomialIdeal_symbolicPower (MvPolynomial.isMonomialIdeal_weightedEdgeIdeal ℚ D w) s
+    refine initialDegree_eq_iff hsym_mon ?_ ?_
+    · let e : Fin 2 →₀ ℕ := MvPolynomial.weightedEdgeExponent w 0 1
+      have he_deg : e.degree = 3 := by
+        dsimp only [e]
+        rw [MvPolynomial.weightedEdgeExponent_def, map_add, Finsupp.degree_single,
+          Finsupp.degree_single]
+        decide
+      have hedge : MvPolynomial.monomial e (1 : ℚ) ∈ I := by
+        rw [← MvPolynomial.weightedEdgeMonomial_eq_monomial]
+        exact MvPolynomial.weightedEdgeMonomial_mem_weightedEdgeIdeal ℚ w (⟨rfl, rfl⟩ : D.Adj 0 1)
+      have hpow_mem : MvPolynomial.monomial (s • e) (1 : ℚ) ∈ symbolicPower I s := by
+        refine pow_le_symbolicPower I s ?_
+        rw [← monomial_pow_eq]
+        exact Ideal.pow_mem_pow hedge s
+      refine ⟨s • e, MvPolynomial.mem_monomialUpperSet_iff.mpr hpow_mem, ?_⟩
+      rw [map_nsmul, smul_eq_mul, he_deg]
+      ring
+    · intro β hβ
+      rw [MvPolynomial.mem_monomialUpperSet_iff,
+        monomial_mem_symbolicPower_weightedEdgeIdeal_iff_of_sinks hDG.isLoopless hw hsink] at hβ
+      have hstr0 : IsStrongVertexCover D w
+          ((Finset.univ.erase (1 : Fin 2) : Finset (Fin 2)) : Set (Fin 2)) :=
+        (isStrongVertexCover_iff_isMinimalVertexCover_of_sinks hDG hsink).mpr
+          (isMinimalVertexCover_complete_erase 1)
+      have hstr1 : IsStrongVertexCover D w
+          ((Finset.univ.erase (0 : Fin 2) : Finset (Fin 2)) : Set (Fin 2)) :=
+        (isStrongVertexCover_iff_isMinimalVertexCover_of_sinks hDG hsink).mpr
+          (isMinimalVertexCover_complete_erase 0)
+      have h0 : s ≤ β 0 := by
+        have hs0 := hβ (Finset.univ.erase 1) hstr0
+        have her0 : Finset.univ.erase (1 : Fin 2) = {0} := by decide
+        simpa [her0, w] using hs0
+      have h1 : 2 * s ≤ β 1 := by
+        have hs1 := hβ (Finset.univ.erase 0) hstr1
+        have her1 : Finset.univ.erase (0 : Fin 2) = {1} := by decide
+        have hdiv : s ≤ β 1 / 2 := by simpa [her1, w] using hs1
+        have hmul := (Nat.le_div_iff_mul_le (by decide : 0 < 2)).mp hdiv
+        omega
+      have hdeg : β.degree = β 0 + β 1 := by
+        rw [Finsupp.degree_eq_sum, Fin.sum_univ_two]
+      omega
+  have hwald : waldschmidtConstant (MvPolynomial.weightedEdgeIdeal ℚ D w) = 3 := by
+    refine waldschmidtConstant_eq_of_tendsto ?_
+    simp_rw [hinit]
+    refine tendsto_const_nhds.congr' (Filter.eventually_atTop.mpr ⟨1, fun s hs ↦ ?_⟩)
+    have hs_ne : (s : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+    push_cast
+    field_simp [hs_ne]
+  exact ⟨hDG, hw, hsink, hne, by norm_num, hinit, hwald⟩
 
 end Witnesses
 

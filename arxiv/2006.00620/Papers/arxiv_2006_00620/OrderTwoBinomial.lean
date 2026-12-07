@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Mümün Can, Levent Kargın, Ayhan Dil, Gültekin Soylu, "Euler sums of generalized harmonic numbers
-and connected extensions", arXiv:2006.00620v2 (revised March 17, 2021),
+and connected extensions", arXiv:2006.00620v3 (revised March 17, 2021),
 https://arxiv.org/abs/2006.00620. Original paper copyright (c) 2020-2021 the author(s), licensed
 under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ This module formalizes the $q = 2$ Stirling decompositions, the $l > 1$ evaluati
 `shiftedHarmonicSeries` and `shiftedHarmonicClosed` (Corollary 9), and the $l = 2$ triple-factor
 specializations for $p \in \{1, 2, 3\}$ from Section 3 of Mümün Can, Levent Kargın, Ayhan Dil,
 and Gültekin Soylu, *"Euler sums of generalized harmonic numbers and connected extensions"*
-(`arXiv:2006.00620v2`).
+(`arXiv:2006.00620v3`).
 
 ## Main declarations
 
@@ -37,7 +37,7 @@ and Gültekin Soylu, *"Euler sums of generalized harmonic numbers and connected 
 
 ## Source correspondence
 
-- `arXiv:2006.00620v2`, Section 3 ($q = 2$ decompositions, $l > 1$ identity, Corollary 9, and
+- `arXiv:2006.00620v3`, Section 3 ($q = 2$ decompositions, $l > 1$ identity, Corollary 9, and
   $l = 2$ specializations, `main.tex` lines 945–1021): `tsum_genHarmonic_div_choose_eq_add_sub`,
   `tsum_genHarmonic_div_choose`, `tsum_mul_genHarmonic_div_add_mul_choose_eq_add_sub`,
   `tsum_mul_genHarmonic_div_add_mul_choose_series`, `tsum_mul_genHarmonic_div_add_mul_choose`,
@@ -46,7 +46,7 @@ and Gültekin Soylu, *"Euler sums of generalized harmonic numbers and connected 
 
 ## Formalization notes
 
-- In `arXiv:2006.00620v2`, Section 3, Corollary 9 (`main.tex` lines 984–994), the displayed
+- In `arXiv:2006.00620v3`, Section 3, Corollary 9 (`main.tex` lines 984–994), the displayed
   hypotheses state only $l > 1$, omitting the standing positivity assumptions $m \ge 1$ and
   $p \ge 1$. Moreover, the series definition $\mu(p - 1, m + j)$ diverges at $p = 1$
   (`not_summable_shiftedHarmonicSeries_zero`), so the formula in terms of the convergent series

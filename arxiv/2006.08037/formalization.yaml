@@ -24,9 +24,9 @@ sources:
     url: "https://arxiv.org/abs/2006.08037"
     source_category: "arxiv"
     arxiv: "2006.08037"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2020-06-14"
-    updated_date: "2020-06-14"
+    updated_date: "2020-12-08"
 
 classification:
   arxiv:

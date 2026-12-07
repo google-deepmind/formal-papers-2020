@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ranadip Gangopadhyay, Anjali Shriwastawa,
    Bankteshwar Tiwari, "On equivalence of two non-Riemannian curvatures in warped product
-   Finsler metrics", arXiv:2011.12045, https://arxiv.org/abs/2011.12045. Original paper
+   Finsler metrics", arXiv:2011.12045v1, https://arxiv.org/abs/2011.12045. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,61 +25,35 @@ import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
 /-!
-# Volume Forms, Isotropic $S$-Curvature, and Equivalence with Isotropic $E$-Curvature
+# Busemann--Hausdorff and Holmes--Thompson Volume Forms for Warped Product Metrics
 
-Busemann--Hausdorff and Holmes--Thompson volume densities for warped product Finsler metrics
-(Lemma 3.1), characterization of isotropic $S$-curvature via the radial ODE
-`Φ_s + (m + 1) Ψ + g(r) s = (m + 2) c(x) φ` (Theorem 3.2), the equivalence between isotropic
-$S$-curvature and isotropic $E$-curvature (Theorem 1.1), intended-domain non-vacuity witnesses,
-and compiling counterexamples documenting source discrepancies.
+Busemann--Hausdorff and Holmes--Thompson volume densities and radial factors for warped product
+Finsler metrics `F = ᾱ φ(r, s)` in both `(r, s)` coordinates (`s ∈ ℝ`) and trigonometric
+cotangent coordinates (`s = cot t`, `t ∈ (0, π)`) (Lemma 3.1).
 
 ## Main declarations
 
-- **Volume form factors (Lemma 3.1 / `\label{lm1}`)**: `warpedBHFactor`, `warpedHTFactor`,
+- **Volume form factors (Lemma 3.1)**: `warpedBHFactor`, `warpedHTFactor`,
   `warpedBHTrigFactor`, `warpedHTTrigFactor`, `warpedBHFactor_eq_warpedBHTrigFactor`,
   `warpedHTFactor_eq_warpedHTTrigFactor`, `busemannHausdorffSigma_warpedFinslerOfPhi`,
   `warpedBHFactor_pos`, `holmesThompsonSigma_warpedFinslerOfPhi`, `warpedHTFactor_pos`.
-- **Isotropic $S$-curvature ODE (Theorem 3.2 / `\label{eqn23}`)**:
-  `warpedIsotropicSCurvatureODE`, `sCurvatureWith_warpedDensity`,
-  `isIsotropicSCurvatureOn_warpedDensity_iff`, `isIsotropicSCurvatureOn_busemannHausdorff_iff`,
-  `isIsotropicSCurvatureOn_holmesThompson_iff`.
-- **Main equivalence (Theorem 1.1 / `\label{th01}`)**:
-  `isIsotropicSCurvatureOn_implies_isIsotropicECurvatureOn_warped`,
-  `isIsotropicECurvatureOn_implies_exists_warpedDensity_isotropicSCurvature`,
-  `isIsotropicECurvatureOn_iff_isIsotropicSCurvatureOn_warpedDensity`.
-- **Intended-domain witnesses & source-discrepancy counterexamples**:
-  `euclidean_warpedBHFactor_eq_one`, `euclidean_warpedHTFactor_eq_one`,
-  `nonRiemannian_warped_nonvacuity_witness`, `errata_det_prefactor_counterexample`,
-  `errata_X_formula_counterexample`, `errata_sum_svj_counterexample`,
-  `errata_bh_fraction_counterexample`, `errata_g_factor_counterexample`.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2011.12045`):
-  - Lemma 3.1 (`\label{lm1}`, lines 270--324): `warpedBHFactor`, `warpedHTFactor`,
+- `main.tex` (`arXiv:2011.12045v1`):
+  - Lemma 3.1 (lines 270--324): `warpedBHFactor`, `warpedHTFactor`,
     `warpedBHTrigFactor`, `warpedHTTrigFactor`, `busemannHausdorffSigma_warpedFinslerOfPhi`,
     `holmesThompsonSigma_warpedFinslerOfPhi`.
-  - Theorem 3.2 (`\eqref{eqn23}`, lines 325--358): `warpedIsotropicSCurvatureODE`,
-    `sCurvatureWith_warpedDensity`, `isIsotropicSCurvatureOn_warpedDensity_iff`,
-    `isIsotropicSCurvatureOn_busemannHausdorff_iff`, `isIsotropicSCurvatureOn_holmesThompson_iff`.
-  - Theorem 1.1 (`\label{th01}`, lines 62--64 and 360--381):
-    `isIsotropicSCurvatureOn_implies_isIsotropicECurvatureOn_warped`,
-    `isIsotropicECurvatureOn_implies_exists_warpedDensity_isotropicSCurvature`,
-    `isIsotropicECurvatureOn_iff_isIsotropicSCurvatureOn_warpedDensity`.
 
 ## Formalization notes
 
-- In Lemma 3.1 (`\label{lm1}`, lines 275--276), line 275 inverts the `dV_{BH}` fraction proved
-  in line 310, and line 276 evaluates `\upsilon` at `(r^2, r \cos t)` instead of `(r, \cos t)`
-  (in `(r, s)` coordinates with `s = \cot t`, `k_{HT}(r)` is `warpedHTFactor`).
-- In Theorem 3.2 (lines 330, 355) and Theorem 1.1 (line 380), `g(r)` is printed as
-  `-r k'(r) / k(r)`; the exact logarithmic derivative of `k(r) \sigma_{\bar{\alpha}}` along `v`
-  gives `g(r) = -k'(r) / k(r)` without the extra factor of `r`, and Theorem 1.1's converse holds
-  for the warped density `k(r) \sigma_{\bar{\alpha}}` associated with the integration constant
-  `g(r) = -k'(r) / k(r)`. See `README.md#formalization-notes`.
+- In Lemma 3.1 (lines 275--276 and 310), Eq. (36) and Eq. (38) invert the `dV_{BH}` fraction
+  and Eq. (36) evaluates `\upsilon` at `(r^2, r \cos t)` instead of `(r, \cos t)`; in `(r, s)`
+  coordinates with `s = \cot t`, `k_{BH}(r)` and `k_{HT}(r)` are `warpedBHFactor` and
+  `warpedHTFactor`. See `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set Matrix MeasureTheory intervalIntegral FinslerGeometry
 open scoped Topology ContDiff RealInnerProductSpace
@@ -95,6 +69,7 @@ variable {m : ℕ}
 /-- The Busemann--Hausdorff radial volume factor `k_{BH}(r)` in `(r, s)` coordinates for a warped
 product Finsler metric `F = ᾱ φ(r, s)` in dimension `n = m + 1`:
 `k_{BH}(r) = (∫_{-∞}^{∞} (1 + s^2)^{-(m+1)/2} ds) / (∫_{-∞}^{∞} φ(r, s)^{-(m+1)} ds)`. -/
+@[expose]
 noncomputable def warpedBHFactor (m : ℕ) (phi : ℝ → ℝ → ℝ) (r : ℝ) : ℝ :=
   (∫ s : ℝ, (1 + s ^ 2) ^ (-((m + 1 : ℝ) / 2))) /
     (∫ s : ℝ, (phi r s) ^ (-(m + 1 : ℝ)))
@@ -112,8 +87,10 @@ theorem warpedBHFactor_apply (m : ℕ) (phi : ℝ → ℝ → ℝ) (r : ℝ) :
       (∫ s : ℝ, (1 + s ^ 2) ^ (-((m + 1 : ℝ) / 2))) /
         (∫ s : ℝ, (phi r s) ^ (-(m + 1 : ℝ))) := rfl
 
-/-- The trigonometric cotangent form of the Busemann--Hausdorff radial factor (`\eqref{eqn9}`):
+/-- The trigonometric cotangent form of the Busemann--Hausdorff radial factor
+(Lemma 3.1, Eq. (36) / Eq. (38), lines 275 and 310):
 `k_{BH}(r) = (∫_0^π sin^{m-1}(t) dt) / (∫_0^π sin^{m-1}(t) / (sin(t) φ(r, cot t))^{m+1} dt)`. -/
+@[expose]
 noncomputable def warpedBHTrigFactor (m : ℕ) (phi : ℝ → ℝ → ℝ) (r : ℝ) : ℝ :=
   (∫ t in Ioo (0 : ℝ) Real.pi, Real.sin t ^ (m - 1)) /
     (∫ t in Ioo (0 : ℝ) Real.pi,
@@ -130,6 +107,7 @@ theorem warpedBHTrigFactor_def (m : ℕ) (phi : ℝ → ℝ → ℝ) (r : ℝ) :
 product Finsler metric `F = ᾱ φ(r, s)` in dimension `n = m + 1`:
 `k_{HT}(r) = (∫_{-∞}^{∞} φ(r, s) φ_{ss}(r, s) (φ(r, s) - s φ_s(r, s))^{m-1} ds) /
   (∫_{-∞}^{∞} (1 + s^2)^{-(m+1)/2} ds)`. -/
+@[expose]
 noncomputable def warpedHTFactor (m : ℕ) (phi phis phiss : ℝ → ℝ → ℝ) (r : ℝ) : ℝ :=
   (∫ s : ℝ, phi r s * phiss r s * (phi r s - s * phis r s) ^ (m - 1)) /
     (∫ s : ℝ, (1 + s ^ 2) ^ (-((m + 1 : ℝ) / 2)))
@@ -149,6 +127,7 @@ theorem warpedHTFactor_apply (m : ℕ) (phi phis phiss : ℝ → ℝ → ℝ) (r
 
 /-- The trigonometric cotangent form of the Holmes--Thompson radial factor (`Lemma 3.1`):
 substituting `s = cot t` (`ds = sin^{-2}(t) dt`) into `warpedHTFactor`. -/
+@[expose]
 noncomputable def warpedHTTrigFactor (m : ℕ) (phi phis phiss : ℝ → ℝ → ℝ) (r : ℝ) : ℝ :=
   (∫ t in Ioo (0 : ℝ) Real.pi,
       (1 / Real.sin t ^ 2) *
@@ -249,7 +228,7 @@ private lemma integral_cot_one_dim_of_nonneg {G : ℝ → ℝ} (hG_meas : Measur
   exact congrArg ENNReal.toReal hlint
 
 /-- Equivalence between the `(r, s)` integral definition `warpedBHFactor` and the trigonometric
-cotangent form `warpedBHTrigFactor` (`\eqref{eqn9}` / line 310 of `main.tex`). -/
+cotangent form `warpedBHTrigFactor` (Lemma 3.1, Eq. (36) / Eq. (38), lines 275 and 310). -/
 theorem warpedBHFactor_eq_warpedBHTrigFactor (hm : 1 ≤ m) {phi : ℝ → ℝ → ℝ} {r : ℝ}
     (hphi_meas : Measurable (phi r)) (hphi_pos : ∀ s, 0 < phi r s)
     (hphi_int : Integrable fun s : ℝ ↦ (phi r s) ^ (-(m + 1 : ℝ))) :

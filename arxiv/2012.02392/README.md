@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2012.02392`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Bo Wei, Sıla Çetinkaya, and Daren B. H. Cline, *"Inbound Replenishment and Outbound Dispatch Decisions under Hybrid Shipment Consolidation Policies: An Analytical Model and Comparison"* (`arXiv:2012.02392`, math.OC, 2020).
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 formalization of Bo Wei, Sıla Çetinkaya, and Daren B. H. Cline, *"Inbou
 - **Title**: *Inbound Replenishment and Outbound Dispatch Decisions under Hybrid Shipment Consolidation Policies: An Analytical Model and Comparison*
 - **Author(s)**: Bo Wei, Sıla Çetinkaya, Daren B. H. Cline
 - **Copyright**: Copyright © 2020 Bo Wei, Sıla Çetinkaya, Daren B. H. Cline (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.02392 (`arXiv:2012.02392`); arXiv math.OC (2020)
+- **Source**: https://arxiv.org/abs/2012.02392 (`arXiv:2012.02392v1`); arXiv math.OC (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and the [Formalization Notes](#formalization-notes) below are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

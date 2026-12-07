@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Mümün Can, Levent Kargın, Ayhan Dil, Gültekin Soylu, "Euler sums of generalized harmonic numbers
-and connected extensions", arXiv:2006.00620v2 (revised March 17, 2021),
+and connected extensions", arXiv:2006.00620v3 (revised March 17, 2021),
 https://arxiv.org/abs/2006.00620. Original paper copyright (c) 2020-2021 the author(s), licensed
 under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import PaperLib.NumberTheory.Harmonic.OddZetaBound
 This module formalizes the Dirichlet series, Dil–Boyadzhiev formula, and Theorem 3 reduction for
 Euler sums of generalized hyperharmonic numbers from Sections 1 and 2 of Mümün Can, Levent Kargın,
 Ayhan Dil, and Gültekin Soylu, *Euler sums of generalized harmonic numbers and connected
-extensions* (`arXiv:2006.00620v2`):
+extensions* (`arXiv:2006.00620v3`):
 * Euler sums of generalized hyperharmonic numbers
   $\zeta_{H^{(p, q)}}(r) = \sum_{n=1}^\infty \frac{H_n^{(p, q)}}{n^r}$
   (`genHyperharmonicEulerSum`) and Conway–Guy hyperharmonic Euler sums
@@ -65,16 +65,16 @@ extensions* (`arXiv:2006.00620v2`):
 
 ## Source correspondence
 
-- `arXiv:2006.00620v2`, Section 1, Eq. `(5)` (`main.tex` line 168) and `main.tex` line 231:
+- `arXiv:2006.00620v3`, Section 1, Eq. `(5)` (`main.tex` line 168) and `main.tex` line 231:
   `genHyperharmonicEulerSum`, `genHyperharmonicEulerSum_def`, `genHyperharmonicEulerSum_one_mid`,
   `hyperharmonicEulerSum`, `hyperharmonicEulerSum_def`, `hyperharmonicEulerSum_eq_tsum`,
   `genHyperharmonicEulerSum_one_left`, `hyperharmonicEulerSum_one_left`,
   `summable_genHyperharmonicEulerSum`, `summable_hyperharmonicEulerSum`,
   `genHyperharmonicEulerSum_nonneg`, `one_lt_genHyperharmonicEulerSum`,
   `genHyperharmonicEulerSum_pos`, `one_lt_hyperharmonicEulerSum`.
-- `arXiv:2006.00620v2`, Section 1, Eq. `(6)` (`main.tex` lines 172–183):
+- `arXiv:2006.00620v3`, Section 1, Eq. `(6)` (`main.tex` lines 172–183):
   `hyperharmonicEulerSum_eq_stirling_sum`.
-- `arXiv:2006.00620v2`, Section 1 (`main.tex` lines 239–247, 265–272) and Section 2, Theorem 3
+- `arXiv:2006.00620v3`, Section 1 (`main.tex` lines 239–247, 265–272) and Section 2, Theorem 3
   (`main.tex` lines 506–518, 559–568): `genHyperharmonicEulerSum_succ`,
   `genHyperharmonicEulerSum_two`, `two_mul_genHyperharmonicEulerSum_three`,
   `genHyperharmonicEulerSum_four`, `genHyperharmonicEulerSum_two_ne_swapped`,
@@ -82,7 +82,7 @@ extensions* (`arXiv:2006.00620v2`):
 
 ## Formalization notes
 
-- In `arXiv:2006.00620v2`, Section 1 (`main.tex` lines 239–247), the introductory formulas for
+- In `arXiv:2006.00620v3`, Section 1 (`main.tex` lines 239–247), the introductory formulas for
   $\zeta_{H^{(p, 2)}}(r)$ and $2\zeta_{H^{(p, 3)}}(r)$ interchange the numerator weight and
   denominator exponent in every $\zeta_{H^{(\cdot)}}(\cdot)$ term on the right-hand side. The
   convergent specializations $(p, r) = (3, 5)$ and $(p, r) = (4, 5)$ refute the printed right-hand

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Darij Grinberg, "The Elser nuclei sum
-   revisited", arXiv:2009.11527 (v9), https://arxiv.org/abs/2009.11527v9, DOI:
+   revisited", arXiv:2009.11527 (v10), https://arxiv.org/abs/2009.11527v10, DOI:
    https://doi.org/10.46298/dmtcs.7012. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -19,10 +19,10 @@ import Mathlib.Order.WellFoundedSet
 import Mathlib.Tactic.FinCases
 
 /-!
-# Topological Viewpoint, Discrete Morse Collapsibility, and Open Questions (`arXiv:2009.11527v9`)
+# Topological Viewpoint, Discrete Morse Collapsibility, and Open Questions (`arXiv:2009.11527v10`)
 
 This module formalizes Section 5 ("The topological viewpoint") and Section 6 ("Open questions") of
-Darij Grinberg, *The Elser nuclei sum revisited* (`arXiv:2009.11527v9`), proving discrete Morse
+Darij Grinberg, *The Elser nuclei sum revisited* (`arXiv:2009.11527v10`), proving discrete Morse
 collapsibility of inclusion-preserving shade complexes on arbitrary ground sets, Kozlov
 simplicial collapsibility and contractibility corollaries on finite ground sets, the multigraph
 edge- and vertex-infection specializations, the `K_4` simplicial-complex example, Alexander duals,

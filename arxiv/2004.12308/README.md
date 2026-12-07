@@ -1,8 +1,10 @@
 # Fractional-Order SEIHDR Epidemic Model with Inter-City Networked Coupling Effects
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Zhenzhen Lu, Yongguang Yu, YangQuan Chen, Guojian Ren, Conghui Xu,
 Shuhui Wang, and Zhe Yin, *"A fractional-order SEIHDR model for COVID-19 with inter-city
-networked coupling effects"*, `arXiv:2004.12308v1`
+networked coupling effects"*, `arXiv:2004.12308v3`
 (`ND_luzhenzhen-submitted_version.tex`).
 
 ## Source & Attribution
@@ -10,7 +12,7 @@ networked coupling effects"*, `arXiv:2004.12308v1`
 - **Title**: *A fractional-order SEIHDR model for COVID-19 with inter-city networked coupling effects*
 - **Author(s)**: Zhenzhen Lu, Yongguang Yu, YangQuan Chen, Guojian Ren, Conghui Xu, Shuhui Wang, Zhe Yin
 - **Copyright**: Copyright © 2020 Zhenzhen Lu, Yongguang Yu, YangQuan Chen, Guojian Ren, Conghui Xu, Shuhui Wang, Zhe Yin (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2004.12308 (`arXiv:2004.12308v1`); arXiv physics.soc-ph (2020)
+- **Source**: https://arxiv.org/abs/2004.12308 (`arXiv:2004.12308v3`); arXiv physics.soc-ph (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: This Lean 4 formalization and its [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -18,7 +20,7 @@ networked coupling effects"*, `arXiv:2004.12308v1`
 ## Scope
 
 - **Formalized mathematical scope**: All definitions, preliminaries, theorems, remarks, and proofs
-  in Sections 2 and 3 of `arXiv:2004.12308v1`, together with the exponential time-varying rate
+  in Sections 2 and 3 of `arXiv:2004.12308v3`, together with the exponential time-varying rate
   parameterizations $\lambda(t) = \lambda_0(1 - e^{\lambda_1 t})$ and
   $\kappa(t) = \kappa_0 e^{-\kappa_1 t}$ from Section 4 and non-vacuous parameter and trajectory
   witnesses (`sampleSEIHDRParams`, `sampleValidSEIHDRParams`, `sampleSEIHDR_global_wellPosed`,
@@ -64,7 +66,7 @@ networked coupling effects"*, `arXiv:2004.12308v1`
   `IsSEIHDRVolterraSolOn` trajectories ($0 < \alpha \le 1$) and `IsSEIHDRCaputoSolOn` trajectories
   ($0 < \alpha < 1$) when $R_0(S_0) < 1$ (and for isolated cities when $R_0^{k_0} < 1$).
 - **Statements requiring repaired hypotheses or subsystem restriction**: Several assertions in
-  `arXiv:2004.12308v1` (notably Lemma 2.1 global existence without boundedness, Lemma 2.2
+  `arXiv:2004.12308v3` (notably Lemma 2.1 global existence without boundedness, Lemma 2.2
   nonlinear equivalence at $\lambda = 0$, Theorem 3.3 and Remark 3.1 claiming $R_0 \le 1$ local
   asymptotic stability of $E^0$ on the full $6n$-dimensional system, and formulas in Definition 2.2,
   Theorem 3.1, Theorem 3.2, Theorem 3.3, and Remark 3.2) do not hold verbatim as printed. Where a
@@ -111,7 +113,7 @@ lake build --no-ansi -q Papers_arxiv_2004_12308
 ## Formalization Notes
 
 All entries below reference the compiled source file
-`ND_luzhenzhen-submitted_version.tex` (`arXiv:2004.12308v1`). Every
+`ND_luzhenzhen-submitted_version.tex` (`arXiv:2004.12308v3`). Every
 mathematical discrepancy is accompanied by a compiling formal counterexample or mathematical
 obstruction inside `namespace Papers.arxiv_2004_12308` verified under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`).

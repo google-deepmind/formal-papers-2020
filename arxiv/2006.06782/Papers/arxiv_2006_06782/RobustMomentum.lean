@@ -48,7 +48,7 @@ Read against `main.tex` (arXiv:2006.06782v4):
   `rmmNu_mem_Icc_on_window`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -63,21 +63,21 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 /-- Extrapolation point `y_k = x + β₂ • (x - x_prev)` of the Synthesized Nesterov Variant (SNV). -/
 def snvY (β₂ : ℝ) (x x_prev : E) : E := x + β₂ • (x - x_prev)
 
-theorem snvY_def (β₂ : ℝ) : snvY (E := E) β₂ = fun x x_prev ↦ x + β₂ • (x - x_prev) := rfl
+theorem snvY_def (β₂ : ℝ) : snvY (E := E) β₂ = fun x x_prev ↦ x + β₂ • (x - x_prev) := by rfl
 
 @[simp, grind =]
-theorem snvY_apply (β₂ : ℝ) (x x_prev : E) : snvY β₂ x x_prev = x + β₂ • (x - x_prev) := rfl
+theorem snvY_apply (β₂ : ℝ) (x x_prev : E) : snvY β₂ x x_prev = x + β₂ • (x - x_prev) := by rfl
 
 /-- Iterate update `x_{k+1} = x + β₁ • (x - x_prev) - η₁ • ω` of the Synthesized Nesterov Variant
 (SNV) with oracle input `ω`. -/
 def snvXNext (β₁ η₁ : ℝ) (x x_prev ω : E) : E := x + β₁ • (x - x_prev) - η₁ • ω
 
 theorem snvXNext_def (β₁ η₁ : ℝ) :
-    snvXNext (E := E) β₁ η₁ = fun x x_prev ω ↦ x + β₁ • (x - x_prev) - η₁ • ω := rfl
+    snvXNext (E := E) β₁ η₁ = fun x x_prev ω ↦ x + β₁ • (x - x_prev) - η₁ • ω := by rfl
 
 @[simp, grind =]
 theorem snvXNext_apply (β₁ η₁ : ℝ) (x x_prev ω : E) :
-    snvXNext β₁ η₁ x x_prev ω = x + β₁ • (x - x_prev) - η₁ • ω := rfl
+    snvXNext β₁ η₁ x x_prev ω = x + β₁ • (x - x_prev) - η₁ • ω := by rfl
 
 /-- Bundled one-step map `(x_{k+1}, y_k)` of the Synthesized Nesterov Variant (SNV). -/
 def snvStep (β₁ β₂ η₁ : ℝ) (x x_prev ω : E) : E × E :=
@@ -85,39 +85,39 @@ def snvStep (β₁ β₂ η₁ : ℝ) (x x_prev ω : E) : E × E :=
 
 theorem snvStep_def (β₁ β₂ η₁ : ℝ) :
     snvStep (E := E) β₁ β₂ η₁ = fun x x_prev ω ↦ (snvXNext β₁ η₁ x x_prev ω, snvY β₂ x x_prev) :=
-  rfl
+  by rfl
 
 @[simp, grind =]
 theorem snvStep_apply (β₁ β₂ η₁ : ℝ) (x x_prev ω : E) :
-    snvStep β₁ β₂ η₁ x x_prev ω = (snvXNext β₁ η₁ x x_prev ω, snvY β₂ x x_prev) := rfl
+    snvStep β₁ β₂ η₁ x x_prev ω = (snvXNext β₁ η₁ x x_prev ω, snvY β₂ x x_prev) := by rfl
 
 /-- Extrapolation point `y_k = x + (β / η) • z` of the Robust Momentum Method (RMM). -/
 def rmmY (β η : ℝ) (x z : E) : E := x + (β / η) • z
 
-theorem rmmY_def (β η : ℝ) : rmmY (E := E) β η = fun x z ↦ x + (β / η) • z := rfl
+theorem rmmY_def (β η : ℝ) : rmmY (E := E) β η = fun x z ↦ x + (β / η) • z := by rfl
 
 @[simp, grind =]
-theorem rmmY_apply (β η : ℝ) (x z : E) : rmmY β η x z = x + (β / η) • z := rfl
+theorem rmmY_apply (β η : ℝ) (x z : E) : rmmY β η x z = x + (β / η) • z := by rfl
 
 /-- Velocity update `z_{k+1} = β • z - (η / L) • ω` of the Robust Momentum Method (RMM). -/
 def rmmZNext (β η L : ℝ) (z ω : E) : E := β • z - (η / L) • ω
 
 theorem rmmZNext_def (β η L : ℝ) :
-    rmmZNext (E := E) β η L = fun z ω ↦ β • z - (η / L) • ω := rfl
+    rmmZNext (E := E) β η L = fun z ω ↦ β • z - (η / L) • ω := by rfl
 
 @[simp, grind =]
 theorem rmmZNext_apply (β η L : ℝ) (z ω : E) :
-    rmmZNext β η L z ω = β • z - (η / L) • ω := rfl
+    rmmZNext β η L z ω = β • z - (η / L) • ω := by rfl
 
 /-- Iterate update `x_{k+1} = x + z_{k+1}` of the Robust Momentum Method (RMM). -/
 def rmmXNext (β η L : ℝ) (x z ω : E) : E := x + rmmZNext β η L z ω
 
 theorem rmmXNext_def (β η L : ℝ) :
-    rmmXNext (E := E) β η L = fun x z ω ↦ x + rmmZNext β η L z ω := rfl
+    rmmXNext (E := E) β η L = fun x z ω ↦ x + rmmZNext β η L z ω := by rfl
 
 @[simp, grind =]
 theorem rmmXNext_apply (β η L : ℝ) (x z ω : E) :
-    rmmXNext β η L x z ω = x + (β • z - (η / L) • ω) := rfl
+    rmmXNext β η L x z ω = x + (β • z - (η / L) • ω) := by rfl
 
 /-- Bundled one-step map `(x_{k+1}, z_{k+1}, y_k)` of the Robust Momentum Method (RMM). -/
 def rmmStep (β η L : ℝ) (x z ω : E) : E × E × E :=
@@ -125,11 +125,11 @@ def rmmStep (β η L : ℝ) (x z ω : E) : E × E × E :=
 
 theorem rmmStep_def (β η L : ℝ) :
     rmmStep (E := E) β η L =
-      fun x z ω ↦ (rmmXNext β η L x z ω, rmmZNext β η L z ω, rmmY β η x z) := rfl
+      fun x z ω ↦ (rmmXNext β η L x z ω, rmmZNext β η L z ω, rmmY β η x z) := by rfl
 
 @[simp, grind =]
 theorem rmmStep_apply (β η L : ℝ) (x z ω : E) :
-    rmmStep β η L x z ω = (rmmXNext β η L x z ω, rmmZNext β η L z ω, rmmY β η x z) := rfl
+    rmmStep β η L x z ω = (rmmXNext β η L x z ω, rmmZNext β η L z ω, rmmY β η x z) := by rfl
 
 /-- One-step equivalence between RMM and SNV: under `z = x - x_prev`, `L * η₁ = η`, `β₁ = β`, and
 `η * β₂ = β` with `η ≠ 0` and `L ≠ 0`, `rmmStep` produces the exact SNV `(x_{k+1}, y_k)` pair

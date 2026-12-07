@@ -28,7 +28,7 @@ import Mathlib.Probability.Distributions.Gaussian.Fernique
 
 This module formalizes Section 4 (*Imposing Differentiability*) of Nils Müller and Tobias
 Glasmachers, *Non-local Optimization: Imposing Structure on Optimization Problems by Relaxation*
-(`arXiv:2011.06064v1`), under standard Lean axioms.
+(`arXiv:2011.06064v3`), under standard Lean axioms.
 
 We develop coordinate partial derivatives on `EuclideanSpace ℝ (Fin n)`, gradient preservation for
 translation families of probability measures, pullback differentiability and Lipschitz-gradient
@@ -75,13 +75,13 @@ space, and the log-likelihood score gradient identity on open parameter domains.
   `uniformContinuous_gradient_stochasticRelaxation`,
   `hasParamLocalPartialDerivDomination_isotropicGaussian_rastrigin`, and
   `exists_originDomination_not_differentiableAt_stochasticRelaxation`.
-* Section 4, Theorem 4.2 (`\label{theorem:diff}`, `writing/theory.tex`, lines 420–521):
+* Section 4, Theorem 4.2 (`writing/theory.tex`, lines 420–521):
   `hasCoordPartialDerivAt_stochasticRelaxation_comp_of_density`,
   `coordPartialDeriv_stochasticRelaxation_comp_of_density`,
   `contDiffOn_stochasticRelaxation_comp_of_density`,
   `norm_gradient_stochasticRelaxation_comp_sub_le_of_density`, and
   `lipschitzOnWith_gradient_stochasticRelaxation_comp_of_density`.
-* Section 4, Corollary 2 (`\label{cor:diff}`, `writing/theory.tex`, lines 529–563):
+* Section 4, Corollary 2 (`writing/theory.tex`, lines 529–563):
   `gradient_stochasticRelaxation_eq_integral_score` and
   `lipschitzOnWith_gradient_stochasticRelaxation_and_eq_integral_score`.
 -/

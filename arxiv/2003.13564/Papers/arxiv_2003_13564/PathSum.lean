@@ -29,15 +29,15 @@ import Mathlib.Tactic.Ring
 /-!
 # Path-Sums, Pure Path-Sums, Normalization, and Reduction Rules
 
-This module formalizes Section 3 (`s:pps`), Figure 1 (`fig:rewrite`), canonical normalization of
-pure path-sums, and the algebraic proof of the generalized `[Case]` rule in Appendix C
-(`main.tex:1208-1237`) of Lemonnier, van de Wetering, and Kissinger,
+This module formalizes Section 3 (`main.tex:433-541`), Figure 1 (`main.tex:522-541`), canonical
+normalization of pure path-sums, and the algebraic proof of the generalized `[Case]` rule in
+Appendix C (`main.tex:1208-1237`) of Lemonnier, van de Wetering, and Kissinger,
 *"Hypergraph Simplification: Linking the Path-sum Approach to the ZH-calculus"*
 (`arXiv:2003.13564`, EPTCS 340.10).
 
 ## Main definitions
 
-* `Papers.arxiv_2003_13564.PathSum`: Amy's path-sum representation (Eq. (3), `eq:amy-path-sum`).
+* `Papers.arxiv_2003_13564.PathSum`: Amy's path-sum representation (Eq. (3), `main.tex:437-438`).
 * `Papers.arxiv_2003_13564.PurePathSum`, `Papers.arxiv_2003_13564.ScaledPurePathSum`,
   `Papers.arxiv_2003_13564.CanonicalPurePathSum`:
   pure path-sum expressions and their associated linear operators (Definition 3.2).
@@ -45,7 +45,7 @@ pure path-sums, and the algebraic proof of the generalized `[Case]` rule in Appe
 ## Main results
 
 * `Papers.arxiv_2003_13564.PathSum.eval_toPurePathSum`:
-  soundness of the dummy-variable translation (Eq. `eq:dummy-vars`).
+  soundness of the dummy-variable translation (Eq. (4), `main.tex:471-479`).
 * `Papers.arxiv_2003_13564.pps_rule_elim`, `Papers.arxiv_2003_13564.pps_rule_omega`,
   `Papers.arxiv_2003_13564.pps_rule_hh`, `Papers.arxiv_2003_13564.pps_rule_case`:
   soundness of all four pure path-sum reduction rules `[Elim]`, `[ω]`, `[HH]`, `[Case]` (Figure 1).
@@ -53,8 +53,8 @@ pure path-sums, and the algebraic proof of the generalized `[Case]` rule in Appe
   soundness of the generalized complex `[Case]` rule (Appendix C, `main.tex:1208-1237`).
 * `Papers.arxiv_2003_13564.PurePathSum.eval_normalize`:
   modulo-`1` normalization preserves linear-map semantics identically.
-* Examples 3.1 (`ex:path-sum-CNOT`), 3.4 (`eq:cnot-path-sum`, including the scalar-factor note),
-  and the 2-to-1 Z-spider (`main.tex:504-516`).
+* Examples 3.1 (`main.tex:445-447`), 3.4 (Eq. (5), `main.tex:487-502`, including the scalar-factor
+  note), and the 2-to-1 Z-spider (`main.tex:504-516`).
 -/
 
 public section
@@ -136,7 +136,7 @@ theorem sqrt_two_mul_phaseExp_eighth :
 /-! ### Section 3: Path-Sums and Pure Path-Sums -/
 
 /-- General path-sum representation of an `m`-input, `n`-output linear map
-(Eq. (3), `eq:amy-path-sum`, `main.tex:438`):
+(Eq. (3), `main.tex:437-438`):
 $U :: \ket{\mathbf{x}} \mapsto \lambda \sum_{\mathbf{y}} e^{2\pi i \phi(\mathbf{x}, \mathbf{y})}
 \ket{f(\mathbf{x}, \mathbf{y})}$. -/
 @[ext] structure PathSum (m n : ℕ) : Type where
@@ -161,7 +161,7 @@ noncomputable def eval {m n : ℕ} (ps : PathSum m n) : Matrix (BitString n) (Bi
 
 end PathSum
 
-/-- Example 3.1 (`ex:path-sum-CNOT`, `main.tex:445-447`): path-sum representation of the CNOT gate
+/-- Example 3.1 (`main.tex:445-447`): path-sum representation of the CNOT gate
 with $\lambda = 1$, $\phi = 1$, no path variables, $f_1(x_1, x_2) = x_1$, and
 $f_2(x_1, x_2) = x_1 \oplus x_2$. -/
 @[expose] def cnotPathSum : PathSum 2 2 where
@@ -170,7 +170,8 @@ $f_2(x_1, x_2) = x_1 \oplus x_2$. -/
   outPoly := ![.var 0, .xor (.var 0) (.var 1)]
   phase := fun _ ↦ 1
 
-/-- Example 3.1 evaluates identically to `Cslib.Quantum.Gate.cnot`. -/
+/-- Example 3.1 (`main.tex:445-447`) evaluates identically to
+`Cslib.Quantum.Gate.cnot`. -/
 theorem eval_cnotPathSum :
     cnotPathSum.eval = (Cslib.Quantum.Gate.cnot : Matrix (BitString 2) (BitString 2) ℂ) := by
   ext out inp
@@ -270,7 +271,7 @@ theorem eval_ofSemiBoolean {m n k : ℕ} (inSig : Fin m → Fin k) (outSig : Fin
 end PurePathSum
 
 /-- A pure path-sum expression accompanied by a global complex scalar $\lambda \in \mathbb{C}$,
-as used in Eq. `eq:dummy-vars`, Example 3.4, and Figure 1 (`fig:rewrite`). -/
+as used in Eq. (4), Example 3.4, and Figure 1. -/
 @[ext] structure ScaledPurePathSum (m n : ℕ) : Type where
   /-- Global scalar factor $\lambda \in \mathbb{C}$. -/
   scalar : ℂ
@@ -291,6 +292,7 @@ theorem eval_apply {m n : ℕ} (sp : ScaledPurePathSum m n) (out : BitString n) 
            (∀ j : Fin n, x (sp.body.outSig j) = out j)
         then phaseExp (sp.body.phaseEval x)
         else 0 := by
+  rcases sp with ⟨lam, b⟩
   rw [eval, Matrix.smul_apply, smul_eq_mul, PurePathSum.eval]
 
 theorem eval_ofSemiBoolean {m n k : ℕ} (lam : ℂ) (inSig : Fin m → Fin k) (outSig : Fin n → Fin k)
@@ -304,7 +306,7 @@ theorem eval_ofSemiBoolean {m n k : ℕ} (lam : ℂ) (inSig : Fin m → Fin k) (
 
 end ScaledPurePathSum
 
-/-! ### Equation `eq:dummy-vars`: Translating Path-Sums into Pure Path-Sums -/
+/-! ### Eq. (4) (`main.tex:471-479`): Translating Path-Sums into Pure Path-Sums -/
 
 /-- Helper equivalence splitting `(n + n) + (m + k)` into
 `(BitString n × BitString n) × BitString (m + k)`. -/
@@ -318,7 +320,7 @@ private def dummySplitEquiv (n m k : ℕ) :
       (Equiv.refl _))
 
 /-- Translation of a general path-sum expression into a pure path-sum expression by introducing
-`2n` dummy variables `v, w` (Eq. `eq:dummy-vars`, `main.tex:471-479`). -/
+`2n` dummy variables `v, w` (Eq. (4), `main.tex:471-479`). -/
 noncomputable def PathSum.toPurePathSum {m n : ℕ} (ps : PathSum m n) : ScaledPurePathSum m n where
   scalar := ps.scalar / (2 : ℂ) ^ n
   body := PurePathSum.ofSemiBoolean
@@ -369,7 +371,7 @@ private theorem sum_half_dummy_eq_delta {n : ℕ} (w f : BitString n) :
     refine Finset.prod_eq_zero (Finset.mem_univ j) ?_
     cases hw : w j <;> cases hf : f j <;> simp [hw, hf] at hj ⊢
 
-/-- Equation `eq:dummy-vars` (`main.tex:471-479`): translating a general path-sum into a pure
+/-- Eq. (4) (`main.tex:471-479`): translating a general path-sum into a pure
 path-sum via dummy variables preserves the associated linear operator identically. -/
 theorem PathSum.eval_toPurePathSum {m n : ℕ} (ps : PathSum m n) :
     ps.toPurePathSum.eval = ps.eval := by
@@ -504,7 +506,7 @@ theorem PathSum.eval_toPurePathSum {m n : ℕ} (ps : PathSum m n) :
 
 /-- Pure path-sum for CNOT with variables `(v₁, v₂, w₁, w₂, x₁, x₂)` and simplified monomial phase
 $\frac12(v_1 w_1 + v_1 x_1 + v_2 w_2 + v_2 x_1 + v_2 x_2)$, parameterized by scalar `c`
-(Example 3.4, `eq:cnot-path-sum`, `main.tex:492`). -/
+(Example 3.4, Eq. (5), `main.tex:491-492`). -/
 @[expose] noncomputable def cnotExamplePure (c : ℂ) : ScaledPurePathSum 2 2 where
   scalar := c
   body := PurePathSum.ofSemiBoolean (k := 6)
@@ -608,8 +610,8 @@ theorem eval_cnotExamplePure (c : ℂ) :
   cases out 0 <;> cases out 1 <;> cases inp 0 <;> cases inp 1 <;>
     simp <;> ring
 
-/-- Formalization Note witness for Eq. `eq:cnot-path-sum` (`main.tex:492`):
-with the printed prefactor `1 / 2`, Eq. `eq:cnot-path-sum` evaluates to `2 • CNOT ≠ CNOT`. -/
+/-- Formalization Note witness for Example 3.4 (Eq. (5), `main.tex:491-492`): with the printed
+prefactor `1 / 2`, Eq. (5) evaluates to `2 • CNOT ≠ CNOT`. -/
 theorem eval_cnotExamplePure_half_ne_cnot :
     (cnotExamplePure (1 / 2 : ℂ)).eval ≠
       (Cslib.Quantum.Gate.cnot : Matrix (BitString 2) (BitString 2) ℂ) := by
@@ -624,7 +626,7 @@ theorem eval_cnotExamplePure_half_ne_cnot :
   simp only [↓reduceIte] at h00
   norm_num at h00
 
-/-- Repaired Eq. `eq:cnot-path-sum`: with prefactor `1 / 4` (matching `main.tex:489`),
+/-- Repaired Eq. (5) (`main.tex:489-492`): with prefactor `1 / 4` (matching `main.tex:489`),
 the pure path-sum evaluates identically to `Cslib.Quantum.Gate.cnot`. -/
 theorem eval_cnotExamplePure_quarter :
     (cnotExamplePure (1 / 4 : ℂ)).eval =
@@ -632,7 +634,7 @@ theorem eval_cnotExamplePure_quarter :
   rw [eval_cnotExamplePure]
   norm_num
 
-/-- Equation `eq:CNOT-path-sum-ZH` (`main.tex:719`): the 4-variable pure path-sum
+/-- Eq. (7) (`main.tex:718-719`): the 4-variable pure path-sum
 $\sum_{x_1, x_2, x_3, x_4} e^{2\pi i \frac12 (x_2 x_3 + x_1 x_3 + x_3 x_4)}
 \ketbra{x_1 x_4}{x_1 x_2}$. -/
 @[expose] noncomputable def cnotZHPurePathSum : PurePathSum 2 2 :=
@@ -653,8 +655,8 @@ theorem cnotZHPurePathSum_eval_apply (out inp : BitString 2) :
         else 0 :=
   PurePathSum.eval_ofSemiBoolean _ _ _ out inp
 
-/-- Equation `eq:CNOT-path-sum-ZH` evaluates to `2 • CNOT` (matching Eq. `eq:cnot-path-sum` with
-factor `1 / 2`, `main.tex:501` and `main.tex:719`). -/
+/-- Eq. (7) evaluates to `2 • CNOT` (matching Eq. (5) with factor `1 / 2`, `main.tex:501` and
+`main.tex:718-719`). -/
 theorem eval_cnotZHPurePathSum :
     cnotZHPurePathSum.eval =
       (2 : ℂ) • (Cslib.Quantum.Gate.cnot : Matrix (BitString 2) (BitString 2) ℂ) := by
@@ -763,7 +765,7 @@ theorem eval_zSpider21PurePathSum :
   simp only [Fin.forall_fin_two, Fin.forall_fin_one]
   cases inp 0 <;> cases inp 1 <;> cases out 0 <;> simp
 
-/-! ### Figure 1 (`fig:rewrite`, `main.tex:522-541`): All Four Pure Path-Sum Reduction Rules -/
+/-! ### Figure 1 (`main.tex:522-541`): All Four Pure Path-Sum Reduction Rules -/
 
 /-- Lift a variable index from `Fin k` into `Fin (k + 1)` via `Fin.succ` (prepending $y_0$). -/
 abbrev shift1 {k : ℕ} : Fin k → Fin (k + 1) := Fin.succ
@@ -1085,7 +1087,7 @@ theorem pps_rule_case {m n k : ℕ} (lam : ℂ) (α β : ℝ)
     ring
   · simp [hbd]
 
-/-! ### Section 4 (`def:zh-data`, `main.tex:651-723`): Bijection Between Hypergraph-Like ZH-Diagrams
+/-! ### Section 4 (`main.tex:651-723`): Bijection Between Hypergraph-Like ZH-Diagrams
 and Canonical Pure Path-Sum Expressions -/
 
 /-- A canonical pure path-sum expression whose multilinear coefficients lie in `[0, 1)`

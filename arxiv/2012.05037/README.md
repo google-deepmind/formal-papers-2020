@@ -1,20 +1,22 @@
-# Rainbow and Monochromatic Circuits and Cuts in Binary Matroids (`arXiv:2012.05037v1`)
+# Rainbow and Monochromatic Circuits and Cuts in Binary Matroids (`arXiv:2012.05037v3`)
 
-Lean 4 formalization of **Kristóf Bérczi** and **Tamás Schwarcz**, *Rainbow and monochromatic circuits and cuts in binary matroids* (`arXiv:2012.05037v1`), proved completely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of **Kristóf Bérczi** and **Tamás Schwarcz**, *Rainbow and monochromatic circuits and cuts in binary matroids* (`arXiv:2012.05037v3`), proved completely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
 
 - **Title**: *Rainbow and monochromatic circuits and cuts in binary matroids*
 - **Author(s)**: Kristóf Bérczi, Tamás Schwarcz
 - **Copyright**: Copyright © 2020 Kristóf Bérczi, Tamás Schwarcz (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.05037 (`arXiv:2012.05037v1`, formalized version `arXiv:2012.05037v1`); arXiv math.CO (2020)
+- **Source**: https://arxiv.org/abs/2012.05037 (`arXiv:2012.05037v3`, formalized version `arXiv:2012.05037v3`); arXiv math.CO (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope
 
-Every theorem, lemma, corollary, and open conjecture in `binary_matroids.tex` (`arXiv:2012.05037v1`) is formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no external axiomatized theorems:
+Every theorem, lemma, corollary, and open conjecture in `binary_matroids.tex` (`arXiv:2012.05037v3`) is formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no external axiomatized theorems:
 
 1. **Background results (Section 2)**:
    - Tutte's excluded-minor characterization of binary matroids (: a finite matroid is binary if and only if it has no $U_{2,4}$-minor, `Matroid.isBinary_iff_not_hasIsoMinor_unif_two_four`).

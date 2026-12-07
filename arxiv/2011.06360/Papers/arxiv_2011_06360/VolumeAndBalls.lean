@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mahbub Alam, Anish Ghosh, Shucheng Yu,
-   "Quantitative Diophantine approximation with congruence conditions", arXiv:2011.06360v2
-   (congruence_dio_v2.tex), https://arxiv.org/abs/2011.06360v2,
+   "Quantitative Diophantine approximation with congruence conditions", arXiv:2011.06360v1
+   (congruence_dio_v2.tex), https://arxiv.org/abs/2011.06360v1,
    DOI: https://doi.org/10.5802/jtnb.1161. Original paper copyright (c) 2020 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -38,7 +38,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Real
 # Norm Balls, Explicit Unit Ball Volumes, and Target Region Volumes
 
 This module establishes the Euclidean volume geometry and lattice-counting reformulation used in
-quantitative Diophantine approximation with congruence conditions (`arXiv:2011.06360v2`), working
+quantitative Diophantine approximation with congruence conditions (`arXiv:2011.06360v1`), working
 under standard Lean axioms.
 
 ## Main declarations
@@ -63,7 +63,7 @@ under standard Lean axioms.
 
 ## Source correspondence
 
-* Source: `congruence_dio_v2.tex` (`arXiv:2011.06360v2`)
+* Source: `congruence_dio_v2.tex` (`arXiv:2011.06360v1`)
   - Section 1 (, `(equ:dipe)`): `unitBallVolume_supNorm`,
     `unitBallVolume_lpNorm`, `diophantineSolutions`, `diophantineCount`
   - Section 2.3 (`(equ:relation)`, `(equ:set)`): `targetSet`, `targetSetVec`,

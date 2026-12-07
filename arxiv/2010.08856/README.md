@@ -1,8 +1,10 @@
-# Nonmonotonic Confining Potential and Eigenvalue Density Transition for Generalized Random Matrix Model (`arXiv:2010.08856v1`)
+# Nonmonotonic Confining Potential and Eigenvalue Density Transition for Generalized Random Matrix Model (`arXiv:2010.08856v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Swapnil Yadav, Kazi Alam, K. A. Muttalib, and Dong Wang,
 *Nonmonotonic confining potential and eigenvalue density transition for generalized random matrix
-model* (`arXiv:2010.08856v1`, *Phys. Rev. E* 103, 042137 (2021)).
+model* (`arXiv:2010.08856v3`, *Phys. Rev. E* 103, 042137 (2021)).
 
 All proofs in `Papers.arxiv_2010_08856` are verified under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`). Numerical plot sweeps (`1 < θ < 2`, Figs. 2–12) and heuristic
@@ -18,7 +20,7 @@ explicit counterexamples and sharp repairs for seven local statement discrepanci
 - **Title**: *Nonmonotonic confining potential and eigenvalue density transition for generalized random matrix model*
 - **Author(s)**: Swapnil Yadav, Kazi Alam, K. A. Muttalib, Dong Wang
 - **Copyright**: Copyright © 2020 Swapnil Yadav, Kazi Alam, K. A. Muttalib, Dong Wang (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2010.08856 (`arXiv:2010.08856v1`); DOI: https://doi.org/10.1103/PhysRevE.103.042137; Phys. Rev. E 103, 042137 (2021)
+- **Source**: https://arxiv.org/abs/2010.08856 (`arXiv:2010.08856v3`); DOI: https://doi.org/10.1103/PhysRevE.103.042137; Phys. Rev. E 103, 042137 (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -81,17 +83,17 @@ explicit counterexamples and sharp repairs for seven local statement discrepanci
   and transmission-variable bridge (Eq. (1.2)); and intended-domain non-vacuity and Eq. (B3)
   witnesses.
 - [Formalization Notes](#formalization-notes): Formal verification notes and Lean counterexamples/repairs for local
-  statement discrepancies in `arXiv:2010.08856v1`.
+  statement discrepancies in `arXiv:2010.08856v3`.
 
 ## Formalization Notes
 
 All items below document local statement discrepancies observed in the compiled LaTeX source
-`betaensembles_version3.tex` (`arXiv:2010.08856v1`, *Phys. Rev. E*
+`betaensembles_version3.tex` (`arXiv:2010.08856v3`, *Phys. Rev. E*
 103, 042137 (2021)). Each discrepancy admits a sharp repair verified under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`), together with explicit counterexamples proving the
 literal printed form fails on genuine inputs.
 
-1. **Section 2, Eq. (2.4) (, `betaensembles_version3.tex:128-132`, `arXiv:2010.08856v1`) — Angular domain `0 < φ < 2π` for `r(φ)`**:
+1. **Section 2, Eq. (2.4) (, `betaensembles_version3.tex:128-132`, `arXiv:2010.08856v3`) — Angular domain `0 < φ < 2π` for `r(φ)`**:
    - *Printed statement*: Defines the hard-edge contour `ν` via
      `r(φ) = tan(φ / (1 + θ)) / (sin φ - cos φ * tan(φ / (1 + θ)))` for `0 < φ < 2π`, asserting
      all resulting points `r(φ) e^{iφ}` map to the real line under `J_c`.
@@ -108,7 +110,7 @@ literal printed form fails on genuine inputs.
      `Papers.arxiv_2010_08856.hardEdgeJoukowsky_contour_pos`, and
      `Papers.arxiv_2010_08856.hardEdgeJoukowsky_contourPoint_neg`.
 
-2. **Appendix B, Eq. (B2) (, `betaensembles_version3.tex:611-614`, `arXiv:2010.08856v1`) — Spurious `-1` in `y(φ)`**:
+2. **Appendix B, Eq. (B2) (, `betaensembles_version3.tex:611-614`, `arXiv:2010.08856v3`) — Spurious `-1` in `y(φ)`**:
    - *Printed statement*: Setting `(s + 1) / s = r e^{iφ}`, Eq. (B2) prints
      `y(φ) = (-r sin φ - 1) / (r² - 2r cos φ + 1)`.
    - *Discrepancy*: Inverting `(s + 1) / s = r e^{iφ}` gives
@@ -120,7 +122,7 @@ literal printed form fails on genuine inputs.
      (`Papers/arxiv_2010_08856/JoukowskyContours.lean`); repaired via `softEdgeContourY` in
      `Papers.arxiv_2010_08856.inv_sub_one_eq_softEdgeContourXY`.
 
-3. **Appendix B, Eq. (B3) (`betaensembles_version3.tex:615-619`, `arXiv:2010.08856v1`) — Missing `c₁ / c₀` coefficient in the quadratic equation for `r(φ)`**:
+3. **Appendix B, Eq. (B3) (`betaensembles_version3.tex:615-619`, `arXiv:2010.08856v3`) — Missing `c₁ / c₀` coefficient in the quadratic equation for `r(φ)`**:
    - *Printed statement*: Eq. (B3) writes
      `r²(φ) + [(c₁ / c₀) cos φ - sin φ / tan(φ / θ) - 2 cos φ] r(φ) + (1 - c₁ / c₀) = 0`.
    - *Discrepancy*: Expanding `Im((c₁ s + c₀) e^{iφ / θ}) = 0` with `s = (r e^{iφ} - 1)⁻¹` yields
@@ -139,7 +141,7 @@ literal printed form fails on genuine inputs.
      `Papers.arxiv_2010_08856.softEdgeCritical_roots_pos`, and
      `Papers.arxiv_2010_08856.softEdgeContourQuadratic_eventually_roots_pos`.
 
-4. **Section 2, Eq. (2.14) (, `betaensembles_version3.tex:221-225`) and Appendix B, Eq. (B13) (, `betaensembles_version3.tex:717-721`, `arXiv:2010.08856v1`) — Incorrect `γ` prefactors in the integral equation for `f`**:
+4. **Section 2, Eq. (2.14) (, `betaensembles_version3.tex:221-225`) and Appendix B, Eq. (B13) (, `betaensembles_version3.tex:717-721`, `arXiv:2010.08856v3`) — Incorrect `γ` prefactors in the integral equation for `f`**:
    - *Printed statement*: Both equations print
      `f(y; γ) = V'(y) y / γ - ((1 - γ) / γ) [1 + (2π)⁻¹ ∫ f(x; γ) φ(x, y) dx]`.
    - *Discrepancy*: Substituting `N₊(s₁) + N₋(s₂) = f(y; γ) + 2 [1 + (2π)⁻¹ ∫ f(x; γ) φ(x, y) dx]`
@@ -159,7 +161,7 @@ literal printed form fails on genuine inputs.
      `Papers.arxiv_2010_08856.integralEqRHSOp_thetaOne_soft`
      (`Papers/arxiv_2010_08856/CauchyPVInversion.lean`).
 
-5. **Section 2, Eq. (2.17) (, `betaensembles_version3.tex:236-243`) and Appendix B, Eq. (B16) (, `betaensembles_version3.tex:732-739`, `arXiv:2010.08856v1`) — Spurious `1 / γ` factor in the density formula (and Cauchy PV regularization)**:
+5. **Section 2, Eq. (2.17) (, `betaensembles_version3.tex:236-243`) and Appendix B, Eq. (B16) (, `betaensembles_version3.tex:732-739`, `arXiv:2010.08856v3`) — Spurious `1 / γ` factor in the density formula (and Cauchy PV regularization)**:
    - *Printed statement*: Prints `σ(y; γ) = (-1 / (2π² γ y)) ∫_b^a x V'_eff(x; γ) χ(x, y) dx`
      (with `a = 0` in Eq. (2.17)).
    - *Discrepancy*: For the equivalent Muttalib--Borodin ensemble (`γ = 1`) with effective potential
@@ -180,7 +182,7 @@ literal printed form fails on genuine inputs.
      `Papers.arxiv_2010_08856.hardEdgeDensityPVOp_thetaOne_linearTwo_integral_eq_one`, and
      `Papers.arxiv_2010_08856.densityInversionPVOp_thetaOne_soft`.
 
-6. **Section 1 (`betaensembles_version3.tex:89`) vs. Section 5 Eq. (5.2) (, `betaensembles_version3.tex:405`, `arXiv:2010.08856v1`) — Logarithmic potential discrepancy**:
+6. **Section 1 (`betaensembles_version3.tex:89`) vs. Section 5 Eq. (5.2) (, `betaensembles_version3.tex:405`, `arXiv:2010.08856v3`) — Logarithmic potential discrepancy**:
    - *Printed statement*: Section 1 (`line 89`) summarizes the phenomenological potential as
      `V(x) = Γ x - (1/2) ln(sinh² √x)`, whereas Fig. 7 (`line 346`) and Eq. (5.2) (`line 405`)
      write `V(x, γ) = Γ x - (1/2) ln(sinh(2√x))`.
@@ -192,7 +194,7 @@ literal printed form fails on genuine inputs.
      `Papers.arxiv_2010_08856.phenomPotential_ne_intro`
      (`Papers/arxiv_2010_08856/PhenomenologicalModel.lean`).
 
-7. **Appendix C (`betaensembles_version3.tex:761`, `arXiv:2010.08856v1`) — Transmission identity `t t† = v* (1 + λ)⁻¹ v`**:
+7. **Appendix C (`betaensembles_version3.tex:761`, `arXiv:2010.08856v3`) — Transmission identity `t t† = v* (1 + λ)⁻¹ v`**:
    - *Printed statement*: From the MPK polar decomposition `M` (`lines 755-758`), Appendix C (`line 761`)
      states `t t† = v* (1 + λ)⁻¹ v`.
    - *Discrepancy*: Here `v*` denotes entrywise conjugation (`v.map (starRingEnd ℂ)`), not conjugate

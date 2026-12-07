@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohamed Mahmoud Chems-Eddin, "The rank of
-   the 2-class group of some fields with large degree", arXiv:2001.00865 (v1),
+   the 2-class group of some fields with large degree", arXiv:2001.00865 (v3),
    https://arxiv.org/abs/2001.00865, DOI: https://doi.org/10.1142/S1005386722000141. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -28,12 +28,12 @@ import TauCeti.NumberTheory.NumberField.PowerResidueSymbol.Basic
 import TauCeti.RingTheory.Ideal.LiesOver
 
 /-!
-# Cyclotomic Tower Embeddings, Hilbert Symbol Transfer, and Lemmas 5 and 6 (`arXiv:2001.00865v1`)
+# Cyclotomic Tower Embeddings, Hilbert Symbol Transfer, and Lemmas 5 and 6 (`arXiv:2001.00865v3`)
 
 Formalizes canonical cyclotomic tower embeddings `K_m → K_n`, norm formulas for `ζ_{2^n}`,
 `1 - ζ_{2^n}^k`, and `ξ_{k,n}`, the residue criterion and inert-prime norm transfer for
 Hilbert norm residue symbols `(·, p / v)`, and Lemmas 5 and 6 of Chems-Eddin
-(`arXiv:2001.00865v1`).
+(`arXiv:2001.00865v3`).
 
 - Main declarations: `twoPowCyclotomicHom`, `twoPowUnder`, `norm_twoPowZeta`, `norm_xiUnit`,
   `hilbertSym_twoPowZeta_eq_of_inert`, `hilbertSym_xiUnit_eq_of_inert`,

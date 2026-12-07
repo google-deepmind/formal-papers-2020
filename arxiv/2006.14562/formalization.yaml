@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2006.14562"
     source_category: "arxiv"
     arxiv: "2006.14562"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2020-06-25"
     updated_date: "2022-05-05"
     venue: "Combinatorial and Additive Number Theory V, Springer, New York, 2022"

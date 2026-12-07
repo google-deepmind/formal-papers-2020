@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tobias Friedrich, Andreas Göbel, Martin S.
    Krejca, Marcus Pappik, "Polymer Dynamics via Cliques: New Conditions for Approximations",
-   arXiv:2007.08293, https://arxiv.org/abs/2007.08293, DOI:
+   arXiv:2007.08293v4, https://arxiv.org/abs/2007.08293, DOI:
    https://doi.org/10.1016/j.tcs.2022.11.035. Original paper copyright (c) 2023 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -25,43 +25,44 @@ import TauCeti.Probability.Kernel.Reachability
 /-!
 # Polymer Clique Dynamics, Mixing Time, and Condition Comparison
 
-Formalization of Section 3 (`polymer_dynamics.tex`), Remark `remark:spmc` (`algorithmic.tex`),
-and Appendix B (`appendix.tex`) of *Polymer Dynamics via Cliques: New Conditions for
-Approximations* (`arXiv:2007.08293`), proved under standard Lean axioms.
+Formalization of Section 3 (`content/polymer_dynamics.tex`), Observation 12
+(`content/algorithmic.tex:52-60`), and Appendix B (`content/appendix.tex:330-513`) of *Polymer
+Dynamics via Cliques: New Conditions for Approximations* (`arXiv:2007.08293v4`), proved under
+standard Lean axioms.
 
 ## Main declarations
 
-- Transitions & convergence (`eq:transitions`, `eq:detailedBalance`, `lemma:convergence`):
+- Transitions & convergence (Definition 6, Eq. (19), Lemma 7):
   `cliqueDynamicsPMF_self_pos`, `card_symmDiff_le_one_of_cliqueDynamicsPMF_pos`,
   `cliqueDynamicsPMF_insert`, `cliqueDynamicsPMF_erase`, `cliqueDynamicsPMF_detailedBalance`,
   `cliqueDynamics_transitions`, `cliqueDynamicsKernel_isIrreducible`,
   `cliqueDynamicsKernel_isAperiodic`, `cliqueDynamicsKernel_invariant_gibbsMeasure`, `convergence`
-- Coupling & mixing (`lemma:mixing`, repaired): `deltaAtom`, `cliquePotential`,
+- Coupling & mixing (Lemma 8, repaired): `deltaAtom`, `cliquePotential`,
   `cliqueStepCouplingPMF`, `cliqueDynamicsCouplingPMF`, `cliqueDynamicsCouplingKernel`,
   `isCoupling_cliqueDynamicsCouplingKernel`, `PolymerFamily.card_le_cliqueCover_size`,
   `card_symmDiff_le_two_mul`, `mixing_isEpsApproxDist`, `mixing_of_bounds`, `mixing_finite`,
   `mixing`
-- Main theorem (`thm:markov_chain`, repaired): `markov_chain_mixing_isEpsApproxDist`,
+- Main theorem (Theorem 9, repaired): `markov_chain_mixing_isEpsApproxDist`,
   `markov_chain_mixing_of_bounds`, `markov_chain_mixing_finite`, `markov_chain_mixing`,
   `markov_chain_mixing_nonvacuous`
-- Condition comparison (`prop:comparison`, `remark:spmc`):
+- Condition comparison (Proposition 11, Observation 12):
   `satisfiesFPC_implies_satisfiesSPMC`, `satisfiesSPMC_implies_satisfiesPMC`,
   `comparison_fpc_pmc`, `spmc_implies_restrictedPartitionFunction_le_two`,
   `spmc_implies_zMax_le_two`, `spmc_implies_pmc_and_zMax_le_two`
 
 ## Source correspondence
 
-- `content/polymer_dynamics.tex`: `eq:transitions`,
-  `lemma:convergence`, `lemma:mixing`, `thm:markov_chain`, `prop:comparison`.
-- `content/algorithmic.tex`: lines 52-60 (`remark:spmc`).
-- `content/appendix.tex`: lines 330-513 (Appendix B).
+- `content/polymer_dynamics.tex`: lines 49–62,
+  Lemma 7, Lemma 8, Theorem 9, Proposition 11.
+- `content/algorithmic.tex`: lines 52–60 (Observation 12, Eq. (5)).
+- `content/appendix.tex`: lines 330–513 (Appendix B, Eq. (19)).
 
 ## Formalization Notes
 
-- `lemma:mixing` (`polymer_dynamics.tex:73-87`) and `thm:markov_chain`
-  (`polymer_dynamics.tex:91-107`): via `exp_potential`, repaired bounds add `+ 2 * Real.log 2`
-  before squaring, replace `Real.log (1 / ε)` by `max 1 (Real.log (1 / ε))`, and use
-  `Real.log (1 + 1 / (2 * m)) ≥ 1 / (3 * m)`.
+- Lemma 8 (`content/polymer_dynamics.tex:73-87`) and Theorem 9
+  (`content/polymer_dynamics.tex:91-107`): via `exp_potential`, repaired bounds add
+  `+ 2 * Real.log 2` before squaring, replace `Real.log (1 / ε)` by `max 1 (Real.log (1 / ε))`,
+  and use `Real.log (1 + 1 / (2 * m)) ≥ 1 / (3 * m)`.
 -/
 
 public section
@@ -214,8 +215,7 @@ private lemma cliqueDynamicsPMF_of_ite {P : PolymerModel C} {m : ℕ} (Λ : Cliq
   rw [← ENNReal.ofReal_sum_of_nonneg (fun i _ ↦ by split_ifs <;> [exact hg i; exact le_rfl]),
     ← ENNReal.ofReal_natCast m, ← ENNReal.ofReal_div_of_pos (Nat.cast_pos.mpr Λ.pos)]
 
-/-- Exact single-polymer addition transition formula (`eq:transitions`,
-`polymer_dynamics.tex:54-57`). -/
+/-- Exact single-polymer addition transition formula (`content/polymer_dynamics.tex:54-57`). -/
 theorem cliqueDynamicsPMF_insert (P : PolymerModel C) [DecidableEq C] {m : ℕ}
     (Λ : CliqueCover P m) {Γ Γ' : PolymerFamily P} {γ : C} (hγ : γ ∉ Γ.val)
     (hins : Γ'.val = insert γ Γ.val) :
@@ -253,8 +253,7 @@ theorem cliqueDynamicsPMF_insert (P : PolymerModel C) [DecidableEq C] {m : ℕ}
   have hpos := mul_pos (P.weight_pos γ) (div_pos (zWeight_pos P Λ γ) (Nat.cast_pos.mpr Λ.pos))
   exact ⟨heq, by rw [heq, ENNReal.toReal_ofReal hpos.le], by rwa [heq, ENNReal.ofReal_pos]⟩
 
-/-- Exact single-polymer removal transition formula (`eq:transitions`,
-`polymer_dynamics.tex:58-61`). -/
+/-- Exact single-polymer removal transition formula (`content/polymer_dynamics.tex:58-61`). -/
 theorem cliqueDynamicsPMF_erase (P : PolymerModel C) [DecidableEq C] {m : ℕ}
     (Λ : CliqueCover P m) {Γ Γ' : PolymerFamily P} {γ : C} (hγ : γ ∉ Γ.val)
     (hins : Γ'.val = insert γ Γ.val) :
@@ -299,8 +298,8 @@ private lemma detailedBalance_of_insert (P : PolymerModel C) [DecidableEq C] {m 
     ENNReal.ofReal_mul (P.weight_pos γ).le, gibbsPMF_apply, gibbsPMF_apply, hwt, mul_div_assoc,
     ENNReal.ofReal_mul (P.weight_pos γ).le]; ring
 
-/-- Detailed balance of `cliqueDynamicsPMF` with respect to `gibbsPMF` (`eq:detailedBalance`,
-`appendix.tex:342-357`). -/
+/-- Detailed balance of `cliqueDynamicsPMF` with respect to `gibbsPMF` (Eq. (19),
+`content/appendix.tex:342-357`). -/
 theorem cliqueDynamicsPMF_detailedBalance (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
     (Γ Γ' : PolymerFamily P) :
     gibbsPMF P Γ * cliqueDynamicsPMF P Λ Γ Γ' = gibbsPMF P Γ' * cliqueDynamicsPMF P Λ Γ' Γ := by
@@ -317,8 +316,8 @@ theorem cliqueDynamicsPMF_detailedBalance (P : PolymerModel C) {m : ℕ} (Λ : C
     · exact (hstep Γ' Γ h2).symm
     · simp [nonpos_iff_eq_zero.mp (not_lt.mp h1), nonpos_iff_eq_zero.mp (not_lt.mp h2)]
 
-/-- Combined transition properties of polymer clique dynamics (`eq:transitions`,
-`eq:detailedBalance`, `polymer_dynamics.tex:49-62`). -/
+/-- Combined transition properties of polymer clique dynamics
+(`content/polymer_dynamics.tex:49-62`; Eq. (19), `content/appendix.tex:342-357`). -/
 theorem cliqueDynamics_transitions (P : PolymerModel C) [DecidableEq C] {m : ℕ}
     (Λ : CliqueCover P m) :
     (∀ Γ : PolymerFamily P, 0 < cliqueDynamicsPMF P Λ Γ Γ) ∧
@@ -376,8 +375,8 @@ theorem cliqueDynamicsKernel_invariant_gibbsMeasure (P : PolymerModel C) {m : �
     rw [cliqueDynamicsKernel_def, gibbsMeasure_def, Kernel.isReversible_ofPMF_toMeasure_iff]
     exact cliqueDynamicsPMF_detailedBalance P Λ
 
-/-- Convergence of the polymer clique dynamics (`lemma:convergence`,
-`polymer_dynamics.tex:66-69`, `appendix.tex:334-363`). -/
+/-- Convergence of the polymer clique dynamics (Lemma 7,
+`content/polymer_dynamics.tex:66-69`, `content/appendix.tex:334-363`). -/
 theorem convergence (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m) :
     Kernel.IsIrreducible Measure.count (cliqueDynamicsKernel P Λ) ∧
     (cliqueDynamicsKernel P Λ).IsAperiodic ∧
@@ -425,6 +424,7 @@ lemma cliquePotential_eq_sum (P : PolymerModel C) [DecidableEq C] {m : ℕ} (Λ 
     (f : C → ℝ) (Γ Γ' : PolymerFamily P) :
     cliquePotential P Λ f Γ Γ' = ∑ γ ∈ symmDiff Γ.val Γ'.val, deltaAtom P Λ f γ := by
   classical
+  let _ := P.graph
   dsimp only [cliquePotential]
   exact Finset.sum_congr (Finset.ext fun _ ↦ by simp only [Finset.mem_symmDiff]) fun _ _ ↦ rfl
 
@@ -437,7 +437,7 @@ theorem cliquePotential_nonneg (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover 
 theorem cliquePotential_self (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m) (f : C → ℝ)
     (Γ : PolymerFamily P) : cliquePotential P Λ f Γ Γ = 0 := by
   classical
-  rw [cliquePotential_eq_sum]; simp
+  rw [cliquePotential_eq_sum P]; simp
 
 theorem cliquePotential_eq_zero_iff (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
     {f : C → ℝ} (hf : ∀ γ, 0 < f γ) (Γ Γ' : PolymerFamily P) :
@@ -476,7 +476,7 @@ lemma cliqueDynamicsCouplingPMF_apply (P : PolymerModel C) {m : ℕ} (Λ : Cliqu
     (p q : PolymerFamily P × PolymerFamily P) :
     cliqueDynamicsCouplingPMF P Λ p q =
       (∑ i : Fin m, cliqueStepCouplingPMF P Λ i p q) / (m : ℝ≥0∞) := by
-  rw [cliqueDynamicsCouplingPMF_def, PMF.bind_apply, tsum_fintype]
+  rw [cliqueDynamicsCouplingPMF_def P, PMF.bind_apply, tsum_fintype]
   simp only [uniformFinPMF_apply]; rw [← Finset.mul_sum, mul_comm, div_eq_mul_inv]
 
 /-- Coupled Markov kernel for `cliqueDynamicsKernel P Λ` (`appendix.tex:380-385`). -/
@@ -496,7 +496,7 @@ noncomputable instance instIsMarkovKernelCliqueDynamicsCoupling (P : PolymerMode
 lemma cliqueDynamicsCouplingKernel_apply_singleton (P : PolymerModel C) {m : ℕ}
     (Λ : CliqueCover P m) (p q : PolymerFamily P × PolymerFamily P) :
     cliqueDynamicsCouplingKernel P Λ p {q} = cliqueDynamicsCouplingPMF P Λ p q := by
-  rw [cliqueDynamicsCouplingKernel_def, Kernel.ofPMF_apply_singleton]
+  rw [cliqueDynamicsCouplingKernel_def P, Kernel.ofPMF_apply_singleton]
 
 theorem isCoupling_cliqueDynamicsCouplingKernel (P : PolymerModel C) {m : ℕ}
     (Λ : CliqueCover P m) (p : PolymerFamily P × PolymerFamily P) :
@@ -518,6 +518,7 @@ theorem isCoupling_cliqueDynamicsCouplingKernel (P : PolymerModel C) {m : ℕ}
 theorem PolymerFamily.card_le_cliqueCover_size (P : PolymerModel C) {m : ℕ}
     (Λ : CliqueCover P m) (Γ : PolymerFamily P) : Γ.val.card ≤ m := by
   classical
+  let _ := P.graph
   let φ : C → Fin m := fun γ ↦ Classical.choose (Λ.cover γ)
   have hinj : Set.InjOn φ (Γ.val : Set C) := fun γ₁ h₁ γ₂ h₂ heq ↦ by_contra fun hne ↦
     isPolymerFamily_iff.mp Γ.prop γ₁ h₁ γ₂ h₂ hne (isPolymerClique_iff.mp (Λ.isClique (φ γ₁))
@@ -1022,8 +1023,8 @@ private lemma ceil_real_mul_B_le {m : ℕ} (hm : 0 < m) {zMin dMin dMax : ℝ}
           6 * (B * max 1 (Real.log (1 / ε))) by ring]; gcongr
     _ ≤ 122 * _ := by linarith
 
-/-- Step-count mixing bridge for `cliqueDynamicsKernel` (`lemma:mixing`,
-`polymer_dynamics.tex:73-87`), valid for arbitrary (possibly infinite countable) `C`. -/
+/-- Step-count mixing bridge for `cliqueDynamicsKernel` (Lemma 8,
+`content/polymer_dynamics.tex:73-87`), valid for arbitrary (possibly infinite countable) `C`. -/
 theorem mixing_isEpsApproxDist (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
     {f : C → ℝ} (hf : SatisfiesPMC P f) {zMin dMin dMax : ℝ}
     (hzMin : 0 < zMin) (hz_bnd : ∀ γ, zMin ≤ zWeight P Λ γ)
@@ -1048,7 +1049,8 @@ theorem mixing_isEpsApproxDist (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover 
     (by simpa only [mul_div_assoc] using ht) Γ
 
 /-- Exact mixing-time bound for `cliqueDynamicsKernel` under uniform lower/upper bounds on
-`zWeight` and `deltaAtom` (`lemma:mixing`), valid for arbitrary `Countable C`. -/
+`zWeight` and `deltaAtom` (Lemma 8, `content/polymer_dynamics.tex:73-87`), valid for arbitrary
+`Countable C`. -/
 theorem mixing_of_bounds (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
     {f : C → ℝ} (hf : SatisfiesPMC P f) {zMin dMin dMax : ℝ}
     (hzMin : 0 < zMin) (hz_bnd : ∀ γ, zMin ≤ zWeight P Λ γ)
@@ -1072,7 +1074,7 @@ private lemma finite_range_min_max {α : Type*} [Finite α] [Nonempty α] (g : �
       (by rintro _ ⟨x, rfl⟩; exact hx₀ x (Finset.mem_univ x))),
     fun x ↦ ⟨csInf_le hfin.bddBelow ⟨x, rfl⟩, le_csSup hfin.bddAbove ⟨x, rfl⟩⟩⟩
 
-/-- Exact finite-polymer-space mixing-time bound (`lemma:mixing`, `polymer_dynamics.tex:73-87`)
+/-- Exact finite-polymer-space mixing-time bound (Lemma 8, `content/polymer_dynamics.tex:73-87`)
 using the exact infimum/supremum over `C`. -/
 theorem mixing_finite (P : PolymerModel C) [Finite C] {m : ℕ} (Λ : CliqueCover P m)
     {f : C → ℝ} (hf : SatisfiesPMC P f) {ε : ℝ} (hε : ε ∈ Set.Ioc 0 1) :
@@ -1089,8 +1091,8 @@ theorem mixing_finite (P : PolymerModel C) [Finite C] {m : ℕ} (Λ : CliqueCove
     (deltaAtom_pos P Λ (satisfiesPMC_iff.mp hf).1)
   exact mixing_of_bounds P Λ hf hzMin (fun γ ↦ (hz_bnd γ).1) hdMin hd_bnd hε
 
-/-- Repaired big-O mixing-time bound for `cliqueDynamicsKernel` (`lemma:mixing`,
-`polymer_dynamics.tex:73-87`). -/
+/-- Repaired big-O mixing-time bound for `cliqueDynamicsKernel` (Lemma 8,
+`content/polymer_dynamics.tex:73-87`). -/
 theorem mixing (P : PolymerModel C) [Finite C] {m : ℕ} (Λ : CliqueCover P m)
     {f : C → ℝ} (hf : SatisfiesPMC P f) {ε : ℝ} (hε : ε ∈ Set.Ioc 0 1) :
     let zMin := sInf (Set.range (zWeight P Λ))
@@ -1133,7 +1135,7 @@ private lemma deltaAtom_bounds_of_f (P : PolymerModel C) {m : ℕ} (Λ : CliqueC
         (hfγ.trans (hf_bnd γ).2))).trans_eq (by rw [div_div_eq_mul_div, div_one, mul_comm])⟩
 
 /-- Step-count mixing bridge for `cliqueDynamicsKernel` in terms of `zMax P Λ`, `fMin`, and `fMax`
-(`thm:markov_chain`, `polymer_dynamics.tex:91-107`), valid for arbitrary `Countable C`. -/
+(Theorem 9, `content/polymer_dynamics.tex:91-107`), valid for arbitrary `Countable C`. -/
 theorem markov_chain_mixing_isEpsApproxDist (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
     {f : C → ℝ} (hf : SatisfiesPMC P f) {fMin fMax : ℝ}
     (hfMin : 0 < fMin) (hf_bnd : ∀ γ, fMin ≤ f γ ∧ f γ ≤ fMax)
@@ -1152,7 +1154,7 @@ theorem markov_chain_mixing_isEpsApproxDist (P : PolymerModel C) {m : ℕ} (Λ :
     show (1 / zMax P Λ) / (m : ℝ) = 1 / ((m : ℝ) * zMax P Λ) by ring]
 
 /-- Exact mixing-time bound for `cliqueDynamicsKernel` under uniform bounds `fMin ≤ f γ ≤ fMax`
-(`thm:markov_chain`), valid for arbitrary `Countable C`. -/
+(Theorem 9, `content/polymer_dynamics.tex:91-107`), valid for arbitrary `Countable C`. -/
 theorem markov_chain_mixing_of_bounds (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
     {f : C → ℝ} (hf : SatisfiesPMC P f) {fMin fMax : ℝ}
     (hfMin : 0 < fMin) (hf_bnd : ∀ γ, fMin ≤ f γ ∧ f γ ≤ fMax)
@@ -1166,7 +1168,7 @@ theorem markov_chain_mixing_of_bounds (P : PolymerModel C) {m : ℕ} (Λ : Cliqu
       markov_chain_mixing_isEpsApproxDist P Λ hf hfMin hf_bnd hε le_rfl Γ
 
 /-- Exact finite-polymer-space mixing-time bound in terms of `zMax P Λ`, `min f`, and `max f`
-(`thm:markov_chain`, `polymer_dynamics.tex:91-107`). -/
+(Theorem 9, `content/polymer_dynamics.tex:91-107`). -/
 theorem markov_chain_mixing_finite (P : PolymerModel C) [Finite C] {m : ℕ} (Λ : CliqueCover P m)
     {f : C → ℝ} (hf : SatisfiesPMC P f) {ε : ℝ} (hε : ε ∈ Set.Ioc 0 1) :
     let fMin := sInf (Set.range f)
@@ -1178,7 +1180,7 @@ theorem markov_chain_mixing_finite (P : PolymerModel C) [Finite C] {m : ℕ} (Λ
   have := P.nonempty; obtain ⟨hfMin, hf_bnd⟩ := finite_range_min_max f (satisfiesPMC_iff.mp hf).1
   exact markov_chain_mixing_of_bounds P Λ hf hfMin hf_bnd hε
 
-/-- Main polymer Markov chain mixing theorem (`thm:markov_chain`, `polymer_dynamics.tex:91-107`,
+/-- Main polymer Markov chain mixing theorem (Theorem 9, `content/polymer_dynamics.tex:91-107`,
 repaired): `cliqueDynamicsKernel P Λ` has `gibbsMeasure P` as its unique stationary probability
 measure and satisfies the repaired explicit big-O mixing-time bound for all `ε ∈ (0, 1]`. -/
 theorem markov_chain_mixing (P : PolymerModel C) [Finite C] {m : ℕ} (Λ : CliqueCover P m)
@@ -1279,13 +1281,13 @@ theorem satisfiesSPMC_implies_satisfiesPMC (P : PolymerModel C) {f : C → ℝ}
   exact ⟨hs_pmc, (hs_pmc.tsum_le_tsum hle hs_sub).trans ((tsum_comp_le_tsum_of_inj (hf_sum γ).1
     (fun x ↦ mul_nonneg (hf_pos _).le (P.weight_pos _).le) hι).trans (hf_sum γ).2)⟩
 
-/-- Comparison proposition (`prop:comparison`, `polymer_dynamics.tex:126-129`,
-`appendix.tex:493-512`): `SatisfiesFPC P f` implies `SatisfiesPMC P f`. -/
+/-- Comparison proposition (Proposition 11, `content/polymer_dynamics.tex:126-129`,
+`content/appendix.tex:493-512`): `SatisfiesFPC P f` implies `SatisfiesPMC P f`. -/
 theorem comparison_fpc_pmc (P : PolymerModel C) {f : C → ℝ} (hf : SatisfiesFPC P f) :
     SatisfiesPMC P f :=
   satisfiesSPMC_implies_satisfiesPMC P (satisfiesFPC_implies_satisfiesSPMC P hf)
 
-/-- Remark (`remark:spmc`, `algorithmic.tex:52-60`), general clique bound: if `P` satisfies
+/-- Observation 12 (`content/algorithmic.tex:52-60`), general clique bound: if `P` satisfies
 `SatisfiesSPMC` for `f`, then every polymer clique `Λ` has `restrictedPartitionFunction P Λ ≤ 2`,
 even when `C` and `Λ` are infinite and `f` does not attain its infimum on `Λ`. -/
 theorem spmc_implies_restrictedPartitionFunction_le_two (P : PolymerModel C) {f : C → ℝ}
@@ -1323,15 +1325,15 @@ theorem spmc_implies_restrictedPartitionFunction_le_two (P : PolymerModel C) {f 
       le_csInf hne (by rintro _ ⟨γ, hγ, rfl⟩; exact hm₀_le_each γ hγ)
     linarith [le_of_mul_le_mul_left (hm₀_le.trans_eq (mul_one m₀).symm) hm₀_pos]
 
-/-- Remark (`remark:spmc`, `algorithmic.tex:52-60`): `SatisfiesSPMC` implies `zMax P Λ ≤ 2`
+/-- Observation 12 (`content/algorithmic.tex:52-60`): `SatisfiesSPMC` implies `zMax P Λ ≤ 2`
 for every clique cover `Λ`, valid for arbitrary `Countable C`. -/
 theorem spmc_implies_zMax_le_two (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
     {f : C → ℝ} (hf : SatisfiesSPMC P f) : zMax P Λ ≤ 2 := by
   rw [zMax_def]; exact Finset.sup'_le _ _ fun i _ ↦
     spmc_implies_restrictedPartitionFunction_le_two P hf (Λ.isClique i)
 
-/-- Combined conclusion of `remark:spmc` (`algorithmic.tex:52-60`): `SatisfiesSPMC` implies both
-`SatisfiesPMC` and `zMax P Λ ≤ 2`. -/
+/-- Combined conclusion of Observation 12 (`content/algorithmic.tex:52-60`): `SatisfiesSPMC`
+implies both `SatisfiesPMC` and `zMax P Λ ≤ 2`. -/
 theorem spmc_implies_pmc_and_zMax_le_two (P : PolymerModel C) {m : ℕ} (Λ : CliqueCover P m)
     {f : C → ℝ} (hf : SatisfiesSPMC P f) : SatisfiesPMC P f ∧ zMax P Λ ≤ 2 :=
   ⟨satisfiesSPMC_implies_satisfiesPMC P hf, spmc_implies_zMax_le_two P Λ hf⟩

@@ -21,7 +21,7 @@ Closed-form Gaussian Hellinger affinity and $\chi^2$ ratio integrals, together w
 lattice spacing `momentLBSpacing`, coordinates `momentLBCoord` / `momentLBPt`, unnormalized weights
 `momentLBUnnormWeight`, normalization constant `momentLBNormConst`, atom lower bound `(2 n)⁻¹`, and
 recursive tail sum `momentLBInnerSum` for Theorem 2.3, following Kim and Guntuboyina (*Minimax
-bounds for estimating multivariate Gaussian location mixtures*, `arXiv:2012.00444v1`).
+bounds for estimating multivariate Gaussian location mixtures*, `arXiv:2012.00444v2`).
 
 ## Main declarations
 
@@ -37,7 +37,7 @@ bounds for estimating multivariate Gaussian location mixtures*, `arXiv:2012.0044
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2012.00444v1`):
+Corresponds to `main.tex` (`arXiv:2012.00444v2`):
 - Section 3.4 (lines 1148–1230): Gaussian divergence integrals, lattice spacing, atom lower bound,
   and recursive tail bound.
 

@@ -1,5 +1,7 @@
 # Khovanskii's Theorem and Effective Results on Sumset Structure (`arXiv:2009.02140`)
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Michael J. Curran and Leo Goldmakher**, *Khovanskii's Theorem and Effective Results on Sumset Structure*, `arXiv:2009.02140` (*Discrete Analysis* 2021:27, DOI `10.19086/da.28814`).
 
 ## Formalization Notes
@@ -23,7 +25,7 @@ All main theorems of Michael J. Curran and Leo Goldmakher, *Khovanskii's Theorem
 - **Title**: *Khovanskii's Theorem and Effective Results on Sumset Structure*
 - **Author(s)**: Michael J. Curran, Leo Goldmakher
 - **Copyright**: Copyright © 2020–2021 Michael J. Curran, Leo Goldmakher (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2009.02140 (`arXiv:2009.02140`, updated 22 December 2021); published in *Discrete Analysis* 2021:27, DOI `10.19086/da.28814` (23 December 2021; initial arXiv posting `arXiv math.NT`, 4 September 2020)
+- **Source**: https://arxiv.org/abs/2009.02140 (`arXiv:2009.02140v4`, updated 22 December 2021); published in *Discrete Analysis* 2021:27, DOI `10.19086/da.28814` (23 December 2021; initial arXiv posting `arXiv math.NT`, 4 September 2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

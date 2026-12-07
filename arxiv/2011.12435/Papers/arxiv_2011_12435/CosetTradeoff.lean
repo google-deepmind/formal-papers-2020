@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jabari Hastings, Amy Kanne, Ray Li, Mary
-   Wootters, "Wedge-Lifted Codes", arXiv:2011.12435 (v1), https://arxiv.org/abs/2011.12435v1.
+   Wootters, "Wedge-Lifted Codes", arXiv:2011.12435 (v2), https://arxiv.org/abs/2011.12435v2.
    Original paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Tactic.NormNum
 
 This module formalizes Section 3.2 (Corollaries 3.12 and 3.13, together with a concrete $q = 4$
 counterexample to the unadjusted bound in Corollary 3.12) of *Wedge-Lifted Codes* (Hastings, Kanne,
-Li, and Wootters, `arXiv:2011.12435v1`) under standard Lean axioms:
+Li, and Wootters, `arXiv:2011.12435v2`) under standard Lean axioms:
 
 1. **Bridge between wedge-bad monomials and coset-bad exponent pairs**:
    equality `badMonomialSet F (unitCosets F H) =

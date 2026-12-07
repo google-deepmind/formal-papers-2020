@@ -1,15 +1,17 @@
-# Performance Analysis of Streaming Codes over the Gilbert–Elliott Channel (`arXiv:2005.06921v1`)
+# Performance Analysis of Streaming Codes over the Gilbert–Elliott Channel (`arXiv:2005.06921v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of every compiled definition, analytical expression, bound, and concrete guarantee in:
 
-- Myna Vajha, Vinayak Ramkumar, Mayank Jhamtani, and P. Vijay Kumar, *On the Performance Analysis of Streaming Codes over the Gilbert-Elliott Channel*, `arXiv:2005.06921v1` (compiled TeX source: `GE_rev_v11_full.tex`, up to `\end{document}` at line 787).
+- Myna Vajha, Vinayak Ramkumar, Mayank Jhamtani, and P. Vijay Kumar, *On the Performance Analysis of Streaming Codes over the Gilbert-Elliott Channel*, `arXiv:2005.06921v2` (compiled TeX source: `GE_rev_v11_full.tex`, up to `\end{document}` at line 787).
 
 ## Source & Attribution
 
 - **Title**: *On the Performance Analysis of Streaming Codes over the Gilbert-Elliott Channel*
 - **Author(s)**: Myna Vajha, Vinayak Ramkumar, Mayank Jhamtani, P. Vijay Kumar
 - **Copyright**: Copyright © 2020 Myna Vajha, Vinayak Ramkumar, Mayank Jhamtani, P. Vijay Kumar (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2005.06921 (`arXiv:2005.06921v1`); arXiv cs.IT (2020)
+- **Source**: https://arxiv.org/abs/2005.06921 (`arXiv:2005.06921v2`); arXiv cs.IT (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -69,7 +71,7 @@ lake exe axioms --module PaperLib.InformationTheory.ChannelCapacity.GilbertEllio
 
 This document records statement discrepancies discovered during the formalization of:
 
-- Myna Vajha, Vinayak Ramkumar, Mayank Jhamtani, and P. Vijay Kumar, *On the Performance Analysis of Streaming Codes over the Gilbert-Elliott Channel*, `arXiv:2005.06921v1` (compiled source: `GE_rev_v11_full.tex`, up to `\end{document}` at line 787).
+- Myna Vajha, Vinayak Ramkumar, Mayank Jhamtani, and P. Vijay Kumar, *On the Performance Analysis of Streaming Codes over the Gilbert-Elliott Channel*, `arXiv:2005.06921v2` (compiled source: `GE_rev_v11_full.tex`, up to `\end{document}` at line 787).
 
 ### 1. Non-disjointness of literal $L_{B,i}$ in Equation (14) (`GE_rev_v11_full.tex:690-692`)
 

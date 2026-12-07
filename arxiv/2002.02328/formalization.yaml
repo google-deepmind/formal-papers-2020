@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2002.02328"
     source_category: "arxiv"
     arxiv: "2002.02328"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     venue: "arXiv math.OC (2020)"
 
 related_formalizations:

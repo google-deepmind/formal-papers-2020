@@ -1,8 +1,10 @@
 # Degenerate Polyexponential Functions and Degenerate Bell Polynomials (`arXiv:2002.02665`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Taekyun Kim and Dae San Kim, *"Degenerate polyexponential functions and degenerate Bell polynomials"* (`arXiv:2002.02665`, *Journal of Mathematical Analysis and Applications*, DOI `10.1016/j.jmaa.2020.124017`), carried out under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero external megatheorems.
 
-**Scope summary**: All sound definitions, constructions, Section 2 results (eqs. (15)–(34), Theorem 1, Lemma 2, Theorems 3–6, Theorems 8–14, including adjusted formulations for `main.tex:225`, `main.tex:502`, and explicit convergence/pole domains), and Section 3 results (eqs. (54)–(63) and repaired `main.tex:554`) are proved in full. **Corollary 7** (`main.tex:350-355`, Eq. (38)) is false as a general identity and is formally refuted under standard Lean axioms (alongside sharp proofs of the valid $x = 0$ and terminating $\lambda = 1 / m$, $m < \|\delta\|$ subcases); no downstream theorem in `arXiv:2002.02665` depends on Corollary 7.
+**Scope summary**: All sound definitions, constructions, Section 2 results (eqs. (15)–(34), Theorem 1, Lemma 2, Theorems 3–6, Theorems 8–14, including adjusted formulations for `main.tex:225`, `main.tex:502`, and explicit convergence/pole domains), and Section 3 results (eqs. (54)–(63) and repaired `main.tex:554`) are proved in full. **Corollary 7** (`main.tex:350-355`, Eq. (38)) is false as a general identity and is formally negated under standard Lean axioms (alongside sharp proofs of the valid $x = 0$ and terminating $\lambda = 1 / m$, $m < \|\delta\|$ subcases); no downstream theorem in `arXiv:2002.02665` depends on Corollary 7.
 
 ## Formalization Notes
 
@@ -17,12 +19,12 @@ $$e_\lambda(x, \delta \mid s) = e_\lambda(x) \sum_{n=0}^{\infty} \binom{-s}{n} \
 **Statement discrepancy**:
 The derivation in eq. (38) (`main.tex:344-348`) expands $(1 + k/\delta)^{-s} = \sum_{n=0}^{\infty} \binom{-s}{n}(k/\delta)^n$ for every $k \in \mathbb{N}$ and interchanges the outer sum over $k$ with the inner sum over $n$. However, the binomial expansion of $(1 + k/\delta)^{-s}$ converges only when $k < \|\delta\|$, and for generic $(\lambda, x)$ the coefficients $\mathrm{Bel}_{n,\lambda}(x)$ grow faster than $C \|\delta\|^n$ for every $\delta \in \mathbb{C}$ (super-exponentially at $\lambda = 0, x = 1$, and like $n! / R^n$ whenever the generating function $e_\lambda(x e^t) e_\lambda^{-1}(x)$ has finite radius of analyticity $R < \infty$, e.g. at $\lambda = -1, x = 1/2$ with $R = \ln 2$, or $\lambda = 2, x = 1/4$ with $R = \sqrt{(\ln 2)^2 + \pi^2}$). Consequently, the right-hand side diverges for every $\delta$ with $\mathrm{Re}(\delta) > 0$.
 
-**Formalized refutations and valid subcases**:
-- Refuted universally under all standing and local regularity hypotheses in `Papers.arxiv_2002_02665.corollary7_false` (complex) and `Papers.arxiv_2002_02665.corollary7_real_false` (positive real parameters $\lambda, x, \delta, s > 0$).
-- Explicit divergence and inequality witnesses for every $\delta$ with $\mathrm{Re}(\delta) > 0$: `cor7_disproof_zero_forall_delta` / `cor7_disproof_zero` ($\lambda = 0, x = 1$), `cor7_disproof_neg_one_forall_delta` / `cor7_disproof_neg_one` ($\lambda = -1, x = 1/2$), and `cor7_disproof_two_forall_delta` / `cor7_disproof_two` ($\lambda = 2, x = 1/4$).
+**Formalized counterexamples and valid subcases**:
+- The literal statement is negated universally under all standing and local regularity hypotheses in `Papers.arxiv_2002_02665.corollary7_false` (general complex parameters under `0 < δ.re`, `0 < s.re`, `lam ≠ 0`, `x ≠ 0`, `‖lam * x‖ < 1`, `1 + lam * x ∈ Complex.slitPlane`) and `Papers.arxiv_2002_02665.corollary7_real_false` (positive real parameters `0 < lam`, `0 < x`, `0 < δ`, `0 < s`, `|lam * x| < 1`, `0 < 1 + lam * x`).
+- Explicit divergence and inequality witnesses for every $\delta$ with $\mathrm{Re}(\delta) > 0$: `Papers.arxiv_2002_02665.cor7_disproof_zero_forall_delta` / `Papers.arxiv_2002_02665.cor7_disproof_zero` ($\lambda = 0, x = 1$), `Papers.arxiv_2002_02665.cor7_disproof_neg_one_forall_delta` / `Papers.arxiv_2002_02665.cor7_disproof_neg_one` ($\lambda = -1, x = 1/2$), and `Papers.arxiv_2002_02665.cor7_disproof_two_forall_delta` / `Papers.arxiv_2002_02665.cor7_disproof_two` ($\lambda = 2, x = 1/4$).
 - Standing-hypothesis non-vacuity: `Papers.arxiv_2002_02665.standingHypotheses_nonvacuous`.
-- Sharp valid special cases: when $x = 0$ (`degPolyExp_zero_eq_newDegBellPoly_series`), or when $\lambda = 1/m$ ($m \in \mathbb{N}_{\ge 1}$) with $m < \|\delta\|$ and $1 + x/m \in \mathrm{slitPlane}$ (`degPolyExp_eq_newDegBellPoly_series_of_inv_nat`, `degPolyExp_eq_cDegExp_mul_tsum_of_inv_nat`), the $k$-sum terminates at $k \le m < \|\delta\|$ and the identity holds.
-- Downstream results not formalized (depend on refuted Corollary 7): None (no subsequent theorem, lemma, or identity in `arXiv:2002.02665` uses Corollary 7).
+- Sharp valid special cases: when $x = 0$ (`Papers.arxiv_2002_02665.degPolyExp_zero_eq_newDegBellPoly_series`), or when $\lambda = 1/m$ ($m \in \mathbb{N}_{\ge 1}$) with $m < \|\delta\|$ and $1 + x/m \in \mathrm{slitPlane}$ (`Papers.arxiv_2002_02665.degPolyExp_eq_newDegBellPoly_series_of_inv_nat`, `degPolyExp_eq_cDegExp_mul_tsum_of_inv_nat`), the $k$-sum terminates at $k \le m < \|\delta\|$ and the identity holds.
+- Downstream results not formalized: None (no subsequent theorem, lemma, or identity in `arXiv:2002.02665` relies on Corollary 7; Theorems 8–14 and all Section 3 results are formalized in full).
 
 ### 2. Unnumbered Display at `main.tex:502` — Missing Factor $x$
 
@@ -78,16 +80,10 @@ For traceability against `main.tex` (with no impact on the formalized Lean state
 - **Title**: *Degenerate polyexponential functions and degenerate Bell polynomials*
 - **Author(s)**: Taekyun Kim, Dae San Kim
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/2002.02665 (`arXiv:2002.02665`); DOI: https://doi.org/10.1016/j.jmaa.2020.124017; Journal of Mathematical Analysis and Applications (Rank #118)
+- **Source**: https://arxiv.org/abs/2002.02665 (`arXiv:2002.02665v1`); DOI: https://doi.org/10.1016/j.jmaa.2020.124017; Journal of Mathematical Analysis and Applications (Rank #118)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
-
-## Refuted Key Results
-
-- **Corollary 7** (`main.tex:350-355`, Eq. (38), `arXiv:2002.02665`): Formally refuted under standard Lean axioms by `Papers.arxiv_2002_02665.corollary7_false` (general complex parameters under `0 < δ.re`, `0 < s.re`, `lam ≠ 0`, `x ≠ 0`, `‖lam * x‖ < 1`, `1 + lam * x ∈ Complex.slitPlane`), `Papers.arxiv_2002_02665.corollary7_real_false` (positive real parameters `0 < lam`, `0 < x`, `0 < δ`, `0 < s`, `|lam * x| < 1`, `0 < 1 + lam * x`), `Papers.arxiv_2002_02665.cor7_disproof_zero_forall_delta` / `Papers.arxiv_2002_02665.cor7_disproof_zero` ($\lambda = 0, x = 1$), `Papers.arxiv_2002_02665.cor7_disproof_neg_one_forall_delta` / `Papers.arxiv_2002_02665.cor7_disproof_neg_one` ($\lambda = -1, x = 1/2$), and `Papers.arxiv_2002_02665.cor7_disproof_two_forall_delta` / `Papers.arxiv_2002_02665.cor7_disproof_two` ($\lambda = 2, x = 1/4$), with standing-hypothesis non-vacuity verified in `Papers.arxiv_2002_02665.standingHypotheses_nonvacuous`. Corollary 7 claimed that for $\mathrm{Re}(s) > 0$ and $\mathrm{Re}(\delta) > 0$, $e_\lambda(x, \delta \mid s) = e_\lambda(x) \sum_{n=0}^{\infty} \binom{-s}{n} \frac{1}{\delta^{s+n}} \mathrm{Bel}_{n,\lambda}(x)$; however, the termwise binomial expansion of $(1 + k / \delta)^{-s}$ diverges whenever $k \ge \|\delta\|$, and for generic $(\lambda, x)$ the coefficients $\mathrm{Bel}_{n,\lambda}(x)$ grow super-exponentially (or as $n! / R^n$ when $e_\lambda(x e^t) e_\lambda^{-1}(x)$ has finite convergence radius $R < \infty$), causing the series to diverge for every $\delta$ with $\mathrm{Re}(\delta) > 0$. Sharp valid subcases are proved in `Papers.arxiv_2002_02665.degPolyExp_zero_eq_newDegBellPoly_series` ($x = 0$) and `Papers.arxiv_2002_02665.degPolyExp_eq_newDegBellPoly_series_of_inv_nat` ($\lambda = 1 / m$, $m \ge 1$, $m < \|\delta\|$). See `## Formalization Notes` for details.
-
-Downstream results not formalized (depend on refuted Corollary 7): None (no subsequent theorem, lemma, or identity in `arXiv:2002.02665` relies on Corollary 7; Theorems 8–14 and all Section 3 results are formalized in full).
 
 ## Module Map
 
@@ -98,7 +94,7 @@ Downstream results not formalized (depend on refuted Corollary 7): None (no subs
 | [PolyExp.lean](Papers/arxiv_2002_02665/PolyExp.lean) | Section 2: `degGamma`, `incompleteDegGamma`, `degEin`, `eulerOp`, eq. (15), Theorem 1, Lemma 2, and Theorems 3–5 |
 | [DegBell.lean](Papers/arxiv_2002_02665/DegBell.lean) | Section 2: eq. (35), Theorem 6 (Dobinski), valid Corollary 7 subcases, Theorems 8–14, and repaired `main.tex:502` |
 | [ZetaAndSums.lean](Papers/arxiv_2002_02665/ZetaAndSums.lean) | Section 3: `degLerchZeta`, `degHurwitzZeta`, `degRiemannZeta`, Laplace transforms, $\lambda = 1/m \to 0$ limits, degenerate Bernoulli bridge, eqs. (61)–(63), and repaired `main.tex:554` |
-| [ErrataCounterexamples.lean](Papers/arxiv_2002_02665/ErrataCounterexamples.lean) | Standing-hypothesis non-vacuity, Corollary 7 refutations, and counterexamples to printed discrepancies and divergent regimes |
+| [ErrataCounterexamples.lean](Papers/arxiv_2002_02665/ErrataCounterexamples.lean) | Standing-hypothesis non-vacuity, Corollary 7 negations, and counterexamples to printed discrepancies and divergent regimes |
 
 Reusable prerequisite module introduced in the shared library:
 - `PaperLib.Analysis.Contour.HankelGamma`: oriented branch-cut Hankel contour integrals (`Complex.hankelBranchIntegral`, `Complex.IsHankelBranchIntegrable`), Cauchy loop-radius invariance, and reciprocal Gamma / logarithmic Hankel evaluations.

@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Saulo Queiroz, João P. Vilela, Edmundo
-   Monteiro, "Is FFT Fast Enough for Beyond-5G Communications?", arXiv:2012.07497 (v1),
-   https://arxiv.org/abs/2012.07497v1, DOI: https://doi.org/10.1109/ACCESS.2022.3210519. Original
+   Monteiro, "Is FFT Fast Enough for Beyond-5G Communications?", arXiv:2012.07497 (v4),
+   https://arxiv.org/abs/2012.07497v4, DOI: https://doi.org/10.1109/ACCESS.2022.3210519. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import TauCeti.Data.ZMod.Count
 
 Foundational definitions and structural APIs under standard Lean axioms for the formalization of
 Queiroz, Vilela, and Monteiro, *Is FFT Fast Enough for Beyond 5G Communications? A
-Throughput-Complexity Analysis for OFDM Signals* (`arXiv:2012.07497v1`):
+Throughput-Complexity Analysis for OFDM Signals* (`arXiv:2012.07497v4`):
 
 1. **Finite-signal DFT and unnormalized IDFT (`dftFin`, `unnormalizedIDFTFin`)**: `Fin N → ℂ`
    forms of the forward and unnormalized inverse discrete Fourier transforms backed by `ZMod.dft`
@@ -50,7 +50,7 @@ Throughput-Complexity Analysis for OFDM Signals* (`arXiv:2012.07497v1`):
 
 ## Source correspondence
 
-* `pdft.tex` (`arXiv:2012.07497v1`, Section II):
+* `pdft.tex` (`arXiv:2012.07497v4`, Section II):
   - Lines 284--294: `dftFin`, `unnormalizedIDFTFin`, `dftFin_apply_eq_sum_range`,
     `unnormalizedIDFTFin_apply_eq_sum_range`, `inv_smul_dftFin_unnormalizedIDFTFin`,
     `inv_smul_unnormalizedIDFTFin_dftFin`.

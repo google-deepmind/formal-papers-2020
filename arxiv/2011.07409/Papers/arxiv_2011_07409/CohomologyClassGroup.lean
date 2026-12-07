@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Mohit Mishra, Rene Schoof, Lawrence C.
-   Washington, "Class groups of real cyclotomic fields", arXiv:2011.07409v1,
+   Washington, "Class groups of real cyclotomic fields", arXiv:2011.07409v3,
    https://arxiv.org/abs/2011.07409, DOI: https://doi.org/10.1007/s00605-020-01499-0. Original
    paper copyright (c) 2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -22,7 +22,7 @@ import Mathlib.Data.ZMod.QuotientRing
 # Proposition 7 and Corollaries 8–9: Cohomological Class Group Subgroups
 
 This module completes the cohomological proof in Section 6 of Mishra–Schoof–Washington (*Class
-groups of real cyclotomic fields*, `arXiv:2011.07409v1`):
+groups of real cyclotomic fields*, `arXiv:2011.07409v3`):
 
 1. **Proposition 7** (`prop7_tateCohomology_negOne_classGroup_subquotient` and
    `prop7_classGroup_subquotient`): for any finite Galois extension $K / k$ of number fields with

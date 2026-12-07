@@ -1,5 +1,7 @@
 # Tensor Network Rewriting Strategies for Satisfiability and Counting
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Niel de Beaudrap, Aleks Kissinger, and Konstantinos Meichanetzidis**, *"Tensor Network Rewriting Strategies for Satisfiability and Counting"*, `arXiv:2004.06455` (EPTCS 340, 2021, pp. 46–59; DOI: `10.4204/EPTCS.340.3`), verified under standard Lean axioms.
 
 ## Source & Attribution

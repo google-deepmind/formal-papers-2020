@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jon Cockayne, Ilse C. F. Ipsen, Chris J.
    Oates, Tim W. Reid, "Probabilistic Iterative Methods for Linear Systems", arXiv:2012.12615
-   (v1), https://arxiv.org/abs/2012.12615v1. Original paper copyright (c) 2020 the author(s),
+   (v1), https://arxiv.org/abs/2012.12615v2. Original paper copyright (c) 2020 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
    mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
@@ -24,7 +24,7 @@ import TauCeti.Probability.Distributions.Gaussian.Density
 
 Formalizes Section 3.2 (`main_text.tex:352–508`), the Mahalanobis $Z$-statistic (`main_text.tex:129,
 405`), non-stationary strong calibration (`main_text.tex:534`), and Appendix A Steps 1–3
-(`supplement_text.tex:48–198`) of Cockayne, Ipsen, Oates, and Reid (`arXiv:2012.12615v1`) under
+(`supplement_text.tex:48–198`) of Cockayne, Ipsen, Oates, and Reid (`arXiv:2012.12615v2`) under
 standard Lean axioms: square-root factor independence, nonsingular/singular strong calibration,
 diagonalizable calibration, and the $b$-dependent `Fin 2` counterexample.
 -/

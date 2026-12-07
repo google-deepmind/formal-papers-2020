@@ -1,20 +1,22 @@
-# Local-to-Global Contraction in Simplicial Complexes (`arXiv:2012.14317v1`)
+# Local-to-Global Contraction in Simplicial Complexes (`arXiv:2012.14317v2`)
 
-Lean 4 formalization of Heng Guo and Giorgos Mousa, *Local-to-Global Contraction in Simplicial Complexes* (`arXiv:2012.14317v1`, 28 Dec 2020), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Heng Guo and Giorgos Mousa, *Local-to-Global Contraction in Simplicial Complexes* (`arXiv:2012.14317v2`, 28 Dec 2020), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
 
 - **Title**: *Local-to-Global Contraction in Simplicial Complexes*
 - **Author(s)**: Heng Guo, Giorgos Mousa
 - **Copyright**: Copyright © 2020 Heng Guo, Giorgos Mousa (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2012.14317 (`arXiv:2012.14317v1`); arXiv cs.DS (2020)
+- **Source**: https://arxiv.org/abs/2012.14317 (`arXiv:2012.14317v2`); arXiv cs.DS (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope & Formalization Notes
 
-- **Scope**: Formalizes all definitions, preliminary identities, theorems, propositions, lemmas, and corollaries of Sections 2–4 of `arXiv:2012.14317v1` under standard Lean axioms.
+- **Scope**: Formalizes all definitions, preliminary identities, theorems, propositions, lemmas, and corollaries of Sections 2–4 of `arXiv:2012.14317v2` under standard Lean axioms.
 - **Clarified hypotheses and notation**:
   - In Theorem 1 (`alevLau_secondEigenvalue_le`), Theorem 4, Corollary 5, and Proposition 7, the spectral parameters $a_i$ satisfy $a_i \le 1$ (without $a_i \le 1$, e.g. $a = (2, 2)$ holds on disconnected 3-complexes such as two disjoint triangles where $\lambda_2(P_3^\vee) = 1$, exceeding the stated bounds); in Theorem 4, Corollary 5, and Proposition 7 they additionally satisfy $-1 < a_i$ (and $a_i < 1$ in the closed-form recurrence) so that $s_i = \frac{2}{1 + a_i} \ge 1$ is well-defined and positive.
   - In Corollary 5 and Corollary 6, lower-dimensional links $S \in \mathcal{C}(m)$ ($m < d - 2$) satisfy the connectivity condition $\lambda_2(G_S) < 1$ required by Oppenheim's trickling-down theorem (Theorem 2).

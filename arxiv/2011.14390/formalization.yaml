@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2011.14390"
     source_category: "arxiv"
     arxiv: "2011.14390"
+    arxiv_version: "v1"
     submitted_date: "2020-11-29"
     doi: "10.1016/j.jalgebra.2021.04.024"
     venue: "Journal of algebra, 582, 2021, 39-56"

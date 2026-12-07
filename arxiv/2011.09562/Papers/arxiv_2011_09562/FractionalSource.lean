@@ -46,7 +46,7 @@ on a lower-order Caputo fractional derivative:
    - `continuousOn_fractionalCaputoEnvelope`, `fractionalCaputoIVP_max_le`, and
      `fractionalCaputoIVP_max_le_rpow_top`: continuity, nonnegativity, and pointwise bounds
      $\max\{|x(\tau)|, \tau^\beta |{}^C D_{0^+}^\beta x(\tau)|\} \le |b_1| + z(\tau)$ (including
-     the literal `\eqref{cd33}` integrand with $\tau^\beta$).
+     the literal Eq. (5.3) integrand with $\tau^\beta$).
 4. **Main asymptotic theorem**:
    - `tendsto_div_rpow_of_fractionalCaputoIVP_eq`, `tendsto_div_rpow_of_fractionalCaputoIVP`,
      `tendsto_div_rpow_of_fractionalCaputoIVP_lipWeight_eq`, and
@@ -61,45 +61,40 @@ on a lower-order Caputo fractional derivative:
 
 ## Main declarations
 
-- `Papers.«arxiv-2011.09562».IsFractionalCaputoIVP`,
-  `Papers.«arxiv-2011.09562».isFractionalCaputoIVP_def`,
-  `Papers.«arxiv-2011.09562».isFractionalCaputoIVP_iff`,
-  `Papers.«arxiv-2011.09562».isFractionalCaputoIVP_caputoDeriv_eq`,
-  `Papers.«arxiv-2011.09562».isFractionalCaputoIVP_x_eq`,
-  `Papers.«arxiv-2011.09562».isFractionalCaputoIVP_caputoDeriv_lower_eq`,
-  `Papers.«arxiv-2011.09562».continuousOn_caputoDeriv_lower_of_isFractionalCaputoIVP`.
-- `Papers.«arxiv-2011.09562».CondC3`, `Papers.«arxiv-2011.09562».condC3_def`,
-  `Papers.«arxiv-2011.09562».condC3_iff`.
-- `Papers.«arxiv-2011.09562».CondC4`, `Papers.«arxiv-2011.09562».condC4_def`,
-  `Papers.«arxiv-2011.09562».condC4_iff`, `Papers.«arxiv-2011.09562».InClassMWith`.
-- `Papers.«arxiv-2011.09562».continuousOn_fractionalCaputoEnvelope`,
-  `Papers.«arxiv-2011.09562».fractionalCaputoIVP_max_le`,
-  `Papers.«arxiv-2011.09562».fractionalCaputoIVP_max_le_rpow_top`.
-- `Papers.«arxiv-2011.09562».tendsto_div_rpow_of_fractionalCaputoIVP_eq`,
-  `Papers.«arxiv-2011.09562».tendsto_div_rpow_of_fractionalCaputoIVP`,
-  `Papers.«arxiv-2011.09562».tendsto_div_rpow_of_fractionalCaputoIVP_lipWeight_eq`,
-  `Papers.«arxiv-2011.09562».tendsto_div_rpow_of_fractionalCaputoIVP_lipWeight`.
-- `Papers.«arxiv-2011.09562».exists_nonTrivial_fractionalCaputoIVP_solution`.
+- `Papers.arxiv_2011_09562.IsFractionalCaputoIVP`, `isFractionalCaputoIVP_def`,
+  `isFractionalCaputoIVP_iff`, `isFractionalCaputoIVP_caputoDeriv_eq`,
+  `isFractionalCaputoIVP_x_eq`, `isFractionalCaputoIVP_caputoDeriv_lower_eq`,
+  `continuousOn_caputoDeriv_lower_of_isFractionalCaputoIVP`.
+- `Papers.arxiv_2011_09562.CondC3`, `condC3_def`, `condC3_iff`.
+- `Papers.arxiv_2011_09562.CondC4`, `condC4_def`, `condC4_iff`
+  (with `InClassMWith` imported from `Papers.arxiv_2011_09562.Inequalities`).
+- `Papers.arxiv_2011_09562.continuousOn_fractionalCaputoEnvelope`,
+  `fractionalCaputoIVP_max_le`, `fractionalCaputoIVP_max_le_rpow_top`.
+- `Papers.arxiv_2011_09562.tendsto_div_rpow_of_fractionalCaputoIVP_eq`,
+  `tendsto_div_rpow_of_fractionalCaputoIVP`,
+  `tendsto_div_rpow_of_fractionalCaputoIVP_lipWeight_eq`,
+  `tendsto_div_rpow_of_fractionalCaputoIVP_lipWeight`.
+- `Papers.arxiv_2011_09562.exists_nonTrivial_fractionalCaputoIVP_solution`.
 
 ## Source correspondence
 
-- `kassim.tex` (`\label{sec5}`, lines 684–875):
-  - `\label{cd1}`: `IsFractionalCaputoIVP`.
-  - `\label{cd2}`: `CondC3`, `CondC4`.
-  - `\label{cd6}`: `isFractionalCaputoIVP_caputoDeriv_eq`.
-  - `\label{cd7}`: `isFractionalCaputoIVP_x_eq`.
-  - `\label{cd9.5}`: `isFractionalCaputoIVP_caputoDeriv_lower_eq`.
-  - `\label{lem:4.2.3}`, `\label{cd32}`, `\label{cd33}`: `continuousOn_fractionalCaputoEnvelope`,
+- `kassim.tex` (Section 5, lines 684–875):
+  - Eq. (1.1): `IsFractionalCaputoIVP`.
+  - Eq. (5.1): `CondC3`, `CondC4`.
+  - Eq. (5.4): `isFractionalCaputoIVP_caputoDeriv_eq`.
+  - Eq. (5.5): `isFractionalCaputoIVP_x_eq`.
+  - Eq. (5.7): `isFractionalCaputoIVP_caputoDeriv_lower_eq`.
+  - Lemma 5.1, Eqs. (5.2)–(5.3): `continuousOn_fractionalCaputoEnvelope`,
     `fractionalCaputoIVP_max_le`, `fractionalCaputoIVP_max_le_rpow_top` (with local
     interval-integrability guards for `F₁ s |b₁|` and `F₂ s |b₁|` on `[0, T]`).
-  - `\label{thm:4.2.1}`, `\label{cd4}`: `tendsto_div_rpow_of_fractionalCaputoIVP_eq`,
+  - Theorem 5.2, Eq. (5.9): `tendsto_div_rpow_of_fractionalCaputoIVP_eq`,
     `tendsto_div_rpow_of_fractionalCaputoIVP`,
     `tendsto_div_rpow_of_fractionalCaputoIVP_lipWeight_eq`,
-    `tendsto_div_rpow_of_fractionalCaputoIVP_lipWeight` (via `InClassMWith` or
-    `InClassM.lipWeight`).
+    `tendsto_div_rpow_of_fractionalCaputoIVP_lipWeight` (via `InClassMWith` or existential
+    continuous integrable Lipschitz weights for `InClassM`).
 -/
 
-@[expose] public section
+public section
 
 open Filter Function MeasureTheory Set
 open scoped Interval Topology
@@ -120,12 +115,12 @@ private lemma continuousOn_Ici_of_forall_Icc {h : ℝ → ℝ}
 
 section InitialValueProblem
 
-/-- Caputo fractional initial value problem on $[0, \infty)$ with fractional source $f$:
-$x \in AC[0, \infty)$, the continuous extension of ${}^C D_{0^+}^\alpha x$ taking value $b_2$ at
-$0$ lies in $C_{1 - \alpha}^1[0, \infty)$,
+/-- Caputo fractional initial value problem on $[0, \infty)$ with fractional source $f$
+(Section 5, Eq. (1.1), `kassim.tex:60-68`): $x \in AC[0, \infty)$, the continuous extension of
+${}^C D_{0^+}^\alpha x$ taking value $b_2$ at $0$ lies in $C_{1 - \alpha}^1[0, \infty)$,
 $({}^C D_{0^+}^\alpha x)'(\tau) = f(\tau, x(\tau), {}^C D_{0^+}^\beta x(\tau))$ for all
 $\tau > 0$, and $x(0) = b_1$. -/
-def IsFractionalCaputoIVP (α β b₁ b₂ : ℝ) (f : ℝ → ℝ → ℝ → ℝ) (x : ℝ → ℝ) : Prop :=
+@[expose] def IsFractionalCaputoIVP (α β b₁ b₂ : ℝ) (f : ℝ → ℝ → ℝ → ℝ) (x : ℝ → ℝ) : Prop :=
   LocallyAbsCont x ∧
     MemWeightedContDiffHalfLine 1 (1 - α) (Function.update (caputoDeriv α 0 x) 0 b₂) ∧
     (∀ τ > 0, deriv (caputoDeriv α 0 x) τ = f τ (x τ) (caputoDeriv β 0 x τ)) ∧
@@ -141,7 +136,7 @@ theorem isFractionalCaputoIVP_def (α β b₁ b₂ : ℝ) (f : ℝ → ℝ → �
   rfl
 
 /-- Characterization of `IsFractionalCaputoIVP`. -/
-@[simp, grind =]
+@[grind =]
 theorem isFractionalCaputoIVP_iff {α β b₁ b₂ : ℝ} {f : ℝ → ℝ → ℝ → ℝ} {x : ℝ → ℝ} :
     IsFractionalCaputoIVP α β b₁ b₂ f x ↔
       LocallyAbsCont x ∧
@@ -160,8 +155,8 @@ private lemma deriv_update_caputoDeriv_eq {α β b₂ : ℝ} {f : ℝ → ℝ �
       Function.update_of_ne (ne_of_gt ht) b₂ (caputoDeriv α 0 x)
   rw [hev.deriv_eq, hderiv s hs]
 
-/-- First integral representation of a solution $x$ to `IsFractionalCaputoIVP`: for
-$0 < \beta < \alpha < 1$ and $\tau > 0$,
+/-- First integral representation of a solution $x$ to `IsFractionalCaputoIVP`
+(Section 5, Eq. (5.4)): for $0 < \beta < \alpha < 1$ and $\tau > 0$,
 $({}^C D_{0^+}^\alpha x)(\tau) =
 b_2 + \int_0^\tau f(s, x(s), {}^C D_{0^+}^\beta x(s))\,\mathrm{d}s$. -/
 theorem isFractionalCaputoIVP_caputoDeriv_eq
@@ -188,8 +183,8 @@ theorem isFractionalCaputoIVP_caputoDeriv_eq
   have hg0 : g 0 = b₂ := Function.update_self 0 b₂ (caputoDeriv α 0 x)
   linarith
 
-/-- Volterra integral representation of a solution $x$ to `IsFractionalCaputoIVP`: for
-$0 < \beta < \alpha < 1$ and $\tau \ge 0$,
+/-- Volterra integral representation of a solution $x$ to `IsFractionalCaputoIVP`
+(Section 5, Eq. (5.5)): for $0 < \beta < \alpha < 1$ and $\tau \ge 0$,
 $x(\tau) = b_1 + \frac{b_2}{\Gamma(\alpha + 1)} \tau^\alpha +
 (I_{0^+}^{\alpha + 1} f(\cdot, x(\cdot), {}^C D_{0^+}^\beta x(\cdot)))(\tau)$. -/
 theorem isFractionalCaputoIVP_x_eq
@@ -213,7 +208,7 @@ theorem isFractionalCaputoIVP_x_eq
     ring
 
 /-- Fractional integral representation of the lower-order Caputo derivative of a solution $x$ to
-`IsFractionalCaputoIVP`: for $0 < \beta < \alpha < 1$ and $\tau > 0$,
+`IsFractionalCaputoIVP` (Section 5, Eq. (5.7)): for $0 < \beta < \alpha < 1$ and $\tau > 0$,
 $({}^C D_{0^+}^\beta x)(\tau) = \frac{b_2}{\Gamma(\alpha - \beta + 1)} \tau^{\alpha - \beta} +
 (I_{0^+}^{\alpha - \beta + 1} f(\cdot, x(\cdot), {}^C D_{0^+}^\beta x(\cdot)))(\tau)$. -/
 theorem isFractionalCaputoIVP_caputoDeriv_lower_eq
@@ -291,9 +286,10 @@ end InitialValueProblem
 
 section Hypotheses
 
-/-- Structural hypothesis `(C3)`: $f(\cdot, v(\cdot), w(\cdot)) \in C_{1 - \alpha}[0, \infty)$
+/-- Structural hypothesis `(C3)` (Section 5, Eq. (5.1)):
+$f(\cdot, v(\cdot), w(\cdot)) \in C_{1 - \alpha}[0, \infty)$
 for every pair of locally absolutely continuous functions $v, w \in AC[0, \infty)$. -/
-def CondC3 (α : ℝ) (f : ℝ → ℝ → ℝ → ℝ) : Prop :=
+@[expose] def CondC3 (α : ℝ) (f : ℝ → ℝ → ℝ → ℝ) : Prop :=
   ∀ v w : ℝ → ℝ, LocallyAbsCont v → LocallyAbsCont w →
     MemWeightedContinuousHalfLine (1 - α) (fun τ ↦ f τ (v τ) (w τ))
 
@@ -305,17 +301,17 @@ theorem condC3_def (α : ℝ) (f : ℝ → ℝ → ℝ → ℝ) :
   rfl
 
 /-- Characterization of `CondC3`. -/
-@[simp, grind =]
+@[grind =]
 theorem condC3_iff {α : ℝ} {f : ℝ → ℝ → ℝ → ℝ} :
     CondC3 α f ↔
       ∀ v w : ℝ → ℝ, LocallyAbsCont v → LocallyAbsCont w →
         MemWeightedContinuousHalfLine (1 - α) (fun τ ↦ f τ (v τ) (w τ)) :=
   Iff.rfl
 
-/-- Structural hypothesis `(C4)`: there exist $F_1, F_2 \in M$ such that
+/-- Structural hypothesis `(C4)` (Section 5, Eq. (5.1)): there exist $F_1, F_2 \in M$ such that
 $|f(\tau, u, v)| \le F_1(\tau, |u|) + F_2(\tau, \tau^\beta |v|)$ for all $\tau > 0$ and
 $u, v \in \mathbb{R}$. -/
-def CondC4 (β : ℝ) (f : ℝ → ℝ → ℝ → ℝ) : Prop :=
+@[expose] def CondC4 (β : ℝ) (f : ℝ → ℝ → ℝ → ℝ) : Prop :=
   ∃ F₁ F₂ : ℝ → ℝ → ℝ, InClassM F₁ ∧ InClassM F₂ ∧
     ∀ τ > 0, ∀ u v : ℝ, |f τ u v| ≤ F₁ τ |u| + F₂ τ (τ ^ β * |v|)
 
@@ -327,53 +323,12 @@ theorem condC4_def (β : ℝ) (f : ℝ → ℝ → ℝ → ℝ) :
   rfl
 
 /-- Characterization of `CondC4`. -/
-@[simp, grind =]
+@[grind =]
 theorem condC4_iff {β : ℝ} {f : ℝ → ℝ → ℝ → ℝ} :
     CondC4 β f ↔
       ∃ F₁ F₂ : ℝ → ℝ → ℝ, InClassM F₁ ∧ InClassM F₂ ∧
         ∀ τ > 0, ∀ u v : ℝ, |f τ u v| ≤ F₁ τ |u| + F₂ τ (τ ^ β * |v|) :=
   Iff.rfl
-
-/-- Explicit-weight membership in class $M$: $F : (0, \infty) \times [0, \infty) \to [0, \infty)$
-is nonnegative, Carathéodory measurable, nondecreasing in the second argument, and Lipschitz in
-the second argument with continuous weight $N$ on $[0, \infty)$. -/
-def InClassMWith (F : ℝ → ℝ → ℝ) (N : ℝ → ℝ) : Prop :=
-  (∀ τ > 0, ∀ r ≥ 0, 0 ≤ F τ r) ∧
-    (∀ r ≥ 0, AEStronglyMeasurable (fun τ ↦ F τ r) (volume.restrict (Ioi 0))) ∧
-    ContinuousOn N (Ici 0) ∧
-    ∀ τ > 0, ∀ r s : ℝ, 0 ≤ r → r ≤ s →
-      0 ≤ F τ s - F τ r ∧ F τ s - F τ r ≤ N τ * (s - r)
-
-/-- Definitional unfolding of `InClassMWith`. -/
-theorem inClassMWith_def (F : ℝ → ℝ → ℝ) (N : ℝ → ℝ) :
-    InClassMWith F N =
-      ((∀ τ > 0, ∀ r ≥ 0, 0 ≤ F τ r) ∧
-        (∀ r ≥ 0, AEStronglyMeasurable (fun τ ↦ F τ r) (volume.restrict (Ioi 0))) ∧
-        ContinuousOn N (Ici 0) ∧
-        ∀ τ > 0, ∀ r s : ℝ, 0 ≤ r → r ≤ s →
-          0 ≤ F τ s - F τ r ∧ F τ s - F τ r ≤ N τ * (s - r)) :=
-  rfl
-
-/-- Characterization of `InClassMWith`. -/
-@[simp, grind =]
-theorem inClassMWith_iff {F : ℝ → ℝ → ℝ} {N : ℝ → ℝ} :
-    InClassMWith F N ↔
-      (∀ τ > 0, ∀ r ≥ 0, 0 ≤ F τ r) ∧
-        (∀ r ≥ 0, AEStronglyMeasurable (fun τ ↦ F τ r) (volume.restrict (Ioi 0))) ∧
-        ContinuousOn N (Ici 0) ∧
-        ∀ τ > 0, ∀ r s : ℝ, 0 ≤ r → r ≤ s →
-          0 ≤ F τ s - F τ r ∧ F τ s - F τ r ≤ N τ * (s - r) :=
-  Iff.rfl
-
-/-- Every `InClassMWith F N` witness yields `InClassM F`. -/
-theorem InClassMWith.inClassM {F : ℝ → ℝ → ℝ} {N : ℝ → ℝ} (hF : InClassMWith F N) :
-    InClassM F :=
-  ⟨hF.1, hF.2.1, N, hF.2.2⟩
-
-/-- Equivalence between `InClassM F` and existential `InClassMWith F N`. -/
-theorem inClassM_iff_exists_inClassMWith {F : ℝ → ℝ → ℝ} :
-    InClassM F ↔ ∃ N : ℝ → ℝ, InClassMWith F N :=
-  ⟨fun ⟨h1, h2, N, hN⟩ ↦ ⟨N, h1, h2, hN⟩, fun ⟨_, h⟩ ↦ h.inClassM⟩
 
 end Hypotheses
 
@@ -492,8 +447,9 @@ private lemma riemannLiouvilleIntegral_abs_le_rpow_mul_integral
         rw [integral_const_mul, intervalIntegral.integral_of_le hτ.le,
           integral_Ioc_eq_integral_Ioo]
 
-/-- A priori envelope estimate for solutions of `IsFractionalCaputoIVP`: under `(C4)` and
-local interval integrability of $s \mapsto F_i(s, |b_1|)$, for every $\tau > 0$,
+/-- A priori envelope estimate for solutions of `IsFractionalCaputoIVP` (Lemma 5.1,
+Eq. (5.2), `kassim.tex:702-721`): under `(C4)` and local interval integrability of
+$s \mapsto F_i(s, |b_1|)$, for every $\tau > 0$,
 $\max\bigl\{|x(\tau)|, \tau^\beta |{}^C D_{0^+}^\beta x(\tau)|\bigr\} \le |b_1| + z(\tau)$. -/
 theorem fractionalCaputoIVP_max_le
     {α β b₁ b₂ : ℝ} {f : ℝ → ℝ → ℝ → ℝ} {x : ℝ → ℝ} {F₁ F₂ : ℝ → ℝ → ℝ}
@@ -573,9 +529,9 @@ theorem fractionalCaputoIVP_max_le
     linarith
   exact max_le hx_bd hcap_bd
 
-/-- Upper-endpoint envelope estimate: replacing $s^\beta$ by $\tau^\beta$ inside the second
-integrand of `fractionalCaputoIVP_max_le` yields a pointwise larger envelope
-$z_{\mathrm{top}}(\tau)$ satisfying
+/-- Upper-endpoint envelope estimate (Lemma 5.1, Eq. (5.3), `kassim.tex:702-721`): replacing
+$s^\beta$ by $\tau^\beta$ inside the second integrand of `fractionalCaputoIVP_max_le` yields a
+pointwise larger envelope $z_{\mathrm{top}}(\tau)$ satisfying
 $\max\bigl\{|x(\tau)|, \tau^\beta |{}^C D_{0^+}^\beta x(\tau)|\bigr\} \le |b_1| +
 z_{\mathrm{top}}(\tau)$ for all $\tau > 0$. -/
 theorem fractionalCaputoIVP_max_le_rpow_top
@@ -827,8 +783,9 @@ private lemma envelope_rpow_growth_bound
   rw [hz_eq, mul_comm C]
   exact mul_le_mul_of_nonneg_left hU_le (Real.rpow_nonneg hτ.le α)
 
-/-- Main asymptotic theorem with explicit limit value: under `(C4)` with explicit continuous
-Lipschitz weights $N_1, N_2$ satisfying $\int_0^\infty s^\alpha N_i(s)\,\mathrm{d}s < \infty$ and
+/-- Main asymptotic theorem with explicit limit value (Theorem 5.2, Eq. (5.9),
+`kassim.tex:792-805`): under `(C4)` with explicit continuous Lipschitz weights $N_1, N_2$ satisfying
+$\int_0^\infty s^\alpha N_i(s)\,\mathrm{d}s < \infty$ and
 $\int_0^\infty F_i(s, |b_1|)\,\mathrm{d}s < \infty$, every solution $x$ of
 `IsFractionalCaputoIVP α β b₁ b₂ f x` satisfies
 $\lim_{\tau \to \infty} \frac{x(\tau)}{\tau^\alpha} =
@@ -924,8 +881,9 @@ theorem tendsto_div_rpow_of_fractionalCaputoIVP_eq
   dsimp only [F_rhs]
   field_simp [hτ_pow, hGα]
 
-/-- Main asymptotic theorem: under `(C4)` with explicit continuous Lipschitz weights
-$N_1, N_2$ satisfying $\int_0^\infty s^\alpha N_i(s)\,\mathrm{d}s < \infty$ and
+/-- Main asymptotic theorem (Theorem 5.2, Eq. (5.9), `kassim.tex:792-805`): under `(C4)` with
+explicit continuous Lipschitz weights $N_1, N_2$ satisfying
+$\int_0^\infty s^\alpha N_i(s)\,\mathrm{d}s < \infty$ and
 $\int_0^\infty F_i(s, |b_1|)\,\mathrm{d}s < \infty$, every solution $x$ of
 `IsFractionalCaputoIVP α β b₁ b₂ f x` satisfies $\lim_{\tau \to \infty} x(\tau) / \tau^\alpha
 = a$ for some $a \in \mathbb{R}$. -/
@@ -944,10 +902,10 @@ theorem tendsto_div_rpow_of_fractionalCaputoIVP
   ⟨_, tendsto_div_rpow_of_fractionalCaputoIVP_eq
     hβ hβα hα hF₁ hF₂ hC4 hN₁ hN₂ hInt₁ hInt₂ hx⟩
 
-/-- Main asymptotic theorem with explicit limit value stated directly for `InClassM` bounds using
-`InClassM.lipWeight`: under `(C4)` with $s \mapsto s^\alpha N_i(s) \in L^1(0, \infty)$ for the
-chosen continuous Lipschitz weights $N_i = \mathrm{lipWeight}(F_i)$ and
-$s \mapsto F_i(s, |b_1|) \in L^1(0, \infty)$,
+/-- Main asymptotic theorem with explicit limit value stated for `InClassM` bounds
+(Theorem 5.2, Eq. (5.9), `kassim.tex:792-805`): under `(C4)` with `InClassM` functions $F_1, F_2$
+admitting continuous Lipschitz weights $N_1, N_2$ on $[0, \infty)$ such that
+$s \mapsto s^\alpha N_i(s) \in L^1(0, \infty)$ and $s \mapsto F_i(s, |b_1|) \in L^1(0, \infty)$,
 $\lim_{\tau \to \infty} \frac{x(\tau)}{\tau^\alpha} =
 \frac{b_2 + \int_{(0, \infty)} f(s, x(s), {}^C D_{0^+}^\beta x(s))\,\mathrm{d}s}{\Gamma(1 +
 \alpha)}$. -/
@@ -957,29 +915,44 @@ theorem tendsto_div_rpow_of_fractionalCaputoIVP_lipWeight_eq
     (hβ : 0 < β) (hβα : β < α) (hα : α < 1)
     (hF₁ : InClassM F₁) (hF₂ : InClassM F₂)
     (hC4 : ∀ τ > 0, ∀ u v : ℝ, |f τ u v| ≤ F₁ τ |u| + F₂ τ (τ ^ β * |v|))
-    (hN₁ : IntegrableOn (fun s ↦ s ^ α * hF₁.lipWeight s) (Ioi 0))
-    (hN₂ : IntegrableOn (fun s ↦ s ^ α * hF₂.lipWeight s) (Ioi 0))
+    (hN₁ : ∃ N₁ : ℝ → ℝ, ContinuousOn N₁ (Ici 0) ∧
+      (∀ τ > 0, ∀ r s : ℝ, 0 ≤ r → r ≤ s → F₁ τ s - F₁ τ r ≤ N₁ τ * (s - r)) ∧
+      IntegrableOn (fun s ↦ s ^ α * N₁ s) (Ioi 0))
+    (hN₂ : ∃ N₂ : ℝ → ℝ, ContinuousOn N₂ (Ici 0) ∧
+      (∀ τ > 0, ∀ r s : ℝ, 0 ≤ r → r ≤ s → F₂ τ s - F₂ τ r ≤ N₂ τ * (s - r)) ∧
+      IntegrableOn (fun s ↦ s ^ α * N₂ s) (Ioi 0))
     (hInt₁ : IntegrableOn (fun s ↦ F₁ s |b₁|) (Ioi 0))
     (hInt₂ : IntegrableOn (fun s ↦ F₂ s |b₁|) (Ioi 0))
     (hx : IsFractionalCaputoIVP α β b₁ b₂ f x) :
     Tendsto (fun τ : ℝ ↦ x τ / τ ^ α) atTop
-      (𝓝 ((b₂ + ∫ s in Ioi 0, f s (x s) (caputoDeriv β 0 x s)) / Real.Gamma (1 + α))) :=
-  tendsto_div_rpow_of_fractionalCaputoIVP_eq hβ hβα hα
-    ⟨hF₁.1, hF₁.2.1, continuousOn_lipWeight hF₁, lipWeight_spec hF₁⟩
-    ⟨hF₂.1, hF₂.2.1, continuousOn_lipWeight hF₂, lipWeight_spec hF₂⟩
-    hC4 hN₁ hN₂ hInt₁ hInt₂ hx
+      (𝓝 ((b₂ + ∫ s in Ioi 0, f s (x s) (caputoDeriv β 0 x s)) / Real.Gamma (1 + α))) := by
+  rcases hN₁ with ⟨N₁, hN₁_cont, hN₁_lip, hN₁_int⟩
+  rcases hN₂ with ⟨N₂, hN₂_cont, hN₂_lip, hN₂_int⟩
+  have hF₁_w : InClassMWith F₁ N₁ :=
+    ⟨hF₁.1, hF₁.2.1, hN₁_cont, fun τ hτ r s hr hrs ↦
+      ⟨sub_nonneg.mpr (hF₁.mono_right hτ hr hrs), hN₁_lip τ hτ r s hr hrs⟩⟩
+  have hF₂_w : InClassMWith F₂ N₂ :=
+    ⟨hF₂.1, hF₂.2.1, hN₂_cont, fun τ hτ r s hr hrs ↦
+      ⟨sub_nonneg.mpr (hF₂.mono_right hτ hr hrs), hN₂_lip τ hτ r s hr hrs⟩⟩
+  exact tendsto_div_rpow_of_fractionalCaputoIVP_eq
+    hβ hβα hα hF₁_w hF₂_w hC4 hN₁_int hN₂_int hInt₁ hInt₂ hx
 
-/-- Main asymptotic theorem stated directly for `InClassM` bounds using `InClassM.lipWeight`:
-every solution $x$ of `IsFractionalCaputoIVP α β b₁ b₂ f x` satisfies
-$\lim_{\tau \to \infty} x(\tau) / \tau^\alpha = a$ for some $a \in \mathbb{R}$. -/
+/-- Main asymptotic theorem stated for `InClassM` bounds with existential continuous integrable
+Lipschitz weights (Theorem 5.2, Eq. (5.9), `kassim.tex:792-805`): every solution $x$ of
+`IsFractionalCaputoIVP α β b₁ b₂ f x` satisfies $\lim_{\tau \to \infty} x(\tau) / \tau^\alpha =
+a$ for some $a \in \mathbb{R}$. -/
 theorem tendsto_div_rpow_of_fractionalCaputoIVP_lipWeight
     {α β b₁ b₂ : ℝ} {f : ℝ → ℝ → ℝ → ℝ} {x : ℝ → ℝ}
     {F₁ F₂ : ℝ → ℝ → ℝ}
     (hβ : 0 < β) (hβα : β < α) (hα : α < 1)
     (hF₁ : InClassM F₁) (hF₂ : InClassM F₂)
     (hC4 : ∀ τ > 0, ∀ u v : ℝ, |f τ u v| ≤ F₁ τ |u| + F₂ τ (τ ^ β * |v|))
-    (hN₁ : IntegrableOn (fun s ↦ s ^ α * hF₁.lipWeight s) (Ioi 0))
-    (hN₂ : IntegrableOn (fun s ↦ s ^ α * hF₂.lipWeight s) (Ioi 0))
+    (hN₁ : ∃ N₁ : ℝ → ℝ, ContinuousOn N₁ (Ici 0) ∧
+      (∀ τ > 0, ∀ r s : ℝ, 0 ≤ r → r ≤ s → F₁ τ s - F₁ τ r ≤ N₁ τ * (s - r)) ∧
+      IntegrableOn (fun s ↦ s ^ α * N₁ s) (Ioi 0))
+    (hN₂ : ∃ N₂ : ℝ → ℝ, ContinuousOn N₂ (Ici 0) ∧
+      (∀ τ > 0, ∀ r s : ℝ, 0 ≤ r → r ≤ s → F₂ τ s - F₂ τ r ≤ N₂ τ * (s - r)) ∧
+      IntegrableOn (fun s ↦ s ^ α * N₂ s) (Ioi 0))
     (hInt₁ : IntegrableOn (fun s ↦ F₁ s |b₁|) (Ioi 0))
     (hInt₂ : IntegrableOn (fun s ↦ F₂ s |b₁|) (Ioi 0))
     (hx : IsFractionalCaputoIVP α β b₁ b₂ f x) :

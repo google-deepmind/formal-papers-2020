@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: A. N. Trahtman, "Precise estimation on the
-   order of local testability of deterministic finite automaton", arXiv:2011.06253,
+   order of local testability of deterministic finite automaton", arXiv:2011.06253v1,
    https://arxiv.org/abs/2011.06253. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,11 +23,11 @@ import CslibFrontier.Tactic.EncLen
 import Mathlib.Data.List.GetD
 
 /-!
-# Polynomial-Time Order Computation for Strongly Connected DFAs (Theorem 3.12)
+# Polynomial-Time Order Computation for Strongly Connected DFAs (Theorem 3.13 / 3.12)
 
-This module formalizes **Theorem 3.12** (`main.tex:652-657`) of A. N. Trahtman, *"Precise
-estimation on the order of local testability of deterministic finite automaton"*
-(`arXiv:2011.06253`, LNCS 1436, 1998):
+This module formalizes compiled **Theorem 3.13** (author-numbered Theorem 3.12,
+`main.tex:652-662`) of A. N. Trahtman, *"Precise estimation on the order of local testability of
+deterministic finite automaton"* (`arXiv:2011.06253v1`, LNCS 1436, 1998):
 
 * For a strongly connected reduced deterministic finite automaton `A` represented by its transition
   table `table : List (List (Option ℕ))` (encoded in standard binary via `encTransitionTable`),
@@ -35,9 +35,15 @@ estimation on the order of local testability of deterministic finite automaton"*
   `A` is precisely `k`-testable and `none` when `A` is not locally testable (`orderOfTable_spec`).
 * `computableInPolyTime_orderOfTable`: `orderOfTable` is computable in polynomial time on a
   multi-tape Turing machine (`Turing.MultiTapeTM.ComputableInPolyTime`).
-* `theorem_3_12`: function-problem polynomial-time theorem matching `main.tex:652-657`.
+* `TableOrder`: independent graph-theoretic characterization of the exact local-testability
+  order determined by the 2-tuple graph `ΓΓ` of a transition table, equivalent to
+  `PartialDFA.IsPreciselyKTestable` on strongly connected reduced DFAs
+  (`tableOrder_iff_isPreciselyKTestable`) and matching `orderOfTable`
+  (`orderOfTable_eq_some_iff_tableOrder`).
+* `theorem_3_12`: function-problem polynomial-time theorem matching `main.tex:652-662`.
 * `theorem_3_12_mem_P` and `theorem_3_12_exact_mem_P`: the associated decision problems ("exact
-  order ≤ k" and "exact order = k" on strongly connected reduced DFAs) belong to
+  order ≤ k" and "exact order = k" on `TableOrder`, with public unfolding lemmas
+  `mem_strongConnOrderLeProblem_iff*` and `mem_strongConnExactOrderProblem_iff*`) belong to
   `Cslib.Complexity.P`.
 -/
 
@@ -62,9 +68,14 @@ private abbrev encUnaryTable : List (List (Option ℕ)) ↪ List Bool :=
 (Fin n)`. -/
 def RepresentsDFA {m n : ℕ} (table : List (List (Option ℕ)))
     (A : PartialDFA (Fin m) (Fin n)) : Prop :=
-  table.length = n ∧
-    ∀ q : Fin n, (table.getD q.val []).length = m ∧
-      ∀ a : Fin m, (table.getD q.val []).getD a.val none = (A.step q a).map Fin.val
+  table.length = n ∧ ∀ q : Fin n, (table.getD q.val []).length = m ∧
+    ∀ a : Fin m, (table.getD q.val []).getD a.val none = (A.step q a).map Fin.val
+
+/-- Public unfolding lemma for `RepresentsDFA`. -/
+theorem representsDFA_iff {m n : ℕ} {table : List (List (Option ℕ))}
+    {A : PartialDFA (Fin m) (Fin n)} :
+    RepresentsDFA table A ↔ table.length = n ∧ ∀ q : Fin n, (table.getD q.val []).length = m ∧
+      ∀ a : Fin m, (table.getD q.val []).getD a.val none = (A.step q a).map Fin.val := Iff.rfl
 
 /-- Canonical transition table of a finite `PartialDFA (Fin m) (Fin n)`. -/
 def PartialDFA.toTable {m n : ℕ} (A : PartialDFA (Fin m) (Fin n)) : List (List (Option ℕ)) :=
@@ -75,11 +86,8 @@ theorem PartialDFA.representsDFA_toTable {m n : ℕ} (A : PartialDFA (Fin m) (Fi
   refine ⟨by simp [PartialDFA.toTable], fun q => ?_⟩
   have hrow : A.toTable.getD q.val [] =
       (List.finRange m).map (fun a => (A.step q a).map Fin.val) := by
-    rw [List.getD_eq_getElem _ _ (by simp [PartialDFA.toTable])]
-    simp [PartialDFA.toTable]
-  refine ⟨by rw [hrow]; simp, fun a => ?_⟩
-  rw [hrow, List.getD_eq_getElem _ _ (by simp)]
-  simp
+    rw [List.getD_eq_getElem _ _ (by simp [PartialDFA.toTable])]; simp [PartialDFA.toTable]
+  refine ⟨by rw [hrow]; simp, fun a => by rw [hrow, List.getD_eq_getElem _ _ (by simp)]; simp⟩
 
 /-! ## Explicit Polynomial-Time Longest-Path Algorithm on `ΓΓ` -/
 
@@ -297,6 +305,19 @@ private theorem dpIter_length_and_bound (T : List (List (Option ℕ))) (i : ℕ)
   | succ i _ =>
     rw [Function.iterate_succ_apply']
     exact ⟨dpStep_length T _, fun d hd => dpStep_mem_le T _ hd⟩
+
+private theorem dpTable_diag_zero (T : List (List (Option ℕ))) {p : ℕ} (hp : p < T.length) :
+    (dpTable T).getD (p * T.length + p) 0 = 0 := by
+  have hpos : 0 < T.length * T.length := Nat.mul_pos (Nat.lt_of_le_of_lt (Nat.zero_le p) hp)
+    (Nat.lt_of_le_of_lt (Nat.zero_le p) hp)
+  have h1 : T.length * T.length = (T.length * T.length - 1) + 1 := by omega
+  have hit : dpTable T = dpStep T ((dpStep T)^[T.length * T.length - 1]
+      (List.replicate (T.length * T.length) 0)) := by
+    calc dpTable T = (dpStep T)^[T.length * T.length] _ := rfl
+      _ = (dpStep T)^[(T.length * T.length - 1) + 1] _ :=
+        congrArg (fun k => (dpStep T)^[k] _) h1
+      _ = _ := Function.iterate_succ_apply' (dpStep T) _ _
+  rw [hit, dpStep_getD T _ hp hp]; simp [pairRelax]
 
 private theorem computableInPolyTime_listMax :
     ComputableInPolyTime listMax (encList encUnary) encUnary := by
@@ -745,8 +766,7 @@ theorem orderOfTable_spec {m n : ℕ} {table : List (List (Option ℕ))}
     (∀ k : ℕ, orderOfTable table = some k ↔ PartialDFA.IsPreciselyKTestable k A) ∧
     (orderOfTable table = none ↔ ¬ A.IsLocallyTestableAutomaton) := by
   have hnorm := representsDFA_normalizeTable hrep
-  set T := normalizeTable table
-  have hTlen : T.length = n := hnorm.1
+  set T := normalizeTable table; have hTlen : T.length = n := hnorm.1
   have hsr_of_ne : ∀ p q : Fin n, p ≠ q → A.StrictlyReaches p q := fun p q hne =>
     (A.strictlyReaches_iff).mpr ⟨(A.isStronglyConnected_iff).mp hsc p q, hne⟩
   by_cases hn1 : n ≤ 1
@@ -756,14 +776,10 @@ theorem orderOfTable_spec {m n : ℕ} {table : List (List (Option ℕ))}
       A.isLocallyTestableAutomaton_iff.mpr ⟨1, (PartialDFA.isPreciselyKTestable_iff.mp hprec1).1⟩
     have hord : orderOfTable table = some 1 := by
       simp [orderOfTable, orderFromNormalized, T, hTlen, hn1]
-    refine ⟨fun k => ?_, ?_⟩
-    · rw [hord]
-      constructor
-      · intro h; cases Option.some.inj h; exact hprec1
-      · intro hpk
-        have hk1 : k = 1 := isPreciselyKTestable_unique hpk hprec1
-        rw [hk1]
-    · rw [hord]; exact ⟨by simp, fun h => absurd hlt h⟩
+    refine ⟨fun k => ?_, by rw [hord]; exact ⟨by simp, fun h => absurd hlt h⟩⟩
+    rw [hord]
+    exact ⟨fun h => by cases Option.some.inj h; exact hprec1,
+      fun hpk => by rw [isPreciselyKTestable_unique hpk hprec1]⟩
   · have hn2 : 2 ≤ n := by omega
     have hnot1 : decide (T.length ≤ 1) = false := by simp [hTlen]; omega
     obtain ⟨hsound, hcomp⟩ := dpIter_spec hnorm hsc (T.length * T.length)
@@ -771,21 +787,8 @@ theorem orderOfTable_spec {m n : ℕ} {table : List (List (Option ℕ))}
     have hdp_len : dp.length = n * n := by
       have := (dpIter_length_and_bound T (T.length * T.length)).1
       simpa [dp, dpTable, hTlen] using this
-    have hdiag_zero : ∀ p : Fin n, dp.getD (p.val * T.length + p.val) 0 = 0 := by
-      intro p
-      have hpos : 0 < T.length * T.length := by rw [hTlen]; nlinarith
-      have h1 : T.length * T.length = (T.length * T.length - 1) + 1 := by omega
-      have hit : dp = dpStep T ((dpStep T)^[T.length * T.length - 1]
-          (List.replicate (T.length * T.length) 0)) := by
-        calc
-          dp = (dpStep T)^[T.length * T.length] (List.replicate (T.length * T.length) 0) := rfl
-          _ = (dpStep T)^[(T.length * T.length - 1) + 1]
-                (List.replicate (T.length * T.length) 0) := by rw [← h1]
-          _ = dpStep T ((dpStep T)^[T.length * T.length - 1]
-                (List.replicate (T.length * T.length) 0)) :=
-              Function.iterate_succ_apply' (dpStep T) _ _
-      rw [hit, dpStep_getD T _ (by rw [hTlen]; exact p.isLt) (by rw [hTlen]; exact p.isLt)]
-      simp [pairRelax]
+    have hdiag_zero : ∀ p : Fin n, dp.getD (p.val * T.length + p.val) 0 = 0 := fun p =>
+      dpTable_diag_zero T (by rw [hTlen]; exact p.isLt)
     -- Show `dp.any (fun d => decide (n * n ≤ d)) = true ↔ ¬ A.IsLocallyTestableAutomaton`.
     have hcycle_iff :
         dp.any (fun d => decide (T.length * T.length ≤ d)) = true ↔
@@ -881,23 +884,18 @@ theorem orderOfTable_spec {m n : ℕ} {table : List (List (Option ℕ))}
         rw [hΦlen, min_self] at hge
         change T.length * T.length ≤ dp.getD (Φ.start.fst.val * T.length + Φ.start.snd.val) 0 at hge
         have hidx_lt : Φ.start.fst.val * T.length + Φ.start.snd.val < dp.length := by
-          rw [hdp_len, hTlen]
-          have h1 : (Φ.start.fst.val + 1) * n ≤ n * n :=
-            Nat.mul_le_mul_right n Φ.start.fst.isLt
-          rw [Nat.add_mul, Nat.one_mul] at h1
-          have := Φ.start.snd.isLt
-          omega
+          rw [hdp_len, hTlen]; have := Φ.start.snd.isLt
+          have h1 : (Φ.start.fst.val + 1) * n ≤ n * n := Nat.mul_le_mul_right n Φ.start.fst.isLt
+          rw [Nat.add_mul, Nat.one_mul] at h1; omega
         refine ⟨dp.getD (Φ.start.fst.val * T.length + Φ.start.snd.val) 0, ?_, decide_eq_true hge⟩
-        rw [List.getD_eq_getElem _ _ hidx_lt]
-        exact List.getElem_mem hidx_lt
+        rw [List.getD_eq_getElem _ _ hidx_lt]; exact List.getElem_mem hidx_lt
     -- Deduce both conjuncts from `hcycle_iff` and `theorem_3_11`.
     have hnone_iff : orderOfTable table = none ↔ ¬ A.IsLocallyTestableAutomaton := by
       unfold orderOfTable orderFromNormalized
       change (if decide (T.length ≤ 1) then some 1
         else if dp.any (fun d => decide (T.length * T.length ≤ d)) then none
         else some (listMax dp + 2)) = none ↔ ¬ A.IsLocallyTestableAutomaton
-      rw [hnot1]
-      simp only [Bool.false_eq_true, ↓reduceIte]
+      rw [hnot1]; simp only [Bool.false_eq_true, ↓reduceIte]
       by_cases hcy : dp.any (fun d => decide (T.length * T.length ≤ d)) = true
       · simp [hcy, hcycle_iff.mp hcy]
       · simp only [hcy, ↓reduceIte, reduceCtorEq, false_iff]
@@ -913,8 +911,7 @@ theorem orderOfTable_spec {m n : ℕ} {table : List (List (Option ℕ))}
         change (if decide (T.length ≤ 1) then some 1
           else if dp.any (fun d => decide (T.length * T.length ≤ d)) then none
           else some (listMax dp + 2)) = some (listMax dp + 2)
-        rw [hnot1, hnotcy]
-        rfl
+        rw [hnot1, hnotcy]; rfl
       have hltS := (isLocallyTestableAutomaton_iff_semigroup hred).mp hlt
       have hacyc := (isLocallyTestable_iff_twoTuple_acyclic_of_stronglyConnected hsc).mp hltS
       -- Prove `IsPreciselyKTestable (listMax dp + 2) A` via `theorem_3_11`.
@@ -926,19 +923,14 @@ theorem orderOfTable_spec {m n : ℕ} {table : List (List (Option ℕ))}
         have h51 := lemma_5_1 hltS Φ hsimp
         rw [Fintype.card_fin] at h51
         have hlt_nn : Φ.length < T.length * T.length := by
-          rw [hTlen]
-          have : n ^ 2 = n * n := Nat.pow_two n
-          have : n * n - n ≤ n * n := Nat.sub_le _ _
-          omega
+          rw [hTlen]; have : n ^ 2 = n * n := Nat.pow_two n
+          have : n * n - n ≤ n * n := Nat.sub_le _ _; omega
         have hle1 := hcomp Φ (Nat.le_of_lt hlt_nn)
         rw [Nat.min_eq_right (Nat.le_of_lt hlt_nn)] at hle1
         have hidx_lt : Φ.start.fst.val * T.length + Φ.start.snd.val < dp.length := by
-          rw [hdp_len, hTlen]
-          have h1 : (Φ.start.fst.val + 1) * n ≤ n * n :=
-            Nat.mul_le_mul_right n Φ.start.fst.isLt
-          rw [Nat.add_mul, Nat.one_mul] at h1
-          have := Φ.start.snd.isLt
-          omega
+          rw [hdp_len, hTlen]; have := Φ.start.snd.isLt
+          have h1 : (Φ.start.fst.val + 1) * n ≤ n * n := Nat.mul_le_mul_right n Φ.start.fst.isLt
+          rw [Nat.add_mul, Nat.one_mul] at h1; omega
         have hmem : dp.getD (Φ.start.fst.val * T.length + Φ.start.snd.val) 0 ∈ dp := by
           rw [List.getD_eq_getElem _ _ hidx_lt]; exact List.getElem_mem hidx_lt
         exact le_trans hle1 (le_listMax_of_mem hmem)
@@ -995,13 +987,405 @@ theorem orderOfTable_spec {m n : ℕ} {table : List (List (Option ℕ))}
           (A.isLocallyTestableAutomaton_iff.mpr ⟨k, (PartialDFA.isPreciselyKTestable_iff.mp hpk).1⟩)
           hlt
 
-/-! ## Theorem 3.12 (`main.tex:652-657`) -/
+/-! ## Independent Table-Graph Order Semantics -/
 
-/-- **Theorem 3.12 (`main.tex:652-657`, function-problem form)**: there exists a polynomial-time
-computable algorithm `f : List (List (Option ℕ)) → Option ℕ` (with respect to the standard binary
-encodings `encTransitionTable` and `encOption encNat`) such that for every strongly connected
-reduced deterministic finite automaton `A` represented by `table`, `f table = some k` iff `A` is
-precisely `k`-testable and `f table = none` iff `A` is not locally testable. -/
+/-- One step `(p, q) → (p', q')` in the distinct-pair 2-tuple graph `ΓΓ` induced by a transition
+table `table`: `p, q, p', q'` are valid state indices `< table.length` with `p ≠ q`, `p' ≠ q'`,
+and there exists an input column `a` mapping `p ↦ some p'` and `q ↦ some q'`. -/
+def TableTwoTupleStep (table : List (List (Option ℕ))) (p q p' q' : ℕ) : Prop :=
+  p < table.length ∧ q < table.length ∧ p ≠ q ∧
+  p' < table.length ∧ q' < table.length ∧ p' ≠ q' ∧
+  ∃ a : ℕ,
+    (table.getD p []).getD a none = some p' ∧
+    (table.getD q []).getD a none = some q'
+
+/-- Existence of a valid path of length `L` starting at distinct state pair `(p, q)` in the
+2-tuple graph `ΓΓ` induced by `table`. -/
+def HasTableTwoTuplePath (table : List (List (Option ℕ))) : ℕ → ℕ → ℕ → Prop
+  | p, q, 0 => p < table.length ∧ q < table.length ∧ p ≠ q
+  | p, q, L + 1 =>
+    ∃ p' q', TableTwoTupleStep table p q p' q' ∧ HasTableTwoTuplePath table p' q' L
+
+/-- Independent semantic predicate characterizing the exact local-testability order `ord`
+determined by the 2-tuple graph `ΓΓ` of a transition table `table`:
+* If `table.length ≤ 1`, then `ord = 1`.
+* If `2 ≤ table.length`, then `2 ≤ ord` and `ord - 2` is the exact maximum length of a path in
+  the distinct-pair graph `ΓΓ` induced by `table`.
+
+On every table representing a strongly connected reduced DFA `A`, `TableOrder table ord` holds
+iff `PartialDFA.IsPreciselyKTestable ord A` (`tableOrder_iff_isPreciselyKTestable`). -/
+def TableOrder (table : List (List (Option ℕ))) (ord : ℕ) : Prop :=
+  if table.length ≤ 1 then ord = 1
+  else 2 ≤ ord ∧
+    (∃ p q, HasTableTwoTuplePath table p q (ord - 2)) ∧
+    (∀ p q L, HasTableTwoTuplePath table p q L → L ≤ ord - 2)
+
+/-- Public unfolding lemma for `TableTwoTupleStep`. -/
+theorem tableTwoTupleStep_iff {table : List (List (Option ℕ))} {p q p' q' : ℕ} :
+    TableTwoTupleStep table p q p' q' ↔
+      p < table.length ∧ q < table.length ∧ p ≠ q ∧ p' < table.length ∧ q' < table.length ∧
+      p' ≠ q' ∧ ∃ a : ℕ, (table.getD p []).getD a none = some p' ∧
+        (table.getD q []).getD a none = some q' := Iff.rfl
+
+/-- Public unfolding lemma for `HasTableTwoTuplePath` at length `0`. -/
+theorem hasTableTwoTuplePath_zero_iff {table : List (List (Option ℕ))} {p q : ℕ} :
+    HasTableTwoTuplePath table p q 0 ↔ p < table.length ∧ q < table.length ∧ p ≠ q := Iff.rfl
+
+/-- Public unfolding lemma for `HasTableTwoTuplePath` at successor length `L + 1`. -/
+theorem hasTableTwoTuplePath_succ_iff {table : List (List (Option ℕ))} {p q L : ℕ} :
+    HasTableTwoTuplePath table p q (L + 1) ↔
+      ∃ p' q', TableTwoTupleStep table p q p' q' ∧ HasTableTwoTuplePath table p' q' L := Iff.rfl
+
+/-- Public unfolding lemma for `TableOrder`. -/
+theorem tableOrder_iff {table : List (List (Option ℕ))} {ord : ℕ} :
+    TableOrder table ord ↔
+      if table.length ≤ 1 then ord = 1
+      else 2 ≤ ord ∧ (∃ p q, HasTableTwoTuplePath table p q (ord - 2)) ∧
+        (∀ p q L, HasTableTwoTuplePath table p q L → L ≤ ord - 2) := Iff.rfl
+
+private theorem hasTableTwoTuplePath_bounds {table : List (List (Option ℕ))} {p q L : ℕ}
+    (h : HasTableTwoTuplePath table p q L) :
+    p < table.length ∧ q < table.length ∧ p ≠ q := by
+  cases L with
+  | zero => exact h
+  | succ L => rcases h with ⟨_, _, hs, _⟩; exact ⟨hs.1, hs.2.1, hs.2.2.1⟩
+
+private theorem hasTableTwoTuplePath_mono {table : List (List (Option ℕ))} {p q L L' : ℕ}
+    (h : HasTableTwoTuplePath table p q L) (hle : L' ≤ L) :
+    HasTableTwoTuplePath table p q L' := by
+  induction L' generalizing p q L with
+  | zero => exact hasTableTwoTuplePath_bounds h
+  | succ L' ih =>
+    cases L with
+    | zero => omega
+    | succ L => rcases h with ⟨p', q', hs, hr⟩; exact ⟨p', q', hs, ih hr (by omega)⟩
+
+private theorem hasTableTwoTuplePath_iff_exists_seq {table : List (List (Option ℕ))}
+    {p q L : ℕ} :
+    HasTableTwoTuplePath table p q L ↔
+      ∃ f : ℕ → ℕ × ℕ,
+        f 0 = (p, q) ∧
+        (∀ i ≤ L, (f i).1 < table.length ∧ (f i).2 < table.length ∧ (f i).1 ≠ (f i).2) ∧
+        (∀ i < L, TableTwoTupleStep table (f i).1 (f i).2 (f (i + 1)).1 (f (i + 1)).2) := by
+  constructor
+  · intro h
+    induction L generalizing p q with
+    | zero => exact ⟨fun _ => (p, q), rfl, fun _ _ => h, fun _ hi => by omega⟩
+    | succ L ih =>
+      rcases h with ⟨p', q', hs, hr⟩; obtain ⟨f, hf0, hfb, hfs⟩ := ih hr
+      refine ⟨fun i => if i = 0 then (p, q) else f (i - 1), rfl, ?_, ?_⟩
+      · intro i hi; cases i with
+        | zero => exact ⟨hs.1, hs.2.1, hs.2.2.1⟩ | succ i => exact hfb i (by omega)
+      · intro i hi; cases i with
+        | zero => change TableTwoTupleStep table p q (f 0).1 (f 0).2; rw [hf0]; exact hs
+        | succ i => exact hfs i (by omega)
+  · rintro ⟨f, hf0, hfb, hfs⟩
+    induction L generalizing p q f with
+    | zero => have := hfb 0 (le_refl 0); rw [hf0] at this; exact this
+    | succ L ih =>
+      refine ⟨(f 1).1, (f 1).2, ?_, ih (f := fun i => f (i + 1)) rfl
+        (fun i hi => hfb (i + 1) (by omega)) (fun i hi => hfs (i + 1) (by omega))⟩
+      have h0 := hfs 0 (Nat.zero_lt_succ L); rw [hf0] at h0; exact h0
+
+private theorem hasTableTwoTuplePath_pump_of_sq {table : List (List (Option ℕ))}
+    {p q : ℕ} (h : HasTableTwoTuplePath table p q (table.length * table.length)) (M : ℕ) :
+    ∃ u v, HasTableTwoTuplePath table u v M := by
+  set n := table.length
+  obtain ⟨f, _, hfb, hfs⟩ := hasTableTwoTuplePath_iff_exists_seq.mp h
+  let g : Fin (n * n + 1) → Fin n × Fin n := fun i =>
+    ⟨⟨(f i.val).1, (hfb i.val (Nat.lt_succ_iff.mp i.isLt)).1⟩,
+     ⟨(f i.val).2, (hfb i.val (Nat.lt_succ_iff.mp i.isLt)).2.1⟩⟩
+  have hcard : Fintype.card (Fin n × Fin n) < Fintype.card (Fin (n * n + 1)) := by
+    simp [Fintype.card_prod, Fintype.card_fin]
+  obtain ⟨i, j, hne, heq⟩ := Fintype.exists_ne_map_eq_of_card_lt g hcard
+  wlog hlt : i.val < j.val generalizing i j with H
+  · exact H j i hne.symm heq.symm (by omega)
+  have hfab : f i.val = f j.val :=
+    Prod.ext (congrArg (fun z => z.1.val) heq) (congrArg (fun z => z.2.val) heq)
+  set a := i.val; set b := j.val; set d := b - a
+  have hd : 0 < d := by omega
+  have hb_le : b ≤ n * n := Nat.lt_succ_iff.mp j.isLt
+  let cyc : ℕ → ℕ × ℕ := fun t => f (a + t % d)
+  refine ⟨(cyc 0).1, (cyc 0).2, hasTableTwoTuplePath_iff_exists_seq.mpr ⟨cyc, rfl, ?_, ?_⟩⟩
+  · intro t _; have hmod : t % d < d := Nat.mod_lt t hd; exact hfb (a + t % d) (by omega)
+  · intro t _; have hmod : t % d < d := Nat.mod_lt t hd; have hstep := hfs (a + t % d) (by omega)
+    change TableTwoTupleStep table (f (a + t % d)).1 (f (a + t % d)).2
+      (f (a + (t + 1) % d)).1 (f (a + (t + 1) % d)).2
+    by_cases hwrap : t % d + 1 < d
+    · have hnext : (t + 1) % d = t % d + 1 := by
+        conv_lhs => rw [← Nat.div_add_mod t d, add_assoc]
+        rw [Nat.mul_add_mod, Nat.mod_eq_of_lt hwrap]
+      rw [hnext, ← add_assoc]; exact hstep
+    · have htop : t % d + 1 = d := by omega
+      have hmul : t + 1 = d * (t / d + 1) := by
+        have := Nat.div_add_mod t d; rw [Nat.mul_succ]; omega
+      have hnext : (t + 1) % d = 0 := by rw [hmul, Nat.mul_mod_right]
+      have hlt' : a < b := hlt; have hsum : a + t % d + 1 = b := by omega
+      rw [hnext, add_zero, hfab]; rw [hsum] at hstep; exact hstep
+
+private theorem normalizeTable_getD_eq_some_iff (table : List (List (Option ℕ))) (p a y : ℕ) :
+    ((normalizeTable table).getD p []).getD a none = some y ↔
+    (table.getD p []).getD a none = some y ∧ y < table.length := by
+  by_cases hp : p < table.length
+  · have hrow : (normalizeTable table).getD p [] = (table.getD p []).map fun o =>
+        o.elim none fun x => let z := min table.length x;
+          if decide (z < table.length) then some z else none := by
+      rw [List.getD_eq_getElem _ _ (by simp [normalizeTable, hp]), List.getD_eq_getElem _ _ hp]
+      simp [normalizeTable]
+    rw [hrow]
+    by_cases ha : a < (table.getD p []).length
+    · rw [List.getD_eq_getElem _ _ (by rw [List.length_map]; exact ha), List.getElem_map,
+        ← List.getD_eq_getElem _ _ ha]
+      cases (table.getD p []).getD a none with
+      | none => simp
+      | some x =>
+        dsimp only [Option.elim]
+        by_cases hxn : x < table.length
+        · simp only [Nat.min_eq_right (Nat.le_of_lt hxn), hxn, decide_true, ↓reduceIte,
+            Option.some.injEq]
+          exact ⟨fun h => ⟨h, h ▸ hxn⟩, fun h => h.1⟩
+        · simp only [Nat.min_eq_left (Nat.le_of_not_lt hxn), lt_irrefl, decide_false,
+            Bool.false_eq_true, ↓reduceIte, reduceCtorEq, false_iff, not_and]
+          intro h hy; exact hxn (Option.some.inj h ▸ hy)
+    · have ha1 : (table.getD p []).length ≤ a := Nat.le_of_not_lt ha
+      rw [List.getD_eq_default _ _ (by simpa using ha1), List.getD_eq_default _ _ ha1]; simp
+  · have hp1 : table.length ≤ p := Nat.le_of_not_lt hp
+    have hp2 : (normalizeTable table).length ≤ p := by simpa [normalizeTable] using hp1
+    rw [List.getD_eq_default _ _ hp2, List.getD_eq_default _ _ hp1]; simp
+
+private theorem dpIter_table_spec (table : List (List (Option ℕ))) :
+    let T := normalizeTable table
+    ∀ t : ℕ,
+      (∀ p q : ℕ, p < table.length → q < table.length → p ≠ q →
+        HasTableTwoTuplePath table p q
+          (((dpStep T)^[t] (List.replicate (T.length * T.length) 0)).getD
+            (p * T.length + q) 0)) ∧
+      (∀ p q L : ℕ, HasTableTwoTuplePath table p q L → L ≤ t →
+        min (T.length * T.length) L ≤
+          ((dpStep T)^[t] (List.replicate (T.length * T.length) 0)).getD
+            (p * T.length + q) 0) := by
+  intro T t
+  have hTlen : T.length = table.length := by simp [T, normalizeTable]
+  induction t with
+  | zero =>
+    constructor
+    · intro p q hp hq hne
+      have h1 : (p + 1) * T.length ≤ T.length * T.length :=
+        Nat.mul_le_mul_right _ (hTlen ▸ hp)
+      have hlt : p * T.length + q < T.length * T.length := by
+        have hq' : q < T.length := hTlen ▸ hq; rw [Nat.add_mul, Nat.one_mul] at h1; omega
+      rw [Function.iterate_zero_apply,
+        List.getD_eq_getElem _ _ (by simp only [List.length_replicate]; exact hlt),
+        List.getElem_replicate]
+      exact ⟨hp, hq, hne⟩
+    · intro p q L _ hL0; have h0 : L = 0 := Nat.eq_zero_of_le_zero hL0; simp [h0]
+  | succ t ih =>
+    rcases ih with ⟨ih_sound, ih_comp⟩
+    set dp := (dpStep T)^[t] (List.replicate (T.length * T.length) 0)
+    rw [Function.iterate_succ_apply' (dpStep T) t _]
+    constructor
+    · intro p q hp hq hne
+      rw [dpStep_getD T dp (by rw [hTlen]; exact hp) (by rw [hTlen]; exact hq)]
+      have hne_val : (p == q) = false := beq_eq_false_iff_ne.mpr hne
+      unfold pairRelax; simp only [hne_val, Bool.false_eq_true, ↓reduceIte]
+      set vals := ((T.getD p []).zip (T.getD q [])).map (edgeStep T dp)
+      by_cases hval0 : listMax vals = 0
+      · rw [hval0]; exact ⟨hp, hq, hne⟩
+      · obtain ⟨d, hd_mem, hd_eq⟩ := exists_mem_eq_listMax (l := vals)
+          (fun hempty => by apply hval0; simp [listMax, hempty])
+        rw [← hd_eq]; rcases List.mem_map.mp hd_mem with ⟨e, he_zip, rfl⟩
+        obtain ⟨a, ha_zip, he_get⟩ := List.mem_iff_getElem.mp he_zip
+        have hap : a < (T.getD p []).length :=
+          lt_of_lt_of_le (by simpa [List.length_zip] using ha_zip) (Nat.min_le_left _ _)
+        have haq : a < (T.getD q []).length :=
+          lt_of_lt_of_le (by simpa [List.length_zip] using ha_zip) (Nat.min_le_right _ _)
+        have he1 : e.1 = (T.getD p []).getD a none := by
+          rw [← he_get, List.getElem_zip, List.getD_eq_getElem _ _ hap]
+        have he2 : e.2 = (T.getD q []).getD a none := by
+          rw [← he_get, List.getElem_zip, List.getD_eq_getElem _ _ haq]
+        have hpos : edgeStep T dp e ≠ 0 := by rw [hd_eq]; exact hval0
+        cases hsp : (T.getD p []).getD a none with
+        | none => exfalso; apply hpos; rw [edgeStep, he1, hsp]; rfl
+        | some p' =>
+          cases hsq : (T.getD q []).getD a none with
+          | none => exfalso; apply hpos; rw [edgeStep, he1, he2, hsp, hsq]; rfl
+          | some q' =>
+            have hne' : p' ≠ q' := fun heq => by
+              subst heq; apply hpos; rw [edgeStep, he1, he2, hsp, hsq]; simp
+            have hsp_orig := (normalizeTable_getD_eq_some_iff table p a p').mp hsp
+            have hsq_orig := (normalizeTable_getD_eq_some_iff table q a q').mp hsq
+            have hedge_eq : edgeStep T dp e =
+                min (T.length * T.length) (dp.getD (p' * T.length + q') 0 + 1) := by
+              rw [edgeStep, he1, he2, hsp, hsq]; simp [hne']
+            have hle_dp : edgeStep T dp e - 1 ≤ dp.getD (p' * T.length + q') 0 := by
+              rw [hedge_eq]
+              have := Nat.min_le_right (T.length * T.length) (dp.getD (p' * T.length + q') 0 + 1)
+              omega
+            have hsub := hasTableTwoTuplePath_mono
+              (ih_sound p' q' hsp_orig.2 hsq_orig.2 hne') hle_dp
+            have hsucc : edgeStep T dp e = (edgeStep T dp e - 1) + 1 := by
+              have := Nat.pos_of_ne_zero hpos; omega
+            rw [hsucc]
+            exact ⟨p', q', ⟨hp, hq, hne, hsp_orig.2, hsq_orig.2, hne', a, hsp_orig.1, hsq_orig.1⟩,
+              hsub⟩
+    · intro p q L hpath hle
+      obtain ⟨hp, hq, hne⟩ := hasTableTwoTuplePath_bounds hpath
+      rw [dpStep_getD T dp (by rw [hTlen]; exact hp) (by rw [hTlen]; exact hq)]
+      have hne_val : (p == q) = false := beq_eq_false_iff_ne.mpr hne
+      unfold pairRelax; simp only [hne_val, Bool.false_eq_true, ↓reduceIte]
+      cases L with
+      | zero => simp
+      | succ L' =>
+        rcases hpath with ⟨p', q', ⟨_, _, _, hp', hq', hne', a, hap, haq⟩, hrest⟩
+        have hih := ih_comp p' q' L' hrest (by omega)
+        have hTp := (normalizeTable_getD_eq_some_iff table p a p').mpr ⟨hap, hp'⟩
+        have hTq := (normalizeTable_getD_eq_some_iff table q a q').mpr ⟨haq, hq'⟩
+        have haTp : a < (T.getD p []).length := by
+          by_contra hn; rw [List.getD_eq_default _ _ (Nat.le_of_not_lt hn)] at hTp; cases hTp
+        have haTq : a < (T.getD q []).length := by
+          by_contra hn; rw [List.getD_eq_default _ _ (Nat.le_of_not_lt hn)] at hTq; cases hTq
+        have hzip_mem : (some p', some q') ∈ (T.getD p []).zip (T.getD q []) := by
+          refine List.mem_iff_getElem.mpr
+            ⟨a, by simp only [List.length_zip, lt_min_iff]; exact ⟨haTp, haTq⟩, ?_⟩
+          rw [List.getElem_zip, ← List.getD_eq_getElem _ _ haTp,
+            ← List.getD_eq_getElem _ _ haTq, hTp, hTq]
+        have hval_mem : min (T.length * T.length) (dp.getD (p' * T.length + q') 0 + 1) ∈
+            ((T.getD p []).zip (T.getD q [])).map (edgeStep T dp) :=
+          List.mem_map.mpr ⟨(some p', some q'), hzip_mem, by simp [edgeStep, hne']⟩
+        have := le_listMax_of_mem hval_mem; omega
+
+private theorem tableOrder_unique {table : List (List (Option ℕ))} {k₁ k₂ : ℕ}
+    (h1 : TableOrder table k₁) (h2 : TableOrder table k₂) : k₁ = k₂ := by
+  by_cases hn1 : table.length ≤ 1
+  · simp only [TableOrder, hn1, ↓reduceIte] at h1 h2; exact h1.trans h2.symm
+  · simp only [TableOrder, hn1, ↓reduceIte] at h1 h2
+    rcases h1 with ⟨_, ⟨p1, q1, hp1⟩, hmax1⟩; rcases h2 with ⟨_, ⟨p2, q2, hp2⟩, hmax2⟩
+    have h12 := hmax2 p1 q1 (k₁ - 2) hp1; have h21 := hmax1 p2 q2 (k₂ - 2) hp2; omega
+
+/-- Exact equivalence between `orderOfTable` and the independent graph-theoretic predicate
+`TableOrder` on every transition table `table`. -/
+theorem orderOfTable_eq_some_iff_tableOrder (table : List (List (Option ℕ))) (ord : ℕ) :
+    orderOfTable table = some ord ↔ TableOrder table ord := by
+  set T := normalizeTable table
+  have hTlen : T.length = table.length := by simp [T, normalizeTable]
+  by_cases hn1 : table.length ≤ 1
+  · have hT1 : T.length ≤ 1 := by rw [hTlen]; exact hn1
+    have hord : orderOfTable table = some 1 := by simp [orderOfTable, orderFromNormalized, T, hT1]
+    rw [hord]; simp [TableOrder, hn1, eq_comm]
+  · have hn2 : 2 ≤ table.length := by omega
+    have hnot1 : decide (T.length ≤ 1) = false := by simp [hTlen]; omega
+    set dp := dpTable T
+    have hdp_len : dp.length = table.length * table.length := by
+      simpa [dp, dpTable, hTlen] using (dpIter_length_and_bound T (T.length * T.length)).1
+    obtain ⟨hsound, hcomp⟩ := dpIter_table_spec table (T.length * T.length)
+    have hdiag_zero : ∀ p : ℕ, p < table.length → dp.getD (p * T.length + p) 0 = 0 :=
+      fun p hp => dpTable_diag_zero T (by rw [hTlen]; exact hp)
+    have hidx_lt_dp : ∀ {p q : ℕ}, p < table.length → q < table.length →
+        p * T.length + q < dp.length := fun {p q} hp hq => by
+      rw [hdp_len, hTlen]
+      have h1 : (p + 1) * table.length ≤ table.length * table.length := Nat.mul_le_mul_right _ hp
+      rw [Nat.add_mul, Nat.one_mul] at h1; omega
+    have hidx_decode : ∀ idx (hidx : idx < dp.length), 0 < dp[idx]'hidx →
+        HasTableTwoTuplePath table (idx / table.length) (idx % table.length) (dp[idx]'hidx) := by
+      intro idx hidx _
+      have hidx_nn : idx < table.length * table.length := by rw [← hdp_len]; exact hidx
+      let p := idx / table.length; let q := idx % table.length
+      have hp : p < table.length := Nat.div_lt_of_lt_mul (by omega)
+      have hq : q < table.length := Nat.mod_lt _ (by omega)
+      have hget : dp.getD (p * T.length + q) 0 = dp[idx]'hidx := by
+        have : p * T.length + q = idx := by
+          rw [hTlen]; change idx / table.length * table.length + idx % table.length = idx
+          rw [Nat.mul_comm]; exact Nat.div_add_mod idx table.length
+        rw [this, List.getD_eq_getElem _ _ hidx]
+      have hpq : p ≠ q := fun heq => by
+        have hz := hdiag_zero p hp; rw [← heq] at hget; rw [hget] at hz; omega
+      have hpath : HasTableTwoTuplePath table p q (dp.getD (p * T.length + q) 0) :=
+        hsound p q hp hq hpq
+      rwa [hget] at hpath
+    have hcycle_iff : dp.any (fun d => decide (T.length * T.length ≤ d)) = true ↔
+        ∃ p q, HasTableTwoTuplePath table p q (table.length * table.length) := by
+      rw [List.any_eq_true]; constructor
+      · rintro ⟨d, hd_mem, hge⟩; simp only [decide_eq_true_eq] at hge
+        obtain ⟨idx, hidx, rfl⟩ := List.mem_iff_getElem.mp hd_mem
+        have hpos_d : 0 < dp[idx]'hidx := by
+          rw [hTlen] at hge; have hpos : 0 < table.length * table.length := by nlinarith
+          omega
+        exact ⟨idx / table.length, idx % table.length,
+          hasTableTwoTuplePath_mono (hidx_decode idx hidx hpos_d) (by rw [← hTlen]; exact hge)⟩
+      · rintro ⟨p, q, hpath⟩; obtain ⟨hp, hq, _⟩ := hasTableTwoTuplePath_bounds hpath
+        have hle : T.length * T.length ≤ dp.getD (p * T.length + q) 0 := by
+          have h := hcomp p q (T.length * T.length) (by rw [hTlen]; exact hpath) le_rfl
+          rwa [min_self] at h
+        refine ⟨dp.getD (p * T.length + q) 0, ?_, decide_eq_true hle⟩
+        rw [List.getD_eq_getElem _ _ (hidx_lt_dp hp hq)]; exact List.getElem_mem _
+    have hforward : ∀ k, orderOfTable table = some k → TableOrder table k := by
+      intro k hk; unfold orderOfTable orderFromNormalized at hk
+      change (if decide (T.length ≤ 1) then some 1
+        else if dp.any (fun d => decide (T.length * T.length ≤ d)) then none
+        else some (listMax dp + 2)) = some k at hk
+      rw [hnot1] at hk; simp only [Bool.false_eq_true, ↓reduceIte] at hk
+      have hnotcy : dp.any (fun d => decide (T.length * T.length ≤ d)) = false := by
+        cases hcy : dp.any (fun d => decide (T.length * T.length ≤ d)) with
+        | false => rfl | true => simp [hcy] at hk
+      rw [hnotcy] at hk; simp only [Bool.false_eq_true, ↓reduceIte, Option.some.injEq] at hk
+      subst hk; simp only [TableOrder, hn1, ↓reduceIte]; refine ⟨by omega, ?_, ?_⟩
+      · by_cases h0 : listMax dp = 0
+        · exact ⟨0, 1, by simp only [Nat.add_sub_cancel, h0]; exact ⟨by omega, by omega, by omega⟩⟩
+        · obtain ⟨d, hd_mem, hd_eq⟩ := exists_mem_eq_listMax (l := dp) (fun he => by
+            have h0len : table.length * table.length = 0 := by simpa [he] using hdp_len.symm
+            have h4 : 4 ≤ table.length * table.length := by nlinarith
+            omega)
+          obtain ⟨idx, hidx, rfl⟩ := List.mem_iff_getElem.mp hd_mem
+          have hpath := hidx_decode idx hidx (by rw [hd_eq]; omega)
+          rw [hd_eq] at hpath; exact ⟨idx / table.length, idx % table.length, by simpa using hpath⟩
+      · intro p q L hpath
+        have hL_lt : L < table.length * table.length := by
+          by_contra hge
+          have hcy := hcycle_iff.mpr ⟨p, q, hasTableTwoTuplePath_mono hpath (Nat.le_of_not_lt hge)⟩
+          rw [hcy] at hnotcy; cases hnotcy
+        have hle : L ≤ dp.getD (p * T.length + q) 0 := by
+          have h := hcomp p q L hpath (by rw [hTlen]; exact Nat.le_of_lt hL_lt)
+          rwa [Nat.min_eq_right (by rw [hTlen]; exact Nat.le_of_lt hL_lt)] at h
+        obtain ⟨hp, hq, _⟩ := hasTableTwoTuplePath_bounds hpath
+        have hmem : dp.getD (p * T.length + q) 0 ∈ dp := by
+          rw [List.getD_eq_getElem _ _ (hidx_lt_dp hp hq)]; exact List.getElem_mem _
+        have := le_trans hle (le_listMax_of_mem hmem); omega
+    constructor
+    · exact hforward ord
+    · intro htab
+      have hnotcy : dp.any (fun d => decide (T.length * T.length ≤ d)) = false := by
+        cases hcy : dp.any (fun d => decide (T.length * T.length ≤ d)) with
+        | false => rfl
+        | true =>
+          obtain ⟨p, q, hsq⟩ := hcycle_iff.mp hcy
+          obtain ⟨u, v, hpump⟩ := hasTableTwoTuplePath_pump_of_sq hsq (ord - 1)
+          simp only [TableOrder, hn1, ↓reduceIte] at htab
+          have hle := htab.2.2 u v (ord - 1) hpump; have h2 : 2 ≤ ord := htab.1; omega
+      have hord_eq : orderOfTable table = some (listMax dp + 2) := by
+        unfold orderOfTable orderFromNormalized
+        change (if decide (T.length ≤ 1) then some 1
+          else if dp.any (fun d => decide (T.length * T.length ≤ d)) then none
+          else some (listMax dp + 2)) = some (listMax dp + 2)
+        rw [hnot1, hnotcy]; rfl
+      rw [hord_eq, tableOrder_unique (hforward (listMax dp + 2) hord_eq) htab]
+
+/-- On every transition table representing a strongly connected reduced DFA `A`, `TableOrder`
+coincides with exact `k`-testability `PartialDFA.IsPreciselyKTestable`. -/
+theorem tableOrder_iff_isPreciselyKTestable {m n : ℕ} {table : List (List (Option ℕ))}
+    {A : PartialDFA (Fin m) (Fin n)} (hrep : RepresentsDFA table A)
+    (hsc : A.IsStronglyConnected) (hred : A.IsReduced) (ord : ℕ) :
+    TableOrder table ord ↔ PartialDFA.IsPreciselyKTestable ord A :=
+  (orderOfTable_eq_some_iff_tableOrder table ord).symm.trans
+    ((orderOfTable_spec hrep hsc hred).1 ord)
+
+/-! ## Compiled Theorem 3.13 (Author-Numbered Theorem 3.12, `main.tex:652-662`) -/
+
+/-- **Compiled Theorem 3.13** (author-numbered Theorem 3.12, `main.tex:652-662`, function-problem
+form): there exists a polynomial-time computable algorithm `f : List (List (Option ℕ)) → Option ℕ`
+(with respect to the standard binary encodings `encTransitionTable` and `encOption encNat`) such
+that for every strongly connected reduced deterministic finite automaton `A` represented by `table`,
+`f table = some k` iff `A` is precisely `k`-testable and `f table = none` iff `A` is not locally
+testable. -/
 theorem theorem_3_12 :
     ∃ f : List (List (Option ℕ)) → Option ℕ,
       ComputableInPolyTime f encTransitionTable (encOption encNat) ∧
@@ -1012,55 +1396,102 @@ theorem theorem_3_12 :
   ⟨orderOfTable, computableInPolyTime_orderOfTable,
     fun _ _ hrep hsc hred => orderOfTable_spec hrep hsc hred⟩
 
-/-- Decision problem associated with **Theorem 3.12**: pairs `(table, k)` whose `orderOfTable`
-returns an exact order `≤ k`. On every table representing a strongly connected reduced DFA `A`,
-`(table, k) ∈ strongConnOrderLeProblem` iff `A` is `k`-testable (`∃ j ≤ k, IsPreciselyKTestable j
-A`). -/
+/-- Decision problem associated with **compiled Theorem 3.13** (author-numbered Theorem 3.12):
+pairs `(table, k)` whose 2-tuple graph order (`TableOrder`) is `≤ k`. On every table representing
+a strongly connected reduced DFA `A`, `(table, k) ∈ strongConnOrderLeProblem` iff `A` is
+`k`-testable (`mem_strongConnOrderLeProblem_iff_isKTestable_of_representsDFA`). -/
 def strongConnOrderLeProblem : Set (List (List (Option ℕ)) × ℕ) :=
-  { x | ∃ ord, orderOfTable x.1 = some ord ∧ ord ≤ x.2 }
+  { x | ∃ ord, TableOrder x.1 ord ∧ ord ≤ x.2 }
 
-/-- Decision problem associated with **Theorem 3.12**: pairs `(table, k)` whose `orderOfTable`
-returns exact order `k`. On every table representing a strongly connected reduced DFA `A`,
-`(table, k) ∈ strongConnExactOrderProblem` iff `A` is precisely `k`-testable. -/
+/-- Decision problem associated with **compiled Theorem 3.13** (author-numbered Theorem 3.12):
+pairs `(table, k)` whose 2-tuple graph order (`TableOrder`) equals `k`. On every table
+representing a strongly connected reduced DFA `A`, `(table, k) ∈ strongConnExactOrderProblem`
+iff `A` is precisely `k`-testable (`mem_strongConnExactOrderProblem_iff_of_representsDFA`). -/
 def strongConnExactOrderProblem : Set (List (List (Option ℕ)) × ℕ) :=
-  { x | orderOfTable x.1 = some x.2 }
+  { x | TableOrder x.1 x.2 }
 
-/-- **Theorem 3.12 (`Cslib.Complexity.P` form, `≤ k`)**: the order-bound decision problem belongs
-to `P` under standard binary encoding `encPair encTransitionTable encNat`. -/
+/-- Public unfolding lemma for `strongConnOrderLeProblem`. -/
+theorem mem_strongConnOrderLeProblem_iff {x : List (List (Option ℕ)) × ℕ} :
+    x ∈ strongConnOrderLeProblem ↔ ∃ ord, TableOrder x.1 ord ∧ ord ≤ x.2 := Iff.rfl
+
+/-- Public unfolding lemma for `strongConnExactOrderProblem`. -/
+theorem mem_strongConnExactOrderProblem_iff {x : List (List (Option ℕ)) × ℕ} :
+    x ∈ strongConnExactOrderProblem ↔ TableOrder x.1 x.2 := Iff.rfl
+
+/-- Semantic characterization of `strongConnOrderLeProblem` on strongly connected reduced DFAs
+in terms of exact order `≤ x.2`. -/
+theorem mem_strongConnOrderLeProblem_iff_of_representsDFA {m n : ℕ}
+    {x : List (List (Option ℕ)) × ℕ} {A : PartialDFA (Fin m) (Fin n)}
+    (hrep : RepresentsDFA x.1 A) (hsc : A.IsStronglyConnected) (hred : A.IsReduced) :
+    x ∈ strongConnOrderLeProblem ↔
+      ∃ ord, PartialDFA.IsPreciselyKTestable ord A ∧ ord ≤ x.2 := by
+  rw [mem_strongConnOrderLeProblem_iff]
+  simp only [tableOrder_iff_isPreciselyKTestable hrep hsc hred]
+
+/-- Semantic characterization of `strongConnOrderLeProblem` on strongly connected reduced DFAs
+in terms of `PartialDFA.IsKTestableAutomaton`. -/
+theorem mem_strongConnOrderLeProblem_iff_isKTestable_of_representsDFA {m n : ℕ}
+    {x : List (List (Option ℕ)) × ℕ} {A : PartialDFA (Fin m) (Fin n)}
+    (hrep : RepresentsDFA x.1 A) (hsc : A.IsStronglyConnected) (hred : A.IsReduced) :
+    x ∈ strongConnOrderLeProblem ↔ PartialDFA.IsKTestableAutomaton x.2 A := by
+  rw [mem_strongConnOrderLeProblem_iff_of_representsDFA hrep hsc hred]
+  constructor
+  · rintro ⟨ord, hprec, hle⟩; exact ((PartialDFA.isPreciselyKTestable_iff.mp hprec).1).mono hle
+  · intro hk; classical
+    have hex : ∃ j, 1 ≤ j ∧ PartialDFA.IsKTestableAutomaton j A := ⟨x.2, hk.one_le, hk⟩
+    refine ⟨Nat.find hex, ?_, Nat.find_min' hex ⟨hk.one_le, hk⟩⟩
+    rw [PartialDFA.isPreciselyKTestable_iff]
+    exact ⟨(Nat.find_spec hex).2, fun j hj hlt hkj => Nat.find_min hex hlt ⟨hj, hkj⟩⟩
+
+/-- Semantic characterization of `strongConnExactOrderProblem` on strongly connected reduced DFAs
+in terms of `PartialDFA.IsPreciselyKTestable`. -/
+theorem mem_strongConnExactOrderProblem_iff_of_representsDFA {m n : ℕ}
+    {x : List (List (Option ℕ)) × ℕ} {A : PartialDFA (Fin m) (Fin n)}
+    (hrep : RepresentsDFA x.1 A) (hsc : A.IsStronglyConnected) (hred : A.IsReduced) :
+    x ∈ strongConnExactOrderProblem ↔ PartialDFA.IsPreciselyKTestable x.2 A := by
+  rw [mem_strongConnExactOrderProblem_iff]
+  exact tableOrder_iff_isPreciselyKTestable hrep hsc hred x.2
+
+/-- **Compiled Theorem 3.13** (author-numbered Theorem 3.12, `Cslib.Complexity.P` form, `≤ k`):
+the order-bound decision problem belongs to `P` under standard binary encoding
+`encPair encTransitionTable encNat`. -/
 theorem theorem_3_12_mem_P :
     strongConnOrderLeProblem ∈ P (encPair encTransitionTable encNat) := by
   refine ⟨orderLeDecider, ?_, fun x => ?_⟩
   · unfold orderLeDecider
-    have hord : ComputableInPolyTime
-        (fun x : List (List (Option ℕ)) × ℕ => orderOfTable x.1)
-        (encPair encTransitionTable encNat) (encOption encNat) :=
-      computableInPolyTime_orderOfTable.comp (fst encTransitionTable encNat)
-    refine optionElimWithInput hord (const false) ?_
-    have h1 := snd (encPair encTransitionTable encNat) encNat
-    have h2 := (fst (encPair encTransitionTable encNat) encNat).snd'
-    exact binary_le' h1 h2
-  · simp only [strongConnOrderLeProblem, Set.mem_ofPred_eq, orderLeDecider]
-    cases orderOfTable x.1 with
-    | none => simp
-    | some ord => simp
+    refine optionElimWithInput
+      (computableInPolyTime_orderOfTable.comp (fst encTransitionTable encNat)) (const false) ?_
+    exact binary_le' (snd (encPair encTransitionTable encNat) encNat)
+      (fst (encPair encTransitionTable encNat) encNat).snd'
+  · rw [mem_strongConnOrderLeProblem_iff]; simp only [orderLeDecider]
+    cases hord : orderOfTable x.1 with
+    | none =>
+      simp only [Option.elim_none, Bool.false_eq_true, iff_false, not_exists, not_and]
+      intro ord htab _
+      have hsome := (orderOfTable_eq_some_iff_tableOrder x.1 ord).mpr htab
+      rw [hord] at hsome; cases hsome
+    | some ord₀ =>
+      simp only [Option.elim_some, decide_eq_true_eq]
+      refine ⟨fun ⟨ord, htab, hle⟩ => ?_,
+        fun hle => ⟨ord₀, (orderOfTable_eq_some_iff_tableOrder x.1 ord₀).mp hord, hle⟩⟩
+      have hsome := (orderOfTable_eq_some_iff_tableOrder x.1 ord).mpr htab
+      rw [hord] at hsome; cases Option.some.inj hsome; exact hle
 
-/-- **Theorem 3.12 (`Cslib.Complexity.P` form, exact `= k`)**: the exact-order decision problem
-belongs to `P` under standard binary encoding `encPair encTransitionTable encNat`. -/
+/-- **Compiled Theorem 3.13** (author-numbered Theorem 3.12, `Cslib.Complexity.P` form, exact
+`= k`): the exact-order decision problem belongs to `P` under standard binary encoding
+`encPair encTransitionTable encNat`. -/
 theorem theorem_3_12_exact_mem_P :
     strongConnExactOrderProblem ∈ P (encPair encTransitionTable encNat) := by
   refine ⟨exactOrderDecider, ?_, fun x => ?_⟩
   · unfold exactOrderDecider
-    have hord : ComputableInPolyTime
-        (fun x : List (List (Option ℕ)) × ℕ => orderOfTable x.1)
-        (encPair encTransitionTable encNat) (encOption encNat) :=
-      computableInPolyTime_orderOfTable.comp (fst encTransitionTable encNat)
-    refine optionElimWithInput hord (const false) ?_
-    have h1 := snd (encPair encTransitionTable encNat) encNat
-    have h2 := (fst (encPair encTransitionTable encNat) encNat).snd'
-    exact ComputableInPolyTime.beq h1 h2
-  · simp only [strongConnExactOrderProblem, Set.mem_ofPred_eq, exactOrderDecider]
-    cases orderOfTable x.1 with
+    refine optionElimWithInput
+      (computableInPolyTime_orderOfTable.comp (fst encTransitionTable encNat)) (const false) ?_
+    exact ComputableInPolyTime.beq (snd (encPair encTransitionTable encNat) encNat)
+      (fst (encPair encTransitionTable encNat) encNat).snd'
+  · rw [mem_strongConnExactOrderProblem_iff, ← orderOfTable_eq_some_iff_tableOrder x.1 x.2]
+    simp only [exactOrderDecider]
+    cases hord : orderOfTable x.1 with
     | none => simp
-    | some ord => simp
+    | some ord => simp only [Option.elim_some, beq_iff_eq, Option.some.injEq]
 
 end Papers.arxiv_2011_06253

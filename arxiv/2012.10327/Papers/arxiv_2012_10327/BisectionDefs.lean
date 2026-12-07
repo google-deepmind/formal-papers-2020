@@ -33,8 +33,8 @@ range constraint* (`arXiv:2012.10327`), under standard Lean axioms:
    - `algorithm1_exact_soundness` and `algorithm1_approx_soundness`: lifting a `z`-space
      solution `z* ∈ Ω₀` (or `ε`-optimal `zbar ∈ Ω₀`) and a quadratic system root `x*` with
      `(f(x*), g(x*)) = z*` to a global (or `ε`-optimal) solution of `(Po4)`.
-3. **Bisection Method on `[0, 2π]` (Algorithm 2 `\label{algo2}`, `\eqref{k-star}`,
-   `\eqref{est-0a}`–`\eqref{est-4}`)**:
+3. **Bisection Method on `[0, 2π]` (Algorithm 2 `main.tex:704`, `Eq. (30)` at `main.tex:892`,
+   `Eqs. (31)–(34)` at `main.tex:920-938`)**:
    - `bisectionSteps` and `bisectionSteps_spec`: step-count bound `k*(vbar, ε)` ensuring
      `3 ≤ k`, angular width `2π / 2^k ≤ arccos (√vbar / √(vbar + ε / 2))`, and positive cosine.
    - `BisectionState`, `bisectStep`, `runBisection`, `checkZ`, `hatZ`: polar-sector bisection
@@ -45,10 +45,10 @@ range constraint* (`arXiv:2012.10327`), under standard Lean axioms:
 
 - Section 3.2, examples (`main.tex:525-533`): `po4_unbounded_example`,
   `po4_bounded_unattained_example`.
-- Section 3.2, Algorithm 1 (`\label{algo1}`, `\eqref{subp4}`, `\eqref{subp41}`):
+- Section 3.2, Algorithm 1 (`main.tex:538`, `Eq. (22)`, `Eq. (25)`):
   `algorithm1_exact_soundness`, `algorithm1_approx_soundness`.
-- Section 3.2, Algorithm 2 & eq. `(13)–(18)` (`\label{algo2}`, `\eqref{k-star}`, `\eqref{est-0a}`,
-  `\eqref{est-2}`–`\eqref{est-4}`): `bisectionSteps`, `bisectionSteps_spec`, `BisectionState`,
+- Section 3.2, Algorithm 2 & Eqs. `(30)–(34)` (`main.tex:704`, `main.tex:892-938`):
+  `bisectionSteps`, `bisectionSteps_spec`, `BisectionState`,
   `bisectStep`, `runBisection`, `checkZ`, `hatZ`, `checkZ_normSq`, `hatZ_normSq`,
   `checkZ_dot_hatZ`, `norm_sq_le_on_segment_checkZ_hatZ`.
 
@@ -59,7 +59,7 @@ range constraint* (`arXiv:2012.10327`), under standard Lean axioms:
   `main.tex:724`. See `README.md#formalization-notes` for all Section 3.2–3.3 notes.
 -/
 
-@[expose] public section
+public section
 
 open Set Matrix
 open scoped MatrixOrder
@@ -249,6 +249,7 @@ section BisectionSetup
 
 /-- Number of bisection steps `k*(vbar, ε)` required by Step 2.4 of Algorithm 2:
 `⌊log₂(2π / arccos(√vbar / √(vbar + ε / 2)))⌋ + 1`. -/
+@[expose]
 noncomputable def bisectionSteps (vbar ε : ℝ) : ℕ :=
   Nat.floor (Real.log (2 * Real.pi / Real.arccos (Real.sqrt vbar / Real.sqrt (vbar + ε / 2))) /
     Real.log 2) + 1
@@ -330,6 +331,7 @@ structure BisectionState where
 
 /-- One bisection iteration (Steps 2.2–2.3 of Algorithm 2), using `EReal` infima so that empty
 half-sectors evaluate to `⊤` rather than `Real.sInf ∅ = 0`. -/
+@[expose]
 noncomputable def bisectStep (vOpt : ℝ) (st : BisectionState) : BisectionState :=
   let φ := (st.lower + st.upper) / 2
   let Ωplus := st.domain ∩ {z : ℝ × ℝ | 0 ≤ Real.sin φ * z.1 - Real.cos φ * z.2}
@@ -351,6 +353,7 @@ lemma bisectStep_def (vOpt : ℝ) (st : BisectionState) :
         ⟨φ, st.upper, Ωminus, st.step + 1⟩ := rfl
 
 /-- Running `k` iterations of Algorithm 2 starting from `(0, 2π, Ω₀, 0)`. -/
+@[expose]
 noncomputable def runBisection (vOpt : ℝ) (Ω₀ : Set (ℝ × ℝ)) : ℕ → BisectionState
   | 0 => ⟨0, 2 * Real.pi, Ω₀, 0⟩
   | k + 1 => bisectStep vOpt (runBisection vOpt Ω₀ k)
@@ -370,6 +373,7 @@ lemma runBisection_succ (vOpt : ℝ) (Ω₀ : Set (ℝ × ℝ)) (k : ℕ) :
     runBisection vOpt Ω₀ (k + 1) = bisectStep vOpt (runBisection vOpt Ω₀ k) := rfl
 
 /-- Boundary point `checkZ = (√vbar cos u_k, √vbar sin u_k)` from Step 2.4 of Algorithm 2. -/
+@[expose]
 noncomputable def checkZ (vbar u : ℝ) : ℝ × ℝ :=
   (Real.sqrt vbar * Real.cos u, Real.sqrt vbar * Real.sin u)
 
@@ -379,6 +383,7 @@ lemma checkZ_def (vbar u : ℝ) :
 
 /-- Outer boundary point `hatZ = (√vbar sec(2π / 2^k) cos l_k, √vbar sec(2π / 2^k) sin l_k)`
 from Step 2.4 of Algorithm 2. -/
+@[expose]
 noncomputable def hatZ (vbar : ℝ) (k : ℕ) (l : ℝ) : ℝ × ℝ :=
   (Real.sqrt vbar / Real.cos (2 * Real.pi / 2 ^ k) * Real.cos l,
     Real.sqrt vbar / Real.cos (2 * Real.pi / 2 ^ k) * Real.sin l)
@@ -420,7 +425,7 @@ theorem checkZ_dot_hatZ {vbar l u : ℝ} {k : ℕ} (hvbar : 0 ≤ vbar)
         (Real.cos u * Real.cos l + Real.sin u * Real.sin l) := by ring
   rw [hid, Real.sq_sqrt hvbar, ← Real.cos_sub, hdiff]; field_simp [hcos]
 
-/-- **Estimates `\eqref{est-0a}`, `\eqref{est-2}`, `\eqref{est-3}`, and `\eqref{est-4}`**:
+/-- **Estimates `Eqs. (31)–(34)` (`main.tex:920-938`)**:
 for `k = bisectionSteps vbar ε` and `u - l = 2π / 2^k` with `0 ≤ vOpt ≤ vbar ≤ vOpt + ε / 2` and
 `0 < ε`, `checkZ` has squared norm `vbar`, `hatZ` has squared norm `≤ vbar + ε / 2 ≤ vOpt + ε`,
 both `checkZ` and `hatZ` lie on the tangent line `{z | checkZ.1 * z.1 + checkZ.2 * z.2 = vbar}`,

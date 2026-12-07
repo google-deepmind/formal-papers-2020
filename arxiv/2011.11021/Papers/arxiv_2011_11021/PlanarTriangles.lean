@@ -50,7 +50,7 @@ This module develops the genuine two-dimensional calculus, planar triangle geome
 change-of-variables Lebesgue integration, and $\mathbb{P}_1$ barycentric basis theory needed for
 the two-dimensional residual-free bubble and hexagonal finite-element analysis of Adem Kaya,
 *Application of adapted-bubbles to the Helmholtz equation with large wave numbers in 2d*
-(`arXiv:2011.11021v2`), under standard Lean axioms.
+(`arXiv:2011.11021v3`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -72,7 +72,7 @@ the two-dimensional residual-free bubble and hexagonal finite-element analysis o
 
 - Two-dimensional Helmholtz boundary value problem and plane-wave solutions:
   Section 4, Eq. (17) (lines 557–566, 655).
-- Printed domain vertex coordinates (`arXiv:2011.11021v2`, Section 4, line 557): the prose lists
+- Printed domain vertex coordinates (`arXiv:2011.11021v3`, Section 4, line 557): the prose lists
   vertices $(0,0)$, $(0,1)$, and $(0.5, \sqrt{3}/2)$, which fail equilaterality on the third edge
   (`not_isEquilateralTri_paperDomainVertices`), whereas `stdEquilateralTri (0, 0) 1` forms a unit
   equilateral triangle (`isEquilateralTri_stdEquilateralTri`).

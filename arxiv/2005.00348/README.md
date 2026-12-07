@@ -1,14 +1,16 @@
-# Formalization of *A new mathematical symbol : the termirial* (`arXiv:2005.00348v1`)
+# Formalization of *A new mathematical symbol : the termirial* (`arXiv:2005.00348v6`)
 
-This directory contains a Lean 4 formalization of Claude-Alexandre Simonetti's preprint *A new mathematical symbol : the termirial* (`arXiv:2005.00348v1`, compiled source `Termirial_v4.tex`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). All definitions, algebraic and binomial identities, inductive proofs, nested-loop complexity bounds, and the grey-square surface-area ratio limit $\lim_{p \to \infty} S_{p-1}/S_p = 4$ in Sections I–III are proved in full; the closing Hausdorff-dimension remark in Section III.B ($D \to 2$ from $2^D = 4$) is formally refuted (proving instead that the limiting similarity, box-counting, and Hausdorff dimensions equal $0$), as detailed in `## Formalization Notes`.
+> This formalization is of v6 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+This directory contains a Lean 4 formalization of Claude-Alexandre Simonetti's preprint *A new mathematical symbol : the termirial* (`arXiv:2005.00348v6`, compiled source `Termirial_v4.tex`), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). All definitions, algebraic and binomial identities, inductive proofs, nested-loop complexity bounds, and the grey-square surface-area ratio limit $\lim_{p \to \infty} S_{p-1}/S_p = 4$ in Sections I–III are proved in full; the closing Hausdorff-dimension remark in Section III.B ($D \to 2$ from $2^D = 4$) is formally refuted (proving instead that the limiting similarity, box-counting, and Hausdorff dimensions equal $0$), as detailed in `## Formalization Notes`.
 
 ## Formalization Notes
 
-The notes below record one statement refutation and two typographical/algebraic adjustments identified in the compiled LaTeX source `Termirial_v4.tex` of Claude-Alexandre Simonetti, *A new mathematical symbol : the termirial* (`arXiv:2005.00348v1`), together with their Lean 4 proofs, counterexamples, and amended statements in `Papers/arxiv_2005_00348/`.
+The notes below record one statement refutation and two typographical/algebraic adjustments identified in the compiled LaTeX source `Termirial_v4.tex` of Claude-Alexandre Simonetti, *A new mathematical symbol : the termirial* (`arXiv:2005.00348v6`), together with their Lean 4 proofs, counterexamples, and amended statements in `Papers/arxiv_2005_00348/`.
 
 ### 1. Section III.B (Lines 302 and 319): Limiting Hausdorff Dimension $D = 2$ vs. $D = 0$
 
-- **Source location**: `Termirial_v4.tex` (`arXiv:2005.00348v1`), Section III.B (*Pseudo-fractal aspect*), lines 302 and 319.
+- **Source location**: `Termirial_v4.tex` (`arXiv:2005.00348v6`), Section III.B (*Pseudo-fractal aspect*), lines 302 and 319.
 - **Printed statement**: From the surface-area ratio limit $\lim_{p \to \infty} S_{p-1}/S_p = 4$ (line 317), the preprint states that the Hausdorff dimension $D$ is not constant and converges to $2$ as $p \to \infty$, writing $2^D = 4$ (lines 302 and 319).
 - **Note**: At each increment of $p$, the side length of each square is halved ($a_{p-1} = 2a_p$, reducing individual square area by $4 = 2^2$), while the number of grey squares is $N_p = n\overset{(p)}{\overset{|}{\scriptstyle{+}}} = \binom{n+p}{n-1}$. Consequently, for all $a \neq 0$, $n \ge 1$, and $p \ge 1$, the surface-area ratio and tile-count ratio satisfy
   $$\frac{S_{p-1}}{S_p} \cdot \frac{N_p}{N_{p-1}} = 4, \qquad \frac{N_p}{N_{p-1}} = \frac{p + n}{p + 1} \xrightarrow[p \to \infty]{} 1.$$
@@ -21,7 +23,7 @@ The notes below record one statement refutation and two typographical/algebraic 
 
 ### 2. Section III.B (Lines 309 and 313): Surface-Area Ratio $S_{p-1}/S_p$
 
-- **Source location**: `Termirial_v4.tex` (`arXiv:2005.00348v1`), Section III.B (*Pseudo-fractal aspect*), unnumbered display equations on lines 309 and 313.
+- **Source location**: `Termirial_v4.tex` (`arXiv:2005.00348v6`), Section III.B (*Pseudo-fractal aspect*), unnumbered display equations on lines 309 and 313.
 - **Printed statement**: Defining $S_p = a^2 \cdot n\overset{(p)}{\overset{|}{\scriptstyle{+}}} = a^2 \cdot \frac{1}{(p+1)!} \prod_{i=0}^p (n+i)$ (line 305) and doubling the side length at order $p - 1$, the source writes
   $$S_{p-1} = 4a^2 \cdot n\overset{(p-1)}{\overset{|}{\scriptstyle{+}}} = 4a^2 \cdot \frac{1}{(1)!} \prod_{i=0}^{p-1} (n+i)$$
   (line 309) and deduces for $p > 0$ that
@@ -36,7 +38,7 @@ The notes below record one statement refutation and two typographical/algebraic 
 
 ### 3. Section II.A, Equation `(16)` (Line 217): Product Upper Index in Inductive Hypothesis
 
-- **Source location**: `Termirial_v4.tex` (`arXiv:2005.00348v1`), Section II.A (*The $p^{\text{th}}$ termirial*), Equation `(16)` (line 217).
+- **Source location**: `Termirial_v4.tex` (`arXiv:2005.00348v6`), Section II.A (*The $p^{\text{th}}$ termirial*), Equation `(16)` (line 217).
 - **Printed statement**: In the inductive proof of Equation `(13)` (line 202), the inductive hypothesis $P(n)$ in Equation `(16)` is printed with upper product index $p$ on the left-hand side:
   $$\sum_{k=1}^n \frac{1}{p!} \prod_{i=0}^p (k+i) = \frac{1}{(p+1)!} \prod_{i=0}^p (n+i).$$
 - **Note**: The upper limit of the product inside the sum is printed as $p$ rather than $p - 1$; the base-case and inductive-step lines immediately below (lines 221 and 226) use the intended upper limit $p - 1$. For $n = 1$ and $p = 1$, the printed left-hand side evaluates to $\frac{1}{1!}(1)(2) = 2$ while the right-hand side evaluates to $\frac{1}{2!}(1)(2) = 1$. (For reference on compiled numbering, the unlabeled second line of the base-case display on line 222 compiles as Equation `(17)`, so the inductive conclusion on line 229 compiles as Equation `(18)` and Newton's binomial theorem on line 250 compiles as Equation `(19)`.)
@@ -49,14 +51,14 @@ The notes below record one statement refutation and two typographical/algebraic 
 - **Title**: *A new mathematical symbol : the termirial*
 - **Author(s)**: Claude-Alexandre Simonetti
 - **Copyright**: Copyright © 2020 Claude-Alexandre Simonetti (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2005.00348 (`arXiv:2005.00348v1`); DOI: https://doi.org/10.13140/RG.2.2.11756.31363; arXiv math.GM (2020)
+- **Source**: https://arxiv.org/abs/2005.00348 (`arXiv:2005.00348v6`); DOI: https://doi.org/10.13140/RG.2.2.11756.31363; arXiv math.GM (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope & Summary
 
-All compiled mathematical definitions, algebraic and binomial identities, inductive proofs, nested-loop combinatorial and asymptotic complexity bounds, and grey-square surface-area ratio limits in `Termirial_v4.tex` (`arXiv:2005.00348v1`) are formalized in `namespace Papers.arxiv_2005_00348` on canonical `Mathlib` types (`ℕ`, `ℤ`, `ℚ`, `ℝ`, `Nat.choose`, `Nat.factorial`, `Nat.ascFactorial`, `Nat.multichoose`, `Finset.Icc`, `Asymptotics.IsTheta`, `Filter.Tendsto`, `Real.logb`, `dimH`).
+All compiled mathematical definitions, algebraic and binomial identities, inductive proofs, nested-loop combinatorial and asymptotic complexity bounds, and grey-square surface-area ratio limits in `Termirial_v4.tex` (`arXiv:2005.00348v6`) are formalized in `namespace Papers.arxiv_2005_00348` on canonical `Mathlib` types (`ℕ`, `ℤ`, `ℚ`, `ℝ`, `Nat.choose`, `Nat.factorial`, `Nat.ascFactorial`, `Nat.multichoose`, `Finset.Icc`, `Asymptotics.IsTheta`, `Filter.Tendsto`, `Real.logb`, `dimH`).
 
 One closing statement discrepancy in Section III.B—the limiting Hausdorff dimension $D = 2$ deduced from $2^D = 4$ (lines 302 and 319), which instead converges to $0$—is formally refuted in Lean 4, and two minor algebraic/typographical discrepancies—the inverted fraction in the finite-order surface-area ratio $S_{p-1}/S_p$ in Section III.B (lines 309 and 313, whose $p \to \infty$ limit remains $4$) and the product upper-index typo in Equation `(16)` in Section II.A (line 217)—are documented with compiling counterexamples and amended statements in `## Formalization Notes`.
 

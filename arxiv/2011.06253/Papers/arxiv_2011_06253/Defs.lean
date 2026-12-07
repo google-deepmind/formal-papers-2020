@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: A. N. Trahtman, "Precise estimation on the
-   order of local testability of deterministic finite automaton", arXiv:2011.06253,
+   order of local testability of deterministic finite automaton", arXiv:2011.06253v1,
    https://arxiv.org/abs/2011.06253. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Data.List.TakeDrop
 
 This module defines the automata-theoretic and graph-theoretic objects from Section 2 of
 A. N. Trahtman, *"Precise estimation on the order of local testability of deterministic finite
-automaton"* (`arXiv:2011.06253`, LNCS 1436, 1998):
+automaton"* (`arXiv:2011.06253v1`, LNCS 1436, 1998):
 
 * Partial and complete deterministic finite automata (`PartialDFA`), their completion to Mathlib's
   `DFA` (`PartialDFA.toDFA`), reducedness (`PartialDFA.IsReduced`), and their transition semigroup
@@ -725,12 +725,10 @@ def nil (v : TwoTupleNode A) : TwoTuplePath A where
     exact ⟨v.fst, v.snd, rfl, rfl, v.reaches⟩
 
 @[simp]
-theorem nil_start (v : TwoTupleNode A) : (nil v).start = v := by
-  rfl
+theorem nil_start (v : TwoTupleNode A) : (nil v).start = v := by rfl
 
 @[simp]
-theorem nil_length (v : TwoTupleNode A) : (nil v).length = 0 := by
-  rfl
+theorem nil_length (v : TwoTupleNode A) : (nil v).length = 0 := by rfl
 
 /-- Concatenate two paths when the finish of the first equals the start of the second. -/
 def append (Φ Ψ : TwoTuplePath A) (h : Φ.finish = Ψ.start) : TwoTuplePath A where
@@ -906,8 +904,9 @@ theorem IsSCCRestrictedPath.take {Φ : TwoTuplePath A} (h : Φ.IsSCCRestrictedPa
   exact h i _
 
 /-- A path `Φ` on `ΓΓ` is *`SCC`-semirestricted* (with the sharp reachability condition used in
-the proofs of Lemmas 3.5, 3.6, and 4.1) if there exists `σ : α` such that `p_k σ ⋡ q_k σ`
-(i.e. `q_k σ` is not reachable from `p_k σ`) and `q_k σ ⪰ q₁` in `Γ`. -/
+the proofs of compiled Lemmas 3.6, 3.7 (source labels `3.5`, `3.6`), and 4.1) if there exists
+`σ : α` such that `p_k σ ⋡ q_k σ` (i.e. `q_k σ` is not reachable from `p_k σ`) and
+`q_k σ ⪰ q₁` in `Γ`. -/
 def IsSCCSemirestrictedPath (Φ : TwoTuplePath A) : Prop :=
   ∃ σ : α,
     ¬ A.OptReaches (A.step Φ.finish.fst σ) (A.step Φ.finish.snd σ) ∧

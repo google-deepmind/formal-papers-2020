@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Dirk Hennig, "Localised time-periodic
    solutions of discrete nonlinear Klein-Gordon systems with convex on-site potentials",
-   arXiv:2011.09738 (v1), https://arxiv.org/abs/2011.09738v1. Original paper copyright (c) 2020
+   arXiv:2011.09738 (v2), https://arxiv.org/abs/2011.09738v2. Original paper copyright (c) 2020
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -15,12 +15,12 @@ import Mathlib.Analysis.Fourier.AddCircle
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-!
-# Counterexamples to Overbroad Claims in arXiv:2011.09738v1
+# Counterexamples to Overbroad Claims in arXiv:2011.09738v2
 
 This module formalizes three rigorous counterexamples on genuine carriers under standard Lean
 axioms (`propext`, `Classical.choice`, `Quot.sound`), refuting overbroad assertions in Dirk
 Hennig, *Localised time-periodic solutions of discrete nonlinear Klein-Gordon systems with convex
-on-site potentials* (`arXiv:2011.09738v1`):
+on-site potentials* (`arXiv:2011.09738v2`):
 
 1. **Linear (harmonic) potential rigidity (`counterexample_harmonic_potential`)**: For
    `V(x) = (1 / 2) * x ^ 2` (`harmonicPotential`, which satisfies Condition **A**), whenever

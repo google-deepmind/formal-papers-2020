@@ -1,5 +1,7 @@
 # Cryptography from Information Loss
 
+> This formalization is of the published version of the paper (DOI `10.4230/LIPIcs.ITCS.2020.81`) — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then, e.g. in a subsequent revision or extended publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of *Cryptography from information loss* (Marshall Ball, Elette Boyle, Akshay Degwekar, Apoorvaa Deshpande, Alon Rosen, Vinod Vaikuntanathan, and Prashant Nalini Vasudevan, LIPIcs ITCS 2020, DOI `10.4230/LIPIcs.ITCS.2020.81`).
 
 All definitions, intermediate lemmas, main theorems, corollaries, propositions, and non-degenerate joint-hypothesis witnesses are formalized under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`, zero `admit`, zero `native_decide`, and zero megatheorem axioms. All public declarations live inside `namespace Papers.lipics_itcs_2020_81` and are re-exported through `Papers/lipics_itcs_2020_81.lean`.

@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Baruch Meerson, Pavel Sasorov, "Persistent
-   fluctuations of the swarm size of Brownian bees", arXiv:2012.12096 (v1),
-   https://arxiv.org/abs/2012.12096v1, DOI: https://doi.org/10.1103/PhysRevE.103.032140. Original
+   fluctuations of the swarm size of Brownian bees", arXiv:2012.12096 (v3),
+   https://arxiv.org/abs/2012.12096v3, DOI: https://doi.org/10.1103/PhysRevE.103.032140. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -12,11 +12,11 @@ module
 -/
 
 public import Papers.arxiv_2012_12096.Defs
-public import Mathlib.Analysis.Calculus.Deriv.Shift
-public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.Topology.UniformSpace.UniformConvergence
-public import TauCeti.Analysis.SpecialFunctions.Hyperbolic
+import Mathlib.Analysis.Calculus.Deriv.Shift
+import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import TauCeti.Analysis.SpecialFunctions.Hyperbolic
 import Mathlib.Analysis.Convex.Function
 
 /-!
@@ -57,12 +57,12 @@ invariance of the non-symmetric one-dimensional swarm problem.
 ## Source correspondence
 
 * `BrownianBees_revision_3.tex`, Sec. II,
-  Eqs. (`\ref{conslawlambda}`)--(`\ref{V}`).
+  Eqs. (38)--(40).
 * `BrownianBees_revision_3.tex`, Sec. III.C,
-  Eqs. (`\ref{bound}`)--(`\ref{qsimple}`).
+  Eqs. (69)--(77).
 * `BrownianBees_revision_3.tex`, Sec. IV,
-  Eqs. (`\ref{Econstlambda}`)--(`\ref{firstorderode}`).
-* `BrownianBees_revision_3.tex`, Sec. V, Fig. (`\ref{1dfull}`),
+  Eqs. (39), (78).
+* `BrownianBees_revision_3.tex`, Sec. V, Fig. 5,
   non-symmetric 1D swarm and non-convexity.
 -/
 
@@ -865,6 +865,10 @@ boundary conditions $Q(x_2) = P(x_2) = 0$ at the right wall and zero-density / s
 boundary conditions $Q(x_1) = 0$, $P(x_1) = -1$ at the left wall (Sec. `summary`). -/
 def IsNonSymmetricOneDimColeHopfSolution (Q P : ℝ → ℝ) (lam x₁ x₂ : ℝ) : Prop :=
   x₁ < x₂ ∧
+  ContDiffOn ℝ 2 Q (Set.Ioo x₁ x₂) ∧
+  ContDiffOn ℝ 2 P (Set.Ioo x₁ x₂) ∧
+  ContinuousOn Q (Set.Icc x₁ x₂) ∧
+  ContinuousOn P (Set.Icc x₁ x₂) ∧
   (∀ x ∈ Set.Ioo x₁ x₂, deriv (deriv Q) x + (2 * P x + 1 + lam) * Q x = 0) ∧
   (∀ x ∈ Set.Ioo x₁ x₂, deriv (deriv P) x + (P x + 1) * (P x + lam) = 0) ∧
   Q x₂ = 0 ∧ P x₂ = 0 ∧
@@ -874,6 +878,10 @@ def IsNonSymmetricOneDimColeHopfSolution (Q P : ℝ → ℝ) (lam x₁ x₂ : �
 theorem isNonSymmetricOneDimColeHopfSolution_def (Q P : ℝ → ℝ) (lam x₁ x₂ : ℝ) :
     IsNonSymmetricOneDimColeHopfSolution Q P lam x₁ x₂ ↔
       x₁ < x₂ ∧
+      ContDiffOn ℝ 2 Q (Set.Ioo x₁ x₂) ∧
+      ContDiffOn ℝ 2 P (Set.Ioo x₁ x₂) ∧
+      ContinuousOn Q (Set.Icc x₁ x₂) ∧
+      ContinuousOn P (Set.Icc x₁ x₂) ∧
       (∀ x ∈ Set.Ioo x₁ x₂, deriv (deriv Q) x + (2 * P x + 1 + lam) * Q x = 0) ∧
       (∀ x ∈ Set.Ioo x₁ x₂, deriv (deriv P) x + (P x + 1) * (P x + lam) = 0) ∧
       Q x₂ = 0 ∧ P x₂ = 0 ∧
@@ -888,6 +896,8 @@ theorem isNonSymmetricOneDimColeHopfSolution_shift_iff
     IsNonSymmetricOneDimColeHopfSolution (fun x ↦ Q (x - a)) (fun x ↦ P (x - a))
         lam (-ell₁ + a) (ell₂ + a) ↔
       IsNonSymmetricOneDimColeHopfSolution Q P lam (-ell₁) ell₂ := by
+  have hsub_cd : ContDiff ℝ 2 (fun x : ℝ ↦ x - a) := contDiff_id.sub contDiff_const
+  have hadd_cd : ContDiff ℝ 2 (fun x : ℝ ↦ x + a) := contDiff_id.add contDiff_const
   have hd2Q : deriv (deriv (fun x ↦ Q (x - a))) = fun x ↦ deriv (deriv Q) (x - a) := by
     have hd1 : deriv (fun x ↦ Q (x - a)) = fun x ↦ deriv Q (x - a) :=
       funext (deriv_comp_sub_const Q a)
@@ -902,15 +912,32 @@ theorem isNonSymmetricOneDimColeHopfSolution_shift_iff
     simpa [add_sub_cancel_right] using
       (intervalIntegral.integral_comp_sub_right (fun x ↦ Q x * (P x + 1)) a
         (a := -ell₁ + a) (b := ell₂ + a))
+  have hIoo_sub : Set.MapsTo (fun x : ℝ ↦ x - a) (Set.Ioo (-ell₁ + a) (ell₂ + a))
+      (Set.Ioo (-ell₁) ell₂) := fun x hx ↦ ⟨by linarith [hx.1], by linarith [hx.2]⟩
+  have hIoo_add : Set.MapsTo (fun x : ℝ ↦ x + a) (Set.Ioo (-ell₁) ell₂)
+      (Set.Ioo (-ell₁ + a) (ell₂ + a)) := fun x hx ↦ ⟨by linarith [hx.1], by linarith [hx.2]⟩
+  have hIcc_sub : Set.MapsTo (fun x : ℝ ↦ x - a) (Set.Icc (-ell₁ + a) (ell₂ + a))
+      (Set.Icc (-ell₁) ell₂) := fun x hx ↦ ⟨by linarith [hx.1], by linarith [hx.2]⟩
+  have hIcc_add : Set.MapsTo (fun x : ℝ ↦ x + a) (Set.Icc (-ell₁) ell₂)
+      (Set.Icc (-ell₁ + a) (ell₂ + a)) := fun x hx ↦ ⟨by linarith [hx.1], by linarith [hx.2]⟩
   simp only [isNonSymmetricOneDimColeHopfSolution_def, hd2Q, hd2P, hint, add_sub_cancel_right]
-  refine ⟨fun h ↦ ⟨by linarith [h.1], fun x hx ↦ ?_, fun x hx ↦ ?_, h.2.2.2⟩,
-    fun h ↦ ⟨by linarith [h.1], fun x hx ↦ ?_, fun x hx ↦ ?_, h.2.2.2⟩⟩
-  · simpa [add_sub_cancel_right] using
-      h.2.1 (x + a) ⟨by linarith [hx.1], by linarith [hx.2]⟩
-  · simpa [add_sub_cancel_right] using
-      h.2.2.1 (x + a) ⟨by linarith [hx.1], by linarith [hx.2]⟩
-  · exact h.2.1 (x - a) ⟨by linarith [hx.1], by linarith [hx.2]⟩
-  · exact h.2.2.1 (x - a) ⟨by linarith [hx.1], by linarith [hx.2]⟩
+  refine ⟨fun ⟨hlt, hQ_cd, hP_cd, hQ_c, hP_c, heqQ, heqP, hrest⟩ ↦
+      ⟨by linarith, ?_, ?_, ?_, ?_, fun x hx ↦ ?_, fun x hx ↦ ?_, hrest⟩,
+    fun ⟨hlt, hQ_cd, hP_cd, hQ_c, hP_c, heqQ, heqP, hrest⟩ ↦
+      ⟨by linarith, hQ_cd.comp hsub_cd.contDiffOn hIoo_sub, hP_cd.comp hsub_cd.contDiffOn hIoo_sub,
+        hQ_c.comp hsub_cd.continuous.continuousOn hIcc_sub,
+        hP_c.comp hsub_cd.continuous.continuousOn hIcc_sub,
+        fun x hx ↦ heqQ (x - a) (hIoo_sub hx), fun x hx ↦ heqP (x - a) (hIoo_sub hx), hrest⟩⟩
+  · simpa [Function.comp_def, add_sub_cancel_right] using
+      hQ_cd.comp hadd_cd.contDiffOn hIoo_add
+  · simpa [Function.comp_def, add_sub_cancel_right] using
+      hP_cd.comp hadd_cd.contDiffOn hIoo_add
+  · simpa [Function.comp_def, add_sub_cancel_right] using
+      hQ_c.comp hadd_cd.continuous.continuousOn hIcc_add
+  · simpa [Function.comp_def, add_sub_cancel_right] using
+      hP_c.comp hadd_cd.continuous.continuousOn hIcc_add
+  · simpa [add_sub_cancel_right] using heqQ (x + a) (hIoo_add hx)
+  · simpa [add_sub_cancel_right] using heqP (x + a) (hIoo_add hx)
 
 /-- Because of translation invariance, solvability of the non-symmetric 1D swarm problem at a
 given Lagrange multiplier $\lambda$ depends only on the total interval length $\ell_1 + \ell_2$
@@ -931,7 +958,7 @@ theorem nonSymmetricOneDim_exists_iff_of_sum_eq
 
 /-- Non-convexity of any rate function $R(\ell)$ on $[\ell_0, \infty)$ that vanishes at $\ell_0$,
 takes a strictly positive value at some $\ell_a > \ell_0$, and approaches the finite large-$\ell$
-asymptote $1/3$ as $\ell \to \infty$ (Sec. `summary`, Fig. `\ref{1dfull}`). -/
+asymptote $1/3$ as $\ell \to \infty$ (Sec. V, Fig. 5). -/
 theorem not_convexOn_rate_of_tendsto_one_third {R : ℝ → ℝ} {ℓ₀ ℓ_a : ℝ}
     (hR₀ : R ℓ₀ = 0) (hℓ_a : ℓ₀ < ℓ_a) (hRa : 0 < R ℓ_a)
     (htend : Tendsto R atTop (nhds (1 / 3 : ℝ))) :

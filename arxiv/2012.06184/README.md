@@ -1,5 +1,7 @@
 # Pseudo-Hyperbolic Distance and $n$-Best Rational Approximation in $\mathbb{H}^2$ Space (`arXiv:2012.06184v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete, `sorry`-free formalization in Lean 4 (`v4.36.0`, `module` system) under standard Lean axioms of:
 
 > Yan-Bo Wang and Tao Qian, *Pseudo-hyperbolic distance and $n$-best rational approximation in
@@ -90,12 +92,12 @@ faithful formalizations.
      $\|z^2 - p/q\|_2^2 = \|z - P_{\{1/2\}}(z)\|_2^2 = 1 - \frac{3}{16} = \frac{13}{16} < \frac{23}{27}$.
 3. **Compiling Lean witness**:
    `Papers.arxiv_2012_06184.erratum_literal_minus_c0_not_best_rational` in
-   `Papers/arxiv-2012.06184/BestApproximation.lean`.
+   `Papers/arxiv_2012_06184/BestApproximation.lean`.
 4. **Sharp amended theorems**:
    `Papers.arxiv_2012_06184.backwardShift`,
    `Papers.arxiv_2012_06184.norm_sq_sub_smul_hardyBasis_zero_add_hardyShift`,
    `Papers.arxiv_2012_06184.exists_mem_takenakaMalmquistSpan_eq_sub_hardyShift_of_isAdmissibleRationalPair`, and
-   `Papers.arxiv_2012_06184.exists_bestRationalApprox` in `Papers/arxiv-2012.06184/BestApproximation.lean`.
+   `Papers.arxiv_2012_06184.exists_bestRationalApprox` in `Papers/arxiv_2012_06184/BestApproximation.lean`.
 
 ---
 
@@ -112,11 +114,11 @@ faithful formalizations.
    $\mathbf{a} = (0)$, $\|P_0 f\| = 2 \ne 4 = \|P_0 f\|^2 = |\langle E_{(0),0}, f \rangle|^2$.
 3. **Compiling Lean witness**:
    `Papers.arxiv_2012_06184.erratum_projection_norm_missing_square` in
-   `Papers/arxiv-2012.06184/BestApproximation.lean`.
+   `Papers/arxiv_2012_06184/BestApproximation.lean`.
 4. **Sharp amended theorems**:
    `Papers.arxiv_2012_06184.norm_sq_starProjection_takenakaMalmquistSpan`,
-   `Papers.arxiv_2012_06184.isBestBlaschkeApprox_iff_sum_norm_sq` (`Papers/arxiv-2012.06184/Defs.lean`), and
-   `Papers.arxiv_2012.06184.exists_bestBlaschkeApprox` (`Papers/arxiv-2012.06184/BestApproximation.lean`).
+   `Papers.arxiv_2012_06184.isBestBlaschkeApprox_iff_sum_norm_sq` (`Papers/arxiv_2012_06184/Defs.lean`), and
+   `Papers.arxiv_2012.06184.exists_bestBlaschkeApprox` (`Papers/arxiv_2012_06184/BestApproximation.lean`).
 
 ---
 
@@ -132,8 +134,8 @@ faithful formalizations.
    $(1 - e^{2\pi i t})^{-1} \notin L^2(\mathbb{T})$, because $\|k_r\|_2^2 = (1 - r^2)^{-1} \le 2 \|(1 - e^{2\pi i t})^{-1}\|_{L^2(\mathbb{T})}^2$
    would otherwise be uniformly bounded as $r \to 1^-$.
 3. **Compiling Lean witnesses**:
-   - `Papers.arxiv_2012_06184.boundary_pole_not_memLp_two` (`Papers/arxiv-2012.06184/BestApproximation.lean`).
-   - `Papers.arxiv_2012_06184.not_isAdmissibleRationalPair_boundary_root` (`Papers/arxiv-2012.06184/Defs.lean`).
+   - `Papers.arxiv_2012_06184.boundary_pole_not_memLp_two` (`Papers/arxiv_2012_06184/BestApproximation.lean`).
+   - `Papers.arxiv_2012_06184.not_isAdmissibleRationalPair_boundary_root` (`Papers/arxiv_2012_06184/Defs.lean`).
 4. **Faithful Lean specification**:
    `Papers.arxiv_2012_06184.IsAdmissibleRationalPair` enforces `∀ z : ℂ, q.IsRoot z → 1 < ‖z‖` (`Defs.lean`), giving
    well-defined embeddings `Papers.arxiv_2012_06184.rationalHardy` into `TauCeti.HardySpace`.

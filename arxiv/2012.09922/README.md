@@ -1,5 +1,7 @@
 # Individually Conditional Individual Mutual Information Bound on Generalization Error
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 * **Authors**: Ruida Zhou, Chao Tian, and Tie Liu
 * **Title**: *Individually Conditional Individual Mutual Information Bound on Generalization Error*
 * **Source**: `arXiv:2012.09922v2` (`main.tex`, conference-format e-print; subsequently published in *IEEE Transactions on Information Theory*, vol. 68, no. 5, pp. 3304–3316, May 2022, DOI: [10.1109/tit.2022.3144615](https://doi.org/10.1109/tit.2022.3144615))

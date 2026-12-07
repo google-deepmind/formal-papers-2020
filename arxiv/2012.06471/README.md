@@ -1,5 +1,7 @@
 # Formalization of `arxiv-2012.06471`: *Approximate Completely Positive Semidefinite Factorizations and Their Ranks*
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 Paper: Paria Abbasi, Andreas Klingler, and Tim Netzer, *Approximate Completely Positive Semidefinite

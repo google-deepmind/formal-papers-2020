@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2011.12600"
     source_category: "arxiv"
     arxiv: "2011.12600"
+    arxiv_version: "v6"
     submitted_date: "2021-09-07"
     doi: "10.46298/lmcs-17(3:23)2021"
     venue: "Logical Methods in Computer Science (Rank #139)"

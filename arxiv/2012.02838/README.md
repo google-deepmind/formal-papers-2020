@@ -1,5 +1,7 @@
 # MinMax Mean-Field Team Approach for a Leader-Follower Network: A Saddle-Point Strategy (`arXiv:2012.02838`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 Equation numbers below follow the compiled PDF of `final_conf.tex` (`arXiv:2012.02838v1`) under `\mathtoolsset{showonlyrefs,showmanualtags}`: Equations (1)–(2) are the leader/follower dynamics (lines 120, 124), Equation (3) is the cost function (line 154), Equation (4) is the decoupled dynamics (line 223), Equation (5) is the backward Riccati recursion (line 232), Equations (6)–(7) are the optimal MFS strategies (lines 248, 252), Equation (8) is the approximate IMFS strategy (line 290), Equations (12)–(13) are the intermediate control laws in Appendix A (lines 587, 593), and Equations (14)–(15) are the worst-case disturbances in Appendix A (lines 636, 640).

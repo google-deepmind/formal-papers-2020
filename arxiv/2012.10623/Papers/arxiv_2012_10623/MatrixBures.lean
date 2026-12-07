@@ -22,7 +22,7 @@ import TauCeti.Analysis.Matrix.Eigenvalues.Basic
 
 This module develops the matrix analysis of `buresInnerMatrix`, `symCrossCovOpt`, `crossCovOpt`,
 and `jointCovOpt` for Qijun Tong and Kei Kobayashi, *Entropy-regularized optimal transport on
-multivariate normal and $q$-normal distributions* (`arXiv:2012.10623v1`), under standard Lean
+multivariate normal and $q$-normal distributions* (`arXiv:2012.10623v2`), under standard Lean
 axioms.
 
 ## Main declarations

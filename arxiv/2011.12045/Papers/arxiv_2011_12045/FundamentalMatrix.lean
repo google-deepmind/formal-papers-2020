@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ranadip Gangopadhyay, Anjali Shriwastawa,
    Bankteshwar Tiwari, "On equivalence of two non-Riemannian curvatures in warped product
-   Finsler metrics", arXiv:2011.12045, https://arxiv.org/abs/2011.12045. Original paper
+   Finsler metrics", arXiv:2011.12045v1, https://arxiv.org/abs/2011.12045. Original paper
    copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,10 +23,10 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 /-!
 # Fundamental Metric Tensor, Determinant, and Warped Vertical Hessians
 
-Vertical first and second derivatives of general warped functions `ᾱ f(s)` (`\eqref{eqn18.4}`,
-`\eqref{eqn18.0}`), exact block entries of the fundamental metric tensor `g_{ij}` of
+Vertical first and second derivatives of general warped functions `ᾱ f(s)` (Eq. (28),
+Eq. (29)), exact block entries of the fundamental metric tensor `g_{ij}` of
 `F = ᾱ √(w(r, s))` (Section 2, lines 86–94), and its determinant in both `w`-form and `φ`-form
-(`\eqref{eqn18.5}`).
+(Eq. (3)).
 
 ## Main declarations
 
@@ -43,13 +43,13 @@ Vertical first and second derivatives of general warped functions `ᾱ f(s)` (`
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:2011.12045`):
+- `main.tex` (`arXiv:2011.12045v1`):
   - Section 2 fundamental tensor matrix (lines 86–94):
     `fundamentalMatrix_warpedFinslerOfW_zero_zero`, `fundamentalMatrix_warpedFinslerOfW_zero_succ`,
     `fundamentalMatrix_warpedFinslerOfW_succ_zero`, `fundamentalMatrix_warpedFinslerOfW_succ_succ`.
-  - Section 2 determinant formula and `\eqref{eqn18.5}` (lines 95–99):
+  - Section 2 determinant formula and Eq. (3) (lines 95–99):
     `det_fundamentalMatrix_warpedFinslerOfW`, `det_fundamentalMatrix_warpedFinslerOfPhi`.
-  - Section 3 vertical derivatives `\eqref{eqn18.4}`–`\eqref{eqn18.0}` (lines 237–256):
+  - Section 3 vertical derivatives Eq. (28)–(29) (lines 237–256):
     `fderiv_baseAlpha_mul_comp_warpedRatio`, `fderiv2_baseAlpha_mul_comp_warpedRatio_*`.
 
 ## Formalization notes
@@ -57,11 +57,11 @@ Vertical first and second derivatives of general warped functions `ᾱ f(s)` (`
 - In Section 2, line 95 of `main.tex`, `det(g_{ij})` in terms of `w` is printed with prefactor
   `2^{-(n-1)}`; in dimension `n = m + 1`, each entry of the `n × n` matrix `g_{ij}` carries a
   factor `1 / 2`, so the exact determinant is `2^{-n} χ^{n-2} Λ det(Ā)` (which matches
-  `\eqref{eqn18.5}`, `det(g_{ij}) = φ^{n+1} φ_{ss} (φ - s φ_s)^{n-2} det(Ā)`).
+  Eq. (3), `det(g_{ij}) = φ^{n+1} φ_{ss} (φ - s φ_s)^{n-2} det(Ā)`).
   See `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set Matrix FinslerGeometry
 open scoped Topology ContDiff RealInnerProductSpace Matrix.Norms.Operator
@@ -225,7 +225,7 @@ theorem fderiv2_baseAlpha_mul_comp_warpedRatio_zero_zero
       fss (warpedRatio Abar x y) / baseAlpha Abar (tailVec x) (tailVec y) := by
   have hα_pos : 0 < baseAlpha Abar (tailVec x) (tailVec y) := riemannianNorm_pos hA hy
   rw [fderiv2_baseAlpha_mul_comp_warpedRatio hA hy hfs hfss,
-    fderiv2_baseAlpha_single_zero hA hy, fderiv_baseAlpha_single_zero,
+    fderiv2_baseAlpha_single_zero hA hy, fderiv_baseAlpha_single_zero hA hy,
     fderiv_warpedRatio_single_zero hA hy, fderiv2_warpedRatio_single_zero_zero hA hy]
   field_simp [hα_pos.ne']; ring
 
@@ -243,7 +243,7 @@ theorem fderiv2_baseAlpha_mul_comp_warpedRatio_zero_succ
         (baseAlpha Abar (tailVec x) (tailVec y)) ^ 2 := by
   have hα_pos : 0 < baseAlpha Abar (tailVec x) (tailVec y) := riemannianNorm_pos hA hy
   rw [fderiv2_baseAlpha_mul_comp_warpedRatio hA hy hfs hfss,
-    fderiv2_baseAlpha_single_zero hA hy, fderiv_baseAlpha_single_zero,
+    fderiv2_baseAlpha_single_zero hA hy, fderiv_baseAlpha_single_zero hA hy,
     fderiv_baseAlpha_single_succ hA hy j, fderiv_warpedRatio_single_zero hA hy,
     fderiv_warpedRatio_single_succ hA hy j, fderiv2_warpedRatio_single_zero_succ hA hy j]
   field_simp [hα_pos.ne']; ring
@@ -271,7 +271,7 @@ theorem fderiv2_baseAlpha_mul_comp_warpedRatio_succ_zero
     (hα_cd.isSymmSndFDerivAt (n := 2) (by simp)).eq _ _
   have hα_pos : 0 < baseAlpha Abar (tailVec x) (tailVec y) := riemannianNorm_pos hA hy
   rw [fderiv2_baseAlpha_mul_comp_warpedRatio hA hy hfs hfss, hsymm_α,
-    fderiv2_baseAlpha_single_zero hA hy, fderiv_baseAlpha_single_zero,
+    fderiv2_baseAlpha_single_zero hA hy, fderiv_baseAlpha_single_zero hA hy,
     fderiv_baseAlpha_single_succ hA hy j, fderiv_warpedRatio_single_zero hA hy,
     fderiv_warpedRatio_single_succ hA hy j, fderiv2_warpedRatio_symm hA hy,
     fderiv2_warpedRatio_single_zero_succ hA hy j]
@@ -561,7 +561,7 @@ theorem fundamentalMatrix_warpedFinslerOfW_succ_succ
 
 end FundamentalTensorWarped
 
-/-! ### 3. Determinant of the Fundamental Metric Tensor (`\eqref{eqn18.5}`) -/
+/-! ### 3. Determinant of the Fundamental Metric Tensor (Eq. (3)) -/
 
 section FundamentalDet
 
@@ -798,7 +798,7 @@ theorem det_fundamentalMatrix_warpedFinslerOfW
   simp [warpedLambda_def]
   ring
 
-/-- Determinant of the fundamental metric tensor in `φ`-form (`\eqref{eqn18.5}`):
+/-- Determinant of the fundamental metric tensor in `φ`-form (Eq. (3)):
 `det(g_{ij}) = φ^{m + 2} φ_{ss} (φ - s φ_s)^{m - 1} det(Ā)` (`n = m + 1`). -/
 theorem det_fundamentalMatrix_warpedFinslerOfPhi
     {Abar : EuclideanSpace ℝ (Fin m) → Matrix (Fin m) (Fin m) ℝ}

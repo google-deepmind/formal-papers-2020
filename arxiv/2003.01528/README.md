@@ -1,5 +1,7 @@
 # Solving the Octic by Iteration in Six Dimensions (`arXiv:2003.01528v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Scott Crass, *Solving the octic by iteration in six dimensions* (`arXiv:2003.01528v1`, *Dynamical Systems: An International Journal*, Vol. 17, No. 2, June 2002). All declarations reside in `namespace Papers.arxiv_2003_01528` and are verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution

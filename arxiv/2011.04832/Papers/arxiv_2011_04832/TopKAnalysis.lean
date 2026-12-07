@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Govinda M. Kamath, Tavor Z. Baharav, Ilan
    Shomorony, "Adaptive Learning of Rank-One Models for Efficient Pairwise Sequence Alignment",
-   arXiv:2011.04832 (v1), https://arxiv.org/abs/2011.04832. Original paper copyright (c) 2020
+   arXiv:2011.04832 (v2), https://arxiv.org/abs/2011.04832. Original paper copyright (c) 2020
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -20,7 +20,7 @@ import Mathlib.Analysis.Matrix.MeasurableSpace
 import Mathlib.Probability.Independence.Basic
 
 /-!
-# Top-k Complexity Bounds, Discrepancy Counterexamples, and Non-Vacuity (`arXiv:2011.04832v1`)
+# Top-k Complexity Bounds, Discrepancy Counterexamples, and Non-Vacuity (`arXiv:2011.04832v2`)
 
 Formalization of `H₂` upper and lower bounds, the `n^{-1/4}` separation example, compiled-source
 statement-discrepancy counterexamples from `adaptivity.tex` and `app_spectral.tex`

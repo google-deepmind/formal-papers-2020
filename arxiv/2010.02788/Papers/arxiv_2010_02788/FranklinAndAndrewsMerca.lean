@@ -4,7 +4,7 @@ module
 Daniel Herden, Mark R. Sepanski, Jonathan Stanfill, Cordell C. Hammon, Joel Henningsen,
 Henry Ickes, Jorge Marchena Menendez, Taylor Poe, Indalecio Ruiz, and Edward L. Smith,
 "Counting the parts divisible by k in all the partitions of n whose parts have multiplicity less
-than k", arXiv:2010.02788 (v1), https://arxiv.org/abs/2010.02788v1. Original paper copyright (c)
+than k", arXiv:2010.02788 (v2), https://arxiv.org/abs/2010.02788v2. Original paper copyright (c)
 2020 the authors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -19,8 +19,8 @@ import Papers.arxiv_2010_02788.MainTheorem
 /-!
 # Franklin's Partition Theorem and Andrews–Merca Correlations
 
-This module formalizes Franklin's partition theorem (`arXiv:2010.02788v1`, Section 1) and the
-correlations to the sequences of Andrews and Merca (`arXiv:2010.02788v1`, Section 4):
+This module formalizes Franklin's partition theorem (`arXiv:2010.02788v2`, Section 1) and the
+correlations to the sequences of Andrews and Merca (`arXiv:2010.02788v2`, Section 4):
 
 1. **Franklin's theorem (`Papers.arxiv_2010_02788.franklin_theorem`)**: for all $n, j \in
    \mathbb{N}$, the number of partitions of $n$ with exactly $j$ distinct even parts
@@ -64,7 +64,7 @@ correlations to the sequences of Andrews and Merca (`arXiv:2010.02788v1`, Sectio
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2010.02788v1`):
+Corresponds to `main.tex` (`arXiv:2010.02788v2`):
 * Section 1 (Theorem ): `evenBaseCount`, `repeatedBaseCount`, `franklin_theorem`,
   `euler_partition_identity_of_franklin`.
 * Section 3.2 (Remark 3.5): `card_evenBaseCount_one_eq_card_repeatedBaseCount_one`.

@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Fabio Bagagiolo, Adriano Festa, Luciano
-   Marzufero, "A hybrid control framework for an optimal visiting problem", arXiv:2012.07705v1,
+   Marzufero, "A hybrid control framework for an optimal visiting problem", arXiv:2012.07705v5,
    https://arxiv.org/abs/2012.07705, DOI: https://doi.org/10.1016/j.ifacol.2021.08.505. Original
    paper copyright (c) 2020 Fabio Bagagiolo, Adriano Festa, Luciano Marzufero, licensed under CC BY
    4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -23,7 +23,7 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 # Piecewise-Constant Chattering Reduction for Trajectory Dynamic Programming
 
 Infrastructure shared by the subsolution and supersolution sufficiency proofs of Lemma 2.2
-(`\label{proput}`, lines 913–931) of Bagagiolo, Festa, and Marzufero (`arXiv:2012.07705v1`):
+(`\label{proput}`, lines 913–931) of Bagagiolo, Festa, and Marzufero (`arXiv:2012.07705v5`):
 1. Compact tubular neighborhood extraction along a trajectory segment inside an open domain
    `\Omega`.
 2. Two-sided `C^1` extension of a constant-control trajectory across `[s, \tau]` onto

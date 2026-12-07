@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Dirk Hennig, "Localised time-periodic
    solutions of discrete nonlinear Klein-Gordon systems with convex on-site potentials",
-   arXiv:2011.09738 (v1), https://arxiv.org/abs/2011.09738v1. Original paper copyright (c) 2020
+   arXiv:2011.09738 (v2), https://arxiv.org/abs/2011.09738v2. Original paper copyright (c) 2020
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -23,7 +23,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 This module formalizes the physical setup, potential assumptions (**A**), discrete nonlinear
 Klein-Gordon lattice equations (`eq:system`, `eq:ref1`), and conserved Hamiltonian energy
 (`eq:Ham`) from Dirk Hennig, *Localised time-periodic solutions of discrete nonlinear
-Klein-Gordon systems with convex on-site potentials* (`arXiv:2011.09738v1`, lines 49–106,
+Klein-Gordon systems with convex on-site potentials* (`arXiv:2011.09738v2`, lines 49–106,
 160–166).
 
 All declarations live strictly inside `namespace Papers.arxiv_2011_09738`.

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Maxwell Cairns, Luke Prendergast, "On ratio
-   measures of population heterogeneity for meta-analyses", arXiv:2009.10332 (v1),
+   measures of population heterogeneity for meta-analyses", arXiv:2009.10332 (v3),
    https://arxiv.org/abs/2009.10332. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Order.ConditionallyCompleteLattice.Basic
 /-!
 # Confidence Intervals for Meta-Analysis Population Heterogeneity Measures
 
-Formalizes Section 4 of Cairns and Prendergast (`arXiv:2009.10332v1`), constructing and analyzing
+Formalizes Section 4 of Cairns and Prendergast (`arXiv:2009.10332v3`), constructing and analyzing
 confidence intervals for $\mathrm{CV}_B = \tau / |\beta|$, $M_1 = \tau / (\tau + |\beta|)$, and
 $M_2 = \tau^2 / (\tau^2 + \beta^2)$.
 

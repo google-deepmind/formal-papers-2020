@@ -24,7 +24,7 @@ Loss functionals (`l2SqLoss`, `hellingerSqLoss`), expected and minimax risks (`l
 `l2MinimaxRisk`, `hellingerEstimatorRisk`, `hellingerMinimaxRisk`), sample-size monotonicity,
 the multivariate sinc kernel density estimator (`sincKernel`, `mvSincKernel`, `sincKDE`), and
 multivariate probabilists' Hermite polynomials (`mvHermite`), following Kim and Guntuboyina
-(*Minimax bounds for estimating multivariate Gaussian location mixtures*, `arXiv:2012.00444v1`).
+(*Minimax bounds for estimating multivariate Gaussian location mixtures*, `arXiv:2012.00444v2`).
 
 ## Main declarations
 
@@ -46,7 +46,7 @@ multivariate probabilists' Hermite polynomials (`mvHermite`), following Kim and 
 
 ## Source correspondence
 
-Corresponds to `main.tex` (`arXiv:2012.00444v1`):
+Corresponds to `main.tex` (`arXiv:2012.00444v2`):
 - Section 1 (`\eqref{l2dist}`, `\eqref{h2dist}`, lines 257–319):
   `l2SqLoss`, `l2EstimatorRisk`, `l2MinimaxRisk`, `hellingerSqLoss`, `hellingerEstimatorRisk`,
   `hellingerMinimaxRisk`.

@@ -1,5 +1,7 @@
 # Spectral Properties of the Non-Backtracking Matrix of a Graph (`arXiv:2011.09385v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Cory Glover and Mark Kempton, *Spectral properties of the non-backtracking matrix of a graph* (`arXiv:2011.09385v1`, `draft.tex`). All definitions, constructions, lemmas, propositions, theorems, corollaries, and non-vacuity witnesses live strictly inside `namespace Papers.arxiv_2011_09385` on canonical `Mathlib`, `TauCeti`, and `PaperLib` graph, matrix, spectral-radius, and eigenspace carriers under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution

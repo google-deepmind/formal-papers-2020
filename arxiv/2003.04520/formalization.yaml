@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/2003.04520"
     source_category: "arxiv"
     arxiv: "2003.04520"
-    arxiv_version: "v2"
+    arxiv_version: "v3"
     submitted_date: "2020-03-09"
     updated_date: "2022-01-18"
     doi: "10.1016/j.laa.2022.01.006"

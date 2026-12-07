@@ -63,39 +63,40 @@ Formalizes the weighted spaces and fractional calculus preliminaries of Kassim a
 
 ## Source correspondence
 
-* `kassim.tex` (Section 2, `\label{sec2}`, lines 213–396):
-  - `\label{def:2.1.4}`: `MemWeightedSpace`, `MemWeightedContinuousHalfLine`,
+* `kassim.tex` (Section 2, lines 213–396):
+  - Definition 2.1: `MemWeightedSpace`, `MemWeightedContinuousHalfLine`,
     `MemWeightedContDiffHalfLine`, `LocallyAbsCont`.
-  - `\label{def:2.2.1}`: `MeasureTheory.riemannLiouvilleIntegral`,
-    `MeasureTheory.RiemannLiouvilleIntegrable`.
-  - `\label{def:2.2.3}`: `MeasureTheory.riemannLiouvilleDeriv`,
-    `MeasureTheory.riemannLiouvilleDerivOrder`.
-  - `\label{def:2.2.4}`: `MeasureTheory.caputoDeriv`, `MeasureTheory.caputoDerivOrder`.
-  - `\label{pro:2.2.1}`: `rlIntegral_sub_rpow_eq`, `caputoDeriv_sub_rpow_eq`,
+  - Definition 2.2: `MeasureTheory.riemannLiouvilleIntegral`,
+    `MeasureTheory.RiemannLiouvilleIntegrable`, `rlIntegral_eq_inv_gamma_mul_integral`.
+  - Definition 2.3: `MeasureTheory.riemannLiouvilleDeriv`,
+    `MeasureTheory.riemannLiouvilleDerivOrder`, `rlDerivOrder_eq_iteratedDeriv_rlIntegral`.
+  - Definition 2.4: `MeasureTheory.caputoDeriv`, `MeasureTheory.caputoDerivOrder`,
+    `caputoDerivOrder_eq_rlIntegral_iteratedDeriv`.
+  - Lemma 2.5: `rlIntegral_sub_rpow_eq`, `caputoDeriv_sub_rpow_eq`,
     `caputoDeriv_one_eq_zero`, `caputoDerivOrder_sub_rpow_eq`, `caputoDerivOrder_one_eq_zero`
     (with the exponent $(\tau - a)^{\alpha + \beta - 1}$ and the Caputo power-rule condition
     $\beta > n$).
-  - `\label{lem:2.2.2}`: `rlIntegral_semigroup_of_memWeightedSpace`.
-  - `\label{lem:2.2.5}`: `rlIntegral_rlDeriv_of_memWeightedContDiffOn`,
+  - Lemma 2.6: `rlIntegral_semigroup_of_memWeightedSpace`.
+  - Lemma 2.7: `rlIntegral_rlDeriv_of_memWeightedContDiffOn`,
     `rlIntegral_rlDeriv_of_memWeightedContDiffOn_ext`.
-  - `\label{lem:2.4.1}`: `rlIntegral_caputoDeriv_of_contDiffOn`,
+  - Lemma 2.8: `rlIntegral_caputoDeriv_of_contDiffOn`,
     `rlIntegral_caputoDeriv_of_ac`, `rlIntegral_caputoDeriv_of_locallyAbsCont`,
     `rlIntegral_caputoDerivOrder_of_acOrder`, `rlIntegral_caputoDerivOrder_of_contDiffOn`,
     `rlIntegral_caputoDerivOrder_of_contDiff`.
-  - `\label{lem:4.2.1}`: `caputoDeriv_lower_order_of_memWeightedContDiffOn`,
+  - Lemma 2.9: `caputoDeriv_lower_order_of_memWeightedContDiffOn`,
     `caputoDeriv_lower_order_of_memWeightedContDiffHalfLine`,
     `caputoDeriv_lower_order_of_integrable`, `caputoDeriv_lower_order_of_contDiffOn`,
     `caputoDeriv_lower_order_ae_of_ac`.
-  - `\label{lem:3.1.2}`: `tendsto_rlIntegral_add_one_div_rpow`.
-  - `\label{lem:4.1.1}`: `tendsto_div_rpow_of_tendsto_caputoDeriv`,
+  - Lemma 2.10: `tendsto_rlIntegral_add_one_div_rpow`.
+  - Lemma 2.11: `tendsto_div_rpow_of_tendsto_caputoDeriv`,
     `tendsto_div_rpow_of_tendsto_caputoDeriv_of_memWeightedContinuousHalfLine` (including the
     limit-existence hypothesis $\lim_{\tau \to \infty} ({}^C D_{0^+}^\alpha x)(\tau) = L$).
 
-See `Papers/arxiv-2011.09562/Errata.lean` for standing-assumption counterexamples to the
+See `Papers/arxiv_2011_09562/Errata.lean` for standing-assumption counterexamples to the
 unrepaired statements corresponding to Lemma 2.5 and Lemma 2.11.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set
 open scoped Interval Topology
@@ -106,10 +107,11 @@ namespace Papers.arxiv_2011_09562
 
 section WeightedSpaces
 
-/-- Power-weighted continuous function space $C_\eta[a, b]$: $h : (a, b] \to \mathbb{R}$
-belongs to $C_\eta[a, b]$ iff $\tau \mapsto (\tau - a)^\eta h(\tau)$ extends continuously to
-$[a, b]$. -/
-def MemWeightedSpace (η a b : ℝ) (h : ℝ → ℝ) : Prop :=
+/-- Power-weighted continuous function space $C_\eta[a, b]$
+(Definition 2.1, `kassim.tex:219-225`):
+$h : (a, b] \to \mathbb{R}$ belongs to $C_\eta[a, b]$ iff $\tau \mapsto (\tau - a)^\eta h(\tau)$
+extends continuously to $[a, b]$. -/
+@[expose] def MemWeightedSpace (η a b : ℝ) (h : ℝ → ℝ) : Prop :=
   MeasureTheory.MemWeightedContinuousOn η a b h
 
 /-- Definitional unfolding of `MemWeightedSpace`. -/
@@ -133,7 +135,7 @@ theorem exists_not_memWeightedSpace {η a b : ℝ} (hab : a < b) :
 
 /-- Half-line power-weighted continuous space $C_\eta[0, \infty)$: $h \in C_\eta[0, b]$ for every
 $b > 0$. -/
-def MemWeightedContinuousHalfLine (η : ℝ) (h : ℝ → ℝ) : Prop :=
+@[expose] def MemWeightedContinuousHalfLine (η : ℝ) (h : ℝ → ℝ) : Prop :=
   ∀ b > 0, MeasureTheory.MemWeightedContinuousOn η 0 b h
 
 /-- Definitional unfolding of `MemWeightedContinuousHalfLine`. -/
@@ -142,7 +144,7 @@ lemma memWeightedContinuousHalfLine_def (η : ℝ) (h : ℝ → ℝ) :
       ∀ b > 0, MeasureTheory.MemWeightedContinuousOn η 0 b h := rfl
 
 /-- Characterization of `MemWeightedContinuousHalfLine`. -/
-@[simp, grind =]
+@[grind =]
 theorem memWeightedContinuousHalfLine_iff {η : ℝ} {h : ℝ → ℝ} :
     MemWeightedContinuousHalfLine η h ↔
       ∀ b > 0, MeasureTheory.MemWeightedContinuousOn η 0 b h := Iff.rfl
@@ -155,7 +157,7 @@ theorem MemWeightedContinuousHalfLine.memWeightedSpace {η b : ℝ} {h : ℝ →
 
 /-- Half-line power-weighted $C^n$ space $C_\eta^n[0, \infty)$: $h \in C_\eta^n[0, b]$ for every
 $b > 0$. -/
-def MemWeightedContDiffHalfLine (n : ℕ) (η : ℝ) (h : ℝ → ℝ) : Prop :=
+@[expose] def MemWeightedContDiffHalfLine (n : ℕ) (η : ℝ) (h : ℝ → ℝ) : Prop :=
   ∀ b > 0, MeasureTheory.MemWeightedContDiffOn n η 0 b h
 
 /-- Definitional unfolding of `MemWeightedContDiffHalfLine`. -/
@@ -164,7 +166,7 @@ lemma memWeightedContDiffHalfLine_def (n : ℕ) (η : ℝ) (h : ℝ → ℝ) :
       ∀ b > 0, MeasureTheory.MemWeightedContDiffOn n η 0 b h := rfl
 
 /-- Characterization of `MemWeightedContDiffHalfLine`. -/
-@[simp, grind =]
+@[grind =]
 theorem memWeightedContDiffHalfLine_iff {n : ℕ} {η : ℝ} {h : ℝ → ℝ} :
     MemWeightedContDiffHalfLine n η h ↔
       ∀ b > 0, MeasureTheory.MemWeightedContDiffOn n η 0 b h := Iff.rfl
@@ -177,7 +179,7 @@ theorem MemWeightedContDiffHalfLine.memWeightedContinuousHalfLine {η : ℝ} {h 
     (memWeightedContDiffOn_one_iff.mp (hh b hb)).1
 
 /-- Local absolute continuity on $[0, \infty)$: $h \in AC[0, b]$ for every $b > 0$. -/
-def LocallyAbsCont (h : ℝ → ℝ) : Prop :=
+@[expose] def LocallyAbsCont (h : ℝ → ℝ) : Prop :=
   ∀ b > 0, AbsolutelyContinuousOnInterval h 0 b
 
 /-- Definitional unfolding of `LocallyAbsCont`. -/
@@ -185,7 +187,7 @@ lemma locallyAbsCont_def (h : ℝ → ℝ) :
     LocallyAbsCont h = ∀ b > 0, AbsolutelyContinuousOnInterval h 0 b := rfl
 
 /-- Characterization of `LocallyAbsCont`. -/
-@[simp, grind =]
+@[grind =]
 theorem locallyAbsCont_iff {h : ℝ → ℝ} :
     LocallyAbsCont h ↔ ∀ b > 0, AbsolutelyContinuousOnInterval h 0 b := Iff.rfl
 
@@ -210,9 +212,10 @@ theorem LocallyAbsCont.memWeightedContinuousHalfLine {η : ℝ} {h : ℝ → ℝ
     (hh.continuousOn_Ici.mono Icc_subset_Ici_self)
 
 /-- Left-sided Caputo fractional derivative of order $\beta \in [0, 1)$ with ceiling
-$n = -[-\beta]$: equals $f(\tau)$ at $\beta = 0$ ($n = 0$) and
-$({}^C D_{a^+}^\beta f)(\tau) = (I_{a^+}^{1 - \beta} f')(\tau)$ for $0 < \beta < 1$ ($n = 1$). -/
-noncomputable def caputoDerivUnitOrder (β a : ℝ) (f : ℝ → ℝ) (τ : ℝ) : ℝ :=
+$n = -[-\beta]$ (Definition 2.4, `kassim.tex:253-260`): equals $f(\tau)$ at $\beta = 0$
+($n = 0$) and $({}^C D_{a^+}^\beta f)(\tau) = (I_{a^+}^{1 - \beta} f')(\tau)$ for $0 < \beta < 1$
+($n = 1$). -/
+@[expose] noncomputable def caputoDerivUnitOrder (β a : ℝ) (f : ℝ → ℝ) (τ : ℝ) : ℝ :=
   if β = 0 then f τ else caputoDeriv β a f τ
 
 /-- Definitional unfolding of `caputoDerivUnitOrder`. -/
@@ -238,14 +241,40 @@ theorem caputoDerivUnitOrder_of_pos {β : ℝ} (hβ : 0 < β) (a : ℝ) (f : ℝ
     caputoDerivUnitOrder β a f τ = caputoDeriv β a f τ :=
   caputoDerivUnitOrder_of_ne_zero hβ.ne' a f τ
 
+/-- Left-sided Riemann–Liouville fractional integral formula (Definition 2.2, `kassim.tex:227-236`):
+for $a \le \tau$,
+$(I_{a^+}^\alpha f)(\tau) =
+\frac{1}{\Gamma(\alpha)} \int_a^\tau (\tau - s)^{\alpha - 1} f(s)\,\mathrm{d}s$. -/
+theorem rlIntegral_eq_inv_gamma_mul_integral {α a τ : ℝ} (f : ℝ → ℝ) (haτ : a ≤ τ) :
+    riemannLiouvilleIntegral α a f τ =
+      (Real.Gamma α)⁻¹ * ∫ s in a..τ, (τ - s) ^ (α - 1) * f s := by
+  simpa only [smul_eq_mul] using riemannLiouvilleIntegral_eq_inv_gamma_smul_intervalIntegral f haτ
+
+/-- Left-sided Riemann–Liouville fractional derivative of order $\alpha \ge 0$ with ceiling
+$n = -[-\alpha]$ (Definition 2.3, `kassim.tex:238-251`):
+$(D_{a^+}^{n, \alpha} f)(\tau) =
+\frac{\mathrm{d}^n}{\mathrm{d}\tau^n} (I_{a^+}^{n - \alpha} f)(\tau)$. -/
+theorem rlDerivOrder_eq_iteratedDeriv_rlIntegral (n : ℕ) (α a : ℝ) (f : ℝ → ℝ) (τ : ℝ) :
+    riemannLiouvilleDerivOrder n α a f τ =
+      iteratedDeriv n (riemannLiouvilleIntegral ((n : ℝ) - α) a f) τ :=
+  riemannLiouvilleDerivOrder_def n α a f τ
+
+/-- Left-sided Caputo fractional derivative of order $\alpha \ge 0$ with ceiling $n = -[-\alpha]$
+(Definition 2.4, `kassim.tex:253-260`):
+$({}^C D_{a^+}^{n, \alpha} f)(\tau) = (I_{a^+}^{n - \alpha} f^{(n)})(\tau)$. -/
+theorem caputoDerivOrder_eq_rlIntegral_iteratedDeriv (n : ℕ) (α a : ℝ) (f : ℝ → ℝ) (τ : ℝ) :
+    caputoDerivOrder n α a f τ =
+      riemannLiouvilleIntegral ((n : ℝ) - α) a (iteratedDeriv n f) τ :=
+  caputoDerivOrder_def n α a f τ
+
 end WeightedSpaces
 
 /-! ### 2. Repaired Fractional Power Rules -/
 
 section PowerRules
 
-/-- Repaired Riemann–Liouville fractional power integral rule: for $\alpha > 0$, $\beta > 0$, and
-$a < \tau$,
+/-- Repaired Riemann–Liouville fractional power integral rule (Lemma 2.5, `kassim.tex:265-277`):
+for $\alpha > 0$, $\beta > 0$, and $a < \tau$,
 $(I_{a^+}^\alpha (s \mapsto (s - a)^{\beta - 1}))(\tau) =
 \frac{\Gamma(\beta)}{\Gamma(\beta + \alpha)} (\tau - a)^{\alpha + \beta - 1}$. -/
 theorem rlIntegral_sub_rpow_eq {α β a τ : ℝ}
@@ -256,8 +285,8 @@ theorem rlIntegral_sub_rpow_eq {α β a τ : ℝ}
     show β - 1 + 1 = β by ring, show α + (β - 1) + 1 = β + α by ring,
     show α + (β - 1) = α + β - 1 by ring]
 
-/-- Repaired Caputo fractional power differentiation rule: for $0 \le \alpha < 1$, $\beta > 1$, and
-$a < \tau$,
+/-- Repaired Caputo fractional power differentiation rule (Lemma 2.5, `kassim.tex:265-277`): for
+$0 \le \alpha < 1$, $\beta > 1$, and $a < \tau$,
 $({}^C D_{a^+}^\alpha (s \mapsto (s - a)^{\beta - 1}))(\tau) =
 \frac{\Gamma(\beta)}{\Gamma(\beta - \alpha)} (\tau - a)^{\beta - \alpha - 1}$. -/
 theorem caputoDeriv_sub_rpow_eq {α β a τ : ℝ}
@@ -267,7 +296,8 @@ theorem caputoDeriv_sub_rpow_eq {α β a τ : ℝ}
   rw [caputoDeriv_sub_rpow hα1 (sub_pos.mpr hβ) haτ,
     show β - 1 + 1 = β by ring, show β - 1 - α = β - α - 1 by ring]
 
-/-- The Caputo fractional derivative of the constant function $1$ vanishes identically. -/
+/-- The Caputo fractional derivative of the constant function $1$ vanishes identically
+(Lemma 2.5, `kassim.tex:265-277`). -/
 theorem caputoDeriv_one_eq_zero (α a τ : ℝ) :
     caputoDeriv α a (fun _ : ℝ ↦ (1 : ℝ)) τ = 0 :=
   caputoDeriv_const α a 1 τ
@@ -281,8 +311,10 @@ private lemma gamma_add_nat_eq_prod (n : ℕ) {z : ℝ} (hz : ∀ k < n, z + (k 
       ih fun k hk ↦ hz k (Nat.lt_succ_of_lt hk), Finset.prod_range_succ]
     ring
 
-/-- Repaired higher-order Caputo fractional power differentiation rule: for $\alpha < n < \beta$
-(in particular $n - 1 \le \alpha < n < \beta$ with $n \ge 1$) and $a < \tau$,
+/-- Repaired higher-order Caputo fractional power differentiation rule
+(Lemma 2.5, `kassim.tex:265-277`):
+for $\alpha < n < \beta$ (in particular $n - 1 \le \alpha < n < \beta$ with $n \ge 1$) and
+$a < \tau$,
 $({}^C D_{a^+}^{n, \alpha} (s \mapsto (s - a)^{\beta - 1}))(\tau) =
 \frac{\Gamma(\beta)}{\Gamma(\beta - \alpha)} (\tau - a)^{\beta - \alpha - 1}$. -/
 theorem caputoDerivOrder_sub_rpow_eq {n : ℕ} {α β a τ : ℝ}
@@ -317,7 +349,7 @@ theorem caputoDerivOrder_sub_rpow_eq {n : ℕ} {α β a τ : ℝ}
     hprod, ← mul_assoc, ← mul_div_assoc, ← hgam]
 
 /-- The higher-order Caputo fractional derivative of order $n \ge 1$ of the constant function $1$
-vanishes identically. -/
+vanishes identically (Lemma 2.5, `kassim.tex:265-277`). -/
 theorem caputoDerivOrder_one_eq_zero {n : ℕ} (hn : 1 ≤ n) (α a τ : ℝ) :
     caputoDerivOrder n α a (fun _ : ℝ ↦ (1 : ℝ)) τ = 0 :=
   caputoDerivOrder_const hn α a 1 τ
@@ -329,8 +361,8 @@ end PowerRules
 section Composition
 
 /-- Semigroup property of the left-sided Riemann–Liouville fractional integral on
-$C_\eta[a, b]$: for $0 \le \eta < 1$, $\alpha > 0$, $\beta > 0$, $h \in C_\eta[a, b]$, and
-$\tau \in (a, b]$,
+$C_\eta[a, b]$ (Lemma 2.6, `kassim.tex:282-289`): for $0 \le \eta < 1$, $\alpha > 0$, $\beta > 0$,
+$h \in C_\eta[a, b]$, and $\tau \in (a, b]$,
 $(I_{a^+}^\beta (I_{a^+}^\alpha h))(\tau) = (I_{a^+}^{\beta + \alpha} h)(\tau)$. -/
 theorem rlIntegral_semigroup_of_memWeightedSpace
     {η α β a b τ : ℝ} {h : ℝ → ℝ}
@@ -340,8 +372,8 @@ theorem rlIntegral_semigroup_of_memWeightedSpace
       riemannLiouvilleIntegral (β + α) a h τ :=
   riemannLiouvilleIntegral_comp_of_memWeightedContinuousOn hβ hα hη1 hh (Ioc_subset_Icc_self hτ)
 
-/-- Composition of the Riemann–Liouville fractional integral and derivative on weighted spaces:
-for $0 < \alpha < 1$, $0 \le \eta < 1$, $h \in C_\eta[a, b]$ with
+/-- Composition of the Riemann–Liouville fractional integral and derivative on weighted spaces
+(Lemma 2.7, `kassim.tex:295-305`): for $0 < \alpha < 1$, $0 \le \eta < 1$, $h \in C_\eta[a, b]$ with
 $I_{a^+}^{1 - \alpha} h \in C_\eta^1[a, b]$ and right-hand limit $y_a$ at $a^+$, and
 $\tau \in (a, b]$,
 $(I_{a^+}^\alpha (D_{a^+}^\alpha h))(\tau) =
@@ -358,9 +390,10 @@ theorem rlIntegral_rlDeriv_of_memWeightedContDiffOn
   riemannLiouvilleIntegral_riemannLiouvilleDeriv_of_memWeightedContDiffOn
     hα0 hα1 hη1 hh hI hlim hτ
 
-/-- Continuous-extension form of `rlIntegral_rlDeriv_of_memWeightedContDiffOn`: if
-$g \in C_\eta^1[a, b]$ agrees with $I_{a^+}^{1 - \alpha} h$ on $(a, b]$, then for every
-$\tau \in (a, b]$,
+/-- Continuous-extension form of `rlIntegral_rlDeriv_of_memWeightedContDiffOn`
+(Lemma 2.7, `kassim.tex:295-305`):
+if $g \in C_\eta^1[a, b]$ agrees with $I_{a^+}^{1 - \alpha} h$ on
+$(a, b]$, then for every $\tau \in (a, b]$,
 $(I_{a^+}^\alpha (D_{a^+}^\alpha h))(\tau) =
 h(\tau) - \frac{(\tau - a)^{\alpha - 1}}{\Gamma(\alpha)} g(a)$. -/
 theorem rlIntegral_rlDeriv_of_memWeightedContDiffOn_ext
@@ -375,8 +408,8 @@ theorem rlIntegral_rlDeriv_of_memWeightedContDiffOn_ext
   riemannLiouvilleIntegral_riemannLiouvilleDeriv_of_memWeightedContDiffOn_ext
     hα0 hα1 hη1 hh hg hge hτ
 
-/-- Caputo–Volterra right-inverse identity for $C^1$ functions: for $0 < \alpha < 1$,
-$h \in C^1([a, b])$, and $\tau \in [a, b]$,
+/-- Caputo–Volterra right-inverse identity for $C^1$ functions (Lemma 2.8, `kassim.tex:307-314`):
+for $0 < \alpha < 1$, $h \in C^1([a, b])$, and $\tau \in [a, b]$,
 $(I_{a^+}^\alpha ({}^C D_{a^+}^\alpha h))(\tau) = h(\tau) - h(a)$. -/
 theorem rlIntegral_caputoDeriv_of_contDiffOn
     {α a b τ : ℝ} {h : ℝ → ℝ}
@@ -384,8 +417,9 @@ theorem rlIntegral_caputoDeriv_of_contDiffOn
     riemannLiouvilleIntegral α a (caputoDeriv α a h) τ = h τ - h a :=
   riemannLiouvilleIntegral_caputoDeriv hα0 hα1 hh hτ
 
-/-- Caputo–Volterra right-inverse identity for absolutely continuous functions: for
-$0 < \alpha < 1$, $a \le \tau$, and $h \in AC[a, \tau]$,
+/-- Caputo–Volterra right-inverse identity for absolutely continuous functions
+(Lemma 2.8, `kassim.tex:307-314`):
+for $0 < \alpha < 1$, $a \le \tau$, and $h \in AC[a, \tau]$,
 $(I_{a^+}^\alpha ({}^C D_{a^+}^\alpha h))(\tau) = h(\tau) - h(a)$. -/
 theorem rlIntegral_caputoDeriv_of_ac
     {α a τ : ℝ} {h : ℝ → ℝ}
@@ -394,7 +428,8 @@ theorem rlIntegral_caputoDeriv_of_ac
   riemannLiouvilleIntegral_caputoDeriv_of_absolutelyContinuousOnInterval hα0 hα1 haτ hh
 
 /-- Caputo–Volterra right-inverse identity on $[0, \infty)$ for locally absolutely continuous
-functions: for $0 < \alpha < 1$, $\tau \ge 0$, and $h \in AC[0, \infty)$,
+functions (Lemma 2.8, `kassim.tex:307-314`): for $0 < \alpha < 1$, $\tau \ge 0$, and
+$h \in AC[0, \infty)$,
 $(I_{0^+}^\alpha ({}^C D_{0^+}^\alpha h))(\tau) = h(\tau) - h(0)$. -/
 theorem rlIntegral_caputoDeriv_of_locallyAbsCont
     {α τ : ℝ} {h : ℝ → ℝ}
@@ -537,8 +572,8 @@ private lemma taylor_remainder_of_memWeightedContDiffOn
     exact eq_add_of_sub_eq' htay
 
 /-- Arbitrary-order composition of the Riemann–Liouville fractional integral and derivative on
-weighted $C^n$ spaces (continuous-extension form): for $n \ge 1$, $n - 1 < \alpha < n$,
-$0 \le \eta < 1$, $h \in C_\eta[a, b]$, $g \in C_\eta^n[a, b]$ agreeing with
+weighted $C^n$ spaces (continuous-extension form; Lemma 2.7): for $n \ge 1$,
+$n - 1 < \alpha < n$, $0 \le \eta < 1$, $h \in C_\eta[a, b]$, $g \in C_\eta^n[a, b]$ agreeing with
 $I_{a^+}^{n - \alpha} h$ on $(a, b]$, and $\tau \in (a, b]$,
 $(I_{a^+}^\alpha (D_{a^+}^{n, \alpha} h))(\tau) =
 h(\tau) - \sum_{i = 1}^{n} \frac{g_{[a, b]}^{(n - i)}(a)}{\Gamma(\alpha - i + 1)}
@@ -794,8 +829,9 @@ theorem rlIntegral_rlDerivOrder_of_memWeightedContDiffOn_ext
     linarith
 
 /-- Arbitrary-order composition of the Riemann–Liouville fractional integral and derivative on
-weighted $C^n$ spaces: for $n \ge 1$, $n - 1 < \alpha < n$, $0 \le \eta < 1$,
-$h \in C_\eta[a, b]$ with $I_{a^+}^{n - \alpha} h \in C_\eta^n[a, b]$, and $\tau \in (a, b]$,
+weighted $C^n$ spaces (Lemma 2.7, `kassim.tex:295-305`): for $n \ge 1$, $n - 1 < \alpha < n$,
+$0 \le \eta < 1$, $h \in C_\eta[a, b]$ with $I_{a^+}^{n - \alpha} h \in C_\eta^n[a, b]$, and
+$\tau \in (a, b]$,
 $(I_{a^+}^\alpha (D_{a^+}^{n, \alpha} h))(\tau) =
 h(\tau) - \sum_{i = 1}^{n} \frac{(I_{a^+}^{n - \alpha} h)_{[a, b]}^{(n - i)}(a)}
 {\Gamma(\alpha - i + 1)} (\tau - a)^{\alpha - i}$. -/
@@ -813,9 +849,10 @@ theorem rlIntegral_rlDerivOrder_of_memWeightedContDiffOn
   rlIntegral_rlDerivOrder_of_memWeightedContDiffOn_ext hn hα_lo hα_hi hη0 hη1 hh hI
     (fun _ _ ↦ rfl) hτ
 
-/-- Higher-order Caputo–Volterra right-inverse identity for $h \in AC^n([a, b])$: for $n \ge 1$,
-$0 < \alpha < n$, $h \in C^{n - 1}([a, b])$ with $h_{[a, b]}^{(n - 1)} \in AC[a, b]$, and
-$\tau \in [a, b]$,
+/-- Higher-order Caputo–Volterra right-inverse identity for $h \in AC^n([a, b])$
+(Lemma 2.8, `kassim.tex:307-314`):
+for $n \ge 1$, $0 < \alpha < n$, $h \in C^{n - 1}([a, b])$ with
+$h_{[a, b]}^{(n - 1)} \in AC[a, b]$, and $\tau \in [a, b]$,
 $(I_{a^+}^\alpha ({}^C D_{a^+}^{n, \alpha} h))(\tau) =
 h(\tau) - \sum_{k = 0}^{n - 1} \frac{h_{[a, b]}^{(k)}(a)}{k!} (\tau - a)^k$. -/
 theorem rlIntegral_caputoDerivOrder_of_acOrder
@@ -905,8 +942,9 @@ theorem rlIntegral_caputoDerivOrder_of_acOrder
           funext (caputoDerivOrder_def (m + 1) α a h), hcomp, add_sub_cancel]
     rw [hlhs, ← htay]
 
-/-- Higher-order Caputo–Volterra right-inverse identity for $C^n([a, b])$ functions: for $n \ge 1$,
-$0 < \alpha < n$, $h \in C^n([a, b])$, and $\tau \in [a, b]$,
+/-- Higher-order Caputo–Volterra right-inverse identity for $C^n([a, b])$ functions
+(Lemma 2.8, `kassim.tex:307-314`):
+for $n \ge 1$, $0 < \alpha < n$, $h \in C^n([a, b])$, and $\tau \in [a, b]$,
 $(I_{a^+}^\alpha ({}^C D_{a^+}^{n, \alpha} h))(\tau) =
 h(\tau) - \sum_{k = 0}^{n - 1} \frac{h_{[a, b]}^{(k)}(a)}{k!} (\tau - a)^k$. -/
 theorem rlIntegral_caputoDerivOrder_of_contDiffOn
@@ -942,8 +980,9 @@ theorem rlIntegral_caputoDerivOrder_of_contDiffOn
       simpa only [Nat.succ_sub_one] using hh_cd1.absolutelyContinuousOnInterval
     exact rlIntegral_caputoDerivOrder_of_acOrder hn hα0 hαn hh_cd hh_ac hτ
 
-/-- Global $C^n$ form of `rlIntegral_caputoDerivOrder_of_contDiffOn`: for $n \ge 1$,
-$0 < \alpha < n$, $h \in C^n(\mathbb{R})$, and $a \le \tau$,
+/-- Global $C^n$ form of `rlIntegral_caputoDerivOrder_of_contDiffOn`
+(Lemma 2.8, `kassim.tex:307-314`):
+for $n \ge 1$, $0 < \alpha < n$, $h \in C^n(\mathbb{R})$, and $a \le \tau$,
 $(I_{a^+}^\alpha ({}^C D_{a^+}^{n, \alpha} h))(\tau) =
 h(\tau) - \sum_{k = 0}^{n - 1} \frac{h^{(k)}(a)}{k!} (\tau - a)^k$. -/
 theorem rlIntegral_caputoDerivOrder_of_contDiff
@@ -970,9 +1009,9 @@ theorem rlIntegral_caputoDerivOrder_of_contDiff
     rw [iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Icc haτ_lt)
       ((hh.of_le hk_le).contDiffAt) (left_mem_Icc.mpr haτ)]
 
-/-- Lower-order Caputo fractional derivative representation under pointwise kernel integrability:
-for $0 < \beta < \alpha < 1$, if $h'$ is Riemann–Liouville integrable of order $1 - \alpha$ at
-$\tau$, then
+/-- Lower-order Caputo fractional derivative representation under pointwise kernel integrability
+(Lemma 2.9, `kassim.tex:316-321`): for $0 < \beta < \alpha < 1$, if $h'$ is Riemann–Liouville
+integrable of order $1 - \alpha$ at $\tau$, then
 $({}^C D_{0^+}^\beta h)(\tau) = (I_{0^+}^{\alpha - \beta} ({}^C D_{0^+}^\alpha h))(\tau)$. -/
 theorem caputoDeriv_lower_order_of_integrable
     {α β τ : ℝ} {h : ℝ → ℝ}
@@ -983,9 +1022,10 @@ theorem caputoDeriv_lower_order_of_integrable
   · rw [caputoDeriv_def, riemannLiouvilleIntegral_of_le hτ, riemannLiouvilleIntegral_of_le hτ]
   · exact caputoDeriv_eq_riemannLiouvilleIntegral_caputoDeriv hβ hβα hα hτ.le (Or.inr hint)
 
-/-- Lower-order Caputo fractional derivative representation on weighted $C^1$ spaces: for
-$0 < \beta < \alpha < 1$, $h \in AC[0, b]$, ${}^C D_{0^+}^\alpha h \in C_{1 - \alpha}^1[0, b]$,
-and $\tau \in [0, b]$,
+/-- Lower-order Caputo fractional derivative representation on weighted $C^1$ spaces
+(Lemma 2.9, `kassim.tex:316-321`):
+for $0 < \beta < \alpha < 1$, $h \in AC[0, b]$,
+${}^C D_{0^+}^\alpha h \in C_{1 - \alpha}^1[0, b]$, and $\tau \in [0, b]$,
 $({}^C D_{0^+}^\beta h)(\tau) = (I_{0^+}^{\alpha - \beta} ({}^C D_{0^+}^\alpha h))(\tau)$. -/
 theorem caputoDeriv_lower_order_of_memWeightedContDiffOn
     {α β b τ : ℝ} {h : ℝ → ℝ}
@@ -1001,8 +1041,8 @@ theorem caputoDeriv_lower_order_of_memWeightedContDiffOn
       (hβ.trans hβα) hα (hτ_pos.trans_le hτ.2) hh hcap (fun _ _ ↦ rfl)).2.2.2
       β ⟨hβ, hβα⟩ τ hτ).2
 
-/-- Half-line lower-order Caputo fractional derivative representation on $C_{1 - \alpha}^1$: for
-$0 < \beta < \alpha < 1$, $h \in AC[0, \infty)$, and
+/-- Half-line lower-order Caputo fractional derivative representation on $C_{1 - \alpha}^1$
+(Lemma 2.9, `kassim.tex:316-321`): for $0 < \beta < \alpha < 1$, $h \in AC[0, \infty)$, and
 ${}^C D_{0^+}^\alpha h \in C_{1 - \alpha}^1[0, \infty)$,
 $({}^C D_{0^+}^\beta h)(\tau) = (I_{0^+}^{\alpha - \beta} ({}^C D_{0^+}^\alpha h))(\tau)$
 for every $\tau \in \mathbb{R}$. -/
@@ -1017,8 +1057,9 @@ theorem caputoDeriv_lower_order_of_memWeightedContDiffHalfLine
   · exact caputoDeriv_lower_order_of_memWeightedContDiffOn hβ hβα hα
       (hh τ hτ) (hcap τ hτ) ⟨hτ.le, le_rfl⟩
 
-/-- Lower-order Caputo fractional derivative representation for $C^1$ functions: for
-$0 < \beta < \alpha < 1$, $h \in C^1([0, b])$, and $\tau \in [0, b]$,
+/-- Lower-order Caputo fractional derivative representation for $C^1$ functions
+(Lemma 2.9, `kassim.tex:316-321`):
+for $0 < \beta < \alpha < 1$, $h \in C^1([0, b])$, and $\tau \in [0, b]$,
 $({}^C D_{0^+}^\beta h)(\tau) = (I_{0^+}^{\alpha - \beta} ({}^C D_{0^+}^\alpha h))(\tau)$. -/
 theorem caputoDeriv_lower_order_of_contDiffOn
     {α β b τ : ℝ} {h : ℝ → ℝ}
@@ -1042,8 +1083,8 @@ theorem caputoDeriv_lower_order_of_contDiffOn
       rw [derivWithin_of_mem_nhds (Icc_mem_nhds ht.1 (ht.2.trans_le hτ.2))]
     exact caputoDeriv_lower_order_of_integrable hβ hβα hα hint
 
-/-- Almost-everywhere lower-order Caputo fractional derivative representation on `AC[0, b]`: for
-$0 < \beta < \alpha < 1$, $b > 0$, and $h \in AC[0, b]$,
+/-- Almost-everywhere lower-order Caputo fractional derivative representation on `AC[0, b]`
+(Lemma 2.9, `kassim.tex:316-321`): for $0 < \beta < \alpha < 1$, $b > 0$, and $h \in AC[0, b]$,
 $({}^C D_{0^+}^\beta h)(\tau) = (I_{0^+}^{\alpha - \beta} ({}^C D_{0^+}^\alpha h))(\tau)$
 for almost every $\tau \in (0, b)$. -/
 theorem caputoDeriv_lower_order_ae_of_ac
@@ -1178,7 +1219,8 @@ end Composition
 
 section Asymptotics
 
-/-- Large-time fractional integral scaling limit: for $\alpha > 0$ and $f \in L^1((0, \infty))$,
+/-- Large-time fractional integral scaling limit (Lemma 2.10, `kassim.tex:332-340`): for
+$\alpha > 0$ and $f \in L^1((0, \infty))$,
 $\lim_{\tau \to \infty} \frac{1}{\tau^\alpha} (I_{0^+}^{\alpha + 1} f)(\tau) =
 \frac{1}{\Gamma(\alpha + 1)} \int_{(0, \infty)} f(s)\,\mathrm{d}s$. -/
 theorem tendsto_rlIntegral_add_one_div_rpow
@@ -1187,8 +1229,9 @@ theorem tendsto_rlIntegral_add_one_div_rpow
       atTop (𝓝 ((∫ s in Ioi 0, f s) / Real.Gamma (α + 1))) :=
   tendsto_riemannLiouvilleIntegral_add_one_div_rpow hα hf
 
-/-- Repaired Caputo fractional L'Hôpital rule: for $0 < \alpha < 1$, $0 \le \eta < 1$,
-$x \in AC[0, \infty)$, and ${}^C D_{0^+}^\alpha x \in C_\eta^1[0, \infty)$, if
+/-- Repaired Caputo fractional L'Hôpital rule (Lemma 2.11, `kassim.tex:342-351`): for
+$0 < \alpha < 1$, $0 \le \eta < 1$, $x \in AC[0, \infty)$, and
+${}^C D_{0^+}^\alpha x \in C_\eta^1[0, \infty)$, if
 $\lim_{\tau \to \infty} ({}^C D_{0^+}^\alpha x)(\tau) = L$, then
 $\lim_{\tau \to \infty} \frac{x(\tau)}{\tau^\alpha} = \frac{L}{\Gamma(1 + \alpha)}$. -/
 theorem tendsto_div_rpow_of_tendsto_caputoDeriv
@@ -1201,8 +1244,9 @@ theorem tendsto_div_rpow_of_tendsto_caputoDeriv
   tendsto_div_rpow_of_tendsto_caputoDeriv_of_memWeightedContDiffOn
     hα0 hα1 hη0 hη1 hx hcap hlim
 
-/-- Weighted-continuous version of the repaired Caputo fractional L'Hôpital rule: for
-$0 < \alpha < 1$, $0 \le \eta < 1$, $x \in AC[0, \infty)$, and
+/-- Weighted-continuous version of the repaired Caputo fractional L'Hôpital rule
+(Lemma 2.11, `kassim.tex:342-351`):
+for $0 < \alpha < 1$, $0 \le \eta < 1$, $x \in AC[0, \infty)$, and
 ${}^C D_{0^+}^\alpha x \in C_\eta[0, \infty)$, if
 $\lim_{\tau \to \infty} ({}^C D_{0^+}^\alpha x)(\tau) = L$, then
 $\lim_{\tau \to \infty} \frac{x(\tau)}{\tau^\alpha} = \frac{L}{\Gamma(1 + \alpha)}$. -/

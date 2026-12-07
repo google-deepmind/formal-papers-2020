@@ -1,14 +1,16 @@
 # A New Iterative Method for Solving a Class of Two-by-Two Block Complex Linear Systems
 
-Lean 4 formalization of the mathematical framework and theorems in **Davod Khojasteh Salkuyeh**, *A new iterative method for solving a class of two-by-two block complex linear systems* (`arXiv:2011.06818v2`, `ASSS-Rev.tex`, *Calcolo*, 2021).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of the mathematical framework and theorems in **Davod Khojasteh Salkuyeh**, *A new iterative method for solving a class of two-by-two block complex linear systems* (`arXiv:2011.06818v3`, `ASSS-Rev.tex`, *Calcolo*, 2021).
 
 ## Formalization Notes
 
-The following two minor statement discrepancies were noted in the compiled LaTeX source (`ASSS-Rev.tex`) of Davod Khojasteh Salkuyeh, *A new iterative method for solving a class of two-by-two block complex linear systems* (`arXiv:2011.06818v2`, *Calcolo*, 2021). Neither affects the main convergence theorem (`Theorem 1`) or the unconditional convergence of the ASSS method.
+The following two minor statement discrepancies were noted in the compiled LaTeX source (`ASSS-Rev.tex`) of Davod Khojasteh Salkuyeh, *A new iterative method for solving a class of two-by-two block complex linear systems* (`arXiv:2011.06818v3`, *Calcolo*, 2021). Neither affects the main convergence theorem (`Theorem 1`) or the unconditional convergence of the ASSS method.
 
 ### 1. Trailing Inverse Factor in the Intermediate Display for $\|\mathcal{R}_\alpha\|_2^2$
 
-- **Source location**: `arXiv:2011.06818v2` (`ASSS-Rev.tex`, Section 2, proof of Theorem 1, line 472, unnumbered third line of the display preceding Eq. (16)).
+- **Source location**: `arXiv:2011.06818v3` (`ASSS-Rev.tex`, Section 2, proof of Theorem 1, line 472, unnumbered third line of the display preceding Eq. (16)).
 - **Note**: In computing $\|\mathcal{R}_\alpha\|_2^2 = \rho\!\left((\alpha I + \mathcal{M})^{-1}(\alpha^2 I + \mathcal{M}^2)(\alpha I + \mathcal{M})^{-1}\right)$, commuting one factor of $(\alpha I + \mathcal{M})^{-1}$ to the left is printed on line 472 as
   $$\rho\!\left((\alpha I + \mathcal{M})^{-2}(\alpha^2 I + \mathcal{M}^2)(\alpha I + \mathcal{M})^{-1}\right),$$
   retaining a third factor of $(\alpha I + \mathcal{M})^{-1}$ on the right before returning to the intended exponent $-2$ in line 473 and Eq. (16) ($\max_{\mu \in \sigma(M)} \frac{\alpha^2 + \mu^2}{(\alpha + \mu)^2}$). With the extra factor $(\alpha I + \mathcal{M})^{-1}$, the eigenvalues become $\frac{\alpha^2 + \mu^2}{(\alpha + \mu)^3}$ rather than $\frac{\alpha^2 + \mu^2}{(\alpha + \mu)^2}$.
@@ -19,7 +21,7 @@ The following two minor statement discrepancies were noted in the compiled LaTeX
 
 ### 2. Asymptotic Wathen Bounds Used as Exact Finite-Grid Eigenvalues of the Uniform Dirichlet `Q1` Mass Matrix
 
-- **Source location**: `arXiv:2011.06818v2` (`ASSS-Rev.tex`, Section 5, lines 665–669 and Table 1).
+- **Source location**: `arXiv:2011.06818v3` (`ASSS-Rev.tex`, Section 5, lines 665–669 and Table 1).
 - **Note**: For the two-dimensional distributed control problem on $\Omega = (0, 1)^2$ with homogeneous Dirichlet boundary conditions discretized by uniform bilinear quadrilateral `Q1` finite elements with $m \times m$ interior nodes and mesh width $h$, lines 665–669 cite Wathen (`IMA J. Numer. Anal.` 7 (1987), 449–457) to state that *"the smallest and largest eigenvalues of $N = D^{-1}M$ are $\frac{1}{4}$ and $\frac{9}{4}$, respectively"*, concluding that $\mu_{\min} = \frac{1}{4}\vartheta$, $\mu_{\max} = \frac{9}{4}\vartheta$, and $\alpha^* = \sqrt{\mu_{\min}\mu_{\max}} = \frac{3}{4}\vartheta$ (where $D = \mathrm{diag}(M) = \vartheta I$ with $\vartheta = \frac{4h^2}{9}$). In Wathen's element-by-element analysis, $\frac{1}{4}$ and $\frac{9}{4}$ are the extremal eigenvalues on an unconstrained single element and therefore furnish mesh-independent *bounds* on the assembled Dirichlet mass matrix; on every finite $m \times m$ interior Dirichlet grid ($m \ge 1$, $h > 0$), the exact eigenvalues of $N = D^{-1}M$ are $\frac{1}{16}(4 + 2\cos\frac{j\pi}{m+1})(4 + 2\cos\frac{k\pi}{m+1})$ ($1 \le j, k \le m$), so
   $$\lambda_{\min}(D^{-1}M) = \left(1 - \frac{1}{2}\cos\frac{\pi}{m+1}\right)^2 > \frac{1}{4}, \qquad \lambda_{\max}(D^{-1}M) = \left(1 + \frac{1}{2}\cos\frac{\pi}{m+1}\right)^2 < \frac{9}{4},$$
   and consequently $\alpha^* = \sqrt{\mu_{\min}\mu_{\max}} = \vartheta\!\left(1 - \frac{1}{4}\cos^2\frac{\pi}{m+1}\right) > \frac{3}{4}\vartheta$ strictly. Because the ASSS method converges unconditionally for every $\alpha > 0$ (`Theorem 1`), using the asymptotic approximation $\frac{3}{4}\vartheta$ in Table 1 remains a valid, convergent parameter choice as $m$ grows.
@@ -33,10 +35,10 @@ The following two minor statement discrepancies were noted in the compiled LaTeX
 - **Title**: *A new iterative method for solving a class of two-by-two block complex linear systems*
 - **Author(s)**: Davod Khojasteh Salkuyeh (Faculty of Mathematical Sciences and Center of Excellence for Mathematical Modelling, Optimization and Combinational Computing (MMOCC), University of Guilan, Rasht, Iran)
 - **Copyright**: Copyright © 2020 Davod Khojasteh Salkuyeh (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2011.06818 (`arXiv:2011.06818v2`, `ASSS-Rev.tex`, submitted 2020-11-13, revised 2021-06-18); *Calcolo*, 2021
+- **Source**: https://arxiv.org/abs/2011.06818 (`arXiv:2011.06818v3`, `ASSS-Rev.tex`, submitted 2020-11-13, revised 2021-06-18); *Calcolo*, 2021
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
-- **Modifications / Adaptation Notice**: These Lean 4 modules (`Papers/arxiv_2011_06818/*.lean`) and this `README.md` are an AI-generated mathematical formalization adapted from the source preprint `arXiv:2011.06818v2`. No endorsement by or affiliation with the original authors or copyright holders is implied.
+- **Modifications / Adaptation Notice**: These Lean 4 modules (`Papers/arxiv_2011_06818/*.lean`) and this `README.md` are an AI-generated mathematical formalization adapted from the source preprint `arXiv:2011.06818v3`. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope
 
@@ -54,7 +56,7 @@ All declarations reside in `namespace Papers.arxiv_2011_06818` and are proved un
 
 ## Module Map
 
-| Paper Content (`arXiv:2011.06818v2`) | Lean Module | Key Declarations |
+| Paper Content (`arXiv:2011.06818v3`) | Lean Module | Key Declarations |
 |:--- |:--- |:--- |
 | §1 Discrete OCP (Eq. (1)), KKT (Eq. (2)), `2 × 2` complex reduction (Eq. (3)), and Eqs. (4)–(5) preconditioners | `Papers/arxiv_2011_06818/Discretization.lean` | `ocpObjective`, `ocpConstraint`, `ocpLagrangian`, `IsOcpMinimizer`, `galerkin_posDef_mass_stiffness`, `kktMatrix`, `isMinimizer_iff_kktSystem`, `complexTwoBlockMatrix`, `kktSystem_iff_complexTwoBlock`, `blockDiagPrecond`, `posDef_blockDiagPrecond`, `altIndefPrecond`, `isUnit_altIndefPrecond` |
 | §1 Real `2 × 2` form (Eqs. (6)–(7)), PRESB (Eq. (8)), and §2 `4 × 4` real form (Eq. (9)) | `Papers/arxiv_2011_06818/RealReformulation.lean` | `presbE`, `presbF`, `realTwoBlockMatrix`, `complexTwoBlock_iff_realTwoBlock`, `presbPrecond`, `presbPrecond_spectrum_subset`, `presbInnerS`, `posDef_presbInnerS`, `asssRealMatrix`, `asssRealSystem_iff_complexTwoBlock`, `isUnit_asssRealMatrix`, `exists_galerkin_ocp_witness` |
@@ -66,4 +68,4 @@ All declarations reside in `namespace Papers.arxiv_2011_06818` and are proved un
 | §5 Uniform `Q_1` bilinear FEM mass spectrum and asymptotic Wathen limits (Eq. (20), Table 1) | `Papers/arxiv_2011_06818/UniformQ1.lean` | `quadrantTargetState`, `q1MassDiagScalar`, `diagPart_q1Mass2D`, `minEigenvalue_q1Mass2D`, `maxEigenvalue_q1Mass2D`, `q1PrecondMass_eigenvalue_mem_Ioo`, `asssOptAlpha_q1Mass2D_eq`, `tendsto_q1PrecondMass_extremal_and_optAlpha`, `q1_twoByTwo_asss_witness` |
 | Statement discrepancies and adjusted formulations | `Papers/arxiv_2011_06818/Counterexamples.lean` | `l2_opNorm_asssR_sq_ne_cubed_inv_fin_two`, `l2_opNorm_asssR_sq_eq_spectralRadius_repair`, `q1PrecondMass_twoByTwo_counterexample`, `q1PrecondMass_endpoints_not_mem_and_optAlpha_gt` |
 
-See `## Formalization Notes` for two minor statement discrepancies noted in `arXiv:2011.06818v2` alongside their counterexamples and amended statements.
+See `## Formalization Notes` for two minor statement discrepancies noted in `arXiv:2011.06818v3` alongside their counterexamples and amended statements.

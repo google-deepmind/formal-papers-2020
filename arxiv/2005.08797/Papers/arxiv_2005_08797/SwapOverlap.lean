@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Youle Wang, Guangxi Li, Xin Wang,
    "Variational quantum Gibbs state preparation with a truncated Taylor series",
-   arXiv:2005.08797 (v1), https://arxiv.org/abs/2005.08797v1, DOI:
+   arXiv:2005.08797 (v2), https://arxiv.org/abs/2005.08797v2, DOI:
    https://doi.org/10.1103/PhysRevApplied.16.054035. Original paper copyright (c) 2020 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -65,7 +65,7 @@ gradient reduction for `Tr(ρ(θ)^3)` (all proved under standard Lean axioms).
 
 ## Source correspondence
 
-From `Gibbs_PRApplied_v3.tex` (`arXiv:2005.08797v1`), `Fig1.pdf`,
+From `Gibbs_PRApplied_v3.tex` (`arXiv:2005.08797v2`), `Fig1.pdf`,
 and `Fig2.pdf`:
 - `Fig1.pdf` & lines 171, 183–191, 1498: `swapMatrix`, `destructiveSwapCircuit`,
   `destructiveSwapTest_expectation_eq_trace_mul`, `multiQubitDestructiveSwapCircuit`,

@@ -1,10 +1,12 @@
-# Battle between Rate and Error in Minimizing Age of Information (`arXiv:2012.09351v1`)
+# Battle between Rate and Error in Minimizing Age of Information (`arXiv:2012.09351v2`)
 
-Lean 4 formalization of **Guidan Yao, Ahmed M. Bedewy, and Ness B. Shroff**, *"Battle between Rate and Error in Minimizing Age of Information"*, `arXiv:2012.09351v1` (2020).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of **Guidan Yao, Ahmed M. Bedewy, and Ness B. Shroff**, *"Battle between Rate and Error in Minimizing Age of Information"*, `arXiv:2012.09351v2` (2020).
 
 ## Formalization Notes
 
-The notes below record three mathematical statement discrepancies identified while formalizing **Guidan Yao, Ahmed M. Bedewy, and Ness B. Shroff**, *"Battle between Rate and Error in Minimizing Age of Information"*, `arXiv:2012.09351v1` (`technical_report.tex`), together with the corresponding counterexamples and amended statements in `namespace Papers.arxiv_2012_09351`.
+The notes below record three mathematical statement discrepancies identified while formalizing **Guidan Yao, Ahmed M. Bedewy, and Ness B. Shroff**, *"Battle between Rate and Error in Minimizing Age of Information"*, `arXiv:2012.09351v2` (`technical_report.tex`), together with the corresponding counterexamples and amended statements in `namespace Papers.arxiv_2012_09351`.
 
 ---
 
@@ -51,7 +53,7 @@ The notes below record three mathematical statement discrepancies identified whi
 - **Title**: *Battle between Rate and Error in Minimizing Age of Information*
 - **Author(s)**: Guidan Yao, Ahmed M. Bedewy, Ness B. Shroff
 - **Copyright**: `\copyrightyear{2018}` (retained verbatim from the ACM template header in `technical_report.tex`); Copyright © 2020 Guidan Yao, Ahmed M. Bedewy, Ness B. Shroff
-- **Source**: https://arxiv.org/abs/2012.09351 (`arXiv:2012.09351v1`); arXiv `cs.IT` (2020)
+- **Source**: https://arxiv.org/abs/2012.09351 (`arXiv:2012.09351v2`); arXiv `cs.IT` (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` form an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -59,7 +61,7 @@ The notes below record three mathematical statement discrepancies identified whi
 ## Scope
 
 - **Compiled TeX coverage**: Formalizes the mathematical definitions, constructions, lemmas, propositions, theorems, algorithm analysis, and multi-rate discussion compiled from `technical_report.tex` across Sections 1–5 and Appendices A–G (`intro.tex`, `model.tex`, `optimization_prob.tex`, `structure_algo.tex`, `simu_conclusion.tex`, `appendix0.tex`, `appendix1.tex`, `appendix2.tex`, `appendix0_1.tex`, `appendix3.tex`, `appendix4.tex`, `appendix6.tex`; note that `appendix5.tex` is commented out in `technical_report.tex:148`).
-- **Statement repairs & formalization notes**: Three mathematical discrepancies in `arXiv:2012.09351v1`—the regime boundary $d_1(1 - p_2) = d_2(1 - p_1)$ in Theorem 4.1 / Lemma 4.4(ii), typographical expressions in Table 1 and Line 21 of Algorithm 1, and the $N$-rate monotonicity discussion in Section 5—are documented in `## Formalization Notes` alongside compiling counterexamples on the genuine MDP carriers and sharp amended theorems.
+- **Statement repairs & formalization notes**: Three mathematical discrepancies in `arXiv:2012.09351v2`—the regime boundary $d_1(1 - p_2) = d_2(1 - p_1)$ in Theorem 4.1 / Lemma 4.4(ii), typographical expressions in Table 1 and Line 21 of Algorithm 1, and the $N$-rate monotonicity discussion in Section 5—are documented in `## Formalization Notes` alongside compiling counterexamples on the genuine MDP carriers and sharp amended theorems.
 - **Empirical plot boundary**: Section 6 (`simu_conclusion.tex:31-76`) reports numerical evaluations, empirical comparison plots, and Table 2; empirical plot generation is outside the scope of theorem formalization, while Algorithm 1's finite-step convergence and policy synthesis are formally proved and instantiated on concrete numerical parameters (`witness_alg1_convergence`).
 
 ## Mathematical Overview & Canonical Carriers

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Anqi Dong, Amirhossein Taghvaei, Tryphon T.
-   Georgiou, "Lasso formulation of the shortest path problem", arXiv:2005.09152v1 (2020-05-18),
+   Georgiou, "Lasso formulation of the shortest path problem", arXiv:2005.09152v2 (2020-05-18),
    https://arxiv.org/abs/2005.09152. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 # Nicholson's 9-Vertex Graph: Post-Connection Step 4 and Recovery (Section 4.3, Figure 1)
 
 This module completes Nicholson's 9-vertex weighted graph example from Dong, Taghvaei, and
-Georgiou (*Lasso formulation of the shortest path problem*, `arXiv:2005.09152v1`, Section 4.3 and
+Georgiou (*Lasso formulation of the shortest path problem*, `arXiv:2005.09152v2`, Section 4.3 and
 Figure 1(e)–(g)), proved under standard Lean axioms. It proves that the merged Step 4 active set
 `nicholsonA4` induces a tree on `nicholsonS4`, computes the exact slopes and piecewise-linear
 solution path `β(λ)` on `(0, 7/47]`, establishes `λ₅ = 0` termination, global Lasso optimality and

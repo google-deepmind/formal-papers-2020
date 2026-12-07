@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/2009.11353"
     source_category: "arxiv"
     arxiv: "2009.11353"
+    arxiv_version: "v2"
     submitted_date: "2020-09-23"
     updated_date: "2021-03-15"
     doi: "10.1007/s00041-021-09825-2"

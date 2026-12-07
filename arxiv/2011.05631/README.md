@@ -1,5 +1,7 @@
 # Supercloseness of Finite Element Method on a Bakhvalov-Type Mesh for a Singularly Perturbed Problem with Two Parameters
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *Supercloseness of finite element method on a Bakhvalov-type mesh for a singularly perturbed problem with two parameters*

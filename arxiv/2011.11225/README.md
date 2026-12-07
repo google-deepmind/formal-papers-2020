@@ -1,5 +1,7 @@
 # Formalization of `arXiv:2011.11225`
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Manik Dhar and Zeev Dvir, *Proof of the Kakeya set conjecture over rings of integers modulo square-free $N$*.
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 formalization of Manik Dhar and Zeev Dvir, *Proof of the Kakeya set conje
 - **Title**: *Proof of the Kakeya set conjecture over rings of integers modulo square-free $N$*
 - **Author(s)**: Manik Dhar, Zeev Dvir
 - **Copyright**: Copyright © 2021 Manik Dhar, Zeev Dvir (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/2011.11225 (`arXiv:2011.11225`); DOI: https://doi.org/10.5070/c61055361; Combinatorial Theory
+- **Source**: https://arxiv.org/abs/2011.11225 (`arXiv:2011.11225v2`); DOI: https://doi.org/10.5070/c61055361; Combinatorial Theory
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -36,11 +38,11 @@ These build on existing upstream modules `PaperLib.Algebra.MvPolynomial.HasseDer
 ### Paper Modules (`Papers/arxiv-2011.11225/`)
 
 - [`Papers/arxiv-2011.11225.lean`](Papers/arxiv_2011_11225/): top-level umbrella re-exporting all five submodules.
-- [`Papers/arxiv-2011.11225/Defs.lean`](Papers/arxiv_2011_11225/Defs.lean): projective directions `RingDirection`, Chinese remainder equivalences `ringDirectionProdEquiv`, `IsRingKakeyaSet`, `KakeyaConjectureZMod`, `SquarefreeKakeyaConjecture`, line matrices `lineMatrix`, rank-size bounds (`card_ge_rank_lineMatrix`, `div_le_rank_lineMatrix`), and Cartesian powers `powSet` (`isRingKakeyaSet_powSet`).
-- [`Papers/arxiv-2011.11225/Crank.lean`](Papers/arxiv_2011_11225/Crank.lean): Kronecker product multiplication (`kronecker_mul_kronecker`), tensor-product subspace dimension lower bound (`finrank_span_tmul_ge`), and `crank` / `crankSet` inequalities (`crank_mul_le`, `crank_kronecker_ge`).
-- [`Papers/arxiv-2011.11225/Warmup.lean`](Papers/arxiv_2011_11225/Warmup.lean): action of $W_{p,n}$ on lines (`vecMul_pointHyperplane_lineIndicator`), prime-field Kakeya bound (`card_ge_choose_of_isKakeyaSet_prime`), and two-prime bound over $\mathbb{Z}/pq\mathbb{Z}$ (`card_ge_choose_mul_pow_of_isRingKakeyaSet_mul_primes`, `exists_const_card_ge_of_isRingKakeyaSet_mul_primes`).
-- [`Papers/arxiv-2011.11225/SquarefreeGeneral.lean`](Papers/arxiv_2011_11225/SquarefreeGeneral.lean): Hasse-derivative evaluation maps (`evalMap`, `evalPointMap`), decoding matrices (`decodingMatrix`), inductive `crank` bounds (`rankSizeProject`, `crankCparameterBound`, `crankBparameterBound`), tight square-free lower bound (`card_ge_of_squarefree_isRingKakeyaSet`, `card_ge_div_two_pow_of_squarefree_isRingKakeyaSet`), Saraf–Sudan product upper bound (`exists_isRingKakeyaSet_squarefree_card_le`), and square-free conjecture resolution (`squarefreeKakeyaConjecture_holds`).
-- [`Papers/arxiv-2011.11225/PrimePower.lean`](Papers/arxiv_2011_11225/PrimePower.lean): root-of-unity rank reduction (`rank_zmod_le_rank_complex_of_isPrimitiveRoot`), prime-power rank bound (`rank_pointHyperplane_zmod_le_card_of_isRingKakeyaSet`), matching vector families (`MatchingVectorFamily`), matching-vector rank lower bound (`rank_pointHyperplane_ge_of_matchingVector`), Yuan–Guo–Kan construction (`yuanGuoKanFamily`, `exists_matchingVectorFamily_ge`), and combined prime-power lower bound (`card_ge_of_primePow_isRingKakeyaSet_matchingVector`).
+- [`Papers/arxiv_2011_11225/Defs.lean`](Papers/arxiv_2011_11225/Defs.lean): projective directions `RingDirection`, Chinese remainder equivalences `ringDirectionProdEquiv`, `IsRingKakeyaSet`, `KakeyaConjectureZMod`, `SquarefreeKakeyaConjecture`, line matrices `lineMatrix`, rank-size bounds (`card_ge_rank_lineMatrix`, `div_le_rank_lineMatrix`), and Cartesian powers `powSet` (`isRingKakeyaSet_powSet`).
+- [`Papers/arxiv_2011_11225/Crank.lean`](Papers/arxiv_2011_11225/Crank.lean): Kronecker product multiplication (`kronecker_mul_kronecker`), tensor-product subspace dimension lower bound (`finrank_span_tmul_ge`), and `crank` / `crankSet` inequalities (`crank_mul_le`, `crank_kronecker_ge`).
+- [`Papers/arxiv_2011_11225/Warmup.lean`](Papers/arxiv_2011_11225/Warmup.lean): action of $W_{p,n}$ on lines (`vecMul_pointHyperplane_lineIndicator`), prime-field Kakeya bound (`card_ge_choose_of_isKakeyaSet_prime`), and two-prime bound over $\mathbb{Z}/pq\mathbb{Z}$ (`card_ge_choose_mul_pow_of_isRingKakeyaSet_mul_primes`, `exists_const_card_ge_of_isRingKakeyaSet_mul_primes`).
+- [`Papers/arxiv_2011_11225/SquarefreeGeneral.lean`](Papers/arxiv_2011_11225/SquarefreeGeneral.lean): Hasse-derivative evaluation maps (`evalMap`, `evalPointMap`), decoding matrices (`decodingMatrix`), inductive `crank` bounds (`rankSizeProject`, `crankCparameterBound`, `crankBparameterBound`), tight square-free lower bound (`card_ge_of_squarefree_isRingKakeyaSet`, `card_ge_div_two_pow_of_squarefree_isRingKakeyaSet`), Saraf–Sudan product upper bound (`exists_isRingKakeyaSet_squarefree_card_le`), and square-free conjecture resolution (`squarefreeKakeyaConjecture_holds`).
+- [`Papers/arxiv_2011_11225/PrimePower.lean`](Papers/arxiv_2011_11225/PrimePower.lean): root-of-unity rank reduction (`rank_zmod_le_rank_complex_of_isPrimitiveRoot`), prime-power rank bound (`rank_pointHyperplane_zmod_le_card_of_isRingKakeyaSet`), matching vector families (`MatchingVectorFamily`), matching-vector rank lower bound (`rank_pointHyperplane_ge_of_matchingVector`), Yuan–Guo–Kan construction (`yuanGuoKanFamily`, `exists_matchingVectorFamily_ge`), and combined prime-power lower bound (`card_ge_of_primePow_isRingKakeyaSet_matchingVector`).
 
 ## Paper-to-Lean Correspondence
 

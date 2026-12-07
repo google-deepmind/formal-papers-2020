@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Shintaro Fukushima, Kenji Yamanishi,
-   "Detecting Hierarchical Changes in Latent Variable Models", arXiv:2011.09465 (v1),
+   "Detecting Hierarchical Changes in Latent Variable Models", arXiv:2011.09465 (v3),
    https://arxiv.org/abs/2011.09465. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,7 +16,7 @@ public import Papers.arxiv_2011_09465.DNML
 # Theory for Making Reliable Alarms: Error Probabilities for Change Detection
 
 This module formalizes Section 4.1 of Shintaro Fukushima and Kenji Yamanishi,
-*Detecting Hierarchical Changes in Latent Variable Models* (`arXiv:2011.09465v1`), in Lean with
+*Detecting Hierarchical Changes in Latent Variable Models* (`arXiv:2011.09465v3`), in Lean with
 standard axioms:
 - Alternative split-window product distribution (`LatentVariableModel.altJointDist`), Type I and
   Type II error probabilities (`typeIErrorProb`, `typeIIErrorProb`), and Type I error upper bound
@@ -47,7 +47,7 @@ standard axioms:
 
 ## Formalization notes
 
-In `arXiv:2011.09465v1`, Theorem 4.1 (`eq:type2`) defines $f_{\mathrm{NML}}$ with
+In `arXiv:2011.09465v3`, Theorem 4.1 (`eq:type2`) defines $f_{\mathrm{NML}}$ with
 $-\min_M L_{\mathrm{NML}}(x, z; M)$ without $+ L(M)$; when $+ L(M)$ is included
 (`mdlPenalizedDnmlDist`) and $L(M)$ satisfies Kraft's inequality, $Z_{\mathrm{MDL}} \le 1$ and
 (`eq:type2`) holds (`typeIIErrorProb_le_exp_bound_mdlPenalized`), whereas omitting $+ L(M)$

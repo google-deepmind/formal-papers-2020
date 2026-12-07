@@ -1,7 +1,9 @@
 # Remarks on Results by Müger and Tuset on the Moments of Polynomials
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 (`v4.36.0`, standard Lean axioms) of Greg Markowsky and Dylan
-Phung, *Remarks on results by Müger and Tuset on the moments of polynomials* (`arXiv:2011.06344v1`).
+Phung, *Remarks on results by Müger and Tuset on the moments of polynomials* (`arXiv:2011.06344v2`).
 
 ## Formalization Notes
 
@@ -13,7 +15,7 @@ None.
 - **Authors / Creators**: Greg Markowsky (Department of Mathematics, Monash University, Melbourne,
   Australia) and Dylan Phung (Yarra Valley Grammar School, Ringwood, Australia)
 - **Source**: [https://arxiv.org/abs/2011.06344](https://arxiv.org/abs/2011.06344), version
-  `arXiv:2011.06344v1` (submitted 2020-11-12; metadata updated 2020-11-17)
+  `arXiv:2011.06344v2` (submitted 2020-11-12; metadata updated 2020-11-17)
 - **Copyright**: Copyright © 2020 Greg Markowsky and Dylan Phung (retained under the source
   license)
 - **Source License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`),
@@ -33,7 +35,7 @@ None.
 ## Mathematical Scope
 
 This formalization covers all definitions, theorems, propositions, contour-integration proof steps,
-cited polynomial-moment prerequisites, and open questions in `arXiv:2011.06344v1` unconditionally in
+cited polynomial-moment prerequisites, and open questions in `arXiv:2011.06344v2` unconditionally in
 standard Lean axioms (`propext`, `Classical.choice`, and `Quot.sound`), with zero `sorry`s and
 zero custom axioms:
 

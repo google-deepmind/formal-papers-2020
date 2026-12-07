@@ -30,16 +30,16 @@ import Mathlib.Tactic.FieldSimp
 This module formalizes the four geometric structural lemmas of Section 2 of David Eppstein's
 *Dynamic Products of Ranks* (`arXiv:2007.08123`):
 
-* **Lemma 2 (`lem:hull`, `main.tex:95-103`)**: for `a ≤ x_i` and `b ≤ y_i`, the minimizer of
+* **Lemma 2 (`main.tex:95-103`)**: for `a ≤ x_i` and `b ≤ y_i`, the minimizer of
   `(x_i - a)(y_i - b)` lies on the boundary of the 2D convex hull of `S`, and is an extreme point
   (convex hull vertex) whenever `a < x_i ∧ b < y_i` or coordinates are distinct.
-* **Lemma 4 (`lem:bisector`, `main.tex:129-140`)**: the bisector of two distinct sites `(x_i, y_i)`
+* **Lemma 4 (`main.tex:129-140`)**: the bisector of two distinct sites `(x_i, y_i)`
   and `(x_j, y_j)` is a line passing through the other two bounding-box corners `(x_i, y_j)` and
   `(x_j, y_i)`.
-* **Lemma 5 (`lem:dom`, `main.tex:158-166`)**: for `a ≤ x_i` and `b ≤ y_i`, the maximizer of
+* **Lemma 5 (`main.tex:158-166`)**: for `a ≤ x_i` and `b ≤ y_i`, the maximizer of
   `(x_i - a)(y_i - b)` is a maximal point of `S` (and for any finite nonempty `S`, the maximum is
   attained at a maximal point).
-* **Lemma 6 (`lem:maxadj`, `main.tex:172-179`)**: consecutive maximal points in `x`-sorted order
+* **Lemma 6 (`main.tex:172-179`)**: consecutive maximal points in `x`-sorted order
   share a non-degenerate edge (the bounding-rectangle diagonal) in the maximization diagram.
 
 ## Main results
@@ -256,9 +256,9 @@ private theorem hyperbola_tangent_strict_gt {a b : ℝ} {p q : Point2D}
   have hpos : 0 < v₀ * u + u₀ * v - 2 * u₀ * v₀ := by nlinarith
   linarith
 
-/-! ### Lemma 2 (`lem:hull`, `main.tex:95-103`) -/
+/-! ### Lemma 2 (`main.tex:95-103`) -/
 
-/-- **Lemma 2 (`lem:hull`, `main.tex:95-103`, convex hull vertex version for strict bounds)**:
+/-- **Lemma 2 (`main.tex:95-103`, convex hull vertex for strict bounds)**:
 If `a ≤ q.1` and `b ≤ q.2` for all `q ∈ S`, and `p ∈ S` minimizes `(x - a)(y - b)` with
 `a < p.1` and `b < p.2`, then `p` is an extreme point (convex hull vertex) of `convexHull ℝ S`. -/
 theorem lem_hull_extreme_of_lt {S : Set Point2D} {a b : ℝ} {p : Point2D}
@@ -271,7 +271,7 @@ theorem lem_hull_extreme_of_lt {S : Set Point2D} {a b : ℝ} {p : Point2D}
   intro q hq hne
   exact hyperbola_tangent_strict_gt hax hby (hbounds q hq).1 (hbounds q hq).2 (hmin q hq) hne
 
-/-- **Lemma 2 (`lem:hull`, `main.tex:95-103`, convex hull vertex for distinct coordinates)**:
+/-- **Lemma 2 (`main.tex:95-103`, convex hull vertex for distinct coords)**:
 If `S` has distinct `x`- and `y`-coordinates (as in the product-of-ranks problem), `a ≤ q.1` and
 `b ≤ q.2` for all `q ∈ S`, and `p ∈ S` minimizes `(x - a)(y - b)`, then `p` is an extreme point
 (convex hull vertex) of `convexHull ℝ S`. -/
@@ -294,7 +294,7 @@ theorem lem_hull_extreme_of_distinct {S : Set Point2D} {a b : ℝ} {p : Point2D}
       exact lt_of_le_of_ne hle hne2.symm
     · exact lem_hull_extreme_of_lt hp hbounds hmin hax hby
 
-/-- **Lemma 2 (`lem:hull`, `main.tex:95-103`, general boundary version)**:
+/-- **Lemma 2 (`main.tex:95-103`, general boundary version)**:
 For any point set `S` and any `a, b` with `a ≤ q.1` and `b ≤ q.2` for all `q ∈ S`, any minimizer
 `p ∈ S` of `(x - a)(y - b)` lies on the boundary `frontier (convexHull ℝ S)` of the convex hull
 of `S`. -/
@@ -335,7 +335,7 @@ theorem lem_hull_frontier {S : Set Point2D} {a b : ℝ} {p : Point2D}
         · exact le_of_lt (hyperbola_tangent_strict_gt hax hby (hbounds q hq).1 (hbounds q hq).2
             (hmin q hq) hqp)
 
-/-! ### Lemma 4 (`lem:bisector`, `main.tex:129-140`) -/
+/-! ### Lemma 4 (`main.tex:129-140`) -/
 
 /-- Exact linear equation characterizing membership in `bisector p q`. -/
 theorem mem_bisector_iff (p q r : Point2D) :
@@ -343,7 +343,7 @@ theorem mem_bisector_iff (p q r : Point2D) :
   simp only [mem_bisector_eq, diagramFn_eq]
   constructor <;> intro h <;> linarith
 
-/-- **Lemma 4 (`lem:bisector`, `main.tex:129-140`, bounding-box corners)**:
+/-- **Lemma 4 (`main.tex:129-140`, bounding-box corners)**:
 The bisector of `(x_i, y_i)` and `(x_j, y_j)` passes through both other corners `(x_i, y_j)` and
 `(x_j, y_i)` of their bounding box. -/
 theorem lem_bisector_mem_corners (p q : Point2D) :
@@ -351,7 +351,7 @@ theorem lem_bisector_mem_corners (p q : Point2D) :
   rw [mem_bisector_iff, mem_bisector_iff]
   constructor <;> ring
 
-/-- **Lemma 4 (`lem:bisector`, `main.tex:129-140`, general line characterization)**:
+/-- **Lemma 4 (`main.tex:129-140`, general line characterization)**:
 For any two distinct sites `p ≠ q`, their bisector is a 1-dimensional affine subspace (a line)
 in `ℝ²` passing through `(p.1, q.2)` and `(q.1, p.2)`. -/
 theorem lem_bisector_isLine {p q : Point2D} (hpq : p ≠ q) :
@@ -413,7 +413,7 @@ theorem lem_bisector_isLine {p q : Point2D} (hpq : p ≠ q) :
     rw [hset]
     exact (lem_bisector_mem_corners p q).2
 
-/-- **Lemma 4 (`lem:bisector`, `main.tex:129-140`, exact affine span)**:
+/-- **Lemma 4 (`main.tex:129-140`, exact affine span)**:
 For any two distinct sites `p ≠ q`, `bisector p q` equals the unique affine line
 `affineSpan ℝ {(p.1, q.2), (q.1, p.2)}` through the other two corners of their bounding box. -/
 theorem lem_bisector_eq_affineSpan {p q : Point2D} (hpq : p ≠ q) :
@@ -461,9 +461,9 @@ theorem lem_bisector_eq_affineSpan {p q : Point2D} (hpq : p ≠ q) :
     rw [← h1, ← h2]
     ring
 
-/-! ### Lemma 5 (`lem:dom`, `main.tex:158-166`) -/
+/-! ### Lemma 5 (`main.tex:158-166`) -/
 
-/-- **Lemma 5 (`lem:dom`, `main.tex:158-166`, strict-bound version)**:
+/-- **Lemma 5 (`main.tex:158-166`, strict-bound version)**:
 If `a < q.1` and `b < q.2` for all `q ∈ S` (as holds for 1-based coordinate ranks), then any
 maximizer `p ∈ S` of `(x - a)(y - b)` is maximal in `S`. -/
 theorem lem_dom_of_strict {S : Set Point2D} {a b : ℝ} {p : Point2D}
@@ -479,7 +479,7 @@ theorem lem_dom_of_strict {S : Set Point2D} {a b : ℝ} {p : Point2D}
   simp only [shiftedProduct_eq] at hle
   ext <;> nlinarith
 
-/-- **Lemma 5 (`lem:dom`, `main.tex:158-166`, distinct-coordinate version)**:
+/-- **Lemma 5 (`main.tex:158-166`, distinct-coordinate version)**:
 If `S` has distinct `x`- and `y`-coordinates and `a ≤ q.1`, `b ≤ q.2` for all `q ∈ S`, then any
 maximizer `p ∈ S` of `(x - a)(y - b)` is maximal in `S`. -/
 theorem lem_dom_of_distinct {S : Set Point2D} {a b : ℝ} {p : Point2D}
@@ -497,7 +497,7 @@ theorem lem_dom_of_distinct {S : Set Point2D} {a b : ℝ} {p : Point2D}
   simp only [shiftedProduct_eq] at hle
   nlinarith
 
-/-- **Lemma 5 (`lem:dom`, `main.tex:158-166`, unique-maximizer version)**:
+/-- **Lemma 5 (`main.tex:158-166`, unique-maximizer version)**:
 For any point set `S` and any `a ≤ q.1`, `b ≤ q.2` for all `q ∈ S`, if `p ∈ S` is the unique
 maximizer of `(x - a)(y - b)` in `S`, then `p` is maximal in `S`. -/
 theorem lem_dom_of_unique {S : Set Point2D} {a b : ℝ} {p : Point2D}
@@ -512,7 +512,7 @@ theorem lem_dom_of_unique {S : Set Point2D} {a b : ℝ} {p : Point2D}
   simp only [shiftedProduct_eq] at hlt
   nlinarith
 
-/-- **Lemma 5 (`lem:dom`, `main.tex:158-166`, general existence version)**:
+/-- **Lemma 5 (`main.tex:158-166`, general existence version)**:
 For any finite nonempty point set `S` and any `a ≤ q.1`, `b ≤ q.2` for all `q ∈ S`, there exists
 a maximal point `p` of `S` attaining the maximum of `(x - a)(y - b)` over `S`. -/
 theorem exists_maximal_maximizer {S : Finset Point2D} (hne : S.Nonempty) {a b : ℝ}
@@ -540,7 +540,7 @@ theorem exists_maximal_maximizer {S : Finset Point2D} (hne : S.Nonempty) {a b : 
   · intro q hq
     exact hpval ▸ hmax₀ q hq
 
-/-! ### Lemma 6 (`lem:maxadj`, `main.tex:172-179`) -/
+/-! ### Lemma 6 (`main.tex:172-179`) -/
 
 /-- If a sequence of planar points consists entirely of maximal points and is strictly increasing
 in `x`-coordinate, then it is strictly decreasing in `y`-coordinate. -/
@@ -584,7 +584,7 @@ theorem self_strict_mem_maxCell {m : ℕ} {pts : Fin m → Point2D}
     shiftedProduct_eq_add_diagramFn _ _ _
   linarith
 
-/-- **Lemma 6 (`lem:maxadj`, `main.tex:172-179`)**:
+/-- **Lemma 6 (`main.tex:172-179`)**:
 Let `pts : Fin m → Point2D` be maximal points sorted strictly by `x`-coordinate, and let `pts i`
 and `pts j` (`j = i + 1`) be consecutive points in this ordering. Then in the maximization diagram
 for `(x_k - a)(y_k - b)`, the cells `maxCell (Set.range pts) (pts i)` and

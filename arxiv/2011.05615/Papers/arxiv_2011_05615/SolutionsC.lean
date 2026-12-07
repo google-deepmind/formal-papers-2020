@@ -29,7 +29,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 # Exact and Analytic Cosmological Solutions for Potential `V_C`
 
 This module formalizes Section 4.3 of *New cosmological solutions in hybrid metric-Palatini gravity
-from dynamical symmetries* (`arXiv:2011.05615v1`), under standard Lean axioms.
+from dynamical symmetries* (`arXiv:2011.05615v2`), under standard Lean axioms.
 
 ## Main contents
 
@@ -881,12 +881,12 @@ theorem isARSResonance_separatedOdeC_v (h₁ : ℝ) {v₀ : ℝ} (hv₀ : v₀ �
     IsARSResonance (separatedOdeBExpr (6 / v₀ ^ 2) (-h₁)) v₀ (-1) (-4) s ↔ s = -1 :=
   isARSResonance_separatedOdeB (-h₁) hv₀ s
 
-/-- Step 3 ARS consistency (`O(τ^4)`) for both components of `separatedOdeC` via `aB_laurent2`. -/
+/-- Step 3 ARS consistency (`O(τ^4)`) for both components of `separatedOdeC` via `aBLaurent2`. -/
 theorem isARSConsistentUpTo_separatedOdeC (h₁ : ℝ) {u₀ v₀ : ℝ} (hu₀ : u₀ ≠ 0) (hv₀ : v₀ ≠ 0) :
     IsARSConsistentUpTo (separatedOdeBExpr (6 / u₀ ^ 2) h₁)
-        (aB_laurent2 u₀ h₁) (aB_laurent2_deriv u₀ h₁) 4 ∧
+        (aBLaurent2 u₀ h₁) (aBLaurent2Deriv u₀ h₁) 4 ∧
       IsARSConsistentUpTo (separatedOdeBExpr (6 / v₀ ^ 2) (-h₁))
-        (aB_laurent2 v₀ (-h₁)) (aB_laurent2_deriv v₀ (-h₁)) 4 :=
+        (aBLaurent2 v₀ (-h₁)) (aBLaurent2Deriv v₀ (-h₁)) 4 :=
   ⟨isARSConsistentUpTo_aB_laurent2 h₁ hu₀, isARSConsistentUpTo_aB_laurent2 (-h₁) hv₀⟩
 
 /-- Convergent Laurent solution and de Sitter leading-order era (`a(t) ≃ (u₀ + v₀)(t - t₀)⁻¹`)

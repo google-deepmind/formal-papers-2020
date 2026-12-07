@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "Papers.arxiv_2011_10027"
-  description: "Lean 4 formalization of \"Contextual Subspace Variational Quantum Eigensolver\" (Quantum 5, 456 (2021); arXiv:2011.10027v3)."
+  description: "Lean 4 formalization of \"Contextual Subspace Variational Quantum Eigensolver\" (Quantum 5, 456 (2021); arXiv:2011.10027v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -25,7 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2011.10027"
     source_category: "arxiv"
     arxiv: "2011.10027"
-    arxiv_version: "v3"
+    arxiv_version: "v2"
     doi: "10.22331/q-2021-05-14-456"
     language: "en"
     note: "Published in Quantum 5, 456 (2021), accepted 2021-05-05 (arXiv:2011.10027v3); open-access under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)."

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: A. N. Trahtman, "Precise estimation on the
-   order of local testability of deterministic finite automaton", arXiv:2011.06253,
+   order of local testability of deterministic finite automaton", arXiv:2011.06253v1,
    https://arxiv.org/abs/2011.06253. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -14,25 +14,28 @@ public import Papers.arxiv_2011_06253.KMM
 import Mathlib.Data.Nat.Find
 
 /-!
-# Path Bounds on `ΓΓ`: Lemmas 3.2–3.6
+# Path Bounds on `ΓΓ`: Compiled Lemmas 3.3–3.7 (Source Labels 3.2–3.6)
 
-This module formalizes Lemmas 3.2 through 3.6 of Section 3 of A. N. Trahtman,
-*"Precise estimation on the order of local testability of deterministic finite automaton"*
-(`arXiv:2011.06253`, LNCS 1436, 1998):
+This module formalizes compiled Lemmas 3.3 through 3.7 (source labels `3.2`–`3.6`) of Section 3
+of A. N. Trahtman, *"Precise estimation on the order of local testability of deterministic finite
+automaton"* (`arXiv:2011.06253v1`, LNCS 1436, 1998):
 
 * Word-lifting helpers (`semigpWord`, `evalFrom_eq_listProd_ofSymbol`,
   `evalFrom_listProd_semigpWord`, `evalFrom_prefix_isSome`).
-* `lemma_3_2_path` and `lemma_3_2_alpha` (**Lemma 3.2**, `main.tex:288-301`): violation of `α_r`
-  forces a simple path of length `m * r + p` on `ΓΓ`; absence of simple paths of length `k - 1`
-  implies all identities `α_r` for `k`-testability.
-* `lemma_3_3` and `lemma_3_3_automaton` (**Lemma 3.3**, `main.tex:349-356`): an `r`-periodic path
-  of length `k + r - 1` refutes `α_r` and `k`-testability.
-* `lemma_3_4` and `lemma_3_4_automaton` (**Lemma 3.4**, `main.tex:373-383`): an `SCC`-restricted
-  path of length `k - 1` refutes `β` and `k`-testability.
-* `lemma_3_5` (**Lemma 3.5**, `main.tex:429-437`): on an `SCC`-semirestricted path, all second
-  components lie in one `SCC` of `Γ`, and the path is strongly simple.
-* `lemma_3_6` and `lemma_3_6_automaton` (**Lemma 3.6**, `main.tex:453-463`): an
-  `SCC`-semirestricted path of length `k - 1` refutes `β` and `k`-testability.
+* `lemma_3_2_path` and `lemma_3_2_alpha` (compiled **Lemma 3.3**, source label `3.2`,
+  `main.tex:288-301`): violation of `α_r` forces a simple path of length `m * r + p` on `ΓΓ`;
+  absence of simple paths of length `k - 1` implies all identities `α_r` for `k`-testability.
+* `lemma_3_3` and `lemma_3_3_automaton` (compiled **Lemma 3.4**, source label `3.3`,
+  `main.tex:349-356`): an `r`-periodic path of length `k + r - 1` refutes `α_r` and
+  `k`-testability.
+* `lemma_3_4` and `lemma_3_4_automaton` (compiled **Lemma 3.5**, source label `3.4`,
+  `main.tex:373-383`): an `SCC`-restricted path of length `k - 1` refutes `β` and `k`-testability.
+* `lemma_3_5` (compiled **Lemma 3.6**, source label `3.5`, `main.tex:429-437`): on an
+  `SCC`-semirestricted path, all second components lie in one `SCC` of `Γ`, and the path is
+  strongly simple.
+* `lemma_3_6` and `lemma_3_6_automaton` (compiled **Lemma 3.7**, source label `3.6`,
+  `main.tex:453-463`): an `SCC`-semirestricted path of length `k - 1` refutes `β` and
+  `k`-testability.
 -/
 
 public section
@@ -52,7 +55,7 @@ noncomputable def semigpWord {A : PartialDFA α Q}
 
 theorem semigpWord_ne_nil {A : PartialDFA α Q}
     (s : PartialDFA.TransitionSemigroup A) : semigpWord s ≠ [] :=
-  freeWordToList_ne_nil _
+  freeWordToList_ne_nil s.mem.choose
 
 theorem evalFrom_semigpWord {A : PartialDFA α Q}
     (s : PartialDFA.TransitionSemigroup A) (q : Q) :
@@ -141,7 +144,7 @@ theorem evalFrom_prefix_isSome {A : PartialDFA α Q} {q r : Q} {w : List α}
     rw [h1, Option.bind_some] at hw
     exact ⟨p, rfl, hw⟩
 
-/-! ## Lemma 3.2: Simple Path from Non-Validity of `α_r` -/
+/-! ## Compiled Lemma 3.3 (Source Label 3.2): Simple Path from Non-Validity of `α_r` -/
 
 private theorem replicate_drop_periodic {w : List α} {M N : ℕ} (hMN : M ≤ N) (i : ℕ)
     (hi : i + w.length ≤ M * w.length) :
@@ -206,9 +209,10 @@ private theorem replicate_take_add_period {w : List α} {N i t : ℕ}
   rw [List.take_take, List.take_take, Nat.min_eq_left (by omega)] at htake
   exact htake
 
-/-- **Lemma 3.2 (path existence, `main.tex:288-296`)**: under `SatisfiesKMM A`, if
-`(a_1 ⋯ a_r)^{m+1} a_1 ⋯ a_p ≠ (a_1 ⋯ a_r)^{m+2} a_1 ⋯ a_p` in `TransitionSemigroup A` for
-`r ≥ 1` and `p < r`, then `ΓΓ` contains a simple path of length `m * r + p`. -/
+/-- **Compiled Lemma 3.3** (source label `3.2`, path existence, `main.tex:288-296`): under
+`SatisfiesKMM A`, if `(a_1 ⋯ a_r)^{m+1} a_1 ⋯ a_p ≠ (a_1 ⋯ a_r)^{m+2} a_1 ⋯ a_p` in
+`TransitionSemigroup A` for `r ≥ 1` and `p < r`, then `ΓΓ` contains a simple path of length
+`m * r + p`. -/
 theorem lemma_3_2_path_of_satisfiesKMM {A : PartialDFA α Q} (hkmm : SatisfiesKMM A)
     {r m p : ℕ} (hr : 1 ≤ r) (hp : p < r)
     (xs : List (PartialDFA.TransitionSemigroup A)) (hxs : xs ≠ []) (hlen : xs.length = r)
@@ -684,9 +688,9 @@ theorem lemma_3_2_path_of_satisfiesKMM {A : PartialDFA α Q} (hkmm : SatisfiesKM
         · exact hk₀_min i (by omega) j (by omega) hij heq
         · exact hk₀_min j (by omega) i (by omega) hji heq.symm
 
-/-- **Lemma 3.2 (identities `α_r`, `main.tex:298-300`)**: under `SatisfiesKMM A`, if `ΓΓ` has no
-simple path of length `k - 1` (`k ≥ 1`), then `TransitionSemigroup A` satisfies `α_r` for every
-`r ≥ 1`. -/
+/-- **Compiled Lemma 3.3** (source label `3.2`, identities `α_r`, `main.tex:298-300`): under
+`SatisfiesKMM A`, if `ΓΓ` has no simple path of length `k - 1` (`k ≥ 1`), then
+`TransitionSemigroup A` satisfies `α_r` for every `r ≥ 1`. -/
 theorem lemma_3_2_alpha_of_satisfiesKMM {A : PartialDFA α Q} (hkmm : SatisfiesKMM A)
     {k : ℕ} (hno : ∀ Φ : PartialDFA.TwoTuplePath A, Φ.IsSimplePath → Φ.length ≠ k - 1)
     {r : ℕ} (hr : 1 ≤ r) :
@@ -703,7 +707,8 @@ theorem lemma_3_2_alpha_of_satisfiesKMM {A : PartialDFA α Q} (hkmm : SatisfiesK
   rw [hdiv] at hΦlen
   exact hno Φ hsimp hΦlen
 
-/-- **Lemma 3.2 (`main.tex:288-301`)** stated directly for a finite locally testable automaton. -/
+/-- **Compiled Lemma 3.3** (source label `3.2`, `main.tex:288-301`) stated directly for a finite
+locally testable automaton. -/
 theorem lemma_3_2_path [Finite Q] {A : PartialDFA α Q}
     (hlt : IsLocallyTestableSemigroup (PartialDFA.TransitionSemigroup A))
     {r m p : ℕ} (hr : 1 ≤ r) (hp : p < r)
@@ -713,7 +718,8 @@ theorem lemma_3_2_path [Finite Q] {A : PartialDFA α Q}
     ∃ Φ : PartialDFA.TwoTuplePath A, Φ.IsSimplePath ∧ Φ.length = m * r + p :=
   lemma_3_2_path_of_satisfiesKMM (satisfiesKMM_of_isLocallyTestable hlt) hr hp xs hxs hlen hne
 
-/-- Second part of **Lemma 3.2 (`main.tex:298-300`)** for a finite locally testable automaton. -/
+/-- Second part of **compiled Lemma 3.3** (source label `3.2`, `main.tex:298-300`) for a finite
+locally testable automaton. -/
 theorem lemma_3_2_alpha [Finite Q] {A : PartialDFA α Q}
     (hlt : IsLocallyTestableSemigroup (PartialDFA.TransitionSemigroup A))
     {k : ℕ} (hno : ∀ Φ : PartialDFA.TwoTuplePath A, Φ.IsSimplePath → Φ.length ≠ k - 1)
@@ -721,11 +727,11 @@ theorem lemma_3_2_alpha [Finite Q] {A : PartialDFA α Q}
     SatisfiesAlpha k r (PartialDFA.TransitionSemigroup A) :=
   lemma_3_2_alpha_of_satisfiesKMM (satisfiesKMM_of_isLocallyTestable hlt) hno hr
 
-/-! ## Lemma 3.3: Lower Bound from `r`-Periodic Paths -/
+/-! ## Compiled Lemma 3.4 (Source Label 3.3): Lower Bound from `r`-Periodic Paths -/
 
-/-- **Lemma 3.3 (`main.tex:349-356`)**: if `ΓΓ` contains an `r`-periodic path of length `k + r - 1`
-(`k ≥ 1`, `r ≥ 1`), then the identity `α_r` fails on `TransitionSemigroup A`, so the transition
-semigroup is not `k`-testable. -/
+/-- **Compiled Lemma 3.4** (source label `3.3`, `main.tex:349-356`): if `ΓΓ` contains an
+`r`-periodic path of length `k + r - 1` (`k ≥ 1`, `r ≥ 1`), then the identity `α_r` fails on
+`TransitionSemigroup A`, so the transition semigroup is not `k`-testable. -/
 theorem lemma_3_3 {A : PartialDFA α Q} {k r : ℕ} (hk : 1 ≤ k)
     (Φ : PartialDFA.TwoTuplePath A) (hper : Φ.IsRPeriodicPath r) (hlen : Φ.length = k + r - 1) :
     ¬ SatisfiesAlpha k r (PartialDFA.TransitionSemigroup A) := by
@@ -860,8 +866,8 @@ theorem lemma_3_3 {A : PartialDFA α Q} {k r : ℕ} (hk : 1 ≤ k)
   rw [hfin_fst, hfin_snd] at hcongr
   exact ((A.strictlyReaches_iff).mp Φ.finish.reaches).2 (Option.some.inj hcongr)
 
-/-- Automaton corollary of **Lemma 3.3 (`main.tex:349-356`)**: a reduced DFA with an `r`-periodic
-path of length `k + r - 1` on `ΓΓ` is not `k`-testable. -/
+/-- Automaton corollary of **compiled Lemma 3.4** (source label `3.3`, `main.tex:349-356`): a
+reduced DFA with an `r`-periodic path of length `k + r - 1` on `ΓΓ` is not `k`-testable. -/
 theorem lemma_3_3_automaton {α : Type u} {Q : Type u} {A : PartialDFA α Q}
     (hred : A.IsReduced) {k r : ℕ} (hk : 1 ≤ k) (hr : 1 ≤ r)
     (Φ : PartialDFA.TwoTuplePath A) (hper : Φ.IsRPeriodicPath r) (hlen : Φ.length = k + r - 1) :
@@ -870,10 +876,10 @@ theorem lemma_3_3_automaton {α : Type u} {Q : Type u} {A : PartialDFA α Q}
   have hS := PartialDFA.isKTestableSemigroup_of_isKTestableAutomaton hred hkA
   exact lemma_3_3 hk Φ hper hlen (satisfiesAlpha_of_isKTestableSemigroup hS hr)
 
-/-! ## Lemma 3.4: Lower Bound from `SCC`-Restricted Paths -/
+/-! ## Compiled Lemma 3.5 (Source Label 3.4): Lower Bound from `SCC`-Restricted Paths -/
 
-/-- **Lemma 3.4 (`main.tex:373-383`)** under `SatisfiesKMM A`: an `SCC`-restricted path of length
-`k - 1` (`k ≥ 1`) refutes identity `β` of `k`-testability. -/
+/-- **Compiled Lemma 3.5** (source label `3.4`, `main.tex:373-383`) under `SatisfiesKMM A`: an
+`SCC`-restricted path of length `k - 1` (`k ≥ 1`) refutes identity `β` of `k`-testability. -/
 theorem lemma_3_4_of_satisfiesKMM [Finite Q] {A : PartialDFA α Q} (hkmm : SatisfiesKMM A)
     {k : ℕ} (hk : 1 ≤ k) (Φ : PartialDFA.TwoTuplePath A)
     (hres : Φ.IsSCCRestrictedPath) (hlen : Φ.length = k - 1) :
@@ -988,7 +994,8 @@ theorem lemma_3_4_of_satisfiesKMM [Finite Q] {A : PartialDFA α Q} (hkmm : Satis
         rw [hsa] at hLHS
         exact hfin_ne (Option.some.inj hLHS)
 
-/-- **Lemma 3.4 (`main.tex:373-383`)** for a finite locally testable automaton. -/
+/-- **Compiled Lemma 3.5** (source label `3.4`, `main.tex:373-383`) for a finite locally testable
+automaton. -/
 theorem lemma_3_4 [Finite Q] {A : PartialDFA α Q}
     (hlt : IsLocallyTestableSemigroup (PartialDFA.TransitionSemigroup A))
     {k : ℕ} (hk : 1 ≤ k) (Φ : PartialDFA.TwoTuplePath A)
@@ -996,7 +1003,7 @@ theorem lemma_3_4 [Finite Q] {A : PartialDFA α Q}
     ¬ SatisfiesBeta k (PartialDFA.TransitionSemigroup A) :=
   lemma_3_4_of_satisfiesKMM (satisfiesKMM_of_isLocallyTestable hlt) hk Φ hres hlen
 
-/-- Automaton corollary of **Lemma 3.4 (`main.tex:373-383`)**. -/
+/-- Automaton corollary of **compiled Lemma 3.5** (source label `3.4`, `main.tex:373-383`). -/
 theorem lemma_3_4_automaton {α : Type u} {Q : Type u} [Finite Q] {A : PartialDFA α Q}
     (hred : A.IsReduced) (hlt : A.IsLocallyTestableAutomaton)
     {k : ℕ} (hk : 1 ≤ k) (Φ : PartialDFA.TwoTuplePath A)
@@ -1007,10 +1014,11 @@ theorem lemma_3_4_automaton {α : Type u} {Q : Type u} [Finite Q] {A : PartialDF
   have hS := PartialDFA.isKTestableSemigroup_of_isKTestableAutomaton hred hkA
   exact lemma_3_4 hltS hk Φ hres hlen (satisfiesBeta_of_isKTestableSemigroup hS)
 
-/-! ## Lemmas 3.5 and 3.6: Properties and Lower Bounds of `SCC`-Semirestricted Paths -/
+/-! ## Compiled Lemmas 3.6 and 3.7 (Sources 3.5 and 3.6): `SCC`-Semirestricted Paths -/
 
-/-- **Lemma 3.5 (`main.tex:429-437`)** under `SatisfiesKMM A`: on any `SCC`-semirestricted path
-`Φ`, all second components belong to one `SCC` of `Γ`, and `Φ` is strongly simple. -/
+/-- **Compiled Lemma 3.6** (source label `3.5`, `main.tex:429-437`) under `SatisfiesKMM A`: on any
+`SCC`-semirestricted path `Φ`, all second components belong to one `SCC` of `Γ`, and `Φ` is
+strongly simple. -/
 theorem lemma_3_5_of_satisfiesKMM {A : PartialDFA α Q} (hkmm : SatisfiesKMM A)
     {Φ : PartialDFA.TwoTuplePath A} (hsemi : Φ.IsSCCSemirestrictedPath) :
     (∀ i (hi : i ≤ Φ.length), A.SameSCC Φ.start.snd (Φ.nodeAt i hi).snd) ∧
@@ -1060,7 +1068,8 @@ theorem lemma_3_5_of_satisfiesKMM {A : PartialDFA α Q} (hkmm : SatisfiesKMM A)
       ((A.sameSCC_iff).mp hfin_scc).1) (A.reaches_of_step hq'_step)
   exact A.reaches_trans hp'_to_qi hqi_to_q'
 
-/-- **Lemma 3.5 (`main.tex:429-437`)** for a finite locally testable automaton. -/
+/-- **Compiled Lemma 3.6** (source label `3.5`, `main.tex:429-437`) for a finite locally testable
+automaton. -/
 theorem lemma_3_5 [Finite Q] {A : PartialDFA α Q}
     (hlt : IsLocallyTestableSemigroup (PartialDFA.TransitionSemigroup A))
     {Φ : PartialDFA.TwoTuplePath A} (hsemi : Φ.IsSCCSemirestrictedPath) :
@@ -1068,8 +1077,9 @@ theorem lemma_3_5 [Finite Q] {A : PartialDFA α Q}
     Φ.IsStronglySimplePath :=
   lemma_3_5_of_satisfiesKMM (satisfiesKMM_of_isLocallyTestable hlt) hsemi
 
-/-- **Lemma 3.6 (`main.tex:453-463`)**: if `ΓΓ` contains an `SCC`-semirestricted path of length
-`k - 1` (`k ≥ 1`), then identity `β` fails on `TransitionSemigroup A`. -/
+/-- **Compiled Lemma 3.7** (source label `3.6`, `main.tex:453-463`): if `ΓΓ` contains an
+`SCC`-semirestricted path of length `k - 1` (`k ≥ 1`), then identity `β` fails on
+`TransitionSemigroup A`. -/
 theorem lemma_3_6 {A : PartialDFA α Q} {k : ℕ} (hk : 1 ≤ k)
     (Φ : PartialDFA.TwoTuplePath A) (hsemi : Φ.IsSCCSemirestrictedPath)
     (hlen : Φ.length = k - 1) :
@@ -1171,7 +1181,7 @@ theorem lemma_3_6 {A : PartialDFA α Q} {k : ℕ} (hk : 1 ≤ k)
             (A.reaches_trans ((A.reaches_iff).mpr ⟨w_back, hpc⟩) (A.reaches_of_action hLHS))
             (A.reaches_of_step hq'_step)
 
-/-- Automaton corollary of **Lemma 3.6 (`main.tex:453-463`)**. -/
+/-- Automaton corollary of **compiled Lemma 3.7** (source label `3.6`, `main.tex:453-463`). -/
 theorem lemma_3_6_automaton {α : Type u} {Q : Type u} {A : PartialDFA α Q}
     (hred : A.IsReduced) {k : ℕ} (hk : 1 ≤ k) (Φ : PartialDFA.TwoTuplePath A)
     (hsemi : Φ.IsSCCSemirestrictedPath) (hlen : Φ.length = k - 1) :

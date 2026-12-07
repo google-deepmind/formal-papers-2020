@@ -1,5 +1,7 @@
 # Shrinkage under Random Projections, and Cubic Formula Lower Bounds for $\mathsf{AC}^0$
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of `arXiv:2012.02210v3` (*"Shrinkage under Random Projections, and Cubic Formula Lower Bounds for $\mathsf{AC}^0$"* by Yuval Filmus, Or Meir, and Avishay Tal, *Theory of Computing* 19(7):1–51, 2023), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution

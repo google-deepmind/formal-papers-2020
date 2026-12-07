@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Stilck França, Raul Garcia-Patron,
-   "A game of quantum advantage: linking verification and simulation", arXiv:2011.12173,
+   "A game of quantum advantage: linking verification and simulation", arXiv:2011.12173v1,
    https://arxiv.org/abs/2011.12173, DOI: https://doi.org/10.22331/q-2022-06-30-753. Original
    paper copyright (c) 2020 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -12,15 +12,16 @@ module
 -/
 
 public import Cslib.Probability.StatisticalDistance
-public import CslibFrontier.Probability.Concentration
-public import CslibFrontier.Probability.Divergence
 public import CslibFrontier.Probability.Entropy
+public import CslibFrontier.Probability.Product
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Finite
+import CslibFrontier.Probability.Concentration
+import CslibFrontier.Probability.Divergence
 import CslibFrontier.Probability.PMF
 import CslibFrontier.Probability.PMF.Uniform
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
@@ -33,7 +34,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes the foundational notation and Section 2–3.1 results of
 Daniel Stilck França and Raul Garcia-Patron, *A game of quantum advantage: linking verification
-and simulation* (`arXiv:2011.12173`, `main.tex` L342–348, L436–500):
+and simulation* (`arXiv:2011.12173v1`, `main.tex` L342–348, L436–500):
 
 ## Main definitions
 
@@ -217,8 +218,9 @@ theorem tvDist_eq_indicator_diff {α : Type*} [Fintype α] [DecidableEq α] (μ 
   rw [h1, h2, ← hpos_neg]
   ring
 
-/-- Dual variational characterization of total variation distance (`main.tex` L447 with the sharp
-factor `1`): `dist μ ν = sup_{f : α → [0, 1]} (𝔼_μ(f) - 𝔼_ν(f))`. -/
+/-- Dual variational characterization of total variation distance (Eq. (3),
+`main.tex` L447 with the sharp factor `1`):
+`dist μ ν = sup_{f : α → [0, 1]} (𝔼_μ(f) - 𝔼_ν(f))`. -/
 theorem tvDist_eq_sSup_expectVal_sub {α : Type*} [Fintype α] (μ ν : PMF α) :
     dist μ ν = sSup {r : ℝ | ∃ f : α → ℝ, (∀ x, f x ∈ Set.Icc (0 : ℝ) 1) ∧
       r = expectVal μ f - expectVal ν f} := by
@@ -236,8 +238,8 @@ theorem tvDist_eq_sSup_expectVal_sub {α : Type*} [Fintype α] (μ ν : PMF α) 
   exact le_antisymm (le_csSup hbdd hmem) (csSup_le ⟨dist μ ν, hmem⟩ fun r ⟨f, hf, hr⟩ ↦
     hr ▸ expectVal_sub_le_tvDist μ ν hf)
 
-/-- If no `[0, 1]`-valued test function distinguishes `μ` from `ν` by at least `ε`, then
-`dist μ ν ≤ ε` (`main.tex` L530). -/
+/-- If no `[0, 1]`-valued test function distinguishes `μ` from `ν` by at least `ε`
+(Eq. (6), `main.tex` L523–530), then `dist μ ν ≤ ε`. -/
 theorem tvDist_le_of_forall_expectVal_sub_lt {α : Type*} [Fintype α] (μ ν : PMF α) {ε : ℝ}
     (h : ∀ f : α → ℝ, (∀ x, f x ∈ Set.Icc (0 : ℝ) 1) → expectVal μ f - expectVal ν f < ε) :
     dist μ ν ≤ ε := by
@@ -305,8 +307,8 @@ theorem tvDist_ge_of_empirical_gap {α : Type*} [Fintype α] {s : ℕ}
   exact ⟨hexp, hexp.trans (abs_expectVal_sub_le_tvDist μ ν hf)⟩
 
 /-- Hoeffding tail bound for estimating `𝔼_μ(f)` within `ε / 2` using `s` i.i.d. samples of a
-`[0, 1]`-valued function `f` (`main.tex` L464–470): if `s ≥ 8 ε⁻² log(4 / δ)`, the deviation
-probability is at most `δ / 2`. -/
+`[0, 1]`-valued function `f` (Eqs. (4)–(5), `main.tex` L464–470): if `s ≥ 8 ε⁻² log(4 / δ)`,
+the deviation probability is at most `δ / 2`. -/
 theorem hoeffding_empiricalMean_le {α : Type*} [Fintype α] (μ : PMF α)
     {f : α → ℝ} (hf : ∀ x, f x ∈ Set.Icc (0 : ℝ) 1)
     {ε δ : ℝ} (hε : 0 < ε) (hδ : 0 < δ) {s : ℕ}
@@ -584,14 +586,14 @@ theorem not_literal_renyi_le_shannon :
 
 /-- Normalized MAXCUT objective `f_G(x) = (1 / (n Δ)) ∑_{e ∈ E(G)} (1 - δ(x_i, x_j))`
 (written as `(1 / (2 n Δ)) ∑_{i, j} 1_{i ∼ j ∧ x_i ≠ x_j}`) for a simple graph `G` on `Fin n`
-with degree bound `Δ` (`main.tex` L345). -/
+with degree bound `Δ` (Example 2.1, Eq. (2), `main.tex` L345). -/
 @[expose] noncomputable def maxCutFn {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
     (Δ : ℕ) (x : BitString n) : ℝ :=
   (∑ i : Fin n, ∑ j : Fin n, if G.Adj i j ∧ x i ≠ x j then (1 : ℝ) else 0) /
     (2 * (n * Δ : ℝ))
 
 /-- Every cut value satisfies `0 ≤ f_G(x) ≤ 1` when `G` has maximum degree at most `Δ` and
-`0 < n * Δ` (`main.tex` L347). -/
+`0 < n * Δ` (Example 2.1, `main.tex` L347). -/
 theorem maxCutFn_mem_Icc {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
     {Δ : ℕ} (hdeg : ∀ v : Fin n, G.degree v ≤ Δ) (hnΔ : 0 < n * Δ) (x : BitString n) :
     maxCutFn G Δ x ∈ Set.Icc (0 : ℝ) 1 := by

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Anqi Dong, Amirhossein Taghvaei, Tryphon T.
-   Georgiou, "Lasso formulation of the shortest path problem", arXiv:2005.09152v1 (2020-05-18),
+   Georgiou, "Lasso formulation of the shortest path problem", arXiv:2005.09152v2 (2020-05-18),
    https://arxiv.org/abs/2005.09152. Original paper copyright (c) 2020 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -32,7 +32,7 @@ This module defines the pre-connection inductive invariant `TwoTreeInv` and post
 invariant `PostConnInv`, closed-form joining denominators `tsFrontDen` and `bridgeDen`, edge
 joining values `twoTreesJoinVal`, aggregate joining threshold `twoTreesNextJoin`, vertex residual
 potential `twoTreesRes`, and the Step 0 (`A = ∅`, `λ ≥ λ₁`) analysis for Dong, Taghvaei, and
-Georgiou (*Lasso formulation of the shortest path problem*, `arXiv:2005.09152v1`, Section 5) under
+Georgiou (*Lasso formulation of the shortest path problem*, `arXiv:2005.09152v2`, Section 5) under
 standard Lean axioms.
 
 ## Main declarations

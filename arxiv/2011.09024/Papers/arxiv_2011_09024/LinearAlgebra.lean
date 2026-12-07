@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 David Conlon, Cosmin Pohoata, and Dmitriy Zakharov, "Random multilinear maps and the Erdős box
-problem", arXiv:2011.09024 (v3), https://arxiv.org/abs/2011.09024. Original paper copyright (c)
+problem", arXiv:2011.09024 (v2), https://arxiv.org/abs/2011.09024. Original paper copyright (c)
 2020 D. Conlon, C. Pohoata, and D. Zakharov, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,11 +20,11 @@ import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
-# Linear Algebra Preliminaries for Random Multilinear Maps (`arXiv:2011.09024v3`)
+# Linear Algebra Preliminaries for Random Multilinear Maps (`arXiv:2011.09024v2`)
 
 Formalization of Section 2.1 ("Linear algebra preliminaries", Claim 1) of David
 Conlon, Cosmin Pohoata, and Dmitriy Zakharov, *Random multilinear maps and the Erdős box problem*
-(`pohoata2021_v3.tex`, `arXiv:2011.09024v3`), together with the
+(`pohoata2021_v3.tex`, `arXiv:2011.09024v2`), together with the
 evaluation-fiber and linearly-independent-pair counting lemmas used in Section 2.2:
 
 1. **Subspace restriction and uniform distribution preservation (Claim 1)**:
@@ -65,7 +65,7 @@ evaluation-fiber and linearly-independent-pair counting lemmas used in Section 2
 
 ## Source correspondence
 
-- `pohoata2021_v3.tex` (`arXiv:2011.09024v3`):
+- `pohoata2021_v3.tex` (`arXiv:2011.09024v2`):
   - Section 2.1 (`lines 209–228`, Claim 1): `restrictSubmodule`,
     `restrictSubmodule_surjective`, `card_preimage_restrictSubmodule`,
     `map_uniformOfFintype_restrictSubmodule`, and `r`-tuple variants `restrictSubmoduleTuple*`.

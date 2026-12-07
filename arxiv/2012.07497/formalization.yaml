@@ -25,7 +25,7 @@ sources:
     url: "https://arxiv.org/abs/2012.07497"
     source_category: "arxiv"
     arxiv: "2012.07497"
-    arxiv_version: "v1"
+    arxiv_version: "v4"
     submitted_date: "2020-12-14"
     updated_date: "2022-09-29"
     doi: "10.1109/ACCESS.2022.3210519"
