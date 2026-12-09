@@ -37,6 +37,11 @@ related_formalizations:
     relationship: "builds-on"
   - id: "https://github.com/TauCetiProject/TauCeti"
     relationship: "builds-on"
+  - id: "https://github.com/gournay/Wobbly-tables"
+    name: "Companion Lean formalization (Antoine Gournay)"
+    relationship: "independent"
+    url: "https://github.com/gournay/Wobbly-tables"
+    note: "Original Lean formalization referenced in arXiv:2004.09260; this Lean 4 package is an independent AI-generated formalization from the paper."
 
 automation:
   methods:
@@ -46,9 +51,9 @@ automation:
 
 status:
   axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
   sorry_count: 0
   sorry_in_definitions: 0
 

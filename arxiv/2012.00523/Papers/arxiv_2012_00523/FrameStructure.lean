@@ -11,7 +11,7 @@ module
    original authors is implied. See README.md.
 -/
 
-public import PaperLib.Geometry.Contact.ParacontactRiemannianClass
+public import Papers.arxiv_2012_00523.Prerequisites.Geometry.Contact.ParacontactRiemannianClass
 public import Mathlib.Geometry.Manifold.Instances.Real
 
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas

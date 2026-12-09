@@ -245,10 +245,89 @@ lemma neutralShiftOp_apply_of_lt {a g : ℝ → ℝ} {t₀ : ℝ} {y : ℝ → �
     (h : g t < t₀) : neutralShiftOp a g t₀ y t = 0 := by
   simp [neutralShiftOp_apply, not_le.mpr h]
 
+lemma nullMeasurable_restrict_mono {S T : Set ℝ} (hST : S ⊆ T) {f : ℝ → ℝ}
+    (hf : NullMeasurable f (volume.restrict T)) :
+    NullMeasurable f (volume.restrict S) :=
+  (hf.aemeasurable.mono_ac
+    (Measure.absolutelyContinuous_of_le (Measure.restrict_mono hST le_rfl))).nullMeasurable
+
+lemma nullMeasurable_indicator_Ici {t₀ : ℝ} {y : ℝ → ℝ}
+    (hy : NullMeasurable y (volume.restrict (Ici t₀))) :
+    NullMeasurable ((Ici t₀).indicator y) volume := by
+  set y₀ := hy.aemeasurable.mk y
+  have hy₀ : Measurable y₀ := hy.aemeasurable.measurable_mk
+  have hae : ∀ᵐ t ∂volume.restrict (Ici t₀), y t = y₀ t := hy.aemeasurable.ae_eq_mk
+  rw [ae_restrict_iff' measurableSet_Ici] at hae
+  refine ((hy₀.indicator (measurableSet_Ici (a := t₀))).nullMeasurable).congr ?_
+  filter_upwards [hae] with t ht
+  by_cases hmem : t ∈ Ici t₀
+  · simp [indicator_of_mem hmem, ht hmem]
+  · simp [indicator_of_notMem hmem]
+
+lemma nullMeasurable_ite_le_const_right {μ : Measure ℝ} {p f g : ℝ → ℝ} {c : ℝ}
+    (hp : NullMeasurable p μ) (hf : NullMeasurable f μ) (hg : NullMeasurable g μ) :
+    NullMeasurable (fun t => if c ≤ p t then f t else g t) μ := by
+  have hset : NullMeasurableSet {t : ℝ | c ≤ p t} μ := hp measurableSet_Ici
+  have h1 : NullMeasurable (Set.indicator {t : ℝ | c ≤ p t} f) μ := by
+    intro s hs
+    have hf1 := hf hs
+    have h0 : NullMeasurableSet ((0 : ℝ → ℝ) ⁻¹' s) μ :=
+      (measurable_const hs).nullMeasurableSet
+    have hpre : Set.indicator {t : ℝ | c ≤ p t} f ⁻¹' s =
+        ({t : ℝ | c ≤ p t} ∩ f ⁻¹' s) ∪ ({t : ℝ | c ≤ p t}ᶜ ∩ (0 : ℝ → ℝ) ⁻¹' s) := by
+      ext t; by_cases ht : c ≤ p t <;> simp [ht]
+    rw [hpre]
+    exact (hset.inter hf1).union (hset.compl.inter h0)
+  have h2 : NullMeasurable (Set.indicator {t : ℝ | c ≤ p t}ᶜ g) μ := by
+    intro s hs
+    have hg1 := hg hs
+    have h0 : NullMeasurableSet ((0 : ℝ → ℝ) ⁻¹' s) μ :=
+      (measurable_const hs).nullMeasurableSet
+    have hpre : Set.indicator {t : ℝ | c ≤ p t}ᶜ g ⁻¹' s =
+        ({t : ℝ | c ≤ p t}ᶜ ∩ g ⁻¹' s) ∪ ({t : ℝ | c ≤ p t} ∩ (0 : ℝ → ℝ) ⁻¹' s) := by
+      ext t; by_cases ht : c ≤ p t <;> simp [ht]
+    rw [hpre]
+    exact (hset.compl.inter hg1).union (hset.inter h0)
+  have heq : (fun t => if c ≤ p t then f t else g t) =
+      fun t => Set.indicator {t : ℝ | c ≤ p t} f t +
+        Set.indicator {t : ℝ | c ≤ p t}ᶜ g t := by
+    ext t; by_cases ht : c ≤ p t <;> simp [ht]
+  rw [heq]
+  exact (h1.aemeasurable.add h2.aemeasurable).nullMeasurable
+
+lemma nullMeasurable_ite_lt_const {μ : Measure ℝ} {p f g : ℝ → ℝ} {c : ℝ}
+    (hp : NullMeasurable p μ) (hf : NullMeasurable f μ) (hg : NullMeasurable g μ) :
+    NullMeasurable (fun t => if p t < c then f t else g t) μ := by
+  have heq : (fun t => if p t < c then f t else g t) =
+      fun t => if c ≤ p t then g t else f t := by
+    ext t; by_cases ht : p t < c <;> simp [ht, not_lt.mp, not_le.mpr]
+  rw [heq]
+  exact nullMeasurable_ite_le_const_right hp hg hf
+
 lemma measurable_neutralShiftOp {a g y : ℝ → ℝ} {t₀ : ℝ}
     (ha : Measurable a) (hg : Measurable g) (hy : Measurable y) :
     Measurable (neutralShiftOp a g t₀ y) :=
   Measurable.ite (measurableSet_le measurable_const hg) (ha.mul (hy.comp hg)) measurable_const
+
+lemma nullMeasurable_neutralShiftOp {a g y : ℝ → ℝ} {t₀ : ℝ}
+    (ha : NullMeasurable a (volume.restrict (Ici t₀)))
+    (hg_qmp : QuasiMeasurePreserving g (volume.restrict (Ici t₀)) volume)
+    (hy : NullMeasurable y (volume.restrict (Ici t₀))) :
+    NullMeasurable (neutralShiftOp a g t₀ y) (volume.restrict (Ici t₀)) := by
+  have hg : NullMeasurable g (volume.restrict (Ici t₀)) := hg_qmp.aemeasurable.nullMeasurable
+  have hy_comp : NullMeasurable (fun t => (Ici t₀).indicator y (g t))
+      (volume.restrict (Ici t₀)) :=
+    (nullMeasurable_indicator_Ici hy).comp_quasiMeasurePreserving hg_qmp
+  have heq : neutralShiftOp a g t₀ y =
+      fun t => if t₀ ≤ g t then a t * (Ici t₀).indicator y (g t) else 0 := by
+    ext t
+    rw [neutralShiftOp_apply]
+    split_ifs with hge
+    · rw [indicator_of_mem hge]
+    · rfl
+  rw [heq]
+  exact nullMeasurable_ite_le_const_right hg
+    (ha.aemeasurable.mul hy_comp.aemeasurable).nullMeasurable measurable_const.nullMeasurable
 
 lemma neutralShiftOp_add (a g : ℝ → ℝ) (t₀ : ℝ) (y z : ℝ → ℝ) (t : ℝ) :
     neutralShiftOp a g t₀ (y + z) t =
@@ -282,6 +361,17 @@ lemma measurable_neutralShiftOp_iter {a g f : ℝ → ℝ} {t₀ : ℝ}
   | n + 1 => by
     rw [Function.iterate_succ_apply']
     exact measurable_neutralShiftOp ha hg (measurable_neutralShiftOp_iter ha hg hf n)
+
+lemma nullMeasurable_neutralShiftOp_iter {a g f : ℝ → ℝ} {t₀ : ℝ}
+    (ha : NullMeasurable a (volume.restrict (Ici t₀)))
+    (hg_qmp : QuasiMeasurePreserving g (volume.restrict (Ici t₀)) volume)
+    (hf : NullMeasurable f (volume.restrict (Ici t₀))) :
+    ∀ n : ℕ, NullMeasurable ((neutralShiftOp a g t₀)^[n] f) (volume.restrict (Ici t₀))
+  | 0 => hf
+  | n + 1 => by
+    rw [Function.iterate_succ_apply']
+    exact nullMeasurable_neutralShiftOp ha hg_qmp
+      (nullMeasurable_neutralShiftOp_iter ha hg_qmp hf n)
 
 /-- Essential supremum bound for a single application of `neutralShiftOp` on `[t₀, t₁]`. -/
 lemma ae_abs_neutralShiftOp_le {a g y : ℝ → ℝ} {t₀ t₁ : ℝ}
@@ -405,9 +495,24 @@ lemma ae_summable_and_abs_neumannSeries_le {a g f : ℝ → ℝ} {t₀ t₁ : �
     _ = (∑' n, A ^ n) * F := hmul
     _ = (1 - A)⁻¹ * F := by rw [hts]
 
+lemma nullMeasurable_finset_sum {ι : Type*} {μ : Measure ℝ} (s : Finset ι)
+    {f : ι → ℝ → ℝ} (hf : ∀ i ∈ s, NullMeasurable (f i) μ) :
+    NullMeasurable (fun t => ∑ i ∈ s, f i t) μ := by
+  have heq : (fun t => ∑ i ∈ s, f i t) = ∑ i ∈ s, f i := by ext t; simp
+  rw [heq]
+  exact (Finset.aemeasurable_sum s fun i hi => (hf i hi).aemeasurable).nullMeasurable
+
+lemma aestronglyMeasurable_neutralShiftOp_iter {a g f : ℝ → ℝ} {t₀ : ℝ}
+    (ha : NullMeasurable a (volume.restrict (Ici t₀)))
+    (hg_qmp : QuasiMeasurePreserving g (volume.restrict (Ici t₀)) volume)
+    (hf : NullMeasurable f (volume.restrict (Ici t₀))) (n : ℕ) :
+    AEStronglyMeasurable ((neutralShiftOp a g t₀)^[n] f) (volume.restrict (Ici t₀)) :=
+  (nullMeasurable_neutralShiftOp_iter ha hg_qmp hf n).aemeasurable.aestronglyMeasurable
+
 /-- A.e. strong measurability of the Neumann series on `[t₀, t₁]`. -/
 lemma aestronglyMeasurable_neumannSeries {a g f : ℝ → ℝ} {t₀ t₁ : ℝ}
-    (ha_m : Measurable a) (hg_m : Measurable g) (hf_m : Measurable f)
+    (ha_m : NullMeasurable a (volume.restrict (Ici t₀)))
+    (hf_m : NullMeasurable f (volume.restrict (Ici t₀)))
     (ha_bdd : EssBoundedOn a (Ici t₀))
     (ha_lt : essSupNorm a (Ici t₀) < 1)
     (hg_qmp : QuasiMeasurePreserving g (volume.restrict (Ici t₀)) volume)
@@ -416,8 +521,13 @@ lemma aestronglyMeasurable_neumannSeries {a g f : ℝ → ℝ} {t₀ t₁ : ℝ}
     AEStronglyMeasurable (neumannSeries a g t₀ f) (volume.restrict (Icc t₀ t₁)) := by
   refine aestronglyMeasurable_of_tendsto_ae atTop
     (f := fun N t => ∑ n ∈ Finset.range N, (neutralShiftOp a g t₀)^[n] f t)
-    (fun N => (Finset.measurable_sum (Finset.range N) fun n _ =>
-      measurable_neutralShiftOp_iter ha_m hg_m hf_m n).aestronglyMeasurable) ?_
+    (fun N => by
+      have heq : (fun t => ∑ n ∈ Finset.range N, (neutralShiftOp a g t₀)^[n] f t) =
+          ∑ n ∈ Finset.range N, (neutralShiftOp a g t₀)^[n] f := by ext t; simp
+      rw [heq]
+      exact Finset.aestronglyMeasurable_sum (Finset.range N) fun n _ =>
+        (aestronglyMeasurable_neutralShiftOp_iter ha_m hg_qmp hf_m n).mono_measure
+          (Measure.restrict_mono Icc_subset_Ici_self le_rfl)) ?_
   filter_upwards [ae_summable_and_abs_neumannSeries_le ha_bdd ha_lt hg_qmp hg_le hf] with t ht
   exact ht.1.of_abs.hasSum.tendsto_sum_nat
 
@@ -512,14 +622,14 @@ def NeutralEq.ofScalar (a b g h : ℝ → ℝ) (σ τ : ℝ) : NeutralEq 1 where
 
 /-- Standing admissibility hypotheses for equation (1.1) on `[t₀, ∞)` (Section 2, lines 183–192). -/
 structure NeutralEq.Admissible {m : ℕ} (E : NeutralEq m) (t₀ : ℝ) : Prop where
-  /-- `a` is Lebesgue measurable (here Borel measurable). -/
-  meas_a : Measurable E.a
-  /-- Each `b_k` is measurable. -/
-  meas_b : ∀ k, Measurable (E.b k)
-  /-- `g` is measurable. -/
-  meas_g : Measurable E.g
-  /-- Each `h_k` is measurable. -/
-  meas_h : ∀ k, Measurable (E.h k)
+  /-- `a` is Lebesgue measurable on `[t₀, ∞)`. -/
+  meas_a : NullMeasurable E.a (volume.restrict (Ici t₀))
+  /-- Each `b_k` is Lebesgue measurable on `[t₀, ∞)`. -/
+  meas_b : ∀ k, NullMeasurable (E.b k) (volume.restrict (Ici t₀))
+  /-- `g` is Lebesgue measurable on `[t₀, ∞)`. -/
+  meas_g : NullMeasurable E.g (volume.restrict (Ici t₀))
+  /-- Each `h_k` is Lebesgue measurable on `[t₀, ∞)`. -/
+  meas_h : ∀ k, NullMeasurable (E.h k) (volume.restrict (Ici t₀))
   /-- `a` is essentially bounded on `[t₀, ∞)`. -/
   bdd_a : EssBoundedOn E.a (Ici t₀)
   /-- Essential supremum bound `‖a‖_[t₀,∞) < 1` (equation (1.2)). -/
@@ -539,10 +649,10 @@ structure NeutralEq.Admissible {m : ℕ} (E : NeutralEq m) (t₀ : ℝ) : Prop w
 
 lemma NeutralEq.Admissible.mono {m : ℕ} {E : NeutralEq m} {t₀ s : ℝ}
     (hE : E.Admissible t₀) (hts : t₀ ≤ s) : E.Admissible s where
-  meas_a := hE.meas_a
-  meas_b := hE.meas_b
-  meas_g := hE.meas_g
-  meas_h := hE.meas_h
+  meas_a := nullMeasurable_restrict_mono (Ici_subset_Ici.mpr hts) hE.meas_a
+  meas_b := fun k => nullMeasurable_restrict_mono (Ici_subset_Ici.mpr hts) (hE.meas_b k)
+  meas_g := nullMeasurable_restrict_mono (Ici_subset_Ici.mpr hts) hE.meas_g
+  meas_h := fun k => nullMeasurable_restrict_mono (Ici_subset_Ici.mpr hts) (hE.meas_h k)
   bdd_a := essBoundedOn_mono_set (Ici_subset_Ici.mpr hts) hE.bdd_a
   norm_a_lt_one :=
     (essSupNorm_mono_set (Ici_subset_Ici.mpr hts) hE.bdd_a).trans_lt hE.norm_a_lt_one
@@ -554,11 +664,11 @@ lemma NeutralEq.Admissible.mono {m : ℕ} {E : NeutralEq m} {t₀ s : ℝ}
   g_bounds := fun t ht => hE.g_bounds t (hts.trans ht)
   h_bounds := fun k t ht => hE.h_bounds k t (hts.trans ht)
 
-/-- Locally essentially bounded forcing `f` and bounded Borel initial functions `φ, ψ`
-for the IVP (2.1)–(2.2) (Section 2, lines 209–211). -/
+/-- Locally essentially bounded Lebesgue-measurable forcing `f` and bounded Borel initial
+functions `φ, ψ` for the IVP (2.1)–(2.2) (Section 2, lines 209–211). -/
 structure InitialData (t₀ : ℝ) (f φ ψ : ℝ → ℝ) : Prop where
-  /-- `f` is measurable. -/
-  meas_f : Measurable f
+  /-- `f` is Lebesgue measurable on `[t₀, ∞)`. -/
+  meas_f : NullMeasurable f (volume.restrict (Ici t₀))
   /-- `f` is locally essentially bounded on `[t₀, ∞)`. -/
   locBdd_f : ∀ t₁ ≥ t₀, EssBoundedOn f (Icc t₀ t₁)
   /-- `φ` is Borel measurable. -/
@@ -614,6 +724,165 @@ lemma isFundamentalFunction_iff {m : ℕ} (E : NeutralEq m) (t₀ : ℝ) (X : �
     IsFundamentalFunction E t₀ X ↔
       ∀ s ≥ t₀, IsSolution E s 0 (fundInit s) 0 (fun t => X t s) := by
   rfl
+
+/-! ### Borel-measurable representatives on `[t₀, ∞)` -/
+
+/-- A Borel-measurable representative of `f` equal to `f` a.e. on `[t₀, ∞)`. -/
+noncomputable def borelFun (f : ℝ → ℝ) (t₀ : ℝ) : ℝ → ℝ :=
+  @dite _ (NullMeasurable f (volume.restrict (Ici t₀))) (Classical.propDecidable _)
+    (fun hf => hf.aemeasurable.mk f) (fun _ => 0)
+
+lemma measurable_borelFun (f : ℝ → ℝ) (t₀ : ℝ) : Measurable (borelFun f t₀) := by
+  classical
+  dsimp only [borelFun]
+  split_ifs with hf
+  · exact hf.aemeasurable.measurable_mk
+  · exact measurable_const
+
+lemma borelFun_ae_eq {f : ℝ → ℝ} {t₀ : ℝ}
+    (hf : NullMeasurable f (volume.restrict (Ici t₀))) :
+    borelFun f t₀ =ᵐ[volume.restrict (Ici t₀)] f := by
+  classical
+  dsimp only [borelFun]
+  split_ifs
+  exact hf.aemeasurable.ae_eq_mk.symm
+
+/-- Borel-measurable representative of `E` preserving admissibility and `[t - σ, t]`/`[t - τ_k, t]`
+delay bounds everywhere. -/
+noncomputable def borelNeutralEq {m : ℕ} (E : NeutralEq m) (t₀ : ℝ) : NeutralEq m where
+  a := borelFun E.a t₀
+  b k := borelFun (E.b k) t₀
+  g t := max (t - E.σ) (min t (borelFun E.g t₀ t))
+  h k t := max (t - E.τ k) (min t (borelFun (E.h k) t₀ t))
+  σ := E.σ
+  τ := E.τ
+
+lemma measurable_borelNeutralEq_a {m : ℕ} (E : NeutralEq m) (t₀ : ℝ) :
+    Measurable (borelNeutralEq E t₀).a :=
+  measurable_borelFun E.a t₀
+
+lemma measurable_borelNeutralEq_b {m : ℕ} (E : NeutralEq m) (t₀ : ℝ) (k : Fin m) :
+    Measurable ((borelNeutralEq E t₀).b k) :=
+  measurable_borelFun (E.b k) t₀
+
+lemma measurable_borelNeutralEq_g {m : ℕ} (E : NeutralEq m) (t₀ : ℝ) :
+    Measurable (borelNeutralEq E t₀).g :=
+  (measurable_id.sub measurable_const).max (measurable_id.min (measurable_borelFun E.g t₀))
+
+lemma measurable_borelNeutralEq_h {m : ℕ} (E : NeutralEq m) (t₀ : ℝ) (k : Fin m) :
+    Measurable ((borelNeutralEq E t₀).h k) :=
+  (measurable_id.sub measurable_const).max (measurable_id.min (measurable_borelFun (E.h k) t₀))
+
+lemma borelNeutralEq_a_ae {m : ℕ} {E : NeutralEq m} {t₀ : ℝ} (hE : E.Admissible t₀) :
+    (borelNeutralEq E t₀).a =ᵐ[volume.restrict (Ici t₀)] E.a :=
+  borelFun_ae_eq hE.meas_a
+
+lemma borelNeutralEq_b_ae {m : ℕ} {E : NeutralEq m} {t₀ : ℝ} (hE : E.Admissible t₀)
+    (k : Fin m) : (borelNeutralEq E t₀).b k =ᵐ[volume.restrict (Ici t₀)] E.b k :=
+  borelFun_ae_eq (hE.meas_b k)
+
+lemma borelNeutralEq_g_ae {m : ℕ} {E : NeutralEq m} {t₀ : ℝ} (hE : E.Admissible t₀) :
+    (borelNeutralEq E t₀).g =ᵐ[volume.restrict (Ici t₀)] E.g := by
+  filter_upwards [borelFun_ae_eq hE.meas_g, ae_restrict_mem measurableSet_Ici] with t ht hm
+  have hb := hE.g_bounds t hm
+  dsimp only [borelNeutralEq]
+  rw [ht, min_eq_right (by linarith), max_eq_right (by linarith)]
+
+lemma borelNeutralEq_h_ae {m : ℕ} {E : NeutralEq m} {t₀ : ℝ} (hE : E.Admissible t₀)
+    (k : Fin m) : (borelNeutralEq E t₀).h k =ᵐ[volume.restrict (Ici t₀)] E.h k := by
+  filter_upwards [borelFun_ae_eq (hE.meas_h k), ae_restrict_mem measurableSet_Ici] with t ht hm
+  have hb := hE.h_bounds k t hm
+  dsimp only [borelNeutralEq]
+  rw [ht, min_eq_right (by linarith), max_eq_right (by linarith)]
+
+lemma borelNeutralEq_admissible {m : ℕ} {E : NeutralEq m} {t₀ : ℝ} (hE : E.Admissible t₀) :
+    (borelNeutralEq E t₀).Admissible t₀ where
+  meas_a := (measurable_borelNeutralEq_a E t₀).nullMeasurable
+  meas_b k := (measurable_borelNeutralEq_b E t₀ k).nullMeasurable
+  meas_g := (measurable_borelNeutralEq_g E t₀).nullMeasurable
+  meas_h k := (measurable_borelNeutralEq_h E t₀ k).nullMeasurable
+  bdd_a := by
+    refine essBoundedOn_of_abs_le_ae hE.bdd_a ?_
+    filter_upwards [borelNeutralEq_a_ae hE] with t ht; rw [ht]
+  norm_a_lt_one := by
+    rw [essSupNorm_congr_ae (borelNeutralEq_a_ae hE)]; exact hE.norm_a_lt_one
+  bdd_b k := by
+    refine essBoundedOn_of_abs_le_ae (hE.bdd_b k) ?_
+    filter_upwards [borelNeutralEq_b_ae hE k] with t ht; rw [ht]
+  qmp_g := ⟨(measurable_borelNeutralEq_g E t₀).aemeasurable, by
+    change Measure.map (borelNeutralEq E t₀).g (volume.restrict (Ici t₀)) ≪ volume
+    rw [Measure.map_congr (borelNeutralEq_g_ae hE)]
+    exact hE.qmp_g.absolutelyContinuous⟩
+  σ_pos := hE.σ_pos
+  τ_pos := hE.τ_pos
+  g_bounds t _ := by
+    dsimp only [borelNeutralEq]
+    constructor
+    · exact sub_nonneg.mpr (max_le (by linarith [hE.σ_pos]) (min_le_left _ _))
+    · linarith [le_max_left (t - E.σ) (min t (borelFun E.g t₀ t))]
+  h_bounds k t _ := by
+    dsimp only [borelNeutralEq]
+    constructor
+    · exact sub_nonneg.mpr (max_le (by linarith [hE.τ_pos k]) (min_le_left _ _))
+    · linarith [le_max_left (t - E.τ k) (min t (borelFun (E.h k) t₀ t))]
+
+lemma isSolution_borelNeutralEq_iff {m : ℕ} {E : NeutralEq m} {t₀ s : ℝ}
+    {f f' φ ψ x : ℝ → ℝ} (hE : E.Admissible t₀) (hs : t₀ ≤ s)
+    (hf : f =ᵐ[volume.restrict (Ici s)] f') :
+    IsSolution E s f φ ψ x ↔ IsSolution (borelNeutralEq E t₀) s f' φ ψ x := by
+  have hac : volume.restrict (Ici s) ≤ volume.restrict (Ici t₀) :=
+    Measure.restrict_mono (Ici_subset_Ici.mpr hs) le_rfl
+  have ha := ae_mono hac (borelNeutralEq_a_ae hE)
+  have hb : ∀ᵐ t ∂volume.restrict (Ici s),
+      ∀ k : Fin m, (borelNeutralEq E t₀).b k t = E.b k t :=
+    ae_all_iff.mpr fun k => ae_mono hac (borelNeutralEq_b_ae hE k)
+  have hg := ae_mono hac (borelNeutralEq_g_ae hE)
+  have hh : ∀ᵐ t ∂volume.restrict (Ici s),
+      ∀ k : Fin m, (borelNeutralEq E t₀).h k t = E.h k t :=
+    ae_all_iff.mpr fun k => ae_mono hac (borelNeutralEq_h_ae hE k)
+  simp only [isSolution_iff]
+  constructor <;> rintro ⟨h1, h2, h3, h4⟩ <;> refine ⟨h1, h2, h3, ?_⟩
+  · filter_upwards [h4, hf, ha, hb, hg, hh] with t ht hft hat hbt hgt hht
+    simp only [hat, hgt]
+    rw [← hft, ← ht]
+    congr 1
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [hbt k, hht k]
+  · filter_upwards [h4, hf, ha, hb, hg, hh] with t ht hft hat hbt hgt hht
+    rw [← hat, ← hgt, hft, ← ht]
+    congr 1
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [hbt k, hht k]
+
+lemma isFundamentalFunction_borelNeutralEq_iff {m : ℕ} {E : NeutralEq m} {t₀ : ℝ}
+    {X : ℝ → ℝ → ℝ} (hE : E.Admissible t₀) :
+    IsFundamentalFunction E t₀ X ↔ IsFundamentalFunction (borelNeutralEq E t₀) t₀ X := by
+  simp only [isFundamentalFunction_iff]
+  constructor <;> intro h s hs
+  · exact (isSolution_borelNeutralEq_iff hE hs Filter.EventuallyEq.rfl).mp (h s hs)
+  · exact (isSolution_borelNeutralEq_iff hE hs Filter.EventuallyEq.rfl).mpr (h s hs)
+
+lemma ae_neumannSeries_borelNeutralEq {m : ℕ} {E : NeutralEq m} {t₀ : ℝ} {r r' : ℝ → ℝ}
+    (hE : E.Admissible t₀) (hr : r =ᵐ[volume.restrict (Ici t₀)] r') :
+    neumannSeries E.a E.g t₀ r =ᵐ[volume.restrict (Ici t₀)]
+      neumannSeries (borelNeutralEq E t₀).a (borelNeutralEq E t₀).g t₀ r' := by
+  have ha := borelNeutralEq_a_ae hE
+  have hg := borelNeutralEq_g_ae hE
+  have hiter : ∀ n : ℕ, (neutralShiftOp E.a E.g t₀)^[n] r =ᵐ[volume.restrict (Ici t₀)]
+      (neutralShiftOp (borelNeutralEq E t₀).a (borelNeutralEq E t₀).g t₀)^[n] r' := by
+    intro n; induction n with
+    | zero => exact hr
+    | succ n ih =>
+      have hcomp := ae_comp_of_qmp hE.qmp_g measurableSet_Ici ih
+      filter_upwards [ha, hg, hcomp] with t hat hgt hyt
+      simp only [Function.iterate_succ_apply', neutralShiftOp_apply]
+      rw [hat, hgt]
+      split_ifs with hge
+      · rw [hyt hge]
+      · rfl
+  filter_upwards [ae_all_iff.mpr hiter] with t ht
+  simp only [neumannSeries_def]
+  exact tsum_congr ht
 
 /-- Uniform exponential stability of equation (1.1) on `[tBase, ∞)`
 (Definition 2, lines 234–245). -/
@@ -676,16 +945,16 @@ lemma AuxNeutralEq.totalD_apply {m : ℕ} (A : AuxNeutralEq m) (t : ℝ) :
 
 /-- Admissibility hypotheses for the auxiliary equation (3.1) on `[t₀, ∞)`. -/
 structure AuxNeutralEq.Admissible {m : ℕ} (A : AuxNeutralEq m) (t₀ : ℝ) : Prop where
-  /-- `a₀` is measurable. -/
-  meas_a₀ : Measurable A.a₀
-  /-- `c` is measurable. -/
-  meas_c : Measurable A.c
-  /-- Each `d_k` is measurable. -/
-  meas_d : ∀ k, Measurable (A.d k)
-  /-- `g` is measurable. -/
-  meas_g : Measurable A.g
-  /-- Each `h_k` is measurable. -/
-  meas_h : ∀ k, Measurable (A.h k)
+  /-- `a₀` is Lebesgue measurable on `[t₀, ∞)`. -/
+  meas_a₀ : NullMeasurable A.a₀ (volume.restrict (Ici t₀))
+  /-- `c` is Lebesgue measurable on `[t₀, ∞)`. -/
+  meas_c : NullMeasurable A.c (volume.restrict (Ici t₀))
+  /-- Each `d_k` is Lebesgue measurable on `[t₀, ∞)`. -/
+  meas_d : ∀ k, NullMeasurable (A.d k) (volume.restrict (Ici t₀))
+  /-- `g` is Lebesgue measurable on `[t₀, ∞)`. -/
+  meas_g : NullMeasurable A.g (volume.restrict (Ici t₀))
+  /-- Each `h_k` is Lebesgue measurable on `[t₀, ∞)`. -/
+  meas_h : ∀ k, NullMeasurable (A.h k) (volume.restrict (Ici t₀))
   /-- `a₀` is essentially bounded on `[t₀, ∞)`. -/
   bdd_a₀ : EssBoundedOn A.a₀ (Ici t₀)
   /-- `‖a₀‖_[t₀,∞) < 1`. -/
@@ -810,5 +1079,47 @@ lemma thm42Test_def {m : ℕ} (E : NeutralEq m) (t₀ : ℝ) :
           ∑ k : Fin m, E.τ k *
             essSupNorm (fun t => E.b k t / E.totalB t) (Ici t₀)) := by
   rfl
+
+lemma measurable_of_zero_Iio_continuousOn_Ici {s : ℝ} {z : ℝ → ℝ}
+    (hcont : ContinuousOn z (Ici s)) (hzero : ∀ t < s, z t = 0) : Measurable z := by
+  have hcont_ext : Continuous (fun t => z (max t s)) :=
+    hcont.comp_continuous (continuous_id.max continuous_const) (fun _ => le_max_right _ _)
+  rw [show z = fun t => if s ≤ t then z (max t s) else 0 by
+    ext t; split_ifs with ht
+    · rw [max_eq_left ht]
+    · exact hzero t (lt_of_not_ge ht)]
+  exact Measurable.ite (measurableSet_le measurable_const measurable_id)
+    hcont_ext.measurable measurable_const
+
+lemma essSupNorm_Icc_self (z : ℝ → ℝ) (s : ℝ) : essSupNorm z (Icc s s) = 0 := by
+  refine le_antisymm (essSupNorm_le_of_ae_le le_rfl ?_) (essSupNorm_nonneg _ _)
+  rw [Measure.restrict_eq_zero.mpr (by rw [Icc_self, Real.volume_singleton])]; simp
+
+lemma neumannSeries_zero_a (g : ℝ → ℝ) (t₀ : ℝ) (f : ℝ → ℝ) (t : ℝ) :
+    neumannSeries (0 : ℝ → ℝ) g t₀ f t = f t := by
+  rw [neumannSeries_def]
+  have hiter : ∀ n : ℕ, (neutralShiftOp (0 : ℝ → ℝ) g t₀)^[n] f t = if n = 0 then f t else 0 := by
+    intro n; cases n with
+    | zero => simp
+    | succ k => rw [Function.iterate_succ_apply', neutralShiftOp_apply]; simp
+  simp_rw [hiter]; exact tsum_ite_eq (0 : ℕ) (fun _ => f t)
+
+lemma essBoundedOn_div_of_ge {f d : ℝ → ℝ} {tBase c : ℝ}
+    (hc : 0 < c) (hd : ∀ t ≥ tBase, c ≤ d t) (hf : EssBoundedOn f (Ici tBase)) :
+    EssBoundedOn (fun t => f t / d t) (Ici tBase) := by
+  refine essBoundedOn_of_ae_le (C := essSupNorm f (Ici tBase) / c) ?_
+  filter_upwards [ae_abs_le_essSupNorm hf, ae_restrict_mem measurableSet_Ici] with t hft ht
+  rw [abs_div, abs_of_pos (hc.trans_le (hd t ht))]
+  exact div_le_div₀ (essSupNorm_nonneg _ _) hft hc (hd t ht)
+
+lemma contraction_apriori {Z F c₀ q K : ℝ}
+    (hF : 0 ≤ F) (hq : q < 1) (hZ : Z ≤ c₀ + q * Z + K * F) :
+    Z ≤ max c₀ K / (1 - q) * (1 + F) := by
+  have h1q : 0 < 1 - q := sub_pos.mpr hq
+  have h1 : (1 - q) * Z ≤ max c₀ K * (1 + F) := by
+    have := le_max_left c₀ K; have := le_max_right c₀ K; nlinarith
+  calc Z = (1 - q) * Z / (1 - q) := by field_simp
+    _ ≤ max c₀ K * (1 + F) / (1 - q) := div_le_div_of_nonneg_right h1 h1q.le
+    _ = max c₀ K / (1 - q) * (1 + F) := by ring
 
 end Papers.arxiv_2012_11491

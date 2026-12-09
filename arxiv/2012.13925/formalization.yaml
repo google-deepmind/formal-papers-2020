@@ -39,6 +39,10 @@ related_formalizations:
     relationship: "builds-on"
   - id: "https://github.com/cslib-community/cslib-frontier"
     relationship: "builds-on"
+  - id: "prior-mechanization-arxiv-2012.13925"
+    name: "Original Isabelle/AFP formalization (Anthony Bordg, Hanna Lachnitt, Yijun He)"
+    relationship: "independent"
+    note: "Original Isabelle/AFP formalization described in arXiv:2012.13925; this Lean 4 package is an independent AI-generated formalization from the paper."
 
 automation:
   methods:

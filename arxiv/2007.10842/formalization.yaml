@@ -37,6 +37,11 @@ related_formalizations:
     relationship: "builds-on"
   - id: "https://github.com/cslib-community/cslib-frontier"
     relationship: "builds-on"
+  - id: "https://github.com/andricicezar/sat-solver-dafny-v2"
+    name: "Companion Isabelle/AFP/Dafny/F* formalization (Cezar-Constantin Andrici, Ștefan Ciobâcă)"
+    relationship: "independent"
+    url: "https://github.com/andricicezar/sat-solver-dafny-v2"
+    note: "Original Isabelle/AFP/Dafny/F* formalization referenced in arXiv:2007.10842; this Lean 4 package is an independent AI-generated formalization from the paper."
 
 automation:
   methods:

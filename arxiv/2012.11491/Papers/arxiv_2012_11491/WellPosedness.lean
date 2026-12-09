@@ -348,28 +348,30 @@ private noncomputable def kernelIter {m : ℕ} (E : NeutralEq m) (t₁ : ℝ) : 
             (if s ≤ E.h k t then ∫ ξ in s..E.h k t, kernelIter E t₁ n ξ s else 0)
       else 0
 
-private lemma measurable_kernelIter {m : ℕ} {E : NeutralEq m} {t₀ t₁ : ℝ} (hE : E.Admissible t₀) :
+private lemma measurable_kernelIter {m : ℕ} {E : NeutralEq m} {t₁ : ℝ}
+    (ha_m : Measurable E.a) (hb_m : ∀ k, Measurable (E.b k))
+    (hg_m : Measurable E.g) (hh_m : ∀ k, Measurable (E.h k)) :
     ∀ n : ℕ, Measurable (fun p : ℝ × ℝ => kernelIter E t₁ n p.1 p.2)
   | 0 =>
     Measurable.ite ((measurableSet_le measurable_snd measurable_fst).inter
         (measurableSet_le measurable_fst measurable_const))
       (Measurable.neg (Finset.measurable_sum Finset.univ fun k _ =>
-        Measurable.ite (measurableSet_le measurable_snd ((hE.meas_h k).comp measurable_fst))
-          ((hE.meas_b k).comp measurable_fst) measurable_const)) measurable_const
+        Measurable.ite (measurableSet_le measurable_snd ((hh_m k).comp measurable_fst))
+          ((hb_m k).comp measurable_fst) measurable_const)) measurable_const
   | n + 1 => by
-    have ih := measurable_kernelIter (t₁ := t₁) hE n
+    have ih := measurable_kernelIter (t₁ := t₁) ha_m hb_m hg_m hh_m n
     refine Measurable.ite ((measurableSet_le measurable_snd measurable_fst).inter
       (measurableSet_le measurable_fst measurable_const)) (Measurable.sub ?_ ?_) measurable_const
-    · exact Measurable.ite (measurableSet_le measurable_snd (hE.meas_g.comp measurable_fst))
-        ((hE.meas_a.comp measurable_fst).mul
-          (ih.comp ((hE.meas_g.comp measurable_fst).prodMk measurable_snd))) measurable_const
-    · refine Finset.measurable_sum Finset.univ fun k _ => ((hE.meas_b k).comp measurable_fst).mul ?_
+    · exact Measurable.ite (measurableSet_le measurable_snd (hg_m.comp measurable_fst))
+        ((ha_m.comp measurable_fst).mul
+          (ih.comp ((hg_m.comp measurable_fst).prodMk measurable_snd))) measurable_const
+    · refine Finset.measurable_sum Finset.univ fun k _ => ((hb_m k).comp measurable_fst).mul ?_
       have hG : Measurable (fun q : (ℝ × ℝ) × ℝ =>
           if q.1.2 < q.2 ∧ q.2 ≤ E.h k q.1.1 then kernelIter E t₁ n q.2 q.1.2 else 0) :=
         Measurable.ite
           ((measurableSet_lt (measurable_snd.comp measurable_fst) measurable_snd).inter
             (measurableSet_le measurable_snd
-              ((hE.meas_h k).comp (measurable_fst.comp measurable_fst))))
+              ((hh_m k).comp (measurable_fst.comp measurable_fst))))
           (ih.comp (measurable_snd.prodMk (measurable_snd.comp measurable_fst))) measurable_const
       rw [show (fun p : ℝ × ℝ => if p.2 ≤ E.h k p.1 then
             ∫ ξ in p.2..E.h k p.1, kernelIter E t₁ n ξ p.2 else 0) = fun p =>
@@ -380,7 +382,7 @@ private lemma measurable_kernelIter {m : ℕ} {E : NeutralEq m} {t₀ t₁ : ℝ
             · rw [intervalIntegral.integral_of_le hk, ← integral_indicator measurableSet_Ioc]
               simp [Set.indicator, mem_Ioc]
             · rfl]
-      exact Measurable.ite (measurableSet_le measurable_snd ((hE.meas_h k).comp measurable_fst))
+      exact Measurable.ite (measurableSet_le measurable_snd ((hh_m k).comp measurable_fst))
         hG.stronglyMeasurable.integral_prod_right'.measurable measurable_const
 
 private lemma ae_abs_kernelIter_le {m : ℕ} {E : NeutralEq m} {t₀ t₁ : ℝ} (hE : E.Admissible t₀) :
@@ -468,7 +470,9 @@ private noncomputable def derivKernel {m : ℕ} (E : NeutralEq m) (t₀ t₁ : �
 private noncomputable def localFund {m : ℕ} (E : NeutralEq m) (t₀ t₁ : ℝ) (t s : ℝ) : ℝ :=
   if s ≤ t then 1 + ∫ τ in s..t, derivKernel E t₀ t₁ τ s else 0
 
-private lemma derivKernel_core {m : ℕ} {E : NeutralEq m} {t₀ t₁ : ℝ} (hE : E.Admissible t₀) :
+private lemma derivKernel_core {m : ℕ} {E : NeutralEq m} {t₀ t₁ : ℝ} (hE : E.Admissible t₀)
+    (ha_m : Measurable E.a) (hb_m : ∀ k, Measurable (E.b k))
+    (hg_m : Measurable E.g) (hh_m : ∀ k, Measurable (E.h k)) :
     Measurable (fun p : ℝ × ℝ => derivKernel E t₀ t₁ p.1 p.2) ∧
     (∃ C ≥ 0, ∀ t s : ℝ, |derivKernel E t₀ t₁ t s| ≤ C) ∧
     (∀ᵐ u ∂volume.restrict (Icc t₀ t₁), ∀ s ∈ Icc t₀ u,
@@ -492,7 +496,7 @@ private lemma derivKernel_core {m : ℕ} {E : NeutralEq m} {t₀ t₁ : ℝ} (hE
     measurable_of_tendsto_metrizable
       (f := fun N (p : ℝ × ℝ) => ∑ n ∈ Finset.range N, kernelClip E t₀ t₁ n p.1 p.2)
       (fun N => Finset.measurable_sum (Finset.range N) fun n _ =>
-        measurable_const.max (measurable_const.min (measurable_kernelIter hE n)))
+        measurable_const.max (measurable_const.min (measurable_kernelIter ha_m hb_m hg_m hh_m n)))
       (tendsto_pi_nhds.mpr fun p => (hsum_all p.1 p.2).of_abs.hasSum.tendsto_sum_nat)
   have hK_bdd : ∃ C ≥ 0, ∀ t s : ℝ, |derivKernel E t₀ t₁ t s| ≤ C := by
     refine ⟨M * (1 - q)⁻¹, mul_nonneg hM0 (inv_nonneg.mpr (sub_nonneg.mpr hq1.le)), fun t s => ?_⟩
@@ -519,7 +523,8 @@ private lemma derivKernel_core {m : ℕ} {E : NeutralEq m} {t₀ t₁ : ℝ} (hE
     have hFi : ∀ n : ℕ, Integrable (fun ξ => kernelClip E t₀ t₁ n ξ s)
         (volume.restrict (Ioc s y)) := fun n =>
       Integrable.mono' (integrableOn_const (C := M * q ^ n) (hs := measure_Ioc_lt_top.ne))
-        ((measurable_const.max (measurable_const.min (measurable_kernelIter hE n))).comp
+        ((measurable_const.max (measurable_const.min
+          (measurable_kernelIter ha_m hb_m hg_m hh_m n))).comp
           (measurable_id.prodMk measurable_const)).aestronglyMeasurable
         (Filter.Eventually.of_forall fun ξ => by simpa [Real.norm_eq_abs] using hclip_le n ξ s)
     have hFsum : Summable fun n : ℕ => ∫ ξ in Ioc s y, ‖kernelClip E t₀ t₁ n ξ s‖ := by
@@ -587,9 +592,11 @@ private lemma derivKernel_core {m : ℕ} {E : NeutralEq m} {t₀ t₁ : ℝ} (hE
     · simp
   rw [hsh]; linarith
 
-private lemma measurable_localFund {m : ℕ} {E : NeutralEq m} {t₀ t₁ : ℝ} (hE : E.Admissible t₀) :
+private lemma measurable_localFund {m : ℕ} {E : NeutralEq m} {t₀ t₁ : ℝ} (hE : E.Admissible t₀)
+    (ha_m : Measurable E.a) (hb_m : ∀ k, Measurable (E.b k))
+    (hg_m : Measurable E.g) (hh_m : ∀ k, Measurable (E.h k)) :
     Measurable (fun p : ℝ × ℝ => localFund E t₀ t₁ p.1 p.2) := by
-  obtain ⟨hKm, _, _⟩ := derivKernel_core (t₁ := t₁) hE
+  obtain ⟨hKm, _, _⟩ := derivKernel_core (t₁ := t₁) hE ha_m hb_m hg_m hh_m
   have hG : Measurable (fun q : (ℝ × ℝ) × ℝ =>
       if q.1.2 < q.2 ∧ q.2 ≤ q.1.1 then derivKernel E t₀ t₁ q.2 q.1.2 else 0) :=
     Measurable.ite
@@ -620,7 +627,10 @@ private lemma abs_localFund_le {m : ℕ} {E : NeutralEq m} {t₀ t₁ C : ℝ} (
   · rw [abs_zero]; nlinarith
 
 private lemma localFund_isLocalSol {m : ℕ} {E : NeutralEq m} {t₀ t₁ s : ℝ}
-    (hE : E.Admissible t₀) (hs : s ∈ Icc t₀ t₁) :
+    (hE : E.Admissible t₀)
+    (ha_m : Measurable E.a) (hb_m : ∀ k, Measurable (E.b k))
+    (hg_m : Measurable E.g) (hh_m : ∀ k, Measurable (E.h k))
+    (hs : s ∈ Icc t₀ t₁) :
     ODE.IsLocallyACOnIci (fun t => localFund E t₀ t₁ t s) s ∧
     EssBoundedOn (deriv (fun t => localFund E t₀ t₁ t s)) (Icc s t₁) ∧
     (∀ t ≤ s, localFund E t₀ t₁ t s = fundInit s t) ∧
@@ -629,7 +639,7 @@ private lemma localFund_isLocalSol {m : ℕ} {E : NeutralEq m} {t₀ t₁ s : �
         E.a t * (if E.g t < s then (0 : ℝ → ℝ) (E.g t) else
           deriv (fun τ => localFund E t₀ t₁ τ s) (E.g t)) +
         ∑ k : Fin m, E.b k t * localFund E t₀ t₁ (E.h k t) s = (0 : ℝ → ℝ) t) := by
-  obtain ⟨hKm, ⟨C, _, hCK⟩, hKeq⟩ := derivKernel_core (t₁ := t₁) hE
+  obtain ⟨hKm, ⟨C, _, hCK⟩, hKeq⟩ := derivKernel_core (t₁ := t₁) hE ha_m hb_m hg_m hh_m
   have hKs_int : ∀ t' ≥ s, IntervalIntegrable (fun τ => derivKernel E t₀ t₁ τ s) volume s t' :=
     fun t' ht' => intervalIntegrable_of_essBoundedOn ht'
       (hKm.comp (measurable_id.prodMk measurable_const)).aestronglyMeasurable
@@ -667,27 +677,35 @@ private lemma localFund_isLocalSol {m : ℕ} {E : NeutralEq m} {t₀ t₁ s : �
 /-- Canonical fundamental function `X(t, s)` of equation (1.1) on `[t₀, ∞)`. -/
 noncomputable def fundamentalFunc {m : ℕ} (E : NeutralEq m) (t₀ : ℝ) (t s : ℝ) : ℝ :=
   if t₀ ≤ s then
-    if s ≤ t then localFund E t₀ (t₀ + (Nat.ceil (t - t₀) + 1 : ℕ)) t s else 0
+    if s ≤ t then localFund (borelNeutralEq E t₀) t₀ (t₀ + (Nat.ceil (t - t₀) + 1 : ℕ)) t s
+    else 0
   else 0
 
 /-- The canonical `fundamentalFunc E t₀` satisfies `IsFundamentalFunction E t₀`. -/
 theorem isFundamentalFunction_fundamentalFunc {m : ℕ} {E : NeutralEq m} {t₀ : ℝ}
     (hE : E.Admissible t₀) :
     IsFundamentalFunction E t₀ (fundamentalFunc E t₀) := by
+  let E' := borelNeutralEq E t₀
+  have hE' : E'.Admissible t₀ := borelNeutralEq_admissible hE
+  have ha_m := measurable_borelNeutralEq_a E t₀
+  have hb_m := measurable_borelNeutralEq_b E t₀
+  have hg_m := measurable_borelNeutralEq_g E t₀
+  have hh_m := measurable_borelNeutralEq_h E t₀
   rw [isFundamentalFunction_iff]; intro s hs
   have hagree : ∀ M N : ℕ, M ≤ N → s ≤ t₀ + M →
-      ∀ t ≤ t₀ + M, localFund E t₀ (t₀ + M) t s = localFund E t₀ (t₀ + N) t s := by
+      ∀ t ≤ t₀ + M, localFund E' t₀ (t₀ + M) t s = localFund E' t₀ (t₀ + N) t s := by
     intro M N hMN hsM t ht
-    have h1 := localFund_isLocalSol (t₁ := t₀ + M) hE ⟨hs, hsM⟩
-    have h2 := localFund_isLocalSol (t₁ := t₀ + N) hE ⟨hs, hsM.trans (by gcongr)⟩
+    have h1 := localFund_isLocalSol (t₁ := t₀ + M) hE' ha_m hb_m hg_m hh_m ⟨hs, hsM⟩
+    have h2 := localFund_isLocalSol (t₁ := t₀ + N) hE' ha_m hb_m hg_m hh_m
+      ⟨hs, hsM.trans (by gcongr)⟩
     by_cases hts : t ≤ s
     · rw [h1.2.2.1 t hts, h2.2.2.1 t hts]
     · have hsub : Icc s (t₀ + M) ⊆ Icc s (t₀ + N) := Icc_subset_Icc le_rfl (by gcongr)
-      exact eqOn_Icc_of_local_solutions (hE.mono hs) h1.1 h2.1 h1.2.1
+      exact eqOn_Icc_of_local_solutions (hE'.mono hs) h1.1 h2.1 h1.2.1
         (essBoundedOn_mono_set hsub h2.2.1) h1.2.2.1 h2.2.2.1 h1.2.2.2
         (ae_of_le (Measure.restrict_mono hsub le_rfl) h2.2.2.2) t ⟨le_of_not_ge hts, ht⟩
   have hx_eq : ∀ M : ℕ, s ≤ t₀ + M → ∀ t ≤ t₀ + M,
-      fundamentalFunc E t₀ t s = localFund E t₀ (t₀ + M) t s := by
+      fundamentalFunc E t₀ t s = localFund E' t₀ (t₀ + M) t s := by
     intro M hsM t ht; simp only [fundamentalFunc, hs, ↓reduceIte]
     by_cases hst : s ≤ t
     · simp only [hst, ↓reduceIte]
@@ -698,13 +716,14 @@ theorem isFundamentalFunction_fundamentalFunc {m : ℕ} {E : NeutralEq m} {t₀ 
     · simp only [hst, ↓reduceIte, localFund]
   have hx_deriv_eq : ∀ M : ℕ, s ≤ t₀ + M → ∀ t < t₀ + M,
       deriv (fun τ => fundamentalFunc E t₀ τ s) t =
-        deriv (fun τ => localFund E t₀ (t₀ + M) τ s) t := fun M hsM t ht =>
+        deriv (fun τ => localFund E' t₀ (t₀ + M) τ s) t := fun M hsM t ht =>
     Filter.EventuallyEq.deriv_eq <|
       Filter.eventually_of_mem (Iio_mem_nhds ht) fun τ hτ => hx_eq M hsM τ hτ.le
+  refine (isSolution_borelNeutralEq_iff hE hs Filter.EventuallyEq.rfl).mpr ?_
   rw [isSolution_iff]; refine ⟨?_, ?_, ?_, ?_⟩
   · rw [ODE.isLocallyACOnIci_iff]; intro a b ha hab
     set M := Nat.ceil (b - t₀); have hbM : b ≤ t₀ + M := by linarith [Nat.le_ceil (b - t₀)]
-    refine ((localFund_isLocalSol (t₁ := t₀ + M) hE
+    refine ((localFund_isLocalSol (t₁ := t₀ + M) hE' ha_m hb_m hg_m hh_m
       ⟨hs, (ha.trans hab).trans hbM⟩).1.absolutelyContinuousOnInterval ha
       (ha.trans hab)).congr fun t ht => ?_
     rw [uIcc_of_le hab] at ht; exact (hx_eq M ((ha.trans hab).trans hbM) t (ht.2.trans hbM)).symm
@@ -712,32 +731,36 @@ theorem isFundamentalFunction_fundamentalFunc {m : ℕ} {E : NeutralEq m} {t₀ 
     set M := Nat.ceil (t₁ - t₀) + 1
     have ht₁M : t₁ < t₀ + M := by have := Nat.le_ceil (t₁ - t₀); push_cast [M]; linarith
     refine essBoundedOn_of_abs_le_ae (essBoundedOn_mono_set (Icc_subset_Icc le_rfl ht₁M.le)
-      (localFund_isLocalSol (t₁ := t₀ + M) hE ⟨hs, ht₁.trans ht₁M.le⟩).2.1) ?_
+      (localFund_isLocalSol (t₁ := t₀ + M) hE' ha_m hb_m hg_m hh_m
+        ⟨hs, ht₁.trans ht₁M.le⟩).2.1) ?_
     filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
     rw [hx_deriv_eq M (ht₁.trans ht₁M.le) t (lt_of_le_of_lt ht.2 ht₁M)]
   · intro t ht
     set M := Nat.ceil (s - t₀); have hsM : s ≤ t₀ + M := by linarith [Nat.le_ceil (s - t₀)]
     rw [hx_eq M hsM t (ht.trans hsM)]
-    exact (localFund_isLocalSol (t₁ := t₀ + M) hE ⟨hs, hsM⟩).2.2.1 t ht
+    exact (localFund_isLocalSol (t₁ := t₀ + M) hE' ha_m hb_m hg_m hh_m ⟨hs, hsM⟩).2.2.1 t ht
   · refine ae_Ici_of_ae_Icc_nat fun N => ?_
     set M := Nat.ceil (s + N - t₀) + 1
     have hlt : s + (N : ℝ) < t₀ + M := by have := Nat.le_ceil (s + N - t₀); push_cast [M]; linarith
     have hsM : s ≤ t₀ + M := by linarith [Nat.cast_nonneg (α := ℝ) N]
     filter_upwards [ae_of_le (Measure.restrict_mono (Icc_subset_Icc le_rfl hlt.le) le_rfl)
-      (localFund_isLocalSol (t₁ := t₀ + M) hE ⟨hs, hsM⟩).2.2.2,
+      (localFund_isLocalSol (t₁ := t₀ + M) hE' ha_m hb_m hg_m hh_m ⟨hs, hsM⟩).2.2.2,
       ae_restrict_mem measurableSet_Icc] with t ht htm
     simp only [Pi.zero_apply] at ht ⊢
     rw [hx_deriv_eq M hsM t (lt_of_le_of_lt htm.2 hlt)]
-    have hsh : (if E.g t < s then (0 : ℝ) else deriv (fun τ => fundamentalFunc E t₀ τ s) (E.g t)) =
-        if E.g t < s then (0 : ℝ) else deriv (fun τ => localFund E t₀ (t₀ + M) τ s) (E.g t) := by
+    have hsh : (if E'.g t < s then (0 : ℝ) else
+          deriv (fun τ => fundamentalFunc E t₀ τ s) (E'.g t)) =
+        if E'.g t < s then (0 : ℝ) else
+          deriv (fun τ => localFund E' t₀ (t₀ + M) τ s) (E'.g t) := by
       split_ifs with hglt
       · rfl
-      · exact hx_deriv_eq M hsM (E.g t)
-          (by linarith [(hE.g_bounds t (hs.trans htm.1)).1, htm.2, hlt])
-    have hsum : ∑ k : Fin m, E.b k t * fundamentalFunc E t₀ (E.h k t) s =
-        ∑ k : Fin m, E.b k t * localFund E t₀ (t₀ + M) (E.h k t) s :=
+      · exact hx_deriv_eq M hsM (E'.g t)
+          (by linarith [(hE'.g_bounds t (hs.trans htm.1)).1, htm.2, hlt])
+    have hsum : ∑ k : Fin m, E'.b k t * fundamentalFunc E t₀ (E'.h k t) s =
+        ∑ k : Fin m, E'.b k t * localFund E' t₀ (t₀ + M) (E'.h k t) s :=
       Finset.sum_congr rfl fun k _ => by
-        rw [hx_eq M hsM (E.h k t) (by linarith [(hE.h_bounds k t (hs.trans htm.1)).1, htm.2, hlt])]
+        rw [hx_eq M hsM (E'.h k t)
+          (by linarith [(hE'.h_bounds k t (hs.trans htm.1)).1, htm.2, hlt])]
     rw [hsh, hsum]; exact ht
 
 /-- Uniqueness of the fundamental function `X(t, s)` for `s ≥ t₀`. -/
@@ -748,17 +771,28 @@ theorem fundamentalFunc_unique {m : ℕ} {E : NeutralEq m} {t₀ : ℝ} {X₁ X�
   rw [isFundamentalFunction_iff] at hX₁ hX₂
   exact fun s hs t => isSolution_unique (hE.mono hs) (hX₁ s hs) (hX₂ s hs) t
 
-private lemma fundamentalFunction_eq_localFund {m : ℕ} {E : NeutralEq m} {t₀ t₁ : ℝ}
-    {X : ℝ → ℝ → ℝ} (hE : E.Admissible t₀) (hX : IsFundamentalFunction E t₀ X) :
+private lemma fundamentalFunction_eq_localFund_borel {m : ℕ} {E : NeutralEq m} {t₀ t₁ : ℝ}
+    {X : ℝ → ℝ → ℝ} (hE : E.Admissible t₀)
+    (ha_m : Measurable E.a) (hb_m : ∀ k, Measurable (E.b k))
+    (hg_m : Measurable E.g) (hh_m : ∀ k, Measurable (E.h k))
+    (hX : IsFundamentalFunction E t₀ X) :
     ∀ s ∈ Icc t₀ t₁, ∀ t ≤ t₁, X t s = localFund E t₀ t₁ t s := by
   rw [isFundamentalFunction_iff] at hX; intro s hs t ht
   have h1 := (isSolution_iff _ _ _ _ _ _).mp (hX s hs.1)
-  have h2 := localFund_isLocalSol (t₁ := t₁) hE hs
+  have h2 := localFund_isLocalSol (t₁ := t₁) hE ha_m hb_m hg_m hh_m hs
   by_cases hts : t ≤ s
   · rw [h1.2.2.1 t hts, h2.2.2.1 t hts]
   · exact eqOn_Icc_of_local_solutions (hE.mono hs.1) h1.1 h2.1 (h1.2.1 t₁ hs.2) h2.2.1
       h1.2.2.1 h2.2.2.1 (ae_of_le restrict_Icc_le_Ici h1.2.2.2) h2.2.2.2 t
       ⟨le_of_not_ge hts, ht⟩
+
+private lemma fundamentalFunction_eq_localFund {m : ℕ} {E : NeutralEq m} {t₀ t₁ : ℝ}
+    {X : ℝ → ℝ → ℝ} (hE : E.Admissible t₀) (hX : IsFundamentalFunction E t₀ X) :
+    ∀ s ∈ Icc t₀ t₁, ∀ t ≤ t₁, X t s = localFund (borelNeutralEq E t₀) t₀ t₁ t s :=
+  fundamentalFunction_eq_localFund_borel (borelNeutralEq_admissible hE)
+    (measurable_borelNeutralEq_a E t₀) (measurable_borelNeutralEq_b E t₀)
+    (measurable_borelNeutralEq_g E t₀) (measurable_borelNeutralEq_h E t₀)
+    ((isFundamentalFunction_borelNeutralEq_iff hE).mp hX)
 
 /-- Existence of a jointly measurable, globally bounded `t`-derivative kernel `K(t, s)`
 for any fundamental function `X(t, s)` on `[t₀, t₁] × [t₀, t₁]`. -/
@@ -770,13 +804,16 @@ theorem exists_derivKernel_fundamentalFunction {m : ℕ} {E : NeutralEq m} {t₀
       (∀ s ∈ Icc t₀ t₁, ∀ t ∈ Icc s t₁, X t s = 1 + ∫ τ in s..t, K τ s) ∧
       (∀ s ∈ Icc t₀ t₁,
         deriv (fun t => X t s) =ᵐ[volume.restrict (Icc s t₁)] (fun t => K t s)) := by
-  obtain ⟨hKm, hKb, _⟩ := derivKernel_core (t₁ := t₁) hE
-  refine ⟨derivKernel E t₀ t₁, hKm, hKb, fun s hs t ht => ?_, fun s hs => ?_⟩
+  let E' := borelNeutralEq E t₀
+  obtain ⟨hKm, hKb, _⟩ := derivKernel_core (t₁ := t₁) (borelNeutralEq_admissible hE)
+    (measurable_borelNeutralEq_a E t₀) (measurable_borelNeutralEq_b E t₀)
+    (measurable_borelNeutralEq_g E t₀) (measurable_borelNeutralEq_h E t₀)
+  refine ⟨derivKernel E' t₀ t₁, hKm, hKb, fun s hs t ht => ?_, fun s hs => ?_⟩
   · rw [fundamentalFunction_eq_localFund hE hX s hs t ht.2]
     dsimp only [localFund]; exact ite_eq_left_iff.mpr fun h => absurd ht.1 h
   · obtain ⟨C, _, hCK⟩ := hKb
-    have hy_deriv : deriv (fun τ => localFund E t₀ t₁ τ s) =ᵐ[volume.restrict (Icc s t₁)]
-        (fun τ => derivKernel E t₀ t₁ τ s) := ae_deriv_of_local_integral hs.2
+    have hy_deriv : deriv (fun τ => localFund E' t₀ t₁ τ s) =ᵐ[volume.restrict (Icc s t₁)]
+        (fun τ => derivKernel E' t₀ t₁ τ s) := ae_deriv_of_local_integral hs.2
       (intervalIntegrable_of_essBoundedOn (by linarith [hs.2])
         (hKm.comp (measurable_id.prodMk measurable_const)).aestronglyMeasurable
         (essBoundedOn_of_ae_le (Filter.Eventually.of_forall fun τ => hCK τ s)))
@@ -784,7 +821,7 @@ theorem exists_derivKernel_fundamentalFunction {m : ℕ} {E : NeutralEq m} {t₀
     have hae_Ioo : ∀ᵐ t ∂volume.restrict (Icc s t₁), t ∈ Ioo s t₁ := by
       rw [← Measure.restrict_congr_set Ioo_ae_eq_Icc]; exact ae_restrict_mem measurableSet_Ioo
     filter_upwards [hae_Ioo, hy_deriv] with t ht hdt
-    have hev : (fun τ => X τ s) =ᶠ[𝓝 t] (fun τ => localFund E t₀ t₁ τ s) :=
+    have hev : (fun τ => X τ s) =ᶠ[𝓝 t] (fun τ => localFund E' t₀ t₁ τ s) :=
       Filter.eventually_of_mem (isOpen_Ioo.mem_nhds ht) fun τ hτ =>
         fundamentalFunction_eq_localFund hE hX s hs τ hτ.2.le
     rw [hev.deriv_eq, hdt]
@@ -794,7 +831,10 @@ theorem aestronglyMeasurable_fundamentalFunction_prod {m : ℕ} {E : NeutralEq m
     {X : ℝ → ℝ → ℝ} (hE : E.Admissible t₀) (hX : IsFundamentalFunction E t₀ X) :
     AEStronglyMeasurable (fun p : ℝ × ℝ => X p.1 p.2)
       ((volume.restrict (Icc t₀ t₁)).prod (volume.restrict (Icc t₀ t₁))) := by
-  refine (measurable_localFund (t₁ := t₁) hE).aestronglyMeasurable.congr ?_
+  have hm := measurable_localFund (t₁ := t₁) (borelNeutralEq_admissible hE)
+    (measurable_borelNeutralEq_a E t₀) (measurable_borelNeutralEq_b E t₀)
+    (measurable_borelNeutralEq_g E t₀) (measurable_borelNeutralEq_h E t₀)
+  refine hm.aestronglyMeasurable.congr ?_
   let μ := volume.restrict (Icc t₀ t₁)
   filter_upwards [(Measure.quasiMeasurePreserving_fst (μ := μ) (ν := μ)).ae
       (ae_restrict_mem measurableSet_Icc),
@@ -806,7 +846,9 @@ theorem aestronglyMeasurable_fundamentalFunction_prod {m : ℕ} {E : NeutralEq m
 theorem bdd_fundamentalFunction_on_Icc {m : ℕ} {E : NeutralEq m} {t₀ t₁ : ℝ}
     {X : ℝ → ℝ → ℝ} (hE : E.Admissible t₀) (hX : IsFundamentalFunction E t₀ X) (ht₁ : t₀ ≤ t₁) :
     ∃ C ≥ 0, ∀ t ∈ Icc t₀ t₁, ∀ s ∈ Icc t₀ t₁, |X t s| ≤ C := by
-  obtain ⟨_, ⟨CK, hCK0, hCK⟩, _⟩ := derivKernel_core (t₁ := t₁) hE
+  obtain ⟨_, ⟨CK, hCK0, hCK⟩, _⟩ := derivKernel_core (t₁ := t₁) (borelNeutralEq_admissible hE)
+    (measurable_borelNeutralEq_a E t₀) (measurable_borelNeutralEq_b E t₀)
+    (measurable_borelNeutralEq_g E t₀) (measurable_borelNeutralEq_h E t₀)
   refine ⟨1 + CK * (t₁ - t₀), by nlinarith, fun t ht s hs => ?_⟩
   rw [fundamentalFunction_eq_localFund hE hX s hs t ht.2]
   exact abs_localFund_le ht₁ hCK0 hCK ht.2 hs.1
@@ -868,9 +910,12 @@ private lemma cutoff_mul_meas_bdd {t₀ t₁ : ℝ} {c p d : ℝ → ℝ}
       (abs_nonneg _) (essSupNorm_nonneg _ _)
   · rw [abs_zero]; exact mul_nonneg (essSupNorm_nonneg _ _) (le_max_right _ _)
 
-private lemma isSolution_cauchySol {m : ℕ} {E : NeutralEq m} {t₀ : ℝ} {f φ ψ : ℝ → ℝ}
-    {X : ℝ → ℝ → ℝ} (hE : E.Admissible t₀) (hD : InitialData t₀ f φ ψ)
-    (hX : IsFundamentalFunction E t₀ X) :
+private lemma isSolution_cauchySol_borel {m : ℕ} {E : NeutralEq m} {t₀ : ℝ} {f φ ψ : ℝ → ℝ}
+    {X : ℝ → ℝ → ℝ} (hE : E.Admissible t₀)
+    (ha_m : Measurable E.a) (hb_m : ∀ k, Measurable (E.b k))
+    (hg_m : Measurable E.g) (hh_m : ∀ k, Measurable (E.h k))
+    (hf_m : Measurable f)
+    (hD : InitialData t₀ f φ ψ) (hX : IsFundamentalFunction E t₀ X) :
     let rPsi : ℝ → ℝ := fun τ => if E.g τ < t₀ then E.a τ * ψ (E.g τ) else 0
     let rPhi : Fin m → ℝ → ℝ := fun k τ => if E.h k τ < t₀ then E.b k τ * φ (E.h k τ) else 0
     let ξ : ℝ → ℝ := neumannSeries E.a E.g t₀ (fun τ => f τ + rPsi τ - ∑ k : Fin m, rPhi k τ)
@@ -881,11 +926,11 @@ private lemma isSolution_cauchySol {m : ℕ} {E : NeutralEq m} {t₀ : ℝ} {f �
   let w : ℝ → ℝ := fun τ => if t₀ ≤ τ then X τ t₀ * φ t₀ + ∫ s in t₀..τ, X τ s * ξ s else φ τ
   have hg_le : ∀ τ ≥ t₀, E.g τ ≤ τ := fun τ hτ => by linarith [(hE.g_bounds τ hτ).1]
   have hrPsi : ∀ t₁, Measurable rPsi ∧ EssBoundedOn rPsi (Icc t₀ t₁) := fun _ =>
-    cutoff_mul_meas_bdd hE.meas_a hE.bdd_a hE.meas_g hD.meas_ψ hD.bdd_ψ
+    cutoff_mul_meas_bdd ha_m hE.bdd_a hg_m hD.meas_ψ hD.bdd_ψ
   have hrPhi : ∀ t₁ k, Measurable (rPhi k) ∧ EssBoundedOn (rPhi k) (Icc t₀ t₁) := fun _ k =>
-    cutoff_mul_meas_bdd (hE.meas_b k) (hE.bdd_b k) (hE.meas_h k) hD.meas_φ
+    cutoff_mul_meas_bdd (hb_m k) (hE.bdd_b k) (hh_m k) hD.meas_φ
       (let ⟨C, hC⟩ := hD.bdd_φ; ⟨C, fun τ h => hC τ h.le⟩)
-  have hFtot_m : Measurable Ftot := (hD.meas_f.add (hrPsi t₀).1).sub
+  have hFtot_m : Measurable Ftot := (hf_m.add (hrPsi t₀).1).sub
     (Finset.measurable_sum Finset.univ fun k _ => (hrPhi t₀ k).1)
   have hFtot_b : ∀ t₁ ≥ t₀, EssBoundedOn Ftot (Icc t₀ t₁) := fun t₁ ht₁ => by
     have hsum_b := essBoundedOn_finset_sum Finset.univ fun k _ => (hrPhi t₁ k).2
@@ -893,7 +938,7 @@ private lemma isSolution_cauchySol {m : ℕ} {E : NeutralEq m} {t₀ : ℝ} {f �
       (essBoundedOn_add (hD.locBdd_f t₁ ht₁) (hrPsi t₁).2)
       (essBoundedOn_of_abs_le_ae hsum_b (Filter.Eventually.of_forall fun _ => by simp [rPhi]))
   have hξ_m : ∀ t₁ ≥ t₀, AEStronglyMeasurable ξ (volume.restrict (Icc t₀ t₁)) := fun t₁ ht₁ =>
-    aestronglyMeasurable_neumannSeries hE.meas_a hE.meas_g hFtot_m hE.bdd_a
+    aestronglyMeasurable_neumannSeries ha_m.nullMeasurable hFtot_m.nullMeasurable hE.bdd_a
       hE.norm_a_lt_one hE.qmp_g hg_le (hFtot_b t₁ ht₁)
   have hξ_b : ∀ t₁ ≥ t₀, EssBoundedOn ξ (Icc t₀ t₁) := fun t₁ ht₁ =>
     essBoundedOn_neumannSeries hE.bdd_a hE.norm_a_lt_one hE.qmp_g hg_le (hFtot_b t₁ ht₁)
@@ -904,12 +949,12 @@ private lemma isSolution_cauchySol {m : ℕ} {E : NeutralEq m} {t₀ : ℝ} {f �
         U u - neutralShiftOp E.a E.g t₀ U u - rPsi u +
           ∑ k : Fin m, E.b k u * w (E.h k u) = f u) := by
     intro t₁ ht₁
-    obtain ⟨hKm, ⟨CK, hCK0, hCK⟩, hKeq⟩ := derivKernel_core (t₁ := t₁) hE
+    obtain ⟨hKm, ⟨CK, hCK0, hCK⟩, hKeq⟩ := derivKernel_core (t₁ := t₁) hE ha_m hb_m hg_m hh_m
     set K := derivKernel E t₀ t₁
     set U : ℝ → ℝ := fun u => K u t₀ * φ t₀ + ξ u + ∫ s in t₀..u, K u s * ξ s
     set Mξ := essSupNorm ξ (Icc t₀ t₁)
     have hMξ : 0 ≤ Mξ := essSupNorm_nonneg _ _
-    have hX_eq := fundamentalFunction_eq_localFund (t₁ := t₁) hE hX
+    have hX_eq := fundamentalFunction_eq_localFund_borel (t₁ := t₁) hE ha_m hb_m hg_m hh_m hX
     have hU_m : AEStronglyMeasurable U (volume.restrict (Icc t₀ t₁)) := by
       let μ₁ := volume.restrict (Icc t₀ t₁)
       have h1 : AEStronglyMeasurable (fun p : ℝ × ℝ => K p.1 p.2 * ξ p.2) (μ₁.prod μ₁) :=
@@ -1090,7 +1135,7 @@ private lemma isSolution_cauchySol {m : ℕ} {E : NeutralEq m} {t₀ : ℝ} {f �
         (volume.restrict (Ioc t₀ u)) := fun k =>
       integrable_Ioc_mul_essBdd (C := |E.b k u| * (1 + CK * (t₁ - t₀))) hum.1
         (mul_nonneg (abs_nonneg _) (by nlinarith))
-        (measurable_const.mul ((measurable_localFund (t₁ := t₁) hE).comp
+        (measurable_const.mul ((measurable_localFund (t₁ := t₁) hE ha_m hb_m hg_m hh_m).comp
           (measurable_const.prodMk measurable_id))).aestronglyMeasurable hξ_mu hξ_bu
         ((ae_restrict_mem measurableSet_Icc).mono fun s hsm => by
           rw [abs_mul]
@@ -1170,17 +1215,38 @@ private lemma isSolution_cauchySol {m : ℕ} {E : NeutralEq m} {t₀ : ℝ} {f �
         rw [hgdu ⟨hge, by linarith [(hE.g_bounds u hum.1).1, hum.2]⟩]
     rw [hsh]; linarith
 
+private lemma initialData_borelFun {t₀ : ℝ} {f φ ψ : ℝ → ℝ}
+    (hD : InitialData t₀ f φ ψ) : InitialData t₀ (borelFun f t₀) φ ψ where
+  meas_f := (measurable_borelFun f t₀).nullMeasurable
+  locBdd_f t₁ ht₁ := by
+    refine essBoundedOn_of_abs_le_ae (hD.locBdd_f t₁ ht₁) ?_
+    filter_upwards [ae_of_le (restrict_Icc_le_Ici (b := t₁)) (borelFun_ae_eq hD.meas_f)] with
+      t ht
+    rw [ht]
+  meas_φ := hD.meas_φ
+  bdd_φ := hD.bdd_φ
+  meas_ψ := hD.meas_ψ
+  bdd_ψ := hD.bdd_ψ
+
 /-- Global existence of solutions to the linear neutral IVP (2.1)–(2.2) (Section 2). -/
 theorem exists_isSolution {m : ℕ} {E : NeutralEq m} {t₀ : ℝ} {f φ ψ : ℝ → ℝ}
     (hE : E.Admissible t₀) (hD : InitialData t₀ f φ ψ) :
-    ∃ x : ℝ → ℝ, IsSolution E t₀ f φ ψ x :=
-  ⟨_, isSolution_cauchySol hE hD (isFundamentalFunction_fundamentalFunc hE)⟩
+    ∃ x : ℝ → ℝ, IsSolution E t₀ f φ ψ x := by
+  let E' := borelNeutralEq E t₀
+  have hE' := borelNeutralEq_admissible hE
+  have hX' := (isFundamentalFunction_borelNeutralEq_iff hE).mp
+    (isFundamentalFunction_fundamentalFunc hE)
+  have hsol' := isSolution_cauchySol_borel hE'
+    (measurable_borelNeutralEq_a E t₀) (measurable_borelNeutralEq_b E t₀)
+    (measurable_borelNeutralEq_g E t₀) (measurable_borelNeutralEq_h E t₀)
+    (measurable_borelFun f t₀) (initialData_borelFun hD) hX'
+  exact ⟨_, (isSolution_borelNeutralEq_iff hE le_rfl (borelFun_ae_eq hD.meas_f).symm).mpr hsol'⟩
 
-/-- Repaired Cauchy representation formula (correcting equation `(star1)`, lines 274–284, where
-the upper integration limits of the initial-function integrals must be `t`, not `t₀ + σ` and
-`t₀ + τ_k`). -/
-theorem cauchy_representation {m : ℕ} {E : NeutralEq m} {t₀ : ℝ} {f φ ψ x : ℝ → ℝ}
-    {X : ℝ → ℝ → ℝ} (hE : E.Admissible t₀) (hD : InitialData t₀ f φ ψ)
+private lemma cauchy_representation_borel {m : ℕ} {E : NeutralEq m} {t₀ : ℝ} {f φ ψ x : ℝ → ℝ}
+    {X : ℝ → ℝ → ℝ} (hE : E.Admissible t₀)
+    (ha_m : Measurable E.a) (hb_m : ∀ k, Measurable (E.b k))
+    (hg_m : Measurable E.g) (hh_m : ∀ k, Measurable (E.h k))
+    (hf_m : Measurable f) (hD : InitialData t₀ f φ ψ)
     (hx : IsSolution E t₀ f φ ψ x) (hX : IsFundamentalFunction E t₀ X)
     {t : ℝ} (ht : t₀ ≤ t) :
     x t = X t t₀ * φ t₀
@@ -1193,12 +1259,13 @@ theorem cauchy_representation {m : ℕ} {E : NeutralEq m} {t₀ : ℝ} {f φ ψ 
   set rPsi : ℝ → ℝ := fun τ => if E.g τ < t₀ then E.a τ * ψ (E.g τ) else 0
   set rPhi : Fin m → ℝ → ℝ := fun k τ => if E.h k τ < t₀ then E.b k τ * φ (E.h k τ) else 0
   set ξ : ℝ → ℝ := neumannSeries E.a E.g t₀ (fun τ => f τ + rPsi τ - ∑ k : Fin m, rPhi k τ)
-  have hxw := isSolution_unique hE hx (isSolution_cauchySol hE hD hX) t
+  have hxw := isSolution_unique hE hx
+    (isSolution_cauchySol_borel hE ha_m hb_m hg_m hh_m hf_m hD hX) t
   simp only [ht, ↓reduceIte] at hxw; rw [hxw]
   have hg_le : ∀ τ ≥ t₀, E.g τ ≤ τ := fun τ hτ => by linarith [(hE.g_bounds τ hτ).1]
-  have hrPsi := cutoff_mul_meas_bdd (t₁ := t) hE.meas_a hE.bdd_a hE.meas_g hD.meas_ψ hD.bdd_ψ
+  have hrPsi := cutoff_mul_meas_bdd (t₁ := t) ha_m hE.bdd_a hg_m hD.meas_ψ hD.bdd_ψ
   have hrPhi : ∀ k : Fin m, Measurable (rPhi k) ∧ EssBoundedOn (rPhi k) (Icc t₀ t) := fun k =>
-    cutoff_mul_meas_bdd (hE.meas_b k) (hE.bdd_b k) (hE.meas_h k) hD.meas_φ
+    cutoff_mul_meas_bdd (hb_m k) (hE.bdd_b k) (hh_m k) hD.meas_φ
       (let ⟨C, hC⟩ := hD.bdd_φ; ⟨C, fun τ h => hC τ h.le⟩)
   have hsum_f := (ae_summable_and_abs_neumannSeries_le hE.bdd_a hE.norm_a_lt_one hE.qmp_g hg_le
     (hD.locBdd_f t ht)).mono fun _ h => h.1
@@ -1218,18 +1285,18 @@ theorem cauchy_representation {m : ℕ} {E : NeutralEq m} {t₀ : ℝ} {f φ ψ 
       hf.of_abs.tsum_add hψ.of_abs, Summable.tsum_finsetSum (fun k _ => (hφ k).of_abs)]
   obtain ⟨CX, hCX0, hCX⟩ := bdd_fundamentalFunction_on_Icc hE hX ht
   have hX_meas : AEStronglyMeasurable (fun s => X t s) (volume.restrict (Icc t₀ t)) :=
-    ((measurable_localFund (t₁ := t) hE).comp
+    ((measurable_localFund (t₁ := t) hE ha_m hb_m hg_m hh_m).comp
       (measurable_const.prodMk measurable_id)).aestronglyMeasurable.congr
       ((ae_restrict_mem measurableSet_Icc).mono fun s hs =>
-        (fundamentalFunction_eq_localFund hE hX s hs t le_rfl).symm)
+        (fundamentalFunction_eq_localFund_borel hE ha_m hb_m hg_m hh_m hX s hs t le_rfl).symm)
   have hint_prod : ∀ g : ℝ → ℝ, Measurable g → EssBoundedOn g (Icc t₀ t) →
       Integrable (fun s => X t s * neumannSeries E.a E.g t₀ g s) (volume.restrict (Ioc t₀ t)) :=
     fun g hgm hgb => integrable_Ioc_mul_essBdd ht hCX0 hX_meas
-      (aestronglyMeasurable_neumannSeries hE.meas_a hE.meas_g hgm hE.bdd_a hE.norm_a_lt_one
-        hE.qmp_g hg_le hgb)
+      (aestronglyMeasurable_neumannSeries ha_m.nullMeasurable hgm.nullMeasurable
+        hE.bdd_a hE.norm_a_lt_one hE.qmp_g hg_le hgb)
       (essBoundedOn_neumannSeries hE.bdd_a hE.norm_a_lt_one hE.qmp_g hg_le hgb)
       ((ae_restrict_mem measurableSet_Icc).mono fun s hsm => hCX t ⟨ht, le_rfl⟩ s hsm)
-  have hi_f := hint_prod f hD.meas_f (hD.locBdd_f t ht)
+  have hi_f := hint_prod f hf_m (hD.locBdd_f t ht)
   have hi_ψ := hint_prod rPsi hrPsi.1 hrPsi.2
   have hi_φ : ∀ k : Fin m, Integrable (fun s => X t s * neumannSeries E.a E.g t₀ (rPhi k) s)
       (volume.restrict (Ioc t₀ t)) := fun k => hint_prod (rPhi k) (hrPhi k).1 (hrPhi k).2
@@ -1245,6 +1312,58 @@ theorem cauchy_representation {m : ℕ} {E : NeutralEq m} {t₀ : ℝ} {f φ ψ 
       (volume.restrict (Ioc t₀ t)) := hi_f.add hi_ψ
   rw [hcongr, integral_sub hadd_int (integrable_finsetSum _ fun k _ => hi_φ k),
     integral_add hi_f hi_ψ, integral_finsetSum _ fun k _ => hi_φ k]; ring
+
+/-- Repaired Cauchy representation formula (correcting equation `(star1)`, lines 274–284, where
+the upper integration limits of the initial-function integrals must be `t`, not `t₀ + σ` and
+`t₀ + τ_k`). -/
+theorem cauchy_representation {m : ℕ} {E : NeutralEq m} {t₀ : ℝ} {f φ ψ x : ℝ → ℝ}
+    {X : ℝ → ℝ → ℝ} (hE : E.Admissible t₀) (hD : InitialData t₀ f φ ψ)
+    (hx : IsSolution E t₀ f φ ψ x) (hX : IsFundamentalFunction E t₀ X)
+    {t : ℝ} (ht : t₀ ≤ t) :
+    x t = X t t₀ * φ t₀
+      + (∫ s in t₀..t, X t s * neumannSeries E.a E.g t₀ f s)
+      + (∫ s in t₀..t, X t s *
+          neumannSeries E.a E.g t₀ (fun τ => if E.g τ < t₀ then E.a τ * ψ (E.g τ) else 0) s)
+      - ∑ k : Fin m, ∫ s in t₀..t, X t s *
+          neumannSeries E.a E.g t₀
+            (fun τ => if E.h k τ < t₀ then E.b k τ * φ (E.h k τ) else 0) s := by
+  let E' := borelNeutralEq E t₀
+  have hE' := borelNeutralEq_admissible hE
+  have hx' := (isSolution_borelNeutralEq_iff hE le_rfl (borelFun_ae_eq hD.meas_f).symm).mp hx
+  have hX' := (isFundamentalFunction_borelNeutralEq_iff hE).mp hX
+  have hrep := cauchy_representation_borel hE'
+    (measurable_borelNeutralEq_a E t₀) (measurable_borelNeutralEq_b E t₀)
+    (measurable_borelNeutralEq_g E t₀) (measurable_borelNeutralEq_h E t₀)
+    (measurable_borelFun f t₀) (initialData_borelFun hD) hx' hX' ht
+  have hac : volume.restrict (Ioc t₀ t) ≤ volume.restrict (Ici t₀) :=
+    Measure.restrict_mono (Ioc_subset_Icc_self.trans Icc_subset_Ici_self) le_rfl
+  have hf_ae : neumannSeries E.a E.g t₀ f =ᵐ[volume.restrict (Ioc t₀ t)]
+      neumannSeries E'.a E'.g t₀ (borelFun f t₀) :=
+    ae_of_le hac (ae_neumannSeries_borelNeutralEq hE (borelFun_ae_eq hD.meas_f).symm)
+  have hrPsi_eq :
+      (fun τ => if E.g τ < t₀ then E.a τ * ψ (E.g τ) else 0) =ᵐ[volume.restrict (Ici t₀)]
+      (fun τ => if E'.g τ < t₀ then E'.a τ * ψ (E'.g τ) else 0) := by
+    filter_upwards [borelNeutralEq_a_ae hE, borelNeutralEq_g_ae hE] with τ hat hgt
+    rw [hat, hgt]
+  have hψ_ae : neumannSeries E.a E.g t₀
+        (fun τ => if E.g τ < t₀ then E.a τ * ψ (E.g τ) else 0) =ᵐ[volume.restrict (Ioc t₀ t)]
+      neumannSeries E'.a E'.g t₀ (fun τ => if E'.g τ < t₀ then E'.a τ * ψ (E'.g τ) else 0) :=
+    ae_of_le hac (ae_neumannSeries_borelNeutralEq hE hrPsi_eq)
+  have hφ_ae : ∀ k : Fin m,
+      neumannSeries E.a E.g t₀ (fun τ => if E.h k τ < t₀ then E.b k τ * φ (E.h k τ) else 0)
+        =ᵐ[volume.restrict (Ioc t₀ t)]
+      neumannSeries E'.a E'.g t₀
+        (fun τ => if E'.h k τ < t₀ then E'.b k τ * φ (E'.h k τ) else 0) := fun k => by
+    refine ae_of_le hac (ae_neumannSeries_borelNeutralEq hE ?_)
+    filter_upwards [borelNeutralEq_b_ae hE k, borelNeutralEq_h_ae hE k] with τ hbt hht
+    rw [hbt, hht]
+  have int_eq : ∀ {u v : ℝ → ℝ}, u =ᵐ[volume.restrict (Ioc t₀ t)] v →
+      ∫ s in t₀..t, X t s * u s = ∫ s in t₀..t, X t s * v s := fun huv => by
+    rw [intervalIntegral.integral_of_le ht, intervalIntegral.integral_of_le ht]
+    exact integral_congr_ae (huv.mono fun s hs => by dsimp only; rw [hs])
+  rw [hrep, int_eq hf_ae, int_eq hψ_ae]
+  congr 1
+  refine Finset.sum_congr rfl fun k _ => (int_eq (hφ_ae k)).symm
 
 /-! ### Disproof of the literal Cauchy representation formula `(star1)` -/
 
@@ -1273,8 +1392,9 @@ theorem cauchy_formula_literal_false :
     (measurePreserving_sub_right (volume : Measure ℝ) (1 : ℝ)).quasiMeasurePreserving.mono_left
       (Measure.absolutelyContinuous_of_le Measure.restrict_le_self)
   have hE : E.Admissible 0 :=
-    ⟨measurable_const, fun _ => measurable_const, measurable_id.sub measurable_const,
-      fun _ => measurable_id.sub measurable_const,
+    ⟨measurable_const, fun _ => measurable_const,
+      (measurable_id.sub measurable_const).nullMeasurable,
+      fun _ => (measurable_id.sub measurable_const).nullMeasurable,
       essBoundedOn_of_ae_le (C := 1 / 2) (Filter.Eventually.of_forall fun _ => by norm_num [E]),
       lt_of_le_of_lt (essSupNorm_le_of_ae_le (C := 1 / 2) (by norm_num)
         (Filter.Eventually.of_forall fun _ => by norm_num [E])) (by norm_num),

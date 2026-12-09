@@ -86,7 +86,7 @@ private lemma integrable_Ioc_of_essBoundedOn {f : ℝ → ℝ} {a b : ℝ}
 
 private lemma integrable_exp_mul_abs_neumannSeries {m : ℕ} {E : NeutralEq m}
     {t₀ lam t : ℝ} {r : ℝ → ℝ} (hE : E.Admissible t₀) (hlam : 0 < lam)
-    (hrm : Measurable r) (hrb : EssBoundedOn r (Icc t₀ t)) :
+    (hrm : NullMeasurable r (volume.restrict (Ici t₀))) (hrb : EssBoundedOn r (Icc t₀ t)) :
     Integrable (fun s => Real.exp (-lam * (t - s)) * |neumannSeries E.a E.g t₀ r s|)
       (volume.restrict (Ioc t₀ t)) := by
   have hg_le : ∀ τ ≥ t₀, E.g τ ≤ τ := fun τ hτ => by linarith [(hE.g_bounds τ hτ).1]
@@ -94,7 +94,7 @@ private lemma integrable_exp_mul_abs_neumannSeries {m : ℕ} {E : NeutralEq m}
   · exact ((show Continuous (fun s => Real.exp (-lam * (t - s))) by fun_prop).continuousOn
       |>.aestronglyMeasurable measurableSet_Icc).mul
       (continuous_abs.comp_aestronglyMeasurable
-        (aestronglyMeasurable_neumannSeries hE.meas_a hE.meas_g hrm hE.bdd_a hE.norm_a_lt_one
+        (aestronglyMeasurable_neumannSeries hE.meas_a hrm hE.bdd_a hE.norm_a_lt_one
           hE.qmp_g hg_le hrb))
   · refine essBoundedOn_of_ae_le
       (C := (1 - essSupNorm E.a (Ici t₀))⁻¹ * essSupNorm r (Icc t₀ t)) ?_
@@ -138,14 +138,20 @@ private lemma thm41AuxEq_admissible {m : ℕ} {E : NeutralEq m} {t₀ lam : ℝ}
           mul_le_mul hat hexp (Real.exp_pos _).le (essSupNorm_nonneg _ _)
       _ = Real.exp (lam * E.σ) * essSupNorm E.a (Ici t₀) := mul_comm _ _
   refine
-    { meas_a₀ := hE.meas_a.mul (Real.continuous_exp.measurable.comp
-        (measurable_const.mul (measurable_id.sub hE.meas_g)))
+    { meas_a₀ := (hE.meas_a.aemeasurable.mul
+        (Real.continuous_exp.measurable.comp_aemeasurable
+          (measurable_const.aemeasurable.mul
+            (measurable_id.aemeasurable.sub hE.meas_g.aemeasurable)))).nullMeasurable
       meas_c := measurable_const
       meas_d := Fin.cases
-        ((measurable_const.mul hE.meas_a).mul (Real.continuous_exp.measurable.comp
-          (measurable_const.mul (measurable_id.sub hE.meas_g))))
-        (fun k => (Real.continuous_exp.measurable.comp
-          (measurable_const.mul (measurable_id.sub (hE.meas_h k)))).mul (hE.meas_b k))
+        (((measurable_const.aemeasurable.mul hE.meas_a.aemeasurable).mul
+          (Real.continuous_exp.measurable.comp_aemeasurable
+            (measurable_const.aemeasurable.mul
+              (measurable_id.aemeasurable.sub hE.meas_g.aemeasurable)))).nullMeasurable)
+        (fun k => ((Real.continuous_exp.measurable.comp_aemeasurable
+          (measurable_const.aemeasurable.mul
+            (measurable_id.aemeasurable.sub (hE.meas_h k).aemeasurable))).mul
+          (hE.meas_b k).aemeasurable).nullMeasurable)
       meas_g := hE.meas_g
       meas_h := Fin.cases hE.meas_g hE.meas_h
       bdd_a₀ := essBoundedOn_of_ae_le ha0_ae
@@ -506,7 +512,7 @@ theorem neumann_exp_integral_bound {m : ℕ} {E : NeutralEq m}
     (hE : E.Admissible t₀) (hlam : 0 < lam) (hδ : 0 ≤ δ)
     (hσMin_le : σMin ≤ E.σ) (hσMin : ∀ τ ≥ t₀, σMin ≤ τ - E.g τ)
     (ha : Real.exp (lam * E.σ) * essSupNorm E.a (Ici t₀) < 1)
-    (hr_meas : Measurable r) (hr_supp : ∀ τ > t₀ + δ, r τ = 0)
+    (hr_meas : NullMeasurable r (volume.restrict (Ici t₀))) (hr_supp : ∀ τ > t₀ + δ, r τ = 0)
     (hR : 0 ≤ R) (hr_bdd : ∀ᵐ τ ∂volume.restrict (Icc t₀ (t₀ + δ)), |r τ| ≤ R)
     (ht : t₀ ≤ t) :
     ∫ s in t₀..t, Real.exp (-lam * (t - s)) * |neumannSeries E.a E.g t₀ r s| ≤
@@ -535,6 +541,16 @@ theorem neumann_exp_integral_bound {m : ℕ} {E : NeutralEq m}
       (essBoundedOn_neutralShiftOp_iter hE.bdd_a hE.qmp_g hg_le hr_bdd_Icc n)] with s hs
     exact hs.trans ((essSupNorm_neutralShiftOp_iter_le hE.bdd_a hE.qmp_g hg_le hr_bdd_Icc n).trans
       (mul_le_mul_of_nonneg_left hr_norm_le (pow_nonneg hA0 n)))
+  have hSn_meas_Icc : ∀ n : ℕ, AEStronglyMeasurable
+      (fun s => Real.exp (-lam * (t - s)) * |S^[n] r s|) (volume.restrict (Icc t₀ t)) := fun n =>
+    ((show Continuous (fun s => Real.exp (-lam * (t - s))) by fun_prop).continuousOn
+      |>.aestronglyMeasurable measurableSet_Icc).mul
+      (continuous_abs.comp_aestronglyMeasurable
+        ((aestronglyMeasurable_neutralShiftOp_iter hE.meas_a hE.qmp_g hr_meas n).mono_measure
+          (Measure.restrict_mono Icc_subset_Ici_self le_rfl)))
+  have hSn_meas : ∀ n : ℕ, AEStronglyMeasurable
+      (fun s => Real.exp (-lam * (t - s)) * |S^[n] r s|) (volume.restrict (Ioc t₀ t)) := fun n =>
+    (hSn_meas_Icc n).mono_measure (restrict_Ioc_le_Icc le_rfl le_rfl)
   set qMax := Real.exp (lam * E.σ) * A
   set qMin := Real.exp (lam * σMin) * A
   have hqMax0 : 0 ≤ qMax := by positivity
@@ -566,10 +582,7 @@ theorem neumann_exp_integral_bound {m : ℕ} {E : NeutralEq m}
       (show Continuous G by fun_prop).continuousOn.integrableOn_Icc
     have hSn_int : Integrable (fun s => Real.exp (-lam * (t - s)) * |S^[n] r s|)
         (volume.restrict (Ioc t₀ t)) := by
-      refine integrable_Ioc_of_essBoundedOn ?_ ?_
-      · exact ((show Continuous (fun s => Real.exp (-lam * (t - s))) by fun_prop).measurable.mul
-          (continuous_abs.measurable.comp
-            (measurable_neutralShiftOp_iter hE.meas_a hE.meas_g hr_meas n))).aestronglyMeasurable
+      refine integrable_Ioc_of_essBoundedOn (hSn_meas_Icc n) ?_
       · refine essBoundedOn_of_ae_le (C := A ^ n * R) ?_
         filter_upwards [hSn_ae n, ae_restrict_mem measurableSet_Icc] with s hs hsm
         rw [abs_mul, abs_of_pos (Real.exp_pos _), abs_abs]
@@ -666,11 +679,11 @@ theorem neumann_exp_integral_bound {m : ℕ} {E : NeutralEq m}
         ((summable_geometric_of_lt_one hA0 hE.norm_a_lt_one).mul_right R)
     rw [tsum_mul_right, tsum_geometric_of_lt_one hA0 hE.norm_a_lt_one] at h2
     exact h1.trans h2
-  have hFN_meas : ∀ N : ℕ, AEStronglyMeasurable (FN N) (volume.restrict (Ioc t₀ t)) := fun N =>
-    (Finset.measurable_sum (Finset.range N) fun n _ =>
-      (show Continuous (fun s => Real.exp (-lam * (t - s))) by fun_prop).measurable.mul
-        (continuous_abs.measurable.comp
-          (measurable_neutralShiftOp_iter hE.meas_a hE.meas_g hr_meas n))).aestronglyMeasurable
+  have hFN_meas : ∀ N : ℕ, AEStronglyMeasurable (FN N) (volume.restrict (Ioc t₀ t)) := fun N => by
+    have heq : FN N = ∑ n ∈ Finset.range N, fun s => Real.exp (-lam * (t - s)) * |S^[n] r s| := by
+      ext s; simp [FN]
+    rw [heq]
+    exact Finset.aestronglyMeasurable_sum (Finset.range N) fun n _ => hSn_meas n
   have hint_tendsto : Tendsto (fun N => ∫ s in Ioc t₀ t, FN N s) atTop
       (𝓝 (∫ s in Ioc t₀ t, F s)) :=
     tendsto_integral_of_dominated_convergence (fun _ => (1 - A)⁻¹ * R)
@@ -679,10 +692,7 @@ theorem neumann_exp_integral_bound {m : ℕ} {E : NeutralEq m}
     have hsplit : ∫ s in Ioc t₀ t, FN N s =
         ∑ n ∈ Finset.range N, ∫ s in Ioc t₀ t, Real.exp (-lam * (t - s)) * |S^[n] r s| := by
       refine integral_finsetSum (Finset.range N) fun n _ => ?_
-      refine integrable_Ioc_of_essBoundedOn ?_ ?_
-      · exact ((show Continuous (fun s => Real.exp (-lam * (t - s))) by fun_prop).measurable.mul
-          (continuous_abs.measurable.comp
-            (measurable_neutralShiftOp_iter hE.meas_a hE.meas_g hr_meas n))).aestronglyMeasurable
+      refine integrable_Ioc_of_essBoundedOn (hSn_meas_Icc n) ?_
       · refine essBoundedOn_of_ae_le (C := A ^ n * R) ?_
         filter_upwards [hSn_ae n, ae_restrict_mem measurableSet_Icc] with s hs hsm
         rw [abs_mul, abs_of_pos (Real.exp_pos _), abs_abs]
@@ -737,7 +747,8 @@ private lemma abs_sol_le_of_fundamental_exp_bound {m : ℕ} {E : NeutralEq m}
   set rPsi : ℝ → ℝ := fun τ => if E.g τ < t₀ then E.a τ * ψ (E.g τ) else 0
   set rPhi : Fin m → ℝ → ℝ := fun k τ => if E.h k τ < t₀ then E.b k τ * φ (E.h k τ) else 0
   have hrep := cauchy_representation hE hD hx hX ht
-  have hint_exp_abs : ∀ r : ℝ → ℝ, Measurable r → EssBoundedOn r (Icc t₀ t) →
+  have hint_exp_abs : ∀ r : ℝ → ℝ, NullMeasurable r (volume.restrict (Ici t₀)) →
+      EssBoundedOn r (Icc t₀ t) →
       |∫ s in t₀..t, X t s * neumannSeries E.a E.g t₀ r s| ≤
         M₀ * ∫ s in t₀..t, Real.exp (-lam * (t - s)) * |neumannSeries E.a E.g t₀ r s| := by
     intro r hrm hrb
@@ -790,9 +801,11 @@ private lemma abs_sol_le_of_fundamental_exp_bound {m : ℕ} {E : NeutralEq m}
       rw [← Measure.restrict_congr_set Ico_ae_eq_Icc]; exact ae_restrict_mem measurableSet_Ico
     filter_upwards [hIco] with s hs
     exact hCψ s hs.2
-  have hrPsi_meas : Measurable rPsi :=
-    Measurable.ite (measurableSet_lt hE.meas_g measurable_const)
-      (hE.meas_a.mul (hD.meas_ψ.comp hE.meas_g)) measurable_const
+  have hrPsi_meas : NullMeasurable rPsi (volume.restrict (Ici t₀)) :=
+    nullMeasurable_ite_lt_const hE.meas_g
+      (hE.meas_a.aemeasurable.mul
+        (hD.meas_ψ.comp_aemeasurable hE.meas_g.aemeasurable)).nullMeasurable
+      measurable_const.nullMeasurable
   have hrPsi_supp : ∀ τ > t₀ + E.σ, rPsi τ = 0 := fun τ hτ => by
     have hge : t₀ ≤ E.g τ := by linarith [(hE.g_bounds τ (by linarith [hE.σ_pos])).2]
     simp [rPsi, not_lt.mpr hge]
@@ -848,9 +861,11 @@ private lemma abs_sol_le_of_fundamental_exp_bound {m : ℕ} {E : NeutralEq m}
       ⟨Cφ, fun _ ⟨u, hu, heq⟩ => heq ▸ hCφ u hu.2⟩
     have hsSup0 : 0 ≤ sSup ((fun u => |φ u|) '' Icc (t₀ - E.τ k) t₀) :=
       (abs_nonneg (φ t₀)).trans (le_csSup hbdd_img ⟨t₀, ⟨by linarith [hE.τ_pos k], le_rfl⟩, rfl⟩)
-    have hrk_meas : Measurable (rPhi k) :=
-      Measurable.ite (measurableSet_lt (hE.meas_h k) measurable_const)
-        ((hE.meas_b k).mul (hD.meas_φ.comp (hE.meas_h k))) measurable_const
+    have hrk_meas : NullMeasurable (rPhi k) (volume.restrict (Ici t₀)) :=
+      nullMeasurable_ite_lt_const (hE.meas_h k)
+        ((hE.meas_b k).aemeasurable.mul
+          (hD.meas_φ.comp_aemeasurable (hE.meas_h k).aemeasurable)).nullMeasurable
+        measurable_const.nullMeasurable
     have hrk_supp : ∀ τ > t₀ + E.τ k, rPhi k τ = 0 := fun τ hτ => by
       have hge : t₀ ≤ E.h k τ := by linarith [(hE.h_bounds k τ (by linarith [hE.τ_pos k])).2]
       simp [rPhi, not_lt.mpr hge]

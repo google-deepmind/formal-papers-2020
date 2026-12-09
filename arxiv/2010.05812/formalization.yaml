@@ -30,6 +30,11 @@ sources:
 related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4"
     relationship: "builds-on"
+  - id: "https://github.com/gernst/korn"
+    name: "gernst/korn (Isabelle/HOL formalization by Gidon Ernst)"
+    relationship: "independent"
+    url: "https://github.com/gernst/korn"
+    note: "Author's original Isabelle/HOL formalization (Summaries.thy and isabelle/) and Korn verifier accompanying arXiv:2010.05812 (2020, extended from VMCAI 2022); this Lean 4 package is an independent AI-generated formalization from the paper."
 
 automation:
   methods:
@@ -39,9 +44,9 @@ automation:
 
 status:
   axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
   sorry_count: 0
   sorry_in_definitions: 0
 

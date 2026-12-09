@@ -10,7 +10,7 @@ module
    authors is implied. See README.md.
 -/
 
-public import PaperLib.Combinatorics.BooleanFunction.ChangLemma
+public import Papers.arxiv_2012_02335.Prerequisites.Combinatorics.BooleanFunction.ChangLemma
 public import PaperLib.Combinatorics.BooleanFunction.ConstantSubspace
 public import PaperLib.Combinatorics.BooleanFunction.FirstLevelDegree
 public import PaperLib.Combinatorics.BooleanFunction.FourierMeasures

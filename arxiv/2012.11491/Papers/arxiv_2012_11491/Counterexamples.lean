@@ -223,8 +223,8 @@ private lemma ceH_bounds (s : ℝ) (_hs : 0 ≤ s) : 0 ≤ s - ceH s ∧ s - ceH
 private lemma ceEq_admissible : ceEq.Admissible 0 where
   meas_a := measurable_const
   meas_b _ := measurable_const
-  meas_g := measurable_ceG
-  meas_h _ := measurable_ceH
+  meas_g := measurable_ceG.nullMeasurable
+  meas_h _ := measurable_ceH.nullMeasurable
   bdd_a := essBoundedOn_const _ _
   norm_a_lt_one := by dsimp [ceEq]; rw [essSupNorm_const_Ici]; norm_num
   bdd_b _ := essBoundedOn_const _ _
@@ -822,8 +822,8 @@ theorem theorem4_2_hypotheses_inhabited :
   have hAdm : E.Admissible 0 := {
     meas_a := measurable_const
     meas_b := fun _ => measurable_const
-    meas_g := measurable_id.sub measurable_const
-    meas_h := fun _ => measurable_id.sub measurable_const
+    meas_g := (measurable_id.sub measurable_const).nullMeasurable
+    meas_h := fun _ => (measurable_id.sub measurable_const).nullMeasurable
     bdd_a := essBoundedOn_const _ _
     norm_a_lt_one := by dsimp [E]; rw [essSupNorm_const_Ici]; norm_num
     bdd_b := fun _ => essBoundedOn_const _ _
@@ -873,8 +873,8 @@ theorem comparison_5_1_implies_cor4_2_false :
   have hAdm : E.Admissible 0 := {
     meas_a := measurable_const
     meas_b := fun _ => measurable_const
-    meas_g := measurable_id.sub measurable_const
-    meas_h := fun _ => measurable_id.sub measurable_const
+    meas_g := (measurable_id.sub measurable_const).nullMeasurable
+    meas_h := fun _ => (measurable_id.sub measurable_const).nullMeasurable
     bdd_a := essBoundedOn_const _ _
     norm_a_lt_one := by dsimp [E]; rw [essSupNorm_const_Ici]; norm_num
     bdd_b := fun _ => essBoundedOn_const _ _

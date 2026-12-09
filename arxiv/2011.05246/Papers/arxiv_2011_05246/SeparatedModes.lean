@@ -433,15 +433,22 @@ theorem separated_mode_integral_eq {L κ₁ : ℝ} (hL : 0 < L) (n : ℕ)
     (hvan : ∀ t ≥ R, ∀ x : ℝ,
       φ (t, x) = 0 ∧ deriv (fun s ↦ φ (s, x)) t = 0 ∧
         iteratedDeriv 2 (fun s ↦ φ (s, x)) t = 0) :
-    let e := FourierSeries.intervalCosineMode 0 L n
     ∫ t in Ioi (0 : ℝ), ∫ x in (0 : ℝ)..L,
+      (a t * FourierSeries.intervalCosineMode 0 L n x * iteratedDeriv 2 (fun s ↦ φ (s, x)) t +
+        κ₁ ^ 2 * TauCeti.W1p.gradient (TauCeti.Wkp.derivW1pL 0 L 2 (a t • w)) x *
+          iteratedDeriv 2 (fun y ↦ φ (t, y)) x +
+        (h_a t * FourierSeries.intervalCosineMode 0 L n x) * φ (t, x)) =
+      (∫ x in (0 : ℝ)..L, (deriv a 0 * FourierSeries.intervalCosineMode 0 L n x) * φ (0, x)) -
+      (∫ x in (0 : ℝ)..L,
+        (a 0 * FourierSeries.intervalCosineMode 0 L n x) * deriv (fun s ↦ φ (s, x)) 0) := by
+  let e := FourierSeries.intervalCosineMode 0 L n
+  change ∫ t in Ioi (0 : ℝ), ∫ x in (0 : ℝ)..L,
       (a t * e x * iteratedDeriv 2 (fun s ↦ φ (s, x)) t +
         κ₁ ^ 2 * TauCeti.W1p.gradient (TauCeti.Wkp.derivW1pL 0 L 2 (a t • w)) x *
           iteratedDeriv 2 (fun y ↦ φ (t, y)) x +
         (h_a t * e x) * φ (t, x)) =
       (∫ x in (0 : ℝ)..L, (deriv a 0 * e x) * φ (0, x)) -
-      (∫ x in (0 : ℝ)..L, (a 0 * e x) * deriv (fun s ↦ φ (s, x)) 0) := by
-  intro e
+      (∫ x in (0 : ℝ)..L, (a 0 * e x) * deriv (fun s ↦ φ (s, x)) 0)
   obtain ⟨hd1_c, hd2t_c, hd2x_c⟩ := continuous_partial_time_derivs hφ
   have hspatial_t : ∀ t : ℝ, ∫ x in (0 : ℝ)..L,
       (a t * e x * iteratedDeriv 2 (fun s ↦ φ (s, x)) t +
@@ -682,15 +689,21 @@ theorem separated_mode_weak_eq {L κ₁ : ℝ} (hL : 0 < L) (n : ℕ)
       fun x ↦ deriv a 0 * FourierSeries.intervalCosineMode 0 L n x)
     {φ : ℝ × ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ) (hφc : HasCompactSupport φ)
     (hbc : ∀ t : ℝ, deriv (fun x ↦ φ (t, x)) 0 = 0 ∧ deriv (fun x ↦ φ (t, x)) L = 0) :
-    let e := FourierSeries.intervalCosineMode 0 L n
     (∫ t in Ioi (0 : ℝ), ∫ x in (0 : ℝ)..L,
+      (a t * FourierSeries.intervalCosineMode 0 L n x * iteratedDeriv 2 (fun s ↦ φ (s, x)) t +
+        κ₁ ^ 2 * TauCeti.W1p.gradient (TauCeti.Wkp.derivW1pL 0 L 2 (a t • w)) x *
+          iteratedDeriv 2 (fun y ↦ φ (t, y)) x +
+        (h_a t * FourierSeries.intervalCosineMode 0 L n x) * φ (t, x))) -
+      (∫ x in (0 : ℝ)..L, v₁w x * φ (0, x)) +
+      (∫ x in (0 : ℝ)..L, TauCeti.Wkp.value 2 v₀w x * deriv (fun s ↦ φ (s, x)) 0) = 0 := by
+  let e := FourierSeries.intervalCosineMode 0 L n
+  change (∫ t in Ioi (0 : ℝ), ∫ x in (0 : ℝ)..L,
       (a t * e x * iteratedDeriv 2 (fun s ↦ φ (s, x)) t +
         κ₁ ^ 2 * TauCeti.W1p.gradient (TauCeti.Wkp.derivW1pL 0 L 2 (a t • w)) x *
           iteratedDeriv 2 (fun y ↦ φ (t, y)) x +
         (h_a t * e x) * φ (t, x))) -
       (∫ x in (0 : ℝ)..L, v₁w x * φ (0, x)) +
-      (∫ x in (0 : ℝ)..L, TauCeti.Wkp.value 2 v₀w x * deriv (fun s ↦ φ (s, x)) 0) = 0 := by
-  intro e
+      (∫ x in (0 : ℝ)..L, TauCeti.Wkp.value 2 v₀w x * deriv (fun s ↦ φ (s, x)) 0) = 0
   obtain ⟨R, hR, hvan⟩ := hasCompactSupport_time_cutoff hφc
   have hint := separated_mode_integral_eq hL n ha hh_a hode w hw_grad hφ hbc hR hvan
   have hinit1 : ∫ x in (0 : ℝ)..L, v₁w x * φ (0, x) =

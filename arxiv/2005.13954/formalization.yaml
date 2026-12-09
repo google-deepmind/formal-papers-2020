@@ -34,6 +34,11 @@ related_formalizations:
     relationship: "builds-on"
   - id: "https://github.com/cslib-community/cslib-frontier"
     relationship: "builds-on"
+  - id: "https://web.archive.org/web/20221006181200/http://www.macs.hw.ac.uk/~cmd1/cicm2020/ZFP.thy"
+    name: "ZFP.thy (Isabelle/ZF formalization by Ciaran Dunne, J. B. Wells, and Fairouz Kamareddine)"
+    relationship: "independent"
+    url: "https://web.archive.org/web/20221006181200/http://www.macs.hw.ac.uk/~cmd1/cicm2020/ZFP.thy"
+    note: "Authors' original Isabelle/ZF formalization (archived via Wayback Machine) accompanying arXiv:2005.13954 (CICM 2020, LNCS 12236); this Lean 4 package is an independent AI-generated formalization from the paper."
 
 automation:
   methods:

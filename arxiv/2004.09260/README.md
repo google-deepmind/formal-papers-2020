@@ -126,3 +126,7 @@ Sections 2–5, and Remark 5.9(g).
 | Remark 5.9(g) | `rmk-cex-comments` | `RigidTable.IsLocallyBalancedAt`, `cexTrapezoidTable_not_locally_balanced` | [TrapezoidCounterexample.lean](Papers/arxiv_2004_09260/TrapezoidCounterexample.lean) |
 | Theorem 5.11 | `teo-orbit` | `RigidTable.orbit_stabilization` | [FiniteOrbitStabilization.lean](Papers/arxiv_2004_09260/FiniteOrbitStabilization.lean) |
 | Corollary 5.12 | `cor-hexagon-L` | `hexagonalRigidTable_canBeStabilized` | [FiniteOrbitStabilization.lean](Papers/arxiv_2004_09260/FiniteOrbitStabilization.lean) |
+
+## Related formalizations
+
+- **Companion Lean formalization (Antoine Gournay)** ([https://github.com/gournay/Wobbly-tables](https://github.com/gournay/Wobbly-tables)) — Original Lean formalization referenced in arXiv:2004.09260; this Lean 4 package is an independent AI-generated formalization from the paper.

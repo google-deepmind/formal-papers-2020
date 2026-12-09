@@ -36,6 +36,11 @@ classification:
 related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4"
     relationship: "builds-on"
+  - id: "https://github.com/martinescardo/TypeTopology/tree/master/source/DomainTheory"
+    name: "TypeTopology DomainTheory (Agda formalization by Tom de Jong and Martín Hötzel Escardó)"
+    relationship: "independent"
+    url: "https://github.com/martinescardo/TypeTopology/tree/master/source/DomainTheory"
+    note: "Authors' original Agda formalization in TypeTopology accompanying arXiv:2008.01422 (extended version of CSL 2021, LIPIcs vol. 183); this Lean 4 package is an independent AI-generated formalization from the paper."
 
 automation:
   methods:

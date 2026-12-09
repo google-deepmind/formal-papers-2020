@@ -178,9 +178,10 @@ lemma example51Eq_τ (σ : ℝ) (k : Fin 1) : (example51Eq σ).τ k = (Real.exp 
 theorem example5_1_admissible {σ : ℝ} (hσ : 0 < σ) : (example51Eq σ).Admissible 0 where
   meas_a := measurable_const
   meas_b := fun _ => measurable_const
-  meas_g := measurable_id.sub measurable_const
+  meas_g := (measurable_id.sub measurable_const).nullMeasurable
   meas_h := fun _ =>
-    (measurable_id.sub measurable_const).sub (measurable_const.mul Real.continuous_sin.measurable)
+    ((measurable_id.sub measurable_const).sub
+      (measurable_const.mul Real.continuous_sin.measurable)).nullMeasurable
   bdd_a := essBoundedOn_of_ae_le (C := 3 / 20)
     (Filter.Eventually.of_forall fun _ => by simp only [example51Eq_a]; norm_num)
   norm_a_lt_one := by
@@ -756,9 +757,11 @@ theorem example5_2b_admissible : example52bEq.Admissible 0 where
   meas_a := measurable_const
   meas_b := fun _ => measurable_const
   meas_g :=
-    (measurable_id.sub measurable_const).sub (measurable_const.mul Real.continuous_cos.measurable)
+    ((measurable_id.sub measurable_const).sub
+      (measurable_const.mul Real.continuous_cos.measurable)).nullMeasurable
   meas_h := fun _ =>
-    (measurable_id.sub measurable_const).sub (measurable_const.mul Real.continuous_sin.measurable)
+    ((measurable_id.sub measurable_const).sub
+      (measurable_const.mul Real.continuous_sin.measurable)).nullMeasurable
   bdd_a := essBoundedOn_of_ae_le (C := 3 / 20)
     (Filter.Eventually.of_forall fun _ => by simp only [example52bEq_a]; norm_num)
   norm_a_lt_one := by

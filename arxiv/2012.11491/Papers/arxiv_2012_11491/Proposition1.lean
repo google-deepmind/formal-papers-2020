@@ -69,22 +69,9 @@ private lemma qmp_Icc_of_admissible {m : ℕ} {E : NeutralEq m} {tBase s : ℝ} 
 private lemma ae_Ici_of_ae_Icc_nat {t₀ : ℝ} {P : ℝ → Prop}
     (h : ∀ N : ℕ, ∀ᵐ t ∂volume.restrict (Icc t₀ (t₀ + N)), P t) :
     ∀ᵐ t ∂volume.restrict (Ici t₀), P t := by
-  have hunion : Ici t₀ = ⋃ N : ℕ, Icc t₀ (t₀ + N) := by
-    ext t; simp only [mem_Ici, mem_iUnion, mem_Icc]
-    refine ⟨fun ht => ?_, fun ⟨_, ht, _⟩ => ht⟩
-    obtain ⟨N, hN⟩ := exists_nat_ge (t - t₀); exact ⟨N, ht, by linarith⟩
-  rw [hunion, ae_restrict_iUnion_iff]; exact h
-
-private lemma measurable_of_zero_Iio_continuousOn_Ici {s : ℝ} {z : ℝ → ℝ}
-    (hcont : ContinuousOn z (Ici s)) (hzero : ∀ t < s, z t = 0) : Measurable z := by
-  have hcont_ext : Continuous (fun t => z (max t s)) :=
-    hcont.comp_continuous (continuous_id.max continuous_const) (fun _ => le_max_right _ _)
-  rw [show z = fun t => if s ≤ t then z (max t s) else 0 by
-    ext t; split_ifs with ht
-    · rw [max_eq_left ht]
-    · exact hzero t (lt_of_not_ge ht)]
-  exact Measurable.ite (measurableSet_le measurable_const measurable_id)
-    hcont_ext.measurable measurable_const
+  rw [show Ici t₀ = ⋃ N : ℕ, Icc t₀ (t₀ + N) from Subset.antisymm (fun t ht =>
+    mem_iUnion.mpr (let ⟨N, hN⟩ := exists_nat_ge (t - t₀); ⟨N, ht, by linarith⟩))
+    (iUnion_subset fun _ => Icc_subset_Ici_self), ae_restrict_iUnion_iff]; exact h
 
 private lemma abs_le_essSupNorm_of_continuousOn {a b : ℝ} {z : ℝ → ℝ}
     (hab : a < b) (hcont : ContinuousOn z (Icc a b)) :
@@ -96,22 +83,19 @@ private lemma abs_le_essSupNorm_of_continuousOn {a b : ℝ} {z : ℝ → ℝ}
   intro t ht; by_contra hgt; push Not at hgt
   set M := essSupNorm z (Icc a b)
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhdsWithin_iff.mp (hcont.abs t ht (isOpen_Ioi.mem_nhds hgt))
-  set lo := max a (t - ε / 2); set hi := min b (t + ε / 2)
-  have hlohi : lo < hi := lt_min (max_lt hab (by linarith [ht.2, hε]))
-    (max_lt (by linarith [ht.1, hε]) (by linarith [hε]))
-  have hsub : Ioo lo hi ⊆ Metric.ball t ε ∩ Icc a b := fun τ hτ => by
-    refine ⟨?_, ⟨(le_max_left a _).trans hτ.1.le, hτ.2.le.trans (min_le_left b _)⟩⟩
-    rw [Metric.mem_ball, Real.dist_eq, abs_lt]
-    exact ⟨by linarith [lt_of_le_of_lt (le_max_right a _) hτ.1],
-      by linarith [lt_of_lt_of_le hτ.2 (min_le_right b _)]⟩
+  have hlohi : max a (t - ε / 2) < min b (t + ε / 2) := lt_min
+    (max_lt hab (by linarith [ht.2, hε])) (max_lt (by linarith [ht.1, hε]) (by linarith [hε]))
+  have hsub : Ioo (max a (t - ε / 2)) (min b (t + ε / 2)) ⊆ Metric.ball t ε ∩ Icc a b :=
+    fun τ hτ => ⟨by rw [Metric.mem_ball, Real.dist_eq, abs_lt]; constructor <;>
+        linarith [lt_of_le_of_lt (le_max_right a _) hτ.1, lt_of_lt_of_le hτ.2 (min_le_right b _)],
+      ⟨(le_max_left a _).trans hτ.1.le, hτ.2.le.trans (min_le_left b _)⟩⟩
   have hpos : 0 < volume (Metric.ball t ε ∩ Icc a b) :=
     lt_of_lt_of_le (by simp [Real.volume_Ioo, sub_pos.mpr hlohi]) (measure_mono hsub)
   have hzero : volume (Metric.ball t ε ∩ Icc a b) = 0 := by
     have h1 := (ae_restrict_iff' measurableSet_Icc).mp (ae_abs_le_essSupNorm hbdd)
     rw [ae_iff] at h1
-    exact measure_mono_null (fun τ hτ => by
-      change ¬ (τ ∈ Icc a b → |z τ| ≤ M)
-      exact fun himp => (not_le_of_gt (hball hτ)) (himp hτ.2)) h1
+    refine measure_mono_null ?_ h1
+    intro τ hτ himp; exact (not_le_of_gt (hball hτ)) (himp hτ.2)
   exact hpos.ne' hzero
 
 private lemma abs_z_le_of_le {s t₁ : ℝ} {z : ℝ → ℝ} (hst₁ : s < t₁)
@@ -121,19 +105,6 @@ private lemma abs_z_le_of_le {s t₁ : ℝ} {z : ℝ → ℝ} (hst₁ : s < t₁
   intro τ hτ; by_cases hlt : τ < s
   · rw [hz_lt τ hlt, abs_zero]; exact essSupNorm_nonneg _ _
   · exact hpt τ ⟨not_lt.mp hlt, hτ⟩
-
-private lemma essSupNorm_Icc_self (z : ℝ → ℝ) (s : ℝ) : essSupNorm z (Icc s s) = 0 := by
-  refine le_antisymm (essSupNorm_le_of_ae_le le_rfl ?_) (essSupNorm_nonneg _ _)
-  rw [Measure.restrict_eq_zero.mpr (by rw [Icc_self, Real.volume_singleton])]; simp
-
-private lemma neumannSeries_zero_a (g : ℝ → ℝ) (t₀ : ℝ) (f : ℝ → ℝ) (t : ℝ) :
-    neumannSeries (0 : ℝ → ℝ) g t₀ f t = f t := by
-  rw [neumannSeries_def]
-  have hiter : ∀ n : ℕ, (neutralShiftOp (0 : ℝ → ℝ) g t₀)^[n] f t = if n = 0 then f t else 0 := by
-    intro n; cases n with
-    | zero => simp
-    | succ k => rw [Function.iterate_succ_apply', neutralShiftOp_apply]; simp
-  simp_rw [hiter]; exact tsum_ite_eq (0 : ℕ) (fun _ => f t)
 
 private lemma aestronglyMeasurable_fundamentalFunc_snd {m : ℕ} {E : NeutralEq m} {t₀ t₁ : ℝ}
     {X : ℝ → ℝ → ℝ} (hE : E.Admissible t₀) (hX : IsFundamentalFunction E t₀ X)
@@ -150,11 +121,11 @@ private lemma aestronglyMeasurable_fundamentalFunc_snd {m : ℕ} {E : NeutralEq 
   filter_upwards [ae_restrict_mem measurableSet_Icc] with s hs
   dsimp only [Pi.add_apply]
   rw [hXeq s ⟨hs.1, hs.2.trans ht.2⟩ t ⟨hs.2, ht.2⟩, intervalIntegral.integral_of_le hs.2]
-  congr 1
   have hset : Ioc s t = Ioi s ∩ Icc t₀ t := by
     ext τ; simp only [mem_Ioc, mem_inter_iff, mem_Icc, mem_Ioi]
     exact ⟨fun ⟨h1, h2⟩ => ⟨h1, ⟨hs.1.trans h1.le, h2⟩⟩, fun ⟨h1, ⟨_, h2⟩⟩ => ⟨h1, h2⟩⟩
-  rw [hset, ← Measure.restrict_restrict measurableSet_Ioi, ← integral_indicator measurableSet_Ioi]
+  congr 1; rw [hset, ← Measure.restrict_restrict measurableSet_Ioi,
+    ← integral_indicator measurableSet_Ioi]
   exact integral_congr_ae (Filter.Eventually.of_forall fun τ => by simp [Set.indicator, F])
 
 private lemma intervalIntegrable_of_essBoundedOn {u : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
@@ -167,27 +138,6 @@ private lemma intervalIntegrable_of_essBoundedOn {u : ℝ → ℝ} {a b : ℝ} (
     (hs := measure_Ioc_lt_top.ne)) (hm.mono_measure hle) ?_
   filter_upwards [ae_mono hle (ae_abs_le_essSupNorm hb)] with t ht
   simpa [Real.norm_eq_abs] using ht
-
-private lemma volume_Ici_ne_zero (tBase : ℝ) : volume (Ici tBase) ≠ 0 := by
-  rw [Real.volume_Ici]; exact ENNReal.top_ne_zero
-
-private lemma essBoundedOn_div_of_ge {f d : ℝ → ℝ} {tBase c : ℝ}
-    (hc : 0 < c) (hd : ∀ t ≥ tBase, c ≤ d t) (hf : EssBoundedOn f (Ici tBase)) :
-    EssBoundedOn (fun t => f t / d t) (Ici tBase) := by
-  refine essBoundedOn_of_ae_le (C := essSupNorm f (Ici tBase) / c) ?_
-  filter_upwards [ae_abs_le_essSupNorm hf, ae_restrict_mem measurableSet_Ici] with t hft ht
-  rw [abs_div, abs_of_pos (hc.trans_le (hd t ht))]
-  exact div_le_div₀ (essSupNorm_nonneg _ _) hft hc (hd t ht)
-
-private lemma contraction_apriori {Z F c₀ q K : ℝ}
-    (hF : 0 ≤ F) (hq : q < 1) (hZ : Z ≤ c₀ + q * Z + K * F) :
-    Z ≤ max c₀ K / (1 - q) * (1 + F) := by
-  have h1q : 0 < 1 - q := sub_pos.mpr hq
-  have h1 : (1 - q) * Z ≤ max c₀ K * (1 + F) := by
-    have := le_max_left c₀ K; have := le_max_right c₀ K; nlinarith
-  calc Z = (1 - q) * Z / (1 - q) := by field_simp
-    _ ≤ max c₀ K * (1 + F) / (1 - q) := div_le_div_of_nonneg_right h1 h1q.le
-    _ = max c₀ K / (1 - q) * (1 + F) := by ring
 
 private lemma ae_shift_mul_bound {m : ℕ} {E : NeutralEq m} {tBase s t₁ : ℝ} {w y : ℝ → ℝ}
     (hE : E.Admissible tBase) (hs : tBase ≤ s)
@@ -221,7 +171,8 @@ private lemma exp_tilt_props {E : NeutralEq 1} {tBase s T lam : ℝ}
     let x : ℝ → ℝ := fun τ => fundamentalFunc E tBase τ s
     let z : ℝ → ℝ := fun τ => if τ < s then 0 else Real.exp (lam * (τ - s)) * x τ
     ODE.IsLocallyACOnIci z s ∧ (∀ u ≥ s, EssBoundedOn (deriv z) (Icc s u)) ∧
-    (∀ τ < s, z τ = 0) ∧ z s = 1 ∧ Measurable (expTiltForcing E s lam z) ∧
+    (∀ τ < s, z τ = 0) ∧ z s = 1 ∧
+    NullMeasurable (expTiltForcing E s lam z) (volume.restrict (Ici s)) ∧
     (∀ᵐ τ ∂volume.restrict (Icc s T),
       deriv z τ - (if s ≤ E.g τ then E.a τ * deriv z (E.g τ) else 0) +
         E.b 0 τ * z (E.h 0 τ) = expTiltForcing E s lam z τ) := by
@@ -271,18 +222,29 @@ private lemma exp_tilt_props {E : NeutralEq 1} {tBase s T lam : ℝ}
             abs_add_le (lam * z τ) (Real.exp (lam * (τ - s)) * deriv x τ)
       _ ≤ lam * Cx + Real.exp (lam * (u - s)) * essSupNorm (deriv x) (Icc s u) := by gcongr
   have hz_meas := measurable_of_zero_Iio_continuousOn_Ici hz_ac.continuousOn hz_lt
-  have hf_meas : Measurable (expTiltForcing E s lam z) := by
-    have hexp_g : Measurable (fun τ => Real.exp (lam * (τ - E.g τ))) :=
-      Real.continuous_exp.measurable.comp (measurable_const.mul (measurable_id.sub hE.meas_g))
-    have hexp_h : Measurable (fun τ => Real.exp (lam * (τ - E.h 0 τ))) :=
-      Real.continuous_exp.measurable.comp (measurable_const.mul (measurable_id.sub (hE.meas_h 0)))
-    exact ((measurable_const.mul hz_meas).add
-      (Measurable.ite (measurableSet_le measurable_const hE.meas_g)
-        (((hE.meas_a.mul (hexp_g.sub measurable_const)).mul
-          ((measurable_deriv z).comp hE.meas_g)).sub
-          (((measurable_const.mul hE.meas_a).mul hexp_g).mul (hz_meas.comp hE.meas_g)))
-        measurable_const)).sub
-      (((hE.meas_b 0).mul (hexp_h.sub measurable_const)).mul (hz_meas.comp (hE.meas_h 0)))
+  have hf_meas : NullMeasurable (expTiltForcing E s lam z) (volume.restrict (Ici s)) := by
+    have ha := (nullMeasurable_restrict_mono (Ici_subset_Ici.mpr hs) hE.meas_a).aemeasurable
+    have hb := (nullMeasurable_restrict_mono (Ici_subset_Ici.mpr hs) (hE.meas_b 0)).aemeasurable
+    have hg := nullMeasurable_restrict_mono (Ici_subset_Ici.mpr hs) hE.meas_g
+    have hh := (nullMeasurable_restrict_mono (Ici_subset_Ici.mpr hs) (hE.meas_h 0)).aemeasurable
+    have hexp_g : AEMeasurable (fun τ => Real.exp (lam * (τ - E.g τ)))
+        (volume.restrict (Ici s)) := Real.continuous_exp.measurable.comp_aemeasurable
+      (measurable_const.aemeasurable.mul (measurable_id.aemeasurable.sub hg.aemeasurable))
+    have hexp_h : AEMeasurable (fun τ => Real.exp (lam * (τ - E.h 0 τ)))
+        (volume.restrict (Ici s)) := Real.continuous_exp.measurable.comp_aemeasurable
+      (measurable_const.aemeasurable.mul (measurable_id.aemeasurable.sub hh))
+    have hite : NullMeasurable (fun τ => if s ≤ E.g τ then
+        E.a τ * (Real.exp (lam * (τ - E.g τ)) - 1) * deriv z (E.g τ) -
+          lam * E.a τ * Real.exp (lam * (τ - E.g τ)) * z (E.g τ) else 0)
+        (volume.restrict (Ici s)) := nullMeasurable_ite_le_const_right hg
+      (((ha.mul (hexp_g.sub measurable_const.aemeasurable)).mul
+        ((measurable_deriv z).comp_aemeasurable hg.aemeasurable)).sub
+        (((measurable_const.aemeasurable.mul ha).mul hexp_g).mul
+          (hz_meas.comp_aemeasurable hg.aemeasurable))).nullMeasurable
+      measurable_const.nullMeasurable
+    exact (((measurable_const.aemeasurable.mul hz_meas.aemeasurable).add hite.aemeasurable).sub
+      ((hb.mul (hexp_h.sub measurable_const.aemeasurable)).mul
+        (hz_meas.comp_aemeasurable hh))).nullMeasurable
   have hz_eq_T : ∀ᵐ τ ∂volume.restrict (Icc s T),
       deriv z τ - (if s ≤ E.g τ then E.a τ * deriv z (E.g τ) else 0) +
         E.b 0 τ * z (E.h 0 τ) = expTiltForcing E s lam z τ := by
@@ -525,8 +487,14 @@ theorem exp_stability_of_apriori_bound {E : NeutralEq 1} {tBase : ℝ}
     if τ < s then 0 else Real.exp (lam * (τ - s)) * fundamentalFunc E tBase τ s
   obtain ⟨hf_bdd, hf_norm⟩ := exp_tilt_f_bound hE hs hsT hlam hAexp_lt hz_ac
     (hz_dbdd T hsT.le) hz_lt hz_eq
-  have hZ_b := hC s hs T hsT.le (expTiltForcing E s lam z) hf_m hf_bdd z hz_ac hz_dbdd
-    hz_lt hz_s hz_eq
+  let f₀ := borelFun (expTiltForcing E s lam z) s
+  have hf₀_ae := borelFun_ae_eq hf_m
+  have hZ_b := hC s hs T hsT.le f₀ (measurable_borelFun _ s)
+    (essBoundedOn_of_abs_le_ae hf_bdd
+      ((ae_Icc_of_Ici le_rfl hf₀_ae).mono fun τ h => by dsimp only [f₀]; rw [h]))
+    z hz_ac hz_dbdd hz_lt hz_s
+    (hz_eq.mp ((ae_Icc_of_Ici le_rfl hf₀_ae).mono fun τ h1 h2 => h2.trans h1.symm))
+  rw [essSupNorm_congr_ae (ae_Icc_of_Ici le_rfl hf₀_ae)] at hZ_b
   have hZ0 : 0 ≤ essSupNorm z (Icc s T) := essSupNorm_nonneg _ _
   have hZ_le : essSupNorm z (Icc s T) ≤ 2 * C := by nlinarith
   have hzt₁ : |z t₁| ≤ 2 * C := (abs_z_le_of_le hsT hz_ac hz_lt t₁ (by linarith)).trans hZ_le
@@ -534,12 +502,8 @@ theorem exp_stability_of_apriori_bound {E : NeutralEq 1} {tBase : ℝ}
     simp [z, not_lt.mpr ht₁], abs_mul, abs_of_pos (Real.exp_pos _)] at hzt₁
   have hexp_inv : Real.exp (-lam * (t₁ - s)) * Real.exp (lam * (t₁ - s)) = 1 := by
     rw [← Real.exp_add, show -lam * (t₁ - s) + lam * (t₁ - s) = 0 by ring, Real.exp_zero]
-  calc |fundamentalFunc E tBase t₁ s|
-      = Real.exp (-lam * (t₁ - s)) *
-          (Real.exp (lam * (t₁ - s)) * |fundamentalFunc E tBase t₁ s|) := by
-        rw [← mul_assoc, hexp_inv, one_mul]
-    _ ≤ Real.exp (-lam * (t₁ - s)) * (2 * C) := mul_le_mul_of_nonneg_left hzt₁ (Real.exp_pos _).le
-    _ = 2 * C * Real.exp (-lam * (t₁ - s)) := by ring
+  have h1 := mul_le_mul_of_nonneg_left hzt₁ (Real.exp_pos (-lam * (t₁ - s))).le
+  rw [← mul_assoc, hexp_inv, one_mul, mul_comm] at h1; exact h1
 
 /-! ### Part 3: Non-Oscillation Positive Fundamental Function and Integral Bound -/
 
@@ -547,10 +511,11 @@ private def pureDelayEq (b h : ℝ → ℝ) (τ : ℝ) : NeutralEq 1 where
   a := 0; b := fun _ => b; g := id; h := fun _ => h; σ := 1; τ := fun _ => τ
 
 private lemma admissible_pureDelay_of_bdd {s τ_t : ℝ} {b h : ℝ → ℝ}
-    (hb_m : Measurable b) (hh_m : Measurable h) (hb_bdd : EssBoundedOn b (Ici s))
+    (hb_m : NullMeasurable b (volume.restrict (Ici s)))
+    (hh_m : NullMeasurable h (volume.restrict (Ici s))) (hb_bdd : EssBoundedOn b (Ici s))
     (hτ : 0 < τ_t) (hh_bounds : ∀ r ≥ s, 0 ≤ r - h r ∧ r - h r ≤ τ_t) :
     (pureDelayEq b h τ_t).Admissible s where
-  meas_a := measurable_const; meas_b := fun _ => hb_m; meas_g := measurable_id
+  meas_a := measurable_const; meas_b := fun _ => hb_m; meas_g := measurable_id.nullMeasurable
   meas_h := fun _ => hh_m
   bdd_a := essBoundedOn_of_ae_le (C := 0)
     (Filter.Eventually.of_forall fun _ => by simp [pureDelayEq])
@@ -564,7 +529,8 @@ private lemma admissible_pureDelay_of_bdd {s τ_t : ℝ} {b h : ℝ → ℝ}
   h_bounds := fun _ => hh_bounds
 
 private lemma initialData_fundInit {s₀ : ℝ} {f : ℝ → ℝ}
-    (hf_m : Measurable f) (hf_loc : ∀ u ≥ s₀, EssBoundedOn f (Icc s₀ u)) :
+    (hf_m : NullMeasurable f (volume.restrict (Ici s₀)))
+    (hf_loc : ∀ u ≥ s₀, EssBoundedOn f (Icc s₀ u)) :
     InitialData s₀ f (fundInit s₀) 0 where
   meas_f := hf_m; locBdd_f := hf_loc; meas_φ := measurable_fundInit s₀
   bdd_φ := ⟨1, fun r _ => by
@@ -588,6 +554,16 @@ private lemma cauchy_pureDelay {b h f x : ℝ → ℝ} {X : ℝ → ℝ → ℝ}
   · simp [hlt, fundInit_of_ne hlt.ne]
   · simp [hlt]
 
+private lemma intervalIntegrable_of_nonneg_le {u : ℝ → ℝ} {C : ℝ} (hm : Measurable u)
+    (h0 : ∀ r, 0 ≤ u r) (hC : ∀ r, u r ≤ C) (a b : ℝ) : IntervalIntegrable u volume a b := by
+  have hloc : ∀ c d : ℝ, c ≤ d → IntervalIntegrable u volume c d := fun c d hcd =>
+    intervalIntegrable_of_essBoundedOn hcd hm.aestronglyMeasurable
+      (essBoundedOn_of_ae_le (C := C) (Filter.Eventually.of_forall fun r => by
+        rw [abs_of_nonneg (h0 r)]; exact hC r))
+  rcases le_total a b with hab | hba
+  · exact hloc a b hab
+  · exact (hloc b a hba).symm
+
 private lemma pure_delay_fund_pos_le_one {s B τ_t : ℝ} {b_c h_c : ℝ → ℝ}
     (hb_m : Measurable b_c) (hh_m : Measurable h_c)
     (hB : 0 ≤ B) (hτ : 0 < τ_t) (hBτ : B * τ_t ≤ (Real.exp 1)⁻¹)
@@ -597,7 +573,7 @@ private lemma pure_delay_fund_pos_le_one {s B τ_t : ℝ} {b_c h_c : ℝ → ℝ
       0 < fundamentalFunc (pureDelayEq b_c h_c τ_t) s t s ∧
       fundamentalFunc (pureDelayEq b_c h_c τ_t) s t s ≤ 1 := by
   let E_c := pureDelayEq b_c h_c τ_t
-  have hEc : E_c.Admissible s := admissible_pureDelay_of_bdd hb_m hh_m
+  have hEc : E_c.Admissible s := admissible_pureDelay_of_bdd hb_m.nullMeasurable hh_m.nullMeasurable
     (essBoundedOn_of_ae_le (C := B) ((ae_restrict_mem measurableSet_Ici).mono fun r hr => by
       rw [abs_of_nonneg (hb_bounds r hr).1]; exact (hb_bounds r hr).2)) hτ hh_bounds
   let u : ℕ → ℝ → ℝ := Nat.rec (fun _ => 0) fun _ prev ξ =>
@@ -608,14 +584,7 @@ private lemma pure_delay_fund_pos_le_one {s B τ_t : ℝ} {b_c h_c : ℝ → ℝ
     | zero => exact ⟨measurable_const, fun _ => le_rfl, fun _ => by positivity⟩
     | succ n ih =>
       obtain ⟨hm_n, h0_n, hB_n⟩ := ih
-      have hint_n : ∀ a b : ℝ, IntervalIntegrable (u n) volume a b := fun a b => by
-        have hloc : ∀ c d : ℝ, c ≤ d → IntervalIntegrable (u n) volume c d := fun c d hcd =>
-          intervalIntegrable_of_essBoundedOn hcd hm_n.aestronglyMeasurable
-            (essBoundedOn_of_ae_le (C := Real.exp 1 * B) (Filter.Eventually.of_forall fun r => by
-              rw [abs_of_nonneg (h0_n r)]; exact hB_n r))
-        rcases le_total a b with hab | hba
-        · exact hloc a b hab
-        · exact (hloc b a hba).symm
+      have hint_n := intervalIntegrable_of_nonneg_le hm_n h0_n hB_n
       have hF_cont := intervalIntegral.continuous_primitive (fun a b => hint_n a b) s
       have hint_eq : ∀ ξ, ∫ r in h_c ξ..ξ, u n r =
           (∫ r in s..ξ, u n r) - (∫ r in s..h_c ξ, u n r) := fun ξ => by
@@ -657,10 +626,7 @@ private lemma pure_delay_fund_pos_le_one {s B τ_t : ℝ} {b_c h_c : ℝ → ℝ
       intro ξ; dsimp only [u]; split_ifs with hc
       · have hh := hh_bounds ξ hc.2
         have hint : ∀ k, IntervalIntegrable (u k) volume (h_c ξ) ξ := fun k =>
-          intervalIntegrable_of_essBoundedOn (by linarith [hh.1])
-            (hu_props k).1.aestronglyMeasurable
-            (essBoundedOn_of_ae_le (C := Real.exp 1 * B) (Filter.Eventually.of_forall fun r => by
-              rw [abs_of_nonneg ((hu_props k).2.1 r)]; exact (hu_props k).2.2 r))
+          intervalIntegrable_of_nonneg_le (hu_props k).1 (hu_props k).2.1 (hu_props k).2.2 _ _
         exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr
           (intervalIntegral.integral_mono_on (by linarith [hh.1]) (hint n) (hint (n + 1))
             fun r _ => ih r)) (hb_bounds ξ hc.2).1
@@ -675,14 +641,7 @@ private lemma pure_delay_fund_pos_le_one {s B τ_t : ℝ} {b_c h_c : ℝ → ℝ
     ge_of_tendsto (hu_tend ξ) (Filter.Eventually.of_forall fun n => (hu_props n).2.1 ξ)
   have hu_lim_bdd : ∀ ξ, u_lim ξ ≤ Real.exp 1 * B := fun ξ =>
     le_of_tendsto (hu_tend ξ) (Filter.Eventually.of_forall fun n => (hu_props n).2.2 ξ)
-  have hu_lim_int : ∀ a b : ℝ, IntervalIntegrable u_lim volume a b := fun a b => by
-    have hloc : ∀ c d : ℝ, c ≤ d → IntervalIntegrable u_lim volume c d := fun c d hcd =>
-      intervalIntegrable_of_essBoundedOn hcd hu_lim_m.aestronglyMeasurable
-        (essBoundedOn_of_ae_le (C := Real.exp 1 * B) (Filter.Eventually.of_forall fun r => by
-          rw [abs_of_nonneg (hu_lim_nn r)]; exact hu_lim_bdd r))
-    rcases le_total a b with hab | hba
-    · exact hloc a b hab
-    · exact (hloc b a hba).symm
+  have hu_lim_int := intervalIntegrable_of_nonneg_le hu_lim_m hu_lim_nn hu_lim_bdd
   have hu_lim_eq : ∀ ξ ≥ s,
       u_lim ξ = if s ≤ h_c ξ then b_c ξ * Real.exp (∫ r in h_c ξ..ξ, u_lim r) else 0 := by
     intro ξ hξ; have ht_lhs := (hu_tend ξ).comp (tendsto_add_atTop_nat 1)
@@ -803,14 +762,16 @@ private lemma pure_delay_pos_and_integral {tBase b₀_t τ_t : ℝ} {b_tilde h_t
     dsimp only [b_cap]; rw [ite_eq_left_iff.mpr fun h => absurd (show tBase ≤ r from hr) h]
     exact min_eq_left ((le_abs_self _).trans hbr)
   let E_pure := pureDelayEq b_tilde h_tilde τ_t
-  have hEp : E_pure.Admissible tBase := admissible_pureDelay_of_bdd hb_m hh_m hb_bdd hτ hh_bounds
+  have hEp : E_pure.Admissible tBase :=
+    admissible_pureDelay_of_bdd hb_m.nullMeasurable hh_m.nullMeasurable hb_bdd hτ hh_bounds
   have hY_fund := isFundamentalFunction_fundamentalFunc hEp
   refine ⟨fun r hr t ht => ?_, fun s hs t ht => ?_⟩
   · let E_cap := pureDelayEq b_cap h_tilde τ_t
-    have hEcap : E_cap.Admissible r := admissible_pureDelay_of_bdd hb_cap_m hh_m
-      (essBoundedOn_of_ae_le (C := B) ((ae_restrict_mem measurableSet_Ici).mono fun u hu => by
-        rw [abs_of_nonneg (hb_cap_b u (hr.trans hu)).1]; exact (hb_cap_b u (hr.trans hu)).2))
-      hτ (fun u hu => hh_bounds u (hr.trans hu))
+    have hEcap : E_cap.Admissible r :=
+      admissible_pureDelay_of_bdd hb_cap_m.nullMeasurable hh_m.nullMeasurable
+        (essBoundedOn_of_ae_le (C := B) ((ae_restrict_mem measurableSet_Ici).mono fun u hu => by
+          rw [abs_of_nonneg (hb_cap_b u (hr.trans hu)).1]; exact (hb_cap_b u (hr.trans hu)).2))
+        hτ (fun u hu => hh_bounds u (hr.trans hu))
     have hsol_cap := (isFundamentalFunction_iff _ _ _).mp
       (isFundamentalFunction_fundamentalFunc hEcap) r le_rfl
     have hsol_pure : IsSolution E_pure r 0 (fundInit r) 0
@@ -840,9 +801,10 @@ private lemma pure_delay_pos_and_integral {tBase b₀_t τ_t : ℝ} {b_tilde h_t
       · exact hh_bounds r (hs.trans hr)
       · exact ⟨by linarith, by linarith [hτ]⟩
     let E_ext := pureDelayEq b_ext h_ext τ_t
-    have hEext : E_ext.Admissible s₀ := admissible_pureDelay_of_bdd hb_ext_m hh_ext_m
-      (essBoundedOn_of_ae_le (C := B) ((ae_restrict_mem measurableSet_Ici).mono fun r hr => by
-        rw [abs_of_nonneg (hb_ext_b r hr).1]; exact (hb_ext_b r hr).2)) hτ hh_ext_b
+    have hEext : E_ext.Admissible s₀ :=
+      admissible_pureDelay_of_bdd hb_ext_m.nullMeasurable hh_ext_m.nullMeasurable
+        (essBoundedOn_of_ae_le (C := B) ((ae_restrict_mem measurableSet_Ici).mono fun r hr => by
+          rw [abs_of_nonneg (hb_ext_b r hr).1]; exact (hb_ext_b r hr).2)) hτ hh_ext_b
     have hYext_pos : 0 < fundamentalFunc E_ext s₀ t s₀ :=
       (pure_delay_fund_pos_le_one hb_ext_m hh_ext_m hB0 hτ hnonosc hb_ext_b hh_ext_b t
         (by linarith)).1
@@ -888,7 +850,7 @@ private lemma pure_delay_pos_and_integral {tBase b₀_t τ_t : ℝ} {b_tilde h_t
         dsimp only [b_ext, h_ext]; split_ifs with hrs
         · simp [v, show s₀ ≤ h_tilde r by linarith [(hh_bounds r (hs.trans hrs)).2]]
         · simp
-    have hD_v := initialData_fundInit (f := b_ext) hb_ext_m fun u _ =>
+    have hD_v := initialData_fundInit (f := b_ext) hb_ext_m.nullMeasurable fun u _ =>
       essBoundedOn_of_ae_le (C := B) ((ae_restrict_mem measurableSet_Icc).mono fun r hr => by
         rw [abs_of_nonneg (hb_ext_b r hr.1).1]; exact (hb_ext_b r hr.1).2)
     have hcauchy := cauchy_pureDelay hEext hD_v hv_sol
@@ -933,47 +895,70 @@ private lemma pure_delay_pos_and_integral {tBase b₀_t τ_t : ℝ} {b_tilde h_t
     rw [hzero1, zero_add, heq2] at hcauchy; linarith
 
 private lemma pure_delay_nonosc_bound {tBase b₀_t τ_t s t₁ : ℝ} {b_tilde h_tilde G z : ℝ → ℝ}
-    (hb_m : Measurable b_tilde) (hh_m : Measurable h_tilde)
+    (hb_m : NullMeasurable b_tilde (volume.restrict (Ici tBase)))
+    (hh_m : NullMeasurable h_tilde (volume.restrict (Ici tBase)))
     (hb₀ : 0 < b₀_t) (hb_ge : ∀ t ≥ tBase, b₀_t ≤ b_tilde t)
     (hb_bdd : EssBoundedOn b_tilde (Ici tBase))
     (hτ : 0 < τ_t) (hh_bounds : ∀ t ≥ tBase, 0 ≤ t - h_tilde t ∧ t - h_tilde t ≤ τ_t)
     (hnonosc : essSupNorm b_tilde (Ici tBase) * τ_t ≤ (Real.exp 1)⁻¹)
     (hs : tBase ≤ s) (ht₁ : s ≤ t₁)
-    (hG_m : Measurable G) (hG_bdd : EssBoundedOn G (Icc s t₁))
+    (hG_m : NullMeasurable G (volume.restrict (Ici s))) (hG_bdd : EssBoundedOn G (Icc s t₁))
     (hz_ac : ODE.IsLocallyACOnIci z s) (hz_dbdd : ∀ u ≥ s, EssBoundedOn (deriv z) (Icc s u))
     (hz_lt : ∀ t < s, z t = 0) (hz_s : z s = 1)
     (hz_eq : ∀ᵐ t ∂volume.restrict (Icc s t₁), deriv z t + b_tilde t * z (h_tilde t) = G t) :
     essSupNorm z (Icc s t₁) ≤ 1 + essSupNorm (fun r => G r / b_tilde r) (Icc s t₁) := by
-  let E_pure := pureDelayEq b_tilde h_tilde τ_t
-  have hEp : E_pure.Admissible tBase := admissible_pureDelay_of_bdd hb_m hh_m hb_bdd hτ hh_bounds
-  obtain ⟨hY_pos_le, hY_int_le⟩ :=
-    pure_delay_pos_and_integral hb_m hh_m hb₀ hb_ge hb_bdd hτ hh_bounds hnonosc
+  let b_rep : ℝ → ℝ := fun r => max b₀_t (borelFun b_tilde tBase r)
+  let h_rep : ℝ → ℝ := fun r => max (r - τ_t) (min r (borelFun h_tilde tBase r))
+  have hb_rep_m : Measurable b_rep := measurable_const.max (measurable_borelFun b_tilde tBase)
+  have hh_rep_m : Measurable h_rep :=
+    (measurable_id.sub measurable_const).max (measurable_id.min (measurable_borelFun h_tilde tBase))
+  have hb_rep_ge : ∀ r ≥ tBase, b₀_t ≤ b_rep r := fun _ _ => le_max_left _ _
+  have hh_rep_bounds : ∀ r ≥ tBase, 0 ≤ r - h_rep r ∧ r - h_rep r ≤ τ_t := fun r _ =>
+    ⟨sub_nonneg.mpr (max_le (by linarith [hτ]) (min_le_left _ _)),
+      by linarith [le_max_left (r - τ_t) (min r (borelFun h_tilde tBase r))]⟩
+  have hb_rep_ae : b_rep =ᵐ[volume.restrict (Ici tBase)] b_tilde := by
+    filter_upwards [borelFun_ae_eq hb_m, ae_restrict_mem measurableSet_Ici] with r hr hm
+    dsimp only [b_rep]; rw [hr, max_eq_right (hb_ge r hm)]
+  have hh_rep_ae : h_rep =ᵐ[volume.restrict (Ici tBase)] h_tilde := by
+    filter_upwards [borelFun_ae_eq hh_m, ae_restrict_mem measurableSet_Ici] with r hr hm
+    dsimp only [h_rep]; rw [hr, min_eq_right (by linarith [(hh_bounds r hm).1]),
+      max_eq_right (by linarith [(hh_bounds r hm).2])]
+  have hb_rep_bdd : EssBoundedOn b_rep (Ici tBase) :=
+    essBoundedOn_of_abs_le_ae hb_bdd (hb_rep_ae.mono fun _ h => by rw [h])
+  have hnonosc_rep : essSupNorm b_rep (Ici tBase) * τ_t ≤ (Real.exp 1)⁻¹ := by
+    rwa [essSupNorm_congr_ae hb_rep_ae]
+  let E_pure := pureDelayEq b_rep h_rep τ_t
+  have hEp : E_pure.Admissible tBase := admissible_pureDelay_of_bdd
+    hb_rep_m.nullMeasurable hh_rep_m.nullMeasurable hb_rep_bdd hτ hh_rep_bounds
+  obtain ⟨hY_pos_le, hY_int_le⟩ := pure_delay_pos_and_integral
+    hb_rep_m hh_rep_m hb₀ hb_rep_ge hb_rep_bdd hτ hh_rep_bounds hnonosc_rep
   set Y := fundamentalFunc E_pure tBase
   have hz_meas := measurable_of_zero_Iio_continuousOn_Ici hz_ac.continuousOn hz_lt
-  let G_all : ℝ → ℝ := fun r => if r ≤ t₁ then G r else deriv z r + b_tilde r * z (h_tilde r)
-  have hGall_m : Measurable G_all :=
-    Measurable.ite (measurableSet_le measurable_id measurable_const) hG_m
-      ((measurable_deriv z).add (hb_m.mul (hz_meas.comp hh_m)))
+  let G_all : ℝ → ℝ := fun r => if r ≤ t₁ then G r else deriv z r + b_rep r * z (h_rep r)
+  have hGall_m : NullMeasurable G_all (volume.restrict (Ici s)) := by
+    rw [show G_all = fun r => if -t₁ ≤ -r then G r else deriv z r + b_rep r * z (h_rep r) from
+      funext fun r => by simp [G_all, neg_le_neg_iff]]
+    exact nullMeasurable_ite_le_const_right measurable_id.neg.nullMeasurable hG_m
+      ((measurable_deriv z).add (hb_rep_m.mul (hz_meas.comp hh_rep_m))).nullMeasurable
   have hD_z := initialData_fundInit (f := G_all) hGall_m fun u hu => by
     obtain ⟨Cz, hCz⟩ := (isCompact_Icc (a := s) (b := u)).exists_bound_of_continuousOn
       (hz_ac.continuousOn.mono Icc_subset_Ici_self)
     refine essBoundedOn_of_ae_le (C := max (essSupNorm G (Icc s t₁))
-      (essSupNorm (deriv z) (Icc s u) + essSupNorm b_tilde (Ici tBase) * max Cz 0)) ?_
+      (essSupNorm (deriv z) (Icc s u) + essSupNorm b_rep (Ici tBase) * max Cz 0)) ?_
     have hG_ae : ∀ᵐ r ∂volume.restrict (Icc s u), r ≤ t₁ → |G r| ≤ essSupNorm G (Icc s t₁) := by
-      have h1 := (ae_restrict_iff' measurableSet_Icc).mp (ae_abs_le_essSupNorm hG_bdd)
-      filter_upwards [ae_restrict_of_ae h1, ae_restrict_mem measurableSet_Icc] with r hr hrm hrt₁
-      exact hr ⟨hrm.1, hrt₁⟩
-    filter_upwards [hG_ae, ae_abs_le_essSupNorm (hz_dbdd u hu), ae_abs_le_of_Ici hs hb_bdd,
+      filter_upwards [ae_restrict_of_ae ((ae_restrict_iff' measurableSet_Icc).mp
+        (ae_abs_le_essSupNorm hG_bdd)), ae_restrict_mem measurableSet_Icc] with r hr hm hrt
+      exact hr ⟨hm.1, hrt⟩
+    filter_upwards [hG_ae, ae_abs_le_essSupNorm (hz_dbdd u hu), ae_abs_le_of_Ici hs hb_rep_bdd,
       ae_restrict_mem measurableSet_Icc] with r hGr hdzr hbr hrm
     dsimp only [G_all]; split_ifs with hrt₁
     · exact (hGr hrt₁).trans (le_max_left _ _)
-    · have hzh : |z (h_tilde r)| ≤ max Cz 0 := by
-        by_cases hh : h_tilde r < s
+    · have hzh : |z (h_rep r)| ≤ max Cz 0 := by
+        by_cases hh : h_rep r < s
         · rw [hz_lt _ hh, abs_zero]; exact le_max_right _ _
-        · have hle : |z (h_tilde r)| ≤ Cz := by
-            simpa [Real.norm_eq_abs] using hCz (h_tilde r) ⟨not_lt.mp hh,
-              by linarith [(hh_bounds r (hs.trans hrm.1)).1, hrm.2]⟩
-          exact hle.trans (le_max_left _ _)
+        · have hcr := hCz (h_rep r) ⟨not_lt.mp hh,
+            by linarith [(hh_rep_bounds r (hs.trans hrm.1)).1, hrm.2]⟩
+          rw [Real.norm_eq_abs] at hcr; exact hcr.trans (le_max_left _ _)
       refine (abs_add_le _ _).trans ((add_le_add hdzr ?_).trans (le_max_right _ _))
       rw [abs_mul]; exact mul_le_mul hbr hzh (abs_nonneg _) (essSupNorm_nonneg _ _)
   have hz_sol : IsSolution E_pure s G_all (fundInit s) 0 z := by
@@ -981,8 +966,13 @@ private lemma pure_delay_nonosc_bound {tBase b₀_t τ_t s t₁ : ℝ} {b_tilde 
     · intro r hr; rcases lt_or_eq_of_le hr with hlt | rfl
       · rw [fundInit_of_ne hlt.ne]; exact hz_lt r hlt
       · rw [fundInit_self]; exact hz_s
-    · have h1 := (ae_restrict_iff' measurableSet_Icc).mp hz_eq
-      filter_upwards [ae_restrict_of_ae h1, ae_restrict_mem measurableSet_Ici] with r hr hrm
+    · have hz_eq_rep : ∀ᵐ t ∂volume.restrict (Icc s t₁),
+          deriv z t + b_rep t * z (h_rep t) = G t := by
+        filter_upwards [hz_eq, ae_Icc_of_Ici hs hb_rep_ae,
+          ae_Icc_of_Ici hs hh_rep_ae] with t ht hbt hht
+        rw [hbt, hht]; exact ht
+      filter_upwards [ae_restrict_of_ae ((ae_restrict_iff' measurableSet_Icc).mp hz_eq_rep),
+        ae_restrict_mem measurableSet_Ici] with r hr hrm
       simp only [E_pure, pureDelayEq, Fin.sum_univ_one, Pi.zero_apply, zero_mul, sub_zero, G_all]
       split_ifs with hrt₁
       · exact hr ⟨hrm, hrt₁⟩
@@ -991,12 +981,15 @@ private lemma pure_delay_nonosc_bound {tBase b₀_t τ_t s t₁ : ℝ} {b_tilde 
     rw [isFundamentalFunction_iff]; intro r hr
     exact (isFundamentalFunction_iff _ _ _).mp (isFundamentalFunction_fundamentalFunc hEp)
       r (hs.trans hr)
-  have hGb_bdd : EssBoundedOn (fun r => G r / b_tilde r) (Icc s t₁) := by
+  have hGb_bdd : EssBoundedOn (fun r => G r / b_rep r) (Icc s t₁) := by
     refine essBoundedOn_of_ae_le (C := essSupNorm G (Icc s t₁) / b₀_t) ?_
     filter_upwards [ae_abs_le_essSupNorm hG_bdd, ae_restrict_mem measurableSet_Icc] with r hGr hrm
-    rw [abs_div, abs_of_pos (hb₀.trans_le (hb_ge r (hs.trans hrm.1)))]
-    exact div_le_div₀ (essSupNorm_nonneg _ _) hGr hb₀ (hb_ge r (hs.trans hrm.1))
-  set M_G := essSupNorm (fun r => G r / b_tilde r) (Icc s t₁)
+    rw [abs_div, abs_of_pos (hb₀.trans_le (hb_rep_ge r (hs.trans hrm.1)))]
+    exact div_le_div₀ (essSupNorm_nonneg _ _) hGr hb₀ (hb_rep_ge r (hs.trans hrm.1))
+  set M_G := essSupNorm (fun r => G r / b_rep r) (Icc s t₁)
+  have hMG_eq : M_G = essSupNorm (fun r => G r / b_tilde r) (Icc s t₁) :=
+    essSupNorm_congr_ae ((ae_Icc_of_Ici hs hb_rep_ae).mono fun r hr => by dsimp only; rw [hr])
+  rw [← hMG_eq]
   have hMG0 : 0 ≤ M_G := essSupNorm_nonneg _ _
   refine essSupNorm_le_of_ae_le (by linarith) ?_
   filter_upwards [ae_restrict_mem measurableSet_Icc] with t htm
@@ -1006,36 +999,34 @@ private lemma pure_delay_nonosc_bound {tBase b₀_t τ_t s t₁ : ℝ} {b_tilde 
     exact integral_congr_ae ((ae_restrict_mem measurableSet_Ioc).mono fun ξ hξ => by
       simp [G_all, hξ.2.trans htm.2])
   rw [hG_eq] at hcauchy
-  have hYb_int : IntervalIntegrable (fun ξ => M_G * (Y t ξ * b_tilde ξ)) volume s t := by
+  have hYb_int : IntervalIntegrable (fun ξ => M_G * (Y t ξ * b_rep ξ)) volume s t := by
     refine (intervalIntegrable_of_essBoundedOn htm.1
       ((aestronglyMeasurable_fundamentalFunc_snd (hEp.mono hs) hY_fund_s
-        (t := t) (t₁ := t) ⟨htm.1, le_rfl⟩).mul hb_m.aestronglyMeasurable)
-      (essBoundedOn_of_ae_le (C := essSupNorm b_tilde (Ici tBase)) ?_)).const_mul M_G
-    filter_upwards [ae_restrict_mem measurableSet_Icc, ae_abs_le_of_Ici hs hb_bdd] with ξ hξ hbξ
+        (t := t) (t₁ := t) ⟨htm.1, le_rfl⟩).mul hb_rep_m.aestronglyMeasurable)
+      (essBoundedOn_of_ae_le (C := essSupNorm b_rep (Ici tBase)) ?_)).const_mul M_G
+    filter_upwards [ae_restrict_mem measurableSet_Icc, ae_abs_le_of_Ici hs hb_rep_bdd] with
+      ξ hξ hbξ
     have hYp := hY_pos_le ξ (hs.trans hξ.1) t hξ.2
     dsimp only [Pi.mul_apply]; rw [abs_mul, abs_of_pos hYp.1]
     exact (mul_le_mul hYp.2 hbξ (abs_nonneg _) zero_le_one).trans_eq (one_mul _)
   have hnorm_int := intervalIntegral.norm_integral_le_of_norm_le htm.1 (μ := volume)
-    (f := fun ξ => Y t ξ * G ξ) (g := fun ξ => M_G * (Y t ξ * b_tilde ξ)) ?_ hYb_int
+    (f := fun ξ => Y t ξ * G ξ) (g := fun ξ => M_G * (Y t ξ * b_rep ξ)) ?_ hYb_int
   · rw [Real.norm_eq_abs, intervalIntegral.integral_const_mul] at hnorm_int
     have hYts := hY_pos_le s hs t htm.1; rw [hcauchy]
-    calc |Y t s + ∫ ξ in s..t, Y t ξ * G ξ|
-        ≤ |Y t s| + |∫ ξ in s..t, Y t ξ * G ξ| := abs_add_le _ _
-      _ ≤ 1 + M_G * ∫ ξ in s..t, Y t ξ * b_tilde ξ := by rw [abs_of_pos hYts.1]; linarith
-      _ ≤ 1 + M_G * 1 := by linarith [mul_le_mul_of_nonneg_left (hY_int_le s hs t htm.1) hMG0]
-      _ = 1 + M_G := by ring
-  · have hGb_ae : ∀ᵐ ξ ∂volume.restrict (Ioc s t), |G ξ / b_tilde ξ| ≤ M_G :=
+    have h1 := mul_le_mul_of_nonneg_left (hY_int_le s hs t htm.1) hMG0
+    linarith [abs_add_le (Y t s) (∫ ξ in s..t, Y t ξ * G ξ), abs_of_pos hYts.1]
+  · have hGb_ae : ∀ᵐ ξ ∂volume.restrict (Ioc s t), |G ξ / b_rep ξ| ≤ M_G :=
       ae_mono (Measure.restrict_mono (Ioc_subset_Icc_self.trans
         (Icc_subset_Icc le_rfl htm.2)) le_rfl) (ae_abs_le_essSupNorm hGb_bdd)
     rw [ae_restrict_iff' measurableSet_Ioc] at hGb_ae
     filter_upwards [hGb_ae] with ξ hξ hmem
     have hYp := (hY_pos_le ξ (hs.trans hmem.1.le) t hmem.2).1
-    have hbp : 0 < b_tilde ξ := hb₀.trans_le (hb_ge ξ (hs.trans hmem.1.le))
+    have hbp : 0 < b_rep ξ := hb₀.trans_le (hb_rep_ge ξ (hs.trans hmem.1.le))
     rw [Real.norm_eq_abs, abs_mul, abs_of_pos hYp]
-    have hG_le : |G ξ| ≤ M_G * b_tilde ξ := by
+    have hG_le : |G ξ| ≤ M_G * b_rep ξ := by
       have hdiv := hξ hmem; rwa [abs_div, abs_of_pos hbp, div_le_iff₀ hbp] at hdiv
-    calc Y t ξ * |G ξ| ≤ Y t ξ * (M_G * b_tilde ξ) := mul_le_mul_of_nonneg_left hG_le hYp.le
-      _ = M_G * (Y t ξ * b_tilde ξ) := by ring
+    calc Y t ξ * |G ξ| ≤ Y t ξ * (M_G * b_rep ξ) := mul_le_mul_of_nonneg_left hG_le hYp.le
+      _ = M_G * (Y t ξ * b_rep ξ) := by ring
 
 /-! ### Part 3: Shared derivative estimate and Proposition 1 (`(1.4)`, `(1.5)`, `(1.6)`) -/
 
@@ -1100,6 +1091,16 @@ private lemma exp_stability_of_contraction {E : NeutralEq 1} {tBase c₀ q K : �
     (hineq s hs t₁ hst₁ f hf_m hf_bdd z hz_ac hz_dbdd hz_lt hz_s hz_eq
       (deriv_essSupNorm_le_of_eq hE hs hst₁ hf_bdd hz_ac (hz_dbdd t₁ ht₁) hz_lt hz_eq))
 
+private lemma nullMeasurable_ite_shift_deriv {E : NeutralEq 1} {tBase s : ℝ} {z : ℝ → ℝ}
+    (hE : E.Admissible tBase) (hs : tBase ≤ s) :
+    NullMeasurable (fun t => if s ≤ E.g t then E.a t * deriv z (E.g t) else 0)
+      (volume.restrict (Ici s)) :=
+  have hg := nullMeasurable_restrict_mono (Ici_subset_Ici.mpr hs) hE.meas_g
+  have ha := nullMeasurable_restrict_mono (Ici_subset_Ici.mpr hs) hE.meas_a
+  nullMeasurable_ite_le_const_right hg
+    (ha.aemeasurable.mul ((measurable_deriv z).comp_aemeasurable hg.aemeasurable)).nullMeasurable
+    measurable_const.nullMeasurable
+
 /-- Proposition 1, condition `(1.4)`: if `0 < b₀ ≤ b(t)`, `‖b‖ τ ≤ e⁻¹`, and
 `‖a‖ + ‖b‖ ‖a / b‖ < 1`, then the single-delay neutral equation is uniformly exponentially
 stable. -/
@@ -1121,8 +1122,8 @@ theorem proposition5_1_a {E : NeutralEq 1} {tBase b₀ : ℝ}
   set Z := essSupNorm z (Icc s t₁); set F := essSupNorm f (Icc s t₁)
   set Dz := essSupNorm (deriv z) (Icc s t₁)
   let G : ℝ → ℝ := fun t => (if s ≤ E.g t then E.a t * deriv z (E.g t) else 0) + f t
-  have hG_m : Measurable G := (Measurable.ite (measurableSet_le measurable_const hE.meas_g)
-    (hE.meas_a.mul ((measurable_deriv z).comp hE.meas_g)) measurable_const).add hf_m
+  have hG_m : NullMeasurable G (volume.restrict (Ici s)) :=
+    ((nullMeasurable_ite_shift_deriv hE hs).aemeasurable.add hf_m.aemeasurable).nullMeasurable
   have hG_bdd : EssBoundedOn G (Icc s t₁) := essBoundedOn_of_ae_le (C := A * Dz + F) (by
     filter_upwards [ae_shift_mul_bound hE hs hE.bdd_a (hz_dbdd t₁ hst₁.le),
       ae_abs_le_essSupNorm hf_bdd] with t hsh hft
@@ -1166,7 +1167,8 @@ theorem proposition5_1_b {E : NeutralEq 1} {tBase b₀ : ℝ}
   have h1A : 0 < 1 - A := sub_pos.mpr hE.norm_a_lt_one; have hτ0 : 0 < E.τ 0 := hE.τ_pos 0
   set b₀₁ := min b₀ ((E.τ 0 * Real.exp 1)⁻¹)
   have hb₀₁ : 0 < b₀₁ := lt_min hb₀ (inv_pos.mpr (mul_pos hτ0 (Real.exp_pos 1)))
-  have hb₁_m : Measurable b₁ := (hE.meas_b 0).min measurable_const
+  have hb₁_m : NullMeasurable b₁ (volume.restrict (Ici tBase)) :=
+    ((hE.meas_b 0).aemeasurable.min measurable_const.aemeasurable).nullMeasurable
   have hb₁_ge : ∀ t ≥ tBase, b₀₁ ≤ b₁ t := fun t ht => min_le_min_right _ (hb_ge t ht)
   have hb₁_ae_cap : ∀ᵐ t ∂volume.restrict (Ici tBase), |b₁ t| ≤ (E.τ 0 * Real.exp 1)⁻¹ :=
     (ae_restrict_mem measurableSet_Ici).mono fun t ht => by
@@ -1192,10 +1194,13 @@ theorem proposition5_1_b {E : NeutralEq 1} {tBase b₀ : ℝ}
   have hz_meas := measurable_of_zero_Iio_continuousOn_Ici hz_ac.continuousOn hz_lt
   let G : ℝ → ℝ := fun t =>
     (if s ≤ E.g t then E.a t * deriv z (E.g t) else 0) - (E.b 0 t - b₁ t) * z (E.h 0 t) + f t
-  have hG_m : Measurable G :=
-    ((Measurable.ite (measurableSet_le measurable_const hE.meas_g)
-      (hE.meas_a.mul ((measurable_deriv z).comp hE.meas_g)) measurable_const).sub
-      (((hE.meas_b 0).sub hb₁_m).mul (hz_meas.comp (hE.meas_h 0)))).add hf_m
+  have hG_m : NullMeasurable G (volume.restrict (Ici s)) := by
+    have hb_s := (nullMeasurable_restrict_mono (Ici_subset_Ici.mpr hs) (hE.meas_b 0)).aemeasurable
+    have hb₁_s := (nullMeasurable_restrict_mono (Ici_subset_Ici.mpr hs) hb₁_m).aemeasurable
+    have hh_s := (nullMeasurable_restrict_mono (Ici_subset_Ici.mpr hs) (hE.meas_h 0)).aemeasurable
+    exact (((nullMeasurable_ite_shift_deriv hE hs).aemeasurable.sub
+      ((hb_s.sub hb₁_s).mul (hz_meas.comp_aemeasurable hh_s))).add
+        hf_m.aemeasurable).nullMeasurable
   have hG_bdd : EssBoundedOn G (Icc s t₁) := essBoundedOn_of_ae_le
     (C := A * Dz + essSupNorm (fun t => E.b 0 t - b₁ t) (Ici tBase) * Z + F) (by
     filter_upwards [ae_shift_mul_bound hE hs hE.bdd_a (hz_dbdd t₁ hst₁.le),
@@ -1261,7 +1266,7 @@ theorem proposition5_1_c {E : NeutralEq 1} {tBase b₀ : ℝ}
   have h1A : 0 < 1 - A := sub_pos.mpr hE.norm_a_lt_one
   have hB_pos : 0 < B := by
     have hc : b₀ = essSupNorm (fun _ => b₀) (Ici tBase) := by
-      rw [essSupNorm_const b₀ (volume_Ici_ne_zero tBase), abs_of_pos hb₀]
+      rw [essSupNorm_const b₀ (by rw [Real.volume_Ici]; exact ENNReal.top_ne_zero), abs_of_pos hb₀]
     refine hb₀.trans_le (hc.trans_le (essSupNorm_mono_ae (hE.bdd_b 0) ?_))
     exact (ae_restrict_mem measurableSet_Ici).mono fun t ht => by
       rw [abs_of_pos hb₀, abs_of_pos (hb₀.trans_le (hb_ge t ht))]; exact hb_ge t ht
@@ -1270,7 +1275,9 @@ theorem proposition5_1_c {E : NeutralEq 1} {tBase b₀ : ℝ}
   have hnonosc : B * τ_t ≤ (Real.exp 1)⁻¹ := by
     simp only [τ_t]; rw [show B * (B * Real.exp 1)⁻¹ = (Real.exp 1)⁻¹ by field_simp]
   let h_tilde : ℝ → ℝ := fun t => max (E.h 0 t) (t - τ_t)
-  have hh_m : Measurable h_tilde := (hE.meas_h 0).max (measurable_id.sub measurable_const)
+  have hh_m : NullMeasurable h_tilde (volume.restrict (Ici tBase)) :=
+    ((hE.meas_h 0).aemeasurable.max
+      (measurable_id.sub measurable_const).aemeasurable).nullMeasurable
   have hh_bounds : ∀ t ≥ tBase, 0 ≤ t - h_tilde t ∧ t - h_tilde t ≤ τ_t := fun t ht => by
     dsimp only [h_tilde]
     exact ⟨sub_nonneg.mpr (max_le (by linarith [(hE.h_bounds 0 t ht).1]) (by linarith)),
@@ -1294,10 +1301,13 @@ theorem proposition5_1_c {E : NeutralEq 1} {tBase b₀ : ℝ}
   let G : ℝ → ℝ := fun t =>
     (if s ≤ E.g t then E.a t * deriv z (E.g t) else 0) +
       E.b 0 t * (z (h_tilde t) - z (E.h 0 t)) + f t
-  have hG_m : Measurable G :=
-    ((Measurable.ite (measurableSet_le measurable_const hE.meas_g)
-      (hE.meas_a.mul ((measurable_deriv z).comp hE.meas_g)) measurable_const).add
-      ((hE.meas_b 0).mul ((hz_meas.comp hh_m).sub (hz_meas.comp (hE.meas_h 0))))).add hf_m
+  have hG_m : NullMeasurable G (volume.restrict (Ici s)) := by
+    have hb_s := (nullMeasurable_restrict_mono (Ici_subset_Ici.mpr hs) (hE.meas_b 0)).aemeasurable
+    have hh_s := (nullMeasurable_restrict_mono (Ici_subset_Ici.mpr hs) (hE.meas_h 0)).aemeasurable
+    have hht_s := (nullMeasurable_restrict_mono (Ici_subset_Ici.mpr hs) hh_m).aemeasurable
+    exact (((nullMeasurable_ite_shift_deriv hE hs).aemeasurable.add
+      (hb_s.mul ((hz_meas.comp_aemeasurable hht_s).sub (hz_meas.comp_aemeasurable hh_s)))).add
+        hf_m.aemeasurable).nullMeasurable
   have hG_bdd : EssBoundedOn G (Icc s t₁) := essBoundedOn_of_ae_le (C := A * Dz + B * (2 * Z) + F)
     (by
       filter_upwards [ae_shift_mul_bound hE hs hE.bdd_a (hz_dbdd t₁ hst₁.le),
@@ -1346,12 +1356,8 @@ theorem proposition5_1_c {E : NeutralEq 1} {tBase b₀ : ℝ}
       · rw [hz_lt _ h2, sub_zero]
         have hstep := hint_le s (h_tilde t) le_rfl hht_ge (hht_le.trans htm.2); rw [hz_s] at hstep
         have hDz0 : 0 ≤ Dz := essSupNorm_nonneg _ _
-        calc |z (h_tilde t)| = |(z (h_tilde t) - 1) + 1| := by ring_nf
-          _ ≤ |z (h_tilde t) - 1| + 1 := by simpa using abs_add_le (z (h_tilde t) - 1) 1
-          _ ≤ (h_tilde t - s) * Dz + 1 := by linarith
-          _ ≤ d_plus t * Dz + 1 := by
-              linarith [mul_le_mul_of_nonneg_right (show h_tilde t - s ≤ d_plus t by linarith) hDz0]
-          _ = 1 + d_plus t * Dz := by ring
+        have hdp := mul_le_mul_of_nonneg_right (show h_tilde t - s ≤ d_plus t by linarith) hDz0
+        linarith [abs_sub_abs_le_abs_sub (z (h_tilde t)) 1, (abs_one : |(1 : ℝ)| = 1)]
       · have hstep := hint_le (E.h 0 t) (h_tilde t) (not_lt.mp h2) (le_max_left _ _)
           (hht_le.trans htm.2)
         rw [hgap] at hstep; linarith
@@ -1442,20 +1448,20 @@ theorem proposition5_1_hypotheses_inhabited :
   let E : NeutralEq 1 :=
     { a := fun _ => (1 / 4 : ℝ), b := fun _ _ => (1 / 4 : ℝ),
       g := fun t => t - 1, h := fun _ t => t - 1, σ := 1, τ := fun _ => 1 }
-  have hvol := volume_Ici_ne_zero (0 : ℝ)
+  have hvol : volume (Ici (0 : ℝ)) ≠ 0 := by rw [Real.volume_Ici]; exact ENNReal.top_ne_zero
   have hna : essSupNorm E.a (Ici 0) = 1 / 4 := by
-    rw [show E.a = fun _ => (1 / 4 : ℝ) from rfl, essSupNorm_const (1 / 4 : ℝ) hvol]; norm_num
+    rw [show E.a = fun _ => (1 / 4 : ℝ) from rfl, essSupNorm_const _ hvol]; norm_num
   have hnb : essSupNorm (E.b 0) (Ici 0) = 1 / 4 := hna
   have hnab : essSupNorm (fun t => E.a t / E.b 0 t) (Ici 0) = 1 := by
     rw [show (fun t => E.a t / E.b 0 t) = fun _ => (1 : ℝ) by ext; simp [E],
-      essSupNorm_const (1 : ℝ) hvol]; norm_num
-  have hexp_lt : Real.exp 1 < 4 := by linarith [Real.exp_one_lt_d9]
+      essSupNorm_const _ hvol]; norm_num
   have h4_le : (1 / 4 : ℝ) ≤ (Real.exp 1)⁻¹ := by
-    rw [one_div]; exact (inv_le_inv₀ (by norm_num) (Real.exp_pos 1)).mpr hexp_lt.le
+    rw [one_div]
+    exact (inv_le_inv₀ (by norm_num) (Real.exp_pos 1)).mpr (by linarith [Real.exp_one_lt_d9])
   have hE : E.Admissible 0 :=
     { meas_a := measurable_const, meas_b := fun _ => measurable_const,
-      meas_g := measurable_id.sub measurable_const,
-      meas_h := fun _ => measurable_id.sub measurable_const,
+      meas_g := (measurable_id.sub measurable_const).nullMeasurable,
+      meas_h := fun _ => (measurable_id.sub measurable_const).nullMeasurable,
       bdd_a := essBoundedOn_of_ae_le (C := 1 / 4) (Eventually.of_forall fun _ => by norm_num [E]),
       norm_a_lt_one := by rw [hna]; norm_num,
       bdd_b := fun _ => essBoundedOn_of_ae_le (C := 1 / 4)
@@ -1465,26 +1471,22 @@ theorem proposition5_1_hypotheses_inhabited :
       σ_pos := zero_lt_one, τ_pos := fun _ => zero_lt_one,
       g_bounds := fun t _ => by dsimp only [E]; constructor <;> linarith,
       h_bounds := fun _ t _ => by dsimp only [E]; constructor <;> linarith }
+  have hb₁ : ∀ t : ℝ, min (E.b 0 t) ((E.τ 0 * Real.exp 1)⁻¹) = 1 / 4 := fun _ => by
+    dsimp only [E]; rw [one_mul]; exact min_eq_left h4_le
   refine ⟨E, 0, 1 / 4, hE, ⟨0, le_rfl, by norm_num [E]⟩,
     fun t _ => by dsimp only [E]; linarith, fun t _ => by dsimp only [E]; linarith,
     by norm_num, fun _ _ => le_rfl,
     ⟨by rw [hnb]; simpa [E] using h4_le, by simp only [hna, hnb, hnab]; norm_num⟩, ?_, ?_⟩
-  · have hb₁ : ∀ t : ℝ, min (E.b 0 t) ((E.τ 0 * Real.exp 1)⁻¹) = 1 / 4 := fun _ => by
-      dsimp only [E]; rw [one_mul]; exact min_eq_left h4_le
-    have hn1 : essSupNorm (fun t => E.a t / min (E.b 0 t) ((E.τ 0 * Real.exp 1)⁻¹)) (Ici 0) =
-        1 := by
-      rw [show (fun t => E.a t / min (E.b 0 t) ((E.τ 0 * Real.exp 1)⁻¹)) = fun _ => (1 : ℝ) by
-        ext t; rw [hb₁ t]; norm_num [E], essSupNorm_const (1 : ℝ) hvol]; norm_num
-    have hn2 : essSupNorm (fun t => (E.b 0 t - min (E.b 0 t) ((E.τ 0 * Real.exp 1)⁻¹)) /
-        min (E.b 0 t) ((E.τ 0 * Real.exp 1)⁻¹)) (Ici 0) = 0 := by
-      rw [show (fun t => (E.b 0 t - min (E.b 0 t) ((E.τ 0 * Real.exp 1)⁻¹)) /
+  · rw [show (fun t => E.a t / min (E.b 0 t) ((E.τ 0 * Real.exp 1)⁻¹)) = fun _ => (1 : ℝ) by
+        ext t; rw [hb₁ t]; norm_num [E],
+      show (fun t => (E.b 0 t - min (E.b 0 t) ((E.τ 0 * Real.exp 1)⁻¹)) /
         min (E.b 0 t) ((E.τ 0 * Real.exp 1)⁻¹)) = fun _ => (0 : ℝ) by
-        ext t; rw [hb₁ t]; norm_num [E], essSupNorm_fun_zero]
-    simp only [hn1, hn2, hna, hnb]; norm_num
-  · simp only [hna, hnb, hnab]
-    have hgt1 : (1 : ℝ) ≤ (1 / 4 * Real.exp 1)⁻¹ := by
-      rw [le_inv_comm₀ zero_lt_one (by positivity), inv_one]; linarith
-    rw [show (fun t => max (t - E.h 0 t - (1 / 4 * Real.exp 1)⁻¹) 0) = fun _ => (0 : ℝ) by
-      ext t; dsimp only [E]; exact max_eq_right (by linarith), essSupNorm_fun_zero]; norm_num
+        ext t; rw [hb₁ t]; norm_num [E],
+      essSupNorm_const _ hvol, essSupNorm_fun_zero, hna]; norm_num
+  · have hgt1 : (1 : ℝ) ≤ (1 / 4 * Real.exp 1)⁻¹ := by
+      rw [le_inv_comm₀ zero_lt_one (by positivity), inv_one]; linarith [Real.exp_one_lt_d9]
+    rw [hna, hnab,
+      show (fun t => max (t - E.h 0 t - (1 / 4 * Real.exp 1)⁻¹) 0) = fun _ => (0 : ℝ) by
+        ext t; dsimp only [E]; exact max_eq_right (by linarith), essSupNorm_fun_zero]; norm_num
 
 end Papers.arxiv_2012_11491

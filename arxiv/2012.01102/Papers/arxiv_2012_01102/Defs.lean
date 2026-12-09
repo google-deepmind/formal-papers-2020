@@ -12,7 +12,7 @@ module
 -/
 
 public import PaperLib.Combinatorics.StructuralDecomposition.LabeledModular
-public import PaperLib.Logic.LinearLogic.CographFormula
+public import Papers.arxiv_2012_01102.Prerequisites.Logic.LinearLogic.CographFormula
 public import PaperLib.Logic.LinearLogic.GraphOpenDeduction
 
 /-!

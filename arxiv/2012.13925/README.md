@@ -71,3 +71,7 @@ All mathematical definitions, equations, and theorems stated in `main.tex`
 Eisert–Wilkens–Lewenstein's "miracle move" claim) are formalized verbatim without source
 modifications; the Isabelle/HOL screenshot figures under `screenshots/` referenced by `main.tex`
 are not bundled in the staged source archive.
+
+## Related formalizations
+
+- **Original Isabelle/AFP formalization (Anthony Bordg, Hanna Lachnitt, Yijun He)** — Original Isabelle/AFP formalization described in arXiv:2012.13925; this Lean 4 package is an independent AI-generated formalization from the paper.

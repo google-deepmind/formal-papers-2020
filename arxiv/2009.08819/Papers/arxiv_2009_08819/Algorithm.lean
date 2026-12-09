@@ -65,8 +65,8 @@ In `CACE_revision1.tex` (`arXiv:2009.08819v2`), Step 1 of Algorithm 1 (line 347,
 parameter $\alpha > 0$, also referred to as $\mu$ on lines 380 and 397 and named `μ` below) is
 written as a single `If` contraction rather than a `while` criticality loop enforcing
 $\tilde{\Delta}^k \le \alpha \|\nabla m_k(u^k)\|$, and Step 6 (line 364) omits the cap
-$\min(\gamma_{\mathrm{inc}} \tilde{\Delta}^k, \Delta_{\max})$. `IsUnconstrainedNoiselessMAGPTRRun`
-incorporates both standard trust-region invariants.
+$\min(\gamma_{\mathrm{inc}} \tilde{\Delta}^k, \Delta_{\max})$. Both `IsMAGPTRStep` and
+`IsUnconstrainedNoiselessMAGPTRRun` incorporate both standard trust-region invariants.
 -/
 
 public section
@@ -209,15 +209,19 @@ theorem isFeasible_magptrSubproblem_iff {E ιDom ιIneq : Type*} [NormedAddCommG
 `Δmax, η₁, η₂, γred, γinc, μ`, input domain `𝒰`, plant cost `G₀p`, modified cost `mₖ`,
 acquisition objective `𝒜`, plant constraints `Gp`, modified constraints `Gmod`, unrelaxable
 constraint subset `UC`, criticality norm `critNorm`, current iterate `(u, Δ)`, post-criticality
-radius `ΔTilde`, trial step `d`, and next iterate `(uNext, ΔNext)`. -/
+radius `ΔTilde`, trial step `d`, and next iterate `(uNext, ΔNext)`, enforcing the Step 1
+criticality-loop invariant, trial-step feasibility `d ∈ feas`, and capped Step 6 expansion. -/
 def IsMAGPTRStep {E ιIneq : Type*} [NormedAddCommGroup E]
     (Δmax η₁ η₂ γred γinc μ : ℝ) (𝒰 : Set E) (G₀p mₖ 𝒜 : E → ℝ)
     (Gp Gmod : ιIneq → E → ℝ) (UC : Set ιIneq)
     (critNorm : ℝ) (u : E) (Δ ΔTilde : ℝ) (d uNext : E) (ΔNext : ℝ) : Prop :=
   let feas := magptrFeasibleSet 𝒰 Gmod u ΔTilde
-  (0 ≤ ΔTilde ∧ ΔTilde ≤ Δ ∧ (Δ ≤ μ * critNorm → ΔTilde = Δ)) ∧
+  (0 ≤ ΔTilde ∧ ΔTilde ≤ Δ ∧ ΔTilde ≤ μ * critNorm ∧
+    (Δ ≤ μ * critNorm → ΔTilde = Δ) ∧
+    (Δ > μ * critNorm → γred * μ * critNorm ≤ ΔTilde)) ∧
   ((feas = ∅ ∧ uNext = u ∧ γred * ΔTilde ≤ ΔNext ∧ ΔNext ≤ ΔTilde) ∨
    (feas.Nonempty ∧
+    d ∈ feas ∧
     IsMinOn (fun δ ↦ 𝒜 (u + δ)) feas d ∧
     ((∃ i ∈ UC, 0 < Gp i (u + d)) ∧
       uNext = u ∧ γred * ΔTilde ≤ ΔNext ∧ ΔNext ≤ ΔTilde ∨
@@ -238,9 +242,12 @@ theorem isMAGPTRStep_def {E ιIneq : Type*} [NormedAddCommGroup E]
     IsMAGPTRStep Δmax η₁ η₂ γred γinc μ 𝒰 G₀p mₖ 𝒜 Gp Gmod UC critNorm u Δ ΔTilde d uNext
         ΔNext =
       let feas := magptrFeasibleSet 𝒰 Gmod u ΔTilde
-      ((0 ≤ ΔTilde ∧ ΔTilde ≤ Δ ∧ (Δ ≤ μ * critNorm → ΔTilde = Δ)) ∧
+      ((0 ≤ ΔTilde ∧ ΔTilde ≤ Δ ∧ ΔTilde ≤ μ * critNorm ∧
+        (Δ ≤ μ * critNorm → ΔTilde = Δ) ∧
+        (Δ > μ * critNorm → γred * μ * critNorm ≤ ΔTilde)) ∧
       ((feas = ∅ ∧ uNext = u ∧ γred * ΔTilde ≤ ΔNext ∧ ΔNext ≤ ΔTilde) ∨
        (feas.Nonempty ∧
+        d ∈ feas ∧
         IsMinOn (fun δ ↦ 𝒜 (u + δ)) feas d ∧
         ((∃ i ∈ UC, 0 < Gp i (u + d)) ∧
           uNext = u ∧ γred * ΔTilde ≤ ΔNext ∧ ΔNext ≤ ΔTilde ∨
@@ -319,14 +326,14 @@ theorem IsUnconstrainedNoiselessMAGPTRRun.isMAGPTRStep {E : Type*}
       (isEmptyElim : Empty → E → ℝ) ∅ ‖gradient (m k) (u k)‖ (u k) (Δ k) (ΔTilde k) (d k)
       (u (k + 1)) (Δ (k + 1)) := by
   rw [isUnconstrainedNoiselessMAGPTRRun_def] at hrun
-  rcases hrun.2 k with ⟨hΔt0, hΔtle, _, hcrit, _, hd_mem, hmin, hupd⟩
+  rcases hrun.2 k with ⟨hΔt0, hΔtle, hΔtμ, hcrit_eq, hcrit_ge, hd_mem, hmin, hupd⟩
   have hfeas_eq : magptrFeasibleSet Set.univ (isEmptyElim : Empty → E → ℝ) (u k) (ΔTilde k) =
       Metric.closedBall (0 : E) (ΔTilde k) := by
     ext δ
     simp [Metric.mem_closedBall, dist_zero_right]
   rw [isMAGPTRStep_def, hfeas_eq]
-  refine ⟨⟨hΔt0, hΔtle, hcrit⟩, Or.inr ⟨⟨0, by simp [Metric.mem_closedBall, hΔt0]⟩, hmin,
-    Or.inr ⟨fun i hi ↦ hi.elim, hupd⟩⟩⟩
+  refine ⟨⟨hΔt0, hΔtle, hΔtμ, hcrit_eq, hcrit_ge⟩,
+    Or.inr ⟨⟨d k, hd_mem⟩, hd_mem, hmin, Or.inr ⟨fun i hi ↦ hi.elim, hupd⟩⟩⟩
 
 /-- Smoothness, Lipschitz gradient, and lower boundedness of the plant cost $G^{\mathrm{p}}_0$
 (Assumption A.1). -/

@@ -1306,7 +1306,7 @@ private lemma prop52_apriori_bound {E : NeutralEq 1} {tBase a₀ A₀ b₀ B₀ 
               c ξ * (F / (c_min * (1 - A₀))) := by rw [hEq]; linarith
         exact hfin.trans_eq (by simp only [K_rhs, α_N]; ring)
       have hc_meas_Icc : AEStronglyMeasurable c (volume.restrict (Icc s₁ t)) :=
-        (aestronglyMeasurable_neumannSeries hE.meas_a hE.meas_g (hE.meas_b 0) hEs.bdd_a
+        (aestronglyMeasurable_neumannSeries hEs.meas_a (hEs.meas_b 0) hEs.bdd_a
           hEs.norm_a_lt_one hEs.qmp_g hg_le
           (essBoundedOn_mono_set Icc_subset_Ici_self (hEs.bdd_b 0))).mono_measure
           (Measure.restrict_mono (Icc_subset_Icc hss₁ ht.2) le_rfl)
@@ -1377,8 +1377,8 @@ theorem proposition5_2_hypotheses_inhabited :
   have hE : E.Admissible 0 :=
     { meas_a := measurable_const
       meas_b := fun _ => measurable_const
-      meas_g := measurable_id.sub measurable_const
-      meas_h := fun _ => measurable_id.sub measurable_const
+      meas_g := (measurable_id.sub measurable_const).nullMeasurable
+      meas_h := fun _ => (measurable_id.sub measurable_const).nullMeasurable
       bdd_a := essBoundedOn_of_ae_le (C := 1 / 4)
         (Filter.Eventually.of_forall fun _ => by norm_num [E])
       norm_a_lt_one := lt_of_le_of_lt

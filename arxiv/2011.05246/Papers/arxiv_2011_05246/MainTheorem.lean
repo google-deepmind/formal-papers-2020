@@ -1056,7 +1056,8 @@ theorem IsDissipativeSolution.mode_decay_of_detached_from
     hC₁_bd, hsumm, htsum_bd, hlim0, hbd2, hanti⟩
 
 /-- Specialization of the repaired energy-dissipation estimates to spatially constant initial data
-`(c₀, c₁)` with `|c₀| < 1` (recovering `|C₁| ≤ |κ₂| √(A₀² - L)` when `A₀² = L(c₀² + (c₁/κ₂)²)`). -/
+`(c₀, c₁)` with `|c₀| < 1` (linking `(B, ψ, C₀, C₁)` to `modeCoeff L u` on `Ici t₀` and
+recovering `|C₁| ≤ |κ₂| √(A₀² - L)` when `A₀² = L(c₀² + (c₁/κ₂)²)`). -/
 theorem IsDissipativeSolution.detached_const_init_bounds
     {L κ₁ κ₂ : ℝ} {hL : 0 < L} (hκ₁ : 0 < κ₁) (hκ₂ : κ₂ ≠ 0)
     {v₀ : TauCeti.Wkp volume ⟨Ioo (0 : ℝ) L, isOpen_Ioo⟩ 2 2}
@@ -1070,26 +1071,33 @@ theorem IsDissipativeSolution.detached_const_init_bounds
     (hv₀ : (TauCeti.Wkp.value 2 v₀ : ℝ → ℝ) =ᵐ[volume.restrict (Ioo 0 L)] fun _ ↦ c₀)
     (hv₁ : (v₁ : ℝ → ℝ) =ᵐ[volume.restrict (Ioo 0 L)] fun _ ↦ c₁)
     {t₀ : ℝ} (ht₀ : 0 ≤ t₀)
-    (hdet : ∀ t ∈ Ioi t₀, ∀ x ∈ Ioo (0 : ℝ) L, 1 < |u t x|) :
-    let A₀ : ℝ := Real.sqrt (L * (c₀ ^ 2 + (c₁ / κ₂) ^ 2))
-    ∃ B : ℕ → ℝ, ∃ C₁ : ℝ,
+    (hdet : ∀ t ∈ Ioi t₀, ∀ x ∈ Ioo (0 : ℝ) L, 1 < |u t x|)
+    {A₀ : ℝ} (hA₀_def : A₀ = Real.sqrt (L * (c₀ ^ 2 + (c₁ / κ₂) ^ 2))) :
+    ∃ B ψ : ℕ → ℝ, ∃ C₀ C₁ : ℝ,
       (∀ n, 0 ≤ B n) ∧
+      (∀ t ∈ Ici t₀,
+        modeCoeff L u 0 t = C₀ + C₁ * (t - t₀) ∧
+        ∀ n : ℕ, 0 < n →
+          modeCoeff L u n t = B n * Real.cos (detachedFreq L κ₁ n * (t - t₀) + ψ n)) ∧
       |C₁| ≤ |κ₂| * Real.sqrt (A₀ ^ 2 - L) ∧
       Summable (fun n : ℕ ↦ B (n + 1) ^ 2 * ((n + 1 : ℝ) ^ 4)) ∧
       (∑' n : ℕ, B (n + 1) ^ 2 * ((n + 1 : ℝ) ^ 4)) ≤
-        κ₂ ^ 2 * (A₀ ^ 2 - L) * L ^ 4 / (π ^ 4 * κ₁ ^ 2) := by
-  intro A₀
-  obtain ⟨B, _, _, C₁, hB, _, hC₁, hsumm, _, _, _, _⟩ :=
+        κ₂ ^ 2 * (A₀ ^ 2 - L) * L ^ 4 / (π ^ 4 * κ₁ ^ 2) ∧
+      Tendsto (fun n : ℕ ↦ (n : ℝ) ^ 2 * |B n|) atTop (𝓝 0) ∧
+      (∃ C ≥ 0, ∀ n : ℕ, 0 < n → |B n| ≤ C * (n : ℝ)⁻¹ ^ 2) ∧
+      (AntitoneOn (fun n : ℕ ↦ B n ^ 2 * (n : ℝ) ^ 4) (Ici 1) →
+        ∃ C ≥ 0, ∀ n : ℕ, 0 < n → |B n| ≤ C * (n : ℝ) ^ (-(5 / 2 : ℝ))) := by
+  obtain ⟨B, ψ, C₀, C₁, hB, htraj, hC₁, hsumm, _, hlim0, hbd2, hanti⟩ :=
     h.mode_decay_of_detached_from hκ₁ ht₀ hdet
   have hEinit : beamInitialEnergy L κ₁ κ₂ v₀ v₁ = L * (c₁ ^ 2 / 2 + κ₂ ^ 2 * c₀ ^ 2 / 2) := by
     rw [beamInitialEnergy_const hL hv₀ hv₁, phiPotential_of_abs_le hc₀.le]
   have hA₀_sq : κ₂ ^ 2 * (A₀ ^ 2 - L) = 2 * beamInitialEnergy L κ₁ κ₂ v₀ v₁ - L * κ₂ ^ 2 := by
     have hnn : 0 ≤ L * (c₀ ^ 2 + (c₁ / κ₂) ^ 2) := by positivity
-    have hA₀ : A₀ ^ 2 = L * (c₀ ^ 2 + (c₁ / κ₂) ^ 2) := Real.sq_sqrt hnn
+    have hA₀ : A₀ ^ 2 = L * (c₀ ^ 2 + (c₁ / κ₂) ^ 2) := by rw [hA₀_def, Real.sq_sqrt hnn]
     rw [hA₀, hEinit]
     field_simp [hκ₂]
     ring
-  refine ⟨B, C₁, hB, ?_, hsumm, by rwa [hA₀_sq]⟩
+  refine ⟨B, ψ, C₀, C₁, hB, htraj, ?_, hsumm, by rwa [hA₀_sq], hlim0, hbd2, hanti⟩
   have hdiff_nn : 0 ≤ A₀ ^ 2 - L := by
     have h0 : 0 ≤ κ₂ ^ 2 * (A₀ ^ 2 - L) := by
       rw [hA₀_sq]; exact le_trans (sq_nonneg C₁) hC₁

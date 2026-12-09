@@ -443,11 +443,12 @@ theorem lemma3_1 {m : ℕ} {A : AuxNeutralEq m} {t₀ α₀ s t : ℝ} {y : ℝ 
     set aQ := essSupNorm (fun ξ => A.a₀ ξ / q ξ) (Ici t₀)
     set dQ : Fin (m + 1) → ℝ := fun k => essSupNorm (fun ξ => A.d k ξ / q ξ) (Ici t₀)
     have hY_nonneg : 0 ≤ Y := essSupNorm_nonneg _ _
-    have hq_meas : Measurable q := by
+    have hq_meas : NullMeasurable q (volume.restrict (Ici t₀)) := by
       have hq_eq : q = fun ξ => (∑ k : Fin (m + 1), A.d k ξ) - A.c ξ := by
         ext ξ; simp only [q, AuxNeutralEq.totalD_apply]
       rw [hq_eq]
-      exact (Finset.measurable_sum Finset.univ fun k _ => hA.meas_d k).sub hA.meas_c
+      exact ((nullMeasurable_finset_sum Finset.univ fun k _ => hA.meas_d k).aemeasurable.sub
+        hA.meas_c.aemeasurable).nullMeasurable
     have hae_q_le : ∀ᵐ ξ ∂volume.restrict (Ici t₀), |q ξ| ≤ C₀ := by
       have hae_d : ∀ᵐ ξ ∂volume.restrict (Ici t₀),
           ∀ k : Fin (m + 1), |A.d k ξ| ≤ essSupNorm (A.d k) (Ici t₀) :=
@@ -492,7 +493,9 @@ theorem lemma3_1 {m : ℕ} {A : AuxNeutralEq m} {t₀ α₀ s t : ℝ} {y : ℝ 
       have hsub_st : Icc s u ⊆ Icc s t := Icc_subset_Icc_right hut
       have hsub_uIoc : uIoc s u ⊆ Icc s u := by rw [uIoc_of_le hsu]; exact Ioc_subset_Icc_self
       have hq_int : IntervalIntegrable q volume s u :=
-        intervalIntegrable_of_ae_abs_le (C := C₀) hq_meas.aestronglyMeasurable
+        intervalIntegrable_of_ae_abs_le
+          (hq_meas.aemeasurable.mono_ac (Measure.absolutelyContinuous_of_le
+            (Measure.restrict_mono (hsub_uIoc.trans hsub_t0) le_rfl))).aestronglyMeasurable
           (ae_mono (Measure.restrict_mono (hsub_uIoc.trans hsub_t0) le_rfl) hae_q_le)
       let E : ℝ → ℝ := fun ξ => Real.exp (∫ r in u..ξ, q r)
       have hE_cont : ContinuousOn E (Icc s u) := by
@@ -515,7 +518,9 @@ theorem lemma3_1 {m : ℕ} {A : AuxNeutralEq m} {t₀ α₀ s t : ℝ} {y : ℝ 
       have hEq_int : IntegrableOn (fun ξ => E ξ * q ξ) (Icc s u) volume := by
         refine integrableOn_of_ae_abs_le (C := M)
           (by rw [Real.volume_Icc]; exact ENNReal.ofReal_lt_top)
-          ((hE_cont.aestronglyMeasurable measurableSet_Icc).mul hq_meas.aestronglyMeasurable) ?_
+          ((hE_cont.aestronglyMeasurable measurableSet_Icc).mul
+            (hq_meas.aemeasurable.mono_ac (Measure.absolutelyContinuous_of_le
+              (Measure.restrict_mono hsub_t0 le_rfl))).aestronglyMeasurable) ?_
         filter_upwards [ae_restrict_mem measurableSet_Icc,
           ae_mono (Measure.restrict_mono hsub_t0 le_rfl) hae_q_bounds] with ξ hξ hqξ
         rw [abs_mul, abs_of_pos (Real.exp_pos _), abs_of_pos (hα₀.trans_le hqξ.1)]
@@ -529,9 +534,24 @@ theorem lemma3_1 {m : ℕ} {A : AuxNeutralEq m} {t₀ α₀ s t : ℝ} {y : ℝ 
         filter_upwards [ae_comp_of_qmp hqmp measurableSet_Icc
           (ae_abs_le_essSupNorm (hy_deriv_bdd t hst.le))] with ξ hξ hmem
         exact (hξ hmem).trans hD_le
-      have hneut_meas : Measurable (fun ξ => if s ≤ A.g ξ then A.a₀ ξ * deriv y (A.g ξ) else 0) :=
-        Measurable.ite (measurableSet_le measurable_const hA.meas_g)
-          (hA.meas_a₀.mul ((measurable_deriv y).comp hA.meas_g)) measurable_const
+      have hneut_meas : AEStronglyMeasurable
+          (fun ξ => if s ≤ A.g ξ then A.a₀ ξ * deriv y (A.g ξ) else 0)
+          (volume.restrict (uIoc s u)) := by
+        have ha₀_s : NullMeasurable A.a₀ (volume.restrict (Ici s)) :=
+          nullMeasurable_restrict_mono (Ici_subset_Ici.mpr hs) hA.meas_a₀
+        have hg_qmp_s : QuasiMeasurePreserving A.g (volume.restrict (Ici s)) volume :=
+          hA.qmp_g.mono_left (Measure.absolutelyContinuous_of_le
+            (Measure.restrict_mono (Ici_subset_Ici.mpr hs) le_rfl))
+        have hnm : NullMeasurable (neutralShiftOp A.a₀ A.g s (deriv y))
+            (volume.restrict (Ici s)) :=
+          nullMeasurable_neutralShiftOp ha₀_s hg_qmp_s (measurable_deriv y).nullMeasurable
+        have heq : neutralShiftOp A.a₀ A.g s (deriv y) =
+            fun ξ => if s ≤ A.g ξ then A.a₀ ξ * deriv y (A.g ξ) else 0 :=
+          funext fun ξ => neutralShiftOp_apply _ _ _ _ _
+        rw [← heq]
+        exact (hnm.aemeasurable.mono_ac (Measure.absolutelyContinuous_of_le
+          (Measure.restrict_mono (hsub_uIoc.trans Icc_subset_Ici_self)
+            le_rfl))).aestronglyMeasurable
       have hneut_ae_bound : ∀ᵐ ξ ∂volume.restrict (Icc s u),
           |E ξ * (if s ≤ A.g ξ then A.a₀ ξ * deriv y (A.g ξ) else 0)| ≤
             (E ξ * q ξ) * (aQ * M * Y) := by
@@ -559,7 +579,7 @@ theorem lemma3_1 {m : ℕ} {A : AuxNeutralEq m} {t₀ α₀ s t : ℝ} {y : ℝ 
           (fun ξ => E ξ * (if s ≤ A.g ξ then A.a₀ ξ * deriv y (A.g ξ) else 0)) volume s u := by
         refine intervalIntegrable_of_ae_abs_le (C := M * (aQ * M * Y))
           (((hE_cont.aestronglyMeasurable measurableSet_Icc).mono_measure
-            (Measure.restrict_mono hsub_uIoc le_rfl)).mul hneut_meas.aestronglyMeasurable) ?_
+            (Measure.restrict_mono hsub_uIoc le_rfl)).mul hneut_meas) ?_
         filter_upwards [ae_mono (Measure.restrict_mono hsub_uIoc le_rfl) hneut_ae_bound,
           ae_mono (Measure.restrict_mono hsub_uIoc le_rfl) (ae_restrict_mem measurableSet_Icc),
           ae_mono (Measure.restrict_mono (hsub_uIoc.trans hsub_t0) le_rfl) hae_q_bounds] with
@@ -573,10 +593,19 @@ theorem lemma3_1 {m : ℕ} {A : AuxNeutralEq m} {t₀ α₀ s t : ℝ} {y : ℝ 
           _ = M * (aQ * M * Y) := by ring
       have hdel_int : ∀ k : Fin (m + 1), IntervalIntegrable
           (fun ξ => E ξ * A.d k ξ * (y ξ - y (A.h k ξ))) volume s u := fun k => by
+        have h_ac : volume.restrict (uIoc s u) ≪ volume.restrict (Ici t₀) :=
+          Measure.absolutelyContinuous_of_le
+            (Measure.restrict_mono (hsub_uIoc.trans hsub_t0) le_rfl)
+        have hdk_m : AEStronglyMeasurable (A.d k) (volume.restrict (uIoc s u)) :=
+          ((hA.meas_d k).aemeasurable.mono_ac h_ac).aestronglyMeasurable
+        have hyh_m : AEStronglyMeasurable (fun ξ => y ξ - y (A.h k ξ))
+            (volume.restrict (uIoc s u)) :=
+          hy_meas.aestronglyMeasurable.sub
+            (hy_meas.comp_aemeasurable
+              ((hA.meas_h k).aemeasurable.mono_ac h_ac)).aestronglyMeasurable
         refine intervalIntegrable_of_ae_abs_le (C := essSupNorm (A.d k) (Ici t₀) * (2 * Y))
           ((((hE_cont.aestronglyMeasurable measurableSet_Icc).mono_measure
-            (Measure.restrict_mono hsub_uIoc le_rfl)).mul (hA.meas_d k).aestronglyMeasurable).mul
-            (hy_meas.sub (hy_meas.comp (hA.meas_h k))).aestronglyMeasurable) ?_
+            (Measure.restrict_mono hsub_uIoc le_rfl)).mul hdk_m).mul hyh_m) ?_
         filter_upwards [ae_mono (Measure.restrict_mono hsub_uIoc le_rfl)
             (ae_restrict_mem measurableSet_Icc),
           ae_mono (Measure.restrict_mono (hsub_uIoc.trans hsub_t0) le_rfl)
@@ -608,19 +637,30 @@ theorem lemma3_1 {m : ℕ} {A : AuxNeutralEq m} {t₀ α₀ s t : ℝ} {y : ℝ 
           _ ≤ M * aQ * Y := by linarith
       have hdel_bound : ∀ k : Fin (m + 1),
           |∫ ξ in s..u, E ξ * A.d k ξ * (y ξ - y (A.h k ξ))| ≤ M * (A.τ k * dQ k) * Y := fun k => by
-        let A_k : Set ℝ := {ξ ∈ Icc s u | A.h k ξ < s}
-        let B_k : Set ℝ := {ξ ∈ Icc s u | s ≤ A.h k ξ}
+        let hk₀ : ℝ → ℝ := fun ξ =>
+          max (ξ - A.τ k) (min ξ ((hA.meas_h k).aemeasurable.mk (A.h k) ξ))
+        have hhk₀_meas : Measurable hk₀ :=
+          (measurable_id.sub measurable_const).max
+            (measurable_id.min (hA.meas_h k).aemeasurable.measurable_mk)
+        have hhk₀_ae : A.h k =ᵐ[volume.restrict (Ici t₀)] hk₀ := by
+          filter_upwards [(hA.meas_h k).aemeasurable.ae_eq_mk,
+            ae_restrict_mem measurableSet_Ici] with ξ hξ hmem
+          have hb := hA.h_bounds k ξ hmem
+          dsimp only [hk₀]
+          rw [← hξ, min_eq_right (by linarith), max_eq_right (by linarith)]
+        let A_k : Set ℝ := {ξ ∈ Icc s u | hk₀ ξ < s}
+        let B_k : Set ℝ := {ξ ∈ Icc s u | s ≤ hk₀ ξ}
         have hAk_meas : MeasurableSet A_k :=
-          measurableSet_Icc.inter (measurableSet_lt (hA.meas_h k) measurable_const)
+          measurableSet_Icc.inter (measurableSet_lt hhk₀_meas measurable_const)
         have hBk_meas : MeasurableSet B_k :=
-          measurableSet_Icc.inter (measurableSet_le measurable_const (hA.meas_h k))
+          measurableSet_Icc.inter (measurableSet_le measurable_const hhk₀_meas)
         have hdisj : Disjoint A_k B_k := Set.disjoint_left.mpr fun ξ h1 h2 => not_lt.mpr h2.2 h1.2
         have hunion : A_k ∪ B_k = Icc s u := by
           ext ξ
           simp only [A_k, B_k, mem_union, mem_sep_iff]
           constructor
           · rintro (h | h) <;> exact h.1
-          · intro h; rcases lt_or_ge (A.h k ξ) s with hlt | hge
+          · intro h; rcases lt_or_ge (hk₀ ξ) s with hlt | hge
             · exact Or.inl ⟨h, hlt⟩
             · exact Or.inr ⟨h, hge⟩
         have hAk_sub : A_k ⊆ Icc s u := fun _ h => h.1
@@ -653,9 +693,11 @@ theorem lemma3_1 {m : ℕ} {A : AuxNeutralEq m} {t₀ α₀ s t : ℝ} {y : ℝ 
             refine setIntegral_mono_ae_restrict (hdel_Icc.mono_set hAk_sub)
               ((hEq_int.mono_set hAk_sub).mul_const _) ?_
             filter_upwards [ae_restrict_mem hAk_meas,
-              ae_mono (Measure.restrict_mono (hAk_sub.trans hsub_t0) le_rfl) (hae_dk_div k)] with
-              ξ hξ hdk
-            rw [hy_zero _ hξ.2, sub_zero, abs_mul, abs_mul, abs_of_pos (Real.exp_pos _)]
+              ae_mono (Measure.restrict_mono (hAk_sub.trans hsub_t0) le_rfl) (hae_dk_div k),
+              ae_mono (Measure.restrict_mono (hAk_sub.trans hsub_t0) le_rfl) hhk₀_ae] with
+              ξ hξ hdk hheq
+            have hlt : A.h k ξ < s := hheq ▸ hξ.2
+            rw [hy_zero _ hlt, sub_zero, abs_mul, abs_mul, abs_of_pos (Real.exp_pos _)]
             calc E ξ * |A.d k ξ| * |y ξ|
                 ≤ E ξ * (q ξ * dQ k) * Y :=
                   mul_le_mul (mul_le_mul_of_nonneg_left hdk (Real.exp_pos _).le)
@@ -671,16 +713,18 @@ theorem lemma3_1 {m : ℕ} {A : AuxNeutralEq m} {t₀ α₀ s t : ℝ} {y : ℝ 
             refine setIntegral_mono_ae_restrict (hdel_Icc.mono_set hBk_sub)
               ((hEq_int.mono_set hBk_sub).mul_const _) ?_
             filter_upwards [ae_restrict_mem hBk_meas,
-              ae_mono (Measure.restrict_mono (hBk_sub.trans hsub_t0) le_rfl) (hae_dk_div k)] with
-              ξ hξ hdk
+              ae_mono (Measure.restrict_mono (hBk_sub.trans hsub_t0) le_rfl) (hae_dk_div k),
+              ae_mono (Measure.restrict_mono (hBk_sub.trans hsub_t0) le_rfl) hhk₀_ae] with
+              ξ hξ hdk hheq
+            have hge : s ≤ A.h k ξ := hheq ▸ hξ.2
             have hhk_le : A.h k ξ ≤ ξ := by linarith [(hA.h_bounds k ξ (hs.trans hξ.1.1)).1]
             have hdiff_le : |y ξ - y (A.h k ξ)| ≤ A.τ k * (M * Y) := by
-              rw [← hy_ac.integral_deriv_eq_sub hξ.2 hξ.1.1]
-              have hsub_r : Icc (A.h k ξ) ξ ⊆ Icc s t := Icc_subset_Icc hξ.2 (hξ.1.2.trans hut)
+              rw [← hy_ac.integral_deriv_eq_sub hge hξ.1.1]
+              have hsub_r : Icc (A.h k ξ) ξ ⊆ Icc s t := Icc_subset_Icc hge (hξ.1.2.trans hut)
               have hmono : |∫ r in A.h k ξ..ξ, deriv y r| ≤ ∫ _ in A.h k ξ..ξ, (M * Y) :=
                 (intervalIntegral.abs_integral_le_integral_abs hhk_le).trans <|
                   intervalIntegral.integral_mono_ae_restrict hhk_le
-                    (hy_ac.intervalIntegrable_deriv hξ.2 hξ.1.1).abs intervalIntegrable_const <| by
+                    (hy_ac.intervalIntegrable_deriv hge hξ.1.1).abs intervalIntegrable_const <| by
                     filter_upwards [ae_mono (Measure.restrict_mono hsub_r le_rfl)
                       (ae_abs_le_essSupNorm (hy_deriv_bdd t hst.le))] with r hr
                     exact hr.trans hD_le
@@ -696,7 +740,9 @@ theorem lemma3_1 {m : ℕ} {A : AuxNeutralEq m} {t₀ α₀ s t : ℝ} {y : ℝ 
               _ = (E ξ * q ξ) * (M * (A.τ k * dQ k) * Y) := by ring
           rwa [integral_mul_const] at h1
         have hAk_sub_min : A_k ⊆ Icc s (min u (s + A.τ k)) := fun ξ hξ =>
-          ⟨hξ.1.1, le_min hξ.1.2 (by linarith [(hA.h_bounds k ξ (hs.trans hξ.1.1)).2, hξ.2])⟩
+          ⟨hξ.1.1, le_min hξ.1.2 (by
+            have hle : ξ - A.τ k ≤ hk₀ ξ := le_max_left _ _
+            linarith [hle, hξ.2])⟩
         have hkey : wA ≤ (E s + wA) * (M * A.τ k) :=
           key_jump_weight_bound hsu (hA.τ_nonneg k) hM_nonneg hAk_meas hAk_sub_min hq_int
             (by filter_upwards [ae_mono (Measure.restrict_mono hsub_t0 le_rfl) hae_q_bounds] with
@@ -767,8 +813,8 @@ theorem lemma3_1_hypotheses_inhabited :
   · refine
       { meas_a₀ := measurable_const, meas_c := measurable_const
         meas_d := fun _ => measurable_const
-        meas_g := measurable_id.sub measurable_const
-        meas_h := fun _ => measurable_id.sub measurable_const
+        meas_g := (measurable_id.sub measurable_const).nullMeasurable
+        meas_h := fun _ => (measurable_id.sub measurable_const).nullMeasurable
         bdd_a₀ := essBoundedOn_of_ae_le (C := 1 / 10)
           (Filter.Eventually.of_forall fun _ => by norm_num [A])
         norm_a₀_lt_one := by rw [ha₀]; norm_num

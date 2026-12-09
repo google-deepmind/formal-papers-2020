@@ -73,7 +73,7 @@ axioms.
   Fourier support/sparsity/spectral norm/rank/large spectrum/`𝔽₂`-degree, uncertainty principle,
   Fourier basis change, Fourier granularity (Gopalan et al. 2011), Bernasconi–Codenotti
   degree-sparsity bound, and bent functions (including inner-product bent functions).
-- `PaperLib/Combinatorics/BooleanFunction/ChangLemma.lean` — Chang's lemma via level-`1` Fourier
+- `Papers/arxiv_2012_02335/Prerequisites/Combinatorics/BooleanFunction/ChangLemma.lean` — Chang's lemma via level-`1` Fourier
   concentration (`Cslib.BitString.levelWeight_one_indicator_le`) and quantitative equivalence
   between its dimension-bound and weight-bound formulations.
 - `PaperLib/Combinatorics/BooleanFunction/ConstantSubspace.lean` and

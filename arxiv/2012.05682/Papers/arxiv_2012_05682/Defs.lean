@@ -17,7 +17,7 @@ public import PaperLib.ModelTheory.Fraisse.GenericCombinationExistence
 public import PaperLib.Logic.Temporal.Operations
 public import PaperLib.Logic.Temporal.NormalForms
 public import PaperLib.Logic.Temporal.LinearNormalForms
-public import PaperLib.Logic.Temporal.GeneratingSets
+public import Papers.arxiv_2012_05682.Prerequisites.Logic.Temporal.GeneratingSets
 public import PaperLib.Logic.Temporal.ClassificationPillar
 public import PaperLib.Computability.Complexity.TemporalCSPPillar
 import Mathlib.Tactic.FinCases

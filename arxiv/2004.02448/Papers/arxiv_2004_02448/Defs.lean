@@ -10,10 +10,10 @@ module
    original authors is implied. See README.md.
 -/
 
-public import PaperLib.Logic.ProofTheory.BoundedDepthLK
-public import PaperLib.Logic.ProofTheory.CookReckhow
-public import PaperLib.Logic.ProofTheory.SequentVerifier
-public import PaperLib.Logic.ProofTheory.SequentSimulation
+public import Papers.arxiv_2004_02448.Prerequisites.Logic.ProofTheory.BoundedDepthLK
+public import Papers.arxiv_2004_02448.Prerequisites.Logic.ProofTheory.CookReckhow
+public import Papers.arxiv_2004_02448.Prerequisites.Logic.ProofTheory.SequentVerifier
+public import Papers.arxiv_2004_02448.Prerequisites.Logic.ProofTheory.SequentSimulation
 public import Papers.arxiv_2004_02448.HybridFrequency
 
 import PaperLib.Computability.Complexity.PolynomialTime.Basic

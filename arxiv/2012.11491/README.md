@@ -9,8 +9,8 @@ This directory contains a Lean 4 formalization of Leonid Berezansky and Elena Br
 (`arXiv:2012.11491v1`, *Applied Mathematics Letters* **108** (2020), #106515).
 
 All results are proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`,
-`Quot.sound`) in namespace `Papers.arxiv_2012_11491` and exported through
-`Papers/arxiv-2012.11491.lean`.
+`Quot.sound`) in namespace `Papers.arxiv_2012_11491` across the modules under
+`Papers/arxiv_2012_11491/`.
 
 ## Formalization Notes
 
@@ -33,20 +33,20 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`). All downstream stability t
 - **Note**: The initial-function terms in Eq. `(2.4)` are integrated over `[t₀, t₀ + σ]` and
   `[t₀, t₀ + τ_k]`:
   $$
-  \int_{t_0}^{t_0+\sigma} X(t,s)[(I-S)^{-1}(a(\cdot)\psi(g(\cdot)))](s)\,ds
-  - \sum_{k=1}^m \int_{t_0}^{t_0+\tau_k} X(t,s)[(I-S)^{-1}(b_k(\cdot)\varphi(h_k(\cdot)))](s)\,ds.
+  \int_{t_0}^{t_0+\sigma} X(t,s)\lbrack(I-S)^{-1}(a(\cdot)\psi(g(\cdot)))\rbrack(s)\,ds
+  - \sum_{k=1}^m \int_{t_0}^{t_0+\tau_k} X(t,s)\lbrack(I-S)^{-1}(b_k(\cdot)\varphi(h_k(\cdot)))\rbrack(s)\,ds.
   $$
   Although the raw cutoffs `a(·)ψ(g(·))` and `b_k(·)φ(h_k(·))` vanish beyond `t₀ + σ` and
   `t₀ + τ_k`, applying the Neumann inverse `(I - S)⁻¹ = ∑_{n=0}^∞ S^n` propagates their support
   forward across `[t₀, t]` (and when `t < t₀ + σ` or `t < t₀ + τ_k`, the literal upper limit
   exceeds `t`, though `X(t, s) = 0` for `s > t`).
 - **Lean 4 counterexample and formalization**: `Papers.arxiv_2012_11491.cauchy_formula_literal_false`
-  (`Papers/arxiv-2012.11491/WellPosedness.lean`). On the admissible equation `t₀ = 0`, `m = 1`,
+  (`Papers/arxiv_2012_11491/WellPosedness.lean`). On the admissible equation `t₀ = 0`, `m = 1`,
   `a(t) = 1/2`, `b₁(t) = 0`, `g(t) = h₁(t) = t - 1`, `σ = τ₁ = 1`, `f = 0`, `φ = 0`, `ψ = 1`, the
   exact solution satisfies `x(2) = 3/4`, whereas the literal Eq. `(2.4)` integral truncated at
   `t₀ + σ = 1` evaluates to `1/2`.
 - **Formalization**: `Papers.arxiv_2012_11491.cauchy_representation`
-  (`Papers/arxiv-2012.11491/WellPosedness.lean`) proves the exact Cauchy representation formula
+  (`Papers/arxiv_2012_11491/WellPosedness.lean`) proves the exact Cauchy representation formula
   with upper limit `t` on every integral (`∫ s in t₀..t`).
 
 ---
@@ -58,7 +58,7 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`). All downstream stability t
 - **Note**: **The statement of Lemma 1 is completely valid as written** and is proved literally in
   `Papers.arxiv_2012_11491.lemma3_1` (with joint non-vacuity witness
   `Papers.arxiv_2012_11491.lemma3_1_hypotheses_inhabited` in
-  `Papers/arxiv-2012.11491/AuxiliaryLemma.lean`).
+  `Papers/arxiv_2012_11491/AuxiliaryLemma.lean`).
 - **Note**: Line 328 rewrites `y(t) - y(h_k(t))` as `∫_{h_k(t)}^t y'(ξ) dξ` for the
   fundamental solution `y(t) = Y(t, t₀)` (`y(t₀) = 1`, `y(ξ) = 0` for `ξ < t₀`). Whenever
   `h_k(t) < t₀`, this omits the jump `y(t₀) - y(h_k(t)) = 1`, so the variation-of-constants
@@ -77,7 +77,7 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`). All downstream stability t
 - **What holds literally**: The exponential estimate for the fundamental function,
   `|X(t, s)| ≤ M₀ e^{-λ(t - s)}` for `t ≥ s ≥ t₀`, holds literally as stated and is proved in
   `Papers.arxiv_2012_11491.theorem4_1_fundamental` and `theorem4_1_hasExpEstimate`
-  (`Papers/arxiv-2012.11491/MainTheorems.lean`).
+  (`Papers/arxiv_2012_11491/MainTheorems.lean`).
 - **Note**: The solution bound `(3.3)` is derived on lines 424–438 by combining the
   truncated Cauchy formula `(2.4)` with a pointwise replacement of `|(I - S)⁻¹ r(s)|` by
   `‖(I - S)⁻¹‖ · |r(s)|`. Because `(I - S)⁻¹` shifts mass forward in time across `[t₀, t]` and
@@ -85,14 +85,14 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`). All downstream stability t
   inequality `(3.3)` is false under all standing and local hypotheses of Theorem 1.
 - **Lean 4 counterexample and formalization**: `Papers.arxiv_2012_11491.theorem4_1_literal_false` (with joint
   non-vacuity witness `Papers.arxiv_2012_11491.theorem4_1_hypotheses_inhabited` in
-  `Papers/arxiv-2012.11491/Counterexamples.lean`). On an explicit admissible equation with
+  `Papers/arxiv_2012_11491/Counterexamples.lean`). On an explicit admissible equation with
   `t₀ = 0`, `m = 1`, `a(t) = 1/10`, `b₁(t) = 1`, `σ = 1`, `τ₁ = 1/100`, `λ = 1/10`, `α = 9/10`,
   `f = 0`, `ψ = 0`, `φ(s) = -1` for `s < 0` and `φ(s) = 0` for `s ≥ 0`, piecewise neutral delay
   `g(s) = (1/99)(s - 1/100)` for `s ∈ [1/100, 1]` and `g(s) = s - 1` otherwise, piecewise
   non-neutral delay `h₁(s) = s - 1/100` for `s < 1/100` and `h₁(s) = s` for `s ≥ 1/100`, and an
   explicit global solution `x`, the literal right-hand side of `(3.3)` at `t = 1` is strictly less
   than `1/50`, whereas `|x(1)| = 1/10 - (9/100) e^{-99/100} > 1/50`.
-- **Adjusted formulations** (`Papers/arxiv-2012.11491/MainTheorems.lean`):
+- **Adjusted formulations** (`Papers/arxiv_2012_11491/MainTheorems.lean`):
   - `Papers.arxiv_2012_11491.theorem4_1_repaired_with_min_delay`: sharp exponential bound for any
     admissible neutral delay satisfying `σ_min ≤ τ - g(τ) ≤ σ`, replacing
     `(e^{λ δ} - 1) / (λ (1 - ‖a‖))` by
@@ -114,7 +114,7 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`). All downstream stability t
 - **Note**: Line 494 states that if any one of assumptions `(1.4)`–`(1.6)` holds, then the
   conditions of Corollary 2 also hold. This implication does not hold in general.
 - **Lean 4 counterexample and formalization**: `Papers.arxiv_2012_11491.comparison_5_1_implies_cor4_2_false`
-  (`Papers/arxiv-2012.11491/Counterexamples.lean`). For the admissible constant-coefficient
+  (`Papers/arxiv_2012_11491/Counterexamples.lean`). For the admissible constant-coefficient
   equation `a(t) = 2/5`, `b(t) = 1`, `g(t) = t - 1`, `h(t) = t - e⁻¹`, `σ = 1`, `τ = e⁻¹` on
   `[0, ∞)`, condition `(1.4)` holds (`‖b‖ τ = e⁻¹` and `‖a‖ + ‖b‖ ‖a/b‖ = 4/5 < 1`), whereas the
   Corollary 2 condition fails (`(‖a/b‖ + τ) ‖b‖ = 2/5 + e⁻¹ > 3/5 = 1 - ‖a‖`).
@@ -131,7 +131,7 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`). All downstream stability t
   (`‖b‖ τ = e⁻¹ + 0.1 > e⁻¹`), both `(1.5)` and `(1.6)` are in fact satisfied for every `σ > 0`:
   - `(1.5)` evaluates to `0.15 · (1 + 0.1 e) / 0.85 + 0.1 e ≈ 0.496 < 1`.
   - `(1.6)` evaluates to `1 · (0.15 + 0.1) = 0.25 < 0.85 = 1 - ‖a‖`.
-- **Formal verification** (`Papers/arxiv-2012.11491/Examples.lean`):
+- **Formal verification** (`Papers/arxiv_2012_11491/Examples.lean`):
   `example5_1_cond51_fails`, `example5_1_cond52_holds`, and `example5_1_cond53_holds`. The
   remaining claims of Example 1 (stability via Corollary 1, Proposition 2 holding for
   `0 < σ < 2.165`, and Proposition 2 failing for `σ ≥ 2.2`) hold literally and are proved in
@@ -147,12 +147,12 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`). All downstream stability t
 - **What holds literally**: The fundamental function bounds
   `|X(t, s)| ≤ 25.61 e^{-0.1(t - s)}` for `(4.2)` and `|X(t, s)| ≤ 25.5 e^{-0.06(t - s)}` for
   `(4.4)` hold literally and are proved in `example5_2a_M0_le`, `example5_2a_fundamental`,
-  `example5_2b_M0_le`, and `example5_2b_fundamental` (`Papers/arxiv-2012.11491/Examples.lean`).
+  `example5_2b_M0_le`, and `example5_2b_fundamental` (`Papers/arxiv_2012_11491/Examples.lean`).
 - **Discrepancy in derivation**: Line 547 notes `‖ψ‖ = 3` and `‖φ‖ = 1` for
   `ψ(t) = sin(2t) + 2` and `φ(t) = cos t`, but the quoted prefactors `42.4` in `(4.3)` and
   `54.5` in `(4.5)` arise from substituting `‖ψ‖ = 1` (rather than `‖ψ‖ = 3`, or `‖ψ‖_{[-0.5, 0]} ≤ 2`)
   into the literal (unmodified) formula `(3.3)`.
-- **Rigorous bounds from amended Theorem 1** (`Papers/arxiv-2012.11491/Examples.lean`):
+- **Rigorous bounds from amended Theorem 1** (`Papers/arxiv_2012_11491/Examples.lean`):
   - For `(4.2)`: `|x(t)| ≤ 44.9 e^{-0.1 t}` (`example5_2a_solution_const_delay`, using constant
     delay `σ = 0.5` and `‖ψ‖_{[-0.5, 0]} ≤ 2`) and `|x(t)| ≤ 48.5 e^{-0.1 t}`
     (`example5_2a_solution_general`, general amended bound).
@@ -213,15 +213,14 @@ directions listed at the end of Section 4 (lines 581–594).
 
 | File | Role |
 |:--- |:--- |
-| `Papers/arxiv-2012.11491.lean` | Umbrella export of all modules |
-| `Papers/arxiv-2012.11491/Defs.lean` | Essential supremum norm `essSupNorm`, neutral shift operator `S`, Neumann series `(I - S)⁻¹` and norm bound `(2.5)`, `NeutralEq`, `Admissible`, `InitialData`, `IsSolution`, `IsFundamentalFunction`, `IsUniformlyExpStable`, `HasExpEstimate`, `AuxNeutralEq`, and constants `K₀`, `p`, `M₁`, `M₀`, `thm42Test` |
-| `Papers/arxiv-2012.11491/WellPosedness.lean` | Global existence (`exists_isSolution`), uniqueness (`isSolution_unique`), canonical fundamental function (`fundamentalFunc`), repaired Cauchy formula (`cauchy_representation`), and disproof of literal `(2.4)` (`cauchy_formula_literal_false`) |
-| `Papers/arxiv-2012.11491/AuxiliaryLemma.lean` | Derivative bound `(2.9)` (`aux_deriv_essSupNorm_le`), Lemma 1 (`lemma3_1`), and non-vacuity witness (`lemma3_1_hypotheses_inhabited`) |
-| `Papers/arxiv-2012.11491/MainTheorems.lean` | Theorem 1 fundamental bound (`theorem4_1_fundamental`, `theorem4_1_hasExpEstimate`), Neumann exponential integral bound (`neumann_exp_integral_bound`), amended Theorem 1 solution estimates (`theorem4_1_repaired_with_min_delay`, `theorem4_1_repaired`, `theorem4_1_repaired_const_delay`), Theorem 2 (`theorem4_2`), Corollary 1 (`corollary4_1`), and Corollary 2 (`corollary4_2`) |
-| `Papers/arxiv-2012.11491/Counterexamples.lean` | Disproof of literal `(3.3)` (`theorem4_1_literal_false`), joint non-vacuity witnesses (`theorem4_1_hypotheses_inhabited`, `theorem4_2_hypotheses_inhabited`), and disproof of the Section 4 comparison remark (`comparison_5_1_implies_cor4_2_false`) |
-| `Papers/arxiv-2012.11491/Proposition1.lean` | Bohl–Perron exponential stability reduction and unconditional proofs of Proposition 1 (`proposition5_1_a`, `proposition5_1_b`, `proposition5_1_c`, `proposition5_1`) plus non-vacuity witness (`proposition5_1_hypotheses_inhabited`) |
-| `Papers/arxiv-2012.11491/Proposition2.lean` | Unconditional proof of Proposition 2 (`proposition5_2`, `[BB2, Theorem 1(a)]`) plus non-vacuity witness (`proposition5_2_hypotheses_inhabited`) |
-| `Papers/arxiv-2012.11491/Examples.lean` | Analytical verification of Example 1 (`example5_1_*`) and Example 2 Parts (a) and (b) (`example5_2a_*`, `example5_2b_*`) |
+| `Papers/arxiv_2012_11491/Defs.lean` | Essential supremum norm `essSupNorm`, neutral shift operator `S`, Neumann series `(I - S)⁻¹` and norm bound `(2.5)`, `NeutralEq`, `Admissible`, `InitialData`, `IsSolution`, `IsFundamentalFunction`, `IsUniformlyExpStable`, `HasExpEstimate`, `AuxNeutralEq`, and constants `K₀`, `p`, `M₁`, `M₀`, `thm42Test` |
+| `Papers/arxiv_2012_11491/WellPosedness.lean` | Global existence (`exists_isSolution`), uniqueness (`isSolution_unique`), canonical fundamental function (`fundamentalFunc`), repaired Cauchy formula (`cauchy_representation`), and disproof of literal `(2.4)` (`cauchy_formula_literal_false`) |
+| `Papers/arxiv_2012_11491/AuxiliaryLemma.lean` | Derivative bound `(2.9)` (`aux_deriv_essSupNorm_le`), Lemma 1 (`lemma3_1`), and non-vacuity witness (`lemma3_1_hypotheses_inhabited`) |
+| `Papers/arxiv_2012_11491/MainTheorems.lean` | Theorem 1 fundamental bound (`theorem4_1_fundamental`, `theorem4_1_hasExpEstimate`), Neumann exponential integral bound (`neumann_exp_integral_bound`), amended Theorem 1 solution estimates (`theorem4_1_repaired_with_min_delay`, `theorem4_1_repaired`, `theorem4_1_repaired_const_delay`), Theorem 2 (`theorem4_2`), Corollary 1 (`corollary4_1`), and Corollary 2 (`corollary4_2`) |
+| `Papers/arxiv_2012_11491/Counterexamples.lean` | Disproof of literal `(3.3)` (`theorem4_1_literal_false`), joint non-vacuity witnesses (`theorem4_1_hypotheses_inhabited`, `theorem4_2_hypotheses_inhabited`), and disproof of the Section 4 comparison remark (`comparison_5_1_implies_cor4_2_false`) |
+| `Papers/arxiv_2012_11491/Proposition1.lean` | Bohl–Perron exponential stability reduction and unconditional proofs of Proposition 1 (`proposition5_1_a`, `proposition5_1_b`, `proposition5_1_c`, `proposition5_1`) plus non-vacuity witness (`proposition5_1_hypotheses_inhabited`) |
+| `Papers/arxiv_2012_11491/Proposition2.lean` | Unconditional proof of Proposition 2 (`proposition5_2`, `[BB2, Theorem 1(a)]`) plus non-vacuity witness (`proposition5_2_hypotheses_inhabited`) |
+| `Papers/arxiv_2012_11491/Examples.lean` | Analytical verification of Example 1 (`example5_1_*`) and Example 2 Parts (a) and (b) (`example5_2a_*`, `example5_2b_*`) |
 
 ## Correspondence with the Source Paper
 

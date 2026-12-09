@@ -82,3 +82,7 @@ Every numbered definition, lemma, theorem, and displayed claim from the compiled
    $\emptyset \times \emptyset = \emptyset$ (`Papers.arxiv_2005_13954.zfpCartProdSetTerm_empty_eq`).
    Lemma 3.2(3) (`cart_prod`, `main.tex:1029–1034`) already uses the set-restricted existential
    $\exists_{\mathsf{Set}} z$ and holds verbatim as stated (`zfp_models_cart_prod`).
+
+## Related formalizations
+
+- **ZFP.thy (Isabelle/ZF formalization by Ciaran Dunne, J. B. Wells, and Fairouz Kamareddine)** ([https://web.archive.org/web/20221006181200/http://www.macs.hw.ac.uk/~cmd1/cicm2020/ZFP.thy](https://web.archive.org/web/20221006181200/http://www.macs.hw.ac.uk/~cmd1/cicm2020/ZFP.thy)) — Authors' original Isabelle/ZF formalization (archived via Wayback Machine) accompanying arXiv:2005.13954 (CICM 2020, LNCS 12236); this Lean 4 package is an independent AI-generated formalization from the paper.
