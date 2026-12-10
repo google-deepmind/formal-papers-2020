@@ -40,6 +40,9 @@ related_formalizations:
     relationship: "builds-on"
   - id: "https://github.com/TauCetiProject/TauCeti"
     relationship: "builds-on"
+  - id: "https://github.com/dkrenn/characterization-distance2-2regular"
+    relationship: "independent"
+    note: "Independent Lean 4 formalization referencing arXiv:2005.14121."
 
 automation:
   methods:

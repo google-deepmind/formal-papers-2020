@@ -275,3 +275,7 @@ counterexamples in `## Formalization Notes`.
   `countMetamourRegular_one_two_mul_eq_eulerTransform`, `countAtMostOneMetamour_eq_eulerTransform`,
   `countMetamourRegular_zero_table`, `countMetamourRegular_one_two_mul_table`,
   `countAtMostOneMetamour_table`, `countMetamourRegular_two_table`).
+
+## Related formalizations
+
+- [https://github.com/dkrenn/characterization-distance2-2regular](https://github.com/dkrenn/characterization-distance2-2regular) — Independent Lean 4 formalization referencing arXiv:2005.14121.
