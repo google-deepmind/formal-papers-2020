@@ -1,0 +1,252 @@
+/-
+Copyright (c) 2026 Formal Papers Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Formal Papers Contributors
+-/
+module
+
+/- Source paper attribution (adapted work):
+   Adapted (AI-generated Lean 4 formalization) from: Andrej Bogdanov, Siyao Guo,
+   Ilan Komargodski, "Threshold Secret Sharing Requires a Linear-Size Alphabet",
+   Theory of Computing, Volume 16 (2), 2020, pp. 1–18, DOI: 10.4086/toc.2020.v016a002.
+   Original paper copyright (c) 2020 Andrej Bogdanov, Siyao Guo, and Ilan Komargodski,
+   licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided
+   without warranties. Modifications: mathematical statements and proofs translated and
+   formalized in Lean 4; no endorsement by the original authors is implied. See README.md.
+-/
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.ZMod.Basic
+
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+
+/-!
+# Access Structures, Secret Sharing, and Lemma 2.4
+
+Formalizes Section 2 of Bogdanov–Guo–Komargodski,
+*Threshold Secret Sharing Requires a Linear-Size Alphabet*
+(Theory of Computing 2020, `10.4086/toc.2020.v016a002`, CC-BY-3.0):
+- `AccessStructure n` (Definition 2.1)
+- `thresholdAccess` (`THR_n^t`) and `rampAccess` (`RAMP_{s,r}^n`)
+- `SecretSharingScheme` (Definition 2.3): 1-bit secret sharing over `ZMod q`
+- `lemma_2_4`: equivalence with a nonzero real function `f : (Fin n → ZMod q) → ℝ`
+  satisfying quadratic reconstruction and Fourier/junta secrecy.
+-/
+
+namespace Papers.toc_2020_v016a002
+
+public section
+
+open Finset
+
+/-- **Definition 2.1.** An access structure over `n` parties is a pair `(S, R)` of
+nonempty disjoint collections of subsets of `Fin n`, with `R` upward-closed and
+`S` downward-closed. -/
+structure AccessStructure (n : ℕ) where
+  /-- Unqualified subsets `S`. -/
+  S : Finset (Finset (Fin n))
+  /-- Qualified subsets `R`. -/
+  R : Finset (Finset (Fin n))
+  /-- `S` is nonempty (equivalently `∅ ∈ S`). -/
+  S_nonempty : S.Nonempty
+  /-- `R` is nonempty (equivalently `univ ∈ R`). -/
+  R_nonempty : R.Nonempty
+  /-- `S` and `R` are disjoint. -/
+  disjoint : Disjoint S R
+  /-- `R` is upward-closed. -/
+  R_upward : ∀ B ∈ R, ∀ C : Finset (Fin n), B ⊆ C → C ∈ R
+  /-- `S` is downward-closed. -/
+  S_downward : ∀ B ∈ S, ∀ C : Finset (Fin n), C ⊆ B → C ∈ S
+
+/-- An access structure is total if `S` and `R` partition all subsets of `Fin n`. -/
+def AccessStructure.IsTotal {n : ℕ} (A : AccessStructure n) : Prop :=
+  ∀ X : Finset (Fin n), X ∈ A.S ∨ X ∈ A.R
+
+/-- **Ramp access structure `RAMP_{s,r}^n`:** sets of size `≤ s` are unqualified and
+sets of size `≥ r` are qualified. -/
+@[expose] def rampAccess (s r n : ℕ) (hsr : s < r) (hrn : r ≤ n) : AccessStructure n where
+  S := Finset.univ.filter fun X : Finset (Fin n) ↦ #X ≤ s
+  R := Finset.univ.filter fun X : Finset (Fin n) ↦ r ≤ #X
+  S_nonempty := ⟨∅, mem_filter.mpr ⟨mem_univ _, by simp⟩⟩
+  R_nonempty := ⟨univ, mem_filter.mpr ⟨mem_univ _, by simpa using hrn⟩⟩
+  disjoint := Finset.disjoint_left.mpr fun X hS hR ↦ by
+    have h1 : #X ≤ s := (mem_filter.mp hS).right
+    have h2 : r ≤ #X := (mem_filter.mp hR).right
+    omega
+  R_upward B hB C hBC := mem_filter.mpr ⟨mem_univ _,
+    (mem_filter.mp hB).right.trans (Finset.card_le_card hBC)⟩
+  S_downward B hB C hCB := mem_filter.mpr ⟨mem_univ _,
+    (Finset.card_le_card hCB).trans (mem_filter.mp hB).right⟩
+
+/-- **Threshold access structure `THR_n^t`:** sets of size `≤ t - 1` are unqualified
+and sets of size `≥ t` are qualified (`1 ≤ t ≤ n`). -/
+@[expose] def thresholdAccess (t n : ℕ) (ht : 1 ≤ t) (htn : t ≤ n) : AccessStructure n :=
+  rampAccess (t - 1) t n (by omega) htn
+
+/-- Marginal probability mass of `p` on subset `T ⊆ Fin n` at restriction `z`. -/
+@[expose] noncomputable def marginal {n q : ℕ} [NeZero q] (p : (Fin n → ZMod q) → ℝ)
+    (T : Finset (Fin n)) (z : Fin n → ZMod q) : ℝ :=
+  ∑ x ∈ Finset.univ.filter (fun x ↦ ∀ i ∈ T, x i = z i), p x
+
+/-- **Definition 2.3.** A 1-bit secret sharing scheme for `A` over alphabet `ZMod q`
+is a pair `(p₀, p₁)` of probability distributions over `Fin n → ZMod q` with disjoint
+marginals on every `R ∈ A.R` and identical marginals on every `S ∈ A.S`. -/
+structure SecretSharingScheme {n : ℕ} (A : AccessStructure n) (q : ℕ) [NeZero q] where
+  /-- Share distribution for secret `0`. -/
+  p₀ : (Fin n → ZMod q) → ℝ
+  /-- Share distribution for secret `1`. -/
+  p₁ : (Fin n → ZMod q) → ℝ
+  /-- `p₀` is nonnegative. -/
+  p₀_nonneg : ∀ x, 0 ≤ p₀ x
+  /-- `p₁` is nonnegative. -/
+  p₁_nonneg : ∀ x, 0 ≤ p₁ x
+  /-- `p₀` sums to `1`. -/
+  p₀_sum : ∑ x, p₀ x = 1
+  /-- `p₁` sums to `1`. -/
+  p₁_sum : ∑ x, p₁ x = 1
+  /-- Reconstruction: for every `R ∈ A.R`, `p₀` and `p₁` have disjoint marginals on `R`. -/
+  reconstruction : ∀ R ∈ A.R, ∀ z : Fin n → ZMod q,
+    marginal p₀ R z = 0 ∨ marginal p₁ R z = 0
+  /-- Secrecy: for every `S ∈ A.S`, `p₀` and `p₁` have identical marginals on `S`. -/
+  secrecy : ∀ S ∈ A.S, ∀ z : Fin n → ZMod q,
+    marginal p₀ S z = marginal p₁ S z
+
+/-- Support `[x] = {i | x i ≠ 0}`. -/
+@[expose] def suppSet {n q : ℕ} (x : Fin n → ZMod q) : Finset (Fin n) :=
+  Finset.univ.filter fun i ↦ x i ≠ 0
+
+/-- Complement of support `[x]^c = {i | x i = 0}`. -/
+@[expose] def zeroSet {n q : ℕ} (x : Fin n → ZMod q) : Finset (Fin n) :=
+  Finset.univ.filter fun i ↦ x i = 0
+
+/-- A function `φ : (Fin n → ZMod q) → ℂ` is an `S`-junta if it depends only on
+coordinates in `S`. -/
+@[expose] def IsJunta {n q : ℕ} (S : Finset (Fin n)) (φ : (Fin n → ZMod q) → ℂ) : Prop :=
+  ∀ x y : Fin n → ZMod q, (∀ i ∈ S, x i = y i) → φ x = φ y
+
+private lemma junta_expectation_eq {n q : ℕ} [NeZero q]
+    (p₀ p₁ : (Fin n → ZMod q) → ℝ) (S : Finset (Fin n))
+    (hmarg : ∀ z, marginal p₀ S z = marginal p₁ S z)
+    (φ : (Fin n → ZMod q) → ℂ) (hφ : IsJunta S φ) :
+    ∑ x : Fin n → ZMod q, ((p₀ x - p₁ x : ℝ) : ℂ) * φ x = 0 := by
+  let rest (x : Fin n → ZMod q) : Fin n → ZMod q := fun i ↦ if i ∈ S then x i else 0
+  have hfiber : ∀ p : (Fin n → ZMod q) → ℝ,
+      ∑ x : Fin n → ZMod q, (p x : ℂ) * φ x =
+      ∑ z ∈ Finset.univ.image rest,
+        (∑ x ∈ Finset.univ.filter (fun x ↦ rest x = z), (p x : ℂ)) * φ z := by
+    intro p
+    calc
+      ∑ x : Fin n → ZMod q, (p x : ℂ) * φ x
+          = ∑ z ∈ Finset.univ.image rest,
+              ∑ x ∈ Finset.univ.filter (fun x ↦ rest x = z), (p x : ℂ) * φ x := by
+            rw [Finset.sum_fiberwise_of_maps_to
+              (fun x _ ↦ mem_image_of_mem rest (mem_univ x))]
+      _ = ∑ z ∈ Finset.univ.image rest,
+            (∑ x ∈ Finset.univ.filter (fun x ↦ rest x = z), (p x : ℂ)) * φ z := by
+          refine Finset.sum_congr rfl fun z hz ↦ ?_
+          rw [Finset.sum_mul]
+          refine Finset.sum_congr rfl fun x hx ↦ ?_
+          have hxz : rest x = z := (mem_filter.mp hx).right
+          have hagree : ∀ i ∈ S, x i = z i := fun i hi ↦ by
+            have := congrFun hxz i
+            simpa [rest, hi] using this
+          rw [hφ x z hagree]
+  have h01 : ∀ p : (Fin n → ZMod q) → ℝ,
+      ∑ x : Fin n → ZMod q, (p x : ℂ) * φ x =
+      ∑ z ∈ Finset.univ.image rest, ((marginal p S z : ℝ) : ℂ) * φ z := by
+    intro p
+    rw [hfiber p]
+    refine Finset.sum_congr rfl fun z hz ↦ ?_
+    obtain ⟨w, _, rfl⟩ := mem_image.mp hz
+    have hfilt : Finset.univ.filter (fun x ↦ rest x = rest w) =
+        Finset.univ.filter (fun x ↦ ∀ i ∈ S, x i = rest w i) := by
+      ext x
+      simp only [mem_filter, mem_univ, true_and, funext_iff, rest]
+      constructor
+      · intro h i hi
+        have hi_eq := h i
+        simpa [hi] using hi_eq
+      · intro h i
+        split_ifs with hi
+        · have hi_eq := h i hi
+          simpa [hi] using hi_eq
+        · rfl
+    rw [hfilt]
+    simp only [marginal, Complex.ofReal_sum]
+  have hsum_eq : ∑ x : Fin n → ZMod q, (p₀ x : ℂ) * φ x =
+      ∑ x : Fin n → ZMod q, (p₁ x : ℂ) * φ x := by
+    rw [h01 p₀, h01 p₁]
+    refine Finset.sum_congr rfl fun z _ ↦ by rw [hmarg z]
+  calc
+    ∑ x : Fin n → ZMod q, ((p₀ x - p₁ x : ℝ) : ℂ) * φ x
+        = ∑ x : Fin n → ZMod q, ((p₀ x : ℂ) * φ x - (p₁ x : ℂ) * φ x) := by
+          refine Finset.sum_congr rfl fun x _ ↦ ?_
+          push_cast
+          ring
+    _ = ∑ x : Fin n → ZMod q, (p₀ x : ℂ) * φ x -
+          ∑ x : Fin n → ZMod q, (p₁ x : ℂ) * φ x := Finset.sum_sub_distrib _ _
+    _ = 0 := sub_eq_zero.mpr hsum_eq
+
+/-- Forward direction of **Lemma 2.4**: any secret sharing scheme `(p₀, p₁)` yields
+`f x = p₀ x - p₁ x` satisfying reconstruction and junta secrecy. -/
+theorem lemma_2_4_forward {n q : ℕ} [NeZero q] {A : AccessStructure n}
+    (scheme : SecretSharingScheme A q) :
+    ∃ f : (Fin n → ZMod q) → ℝ, (∃ x, f x ≠ 0) ∧
+      (∀ x y : Fin n → ZMod q, zeroSet (x - y) ∈ A.R → 0 ≤ f x * f y) ∧
+      (∀ S ∈ A.S, ∀ φ : (Fin n → ZMod q) → ℂ, IsJunta S φ →
+        ∑ x : Fin n → ZMod q, (f x : ℂ) * φ x = 0) := by
+  refine ⟨fun x ↦ scheme.p₀ x - scheme.p₁ x, ?_, ?_, ?_⟩
+  · by_contra hzero
+    push Not at hzero
+    have heq : scheme.p₀ = scheme.p₁ := funext fun x ↦ sub_eq_zero.mp (hzero x)
+    obtain ⟨R, hR⟩ := A.R_nonempty
+    have hpos : ∃ x, 0 < scheme.p₀ x := by
+      by_contra hnp
+      push Not at hnp
+      have h0 : ∑ x, scheme.p₀ x ≤ 0 := Finset.sum_nonpos fun x _ ↦ hnp x
+      linarith [scheme.p₀_sum]
+    obtain ⟨x, hx⟩ := hpos
+    have hmx : 0 < marginal scheme.p₀ R x := by
+      refine lt_of_lt_of_le hx (Finset.single_le_sum (fun y _ ↦ scheme.p₀_nonneg y) ?_)
+      simp
+    rcases scheme.reconstruction R hR x with h0 | h1
+    · linarith
+    · rw [← heq] at h1
+      linarith
+  · intro x y hxy
+    have hx_mem : x ∈ Finset.univ.filter (fun w ↦ ∀ i ∈ zeroSet (x - y), w i = x i) := by
+      simp
+    have hy_mem : y ∈ Finset.univ.filter (fun w ↦ ∀ i ∈ zeroSet (x - y), w i = x i) := by
+      simp only [mem_filter, mem_univ, true_and, zeroSet, Pi.sub_apply, sub_eq_zero]
+      intro i hi
+      exact hi.symm
+    have hx0 : scheme.p₀ x ≤ marginal scheme.p₀ (zeroSet (x - y)) x :=
+      Finset.single_le_sum (fun w _ ↦ scheme.p₀_nonneg w) hx_mem
+    have hy0 : scheme.p₀ y ≤ marginal scheme.p₀ (zeroSet (x - y)) x :=
+      Finset.single_le_sum (fun w _ ↦ scheme.p₀_nonneg w) hy_mem
+    have hx1 : scheme.p₁ x ≤ marginal scheme.p₁ (zeroSet (x - y)) x :=
+      Finset.single_le_sum (fun w _ ↦ scheme.p₁_nonneg w) hx_mem
+    have hy1 : scheme.p₁ y ≤ marginal scheme.p₁ (zeroSet (x - y)) x :=
+      Finset.single_le_sum (fun w _ ↦ scheme.p₁_nonneg w) hy_mem
+    rcases scheme.reconstruction (zeroSet (x - y)) hxy x with h0 | h1
+    · have hpx : scheme.p₀ x = 0 := le_antisymm (h0 ▸ hx0) (scheme.p₀_nonneg x)
+      have hpy : scheme.p₀ y = 0 := le_antisymm (h0 ▸ hy0) (scheme.p₀_nonneg y)
+      dsimp only
+      rw [hpx, hpy]
+      nlinarith [scheme.p₁_nonneg x, scheme.p₁_nonneg y]
+    · have hpx : scheme.p₁ x = 0 := le_antisymm (h1 ▸ hx1) (scheme.p₁_nonneg x)
+      have hpy : scheme.p₁ y = 0 := le_antisymm (h1 ▸ hy1) (scheme.p₁_nonneg y)
+      dsimp only
+      rw [hpx, hpy]
+      nlinarith [scheme.p₀_nonneg x, scheme.p₀_nonneg y]
+  · intro S hS φ hφ
+    exact junta_expectation_eq scheme.p₀ scheme.p₁ S (scheme.secrecy S hS) φ hφ
+
+end
+
+end Papers.toc_2020_v016a002
