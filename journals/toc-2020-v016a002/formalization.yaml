@@ -39,7 +39,7 @@ status:
   sorry_count: 0
   sorry_in_definitions: 0
   main_results:
-    - declaration: "Papers.toc_2020_v016a002.lemma_2_4_forward"
+    - declaration: "Papers.toc_2020_v016a002.lemma_2_4"
       file: "Papers/toc_2020_v016a002/AccessStructure.lean"
       sorry_count: 0
     - declaration: "Papers.toc_2020_v016a002.lemma_3_1"

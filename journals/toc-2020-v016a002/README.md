@@ -14,7 +14,7 @@
 
 This package formalizes the full main development of Bogdanov, Guo, and Komargodski (2020):
 
-- `Papers.toc_2020_v016a002.AccessStructure`: Monotone access structures (`AccessStructure`), ramp and threshold access structures (`rampAccess`, `thresholdAccess`), 1-bit secret sharing schemes over `ZMod q` (`SecretSharingScheme`), juntas (`IsJunta`), and the forward direction of Lemma 2.4 (`lemma_2_4_forward`).
+- `Papers.toc_2020_v016a002.AccessStructure`: Monotone access structures (`AccessStructure`), ramp and threshold access structures (`rampAccess`, `thresholdAccess`), 1-bit secret sharing schemes over `ZMod q` (`SecretSharingScheme`), juntas (`IsJunta`), and Lemma 2.4 (`lemma_2_4_forward`, `lemma_2_4_converse`, `lemma_2_4`).
 - `Papers.toc_2020_v016a002.ZeroSumGame`: The zero-sum game `G(A, θ)` (`AliceStrategy`, `BobStrategy`, `AliceWins`, `BobWins`, `not_both_win`), Fourier analysis over product groups `∏ i, ZMod (q i)` (`lemma_3_1`, `lemma_3_2_general`), Bob's winning strategy for `(s, r, n)`-ramp structures (`bob_wins_ramp_succ`), and the alphabet lower bounds (`thm_1_2`, `thm_1_1`, `unequal_shares_ineq`).
 - `Papers.toc_2020_v016a002.Limitations`: Limitations of the game relaxation (`thm_1_4` via minterms `minTerms`, and `thm_1_3` via polynomial divisibility for `THR_n^t` when `0 < θ ≤ 1 / t`).
 - `Papers.toc_2020_v016a002.OptimalityAndRemarks`: Tightness of Theorem 1.2 for `t = n - 1` via modified Shamir secret sharing (`claim_5_1`) and the symmetric-difference Cauchy–Schwarz bound (`sdiff_prob_le`, `claim_6_1`).
@@ -24,7 +24,7 @@ This package formalizes the full main development of Bogdanov, Guo, and Komargod
 
 | Source Result | Lean Declaration |
 | :--- | :--- |
-| Lemma 2.4 (forward) | `Papers.toc_2020_v016a002.lemma_2_4_forward` |
+| Lemma 2.4 | `Papers.toc_2020_v016a002.lemma_2_4` |
 | Lemma 3.1 | `Papers.toc_2020_v016a002.lemma_3_1` |
 | Lemma 3.2 (product-group) | `Papers.toc_2020_v016a002.lemma_3_2_general` |
 | Theorem 1.2 | `Papers.toc_2020_v016a002.thm_1_2` |

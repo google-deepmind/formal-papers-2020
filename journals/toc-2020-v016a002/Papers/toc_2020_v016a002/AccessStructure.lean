@@ -20,6 +20,7 @@ public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.ZMod.Basic
 
+import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
@@ -246,6 +247,137 @@ theorem lemma_2_4_forward {n q : ℕ} [NeZero q] {A : AccessStructure n}
       nlinarith [scheme.p₀_nonneg x, scheme.p₀_nonneg y]
   · intro S hS φ hφ
     exact junta_expectation_eq scheme.p₀ scheme.p₁ S (scheme.secrecy S hS) φ hφ
+
+/-- Converse direction of **Lemma 2.4**: any nonzero `f : (Fin n → ZMod q) → ℝ` satisfying
+quadratic reconstruction and junta secrecy yields a `SecretSharingScheme A q` by normalizing
+`max (f x) 0` and `max (-f x) 0`. -/
+theorem lemma_2_4_converse {n q : ℕ} [NeZero q] {A : AccessStructure n}
+    (f : (Fin n → ZMod q) → ℝ) (hf_ne : ∃ x, f x ≠ 0)
+    (hf_rec : ∀ x y : Fin n → ZMod q, zeroSet (x - y) ∈ A.R → 0 ≤ f x * f y)
+    (hf_sec : ∀ S ∈ A.S, ∀ φ : (Fin n → ZMod q) → ℂ, IsJunta S φ →
+      ∑ x : Fin n → ZMod q, (f x : ℂ) * φ x = 0) :
+    Nonempty (SecretSharingScheme A q) := by
+  classical
+  let fpos (x : Fin n → ZMod q) : ℝ := max (f x) 0
+  let fneg (x : Fin n → ZMod q) : ℝ := max (-f x) 0
+  have hf_split : ∀ x, f x = fpos x - fneg x := fun x ↦ by
+    dsimp [fpos, fneg]
+    rcases le_total (f x) 0 with h | h <;> simp [h]
+  obtain ⟨S₀, hS₀⟩ := A.S_nonempty
+  have hEmptyS : (∅ : Finset (Fin n)) ∈ A.S := A.S_downward S₀ hS₀ ∅ (Finset.empty_subset _)
+  have hsum_zero_C : ∑ x : Fin n → ZMod q, (f x : ℂ) * 1 = 0 :=
+    hf_sec ∅ hEmptyS (fun _ ↦ 1) (fun _ _ _ ↦ rfl)
+  have hsum_zero : ∑ x : Fin n → ZMod q, f x = 0 := by
+    apply Complex.ofReal_injective
+    simpa [Complex.ofReal_sum] using hsum_zero_C
+  have hpos_eq_neg : ∑ x : Fin n → ZMod q, fpos x = ∑ x : Fin n → ZMod q, fneg x := by
+    have hdiff : ∑ x : Fin n → ZMod q, (fpos x - fneg x) = 0 := by
+      simpa [← hf_split] using hsum_zero
+    rw [Finset.sum_sub_distrib] at hdiff
+    exact sub_eq_zero.mp hdiff
+  let Z : ℝ := ∑ x : Fin n → ZMod q, fpos x
+  have hZ_pos : 0 < Z := by
+    obtain ⟨x₀, hx₀⟩ := hf_ne
+    rcases lt_or_gt_of_ne hx₀ with hlt | hgt
+    · have hx_pos : 0 < fneg x₀ := by simp [fneg, hlt]
+      have hle : fneg x₀ ≤ ∑ x : Fin n → ZMod q, fneg x :=
+        Finset.single_le_sum (fun x _ ↦ le_max_right (-f x) 0) (Finset.mem_univ x₀)
+      linarith [hpos_eq_neg]
+    · have hx_pos : 0 < fpos x₀ := by simp [fpos, hgt]
+      exact lt_of_lt_of_le hx_pos
+        (Finset.single_le_sum (fun x _ ↦ le_max_right (f x) 0) (Finset.mem_univ x₀))
+  have hZ_ne : Z ≠ 0 := hZ_pos.ne'
+  refine ⟨{
+    p₀ := fun x ↦ fpos x / Z
+    p₁ := fun x ↦ fneg x / Z
+    p₀_nonneg := fun x ↦ div_nonneg (le_max_right _ _) hZ_pos.le
+    p₁_nonneg := fun x ↦ div_nonneg (le_max_right _ _) hZ_pos.le
+    p₀_sum := by
+      rw [← Finset.sum_div]
+      exact div_self hZ_ne
+    p₁_sum := by
+      rw [← Finset.sum_div, ← hpos_eq_neg]
+      exact div_self hZ_ne
+    reconstruction := fun R hR z ↦ by
+      by_contra hboth
+      rw [not_or] at hboth
+      obtain ⟨hm0, hm1⟩ := hboth
+      have hex0 : ∃ x ∈ Finset.univ.filter (fun w ↦ ∀ i ∈ R, w i = z i), 0 < fpos x := by
+        by_contra hnone
+        push Not at hnone
+        have hsum0 : marginal (fun x ↦ fpos x / Z) R z = 0 := by
+          refine Finset.sum_eq_zero fun x hx ↦ ?_
+          have hle : fpos x ≤ 0 := hnone x hx
+          have heq : fpos x = 0 := le_antisymm hle (le_max_right _ _)
+          simp [heq]
+        exact hm0 hsum0
+      have hex1 : ∃ y ∈ Finset.univ.filter (fun w ↦ ∀ i ∈ R, w i = z i), 0 < fneg y := by
+        by_contra hnone
+        push Not at hnone
+        have hsum0 : marginal (fun x ↦ fneg x / Z) R z = 0 := by
+          refine Finset.sum_eq_zero fun y hy ↦ ?_
+          have hle : fneg y ≤ 0 := hnone y hy
+          have heq : fneg y = 0 := le_antisymm hle (le_max_right _ _)
+          simp [heq]
+        exact hm1 hsum0
+      obtain ⟨x, hxR, hxpos⟩ := hex0
+      obtain ⟨y, hyR, hypos⟩ := hex1
+      have hfx : 0 < f x := by
+        by_contra hle
+        push Not at hle
+        simp [fpos, hle] at hxpos
+      have hfy : f y < 0 := by
+        by_contra hge
+        push Not at hge
+        have hneg : -f y ≤ 0 := by linarith
+        simp [fneg, hneg] at hypos
+      have hR_sub : R ⊆ zeroSet (x - y) := fun i hi ↦ by
+        have hxi : x i = z i := (mem_filter.mp hxR).right i hi
+        have hyi : y i = z i := (mem_filter.mp hyR).right i hi
+        simp [zeroSet, hxi, hyi]
+      have hrec := hf_rec x y (A.R_upward R hR (zeroSet (x - y)) hR_sub)
+      nlinarith
+    secrecy := fun S hS z ↦ by
+      let φ : (Fin n → ZMod q) → ℂ := fun x ↦ if ∀ i ∈ S, x i = z i then 1 else 0
+      have hφ : IsJunta S φ := fun x y hxy ↦ by
+        have hiff : (∀ i ∈ S, x i = z i) ↔ (∀ i ∈ S, y i = z i) :=
+          ⟨fun hx i hi ↦ (hxy i hi).symm.trans (hx i hi),
+           fun hy i hi ↦ (hxy i hi).trans (hy i hi)⟩
+        simp [φ, hiff]
+      have hsec_C := hf_sec S hS φ hφ
+      have hsec_R : ∑ x : Fin n → ZMod q,
+          (if ∀ i ∈ S, x i = z i then f x else 0) = 0 := by
+        apply Complex.ofReal_injective
+        rw [Complex.ofReal_sum, Complex.ofReal_zero]
+        simpa [φ, apply_ite Complex.ofReal] using hsec_C
+      have hm_diff : marginal (fun x ↦ fpos x / Z) S z -
+          marginal (fun x ↦ fneg x / Z) S z = 0 := by
+        simp only [marginal, Finset.sum_filter, ← Finset.sum_sub_distrib]
+        have hrewrite :
+            ∑ x : Fin n → ZMod q,
+              ((if ∀ i ∈ S, x i = z i then fpos x / Z else 0) -
+                if ∀ i ∈ S, x i = z i then fneg x / Z else 0) =
+            (∑ x : Fin n → ZMod q, if ∀ i ∈ S, x i = z i then f x else 0) / Z := by
+          rw [Finset.sum_div]
+          refine Finset.sum_congr rfl fun x _ ↦ ?_
+          split_ifs with h
+          · rw [hf_split x]; ring
+          · simp
+        rw [hrewrite, hsec_R, zero_div]
+      exact sub_eq_zero.mp hm_diff
+  }⟩
+
+/-- **Lemma 2.4** (Bogdanov–Guo–Komargodski): Existence of a 1-bit secret sharing scheme for
+`A` over `ZMod q` is equivalent to existence of a nonzero `f : (Fin n → ZMod q) → ℝ`
+satisfying quadratic reconstruction and junta secrecy. -/
+theorem lemma_2_4 {n q : ℕ} [NeZero q] {A : AccessStructure n} :
+    Nonempty (SecretSharingScheme A q) ↔
+      ∃ f : (Fin n → ZMod q) → ℝ, (∃ x, f x ≠ 0) ∧
+        (∀ x y : Fin n → ZMod q, zeroSet (x - y) ∈ A.R → 0 ≤ f x * f y) ∧
+        (∀ S ∈ A.S, ∀ φ : (Fin n → ZMod q) → ℂ, IsJunta S φ →
+          ∑ x : Fin n → ZMod q, (f x : ℂ) * φ x = 0) :=
+  ⟨fun ⟨s⟩ ↦ lemma_2_4_forward s,
+   fun ⟨f, hne, hrec, hsec⟩ ↦ lemma_2_4_converse f hne hrec hsec⟩
 
 end
 
