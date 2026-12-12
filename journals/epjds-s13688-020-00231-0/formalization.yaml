@@ -1,0 +1,127 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "epjds-s13688-020-00231-0"
+  description: "Lean 4 formalization of \"Hypernetwork science via high-order hypergraph walks\" (EPJ Data Science 9, Article 16, 2020, doi:10.1140/epjds/s13688-020-00231-0), covering Sections 2, 3, and 4.2 through 4.4 with 20 certified theorems, 9 formal edge-case counterexamples, and non-vacuity witnesses."
+  authors:
+    - "Carlos Ortiz Marrero"
+  license: "Apache-2.0"
+  lean_toolchain: "leanprover/lean4:v4.36.0"
+
+sources:
+  - title: "Hypernetwork science via high-order hypergraph walks"
+    authors:
+      - "Sinan G. Aksoy"
+      - "Cliff Joslyn"
+      - "Carlos Ortiz Marrero"
+      - "Brenda Praggastis"
+      - "Emilie Purvine"
+    id: "doi:10.1140/epjds/s13688-020-00231-0"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "participated"
+    year: 2020
+    url: "https://link.springer.com/article/10.1140/epjds/s13688-020-00231-0"
+    source_category: "journals"
+    doi: "10.1140/epjds/s13688-020-00231-0"
+    venue: "EPJ Data Science"
+    language: "en"
+    note: "Published open-access on 2020-06-10 in EPJ Data Science 9, Article 16 (2020) under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Preprint available as arXiv:1906.11295v2. Formalization contributed by co-author Carlos Ortiz Marrero under Apache-2.0 and the Google Individual CLA."
+
+classification:
+  arxiv:
+    - "physics.soc-ph"
+    - "cs.SI"
+    - "physics.data-an"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Google Antigravity"
+      tool_setup: "Lean 4 v4.36.0 with Mathlib, statement fidelity certification, formal edge-case counterexamples, and non-vacuity witness checks."
+  notes: "Human-in-the-loop formalization directed and verified by paper co-author Carlos Ortiz Marrero."
+
+status:
+  scope: "Formalizes Definitions 1 through 11, Proposition 1, and all structural claims across Sections 2, 3, and 4.2 through 4.4 of EPJ Data Science 9, Article 16 (2020) (20 theorems), plus 9 kernel-checked counterexamples for edge-case preconditions and normalization fixes, and concrete non-vacuity witnesses. Empirical dataset analyses (Sections 4.1 and 5) and random-walk heuristic remarks (Appendix) are out of scope."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "Papers.epjds_s13688_020_00231_0.thm_dual_involution_and_incidence"
+      file: "Papers/epjds_s13688_020_00231_0/Foundations.lean"
+      sorry_count: 0
+    - declaration: "Papers.epjds_s13688_020_00231_0.thm_weighted_line_graph_gram"
+      file: "Papers/epjds_s13688_020_00231_0/Foundations.lean"
+      sorry_count: 0
+    - declaration: "Papers.epjds_s13688_020_00231_0.thm_simple_graph_dual_and_two_regular"
+      file: "Papers/epjds_s13688_020_00231_0/Foundations.lean"
+      sorry_count: 0
+    - declaration: "Papers.epjds_s13688_020_00231_0.thm_bipartite_bicolorings_count"
+      file: "Papers/epjds_s13688_020_00231_0/Foundations.lean"
+      sorry_count: 0
+    - declaration: "Papers.epjds_s13688_020_00231_0.thm_swalk_equiv_slinegraph"
+      file: "Papers/epjds_s13688_020_00231_0/SWalks.lean"
+      sorry_count: 0
+    - declaration: "Papers.epjds_s13688_020_00231_0.thm_one_components_dual_bijection"
+      file: "Papers/epjds_s13688_020_00231_0/SWalks.lean"
+      sorry_count: 0
+    - declaration: "Papers.epjds_s13688_020_00231_0.thm_higher_s_components_dual_divergence"
+      file: "Papers/epjds_s13688_020_00231_0/SWalks.lean"
+      sorry_count: 0
+    - declaration: "Papers.epjds_s13688_020_00231_0.thm_one_line_graph_iso_line_graph"
+      file: "Papers/epjds_s13688_020_00231_0/SWalks.lean"
+      sorry_count: 0
+    - declaration: "Papers.epjds_s13688_020_00231_0.thm_graph_connected_and_dist_iff_dual"
+      file: "Papers/epjds_s13688_020_00231_0/SWalks.lean"
+      sorry_count: 0
+    - declaration: "Papers.epjds_s13688_020_00231_0.thm_sdist_emetric_and_linegraph_eq"
+      file: "Papers/epjds_s13688_020_00231_0/DistanceEfficiency.lean"
+      sorry_count: 0
+    - declaration: "Papers.epjds_s13688_020_00231_0.thm_disconnected_def8_collapse"
+      file: "Papers/epjds_s13688_020_00231_0/DistanceEfficiency.lean"
+      sorry_count: 0
+    - declaration: "Papers.epjds_s13688_020_00231_0.thm_efficiency_and_harmonic_closeness_bounds"
+      file: "Papers/epjds_s13688_020_00231_0/DistanceEfficiency.lean"
+      sorry_count: 0
+    - declaration: "Papers.epjds_s13688_020_00231_0.thm_nonmonotonicity_in_s"
+      file: "Papers/epjds_s13688_020_00231_0/DistanceEfficiency.lean"
+      sorry_count: 0
+    - declaration: "Papers.epjds_s13688_020_00231_0.thm_shortest_swalk_eq_spath"
+      file: "Papers/epjds_s13688_020_00231_0/Paths.lean"
+      sorry_count: 0
+    - declaration: "Papers.epjds_s13688_020_00231_0.thm_walk_hierarchy_strict"
+      file: "Papers/epjds_s13688_020_00231_0/Paths.lean"
+      sorry_count: 0
+    - declaration: "Papers.epjds_s13688_020_00231_0.thm_graph_open_one_trace_is_path"
+      file: "Papers/epjds_s13688_020_00231_0/Paths.lean"
+      sorry_count: 0
+    - declaration: "Papers.epjds_s13688_020_00231_0.thm_sclustering_bounds"
+      file: "Papers/epjds_s13688_020_00231_0/Clustering.lean"
+      sorry_count: 0
+    - declaration: "Papers.epjds_s13688_020_00231_0.thm_clustering_not_determined_by_gram"
+      file: "Papers/epjds_s13688_020_00231_0/Clustering.lean"
+      sorry_count: 0
+    - declaration: "Papers.epjds_s13688_020_00231_0.thm_striangle_implies_estrada"
+      file: "Papers/epjds_s13688_020_00231_0/Clustering.lean"
+      sorry_count: 0
+    - declaration: "Papers.epjds_s13688_020_00231_0.thm_estrada_not_implies_striangle"
+      file: "Papers/epjds_s13688_020_00231_0/Clustering.lean"
+      sorry_count: 0
+
+fidelity:
+  divergences: "Nine edge-case preconditions and normalization discrepancies in EPJ Data Science 9, Article 16 (2020) (each backed by a formal Lean counterexample in CounterexamplesWalks.lean or CounterexamplesMetrics.lean and documented in README.md#formalization-notes) are made explicit in the formalized definitions and theorem statements: simple-graph restriction for L(G*) = G and 2-regularity; k >= 0 with |e_{i_0}| >= s in Definition 5; nonempty-edge guard for L_1(H) ~= L(H); no-isolated-vertices guard for graph-to-dual equivalences at s = 1; extended natural metric space codomain (ENat) in Proposition 1; unordered-pair normalization in Definitions 8(ii) and 9(ii) with |E_s| >= 2 domain guard; open 1-trace edge non-repetition and s = 1 specialization in Section 4.4; and unordered motif counting with 0-wedge fallback in Definition 11."
+
+review:
+  status: "author-verified"
+  reviewers:
+    - "Carlos Ortiz Marrero"
+  notes: "Verified by paper co-author Carlos Ortiz Marrero against the published EPJ Data Science 9, Article 16 (2020) Version of Record (CC BY 4.0), including statement fidelity, non-vacuity witnesses, and formal counterexamples."
