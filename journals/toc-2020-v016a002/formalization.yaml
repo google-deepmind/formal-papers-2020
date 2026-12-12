@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "toc-2020-v016a002"
+  description: "Lean 4 formalization of Bogdanov, Guo, and Komargodski (2020), Threshold Secret Sharing Requires a Linear-Size Alphabet."
+  authors:
+    - "Formal Papers Contributors"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Threshold Secret Sharing Requires a Linear-Size Alphabet"
+    authors:
+      - "Andrej Bogdanov"
+      - "Siyao Guo"
+      - "Ilan Komargodski"
+    id: "10.4086/toc.2020.v016a002"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-3.0"
+    license_url: "https://creativecommons.org/licenses/by/3.0/"
+    author_endorsement: "not-contacted"
+    year: 2020
+    url: "https://theoryofcomputing.org/articles/v016a002/"
+    source_category: "journals"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "Papers.toc_2020_v016a002.lemma_2_4"
+      file: "Papers/toc_2020_v016a002/AccessStructure.lean"
+      sorry_count: 0
+    - declaration: "Papers.toc_2020_v016a002.lemma_3_1"
+      file: "Papers/toc_2020_v016a002/ZeroSumGame.lean"
+      sorry_count: 0
+    - declaration: "Papers.toc_2020_v016a002.lemma_3_2_general"
+      file: "Papers/toc_2020_v016a002/ZeroSumGame.lean"
+      sorry_count: 0
+    - declaration: "Papers.toc_2020_v016a002.thm_1_1"
+      file: "Papers/toc_2020_v016a002/ZeroSumGame.lean"
+      sorry_count: 0
+    - declaration: "Papers.toc_2020_v016a002.thm_1_2"
+      file: "Papers/toc_2020_v016a002/ZeroSumGame.lean"
+      sorry_count: 0
+    - declaration: "Papers.toc_2020_v016a002.unequal_shares_ineq"
+      file: "Papers/toc_2020_v016a002/ZeroSumGame.lean"
+      sorry_count: 0
+    - declaration: "Papers.toc_2020_v016a002.thm_1_3"
+      file: "Papers/toc_2020_v016a002/Limitations.lean"
+      sorry_count: 0
+    - declaration: "Papers.toc_2020_v016a002.thm_1_4"
+      file: "Papers/toc_2020_v016a002/Limitations.lean"
+      sorry_count: 0
+    - declaration: "Papers.toc_2020_v016a002.claim_5_1"
+      file: "Papers/toc_2020_v016a002/OptimalityAndRemarks.lean"
+      sorry_count: 0
+    - declaration: "Papers.toc_2020_v016a002.claim_6_1"
+      file: "Papers/toc_2020_v016a002/OptimalityAndRemarks.lean"
+      sorry_count: 0
+
+review:
+  status: "agent-reviewed"
